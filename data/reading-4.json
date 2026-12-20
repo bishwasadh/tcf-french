@@ -1,0 +1,621 @@
+{
+ "batch": 4,
+ "items": [
+  {
+   "id": "R4-001",
+   "lvl": "A1",
+   "kind": "panneau",
+   "tag": "detail",
+   "text": "CAFÉ DU COIN\nOuvert tous les jours, de 7 h 30 à 18 h\nPetit-déjeuner servi jusqu'à 11 h",
+   "q": "Jusqu'à quelle heure sert-on le petit-déjeuner ?",
+   "ch": [
+    "7 h 30",
+    "11 h",
+    "18 h",
+    "Toute la journée"
+   ],
+   "a": 1,
+   "ev": "Petit-déjeuner servi jusqu'à 11 h",
+   "why": [
+    "7:30 is opening time.",
+    "'Jusqu'à 11 h'.",
+    "18:00 is closing time.",
+    "Not all day."
+   ]
+  },
+  {
+   "id": "R4-002",
+   "lvl": "A1",
+   "kind": "message",
+   "tag": "detail",
+   "text": "Salut Éric, j'ai acheté du pain et du fromage. Tu peux apporter une bouteille de jus d'orange ce soir ?\nMerci !\nAnna",
+   "q": "Qu'est-ce qu'Éric doit apporter ?",
+   "ch": [
+    "Du fromage",
+    "Du pain",
+    "Du jus d'orange",
+    "Un dessert"
+   ],
+   "a": 2,
+   "ev": "apporter une bouteille de jus d'orange",
+   "why": [
+    "Anna already bought cheese.",
+    "Anna already bought bread.",
+    "'Apporter une bouteille de jus d'orange'.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "R4-003",
+   "lvl": "A1",
+   "kind": "affiche",
+   "tag": "number",
+   "text": "COURS DE DANSE\nTous les jeudis à 19 h\nSalle B — 12 $ par séance",
+   "q": "Quel jour a lieu le cours de danse ?",
+   "ch": [
+    "Le samedi",
+    "Le mardi",
+    "Le mercredi",
+    "Le jeudi"
+   ],
+   "a": 3,
+   "ev": "Tous les jeudis à 19 h",
+   "why": [
+    "Not Saturday.",
+    "Not Tuesday.",
+    "Not Wednesday.",
+    "'Tous les jeudis'."
+   ]
+  },
+  {
+   "id": "R4-004",
+   "lvl": "A1",
+   "kind": "menu",
+   "tag": "vocab",
+   "text": "CRÊPERIE BRETONNE\nCrêpe au fromage et jambon : 11 $\nCrêpe sucrée au chocolat : 7 $",
+   "q": "Combien coûte une crêpe au chocolat ?",
+   "ch": [
+    "18 $",
+    "7 $",
+    "10 $",
+    "11 $"
+   ],
+   "a": 1,
+   "ev": "Crêpe sucrée au chocolat : 7 $",
+   "why": [
+    "18 $ is both.",
+    "'Crêpe sucrée au chocolat : 7 $'.",
+    "Not 10 $.",
+    "11 $ is cheese and ham."
+   ]
+  },
+  {
+   "id": "R4-005",
+   "lvl": "A1",
+   "kind": "texto",
+   "tag": "detail",
+   "text": "Bonjour maman, je suis chez tante Sophie. Je rentre à la maison après le souper, vers 20 h.\nLéo",
+   "q": "Où est Léo ?",
+   "ch": [
+    "À l'école",
+    "Chez tante Sophie",
+    "À la maison",
+    "Au cinéma"
+   ],
+   "a": 1,
+   "ev": "je suis chez tante Sophie",
+   "why": [
+    "Not mentioned.",
+    "'Je suis chez tante Sophie'.",
+    "Returns home at 20:00.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "R4-006",
+   "lvl": "A2",
+   "kind": "courriel",
+   "tag": "detail",
+   "text": "Objet : Rendez-vous de lundi\nBonjour M. Gagné,\nNous devons déplacer votre rendez-vous de lundi 10 h à mardi 14 h, car le médecin est absent lundi. Merci de confirmer si ce nouvel horaire vous convient.\nClinique du Nord",
+   "q": "Pourquoi le rendez-vous est-il déplacé ?",
+   "ch": [
+    "La clinique est en travaux.",
+    "Il y a une tempête.",
+    "Le médecin est absent lundi.",
+    "M. Gagné est malade."
+   ],
+   "a": 2,
+   "ev": "car le médecin est absent lundi",
+   "why": [
+    "Not mentioned.",
+    "Not mentioned.",
+    "'Car le médecin est absent lundi'.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "R4-007",
+   "lvl": "A2",
+   "kind": "annonce",
+   "tag": "detail",
+   "text": "À vendre : manteau d'hiver pour femme, taille moyenne, couleur bleu marine, porté deux fois. 75 $.\nEssayage possible à Rosemont.\nTexto : 514 555-0164",
+   "q": "Quelle est la taille du manteau ?",
+   "ch": [
+    "Petite",
+    "Très grande",
+    "Moyenne",
+    "Grande"
+   ],
+   "a": 2,
+   "ev": "taille moyenne",
+   "why": [
+    "Not small.",
+    "Not XL.",
+    "'Taille moyenne' = medium.",
+    "Not large."
+   ]
+  },
+  {
+   "id": "R4-008",
+   "lvl": "A2",
+   "kind": "avis",
+   "tag": "detail",
+   "text": "Ascenseur en entretien\nL'ascenseur sera arrêté jeudi de 9 h à 11 h 30 pour vérification annuelle. Merci d'utiliser les escaliers.",
+   "q": "Pendant combien de temps l'ascenseur sera-t-il arrêté ?",
+   "ch": [
+    "Toute la journée",
+    "2 heures",
+    "1 heure",
+    "2 h 30"
+   ],
+   "a": 3,
+   "ev": "de 9 h à 11 h 30",
+   "why": [
+    "Not all day.",
+    "Not 2 h.",
+    "Not 1 h.",
+    "9:00 to 11:30 = 2 hours 30 minutes."
+   ]
+  },
+  {
+   "id": "R4-009",
+   "lvl": "A2",
+   "kind": "horaire",
+   "tag": "number",
+   "text": "Épicerie Verte\nLundi au mercredi : 8 h – 20 h\nJeudi et vendredi : 8 h – 21 h\nSamedi et dimanche : 9 h – 18 h",
+   "q": "Quel jour l'épicerie ferme-t-elle à 21 h ?",
+   "ch": [
+    "Le mercredi",
+    "Le mardi",
+    "Le samedi",
+    "Le jeudi"
+   ],
+   "a": 3,
+   "ev": "Jeudi et vendredi : 8 h – 21 h",
+   "why": [
+    "Closes at 20:00.",
+    "Closes at 20:00.",
+    "Closes at 18:00.",
+    "'Jeudi et vendredi : 8 h – 21 h'."
+   ]
+  },
+  {
+   "id": "R4-010",
+   "lvl": "A2",
+   "kind": "carte postale",
+   "tag": "detail",
+   "text": "Chère Julie,\nNous sommes à Ottawa pour la fin de semaine. Il fait très froid, alors nous avons patiné sur le canal Rideau ce matin ! Cet après-midi, nous visitons un musée au chaud.\nÀ bientôt,\nNadia",
+   "q": "Qu'ont-elles fait ce matin ?",
+   "ch": [
+    "Elles sont allées au cinéma.",
+    "Elles ont patiné sur le canal.",
+    "Elles ont pris l'avion.",
+    "Elles ont visité un musée."
+   ],
+   "a": 1,
+   "ev": "nous avons patiné sur le canal Rideau ce matin",
+   "why": [
+    "Not mentioned.",
+    "Skated on the Rideau Canal this morning.",
+    "Not mentioned.",
+    "Museum is this afternoon."
+   ]
+  },
+  {
+   "id": "R4-011",
+   "lvl": "A2",
+   "kind": "étiquette",
+   "tag": "vocab",
+   "text": "Biscuits à l'avoine\nÀ conserver dans un endroit frais et sec. Contient des noix et du gluten.",
+   "q": "À quoi les personnes allergiques doivent-elles faire attention ?",
+   "ch": [
+    "Aux noix et au gluten",
+    "Aux fraises",
+    "Au lait",
+    "Au poisson"
+   ],
+   "a": 0,
+   "ev": "Contient des noix et du gluten.",
+   "why": [
+    "Contains nuts ('noix') and gluten.",
+    "Not mentioned.",
+    "Not mentioned.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "R4-012",
+   "lvl": "A2",
+   "kind": "courriel",
+   "tag": "gist",
+   "text": "Bonjour,\nJ'ai bien reçu votre annonce pour l'appartement de la rue Rachel. Est-il toujours libre pour le 1er octobre ? Si oui, j'aimerais le visiter cette semaine.\nMerci,\nDavid",
+   "q": "Pourquoi David écrit-il ?",
+   "ch": [
+    "Pour signaler une panne",
+    "Pour résilier son bail",
+    "Pour visiter un appartement à louer",
+    "Pour vendre des meubles"
+   ],
+   "a": 2,
+   "ev": "j'aimerais le visiter cette semaine",
+   "why": [
+    "Not reporting an outage.",
+    "Not cancelling a lease.",
+    "Interested in renting and visiting the apartment.",
+    "Not selling."
+   ]
+  },
+  {
+   "id": "R4-013",
+   "lvl": "A2",
+   "kind": "annonce",
+   "tag": "number",
+   "text": "Atelier de photographie\n4 dimanches matin, de 10 h à 12 h 30\nTarif : 100 $ (appareil photo requis)",
+   "q": "Combien coûte l'atelier complet ?",
+   "ch": [
+    "40 $",
+    "4 $",
+    "25 $",
+    "100 $"
+   ],
+   "a": 3,
+   "ev": "Tarif : 100 $",
+   "why": [
+    "Not 40.",
+    "4 is the number of Sundays.",
+    "$25 is per session.",
+    "'Tarif : 100 $'."
+   ]
+  },
+  {
+   "id": "R4-014",
+   "lvl": "A2",
+   "kind": "message",
+   "tag": "detail",
+   "text": "Coucou maman, mon vol pour Halifax est à l'heure. J'atterris à 15 h 40. Je t'appelle dès que j'ai ma valise !\nCamille",
+   "q": "Quand Camille appellera-t-elle sa mère ?",
+   "ch": [
+    "Après avoir récupéré sa valise",
+    "Avant le décollage",
+    "Le lendemain matin",
+    "Dans l'avion"
+   ],
+   "a": 0,
+   "ev": "dès que j'ai ma valise",
+   "why": [
+    "As soon as she has her suitcase.",
+    "Not before takeoff.",
+    "Not next morning.",
+    "Not on the plane."
+   ]
+  },
+  {
+   "id": "R4-015",
+   "lvl": "B1",
+   "kind": "article",
+   "tag": "detail",
+   "text": "Les bibliothèques de semences se développent dans plusieurs quartiers. Au printemps, les habitants empruntent gratuitement des sachets de graines de tomates, de basilic ou de courgettes. À l'automne, ceux qui le peuvent rapportent de nouvelles graines récoltées dans leur jardin.",
+   "q": "Comment fonctionne une bibliothèque de semences ?",
+   "ch": [
+    "On loue un terrain de jardinage.",
+    "On suit des cours payants.",
+    "On achète des légumes frais.",
+    "On emprunte des graines au printemps et on en rapporte à l'automne si possible."
+   ],
+   "a": 3,
+   "ev": "Au printemps, les habitants empruntent gratuitement des sachets de graines de tomates, de basilic ou de courgettes.",
+   "why": [
+    "Not renting land.",
+    "Not paid classes.",
+    "Not buying veggies.",
+    "Borrow seeds in spring, return harvested seeds in fall if able."
+   ]
+  },
+  {
+   "id": "R4-016",
+   "lvl": "B1",
+   "kind": "courriel",
+   "tag": "gist",
+   "text": "Chers membres,\nLe stationnement arrière du centre sportif sera fermé lundi et mardi pour le marquage des lignes au sol. Le stationnement avant reste accessible, mais les places y sont limitées. Privilégiez l'autobus ces deux jours.\nLa direction",
+   "q": "Que conseille la direction pour lundi et mardi ?",
+   "ch": [
+    "De venir seulement le soir",
+    "De se garer dans le stationnement arrière",
+    "De venir en autobus",
+    "De ne pas venir au centre sportif"
+   ],
+   "a": 2,
+   "ev": "Privilégiez l'autobus ces deux jours.",
+   "why": [
+    "Not mentioned.",
+    "Rear lot is closed.",
+    "Take the bus since rear lot is closed and front lot is small.",
+    "Centre is open."
+   ]
+  },
+  {
+   "id": "R4-017",
+   "lvl": "B1",
+   "kind": "avis",
+   "tag": "detail",
+   "text": "Parc national — Règles sur les feux de camp\nLes feux ne sont permis que dans les foyers aménagés des terrains de camping. Il est interdit d'utiliser du bois ramassé en forêt ; du bois local est vendu à l'accueil afin d'éviter la propagation d'insectes nuisibles.",
+   "q": "Pourquoi est-il interdit d'utiliser du bois ramassé en forêt ?",
+   "ch": [
+    "Pour éviter de propager des insectes nuisibles",
+    "Parce que les feux sont totalement interdits",
+    "Parce qu'il est trop humide",
+    "Pour vendre plus de bois cher"
+   ],
+   "a": 0,
+   "ev": "afin d'éviter la propagation d'insectes nuisibles",
+   "why": [
+    "To prevent spreading harmful insects.",
+    "Fires are allowed in designated pits.",
+    "Not the reason.",
+    "Not the reason stated."
+   ]
+  },
+  {
+   "id": "R4-018",
+   "lvl": "B1",
+   "kind": "témoignage",
+   "tag": "inference",
+   "text": "J'ai longtemps hésité à m'inscrire à une chorale amateur parce que je ne sais pas lire la musique. Finalement, le chef de chœur enregistre chaque partie audio et on répète à l'oreille. C'est devenu mon meilleur moment de la semaine.",
+   "q": "Que montre ce témoignage ?",
+   "ch": [
+    "On peut participer à une chorale même sans lire les partitions.",
+    "La chorale coûte très cher.",
+    "Il faut savoir lire la musique pour entrer dans cette chorale.",
+    "La personne veut quitter la chorale."
+   ],
+   "a": 0,
+   "ev": "le chef de chœur enregistre chaque partie audio et on répète à l'oreille",
+   "why": [
+    "Audio recordings and learning by ear let non-readers join.",
+    "Not mentioned.",
+    "Opposite.",
+    "It's her favourite part of the week."
+   ]
+  },
+  {
+   "id": "R4-019",
+   "lvl": "B1",
+   "kind": "règlement",
+   "tag": "detail",
+   "text": "Location d'une salle communautaire\n— Capacité maximale : 40 personnes.\n— La musique doit être arrêtée à 23 h par respect pour le voisinage.\n— La salle doit être rendue propre et les déchets déposés dans les bacs extérieurs.",
+   "q": "À quelle heure faut-il arrêter la musique ?",
+   "ch": [
+    "À 23 h",
+    "À minuit",
+    "À 21 h",
+    "À 22 h"
+   ],
+   "a": 0,
+   "ev": "La musique doit être arrêtée à 23 h",
+   "why": [
+    "'Arrêtée à 23 h'.",
+    "Not midnight.",
+    "Not 21:00.",
+    "Not 22:00."
+   ]
+  },
+  {
+   "id": "R4-020",
+   "lvl": "B1",
+   "kind": "article",
+   "tag": "detail",
+   "text": "De plus en plus de cafés remplacent les gobelets jetables par un système de tasses consignées : le client paie un dépôt de deux dollars, récupéré lorsqu'il rapporte la tasse dans n'importe quel café participant.",
+   "q": "Comment le client récupère-t-il son dépôt de 2 $ ?",
+   "ch": [
+    "En rapportant la tasse dans un café participant",
+    "En montrant un reçu papier",
+    "En gardant la tasse chez lui",
+    "En achetant dix cafés"
+   ],
+   "a": 0,
+   "ev": "récupéré lorsqu'il rapporte la tasse dans n'importe quel café participant",
+   "why": [
+    "Return the cup to any participating café.",
+    "Not mentioned.",
+    "Opposite.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "R4-021",
+   "lvl": "B1",
+   "kind": "lettre",
+   "tag": "gist",
+   "text": "Madame,\nJe vous écris au nom des résidents du 3e étage. Depuis deux semaines, la porte d'entrée principale de l'immeuble ne se verrouille plus correctement la nuit. Pour la sécurité de tous, pourriez-vous faire réparer la serrure rapidement ?\nMerci d'avance,\nS. Patel",
+   "q": "Que demande S. Patel ?",
+   "ch": [
+    "Le remplacement de l'ascenseur",
+    "La réparation de la serrure de la porte principale",
+    "L'installation de caméras",
+    "Un nouveau code d'entrée"
+   ],
+   "a": 1,
+   "ev": "faire réparer la serrure rapidement",
+   "why": [
+    "Not asked.",
+    "Repair the main entrance door lock for safety.",
+    "Not asked.",
+    "Not asked."
+   ]
+  },
+  {
+   "id": "R4-022",
+   "lvl": "B1",
+   "kind": "publicité",
+   "tag": "detail",
+   "text": "Cours de français intensif d'été\n3 semaines en juillet, du lundi au jeudi, de 9 h à 12 h.\nPetits groupes de 8 personnes maximum. Inscription en ligne avec test de classement gratuit inclus.",
+   "q": "Qu'est-ce qui est inclus lors de l'inscription ?",
+   "ch": [
+    "Le transport en métro",
+    "Un test de classement gratuit",
+    "Les repas du midi",
+    "Un ordinateur portable"
+   ],
+   "a": 1,
+   "ev": "test de classement gratuit inclus",
+   "why": [
+    "Not included.",
+    "Free placement test included.",
+    "Not included.",
+    "Not included."
+   ]
+  },
+  {
+   "id": "R4-023",
+   "lvl": "B1",
+   "kind": "forum",
+   "tag": "detail",
+   "text": "Bonjour ! Je cherche un mécanicien honnête à Sherbrooke pour faire l'entretien annuel de ma voiture et changer mes freins avant l'hiver. Des adresses à me conseiller ?\n— Thomas",
+   "q": "De quoi Thomas a-t-il besoin ?",
+   "ch": [
+    "De louer un garage pour l'hiver",
+    "De vendre ses pneus",
+    "De faire réviser sa voiture et changer ses freins",
+    "D'acheter une voiture neuve"
+   ],
+   "a": 2,
+   "ev": "faire l'entretien annuel de ma voiture et changer mes freins",
+   "why": [
+    "Not renting a garage.",
+    "Not selling tires.",
+    "Annual maintenance and brake replacement.",
+    "Not buying a car."
+   ]
+  },
+  {
+   "id": "R4-024",
+   "lvl": "B1",
+   "kind": "article",
+   "tag": "inference",
+   "text": "Dans plusieurs quartiers, des citoyens organisent des « marches exploratoires » le soir : ils parcourent les rues avec des élus locaux pour noter les trottoirs abîmés, les zones mal éclairées et les passages dangereux.",
+   "q": "Quel est le but de ces marches exploratoires ?",
+   "ch": [
+    "Organiser des visites touristiques",
+    "Manifester contre les voitures",
+    "Repérer concrètement les problèmes d'aménagement avec les élus",
+    "Faire du sport en groupe"
+   ],
+   "a": 2,
+   "ev": "noter les trottoirs abîmés, les zones mal éclairées et les passages dangereux",
+   "why": [
+    "Not tourism.",
+    "Not a protest.",
+    "Spot damaged sidewalks, poor lighting, and unsafe crossings with officials.",
+    "Not for fitness."
+   ]
+  },
+  {
+   "id": "R4-025",
+   "lvl": "B2",
+   "kind": "opinion",
+   "tag": "gist",
+   "text": "On vante souvent les bienfaits des « villes intelligentes » où des capteurs mesurent tout, du trafic à la qualité de l'air. Mais la technologie ne remplace pas la décision politique : savoir exactement où se trouvent les embouteillages ne sert à rien si l'on refuse de financer de meilleurs transports collectifs.",
+   "q": "Que soutient l'auteur ?",
+   "ch": [
+    "Les données technologiques ne remplacent pas les choix politiques d'investissement.",
+    "Il faut supprimer tous les capteurs.",
+    "Les capteurs urbains sont inutiles.",
+    "Les villes intelligentes coûtent trop cher."
+   ],
+   "a": 0,
+   "ev": "savoir exactement où se trouvent les embouteillages ne sert à rien si l'on refuse de financer de meilleurs transports collectifs",
+   "why": [
+    "Tech data doesn't replace political will to fund transit.",
+    "Not proposed.",
+    "Not useless, just insufficient alone.",
+    "Not the point."
+   ]
+  },
+  {
+   "id": "R4-026",
+   "lvl": "B2",
+   "kind": "article",
+   "tag": "detail",
+   "text": "Plusieurs universités intègrent désormais des stages rémunérés obligatoires dans des programmes autrefois purement théoriques. Selon les responsables, cette expérience aide les étudiants à préciser leur projet professionnel et facilite leur entrée sur le marché du travail.",
+   "q": "Quel avantage des stages obligatoires est mentionné ?",
+   "ch": [
+    "Ils sont uniquement à l'étranger.",
+    "Ils remplacent tous les examens.",
+    "Ils réduisent la durée des études.",
+    "Ils aident les étudiants à clarifier leur orientation et à trouver un emploi."
+   ],
+   "a": 3,
+   "ev": "aide les étudiants à préciser leur projet professionnel et facilite leur entrée sur le marché du travail",
+   "why": [
+    "Not mentioned.",
+    "Not mentioned.",
+    "Not mentioned.",
+    "Clarify career goals and ease job-market entry."
+   ]
+  },
+  {
+   "id": "R4-027",
+   "lvl": "B2",
+   "kind": "courrier des lecteurs",
+   "tag": "inference",
+   "text": "On annonce en grande pompe l'ouverture d'une nouvelle piste cyclable de cinq kilomètres. C'est une bonne nouvelle, mais tant qu'elle s'arrêtera brusquement devant un carrefour dangereux sans continuité vers le centre-ville, seuls les cyclistes les plus aguerris oseront l'emprunter.",
+   "q": "Quelle critique formule ce lecteur ?",
+   "ch": [
+    "Le manque de continuité et de sécurité aux carrefours limite son usage.",
+    "La piste cyclable est trop longue.",
+    "Les cyclistes roulent trop vite.",
+    "Il préfère les voitures."
+   ],
+   "a": 0,
+   "ev": "tant qu'elle s'arrêtera brusquement devant un carrefour dangereux sans continuité",
+   "why": [
+    "Ending abruptly at a dangerous intersection limits who dares use it.",
+    "5 km isn't too long.",
+    "Not mentioned.",
+    "He supports bike lanes."
+   ]
+  },
+  {
+   "id": "R4-028",
+   "lvl": "B2",
+   "kind": "article",
+   "tag": "detail",
+   "text": "Une étude sur le bruit urbain montre que l'exposition constante à la circulation routière, même à un niveau modéré, perturbe la qualité du sommeil profond et augmente le stress cardiovasculaire, souvent sans que les habitants en aient pleinement conscience.",
+   "q": "Que révèle cette étude sur le bruit de la circulation ?",
+   "ch": [
+    "Il nuit au sommeil et à la santé même sans qu'on s'en rende compte.",
+    "Seuls les bruits très forts sont dangereux.",
+    "Il n'affecte que les personnes âgées.",
+    "Les habitants s'y habituent complètement."
+   ],
+   "a": 0,
+   "ev": "perturbe la qualité du sommeil profond et augmente le stress cardiovasculaire, souvent sans que les habitants en aient pleinement conscience",
+   "why": [
+    "Affects deep sleep and cardiovascular stress even unconsciously.",
+    "Even moderate levels affect sleep.",
+    "Not only seniors.",
+    "The body doesn't fully adapt."
+   ]
+  }
+ ]
+}

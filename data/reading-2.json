@@ -1,0 +1,621 @@
+{
+ "batch": 2,
+ "items": [
+  {
+   "id": "R2-001",
+   "lvl": "A1",
+   "kind": "panneau",
+   "tag": "detail",
+   "text": "LIBRAIRIE DU PORT\nOuvert du mardi au dimanche, de 10 h à 18 h\nFermé le lundi",
+   "q": "Quel jour la librairie est-elle fermée ?",
+   "ch": [
+    "Le dimanche",
+    "Le mardi",
+    "Le lundi",
+    "Le samedi"
+   ],
+   "a": 2,
+   "ev": "Fermé le lundi",
+   "why": [
+    "Open Sunday.",
+    "Open Tuesday.",
+    "'Fermé le lundi'.",
+    "Open Saturday."
+   ]
+  },
+  {
+   "id": "R2-002",
+   "lvl": "A1",
+   "kind": "message",
+   "tag": "detail",
+   "text": "Salut Hugo,\nJe suis à la gare. Mon train arrive à 16 h 15. On se voit devant la sortie principale ?\nNadia",
+   "q": "Où Nadia attend-elle Hugo ?",
+   "ch": [
+    "Devant la sortie principale",
+    "Sur le quai",
+    "Au café",
+    "Chez elle"
+   ],
+   "a": 0,
+   "ev": "devant la sortie principale",
+   "why": [
+    "'Devant la sortie principale'.",
+    "Not mentioned.",
+    "Not mentioned.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "R2-003",
+   "lvl": "A1",
+   "kind": "affiche",
+   "tag": "number",
+   "text": "MARCHÉ FERMIER\nChaque samedi matin, de 8 h à 13 h\nParc Saint-Henri\nEntrée gratuite",
+   "q": "Combien coûte l'entrée au marché ?",
+   "ch": [
+    "13 $",
+    "5 $",
+    "8 $",
+    "C'est gratuit."
+   ],
+   "a": 3,
+   "ev": "Entrée gratuite",
+   "why": [
+    "13 h is closing time.",
+    "Not mentioned.",
+    "8 h is opening time.",
+    "'Entrée gratuite' = free entry."
+   ]
+  },
+  {
+   "id": "R2-004",
+   "lvl": "A1",
+   "kind": "menu",
+   "tag": "vocab",
+   "text": "BISTRO DU MATIN — Déjeuner\nDeux œufs, rôties et pommes de terre : 12 $\nCafé inclus",
+   "q": "Qu'est-ce qui est compris dans le prix de 12 $ ?",
+   "ch": [
+    "Un jus d'orange",
+    "Un café",
+    "Une soupe",
+    "Un dessert"
+   ],
+   "a": 1,
+   "ev": "Café inclus",
+   "why": [
+    "Not mentioned.",
+    "'Café inclus' = coffee included.",
+    "Not mentioned.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "R2-005",
+   "lvl": "A1",
+   "kind": "texto",
+   "tag": "detail",
+   "text": "Bonjour papa, j'ai oublié mes clés à la maison. Je rentre vers 17 h 30. Tu seras là ?\nLéo",
+   "q": "Qu'est-ce que Léo a oublié ?",
+   "ch": [
+    "Son téléphone",
+    "Son sac",
+    "Son manteau",
+    "Ses clés"
+   ],
+   "a": 3,
+   "ev": "j'ai oublié mes clés",
+   "why": [
+    "Not mentioned.",
+    "Not mentioned.",
+    "Not mentioned.",
+    "'J'ai oublié mes clés'."
+   ]
+  },
+  {
+   "id": "R2-006",
+   "lvl": "A2",
+   "kind": "courriel",
+   "tag": "detail",
+   "text": "Objet : Changement de salle\nBonjour,\nLe cours d'espagnol de jeudi soir aura lieu dans la salle 204 au lieu de la salle 108. L'heure reste la même : 18 h 30.\nMerci,\nLe secrétariat",
+   "q": "Qu'est-ce qui change pour le cours de jeudi ?",
+   "ch": [
+    "Le jour",
+    "La salle",
+    "L'heure",
+    "Le professeur"
+   ],
+   "a": 1,
+   "ev": "aura lieu dans la salle 204 au lieu de la salle 108",
+   "why": [
+    "Still Thursday.",
+    "Room changes from 108 to 204.",
+    "Same time: 18:30.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "R2-007",
+   "lvl": "A2",
+   "kind": "annonce",
+   "tag": "detail",
+   "text": "À vendre : vélo de ville pour adulte, très peu servi, avec cadenas et lumière avant. 180 $.\nVisible à Longueuil le soir après 18 h.\nCourriel : luc.exemple@courriel.ca",
+   "q": "Qu'est-ce qui est vendu avec le vélo ?",
+   "ch": [
+    "Un cadenas et une lumière",
+    "Un panier",
+    "Une pompe",
+    "Un casque"
+   ],
+   "a": 0,
+   "ev": "avec cadenas et lumière avant",
+   "why": [
+    "Lock and front light included.",
+    "Basket isn't mentioned.",
+    "Pump isn't mentioned.",
+    "Helmet isn't mentioned."
+   ]
+  },
+  {
+   "id": "R2-008",
+   "lvl": "A2",
+   "kind": "avis",
+   "tag": "detail",
+   "text": "Avis aux résidents\nLe lavage du garage souterrain aura lieu mercredi 22 octobre, de 8 h à 15 h. Merci de déplacer votre voiture avant 8 h.",
+   "q": "Que doivent faire les résidents mercredi ?",
+   "ch": [
+    "Déplacer leur voiture avant 8 h",
+    "Rester chez eux",
+    "Fermer les fenêtres",
+    "Laver leur voiture"
+   ],
+   "a": 0,
+   "ev": "Merci de déplacer votre voiture avant 8 h.",
+   "why": [
+    "Move their car before 8 a.m.",
+    "Not asked.",
+    "Not asked.",
+    "Garage is being washed, not cars."
+   ]
+  },
+  {
+   "id": "R2-009",
+   "lvl": "A2",
+   "kind": "horaire",
+   "tag": "number",
+   "text": "Clinique dentaire Sourire\nLundi au jeudi : 8 h – 18 h\nVendredi : 8 h – 14 h\nSamedi et dimanche : fermé",
+   "q": "À quelle heure ferme la clinique le vendredi ?",
+   "ch": [
+    "16 h",
+    "18 h",
+    "14 h",
+    "Elle est fermée."
+   ],
+   "a": 2,
+   "ev": "Vendredi : 8 h – 14 h",
+   "why": [
+    "Not 16 h.",
+    "18 h is Monday–Thursday.",
+    "'Vendredi : 8 h – 14 h'.",
+    "Closed Saturday and Sunday."
+   ]
+  },
+  {
+   "id": "R2-010",
+   "lvl": "A2",
+   "kind": "carte postale",
+   "tag": "detail",
+   "text": "Chère tante Claire,\nNous passons une belle semaine en Gaspésie. Hier, nous avons vu des baleines en bateau ! Demain, nous visitons le phare avant de rentrer à Montréal.\nJe t'embrasse,\nSarah",
+   "q": "Qu'ont-ils vu hier ?",
+   "ch": [
+    "Des ours",
+    "Des baleines",
+    "Un musée",
+    "Un phare"
+   ],
+   "a": 1,
+   "ev": "Hier, nous avons vu des baleines en bateau !",
+   "why": [
+    "Not mentioned.",
+    "'Hier, nous avons vu des baleines'.",
+    "Not mentioned.",
+    "They visit the lighthouse tomorrow."
+   ]
+  },
+  {
+   "id": "R2-011",
+   "lvl": "A2",
+   "kind": "étiquette",
+   "tag": "vocab",
+   "text": "Soupe aux légumes\nRéchauffer 3 minutes au micro-ondes ou 5 minutes à feu doux dans une casserole. Ne pas faire bouillir.",
+   "q": "Quelle précaution faut-il prendre ?",
+   "ch": [
+    "Ajouter de l'eau",
+    "Ne pas faire bouillir",
+    "Cuire au four",
+    "Servir froid"
+   ],
+   "a": 1,
+   "ev": "Ne pas faire bouillir.",
+   "why": [
+    "Not mentioned.",
+    "'Ne pas faire bouillir' = do not boil.",
+    "Not mentioned.",
+    "It says to heat it."
+   ]
+  },
+  {
+   "id": "R2-012",
+   "lvl": "A2",
+   "kind": "courriel",
+   "tag": "gist",
+   "text": "Bonjour,\nVous avez laissé votre parapluie noir dans la salle d'attente après votre rendez-vous de mardi. Vous pouvez passer le récupérer à l'accueil entre 9 h et 17 h.\nClinique Saint-Marc",
+   "q": "Pourquoi la clinique écrit-elle ?",
+   "ch": [
+    "Pour signaler un objet oublié",
+    "Pour envoyer une facture",
+    "Pour changer l'horaire",
+    "Pour confirmer un rendez-vous"
+   ],
+   "a": 0,
+   "ev": "Vous avez laissé votre parapluie noir dans la salle d'attente",
+   "why": [
+    "Patient left a black umbrella behind.",
+    "Not mentioned.",
+    "Not mentioned.",
+    "Not about an appointment."
+   ]
+  },
+  {
+   "id": "R2-013",
+   "lvl": "A2",
+   "kind": "annonce",
+   "tag": "number",
+   "text": "Cours de natation pour adultes\n10 séances le mardi soir (19 h – 20 h)\nTarif : 120 $ pour la session complète\nLieu : piscine municipale",
+   "q": "Combien coûte une session complète ?",
+   "ch": [
+    "120 $",
+    "10 $",
+    "20 $",
+    "12 $"
+   ],
+   "a": 0,
+   "ev": "Tarif : 120 $ pour la session complète",
+   "why": [
+    "'120 $ pour la session complète'.",
+    "10 is the number of classes.",
+    "20 h is the end time.",
+    "$12 is per class."
+   ]
+  },
+  {
+   "id": "R2-014",
+   "lvl": "A2",
+   "kind": "message",
+   "tag": "detail",
+   "text": "Salut Émilie, je suis bloquée dans les embouteillages sur le pont. Je vais avoir environ quinze minutes de retard au restaurant. Commence sans moi !\nChloé",
+   "q": "Que conseille Chloé à Émilie ?",
+   "ch": [
+    "De commencer sans elle",
+    "De prendre l'autobus",
+    "De changer de restaurant",
+    "De rentrer chez elle"
+   ],
+   "a": 0,
+   "ev": "Commence sans moi !",
+   "why": [
+    "'Commence sans moi !'",
+    "Not suggested.",
+    "Not suggested.",
+    "Not suggested."
+   ]
+  },
+  {
+   "id": "R2-015",
+   "lvl": "B1",
+   "kind": "article",
+   "tag": "detail",
+   "text": "Les bibliothèques prêtent désormais des objets\nEn plus des livres et des films, plusieurs bibliothèques municipales permettent maintenant d'emprunter des outils de jardinage, des machines à coudre ou des instruments de musique. Ce service gratuit vise à encourager le partage et à éviter des achats inutiles.",
+   "q": "Quel est l'objectif de ce nouveau service ?",
+   "ch": [
+    "Remplacer les magasins de musique",
+    "Attirer plus de touristes",
+    "Vendre des outils d'occasion",
+    "Favoriser le partage et réduire les achats"
+   ],
+   "a": 3,
+   "ev": "encourager le partage et à éviter des achats inutiles",
+   "why": [
+    "Not mentioned.",
+    "Not mentioned.",
+    "It's free lending, not selling.",
+    "Promote sharing and avoid unnecessary purchases."
+   ]
+  },
+  {
+   "id": "R2-016",
+   "lvl": "B1",
+   "kind": "courriel",
+   "tag": "gist",
+   "text": "Bonjour à tous,\nEn raison de la mise à jour du système informatique, le portail des employés sera inaccessible ce samedi de 6 h à midi. Pensez à consulter votre horaire dès vendredi après-midi.\nL'équipe technique",
+   "q": "Que recommande l'équipe technique ?",
+   "ch": [
+    "De ne pas travailler samedi",
+    "De vérifier son horaire avant samedi",
+    "De changer son mot de passe",
+    "D'envoyer un courriel samedi matin"
+   ],
+   "a": 1,
+   "ev": "Pensez à consulter votre horaire dès vendredi après-midi.",
+   "why": [
+    "Not mentioned.",
+    "Check schedule Friday afternoon before Saturday outage.",
+    "Not mentioned.",
+    "Not asked."
+   ]
+  },
+  {
+   "id": "R2-017",
+   "lvl": "B1",
+   "kind": "avis",
+   "tag": "detail",
+   "text": "Parc régional du Mont-Bleu\nLes chiens sont admis sur les sentiers principaux à condition d'être tenus en laisse en tout temps. Ils ne sont toutefois pas autorisés sur la plage ni dans les aires de pique-nique.",
+   "q": "Où les chiens sont-ils acceptés ?",
+   "ch": [
+    "Partout sans laisse",
+    "Sur les sentiers principaux, en laisse",
+    "Dans les aires de pique-nique",
+    "Sur la plage"
+   ],
+   "a": 1,
+   "ev": "Les chiens sont admis sur les sentiers principaux à condition d'être tenus en laisse",
+   "why": [
+    "Leash required.",
+    "Allowed on main trails if on a leash.",
+    "Forbidden in picnic areas.",
+    "Forbidden on the beach."
+   ]
+  },
+  {
+   "id": "R2-018",
+   "lvl": "B1",
+   "kind": "témoignage",
+   "tag": "inference",
+   "text": "Quand j'ai ouvert mon petit café il y a trois ans, je pensais travailler quarante heures par semaine. En réalité, entre les commandes, la comptabilité et le ménage après la fermeture, mes journées dépassent souvent onze heures. Malgré la fatigue, je ne regrette rien.",
+   "q": "Que révèle ce témoignage ?",
+   "ch": [
+    "La personne veut vendre le café.",
+    "Les clients ne viennent pas assez.",
+    "Le café va bientôt fermer.",
+    "Tenir son propre commerce demande plus d'heures que prévu."
+   ],
+   "a": 3,
+   "ev": "mes journées dépassent souvent onze heures",
+   "why": [
+    "He doesn't regret it.",
+    "Not mentioned.",
+    "He has no regrets.",
+    "Running a café takes far more hours than expected."
+   ]
+  },
+  {
+   "id": "R2-019",
+   "lvl": "B1",
+   "kind": "règlement",
+   "tag": "detail",
+   "text": "Règlement du prêt de vélos\n— Durée maximale d'un trajet inclus : 45 minutes.\n— Au-delà, des frais supplémentaires s'appliquent par tranche de 15 minutes.\n— En cas de bris, signalez le problème sur la borne ou dans l'application.",
+   "q": "Que se passe-t-il si un trajet dure 60 minutes ?",
+   "ch": [
+    "Des frais supplémentaires sont facturés.",
+    "Rien, c'est gratuit jusqu'à deux heures.",
+    "L'abonnement est annulé.",
+    "Le vélo se bloque."
+   ],
+   "a": 0,
+   "ev": "Au-delà, des frais supplémentaires s'appliquent",
+   "why": [
+    "Extra fees apply after 45 minutes.",
+    "Free limit is 45 minutes.",
+    "Not mentioned.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "R2-020",
+   "lvl": "B1",
+   "kind": "article",
+   "tag": "detail",
+   "text": "De plus en plus d'entreprises installent des ruches sur le toit de leurs bureaux. Encadrées par des apiculteurs professionnels, ces ruches produisent du miel local tout en sensibilisant les employés à l'importance des pollinisateurs en milieu urbain.",
+   "q": "Qui s'occupe des ruches sur les toits ?",
+   "ch": [
+    "Les services municipaux",
+    "Des étudiants bénévoles",
+    "Les employés eux-mêmes",
+    "Des apiculteurs professionnels"
+   ],
+   "a": 3,
+   "ev": "Encadrées par des apiculteurs professionnels",
+   "why": [
+    "Not mentioned.",
+    "Not mentioned.",
+    "Employees learn from it, don't manage them.",
+    "'Encadrées par des apiculteurs professionnels'."
+   ]
+  },
+  {
+   "id": "R2-021",
+   "lvl": "B1",
+   "kind": "lettre",
+   "tag": "gist",
+   "text": "Madame la directrice,\nLes parents d'élèves de l'école des Érables souhaiteraient l'installation d'un passage piéton sécurisé devant l'entrée nord, où la circulation est très dense le matin. Nous sommes disponibles pour en discuter lors de la prochaine réunion.\nLe comité de parents",
+   "q": "Que demande le comité de parents ?",
+   "ch": [
+    "Un nouveau stationnement",
+    "Des autobus scolaires gratuits",
+    "La fermeture de la rue",
+    "Un passage piéton sécurisé devant l'école"
+   ],
+   "a": 3,
+   "ev": "l'installation d'un passage piéton sécurisé devant l'entrée nord",
+   "why": [
+    "Not asked.",
+    "Not asked.",
+    "Not asked.",
+    "A safe crosswalk at the north entrance."
+   ]
+  },
+  {
+   "id": "R2-022",
+   "lvl": "B1",
+   "kind": "publicité",
+   "tag": "detail",
+   "text": "Abonnement Musée Plus\nAccès illimité pendant un an à toutes les expositions permanentes et temporaires.\nTarif individuel : 45 $ · Tarif étudiant : 28 $\nBonus : deux entrées gratuites pour vos invités.",
+   "q": "Combien paie un étudiant pour un an ?",
+   "ch": [
+    "28 $",
+    "2 $",
+    "45 $",
+    "C'est gratuit."
+   ],
+   "a": 0,
+   "ev": "Tarif étudiant : 28 $",
+   "why": [
+    "'Tarif étudiant : 28 $'.",
+    "2 is the number of free guest passes.",
+    "45 $ is individual regular rate.",
+    "Not free."
+   ]
+  },
+  {
+   "id": "R2-023",
+   "lvl": "B1",
+   "kind": "forum",
+   "tag": "detail",
+   "text": "Bonjour ! Je viens d'arriver à Gatineau et je cherche un club de course à pied convivial pour débutants, de préférence le samedi matin. Avez-vous des recommandations ?\n— Samir",
+   "q": "Que cherche Samir ?",
+   "ch": [
+    "Un partenaire de tennis",
+    "Un cours de natation",
+    "Une salle de musculation",
+    "Un groupe de course pour débutants"
+   ],
+   "a": 3,
+   "ev": "un club de course à pied convivial pour débutants",
+   "why": [
+    "Not mentioned.",
+    "Not mentioned.",
+    "Not mentioned.",
+    "A friendly running club for beginners."
+   ]
+  },
+  {
+   "id": "R2-024",
+   "lvl": "B1",
+   "kind": "article",
+   "tag": "inference",
+   "text": "Un nouveau service de réparation d'appareils électroménagers à domicile connaît un vif succès à Laval. Plutôt que de jeter un grille-pain ou un lave-vaisselle en panne, les clients préfèrent faire venir un technicien, souvent pour une fraction du prix d'un appareil neuf.",
+   "q": "Pourquoi ce service plaît-il aux clients ?",
+   "ch": [
+    "Réparer coûte souvent moins cher que racheter.",
+    "Il vend des appareils neufs pas chers.",
+    "Les techniciens travaillent gratuitement.",
+    "La ville oblige à réparer."
+   ],
+   "a": 0,
+   "ev": "souvent pour une fraction du prix d'un appareil neuf",
+   "why": [
+    "Repairing costs a fraction of buying new.",
+    "It repairs, doesn't sell new ones.",
+    "Not free.",
+    "Not mandatory."
+   ]
+  },
+  {
+   "id": "R2-025",
+   "lvl": "B2",
+   "kind": "opinion",
+   "tag": "gist",
+   "text": "On parle beaucoup de « déconnexion » numérique pendant les vacances. Pourtant, beaucoup de salariés continuent de consulter leurs courriels le soir « au cas où ». Tant que les gestionnaires enverront des messages à vingt-deux heures, les employés sentiront une pression implicite pour répondre.",
+   "q": "Selon l'auteur, d'où vient la difficulté de décrocher ?",
+   "ch": [
+    "Des employés qui aiment trop leur téléphone",
+    "De la culture et des habitudes des gestionnaires",
+    "Des clients étrangers",
+    "Du manque de vacances payées"
+   ],
+   "a": 1,
+   "ev": "Tant que les gestionnaires enverront des messages à vingt-deux heures, les employés sentiront une pression implicite",
+   "why": [
+    "Not the root cause here.",
+    "Managers emailing at 10 p.m. create implicit pressure.",
+    "Not mentioned.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "R2-026",
+   "lvl": "B2",
+   "kind": "article",
+   "tag": "detail",
+   "text": "Les quartiers dotés de nombreux arbres matures enregistrent, lors des canicules, des températures nettement plus basses que les secteurs très asphaltés. Au-delà de l'ombre qu'ils procurent, les arbres rafraîchissent l'air par évaporation et réduisent ainsi la consommation d'électricité liée à la climatisation.",
+   "q": "Quel effet indirect des arbres est mentionné ?",
+   "ch": [
+    "Ils empêchent la pluie de tomber.",
+    "Ils remplacent les parcs.",
+    "Ils augmentent le prix des maisons.",
+    "Ils diminuent l'usage de la climatisation."
+   ],
+   "a": 3,
+   "ev": "réduisent ainsi la consommation d'électricité liée à la climatisation",
+   "why": [
+    "Not said.",
+    "Not said.",
+    "Not mentioned.",
+    "Lower electricity use for air conditioning."
+   ]
+  },
+  {
+   "id": "R2-027",
+   "lvl": "B2",
+   "kind": "courrier des lecteurs",
+   "tag": "inference",
+   "text": "Votre dossier sur le logement oublie un aspect essentiel : la solitude des personnes âgées qui vivent seules dans de grandes maisons devenues trop difficiles à entretenir. Des programmes de cohabitation intergénérationnelle, où un étudiant loue une chambre à bas prix en échange de menus services, mériteraient d'être davantage soutenus.",
+   "q": "Que propose le lecteur ?",
+   "ch": [
+    "Encourager le partage de logement entre aînés et étudiants",
+    "Baisser les taxes des étudiants",
+    "Construire plus de résidences privées",
+    "Interdire les grandes maisons"
+   ],
+   "a": 0,
+   "ev": "Des programmes de cohabitation intergénérationnelle, où un étudiant loue une chambre à bas prix en échange de menus services, mériteraient d'être davantage soutenus.",
+   "why": [
+    "Support intergenerational home-sharing between seniors and students.",
+    "Not proposed.",
+    "Not proposed.",
+    "Not proposed."
+   ]
+  },
+  {
+   "id": "R2-028",
+   "lvl": "B2",
+   "kind": "article",
+   "tag": "detail",
+   "text": "Une enquête menée auprès de jeunes diplômés révèle que le salaire n'est plus leur unique priorité lors du choix d'un premier emploi. La possibilité d'apprendre rapidement, l'ambiance de travail et le sens donné aux missions pèsent désormais autant, sinon plus, que la rémunération de départ.",
+   "q": "Que montre cette enquête ?",
+   "ch": [
+    "Les jeunes préfèrent ne pas travailler.",
+    "Les entreprises paient trop peu.",
+    "Le salaire n'a plus aucune importance.",
+    "D'autres critères comptent autant que le salaire."
+   ],
+   "a": 3,
+   "ev": "La possibilité d'apprendre rapidement, l'ambiance de travail et le sens donné aux missions pèsent désormais autant",
+   "why": [
+    "Not said.",
+    "Not said.",
+    "Salary isn't the ONLY priority, not zero.",
+    "Learning, atmosphere, and purpose weigh as much or more."
+   ]
+  }
+ ]
+}

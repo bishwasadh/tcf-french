@@ -1,0 +1,2199 @@
+{
+ "id": "mock-3",
+ "name": "Mock test 3",
+ "listening": [
+  {
+   "id": "M3-L-001",
+   "lvl": "A1",
+   "acc": "fr",
+   "tag": "number",
+   "lines": [
+    [
+     "A",
+     "Vous voulez combien de croissants ?"
+    ],
+    [
+     "B",
+     "Huit, s'il vous plaît."
+    ]
+   ],
+   "q": "Combien de croissants veut B ?",
+   "ch": [
+    "10",
+    "8",
+    "18",
+    "6"
+   ],
+   "a": 1,
+   "ev": [
+    1
+   ],
+   "why": [
+    "'Dix' (10) isn't said.",
+    "'Huit' = 8.",
+    "'Dix-huit' (18) isn't said.",
+    "'Six' isn't said."
+   ]
+  },
+  {
+   "id": "M3-L-002",
+   "lvl": "A1",
+   "acc": "qc",
+   "tag": "detail",
+   "lines": [
+    [
+     "A",
+     "Où est ton manteau ?"
+    ],
+    [
+     "B",
+     "Il est sur la chaise, près de la porte."
+    ]
+   ],
+   "q": "Où est le manteau ?",
+   "ch": [
+    "Sous le lit",
+    "Dans l'armoire",
+    "Sur la table",
+    "Sur la chaise"
+   ],
+   "a": 3,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Bed isn't mentioned.",
+    "Closet isn't mentioned.",
+    "Table isn't mentioned.",
+    "'Sur la chaise, près de la porte'."
+   ]
+  },
+  {
+   "id": "M3-L-003",
+   "lvl": "A1",
+   "acc": "mix",
+   "tag": "vocab",
+   "lines": [
+    [
+     "A",
+     "Tu aimes faire quoi en hiver ?"
+    ],
+    [
+     "B",
+     "J'adore patiner sur le lac gelé."
+    ]
+   ],
+   "q": "Quelle activité aime B en hiver ?",
+   "ch": [
+    "Le ski",
+    "Le patin",
+    "La marche",
+    "La natation"
+   ],
+   "a": 1,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Skiing isn't mentioned.",
+    "'Patiner' = to skate.",
+    "Walking isn't mentioned.",
+    "Swimming isn't mentioned."
+   ]
+  },
+  {
+   "id": "M3-L-004",
+   "lvl": "A1",
+   "acc": "fr",
+   "tag": "number",
+   "lines": [
+    [
+     "A",
+     "Le train arrive à quelle heure ?"
+    ],
+    [
+     "B",
+     "À onze heures dix."
+    ]
+   ],
+   "q": "À quelle heure arrive le train ?",
+   "ch": [
+    "11 h 02",
+    "12 h 10",
+    "11 h 10",
+    "10 h 11"
+   ],
+   "a": 2,
+   "ev": [
+    1
+   ],
+   "why": [
+    "2 is 'deux', not 'dix'.",
+    "12 is 'douze'.",
+    "'Onze heures dix' = 11:10.",
+    "Numbers reversed."
+   ]
+  },
+  {
+   "id": "M3-L-005",
+   "lvl": "A2",
+   "acc": "qc",
+   "tag": "detail",
+   "lines": [
+    [
+     "A",
+     "Allô Marc, tu viens souper vendredi ?"
+    ],
+    [
+     "B",
+     "Vendredi je travaille tard. Est-ce que dimanche midi te convient ?"
+    ],
+    [
+     "A",
+     "Oui, parfait !"
+    ]
+   ],
+   "q": "Quand Marc va-t-il souper ou dîner chez A ?",
+   "ch": [
+    "Dimanche midi",
+    "Dimanche soir",
+    "Vendredi soir",
+    "Samedi midi"
+   ],
+   "a": 0,
+   "ev": [
+    1,
+    2
+   ],
+   "why": [
+    "'Dimanche midi te convient ? Oui, parfait !'",
+    "Noon, not evening.",
+    "He works late Friday.",
+    "Saturday isn't mentioned."
+   ]
+  },
+  {
+   "id": "M3-L-006",
+   "lvl": "A2",
+   "acc": "fr",
+   "tag": "number",
+   "lines": [
+    [
+     "N",
+     "Le musée des beaux-arts est ouvert du mercredi au dimanche, de dix heures à dix-sept heures."
+    ],
+    [
+     "N",
+     "L'entrée coûte douze dollars pour les étudiants et dix-huit dollars pour les adultes."
+    ]
+   ],
+   "q": "Combien paie un étudiant ?",
+   "ch": [
+    "17 $",
+    "18 $",
+    "12 $",
+    "10 $"
+   ],
+   "a": 2,
+   "ev": [
+    1
+   ],
+   "why": [
+    "17 h is closing time.",
+    "18 $ is for adults.",
+    "'Douze dollars pour les étudiants'.",
+    "10 h is opening time."
+   ]
+  },
+  {
+   "id": "M3-L-007",
+   "lvl": "A2",
+   "acc": "mix",
+   "tag": "gist",
+   "lines": [
+    [
+     "A",
+     "Excusez-moi, je cherche une pharmacie ouverte dans le quartier."
+    ],
+    [
+     "B",
+     "Tournez à droite au coin, il y en a une juste à côté du supermarché."
+    ]
+   ],
+   "q": "Que cherche A ?",
+   "ch": [
+    "Un supermarché",
+    "Une banque",
+    "Une pharmacie",
+    "Un hôpital"
+   ],
+   "a": 2,
+   "ev": [
+    0
+   ],
+   "why": [
+    "The supermarket is just a landmark.",
+    "Not mentioned.",
+    "'Je cherche une pharmacie ouverte'.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "M3-L-008",
+   "lvl": "A2",
+   "acc": "qc",
+   "tag": "vocab",
+   "lines": [
+    [
+     "A",
+     "On prend le métro ou mon char pour aller à Laval ?"
+    ],
+    [
+     "B",
+     "Prenons le métro, il n'y a pas de stationnement là-bas."
+    ]
+   ],
+   "q": "Qu'est-ce que « mon char » veut dire au Québec ?",
+   "ch": [
+    "Mon vélo",
+    "Ma voiture",
+    "Mon sac",
+    "Mon billet"
+   ],
+   "a": 1,
+   "ev": [
+    0,
+    1
+   ],
+   "why": [
+    "Not a bike.",
+    "'Char' = car in Quebec French.",
+    "Not a bag.",
+    "Not a ticket."
+   ]
+  },
+  {
+   "id": "M3-L-009",
+   "lvl": "A2",
+   "acc": "fr",
+   "tag": "detail",
+   "lines": [
+    [
+     "A",
+     "Bonjour, j'ai commandé un gâteau au chocolat pour l'anniversaire de ma fille."
+    ],
+    [
+     "B",
+     "Oui, au nom de Tremblay ? Il est prêt. Vous voulez des bougies avec ?"
+    ]
+   ],
+   "q": "Que vient chercher A ?",
+   "ch": [
+    "Des fleurs",
+    "Un gâteau d'anniversaire",
+    "Des boissons",
+    "Une carte d'anniversaire"
+   ],
+   "a": 1,
+   "ev": [
+    0
+   ],
+   "why": [
+    "Not mentioned.",
+    "'J'ai commandé un gâteau au chocolat pour l'anniversaire'.",
+    "Not mentioned.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "M3-L-010",
+   "lvl": "A2",
+   "acc": "qc",
+   "tag": "inference",
+   "lines": [
+    [
+     "A",
+     "Tu as l'air pressé !"
+    ],
+    [
+     "B",
+     "Oui, mon autobus passe dans trois minutes et j'ai encore deux rues à marcher."
+    ]
+   ],
+   "q": "Comment se sent B ?",
+   "ch": [
+    "Pressé et inquiet de rater son bus",
+    "Ennuyé",
+    "Fatigué de dormir",
+    "Détendu"
+   ],
+   "a": 0,
+   "ev": [
+    1
+   ],
+   "why": [
+    "3 minutes left, 2 blocks to walk.",
+    "Not bored.",
+    "Not sleepy.",
+    "He's rushing."
+   ]
+  },
+  {
+   "id": "M3-L-011",
+   "lvl": "B1",
+   "acc": "fr",
+   "tag": "detail",
+   "lines": [
+    [
+     "A",
+     "Tu as visité le nouvel appartement sur la rue Saint-Denis ?"
+    ],
+    [
+     "B",
+     "Oui, la cuisine est grande et rénovée. Malheureusement, il donne sur une rue très bruyante et il n'y a pas de balcon."
+    ]
+   ],
+   "q": "Quel défaut a l'appartement ?",
+   "ch": [
+    "La cuisine est trop petite.",
+    "Il est trop loin du métro.",
+    "Il est mal chauffé.",
+    "Il est bruyant et sans balcon."
+   ],
+   "a": 3,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Kitchen is large and renovated.",
+    "Not mentioned.",
+    "Not mentioned.",
+    "Noisy street and no balcony."
+   ]
+  },
+  {
+   "id": "M3-L-012",
+   "lvl": "B1",
+   "acc": "qc",
+   "tag": "number",
+   "lines": [
+    [
+     "N",
+     "En raison d'une panne électrique, le centre sportif fermera exceptionnellement à seize heures trente aujourd'hui."
+    ],
+    [
+     "N",
+     "La réouverture normale aura lieu demain matin à six heures trente."
+    ]
+   ],
+   "q": "À quelle heure ferme le centre sportif aujourd'hui ?",
+   "ch": [
+    "6 h 30",
+    "16 h 30",
+    "14 h 30",
+    "18 h 30"
+   ],
+   "a": 1,
+   "ev": [
+    0
+   ],
+   "why": [
+    "6:30 is tomorrow morning's reopening.",
+    "'Seize heures trente' = 16:30.",
+    "14:30 isn't mentioned.",
+    "18:30 isn't mentioned."
+   ]
+  },
+  {
+   "id": "M3-L-013",
+   "lvl": "B1",
+   "acc": "mix",
+   "tag": "gist",
+   "lines": [
+    [
+     "A",
+     "Bonjour, j'appelle pour changer la date de mon vol vers Québec."
+    ],
+    [
+     "B",
+     "D'accord, donnez-moi votre numéro de réservation. Il y aura toutefois des frais de modification de cinquante dollars."
+    ]
+   ],
+   "q": "Quel est le but de l'appel de A ?",
+   "ch": [
+    "Réserver un hôtel",
+    "Annuler un voyage",
+    "Modifier la date d'un vol",
+    "Réclamer un bagage perdu"
+   ],
+   "a": 2,
+   "ev": [
+    0
+   ],
+   "why": [
+    "Not mentioned.",
+    "He wants to change the date, not cancel.",
+    "'Changer la date de mon vol'.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "M3-L-014",
+   "lvl": "B1",
+   "acc": "qc",
+   "tag": "vocab",
+   "lines": [
+    [
+     "A",
+     "Tu as fini de pelleter l'entrée ?"
+    ],
+    [
+     "B",
+     "Presque ! Il est tombé vingt centimètres de neige cette nuit, j'en ai plein les bras."
+    ]
+   ],
+   "q": "Que fait B ?",
+   "ch": [
+    "Il enlève la neige avec une pelle.",
+    "Il lave la voiture.",
+    "Il tond le gazon.",
+    "Il répare la porte."
+   ],
+   "a": 0,
+   "ev": [
+    0,
+    1
+   ],
+   "why": [
+    "'Pelleter' + 20 cm of snow = shovelling snow.",
+    "Not mentioned.",
+    "Grass isn't mentioned.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "M3-L-015",
+   "lvl": "B1",
+   "acc": "fr",
+   "tag": "inference",
+   "lines": [
+    [
+     "A",
+     "Alors, ton stage dans l'agence de communication ?"
+    ],
+    [
+     "B",
+     "J'apprends beaucoup de choses techniques, mais mon responsable n'a jamais le temps de relire mon travail ni de répondre à mes questions."
+    ]
+   ],
+   "q": "Qu'est-ce qui manque à B dans son stage ?",
+   "ch": [
+    "Des collègues sympathiques",
+    "Du travail intéressant",
+    "Un ordinateur rapide",
+    "L'encadrement de son responsable"
+   ],
+   "a": 3,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Not mentioned.",
+    "He learns technical things.",
+    "Not mentioned.",
+    "Supervisor never has time to review or answer questions."
+   ]
+  },
+  {
+   "id": "M3-L-016",
+   "lvl": "B1",
+   "acc": "mix",
+   "tag": "detail",
+   "lines": [
+    [
+     "N",
+     "La bibliothèque municipale organise un club de lecture en français chaque premier jeudi du mois, de dix-huit heures à dix-neuf heures trente."
+    ],
+    [
+     "N",
+     "L'activité est gratuite, mais il faut s'inscrire à l'avance."
+    ]
+   ],
+   "q": "Comment participer au club de lecture ?",
+   "ch": [
+    "En s'inscrivant à l'avance",
+    "En venant tous les jeudis",
+    "En apportant trois livres",
+    "En payant à l'entrée"
+   ],
+   "a": 0,
+   "ev": [
+    0,
+    1
+   ],
+   "why": [
+    "'Il faut s'inscrire à l'avance'.",
+    "First Thursday of each month only.",
+    "Not mentioned.",
+    "It's free."
+   ]
+  },
+  {
+   "id": "M3-L-017",
+   "lvl": "B1",
+   "acc": "qc",
+   "tag": "speed",
+   "lines": [
+    [
+     "A",
+     "T'as-tu pensé à fermer les fenêtres avant de partir ?"
+    ],
+    [
+     "B",
+     "Oups, non ! Mais inquiète-toi pas, il annonce pas de pluie avant ce soir."
+    ]
+   ],
+   "q": "Que dit B ?",
+   "ch": [
+    "Il a fermé toutes les fenêtres.",
+    "Il va rentrer fermer la porte.",
+    "Il pleut déjà beaucoup.",
+    "Il a oublié, mais il ne pleuvra pas tout de suite."
+   ],
+   "a": 3,
+   "ev": [
+    1
+   ],
+   "why": [
+    "He says 'Oups, non !'",
+    "Not mentioned.",
+    "No rain yet.",
+    "Forgot, but no rain forecast until tonight."
+   ]
+  },
+  {
+   "id": "M3-L-018",
+   "lvl": "B1",
+   "acc": "fr",
+   "tag": "gist",
+   "lines": [
+    [
+     "N",
+     "Chers usagers, la ligne verte du métro est actuellement interrompue entre les stations Berri et Lionel-Groulx à cause d'un problème technique."
+    ],
+    [
+     "N",
+     "Des autobus navettes circulent entre ces deux stations."
+    ]
+   ],
+   "q": "Que propose la société de transport pendant l'interruption ?",
+   "ch": [
+    "Marcher jusqu'à la gare",
+    "Attendre dans le train",
+    "Utiliser des autobus navettes",
+    "Prendre la ligne orange uniquement"
+   ],
+   "a": 2,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Not mentioned.",
+    "Service is interrupted.",
+    "'Des autobus navettes circulent'.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "M3-L-019",
+   "lvl": "B1",
+   "acc": "qc",
+   "tag": "detail",
+   "lines": [
+    [
+     "A",
+     "Tu pars déjà ? Il est à peine vingt heures."
+    ],
+    [
+     "B",
+     "Oui, je commence à sept heures demain matin à l'usine, et j'ai quarante minutes de route."
+    ]
+   ],
+   "q": "Pourquoi B part-il tôt ?",
+   "ch": [
+    "Il n'aime pas la soirée.",
+    "Il a un autre rendez-vous ce soir.",
+    "Il commence tôt demain et habite assez loin.",
+    "Il est malade."
+   ],
+   "a": 2,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Not mentioned.",
+    "Not mentioned.",
+    "Starts at 7 a.m. + 40-minute drive.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "M3-L-020",
+   "lvl": "B2",
+   "acc": "fr",
+   "tag": "inference",
+   "lines": [
+    [
+     "A",
+     "Tu as vu que la ville a remplacé les parcomètres par une application mobile ?"
+    ],
+    [
+     "B",
+     "Oui, c'est pratique pour ceux qui ont un téléphone récent, mais ma mère de soixante-quinze ans ne sait même pas comment payer son stationnement maintenant."
+    ]
+   ],
+   "q": "Quel problème soulève B ?",
+   "ch": [
+    "Les téléphones tombent en panne.",
+    "Il n'y a plus assez de places.",
+    "L'application est trop chère.",
+    "Ce système exclut les personnes peu à l'aise avec le numérique."
+   ],
+   "a": 3,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Not mentioned.",
+    "Not mentioned.",
+    "Cost isn't mentioned.",
+    "Older people who don't use apps can't pay easily."
+   ]
+  },
+  {
+   "id": "M3-L-021",
+   "lvl": "B2",
+   "acc": "qc",
+   "tag": "detail",
+   "lines": [
+    [
+     "N",
+     "Une nouvelle clinique de santé mentale sans rendez-vous ouvre ses portes à Sherbrooke."
+    ],
+    [
+     "N",
+     "Elle accueillera les jeunes de quatorze à vingt-cinq ans, du lundi au vendredi, avec ou sans carte d'assurance maladie."
+    ]
+   ],
+   "q": "Qui peut fréquenter cette clinique ?",
+   "ch": [
+    "Seulement les personnes avec une carte d'assurance",
+    "Les jeunes de 14 à 25 ans",
+    "Uniquement les étudiants universitaires",
+    "Tout le monde sans limite d'âge"
+   ],
+   "a": 1,
+   "ev": [
+    1
+   ],
+   "why": [
+    "With or without health card.",
+    "'Les jeunes de quatorze à vingt-cinq ans'.",
+    "Not only university students.",
+    "Age limit is 14 to 25."
+   ]
+  },
+  {
+   "id": "M3-L-022",
+   "lvl": "B2",
+   "acc": "mix",
+   "tag": "gist",
+   "lines": [
+    [
+     "A",
+     "Votre école a supprimé les notes chiffrées jusqu'en sixième année. Quel bilan ?"
+    ],
+    [
+     "B",
+     "Au début, les parents étaient inquiets. Mais après un an, on voit que les élèves osent davantage poser des questions sans craindre de « perdre des points »."
+    ]
+   ],
+   "q": "Quel effet positif B observe-t-il ?",
+   "ch": [
+    "Les examens sont plus courts.",
+    "Les parents travaillent moins.",
+    "Les élèves participent plus sans peur de l'erreur.",
+    "Les professeurs ont moins de cours."
+   ],
+   "a": 2,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Not mentioned.",
+    "Parents were worried at first.",
+    "Students dare to ask questions without fearing lost points.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "M3-L-023",
+   "lvl": "B2",
+   "acc": "fr",
+   "tag": "inference",
+   "lines": [
+    [
+     "A",
+     "Tu as lu le contrat de téléphone avant de signer ?"
+    ],
+    [
+     "B",
+     "En diagonale. Le vendeur m'a assuré que le prix ne bougerait pas pendant deux ans… mais j'ai vu ensuite en tout petit qu'il y avait des frais d'administration mensuels."
+    ]
+   ],
+   "q": "Que regrette B ?",
+   "ch": [
+    "D'avoir attendu deux ans",
+    "De ne pas avoir lu les petits caractères avant de signer",
+    "D'avoir payé trop peu",
+    "D'avoir choisi un mauvais téléphone"
+   ],
+   "a": 1,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Contract is 2 years.",
+    "Skimmed it and missed monthly admin fees in fine print.",
+    "Opposite.",
+    "Not about the phone model."
+   ]
+  },
+  {
+   "id": "M3-L-024",
+   "lvl": "B2",
+   "acc": "qc",
+   "tag": "number",
+   "lines": [
+    [
+     "N",
+     "Selon l'étude, soixante-huit pour cent des travailleurs canadiens préfèrent un mode hybride, contre vingt-deux pour cent qui souhaitent travailler uniquement au bureau et dix pour cent entièrement à distance."
+    ]
+   ],
+   "q": "Quel pourcentage veut travailler seulement au bureau ?",
+   "ch": [
+    "22 %",
+    "10 %",
+    "68 %",
+    "32 %"
+   ],
+   "a": 0,
+   "ev": [
+    0
+   ],
+   "why": [
+    "'Vingt-deux pour cent… uniquement au bureau'.",
+    "10% want full remote.",
+    "68% prefer hybrid.",
+    "Not 32%."
+   ]
+  },
+  {
+   "id": "M3-L-025",
+   "lvl": "B2",
+   "acc": "fr",
+   "tag": "detail",
+   "lines": [
+    [
+     "N",
+     "Les bibliothèques universitaires restent ouvertes jusqu'à minuit pendant la période des examens."
+    ],
+    [
+     "N",
+     "Elles proposent aussi des salles silencieuses sans téléphone et des ateliers courts pour gérer le stress."
+    ]
+   ],
+   "q": "Que proposent les bibliothèques pendant les examens ?",
+   "ch": [
+    "Des repas gratuits",
+    "Des horaires prolongés, des salles calmes et des ateliers anti-stress",
+    "Des cours particuliers payants",
+    "Des prêts d'ordinateurs portables uniquement"
+   ],
+   "a": 1,
+   "ev": [
+    0,
+    1
+   ],
+   "why": [
+    "Not mentioned.",
+    "Open until midnight + quiet rooms + stress workshops.",
+    "Not mentioned.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "M3-L-026",
+   "lvl": "B2",
+   "acc": "mix",
+   "tag": "inference",
+   "lines": [
+    [
+     "A",
+     "Tu vas accepter la promotion au poste de chef d'équipe ?"
+    ],
+    [
+     "B",
+     "C'est flatteur qu'on me le propose, vraiment. Mais cela veut dire passer mes journées en réunion au lieu de faire le travail technique que j'aime."
+    ]
+   ],
+   "q": "Pourquoi B hésite-t-il ?",
+   "ch": [
+    "Il veut quitter l'entreprise.",
+    "Le salaire est insuffisant.",
+    "Il ne s'entend pas avec l'équipe.",
+    "Il craint de perdre le côté technique qu'il apprécie."
+   ],
+   "a": 3,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Not mentioned.",
+    "Salary isn't mentioned.",
+    "Not mentioned.",
+    "More meetings, less hands-on technical work he loves."
+   ]
+  },
+  {
+   "id": "M3-L-027",
+   "lvl": "B2",
+   "acc": "qc",
+   "tag": "gist",
+   "lines": [
+    [
+     "N",
+     "Face à la hausse des loyers, plusieurs municipalités encouragent la construction de logements coopératifs."
+    ],
+    [
+     "N",
+     "Dans ce modèle, les résidents gèrent ensemble l'immeuble, ce qui permet de garder des prix stables à long terme."
+    ]
+   ],
+   "q": "Quel est l'avantage principal des coopératives selon le texte ?",
+   "ch": [
+    "Elles appartiennent aux banques.",
+    "Elles maintiennent des loyers stables grâce à la gestion collective.",
+    "Elles sont construites plus vite.",
+    "Elles sont réservées aux touristes."
+   ],
+   "a": 1,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Owned/managed by residents.",
+    "Residents manage it together, keeping rents stable.",
+    "Not mentioned.",
+    "Not for tourists."
+   ]
+  },
+  {
+   "id": "M3-L-028",
+   "lvl": "B2",
+   "acc": "fr",
+   "tag": "detail",
+   "lines": [
+    [
+     "A",
+     "Pourquoi votre boulangerie ne fait-elle que trois sortes de pain par jour ?"
+    ],
+    [
+     "B",
+     "Parce que nous travaillons avec des farines locales et du levain naturel qui demande vingt-quatre heures de fermentation. Moins de variétés, mais une qualité constante."
+    ]
+   ],
+   "q": "Comment le boulanger explique-t-il son choix limité ?",
+   "ch": [
+    "Les clients n'aiment pas le choix.",
+    "Le four est trop petit.",
+    "Il manque de personnel.",
+    "Sa méthode artisanale longue privilégie la qualité."
+   ],
+   "a": 3,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Not said.",
+    "Not mentioned.",
+    "Not mentioned.",
+    "Local flours + 24-hour sourdough fermentation for quality."
+   ]
+  },
+  {
+   "id": "M3-L-029",
+   "lvl": "B2",
+   "acc": "qc",
+   "tag": "inference",
+   "lines": [
+    [
+     "A",
+     "Alors, le nouveau système de prise de rendez-vous en ligne de la clinique ?"
+    ],
+    [
+     "B",
+     "Très moderne ! Tu cliques, tu attends une confirmation par courriel qui n'arrive jamais, et tu finis par appeler comme avant."
+    ]
+   ],
+   "q": "Que pense B du nouveau système ?",
+   "ch": [
+    "Il est inefficace malgré son aspect moderne.",
+    "Il a réduit l'attente au téléphone.",
+    "Il fonctionne à merveille.",
+    "Il est trop cher."
+   ],
+   "a": 0,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Confirmation never arrives, ends up calling anyway.",
+    "Still has to call.",
+    "Sarcastic 'Très moderne !'",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "M3-L-030",
+   "lvl": "C1",
+   "acc": "fr",
+   "tag": "inference",
+   "lines": [
+    [
+     "N",
+     "On attribue souvent la baisse de fréquentation des centres commerciaux uniquement au commerce en ligne."
+    ],
+    [
+     "N",
+     "C'est oublier que beaucoup de ces lieux sont restés identiques depuis trente ans, sans espaces conviviaux ni vie de quartier, alors que les consommateurs cherchent désormais une expérience autant qu'un achat."
+    ]
+   ],
+   "q": "Que nuance l'intervenant ?",
+   "ch": [
+    "Le déclin des centres commerciaux vient aussi de leur manque d'évolution.",
+    "Le commerce en ligne n'existe pas.",
+    "Les prix en magasin sont trop élevés.",
+    "Les consommateurs n'achètent plus rien."
+   ],
+   "a": 0,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Malls haven't evolved to offer social spaces and experiences.",
+    "It exists, just not the sole cause.",
+    "Not mentioned.",
+    "Not said."
+   ]
+  },
+  {
+   "id": "M3-L-031",
+   "lvl": "C1",
+   "acc": "qc",
+   "tag": "gist",
+   "lines": [
+    [
+     "A",
+     "Votre balado porte sur les accents régionaux au Québec. Sont-ils en train de disparaître ?"
+    ],
+    [
+     "B",
+     "Ils évoluent plutôt. Les jeunes mélangent des expressions locales avec un vocabulaire très international. Ce n'est pas un appauvrissement, c'est une langue vivante qui se transforme."
+    ]
+   ],
+   "q": "Quelle est la thèse de B ?",
+   "ch": [
+    "Les accents régionaux ont totalement disparu.",
+    "Il faut interdire les emprunts.",
+    "Les parlers régionaux se transforment plutôt qu'ils ne disparaissent.",
+    "La langue des jeunes s'appauvrit."
+   ],
+   "a": 2,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Not disappearing, evolving.",
+    "Not proposed.",
+    "Regional speech is transforming, a living language.",
+    "He rejects 'appauvrissement'."
+   ]
+  },
+  {
+   "id": "M3-L-032",
+   "lvl": "C1",
+   "acc": "mix",
+   "tag": "inference",
+   "lines": [
+    [
+     "A",
+     "La direction affirme avoir « largement consulté le personnel » avant de réorganiser les horaires."
+    ],
+    [
+     "B",
+     "Certes, un sondage de trois questions a été envoyé le vendredi soir, avec une date limite fixée au lundi matin."
+    ]
+   ],
+   "q": "Que sous-entend B ?",
+   "ch": [
+    "Le personnel a refusé de répondre.",
+    "La consultation a été exemplaire.",
+    "La consultation était purement symbolique et trop courte.",
+    "Les nouveaux horaires sont excellents."
+   ],
+   "a": 2,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Not the point.",
+    "Sarcastic 'Certes'.",
+    "3-question survey sent Friday night due Monday morning = fake consultation.",
+    "Not said."
+   ]
+  },
+  {
+   "id": "M3-L-033",
+   "lvl": "C1",
+   "acc": "fr",
+   "tag": "detail",
+   "lines": [
+    [
+     "N",
+     "Les projets de réintroduction d'espèces animales dans les parcs nationaux exigent bien plus que de simples lâchers."
+    ],
+    [
+     "N",
+     "Il faut d'abord restaurer l'habitat, assurer la présence de proies et obtenir l'adhésion des communautés voisines sur plusieurs années."
+    ]
+   ],
+   "q": "Selon le passage, que faut-il faire avant de réintroduire une espèce ?",
+   "ch": [
+    "Attirer des touristes étrangers",
+    "Interdire l'accès au parc définitivement",
+    "Construire des clôtures électriques",
+    "Restaurer le milieu et impliquer les habitants locaux"
+   ],
+   "a": 3,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Not mentioned.",
+    "Not said.",
+    "Not mentioned.",
+    "Restore habitat, ensure prey, get local community support."
+   ]
+  },
+  {
+   "id": "M3-L-034",
+   "lvl": "C1",
+   "acc": "qc",
+   "tag": "inference",
+   "lines": [
+    [
+     "A",
+     "Tu as réussi à obtenir une réponse claire du ministère sur ton dossier ?"
+    ],
+    [
+     "B",
+     "J'ai reçu une lettre de deux pages très polie qui me remercie de ma patience et m'invite à consulter le site web… où j'avais justement pris l'information il y a trois mois."
+    ]
+   ],
+   "q": "Quelle est la situation de B ?",
+   "ch": [
+    "Son dossier est réglé.",
+    "Le site web contient la solution.",
+    "Le ministère a été impoli.",
+    "Il tourne en rond sans obtenir de vraie réponse."
+   ],
+   "a": 3,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Not solved.",
+    "He already checked it 3 months ago.",
+    "Letter was very polite, just useless.",
+    "Polite 2-page letter sending him back to the website he already checked."
+   ]
+  },
+  {
+   "id": "M3-L-035",
+   "lvl": "C1",
+   "acc": "fr",
+   "tag": "gist",
+   "lines": [
+    [
+     "N",
+     "On oppose fréquemment l'efficacité économique à la transition écologique."
+    ],
+    [
+     "N",
+     "Pourtant, les entreprises qui réduisent leur consommation d'énergie et leurs déchets diminuent aussi leurs coûts d'exploitation et se protègent contre les hausses futures des matières premières."
+    ]
+   ],
+   "q": "Quel argument principal est avancé ?",
+   "ch": [
+    "Réduire son impact environnemental peut aussi être rentable.",
+    "Les matières premières deviennent gratuites.",
+    "L'écologie nuit toujours aux profits.",
+    "Seules les grandes entreprises peuvent agir."
+   ],
+   "a": 0,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Cutting energy and waste lowers operating costs and shields against price hikes.",
+    "Not said.",
+    "The opposite.",
+    "Not said."
+   ]
+  },
+  {
+   "id": "M3-L-036",
+   "lvl": "C2",
+   "acc": "fr",
+   "tag": "inference",
+   "lines": [
+    [
+     "N",
+     "On loue volontiers la « simplicité » d'un discours politique ou économique."
+    ],
+    [
+     "N",
+     "Mais la simplicité n'est pas toujours clarté : lorsqu'on réduit un problème complexe à deux slogans opposés, on ne le rend pas plus lisible, on le rend simplement faux."
+    ]
+   ],
+   "q": "Quelle mise en garde formule l'auteur ?",
+   "ch": [
+    "Simplifier à l'excès déforme les problèmes complexes.",
+    "Les discours doivent être longs.",
+    "Les slogans sont toujours utiles.",
+    "Les citoyens ne comprennent pas la politique."
+   ],
+   "a": 0,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Over-simplifying into two slogans distorts complex issues.",
+    "Clarity isn't length.",
+    "He criticises slogans.",
+    "Not said."
+   ]
+  },
+  {
+   "id": "M3-L-037",
+   "lvl": "C2",
+   "acc": "qc",
+   "tag": "inference",
+   "lines": [
+    [
+     "A",
+     "Pourquoi dites-vous que l'ennui est devenu un luxe ?"
+    ],
+    [
+     "B",
+     "Parce que nos moindres instants d'attente — dans l'autobus, dans une file — sont aussitôt comblés par un écran. Or, c'est précisément dans ces interstices vides que l'esprit vagabonde et assemble des idées inattendues."
+    ]
+   ],
+   "q": "Que regrette B ?",
+   "ch": [
+    "Que les téléphones coûtent cher",
+    "Que les écrans occupent les moments de pause nécessaires à la pensée",
+    "Que les files d'attente soient trop longues",
+    "Que les autobus soient en retard"
+   ],
+   "a": 1,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Not mentioned.",
+    "Screens fill empty moments where the mind wanders and creates.",
+    "Not the point.",
+    "Just an example of waiting."
+   ]
+  },
+  {
+   "id": "M3-L-038",
+   "lvl": "C2",
+   "acc": "fr",
+   "tag": "gist",
+   "lines": [
+    [
+     "N",
+     "L'architecture contemporaine privilégie souvent le spectaculaire : façades de verre, formes audacieuses conçues pour être photographiées."
+    ],
+    [
+     "N",
+     "On en oublie parfois que la qualité d'un bâtiment se mesure d'abord à l'usage quotidien, à la lumière naturelle et au confort de ceux qui l'habitent."
+    ]
+   ],
+   "q": "Que critique ce commentaire ?",
+   "ch": [
+    "Une architecture centrée sur l'image au détriment du confort d'usage",
+    "L'usage du verre en général",
+    "Le manque d'argent pour construire",
+    "Les bâtiments anciens"
+   ],
+   "a": 0,
+   "ev": [
+    0,
+    1
+   ],
+   "why": [
+    "Prioritising photogenic spectacle over daily usability and comfort.",
+    "Glass is just part of the spectacular look.",
+    "Not mentioned.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "M3-L-039",
+   "lvl": "C2",
+   "acc": "mix",
+   "tag": "inference",
+   "lines": [
+    [
+     "A",
+     "Votre étude montre que le travail hybride augmente la satisfaction, mais vous restez prudent. Pourquoi ?"
+    ],
+    [
+     "B",
+     "Parce qu'un gain de bien-être à court terme peut masquer une érosion silencieuse : les jeunes recrues apprennent moins par observation informelle lorsque le bureau est à moitié vide."
+    ]
+   ],
+   "q": "Quelle nuance apporte B ?",
+   "ch": [
+    "Le bien-être immédiat peut cacher une perte d'apprentissage informel.",
+    "Les jeunes recrues refusent le télétravail.",
+    "Le travail hybride est un échec total.",
+    "Les bureaux sont trop petits."
+   ],
+   "a": 0,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Short-term well-being may hide loss of informal learning for junior staff.",
+    "Not said.",
+    "He acknowledges higher satisfaction.",
+    "Not mentioned."
+   ]
+  }
+ ],
+ "reading": [
+  {
+   "id": "M3-R-001",
+   "lvl": "A1",
+   "kind": "panneau",
+   "tag": "detail",
+   "text": "CENTRE SPORTIF — Fermeture exceptionnelle\nFermé ce dimanche pour nettoyage.\nOuvert lundi dès 6 h.",
+   "q": "Quand le centre sportif est-il fermé ?",
+   "ch": [
+    "Samedi après-midi",
+    "Ce dimanche",
+    "Tous les soirs",
+    "Lundi matin"
+   ],
+   "a": 1,
+   "ev": "Fermé ce dimanche pour nettoyage.",
+   "why": [
+    "Not said.",
+    "'Fermé ce dimanche'.",
+    "Not said.",
+    "Opens Monday at 6 a.m."
+   ]
+  },
+  {
+   "id": "M3-R-002",
+   "lvl": "A1",
+   "kind": "message",
+   "tag": "detail",
+   "text": "Salut Nadia, je suis devant le cinéma. Le film commence dans dix minutes. Dépêche-toi !\nLucas",
+   "q": "Où est Lucas ?",
+   "ch": [
+    "Devant le cinéma",
+    "Au restaurant",
+    "Dans l'autobus",
+    "Chez lui"
+   ],
+   "a": 0,
+   "ev": "je suis devant le cinéma",
+   "why": [
+    "'Je suis devant le cinéma'.",
+    "Not mentioned.",
+    "Not mentioned.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "M3-R-003",
+   "lvl": "A1",
+   "kind": "affiche",
+   "tag": "number",
+   "text": "ATELIER DE PEINTURE\nSamedi de 14 h à 16 h\nMatériel fourni\n25 $ par personne",
+   "q": "Combien coûte l'atelier ?",
+   "ch": [
+    "25 $",
+    "16 $",
+    "14 $",
+    "C'est gratuit."
+   ],
+   "a": 0,
+   "ev": "25 $ par personne",
+   "why": [
+    "'25 $ par personne'.",
+    "16 h is end time.",
+    "14 h is start time.",
+    "Not free."
+   ]
+  },
+  {
+   "id": "M3-R-004",
+   "lvl": "A1",
+   "kind": "panneau",
+   "tag": "vocab",
+   "text": "SORTIE DE SECOURS\nNe rien déposer devant cette porte.",
+   "q": "Que veut dire ce panneau ?",
+   "ch": [
+    "C'est l'entrée principale.",
+    "On peut laisser des boîtes ici.",
+    "La porte est fermée à clé.",
+    "Il faut garder cet espace libre."
+   ],
+   "a": 3,
+   "ev": "Ne rien déposer devant cette porte.",
+   "why": [
+    "It's an emergency exit.",
+    "The opposite.",
+    "Not said.",
+    "Don't put anything in front of this emergency exit."
+   ]
+  },
+  {
+   "id": "M3-R-005",
+   "lvl": "A2",
+   "kind": "courriel",
+   "tag": "detail",
+   "text": "Bonjour Mme Roy,\nVotre passeport est prêt. Vous pouvez venir le chercher à notre bureau entre 9 h et 16 h, du lundi au vendredi. Apportez votre reçu.\nService des documents",
+   "q": "Que doit apporter Mme Roy ?",
+   "ch": [
+    "Deux témoins",
+    "Son reçu",
+    "De l'argent",
+    "Une photo"
+   ],
+   "a": 1,
+   "ev": "Apportez votre reçu.",
+   "why": [
+    "Not mentioned.",
+    "'Apportez votre reçu'.",
+    "Not mentioned.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "M3-R-006",
+   "lvl": "A2",
+   "kind": "annonce",
+   "tag": "detail",
+   "text": "À louer : chambre meublée dans un 4 ½ lumineux à Montréal (quartier Villeray), à 3 minutes du métro. 620 $/mois, internet et chauffage inclus. Non-fumeur.\nÉcrire à : paul.exemple@courriel.ca",
+   "q": "Qu'est-ce qui est compris dans le loyer ?",
+   "ch": [
+    "Le téléphone",
+    "Internet et le chauffage",
+    "Les repas",
+    "Une place de garage"
+   ],
+   "a": 1,
+   "ev": "internet et chauffage inclus",
+   "why": [
+    "Not mentioned.",
+    "'Internet et chauffage inclus'.",
+    "Not mentioned.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "M3-R-007",
+   "lvl": "A2",
+   "kind": "recette",
+   "tag": "detail",
+   "text": "Smoothie aux fruits rouges\nMettez 1 tasse de fraises, ½ tasse de bleuets, 1 banane et 1 verre de lait dans le mélangeur. Mixez pendant 45 secondes et servez bien froid.",
+   "q": "Combien de temps faut-il mixer les ingrédients ?",
+   "ch": [
+    "45 secondes",
+    "2 minutes",
+    "15 secondes",
+    "30 secondes"
+   ],
+   "a": 0,
+   "ev": "Mixez pendant 45 secondes",
+   "why": [
+    "'45 secondes'.",
+    "Not 2 minutes.",
+    "Not 15.",
+    "Not 30."
+   ]
+  },
+  {
+   "id": "M3-R-008",
+   "lvl": "A2",
+   "kind": "avis",
+   "tag": "detail",
+   "text": "Bibliothèque du quartier\nEn raison de la tempête de neige, la bibliothèque fermera à 15 h aujourd'hui. Les retours prévus aujourd'hui sont reportés à demain sans frais.",
+   "q": "Que se passe-t-il pour les livres à rendre aujourd'hui ?",
+   "ch": [
+    "La bibliothèque reste ouverte jusqu'à 20 h.",
+    "Il faut payer une amende.",
+    "On peut les rendre demain sans frais.",
+    "Il faut les garder une semaine."
+   ],
+   "a": 2,
+   "ev": "Les retours prévus aujourd'hui sont reportés à demain sans frais.",
+   "why": [
+    "Closes at 15:00.",
+    "No fee ('sans frais').",
+    "Due today → tomorrow without charge.",
+    "Just tomorrow, not a week."
+   ]
+  },
+  {
+   "id": "M3-R-009",
+   "lvl": "A2",
+   "kind": "horaire",
+   "tag": "number",
+   "text": "Traversier Québec — Lévis\nDéparts le matin : 6 h 30, 7 h 30, 8 h 30, 9 h 30\nDurée de la traversée : 12 minutes",
+   "q": "Combien de temps dure la traversée ?",
+   "ch": [
+    "6 minutes",
+    "12 minutes",
+    "30 minutes",
+    "1 heure"
+   ],
+   "a": 1,
+   "ev": "Durée de la traversée : 12 minutes",
+   "why": [
+    "Not 6.",
+    "'Durée de la traversée : 12 minutes'.",
+    "Not 30.",
+    "Departures are every hour."
+   ]
+  },
+  {
+   "id": "M3-R-010",
+   "lvl": "A2",
+   "kind": "message",
+   "tag": "gist",
+   "text": "Salut Sam, j'ai un imprévu au travail et je dois rester jusqu'à 19 h. On peut reporter notre partie de tennis à jeudi soir ? Désolé !\nKarim",
+   "q": "Pourquoi Karim écrit-il ?",
+   "ch": [
+    "Pour déplacer leur partie de tennis",
+    "Pour vendre une raquette",
+    "Pour annuler définitivement",
+    "Pour inviter Sam au travail"
+   ],
+   "a": 0,
+   "ev": "On peut reporter notre partie de tennis à jeudi soir ?",
+   "why": [
+    "Asking to move tennis to Thursday night.",
+    "Not mentioned.",
+    "He wants to reschedule, not cancel permanently.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "M3-R-011",
+   "lvl": "B1",
+   "kind": "article",
+   "tag": "detail",
+   "text": "Les jardins sur les toits gagnent en popularité\nPlusieurs écoles et centres communautaires de Montréal cultivent désormais des légumes sur leurs toits plats. Les récoltes sont distribuées aux familles du quartier ou utilisées dans les cuisines collectives.",
+   "q": "À quoi servent les légumes cultivés sur les toits ?",
+   "ch": [
+    "Ils servent uniquement à décorer.",
+    "Ils sont donnés aux familles ou cuisinés localement.",
+    "Ils sont vendus à l'étranger.",
+    "Ils sont jetés à l'automne."
+   ],
+   "a": 1,
+   "ev": "distribuées aux familles du quartier ou utilisées dans les cuisines collectives",
+   "why": [
+    "They're harvested and eaten.",
+    "Distributed to neighbourhood families or used in community kitchens.",
+    "Not sold abroad.",
+    "Not thrown away."
+   ]
+  },
+  {
+   "id": "M3-R-012",
+   "lvl": "B1",
+   "kind": "courriel",
+   "tag": "gist",
+   "text": "Bonjour à toute l'équipe,\nPour préparer la fête d'été de l'entreprise, merci d'indiquer vos préférences alimentaires dans le formulaire avant mercredi midi. Les conjoints et les enfants sont les bienvenus.\nNathalie, ressources humaines",
+   "q": "Que doivent faire les employés avant mercredi midi ?",
+   "ch": [
+    "Remplir le formulaire avec leurs choix alimentaires",
+    "Confirmer leur horaire d'été",
+    "Apporter un dessert",
+    "Acheter des billets"
+   ],
+   "a": 0,
+   "ev": "indiquer vos préférences alimentaires dans le formulaire avant mercredi midi",
+   "why": [
+    "Fill out the form with dietary preferences.",
+    "Not asked.",
+    "Not asked.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "M3-R-013",
+   "lvl": "B1",
+   "kind": "avis",
+   "tag": "detail",
+   "text": "Travaux d'aqueduc — Rue Principale\nL'eau du robinet pourrait être légèrement trouble mardi matin après les travaux. Laissez couler l'eau froide quelques minutes jusqu'à ce qu'elle redevienne claire. Elle reste propre à la consommation.",
+   "q": "Que faut-il faire si l'eau est trouble mardi matin ?",
+   "ch": [
+    "Appeler les pompiers",
+    "Ne pas utiliser l'eau du tout",
+    "Acheter de l'eau en bouteille obligatoirement",
+    "Laisser couler l'eau froide quelques minutes"
+   ],
+   "a": 3,
+   "ev": "Laissez couler l'eau froide quelques minutes jusqu'à ce qu'elle redevienne claire.",
+   "why": [
+    "Not asked.",
+    "It's safe to drink.",
+    "Not required.",
+    "Run cold water for a few minutes until clear."
+   ]
+  },
+  {
+   "id": "M3-R-014",
+   "lvl": "B1",
+   "kind": "critique",
+   "tag": "detail",
+   "text": "Le nouveau parc riverain offre une vue magnifique et de beaux sentiers pour marcher. En revanche, il n'y a presque aucun banc à l'ombre et le stationnement est minuscule les fins de semaine.",
+   "q": "Quels points faibles l'auteur relève-t-il ?",
+   "ch": [
+    "La vue et les sentiers",
+    "Les prix d'entrée",
+    "Le manque d'ombre aux bancs et le petit stationnement",
+    "Le bruit des bateaux"
+   ],
+   "a": 2,
+   "ev": "il n'y a presque aucun banc à l'ombre et le stationnement est minuscule les fins de semaine",
+   "why": [
+    "View and trails are praised.",
+    "Not mentioned.",
+    "Few shaded benches and tiny weekend parking.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "M3-R-015",
+   "lvl": "B1",
+   "kind": "brochure",
+   "tag": "detail",
+   "text": "Service d'accompagnement gratuit pour les nouveaux arrivants\nAide pour les démarches administratives, la recherche de logement et l'inscription aux cours de français. Ouvert du lundi au vendredi, avec ou sans rendez-vous.",
+   "q": "Quel service n'est PAS mentionné dans la brochure ?",
+   "ch": [
+    "Cours de français",
+    "Aide administrative",
+    "Prêt d'argent",
+    "Recherche de logement"
+   ],
+   "a": 2,
+   "ev": "Aide pour les démarches administratives, la recherche de logement et l'inscription aux cours de français.",
+   "why": [
+    "Mentioned.",
+    "Mentioned.",
+    "Loans are not mentioned.",
+    "Mentioned."
+   ]
+  },
+  {
+   "id": "M3-R-016",
+   "lvl": "B1",
+   "kind": "lettre",
+   "tag": "inference",
+   "text": "Monsieur,\nMalgré mes deux courriels, je n'ai toujours pas reçu le remboursement de 85 $ promis il y a un mois pour le colis jamais livré. Sans réponse d'ici cinq jours ouvrables, je contacterai l'Office de la protection du consommateur.",
+   "q": "Que fera le client s'il n'obtient pas de réponse ?",
+   "ch": [
+    "Il s'adressera à un organisme de protection des consommateurs.",
+    "Il se déplacera au magasin.",
+    "Il abandonnera sa demande.",
+    "Il commandera un autre colis."
+   ],
+   "a": 0,
+   "ev": "je contacterai l'Office de la protection du consommateur",
+   "why": [
+    "Will contact the consumer protection office.",
+    "Not said.",
+    "He insists on getting his $85 back.",
+    "Not said."
+   ]
+  },
+  {
+   "id": "M3-R-017",
+   "lvl": "B1",
+   "kind": "article",
+   "tag": "detail",
+   "text": "De plus en plus de municipalités installent des boîtes à livres dans les parcs : chacun peut y déposer un roman déjà lu et en emprunter un autre gratuitement, sans carte ni inscription.",
+   "q": "Comment fonctionnent ces boîtes à livres ?",
+   "ch": [
+    "Il faut payer 2 $ par livre.",
+    "On peut prendre et déposer des livres librement et gratuitement.",
+    "C'est réservé aux enfants.",
+    "Il faut avoir une carte de bibliothèque."
+   ],
+   "a": 1,
+   "ev": "chacun peut y déposer un roman déjà lu et en emprunter un autre gratuitement, sans carte ni inscription",
+   "why": [
+    "It's free.",
+    "Free book swap without a card or sign-up.",
+    "Open to everyone ('chacun').",
+    "No card needed."
+   ]
+  },
+  {
+   "id": "M3-R-018",
+   "lvl": "B1",
+   "kind": "consignes",
+   "tag": "detail",
+   "text": "Règles de sécurité en randonnée\n— Vérifiez la météo avant de partir.\n— Emportez au moins un litre d'eau par personne.\n— Restez sur les sentiers balisés.\n— Prévenez un proche de votre itinéraire et de votre heure de retour prévue.",
+   "q": "Que faut-il faire avant de partir en randonnée ?",
+   "ch": [
+    "Allumer un feu",
+    "Acheter une tente",
+    "Vérifier la météo et informer quelqu'un de son trajet",
+    "Marcher hors des sentiers"
+   ],
+   "a": 2,
+   "ev": "Prévenez un proche de votre itinéraire",
+   "why": [
+    "Not mentioned.",
+    "Not mentioned.",
+    "Check weather and tell someone your route and return time.",
+    "Stay on marked trails."
+   ]
+  },
+  {
+   "id": "M3-R-019",
+   "lvl": "B1",
+   "kind": "annonce",
+   "tag": "detail",
+   "text": "Cours de cuisine végétarienne\nApprenez à préparer 4 plats simples et économiques. Jeudi de 18 h à 20 h 30, au centre communautaire. Tous les ingrédients sont inclus dans le tarif de 35 $.",
+   "q": "Qu'est-ce qui est inclus dans les 35 $ ?",
+   "ch": [
+    "Un livre de recettes",
+    "Le transport",
+    "Un tablier",
+    "Tous les ingrédients"
+   ],
+   "a": 3,
+   "ev": "Tous les ingrédients sont inclus",
+   "why": [
+    "Not mentioned.",
+    "Not mentioned.",
+    "Not mentioned.",
+    "'Tous les ingrédients sont inclus'."
+   ]
+  },
+  {
+   "id": "M3-R-020",
+   "lvl": "B2",
+   "kind": "article",
+   "tag": "detail",
+   "text": "Les bibliothèques publiques ne sont plus seulement des lieux silencieux où l'on emprunte des romans. Aujourd'hui, beaucoup proposent des imprimantes 3D, des studios de baladodiffusion et des cours d'informatique pour les aînés. Elles s'adaptent ainsi aux besoins numériques actuels.",
+   "q": "Comment les bibliothèques s'adaptent-elles ?",
+   "ch": [
+    "En devenant payantes",
+    "En supprimant tous les livres papier",
+    "En fermant le soir",
+    "En offrant des outils et formations numériques"
+   ],
+   "a": 3,
+   "ev": "proposent des imprimantes 3D, des studios de baladodiffusion et des cours d'informatique",
+   "why": [
+    "Not said.",
+    "Books are still there ('ne sont plus seulement').",
+    "Not said.",
+    "3D printers, podcast studios, computer classes."
+   ]
+  },
+  {
+   "id": "M3-R-021",
+   "lvl": "B2",
+   "kind": "éditorial",
+   "tag": "gist",
+   "text": "Pour réduire les déchets plastiques, certains commerces ont remplacé les sacs gratuits par des sacs réutilisables vendus quelques dollars. Mais beaucoup de clients oublient leurs sacs à la maison et en achètent de nouveaux chaque semaine, ce qui finit par consommer encore plus de ressources.",
+   "q": "Quelle critique formule l'éditorial ?",
+   "ch": [
+    "Les clients préfèrent le plastique.",
+    "L'accumulation de sacs « réutilisables » achetés par oubli crée un nouvel effet pervers.",
+    "Les commerces gagnent trop d'argent.",
+    "Les sacs réutilisables sont trop petits."
+   ],
+   "a": 1,
+   "ev": "beaucoup de clients oublient leurs sacs à la maison et en achètent de nouveaux chaque semaine",
+   "why": [
+    "Not the point.",
+    "Forgetting bags and buying new reusable ones weekly uses more resources.",
+    "Not the point.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "M3-R-022",
+   "lvl": "B2",
+   "kind": "article",
+   "tag": "detail",
+   "text": "Une étude sur le sommeil montre que la lumière bleue des écrans le soir retarde l'endormissement, mais ce n'est pas le seul facteur : le contenu stimulant — actualités anxiogènes, vidéos courtes — maintient le cerveau en alerte bien après avoir posé le téléphone.",
+   "q": "Selon l'étude, qu'est-ce qui nuit aussi au sommeil ?",
+   "ch": [
+    "La lecture d'un roman papier",
+    "Le silence dans la chambre",
+    "Le contenu stimulant consulté le soir",
+    "La couleur du téléphone"
+   ],
+   "a": 2,
+   "ev": "le contenu stimulant — actualités anxiogènes, vidéos courtes — maintient le cerveau en alerte",
+   "why": [
+    "Not mentioned.",
+    "Not mentioned.",
+    "Stimulating content (anxious news, short videos) keeps the brain alert.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "M3-R-023",
+   "lvl": "B2",
+   "kind": "courriel",
+   "tag": "detail",
+   "text": "Madame Tremblay,\nNous avons bien reçu votre demande de remboursement pour votre billet de spectacle annulé. Le traitement prend habituellement dix jours ouvrables. Si le montant n'apparaît pas sur votre relevé d'ici le 25 novembre, merci de nous recontacter.\nLa billetterie",
+   "q": "Quand Mme Tremblay doit-elle recontacter la billetterie ?",
+   "ch": [
+    "Immédiatement",
+    "Avant dix jours",
+    "Tous les lundis",
+    "Seulement si elle n'a rien reçu après le 25 novembre"
+   ],
+   "a": 3,
+   "ev": "Si le montant n'apparaît pas sur votre relevé d'ici le 25 novembre, merci de nous recontacter.",
+   "why": [
+    "Wait 10 business days.",
+    "Wait until Nov 25.",
+    "Not asked.",
+    "Only if the refund hasn't appeared by Nov 25."
+   ]
+  },
+  {
+   "id": "M3-R-024",
+   "lvl": "B2",
+   "kind": "article",
+   "tag": "vocab",
+   "text": "De plus en plus d'entreprises adoptent le « droit à la déconnexion » : une politique interne qui garantit aux employés qu'ils n'ont pas à répondre aux messages professionnels en dehors de leurs heures de travail, sauf urgence exceptionnelle.",
+   "q": "Qu'est-ce que le « droit à la déconnexion » ?",
+   "ch": [
+    "Le droit de travailler à domicile",
+    "Le droit de ne pas répondre au travail hors des heures prévues",
+    "Le droit de couper Internet au bureau",
+    "Une pause de deux heures à midi"
+   ],
+   "a": 1,
+   "ev": "n'ont pas à répondre aux messages professionnels en dehors de leurs heures de travail",
+   "why": [
+    "Not about remote work.",
+    "Right not to reply to work messages outside work hours.",
+    "Not about cutting office internet.",
+    "Not about lunch breaks."
+   ]
+  },
+  {
+   "id": "M3-R-025",
+   "lvl": "B2",
+   "kind": "opinion",
+   "tag": "inference",
+   "text": "On accuse souvent les jeunes adultes de changer trop fréquemment d'emploi par manque de loyauté. Mais lorsque les postes offrent peu de perspectives d'évolution et des contrats temporaires à répétition, partir devient parfois la seule façon d'avancer.",
+   "q": "Comment l'auteur explique-t-il ces changements d'emploi ?",
+   "ch": [
+    "Par de trop longs trajets",
+    "Par le manque d'avancement et la précarité des postes",
+    "Par un manque de sérieux des jeunes",
+    "Par l'envie de voyager"
+   ],
+   "a": 1,
+   "ev": "lorsque les postes offrent peu de perspectives d'évolution et des contrats temporaires à répétition",
+   "why": [
+    "Not mentioned.",
+    "Few growth prospects and repeated temp contracts force them to move.",
+    "He rejects the 'lack of loyalty' claim.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "M3-R-026",
+   "lvl": "B2",
+   "kind": "guide",
+   "tag": "detail",
+   "text": "Pour réussir une entrevue en visioconférence, testez votre microphone cinq minutes avant, placez la caméra à hauteur des yeux et choisissez un endroit calme avec une lumière venant de face plutôt que de derrière vous.",
+   "q": "Quel conseil concerne l'éclairage ?",
+   "ch": [
+    "Utiliser une lumière colorée",
+    "Avoir la lumière devant soi plutôt que dans le dos",
+    "Éteindre toutes les lumières",
+    "S'asseoir dos à une fenêtre"
+   ],
+   "a": 1,
+   "ev": "avec une lumière venant de face plutôt que de derrière vous",
+   "why": [
+    "Not advised.",
+    "Light in front of you rather than behind you.",
+    "Not advised.",
+    "Sitting with a window behind puts light behind you."
+   ]
+  },
+  {
+   "id": "M3-R-027",
+   "lvl": "B2",
+   "kind": "article",
+   "tag": "detail",
+   "text": "Les cafés-réparation, animés par des bénévoles, permettent aux citoyens d'apporter un grille-pain, une lampe ou un vêtement abîmé pour apprendre à le réparer eux-mêmes. L'objectif est double : prolonger la vie des objets et transmettre des savoir-faire manuels.",
+   "q": "Quel est le double objectif des cafés-réparation ?",
+   "ch": [
+    "Collecter des objets pour les jeter",
+    "Remplacer les magasins d'électronique",
+    "Réparer les objets et apprendre aux gens à le faire",
+    "Vendre des pièces neuves et faire du profit"
+   ],
+   "a": 2,
+   "ev": "prolonger la vie des objets et transmettre des savoir-faire manuels",
+   "why": [
+    "To fix, not throw away.",
+    "Not the goal.",
+    "Extend object life and pass on hands-on repair skills.",
+    "Run by volunteers, not for profit."
+   ]
+  },
+  {
+   "id": "M3-R-028",
+   "lvl": "B2",
+   "kind": "annonce",
+   "tag": "detail",
+   "text": "Atelier gratuit : « Comprendre son bail »\nOrganisé par le comité logement, jeudi 16 octobre à 19 h, au centre communautaire. Places limitées à 25 participants : inscription par téléphone au 514 555-0188.",
+   "q": "Comment s'inscrire à l'atelier ?",
+   "ch": [
+    "En se présentant sans prévenir",
+    "Par téléphone",
+    "Par courriel uniquement",
+    "En payant 25 $"
+   ],
+   "a": 1,
+   "ev": "inscription par téléphone au 514 555-0188",
+   "why": [
+    "Limited to 25, must register.",
+    "'Inscription par téléphone'.",
+    "No email listed.",
+    "It's free ('Atelier gratuit')."
+   ]
+  },
+  {
+   "id": "M3-R-029",
+   "lvl": "B2",
+   "kind": "article",
+   "tag": "inference",
+   "text": "La livraison ultra-rapide en moins de deux heures séduit par son côté pratique. Mais les chercheurs rappellent qu'elle multiplie les petits trajets en camionnette à moitié vide, augmentant à la fois la circulation en ville et les émissions polluantes.",
+   "q": "Quel inconvénient de la livraison ultra-rapide est souligné ?",
+   "ch": [
+    "Elle augmente le trafic et la pollution avec des véhicules peu remplis.",
+    "Elle coûte trop cher aux clients.",
+    "Elle réduit le nombre d'emplois.",
+    "Les colis arrivent souvent abîmés."
+   ],
+   "a": 0,
+   "ev": "elle multiplie les petits trajets en camionnette à moitié vide, augmentant à la fois la circulation en ville et les émissions polluantes",
+   "why": [
+    "More half-empty van trips = more traffic and emissions.",
+    "Cost isn't mentioned.",
+    "Not mentioned.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "M3-R-030",
+   "lvl": "C1",
+   "kind": "essai",
+   "tag": "inference",
+   "text": "Nous confondons souvent disponibilité permanente et efficacité. Répondre à chaque message dans la minute donne l'impression de travailler beaucoup, mais fragmente l'attention au point de rendre impossible tout travail de fond.",
+   "q": "Selon l'auteur, quel est le danger de répondre immédiatement à tout ?",
+   "ch": [
+    "On détruit sa concentration pour les tâches exigeantes.",
+    "On travaille trop lentement sur les courriels.",
+    "On oublie de prendre des pauses.",
+    "On paraît impoli envers les collègues."
+   ],
+   "a": 0,
+   "ev": "fragmente l'attention au point de rendre impossible tout travail de fond",
+   "why": [
+    "Fragments attention and prevents deep work.",
+    "Not the point.",
+    "Not mentioned.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "M3-R-031",
+   "lvl": "C1",
+   "kind": "article",
+   "tag": "inference",
+   "text": "Les algorithmes de recommandation promettent de nous faire découvrir de nouveaux goûts. En pratique, ils nous proposent surtout ce qui ressemble déjà à nos choix passés, enfermant progressivement chacun dans une bulle confortable mais répétitive.",
+   "q": "Quel paradoxe des algorithmes ce texte met-il en évidence ?",
+   "ch": [
+    "Ils ignorent nos goûts passés.",
+    "Ils promettent la découverte mais renforcent nos habitudes.",
+    "Ils choisissent des contenus trop difficiles.",
+    "Ils sont trop lents pour fonctionner."
+   ],
+   "a": 1,
+   "ev": "ils nous proposent surtout ce qui ressemble déjà à nos choix passés, enfermant progressivement chacun dans une bulle",
+   "why": [
+    "They rely heavily on past choices.",
+    "Promise discovery, actually trap us in repetitive past tastes.",
+    "Not said.",
+    "Speed isn't the issue."
+   ]
+  },
+  {
+   "id": "M3-R-032",
+   "lvl": "C1",
+   "kind": "critique",
+   "tag": "inference",
+   "text": "Le film réussit à éviter les clichés habituels du genre policier. Cependant, à force de multiplier les fausses pistes et les retours en arrière, le réalisateur finit par perdre l'attention du spectateur, plus occupé à reconstituer le puzzle qu'à ressentir quoi que ce soit.",
+   "q": "Quel reproche le critique fait-il au film ?",
+   "ch": [
+    "Sa construction trop complexe nuit à l'émotion.",
+    "La fin est trop rapide.",
+    "Il est trop prévisible.",
+    "Les acteurs sont peu convaincants."
+   ],
+   "a": 0,
+   "ev": "plus occupé à reconstituer le puzzle qu'à ressentir quoi que ce soit",
+   "why": [
+    "Too many red herrings and flashbacks make it an intellectual puzzle without emotion.",
+    "Not mentioned.",
+    "He praises avoiding clichés.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "M3-R-033",
+   "lvl": "C1",
+   "kind": "article",
+   "tag": "inference",
+   "text": "Rendre une rue piétonne suscite presque toujours l'inquiétude initiale des commerçants, qui craignent de perdre la clientèle motorisée. Pourtant, dans de nombreuses villes, le bilan après deux ans montre une hausse de la fréquentation à pied, à condition que le réaménagement s'accompagne d'espaces verts et de transports accessibles.",
+   "q": "À quelle condition la piétonnisation réussit-elle selon le texte ?",
+   "ch": [
+    "Si tous les magasins deviennent des restaurants",
+    "Si elle est combinée à des aménagements agréables et à de bons transports",
+    "Si les voitures restent autorisées le soir",
+    "Si les loyers commerciaux doublent"
+   ],
+   "a": 1,
+   "ev": "à condition que le réaménagement s'accompagne d'espaces verts et de transports accessibles",
+   "why": [
+    "Not said.",
+    "Needs green spaces and accessible transit alongside it.",
+    "Not mentioned.",
+    "Not said."
+   ]
+  },
+  {
+   "id": "M3-R-034",
+   "lvl": "C1",
+   "kind": "chronique",
+   "tag": "inference",
+   "text": "L'entreprise a fièrement annoncé la création d'un « comité du bien-être au travail », chargé d'organiser des séances de yoga le vendredi, tout en refusant de combler trois postes vacants depuis six mois dans une équipe déjà épuisée.",
+   "q": "Que dénonce cette chronique ?",
+   "ch": [
+    "Le coût élevé des cours de yoga",
+    "La fermeture de l'entreprise",
+    "Une mesure cosmétique qui évite le vrai problème de la surcharge",
+    "Le manque d'intérêt des employés pour le sport"
+   ],
+   "a": 2,
+   "ev": "tout en refusant de combler trois postes vacants depuis six mois dans une équipe déjà épuisée",
+   "why": [
+    "Not about yoga cost.",
+    "Not happening.",
+    "Superficial wellness perks while ignoring understaffing and burnout.",
+    "Not the point."
+   ]
+  },
+  {
+   "id": "M3-R-035",
+   "lvl": "C1",
+   "kind": "article",
+   "tag": "vocab",
+   "text": "De nombreux fabricants utilisent désormais le « droit à la réparation » comme argument commercial, alors même que certains composants restent collés ou nécessitent des outils propriétaires introuvables pour le grand public.",
+   "q": "Que signifie « outils propriétaires » dans ce contexte ?",
+   "ch": [
+    "Des outils gratuits fournis dans la boîte",
+    "Des outils spéciaux réservés au fabricant et non vendus au public",
+    "Des outils utilisés par les propriétaires d'immeubles",
+    "Des outils très anciens"
+   ],
+   "a": 1,
+   "ev": "outils propriétaires introuvables pour le grand public",
+   "why": [
+    "Not in the box.",
+    "Special manufacturer-only tools unavailable to the public.",
+    "Not about landlords.",
+    "Not old tools."
+   ]
+  },
+  {
+   "id": "M3-R-036",
+   "lvl": "C2",
+   "kind": "essai",
+   "tag": "inference",
+   "text": "On oppose souvent la tradition à la modernité comme deux blocs immobiles. C'est oublier que toute tradition vivante n'est qu'une série d'innovations réussies qui ont fini par paraître naturelles avec le temps.",
+   "q": "Quelle idée ce texte remet-il en question ?",
+   "ch": [
+    "Que les traditions doivent être écrites",
+    "Que le passé n'a aucune valeur",
+    "Que la modernité est toujours supérieure",
+    "Que tradition et innovation s'excluent mutuellement"
+   ],
+   "a": 3,
+   "ev": "toute tradition vivante n'est qu'une série d'innovations réussies",
+   "why": [
+    "Not mentioned.",
+    "Not claimed.",
+    "Not claimed.",
+    "Living traditions are past innovations; they aren't opposites."
+   ]
+  },
+  {
+   "id": "M3-R-037",
+   "lvl": "C2",
+   "kind": "extrait littéraire",
+   "tag": "inference",
+   "text": "Dans ce village de bord de fleuve, les maisons semblaient toutes tournées vers l'eau, comme si la route derrière elles n'était qu'un détail récent auquel personne ne croyait tout à fait.",
+   "q": "Que suggère cette description ?",
+   "ch": [
+    "Le village vient d'être construit.",
+    "Personne n'a de voiture dans le village.",
+    "La route est très dangereuse.",
+    "Les habitants restent profondément attachés à l'histoire maritime du lieu."
+   ],
+   "a": 3,
+   "ev": "les maisons semblaient toutes tournées vers l'eau, comme si la route derrière elles n'était qu'un détail récent",
+   "why": [
+    "Road is recent, village is old.",
+    "Not literally stated.",
+    "Not said.",
+    "Houses face the river as if the road is a recent, secondary thing."
+   ]
+  },
+  {
+   "id": "M3-R-038",
+   "lvl": "C2",
+   "kind": "essai",
+   "tag": "inference",
+   "text": "Mesurer la réussite d'une politique culturelle uniquement par le nombre de billets vendus revient à juger une bibliothèque au poids de ses livres : on obtient un chiffre exact, mais qui ne dit rien de l'essentiel.",
+   "q": "Que critique l'auteur ?",
+   "ch": [
+    "Le manque de bibliothèques publiques",
+    "Le prix trop élevé des billets",
+    "La baisse de la lecture",
+    "Des critères purement quantitatifs pour évaluer la culture"
+   ],
+   "a": 3,
+   "ev": "on obtient un chiffre exact, mais qui ne dit rien de l'essentiel",
+   "why": [
+    "Not mentioned.",
+    "Not mentioned.",
+    "Not mentioned.",
+    "Purely quantitative metrics miss what truly matters in culture."
+   ]
+  },
+  {
+   "id": "M3-R-039",
+   "lvl": "C2",
+   "kind": "essai",
+   "tag": "gist",
+   "text": "La véritable écoute ne consiste pas à attendre son tour de parler en préparant déjà sa réponse. Elle suppose d'accepter un moment de silence, au risque de laisser l'autre déplacer notre propre certitude.",
+   "q": "Selon l'auteur, qu'est-ce qui caractérise la vraie écoute ?",
+   "ch": [
+    "Éviter tout silence dans la conversation",
+    "Rester ouvert au point de pouvoir changer d'avis",
+    "Répondre très vite pour montrer son intérêt",
+    "Être toujours d'accord avec son interlocuteur"
+   ],
+   "a": 1,
+   "ev": "au risque de laisser l'autre déplacer notre propre certitude",
+   "why": [
+    "He values a moment of silence.",
+    "Accepting silence and letting the other person challenge our certainty.",
+    "He criticises preparing a reply while waiting.",
+    "Not agreement, openness."
+   ]
+  }
+ ],
+ "writing": [
+  {
+   "task": "t1",
+   "min": 60,
+   "max": 120,
+   "fr": "Vous avez oublié un objet personnel (sac, manteau ou parapluie) dans un restaurant ou un train. Écrivez un message pour le décrire et demander comment le récupérer.",
+   "en": "You left a personal item in a restaurant or train. Write a message describing it and asking how to get it back."
+  },
+  {
+   "task": "t2",
+   "min": 120,
+   "max": 150,
+   "fr": "Vous avez testé un nouveau service dans votre ville (bibliothèque, transport, marché de quartier…). Écrivez un court texte pour partager votre expérience et donner des conseils aux autres habitants.",
+   "en": "You tried a new local service (library, transit, market…). Write a short post sharing your experience and tips for residents."
+  },
+  {
+   "task": "t3",
+   "min": 120,
+   "max": 180,
+   "fr": "Document 1 : « Travailler quatre jours par semaine améliore la santé et la motivation des employés. » Document 2 : « La semaine de quatre jours complique l'organisation du service à la clientèle. » Présentez les deux points de vue, puis donnez votre opinion.",
+   "en": "Four-day workweek: better health and motivation vs harder customer-service scheduling. Present both, then your opinion."
+  }
+ ],
+ "speaking": [
+  {
+   "time": "2 min · no preparation",
+   "fr": "Parlez d'une activité que vous aimez faire pendant votre temps libre : depuis quand la pratiquez-vous, avec qui et pourquoi elle vous plaît.",
+   "en": "Talk about a free-time activity you enjoy: how long you've done it, with whom, and why you like it."
+  },
+  {
+   "time": "5 min 30 s · 2 min preparation",
+   "fr": "Vous appelez un centre communautaire pour inscrire un enfant ou vous inscrire vous-même à un cours de natation. Posez des questions à l'employé (niveaux, horaires, tarifs, matériel…).",
+   "en": "Role-play: call a community centre to sign up for swimming lessons. Ask the employee questions (levels, times, fees, gear…)."
+  },
+  {
+   "time": "4 min 30 s · no preparation",
+   "fr": "Pensez-vous que les achats en ligne remplacent trop les petits commerces de quartier ? Justifiez votre réponse.",
+   "en": "Do you think online shopping is replacing local neighbourhood shops too much? Justify your answer."
+  }
+ ]
+}

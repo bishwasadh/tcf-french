@@ -1,5 +1,5 @@
 // Offline cache. Bump CACHE when files change so phones pick up the new version.
-const CACHE = 'tcf-french-v1.0.0';
+const CACHE = 'tcf-french-v1.0.4';
 const CORE = ['./', 'index.html', 'styles.css', 'manifest.webmanifest', 'firebase-config.js',
   'js/app.js', 'js/store.js', 'js/content.js', 'js/speech.js', 'js/scoring.js',
   'vendor/ts-fsrs.js', 'vendor/firebase.js', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',

@@ -1,0 +1,621 @@
+{
+ "batch": 3,
+ "items": [
+  {
+   "id": "R3-001",
+   "lvl": "A1",
+   "kind": "panneau",
+   "tag": "detail",
+   "text": "BOULANGERIE LÉON\nPain frais tous les matins dès 7 h\nFermé le mardi",
+   "q": "Quel jour la boulangerie est-elle fermée ?",
+   "ch": [
+    "Le samedi",
+    "Le mardi",
+    "Le lundi",
+    "Le dimanche"
+   ],
+   "a": 1,
+   "ev": "Fermé le mardi",
+   "why": [
+    "Open Saturday.",
+    "'Fermé le mardi'.",
+    "Open Monday.",
+    "Open Sunday."
+   ]
+  },
+  {
+   "id": "R3-002",
+   "lvl": "A1",
+   "kind": "message",
+   "tag": "detail",
+   "text": "Coucou Sara, j'achète des fleurs pour maman et j'arrive chez toi dans vingt minutes.\nInès",
+   "q": "Que fait Inès en ce moment ?",
+   "ch": [
+    "Elle dort.",
+    "Elle prépare le souper.",
+    "Elle achète des fleurs.",
+    "Elle est déjà chez Sara."
+   ],
+   "a": 2,
+   "ev": "j'achète des fleurs pour maman",
+   "why": [
+    "Not mentioned.",
+    "Not mentioned.",
+    "'J'achète des fleurs'.",
+    "Arrives in 20 min."
+   ]
+  },
+  {
+   "id": "R3-003",
+   "lvl": "A1",
+   "kind": "affiche",
+   "tag": "number",
+   "text": "CONCERT DE JAZZ\nVendredi 20 h — Parc Lafontaine\nEntrée : 15 $ (gratuit pour les enfants)",
+   "q": "Combien coûte l'entrée pour un adulte ?",
+   "ch": [
+    "C'est gratuit.",
+    "10 $",
+    "15 $",
+    "20 $"
+   ],
+   "a": 2,
+   "ev": "Entrée : 15 $",
+   "why": [
+    "Free for children only.",
+    "Not 10.",
+    "'Entrée : 15 $'.",
+    "20 h is the time."
+   ]
+  },
+  {
+   "id": "R3-004",
+   "lvl": "A1",
+   "kind": "menu",
+   "tag": "vocab",
+   "text": "SANDWICHERIE — Formule midi\n1 sandwich au choix + 1 boisson froide + 1 fruit : 13 $",
+   "q": "Qu'est-ce qui est servi avec le sandwich ?",
+   "ch": [
+    "Un gâteau",
+    "Des frites",
+    "Une boisson froide et un fruit",
+    "Une soupe et un café"
+   ],
+   "a": 2,
+   "ev": "1 boisson froide + 1 fruit",
+   "why": [
+    "Not mentioned.",
+    "Not mentioned.",
+    "Cold drink + piece of fruit.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "R3-005",
+   "lvl": "A1",
+   "kind": "texto",
+   "tag": "detail",
+   "text": "Salut Tom, je suis devant la pharmacie. Où es-tu ? On se retrouve ici ?\nMarc",
+   "q": "Où se trouve Marc ?",
+   "ch": [
+    "Au cinéma",
+    "À la gare",
+    "Devant la pharmacie",
+    "Chez lui"
+   ],
+   "a": 2,
+   "ev": "je suis devant la pharmacie",
+   "why": [
+    "Not mentioned.",
+    "Not mentioned.",
+    "'Je suis devant la pharmacie'.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "R3-006",
+   "lvl": "A2",
+   "kind": "courriel",
+   "tag": "detail",
+   "text": "Objet : Votre commande de livres\nBonjour Mme Leduc,\nLes deux romans que vous avez commandés sont arrivés en magasin. Vous avez sept jours pour venir les chercher au comptoir.\nLibrairie du Centre",
+   "q": "Combien de temps Mme Leduc a-t-elle pour récupérer ses livres ?",
+   "ch": [
+    "7 jours",
+    "2 jours",
+    "14 jours",
+    "5 jours"
+   ],
+   "a": 0,
+   "ev": "Vous avez sept jours pour venir les chercher",
+   "why": [
+    "'Sept jours' = 7 days.",
+    "2 is the number of books.",
+    "Not 14.",
+    "Not 5."
+   ]
+  },
+  {
+   "id": "R3-007",
+   "lvl": "A2",
+   "kind": "annonce",
+   "tag": "detail",
+   "text": "À vendre : table de cuisine en bois avec quatre chaises, bon état. 150 $ pour l'ensemble.\nÀ venir chercher à Sherbrooke samedi matin.\nTéléphone : 819 555-0133",
+   "q": "Qu'est-ce qui est inclus dans les 150 $ ?",
+   "ch": [
+    "La livraison à domicile",
+    "Seulement la table",
+    "Six chaises",
+    "La table et quatre chaises"
+   ],
+   "a": 3,
+   "ev": "table de cuisine en bois avec quatre chaises",
+   "why": [
+    "Buyer picks it up.",
+    "Both table and chairs.",
+    "4 chairs, not 6.",
+    "Table + 4 chairs for $150."
+   ]
+  },
+  {
+   "id": "R3-008",
+   "lvl": "A2",
+   "kind": "avis",
+   "tag": "detail",
+   "text": "Piscine intérieure\nPour des raisons d'hygiène, la douche savonneuse est obligatoire avant d'entrer dans le bassin. Merci de votre collaboration.",
+   "q": "Que faut-il faire avant d'entrer dans l'eau ?",
+   "ch": [
+    "Prendre une douche avec du savon",
+    "Payer un supplément",
+    "Mettre des lunettes",
+    "Attendre dix minutes"
+   ],
+   "a": 0,
+   "ev": "la douche savonneuse est obligatoire avant d'entrer dans le bassin",
+   "why": [
+    "Mandatory soapy shower before entering pool.",
+    "Not mentioned.",
+    "Not mentioned.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "R3-009",
+   "lvl": "A2",
+   "kind": "horaire",
+   "tag": "number",
+   "text": "Bureau de poste — Quartier Nord\nLundi au vendredi : 9 h – 17 h 30\nSamedi : 10 h – 14 h\nDimanche : fermé",
+   "q": "À quelle heure ouvre le bureau de poste le samedi ?",
+   "ch": [
+    "14 h",
+    "17 h 30",
+    "10 h",
+    "9 h"
+   ],
+   "a": 2,
+   "ev": "Samedi : 10 h – 14 h",
+   "why": [
+    "14 h is closing time.",
+    "17 h 30 is weekday closing.",
+    "'Samedi : 10 h – 14 h'.",
+    "9 h is weekdays."
+   ]
+  },
+  {
+   "id": "R3-010",
+   "lvl": "A2",
+   "kind": "carte postale",
+   "tag": "detail",
+   "text": "Cher grand-père,\nNous sommes arrivés à Tadoussac hier soir. Ce matin, il fait beau et nous partons marcher au bord du fleuve. On t'envoie plein de photos ce soir !\nBisous,\nAntoine",
+   "q": "Que font-ils ce matin ?",
+   "ch": [
+    "Ils se promènent au bord du fleuve.",
+    "Ils arrivent à Tadoussac.",
+    "Ils rentrent à la maison.",
+    "Ils prennent le train."
+   ],
+   "a": 0,
+   "ev": "nous partons marcher au bord du fleuve",
+   "why": [
+    "Walking along the river this morning.",
+    "Arrived last night.",
+    "Not mentioned.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "R3-011",
+   "lvl": "A2",
+   "kind": "étiquette",
+   "tag": "vocab",
+   "text": "Jus de pomme artisanal\nAgiter avant d'ouvrir. Conserver au réfrigérateur après ouverture et consommer dans les cinq jours.",
+   "q": "Que veut dire « agiter avant d'ouvrir » ?",
+   "ch": [
+    "Ajouter du sucre",
+    "Secouer la bouteille",
+    "Chauffer la bouteille",
+    "Mettre au congélateur"
+   ],
+   "a": 1,
+   "ev": "Agiter avant d'ouvrir.",
+   "why": [
+    "Not add sugar.",
+    "'Agiter' = shake.",
+    "Not heat.",
+    "Not freeze."
+   ]
+  },
+  {
+   "id": "R3-012",
+   "lvl": "A2",
+   "kind": "courriel",
+   "tag": "gist",
+   "text": "Bonjour,\nJe dois annuler ma visite de l'appartement prévue demain à 17 h, car j'ai déjà signé un bail aujourd'hui. Merci pour votre temps.\nCordialement,\nJulie",
+   "q": "Pourquoi Julie écrit-elle ?",
+   "ch": [
+    "Pour demander l'adresse",
+    "Pour annuler sa visite d'appartement",
+    "Pour négocier le loyer",
+    "Pour confirmer sa visite"
+   ],
+   "a": 1,
+   "ev": "Je dois annuler ma visite de l'appartement prévue demain",
+   "why": [
+    "Not mentioned.",
+    "She already signed a lease elsewhere.",
+    "Not mentioned.",
+    "She cancels it."
+   ]
+  },
+  {
+   "id": "R3-013",
+   "lvl": "A2",
+   "kind": "annonce",
+   "tag": "number",
+   "text": "Cours de guitare — Niveau débutant\n6 séances le mercredi soir (19 h – 20 h 30)\n90 $ pour les 6 semaines\nApportez votre guitare.",
+   "q": "Combien dure chaque cours ?",
+   "ch": [
+    "6 heures",
+    "1 heure",
+    "1 h 30",
+    "2 heures"
+   ],
+   "a": 2,
+   "ev": "19 h – 20 h 30",
+   "why": [
+    "6 is the number of classes.",
+    "Not 1 h.",
+    "19:00 to 20:30 = 1 hour 30 minutes.",
+    "Not 2 h."
+   ]
+  },
+  {
+   "id": "R3-014",
+   "lvl": "A2",
+   "kind": "message",
+   "tag": "detail",
+   "text": "Salut Luc, j'ai pris ton manteau par erreur au restaurant, nos deux vestes sont presque identiques ! Je te le rapporte demain matin au bureau.\nPaul",
+   "q": "Que s'est-il passé au restaurant ?",
+   "ch": [
+    "Luc a oublié son sac.",
+    "Le restaurant était fermé.",
+    "Paul a perdu son manteau.",
+    "Paul a pris le manteau de Luc par erreur."
+   ],
+   "a": 3,
+   "ev": "j'ai pris ton manteau par erreur",
+   "why": [
+    "Not mentioned.",
+    "Not mentioned.",
+    "He took Luc's by mistake.",
+    "'J'ai pris ton manteau par erreur'."
+   ]
+  },
+  {
+   "id": "R3-015",
+   "lvl": "B1",
+   "kind": "article",
+   "tag": "detail",
+   "text": "De plus en plus de municipalités distribuent gratuitement des barils récupérateurs d'eau de pluie aux résidents. Placés sous la gouttière, ces barils permettent d'arroser le jardin en été sans puiser dans l'eau potable de la ville.",
+   "q": "À quoi servent ces barils ?",
+   "ch": [
+    "À stocker de l'eau pour la boire",
+    "À chauffer la maison",
+    "À arroser le jardin avec l'eau de pluie",
+    "À ramasser les feuilles mortes"
+   ],
+   "a": 2,
+   "ev": "permettent d'arroser le jardin en été sans puiser dans l'eau potable",
+   "why": [
+    "For gardening, not drinking.",
+    "Not mentioned.",
+    "Water the garden without using city drinking water.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "R3-016",
+   "lvl": "B1",
+   "kind": "courriel",
+   "tag": "gist",
+   "text": "Chers clients,\nNotre boutique de la rue Saint-Paul sera fermée du 1er au 10 août pour rénovations. Pendant cette période, notre boutique en ligne reste ouverte et les commandes sont expédiées normalement.\nL'équipe",
+   "q": "Que peuvent faire les clients pendant les rénovations ?",
+   "ch": [
+    "Visiter le magasin de la rue Saint-Paul",
+    "Venir chercher leurs colis en magasin",
+    "Attendre la réouverture en septembre",
+    "Commander sur le site web comme d'habitude"
+   ],
+   "a": 3,
+   "ev": "notre boutique en ligne reste ouverte et les commandes sont expédiées normalement",
+   "why": [
+    "Physical shop is closed.",
+    "Shop is closed.",
+    "Reopens Aug 11, not Sept.",
+    "Online store stays open and ships normally."
+   ]
+  },
+  {
+   "id": "R3-017",
+   "lvl": "B1",
+   "kind": "avis",
+   "tag": "detail",
+   "text": "Stationnement d'hiver — Rappel important\nLorsqu'une opération de déneigement est annoncée, les feux clignotants orange s'allument dans les rues concernées. Tout véhicule laissé sur place après 21 h risque d'être remorqué aux frais du propriétaire.",
+   "q": "Comment les résidents savent-ils qu'un déneigement est prévu ?",
+   "ch": [
+    "Les sirènes retentissent à midi.",
+    "Des feux orange clignotent dans la rue.",
+    "Ils reçoivent une lettre par la poste.",
+    "Un employé sonne à chaque porte."
+   ],
+   "a": 1,
+   "ev": "les feux clignotants orange s'allument dans les rues concernées",
+   "why": [
+    "Not mentioned.",
+    "Orange flashing lights turn on in those streets.",
+    "Not mentioned.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "R3-018",
+   "lvl": "B1",
+   "kind": "témoignage",
+   "tag": "inference",
+   "text": "Quand j'ai commencé à faire du bénévolat dans une banque alimentaire, je pensais simplement donner deux heures par semaine. Six mois plus tard, j'ai découvert des voisins formidables et j'ai retrouvé confiance en moi après une longue période sans emploi.",
+   "q": "Qu'a gagné la personne grâce au bénévolat ?",
+   "ch": [
+    "Des liens sociaux et plus de confiance en soi",
+    "Un diplôme universitaire",
+    "Un salaire élevé",
+    "Un appartement gratuit"
+   ],
+   "a": 0,
+   "ev": "j'ai découvert des voisins formidables et j'ai retrouvé confiance en moi",
+   "why": [
+    "Great neighbours and renewed self-confidence.",
+    "Not mentioned.",
+    "Volunteering is unpaid.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "R3-019",
+   "lvl": "B1",
+   "kind": "règlement",
+   "tag": "detail",
+   "text": "Utilisation des salles d'étude\n— Réservation gratuite en ligne pour une durée maximale de deux heures par jour.\n— Toute salle inoccupée 15 minutes après le début du créneau devient libre pour d'autres étudiants.",
+   "q": "Que se passe-t-il si un étudiant arrive avec 20 minutes de retard ?",
+   "ch": [
+    "Il risque de perdre sa salle au profit d'autres étudiants.",
+    "La bibliothèque ferme la salle.",
+    "Il doit payer une amende.",
+    "Sa réservation est prolongée."
+   ],
+   "a": 0,
+   "ev": "Toute salle inoccupée 15 minutes après le début du créneau devient libre",
+   "why": [
+    "Unused after 15 min → available to others.",
+    "Available to others, not locked.",
+    "No fine mentioned.",
+    "Not extended."
+   ]
+  },
+  {
+   "id": "R3-020",
+   "lvl": "B1",
+   "kind": "article",
+   "tag": "detail",
+   "text": "Les ateliers de couture et de raccommodage attirent de nombreux jeunes adultes. Au-delà de l'économie d'argent, apprendre à réparer un pantalon ou à remplacer un bouton donne une vraie satisfaction face aux vêtements jetables.",
+   "q": "Pourquoi les jeunes adultes participent-ils à ces ateliers ?",
+   "ch": [
+    "Pour vendre des vêtements sur Internet",
+    "Pour obtenir un diplôme",
+    "Pour devenir stylistes professionnels",
+    "Pour économiser et entretenir leurs vêtements plus longtemps"
+   ],
+   "a": 3,
+   "ev": "Au-delà de l'économie d'argent, apprendre à réparer un pantalon ou à remplacer un bouton donne une vraie satisfaction",
+   "why": [
+    "Not mentioned.",
+    "Not mentioned.",
+    "Not mentioned.",
+    "Save money and repair clothes instead of throwing them away."
+   ]
+  },
+  {
+   "id": "R3-021",
+   "lvl": "B1",
+   "kind": "lettre",
+   "tag": "gist",
+   "text": "Bonjour,\nJe vous écris pour signaler que le lampadaire devant le 42, rue des Pins ne fonctionne plus depuis une semaine. La rue est très sombre le soir, ce qui rend le passage dangereux pour les piétons. Merci d'intervenir rapidement.\nUn résident",
+   "q": "Quel est le but de cette lettre ?",
+   "ch": [
+    "Demander l'installation d'un nouveau banc",
+    "Signaler un lampadaire en panne pour des raisons de sécurité",
+    "Proposer une fête de rue",
+    "Se plaindre du bruit la nuit"
+   ],
+   "a": 1,
+   "ev": "signaler que le lampadaire devant le 42, rue des Pins ne fonctionne plus",
+   "why": [
+    "Not mentioned.",
+    "Report a broken streetlamp making the street dark and unsafe.",
+    "Not mentioned.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "R3-022",
+   "lvl": "B1",
+   "kind": "publicité",
+   "tag": "detail",
+   "text": "Passeport Sport Jeunesse\nDonne accès à la piscine, à la patinoire et aux terrains de tennis municipaux tout l'été pour 40 $ (résidents) ou 65 $ (non-résidents). Inscription avec preuve de résidence.",
+   "q": "Pourquoi faut-il une preuve de résidence ?",
+   "ch": [
+    "Pour profiter du tarif réduit destiné aux habitants de la ville",
+    "Pour recevoir une carte par la poste",
+    "Pour emprunter du matériel",
+    "Pour choisir un sport"
+   ],
+   "a": 0,
+   "ev": "40 $ (résidents) ou 65 $ (non-résidents)",
+   "why": [
+    "To get the $40 resident rate instead of $65.",
+    "Not mentioned.",
+    "Not mentioned.",
+    "Not for choosing a sport."
+   ]
+  },
+  {
+   "id": "R3-023",
+   "lvl": "B1",
+   "kind": "forum",
+   "tag": "detail",
+   "text": "Salut ! Je cherche un endroit calme avec une bonne connexion Wi-Fi pour travailler deux ou trois heures cet après-midi près du métro Jean-Talon. Des idées de cafés ou de bibliothèques ?\n— Yanis",
+   "q": "Que cherche Yanis ?",
+   "ch": [
+    "Un lieu calme avec Wi-Fi pour travailler",
+    "Un appartement à louer",
+    "Un magasin d'informatique",
+    "Un restaurant pour souper"
+   ],
+   "a": 0,
+   "ev": "un endroit calme avec une bonne connexion Wi-Fi pour travailler",
+   "why": [
+    "Quiet place with good Wi-Fi to work.",
+    "Not mentioned.",
+    "Not mentioned.",
+    "Not for dinner."
+   ]
+  },
+  {
+   "id": "R3-024",
+   "lvl": "B1",
+   "kind": "article",
+   "tag": "inference",
+   "text": "Plusieurs épiceries affichent désormais l'origine exacte et le nom du producteur à côté des légumes locaux. Selon les gérants, ces étiquettes simples suffisent souvent à doubler les ventes de produits régionaux, car les clients aiment savoir qui ils soutiennent.",
+   "q": "Pourquoi les ventes de légumes locaux augmentent-elles ?",
+   "ch": [
+    "L'emballage est plus coloré.",
+    "Les clients apprécient de connaître le producteur qu'ils soutiennent.",
+    "Ils sont vendus à perte.",
+    "Les autres légumes sont retirés."
+   ],
+   "a": 1,
+   "ev": "les clients aiment savoir qui ils soutiennent",
+   "why": [
+    "Not mentioned.",
+    "Customers like knowing which local farmer they support.",
+    "Not mentioned.",
+    "Not said."
+   ]
+  },
+  {
+   "id": "R3-025",
+   "lvl": "B2",
+   "kind": "opinion",
+   "tag": "gist",
+   "text": "On présente souvent la rapidité comme la qualité suprême d'un service client. Pourtant, recevoir en dix secondes une réponse automatique qui ne répond pas à notre question irrite bien plus que d'attendre deux jours une vraie solution humaine.",
+   "q": "Que soutient l'auteur ?",
+   "ch": [
+    "La pertinence et l'écoute humaine comptent plus que la vitesse brute.",
+    "Il faut supprimer le service client en ligne.",
+    "Les clients sont trop impatients.",
+    "Les réponses automatiques sont toujours efficaces."
+   ],
+   "a": 0,
+   "ev": "recevoir en dix secondes une réponse automatique qui ne répond pas à notre question irrite bien plus",
+   "why": [
+    "Human relevance and real solutions matter more than instant replies.",
+    "Not proposed.",
+    "Not the point.",
+    "He criticises unhelpful instant bots."
+   ]
+  },
+  {
+   "id": "R3-026",
+   "lvl": "B2",
+   "kind": "article",
+   "tag": "detail",
+   "text": "Les villes qui transforment d'anciennes voies ferrées en promenades végétalisées constatent un double bénéfice : ces corridors deviennent des axes sûrs pour les piétons et les cyclistes tout en créant des refuges pour la biodiversité urbaine.",
+   "q": "Quels sont les deux avantages de ces anciennes voies ferrées réaménagées ?",
+   "ch": [
+    "Elles rapportent de l'argent et remplacent le métro.",
+    "Elles facilitent les déplacements doux et favorisent la biodiversité.",
+    "Elles servent encore aux trains la nuit.",
+    "Elles réduisent le nombre de parcs."
+   ],
+   "a": 1,
+   "ev": "des axes sûrs pour les piétons et les cyclistes tout en créant des refuges pour la biodiversité urbaine",
+   "why": [
+    "Not mentioned.",
+    "Safe paths for walkers/cyclists + urban biodiversity refuges.",
+    "They are converted walkways.",
+    "They add green space."
+   ]
+  },
+  {
+   "id": "R3-027",
+   "lvl": "B2",
+   "kind": "courrier des lecteurs",
+   "tag": "inference",
+   "text": "On félicite la ville pour ses nouveaux abribus chauffés au centre-ville. Mais dans les quartiers périphériques, où les travailleurs prennent le premier autobus à cinq heures du matin, beaucoup d'arrêts n'ont même pas encore de simple banc ni de toit contre la pluie.",
+   "q": "Que critique ce lecteur ?",
+   "ch": [
+    "Le chauffage des abribus au centre-ville",
+    "Une inégalité d'équipement entre le centre et les quartiers périphériques",
+    "Les horaires du métro",
+    "Le prix des billets d'autobus"
+   ],
+   "a": 1,
+   "ev": "beaucoup d'arrêts n'ont même pas encore de simple banc ni de toit contre la pluie.",
+   "why": [
+    "He doesn't oppose downtown shelters.",
+    "Unequal transit amenities between downtown and outer neighbourhoods.",
+    "Not mentioned.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "R3-028",
+   "lvl": "B2",
+   "kind": "article",
+   "tag": "detail",
+   "text": "Contrairement à une idée reçue, le télétravail ne réduit pas automatiquement l'empreinte carbone d'un employé. Si les déplacements domicile-travail diminuent, le chauffage ou la climatisation d'un logement entier toute la journée en hiver peut parfois compenser les économies d'énergie réalisées au bureau.",
+   "q": "Pourquoi le télétravail n'est-il pas toujours plus écologique ?",
+   "ch": [
+    "Parce que les ordinateurs consomment trop.",
+    "Parce que les bureaux restent ouverts la nuit.",
+    "Parce que chauffer ou climatiser des logements individuels consomme aussi de l'énergie.",
+    "Parce que les employés voyagent plus en avion."
+   ],
+   "a": 2,
+   "ev": "le chauffage ou la climatisation d'un logement entier toute la journée en hiver peut parfois compenser",
+   "why": [
+    "Not the reason given.",
+    "Not mentioned.",
+    "Heating/cooling individual homes all day can offset commuting savings.",
+    "Not mentioned."
+   ]
+  }
+ ]
+}

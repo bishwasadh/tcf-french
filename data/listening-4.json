@@ -1,0 +1,1378 @@
+{
+ "batch": 4,
+ "items": [
+  {
+   "id": "L4-001",
+   "lvl": "A1",
+   "acc": "qc",
+   "tag": "number",
+   "lines": [
+    [
+     "A",
+     "Vous voulez combien de billets ?"
+    ],
+    [
+     "B",
+     "Neuf, s'il vous plaît."
+    ]
+   ],
+   "q": "Combien de billets veut B ?",
+   "ch": [
+    "19",
+    "6",
+    "9",
+    "8"
+   ],
+   "a": 2,
+   "ev": [
+    1
+   ],
+   "why": [
+    "'Dix-neuf' (19) isn't said.",
+    "'Six' isn't said.",
+    "'Neuf' = 9.",
+    "'Huit' (8) isn't said."
+   ]
+  },
+  {
+   "id": "L4-002",
+   "lvl": "A1",
+   "acc": "fr",
+   "tag": "detail",
+   "lines": [
+    [
+     "A",
+     "Où est ton bureau ?"
+    ],
+    [
+     "B",
+     "Il est au deuxième étage, à côté de l'ascenseur."
+    ]
+   ],
+   "q": "Où est le bureau de B ?",
+   "ch": [
+    "Au rez-de-chaussée",
+    "Au premier étage",
+    "Au deuxième étage",
+    "Au sous-sol"
+   ],
+   "a": 2,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Ground floor isn't mentioned.",
+    "First floor isn't mentioned.",
+    "'Au deuxième étage, à côté de l'ascenseur'.",
+    "Basement isn't mentioned."
+   ]
+  },
+  {
+   "id": "L4-003",
+   "lvl": "A1",
+   "acc": "mix",
+   "tag": "vocab",
+   "lines": [
+    [
+     "A",
+     "Tu fais quoi le samedi matin ?"
+    ],
+    [
+     "B",
+     "Je vais au marché acheter des fruits frais."
+    ]
+   ],
+   "q": "Que fait B le samedi matin ?",
+   "ch": [
+    "Il va au cinéma.",
+    "Il fait du sport.",
+    "Il travaille au bureau.",
+    "Il achète des fruits au marché."
+   ],
+   "a": 3,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Cinema isn't mentioned.",
+    "Sports aren't mentioned.",
+    "Work isn't mentioned.",
+    "'Au marché acheter des fruits frais'."
+   ]
+  },
+  {
+   "id": "L4-004",
+   "lvl": "A1",
+   "acc": "qc",
+   "tag": "number",
+   "lines": [
+    [
+     "A",
+     "Le magasin ouvre à quelle heure ?"
+    ],
+    [
+     "B",
+     "À neuf heures quinze."
+    ]
+   ],
+   "q": "À quelle heure ouvre le magasin ?",
+   "ch": [
+    "9 h 50",
+    "10 h 15",
+    "9 h 05",
+    "9 h 15"
+   ],
+   "a": 3,
+   "ev": [
+    1
+   ],
+   "why": [
+    "50 is 'cinquante'.",
+    "10 is 'dix'.",
+    "5 is 'cinq'.",
+    "'Neuf heures quinze' = 9:15."
+   ]
+  },
+  {
+   "id": "L4-005",
+   "lvl": "A1",
+   "acc": "fr",
+   "tag": "detail",
+   "lines": [
+    [
+     "A",
+     "Tu voyages avec qui ?"
+    ],
+    [
+     "B",
+     "Avec ma sœur et mon cousin."
+    ]
+   ],
+   "q": "Avec qui B voyage-t-il ?",
+   "ch": [
+    "Avec des collègues",
+    "Tout seul",
+    "Avec sa sœur et son cousin",
+    "Avec ses parents"
+   ],
+   "a": 2,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Colleagues aren't mentioned.",
+    "Not alone.",
+    "'Avec ma sœur et mon cousin'.",
+    "Parents aren't mentioned."
+   ]
+  },
+  {
+   "id": "L4-006",
+   "lvl": "A1",
+   "acc": "mix",
+   "tag": "number",
+   "lines": [
+    [
+     "A",
+     "Quel âge a ton fils ?"
+    ],
+    [
+     "B",
+     "Il a sept ans."
+    ]
+   ],
+   "q": "Quel âge a le fils ?",
+   "ch": [
+    "5 ans",
+    "6 ans",
+    "7 ans",
+    "17 ans"
+   ],
+   "a": 2,
+   "ev": [
+    1
+   ],
+   "why": [
+    "5 is 'cinq'.",
+    "6 is 'six'.",
+    "'Il a sept ans' = 7.",
+    "17 is 'dix-sept'."
+   ]
+  },
+  {
+   "id": "L4-007",
+   "lvl": "A1",
+   "acc": "qc",
+   "tag": "detail",
+   "lines": [
+    [
+     "A",
+     "Quelle est ta couleur préférée ?"
+    ],
+    [
+     "B",
+     "Le vert, comme les arbres."
+    ]
+   ],
+   "q": "Quelle est la couleur préférée de B ?",
+   "ch": [
+    "Le rouge",
+    "Le jaune",
+    "Le bleu",
+    "Le vert"
+   ],
+   "a": 3,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Red isn't mentioned.",
+    "Yellow isn't mentioned.",
+    "Blue isn't mentioned.",
+    "'Le vert' = green."
+   ]
+  },
+  {
+   "id": "L4-008",
+   "lvl": "A1",
+   "acc": "fr",
+   "tag": "vocab",
+   "lines": [
+    [
+     "A",
+     "Il fait chaud dans cette pièce !"
+    ],
+    [
+     "B",
+     "Oui, je vais ouvrir la fenêtre."
+    ]
+   ],
+   "q": "Que va faire B ?",
+   "ch": [
+    "Allumer le chauffage",
+    "Boire un café",
+    "Fermer la porte",
+    "Ouvrir la fenêtre"
+   ],
+   "a": 3,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Opposite of cooling down.",
+    "Coffee isn't mentioned.",
+    "Door isn't mentioned.",
+    "'Je vais ouvrir la fenêtre'."
+   ]
+  },
+  {
+   "id": "L4-009",
+   "lvl": "A2",
+   "acc": "qc",
+   "tag": "detail",
+   "lines": [
+    [
+     "A",
+     "Bonjour, je voudrais prendre un rendez-vous chez le dentiste."
+    ],
+    [
+     "B",
+     "Le docteur Roy a une place lundi à neuf heures ou mercredi à seize heures."
+    ],
+    [
+     "A",
+     "Lundi matin, ça me va très bien."
+    ]
+   ],
+   "q": "Quand A a-t-il rendez-vous ?",
+   "ch": [
+    "Lundi après-midi",
+    "Mercredi matin",
+    "Mercredi après-midi",
+    "Lundi matin"
+   ],
+   "a": 3,
+   "ev": [
+    1,
+    2
+   ],
+   "why": [
+    "9:00 is morning.",
+    "Wednesday is at 16:00.",
+    "He chose Monday morning.",
+    "Monday at 9:00 a.m."
+   ]
+  },
+  {
+   "id": "L4-010",
+   "lvl": "A2",
+   "acc": "fr",
+   "tag": "number",
+   "lines": [
+    [
+     "N",
+     "Le salon du livre aura lieu du quatorze au dix-huit novembre, de dix heures à vingt heures."
+    ]
+   ],
+   "q": "Combien de jours dure le salon du livre ?",
+   "ch": [
+    "5 jours",
+    "14 jours",
+    "10 jours",
+    "3 jours"
+   ],
+   "a": 0,
+   "ev": [
+    0
+   ],
+   "why": [
+    "Nov 14, 15, 16, 17, 18 = 5 days.",
+    "14 is the start date.",
+    "Not 10.",
+    "More than 3."
+   ]
+  },
+  {
+   "id": "L4-011",
+   "lvl": "A2",
+   "acc": "mix",
+   "tag": "gist",
+   "lines": [
+    [
+     "A",
+     "Excusez-moi, où puis-je acheter un billet d'autobus ?"
+    ],
+    [
+     "B",
+     "Au comptoir d'accueil juste là-bas, ou directement à la machine bleue."
+    ]
+   ],
+   "q": "Que cherche A ?",
+   "ch": [
+    "Un endroit pour acheter un billet d'autobus",
+    "Un magasin de chaussures",
+    "Un arrêt de taxi",
+    "La sortie du métro"
+   ],
+   "a": 0,
+   "ev": [
+    0
+   ],
+   "why": [
+    "Asking where to buy a bus ticket.",
+    "Not mentioned.",
+    "Taxi isn't mentioned.",
+    "Subway exit isn't mentioned."
+   ]
+  },
+  {
+   "id": "L4-012",
+   "lvl": "A2",
+   "acc": "qc",
+   "tag": "vocab",
+   "lines": [
+    [
+     "A",
+     "Tu as pris ton dîner ?"
+    ],
+    [
+     "B",
+     "Oui, j'ai mangé un sandwich au poulet à midi et demi."
+    ]
+   ],
+   "q": "Quel repas B a-t-il pris ?",
+   "ch": [
+    "Une collation de nuit",
+    "Le repas du soir",
+    "Le repas du midi",
+    "Le petit-déjeuner"
+   ],
+   "a": 2,
+   "ev": [
+    0,
+    1
+   ],
+   "why": [
+    "Not a night snack.",
+    "Dinner is 'souper'.",
+    "In Quebec, 'dîner' = lunch (at 12:30).",
+    "Not breakfast."
+   ]
+  },
+  {
+   "id": "L4-013",
+   "lvl": "A2",
+   "acc": "fr",
+   "tag": "detail",
+   "lines": [
+    [
+     "A",
+     "Tu viens courir avec moi demain matin ?"
+    ],
+    [
+     "B",
+     "Désolé, je me suis blessé au genou hier en jouant au soccer. Je dois me reposer une semaine."
+    ]
+   ],
+   "q": "Pourquoi B ne peut-il pas courir ?",
+   "ch": [
+    "Il travaille demain matin.",
+    "Il pleut demain.",
+    "Il a mal au genou.",
+    "Il n'a pas de chaussures."
+   ],
+   "a": 2,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Not mentioned.",
+    "Not mentioned.",
+    "Hurt his knee playing soccer yesterday.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "L4-014",
+   "lvl": "A2",
+   "acc": "qc",
+   "tag": "number",
+   "lines": [
+    [
+     "A",
+     "Le cours de yoga coûte combien par mois ?"
+    ],
+    [
+     "B",
+     "Soixante-dix dollars pour un accès illimité, ou quinze dollars la séance."
+    ]
+   ],
+   "q": "Combien coûte l'abonnement mensuel illimité ?",
+   "ch": [
+    "75 $",
+    "60 $",
+    "70 $",
+    "15 $"
+   ],
+   "a": 2,
+   "ev": [
+    1
+   ],
+   "why": [
+    "75 is 'soixante-quinze'.",
+    "60 is 'soixante'.",
+    "'Soixante-dix dollars' = $70.",
+    "$15 is per single class."
+   ]
+  },
+  {
+   "id": "L4-015",
+   "lvl": "A2",
+   "acc": "mix",
+   "tag": "detail",
+   "lines": [
+    [
+     "N",
+     "En raison du marathon de la ville, la rue Sainte-Catherine sera fermée aux voitures ce dimanche de six heures à quatorze heures."
+    ]
+   ],
+   "q": "Pourquoi la rue est-elle fermée dimanche ?",
+   "ch": [
+    "Pour un marathon",
+    "Pour des travaux d'eau",
+    "À cause d'un accident",
+    "Pour un marché"
+   ],
+   "a": 0,
+   "ev": [
+    0
+   ],
+   "why": [
+    "'En raison du marathon de la ville'.",
+    "Not water works.",
+    "Not an accident.",
+    "Not a market."
+   ]
+  },
+  {
+   "id": "L4-016",
+   "lvl": "A2",
+   "acc": "fr",
+   "tag": "inference",
+   "lines": [
+    [
+     "A",
+     "Tu es prêt pour ton examen de conduite demain ?"
+    ],
+    [
+     "B",
+     "J'ai révisé tout le code et j'ai pratiqué pendant vingt heures… mais j'ai quand même le trac !"
+    ]
+   ],
+   "q": "Comment se sent B ?",
+   "ch": [
+    "Nerveux malgré sa préparation",
+    "Sûr à cent pour cent",
+    "Fâché",
+    "Indifférent"
+   ],
+   "a": 0,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Well prepared, yet 'j'ai quand même le trac' (nervous).",
+    "Not 100% calm.",
+    "Not angry.",
+    "He cares."
+   ]
+  },
+  {
+   "id": "L4-017",
+   "lvl": "A2",
+   "acc": "qc",
+   "tag": "detail",
+   "lines": [
+    [
+     "A",
+     "Bonjour, je cherche un dictionnaire français-anglais."
+    ],
+    [
+     "B",
+     "Ils sont au deuxième étage, dans la section des langues, tout près des fenêtres."
+    ]
+   ],
+   "q": "Où se trouvent les dictionnaires ?",
+   "ch": [
+    "Au rez-de-chaussée",
+    "Au deuxième étage",
+    "Au premier étage",
+    "Au sous-sol"
+   ],
+   "a": 1,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Not ground floor.",
+    "'Au deuxième étage, dans la section des langues'.",
+    "Not 1st floor.",
+    "Not basement."
+   ]
+  },
+  {
+   "id": "L4-018",
+   "lvl": "A2",
+   "acc": "fr",
+   "tag": "gist",
+   "lines": [
+    [
+     "N",
+     "Mesdames et messieurs, le spectacle reprendra dans cinq minutes."
+    ],
+    [
+     "N",
+     "Merci de regagner vos places et d'éteindre vos téléphones."
+    ]
+   ],
+   "q": "Quand fait-on cette annonce ?",
+   "ch": [
+    "Pendant l'entracte, avant la reprise",
+    "À la fin du spectacle",
+    "Le matin avant l'ouverture",
+    "Après la fermeture"
+   ],
+   "a": 0,
+   "ev": [
+    0
+   ],
+   "why": [
+    "Show will resume in 5 minutes = intermission.",
+    "Not at the end.",
+    "Not morning.",
+    "Not after closing."
+   ]
+  },
+  {
+   "id": "L4-019",
+   "lvl": "A2",
+   "acc": "qc",
+   "tag": "vocab",
+   "lines": [
+    [
+     "A",
+     "On prend une pause ?"
+    ],
+    [
+     "B",
+     "Oui, je vais me chercher un breuvage frais à la machine."
+    ]
+   ],
+   "q": "Que va prendre B ?",
+   "ch": [
+    "Une boisson",
+    "Un journal",
+    "Un livre",
+    "Un billet"
+   ],
+   "a": 0,
+   "ev": [
+    1
+   ],
+   "why": [
+    "'Breuvage' = drink/beverage (common in Quebec).",
+    "Not a newspaper.",
+    "Not a book.",
+    "Not a ticket."
+   ]
+  },
+  {
+   "id": "L4-020",
+   "lvl": "A2",
+   "acc": "mix",
+   "tag": "detail",
+   "lines": [
+    [
+     "A",
+     "Tu pars à Québec en train ou en autobus ?"
+    ],
+    [
+     "B",
+     "En autobus, parce que la gare routière est à deux pas de chez moi et le billet est moins cher."
+    ]
+   ],
+   "q": "Pourquoi B choisit-il l'autobus ?",
+   "ch": [
+    "Il est plus rapide que le train.",
+    "Il voyage avec son chien.",
+    "Le train est annulé.",
+    "La gare est proche et le billet coûte moins cher."
+   ],
+   "a": 3,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Not claimed.",
+    "Not mentioned.",
+    "Not mentioned.",
+    "Close bus station + cheaper ticket."
+   ]
+  },
+  {
+   "id": "L4-021",
+   "lvl": "A2",
+   "acc": "fr",
+   "tag": "number",
+   "lines": [
+    [
+     "A",
+     "Combien de temps restez-vous à Gatineau ?"
+    ],
+    [
+     "B",
+     "Trois jours seulement, de vendredi à dimanche."
+    ]
+   ],
+   "q": "Combien de jours B reste-t-il à Gatineau ?",
+   "ch": [
+    "2 jours",
+    "3 jours",
+    "7 jours",
+    "4 jours"
+   ],
+   "a": 1,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Not 2.",
+    "'Trois jours seulement'.",
+    "Not 7.",
+    "Not 4."
+   ]
+  },
+  {
+   "id": "L4-022",
+   "lvl": "A2",
+   "acc": "qc",
+   "tag": "detail",
+   "lines": [
+    [
+     "A",
+     "Allô, c'est pour le service des passeports ?"
+    ],
+    [
+     "B",
+     "Non, ici c'est le service des permis de conduire. Pour les passeports, il faut appeler au numéro du gouvernement fédéral."
+    ]
+   ],
+   "q": "Quel est le problème de A ?",
+   "ch": [
+    "Il a appelé le mauvais service.",
+    "Le bureau est fermé.",
+    "Il a oublié son formulaire.",
+    "La ligne est coupée."
+   ],
+   "a": 0,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Called driver's licence office instead of passport office.",
+    "Open, just wrong department.",
+    "Not mentioned.",
+    "Not cut off."
+   ]
+  },
+  {
+   "id": "L4-023",
+   "lvl": "B1",
+   "acc": "qc",
+   "tag": "detail",
+   "lines": [
+    [
+     "A",
+     "Bonjour, je veux retourner cette chemise que j'ai achetée en ligne."
+    ],
+    [
+     "B",
+     "Pas de souci. Avez-vous le numéro de commande ?"
+    ],
+    [
+     "A",
+     "Oui, c'est dans mon courriel. Est-ce que je peux avoir un remboursement sur ma carte ?"
+    ],
+    [
+     "B",
+     "Oui, cela prend trois à cinq jours ouvrables."
+    ]
+   ],
+   "q": "Combien de temps prend le remboursement ?",
+   "ch": [
+    "Un mois",
+    "Deux semaines",
+    "Le jour même",
+    "De 3 à 5 jours ouvrables"
+   ],
+   "a": 3,
+   "ev": [
+    3
+   ],
+   "why": [
+    "Not 1 month.",
+    "Not 2 weeks.",
+    "Not same day.",
+    "'Trois à cinq jours ouvrables'."
+   ]
+  },
+  {
+   "id": "L4-024",
+   "lvl": "B1",
+   "acc": "fr",
+   "tag": "inference",
+   "lines": [
+    [
+     "A",
+     "Tu as essayé le nouveau café du coin ?"
+    ],
+    [
+     "B",
+     "Oui, le décor est superbe et la musique est douce. Mais neuf dollars pour un petit latte et un biscuit sec, c'est exagéré."
+    ]
+   ],
+   "q": "Que pense B de ce café ?",
+   "ch": [
+    "La musique est trop forte.",
+    "Il veut y retourner tous les jours.",
+    "Le cadre est joli, mais c'est beaucoup trop cher pour la qualité.",
+    "Les prix sont très raisonnables."
+   ],
+   "a": 2,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Music is soft.",
+    "Not said.",
+    "Nice decor, but overpriced for a dry cookie and small latte.",
+    "He says $9 is exaggerated."
+   ]
+  },
+  {
+   "id": "L4-025",
+   "lvl": "B1",
+   "acc": "mix",
+   "tag": "gist",
+   "lines": [
+    [
+     "N",
+     "Avis aux résidents : la collecte des déchets verts commencera une semaine plus tôt cette année, dès le lundi six avril."
+    ],
+    [
+     "N",
+     "Veuillez utiliser uniquement des sacs en papier."
+    ]
+   ],
+   "q": "Qu'est-ce qui change cette année pour la collecte ?",
+   "ch": [
+    "Elle commence une semaine plus tôt.",
+    "Les sacs en plastique sont obligatoires.",
+    "Elle a lieu le dimanche.",
+    "Elle devient payante."
+   ],
+   "a": 0,
+   "ev": [
+    0
+   ],
+   "why": [
+    "Starts one week earlier (April 6).",
+    "Paper bags only.",
+    "Monday, not Sunday.",
+    "Not paid."
+   ]
+  },
+  {
+   "id": "L4-026",
+   "lvl": "B1",
+   "acc": "qc",
+   "tag": "number",
+   "lines": [
+    [
+     "N",
+     "Le nouveau centre aquatique compte trois bassins, peut accueillir jusqu'à huit cents nageurs en même temps et a coûté dix-huit millions de dollars."
+    ]
+   ],
+   "q": "Combien de nageurs le centre peut-il accueillir simultanément ?",
+   "ch": [
+    "1 800",
+    "8 000",
+    "800",
+    "300"
+   ],
+   "a": 2,
+   "ev": [
+    0
+   ],
+   "why": [
+    "18 million is the cost.",
+    "Not 8,000.",
+    "'Huit cents nageurs' = 800.",
+    "3 is the number of pools."
+   ]
+  },
+  {
+   "id": "L4-027",
+   "lvl": "B1",
+   "acc": "fr",
+   "tag": "detail",
+   "lines": [
+    [
+     "A",
+     "Tu continues ton cours de piano ?"
+    ],
+    [
+     "B",
+     "Oui, j'ai changé de professeur le mois dernier. Le nouveau me laisse choisir des morceaux modernes, donc je pratique beaucoup plus volontiers."
+    ]
+   ],
+   "q": "Pourquoi B pratique-t-il davantage ?",
+   "ch": [
+    "Son nouveau professeur le laisse jouer des morceaux modernes.",
+    "Il a acheté un piano neuf.",
+    "Il a plus de vacances.",
+    "Les cours sont gratuits maintenant."
+   ],
+   "a": 0,
+   "ev": [
+    1
+   ],
+   "why": [
+    "New teacher lets him pick modern pieces.",
+    "Not mentioned.",
+    "Not mentioned.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "L4-028",
+   "lvl": "B1",
+   "acc": "qc",
+   "tag": "vocab",
+   "lines": [
+    [
+     "A",
+     "Tu viens souper chez moi vendredi ? Je prépare un pâté chinois maison."
+    ],
+    [
+     "B",
+     "Oh oui, avec du maïs en crème et de la bonne purée, j'adore ça !"
+    ]
+   ],
+   "q": "Qu'est-ce qu'un pâté chinois ?",
+   "ch": [
+    "Un plat traditionnel québécois (viande, maïs, purée)",
+    "Une salade froide",
+    "Un dessert aux pommes",
+    "Une soupe asiatique épicée"
+   ],
+   "a": 0,
+   "ev": [
+    0,
+    1
+   ],
+   "why": [
+    "Traditional Quebec dish (shepherd's pie style with corn and mashed potatoes).",
+    "Not a salad.",
+    "Not a dessert.",
+    "Not an Asian soup despite the name."
+   ]
+  },
+  {
+   "id": "L4-029",
+   "lvl": "B1",
+   "acc": "mix",
+   "tag": "inference",
+   "lines": [
+    [
+     "A",
+     "Tu as réussi à réserver le chalet pour juillet ?"
+    ],
+    [
+     "B",
+     "Trop tard ! Tout était déjà pris dès janvier pour les semaines de vacances scolaires. On devra partir en septembre."
+    ]
+   ],
+   "q": "Pourquoi ne partent-ils pas en juillet ?",
+   "ch": [
+    "Tous les chalets étaient déjà réservés.",
+    "Le chalet est en rénovation.",
+    "Il fait trop chaud en juillet.",
+    "Ils préfèrent travailler en juillet."
+   ],
+   "a": 0,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Everything was already booked since January.",
+    "Not mentioned.",
+    "Not mentioned.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "L4-030",
+   "lvl": "B1",
+   "acc": "fr",
+   "tag": "detail",
+   "lines": [
+    [
+     "N",
+     "La ville lance un service de prêt de vélos électriques pour les travailleurs : chaque personne peut en tester un gratuitement pendant deux semaines afin de voir si cela convient à son trajet."
+    ]
+   ],
+   "q": "Quel est le but de ce prêt gratuit ?",
+   "ch": [
+    "Remplacer tous les autobus",
+    "Vendre des vélos usagés",
+    "Organiser une course cycliste",
+    "Permettre aux travailleurs d'essayer le vélo électrique pour leurs trajets"
+   ],
+   "a": 3,
+   "ev": [
+    0
+   ],
+   "why": [
+    "Not mentioned.",
+    "Not selling.",
+    "Not mentioned.",
+    "Let workers test an e-bike for 2 weeks on their commute."
+   ]
+  },
+  {
+   "id": "L4-031",
+   "lvl": "B1",
+   "acc": "qc",
+   "tag": "speed",
+   "lines": [
+    [
+     "A",
+     "T'as-tu vu l'heure ? On va manquer le début du film !"
+    ],
+    [
+     "B",
+     "Enweille, mets tes bottes, le taxi attend déjà en bas !"
+    ]
+   ],
+   "q": "Que demande B à A ?",
+   "ch": [
+    "D'annuler le taxi",
+    "De se dépêcher de mettre ses bottes",
+    "De regarder l'heure",
+    "D'appeler le cinéma"
+   ],
+   "a": 1,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Taxi is waiting.",
+    "'Enweille' = hurry up / come on (Quebec).",
+    "Not just checking time.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "L4-032",
+   "lvl": "B1",
+   "acc": "fr",
+   "tag": "gist",
+   "lines": [
+    [
+     "N",
+     "En raison des travaux sur le pont Jacques-Cartier cette fin de semaine, deux voies sur trois seront fermées en direction sud."
+    ],
+    [
+     "N",
+     "Il est fortement conseillé d'utiliser le métro ou le train."
+    ]
+   ],
+   "q": "Que conseille-t-on aux voyageurs ?",
+   "ch": [
+    "De privilégier les transports en commun",
+    "D'attendre mardi",
+    "De partir plus tard en voiture",
+    "De passer par le pont quand même"
+   ],
+   "a": 0,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Strongly advised to take subway or train.",
+    "Not mentioned.",
+    "Not advised.",
+    "Two of three lanes closed."
+   ]
+  },
+  {
+   "id": "L4-033",
+   "lvl": "B1",
+   "acc": "mix",
+   "tag": "detail",
+   "lines": [
+    [
+     "A",
+     "Tu as choisi quelle assurance pour ton logement ?"
+    ],
+    [
+     "B",
+     "J'ai pris celle qui couvre aussi les dégâts d'eau et le vol de vélo dans le garage, même si elle coûte cinq dollars de plus par mois."
+    ]
+   ],
+   "q": "Pourquoi B a-t-il choisi cette assurance ?",
+   "ch": [
+    "Elle offre une meilleure protection (eau et vélo).",
+    "Son propriétaire l'a obligé.",
+    "C'était la moins chère.",
+    "Elle était gratuite le premier mois."
+   ],
+   "a": 0,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Covers water damage and bike theft.",
+    "Not mentioned.",
+    "It costs $5 more.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "L4-034",
+   "lvl": "B1",
+   "acc": "qc",
+   "tag": "inference",
+   "lines": [
+    [
+     "A",
+     "Comment va ton nouveau collègue ?"
+    ],
+    [
+     "B",
+     "Il est très compétent, c'est sûr. Mais quand il parle en réunion, personne d'autre ne réussit à placer un mot pendant quarante minutes."
+    ]
+   ],
+   "q": "Quel défaut B reproche-t-il à son collègue ?",
+   "ch": [
+    "Il manque de compétences.",
+    "Il ne parle jamais en réunion.",
+    "Il monopolise la parole en réunion.",
+    "Il arrive toujours en retard."
+   ],
+   "a": 2,
+   "ev": [
+    1
+   ],
+   "why": [
+    "He's very competent.",
+    "Opposite.",
+    "Talks for 40 min so nobody else can get a word in.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "L4-035",
+   "lvl": "B1",
+   "acc": "fr",
+   "tag": "number",
+   "lines": [
+    [
+     "N",
+     "Le nouveau programme de covoiturage compte déjà quatre mille cinq cents utilisateurs inscrits dans quinze entreprises partenaires."
+    ]
+   ],
+   "q": "Combien d'entreprises participent au programme ?",
+   "ch": [
+    "15",
+    "45",
+    "4 500",
+    "450"
+   ],
+   "a": 0,
+   "ev": [
+    0
+   ],
+   "why": [
+    "'Quinze entreprises partenaires' = 15.",
+    "Not 45.",
+    "4,500 is the number of users.",
+    "Not 450."
+   ]
+  },
+  {
+   "id": "L4-036",
+   "lvl": "B1",
+   "acc": "qc",
+   "tag": "detail",
+   "lines": [
+    [
+     "A",
+     "Excusez-moi, est-ce que cette carte-cadeau a une date d'expiration ?"
+    ],
+    [
+     "B",
+     "Non, au Québec les cartes-cadeaux prépayées n'expirent pas, mais il faut présenter la carte physique ou le code en caisse."
+    ]
+   ],
+   "q": "Que faut-il pour utiliser la carte-cadeau ?",
+   "ch": [
+    "L'utiliser avant un an",
+    "Payer un frais d'activation",
+    "Présenter la carte ou le code à la caisse",
+    "Avoir le reçu original"
+   ],
+   "a": 2,
+   "ev": [
+    1
+   ],
+   "why": [
+    "No expiry date.",
+    "Not mentioned.",
+    "Present the physical card or code at checkout.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "L4-037",
+   "lvl": "B2",
+   "acc": "fr",
+   "tag": "inference",
+   "lines": [
+    [
+     "N",
+     "De plus en plus d'entreprises suppriment les titres hiérarchiques traditionnels pour créer des équipes dites « horizontales »."
+    ],
+    [
+     "N",
+     "Si l'idée séduit les jeunes recrues, certains employés constatent que sans responsable clair, il devient parfois plus difficile de savoir qui tranche en cas de désaccord."
+    ]
+   ],
+   "q": "Quelle limite de ce modèle est soulignée ?",
+   "ch": [
+    "Les salaires baissent automatiquement.",
+    "Les réunions disparaissent.",
+    "Les jeunes recrues refusent d'y participer.",
+    "L'absence de chef clair peut compliquer la prise de décision."
+   ],
+   "a": 3,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Not mentioned.",
+    "Not mentioned.",
+    "Young recruits like it.",
+    "Harder to know who makes the final call in a disagreement."
+   ]
+  },
+  {
+   "id": "L4-038",
+   "lvl": "B2",
+   "acc": "qc",
+   "tag": "gist",
+   "lines": [
+    [
+     "A",
+     "Votre ville teste la semaine de quatre jours pour certains services municipaux. Pourquoi ?"
+    ],
+    [
+     "B",
+     "Pour attirer du personnel qualifié sans pouvoir concurrencer les salaires du secteur privé. Jusqu'ici, les candidatures ont doublé et le service aux citoyens est resté intact."
+    ]
+   ],
+   "q": "Quelle raison explique cette mesure ?",
+   "ch": [
+    "Recruter plus facilement face aux salaires du privé",
+    "Diminuer le nombre d'employés",
+    "Fermer les bureaux municipaux le vendredi",
+    "Réduire les impôts locaux"
+   ],
+   "a": 0,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Attract qualified staff when unable to match private-sector pay.",
+    "They want to hire more.",
+    "Not the goal.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "L4-039",
+   "lvl": "B2",
+   "acc": "mix",
+   "tag": "inference",
+   "lines": [
+    [
+     "A",
+     "Tu as assisté à la présentation sur l'environnement hier ?"
+    ],
+    [
+     "B",
+     "Oui… Disons que l'entreprise a passé quarante-cinq minutes à montrer ses nouveaux emballages verts et deux minutes à mentionner que sa production totale avait doublé."
+    ]
+   ],
+   "q": "Que critique B ?",
+   "ch": [
+    "La couleur des emballages",
+    "Le manque d'images dans les diapositives",
+    "Une communication qui met en avant un petit geste pour cacher l'impact global",
+    "La durée trop courte de la présentation"
+   ],
+   "a": 2,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Not literal.",
+    "Not mentioned.",
+    "Highlights green packaging while glossing over doubled total production.",
+    "45 min + 2 min."
+   ]
+  },
+  {
+   "id": "L4-040",
+   "lvl": "B2",
+   "acc": "fr",
+   "tag": "detail",
+   "lines": [
+    [
+     "N",
+     "Les chercheurs qui étudient la marche en ville montrent que la présence d'arbres, de vitrines variées et de bancs réguliers incite les habitants à marcher deux fois plus longtemps que sur une avenue rectiligne bordée de murs aveugles."
+    ]
+   ],
+   "q": "Qu'est-ce qui encourage les gens à marcher plus longtemps en ville ?",
+   "ch": [
+    "Des rues très larges sans commerces",
+    "Des trottoirs en ligne droite sans arrêt",
+    "Un environnement varié avec des arbres, des vitrines et des bancs",
+    "L'absence totale de feux de circulation"
+   ],
+   "a": 2,
+   "ev": [
+    0
+   ],
+   "why": [
+    "Blank walls discourage walking.",
+    "Straight blank avenues don't encourage it.",
+    "Trees, varied storefronts, and regular benches.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "L4-041",
+   "lvl": "B2",
+   "acc": "qc",
+   "tag": "number",
+   "lines": [
+    [
+     "N",
+     "Selon l'observatoire du logement, seulement un virgule huit pour cent des logements locatifs sont vacants cette année, alors qu'un marché considéré comme équilibré se situe autour de trois pour cent."
+    ]
+   ],
+   "q": "Quel est le taux d'inoccupation actuel ?",
+   "ch": [
+    "8,1 %",
+    "3,0 %",
+    "1,8 %",
+    "1,3 %"
+   ],
+   "a": 2,
+   "ev": [
+    0
+   ],
+   "why": [
+    "Digits reversed.",
+    "3% is a balanced market.",
+    "'Un virgule huit pour cent' = 1.8%.",
+    "Not 1.3%."
+   ]
+  },
+  {
+   "id": "L4-042",
+   "lvl": "B2",
+   "acc": "fr",
+   "tag": "inference",
+   "lines": [
+    [
+     "A",
+     "Comment s'est passée la réorganisation de votre service ?"
+    ],
+    [
+     "B",
+     "On nous avait promis « moins de réunions et plus d'autonomie ». Résultat : on passe désormais trois heures par semaine à remplir des tableaux pour prouver notre autonomie."
+    ]
+   ],
+   "q": "Quel est le ton de B ?",
+   "ch": [
+    "Enthousiaste",
+    "Soulagé",
+    "Ironique",
+    "Indifférent"
+   ],
+   "a": 2,
+   "ev": [
+    1
+   ],
+   "why": [
+    "He points out a contradiction.",
+    "Not relieved.",
+    "Promised fewer meetings, now spends 3 h/week proving autonomy = irony.",
+    "Not indifferent."
+   ]
+  }
+ ]
+}

@@ -3,7 +3,7 @@
  "placement": "data/placement.json",
  "speaking": "data/speaking.json",
  "writing": "data/writing.json",
- "listening": ["data/listening-1.json"],
- "reading": ["data/reading-1.json"],
- "mocks": ["data/mock-1.json"]
+ "listening": ["data/listening-1.json", "data/listening-2.json", "data/listening-3.json", "data/listening-4.json"],
+ "reading": ["data/reading-1.json", "data/reading-2.json", "data/reading-3.json", "data/reading-4.json"],
+ "mocks": ["data/mock-1.json", "data/mock-2.json", "data/mock-3.json"]
 }

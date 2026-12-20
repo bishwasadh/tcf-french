@@ -26,8 +26,6 @@ and bump `CACHE` in `sw.js`.
    connection can't create repos, but can push once it exists.
 2. Turn on GitHub Pages: repo Settings › Pages › Source: Deploy from a branch › `main` / root.
    The app will then be at https://bishwasadh.github.io/tcf-french/
-3. Firebase (for sync): create the project, enable Email/Password, create Firestore,
-   paste `firestore.rules`, and send Claude the web config to put in `firebase-config.js`.
 
 ## Version 2 (agreed, not built yet)
 Lingua Libre audio, Tatoeba sentences, tap-a-word meanings, grammar lessons, verb/gender drills,
