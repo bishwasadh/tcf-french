@@ -1,0 +1,54 @@
+"""Checks every content file listed in data/manifest.json. Run: python tools/check.py
+Prints PASS or the list of problems. Run it after adding any new batch."""
+import json, os, sys, collections
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+def load(p): return json.load(open(os.path.join(ROOT, p), encoding='utf-8'))
+man = load('data/manifest.json')
+problems, ids = [], collections.Counter()
+LEVELS = {'A1', 'A2', 'B1', 'B2', 'C1', 'C2'}
+TAGS = {'detail', 'number', 'vocab', 'gist', 'inference', 'speed'}
+LAYOUT = ['A1']*4 + ['A2']*6 + ['B1']*9 + ['B2']*10 + ['C1']*6 + ['C2']*4
+
+def item(it, skill, where):
+    i = it.get('id', '?'); ids[i] += 1
+    for k in ['id', 'lvl', 'tag', 'q', 'ch', 'a', 'ev', 'why']:
+        if k not in it: problems.append(f'{where} {i}: missing {k}')
+    if it.get('lvl') not in LEVELS: problems.append(f'{where} {i}: bad level {it.get("lvl")}')
+    if it.get('tag') not in TAGS: problems.append(f'{where} {i}: bad tag {it.get("tag")}')
+    if len(it.get('ch', [])) != 4 or len(it.get('why', [])) != 4: problems.append(f'{where} {i}: needs 4 choices and 4 whys')
+    if not isinstance(it.get('a'), int) or not 0 <= it['a'] < 4: problems.append(f'{where} {i}: bad answer index')
+    if len(set(it.get('ch', []))) != len(it.get('ch', [])): problems.append(f'{where} {i}: duplicate choices')
+    if skill == 'listening':
+        if it.get('acc') not in {'qc', 'fr', 'mix'}: problems.append(f'{where} {i}: bad acc')
+        n = len(it.get('lines', []))
+        if not n: problems.append(f'{where} {i}: no lines')
+        if not it.get('ev') or any(not isinstance(e, int) or not 0 <= e < n for e in it['ev']): problems.append(f'{where} {i}: ev must be line numbers')
+    else:
+        if not isinstance(it.get('ev'), str) or it['ev'] not in it.get('text', ''): problems.append(f'{where} {i}: ev text not found in passage')
+
+for f in man['listening']:
+    for it in load(f)['items']: item(it, 'listening', f)
+for f in man['reading']:
+    for it in load(f)['items']: item(it, 'reading', f)
+pl = load(man['placement'])
+for it in pl['listening']: item(it, 'listening', 'placement')
+for it in pl['reading']: item(it, 'reading', 'placement')
+mock_ids = set()
+for f in man['mocks']:
+    m = load(f)
+    if m.get('id') in mock_ids: problems.append(f'{f}: duplicate mock id {m.get("id")}')
+    mock_ids.add(m.get('id'))
+    for sec in ['listening', 'reading']:
+        lv = [x.get('lvl') for x in m.get(sec, [])]
+        if lv != LAYOUT: problems.append(f'{f} {sec}: must be 39 questions in level order 4 A1, 6 A2, 9 B1, 10 B2, 6 C1, 4 C2')
+        for it in m.get(sec, []): item(it, sec, f)
+    if len(m.get('writing', [])) != 3 or len(m.get('speaking', [])) != 3: problems.append(f'{f}: needs 3 writing and 3 speaking tasks')
+for i, n in ids.items():
+    if n > 1: problems.append(f'duplicate id {i}')
+w = load(man['words']); wid = collections.Counter(x['id'] for x in w['words'])
+problems += [f'duplicate word id {i}' for i, n in wid.items() if n > 1]
+problems += [f'word {x["id"]}: missing field' for x in w['words'] if not all(x.get(k) for k in ['fr', 'en', 'pron', 'qc', 'ex', 'exEn', 'pack'])]
+
+print('PASS' if not problems else 'PROBLEMS:\n' + '\n'.join(problems))
+print(f'{sum(len(load(f)["items"]) for f in man["listening"])} listening, {sum(len(load(f)["items"]) for f in man["reading"])} reading practice, {len(man["mocks"])} mocks, {len(w["words"])} words')
+sys.exit(1 if problems else 0)
