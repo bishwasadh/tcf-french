@@ -1,0 +1,265 @@
+{
+ "tasks": [
+  {
+   "id": "t1",
+   "short": "Task 1",
+   "name": "Task 1 · Introduce yourself",
+   "info": "2 minutes, no preparation. Talk about yourself; the examiner may ask follow-up questions.",
+   "model": {
+    "fr": "Bonjour ! Je m'appelle [prénom]. J'ai [âge] ans et je viens de [pays]. J'habite à [ville] depuis [nombre] ans. Je travaille comme [métier]. J'apprends le français parce que je veux vivre et travailler en français au Canada. Dans mes temps libres, j'aime [loisir] et passer du temps avec ma famille. Merci !",
+    "en": "Hello! My name is… I'm … years old and I come from… I've lived in … for … years. I work as a… I'm learning French because I want to live and work in French in Canada. In my free time, I like … and spending time with my family. Thank you!"
+   },
+   "phrases": [
+    {
+     "id": "t1-01",
+     "fr": "Je m'appelle Sam et j'ai trente ans.",
+     "en": "My name is Sam and I'm thirty."
+    },
+    {
+     "id": "t1-02",
+     "fr": "Je viens du Mexique.",
+     "en": "I come from Mexico."
+    },
+    {
+     "id": "t1-03",
+     "fr": "J'habite à Toronto depuis trois ans.",
+     "en": "I've lived in Toronto for three years."
+    },
+    {
+     "id": "t1-04",
+     "fr": "Je suis marié et j'ai deux enfants.",
+     "en": "I'm married and I have two children."
+    },
+    {
+     "id": "t1-05",
+     "fr": "Je travaille comme cuisinier dans un restaurant.",
+     "en": "I work as a cook in a restaurant."
+    },
+    {
+     "id": "t1-06",
+     "fr": "Je suis étudiant en informatique.",
+     "en": "I'm a computer science student."
+    },
+    {
+     "id": "t1-07",
+     "fr": "J'apprends le français depuis deux mois.",
+     "en": "I've been learning French for two months."
+    },
+    {
+     "id": "t1-08",
+     "fr": "J'apprends le français parce que je veux travailler au Canada.",
+     "en": "I'm learning French because I want to work in Canada."
+    },
+    {
+     "id": "t1-09",
+     "fr": "Dans mes temps libres, j'aime cuisiner et regarder des films.",
+     "en": "In my free time, I like cooking and watching movies."
+    },
+    {
+     "id": "t1-10",
+     "fr": "Le week-end, je fais du sport avec mes amis.",
+     "en": "On weekends, I play sports with my friends."
+    },
+    {
+     "id": "t1-11",
+     "fr": "Mon objectif, c'est d'obtenir le niveau cinq.",
+     "en": "My goal is to reach level five."
+    },
+    {
+     "id": "t1-12",
+     "fr": "Plus tard, je voudrais travailler dans un bureau.",
+     "en": "Later, I would like to work in an office."
+    },
+    {
+     "id": "t1-13",
+     "fr": "J'aime le Canada parce que les gens sont accueillants.",
+     "en": "I like Canada because people are welcoming."
+    },
+    {
+     "id": "t1-14",
+     "fr": "Pouvez-vous répéter la question, s'il vous plaît ?",
+     "en": "Can you repeat the question, please?"
+    },
+    {
+     "id": "t1-15",
+     "fr": "Pouvez-vous parler un peu plus lentement ?",
+     "en": "Can you speak a little more slowly?"
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "short": "Task 2",
+   "name": "Task 2 · Ask questions (role-play)",
+   "info": "5 min 30 s, including 2 minutes of preparation. You get a situation and ask the examiner questions. Always use 'vous'. Mix the 3 ways of asking.",
+   "model": {
+    "fr": "Bonjour, j'aimerais avoir des renseignements sur le cours de cuisine. Quels sont les horaires ? Est-ce que le cours est pour les débutants ? Combien coûte l'inscription ? Faut-il apporter du matériel ? Merci beaucoup, bonne journée !",
+    "en": "Hello, I'd like some information about the cooking class. What's the schedule? Is the class for beginners? How much is registration? Do I need to bring equipment? Thank you very much, have a good day!"
+   },
+   "phrases": [
+    {
+     "id": "t2-01",
+     "fr": "Bonjour, j'aimerais avoir quelques renseignements, s'il vous plaît.",
+     "en": "Hello, I'd like some information, please."
+    },
+    {
+     "id": "t2-02",
+     "fr": "Est-ce que vous êtes ouverts le dimanche ?",
+     "en": "Are you open on Sundays? ('est-ce que' form)"
+    },
+    {
+     "id": "t2-03",
+     "fr": "Vous êtes ouverts le dimanche ?",
+     "en": "You're open on Sundays? (rising voice)"
+    },
+    {
+     "id": "t2-04",
+     "fr": "Êtes-vous ouverts le dimanche ?",
+     "en": "Are you open on Sundays? (inverted, more formal)"
+    },
+    {
+     "id": "t2-05",
+     "fr": "Combien coûte l'inscription ?",
+     "en": "How much is registration?"
+    },
+    {
+     "id": "t2-06",
+     "fr": "À quelle heure commence le cours ?",
+     "en": "What time does the class start?"
+    },
+    {
+     "id": "t2-07",
+     "fr": "Combien de temps dure le cours ?",
+     "en": "How long does the class last?"
+    },
+    {
+     "id": "t2-08",
+     "fr": "Où se trouve le centre, exactement ?",
+     "en": "Where exactly is the centre?"
+    },
+    {
+     "id": "t2-09",
+     "fr": "Est-ce qu'il y a un rabais pour les étudiants ?",
+     "en": "Is there a student discount?"
+    },
+    {
+     "id": "t2-10",
+     "fr": "Qu'est-ce qu'il faut apporter ?",
+     "en": "What do I need to bring?"
+    },
+    {
+     "id": "t2-11",
+     "fr": "Comment est-ce que je peux payer ?",
+     "en": "How can I pay?"
+    },
+    {
+     "id": "t2-12",
+     "fr": "Faut-il réserver à l'avance ?",
+     "en": "Do I need to book ahead?"
+    },
+    {
+     "id": "t2-13",
+     "fr": "Pourriez-vous me donner plus de détails ?",
+     "en": "Could you give me more details?"
+    },
+    {
+     "id": "t2-14",
+     "fr": "Est-ce que je peux annuler si je ne peux pas venir ?",
+     "en": "Can I cancel if I can't come?"
+    },
+    {
+     "id": "t2-15",
+     "fr": "Merci beaucoup pour ces informations. Bonne journée !",
+     "en": "Thanks a lot for the information. Have a good day!"
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "short": "Task 3",
+   "name": "Task 3 · Give your opinion",
+   "info": "4 min 30 s, no preparation. Give your opinion on a question and defend it with reasons and examples.",
+   "model": {
+    "fr": "À mon avis, il est préférable de vivre en ville. D'abord, il y a plus d'emplois et de services. Ensuite, on n'a pas besoin de voiture grâce au transport en commun. Bien sûr, la campagne est plus calme, mais pour moi, la ville offre plus de possibilités. En conclusion, je préfère la ville.",
+    "en": "In my opinion, it's better to live in the city. First, there are more jobs and services. Next, you don't need a car thanks to public transit. Of course, the countryside is quieter, but for me the city offers more opportunities. In conclusion, I prefer the city."
+   },
+   "phrases": [
+    {
+     "id": "t3-01",
+     "fr": "À mon avis, c'est une bonne idée.",
+     "en": "In my opinion, it's a good idea."
+    },
+    {
+     "id": "t3-02",
+     "fr": "Je pense que c'est important parce que…",
+     "en": "I think it's important because…"
+    },
+    {
+     "id": "t3-03",
+     "fr": "D'abord… Ensuite… Enfin…",
+     "en": "First… Next… Finally…"
+    },
+    {
+     "id": "t3-04",
+     "fr": "Par exemple, dans ma ville…",
+     "en": "For example, in my city…"
+    },
+    {
+     "id": "t3-05",
+     "fr": "D'un côté… mais de l'autre côté…",
+     "en": "On one hand… but on the other hand…"
+    },
+    {
+     "id": "t3-06",
+     "fr": "Je suis d'accord avec cette idée.",
+     "en": "I agree with this idea."
+    },
+    {
+     "id": "t3-07",
+     "fr": "Je ne suis pas d'accord, parce que…",
+     "en": "I don't agree, because…"
+    },
+    {
+     "id": "t3-08",
+     "fr": "Il y a des avantages et des inconvénients.",
+     "en": "There are advantages and disadvantages."
+    },
+    {
+     "id": "t3-09",
+     "fr": "Le principal avantage, c'est que…",
+     "en": "The main advantage is that…"
+    },
+    {
+     "id": "t3-10",
+     "fr": "Le problème, c'est que…",
+     "en": "The problem is that…"
+    },
+    {
+     "id": "t3-11",
+     "fr": "Cependant, il faut faire attention.",
+     "en": "However, we have to be careful."
+    },
+    {
+     "id": "t3-12",
+     "fr": "Dans mon pays, c'est différent.",
+     "en": "In my country, it's different."
+    },
+    {
+     "id": "t3-13",
+     "fr": "C'est une bonne question. Laissez-moi réfléchir.",
+     "en": "That's a good question. Let me think."
+    },
+    {
+     "id": "t3-14",
+     "fr": "Pour conclure, je dirais que…",
+     "en": "To conclude, I would say that…"
+    },
+    {
+     "id": "t3-15",
+     "fr": "Donc, pour moi, c'est la meilleure solution.",
+     "en": "So, for me, it's the best solution."
+    }
+   ]
+  }
+ ]
+}

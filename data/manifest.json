@@ -1,0 +1,9 @@
+{
+ "words": "data/words.json",
+ "placement": "data/placement.json",
+ "speaking": "data/speaking.json",
+ "writing": "data/writing.json",
+ "listening": ["data/listening-1.json"],
+ "reading": ["data/reading-1.json"],
+ "mocks": ["data/mock-1.json"]
+}

@@ -1,0 +1,621 @@
+{
+ "batch": 1,
+ "items": [
+  {
+   "id": "R1-001",
+   "lvl": "A1",
+   "kind": "panneau",
+   "tag": "number",
+   "text": "PISCINE MUNICIPALE — Horaire d'hiver\nLundi au vendredi : 6 h – 21 h\nSamedi et dimanche : 9 h – 17 h",
+   "q": "À quelle heure ouvre la piscine le samedi ?",
+   "ch": [
+    "21 h",
+    "9 h",
+    "17 h",
+    "6 h"
+   ],
+   "a": 1,
+   "ev": "Samedi et dimanche : 9 h – 17 h",
+   "why": [
+    "21 h is weekday closing.",
+    "Weekends open at 9 h.",
+    "17 h is closing time.",
+    "6 h is for weekdays."
+   ]
+  },
+  {
+   "id": "R1-002",
+   "lvl": "A1",
+   "kind": "message",
+   "tag": "detail",
+   "text": "Bonjour Karim,\nLe cours de ce soir est annulé. Le professeur est malade.\nÀ jeudi !\nSonia",
+   "q": "Pourquoi le cours est-il annulé ?",
+   "ch": [
+    "Sonia est en vacances.",
+    "Il neige.",
+    "La salle est fermée.",
+    "Le professeur est malade."
+   ],
+   "a": 3,
+   "ev": "Le professeur est malade.",
+   "why": [
+    "Not mentioned.",
+    "Weather isn't mentioned.",
+    "Not mentioned.",
+    "'Le professeur est malade'."
+   ]
+  },
+  {
+   "id": "R1-003",
+   "lvl": "A1",
+   "kind": "panneau",
+   "tag": "vocab",
+   "text": "DÉFENSE DE FUMER\nAmende : 250 $",
+   "q": "Que dit ce panneau ?",
+   "ch": [
+    "Il faut payer pour entrer.",
+    "Les cigarettes coûtent 250 $.",
+    "On peut fumer ici.",
+    "Il est interdit de fumer."
+   ],
+   "a": 3,
+   "ev": "DÉFENSE DE FUMER",
+   "why": [
+    "The fine is for smoking, not entry.",
+    "$250 is the fine ('amende').",
+    "'Défense de' = forbidden.",
+    "'Défense de fumer' = no smoking."
+   ]
+  },
+  {
+   "id": "R1-004",
+   "lvl": "A1",
+   "kind": "menu",
+   "tag": "detail",
+   "text": "CAFÉ CHEZ LILI — Menu du midi : 14,95 $\nSoupe du jour\nSandwich au poulet ou salade César\nCafé ou thé",
+   "q": "Qu'est-ce qui est compris dans le menu du midi ?",
+   "ch": [
+    "Un dessert et un café",
+    "Une soupe, un plat et une boisson",
+    "Seulement un sandwich",
+    "Deux plats principaux"
+   ],
+   "a": 1,
+   "ev": "Soupe du jour",
+   "why": [
+    "No dessert is listed.",
+    "Soup + sandwich or salad + coffee or tea.",
+    "There's also soup and a drink.",
+    "It's one dish: sandwich OR salad."
+   ]
+  },
+  {
+   "id": "R1-005",
+   "lvl": "A1",
+   "kind": "annonce",
+   "tag": "vocab",
+   "text": "PERDU : petit chat gris, répond au nom de Minou.\nRécompense !\nAppelez Julie : 418 555-0145",
+   "q": "Qu'est-ce que Julie cherche ?",
+   "ch": [
+    "Un chat",
+    "Un travail",
+    "Un appartement",
+    "Un chien"
+   ],
+   "a": 0,
+   "ev": "PERDU : petit chat gris",
+   "why": [
+    "'Perdu : petit chat gris' = lost little grey cat.",
+    "Not mentioned.",
+    "Not mentioned.",
+    "It's a cat."
+   ]
+  },
+  {
+   "id": "R1-006",
+   "lvl": "A1",
+   "kind": "texto",
+   "tag": "detail",
+   "text": "Je suis dans l'autobus. J'arrive dans 10 minutes. Commande-moi un café !\nMax",
+   "q": "Que demande Max ?",
+   "ch": [
+    "Qu'on l'appelle",
+    "Qu'on commande un café pour lui",
+    "Qu'on l'attende à l'arrêt",
+    "Qu'on vienne le chercher"
+   ],
+   "a": 1,
+   "ev": "Commande-moi un café !",
+   "why": [
+    "Not mentioned.",
+    "'Commande-moi un café' = order me a coffee.",
+    "Not mentioned.",
+    "He's taking the bus."
+   ]
+  },
+  {
+   "id": "R1-007",
+   "lvl": "A2",
+   "kind": "courriel",
+   "tag": "detail",
+   "text": "Objet : Fête de quartier\nBonjour à tous,\nLa fête de quartier aura lieu le samedi 14 juin au parc Lafontaine, de 11 h à 16 h. Apportez un plat à partager ! Il y aura des jeux pour les enfants et de la musique.\nLe comité des résidents",
+   "q": "Que doivent apporter les participants ?",
+   "ch": [
+    "De la nourriture à partager",
+    "De la musique",
+    "Des jeux",
+    "De l'argent"
+   ],
+   "a": 0,
+   "ev": "Apportez un plat à partager !",
+   "why": [
+    "'Un plat à partager' = a dish to share.",
+    "Music will be provided.",
+    "Games will be provided.",
+    "Money isn't mentioned."
+   ]
+  },
+  {
+   "id": "R1-008",
+   "lvl": "A2",
+   "kind": "annonce",
+   "tag": "detail",
+   "text": "Le restaurant Le Bon Goût cherche serveur ou serveuse.\nTemps partiel, soirs et fins de semaine.\nExpérience non nécessaire. Formation offerte.\nEnvoyez votre CV à emplois@bongout.ca",
+   "q": "Quelle phrase est vraie ?",
+   "ch": [
+    "Le restaurant forme les nouveaux employés.",
+    "Il faut de l'expérience.",
+    "Il faut se présenter en personne.",
+    "Le poste est à temps plein."
+   ],
+   "a": 0,
+   "ev": "Formation offerte.",
+   "why": [
+    "'Formation offerte' = training provided.",
+    "'Expérience non nécessaire'.",
+    "You send your CV by email.",
+    "It's 'temps partiel'."
+   ]
+  },
+  {
+   "id": "R1-009",
+   "lvl": "A2",
+   "kind": "avis",
+   "tag": "gist",
+   "text": "Avis aux locataires\nL'eau sera coupée le mardi 8 octobre de 9 h à 13 h pour des réparations. Merci de votre compréhension.\nLa gestion",
+   "q": "Pourquoi l'eau sera-t-elle coupée ?",
+   "ch": [
+    "Pour des réparations",
+    "Pour un nettoyage",
+    "Pour économiser",
+    "À cause du froid"
+   ],
+   "a": 0,
+   "ev": "pour des réparations",
+   "why": [
+    "'Pour des réparations'.",
+    "Not mentioned.",
+    "Not mentioned.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "R1-010",
+   "lvl": "A2",
+   "kind": "carte postale",
+   "tag": "detail",
+   "text": "Chère maman,\nQuébec est magnifique ! Il fait froid, mais on a visité le Château Frontenac et le Vieux-Port. Demain, on va voir les chutes Montmorency. On rentre dimanche.\nBisous, Léa",
+   "q": "Qu'est-ce que Léa va faire demain ?",
+   "ch": [
+    "Visiter le Château Frontenac",
+    "Aller au Vieux-Port",
+    "Rentrer à la maison",
+    "Voir des chutes"
+   ],
+   "a": 3,
+   "ev": "Demain, on va voir les chutes Montmorency.",
+   "why": [
+    "Already done ('on a visité').",
+    "Already done.",
+    "They go home on Sunday.",
+    "'Demain… les chutes' = waterfalls tomorrow."
+   ]
+  },
+  {
+   "id": "R1-011",
+   "lvl": "A2",
+   "kind": "étiquette",
+   "tag": "vocab",
+   "text": "Chandail en laine\nLaver à la main à l'eau froide.\nNe pas mettre dans la sécheuse.\nSécher à plat.",
+   "q": "Comment faut-il sécher ce chandail ?",
+   "ch": [
+    "Suspendu",
+    "À plat",
+    "Dans la sécheuse",
+    "Au soleil"
+   ],
+   "a": 1,
+   "ev": "Sécher à plat.",
+   "why": [
+    "Not mentioned; it says flat.",
+    "'Sécher à plat' = dry flat.",
+    "'Ne pas mettre dans la sécheuse'.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "R1-012",
+   "lvl": "A2",
+   "kind": "courriel",
+   "tag": "detail",
+   "text": "Bonjour M. Dubois,\nVotre commande n° 4521 est prête. Vous pouvez venir la chercher au magasin du lundi au vendredi, entre 10 h et 18 h. N'oubliez pas votre reçu.\nService à la clientèle",
+   "q": "Que doit apporter M. Dubois ?",
+   "ch": [
+    "Une pièce d'identité",
+    "Sa carte de crédit",
+    "Son reçu",
+    "Son numéro de téléphone"
+   ],
+   "a": 2,
+   "ev": "N'oubliez pas votre reçu.",
+   "why": [
+    "Not mentioned.",
+    "Not mentioned.",
+    "'N'oubliez pas votre reçu'.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "R1-013",
+   "lvl": "A2",
+   "kind": "annonce",
+   "tag": "number",
+   "text": "Cours de cuisine pour débutants\nTous les mercredis, de 18 h 30 à 20 h 30\n8 semaines — 160 $\nInscription au centre communautaire avant le 15 septembre",
+   "q": "Combien coûte une séance de cours ?",
+   "ch": [
+    "20 $",
+    "8 $",
+    "30 $",
+    "160 $"
+   ],
+   "a": 0,
+   "ev": "8 semaines — 160 $",
+   "why": [
+    "$160 ÷ 8 classes = $20.",
+    "8 is the number of weeks.",
+    "Not right: 160 ÷ 8 = 20.",
+    "$160 is for all 8 weeks."
+   ]
+  },
+  {
+   "id": "R1-014",
+   "lvl": "A2",
+   "kind": "courriel",
+   "tag": "gist",
+   "text": "Salut Thomas,\nMerci pour l'invitation ! Malheureusement, je ne pourrai pas venir samedi, je travaille toute la journée. Est-ce qu'on pourrait se voir dimanche à la place ?\nÀ bientôt,\nAïcha",
+   "q": "Que propose Aïcha ?",
+   "ch": [
+    "De se voir un autre jour",
+    "D'annuler la rencontre",
+    "De travailler ensemble",
+    "De venir plus tard samedi"
+   ],
+   "a": 0,
+   "ev": "Est-ce qu'on pourrait se voir dimanche à la place ?",
+   "why": [
+    "'Dimanche à la place' = Sunday instead.",
+    "She proposes another day.",
+    "Not mentioned.",
+    "She works all day Saturday."
+   ]
+  },
+  {
+   "id": "R1-015",
+   "lvl": "A2",
+   "kind": "horaire",
+   "tag": "detail",
+   "text": "Bibliothèque Saint-Laurent\nNouvel horaire à partir du 1er janvier :\nmardi au vendredi : 10 h – 20 h\nsamedi : 10 h – 17 h\ndimanche et lundi : fermé",
+   "q": "Quel jour la bibliothèque est-elle fermée ?",
+   "ch": [
+    "Le mardi",
+    "Le vendredi",
+    "Le samedi",
+    "Le lundi"
+   ],
+   "a": 3,
+   "ev": "dimanche et lundi : fermé",
+   "why": [
+    "Open Tuesday.",
+    "Open Friday.",
+    "Open Saturday until 17 h.",
+    "'Dimanche et lundi : fermé'."
+   ]
+  },
+  {
+   "id": "R1-016",
+   "lvl": "B1",
+   "kind": "article",
+   "tag": "detail",
+   "text": "Le vélo d'hiver gagne du terrain\nDe plus en plus de Montréalais utilisent leur vélo toute l'année, même en janvier. La ville déneige maintenant plusieurs pistes cyclables en priorité. Selon les cyclistes, le plus difficile n'est pas le froid, mais la glace et le manque de stationnements pour vélos.",
+   "q": "Selon les cyclistes, quelle est la principale difficulté ?",
+   "ch": [
+    "Le prix des vélos",
+    "La glace et le manque de stationnements",
+    "Les voitures",
+    "Le froid"
+   ],
+   "a": 1,
+   "ev": "le plus difficile n'est pas le froid, mais la glace et le manque de stationnements pour vélos",
+   "why": [
+    "Not mentioned.",
+    "Ice and lack of bike parking.",
+    "Not mentioned.",
+    "'Pas le froid' = not the cold."
+   ]
+  },
+  {
+   "id": "R1-017",
+   "lvl": "B1",
+   "kind": "courriel",
+   "tag": "gist",
+   "text": "Madame, Monsieur,\nJe vous écris au sujet de la facture n° 8832. Un montant de 45 $ pour « frais de livraison » y figure, alors que la livraison devait être gratuite selon votre publicité. Je vous demande donc de corriger cette erreur.\nCordialement,\nP. Nguyen",
+   "q": "Pourquoi P. Nguyen écrit-il ?",
+   "ch": [
+    "Pour contester des frais",
+    "Pour se plaindre d'un retard",
+    "Pour annuler sa commande",
+    "Pour commander un produit"
+   ],
+   "a": 0,
+   "ev": "Je vous demande donc de corriger cette erreur.",
+   "why": [
+    "He disputes a $45 delivery fee.",
+    "No delay is mentioned.",
+    "He asks for a correction, not a cancellation.",
+    "The order already exists."
+   ]
+  },
+  {
+   "id": "R1-018",
+   "lvl": "B1",
+   "kind": "avis",
+   "tag": "inference",
+   "text": "Collecte des encombrants\nLes gros objets (meubles, matelas, électroménagers) sont ramassés le premier lundi du mois. Placez-les en bordure de rue la veille au soir, après 19 h. Les pneus et les produits dangereux ne sont pas acceptés.",
+   "q": "Quand faut-il sortir ses vieux meubles ?",
+   "ch": [
+    "N'importe quel jour",
+    "Le mardi matin",
+    "Le dimanche soir avant la collecte",
+    "Le premier lundi, à 19 h"
+   ],
+   "a": 2,
+   "ev": "Placez-les en bordure de rue la veille au soir, après 19 h.",
+   "why": [
+    "Only before pickup day.",
+    "Pickup is Monday.",
+    "'La veille au soir' of Monday = Sunday evening.",
+    "Pickup is Monday; you put them out the evening before."
+   ]
+  },
+  {
+   "id": "R1-019",
+   "lvl": "B1",
+   "kind": "témoignage",
+   "tag": "gist",
+   "text": "Quand je suis arrivée au Canada, je ne parlais pas un mot de français. J'ai suivi des cours le soir pendant deux ans, tout en travaillant. Aujourd'hui, je travaille comme éducatrice dans une garderie à Sherbrooke. Mon conseil : n'ayez pas peur de faire des erreurs, c'est comme ça qu'on apprend.",
+   "q": "Quel conseil donne la personne ?",
+   "ch": [
+    "Étudier seulement le jour",
+    "Ne pas avoir peur de se tromper",
+    "Aller vivre à Sherbrooke",
+    "Travailler dans une garderie"
+   ],
+   "a": 1,
+   "ev": "n'ayez pas peur de faire des erreurs",
+   "why": [
+    "She studied in the evening.",
+    "'N'ayez pas peur de faire des erreurs'.",
+    "That's where she lives.",
+    "That's her job, not advice."
+   ]
+  },
+  {
+   "id": "R1-020",
+   "lvl": "B1",
+   "kind": "règlement",
+   "tag": "detail",
+   "text": "Règlement de la salle d'entraînement\n— Les serviettes sont obligatoires.\n— Essuyez les appareils après utilisation.\n— Les moins de 16 ans doivent être accompagnés d'un adulte.\n— Durée maximale sur les appareils de cardio : 30 minutes lorsque d'autres personnes attendent.",
+   "q": "Que doit faire un utilisateur si d'autres personnes attendent un appareil de cardio ?",
+   "ch": [
+    "Limiter son temps à 30 minutes",
+    "Demander à un employé",
+    "Partir immédiatement",
+    "Essuyer l'appareil seulement"
+   ],
+   "a": 0,
+   "ev": "Durée maximale sur les appareils de cardio : 30 minutes lorsque d'autres personnes attendent.",
+   "why": [
+    "30 minutes maximum when others wait.",
+    "Not mentioned.",
+    "Not immediately: up to 30 minutes.",
+    "Wiping is always required, but that's not the rule asked about."
+   ]
+  },
+  {
+   "id": "R1-021",
+   "lvl": "B1",
+   "kind": "article",
+   "tag": "detail",
+   "text": "Les épiceries zéro déchet se multiplient\nDans ces commerces, les clients apportent leurs propres contenants pour acheter du riz, des pâtes ou de l'huile au poids. Les prix sont parfois plus élevés qu'au supermarché, mais les clients disent apprécier de n'acheter que la quantité dont ils ont besoin.",
+   "q": "Qu'apprécient les clients ?",
+   "ch": [
+    "La livraison",
+    "Les prix bas",
+    "Pouvoir acheter la quantité exacte voulue",
+    "Les emballages"
+   ],
+   "a": 2,
+   "ev": "les clients disent apprécier de n'acheter que la quantité dont ils ont besoin",
+   "why": [
+    "Not mentioned.",
+    "Prices are sometimes higher.",
+    "Buying only the amount they need.",
+    "They bring their own containers."
+   ]
+  },
+  {
+   "id": "R1-022",
+   "lvl": "B1",
+   "kind": "lettre",
+   "tag": "detail",
+   "text": "Chers parents,\nLa sortie au Biodôme prévue le 12 mai est reportée au 19 mai en raison des travaux au musée. Le coût reste le même (15 $). Les enfants doivent apporter leur dîner et une bouteille d'eau.\nL'équipe de l'école",
+   "q": "Qu'est-ce qui change ?",
+   "ch": [
+    "Le lieu de la sortie",
+    "Le prix de la sortie",
+    "Le repas",
+    "La date de la sortie"
+   ],
+   "a": 3,
+   "ev": "est reportée au 19 mai",
+   "why": [
+    "Still the Biodôme.",
+    "'Le coût reste le même'.",
+    "Lunch was always brought from home.",
+    "Moved from May 12 to May 19."
+   ]
+  },
+  {
+   "id": "R1-023",
+   "lvl": "B1",
+   "kind": "publicité",
+   "tag": "detail",
+   "text": "Forfait mobile Évasion\n35 $/mois — 20 Go de données — appels et textos illimités au Canada\nAucun contrat. Frais d'activation : 0 $ (offre valable jusqu'au 31 mars).\nLes appels vers les États-Unis sont facturés 0,25 $ la minute.",
+   "q": "Qu'est-ce qui coûte de l'argent en plus du forfait ?",
+   "ch": [
+    "Les appels vers les États-Unis",
+    "Les textos au Canada",
+    "L'activation",
+    "Les données jusqu'à 20 Go"
+   ],
+   "a": 0,
+   "ev": "Les appels vers les États-Unis sont facturés 0,25 $ la minute.",
+   "why": [
+    "25¢ a minute to the U.S.",
+    "Unlimited in Canada.",
+    "$0 until March 31.",
+    "Included up to 20 GB."
+   ]
+  },
+  {
+   "id": "R1-024",
+   "lvl": "B1",
+   "kind": "forum",
+   "tag": "detail",
+   "text": "Bonjour à tous ! Je déménage à Québec en août et je cherche un quartier tranquille, proche des écoles et bien desservi par l'autobus. Je n'aurai pas de voiture. Vos suggestions ?\n— Mélanie",
+   "q": "Quel critère est important pour Mélanie ?",
+   "ch": [
+    "Un grand stationnement",
+    "Les restaurants",
+    "Être près du centre-ville",
+    "Le transport en commun"
+   ],
+   "a": 3,
+   "ev": "bien desservi par l'autobus",
+   "why": [
+    "She won't have a car.",
+    "Not mentioned.",
+    "Not mentioned.",
+    "'Bien desservi par l'autobus' = good bus service."
+   ]
+  },
+  {
+   "id": "R1-025",
+   "lvl": "B2",
+   "kind": "opinion",
+   "tag": "gist",
+   "text": "On vante souvent les mérites des applications d'apprentissage des langues. Elles rendent la pratique quotidienne facile et motivante. Mais elles risquent aussi de donner l'illusion du progrès : réussir des exercices de vocabulaire ne signifie pas qu'on peut tenir une conversation. Rien ne remplace l'échange réel avec d'autres personnes.",
+   "q": "Quelle est l'idée principale de l'auteur ?",
+   "ch": [
+    "Les conversations sont trop difficiles.",
+    "Les applications sont inutiles.",
+    "Les applications aident, mais ne suffisent pas.",
+    "Il faut apprendre le vocabulaire d'abord."
+   ],
+   "a": 2,
+   "ev": "Rien ne remplace l'échange réel avec d'autres personnes.",
+   "why": [
+    "Not said.",
+    "He says they help ('facile et motivante').",
+    "Helpful, but real conversation is irreplaceable.",
+    "Not the point."
+   ]
+  },
+  {
+   "id": "R1-026",
+   "lvl": "B2",
+   "kind": "article",
+   "tag": "detail",
+   "text": "La pénurie de main-d'œuvre pousse de nombreuses entreprises à revoir leurs pratiques. Certaines offrent désormais des horaires flexibles ou la possibilité de télétravailler, des avantages autrefois réservés aux cadres. D'autres misent sur la formation en entreprise pour recruter des candidats sans expérience.",
+   "q": "Selon le texte, comment certaines entreprises recrutent-elles ?",
+   "ch": [
+    "En réduisant les horaires",
+    "En formant elles-mêmes des personnes sans expérience",
+    "En augmentant tous les salaires",
+    "En recrutant uniquement des cadres"
+   ],
+   "a": 1,
+   "ev": "D'autres misent sur la formation en entreprise pour recruter des candidats sans expérience.",
+   "why": [
+    "Flexible, not reduced, schedules.",
+    "In-house training for people without experience.",
+    "Salaries aren't mentioned.",
+    "'Cadres' (managers) are mentioned for perks only."
+   ]
+  },
+  {
+   "id": "R1-027",
+   "lvl": "B2",
+   "kind": "courrier des lecteurs",
+   "tag": "inference",
+   "text": "Votre article sur les nouvelles pistes cyclables présentait uniquement le point de vue des cyclistes. Or, les commerçants de la rue Principale ont perdu une grande partie de leurs places de stationnement, et plusieurs constatent déjà une baisse de clientèle. Un journalisme équilibré aurait dû leur donner la parole.",
+   "q": "Que reproche le lecteur au journal ?",
+   "ch": [
+    "De ne pas avoir présenté l'avis des commerçants",
+    "D'avoir publié des chiffres faux",
+    "D'avoir oublié les piétons",
+    "D'être contre les pistes cyclables"
+   ],
+   "a": 0,
+   "ev": "Un journalisme équilibré aurait dû leur donner la parole.",
+   "why": [
+    "'Leur donner la parole' = let the merchants speak.",
+    "Numbers aren't questioned.",
+    "Pedestrians aren't mentioned.",
+    "The article only showed cyclists' side."
+   ]
+  },
+  {
+   "id": "R1-028",
+   "lvl": "B2",
+   "kind": "article",
+   "tag": "detail",
+   "text": "Faut-il interdire les devoirs au primaire ? Certaines écoles ont fait le pas, estimant que les devoirs creusent les inégalités entre les élèves qui ont de l'aide à la maison et ceux qui n'en ont pas. Leurs opposants répondent que les devoirs développent l'autonomie et permettent aux parents de suivre les apprentissages.",
+   "q": "Quel argument est avancé contre les devoirs ?",
+   "ch": [
+    "Ils développent l'autonomie.",
+    "Les parents n'aiment pas aider.",
+    "Ils prennent trop de temps.",
+    "Ils augmentent les inégalités entre élèves."
+   ],
+   "a": 3,
+   "ev": "estimant que les devoirs creusent les inégalités entre les élèves qui ont de l'aide à la maison et ceux qui n'en ont pas",
+   "why": [
+    "That's an argument FOR homework.",
+    "Not said.",
+    "Time isn't the argument.",
+    "'Creusent les inégalités' = widen inequalities."
+   ]
+  }
+ ]
+}

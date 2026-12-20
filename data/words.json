@@ -1,0 +1,1784 @@
+{
+ "packs": [
+  {
+   "id": "verbs",
+   "name": "20 key verbs"
+  },
+  {
+   "id": "basics",
+   "name": "Everyday basics"
+  },
+  {
+   "id": "daily",
+   "name": "Shopping & food"
+  },
+  {
+   "id": "work",
+   "name": "Work"
+  },
+  {
+   "id": "housing",
+   "name": "Housing"
+  },
+  {
+   "id": "health",
+   "name": "Health"
+  },
+  {
+   "id": "travel",
+   "name": "Travel & transport"
+  }
+ ],
+ "words": [
+  {
+   "id": "w-verbs-01",
+   "pack": "verbs",
+   "fr": "être — je suis",
+   "en": "to be — I am",
+   "pron": "ET-ruh / zhuh SWEE",
+   "qc": "In casual Quebec speech, 'je suis' often sounds like 'chu'.",
+   "ex": "Je suis au Canada depuis un an.",
+   "exEn": "I've been in Canada for a year."
+  },
+  {
+   "id": "w-verbs-02",
+   "pack": "verbs",
+   "fr": "avoir — j'ai",
+   "en": "to have — I have",
+   "pron": "ah-VWAR / zhay",
+   "qc": "Same in Quebec.",
+   "ex": "J'ai un rendez-vous demain matin.",
+   "exEn": "I have an appointment tomorrow morning."
+  },
+  {
+   "id": "w-verbs-03",
+   "pack": "verbs",
+   "fr": "aller — je vais",
+   "en": "to go — I go",
+   "pron": "ah-LAY / zhuh VAY",
+   "qc": "Casual Quebec: 'm'as' = 'je vais' for the future ('M'as y aller' = I'll go).",
+   "ex": "Je vais au travail en autobus.",
+   "exEn": "I go to work by bus."
+  },
+  {
+   "id": "w-verbs-04",
+   "pack": "verbs",
+   "fr": "faire — je fais",
+   "en": "to do, to make — I do",
+   "pron": "FAIR / zhuh FAY",
+   "qc": "Quebecers say 'faire l'épicerie' for doing the grocery shopping.",
+   "ex": "Je fais mes devoirs le soir.",
+   "exEn": "I do my homework in the evening."
+  },
+  {
+   "id": "w-verbs-05",
+   "pack": "verbs",
+   "fr": "pouvoir — je peux",
+   "en": "can, to be able — I can",
+   "pron": "poo-VWAR / zhuh PUH",
+   "qc": "Same in Quebec.",
+   "ex": "Est-ce que je peux payer par carte ?",
+   "exEn": "Can I pay by card?"
+  },
+  {
+   "id": "w-verbs-06",
+   "pack": "verbs",
+   "fr": "vouloir — je voudrais",
+   "en": "to want — I would like",
+   "pron": "voo-LWAR / zhuh voo-DRAY",
+   "qc": "'Je voudrais' is the polite way to ask for something, in Quebec too.",
+   "ex": "Je voudrais un café, s'il vous plaît.",
+   "exEn": "I would like a coffee, please."
+  },
+  {
+   "id": "w-verbs-07",
+   "pack": "verbs",
+   "fr": "devoir — je dois",
+   "en": "must, to have to — I must",
+   "pron": "duh-VWAR / zhuh DWAH",
+   "qc": "Same in Quebec.",
+   "ex": "Je dois travailler samedi.",
+   "exEn": "I have to work on Saturday."
+  },
+  {
+   "id": "w-verbs-08",
+   "pack": "verbs",
+   "fr": "savoir — je sais",
+   "en": "to know (a fact) — I know",
+   "pron": "sah-VWAR / zhuh SAY",
+   "qc": "Casual speech everywhere drops 'ne': 'Je sais pas.'",
+   "ex": "Je ne sais pas où est la gare.",
+   "exEn": "I don't know where the station is."
+  },
+  {
+   "id": "w-verbs-09",
+   "pack": "verbs",
+   "fr": "prendre — je prends",
+   "en": "to take — I take",
+   "pron": "PRAHN-druh / zhuh PRAHN",
+   "qc": "Same in Quebec.",
+   "ex": "Je prends l'autobus à huit heures.",
+   "exEn": "I take the bus at eight o'clock."
+  },
+  {
+   "id": "w-verbs-10",
+   "pack": "verbs",
+   "fr": "venir — je viens",
+   "en": "to come — I come",
+   "pron": "vuh-NEER / zhuh VYAN",
+   "qc": "Same in Quebec.",
+   "ex": "Je viens de Toronto.",
+   "exEn": "I come from Toronto."
+  },
+  {
+   "id": "w-verbs-11",
+   "pack": "verbs",
+   "fr": "dire — je dis",
+   "en": "to say — I say",
+   "pron": "DEER / zhuh DEE",
+   "qc": "In Quebec, 'dire' sounds like 'dzire' (d before i).",
+   "ex": "Qu'est-ce que vous dites ?",
+   "exEn": "What are you saying?"
+  },
+  {
+   "id": "w-verbs-12",
+   "pack": "verbs",
+   "fr": "parler — je parle",
+   "en": "to speak — I speak",
+   "pron": "par-LAY / zhuh PARL",
+   "qc": "Same in Quebec.",
+   "ex": "Je parle un peu français.",
+   "exEn": "I speak a little French."
+  },
+  {
+   "id": "w-verbs-13",
+   "pack": "verbs",
+   "fr": "mettre — je mets",
+   "en": "to put, to put on — I put",
+   "pron": "MET-ruh / zhuh MAY",
+   "qc": "Same in Quebec.",
+   "ex": "Je mets mon manteau, il fait froid.",
+   "exEn": "I'm putting on my coat, it's cold."
+  },
+  {
+   "id": "w-verbs-14",
+   "pack": "verbs",
+   "fr": "voir — je vois",
+   "en": "to see — I see",
+   "pron": "VWAR / zhuh VWAH",
+   "qc": "Same in Quebec.",
+   "ex": "Je vois le médecin jeudi.",
+   "exEn": "I'm seeing the doctor on Thursday."
+  },
+  {
+   "id": "w-verbs-15",
+   "pack": "verbs",
+   "fr": "trouver — je trouve",
+   "en": "to find — I find",
+   "pron": "troo-VAY / zhuh TROOV",
+   "qc": "'Je trouve que…' also means 'I think that…'.",
+   "ex": "Je trouve que c'est une bonne idée.",
+   "exEn": "I think it's a good idea."
+  },
+  {
+   "id": "w-verbs-16",
+   "pack": "verbs",
+   "fr": "donner — je donne",
+   "en": "to give — I give",
+   "pron": "doh-NAY / zhuh DON",
+   "qc": "Same in Quebec.",
+   "ex": "Je donne mon adresse à la secrétaire.",
+   "exEn": "I give my address to the secretary."
+  },
+  {
+   "id": "w-verbs-17",
+   "pack": "verbs",
+   "fr": "partir — je pars",
+   "en": "to leave — I leave",
+   "pron": "par-TEER / zhuh PAR",
+   "qc": "In Quebec, 'partir' sounds like 'par-TSEER'.",
+   "ex": "Je pars en vacances lundi.",
+   "exEn": "I'm leaving on vacation on Monday."
+  },
+  {
+   "id": "w-verbs-18",
+   "pack": "verbs",
+   "fr": "habiter — j'habite",
+   "en": "to live (somewhere) — I live",
+   "pron": "ah-bee-TAY / zhah-BEET",
+   "qc": "Quebecers also say 'rester' for 'to live': 'Je reste à Laval.'",
+   "ex": "J'habite dans un appartement.",
+   "exEn": "I live in an apartment."
+  },
+  {
+   "id": "w-verbs-19",
+   "pack": "verbs",
+   "fr": "travailler — je travaille",
+   "en": "to work — I work",
+   "pron": "trah-vah-YAY / zhuh trah-VYE",
+   "qc": "Same in Quebec.",
+   "ex": "Je travaille dans un restaurant.",
+   "exEn": "I work in a restaurant."
+  },
+  {
+   "id": "w-verbs-20",
+   "pack": "verbs",
+   "fr": "comprendre — je comprends",
+   "en": "to understand — I understand",
+   "pron": "kohm-PRAHN-druh / zhuh kohm-PRAHN",
+   "qc": "Same in Quebec.",
+   "ex": "Je ne comprends pas. Pouvez-vous répéter ?",
+   "exEn": "I don't understand. Can you repeat?"
+  },
+  {
+   "id": "w-basics-01",
+   "pack": "basics",
+   "fr": "bonjour",
+   "en": "hello",
+   "pron": "bohn-ZHOOR",
+   "qc": "In Quebec stores, 'Bonjour !' is also said when you leave (= have a good day).",
+   "ex": "Bonjour, comment allez-vous ?",
+   "exEn": "Hello, how are you?"
+  },
+  {
+   "id": "w-basics-02",
+   "pack": "basics",
+   "fr": "merci",
+   "en": "thank you",
+   "pron": "mair-SEE",
+   "qc": "In Quebec, people answer 'Bienvenue !' (France: 'De rien').",
+   "ex": "Merci pour votre aide.",
+   "exEn": "Thank you for your help."
+  },
+  {
+   "id": "w-basics-03",
+   "pack": "basics",
+   "fr": "bienvenue",
+   "en": "you're welcome / welcome",
+   "pron": "byan-vuh-NUE",
+   "qc": "In Quebec it's the usual reply to 'merci'.",
+   "ex": "— Merci ! — Bienvenue !",
+   "exEn": "— Thank you! — You're welcome!"
+  },
+  {
+   "id": "w-basics-04",
+   "pack": "basics",
+   "fr": "s'il vous plaît",
+   "en": "please",
+   "pron": "seel voo PLAY",
+   "qc": "Same in Quebec.",
+   "ex": "Un verre d'eau, s'il vous plaît.",
+   "exEn": "A glass of water, please."
+  },
+  {
+   "id": "w-basics-05",
+   "pack": "basics",
+   "fr": "excusez-moi",
+   "en": "excuse me",
+   "pron": "ex-kue-zay-MWAH",
+   "qc": "You'll also hear just 'Excusez !' in Quebec.",
+   "ex": "Excusez-moi, où est la sortie ?",
+   "exEn": "Excuse me, where is the exit?"
+  },
+  {
+   "id": "w-basics-06",
+   "pack": "basics",
+   "fr": "la semaine",
+   "en": "week",
+   "pron": "lah suh-MEN",
+   "qc": "Same in Quebec.",
+   "ex": "Je travaille cinq jours par semaine.",
+   "exEn": "I work five days a week."
+  },
+  {
+   "id": "w-basics-07",
+   "pack": "basics",
+   "fr": "la fin de semaine",
+   "en": "weekend",
+   "pron": "lah fan duh suh-MEN",
+   "qc": "Quebec word. France says 'le week-end'.",
+   "ex": "Qu'est-ce que vous faites en fin de semaine ?",
+   "exEn": "What are you doing on the weekend?"
+  },
+  {
+   "id": "w-basics-08",
+   "pack": "basics",
+   "fr": "aujourd'hui",
+   "en": "today",
+   "pron": "oh-zhoor-DWEE",
+   "qc": "Same in Quebec.",
+   "ex": "Aujourd'hui, il fait beau.",
+   "exEn": "Today the weather is nice."
+  },
+  {
+   "id": "w-basics-09",
+   "pack": "basics",
+   "fr": "demain",
+   "en": "tomorrow",
+   "pron": "duh-MAN",
+   "qc": "Same in Quebec.",
+   "ex": "À demain !",
+   "exEn": "See you tomorrow!"
+  },
+  {
+   "id": "w-basics-10",
+   "pack": "basics",
+   "fr": "hier",
+   "en": "yesterday",
+   "pron": "ee-YAIR",
+   "qc": "Same in Quebec.",
+   "ex": "Hier, j'ai travaillé tard.",
+   "exEn": "Yesterday I worked late."
+  },
+  {
+   "id": "w-basics-11",
+   "pack": "basics",
+   "fr": "maintenant",
+   "en": "now",
+   "pron": "mant-NAHN",
+   "qc": "Quebecers often say 'présentement' for 'right now'.",
+   "ex": "Je ne peux pas parler maintenant.",
+   "exEn": "I can't talk now."
+  },
+  {
+   "id": "w-basics-12",
+   "pack": "basics",
+   "fr": "tantôt",
+   "en": "earlier / later today",
+   "pron": "tahn-TOH",
+   "qc": "Very common in Quebec: 'À tantôt !' = see you later.",
+   "ex": "Je vous rappelle tantôt.",
+   "exEn": "I'll call you back later."
+  },
+  {
+   "id": "w-basics-13",
+   "pack": "basics",
+   "fr": "le matin",
+   "en": "morning",
+   "pron": "luh mah-TAN",
+   "qc": "Same in Quebec.",
+   "ex": "Je me lève tôt le matin.",
+   "exEn": "I get up early in the morning."
+  },
+  {
+   "id": "w-basics-14",
+   "pack": "basics",
+   "fr": "le soir",
+   "en": "evening",
+   "pron": "luh SWAR",
+   "qc": "Same in Quebec.",
+   "ex": "Le soir, j'étudie le français.",
+   "exEn": "In the evening I study French."
+  },
+  {
+   "id": "w-basics-15",
+   "pack": "basics",
+   "fr": "l'heure (f.)",
+   "en": "hour, time",
+   "pron": "LUHR",
+   "qc": "Same in Quebec.",
+   "ex": "Quelle heure est-il ?",
+   "exEn": "What time is it?"
+  },
+  {
+   "id": "w-basics-16",
+   "pack": "basics",
+   "fr": "le déjeuner",
+   "en": "breakfast",
+   "pron": "luh day-zhuh-NAY",
+   "qc": "Quebec: breakfast. In France it means lunch!",
+   "ex": "Je prends mon déjeuner à sept heures.",
+   "exEn": "I have breakfast at seven."
+  },
+  {
+   "id": "w-basics-17",
+   "pack": "basics",
+   "fr": "le dîner",
+   "en": "lunch",
+   "pron": "luh dee-NAY",
+   "qc": "Quebec: lunch (at noon). In France it means supper.",
+   "ex": "Le dîner est à midi.",
+   "exEn": "Lunch is at noon."
+  },
+  {
+   "id": "w-basics-18",
+   "pack": "basics",
+   "fr": "le souper",
+   "en": "supper",
+   "pron": "luh soo-PAY",
+   "qc": "Quebec word for the evening meal. France says 'le dîner'.",
+   "ex": "Le souper est prêt !",
+   "exEn": "Supper is ready!"
+  },
+  {
+   "id": "w-basics-19",
+   "pack": "basics",
+   "fr": "l'argent (m.)",
+   "en": "money",
+   "pron": "lar-ZHAHN",
+   "qc": "Same in Quebec.",
+   "ex": "Je n'ai pas assez d'argent.",
+   "exEn": "I don't have enough money."
+  },
+  {
+   "id": "w-basics-20",
+   "pack": "basics",
+   "fr": "le dollar",
+   "en": "dollar",
+   "pron": "luh doh-LAR",
+   "qc": "Casual Quebec: 'une piasse' = a dollar.",
+   "ex": "Ça coûte vingt dollars.",
+   "exEn": "It costs twenty dollars."
+  },
+  {
+   "id": "w-basics-21",
+   "pack": "basics",
+   "fr": "le cellulaire",
+   "en": "mobile phone",
+   "pron": "luh say-lue-LAIR",
+   "qc": "Quebec: 'le cellulaire' or 'le cell'. France: 'le portable'.",
+   "ex": "Mon cellulaire est déchargé.",
+   "exEn": "My phone's battery is dead."
+  },
+  {
+   "id": "w-basics-22",
+   "pack": "basics",
+   "fr": "le courriel",
+   "en": "email",
+   "pron": "luh koo-RYEL",
+   "qc": "Quebec/Canadian word. France often says 'le mail'.",
+   "ex": "Je vous envoie un courriel.",
+   "exEn": "I'll send you an email."
+  },
+  {
+   "id": "w-basics-23",
+   "pack": "basics",
+   "fr": "le nom",
+   "en": "name",
+   "pron": "luh NOHN",
+   "qc": "Same in Quebec.",
+   "ex": "Quel est votre nom ?",
+   "exEn": "What is your name?"
+  },
+  {
+   "id": "w-basics-24",
+   "pack": "basics",
+   "fr": "l'adresse (f.)",
+   "en": "address",
+   "pron": "lah-DRESS",
+   "qc": "Same in Quebec.",
+   "ex": "Quelle est votre adresse ?",
+   "exEn": "What is your address?"
+  },
+  {
+   "id": "w-basics-25",
+   "pack": "basics",
+   "fr": "le numéro de téléphone",
+   "en": "phone number",
+   "pron": "luh nue-may-ROH duh tay-lay-FON",
+   "qc": "People often say the 10 digits in small groups.",
+   "ex": "Quel est votre numéro de téléphone ?",
+   "exEn": "What is your phone number?"
+  },
+  {
+   "id": "w-basics-26",
+   "pack": "basics",
+   "fr": "la famille",
+   "en": "family",
+   "pron": "lah fah-MEE",
+   "qc": "Same in Quebec.",
+   "ex": "Ma famille habite à Toronto.",
+   "exEn": "My family lives in Toronto."
+  },
+  {
+   "id": "w-basics-27",
+   "pack": "basics",
+   "fr": "l'ami / l'amie",
+   "en": "friend",
+   "pron": "lah-MEE",
+   "qc": "Quebec: 'mon chum' = my boyfriend or buddy; 'ma blonde' = my girlfriend.",
+   "ex": "Je vais au cinéma avec un ami.",
+   "exEn": "I'm going to the movies with a friend."
+  },
+  {
+   "id": "w-basics-28",
+   "pack": "basics",
+   "fr": "c'est correct",
+   "en": "it's okay",
+   "pron": "say koh-REKT",
+   "qc": "Very common in Quebec. France: 'c'est bon', 'ça va'.",
+   "ex": "— Désolé ! — C'est correct.",
+   "exEn": "— Sorry! — It's okay."
+  },
+  {
+   "id": "w-basics-29",
+   "pack": "basics",
+   "fr": "d'accord",
+   "en": "okay, agreed",
+   "pron": "dah-KOR",
+   "qc": "Same in Quebec.",
+   "ex": "D'accord, à demain.",
+   "exEn": "Okay, see you tomorrow."
+  },
+  {
+   "id": "w-basics-30",
+   "pack": "basics",
+   "fr": "la journée",
+   "en": "day (all day long)",
+   "pron": "lah zhoor-NAY",
+   "qc": "'Bonne journée !' = have a good day.",
+   "ex": "Bonne journée !",
+   "exEn": "Have a good day!"
+  },
+  {
+   "id": "w-daily-01",
+   "pack": "daily",
+   "fr": "le dépanneur",
+   "en": "corner store",
+   "pron": "luh day-pah-NUHR",
+   "qc": "Quebec word ('le dép'). France: 'la supérette'.",
+   "ex": "Je vais au dépanneur acheter du lait.",
+   "exEn": "I'm going to the corner store to buy milk."
+  },
+  {
+   "id": "w-daily-02",
+   "pack": "daily",
+   "fr": "l'épicerie (f.)",
+   "en": "grocery store",
+   "pron": "lay-pees-REE",
+   "qc": "Quebec: 'faire l'épicerie' = do the groceries.",
+   "ex": "Je fais l'épicerie le samedi.",
+   "exEn": "I do the groceries on Saturday."
+  },
+  {
+   "id": "w-daily-03",
+   "pack": "daily",
+   "fr": "magasiner",
+   "en": "to shop",
+   "pron": "mah-gah-zee-NAY",
+   "qc": "Quebec verb. France: 'faire du shopping'.",
+   "ex": "On va magasiner cet après-midi.",
+   "exEn": "We're going shopping this afternoon."
+  },
+  {
+   "id": "w-daily-04",
+   "pack": "daily",
+   "fr": "le centre commercial",
+   "en": "shopping mall",
+   "pron": "luh sahn-truh koh-mair-SYAL",
+   "qc": "Quebec often says 'le centre d'achats'.",
+   "ex": "Le centre commercial ferme à vingt et une heures.",
+   "exEn": "The mall closes at 9 p.m."
+  },
+  {
+   "id": "w-daily-05",
+   "pack": "daily",
+   "fr": "le prix",
+   "en": "price",
+   "pron": "luh PREE",
+   "qc": "Same in Quebec.",
+   "ex": "Quel est le prix de ce manteau ?",
+   "exEn": "What's the price of this coat?"
+  },
+  {
+   "id": "w-daily-06",
+   "pack": "daily",
+   "fr": "coûter",
+   "en": "to cost",
+   "pron": "koo-TAY",
+   "qc": "Same in Quebec.",
+   "ex": "Ça coûte combien ?",
+   "exEn": "How much does it cost?"
+  },
+  {
+   "id": "w-daily-07",
+   "pack": "daily",
+   "fr": "la caisse",
+   "en": "checkout",
+   "pron": "lah KESS",
+   "qc": "In Quebec, 'la caisse' is also a credit union (bank).",
+   "ex": "Payez à la caisse, s'il vous plaît.",
+   "exEn": "Please pay at the checkout."
+  },
+  {
+   "id": "w-daily-08",
+   "pack": "daily",
+   "fr": "la facture",
+   "en": "bill, invoice",
+   "pron": "lah fak-TUER",
+   "qc": "In Quebec restaurants you'll hear 'la facture' as well as 'l'addition'.",
+   "ex": "Est-ce que je peux avoir la facture ?",
+   "exEn": "Can I have the bill?"
+  },
+  {
+   "id": "w-daily-09",
+   "pack": "daily",
+   "fr": "la carte de débit",
+   "en": "debit card",
+   "pron": "lah kart duh day-BEE",
+   "qc": "Interac debit is very common in Canada.",
+   "ex": "Vous payez par carte de débit ?",
+   "exEn": "Are you paying by debit card?"
+  },
+  {
+   "id": "w-daily-10",
+   "pack": "daily",
+   "fr": "le reçu",
+   "en": "receipt",
+   "pron": "luh ruh-SUE",
+   "qc": "Same in Quebec.",
+   "ex": "Voulez-vous votre reçu ?",
+   "exEn": "Do you want your receipt?"
+  },
+  {
+   "id": "w-daily-11",
+   "pack": "daily",
+   "fr": "le pain",
+   "en": "bread",
+   "pron": "luh PAN",
+   "qc": "Same in Quebec.",
+   "ex": "Je voudrais du pain frais.",
+   "exEn": "I'd like some fresh bread."
+  },
+  {
+   "id": "w-daily-12",
+   "pack": "daily",
+   "fr": "le lait",
+   "en": "milk",
+   "pron": "luh LAY",
+   "qc": "Same in Quebec.",
+   "ex": "Il n'y a plus de lait.",
+   "exEn": "There's no more milk."
+  },
+  {
+   "id": "w-daily-13",
+   "pack": "daily",
+   "fr": "le fromage",
+   "en": "cheese",
+   "pron": "luh froh-MAZH",
+   "qc": "Quebec: 'fromage en grains' = cheese curds (for poutine).",
+   "ex": "J'aime le fromage du Québec.",
+   "exEn": "I like Quebec cheese."
+  },
+  {
+   "id": "w-daily-14",
+   "pack": "daily",
+   "fr": "le poulet",
+   "en": "chicken",
+   "pron": "luh poo-LAY",
+   "qc": "Same in Quebec.",
+   "ex": "Je prends le poulet avec des frites.",
+   "exEn": "I'll have the chicken with fries."
+  },
+  {
+   "id": "w-daily-15",
+   "pack": "daily",
+   "fr": "les légumes (m.)",
+   "en": "vegetables",
+   "pron": "lay lay-GUEM",
+   "qc": "Same in Quebec.",
+   "ex": "Il faut manger plus de légumes.",
+   "exEn": "You should eat more vegetables."
+  },
+  {
+   "id": "w-daily-16",
+   "pack": "daily",
+   "fr": "la boisson",
+   "en": "drink",
+   "pron": "lah bwah-SOHN",
+   "qc": "Quebec also says 'le breuvage'.",
+   "ex": "Quelle boisson voulez-vous ?",
+   "exEn": "What drink would you like?"
+  },
+  {
+   "id": "w-daily-17",
+   "pack": "daily",
+   "fr": "la crème glacée",
+   "en": "ice cream",
+   "pron": "lah krem glah-SAY",
+   "qc": "Quebec word. France: 'la glace'.",
+   "ex": "Une crème glacée à la vanille, s'il vous plaît.",
+   "exEn": "A vanilla ice cream, please."
+  },
+  {
+   "id": "w-daily-18",
+   "pack": "daily",
+   "fr": "le blé d'Inde",
+   "en": "corn",
+   "pron": "luh blay DAND",
+   "qc": "Quebec word. France: 'le maïs'.",
+   "ex": "On mange du blé d'Inde en août.",
+   "exEn": "We eat corn in August."
+  },
+  {
+   "id": "w-daily-19",
+   "pack": "daily",
+   "fr": "les bas (m.)",
+   "en": "socks",
+   "pron": "lay BAH",
+   "qc": "Quebec word. France: 'les chaussettes'.",
+   "ex": "J'ai acheté des bas chauds.",
+   "exEn": "I bought warm socks."
+  },
+  {
+   "id": "w-daily-20",
+   "pack": "daily",
+   "fr": "la tuque",
+   "en": "winter hat",
+   "pron": "lah TUEK",
+   "qc": "Canadian word. France: 'le bonnet'.",
+   "ex": "Mettez votre tuque, il fait froid !",
+   "exEn": "Put on your hat, it's cold!"
+  },
+  {
+   "id": "w-work-01",
+   "pack": "work",
+   "fr": "le travail",
+   "en": "work, job",
+   "pron": "luh trah-VYE",
+   "qc": "Casual Quebec: 'la job' (feminine in Quebec).",
+   "ex": "Je cherche du travail.",
+   "exEn": "I'm looking for work."
+  },
+  {
+   "id": "w-work-02",
+   "pack": "work",
+   "fr": "l'emploi (m.)",
+   "en": "job, employment",
+   "pron": "lahn-PLWAH",
+   "qc": "Same in Quebec.",
+   "ex": "Il a trouvé un emploi à temps plein.",
+   "exEn": "He found a full-time job."
+  },
+  {
+   "id": "w-work-03",
+   "pack": "work",
+   "fr": "l'entrevue (f.)",
+   "en": "job interview",
+   "pron": "lahn-truh-VUE",
+   "qc": "Quebec word. France: 'l'entretien d'embauche'.",
+   "ex": "J'ai une entrevue lundi matin.",
+   "exEn": "I have an interview Monday morning."
+  },
+  {
+   "id": "w-work-04",
+   "pack": "work",
+   "fr": "le CV",
+   "en": "résumé",
+   "pron": "luh say-VAY",
+   "qc": "Same in Quebec.",
+   "ex": "Envoyez votre CV par courriel.",
+   "exEn": "Send your résumé by email."
+  },
+  {
+   "id": "w-work-05",
+   "pack": "work",
+   "fr": "l'employeur (m.)",
+   "en": "employer",
+   "pron": "lahn-plwah-YUHR",
+   "qc": "Same in Quebec.",
+   "ex": "Mon employeur est très flexible.",
+   "exEn": "My employer is very flexible."
+  },
+  {
+   "id": "w-work-06",
+   "pack": "work",
+   "fr": "le/la collègue",
+   "en": "coworker",
+   "pron": "koh-LEG",
+   "qc": "Same in Quebec.",
+   "ex": "Ma collègue m'aide beaucoup.",
+   "exEn": "My coworker helps me a lot."
+  },
+  {
+   "id": "w-work-07",
+   "pack": "work",
+   "fr": "le gérant / la gérante",
+   "en": "manager",
+   "pron": "luh zhay-RAHN",
+   "qc": "Common in Quebec stores and restaurants.",
+   "ex": "Je dois parler au gérant.",
+   "exEn": "I need to talk to the manager."
+  },
+  {
+   "id": "w-work-08",
+   "pack": "work",
+   "fr": "le salaire",
+   "en": "salary, pay",
+   "pron": "luh sah-LAIR",
+   "qc": "Same in Quebec.",
+   "ex": "Le salaire est de vingt dollars de l'heure.",
+   "exEn": "The pay is twenty dollars an hour."
+  },
+  {
+   "id": "w-work-09",
+   "pack": "work",
+   "fr": "la paie",
+   "en": "pay, paycheque",
+   "pron": "lah PAY",
+   "qc": "Also written 'la paye'.",
+   "ex": "Je reçois ma paie toutes les deux semaines.",
+   "exEn": "I get paid every two weeks."
+  },
+  {
+   "id": "w-work-10",
+   "pack": "work",
+   "fr": "l'horaire (m.)",
+   "en": "schedule",
+   "pron": "loh-RAIR",
+   "qc": "Quebec uses 'l'horaire' for a work schedule. France: 'l'emploi du temps'.",
+   "ex": "Mon horaire change chaque semaine.",
+   "exEn": "My schedule changes every week."
+  },
+  {
+   "id": "w-work-11",
+   "pack": "work",
+   "fr": "à temps plein",
+   "en": "full-time",
+   "pron": "ah tahn PLAN",
+   "qc": "Same in Quebec.",
+   "ex": "Je cherche un poste à temps plein.",
+   "exEn": "I'm looking for a full-time job."
+  },
+  {
+   "id": "w-work-12",
+   "pack": "work",
+   "fr": "à temps partiel",
+   "en": "part-time",
+   "pron": "ah tahn par-SYEL",
+   "qc": "Same in Quebec.",
+   "ex": "Je travaille à temps partiel.",
+   "exEn": "I work part-time."
+  },
+  {
+   "id": "w-work-13",
+   "pack": "work",
+   "fr": "le poste",
+   "en": "position",
+   "pron": "luh POST",
+   "qc": "Same in Quebec.",
+   "ex": "Le poste est disponible tout de suite.",
+   "exEn": "The position is available right away."
+  },
+  {
+   "id": "w-work-14",
+   "pack": "work",
+   "fr": "le congé",
+   "en": "day off, leave",
+   "pron": "luh kohn-ZHAY",
+   "qc": "'Un congé férié' = a statutory holiday.",
+   "ex": "J'ai congé vendredi.",
+   "exEn": "I have Friday off."
+  },
+  {
+   "id": "w-work-15",
+   "pack": "work",
+   "fr": "le temps supplémentaire",
+   "en": "overtime",
+   "pron": "luh tahn sue-play-may-TAIR",
+   "qc": "Quebec: 'faire du temps supplémentaire'. France: 'heures supplémentaires'.",
+   "ex": "Je fais du temps supplémentaire ce mois-ci.",
+   "exEn": "I'm doing overtime this month."
+  },
+  {
+   "id": "w-work-16",
+   "pack": "work",
+   "fr": "la réunion",
+   "en": "meeting",
+   "pron": "lah ray-ue-NYOHN",
+   "qc": "Casual Quebec: 'le meeting'.",
+   "ex": "La réunion commence à dix heures.",
+   "exEn": "The meeting starts at ten."
+  },
+  {
+   "id": "w-work-17",
+   "pack": "work",
+   "fr": "le bureau",
+   "en": "office, desk",
+   "pron": "luh bue-ROH",
+   "qc": "Same in Quebec.",
+   "ex": "Mon bureau est au troisième étage.",
+   "exEn": "My office is on the third floor."
+  },
+  {
+   "id": "w-work-18",
+   "pack": "work",
+   "fr": "l'entreprise (f.)",
+   "en": "company",
+   "pron": "lahn-truh-PREEZ",
+   "qc": "Quebec also says 'la compagnie'.",
+   "ex": "C'est une petite entreprise familiale.",
+   "exEn": "It's a small family business."
+  },
+  {
+   "id": "w-work-19",
+   "pack": "work",
+   "fr": "le client / la cliente",
+   "en": "customer",
+   "pron": "luh klee-YAHN",
+   "qc": "Same in Quebec.",
+   "ex": "Le client attend sa commande.",
+   "exEn": "The customer is waiting for his order."
+  },
+  {
+   "id": "w-work-20",
+   "pack": "work",
+   "fr": "la formation",
+   "en": "training",
+   "pron": "lah for-mah-SYOHN",
+   "qc": "Same in Quebec.",
+   "ex": "La formation dure deux semaines.",
+   "exEn": "The training lasts two weeks."
+  },
+  {
+   "id": "w-work-21",
+   "pack": "work",
+   "fr": "l'expérience (f.)",
+   "en": "experience",
+   "pron": "lek-spay-RYAHNSS",
+   "qc": "Same in Quebec.",
+   "ex": "J'ai trois ans d'expérience en vente.",
+   "exEn": "I have three years of sales experience."
+  },
+  {
+   "id": "w-work-22",
+   "pack": "work",
+   "fr": "embaucher",
+   "en": "to hire",
+   "pron": "ahn-boh-SHAY",
+   "qc": "Quebec also says 'engager'.",
+   "ex": "Ils embauchent pour l'été.",
+   "exEn": "They're hiring for the summer."
+  },
+  {
+   "id": "w-work-23",
+   "pack": "work",
+   "fr": "démissionner",
+   "en": "to resign, to quit",
+   "pron": "day-mee-syoh-NAY",
+   "qc": "Casual Quebec: 'lâcher sa job'.",
+   "ex": "Elle a démissionné le mois dernier.",
+   "exEn": "She quit last month."
+  },
+  {
+   "id": "w-work-24",
+   "pack": "work",
+   "fr": "le chômage",
+   "en": "unemployment",
+   "pron": "luh shoh-MAZH",
+   "qc": "In Canada the benefit is called 'l'assurance-emploi'.",
+   "ex": "Il est au chômage depuis mars.",
+   "exEn": "He's been unemployed since March."
+  },
+  {
+   "id": "w-work-25",
+   "pack": "work",
+   "fr": "le patron / la patronne",
+   "en": "boss",
+   "pron": "luh pah-TROHN",
+   "qc": "Casual Quebec: 'le boss'.",
+   "ex": "Mon patron est gentil.",
+   "exEn": "My boss is nice."
+  },
+  {
+   "id": "w-work-26",
+   "pack": "work",
+   "fr": "la tâche",
+   "en": "task",
+   "pron": "lah TASH",
+   "qc": "Same in Quebec.",
+   "ex": "J'ai beaucoup de tâches aujourd'hui.",
+   "exEn": "I have a lot of tasks today."
+  },
+  {
+   "id": "w-work-27",
+   "pack": "work",
+   "fr": "le quart de travail",
+   "en": "shift",
+   "pron": "luh kar duh trah-VYE",
+   "qc": "Quebec term (casually 'le shift').",
+   "ex": "Je fais le quart de soir.",
+   "exEn": "I work the evening shift."
+  },
+  {
+   "id": "w-work-28",
+   "pack": "work",
+   "fr": "la pause",
+   "en": "break",
+   "pron": "lah POHZ",
+   "qc": "Casual Quebec: 'le break'.",
+   "ex": "J'ai une pause de quinze minutes.",
+   "exEn": "I have a fifteen-minute break."
+  },
+  {
+   "id": "w-work-29",
+   "pack": "work",
+   "fr": "le contrat",
+   "en": "contract",
+   "pron": "luh kohn-TRAH",
+   "qc": "Same in Quebec.",
+   "ex": "J'ai signé mon contrat hier.",
+   "exEn": "I signed my contract yesterday."
+  },
+  {
+   "id": "w-work-30",
+   "pack": "work",
+   "fr": "l'uniforme (m.)",
+   "en": "uniform",
+   "pron": "lue-nee-FORM",
+   "qc": "Same in Quebec.",
+   "ex": "Il faut porter l'uniforme.",
+   "exEn": "You have to wear the uniform."
+  },
+  {
+   "id": "w-housing-01",
+   "pack": "housing",
+   "fr": "le logement",
+   "en": "housing, apartment",
+   "pron": "luh lozh-MAHN",
+   "qc": "In Quebec 'un logement' usually means a rented apartment.",
+   "ex": "Je cherche un logement près du métro.",
+   "exEn": "I'm looking for an apartment near the subway."
+  },
+  {
+   "id": "w-housing-02",
+   "pack": "housing",
+   "fr": "l'appartement (m.)",
+   "en": "apartment",
+   "pron": "lah-par-tuh-MAHN",
+   "qc": "Quebec sizes: a '4 ½' has a living room, kitchen, 2 bedrooms and a bathroom (the ½).",
+   "ex": "L'appartement a deux chambres.",
+   "exEn": "The apartment has two bedrooms."
+  },
+  {
+   "id": "w-housing-03",
+   "pack": "housing",
+   "fr": "le loyer",
+   "en": "rent",
+   "pron": "luh lwah-YAY",
+   "qc": "Same in Quebec.",
+   "ex": "Le loyer est de mille deux cents dollars par mois.",
+   "exEn": "The rent is $1,200 a month."
+  },
+  {
+   "id": "w-housing-04",
+   "pack": "housing",
+   "fr": "le bail",
+   "en": "lease",
+   "pron": "luh BYE",
+   "qc": "Most Quebec leases end on June 30; July 1 is moving day.",
+   "ex": "Je signe le bail pour un an.",
+   "exEn": "I'm signing the lease for one year."
+  },
+  {
+   "id": "w-housing-05",
+   "pack": "housing",
+   "fr": "le/la propriétaire",
+   "en": "landlord, owner",
+   "pron": "luh proh-pree-ay-TAIR",
+   "qc": "Casual Quebec: 'le proprio'.",
+   "ex": "Le propriétaire répare le chauffage.",
+   "exEn": "The landlord is fixing the heating."
+  },
+  {
+   "id": "w-housing-06",
+   "pack": "housing",
+   "fr": "le/la locataire",
+   "en": "tenant",
+   "pron": "luh loh-kah-TAIR",
+   "qc": "Same in Quebec.",
+   "ex": "Les locataires paient le premier du mois.",
+   "exEn": "Tenants pay on the first of the month."
+  },
+  {
+   "id": "w-housing-07",
+   "pack": "housing",
+   "fr": "la chambre",
+   "en": "bedroom",
+   "pron": "lah SHAHM-bruh",
+   "qc": "Same in Quebec.",
+   "ex": "La chambre est petite mais claire.",
+   "exEn": "The bedroom is small but bright."
+  },
+  {
+   "id": "w-housing-08",
+   "pack": "housing",
+   "fr": "la cuisine",
+   "en": "kitchen",
+   "pron": "lah kwee-ZEEN",
+   "qc": "Same in Quebec.",
+   "ex": "La cuisine est équipée.",
+   "exEn": "The kitchen is equipped."
+  },
+  {
+   "id": "w-housing-09",
+   "pack": "housing",
+   "fr": "la salle de bain",
+   "en": "bathroom",
+   "pron": "lah sal duh BAN",
+   "qc": "Quebec: 'salle de bain'. France often writes 'salle de bains'.",
+   "ex": "Il y a une seule salle de bain.",
+   "exEn": "There's only one bathroom."
+  },
+  {
+   "id": "w-housing-10",
+   "pack": "housing",
+   "fr": "le salon",
+   "en": "living room",
+   "pron": "luh sah-LOHN",
+   "qc": "Same in Quebec.",
+   "ex": "Le salon donne sur la rue.",
+   "exEn": "The living room faces the street."
+  },
+  {
+   "id": "w-housing-11",
+   "pack": "housing",
+   "fr": "le chauffage",
+   "en": "heating",
+   "pron": "luh shoh-FAZH",
+   "qc": "In Quebec ads, 'chauffé' means heating is included in the rent.",
+   "ex": "Le chauffage est inclus.",
+   "exEn": "Heating is included."
+  },
+  {
+   "id": "w-housing-12",
+   "pack": "housing",
+   "fr": "l'électricité (f.)",
+   "en": "electricity",
+   "pron": "lay-lek-tree-see-TAY",
+   "qc": "In Quebec people talk about 'le compte d'Hydro' (the power bill).",
+   "ex": "L'électricité n'est pas incluse.",
+   "exEn": "Electricity isn't included."
+  },
+  {
+   "id": "w-housing-13",
+   "pack": "housing",
+   "fr": "le stationnement",
+   "en": "parking",
+   "pron": "luh stah-syohn-MAHN",
+   "qc": "Quebec word. France: 'le parking'.",
+   "ex": "Il y a un stationnement derrière l'immeuble.",
+   "exEn": "There's parking behind the building."
+  },
+  {
+   "id": "w-housing-14",
+   "pack": "housing",
+   "fr": "l'immeuble (m.)",
+   "en": "building",
+   "pron": "lee-MUH-bluh",
+   "qc": "Same in Quebec.",
+   "ex": "J'habite dans un immeuble de six étages.",
+   "exEn": "I live in a six-storey building."
+  },
+  {
+   "id": "w-housing-15",
+   "pack": "housing",
+   "fr": "l'étage (m.)",
+   "en": "floor, storey",
+   "pron": "lay-TAZH",
+   "qc": "Careful: in France the 'premier étage' is one floor up; in Quebec it often means the ground floor.",
+   "ex": "J'habite au deuxième étage.",
+   "exEn": "I live on the second floor."
+  },
+  {
+   "id": "w-housing-16",
+   "pack": "housing",
+   "fr": "le voisin / la voisine",
+   "en": "neighbour",
+   "pron": "luh vwah-ZAN",
+   "qc": "Same in Quebec.",
+   "ex": "Mon voisin est très bruyant.",
+   "exEn": "My neighbour is very noisy."
+  },
+  {
+   "id": "w-housing-17",
+   "pack": "housing",
+   "fr": "déménager",
+   "en": "to move (home)",
+   "pron": "day-may-nah-ZHAY",
+   "qc": "Quebec's big moving day is July 1.",
+   "ex": "Nous déménageons le premier juillet.",
+   "exEn": "We're moving on July 1."
+  },
+  {
+   "id": "w-housing-18",
+   "pack": "housing",
+   "fr": "meublé / meublée",
+   "en": "furnished",
+   "pron": "muh-BLAY",
+   "qc": "Same in Quebec.",
+   "ex": "Je cherche un studio meublé.",
+   "exEn": "I'm looking for a furnished studio."
+  },
+  {
+   "id": "w-housing-19",
+   "pack": "housing",
+   "fr": "la laveuse",
+   "en": "washing machine",
+   "pron": "lah lah-VUHZ",
+   "qc": "Quebec word. France: 'le lave-linge'.",
+   "ex": "La laveuse est au sous-sol.",
+   "exEn": "The washer is in the basement."
+  },
+  {
+   "id": "w-housing-20",
+   "pack": "housing",
+   "fr": "la sécheuse",
+   "en": "dryer",
+   "pron": "lah say-SHUHZ",
+   "qc": "Quebec word. France: 'le sèche-linge'.",
+   "ex": "La sécheuse ne marche plus.",
+   "exEn": "The dryer doesn't work anymore."
+  },
+  {
+   "id": "w-housing-21",
+   "pack": "housing",
+   "fr": "le sous-sol",
+   "en": "basement",
+   "pron": "luh soo-SOL",
+   "qc": "Same in Quebec.",
+   "ex": "Le sous-sol est rénové.",
+   "exEn": "The basement is renovated."
+  },
+  {
+   "id": "w-housing-22",
+   "pack": "housing",
+   "fr": "la clé",
+   "en": "key",
+   "pron": "lah KLAY",
+   "qc": "Same in Quebec.",
+   "ex": "J'ai perdu mes clés.",
+   "exEn": "I lost my keys."
+  },
+  {
+   "id": "w-housing-23",
+   "pack": "housing",
+   "fr": "la réparation",
+   "en": "repair",
+   "pron": "lah ray-pah-rah-SYOHN",
+   "qc": "Same in Quebec.",
+   "ex": "Il faut faire une réparation urgente.",
+   "exEn": "An urgent repair is needed."
+  },
+  {
+   "id": "w-housing-24",
+   "pack": "housing",
+   "fr": "le quartier",
+   "en": "neighbourhood",
+   "pron": "luh kar-TYAY",
+   "qc": "Quebecers often say 'sécuritaire' for 'safe' (France: 'sûr').",
+   "ex": "Le quartier est calme et sécuritaire.",
+   "exEn": "The neighbourhood is quiet and safe."
+  },
+  {
+   "id": "w-housing-25",
+   "pack": "housing",
+   "fr": "à louer",
+   "en": "for rent",
+   "pron": "ah loo-AY",
+   "qc": "Quebec signs: 'À louer' on apartments in spring.",
+   "ex": "Il y a un appartement à louer dans ma rue.",
+   "exEn": "There's an apartment for rent on my street."
+  },
+  {
+   "id": "w-health-01",
+   "pack": "health",
+   "fr": "le médecin",
+   "en": "doctor",
+   "pron": "luh mayd-SAN",
+   "qc": "Quebec: 'le médecin de famille' = family doctor.",
+   "ex": "Je dois voir le médecin.",
+   "exEn": "I have to see the doctor."
+  },
+  {
+   "id": "w-health-02",
+   "pack": "health",
+   "fr": "le rendez-vous",
+   "en": "appointment",
+   "pron": "luh rahn-day-VOO",
+   "qc": "Same in Quebec.",
+   "ex": "J'ai pris rendez-vous pour jeudi.",
+   "exEn": "I made an appointment for Thursday."
+  },
+  {
+   "id": "w-health-03",
+   "pack": "health",
+   "fr": "la clinique sans rendez-vous",
+   "en": "walk-in clinic",
+   "pron": "lah klee-NEEK sahn rahn-day-VOO",
+   "qc": "Common Quebec name for a walk-in clinic.",
+   "ex": "La clinique sans rendez-vous ouvre à huit heures.",
+   "exEn": "The walk-in clinic opens at eight."
+  },
+  {
+   "id": "w-health-04",
+   "pack": "health",
+   "fr": "l'urgence (f.)",
+   "en": "emergency room",
+   "pron": "lur-ZHAHNSS",
+   "qc": "Quebec: 'l'urgence'. France: 'les urgences'.",
+   "ex": "Il est allé à l'urgence cette nuit.",
+   "exEn": "He went to the ER last night."
+  },
+  {
+   "id": "w-health-05",
+   "pack": "health",
+   "fr": "la pharmacie",
+   "en": "pharmacy",
+   "pron": "lah far-mah-SEE",
+   "qc": "Same in Quebec.",
+   "ex": "La pharmacie est ouverte jusqu'à minuit.",
+   "exEn": "The pharmacy is open until midnight."
+  },
+  {
+   "id": "w-health-06",
+   "pack": "health",
+   "fr": "le pharmacien / la pharmacienne",
+   "en": "pharmacist",
+   "pron": "luh far-mah-SYAN",
+   "qc": "Same in Quebec.",
+   "ex": "Demandez conseil au pharmacien.",
+   "exEn": "Ask the pharmacist for advice."
+  },
+  {
+   "id": "w-health-07",
+   "pack": "health",
+   "fr": "l'ordonnance (f.)",
+   "en": "prescription",
+   "pron": "lor-doh-NAHNSS",
+   "qc": "Quebec also says 'la prescription'.",
+   "ex": "Il faut une ordonnance pour ce médicament.",
+   "exEn": "You need a prescription for this medicine."
+  },
+  {
+   "id": "w-health-08",
+   "pack": "health",
+   "fr": "le médicament",
+   "en": "medicine",
+   "pron": "luh may-dee-kah-MAHN",
+   "qc": "Same in Quebec.",
+   "ex": "Ce médicament se prend avec de l'eau.",
+   "exEn": "This medicine is taken with water."
+  },
+  {
+   "id": "w-health-09",
+   "pack": "health",
+   "fr": "la carte d'assurance maladie",
+   "en": "health card",
+   "pron": "lah kart dah-sue-RAHNSS mah-lah-DEE",
+   "qc": "In Quebec it's nicknamed 'la carte soleil'.",
+   "ex": "N'oubliez pas votre carte d'assurance maladie.",
+   "exEn": "Don't forget your health card."
+  },
+  {
+   "id": "w-health-10",
+   "pack": "health",
+   "fr": "avoir mal à…",
+   "en": "to have pain in…, to hurt",
+   "pron": "ah-VWAR mal ah",
+   "qc": "Same in Quebec.",
+   "ex": "J'ai mal à la tête.",
+   "exEn": "I have a headache."
+  },
+  {
+   "id": "w-health-11",
+   "pack": "health",
+   "fr": "le ventre",
+   "en": "stomach, belly",
+   "pron": "luh VAHN-truh",
+   "qc": "Careful: in Quebec 'avoir mal au cœur' means to feel sick (nausea), not heart pain.",
+   "ex": "J'ai mal au ventre.",
+   "exEn": "I have a stomach ache."
+  },
+  {
+   "id": "w-health-12",
+   "pack": "health",
+   "fr": "la gorge",
+   "en": "throat",
+   "pron": "lah GORZH",
+   "qc": "Same in Quebec.",
+   "ex": "J'ai mal à la gorge.",
+   "exEn": "I have a sore throat."
+  },
+  {
+   "id": "w-health-13",
+   "pack": "health",
+   "fr": "le dos",
+   "en": "back",
+   "pron": "luh DOH",
+   "qc": "Same in Quebec.",
+   "ex": "Il a mal au dos.",
+   "exEn": "His back hurts."
+  },
+  {
+   "id": "w-health-14",
+   "pack": "health",
+   "fr": "la fièvre",
+   "en": "fever",
+   "pron": "lah FYEV-ruh",
+   "qc": "Quebec: 'faire de la fièvre' = to have a fever.",
+   "ex": "Elle fait de la fièvre.",
+   "exEn": "She has a fever."
+  },
+  {
+   "id": "w-health-15",
+   "pack": "health",
+   "fr": "le rhume",
+   "en": "cold (illness)",
+   "pron": "luh RUEM",
+   "qc": "Same in Quebec.",
+   "ex": "J'ai un rhume.",
+   "exEn": "I have a cold."
+  },
+  {
+   "id": "w-health-16",
+   "pack": "health",
+   "fr": "la grippe",
+   "en": "flu",
+   "pron": "lah GREEP",
+   "qc": "Same in Quebec.",
+   "ex": "Elle a la grippe.",
+   "exEn": "She has the flu."
+  },
+  {
+   "id": "w-health-17",
+   "pack": "health",
+   "fr": "tousser",
+   "en": "to cough",
+   "pron": "too-SAY",
+   "qc": "Same in Quebec.",
+   "ex": "Il tousse beaucoup la nuit.",
+   "exEn": "He coughs a lot at night."
+  },
+  {
+   "id": "w-health-18",
+   "pack": "health",
+   "fr": "la douleur",
+   "en": "pain",
+   "pron": "lah doo-LUHR",
+   "qc": "Same in Quebec.",
+   "ex": "La douleur est forte.",
+   "exEn": "The pain is strong."
+  },
+  {
+   "id": "w-health-19",
+   "pack": "health",
+   "fr": "l'infirmier / l'infirmière",
+   "en": "nurse",
+   "pron": "lan-feer-MYAY / lan-feer-MYAIR",
+   "qc": "Quebec: 'prendre la pression' = take blood pressure (France: 'la tension').",
+   "ex": "L'infirmière prend ma pression.",
+   "exEn": "The nurse takes my blood pressure."
+  },
+  {
+   "id": "w-health-20",
+   "pack": "health",
+   "fr": "la salle d'attente",
+   "en": "waiting room",
+   "pron": "lah sal dah-TAHNT",
+   "qc": "Same in Quebec.",
+   "ex": "La salle d'attente est pleine.",
+   "exEn": "The waiting room is full."
+  },
+  {
+   "id": "w-health-21",
+   "pack": "health",
+   "fr": "l'allergie (f.)",
+   "en": "allergy",
+   "pron": "lah-lair-ZHEE",
+   "qc": "Quebec: peanuts = 'arachides' (France: 'cacahuètes').",
+   "ex": "J'ai une allergie aux arachides.",
+   "exEn": "I'm allergic to peanuts."
+  },
+  {
+   "id": "w-health-22",
+   "pack": "health",
+   "fr": "se sentir",
+   "en": "to feel",
+   "pron": "suh sahn-TEER",
+   "qc": "Same in Quebec.",
+   "ex": "Je ne me sens pas bien.",
+   "exEn": "I don't feel well."
+  },
+  {
+   "id": "w-health-23",
+   "pack": "health",
+   "fr": "se reposer",
+   "en": "to rest",
+   "pron": "suh ruh-poh-ZAY",
+   "qc": "Same in Quebec.",
+   "ex": "Le médecin dit de vous reposer.",
+   "exEn": "The doctor says to rest."
+  },
+  {
+   "id": "w-health-24",
+   "pack": "health",
+   "fr": "le/la dentiste",
+   "en": "dentist",
+   "pron": "luh dahn-TEEST",
+   "qc": "In Quebec, t and d before i or u sound like 'ts' and 'dz'. ('dahn-TSEEST').",
+   "ex": "J'ai un rendez-vous chez le dentiste.",
+   "exEn": "I have a dentist appointment."
+  },
+  {
+   "id": "w-health-25",
+   "pack": "health",
+   "fr": "la santé",
+   "en": "health",
+   "pron": "lah sahn-TAY",
+   "qc": "'Santé !' is also what you say when clinking glasses.",
+   "ex": "La santé, c'est important.",
+   "exEn": "Health is important."
+  },
+  {
+   "id": "w-travel-01",
+   "pack": "travel",
+   "fr": "le voyage",
+   "en": "trip",
+   "pron": "luh vwah-YAZH",
+   "qc": "Same in Quebec.",
+   "ex": "Bon voyage !",
+   "exEn": "Have a good trip!"
+  },
+  {
+   "id": "w-travel-02",
+   "pack": "travel",
+   "fr": "l'autobus (m.)",
+   "en": "bus",
+   "pron": "loh-toh-BUESS",
+   "qc": "Quebec: 'l'autobus'. France: 'le bus'.",
+   "ex": "L'autobus passe toutes les dix minutes.",
+   "exEn": "The bus comes every ten minutes."
+  },
+  {
+   "id": "w-travel-03",
+   "pack": "travel",
+   "fr": "l'arrêt d'autobus (m.)",
+   "en": "bus stop",
+   "pron": "lah-RAY doh-toh-BUESS",
+   "qc": "Same in Quebec.",
+   "ex": "L'arrêt d'autobus est au coin de la rue.",
+   "exEn": "The bus stop is at the corner."
+  },
+  {
+   "id": "w-travel-04",
+   "pack": "travel",
+   "fr": "le métro",
+   "en": "subway",
+   "pron": "luh may-TROH",
+   "qc": "Same in Quebec.",
+   "ex": "Je prends le métro pour aller au centre-ville.",
+   "exEn": "I take the subway downtown."
+  },
+  {
+   "id": "w-travel-05",
+   "pack": "travel",
+   "fr": "le centre-ville",
+   "en": "downtown",
+   "pron": "luh sahn-truh-VEEL",
+   "qc": "Same in Quebec.",
+   "ex": "Le bureau est au centre-ville.",
+   "exEn": "The office is downtown."
+  },
+  {
+   "id": "w-travel-06",
+   "pack": "travel",
+   "fr": "le billet",
+   "en": "ticket",
+   "pron": "luh bee-YAY",
+   "qc": "In Montreal, transit fares go on 'la carte OPUS'.",
+   "ex": "J'achète un billet.",
+   "exEn": "I'm buying a ticket."
+  },
+  {
+   "id": "w-travel-07",
+   "pack": "travel",
+   "fr": "l'aller-retour (m.)",
+   "en": "return ticket",
+   "pron": "lah-LAY ruh-TOOR",
+   "qc": "Same in Quebec.",
+   "ex": "Un aller-retour pour Québec, s'il vous plaît.",
+   "exEn": "A return ticket to Quebec City, please."
+  },
+  {
+   "id": "w-travel-08",
+   "pack": "travel",
+   "fr": "la gare",
+   "en": "train station",
+   "pron": "lah GAR",
+   "qc": "Same in Quebec.",
+   "ex": "Le train part de la gare centrale.",
+   "exEn": "The train leaves from Central Station."
+  },
+  {
+   "id": "w-travel-09",
+   "pack": "travel",
+   "fr": "l'aéroport (m.)",
+   "en": "airport",
+   "pron": "lah-ay-roh-POR",
+   "qc": "Same in Quebec.",
+   "ex": "Je vais à l'aéroport en taxi.",
+   "exEn": "I'm going to the airport by taxi."
+  },
+  {
+   "id": "w-travel-10",
+   "pack": "travel",
+   "fr": "le vol",
+   "en": "flight",
+   "pron": "luh VOL",
+   "qc": "Same in Quebec.",
+   "ex": "Mon vol est retardé.",
+   "exEn": "My flight is delayed."
+  },
+  {
+   "id": "w-travel-11",
+   "pack": "travel",
+   "fr": "la valise",
+   "en": "suitcase",
+   "pron": "lah vah-LEEZ",
+   "qc": "Same in Quebec.",
+   "ex": "Ma valise est trop lourde.",
+   "exEn": "My suitcase is too heavy."
+  },
+  {
+   "id": "w-travel-12",
+   "pack": "travel",
+   "fr": "le passeport",
+   "en": "passport",
+   "pron": "luh pass-POR",
+   "qc": "Same in Quebec.",
+   "ex": "Montrez votre passeport, s'il vous plaît.",
+   "exEn": "Please show your passport."
+  },
+  {
+   "id": "w-travel-13",
+   "pack": "travel",
+   "fr": "la voiture",
+   "en": "car",
+   "pron": "lah vwah-TUER",
+   "qc": "Casual Quebec: 'le char'.",
+   "ex": "Je n'ai pas de voiture.",
+   "exEn": "I don't have a car."
+  },
+  {
+   "id": "w-travel-14",
+   "pack": "travel",
+   "fr": "l'essence (f.)",
+   "en": "gas, fuel",
+   "pron": "leh-SAHNSS",
+   "qc": "Casual Quebec: 'le gaz' ('mettre du gaz').",
+   "ex": "Il faut mettre de l'essence.",
+   "exEn": "We need to get gas."
+  },
+  {
+   "id": "w-travel-15",
+   "pack": "travel",
+   "fr": "le traversier",
+   "en": "ferry",
+   "pron": "luh trah-vair-SYAY",
+   "qc": "Quebec word. France: 'le ferry'.",
+   "ex": "On prend le traversier pour Lévis.",
+   "exEn": "We take the ferry to Lévis."
+  },
+  {
+   "id": "w-travel-16",
+   "pack": "travel",
+   "fr": "tourner à gauche",
+   "en": "to turn left",
+   "pron": "toor-NAY ah GOHSH",
+   "qc": "Same in Quebec.",
+   "ex": "Tournez à gauche au feu.",
+   "exEn": "Turn left at the light."
+  },
+  {
+   "id": "w-travel-17",
+   "pack": "travel",
+   "fr": "tout droit",
+   "en": "straight ahead",
+   "pron": "too DRWAH",
+   "qc": "Same in Quebec.",
+   "ex": "Continuez tout droit.",
+   "exEn": "Keep going straight."
+  },
+  {
+   "id": "w-travel-18",
+   "pack": "travel",
+   "fr": "le feu (de circulation)",
+   "en": "traffic light",
+   "pron": "luh FUH",
+   "qc": "Casual Quebec: 'les lumières'.",
+   "ex": "Arrêtez-vous au feu rouge.",
+   "exEn": "Stop at the red light."
+  },
+  {
+   "id": "w-travel-19",
+   "pack": "travel",
+   "fr": "la rue",
+   "en": "street",
+   "pron": "lah RUE",
+   "qc": "Same in Quebec.",
+   "ex": "J'habite dans cette rue.",
+   "exEn": "I live on this street."
+  },
+  {
+   "id": "w-travel-20",
+   "pack": "travel",
+   "fr": "le coin",
+   "en": "corner",
+   "pron": "luh KWAN",
+   "qc": "Same in Quebec.",
+   "ex": "Le dépanneur est au coin.",
+   "exEn": "The corner store is on the corner."
+  },
+  {
+   "id": "w-travel-21",
+   "pack": "travel",
+   "fr": "le retard",
+   "en": "delay",
+   "pron": "luh ruh-TAR",
+   "qc": "Same in Quebec.",
+   "ex": "Le train a vingt minutes de retard.",
+   "exEn": "The train is twenty minutes late."
+  },
+  {
+   "id": "w-travel-22",
+   "pack": "travel",
+   "fr": "la réservation",
+   "en": "booking",
+   "pron": "lah ray-zair-vah-SYOHN",
+   "qc": "Same in Quebec.",
+   "ex": "J'ai une réservation au nom de Martin.",
+   "exEn": "I have a booking under Martin."
+  },
+  {
+   "id": "w-travel-23",
+   "pack": "travel",
+   "fr": "l'hôtel (m.)",
+   "en": "hotel",
+   "pron": "loh-TEL",
+   "qc": "Same in Quebec.",
+   "ex": "L'hôtel est près de la plage.",
+   "exEn": "The hotel is near the beach."
+  },
+  {
+   "id": "w-travel-24",
+   "pack": "travel",
+   "fr": "la carte",
+   "en": "map, card",
+   "pron": "lah KART",
+   "qc": "Same in Quebec.",
+   "ex": "Avez-vous une carte de la ville ?",
+   "exEn": "Do you have a map of the city?"
+  },
+  {
+   "id": "w-travel-25",
+   "pack": "travel",
+   "fr": "les vacances (f.)",
+   "en": "vacation",
+   "pron": "lay vah-KAHNSS",
+   "qc": "Same in Quebec.",
+   "ex": "Nous partons en vacances en juillet.",
+   "exEn": "We're going on vacation in July."
+  }
+ ]
+}

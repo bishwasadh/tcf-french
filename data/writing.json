@@ -1,0 +1,147 @@
+{
+ "tasks": [
+  {
+   "id": "t1",
+   "short": "Task 1",
+   "name": "Task 1 · Short message",
+   "min": 60,
+   "max": 120,
+   "prompts": [
+    {
+     "id": "t1-1",
+     "fr": "Écrivez un message à un collègue pour lui dire que vous serez absent(e) demain. Expliquez pourquoi et ce qu'il doit faire à votre place.",
+     "en": "Message a coworker: you'll be absent tomorrow. Say why and what they should do for you."
+    },
+    {
+     "id": "t1-2",
+     "fr": "Invitez vos voisins à une petite fête chez vous samedi. Donnez la date, l'heure et ce qu'ils peuvent apporter.",
+     "en": "Invite your neighbours to a small party on Saturday: date, time, what to bring."
+    },
+    {
+     "id": "t1-3",
+     "fr": "Écrivez à votre professeur de français pour demander un rendez-vous. Expliquez la raison.",
+     "en": "Write to your French teacher asking for a meeting. Explain why."
+    },
+    {
+     "id": "t1-4",
+     "fr": "Un ami arrive dans votre ville la semaine prochaine. Écrivez-lui pour lui proposer un programme pour la journée.",
+     "en": "A friend visits next week. Suggest a plan for the day."
+    },
+    {
+     "id": "t1-5",
+     "fr": "Écrivez un message à votre propriétaire : quelque chose ne fonctionne pas dans votre logement.",
+     "en": "Message your landlord: something in your apartment doesn't work."
+    },
+    {
+     "id": "t1-6",
+     "fr": "Écrivez à un ami pour le remercier d'un cadeau et lui proposer de vous voir bientôt.",
+     "en": "Thank a friend for a gift and suggest meeting soon."
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "short": "Task 2",
+   "name": "Task 2 · Article or story",
+   "min": 120,
+   "max": 150,
+   "prompts": [
+    {
+     "id": "t2-1",
+     "fr": "Racontez dans un blogue votre première semaine dans un nouvel emploi ou une nouvelle ville. Qu'avez-vous aimé ? Qu'est-ce qui était difficile ?",
+     "en": "Blog: your first week in a new job or city. What did you like? What was hard?"
+    },
+    {
+     "id": "t2-2",
+     "fr": "Pour le journal de votre quartier, racontez une fête ou un événement auquel vous avez participé, et donnez votre avis.",
+     "en": "Neighbourhood paper: tell about an event you attended and give your opinion."
+    },
+    {
+     "id": "t2-3",
+     "fr": "Sur un forum de voyage, décrivez un endroit que vous avez visité et dites si vous le recommandez.",
+     "en": "Travel forum: describe a place you visited and say if you recommend it."
+    },
+    {
+     "id": "t2-4",
+     "fr": "Écrivez un courriel à une entreprise pour vous plaindre d'un produit ou d'un service. Expliquez le problème et ce que vous demandez.",
+     "en": "Complaint email to a company: explain the problem and what you want."
+    },
+    {
+     "id": "t2-5",
+     "fr": "Racontez dans un blogue comment vous apprenez le français : vos méthodes, vos difficultés et vos progrès.",
+     "en": "Blog: how you're learning French — methods, difficulties, progress."
+    },
+    {
+     "id": "t2-6",
+     "fr": "Décrivez une personne qui vous a beaucoup aidé(e) dans votre vie et expliquez pourquoi.",
+     "en": "Describe someone who helped you a lot, and explain why."
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "short": "Task 3",
+   "name": "Task 3 · Compare two points of view",
+   "min": 120,
+   "max": 180,
+   "prompts": [
+    {
+     "id": "t3-1",
+     "fr": "Document 1 : « Les cellulaires devraient être interdits à l'école : ils empêchent les élèves de se concentrer. » Document 2 : « Le cellulaire est un outil d'apprentissage utile, s'il est bien utilisé. » Présentez les deux points de vue, puis donnez votre opinion.",
+     "en": "Phones at school: banned (distraction) vs useful learning tool. Present both, then your opinion."
+    },
+    {
+     "id": "t3-2",
+     "fr": "Document 1 : « La ville offre plus d'emplois, de services et d'activités. » Document 2 : « La campagne permet une vie plus calme, plus saine et moins chère. » Présentez les deux points de vue, puis donnez votre opinion.",
+     "en": "City (jobs, services) vs countryside (calm, healthy, cheaper). Present both, then your opinion."
+    },
+    {
+     "id": "t3-3",
+     "fr": "Document 1 : « Acheter une maison, c'est investir pour l'avenir. » Document 2 : « Louer donne plus de liberté et moins de soucis. » Présentez les deux points de vue, puis donnez votre opinion.",
+     "en": "Buying (investment) vs renting (freedom). Present both, then your opinion."
+    },
+    {
+     "id": "t3-4",
+     "fr": "Document 1 : « Il faudrait limiter les voyages en avion pour protéger l'environnement. » Document 2 : « Voyager permet de découvrir d'autres cultures et ne doit pas être réservé aux riches. » Présentez les deux points de vue, puis donnez votre opinion.",
+     "en": "Limit flights (environment) vs travel opens minds and shouldn't be only for the rich. Both views, then yours."
+    },
+    {
+     "id": "t3-5",
+     "fr": "Document 1 : « Travailler au bureau crée de meilleures équipes. » Document 2 : « Le télétravail rend les employés plus heureux. » Présentez les deux points de vue, puis donnez votre opinion.",
+     "en": "Office work (better teams) vs remote work (happier employees). Both views, then yours."
+    },
+    {
+     "id": "t3-6",
+     "fr": "Document 1 : « Les enfants devraient apprendre deux langues dès la maternelle. » Document 2 : « Il vaut mieux bien maîtriser une langue avant d'en apprendre une autre. » Présentez les deux points de vue, puis donnez votre opinion.",
+     "en": "Two languages from kindergarten vs master one language first. Both views, then yours."
+    }
+   ]
+  }
+ ],
+ "checklist": {
+  "t1": [
+   "Greeting and sign-off (Salut… / À bientôt)",
+   "Answered every point in the task",
+   "Used 'tu' OR 'vous' the whole way, not both",
+   "Verbs correct: present, passé composé, futur proche",
+   "Checked le/la and accents",
+   "Between 60 and 120 words"
+  ],
+  "t2": [
+   "Clear beginning, middle and end",
+   "Told what happened (passé composé) and gave my opinion",
+   "Linking words: d'abord, ensuite, mais, parce que, donc",
+   "No word repeated too often",
+   "Between 120 and 150 words"
+  ],
+  "t3": [
+   "Short introduction of the topic",
+   "Document 1's view in my own words",
+   "Document 2's view in my own words",
+   "My opinion with at least 2 reasons",
+   "Linking words: d'un côté… de l'autre, cependant, à mon avis",
+   "Short conclusion",
+   "Between 120 and 180 words"
+  ]
+ }
+}

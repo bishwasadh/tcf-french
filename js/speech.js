@@ -1,0 +1,105 @@
+// Phone voice (text-to-speech) and speech recognition helpers.
+const synth = window.speechSynthesis;
+let voices = [];
+function loadVoices() { voices = synth ? synth.getVoices().filter(v => /^fr/i.test(v.lang)) : []; }
+if (synth) { loadVoices(); synth.onvoiceschanged = loadVoices; }
+
+const score = v => (/enhanced|premium|natural|neural/i.test(v.name) ? 10 : 0) + (v.localService ? 1 : 0);
+export function pickVoice(accent) {
+  if (!voices.length) loadVoices();
+  const want = accent === 'qc' ? /fr[-_]CA/i : accent === 'fr' ? /fr[-_]FR/i : /fr/i;
+  const list = voices.filter(v => want.test(v.lang)).sort((a, b) => score(b) - score(a));
+  return list[0] || voices.sort((a, b) => score(b) - score(a))[0] || null;
+}
+export function hasVoice(accent) { const v = pickVoice(accent); return !!v && (accent === 'qc' ? /CA/i.test(v.lang) : true); }
+export const ttsAvailable = !!synth;
+// 'ok' = a French voice exists, 'none' = voices loaded but no French, 'unknown' = not loaded yet.
+export function voiceStatus() {
+  if (!synth) return 'none';
+  const all = synth.getVoices(); loadVoices();
+  return !all.length ? 'unknown' : voices.length ? 'ok' : 'none';
+}
+
+let token = 0;
+export function stop() { token++; if (synth) synth.cancel(); }
+
+export function speak(text, { accent = 'fr', rate = 0.9 } = {}) {
+  return new Promise(resolve => {
+    if (!synth) return resolve(false);
+    const u = new SpeechSynthesisUtterance(text);
+    const v = pickVoice(accent);
+    if (v) { u.voice = v; u.lang = v.lang; } else u.lang = accent === 'qc' ? 'fr-CA' : 'fr-FR';
+    u.rate = rate;
+    let done = false;
+    const fin = ok => { if (!done) { done = true; clearTimeout(guard); resolve(ok); } };
+    u.onend = () => fin(true); u.onerror = () => fin(false);
+    // Safety net: some browsers never fire onend.
+    const guard = setTimeout(() => fin(true), 1500 + text.length * 140 / rate);
+    synth.speak(u);
+  });
+}
+
+// Plays a script line by line. Speaker A/B/C get different accents for an accent mix.
+export function accentFor(item, speaker) {
+  const a = item.acc || 'fr';
+  if (a === 'mix') return speaker === 'A' ? 'qc' : 'fr';
+  return a;
+}
+export async function playLines(item, from, to, { rate, onLine } = {}) {
+  const my = ++token;
+  if (synth) synth.cancel();
+  for (let i = from; i <= to && i < item.lines.length; i++) {
+    if (my !== token) return false;
+    onLine && onLine(i);
+    const [sp, text] = item.lines[i];
+    await speak(text, { accent: accentFor(item, sp), rate });
+    if (my !== token) return false;
+    await new Promise(r => setTimeout(r, 250));
+  }
+  onLine && onLine(-1);
+  return my === token;
+}
+
+// ---------- Speech recognition ----------
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+export const srAvailable = !!SR;
+export const isStandalone = window.navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+export const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+export async function listen(lang = 'fr-CA') {
+  // iOS: recognition can hang if the phone voice was just speaking. Stop the voice first,
+  // wait a moment, and always use a brand-new recogniser.
+  if (synth) { token++; synth.cancel(); }
+  await new Promise(r => setTimeout(r, 350));
+  return new Promise((resolve, reject) => {
+    if (!SR) return reject(new Error('Speech recognition is not available here.'));
+    const r = new SR();
+    const guard = setTimeout(() => { try { r.abort(); } catch { } }, 12000);
+    r.lang = lang; r.interimResults = false; r.maxAlternatives = 3; r.continuous = false;
+    let got = false;
+    r.onresult = e => { got = true; clearTimeout(guard); resolve([...e.results[0]].map(x => x.transcript)); };
+    r.onerror = e => reject(new Error(e.error === 'not-allowed' ? 'Microphone permission was refused.' : e.error === 'network' ? 'Speech recognition needs internet.' : 'Speech recognition failed (' + e.error + ').'));
+    r.onend = () => { clearTimeout(guard); if (!got) reject(new Error('No speech heard. Try again.')); };
+    try { r.start(); } catch (e) { reject(e); }
+  });
+}
+
+// Open this page in Safari (for when the Home Screen app can't use the mic).
+export function safariUrl() {
+  return 'x-safari-' + location.href;
+}
+
+// ---------- Text comparison ----------
+export function norm(s) {
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/['’\-]/g, ' ').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+export function similarity(a, b) {
+  const x = norm(a).split(' ').filter(Boolean), y = norm(b).split(' ').filter(Boolean);
+  if (!x.length && !y.length) return 1;
+  const d = Array.from({ length: x.length + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= y.length; j++) d[0][j] = j;
+  for (let i = 1; i <= x.length; i++) for (let j = 1; j <= y.length; j++)
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (x[i - 1] === y[j - 1] ? 0 : 1));
+  return Math.max(0, 1 - d[x.length][y.length] / Math.max(x.length, y.length));
+}

@@ -1,0 +1,487 @@
+{
+ "listening": [
+  {
+   "id": "P-L-001",
+   "lvl": "A1",
+   "acc": "qc",
+   "tag": "number",
+   "lines": [
+    [
+     "A",
+     "Bonjour, c'est combien, le café ?"
+    ],
+    [
+     "B",
+     "Deux dollars cinquante."
+    ]
+   ],
+   "q": "Combien coûte le café ?",
+   "ch": [
+    "12,50 $",
+    "2,50 $",
+    "1,50 $",
+    "2,15 $"
+   ],
+   "a": 1,
+   "ev": [
+    1
+   ],
+   "why": [
+    "'Deux', not 'douze' (12).",
+    "'Deux dollars cinquante' = $2.50.",
+    "She says 'deux', not 'un'.",
+    "'Cinquante' is 50; 15 is 'quinze'."
+   ]
+  },
+  {
+   "id": "P-L-002",
+   "lvl": "A1",
+   "acc": "fr",
+   "tag": "detail",
+   "lines": [
+    [
+     "A",
+     "Vous habitez où ?"
+    ],
+    [
+     "B",
+     "J'habite à Montréal, près du parc."
+    ]
+   ],
+   "q": "Où habite la personne ?",
+   "ch": [
+    "À Toronto",
+    "À Montréal",
+    "À Paris",
+    "À Québec"
+   ],
+   "a": 1,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Toronto isn't mentioned.",
+    "'J'habite à Montréal'.",
+    "Paris isn't mentioned.",
+    "Québec isn't mentioned."
+   ]
+  },
+  {
+   "id": "P-L-003",
+   "lvl": "A2",
+   "acc": "mix",
+   "tag": "number",
+   "lines": [
+    [
+     "A",
+     "Le magasin ferme à quelle heure le samedi ?"
+    ],
+    [
+     "B",
+     "Le samedi, on ferme à dix-sept heures. Le dimanche, à midi."
+    ]
+   ],
+   "q": "À quelle heure le magasin ferme-t-il le samedi ?",
+   "ch": [
+    "À 17 h",
+    "À 7 h",
+    "À midi",
+    "À 16 h"
+   ],
+   "a": 0,
+   "ev": [
+    1
+   ],
+   "why": [
+    "'Dix-sept heures' = 5 p.m. on Saturday.",
+    "'Dix-sept' is 17, not 7.",
+    "Noon is for Sunday.",
+    "16 h would be 'seize heures'."
+   ]
+  },
+  {
+   "id": "P-L-004",
+   "lvl": "A2",
+   "acc": "qc",
+   "tag": "gist",
+   "lines": [
+    [
+     "N",
+     "Attention, s'il vous plaît."
+    ],
+    [
+     "N",
+     "Le train pour Québec partira avec trente minutes de retard."
+    ],
+    [
+     "N",
+     "Nous nous excusons pour ce désagrément."
+    ]
+   ],
+   "q": "Que dit l'annonce ?",
+   "ch": [
+    "Le train change de quai.",
+    "Le train part en avance.",
+    "Le train est en retard.",
+    "Le train est annulé."
+   ],
+   "a": 2,
+   "ev": [
+    1
+   ],
+   "why": [
+    "No platform ('quai') is mentioned.",
+    "'En retard' is late, not early.",
+    "'Trente minutes de retard' = 30 minutes late.",
+    "It still leaves ('partira')."
+   ]
+  },
+  {
+   "id": "P-L-005",
+   "lvl": "B1",
+   "acc": "qc",
+   "tag": "detail",
+   "lines": [
+    [
+     "A",
+     "Allô Julie, c'est Marc."
+    ],
+    [
+     "A",
+     "Je suis désolé, je ne peux pas venir au souper ce soir."
+    ],
+    [
+     "A",
+     "Ma fille est malade et je dois rester avec elle."
+    ],
+    [
+     "A",
+     "On peut remettre ça à samedi ?"
+    ]
+   ],
+   "q": "Pourquoi Marc annule-t-il ?",
+   "ch": [
+    "Il travaille tard.",
+    "Il a oublié.",
+    "Sa fille est malade.",
+    "Il est malade."
+   ],
+   "a": 2,
+   "ev": [
+    2
+   ],
+   "why": [
+    "Work isn't mentioned.",
+    "He calls ahead; he didn't forget.",
+    "'Ma fille est malade' = my daughter is sick.",
+    "It's his daughter who is sick."
+   ]
+  },
+  {
+   "id": "P-L-006",
+   "lvl": "B1",
+   "acc": "mix",
+   "tag": "inference",
+   "lines": [
+    [
+     "A",
+     "Alors, ce nouvel appartement ?"
+    ],
+    [
+     "B",
+     "Il est grand et pas cher… mais il est loin de tout. Je passe une heure dans l'autobus chaque matin."
+    ],
+    [
+     "A",
+     "Ah, c'est long !"
+    ],
+    [
+     "B",
+     "Oui. Je pense déjà à déménager."
+    ]
+   ],
+   "q": "Que pense B de son appartement ?",
+   "ch": [
+    "Il est trop petit.",
+    "Il est mal situé.",
+    "Il est parfait.",
+    "Il est trop cher."
+   ],
+   "a": 1,
+   "ev": [
+    1,
+    3
+   ],
+   "why": [
+    "He says it's 'grand'.",
+    "'Loin de tout' and an hour on the bus: bad location.",
+    "He's already thinking of moving.",
+    "He says 'pas cher' (cheap)."
+   ]
+  },
+  {
+   "id": "P-L-007",
+   "lvl": "B2",
+   "acc": "fr",
+   "tag": "inference",
+   "lines": [
+    [
+     "N",
+     "Beaucoup de gens pensent que le télétravail rend les employés moins productifs."
+    ],
+    [
+     "N",
+     "Pourtant, plusieurs études récentes montrent le contraire : à la maison, on est moins souvent interrompu."
+    ],
+    [
+     "N",
+     "Le vrai défi, c'est plutôt l'isolement."
+    ]
+   ],
+   "q": "Selon la personne, quel est le principal problème du télétravail ?",
+   "ch": [
+    "La baisse de productivité",
+    "Le coût du matériel",
+    "Les interruptions",
+    "Le sentiment d'être seul"
+   ],
+   "a": 3,
+   "ev": [
+    2
+   ],
+   "why": [
+    "She says studies show the opposite.",
+    "Cost isn't mentioned.",
+    "There are fewer interruptions at home.",
+    "'L'isolement' = feeling isolated."
+   ]
+  },
+  {
+   "id": "P-L-008",
+   "lvl": "B2",
+   "acc": "qc",
+   "tag": "gist",
+   "lines": [
+    [
+     "N",
+     "À partir du premier mars, la Ville offrira le transport en commun gratuit aux personnes de soixante-cinq ans et plus."
+    ],
+    [
+     "N",
+     "Pour en profiter, il suffira de faire mettre à jour sa carte à un point de service."
+    ],
+    [
+     "N",
+     "La mesure vise à briser l'isolement des aînés."
+    ]
+   ],
+   "q": "Quel est le but principal de cette mesure ?",
+   "ch": [
+    "Économiser de l'argent",
+    "Moderniser les cartes",
+    "Réduire la circulation",
+    "Aider les personnes âgées à sortir davantage"
+   ],
+   "a": 3,
+   "ev": [
+    2
+   ],
+   "why": [
+    "Free transit costs the city money.",
+    "Updating the card is a step, not the goal.",
+    "Traffic isn't mentioned.",
+    "'Briser l'isolement des aînés' = help seniors get out more."
+   ]
+  }
+ ],
+ "reading": [
+  {
+   "id": "P-R-001",
+   "lvl": "A1",
+   "kind": "panneau",
+   "tag": "detail",
+   "text": "MUSÉE DE LA VILLE\nFERMÉ LE LUNDI\nOuvert du mardi au dimanche, de 10 h à 18 h",
+   "q": "Quand le musée est-il fermé ?",
+   "ch": [
+    "Le mardi",
+    "Le dimanche",
+    "Le samedi",
+    "Le lundi"
+   ],
+   "a": 3,
+   "ev": "FERMÉ LE LUNDI",
+   "why": [
+    "Open from Tuesday.",
+    "Open Tuesday to Sunday.",
+    "Saturday is between Tuesday and Sunday.",
+    "'Fermé le lundi' = closed Monday."
+   ]
+  },
+  {
+   "id": "P-R-002",
+   "lvl": "A1",
+   "kind": "message",
+   "tag": "vocab",
+   "text": "Salut Paul ! Je suis au dépanneur. Tu veux du lait ou du jus ? Texte-moi.\nLéa",
+   "q": "Où est Léa ?",
+   "ch": [
+    "Au travail",
+    "À l'école",
+    "Au magasin du coin",
+    "À la maison"
+   ],
+   "a": 2,
+   "ev": "Je suis au dépanneur.",
+   "why": [
+    "Work isn't mentioned.",
+    "School isn't mentioned.",
+    "'Dépanneur' = corner store in Quebec.",
+    "She's out, at a store."
+   ]
+  },
+  {
+   "id": "P-R-003",
+   "lvl": "A2",
+   "kind": "annonce",
+   "tag": "detail",
+   "text": "À louer : 3 ½, rue Bélanger.\nChauffé, éclairé. Près du métro.\n950 $/mois. Libre le 1er juillet.\nPas d'animaux.",
+   "q": "Qu'est-ce qui est inclus dans le loyer ?",
+   "ch": [
+    "Les meubles",
+    "Les animaux",
+    "Le chauffage et l'électricité",
+    "Le stationnement"
+   ],
+   "a": 2,
+   "ev": "Chauffé, éclairé.",
+   "why": [
+    "Furniture isn't mentioned.",
+    "'Pas d'animaux' = no pets.",
+    "'Chauffé, éclairé' = heat and electricity included.",
+    "Parking isn't mentioned."
+   ]
+  },
+  {
+   "id": "P-R-004",
+   "lvl": "A2",
+   "kind": "courriel",
+   "tag": "gist",
+   "text": "Bonjour Madame Tremblay,\nJe ne pourrai pas venir au cours de français jeudi, car j'ai un rendez-vous chez le médecin. Pouvez-vous m'envoyer les devoirs par courriel ?\nMerci,\nAmir",
+   "q": "Que demande Amir ?",
+   "ch": [
+    "Recevoir les devoirs",
+    "Changer de cours",
+    "Un certificat médical",
+    "Un rendez-vous"
+   ],
+   "a": 0,
+   "ev": "Pouvez-vous m'envoyer les devoirs par courriel ?",
+   "why": [
+    "He asks for the homework by email.",
+    "He'll miss one class only.",
+    "He doesn't ask for a note.",
+    "He already has a doctor's appointment."
+   ]
+  },
+  {
+   "id": "P-R-005",
+   "lvl": "B1",
+   "kind": "avis",
+   "tag": "detail",
+   "text": "Avis aux résidents\nDes travaux auront lieu dans le stationnement souterrain du 3 au 7 juin. Pendant cette période, merci de garer votre véhicule dans la rue. Les voitures restées dans le stationnement pourront être remorquées à vos frais.",
+   "q": "Que risquent les résidents qui laissent leur voiture dans le stationnement ?",
+   "ch": [
+    "Une amende de la Ville",
+    "Que leur voiture soit abîmée",
+    "Que leur voiture soit déplacée et qu'ils paient",
+    "Rien"
+   ],
+   "a": 2,
+   "ev": "Les voitures restées dans le stationnement pourront être remorquées à vos frais.",
+   "why": [
+    "No city fine is mentioned.",
+    "Damage isn't mentioned.",
+    "'Remorquées à vos frais' = towed at your cost.",
+    "There is a risk: towing."
+   ]
+  },
+  {
+   "id": "P-R-006",
+   "lvl": "B1",
+   "kind": "article",
+   "tag": "gist",
+   "text": "Le Québec compte de plus en plus de jardins communautaires. Ces petits terrains, loués pour une somme modeste, permettent aux citadins de cultiver leurs propres légumes. Mais pour beaucoup de participants, l'intérêt principal est ailleurs : on y rencontre ses voisins.",
+   "q": "Selon le texte, quel est le principal avantage des jardins pour beaucoup de participants ?",
+   "ch": [
+    "Économiser sur l'épicerie",
+    "Créer des liens avec les voisins",
+    "Faire du sport",
+    "Manger bio"
+   ],
+   "a": 1,
+   "ev": "on y rencontre ses voisins",
+   "why": [
+    "Growing vegetables is mentioned, but 'l'intérêt principal est ailleurs'.",
+    "'On y rencontre ses voisins' = meeting neighbours.",
+    "Exercise isn't mentioned.",
+    "Organic food isn't mentioned."
+   ]
+  },
+  {
+   "id": "P-R-007",
+   "lvl": "B2",
+   "kind": "article",
+   "tag": "inference",
+   "text": "Si la semaine de quatre jours séduit de nombreux salariés, les employeurs restent prudents. Les premiers essais montrent pourtant une baisse de l'absentéisme sans perte de productivité. Reste à savoir si le modèle peut s'appliquer aux secteurs où la présence continue est indispensable, comme la santé.",
+   "q": "Quelle réserve l'auteur exprime-t-il ?",
+   "ch": [
+    "L'absentéisme augmente.",
+    "Les salariés n'aiment pas ce modèle.",
+    "La productivité baisse.",
+    "Ce modèle ne convient peut-être pas à tous les secteurs."
+   ],
+   "a": 3,
+   "ev": "Reste à savoir si le modèle peut s'appliquer aux secteurs où la présence continue est indispensable, comme la santé.",
+   "why": [
+    "Absenteeism goes down.",
+    "Employees like it ('séduit').",
+    "'Sans perte de productivité'.",
+    "'Reste à savoir si…' = it's unclear for sectors like health."
+   ]
+  },
+  {
+   "id": "P-R-008",
+   "lvl": "B2",
+   "kind": "opinion",
+   "tag": "gist",
+   "text": "On reproche souvent aux jeunes de passer trop de temps sur leur téléphone. Ce reproche n'est pas sans fondement, mais il oublie un point : les adultes donnent rarement l'exemple. Avant de sermonner les adolescents, peut-être faudrait-il regarder nos propres habitudes.",
+   "q": "Quelle est la position de l'auteur ?",
+   "ch": [
+    "Les adultes devraient d'abord changer leur comportement.",
+    "Les adolescents donnent le mauvais exemple.",
+    "Il faut interdire les téléphones.",
+    "Les jeunes n'utilisent pas trop leur téléphone."
+   ],
+   "a": 0,
+   "ev": "Avant de sermonner les adolescents, peut-être faudrait-il regarder nos propres habitudes.",
+   "why": [
+    "Adults should look at their own habits first.",
+    "It's adults who set a bad example.",
+    "No ban is proposed.",
+    "'Pas sans fondement' = the criticism is partly true."
+   ]
+  }
+ ],
+ "selfWriting": [
+  "Write a short message to a friend (where, when, what)",
+  "Fill in a form with my personal details",
+  "Write 5–6 sentences about my daily routine",
+  "Give my opinion in writing with a reason ('parce que…')"
+ ],
+ "selfSpeaking": [
+  "Introduce myself for 30 seconds",
+  "Ask 5 simple questions using 'vous'",
+  "Talk about my work or studies for 1 minute",
+  "Give my opinion on a simple topic for 1 minute"
+ ]
+}

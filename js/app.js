@@ -1,0 +1,729 @@
+import { state, save, today, addDays, daysBetween, dayRec, bump, onSave, exportBackup, importBackup,
+  sync, initSync, onSync, signIn, signOutUser, resetPassword, pullRemote } from './store.js';
+import { C, loadContent, TAGS } from './content.js';
+import { speak, stop, playLines, listen, srAvailable, isStandalone, isIOS, safariUrl, similarity, ttsAvailable, hasVoice, voiceStatus } from './speech.js';
+import { POINTS, nclc, nclcLabel, TARGET, MAX, mockScore, estimateFromLevels } from './scoring.js';
+import { fsrs, generatorParameters, createEmptyCard, Rating } from '../vendor/ts-fsrs.js';
+
+const VERSION = '1.0.0';
+const $ = s => document.querySelector(s);
+const view = $('#view');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
+let cleanup = [];
+const onLeave = fn => cleanup.push(fn);
+
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 2600); }
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); toast('Copied. Paste it into your Claude chat.'); }
+  catch { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast('Copied.'); }
+}
+function render(title, html, { back = null, tab = null } = {}) {
+  $('#title').textContent = title;
+  const b = $('#backBtn'); b.hidden = !back; b.onclick = () => { location.hash = back; };
+  view.innerHTML = html;
+  document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === tab));
+  window.scrollTo(0, 0);
+}
+const fmtTime = s => { s = Math.max(0, Math.round(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+const wc = t => (t.trim().match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu) || []).length;
+
+// ---------------- Daily plan ----------------
+const ISO_WEEK_START = d => { const x = new Date(d + 'T12:00'); const k = (x.getDay() + 6) % 7; x.setDate(x.getDate() - k); return today(x); };
+function wordQueueSize() { const q = wordQueue(); return q.length; }
+function weekMock() {
+  const ws = ISO_WEEK_START(today());
+  return Object.values(state.mocks).find(m => m.date >= ws) || null;
+}
+function planFor(day = today()) {
+  const dow = new Date(day + 'T12:00').getDay(); // 0 Sun, 6 Sat
+  const d = dayRec(day); const c = d.counts;
+  const m = weekMock();
+  const lrDone = m && m.listening != null && m.reading != null;
+  const wsDone = m && m.wDone && m.sDone;
+  const blocks = [];
+  const wordsLeft = wordQueueSize();
+  const add = (id, ico, name, min, href, target, unit, doneNow) => blocks.push({ id, ico, name, min, href, target, unit, done: d.blocks[id] || doneNow, have: c[id] || 0 });
+  if (dow === 6 && !lrDone) {
+    add('words', '🃏', 'Word cards', 15, '#/words', null, '', wordsLeft === 0);
+    add('mockLR', '📝', 'Weekly mock: listening + reading', 95, '#/mock', null, '', lrDone);
+    add('speaking', '🗣️', 'Speaking phrases', 10, '#/speaking', 4, 'phrases');
+  } else if (dow === 0 && !wsDone) {
+    add('words', '🃏', 'Word cards', 15, '#/words', null, '', wordsLeft === 0);
+    add('mockWS', '📝', 'Weekly mock: writing + speaking', 75, '#/mock', null, '', wsDone);
+    add('listening', '🎧', 'Listening', 30, '#/listening', 5, 'questions');
+  } else {
+    add('words', '🃏', 'Word cards', 25, '#/words', null, '', wordsLeft === 0);
+    add('listening', '🎧', 'Listening', 35, '#/listening', 6, 'questions');
+    add('reading', '📖', 'Reading', 25, '#/reading', 4, 'questions');
+    add('speaking', '🗣️', 'Speaking phrases', 20, '#/speaking', 8, 'phrases');
+    add('writing', '✍️', 'Writing', 15, '#/writing', 1, 'text');
+  }
+  for (const b of blocks) if (b.target && b.have >= b.target) b.done = true;
+  return blocks;
+}
+function markBlocks() {
+  const d = dayRec(); let changed = false;
+  for (const b of planFor()) if (b.done && !d.blocks[b.id]) { d.blocks[b.id] = true; changed = true; }
+  return changed;
+}
+function dayCounts(day) {
+  const d = state.days[day]; if (!d) return false;
+  return Object.values(d.blocks).filter(Boolean).length >= 2;
+}
+function streak() {
+  let n = 0, day = today();
+  if (!dayCounts(day)) day = addDays(day, -1);
+  while (dayCounts(day)) { n++; day = addDays(day, -1); }
+  return n;
+}
+function updateStreak() { const n = streak(); $('#streak').textContent = n ? `🔥 ${n}` : ''; }
+
+function screenToday() {
+  if (markBlocks()) save();
+  const blocks = planFor();
+  const mins = blocks.reduce((a, b) => a + b.min, 0);
+  const doneN = blocks.filter(b => b.done).length;
+  const n = streak();
+  const weekday = new Date().toLocaleDateString('en-CA', { weekday: 'long', month: 'long', day: 'numeric' });
+  let html = '';
+  if (!state.placement) html += `<div class="card"><h2>Welcome 👋</h2><p>Start with the short placement test (about 15 minutes). It sets your starting level so the progress bars are honest.</p><a class="btn primary wide" href="#/placement">Start placement test</a></div>`;
+  html += `<div class="card"><div class="spread"><div><h2 style="margin:0">Today's plan</h2><div class="muted small">${esc(weekday)} · about ${Math.round(mins / 5) * 5} min</div></div><div class="center"><div class="big">${n}</div><div class="small muted">day streak</div></div></div></div>`;
+  html += blocks.map(b => `<a class="block ${b.done ? 'done' : ''}" href="${b.href}"><span class="ico">${b.ico}</span><span class="grow"><b>${esc(b.name)}</b><span class="small muted">${b.min} min${b.target ? ` · ${Math.min(b.have, b.target)}/${b.target} ${b.unit}` : b.id === 'words' ? ` · ${wordQueueSize()} cards waiting` : ''}</span></span><span class="tick">${b.done ? '✓' : '›'}</span></a>`).join('');
+  if (doneN === blocks.length) html += `<div class="goodnote">Plan finished for today. Bien joué ! Extra practice is always open in the Practice tab.</div>`;
+  const openM = Object.values(state.mistakes).filter(m => !m.fixed).length;
+  if (openM) html += `<a class="block" href="#/mistakes"><span class="ico">📒</span><span class="grow"><b>Mistake notebook</b><span class="small muted">${openM} to fix</span></span><span>›</span></a>`;
+  if (voiceStatus() === 'none') html += `<div class="note">No French phone voice was found. On iPhone: Settings › Accessibility › Spoken Content › Voices › French, and download an Enhanced voice (Canada and France).</div>`;
+  render('Today', html, { tab: 'today' });
+}
+
+// ---------------- Words (FSRS) ----------------
+function packOrder() { return C.packs.map(p => p.id); }
+function wordQueue() {
+  const now = new Date();
+  const due = C.words.filter(w => state.cards[w.id] && new Date(state.cards[w.id].due) <= now)
+    .sort((a, b) => new Date(state.cards[a.id].due) - new Date(state.cards[b.id].due));
+  const left = Math.max(0, (state.settings.newPerDay || 10) - (state.newIntro[today()] || 0));
+  const order = packOrder();
+  const fresh = C.words.filter(w => !state.cards[w.id]).sort((a, b) => order.indexOf(a.pack) - order.indexOf(b.pack)).slice(0, left);
+  return [...due, ...fresh];
+}
+const ivl = card => { const ms = new Date(card.due) - new Date(); const m = Math.round(ms / 60000); if (m < 60) return `${Math.max(1, m)} min`; const h = Math.round(m / 60); if (h < 24) return `${h} h`; const d = Math.round(h / 24); return d < 31 ? `${d} d` : `${Math.round(d / 30)} mo`; };
+function reviveCard(c) { return { ...c, due: new Date(c.due), last_review: c.last_review ? new Date(c.last_review) : undefined }; }
+
+function screenWords() {
+  let queue = wordQueue(); let i = 0; let shown = false;
+  const totalKnown = Object.keys(state.cards).length;
+  const draw = () => {
+    if (i >= queue.length) {
+      markBlocks(); save();
+      render('Word cards', `<div class="card center"><div class="big">✓</div><h2>All caught up</h2><p class="muted">You have ${Object.keys(state.cards).length} words in review. New words come tomorrow.</p><a class="btn wide" href="#/wordlist">Browse all words</a></div><a class="btn primary wide" href="#/today">Back to today</a>`, { tab: 'words' });
+      return;
+    }
+    const w = queue[i];
+    const isNew = !state.cards[w.id];
+    const pack = C.packs.find(p => p.id === w.pack);
+    let rates = '';
+    if (shown) {
+      const card = isNew ? createEmptyCard(new Date()) : reviveCard(state.cards[w.id]);
+      const opts = [[Rating.Again, 'Again'], [Rating.Hard, 'Hard'], [Rating.Good, 'Good'], [Rating.Easy, 'Easy']];
+      rates = `<div class="rate">${opts.map(([r, n]) => `<button data-rate="${r}">${n}<small>${ivl(F.next(card, new Date(), r).card)}</small></button>`).join('')}</div>`;
+    }
+    render('Word cards', `
+      <div class="spread small muted" style="margin-bottom:8px"><span>${i + 1} / ${queue.length}${isNew ? ' · <b class="warn">new</b>' : ''}</span><span>${esc(pack?.name || '')}</span></div>
+      <div class="card flash center">
+        <div class="big">${esc(w.fr)}</div>
+        <div><button class="ghost" data-say="${esc(w.fr)}">🔊 Listen</button></div>
+        ${shown ? `<hr style="border:0;border-top:1px solid var(--line);width:100%">
+          <div style="font-size:1.25rem;font-weight:600">${esc(w.en)}</div>
+          <div class="muted small">Say it: <b>${esc(w.pron)}</b></div>
+          ${w.qc ? `<div class="note" style="text-align:left">🍁 <b>Quebec:</b> ${esc(w.qc)}</div>` : ''}
+          <div style="text-align:left;margin-top:6px"><button class="ghost" data-say="${esc(w.ex)}">🔊</button> <i>${esc(w.ex)}</i><div class="muted small">${esc(w.exEn)}</div></div>` : ''}
+      </div>
+      ${shown ? rates : `<button class="primary wide" id="show">Show answer</button>`}
+      <p class="small muted center" style="margin-top:12px">${totalKnown} words learned so far · <a href="#/wordlist">browse</a></p>`, { tab: 'words' });
+    view.querySelectorAll('[data-say]').forEach(b => b.onclick = () => speak(b.dataset.say, { accent: 'fr', rate: state.settings.rate }));
+    const s = $('#show'); if (s) s.onclick = () => { shown = true; draw(); speak(w.fr, { rate: state.settings.rate }); };
+    view.querySelectorAll('[data-rate]').forEach(b => b.onclick = () => {
+      const r = Number(b.dataset.rate);
+      const card = isNew ? createEmptyCard(new Date()) : reviveCard(state.cards[w.id]);
+      const next = F.next(card, new Date(), r).card;
+      state.cards[w.id] = JSON.parse(JSON.stringify(next));
+      if (isNew) state.newIntro[today()] = (state.newIntro[today()] || 0) + 1;
+      bump('words'); save();
+      if (new Date(next.due) - new Date() < 15 * 60000) queue.push(w); // comes back this session
+      i++; shown = false; draw();
+    });
+  };
+  draw();
+}
+
+function screenWordList() {
+  const html = C.packs.map(p => {
+    const ws = C.words.filter(w => w.pack === p.id);
+    const n = ws.filter(w => state.cards[w.id]).length;
+    return `<div class="card"><h2>${esc(p.name)} <span class="chip">${n}/${ws.length}</span></h2><ul class="list">${ws.map(w => `<li><div class="spread"><span><b>${esc(w.fr)}</b> — ${esc(w.en)}</span><button class="ghost" data-say="${esc(w.fr)}">🔊</button></div>${w.qc ? `<div class="small muted">🍁 ${esc(w.qc)}</div>` : ''}</li>`).join('')}</ul></div>`;
+  }).join('');
+  render('All words', html, { back: '#/words', tab: 'words' });
+  view.querySelectorAll('[data-say]').forEach(b => b.onclick = () => speak(b.dataset.say, { rate: state.settings.rate }));
+}
+
+// ---------------- Practice hub ----------------
+function screenPractice() {
+  const doneL = C.listening.filter(x => state.done[x.id]).length, doneR = C.reading.filter(x => state.done[x.id]).length;
+  render('Practice', `
+    <a class="block" href="#/listening"><span class="ico">🎧</span><span class="grow"><b>Listening</b><span class="small muted">${doneL}/${C.listening.length} done</span></span>›</a>
+    <a class="block" href="#/reading"><span class="ico">📖</span><span class="grow"><b>Reading</b><span class="small muted">${doneR}/${C.reading.length} done</span></span>›</a>
+    <a class="block" href="#/speaking"><span class="ico">🗣️</span><span class="grow"><b>Speaking phrases</b><span class="small muted">Tasks 1, 2 and 3</span></span>›</a>
+    <a class="block" href="#/writing"><span class="ico">✍️</span><span class="grow"><b>Writing</b><span class="small muted">Tasks 1, 2 and 3 with word counter</span></span>›</a>
+    <a class="block" href="#/mistakes"><span class="ico">📒</span><span class="grow"><b>Mistake notebook</b><span class="small muted">${Object.values(state.mistakes).filter(m => !m.fixed).length} to fix</span></span>›</a>
+    <a class="block" href="#/mock"><span class="ico">📝</span><span class="grow"><b>Mock test</b><span class="small muted">Full TCF Canada timing</span></span>›</a>
+    <a class="block" href="#/wordlist"><span class="ico">🃏</span><span class="grow"><b>Browse words</b><span class="small muted">${C.words.length} words in ${C.packs.length} packs</span></span>›</a>`, { tab: 'practice' });
+}
+
+function nextItem(pool) {
+  const fresh = pool.find(x => !state.done[x.id]);
+  if (fresh) return { item: fresh, recycled: false };
+  const wrong = pool.filter(x => state.done[x.id] && !state.done[x.id].ok);
+  const sorted = (wrong.length ? wrong : pool).slice().sort((a, b) => (state.done[a.id].date < state.done[b.id].date ? -1 : 1));
+  return { item: sorted[0], recycled: true };
+}
+function recordAnswer(item, ok, src = 'practice') {
+  const prev = state.done[item.id];
+  state.done[item.id] = { ok, date: today(), n: (prev?.n || 0) + 1 };
+  const key = item.id;
+  if (!ok) {
+    const m = state.mistakes[key];
+    if (m && !m.fixed) m.n = (m.n || 1) + 1;
+    else state.mistakes[key] = { key, skill: item.skill, itemId: item.id, src, type: item.tag || 'detail', date: today(), fixed: false, n: 1 };
+  } else if (state.mistakes[key] && !state.mistakes[key].fixed) {
+    state.mistakes[key].fixed = true; state.mistakes[key].fixedDate = today();
+    toast('Mistake fixed ✓');
+  }
+}
+
+// One listening or reading question in practice mode (explanations, replay, transcript).
+function practiceItem(item, { title, back, onNext, note = '' }) {
+  let picked = null, answered = false, cur = -1, playing = false;
+  const isL = item.skill === 'listening';
+  const lvlChip = `<span class="chip">${item.lvl}</span>${isL ? `<span class="chip">${{ qc: 'Quebec voice', fr: 'France voice', mix: 'Mixed voices' }[item.acc] || ''}</span>` : `<span class="chip">${esc(item.kind || '')}</span>`}<span class="chip">${esc(TAGS[item.tag] || '')}</span>`;
+  const draw = () => {
+    const evSet = new Set(item.ev || []);
+    const lines = isL ? item.lines.map((l, i) => `<div class="line ${i === cur ? 'now' : ''} ${answered && evSet.has(i) ? 'ev' : ''}" data-line="${i}"><span class="sp">${esc(l[0])}:</span>${esc(l[1])}</div>`).join('') : '';
+    let text = '';
+    if (!isL) {
+      let t = esc(item.text);
+      if (answered && item.ev) t = t.replace(esc(item.ev), `<mark class="ev">${esc(item.ev)}</mark>`);
+      text = `<div class="text">${t}</div>`;
+    }
+    render(title, `
+      ${note}
+      <div class="row" style="margin-bottom:6px">${lvlChip}</div>
+      ${item.title ? `<h3 style="margin:4px 0">${esc(item.title)}</h3>` : ''}
+      ${text}
+      ${isL ? `<div class="player">
+        <button id="play" class="primary" data-item="${item.id}">${playing ? '■ Stop' : '▶ Play'}</button>
+        <button id="prev" title="Back one sentence">⏮</button>
+        <button id="again" title="Replay this sentence">🔁</button>
+        <button id="nextL" title="Forward one sentence">⏭</button>
+        <select id="rate" style="width:auto">${[0.7, 0.8, 0.9, 1, 1.1].map(r => `<option value="${r}" ${r === state.settings.rate ? 'selected' : ''}>${r}×</option>`).join('')}</select>
+      </div><div class="small muted">⏮ ⏭ jump one sentence (the phone voice can't skip by seconds).</div>` : ''}
+      <div class="card" style="margin-top:10px"><b>${esc(item.q)}</b>
+      <div class="choices">${item.ch.map((c, i) => {
+        let cls = '';
+        if (answered) cls = i === item.a ? 'right' : i === picked ? 'wrong' : '';
+        else if (i === picked) cls = 'sel';
+        return `<button class="choice ${cls}" data-ch="${i}" ${answered ? 'disabled' : ''}>${'ABCD'[i]}. ${esc(c)}</button>${answered ? `<div class="why">${i === item.a ? '<b>✓ Right:</b> ' : ''}${esc(item.why[i])}</div>` : ''}`;
+      }).join('')}</div>
+      ${answered ? `<div class="${picked === item.a ? 'goodnote' : 'note'}">${picked === item.a ? 'Correct!' : 'Not this time. It\'s saved in your mistake notebook.'}</div><button class="primary wide" id="next">Next ›</button>` : `<button class="primary wide" id="check" ${picked == null ? 'disabled' : ''}>Check answer</button>`}
+      </div>
+      ${isL ? `<div class="transcript ${answered ? '' : 'blur'}" id="tr"><div class="lines">${lines}</div><div class="cover">Tap to show the transcript</div></div>` : ''}
+    `, { back });
+    wire();
+  };
+  const playFrom = async (from, to) => {
+    playing = true; draw();
+    await playLines(item, from, to ?? item.lines.length - 1, { rate: state.settings.rate, onLine: i => { if (i >= 0) cur = i; highlight(); } });
+    playing = false; const p = $('#play'); if (p && view.contains(p) && p.dataset.item === item.id) p.textContent = '▶ Play';
+  };
+  const highlight = () => view.querySelectorAll('.line').forEach(el => el.classList.toggle('now', Number(el.dataset.line) === cur));
+  const wire = () => {
+    view.querySelectorAll('[data-ch]').forEach(b => b.onclick = () => { picked = Number(b.dataset.ch); draw(); });
+    const ck = $('#check'); if (ck) ck.onclick = () => { answered = true; stop(); playing = false; recordAnswer(item, picked === item.a); bump(item.skill); markBlocks(); save(); draw(); };
+    const nx = $('#next'); if (nx) nx.onclick = () => { stop(); onNext(); };
+    if (!isL) return;
+    $('#play').onclick = () => { if (playing) { stop(); playing = false; draw(); } else playFrom(cur < 0 || cur >= item.lines.length - 1 ? 0 : cur); };
+    $('#prev').onclick = () => playFrom(Math.max(0, cur - 1), Math.max(0, cur - 1));
+    $('#again').onclick = () => playFrom(Math.max(0, cur), Math.max(0, cur));
+    $('#nextL').onclick = () => { const n = Math.min(item.lines.length - 1, cur + 1); playFrom(n, n); };
+    $('#rate').onchange = e => { state.settings.rate = Number(e.target.value); save(); };
+    const tr = $('#tr'); tr.onclick = () => tr.classList.remove('blur');
+  };
+  onLeave(stop);
+  draw();
+}
+
+function screenPool(skill) {
+  const pool = skill === 'listening' ? C.listening : C.reading;
+  const go = () => {
+    const { item, recycled } = nextItem(pool);
+    const note = recycled ? `<div class="note">You've done every ${skill} question in this batch. These are repeats (wrong ones first) until the next content batch is added.</div>` : '';
+    const c = dayRec().counts[skill] || 0;
+    practiceItem(item, { title: `${skill === 'listening' ? 'Listening' : 'Reading'} · ${c} today`, back: '#/practice', onNext: go, note });
+  };
+  go();
+}
+
+// ---------------- Mistake notebook ----------------
+function screenMistakes() {
+  const open = Object.values(state.mistakes).filter(m => !m.fixed && C.byId[m.itemId]);
+  const fixed = Object.values(state.mistakes).filter(m => m.fixed).length;
+  const groups = {};
+  for (const m of open) { const k = m.skill + '|' + m.type; (groups[k] ||= []).push(m); }
+  const sorted = Object.entries(groups).sort((a, b) => b[1].length - a[1].length);
+  let html = `<div class="card"><div class="spread"><div><b>${open.length}</b> to fix</div><div class="ok"><b>${fixed}</b> fixed</div></div><p class="small muted" style="margin:6px 0 0">A mistake is marked fixed when you answer it right later. Start with the biggest group.</p></div>`;
+  if (!sorted.length) html += `<div class="card center muted">No open mistakes. 🎉</div>`;
+  sorted.forEach(([k, list], idx) => {
+    const [skill, type] = k.split('|');
+    html += `<div class="card"><div class="spread"><div><b>${skill === 'listening' ? '🎧' : '📖'} ${esc(TAGS[type] || type)}</b><div class="small muted">${list.length} question${list.length > 1 ? 's' : ''}${idx === 0 ? ' · biggest group, fix first' : ''}</div></div><a class="btn ${idx === 0 ? 'primary' : ''}" href="#/fix/${skill}/${type}">Practise</a></div></div>`;
+  });
+  html += `<a class="btn wide" href="#/fix/all/all">Practise only my mistakes (all)</a>`;
+  render('Mistake notebook', html, { back: '#/practice', tab: 'practice' });
+}
+function screenFix(skill, type) {
+  const list = Object.values(state.mistakes).filter(m => !m.fixed && C.byId[m.itemId] && (skill === 'all' || (m.skill === skill && m.type === type)))
+    .sort((a, b) => (a.date < b.date ? -1 : 1)).map(m => C.byId[m.itemId]);
+  let i = 0;
+  const go = () => {
+    if (i >= list.length) { render('Mistakes', `<div class="card center"><div class="big">✓</div><p>Group finished.</p></div><a class="btn primary wide" href="#/mistakes">Back to notebook</a>`, { back: '#/mistakes' }); return; }
+    const item = list[i++];
+    practiceItem(item, { title: `Fixing mistakes · ${i}/${list.length}`, back: '#/mistakes', onNext: go });
+  };
+  go();
+}
+
+// ---------------- Speaking phrase drills ----------------
+function screenSpeaking(taskId) {
+  const tasks = C.speaking.tasks;
+  const task = tasks.find(t => t.id === taskId) || tasks[0];
+  const order = task.phrases.slice().sort((a, b) => (state.phrases[a.id]?.ok ? 1 : 0) - (state.phrases[b.id]?.ok ? 1 : 0) || ((state.phrases[a.id]?.date || '') < (state.phrases[b.id]?.date || '') ? -1 : 1));
+  let i = 0, result = null, heard = '', micErr = '';
+  const draw = () => {
+    const p = order[i % order.length];
+    const c = dayRec().counts.speaking || 0;
+    render('Speaking phrases', `
+      <div class="tabs2">${tasks.map(t => `<button class="${t.id === task.id ? 'on' : ''}" data-task="${t.id}">${esc(t.short)}</button>`).join('')}</div>
+      <div class="card"><b>${esc(task.name)}</b><div class="small muted">${esc(task.info)}</div>
+        ${task.model ? `<details style="margin-top:8px"><summary>Model answer</summary><p><button class="ghost" data-say="${esc(task.model.fr)}">🔊</button> ${esc(task.model.fr)}</p><p class="small muted">${esc(task.model.en)}</p></details>` : ''}
+      </div>
+      <div class="card center">
+        <div class="small muted">${c} practised today · phrase ${(i % order.length) + 1}/${order.length}</div>
+        <div style="font-size:1.3rem;font-weight:600;margin:10px 0">${esc(p.fr)}</div>
+        <div class="muted">${esc(p.en)}</div>
+        <div class="row" style="justify-content:center;margin-top:10px"><button data-say="${esc(p.fr)}">🔊 Hear it</button><button data-slow="${esc(p.fr)}">🐢 Slowly</button></div>
+      </div>
+      <div class="card">
+        <div class="small muted">Say it out loud. Then speak it into the app, or type it (tap the keyboard's 🎤 to dictate).</div>
+        <div class="row" style="margin-top:8px">
+          ${srAvailable ? `<button id="mic">🎤 Speak</button>` : ''}
+          <input type="text" id="typed" placeholder="Type or dictate here" value="${esc(heard)}" class="grow" autocapitalize="off" autocomplete="off" lang="fr">
+        </div>
+        ${micErr ? `<div class="note">${esc(micErr)}${isIOS && isStandalone ? ` <a href="${esc(safariUrl())}">Open in Safari</a> to use the app's mic there.` : ''}</div>` : ''}
+        <button class="wide" id="cmp" style="margin-top:8px">Check how close</button>
+        ${result != null ? `<p class="center">Closeness: <span class="sim ${result >= .85 ? 'ok' : result >= .6 ? 'warn' : 'bad'}">${Math.round(result * 100)}%</span></p>` : ''}
+      </div>
+      <div class="row"><button class="grow" id="again">↻ Again later</button><button class="primary grow" id="ok">✓ Got it</button></div>`, { back: '#/practice', tab: 'practice' });
+    view.querySelectorAll('[data-say]').forEach(b => b.onclick = () => speak(b.dataset.say, { accent: 'qc', rate: state.settings.rate }));
+    view.querySelectorAll('[data-slow]').forEach(b => b.onclick = () => speak(b.dataset.slow, { accent: 'qc', rate: 0.65 }));
+    view.querySelectorAll('[data-task]').forEach(b => b.onclick = () => { location.hash = '#/speaking/' + b.dataset.task; });
+    const mic = $('#mic');
+    if (mic) mic.onclick = async () => {
+      mic.textContent = '… listening'; micErr = '';
+      try { const alts = await listen('fr-CA'); heard = alts.sort((a, b) => similarity(b, p.fr) - similarity(a, p.fr))[0]; result = similarity(heard, p.fr); }
+      catch (e) { micErr = e.message; }
+      draw();
+    };
+    $('#cmp').onclick = () => { heard = $('#typed').value; result = similarity(heard, p.fr); draw(); };
+    const next = ok => { state.phrases[p.id] = { ok, date: today() }; bump('speaking'); markBlocks(); save(); i++; result = null; heard = ''; micErr = ''; draw(); };
+    $('#ok').onclick = () => next(true);
+    $('#again').onclick = () => next(false);
+  };
+  draw();
+}
+
+// ---------------- Writing ----------------
+function screenWriting(taskId) {
+  const tasks = C.writing.tasks;
+  const task = tasks.find(t => t.id === taskId) || tasks[0];
+  const k = (daysBetween(state.createdAt, today()) + 0) % task.prompts.length;
+  const prompt = task.prompts[Math.abs(k)];
+  const draftKey = 'draft-' + task.id + '-' + prompt.id;
+  const draft = localStorage.getItem(draftKey) || '';
+  render('Writing', `
+    <div class="tabs2">${tasks.map(t => `<button class="${t.id === task.id ? 'on' : ''}" data-task="${t.id}">${esc(t.short)}</button>`).join('')}</div>
+    <div class="card"><b>${esc(task.name)}</b> <span class="chip">${task.min}–${task.max} words</span>
+      <p style="margin:8px 0 0">${esc(prompt.fr)}</p><p class="small muted" style="margin:4px 0 0">${esc(prompt.en)}</p></div>
+    <textarea id="txt" lang="fr" spellcheck="false" autocapitalize="sentences" placeholder="Écrivez ici…">${esc(draft)}</textarea>
+    <div class="counter" id="cnt"></div>
+    <div class="card" style="margin-top:10px"><b>Self-check</b>${C.writing.checklist[task.id].map((c, i) => `<label class="check"><input type="checkbox" data-c="${i}"> <span>${esc(c)}</span></label>`).join('')}</div>
+    <button class="primary wide" id="save">Save this text</button>
+    ${state.writings.filter(w => w.task === task.id).length ? `<details style="margin-top:12px"><summary>My saved texts (${state.writings.filter(w => w.task === task.id).length})</summary>${state.writings.filter(w => w.task === task.id).slice(-5).reverse().map(w => `<div class="card small"><div class="muted">${w.date} · ${w.words} words</div><div style="white-space:pre-wrap">${esc(w.text)}</div></div>`).join('')}</details>` : ''}
+  `, { back: '#/practice', tab: 'practice' });
+  view.querySelectorAll('[data-task]').forEach(b => b.onclick = () => { location.hash = '#/writing/' + b.dataset.task; });
+  const ta = $('#txt'), cnt = $('#cnt');
+  const upd = () => {
+    const n = wc(ta.value);
+    cnt.textContent = `${n} words · aim for ${task.min}–${task.max}` + (n && n < task.min ? ` · ${task.min - n} more needed` : n > task.max ? ` · ${n - task.max} too many` : '');
+    cnt.className = 'counter ' + (n < task.min ? 'low' : n > task.max ? 'high' : 'okc');
+    localStorage.setItem(draftKey, ta.value);
+  };
+  ta.oninput = upd; upd();
+  $('#save').onclick = () => {
+    const n = wc(ta.value); if (n < 10) { toast('Write a bit more first.'); return; }
+    state.writings.push({ id: Date.now().toString(36), date: today(), task: task.id, prompt: prompt.id, text: ta.value, words: n });
+    state.writings = state.writings.slice(-60);
+    bump('writing'); markBlocks(); save();
+    localStorage.removeItem(draftKey);
+    toast('Saved ✓'); location.hash = '#/today';
+  };
+}
+
+// ---------------- Placement test ----------------
+function screenPlacement() {
+  const P = C.placement;
+  const items = [...P.listening.map(x => ({ ...x, skill: 'listening' })), ...P.reading.map(x => ({ ...x, skill: 'reading' }))];
+  let i = -1; const res = [];
+  const self = { writing: [], speaking: [] };
+  const step = () => {
+    i++;
+    if (i < items.length) return question(items[i]);
+    if (i === items.length) return selfCheck();
+  };
+  const intro = () => render('Placement test', `<div class="card"><h2>About 15 minutes</h2><p>${P.listening.length} listening and ${P.reading.length} reading questions, from easy to harder, then a few yes/no questions about writing and speaking.</p><p class="muted small">No explanations until the end. It's fine to guess. This only sets your starting point.</p><button class="primary wide" id="go">Start</button></div>`, { back: '#/today' });
+  const question = it => {
+    let picked = null, played = false;
+    const draw = () => {
+      render(`Placement · ${i + 1}/${items.length}`, `
+        <div class="row" style="margin-bottom:6px"><span class="chip">${it.skill === 'listening' ? '🎧 Listening' : '📖 Reading'}</span></div>
+        ${it.skill === 'reading' ? `<div class="text">${esc(it.text)}</div>` : `<button class="primary wide" id="play">${played ? '🔁 Play again' : '▶ Play'}</button>`}
+        <div class="card" style="margin-top:10px"><b>${esc(it.q)}</b><div class="choices">${it.ch.map((c, k) => `<button class="choice ${k === picked ? 'sel' : ''}" data-ch="${k}">${'ABCD'[k]}. ${esc(c)}</button>`).join('')}</div>
+        <button class="primary wide" id="nx" ${picked == null ? 'disabled' : ''}>Next ›</button></div>`, { back: '#/today' });
+      const pl = $('#play'); if (pl) pl.onclick = async () => { played = true; pl.textContent = '…'; const me = i; await playLines(it, 0, it.lines.length - 1, { rate: 0.9 }); if (me === i) draw(); };
+      view.querySelectorAll('[data-ch]').forEach(b => b.onclick = () => { picked = Number(b.dataset.ch); draw(); });
+      $('#nx').onclick = () => { stop(); res.push({ skill: it.skill, lvl: it.lvl, ok: picked === it.a }); step(); };
+    };
+    draw();
+  };
+  const selfCheck = () => {
+    render('Placement · writing & speaking', `
+      <div class="card"><b>Writing — can you already…</b>${P.selfWriting.map((q, k) => `<label class="check"><input type="checkbox" data-w="${k}"> <span>${esc(q)}</span></label>`).join('')}</div>
+      <div class="card"><b>Speaking — can you already…</b>${P.selfSpeaking.map((q, k) => `<label class="check"><input type="checkbox" data-s="${k}"> <span>${esc(q)}</span></label>`).join('')}</div>
+      <button class="primary wide" id="fin">See my starting level</button>`, { back: '#/today' });
+    $('#fin').onclick = () => {
+      const w = view.querySelectorAll('[data-w]:checked').length, s = view.querySelectorAll('[data-s]:checked').length;
+      const to20 = n => [2, 4, 5, 6, 7][Math.min(n, 4)];
+      const L = estimateFromLevels(res.filter(r => r.skill === 'listening'));
+      const R = estimateFromLevels(res.filter(r => r.skill === 'reading'));
+      state.placement = { date: today(), listening: L, reading: R, writing: to20(w), speaking: to20(s) };
+      save(); results();
+    };
+  };
+  const results = () => {
+    const p = state.placement;
+    render('Your starting level', `<div class="card"><table class="sc"><tr><th>Skill</th><th>Estimate</th><th>NCLC</th></tr>
+      ${['listening', 'reading', 'writing', 'speaking'].map(k => `<tr><td>${k[0].toUpperCase() + k.slice(1)}</td><td>${p[k]} / ${MAX[k]}</td><td>${nclcLabel(nclc(k, p[k]))}</td></tr>`).join('')}</table>
+      <p class="small muted">This is a rough estimate from a short test. Your weekly mock tests will replace it with real scores.</p></div>
+      <div class="card"><b>Review</b><ul class="list">${items.map((it, k) => `<li class="small">${res[k].ok ? '<span class="ok">✓</span>' : '<span class="bad">✗</span>'} ${esc(it.q)} — <b>${esc(it.ch[it.a])}</b><div class="muted">${esc(it.why[it.a])}</div></li>`).join('')}</ul></div>
+      <a class="btn primary wide" href="#/today">Go to today's plan</a>`, { back: '#/today' });
+  };
+  intro(); $('#go').onclick = step;
+}
+
+// ---------------- Mock tests ----------------
+const SECTIONS = {
+  listening: { name: 'Listening', mins: 35 },
+  reading: { name: 'Reading', mins: 60 },
+  writing: { name: 'Writing', mins: 60 },
+  speaking: { name: 'Speaking', mins: 12 },
+};
+function currentAttempt() {
+  const list = Object.entries(state.mocks).sort((a, b) => (a[1].date < b[1].date ? 1 : -1));
+  const open = list.find(([, m]) => !(m.listening != null && m.reading != null && m.wDone && m.sDone) && daysBetween(m.date, today()) < 7);
+  return open ? open[0] : null;
+}
+function pickMock() {
+  const taken = new Set(Object.values(state.mocks).map(m => m.mockId));
+  const fresh = C.mocks.find(m => !taken.has(m.id));
+  if (fresh) return { mock: fresh, repeat: false };
+  const lastUse = id => Object.values(state.mocks).filter(m => m.mockId === id).map(m => m.date).sort().pop() || '';
+  return { mock: C.mocks.slice().sort((a, b) => (lastUse(a.id) < lastUse(b.id) ? -1 : 1))[0], repeat: true };
+}
+function screenMock() {
+  if (state.activeMock) { location.hash = '#/mockrun'; return; }
+  let aid = currentAttempt();
+  const past = Object.entries(state.mocks).sort((a, b) => (a[1].date < b[1].date ? 1 : -1));
+  let html = '';
+  if (!aid) {
+    const { mock, repeat } = pickMock();
+    html += `<div class="card"><h2>Weekly mock test</h2><p>Real TCF Canada timing: listening 35 min (39 questions), reading 60 min (39 questions), writing 60 min (3 tasks), speaking 12 min (3 tasks). You can do the sections on different days of the same week.</p>
+      <p class="small muted">No going back to earlier questions. Listening plays only once.</p>
+      ${repeat ? `<div class="note">You've taken every mock in the app. This one (${esc(mock.name)}) is a repeat until the next content batch arrives.</div>` : ''}
+      <button class="primary wide" id="newMock">Start ${esc(mock.name)}</button></div>`;
+  } else {
+    const m = state.mocks[aid]; const mock = C.mocks.find(x => x.id === m.mockId);
+    html += `<div class="card"><h2>${esc(mock?.name || 'Mock')} <span class="chip">started ${m.date}</span></h2>
+      ${Object.entries(SECTIONS).map(([k, s]) => {
+        const done = k === 'writing' ? m.wDone : k === 'speaking' ? m.sDone : m[k] != null;
+        const score = m[k] != null ? `${m[k]}/${MAX[k]} · NCLC ${nclcLabel(nclc(k, m[k]))}` : done ? 'enter score' : `${s.mins} min`;
+        return `<div class="block ${done && m[k] != null ? 'done' : ''}"><span class="grow"><b>${s.name}</b><span class="small muted">${score}</span></span>${!done ? `<button class="primary" data-sec="${k}">Start</button>` : (k === 'writing' || k === 'speaking') ? `<a class="btn" href="#/mockscore/${aid}/${k}">${m[k] != null ? 'Edit' : 'Enter /20'}</a>` : `<a class="btn" href="#/mockreview/${aid}/${k}">Review</a>`}</div>`;
+      }).join('')}</div>`;
+  }
+  if (past.length) html += `<div class="card"><h3 style="margin-top:0">Past mocks</h3><table class="sc"><tr><th>Date</th><th>L</th><th>R</th><th>W</th><th>S</th></tr>${past.map(([id, m]) => `<tr><td>${m.date}</td>${['listening', 'reading', 'writing', 'speaking'].map(k => `<td>${m[k] ?? '—'}${m[k] != null ? `<div class="small muted">N${nclcLabel(nclc(k, m[k]))}</div>` : ''}</td>`).join('')}</tr>`).join('')}</table></div>`;
+  render('Mock test', html, { back: '#/practice', tab: 'practice' });
+  const nm = $('#newMock');
+  if (nm) nm.onclick = () => {
+    const { mock } = pickMock(); const id = 'A' + Date.now().toString(36);
+    state.mocks[id] = { mockId: mock.id, date: today() }; save(); screenMock();
+  };
+  view.querySelectorAll('[data-sec]').forEach(b => b.onclick = () => {
+    const sec = b.dataset.sec;
+    if (!confirm(`Start ${SECTIONS[sec].name}? The ${SECTIONS[sec].mins}-minute timer starts now and you can't go back to earlier questions.`)) return;
+    state.activeMock = { aid, section: sec, idx: 0, answers: [], start: Date.now(), end: Date.now() + SECTIONS[sec].mins * 60000, played: false, texts: ['', '', ''] };
+    save(); location.hash = '#/mockrun';
+  });
+}
+
+function screenMockRun() {
+  const A = state.activeMock;
+  if (!A) { location.hash = '#/mock'; return; }
+  const m = state.mocks[A.aid]; const mock = C.mocks.find(x => x.id === m.mockId);
+  const sec = A.section;
+  let tick;
+  const timerHtml = () => `<span class="timer" id="timer"></span>`;
+  const startTimer = onEnd => {
+    const t = () => { const left = (A.end - Date.now()) / 1000; const el = $('#timer'); if (el) { el.textContent = '⏱ ' + fmtTime(left); el.classList.toggle('low', left < 300); } if (left <= 0) { clearInterval(tick); onEnd(); } };
+    tick = setInterval(t, 1000); t(); onLeave(() => clearInterval(tick));
+  };
+  if (sec === 'listening' || sec === 'reading') {
+    const items = mock[sec];
+    const finish = () => {
+      clearInterval(tick); stop();
+      while (A.answers.length < items.length) A.answers.push(null);
+      m[sec] = mockScore(items, A.answers); m[sec[0] + 'Ans'] = A.answers; m[sec + 'Date'] = today();
+      // Wrong mock answers go to the mistake notebook; mock answers don't count as practice.
+      items.forEach((it, k) => { if (A.answers[k] !== it.a) { const had = state.done[it.id]; recordAnswer(it, false, 'mock'); if (had) state.done[it.id] = had; else delete state.done[it.id]; } });
+      dayRec().blocks[m.listening != null && m.reading != null ? 'mockLR' : 'mockPart'] = true;
+      state.activeMock = null; save(); location.hash = `#/mockreview/${A.aid}/${sec}`;
+    };
+    const draw = () => {
+      if (A.idx >= items.length) return finish();
+      const it = items[A.idx]; let picked = A.answers[A.idx] ?? null;
+      render(`${SECTIONS[sec].name} · ${A.idx + 1}/39`, `
+        <div class="spread" style="margin-bottom:8px"><span class="chip">${it.lvl} · ${POINTS[it.lvl]} pts</span>${timerHtml()}</div>
+        ${sec === 'reading' ? `${it.title ? `<h3 style="margin:4px 0">${esc(it.title)}</h3>` : ''}<div class="text">${esc(it.text)}</div>` : `<button class="primary wide" id="play" ${A.played ? 'disabled' : ''}>${A.played ? 'Played (once only)' : '▶ Play — once only'}</button>`}
+        <div class="card" style="margin-top:10px"><b>${esc(it.q)}</b><div class="choices">${it.ch.map((c, k) => `<button class="choice ${k === picked ? 'sel' : ''}" data-ch="${k}">${'ABCD'[k]}. ${esc(c)}</button>`).join('')}</div>
+        <button class="primary wide" id="nx" ${picked == null ? 'disabled' : ''}>Confirm and go to next ›</button>
+        <button class="ghost wide small" id="skip">Skip (counts as wrong)</button></div>
+        <button class="ghost wide small muted" id="end">End this section now</button>`, { back: null });
+      const pl = $('#play');
+      if (pl) pl.onclick = async () => { A.played = true; save(); pl.disabled = true; pl.textContent = '🔊 Playing…'; const me = A.idx; await playLines(it, 0, it.lines.length - 1, { rate: 1 }); if (me === A.idx && $('#play')) $('#play').textContent = 'Played (once only)'; };
+      view.querySelectorAll('[data-ch]').forEach(b => b.onclick = () => { picked = Number(b.dataset.ch); view.querySelectorAll('[data-ch]').forEach(x => x.classList.toggle('sel', Number(x.dataset.ch) === picked)); $('#nx').disabled = false; });
+      const adv = val => { stop(); A.answers[A.idx] = val; A.idx++; A.played = false; save(); draw(); };
+      $('#nx').onclick = () => adv(picked);
+      $('#skip').onclick = () => adv(null);
+      $('#end').onclick = () => { if (confirm('End the section? Unanswered questions count as wrong.')) finish(); };
+    };
+    startTimer(finish); draw();
+  } else if (sec === 'writing') {
+    const W = mock.writing;
+    const finish = () => {
+      clearInterval(tick);
+      m.wTexts = A.texts.slice(); m.wDone = true; m.writingDate = today();
+      state.writings.push(...A.texts.map((t, k) => ({ id: Date.now().toString(36) + k, date: today(), task: W[k].task, prompt: 'mock', text: t, words: wc(t) })));
+      dayRec().blocks.mockPart = true;
+      state.activeMock = null; save(); location.hash = `#/mockscore/${A.aid}/writing`;
+    };
+    render('Mock · Writing', `
+      <div class="spread" style="margin-bottom:8px"><span class="small muted">3 tasks · 60 min total</span>${timerHtml()}</div>
+      ${W.map((t, k) => `<div class="card"><b>Task ${k + 1}</b> <span class="chip">${t.min}–${t.max} words</span><p style="margin:6px 0">${esc(t.fr)}</p><p class="small muted" style="margin:0 0 6px">${esc(t.en)}</p>
+        <textarea data-t="${k}" lang="fr" spellcheck="false">${esc(A.texts[k])}</textarea><div class="counter" data-cn="${k}"></div></div>`).join('')}
+      <button class="primary wide" id="fin">Finish writing</button>`);
+    const upd = (k, ta) => { const n = wc(ta.value), t = W[k]; const el = view.querySelector(`[data-cn="${k}"]`); el.textContent = `${n} words · ${t.min}–${t.max}`; el.className = 'counter ' + (n < t.min ? 'low' : n > t.max ? 'high' : 'okc'); };
+    view.querySelectorAll('[data-t]').forEach(ta => { const k = Number(ta.dataset.t); upd(k, ta); ta.oninput = () => { A.texts[k] = ta.value; upd(k, ta); clearTimeout(ta._s); ta._s = setTimeout(save, 1500); }; });
+    $('#fin').onclick = () => { if (confirm('Finish the writing section?')) finish(); };
+    startTimer(finish);
+  } else if (sec === 'speaking') {
+    const S = mock.speaking;
+    const finish = () => { clearInterval(tick); m.sDone = true; m.speakingDate = today(); dayRec().blocks.mockPart = true; state.activeMock = null; save(); location.hash = `#/mockscore/${A.aid}/speaking`; };
+    const forClaude = `TCF Canada speaking mock — please be my examiner (serious mode) and mark me out of 20 at the end.\n\nTask 1 (2 min, no prep): ${S[0].fr}\nTask 2 (5 min 30 s incl. 2 min prep, role-play): ${S[1].fr}\nTask 3 (4 min 30 s, no prep, opinion): ${S[2].fr}`;
+    render('Mock · Speaking', `
+      <div class="spread" style="margin-bottom:8px"><span class="small muted">12 min total</span>${timerHtml()}</div>
+      <div class="note">Do this part on a voice call with Claude. Copy the tasks, start the call, paste them, and Claude plays the examiner. Afterwards, type Claude's mark out of 20 into the app.</div>
+      <button class="wide" id="cp">📋 Copy the 3 tasks for Claude</button>
+      ${S.map((t, k) => `<div class="card"><b>Task ${k + 1}</b> <span class="chip">${esc(t.time)}</span><p style="margin:6px 0">${esc(t.fr)}</p><p class="small muted" style="margin:0">${esc(t.en)}</p></div>`).join('')}
+      <button class="primary wide" id="fin">I've finished speaking</button>`);
+    $('#cp').onclick = () => copy(forClaude);
+    $('#fin').onclick = finish;
+    startTimer(() => toast('Time is up for speaking.'));
+  }
+}
+
+function screenMockReview(aid, sec) {
+  const m = state.mocks[aid]; if (!m) { location.hash = '#/mock'; return; }
+  const mock = C.mocks.find(x => x.id === m.mockId); const items = mock[sec]; const ans = m[sec[0] + 'Ans'] || [];
+  const score = m[sec]; const n = nclc(sec, score);
+  const right = items.filter((it, k) => ans[k] === it.a).length;
+  render(`${SECTIONS[sec].name} result`, `
+    <div class="card center"><div class="big">${score} / 699</div><div>NCLC <b>${nclcLabel(n)}</b> · ${right}/39 right</div>
+      <div class="small muted">NCLC 5 needs ${TARGET[sec][5]} · NCLC 7 needs ${TARGET[sec][7]}</div></div>
+    <div class="card"><b>Review</b><ul class="list">${items.map((it, k) => {
+      const ok = ans[k] === it.a;
+      return `<li><div>${ok ? '<span class="ok">✓</span>' : '<span class="bad">✗</span>'} <b>${k + 1}.</b> <span class="chip">${it.lvl}</span> ${esc(it.q)}</div>
+        <div class="small">Your answer: ${ans[k] == null ? '—' : esc(it.ch[ans[k]])}${ok ? '' : ` · Right: <b>${esc(it.ch[it.a])}</b>`}</div>
+        <details class="small"><summary>Why</summary>${it.ch.map((c, i) => `<div class="why">${'ABCD'[i]}. ${i === it.a ? '<b>✓</b> ' : ''}${esc(it.why[i])}</div>`).join('')}
+        ${sec === 'listening' ? `<div class="transcript"><div class="lines">${it.lines.map((l, i) => `<div class="line ${(it.ev || []).includes(i) ? 'ev' : ''}"><span class="sp">${esc(l[0])}:</span>${esc(l[1])}</div>`).join('')}</div></div>` : `<div class="text">${esc(it.text).replace(esc(it.ev || '\u0000'), `<mark class="ev">${esc(it.ev)}</mark>`)}</div>`}</details></li>`;
+    }).join('')}</ul></div>
+    <a class="btn primary wide" href="#/mock">Back to mock test</a>`, { back: '#/mock' });
+}
+
+function screenMockScore(aid, sec) {
+  const m = state.mocks[aid]; if (!m) { location.hash = '#/mock'; return; }
+  const mock = C.mocks.find(x => x.id === m.mockId);
+  const forClaude = sec === 'writing' && m.wTexts ? `Please mark my TCF Canada writing mock out of 20 (TCF criteria) and list my main mistakes.\n\n` + mock.writing.map((t, k) => `TASK ${k + 1} (${t.min}-${t.max} words): ${t.fr}\nMY ANSWER (${wc(m.wTexts[k])} words):\n${m.wTexts[k]}`).join('\n\n') : '';
+  render(`${SECTIONS[sec].name} score`, `
+    ${sec === 'writing' ? `<div class="card"><p>Send your 3 texts to Claude for marking, then type the mark out of 20 here.</p><button class="wide" id="cp">📋 Copy my 3 texts for Claude</button></div>` : `<div class="card"><p>Type the mark out of 20 that Claude gave you on the voice call.</p></div>`}
+    <div class="card"><label>Mark out of 20<input type="number" id="sc" min="0" max="20" step="1" inputmode="numeric" value="${m[sec] ?? ''}"></label>
+    <p class="small muted">NCLC 5 needs 6/20 · NCLC 7 needs 10/20.</p>
+    <button class="primary wide" id="sv">Save mark</button></div>
+    <a class="btn wide" href="#/mock">Later</a>`, { back: '#/mock' });
+  const cp = $('#cp'); if (cp) cp.onclick = () => copy(forClaude);
+  $('#sv').onclick = () => {
+    const v = Number($('#sc').value);
+    if ($('#sc').value === '' || isNaN(v) || v < 0 || v > 20) { toast('Enter a number from 0 to 20.'); return; }
+    m[sec] = Math.round(v);
+    if (m.wDone && m.sDone) dayRec().blocks.mockWS = true;
+    save(); toast(`Saved: NCLC ${nclcLabel(nclc(sec, m[sec]))}`); location.hash = '#/mock';
+  };
+}
+
+// ---------------- Progress ----------------
+function latest(skill) {
+  const ms = Object.values(state.mocks).filter(m => m[skill] != null).sort((a, b) => ((a[skill + 'Date'] || a.date) < (b[skill + 'Date'] || b.date) ? 1 : -1));
+  if (ms.length) return { score: ms[0][skill], src: `mock, ${ms[0][skill + 'Date'] || ms[0].date}` };
+  if (state.placement) return { score: state.placement[skill], src: 'placement estimate' };
+  return null;
+}
+function screenProgress() {
+  const goal7 = monthThreeGoal();
+  const bars = ['listening', 'reading', 'writing', 'speaking'].map(k => {
+    const l = latest(k); const max = MAX[k];
+    const pct = l ? Math.min(100, (l.score / max) * 100) : 0;
+    const mk = lvl => `<span class="mk" style="left:${(TARGET[k][lvl] / max) * 100}%"><span>N${lvl}</span></span>`;
+    const n = l ? nclc(k, l.score) : null;
+    return `<div><div class="spread"><b>${k[0].toUpperCase() + k.slice(1)}</b><span>${l ? `${l.score}/${max} · NCLC <b class="${n >= (goal7 ? 7 : 5) ? 'ok' : ''}">${nclcLabel(n)}</b>` : '<span class="muted">no score yet</span>'}</span></div>
+      <div class="bar"><i style="width:${pct}%"></i>${mk(5)}${mk(7)}</div>${l ? `<div class="small muted" style="margin:0 0 12px">${esc(l.src)}</div>` : ''}</div>`;
+  }).join('');
+  const last7 = [...Array(7)].map((_, k) => addDays(today(), -k));
+  const acc = skill => {
+    const vals = Object.entries(state.done).filter(([id, d]) => C.byId[id]?.skill === skill && last7.includes(d.date));
+    return vals.length ? `${Math.round(vals.filter(([, d]) => d.ok).length / vals.length * 100)}% of ${vals.length}` : '—';
+  };
+  const weeks = daysBetween(state.createdAt, today()) / 7;
+  render('Progress', `
+    <div class="card"><h2>Goal: NCLC ${goal7 ? '7 ⭐' : '5'} in all 4 skills</h2>${bars}
+      <div class="small muted">Lines mark NCLC 5 and 7. Scores come from your latest mock (or the placement test until then).</div></div>
+    <div class="card"><h3 style="margin-top:0">Last 7 days</h3><table class="sc">
+      <tr><td>Day streak</td><td><b>${streak()}</b></td></tr>
+      <tr><td>Listening practice right</td><td>${acc('listening')}</td></tr>
+      <tr><td>Reading practice right</td><td>${acc('reading')}</td></tr>
+      <tr><td>Words in review</td><td>${Object.keys(state.cards).length}</td></tr>
+      <tr><td>Open mistakes</td><td>${Object.values(state.mistakes).filter(m => !m.fixed).length}</td></tr>
+      <tr><td>Weeks studying</td><td>${weeks.toFixed(1)}</td></tr></table></div>
+    <a class="btn wide" href="#/mock">Mock tests</a>
+    <p class="center small"><a href="#/placement">Retake placement test</a></p>`, { tab: 'progress' });
+}
+// Month-3 checkpoint (full version in v2): goal moves to NCLC 7 once a mock after 12 weeks shows NCLC 5+ in all skills.
+function monthThreeGoal() {
+  if (daysBetween(state.createdAt, today()) < 84) return false;
+  return ['listening', 'reading', 'writing', 'speaking'].every(k => { const l = latest(k); return l && l.src.startsWith('mock') && nclc(k, l.score) >= 5; });
+}
+
+// ---------------- Settings ----------------
+function screenSettings() {
+  const st = { off: 'Sync not set up', 'signed-out': 'Signed out', 'signed-in': 'Signed in', syncing: 'Syncing…', synced: 'Synced ✓', offline: 'Offline — will sync when back online', error: 'Sync error' }[sync.status] || sync.status;
+  render('More', `
+    <div class="card"><h2>Account & sync</h2>
+      ${!sync.enabled ? `<p class="small muted">Sync isn't set up yet (Firebase config missing). Your progress is saved on this device. Use Backup below.</p>` :
+      sync.user ? `<p>${esc(sync.user.email)}<br><span class="small muted">${esc(st)}</span></p><div class="row"><button id="syncNow">Sync now</button><button id="out">Sign out</button></div>` :
+      `<p class="small muted">${esc(st)}. Sign in to sync progress between iPhone, PC and laptop.</p>
+       <input type="email" id="em" placeholder="Email" autocomplete="username" style="margin-bottom:8px">
+       <input type="password" id="pw" placeholder="Password (6+ characters)" autocomplete="current-password" style="margin-bottom:8px">
+       <div class="row"><button class="primary grow" id="in">Sign in</button><button class="grow" id="up">Create account</button></div>
+       <p class="small"><a href="#" id="forgot">Forgot password?</a></p>`}
+    </div>
+    <div class="card"><h2>Backup</h2><div class="row"><button class="grow" id="bk">⬇︎ Download backup</button><label class="btn grow">⬆︎ Restore<input type="file" id="rs" accept="application/json,.json" hidden></label></div></div>
+    <div class="card"><h2>Settings</h2>
+      <label>Theme<select id="theme"><option value="auto">Match device</option><option value="dark">Dark</option><option value="light">Light</option></select></label>
+      <label style="display:block;margin-top:8px">Voice speed<select id="rate">${[0.7, 0.8, 0.9, 1, 1.1].map(r => `<option value="${r}">${r}×</option>`).join('')}</select></label>
+      <label style="display:block;margin-top:8px">New words per day<select id="npd">${[5, 8, 10, 12, 15, 20].map(r => `<option value="${r}">${r}</option>`).join('')}</select></label>
+      <p class="small muted">Voices: Quebec ${hasVoice('qc') ? '✓' : '✗ (download a French (Canada) voice)'} · France ${hasVoice('fr') ? '✓' : '✗'}</p>
+      <button class="ghost" id="testv">🔊 Test voices</button></div>
+    <div class="card"><a href="#/credits">Credits & licences</a><p class="small muted">TCF French v${VERSION} · ${C.listening.length} listening, ${C.reading.length} reading practice questions, ${C.mocks.length} mock test${C.mocks.length === 1 ? '' : 's'}, ${C.words.length} words.</p><button class="small" id="upd">Check for update</button></div>`, { tab: 'settings' });
+  $('#theme').value = state.settings.theme; $('#rate').value = String(state.settings.rate); $('#npd').value = String(state.settings.newPerDay);
+  $('#theme').onchange = e => { state.settings.theme = e.target.value; applyTheme(); save(); };
+  $('#rate').onchange = e => { state.settings.rate = Number(e.target.value); save(); };
+  $('#npd').onchange = e => { state.settings.newPerDay = Number(e.target.value); save(); };
+  $('#testv').onclick = async () => { await speak('Bonjour, je suis la voix du Québec.', { accent: 'qc' }); await speak('Bonjour, je suis la voix de France.', { accent: 'fr' }); };
+  $('#bk').onclick = exportBackup;
+  $('#rs').onchange = async e => { const f = e.target.files[0]; if (!f) return; if (!confirm('Replace the progress on this device with this backup?')) return; try { await importBackup(f); toast('Restored ✓'); screenSettings(); } catch (err) { toast(err.message); } };
+  $('#upd').onclick = async () => { const r = await navigator.serviceWorker?.getRegistration(); if (r) { await r.update(); toast('Checked. If there was an update, it loads next time you open the app.'); } else location.reload(); };
+  const auth = async create => {
+    const em = $('#em').value.trim(), pw = $('#pw').value;
+    if (!em || pw.length < 6) { toast('Enter your email and a password of 6+ characters.'); return; }
+    try { await signIn(em, pw, create); toast(create ? 'Account created ✓' : 'Signed in ✓'); }
+    catch (e) { toast(({ 'auth/invalid-credential': 'Wrong email or password.', 'auth/email-already-in-use': 'That email already has an account. Sign in instead.', 'auth/network-request-failed': 'No internet connection.' })[e.code] || e.message); }
+  };
+  if ($('#in')) { $('#in').onclick = () => auth(false); $('#up').onclick = () => auth(true); $('#forgot').onclick = async e => { e.preventDefault(); const em = $('#em').value.trim(); if (!em) return toast('Type your email first.'); try { await resetPassword(em); toast('Reset email sent.'); } catch (x) { toast(x.message); } }; }
+  if ($('#out')) { $('#out').onclick = async () => { await signOutUser(); }; $('#syncNow').onclick = () => pullRemote(); }
+}
+
+function screenCredits() {
+  render('Credits & licences', `<div class="card small">${C.credits || ''}</div>`, { back: '#/settings', tab: 'settings' });
+}
+
+function applyTheme() {
+  const t = state.settings.theme;
+  if (t === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.dataset.theme = t;
+}
+
+// ---------------- Router ----------------
+const routes = {
+  today: screenToday, words: screenWords, wordlist: screenWordList, practice: screenPractice,
+  listening: () => screenPool('listening'), reading: () => screenPool('reading'),
+  speaking: screenSpeaking, writing: screenWriting, mistakes: screenMistakes, fix: screenFix,
+  placement: screenPlacement, mock: screenMock, mockrun: screenMockRun, mockreview: screenMockReview, mockscore: screenMockScore,
+  progress: screenProgress, settings: screenSettings, credits: screenCredits,
+};
+function route() {
+  cleanup.forEach(fn => { try { fn(); } catch { } }); cleanup = [];
+  const [name, ...args] = (location.hash.replace(/^#\/?/, '') || 'today').split('/');
+  if (state.activeMock && name !== 'mockrun') { location.hash = '#/mockrun'; return; }
+  (routes[name] || screenToday)(...args.map(decodeURIComponent));
+  updateStreak();
+}
+
+async function boot() {
+  applyTheme();
+  view.innerHTML = '<p class="center muted" style="margin-top:40px">Loading…</p>';
+  try {
+    await loadContent();
+    C.credits = await (await fetch('data/credits.html')).text();
+  } catch (e) { view.innerHTML = `<div class="card">Could not load the study content. Connect to the internet once, then reopen the app.<br><span class="small muted">${esc(e.message)}</span></div>`; return; }
+  addEventListener('hashchange', route);
+  onSync(() => { if (location.hash.startsWith('#/settings')) screenSettings(); });
+  onSave(updateStreak);
+  route();
+  initSync();
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+boot();

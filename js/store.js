@@ -1,0 +1,185 @@
+// State, saving, backup and Firebase sync.
+import { firebaseConfig } from '../firebase-config.js';
+
+const KEY = 'tcf-french-state-v1';
+
+export function today(d = new Date()) {
+  const z = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`;
+}
+export function daysBetween(a, b) {
+  return Math.round((new Date(b + 'T12:00') - new Date(a + 'T12:00')) / 86400000);
+}
+export function addDays(day, n) {
+  const d = new Date(day + 'T12:00'); d.setDate(d.getDate() + n); return today(d);
+}
+
+function blank() {
+  return {
+    v: 1, createdAt: today(), updatedAt: 0,
+    settings: { theme: 'auto', rate: 0.9, newPerDay: 10 },
+    placement: null,          // {date, listening, reading, writing, speaking}
+    cards: {},                // wordId -> ts-fsrs card (JSON)
+    newIntro: {},             // day -> number of new words introduced
+    done: {},                 // itemId -> {ok, date, n}
+    mistakes: {},             // key -> {key, skill, itemId, src, type, date, fixed, fixedDate, n}
+    days: {},                 // day -> {blocks:{...}, counts:{...}}
+    mocks: {},                // attemptId -> {mockId, date, listening, reading, writing, speaking, ...}
+    activeMock: null,
+    phrases: {},              // phraseId -> {ok, date}
+    writings: [],             // last texts
+  };
+}
+
+export let state = load();
+function load() {
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY));
+    if (s && s.v === 1) return Object.assign(blank(), s);
+  } catch (e) { /* ignore */ }
+  return blank();
+}
+
+const listeners = new Set();
+export function onSave(fn) { listeners.add(fn); }
+
+let syncTimer = null;
+export function save() {
+  state.updatedAt = Date.now();
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { console.warn(e); }
+  listeners.forEach(fn => fn());
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(() => pushRemote().catch(() => {}), 2500);
+}
+export function replaceState(s) {
+  state = Object.assign(blank(), s);
+  save();
+}
+
+export function dayRec(day = today()) {
+  if (!state.days[day]) state.days[day] = { blocks: {}, counts: {} };
+  return state.days[day];
+}
+export function bump(kind, n = 1) {
+  const d = dayRec(); d.counts[kind] = (d.counts[kind] || 0) + n;
+}
+
+// ---------- Backup / restore ----------
+export function exportBackup() {
+  const blob = new Blob([JSON.stringify(state, null, 1)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `tcf-french-backup-${today()}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+export async function importBackup(file) {
+  const s = JSON.parse(await file.text());
+  if (!s || s.v !== 1) throw new Error('This is not a TCF French backup file.');
+  replaceState(s);
+}
+
+// ---------- Merge (so two devices never wipe each other's work) ----------
+function later(a, b, field) { return (a?.[field] || '') >= (b?.[field] || '') ? a : b; }
+export function merge(a, b) {
+  const aNewer = (a.updatedAt || 0) >= (b.updatedAt || 0);
+  const out = structuredClone(aNewer ? a : b);
+  const other = aNewer ? b : a;
+  for (const k of ['cards', 'newIntro', 'done', 'mistakes', 'days', 'mocks', 'phrases']) out[k] ||= {};
+  out.writings ||= [];
+  // cards: keep the one reviewed most recently
+  for (const [k, c] of Object.entries(other.cards || {})) {
+    const mine = out.cards[k];
+    if (!mine || (c.last_review || '') > (mine.last_review || '')) out.cards[k] = c;
+  }
+  for (const [k, v] of Object.entries(other.newIntro || {})) out.newIntro[k] = Math.max(v, out.newIntro[k] || 0);
+  for (const [k, v] of Object.entries(other.done || {})) out.done[k] = out.done[k] ? later(out.done[k], v, 'date') : v;
+  for (const [k, v] of Object.entries(other.mistakes || {})) {
+    const m = out.mistakes[k];
+    if (!m) out.mistakes[k] = v;
+    else { m.fixed = m.fixed || v.fixed; m.n = Math.max(m.n || 1, v.n || 1); }
+  }
+  for (const [k, v] of Object.entries(other.days || {})) {
+    const d = out.days[k] || (out.days[k] = { blocks: {}, counts: {} });
+    for (const [blk, x] of Object.entries(v.blocks || {})) if (x) d.blocks[blk] = true;
+    for (const [c, n] of Object.entries(v.counts || {})) d.counts[c] = Math.max(n, d.counts[c] || 0);
+  }
+  for (const [k, v] of Object.entries(other.mocks || {})) {
+    const m = out.mocks[k];
+    if (!m) out.mocks[k] = v;
+    else for (const f of ['listening', 'reading', 'writing', 'speaking']) if (m[f] == null && v[f] != null) m[f] = v[f];
+  }
+  for (const [k, v] of Object.entries(other.phrases || {})) out.phrases[k] = out.phrases[k] ? later(out.phrases[k], v, 'date') : v;
+  if (!out.placement && other.placement) out.placement = other.placement;
+  const seen = new Set(out.writings.map(w => w.id));
+  for (const w of other.writings || []) if (!seen.has(w.id)) out.writings.push(w);
+  out.writings.sort((x, y) => (x.date < y.date ? -1 : 1)); out.writings = out.writings.slice(-60);
+  out.createdAt = [a.createdAt, b.createdAt].filter(Boolean).sort()[0] || out.createdAt;
+  out.updatedAt = Math.max(a.updatedAt || 0, b.updatedAt || 0);
+  return out;
+}
+
+// ---------- Firebase sync (email + password only) ----------
+export const sync = { enabled: !!(firebaseConfig && firebaseConfig.apiKey), user: null, status: 'off', fb: null };
+const syncListeners = new Set();
+export function onSync(fn) { syncListeners.add(fn); }
+function setStatus(s) { sync.status = s; syncListeners.forEach(fn => fn()); }
+
+async function fb() {
+  if (sync.fb) return sync.fb;
+  const m = await import('../vendor/firebase.js');
+  const app = m.initializeApp(firebaseConfig);
+  const auth = m.getAuth(app);
+  try { await m.setPersistence(auth, m.indexedDBLocalPersistence); } catch { await m.setPersistence(auth, m.browserLocalPersistence); }
+  const db = m.getFirestore(app);
+  sync.fb = { m, auth, db };
+  return sync.fb;
+}
+
+export async function initSync() {
+  if (!sync.enabled) return;
+  try {
+    const { m, auth } = await fb();
+    m.onAuthStateChanged(auth, async user => {
+      sync.user = user ? { email: user.email, uid: user.uid } : null;
+      setStatus(user ? 'signed-in' : 'signed-out');
+      if (user) await pullRemote();
+    });
+    addEventListener('online', () => pushRemote().catch(() => {}));
+  } catch (e) { console.warn(e); setStatus('error'); }
+}
+
+export async function signIn(email, pass, create) {
+  const { m, auth } = await fb();
+  if (create) await m.createUserWithEmailAndPassword(auth, email, pass);
+  else await m.signInWithEmailAndPassword(auth, email, pass);
+}
+export async function signOutUser() { const { m, auth } = await fb(); await m.signOut(auth); }
+export async function resetPassword(email) { const { m, auth } = await fb(); await m.sendPasswordResetEmail(auth, email); }
+
+export async function pullRemote() {
+  if (!sync.user) return;
+  const { m, db } = await fb();
+  setStatus('syncing');
+  try {
+    const snap = await m.getDoc(m.doc(db, 'users', sync.user.uid));
+    if (snap.exists()) {
+      const remote = JSON.parse(snap.data().state);
+      state = merge(state, remote);
+      localStorage.setItem(KEY, JSON.stringify(state));
+      listeners.forEach(fn => fn());
+    }
+    await pushRemote(true);
+  } catch (e) { console.warn(e); setStatus(navigator.onLine ? 'error' : 'offline'); }
+}
+
+export async function pushRemote(force) {
+  if (!sync.user || !navigator.onLine) { if (sync.user) setStatus('offline'); return; }
+  const { m, db } = await fb();
+  setStatus('syncing');
+  try {
+    await m.setDoc(m.doc(db, 'users', sync.user.uid), { state: JSON.stringify(state), updatedAt: state.updatedAt });
+    sync.lastSync = new Date();
+    setStatus('synced');
+  } catch (e) { console.warn(e); setStatus('error'); }
+}
