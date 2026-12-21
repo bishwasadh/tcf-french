@@ -1,0 +1,621 @@
+{
+ "batch": 8,
+ "items": [
+  {
+   "id": "R8-001",
+   "lvl": "A1",
+   "kind": "panneau",
+   "tag": "detail",
+   "text": "SALON DE COIFFURE\nOuvert sans rendez-vous\nDu mardi au samedi : 9 h – 18 h\nCoupe simple : 25 $",
+   "q": "Faut-il prendre rendez-vous pour aller chez ce coiffeur ?",
+   "ch": [
+    "Oui, toujours",
+    "Seulement le samedi",
+    "Uniquement par téléphone",
+    "Non, c'est ouvert sans rendez-vous"
+   ],
+   "a": 3,
+   "ev": "Ouvert sans rendez-vous",
+   "why": [
+    "Opposite.",
+    "Not stated.",
+    "Not stated.",
+    "'Ouvert sans rendez-vous'."
+   ]
+  },
+  {
+   "id": "R8-002",
+   "lvl": "A1",
+   "kind": "message",
+   "tag": "detail",
+   "text": "Salut Sam, j'ai acheté deux billets pour le match de hockey samedi soir. Tu veux venir avec moi ?\nMarc",
+   "q": "Quel jour a lieu le match ?",
+   "ch": [
+    "Dimanche soir",
+    "Samedi soir",
+    "Vendredi soir",
+    "Samedi matin"
+   ],
+   "a": 1,
+   "ev": "le match de hockey samedi soir",
+   "why": [
+    "Not Sunday.",
+    "'Samedi soir'.",
+    "Not Friday.",
+    "Evening, not morning."
+   ]
+  },
+  {
+   "id": "R8-003",
+   "lvl": "A1",
+   "kind": "affiche",
+   "tag": "number",
+   "text": "MARCHÉ FERMIER\nTous les dimanches de 8 h 30 à 13 h 30\nParc du Lac — Légumes et miel",
+   "q": "À quelle heure ouvre le marché fermier ?",
+   "ch": [
+    "À 13 h 30",
+    "À 8 h 30",
+    "À 14 h 00",
+    "À 8 h 00"
+   ],
+   "a": 1,
+   "ev": "de 8 h 30 à 13 h 30",
+   "why": [
+    "13:30 is closing time.",
+    "'De 8 h 30 à 13 h 30'.",
+    "Not 14:00.",
+    "Not 8:00."
+   ]
+  },
+  {
+   "id": "R8-004",
+   "lvl": "A1",
+   "kind": "menu",
+   "tag": "vocab",
+   "text": "BOULANGERIE SAINT-JEAN\nBaguette : 3 $\nCroissant au beurre : 2 $\nSandwich au poulet : 8 $",
+   "q": "Combien coûte un croissant au beurre ?",
+   "ch": [
+    "8 $",
+    "3 $",
+    "5 $",
+    "2 $"
+   ],
+   "a": 3,
+   "ev": "Croissant au beurre : 2 $",
+   "why": [
+    "8 $ is chicken sandwich.",
+    "3 $ is baguette.",
+    "5 $ is baguette + croissant.",
+    "'Croissant au beurre : 2 $'."
+   ]
+  },
+  {
+   "id": "R8-005",
+   "lvl": "A1",
+   "kind": "texto",
+   "tag": "detail",
+   "text": "Coucou Julie, je suis en retard de quinze minutes parce qu'il y a beaucoup de neige sur la route. À tout de suite !\nPaul",
+   "q": "Pourquoi Paul est-il en retard ?",
+   "ch": [
+    "Il est chez le médecin.",
+    "Il a oublié l'heure.",
+    "Il a raté son bus.",
+    "Il y a beaucoup de neige sur la route."
+   ],
+   "a": 3,
+   "ev": "parce qu'il y a beaucoup de neige sur la route",
+   "why": [
+    "Not mentioned.",
+    "Not mentioned.",
+    "Not mentioned.",
+    "'Beaucoup de neige sur la route'."
+   ]
+  },
+  {
+   "id": "R8-006",
+   "lvl": "A2",
+   "kind": "courriel",
+   "tag": "detail",
+   "text": "Objet : Rappel de rendez-vous\nBonjour Mme Tremblay,\nNous vous rappelons votre rendez-vous chez le dentiste demain, jeudi 12 octobre à 14 h 15. Merci d'arriver dix minutes avant pour remplir le formulaire.\nClinique Sourire",
+   "q": "À quelle heure Mme Tremblay doit-elle arriver ?",
+   "ch": [
+    "À 14 h 05",
+    "À 14 h 25",
+    "À 14 h 00",
+    "À 14 h 15"
+   ],
+   "a": 0,
+   "ev": "demain, jeudi 12 octobre à 14 h 15. Merci d'arriver dix minutes avant",
+   "why": [
+    "14:15 minus 10 minutes = 14:05.",
+    "14:25 is 10 min late.",
+    "Not 14:00.",
+    "14:15 is the appointment."
+   ]
+  },
+  {
+   "id": "R8-007",
+   "lvl": "A2",
+   "kind": "annonce",
+   "tag": "number",
+   "text": "À vendre : table de cuisine ronde en bois, avec 4 chaises assorties. Très propre, maison sans animaux. 150 $ le tout.\nÀ venir chercher à Longueuil.",
+   "q": "Combien coûte l'ensemble table et chaises ?",
+   "ch": [
+    "100 $",
+    "200 $",
+    "4 $",
+    "150 $"
+   ],
+   "a": 3,
+   "ev": "150 $ le tout",
+   "why": [
+    "Not 100.",
+    "Not 200.",
+    "4 is number of chairs.",
+    "'150 $ le tout'."
+   ]
+  },
+  {
+   "id": "R8-008",
+   "lvl": "A2",
+   "kind": "avis",
+   "tag": "detail",
+   "text": "Ascenseur en réparation\nL'ascenseur sera hors service lundi matin de 8 h à 11 h pour changer un câble. Merci de prévoir votre temps en conséquence.",
+   "q": "Pourquoi l'ascenseur est-il arrêté lundi matin ?",
+   "ch": [
+    "Pour changer un câble",
+    "À cause d'une panne électrique",
+    "Pour un nettoyage",
+    "Pour peindre les murs"
+   ],
+   "a": 0,
+   "ev": "pour changer un câble",
+   "why": [
+    "'Pour changer un câble'.",
+    "Not power outage.",
+    "Not cleaning.",
+    "Not painting."
+   ]
+  },
+  {
+   "id": "R8-009",
+   "lvl": "A2",
+   "kind": "horaire",
+   "tag": "number",
+   "text": "Bureau de poste du quartier\nLundi au vendredi : 9 h – 17 h 30\nSamedi : 9 h 30 – 14 h\nDimanche : fermé",
+   "q": "Pendant combien d'heures le bureau de poste est-il ouvert le samedi ?",
+   "ch": [
+    "4 h 30",
+    "5 heures",
+    "4 heures",
+    "8 h 30"
+   ],
+   "a": 0,
+   "ev": "Samedi : 9 h 30 – 14 h",
+   "why": [
+    "9:30 to 14:00 = 4 hours 30 minutes.",
+    "Not 5 h.",
+    "Not 4 h.",
+    "8.5 h is weekdays."
+   ]
+  },
+  {
+   "id": "R8-010",
+   "lvl": "A2",
+   "kind": "carte postale",
+   "tag": "detail",
+   "text": "Cher David,\nNous passons trois jours à Sherbrooke chez des amis. Hier, nous avons fait une belle randonnée au mont Orford sous le soleil ! Demain, on visite le centre-ville avant de repartir.\nÀ bientôt,\nNadia",
+   "q": "Qu'ont-ils fait hier ?",
+   "ch": [
+    "Ils ont visité le centre-ville.",
+    "Ils ont fait une randonnée au mont Orford.",
+    "Ils ont pris l'avion.",
+    "Ils sont restés à la maison."
+   ],
+   "a": 1,
+   "ev": "nous avons fait une belle randonnée au mont Orford",
+   "why": [
+    "Downtown is tomorrow.",
+    "Hiked Mont Orford yesterday.",
+    "Not mentioned.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "R8-011",
+   "lvl": "A2",
+   "kind": "étiquette",
+   "tag": "vocab",
+   "text": "Savon liquide naturel pour les mains\nSans parfum artificiel. Contient de l'huile d'olive et de la glycérine végétale. Usage externe uniquement.",
+   "q": "Que signifie « usage externe uniquement » ?",
+   "ch": [
+    "Il est réservé à l'extérieur de la maison.",
+    "Il faut le garder au frigo.",
+    "Il ne faut pas l'avaler, seulement l'utiliser sur la peau.",
+    "On peut le boire."
+   ],
+   "a": 2,
+   "ev": "Usage externe uniquement.",
+   "why": [
+    "External to body, not outdoors.",
+    "Not mentioned.",
+    "Do not ingest; for external skin use only.",
+    "Opposite."
+   ]
+  },
+  {
+   "id": "R8-012",
+   "lvl": "A2",
+   "kind": "courriel",
+   "tag": "gist",
+   "text": "Bonjour,\nJ'ai oublié mon écharpe grise dans la salle d'attente après mon rendez-vous de ce matin à 10 h. L'avez-vous retrouvée ? Je peux passer la chercher demain matin.\nMerci,\nM. Lavoie",
+   "q": "Pourquoi M. Lavoie écrit-il ?",
+   "ch": [
+    "Pour demander une facture",
+    "Pour prendre un nouveau rendez-vous",
+    "Pour changer d'adresse",
+    "Pour savoir si on a retrouvé son écharpe oubliée"
+   ],
+   "a": 3,
+   "ev": "J'ai oublié mon écharpe grise dans la salle d'attente",
+   "why": [
+    "Not mentioned.",
+    "Not booking.",
+    "Not mentioned.",
+    "Asking if his grey scarf left in the waiting room was found."
+   ]
+  },
+  {
+   "id": "R8-013",
+   "lvl": "A2",
+   "kind": "annonce",
+   "tag": "number",
+   "text": "Atelier de photographie de nuit\nSamedi 18 novembre, de 18 h à 21 h\nTarif : 45 $ — Trépied prêté gratuitement",
+   "q": "Qu'est-ce qui est prêté gratuitement ?",
+   "ch": [
+    "Une carte mémoire",
+    "Un appareil photo",
+    "Un trépied",
+    "Un ordinateur"
+   ],
+   "a": 2,
+   "ev": "Trépied prêté gratuitement",
+   "why": [
+    "Not memory card.",
+    "Not camera.",
+    "Tripod ('trépied') is lent for free.",
+    "Not computer."
+   ]
+  },
+  {
+   "id": "R8-014",
+   "lvl": "A2",
+   "kind": "message",
+   "tag": "detail",
+   "text": "Salut Sarah, je suis devant l'entrée du cinéma, mais il y a une longue file à la caisse. Prends de l'avance si tu veux, j'arrive avec nos billets dans dix minutes.\nLucas",
+   "q": "Pourquoi Lucas met-il dix minutes à entrer ?",
+   "ch": [
+    "Il y a une longue file d'attente à la caisse.",
+    "Son bus est en retard.",
+    "Il achète du pop-corn.",
+    "Il cherche une place de stationnement."
+   ],
+   "a": 0,
+   "ev": "il y a une longue file à la caisse",
+   "why": [
+    "Long line at the ticket counter.",
+    "Already at the entrance.",
+    "Not mentioned.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "R8-015",
+   "lvl": "B1",
+   "kind": "article",
+   "tag": "detail",
+   "text": "Plusieurs municipalités offrent désormais des arbres gratuits aux propriétaires qui s'engagent à les planter dans leur cour avant, afin d'augmenter l'ombre dans les rues et de rafraîchir le quartier en été.",
+   "q": "Quelle condition doivent respecter les propriétaires pour recevoir un arbre gratuit ?",
+   "ch": [
+    "Payer l'installation par la ville",
+    "Planter l'arbre dans leur cour avant",
+    "Couper un ancien arbre",
+    "Venir le chercher en hiver"
+   ],
+   "a": 1,
+   "ev": "s'engagent à les planter dans leur cour avant",
+   "why": [
+    "Free.",
+    "Commit to planting it in their front yard.",
+    "Not asked.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "R8-016",
+   "lvl": "B1",
+   "kind": "courriel",
+   "tag": "gist",
+   "text": "Bonjour à tous,\nPour faciliter les échanges entre les services, la pause café commune du jeudi matin aura désormais lieu à 10 h 15 dans la grande cuisine du 3e étage au lieu de la salle B.\nBonne semaine,\nLes ressources humaines",
+   "q": "Qu'est-ce qui change pour la pause café du jeudi ?",
+   "ch": [
+    "Chacun doit apporter son café.",
+    "Elle change de lieu et passe à la grande cuisine du 3e étage.",
+    "Elle est annulée.",
+    "Elle a lieu le vendredi."
+   ],
+   "a": 1,
+   "ev": "aura désormais lieu à 10 h 15 dans la grande cuisine du 3e étage au lieu de la salle B",
+   "why": [
+    "Not mentioned.",
+    "Moved from room B to the 3rd-floor main kitchen.",
+    "Not cancelled.",
+    "Still Thursday."
+   ]
+  },
+  {
+   "id": "R8-017",
+   "lvl": "B1",
+   "kind": "avis",
+   "tag": "detail",
+   "text": "Piscine municipale — Bains libres\nLes lignes de nage rapide sont réservées aux nageurs continus. Merci d'utiliser l'échelle ou les marches pour entrer dans le bassin : il est interdit de plonger dans la zone peu profonde.",
+   "q": "Qu'est-il interdit de faire dans la zone peu profonde ?",
+   "ch": [
+    "Porter des lunettes",
+    "Nager lentement",
+    "Plonger",
+    "Utiliser les marches"
+   ],
+   "a": 2,
+   "ev": "il est interdit de plonger dans la zone peu profonde",
+   "why": [
+    "Allowed.",
+    "Slow swimming allowed outside fast lanes.",
+    "Diving is forbidden in the shallow end.",
+    "Recommended."
+   ]
+  },
+  {
+   "id": "R8-018",
+   "lvl": "B1",
+   "kind": "témoignage",
+   "tag": "inference",
+   "text": "Quand j'ai commencé à courir, j'essayais d'aller le plus vite possible dès la première semaine et j'avais toujours mal aux jambes. Le jour où j'ai accepté de courir lentement en alternant avec de la marche, j'ai enfin pris plaisir.",
+   "q": "Qu'a appris cette personne ?",
+   "ch": [
+    "Il faut courir tous les jours sans arrêt.",
+    "Il faut acheter des chaussures très chères.",
+    "Commencer doucement et alterner marche et course évite les douleurs et donne du plaisir.",
+    "La course est un sport dangereux."
+   ],
+   "a": 2,
+   "ev": "j'ai accepté de courir lentement en alternant avec de la marche",
+   "why": [
+    "Not argued.",
+    "Not mentioned.",
+    "Slowing down and alternating walk/run removed pain and made it enjoyable.",
+    "Not dangerous."
+   ]
+  },
+  {
+   "id": "R8-019",
+   "lvl": "B1",
+   "kind": "règlement",
+   "tag": "detail",
+   "text": "Salle communautaire — Prêt de matériel\nLes tables et chaises empruntées doivent être essuyées et rangées sur les chariots avant le départ. Toute casse doit être signalée immédiatement à l'accueil.",
+   "q": "Que faut-il faire en cas d'objet cassé ?",
+   "ch": [
+    "Le jeter discrètement",
+    "Le réparer soi-même le lendemain",
+    "Le signaler tout de suite à l'accueil",
+    "Ne rien dire"
+   ],
+   "a": 2,
+   "ev": "Toute casse doit être signalée immédiatement à l'accueil.",
+   "why": [
+    "Not allowed.",
+    "Not asked.",
+    "Report any breakage immediately to reception.",
+    "Opposite."
+   ]
+  },
+  {
+   "id": "R8-020",
+   "lvl": "B1",
+   "kind": "article",
+   "tag": "detail",
+   "text": "De plus en plus de bibliothèques proposent des « ateliers de réparation numérique » gratuits : des bénévoles aident les habitants à nettoyer un ordinateur ralenti ou à remplacer une batterie de téléphone sans tout jeter.",
+   "q": "Que font les bénévoles dans ces ateliers ?",
+   "ch": [
+    "Ils vendent des ordinateurs neufs.",
+    "Ils prêtent des téléphones.",
+    "Ils aident les gens à réparer et prolonger la vie de leurs appareils.",
+    "Ils donnent des cours de cuisine."
+   ],
+   "a": 2,
+   "ev": "aident les habitants à nettoyer un ordinateur ralenti ou à remplacer une batterie",
+   "why": [
+    "Opposite.",
+    "Not mentioned.",
+    "Help residents speed up slow PCs or swap phone batteries instead of discarding.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "R8-021",
+   "lvl": "B1",
+   "kind": "lettre",
+   "tag": "gist",
+   "text": "Madame, Monsieur,\nJ'ai reçu un avis de renouvellement pour mon assurance habitation avec une hausse de 22 % par rapport à l'an dernier, alors que je n'ai déclaré aucun sinistre. Avant de comparer ailleurs, pourriez-vous m'expliquer cette augmentation ?\nCordialement,\nT. Bernard",
+   "q": "Pourquoi T. Bernard écrit-il à son assureur ?",
+   "ch": [
+    "Pour déclarer un dégât d'eau",
+    "Pour résilier son contrat dès aujourd'hui",
+    "Pour assurer une deuxième voiture",
+    "Pour demander une explication sur la forte hausse de sa prime"
+   ],
+   "a": 3,
+   "ev": "pourriez-vous m'expliquer cette augmentation ?",
+   "why": [
+    "No claims made.",
+    "Says before comparing elsewhere.",
+    "Home insurance.",
+    "Asking why home insurance jumped 22% despite zero claims."
+   ]
+  },
+  {
+   "id": "R8-022",
+   "lvl": "B1",
+   "kind": "publicité",
+   "tag": "detail",
+   "text": "Jardin partagé du quartier — Inscriptions ouvertes\nAucune expérience requise ! Outils et graines de base fournis.\nRéunion d'information mercredi 19 h au centre communautaire.",
+   "q": "Qui peut s'inscrire au jardin partagé ?",
+   "ch": [
+    "Tout le monde, même sans expérience",
+    "Seulement les personnes ayant leurs propres outils",
+    "Uniquement les enfants",
+    "Uniquement les jardiniers diplômés"
+   ],
+   "a": 0,
+   "ev": "Aucune expérience requise !",
+   "why": [
+    "Open to everyone; no experience required and basic tools provided.",
+    "Tools provided.",
+    "Open to all.",
+    "No diploma needed."
+   ]
+  },
+  {
+   "id": "R8-023",
+   "lvl": "B1",
+   "kind": "forum",
+   "tag": "inference",
+   "text": "Salut ! Je viens d'être embauché à Québec et je cherche un trajet rapide entre Limoilou et Sainte-Foy sans voiture. Le bus express est-il fiable en plein hiver quand il neige beaucoup ?\n— Antoine",
+   "q": "Que veut vérifier Antoine avant de s'installer ?",
+   "ch": [
+    "Les horaires des trains de nuit",
+    "Où acheter des pneus d'hiver",
+    "La fiabilité du transport en commun par temps de neige",
+    "Le prix d'une voiture neuve"
+   ],
+   "a": 2,
+   "ev": "Le bus express est-il fiable en plein hiver quand il neige beaucoup ?",
+   "why": [
+    "Not mentioned.",
+    "No car.",
+    "Whether the express bus stays reliable during heavy winter snow.",
+    "Plans no car."
+   ]
+  },
+  {
+   "id": "R8-024",
+   "lvl": "B1",
+   "kind": "article",
+   "tag": "detail",
+   "text": "Plusieurs écoles secondaires installent des fontaines d'eau filtrée adaptées aux gourdes réutilisables, ce qui a permis de réduire nettement le nombre de bouteilles en plastique jetées chaque semaine.",
+   "q": "Quel résultat concret ont eu ces fontaines ?",
+   "ch": [
+    "La quantité de déchets de bouteilles en plastique a nettement baissé.",
+    "La cantine a fermé.",
+    "Les gourdes sont interdites.",
+    "Les élèves boivent moins d'eau."
+   ],
+   "a": 0,
+   "ev": "réduire nettement le nombre de bouteilles en plastique jetées chaque semaine",
+   "why": [
+    "Weekly plastic bottle waste dropped sharply.",
+    "Not mentioned.",
+    "Opposite.",
+    "Not said."
+   ]
+  },
+  {
+   "id": "R8-025",
+   "lvl": "B2",
+   "kind": "opinion",
+   "tag": "gist",
+   "text": "On répète souvent que l'accès permanent à des cours enregistrés en ligne suffit à apprendre efficacement. Pourtant, l'absence d'horaire fixe et d'échanges directs avec un groupe laisse beaucoup d'apprenants abandonner dès la troisième semaine, faute de cadre régulier.",
+   "q": "Quelle limite de l'apprentissage purement autonome souligne l'auteur ?",
+   "ch": [
+    "Les vidéos en ligne sont toujours de mauvaise qualité.",
+    "Les cours en ligne coûtent trop cher.",
+    "Sans rythme fixe ni interaction humaine, la motivation s'essouffle rapidement.",
+    "Personne n'a accès à Internet."
+   ],
+   "a": 2,
+   "ev": "l'absence d'horaire fixe et d'échanges directs avec un groupe laisse beaucoup d'apprenants abandonner",
+   "why": [
+    "Not about video quality.",
+    "Not mentioned.",
+    "Lack of fixed schedule and group interaction causes many learners to drop out.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "R8-026",
+   "lvl": "B2",
+   "kind": "article",
+   "tag": "detail",
+   "text": "Une enquête sur les quartiers piétons montre que la présence de bancs publics gratuits — sans obligation de consommer en terrasse — augmente nettement le temps passé dehors par les personnes âgées et les familles.",
+   "q": "Que révèle cette enquête ?",
+   "ch": [
+    "Seuls les touristes s'assoient dehors.",
+    "Des bancs gratuits encouragent les aînés et les familles à profiter de l'espace public.",
+    "Les terrasses payantes sont toujours vides.",
+    "Les gens préfèrent les rues sans bancs."
+   ],
+   "a": 1,
+   "ev": "la présence de bancs publics gratuits — sans obligation de consommer en terrasse — augmente nettement le temps passé dehors",
+   "why": [
+    "Seniors and families.",
+    "Free public benches without needing to buy at a café keep seniors and families outdoors longer.",
+    "Not claimed.",
+    "Opposite."
+   ]
+  },
+  {
+   "id": "R8-027",
+   "lvl": "B2",
+   "kind": "courrier des lecteurs",
+   "tag": "inference",
+   "text": "La direction du métro nous encourage à utiliser les escaliers pour rester en forme, avec de grandes affiches colorées. C'est une bonne idée, mais pourquoi les escaliers de cette station restent-ils mal éclairés et étroits pendant que trois escalators montent côte à côte ?",
+   "q": "Que pointe ce lecteur ?",
+   "ch": [
+    "Les affiches sont trop petites.",
+    "Il n'y a pas d'escalators dans la station.",
+    "Une contradiction entre le discours incitatif et un aménagement qui décourage l'usage des escaliers",
+    "Les escalators devraient être plus rapides."
+   ],
+   "a": 2,
+   "ev": "pourquoi les escaliers de cette station restent-ils mal éclairés et étroits",
+   "why": [
+    "Not about poster size.",
+    "Three escalators exist.",
+    "Posters promote stairs while the stairs themselves are dim and narrow next to 3 escalators.",
+    "Not the point."
+   ]
+  },
+  {
+   "id": "R8-028",
+   "lvl": "B2",
+   "kind": "article",
+   "tag": "detail",
+   "text": "Plusieurs bibliothèques publiques remplacent les salles de lecture uniformes par des zones graduées : espace calme pour travailler seul, table d'échange à voix basse et coin détente, afin de répondre à des usages devenus très variés.",
+   "q": "Pourquoi les bibliothèques créent-elles ces zones graduées ?",
+   "ch": [
+    "Pour économiser sur le chauffage",
+    "Pour adapter l'espace aux différents besoins des usagers actuels",
+    "Pour réduire le nombre de livres",
+    "Pour interdire les ordinateurs"
+   ],
+   "a": 1,
+   "ev": "afin de répondre à des usages devenus très variés",
+   "why": [
+    "Not mentioned.",
+    "To accommodate varied modern uses from silent study to quiet collaboration.",
+    "Not mentioned.",
+    "Not mentioned."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,621 @@
+{
+ "batch": 5,
+ "items": [
+  {
+   "id": "R5-001",
+   "lvl": "A1",
+   "kind": "panneau",
+   "tag": "detail",
+   "text": "BOULANGERIE DU MATIN\nOuvert du mercredi au dimanche\n6 h 30 – 14 h 00\nFermé lundi et mardi",
+   "q": "Quel jour la boulangerie est-elle fermée ?",
+   "ch": [
+    "Le mercredi",
+    "Le vendredi",
+    "Le dimanche",
+    "Le lundi"
+   ],
+   "a": 3,
+   "ev": "Fermé lundi et mardi",
+   "why": [
+    "Open Wed-Sun.",
+    "Open Wed-Sun.",
+    "Open Wed-Sun.",
+    "'Fermé lundi et mardi'."
+   ]
+  },
+  {
+   "id": "R5-002",
+   "lvl": "A1",
+   "kind": "message",
+   "tag": "detail",
+   "text": "Salut Marc, j'ai laissé les clés de la maison chez la voisine du 2e étage, Mme Gagnon.\nÀ ce soir !\nJulie",
+   "q": "Où sont les clés ?",
+   "ch": [
+    "Au bureau",
+    "Dans la boîte aux lettres",
+    "Sous le tapis",
+    "Chez la voisine du 2e étage"
+   ],
+   "a": 3,
+   "ev": "chez la voisine du 2e étage",
+   "why": [
+    "Not mentioned.",
+    "Not mentioned.",
+    "Not mentioned.",
+    "'Chez la voisine du 2e étage'."
+   ]
+  },
+  {
+   "id": "R5-003",
+   "lvl": "A1",
+   "kind": "affiche",
+   "tag": "number",
+   "text": "COURS DE YOGA\nTous les samedis à 10 h\nCentre communautaire — 15 $",
+   "q": "Combien coûte une séance de yoga ?",
+   "ch": [
+    "Gratuit",
+    "20 $",
+    "10 $",
+    "15 $"
+   ],
+   "a": 3,
+   "ev": "15 $",
+   "why": [
+    "Not free.",
+    "Not 20.",
+    "10 is the hour.",
+    "'Centre communautaire — 15 $'."
+   ]
+  },
+  {
+   "id": "R5-004",
+   "lvl": "A1",
+   "kind": "menu",
+   "tag": "vocab",
+   "text": "BISTRO DU PORT\nSoupe aux légumes : 6 $\nSandwich au fromage grillé : 9 $\nThé glacé : 3 $",
+   "q": "Que coûte le sandwich ?",
+   "ch": [
+    "3 $",
+    "9 $",
+    "12 $",
+    "6 $"
+   ],
+   "a": 1,
+   "ev": "Sandwich au fromage grillé : 9 $",
+   "why": [
+    "3 $ is iced tea.",
+    "'Sandwich au fromage grillé : 9 $'.",
+    "Not 12 $.",
+    "6 $ is soup."
+   ]
+  },
+  {
+   "id": "R5-005",
+   "lvl": "A1",
+   "kind": "texto",
+   "tag": "detail",
+   "text": "Coucou papa, je suis déjà dans le train pour Ottawa. J'arrive à 17 h 20 à la gare.\nEmma",
+   "q": "Comment voyage Emma ?",
+   "ch": [
+    "En voiture",
+    "En train",
+    "En avion",
+    "En autobus"
+   ],
+   "a": 1,
+   "ev": "je suis déjà dans le train pour Ottawa",
+   "why": [
+    "Not car.",
+    "'Je suis déjà dans le train'.",
+    "Not plane.",
+    "Not bus."
+   ]
+  },
+  {
+   "id": "R5-006",
+   "lvl": "A2",
+   "kind": "courriel",
+   "tag": "detail",
+   "text": "Objet : Changement de salle\nBonjour à tous,\nLe cours d'espagnol de ce soir n'aura pas lieu dans la salle 204, mais dans la salle 108 au rez-de-chaussée.\nBonne journée,\nLe secrétariat",
+   "q": "Où aura lieu le cours d'espagnol ce soir ?",
+   "ch": [
+    "Dans la salle 204",
+    "À la bibliothèque",
+    "Dans la salle 108",
+    "En ligne"
+   ],
+   "a": 2,
+   "ev": "dans la salle 108 au rez-de-chaussée",
+   "why": [
+    "204 is the old room.",
+    "Not mentioned.",
+    "Moved to room 108 on the ground floor.",
+    "Not online."
+   ]
+  },
+  {
+   "id": "R5-007",
+   "lvl": "A2",
+   "kind": "annonce",
+   "tag": "detail",
+   "text": "À vendre : bureau en bois clair, très bon état, 120 cm de large. 65 $.\nÀ venir chercher à Verdun avant dimanche.\nCourriel : marc.test@exemple.ca",
+   "q": "Qu'est-ce que l'acheteur doit faire ?",
+   "ch": [
+    "Venir chercher le bureau à Verdun",
+    "Envoyer un chèque par la poste",
+    "Payer 120 $",
+    "Attendre lundi"
+   ],
+   "a": 0,
+   "ev": "À venir chercher à Verdun avant dimanche.",
+   "why": [
+    "Pick it up in Verdun before Sunday.",
+    "Not mentioned.",
+    "120 cm is the width; price is $65.",
+    "Before Sunday."
+   ]
+  },
+  {
+   "id": "R5-008",
+   "lvl": "A2",
+   "kind": "avis",
+   "tag": "number",
+   "text": "Piscine intérieure\nFermeture annuelle pour nettoyage du 2 au 8 septembre.\nRéouverture normale le lundi 9 septembre à 7 h.",
+   "q": "Combien de jours la piscine reste-t-elle fermée ?",
+   "ch": [
+    "8 jours",
+    "9 jours",
+    "2 jours",
+    "7 jours"
+   ],
+   "a": 3,
+   "ev": "du 2 au 8 septembre",
+   "why": [
+    "8 is end day.",
+    "9 is reopening day.",
+    "2 is start day.",
+    "Sept 2, 3, 4, 5, 6, 7, 8 = 7 days."
+   ]
+  },
+  {
+   "id": "R5-009",
+   "lvl": "A2",
+   "kind": "horaire",
+   "tag": "detail",
+   "text": "Clinique sans rendez-vous\nLundi au vendredi : 8 h – 20 h\nSamedi : 9 h – 16 h\nDimanche : fermé",
+   "q": "Quand la clinique est-elle fermée ?",
+   "ch": [
+    "Le samedi après-midi",
+    "Le dimanche",
+    "Le mercredi",
+    "Le lundi"
+   ],
+   "a": 1,
+   "ev": "Dimanche : fermé",
+   "why": [
+    "Open until 16:00.",
+    "'Dimanche : fermé'.",
+    "Open 8-20.",
+    "Open 8-20."
+   ]
+  },
+  {
+   "id": "R5-010",
+   "lvl": "A2",
+   "kind": "carte postale",
+   "tag": "detail",
+   "text": "Chère Nadia,\nNous passons la semaine à Gaspé. Aujourd'hui, nous avons vu des baleines depuis le bateau ! Demain, nous marchons dans le parc Forillon.\nÀ bientôt,\nThomas",
+   "q": "Qu'ont-ils fait aujourd'hui ?",
+   "ch": [
+    "Ils ont visité un musée.",
+    "Ils sont rentrés chez eux.",
+    "Ils ont observé des baleines en bateau.",
+    "Ils ont marché dans le parc."
+   ],
+   "a": 2,
+   "ev": "nous avons vu des baleines depuis le bateau",
+   "why": [
+    "Not mentioned.",
+    "Staying the week.",
+    "Saw whales from a boat today.",
+    "Hiking is tomorrow."
+   ]
+  },
+  {
+   "id": "R5-011",
+   "lvl": "A2",
+   "kind": "étiquette",
+   "tag": "vocab",
+   "text": "Soupe maison aux lentilles\nProduit congelé. À réchauffer 5 minutes au micro-ondes ou 10 minutes à la casserole. Ne pas recongeler après décongélation.",
+   "q": "Que ne faut-il pas faire avec cette soupe ?",
+   "ch": [
+    "La manger chaude",
+    "La chauffer au micro-ondes",
+    "La réchauffer à la casserole",
+    "La recongeler après l'avoir décongelée"
+   ],
+   "a": 3,
+   "ev": "Ne pas recongeler après décongélation.",
+   "why": [
+    "Opposite.",
+    "Allowed (5 min).",
+    "Allowed (10 min).",
+    "'Ne pas recongeler après décongélation'."
+   ]
+  },
+  {
+   "id": "R5-012",
+   "lvl": "A2",
+   "kind": "courriel",
+   "tag": "gist",
+   "text": "Bonjour Mme Lavoie,\nVotre carte de bibliothèque expire le 30 novembre. Pour la renouveler gratuitement, passez à l'accueil avec une preuve de résidence récente.\nCordialement,\nBibliothèque centrale",
+   "q": "Pourquoi la bibliothèque écrit-elle à Mme Lavoie ?",
+   "ch": [
+    "Pour lui réclamer un livre en retard",
+    "Pour fermer son compte",
+    "Pour lui proposer un emploi",
+    "Pour l'inviter à renouveler sa carte gratuitement"
+   ],
+   "a": 3,
+   "ev": "Pour la renouveler gratuitement",
+   "why": [
+    "Not about late books.",
+    "Opposite.",
+    "Not mentioned.",
+    "Card expires Nov 30; renew free with proof of address."
+   ]
+  },
+  {
+   "id": "R5-013",
+   "lvl": "A2",
+   "kind": "annonce",
+   "tag": "number",
+   "text": "Cours de guitare en petit groupe\n8 jeudis soir, de 18 h 30 à 20 h\nTarif : 160 $ pour la session complète",
+   "q": "Combien de semaines dure la session ?",
+   "ch": [
+    "16 semaines",
+    "8 semaines",
+    "10 semaines",
+    "4 semaines"
+   ],
+   "a": 1,
+   "ev": "8 jeudis soir",
+   "why": [
+    "160 $ is the price.",
+    "8 Thursday evenings = 8 weeks.",
+    "Not 10.",
+    "Not 4."
+   ]
+  },
+  {
+   "id": "R5-014",
+   "lvl": "A2",
+   "kind": "message",
+   "tag": "detail",
+   "text": "Salut Karim, j'ai raté le bus de 8 h 15. Je prends celui de 8 h 35 et je serai au bureau vers 9 h 05. Désolé !\nLucas",
+   "q": "À quelle heure Lucas pense-t-il arriver au bureau ?",
+   "ch": [
+    "Vers 9 h 05",
+    "À 8 h 15",
+    "À 8 h 35",
+    "À 9 h 30"
+   ],
+   "a": 0,
+   "ev": "je serai au bureau vers 9 h 05",
+   "why": [
+    "'Je serai au bureau vers 9 h 05'.",
+    "Missed the 8:15 bus.",
+    "Takes the 8:35 bus.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "R5-015",
+   "lvl": "B1",
+   "kind": "article",
+   "tag": "detail",
+   "text": "Plusieurs quartiers installent des « boîtes à livres » en bois près des parcs : chacun peut y déposer un roman déjà lu et en prendre un autre gratuitement, sans inscription ni date de retour.",
+   "q": "Comment fonctionnent ces boîtes à livres ?",
+   "ch": [
+    "On doit rapporter le livre après sept jours.",
+    "Il faut payer 2 $ par livre.",
+    "On échange des livres librement, sans carte ni délai.",
+    "Elles sont réservées aux enfants."
+   ],
+   "a": 2,
+   "ev": "chacun peut y déposer un roman déjà lu et en prendre un autre gratuitement, sans inscription ni date de retour",
+   "why": [
+    "No return date.",
+    "It's free.",
+    "Free book exchange with no signup or return date.",
+    "Open to everyone."
+   ]
+  },
+  {
+   "id": "R5-016",
+   "lvl": "B1",
+   "kind": "courriel",
+   "tag": "gist",
+   "text": "Bonjour,\nEn raison d'une fuite d'eau au 4e étage, l'ascenseur nord est hors service aujourd'hui. Les techniciens travaillent sur place. Merci d'utiliser l'ascenseur sud ou les escaliers.\nLa gestion de l'immeuble",
+   "q": "Que doivent faire les résidents aujourd'hui ?",
+   "ch": [
+    "Quitter l'immeuble",
+    "Ne pas utiliser l'eau",
+    "Utiliser l'ascenseur sud ou les escaliers",
+    "Réparer la fuite eux-mêmes"
+   ],
+   "a": 2,
+   "ev": "utiliser l'ascenseur sud ou les escaliers",
+   "why": [
+    "Not asked.",
+    "Not asked.",
+    "North elevator is out; use south elevator or stairs.",
+    "Technicians are working on it."
+   ]
+  },
+  {
+   "id": "R5-017",
+   "lvl": "B1",
+   "kind": "avis",
+   "tag": "detail",
+   "text": "Musée d'histoire — Consignes de visite\nLes grands sacs à dos doivent être déposés gratuitement aux casiers de l'entrée. Les photos sans flash sont permises dans les salles permanentes.",
+   "q": "Que peuvent faire les visiteurs dans les salles permanentes ?",
+   "ch": [
+    "Entrer avec un grand sac à dos",
+    "Utiliser le flash librement",
+    "Prendre des photos sans flash",
+    "Manger près des œuvres"
+   ],
+   "a": 2,
+   "ev": "Les photos sans flash sont permises dans les salles permanentes.",
+   "why": [
+    "Must be left in lockers.",
+    "Flash is not allowed.",
+    "Flash-free photos are allowed.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "R5-018",
+   "lvl": "B1",
+   "kind": "témoignage",
+   "tag": "inference",
+   "text": "Pendant deux ans, j'achetais chaque matin un café et un muffin avant le métro. Quand j'ai additionné la dépense à la fin de l'année, j'ai décidé de préparer mon déjeuner à la maison et d'économiser pour mon voyage.",
+   "q": "Qu'est-ce qui a motivé le changement d'habitude ?",
+   "ch": [
+    "La fermeture du café",
+    "Un régime médical",
+    "Le calcul du coût total sur une année",
+    "Le café du métro était mauvais."
+   ],
+   "a": 2,
+   "ev": "Quand j'ai additionné la dépense à la fin de l'année",
+   "why": [
+    "Not mentioned.",
+    "Not mentioned.",
+    "Seeing the annual total led to making breakfast at home.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "R5-019",
+   "lvl": "B1",
+   "kind": "règlement",
+   "tag": "detail",
+   "text": "Jardin communautaire — Règles de partage\nChaque parcelle doit être cultivée au moins une fois par semaine entre mai et septembre. L'arrosage se fait le matin ou le soir pour éviter l'évaporation.",
+   "q": "Quand faut-il arroser les plantes ?",
+   "ch": [
+    "Uniquement le dimanche",
+    "Le matin ou le soir",
+    "À midi en plein soleil",
+    "Jamais en été"
+   ],
+   "a": 1,
+   "ev": "L'arrosage se fait le matin ou le soir",
+   "why": [
+    "Once a week is for tending, not watering.",
+    "Morning or evening.",
+    "Avoids evaporation.",
+    "Not said."
+   ]
+  },
+  {
+   "id": "R5-020",
+   "lvl": "B1",
+   "kind": "article",
+   "tag": "detail",
+   "text": "De plus en plus de cinémas de quartier proposent des séances « bébés bienvenus » en matinée : le son est légèrement baissé et la salle reste faiblement éclairée pour permettre aux parents de sortir voir un film sereinement.",
+   "q": "Quelle adaptation est prévue lors de ces séances ?",
+   "ch": [
+    "Les poussettes sont interdites.",
+    "Les billets coûtent le double.",
+    "Le volume est réduit et une lumière douce reste allumée.",
+    "Les films sont muets."
+   ],
+   "a": 2,
+   "ev": "le son est légèrement baissé et la salle reste faiblement éclairée",
+   "why": [
+    "Not mentioned.",
+    "Not mentioned.",
+    "Lowered sound and dim lighting.",
+    "Sound is lowered, not silent."
+   ]
+  },
+  {
+   "id": "R5-021",
+   "lvl": "B1",
+   "kind": "lettre",
+   "tag": "gist",
+   "text": "Bonjour,\nJ'ai reçu ma facture d'Internet ce mois-ci avec un montant de 85 $ au lieu des 55 $ prévus dans mon contrat signé en janvier. Pourriez-vous vérifier cette erreur et corriger le montant avant le prélèvement ?\nMerci,\nS. Roy",
+   "q": "Pourquoi S. Roy écrit-il au fournisseur ?",
+   "ch": [
+    "Pour signaler une erreur de facturation",
+    "Pour augmenter sa vitesse Internet",
+    "Pour changer de mot de passe",
+    "Pour annuler son abonnement"
+   ],
+   "a": 0,
+   "ev": "Pourriez-vous vérifier cette erreur et corriger le montant",
+   "why": [
+    "Billed $85 instead of $55 contract rate; wants it fixed.",
+    "Not mentioned.",
+    "Not mentioned.",
+    "Not cancelling."
+   ]
+  },
+  {
+   "id": "R5-022",
+   "lvl": "B1",
+   "kind": "publicité",
+   "tag": "detail",
+   "text": "Atelier de vélo autonome\nApprenez à réparer une crevaison et à régler vos freins en 2 heures.\nMatériel fourni sur place. Apportez simplement votre vélo.",
+   "q": "Que doivent apporter les participants ?",
+   "ch": [
+    "Uniquement leur vélo",
+    "Un certificat médical",
+    "Des pneus neufs",
+    "Des outils spécialisés"
+   ],
+   "a": 0,
+   "ev": "Apportez simplement votre vélo.",
+   "why": [
+    "Bring just your bike; gear is provided.",
+    "Not required.",
+    "Not required.",
+    "Tools are provided."
+   ]
+  },
+  {
+   "id": "R5-023",
+   "lvl": "B1",
+   "kind": "forum",
+   "tag": "detail",
+   "text": "Bonjour à tous ! Je cherche un endroit calme à Québec pour pratiquer mon français à l'oral avec des habitants, par exemple un café de conversation gratuit le soir. Connaissez-vous des groupes ?\n— Elena",
+   "q": "Que recherche Elena ?",
+   "ch": [
+    "Un cours de grammaire payant",
+    "Un livre de vocabulaire",
+    "Un groupe gratuit pour pratiquer le français parlé le soir",
+    "Un professeur particulier à domicile"
+   ],
+   "a": 2,
+   "ev": "un café de conversation gratuit le soir",
+   "why": [
+    "Wants free.",
+    "Not mentioned.",
+    "Free evening conversation group to practise speaking French.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "R5-024",
+   "lvl": "B1",
+   "kind": "article",
+   "tag": "inference",
+   "text": "Dans plusieurs écoles primaires, la cour d'asphalte gris a été remplacée par des arbres, du gazon et des jeux en bois. Les enseignants notent que les conflits pendant la récréation ont diminué de moitié.",
+   "q": "Quel effet inattendu ou positif a eu la transformation de la cour ?",
+   "ch": [
+    "Le climat entre élèves s'est apaisé pendant les pauses.",
+    "Les élèves travaillent moins en classe.",
+    "Les parents viennent moins souvent.",
+    "Les récréations sont plus courtes."
+   ],
+   "a": 0,
+   "ev": "les conflits pendant la récréation ont diminué de moitié",
+   "why": [
+    "Recess conflicts dropped by half after greening the yard.",
+    "Not said.",
+    "Not mentioned.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "R5-025",
+   "lvl": "B2",
+   "kind": "opinion",
+   "tag": "gist",
+   "text": "On vante souvent la rapidité des livraisons en vingt-quatre heures comme un progrès absolu. Pourtant, cette promesse repose fréquemment sur des trajets de camions à moitié vides et une pression constante sur les livreurs, pour des achats qui pourraient attendre trois jours.",
+   "q": "Quelle critique formule l'auteur ?",
+   "ch": [
+    "Les camions roulent trop vite.",
+    "L'obsession de la livraison express a un coût humain et écologique évitable.",
+    "Les livraisons sont encore trop lentes.",
+    "Il faut interdire le commerce en ligne."
+   ],
+   "a": 1,
+   "ev": "repose fréquemment sur des trajets de camions à moitié vides et une pression constante sur les livreurs",
+   "why": [
+    "Not about speed limits.",
+    "24h delivery drives half-empty trucks and worker pressure for non-urgent items.",
+    "Opposite.",
+    "Not full ban."
+   ]
+  },
+  {
+   "id": "R5-026",
+   "lvl": "B2",
+   "kind": "article",
+   "tag": "detail",
+   "text": "Une étude sur le télétravail montre que les nouveaux employés embauchés à distance mettent deux fois plus de temps à comprendre les habitudes informelles de l'entreprise que ceux qui passent leurs premières semaines au bureau.",
+   "q": "Que révèle cette étude ?",
+   "ch": [
+    "Les bureaux coûtent trop cher.",
+    "Les réunions vidéo sont plus courtes.",
+    "L'intégration culturelle est plus lente lorsque les débuts se font entièrement à distance.",
+    "Les nouveaux employés refusent le télétravail."
+   ],
+   "a": 2,
+   "ev": "mettent deux fois plus de temps à comprendre les habitudes informelles",
+   "why": [
+    "Not mentioned.",
+    "Not mentioned.",
+    "Remote hires take twice as long to learn informal workplace norms.",
+    "Not refused."
+   ]
+  },
+  {
+   "id": "R5-027",
+   "lvl": "B2",
+   "kind": "courrier des lecteurs",
+   "tag": "inference",
+   "text": "La municipalité distribue des dépliants papier sur le tri des déchets dans chaque boîte aux lettres, alors que les bacs de recyclage manquent toujours cruellement dans les parcs publics du quartier.",
+   "q": "Que reproche ce lecteur à la municipalité ?",
+   "ch": [
+    "De distribuer des dépliants trop courts",
+    "De ne pas écrire en français",
+    "De fermer les parcs",
+    "De faire de la sensibilisation sans installer l'équipement de base sur le terrain"
+   ],
+   "a": 3,
+   "ev": "alors que les bacs de recyclage manquent toujours cruellement dans les parcs publics",
+   "why": [
+    "Not about length.",
+    "Not mentioned.",
+    "Parks are open.",
+    "Printing flyers about sorting while parks still lack recycling bins."
+   ]
+  },
+  {
+   "id": "R5-028",
+   "lvl": "B2",
+   "kind": "article",
+   "tag": "detail",
+   "text": "Plusieurs hôpitaux ont réaménagé leurs salles d'attente avec de la lumière naturelle, des plantes et une meilleure acoustique. Selon les équipes soignantes, ce calme visuel et sonore réduit visiblement l'anxiété des patients avant les consultations.",
+   "q": "Quel bénéfice apporte ce réaménagement ?",
+   "ch": [
+    "Les consultations durent moins longtemps.",
+    "Les bâtiments consomment plus d'énergie.",
+    "Les patients sont moins anxieux en attendant leur tour.",
+    "Il y a moins de médecins nécessaires."
+   ],
+   "a": 2,
+   "ev": "réduit visiblement l'anxiété des patients avant les consultations",
+   "why": [
+    "Not mentioned.",
+    "Not mentioned.",
+    "Natural light and better acoustics visibly lower patient anxiety.",
+    "Not mentioned."
+   ]
+  }
+ ]
+}

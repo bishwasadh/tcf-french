@@ -1,0 +1,1363 @@
+{
+ "batch": 8,
+ "items": [
+  {
+   "id": "L8-001",
+   "lvl": "A1",
+   "acc": "qc",
+   "tag": "number",
+   "lines": [
+    [
+     "A",
+     "Vous avez combien de valises ?"
+    ],
+    [
+     "B",
+     "Deux grandes valises et un petit sac."
+    ]
+   ],
+   "q": "Combien de grandes valises a B ?",
+   "ch": [
+    "4",
+    "2",
+    "3",
+    "1"
+   ],
+   "a": 1,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Not 4.",
+    "'Deux grandes valises' = 2.",
+    "3 total items, not large suitcases.",
+    "1 small bag."
+   ]
+  },
+  {
+   "id": "L8-002",
+   "lvl": "A1",
+   "acc": "fr",
+   "tag": "detail",
+   "lines": [
+    [
+     "A",
+     "Où vas-tu après le travail ?"
+    ],
+    [
+     "B",
+     "Je vais chez le dentiste à dix-sept heures."
+    ]
+   ],
+   "q": "Où va B après le travail ?",
+   "ch": [
+    "Au cinéma",
+    "Chez le dentiste",
+    "À la maison",
+    "À la pharmacie"
+   ],
+   "a": 1,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Cinema isn't mentioned.",
+    "'Je vais chez le dentiste'.",
+    "Home isn't mentioned.",
+    "Pharmacy isn't mentioned."
+   ]
+  },
+  {
+   "id": "L8-003",
+   "lvl": "A1",
+   "acc": "mix",
+   "tag": "vocab",
+   "lines": [
+    [
+     "A",
+     "Tu aimes lire quoi le soir ?"
+    ],
+    [
+     "B",
+     "Des romans policiers, c'est passionnant."
+    ]
+   ],
+   "q": "Que lit B le soir ?",
+   "ch": [
+    "Des romans policiers",
+    "Des bandes dessinées",
+    "Des journaux",
+    "Des livres de cuisine"
+   ],
+   "a": 0,
+   "ev": [
+    1
+   ],
+   "why": [
+    "'Des romans policiers' = mystery/crime novels.",
+    "Comics aren't mentioned.",
+    "Newspapers aren't mentioned.",
+    "Cookbooks aren't mentioned."
+   ]
+  },
+  {
+   "id": "L8-004",
+   "lvl": "A1",
+   "acc": "qc",
+   "tag": "number",
+   "lines": [
+    [
+     "A",
+     "L'épicerie ouvre à quelle heure demain ?"
+    ],
+    [
+     "B",
+     "À huit heures trente."
+    ]
+   ],
+   "q": "À quelle heure ouvre l'épicerie ?",
+   "ch": [
+    "9 h 30",
+    "8 h 00",
+    "7 h 30",
+    "8 h 30"
+   ],
+   "a": 3,
+   "ev": [
+    1
+   ],
+   "why": [
+    "9 is 'neuf'.",
+    "Not 8:00.",
+    "7 is 'sept'.",
+    "'Huit heures trente' = 8:30."
+   ]
+  },
+  {
+   "id": "L8-005",
+   "lvl": "A1",
+   "acc": "fr",
+   "tag": "detail",
+   "lines": [
+    [
+     "A",
+     "Avec qui pars-tu en vacances ?"
+    ],
+    [
+     "B",
+     "Avec mes parents et ma petite sœur."
+    ]
+   ],
+   "q": "Avec qui B part-il en vacances ?",
+   "ch": [
+    "Avec ses collègues",
+    "Avec sa famille",
+    "Avec ses amis",
+    "Tout seul"
+   ],
+   "a": 1,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Colleagues aren't mentioned.",
+    "Parents and little sister = family.",
+    "Friends aren't mentioned.",
+    "Not alone."
+   ]
+  },
+  {
+   "id": "L8-006",
+   "lvl": "A1",
+   "acc": "mix",
+   "tag": "number",
+   "lines": [
+    [
+     "A",
+     "Votre cours de danse dure combien de minutes ?"
+    ],
+    [
+     "B",
+     "Quarante-cinq minutes."
+    ]
+   ],
+   "q": "Combien de temps dure le cours ?",
+   "ch": [
+    "55 min",
+    "45 min",
+    "35 min",
+    "40 min"
+   ],
+   "a": 1,
+   "ev": [
+    1
+   ],
+   "why": [
+    "55 is 'cinquante-cinq'.",
+    "'Quarante-cinq minutes' = 45 min.",
+    "35 is 'trente-cinq'.",
+    "40 is 'quarante'."
+   ]
+  },
+  {
+   "id": "L8-007",
+   "lvl": "A1",
+   "acc": "qc",
+   "tag": "detail",
+   "lines": [
+    [
+     "A",
+     "Qu'est-ce que tu cherches dans ton sac ?"
+    ],
+    [
+     "B",
+     "Mes clés de maison, je ne les trouve pas !"
+    ]
+   ],
+   "q": "Que cherche B ?",
+   "ch": [
+    "Ses lunettes",
+    "Ses clés de maison",
+    "Son portefeuille",
+    "Son téléphone"
+   ],
+   "a": 1,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Glasses aren't mentioned.",
+    "'Mes clés de maison'.",
+    "Wallet isn't mentioned.",
+    "Phone isn't mentioned."
+   ]
+  },
+  {
+   "id": "L8-008",
+   "lvl": "A1",
+   "acc": "fr",
+   "tag": "vocab",
+   "lines": [
+    [
+     "A",
+     "Il fait bon dans le jardin !"
+    ],
+    [
+     "B",
+     "Oui, on peut déjeuner dehors sur l'herbe."
+    ]
+   ],
+   "q": "Que propose B ?",
+   "ch": [
+    "De rentrer à la maison",
+    "De dormir au soleil",
+    "De manger dehors dans le jardin",
+    "De manger à l'intérieur"
+   ],
+   "a": 2,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Opposite.",
+    "Sleeping isn't mentioned.",
+    "'Déjeuner dehors sur l'herbe'.",
+    "Opposite."
+   ]
+  },
+  {
+   "id": "L8-009",
+   "lvl": "A2",
+   "acc": "fr",
+   "tag": "detail",
+   "lines": [
+    [
+     "A",
+     "Bonjour, j'ai réservé une salle de réunion pour jeudi matin au nom de Martin."
+    ],
+    [
+     "B",
+     "Oui, vous avez la salle B au deuxième étage, de neuf heures à midi."
+    ]
+   ],
+   "q": "Où se trouve la salle réservée par Martin ?",
+   "ch": [
+    "Au premier étage",
+    "Au sous-sol",
+    "Au rez-de-chaussée",
+    "Au deuxième étage"
+   ],
+   "a": 3,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Not 1st floor.",
+    "Not basement.",
+    "Not ground floor.",
+    "'La salle B au deuxième étage'."
+   ]
+  },
+  {
+   "id": "L8-010",
+   "lvl": "A2",
+   "acc": "qc",
+   "tag": "number",
+   "lines": [
+    [
+     "N",
+     "Le salon de l'emploi aura lieu jeudi et vendredi, de neuf heures à dix-sept heures. Plus de quarante entreprises locales seront présentes."
+    ]
+   ],
+   "q": "Combien d'entreprises participent ?",
+   "ch": [
+    "Plus de 40",
+    "17",
+    "9",
+    "2"
+   ],
+   "a": 0,
+   "ev": [
+    0
+   ],
+   "why": [
+    "'Plus de quarante entreprises locales'.",
+    "17 is closing hour.",
+    "9 is opening hour.",
+    "2 is the number of days."
+   ]
+  },
+  {
+   "id": "L8-011",
+   "lvl": "A2",
+   "acc": "mix",
+   "tag": "gist",
+   "lines": [
+    [
+     "A",
+     "Allô, c'est pour savoir si vous avez encore des bottes d'hiver taille quarante-deux en magasin."
+    ],
+    [
+     "B",
+     "Un instant, je vérifie en réserve… Oui, il nous en reste une paire noire."
+    ]
+   ],
+   "q": "Que fait A ?",
+   "ch": [
+    "Il veut retourner des bottes.",
+    "Il se plaint de la livraison.",
+    "Il commande une pizza.",
+    "Il appelle pour vérifier la disponibilité d'une taille."
+   ],
+   "a": 3,
+   "ev": [
+    0
+   ],
+   "why": [
+    "Not returning.",
+    "Not mentioned.",
+    "Not mentioned.",
+    "Calling to check if size 42 winter boots are in stock."
+   ]
+  },
+  {
+   "id": "L8-012",
+   "lvl": "A2",
+   "acc": "qc",
+   "tag": "vocab",
+   "lines": [
+    [
+     "A",
+     "Tu as besoin d'aide pour transporter tes boîtes dans le coffre ?"
+    ],
+    [
+     "B",
+     "Oui merci, elles sont pleines de livres et c'est vraiment lourd !"
+    ]
+   ],
+   "q": "Où mettent-ils les boîtes ?",
+   "ch": [
+    "Sur le balcon",
+    "Dans l'ascenseur",
+    "Dans le coffre de la voiture",
+    "Dans la cuisine"
+   ],
+   "a": 2,
+   "ev": [
+    0,
+    1
+   ],
+   "why": [
+    "Not balcony.",
+    "Not elevator.",
+    "'Coffre' = car trunk (or storage chest).",
+    "Not kitchen."
+   ]
+  },
+  {
+   "id": "L8-013",
+   "lvl": "A2",
+   "acc": "fr",
+   "tag": "detail",
+   "lines": [
+    [
+     "A",
+     "Tu prends encore du sucre dans ton thé ?"
+    ],
+    [
+     "B",
+     "Non, j'ai arrêté le mois dernier. Au début c'était bizarre, mais maintenant je préfère le goût naturel."
+    ]
+   ],
+   "q": "Qu'a changé B le mois dernier ?",
+   "ch": [
+    "Il boit plus de café.",
+    "Il a arrêté de boire du thé.",
+    "Il achète du thé vert.",
+    "Il a arrêté de mettre du sucre dans son thé."
+   ],
+   "a": 3,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Not mentioned.",
+    "Still drinks tea.",
+    "Not mentioned.",
+    "Stopped adding sugar to his tea last month."
+   ]
+  },
+  {
+   "id": "L8-014",
+   "lvl": "A2",
+   "acc": "qc",
+   "tag": "number",
+   "lines": [
+    [
+     "A",
+     "Le billet de musée coûte combien pour une famille ?"
+    ],
+    [
+     "B",
+     "Trente-six dollars pour deux adultes et deux enfants, au lieu de quarante-quatre dollars séparément."
+    ]
+   ],
+   "q": "Combien coûte le billet famille ?",
+   "ch": [
+    "18 $",
+    "44 $",
+    "22 $",
+    "36 $"
+   ],
+   "a": 3,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Not 18.",
+    "44 $ is buying separately.",
+    "Not 22.",
+    "'Trente-six dollars pour deux adultes et deux enfants' = 36 $."
+   ]
+  },
+  {
+   "id": "L8-015",
+   "lvl": "A2",
+   "acc": "mix",
+   "tag": "detail",
+   "lines": [
+    [
+     "N",
+     "En raison d'une fuite d'eau, l'avenue du Parc est bloquée entre la rue Laurier et la rue Bernard. Les autobus sont déviés par la rue voisine."
+    ]
+   ],
+   "q": "Qu'arrive-t-il aux autobus ?",
+   "ch": [
+    "Ils circulent seulement la nuit.",
+    "Ils sont tous annulés.",
+    "Ils passent par une rue voisine.",
+    "Ils sont gratuits aujourd'hui."
+   ],
+   "a": 2,
+   "ev": [
+    0
+   ],
+   "why": [
+    "Not mentioned.",
+    "Not cancelled.",
+    "Detoured onto the neighbouring street.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "L8-016",
+   "lvl": "A2",
+   "acc": "fr",
+   "tag": "inference",
+   "lines": [
+    [
+     "A",
+     "Alors, ton premier cours de natation ?"
+    ],
+    [
+     "B",
+     "Le moniteur est super patient, mais l'eau du bassin était glacée ! J'ai grelotté pendant quarante-cinq minutes."
+    ]
+   ],
+   "q": "Qu'est-ce qui a gêné B pendant le cours ?",
+   "ch": [
+    "Le moniteur était sévère.",
+    "L'eau de la piscine était trop froide.",
+    "Le cours était trop long.",
+    "Il y avait trop de monde."
+   ],
+   "a": 1,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Instructor was very patient.",
+    "Water was freezing ('glacée') and he shivered.",
+    "45 min was fine.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "L8-017",
+   "lvl": "A2",
+   "acc": "qc",
+   "tag": "detail",
+   "lines": [
+    [
+     "A",
+     "Excusez-moi, je dois envoyer ce document urgent avant midi. Où est le bureau de poste le plus proche ?"
+    ],
+    [
+     "B",
+     "Sortez à droite, traversez la rue et c'est juste en face de la banque."
+    ]
+   ],
+   "q": "Où se trouve le bureau de poste ?",
+   "ch": [
+    "Dans la gare",
+    "Au bout du parc",
+    "En face de la banque, après avoir traversé la rue",
+    "À gauche en sortant"
+   ],
+   "a": 2,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Not mentioned.",
+    "Not mentioned.",
+    "Exit right, cross the street, right across from the bank.",
+    "Turn right."
+   ]
+  },
+  {
+   "id": "L8-018",
+   "lvl": "A2",
+   "acc": "fr",
+   "tag": "gist",
+   "lines": [
+    [
+     "N",
+     "Chers passagers, notre train va bientôt arriver en gare d'Ottawa."
+    ],
+    [
+     "N",
+     "Vérifiez que vous n'oubliez aucun bagage dans les filets au-dessus de vos sièges."
+    ]
+   ],
+   "q": "Quel rappel fait cette annonce ?",
+   "ch": [
+    "De ne pas oublier ses bagages en descendant",
+    "D'acheter un billet de retour",
+    "De rester assis pendant trente minutes",
+    "De changer de wagon"
+   ],
+   "a": 0,
+   "ev": [
+    0,
+    1
+   ],
+   "why": [
+    "Check overhead racks so no luggage is left behind.",
+    "Arriving in Ottawa.",
+    "Arriving soon.",
+    "Not asked."
+   ]
+  },
+  {
+   "id": "L8-019",
+   "lvl": "A2",
+   "acc": "qc",
+   "tag": "vocab",
+   "lines": [
+    [
+     "A",
+     "Tu as mis tes mitaines ? Il fait moins vingt ce matin !"
+    ],
+    [
+     "B",
+     "Oui, elles sont bien plus chaudes que mes gants fins."
+    ]
+   ],
+   "q": "Que sont des « mitaines » au Québec ?",
+   "ch": [
+    "Des bottes de pluie",
+    "Des moufles (gants où les doigts sont ensemble)",
+    "Des lunettes de soleil",
+    "Des chaussettes épaisses"
+   ],
+   "a": 1,
+   "ev": [
+    0,
+    1
+   ],
+   "why": [
+    "Not boots.",
+    "Mittens (warmer than thin gloves).",
+    "Not sunglasses.",
+    "Not socks."
+   ]
+  },
+  {
+   "id": "L8-020",
+   "lvl": "A2",
+   "acc": "mix",
+   "tag": "detail",
+   "lines": [
+    [
+     "A",
+     "Qu'est-ce que tu prévois pour la fin de semaine ?"
+    ],
+    [
+     "B",
+     "Samedi je fais du ménage et dimanche je vais cueillir des pommes avec des amis à la campagne."
+    ]
+   ],
+   "q": "Que va faire B dimanche ?",
+   "ch": [
+    "Aller au bureau",
+    "Visiter un musée",
+    "Cueillir des pommes à la campagne",
+    "Faire du ménage"
+   ],
+   "a": 2,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Not mentioned.",
+    "Not mentioned.",
+    "Pick apples in the countryside with friends on Sunday.",
+    "Cleaning is Saturday."
+   ]
+  },
+  {
+   "id": "L8-021",
+   "lvl": "A2",
+   "acc": "fr",
+   "tag": "number",
+   "lines": [
+    [
+     "A",
+     "Tu as combien de jours de vacances cet été ?"
+    ],
+    [
+     "B",
+     "Quinze jours en juillet et cinq jours en septembre."
+    ]
+   ],
+   "q": "Combien de jours de vacances a B au total ?",
+   "ch": [
+    "25 jours",
+    "20 jours",
+    "15 jours",
+    "10 jours"
+   ],
+   "a": 1,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Not 25.",
+    "15 + 5 = 20 days total.",
+    "15 is only July.",
+    "Not 10."
+   ]
+  },
+  {
+   "id": "L8-022",
+   "lvl": "A2",
+   "acc": "qc",
+   "tag": "detail",
+   "lines": [
+    [
+     "A",
+     "Allô, j'appelle pour déplacer mon rendez-vous de vendredi à dix heures."
+    ],
+    [
+     "B",
+     "Pas de problème. Nous avons une place libre mardi prochain à quatorze heures trente, ça vous convient ?"
+    ],
+    [
+     "A",
+     "Oui, parfait !"
+    ]
+   ],
+   "q": "Quand aura lieu le nouveau rendez-vous ?",
+   "ch": [
+    "Mercredi à 14 h 30",
+    "Mardi matin",
+    "Mardi prochain à 14 h 30",
+    "Vendredi à 10 h"
+   ],
+   "a": 2,
+   "ev": [
+    1,
+    2
+   ],
+   "why": [
+    "Tuesday, not Wednesday.",
+    "Afternoon, not morning.",
+    "Next Tuesday at 14:30, agreed!",
+    "Friday was the old one."
+   ]
+  },
+  {
+   "id": "L8-023",
+   "lvl": "B1",
+   "acc": "qc",
+   "tag": "detail",
+   "lines": [
+    [
+     "A",
+     "Tu as finalement trouvé un logement pour septembre ?"
+    ],
+    [
+     "B",
+     "Oui, un trois et demi lumineux près du métro Verdun. Le chauffage est inclus, mais l'électricité reste à ma charge."
+    ]
+   ],
+   "q": "Qu'est-ce qui n'est PAS compris dans le loyer ?",
+   "ch": [
+    "La lumière naturelle",
+    "L'électricité",
+    "L'accès au métro",
+    "Le chauffage"
+   ],
+   "a": 1,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Describes the flat.",
+    "Electricity is at the tenant's expense.",
+    "Not a utility.",
+    "Heating is included."
+   ]
+  },
+  {
+   "id": "L8-024",
+   "lvl": "B1",
+   "acc": "fr",
+   "tag": "inference",
+   "lines": [
+    [
+     "A",
+     "Tu as lu les avis en ligne avant de choisir ce réparateur ?"
+    ],
+    [
+     "B",
+     "Oui, et j'aurais dû me méfier : les dix commentaires cinq étoiles étaient écrits exactement dans le même style, presque mot pour mot."
+    ]
+   ],
+   "q": "Que soupçonne B ?",
+   "ch": [
+    "Le réparateur écrit mal.",
+    "Les commentaires sont trop anciens.",
+    "Les clients sont tous très satisfaits.",
+    "Les avis positifs pourraient être faux ou fabriqués."
+   ],
+   "a": 3,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Not the issue.",
+    "Not mentioned.",
+    "He doubts them.",
+    "Ten 5-star reviews written in the exact same style look fake."
+   ]
+  },
+  {
+   "id": "L8-025",
+   "lvl": "B1",
+   "acc": "mix",
+   "tag": "gist",
+   "lines": [
+    [
+     "N",
+     "Pour soutenir les commerces locaux durant l'hiver, la ville offre deux heures de stationnement gratuit dans les rues commerçantes chaque samedi de décembre."
+    ]
+   ],
+   "q": "Quelle mesure prend la ville en décembre ?",
+   "ch": [
+    "Baisser les impôts des magasins",
+    "Fermer les rues aux voitures",
+    "Offrir 2 heures de stationnement gratuit le samedi",
+    "Prolonger les horaires des bus la nuit"
+   ],
+   "a": 2,
+   "ev": [
+    0
+   ],
+   "why": [
+    "Not mentioned.",
+    "Opposite.",
+    "Two hours of free parking on shopping streets every Saturday in December.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "L8-026",
+   "lvl": "B1",
+   "acc": "qc",
+   "tag": "number",
+   "lines": [
+    [
+     "N",
+     "Le nouveau programme de covoiturage scolaire rassemble déjà huit cents familles réparties dans douze écoles primaires de la région."
+    ]
+   ],
+   "q": "Combien d'écoles participent actuellement ?",
+   "ch": [
+    "80",
+    "12",
+    "8",
+    "800"
+   ],
+   "a": 1,
+   "ev": [
+    0
+   ],
+   "why": [
+    "Not 80.",
+    "'Douze écoles primaires' = 12.",
+    "Not 8.",
+    "800 is the number of families."
+   ]
+  },
+  {
+   "id": "L8-027",
+   "lvl": "B1",
+   "acc": "fr",
+   "tag": "detail",
+   "lines": [
+    [
+     "A",
+     "Comment fais-tu pour ne rien oublier quand tu voyages ?"
+    ],
+    [
+     "B",
+     "J'ai une liste enregistrée sur mon téléphone que je réutilise chaque fois, au lieu de tout réécrire la veille du départ."
+    ]
+   ],
+   "q": "Quelle méthode utilise B ?",
+   "ch": [
+    "Il demande à sa sœur de vérifier.",
+    "Il fait sa valise une semaine à l'avance.",
+    "Il achète tout sur place.",
+    "Il réutilise une liste déjà prête sur son téléphone."
+   ],
+   "a": 3,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Not mentioned.",
+    "Not mentioned.",
+    "Not mentioned.",
+    "Reuses a saved checklist on his phone."
+   ]
+  },
+  {
+   "id": "L8-028",
+   "lvl": "B1",
+   "acc": "qc",
+   "tag": "vocab",
+   "lines": [
+    [
+     "A",
+     "On prend une petite pause ? Je vais chercher deux cafés."
+    ],
+    [
+     "B",
+     "Bonne idée, j'en ai plein mon casque de ce dossier depuis ce matin !"
+    ]
+   ],
+   "q": "Que veut dire B par « j'en ai plein mon casque » ?",
+   "ch": [
+    "Il porte un casque de sécurité.",
+    "Il est fatigué et agacé par ce dossier.",
+    "Il a très froid aux oreilles.",
+    "Il a fini le dossier."
+   ],
+   "a": 1,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Idiom, not literal helmet.",
+    "Quebec idiom meaning fed up / exhausted with something.",
+    "Not literal.",
+    "Still working on it."
+   ]
+  },
+  {
+   "id": "L8-029",
+   "lvl": "B1",
+   "acc": "mix",
+   "tag": "inference",
+   "lines": [
+    [
+     "A",
+     "Tu vas renouveler ton abonnement à la salle de sport ?"
+    ],
+    [
+     "B",
+     "Franchement non. J'y suis allé quatre fois en six mois… À ce prix-là, marcher dehors et faire des exercices chez moi revient bien moins cher."
+    ]
+   ],
+   "q": "Pourquoi B ne renouvelle-t-il pas son abonnement ?",
+   "ch": [
+    "Il y va trop rarement pour que le coût en vaille la peine.",
+    "La salle va fermer.",
+    "Les appareils sont cassés.",
+    "Il n'aime pas faire d'exercice."
+   ],
+   "a": 0,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Went only 4 times in 6 months; walking and home workouts are cheaper.",
+    "Not mentioned.",
+    "Not mentioned.",
+    "He plans to exercise at home."
+   ]
+  },
+  {
+   "id": "L8-030",
+   "lvl": "B1",
+   "acc": "fr",
+   "tag": "detail",
+   "lines": [
+    [
+     "N",
+     "Les candidats à l'examen doivent se présenter trente minutes avant le début de l'épreuve avec leur convocation et une pièce d'identité valide. Aucun téléphone n'est toléré dans la salle."
+    ]
+   ],
+   "q": "Que faut-il apporter à l'examen ?",
+   "ch": [
+    "La convocation et une pièce d'identité valide",
+    "Un dictionnaire papier",
+    "Un téléphone éteint",
+    "Seulement un stylo rouge"
+   ],
+   "a": 0,
+   "ev": [
+    0
+   ],
+   "why": [
+    "Summons ('convocation') and valid ID, 30 min early.",
+    "Not mentioned.",
+    "Phones are not tolerated.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "L8-031",
+   "lvl": "B1",
+   "acc": "qc",
+   "tag": "speed",
+   "lines": [
+    [
+     "A",
+     "T'as-tu vu si le colis est arrivé devant la porte ?"
+    ],
+    [
+     "B",
+     "Attends deux secondes, je regarde par la fenêtre… Ah oui, le livreur vient juste de le déposer !"
+    ]
+   ],
+   "q": "Qu'apprend-on ?",
+   "ch": [
+    "Le livreur vient tout juste de déposer le colis.",
+    "Le colis a été volé.",
+    "Le colis n'est pas encore parti.",
+    "B doit aller au bureau de poste."
+   ],
+   "a": 0,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Driver just dropped it at the door.",
+    "It's right there.",
+    "Already arrived.",
+    "Delivered to the door."
+   ]
+  },
+  {
+   "id": "L8-032",
+   "lvl": "B1",
+   "acc": "fr",
+   "tag": "gist",
+   "lines": [
+    [
+     "N",
+     "Dès ce mois-ci, les bibliothèques municipales suppriment les amendes de retard pour les livres jeunesse afin que toutes les familles continuent d'emprunter sans crainte."
+    ]
+   ],
+   "q": "Pourquoi les amendes sont-elles supprimées pour les livres jeunesse ?",
+   "ch": [
+    "Pour fermer les caisses",
+    "Pour vendre plus de livres",
+    "Parce que personne n'emprunte de livres",
+    "Pour encourager toutes les familles à continuer d'emprunter"
+   ],
+   "a": 3,
+   "ev": [
+    0
+   ],
+   "why": [
+    "Not the reason.",
+    "Not selling.",
+    "Opposite.",
+    "So families keep borrowing without fear of late fees."
+   ]
+  },
+  {
+   "id": "L8-033",
+   "lvl": "B1",
+   "acc": "mix",
+   "tag": "detail",
+   "lines": [
+    [
+     "A",
+     "Tu préfères habiter en banlieue ou en ville ?"
+    ],
+    [
+     "B",
+     "En ville, même si mon appartement est plus petit. Pouvoir faire mes courses et aller chez le médecin à pied change tout au quotidien."
+    ]
+   ],
+   "q": "Pourquoi B préfère-t-il vivre en ville ?",
+   "ch": [
+    "Il a un très grand jardin.",
+    "Il aime conduire dans le trafic.",
+    "Les loyers y sont plus bas.",
+    "Il peut tout faire à pied au quotidien."
+   ],
+   "a": 3,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Not mentioned.",
+    "Opposite.",
+    "Smaller apartment.",
+    "Can walk to shops and the doctor daily."
+   ]
+  },
+  {
+   "id": "L8-034",
+   "lvl": "B1",
+   "acc": "qc",
+   "tag": "inference",
+   "lines": [
+    [
+     "A",
+     "Tu as réussi à joindre le propriétaire pour la fuite sous l'évier ?"
+    ],
+    [
+     "B",
+     "Oui, mais il m'a répondu qu'il était en voyage et qu'il verrait ça « à son retour dans dix jours »… en attendant, j'ai mis une bassine !"
+    ]
+   ],
+   "q": "Comment réagit B face à la réponse du propriétaire ?",
+   "ch": [
+    "Il quitte l'appartement demain.",
+    "Il est ravi d'attendre dix jours.",
+    "Il est contrarié car le problème est urgent et demande une solution provisoire.",
+    "Il répare toute la plomberie lui-même."
+   ],
+   "a": 2,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Not mentioned.",
+    "Not thrilled.",
+    "Has to put a basin under the leak while waiting 10 days.",
+    "Just puts a basin."
+   ]
+  },
+  {
+   "id": "L8-035",
+   "lvl": "B1",
+   "acc": "fr",
+   "tag": "number",
+   "lines": [
+    [
+     "N",
+     "Le festival du film documentaire présentera quarante-cinq œuvres venues de dix-huit pays, avec vingt séances gratuites en plein air."
+    ]
+   ],
+   "q": "Combien de séances en plein air sont gratuites ?",
+   "ch": [
+    "45",
+    "65",
+    "18",
+    "20"
+   ],
+   "a": 3,
+   "ev": [
+    0
+   ],
+   "why": [
+    "45 is total films.",
+    "Not 65.",
+    "18 is countries.",
+    "'Vingt séances gratuites en plein air' = 20."
+   ]
+  },
+  {
+   "id": "L8-036",
+   "lvl": "B1",
+   "acc": "qc",
+   "tag": "detail",
+   "lines": [
+    [
+     "A",
+     "Excusez-moi, est-ce que ce billet d'autobus est valable aussi pour le métro ?"
+    ],
+    [
+     "B",
+     "Oui, pendant cent vingt minutes à partir de la première validation, dans le même sens ou en correspondance."
+    ]
+   ],
+   "q": "Combien de temps dure la correspondance ?",
+   "ch": [
+    "120 minutes",
+    "60 minutes",
+    "Toute la journée",
+    "90 minutes"
+   ],
+   "a": 0,
+   "ev": [
+    1
+   ],
+   "why": [
+    "'Cent vingt minutes' = 120 minutes (2 hours).",
+    "Not 60.",
+    "Not all day.",
+    "Not 90."
+   ]
+  },
+  {
+   "id": "L8-037",
+   "lvl": "B2",
+   "acc": "fr",
+   "tag": "inference",
+   "lines": [
+    [
+     "N",
+     "Plusieurs entreprises vantent leur politique de « congés illimités » comme un avantage exceptionnel."
+    ],
+    [
+     "N",
+     "Toutefois, des études montrent que sans un minimum clairement encouragé, les employés osent souvent prendre moins de vacances que dans un système classique, par peur d'être mal vus."
+    ]
+   ],
+   "q": "Quel effet inattendu produisent parfois les « congés illimités » ?",
+   "ch": [
+    "L'entreprise fait faillite.",
+    "Les salariés prennent en fait moins de jours de repos par crainte du jugement.",
+    "Les employés partent six mois par an.",
+    "Les salaires augmentent automatiquement."
+   ],
+   "a": 1,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Not mentioned.",
+    "Without an encouraged minimum, staff take fewer days off for fear of looking bad.",
+    "Opposite.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "L8-038",
+   "lvl": "B2",
+   "acc": "qc",
+   "tag": "gist",
+   "lines": [
+    [
+     "A",
+     "Votre municipalité a créé des ruelles vertes avec des bacs à fleurs et des tables communes. Quel bilan après trois ans ?"
+    ],
+    [
+     "B",
+     "Au-delà de la fraîcheur l'été, les voisins se connaissent enfin par leur prénom. Quand une personne âgée a besoin d'aide pour pelleter, quelqu'un s'en occupe naturellement."
+    ]
+   ],
+   "q": "Quel bénéfice social observe B ?",
+   "ch": [
+    "Les loyers ont disparu.",
+    "Les voitures roulent plus vite.",
+    "Les liens d'entraide entre voisins se sont renforcés.",
+    "Les commerces ont tous fermé."
+   ],
+   "a": 2,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Not mentioned.",
+    "Not about cars.",
+    "Neighbours know each other and naturally help seniors shovel snow.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "L8-039",
+   "lvl": "B2",
+   "acc": "mix",
+   "tag": "inference",
+   "lines": [
+    [
+     "A",
+     "Tu as lu le nouveau guide d'accueil de l'entreprise ?"
+    ],
+    [
+     "B",
+     "Oui, cinquante pages de grandes valeurs inspirantes, mais il faut chercher à la page quarante-huit pour savoir comment déclarer ses heures supplémentaires ou poser un congé maladie."
+    ]
+   ],
+   "q": "Que critique B ?",
+   "ch": [
+    "De beaux discours généraux masquent les informations pratiques dont on a vraiment besoin.",
+    "Les valeurs sont mauvaises.",
+    "Il n'y a pas d'images.",
+    "Le guide est trop court."
+   ],
+   "a": 0,
+   "ev": [
+    1
+   ],
+   "why": [
+    "50 pages of lofty values hide practical info like overtime and sick leave on p. 48.",
+    "Not the issue.",
+    "Not mentioned.",
+    "50 pages."
+   ]
+  },
+  {
+   "id": "L8-040",
+   "lvl": "B2",
+   "acc": "fr",
+   "tag": "detail",
+   "lines": [
+    [
+     "N",
+     "Les chercheurs constatent que l'éclairage nocturne trop intense des enseignes commerciales perturbe non seulement le sommeil des riverains, mais désoriente aussi les oiseaux migrateurs au printemps et à l'automne."
+    ]
+   ],
+   "q": "Quels deux effets négatifs de cet éclairage sont cités ?",
+   "ch": [
+    "Il nuit au sommeil des habitants et désoriente les oiseaux migrateurs.",
+    "Il coûte cher et abîme les fenêtres.",
+    "Il empêche les plantes de pousser.",
+    "Il attire les voitures et chauffe les rues."
+   ],
+   "a": 0,
+   "ev": [
+    0
+   ],
+   "why": [
+    "Disrupts residents' sleep and disorients migratory birds.",
+    "Not mentioned.",
+    "Not mentioned.",
+    "Not mentioned."
+   ]
+  },
+  {
+   "id": "L8-041",
+   "lvl": "B2",
+   "acc": "qc",
+   "tag": "number",
+   "lines": [
+    [
+     "N",
+     "D'après le rapport sur l'éducation, quatre-vingt-deux pour cent des diplômés de ce programme technique trouvent un emploi dans leur domaine dans les six mois suivant la fin de leurs études."
+    ]
+   ],
+   "q": "Quel pourcentage trouve un emploi dans son domaine en six mois ?",
+   "ch": [
+    "82 %",
+    "92 %",
+    "68 %",
+    "60 %"
+   ],
+   "a": 0,
+   "ev": [
+    0
+   ],
+   "why": [
+    "'Quatre-vingt-deux pour cent' = 82%.",
+    "Not 92%.",
+    "Not 68%.",
+    "Not 60%."
+   ]
+  },
+  {
+   "id": "L8-042",
+   "lvl": "B2",
+   "acc": "fr",
+   "tag": "inference",
+   "lines": [
+    [
+     "A",
+     "Alors, la nouvelle plateforme citoyenne pour voter sur les projets du quartier ?"
+    ],
+    [
+     "B",
+     "L'idée est belle, mais il faut créer un compte en dix étapes, valider deux codes et lire des fiches techniques de quinze pages. Seuls les retraités les plus patients vont jusqu'au bout."
+    ]
+   ],
+   "q": "Pourquoi B est-il sceptique ?",
+   "ch": [
+    "La plateforme est payante.",
+    "La complexité technique décourage la majorité des habitants de participer.",
+    "Les citoyens ne s'intéressent pas à leur quartier.",
+    "Il n'y a aucun projet proposé."
+   ],
+   "a": 1,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Not mentioned.",
+    "10-step signup and 15-page technical docs discourage ordinary residents from finishing.",
+    "They do care.",
+    "Projects exist."
+   ]
+  }
+ ]
+}

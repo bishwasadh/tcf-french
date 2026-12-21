@@ -3,7 +3,7 @@
  "placement": "data/placement.json",
  "speaking": "data/speaking.json",
  "writing": "data/writing.json",
- "listening": ["data/listening-1.json", "data/listening-2.json", "data/listening-3.json", "data/listening-4.json"],
- "reading": ["data/reading-1.json", "data/reading-2.json", "data/reading-3.json", "data/reading-4.json"],
- "mocks": ["data/mock-1.json", "data/mock-2.json", "data/mock-3.json"]
+ "listening": ["data/listening-1.json", "data/listening-2.json", "data/listening-3.json", "data/listening-4.json", "data/listening-5.json", "data/listening-6.json", "data/listening-7.json", "data/listening-8.json"],
+ "reading": ["data/reading-1.json", "data/reading-2.json", "data/reading-3.json", "data/reading-4.json", "data/reading-5.json", "data/reading-6.json", "data/reading-7.json", "data/reading-8.json"],
+ "mocks": ["data/mock-1.json", "data/mock-2.json", "data/mock-3.json", "data/mock-4.json"]
 }
