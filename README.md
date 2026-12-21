@@ -43,3 +43,7 @@ Bump `CACHE` in `sw.js` after any change so installed copies update. `python3 to
 
 ## Licence
 Code: MIT. See `data/credits.html` (also in the app under More › Credits) for third-party licences.
+
+
+## v2.1 beginner redesign
+New look and English help for beginners. See STATUS.md.

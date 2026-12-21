@@ -35,3 +35,14 @@ v1.0.7 → v2 upgrade (old progress kept), offline after first load.
 Still to come (after Dec 26, Antigravity): `lingualibre.json` (real recordings), `tatoeba.json` (example
 sentences), `glossary.json` (tap-a-word meanings for all words; until then only the 175 word cards have
 meanings). Drop each file into `data/v2/`, run `python3 tools/check.py`, bump `CACHE` in `sw.js`, push.
+
+## Beginner redesign: v2.1.0 (Dec 21, 2026)
+- New look: calmer colours, bigger text/buttons, one colour per skill, line icons in the tab bar.
+- Today: progress ring + one big "Start today / Continue" button, "What you'll learn today" card, numbered step path.
+- English help (More › Settings › English help: Auto / Lots / Some / None; Auto steps down as levels rise):
+  English under dialogue lines, questions, choices and reading texts; "Show English" button; tip card per
+  question type; green/red answer bar with "Why?". Mock tests stay French only.
+- Word cards on a computer: Space = show, 1–4 = rate, P = play.
+- English data: `tools/en-src/<file>.json` → `python3 tools/build_en.py` → `data/v2/en-practice.json`.
+  **Done: listening-1, reading-1 (70 of 560). Still to write: listening-2…8, reading-2…8** (same format;
+  run build_en.py, bump CACHE in sw.js, push).
