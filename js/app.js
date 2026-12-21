@@ -9,7 +9,7 @@ import { initTap, playWord, wordExtras, wireExtras, recordingCredit, myWordList 
 import * as V2 from './v2.js';
 import * as DR from './drills.js';
 
-const VERSION = '2.0.0';
+const VERSION = '2.0.1';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 

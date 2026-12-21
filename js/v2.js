@@ -241,7 +241,7 @@ export function screenQuestions(topicId, task) {
     const q = order[i % order.length];
     render('Question bank', `${speakTabs('questions')}
       <label class="small muted">Topic<select id="tp">${T.map(t => `<option value="${esc(t.id)}" ${t.id === topic.id ? 'selected' : ''}>${esc(t.topic)} · ${esc(t.en)}</option>`).join('')}</select></label>
-      <div class="tabs2" style="margin-top:8px"><button class="${task === 'task2' ? 'on' : ''}" data-task="task2">Task 2 · ask questions</button><button class="${task === 'task3' ? 'on' : ''}" data-task="task3">Task 3 · give your opinion</button></div>
+      <div class="tabs2" style="margin-top:8px"><button class="${task === 'task2' ? 'on' : ''}" data-task="task2">Task 2 · ask</button><button class="${task === 'task3' ? 'on' : ''}" data-task="task3">Task 3 · opinion</button></div>
       <div class="card center"><div class="small muted">${task === 'task2' ? 'Role-play: ask the examiner questions like this one (vous).' : 'Answer with your opinion, reasons and an example.'} · ${i % order.length + 1}/${order.length}</div>
         <div style="font-size:1.2rem;font-weight:600;margin:10px 0" lang="fr" class="tapfr">${esc(q)}</div>
         <button data-say="${esc(q)}" data-acc="qc">🔊 Hear it</button></div>
