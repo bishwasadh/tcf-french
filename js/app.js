@@ -10,7 +10,7 @@ import * as V2 from './v2.js';
 import * as DR from './drills.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, tipCard, enHtml } from './help.js';
 
-const VERSION = '2.1.0';
+const VERSION = '2.1.1';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 

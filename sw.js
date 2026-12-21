@@ -1,6 +1,6 @@
 // Offline support. Network first (so updates always arrive), saved copy when offline.
 // Bump CACHE when files change.
-const CACHE = 'tcf-french-v2.1.0';
+const CACHE = 'tcf-french-v2.1.1';
 const CORE = ['./', 'index.html', 'styles.css', 'manifest.webmanifest', 'firebase-config.js',
   'js/app.js', 'js/store.js', 'js/content.js', 'js/speech.js', 'js/scoring.js', 'js/ui.js', 'js/tap.js', 'js/v2.js', 'js/drills.js', 'js/recorder.js', 'js/help.js',
   'vendor/ts-fsrs.js', 'vendor/firebase.js', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',

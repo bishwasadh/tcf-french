@@ -44,5 +44,5 @@ meanings). Drop each file into `data/v2/`, run `python3 tools/check.py`, bump `C
   question type; green/red answer bar with "Why?". Mock tests stay French only.
 - Word cards on a computer: Space = show, 1–4 = rate, P = play.
 - English data: `tools/en-src/<file>.json` → `python3 tools/build_en.py` → `data/v2/en-practice.json`.
-  **Done: listening-1, reading-1 (70 of 560). Still to write: listening-2…8, reading-2…8** (same format;
-  run build_en.py, bump CACHE in sw.js, push).
+  **Done: all 560 practice questions (v2.1.1).** New practice files need a matching `tools/en-src/` file;
+  then run build_en.py, bump CACHE in sw.js, push.
