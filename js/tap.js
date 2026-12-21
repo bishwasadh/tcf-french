@@ -1,0 +1,116 @@
+// Tap any French word (inside elements marked lang="fr" class="tapfr") to see its English meaning
+// from data/v2/glossary.json, hear it, and Save it to "My words" (reviewed with FSRS like the word cards).
+// Also: real recordings (Lingua Libre) and Tatoeba sentences on word cards.
+import { state, save, today } from './store.js';
+import { C } from './content.js';
+import { speak } from './speech.js';
+import { esc, toast } from './ui.js';
+
+const ELISION = /^(?:l|d|j|m|t|s|n|c|qu|jusqu|lorsqu|puisqu|quoiqu)['’]/i;
+const clean = w => w.toLowerCase().replace(/’/g, "'").replace(/^[^\p{L}]+|[^\p{L}'-]+$/gu, '');
+
+export function lookup(raw) {
+  const g = C.gloss || {};
+  const w = clean(raw);
+  const tries = [w, w.replace(ELISION, ''), w.replace(/-(?:je|tu|il|elle|on|nous|vous|ils|elles|t-il|t-elle)$/, ''), w.split('-')[0]];
+  for (const t of tries) if (t && g[t]) return { form: t, ...g[t] };
+  return { form: w.replace(ELISION, '') || w, lemma: null, en: null };
+}
+
+// Word at the tap point, plus the sentence around it.
+function wordAt(x, y, host) {
+  let node, off;
+  if (document.caretPositionFromPoint) { const p = document.caretPositionFromPoint(x, y); if (!p) return null; node = p.offsetNode; off = p.offset; }
+  else if (document.caretRangeFromPoint) { const r = document.caretRangeFromPoint(x, y); if (!r) return null; node = r.startContainer; off = r.startOffset; }
+  if (!node || node.nodeType !== 3 || !host.contains(node)) return null;
+  const t = node.textContent; const isW = c => /[\p{L}'’-]/u.test(c);
+  let a = off, b = off;
+  if (!isW(t[a] || '') && isW(t[a - 1] || '')) a = b = off - 1;
+  while (a > 0 && isW(t[a - 1])) a--;
+  while (b < t.length && isW(t[b])) b++;
+  const word = t.slice(a, b).replace(/^['’-]+|['’-]+$/g, '');
+  if (!/\p{L}/u.test(word)) return null;
+  // sentence: text of the host up to/after the word, cut at . ! ? or a new line
+  const pre = document.createRange(); pre.setStart(host, 0); pre.setEnd(node, a);
+  const all = host.textContent; const pos = pre.toString().length;
+  let s = pos, e = pos;
+  while (s > 0 && !/[.!?\n]/.test(all[s - 1])) s--;
+  while (e < all.length && !/[.!?\n]/.test(all[e])) e++;
+  const sentence = all.slice(s, Math.min(all.length, e + 1)).replace(/^[\s:—-]+/, '').trim();
+  return { word, sentence };
+}
+
+let sheet;
+function close() { if (sheet) { sheet.remove(); sheet = null; } }
+function show(word, sentence) {
+  close();
+  const L = lookup(word);
+  const id = 'my-' + (L.lemma || L.form).replace(/\s+/g, '_');
+  const saved = !!state.myWords[id];
+  sheet = document.createElement('div');
+  sheet.className = 'sheet'; sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-label', 'Word meaning');
+  sheet.innerHTML = `<div class="spread"><div><b lang="fr" style="font-size:1.25rem">${esc(word)}</b>${L.lemma && L.lemma !== clean(word) ? ` <span class="muted small">(${esc(L.lemma)})</span>` : ''}</div><button class="ghost" data-x aria-label="Close">✕</button></div>
+    ${L.en ? `<div style="font-size:1.1rem;margin:4px 0">${esc(L.en)}</div>` : `<div class="muted small">Not in the word list yet. You can still save it and type the meaning.</div><input type="text" id="tapEn" placeholder="Meaning in English (optional)" style="margin-top:6px">`}
+    ${sentence ? `<div class="small muted" style="margin-top:6px" lang="fr">“${esc(sentence)}”</div>` : ''}
+    <div class="row" style="margin-top:10px"><button data-say>🔊 Hear it</button><button class="primary grow" data-save ${saved ? 'disabled' : ''}>${saved ? '✓ In My words' : '＋ Save to My words'}</button></div>
+    ${C.v2.glossary ? `<div class="small muted" style="margin-top:6px">Meanings: Wiktionary via kaikki.org (CC BY-SA 4.0)</div>` : ''}`;
+  document.body.appendChild(sheet);
+  sheet.querySelector('[data-x]').onclick = close;
+  sheet.querySelector('[data-say]').onclick = () => speak(word, { rate: state.settings.rate });
+  sheet.querySelector('[data-save]').onclick = () => {
+    const en = L.en || sheet.querySelector('#tapEn')?.value.trim() || '';
+    state.myWords[id] = { id, fr: L.lemma || L.form, form: word, en, ex: sentence || '', date: today() };
+    save(); toast('Saved to My words ✓'); close();
+  };
+}
+
+export function initTap() {
+  document.addEventListener('click', e => {
+    if (sheet && !sheet.contains(e.target)) { close(); return; }
+    if (document.body.dataset.mode === 'exam') return;               // no help during a mock test
+    const host = e.target.closest?.('.tapfr');
+    if (!host || e.target.closest('button,a,input,textarea,select,label,.blur')) return;
+    if (String(getSelection?.() || '').trim()) return;                // user is selecting text
+    const hit = wordAt(e.clientX, e.clientY, host);
+    if (hit) show(hit.word, hit.sentence);
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  addEventListener('hashchange', close);
+}
+
+// "My words" as word-card objects for the FSRS queue.
+export function myWordList() {
+  return Object.values(state.myWords).map(m => ({ id: m.id, pack: 'mine', fr: m.fr, en: m.en || '(add a meaning)', ex: m.ex, exEn: '', pron: '', qc: '', mine: true }));
+}
+
+// Real recording (Lingua Libre) if there is one, else the phone voice.
+let cur;
+export function playWord(w, rate) {
+  const a = C.v2.lingualibre?.audio?.[w.id];
+  const text = w.fr.split('—')[0].trim();
+  if (!a) return speak(text, { accent: 'fr', rate });
+  try { cur?.pause(); } catch { }
+  cur = new Audio(a.url);
+  cur.onerror = () => speak(text, { accent: 'fr', rate });
+  cur.play().catch(() => speak(text, { accent: 'fr', rate }));
+}
+export function recordingCredit(w) {
+  const a = C.v2.lingualibre?.audio?.[w.id];
+  return a ? `<div class="small muted">🎙 Real recording: <a href="${esc(a.page)}" target="_blank" rel="noopener">${esc(a.speaker)}</a>, Lingua Libre (${esc(a.license)})</div>` : '';
+}
+// Tatoeba sentence block for a word card.
+export function wordExtras(w) {
+  const t = C.v2.tatoeba?.sentences?.[w.id];
+  if (!t) return '';
+  return `<div class="tatoeba"><div class="small muted">Real sentence · <a href="https://tatoeba.org/en/sentences/show/${Number(t.fr_id)}" target="_blank" rel="noopener">Tatoeba #${Number(t.fr_id)}</a> (CC BY 2.0 FR)</div>
+    <div>${t.audio ? `<button class="ghost" data-tat="${esc(t.audio.url)}" data-txt="${esc(t.fr)}" aria-label="Play recording">🔊</button>` : `<button class="ghost" data-say="${esc(t.fr)}">🔊</button>`} <i lang="fr" class="tapfr">${esc(t.fr)}</i></div>
+    <div class="muted small">${esc(t.en)}${t.audio ? ` · 🎙 ${esc(t.audio.author)} (${esc(t.audio.license)})` : ''}</div></div>`;
+}
+export function wireExtras(root, rate) {
+  root.querySelectorAll('[data-tat]').forEach(b => b.onclick = () => {
+    try { cur?.pause(); } catch { }
+    cur = new Audio(b.dataset.tat);
+    cur.onerror = () => speak(b.dataset.txt, { rate });
+    cur.play().catch(() => speak(b.dataset.txt, { rate }));
+  });
+}

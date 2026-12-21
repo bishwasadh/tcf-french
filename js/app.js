@@ -4,29 +4,14 @@ import { C, loadContent, TAGS } from './content.js';
 import { speak, stop, playLines, listen, srAvailable, isStandalone, isIOS, safariUrl, similarity, ttsAvailable, hasVoice, voiceStatus } from './speech.js';
 import { POINTS, nclc, nclcLabel, TARGET, MAX, mockScore, estimateFromLevels } from './scoring.js';
 import { fsrs, generatorParameters, createEmptyCard, Rating } from '../vendor/ts-fsrs.js';
+import { $, esc, onLeave, runCleanup, toast, copy, render, fmtTime, wc, fr, block } from './ui.js';
+import { initTap, playWord, wordExtras, wireExtras, recordingCredit, myWordList } from './tap.js';
+import * as V2 from './v2.js';
+import * as DR from './drills.js';
 
-const VERSION = '1.0.7';
-const $ = s => document.querySelector(s);
+const VERSION = '2.0.0';
 const view = $('#view');
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
-let cleanup = [];
-const onLeave = fn => cleanup.push(fn);
-
-function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 2600); }
-async function copy(text) {
-  try { await navigator.clipboard.writeText(text); toast('Copied. Paste it into your Claude chat.'); }
-  catch { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast('Copied.'); }
-}
-function render(title, html, { back = null, tab = null } = {}) {
-  $('#title').textContent = title;
-  const b = $('#backBtn'); b.hidden = !back; b.onclick = () => { location.hash = back; };
-  view.innerHTML = html;
-  document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === tab));
-  window.scrollTo(0, 0);
-}
-const fmtTime = s => { s = Math.max(0, Math.round(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
-const wc = t => (t.trim().match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu) || []).length;
 
 // ---------------- Daily plan ----------------
 const ISO_WEEK_START = d => { const x = new Date(d + 'T12:00'); const k = (x.getDay() + 6) % 7; x.setDate(x.getDate() - k); return today(x); };
@@ -44,6 +29,7 @@ function planFor(day = today()) {
   const blocks = [];
   const wordsLeft = wordQueueSize();
   const add = (id, ico, name, min, href, target, unit, doneNow) => blocks.push({ id, ico, name, min, href, target, unit, done: d.blocks[id] || doneNow, have: c[id] || 0 });
+  const weekday = dow >= 1 && dow <= 5;
   if (dow === 6 && !lrDone) {
     add('words', '🃏', 'Word cards', 15, '#/words', null, '', wordsLeft === 0);
     add('mockLR', '📝', 'Weekly mock: listening + reading', 95, '#/mock', null, '', lrDone);
@@ -59,6 +45,17 @@ function planFor(day = today()) {
     add('speaking', '🗣️', 'Speaking phrases', 20, '#/speaking', 8, 'phrases');
     add('writing', '✍️', 'Writing', 15, '#/writing', 1, 'text');
   }
+  // Version 2 blocks (only when their content exists)
+  if (weekday && C.v2.grammar) { const L = V2.todaysLesson(); add('grammar', '📐', `Grammar: ${L.title}`, 10, '#/lesson/today', null, '', !!Object.values(state.grammar).find(g => g.date === day)); }
+  if (weekday && C.v2.shadowing) add('shadowing', '🗣️', 'Shadowing a real clip', 20, '#/shadow', null, '', (state.shadow[day]?.mins || 0) >= 15);
+  // Weakest skill gets +10 min (nothing else is cut)
+  const weak = V2.weakestSkill();
+  const wb = blocks.find(b => b.id === weak);
+  if (wb) { wb.min += 10; wb.weak = true; if (wb.target) wb.target += { listening: 2, reading: 1, speaking: 3, writing: 0 }[weak]; }
+  // Easy catch-up: each missed weekday adds a third of its work to the next 3 days
+  const missed = weekday ? V2.missedDays().length : 0;
+  if (missed) for (const b of blocks) if (V2.EXTRA[b.id]) { b.target += V2.EXTRA[b.id] * missed; b.min += 3 * missed; b.catchUp = true; }
+  blocks.missed = missed;
   for (const b of blocks) if (b.target && b.have >= b.target) b.done = true;
   return blocks;
 }
@@ -82,6 +79,7 @@ function updateStreak() { const n = streak(); $('#streak').textContent = n ? `�
 function screenToday() {
   if (markBlocks()) save();
   const blocks = planFor();
+  const cp = V2.checkpoint();
   const mins = blocks.reduce((a, b) => a + b.min, 0);
   const doneN = blocks.filter(b => b.done).length;
   const n = streak();
@@ -89,24 +87,31 @@ function screenToday() {
   let html = '';
   if (!state.placement) html += `<div class="card"><h2>Welcome 👋</h2><p>Start with the short placement test (about 15 minutes). It sets your starting level so the progress bars are honest.</p><a class="btn primary wide" href="#/placement">Start placement test</a></div>`;
   html += `<div class="card"><div class="spread"><div><h2 style="margin:0">Today's plan</h2><div class="muted small">${esc(weekday)} · about ${Math.round(mins / 5) * 5} min</div></div><div class="center"><div class="big">${n}</div><div class="small muted">day streak</div></div></div></div>`;
-  html += blocks.map(b => `<a class="block ${b.done ? 'done' : ''}" href="${b.href}"><span class="ico">${b.ico}</span><span class="grow"><b>${esc(b.name)}</b><span class="small muted">${b.min} min${b.target ? ` · ${Math.min(b.have, b.target)}/${b.target} ${b.unit}` : b.id === 'words' ? ` · ${wordQueueSize()} cards waiting` : ''}</span></span><span class="tick">${b.done ? '✓' : '›'}</span></a>`).join('');
+  if (cp.status === 'due') html += `<div class="card"><h2>📍 Month-3 checkpoint</h2><p>You've studied 12 weeks. Take one full mock test (all 4 parts) this week. If every skill reaches NCLC 5, your goal moves up to NCLC 7.</p><a class="btn primary wide" href="#/mock">Go to mock test</a></div>`;
+  if (blocks.missed) html += `<div class="note">Easy catch-up: you missed ${blocks.missed} day${blocks.missed > 1 ? 's' : ''}. A little extra is spread over the next few days (marked ↺), no need to do it all at once.</div>`;
+  html += blocks.map(b => `<a class="block ${b.done ? 'done' : ''}" href="${b.href}"><span class="ico">${b.ico}</span><span class="grow"><b>${esc(b.name)}</b><span class="small muted">${b.min} min${b.target ? ` · ${Math.min(b.have, b.target)}/${b.target} ${b.unit}` : b.id === 'words' ? ` · ${wordQueueSize()} cards waiting` : ''}${b.weak ? ' · <b class="warn">+10 min, weakest skill</b>' : ''}${b.catchUp ? ' · ↺' : ''}</span></span><span class="tick">${b.done ? '✓' : '›'}</span></a>`).join('');
   if (doneN === blocks.length) html += `<div class="goodnote">Plan finished for today. Bien joué ! Extra practice is always open in the Practice tab.</div>`;
   const openM = Object.values(state.mistakes).filter(m => !m.fixed).length;
+  html += `<button class="wide" id="forClaude" style="margin-bottom:8px">📋 Copy today for Claude (mistakes + topic)</button>`;
   if (openM) html += `<a class="block" href="#/mistakes"><span class="ico">📒</span><span class="grow"><b>Mistake notebook</b><span class="small muted">${openM} to fix</span></span><span>›</span></a>`;
   if (voiceStatus() === 'none') html += `<div class="note">No French phone voice was found. On iPhone: Settings › Accessibility › Spoken Content › Voices › French, and download an Enhanced voice (Canada and France).</div>`;
   render('Today', html, { tab: 'today' });
+  $('#forClaude').onclick = () => copy(V2.forClaudeText());
 }
 
 // ---------------- Words (FSRS) ----------------
 function packOrder() { return C.packs.map(p => p.id); }
+function allWords() { return [...C.words, ...myWordList()]; }
 function wordQueue() {
   const now = new Date();
-  const due = C.words.filter(w => state.cards[w.id] && new Date(state.cards[w.id].due) <= now)
+  const mine = myWordList();
+  const due = [...C.words, ...mine].filter(w => state.cards[w.id] && new Date(state.cards[w.id].due) <= now)
     .sort((a, b) => new Date(state.cards[a.id].due) - new Date(state.cards[b.id].due));
   const left = Math.max(0, (state.settings.newPerDay || 10) - (state.newIntro[today()] || 0));
   const order = packOrder();
   const fresh = C.words.filter(w => !state.cards[w.id]).sort((a, b) => order.indexOf(a.pack) - order.indexOf(b.pack)).slice(0, left);
-  return [...due, ...fresh];
+  const myFresh = mine.filter(w => !state.cards[w.id]); // words you saved yourself skip the daily limit
+  return [...due, ...myFresh, ...fresh];
 }
 const ivl = card => { const ms = new Date(card.due) - new Date(); const m = Math.round(ms / 60000); if (m < 60) return `${Math.max(1, m)} min`; const h = Math.round(m / 60); if (h < 24) return `${h} h`; const d = Math.round(h / 24); return d < 31 ? `${d} d` : `${Math.round(d / 30)} mo`; };
 function reviveCard(c) { return { ...c, due: new Date(c.due), last_review: c.last_review ? new Date(c.last_review) : undefined }; }
@@ -122,7 +127,7 @@ function screenWords() {
     }
     const w = queue[i];
     const isNew = !state.cards[w.id];
-    const pack = C.packs.find(p => p.id === w.pack);
+    const pack = w.mine ? { name: 'My words' } : C.packs.find(p => p.id === w.pack);
     let rates = '';
     if (shown) {
       const card = isNew ? createEmptyCard(new Date()) : reviveCard(state.cards[w.id]);
@@ -132,18 +137,22 @@ function screenWords() {
     render('Word cards', `
       <div class="spread small muted" style="margin-bottom:8px"><span>${i + 1} / ${queue.length}${isNew ? ' · <b class="warn">new</b>' : ''}</span><span>${esc(pack?.name || '')}</span></div>
       <div class="card flash center">
-        <div class="big">${esc(w.fr)}</div>
-        <div><button class="ghost" data-say="${esc(w.fr)}">🔊 Listen</button></div>
+        <div class="big" lang="fr">${esc(w.fr)}</div>
+        <div><button class="ghost" id="hear">🔊 Listen</button></div>
         ${shown ? `<hr style="border:0;border-top:1px solid var(--line);width:100%">
           <div style="font-size:1.25rem;font-weight:600">${esc(w.en)}</div>
-          <div class="muted small">Say it: <b>${esc(w.pron)}</b></div>
+          ${w.pron ? `<div class="muted small">Say it: <b>${esc(w.pron)}</b></div>` : ''}
+          ${recordingCredit(w)}
           ${w.qc ? `<div class="note" style="text-align:left">🍁 <b>Quebec:</b> ${esc(w.qc)}</div>` : ''}
-          <div style="text-align:left;margin-top:6px"><button class="ghost" data-say="${esc(w.ex)}">🔊</button> <i>${esc(w.ex)}</i><div class="muted small">${esc(w.exEn)}</div></div>` : ''}
+          ${w.ex ? `<div style="text-align:left;margin-top:6px"><button class="ghost" data-say="${esc(w.ex)}">🔊</button> <i lang="fr" class="tapfr">${esc(w.ex)}</i><div class="muted small">${esc(w.exEn)}</div></div>` : ''}
+          <div style="text-align:left">${wordExtras(w)}</div>` : ''}
       </div>
       ${shown ? rates : `<button class="primary wide" id="show">Show answer</button>`}
       <p class="small muted center" style="margin-top:12px">${totalKnown} words learned so far · <a href="#/wordlist">browse</a></p>`, { tab: 'words' });
     view.querySelectorAll('[data-say]').forEach(b => b.onclick = () => speak(b.dataset.say, { accent: 'fr', rate: state.settings.rate }));
-    const s = $('#show'); if (s) s.onclick = () => { shown = true; draw(); speak(w.fr, { rate: state.settings.rate }); };
+    wireExtras(view, state.settings.rate);
+    $('#hear').onclick = () => playWord(w, state.settings.rate);
+    const s = $('#show'); if (s) s.onclick = () => { shown = true; draw(); playWord(w, state.settings.rate); };
     view.querySelectorAll('[data-rate]').forEach(b => b.onclick = () => {
       const r = Number(b.dataset.rate);
       const card = isNew ? createEmptyCard(new Date()) : reviveCard(state.cards[w.id]);
@@ -159,13 +168,15 @@ function screenWords() {
 }
 
 function screenWordList() {
-  const html = C.packs.map(p => {
-    const ws = C.words.filter(w => w.pack === p.id);
+  const packs = [...(Object.keys(state.myWords).length ? [{ id: 'mine', name: 'My words (saved by tapping)' }] : []), ...C.packs];
+  const html = `<p class="small muted">Tip: tap any French word in the app to see its meaning and save it here.</p>` + packs.map(p => {
+    const ws = allWords().filter(w => w.pack === p.id);
     const n = ws.filter(w => state.cards[w.id]).length;
-    return `<div class="card"><h2>${esc(p.name)} <span class="chip">${n}/${ws.length}</span></h2><ul class="list">${ws.map(w => `<li><div class="spread"><span><b>${esc(w.fr)}</b> — ${esc(w.en)}</span><button class="ghost" data-say="${esc(w.fr)}">🔊</button></div>${w.qc ? `<div class="small muted">🍁 ${esc(w.qc)}</div>` : ''}</li>`).join('')}</ul></div>`;
+    return `<div class="card"><h2>${esc(p.name)} <span class="chip">${n}/${ws.length}</span></h2><ul class="list">${ws.map(w => `<li><div class="spread"><span><b lang="fr">${esc(w.fr)}</b> — ${esc(w.en)}</span><span>${w.mine ? `<button class="ghost" data-del="${esc(w.id)}" aria-label="Remove">🗑</button>` : ''}<button class="ghost" data-word="${esc(w.id)}" aria-label="Listen">🔊</button></span></div>${w.qc ? `<div class="small muted">🍁 ${esc(w.qc)}</div>` : ''}${w.mine && w.ex ? `<div class="small muted" lang="fr">${esc(w.ex)}</div>` : ''}</li>`).join('')}</ul></div>`;
   }).join('');
   render('All words', html, { back: '#/words', tab: 'words' });
-  view.querySelectorAll('[data-say]').forEach(b => b.onclick = () => speak(b.dataset.say, { rate: state.settings.rate }));
+  view.querySelectorAll('[data-word]').forEach(b => b.onclick = () => playWord(allWords().find(w => w.id === b.dataset.word), state.settings.rate));
+  view.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { if (!confirm('Remove this word from My words?')) return; delete state.myWords[b.dataset.del]; delete state.cards[b.dataset.del]; save(); screenWordList(); });
 }
 
 // ---------------- Practice hub ----------------
@@ -177,6 +188,12 @@ function screenPractice() {
     <a class="block" href="#/speaking"><span class="ico">🗣️</span><span class="grow"><b>Speaking phrases</b><span class="small muted">Tasks 1, 2 and 3</span></span>›</a>
     <a class="block" href="#/writing"><span class="ico">✍️</span><span class="grow"><b>Writing</b><span class="small muted">Tasks 1, 2 and 3 with word counter</span></span>›</a>
     <a class="block" href="#/mistakes"><span class="ico">📒</span><span class="grow"><b>Mistake notebook</b><span class="small muted">${Object.values(state.mistakes).filter(m => !m.fixed).length} to fix</span></span>›</a>
+    ${block('#/grammar', '📐', 'Grammar lessons', C.v2.grammar ? `${Object.keys(state.grammar).length}/${C.v2.grammar.lessons.length} done` : 'coming soon')}
+    ${block('#/drills', '🎯', 'Drills', 'Gender, verbs, numbers, hard sounds, linking words')}
+    ${block('#/repeat', '🔁', 'Repeat after me', C.v2.repeat ? `${C.v2.repeat.sentences.length} sentences with a closeness score` : 'coming soon')}
+    ${block('#/questions', '💬', 'Speaking question bank', C.v2['question-bank'] ? `${C.v2['question-bank'].topics.length} topics for tasks 2 and 3` : 'coming soon')}
+    ${block('#/record', '🎙️', 'Weekly recording', 'Hear yourself improve (stays on this device)')}
+    ${block('#/real', '📻', 'Real French & shadowing', 'Free radio, TV, podcasts and practice sites')}
     <a class="block" href="#/mock"><span class="ico">📝</span><span class="grow"><b>Mock test</b><span class="small muted">Full TCF Canada timing</span></span>›</a>
     <a class="block" href="#/wordlist"><span class="ico">🃏</span><span class="grow"><b>Browse words</b><span class="small muted">${C.words.length} words in ${C.packs.length} packs</span></span>›</a>`, { tab: 'practice' });
 }
@@ -214,7 +231,7 @@ function practiceItem(item, { title, back, onNext, note = '' }) {
     if (!isL) {
       let t = esc(item.text);
       if (answered && item.ev) t = t.replace(esc(item.ev), `<mark class="ev">${esc(item.ev)}</mark>`);
-      text = `<div class="text">${t}</div>`;
+      text = `<div class="text tapfr" lang="fr">${t}</div>`;
     }
     render(title, `
       ${note}
@@ -228,7 +245,7 @@ function practiceItem(item, { title, back, onNext, note = '' }) {
         <button id="nextL" title="Forward one sentence">⏭</button>
         <select id="rate" style="width:auto">${[0.7, 0.8, 0.9, 1, 1.1].map(r => `<option value="${r}" ${r === state.settings.rate ? 'selected' : ''}>${r}×</option>`).join('')}</select>
       </div><div class="small muted">⏮ ⏭ jump one sentence (the phone voice can't skip by seconds).</div>` : ''}
-      <div class="card" style="margin-top:10px"><b>${esc(item.q)}</b>
+      <div class="card" style="margin-top:10px"><b lang="fr" class="tapfr">${esc(item.q)}</b>
       <div class="choices">${item.ch.map((c, i) => {
         let cls = '';
         if (answered) cls = i === item.a ? 'right' : i === picked ? 'wrong' : '';
@@ -237,7 +254,7 @@ function practiceItem(item, { title, back, onNext, note = '' }) {
       }).join('')}</div>
       ${answered ? `<div class="${picked === item.a ? 'goodnote' : 'note'}">${picked === item.a ? 'Correct!' : 'Not this time. It\'s saved in your mistake notebook.'}</div><button class="primary wide" id="next">Next ›</button>` : `<button class="primary wide" id="check" ${picked == null ? 'disabled' : ''}>Check answer</button>`}
       </div>
-      ${isL ? `<div class="transcript ${answered ? '' : 'blur'}" id="tr"><div class="lines">${lines}</div><div class="cover">Tap to show the transcript</div></div>` : ''}
+      ${isL ? `<div class="transcript ${answered ? '' : 'blur'}" id="tr"><div class="lines tapfr" lang="fr">${lines}</div><div class="cover">Tap to show the transcript</div></div>` : ''}
     `, { back });
     wire();
   };
@@ -311,14 +328,14 @@ function screenSpeaking(taskId) {
   const draw = () => {
     const p = order[i % order.length];
     const c = dayRec().counts.speaking || 0;
-    render('Speaking phrases', `
+    render('Speaking phrases', `${V2.speakTabs('speaking')}
       <div class="tabs2">${tasks.map(t => `<button class="${t.id === task.id ? 'on' : ''}" data-task="${t.id}">${esc(t.short)}</button>`).join('')}</div>
       <div class="card"><b>${esc(task.name)}</b><div class="small muted">${esc(task.info)}</div>
         ${task.model ? `<details style="margin-top:8px"><summary>Model answer</summary><p><button class="ghost" data-say="${esc(task.model.fr)}">🔊</button> ${esc(task.model.fr)}</p><p class="small muted">${esc(task.model.en)}</p></details>` : ''}
       </div>
       <div class="card center">
         <div class="small muted">${c} practised today · phrase ${(i % order.length) + 1}/${order.length}</div>
-        <div style="font-size:1.3rem;font-weight:600;margin:10px 0">${esc(p.fr)}</div>
+        <div style="font-size:1.3rem;font-weight:600;margin:10px 0" lang="fr" class="tapfr">${esc(p.fr)}</div>
         <div class="muted">${esc(p.en)}</div>
         <div class="row" style="justify-content:center;margin-top:10px"><button data-say="${esc(p.fr)}">🔊 Hear it</button><button data-slow="${esc(p.fr)}">🐢 Slowly</button></div>
       </div>
@@ -336,6 +353,7 @@ function screenSpeaking(taskId) {
     view.querySelectorAll('[data-say]').forEach(b => b.onclick = () => speak(b.dataset.say, { accent: 'qc', rate: state.settings.rate }));
     view.querySelectorAll('[data-slow]').forEach(b => b.onclick = () => speak(b.dataset.slow, { accent: 'qc', rate: 0.65 }));
     view.querySelectorAll('[data-task]').forEach(b => b.onclick = () => { location.hash = '#/speaking/' + b.dataset.task; });
+    V2.wireTabs();
     const mic = $('#mic');
     if (mic) mic.onclick = async () => {
       mic.textContent = '… listening'; micErr = '';
@@ -362,9 +380,10 @@ function screenWriting(taskId) {
   render('Writing', `
     <div class="tabs2">${tasks.map(t => `<button class="${t.id === task.id ? 'on' : ''}" data-task="${t.id}">${esc(t.short)}</button>`).join('')}</div>
     <div class="card"><b>${esc(task.name)}</b> <span class="chip">${task.min}–${task.max} words</span>
-      <p style="margin:8px 0 0">${esc(prompt.fr)}</p><p class="small muted" style="margin:4px 0 0">${esc(prompt.en)}</p></div>
+      <p style="margin:8px 0 0" lang="fr" class="tapfr">${esc(prompt.fr)}</p><p class="small muted" style="margin:4px 0 0">${esc(prompt.en)}</p></div>
     <textarea id="txt" lang="fr" spellcheck="false" autocapitalize="sentences" placeholder="Écrivez ici…">${esc(draft)}</textarea>
     <div class="counter" id="cnt"></div>
+    ${V2.writingHelpHtml(task.id)}
     <div class="card" style="margin-top:10px"><b>Self-check</b>${C.writing.checklist[task.id].map((c, i) => `<label class="check"><input type="checkbox" data-c="${i}"> <span>${esc(c)}</span></label>`).join('')}</div>
     <button class="primary wide" id="save">Save this text</button>
     ${state.writings.filter(w => w.task === task.id).length ? `<details style="margin-top:12px"><summary>My saved texts (${state.writings.filter(w => w.task === task.id).length})</summary>${state.writings.filter(w => w.task === task.id).slice(-5).reverse().map(w => `<div class="card small"><div class="muted">${w.date} · ${w.words} words</div><div style="white-space:pre-wrap">${esc(w.text)}</div></div>`).join('')}</details>` : ''}
@@ -378,6 +397,7 @@ function screenWriting(taskId) {
     localStorage.setItem(draftKey, ta.value);
   };
   ta.oninput = upd; upd();
+  V2.wireWritingHelp(ta);
   $('#save').onclick = () => {
     const n = wc(ta.value); if (n < 10) { toast('Write a bit more first.'); return; }
     state.writings.push({ id: Date.now().toString(36), date: today(), task: task.id, prompt: prompt.id, text: ta.value, words: n });
@@ -581,7 +601,7 @@ function screenMockReview(aid, sec) {
       return `<li><div>${ok ? '<span class="ok">✓</span>' : '<span class="bad">✗</span>'} <b>${k + 1}.</b> <span class="chip">${it.lvl}</span> ${esc(it.q)}</div>
         <div class="small">Your answer: ${ans[k] == null ? '—' : esc(it.ch[ans[k]])}${ok ? '' : ` · Right: <b>${esc(it.ch[it.a])}</b>`}</div>
         <details class="small"><summary>Why</summary>${it.ch.map((c, i) => `<div class="why">${'ABCD'[i]}. ${i === it.a ? '<b>✓</b> ' : ''}${esc(it.why[i])}</div>`).join('')}
-        ${sec === 'listening' ? `<div class="transcript"><div class="lines">${it.lines.map((l, i) => `<div class="line ${(it.ev || []).includes(i) ? 'ev' : ''}"><span class="sp">${esc(l[0])}:</span>${esc(l[1])}</div>`).join('')}</div></div>` : `<div class="text">${esc(it.text).replace(esc(it.ev || '\u0000'), `<mark class="ev">${esc(it.ev)}</mark>`)}</div>`}</details></li>`;
+        ${sec === 'listening' ? `<div class="transcript"><div class="lines tapfr" lang="fr">${it.lines.map((l, i) => `<div class="line ${(it.ev || []).includes(i) ? 'ev' : ''}"><span class="sp">${esc(l[0])}:</span>${esc(l[1])}</div>`).join('')}</div></div>` : `<div class="text tapfr" lang="fr">${esc(it.text).replace(esc(it.ev || '\u0000'), `<mark class="ev">${esc(it.ev)}</mark>`)}</div>`}</details></li>`;
     }).join('')}</ul></div>
     <a class="btn primary wide" href="#/mock">Back to mock test</a>`, { back: '#/mock' });
 }
@@ -607,12 +627,7 @@ function screenMockScore(aid, sec) {
 }
 
 // ---------------- Progress ----------------
-function latest(skill) {
-  const ms = Object.values(state.mocks).filter(m => m[skill] != null).sort((a, b) => ((a[skill + 'Date'] || a.date) < (b[skill + 'Date'] || b.date) ? 1 : -1));
-  if (ms.length) return { score: ms[0][skill], src: `mock, ${ms[0][skill + 'Date'] || ms[0].date}` };
-  if (state.placement) return { score: state.placement[skill], src: 'placement estimate' };
-  return null;
-}
+const latest = V2.latest;
 function screenProgress() {
   const goal7 = monthThreeGoal();
   const bars = ['listening', 'reading', 'writing', 'speaking'].map(k => {
@@ -632,21 +647,22 @@ function screenProgress() {
   render('Progress', `
     <div class="card"><h2>Goal: NCLC ${goal7 ? '7 ⭐' : '5'} in all 4 skills</h2>${bars}
       <div class="small muted">Lines mark NCLC 5 and 7. Scores come from your latest mock (or the placement test until then).</div></div>
+    ${(() => { const cp = V2.checkpoint(); const w = V2.weakestSkill();
+      return `<div class="card"><h3 style="margin-top:0">📍 Month-3 checkpoint</h3>${cp.status === 'wait' ? `<p class="small">In ${cp.daysLeft} days (after week 12) a full mock decides whether your goal moves up to NCLC 7.</p>` : cp.status === 'due' ? `<p class="small">Due now: take one full mock (all 4 parts).</p><a class="btn primary" href="#/mock">Mock test</a>` : `<p class="small">Mock of ${esc(cp.mock.date)}: ${['listening', 'reading', 'writing', 'speaking'].map(k => `${k[0].toUpperCase()} N${nclcLabel(cp.levels[k])}`).join(' · ')}</p><p class="${cp.all5 ? 'ok' : ''}"><b>${cp.all5 ? 'On track: goal is now NCLC 7 ⭐' : 'Goal stays NCLC 5 for now. Keep going!'}</b></p>`}
+        ${w ? `<p class="small muted">Weakest skill right now: <b>${w}</b> (gets +10 min in the daily plan).</p>` : ''}</div>`; })()}
     <div class="card"><h3 style="margin-top:0">Last 7 days</h3><table class="sc">
       <tr><td>Day streak</td><td><b>${streak()}</b></td></tr>
       <tr><td>Listening practice right</td><td>${acc('listening')}</td></tr>
       <tr><td>Reading practice right</td><td>${acc('reading')}</td></tr>
+      <tr><td>Grammar lessons done</td><td>${Object.keys(state.grammar).length}</td></tr>
+      <tr><td>Shadowing (last 7 days)</td><td>${last7.reduce((a, d) => a + (state.shadow[d]?.mins || 0), 0)} min</td></tr>
       <tr><td>Words in review</td><td>${Object.keys(state.cards).length}</td></tr>
       <tr><td>Open mistakes</td><td>${Object.values(state.mistakes).filter(m => !m.fixed).length}</td></tr>
       <tr><td>Weeks studying</td><td>${weeks.toFixed(1)}</td></tr></table></div>
     <a class="btn wide" href="#/mock">Mock tests</a>
     <p class="center small"><a href="#/placement">Retake placement test</a></p>`, { tab: 'progress' });
 }
-// Month-3 checkpoint (full version in v2): goal moves to NCLC 7 once a mock after 12 weeks shows NCLC 5+ in all skills.
-function monthThreeGoal() {
-  if (daysBetween(state.createdAt, today()) < 84) return false;
-  return ['listening', 'reading', 'writing', 'speaking'].every(k => { const l = latest(k); return l && l.src.startsWith('mock') && nclc(k, l.score) >= 5; });
-}
+const monthThreeGoal = V2.monthThreeGoal;
 
 // ---------------- Settings ----------------
 function screenSettings() {
@@ -668,7 +684,7 @@ function screenSettings() {
       <label style="display:block;margin-top:8px">New words per day<select id="npd">${[5, 8, 10, 12, 15, 20].map(r => `<option value="${r}">${r}</option>`).join('')}</select></label>
       <p class="small muted">Voices: Quebec ${hasVoice('qc') ? '✓' : '✗ (download a French (Canada) voice)'} · France ${hasVoice('fr') ? '✓' : '✗'}</p>
       <button class="ghost" id="testv">🔊 Test voices</button></div>
-    <div class="card"><a href="#/credits">Credits & licences</a><p class="small muted">TCF French v${VERSION} · ${C.listening.length} listening, ${C.reading.length} reading practice questions, ${C.mocks.length} mock test${C.mocks.length === 1 ? '' : 's'}, ${C.words.length} words.</p><button class="small" id="upd">Check for update</button></div>`, { tab: 'settings' });
+    <div class="card"><a href="#/real">Real French & useful links</a> · <a href="#/credits">Credits & licences</a><p class="small muted">TCF French v${VERSION} · ${C.listening.length} listening, ${C.reading.length} reading practice questions, ${C.mocks.length} mock test${C.mocks.length === 1 ? '' : 's'}, ${C.words.length} words.</p><button class="small" id="upd">Check for update</button></div>`, { tab: 'settings' });
   $('#theme').value = state.settings.theme; $('#rate').value = String(state.settings.rate); $('#npd').value = String(state.settings.newPerDay);
   $('#theme').onchange = e => { state.settings.theme = e.target.value; applyTheme(); save(); };
   $('#rate').onchange = e => { state.settings.rate = Number(e.target.value); save(); };
@@ -688,7 +704,7 @@ function screenSettings() {
 }
 
 function screenCredits() {
-  render('Credits & licences', `<div class="card small">${C.credits || ''}</div>`, { back: '#/settings', tab: 'settings' });
+  render('Credits & licences', `<div class="card small">${C.credits || ''}${V2.creditsV2()}</div>`, { back: '#/settings', tab: 'settings' });
 }
 
 function applyTheme() {
@@ -703,11 +719,14 @@ const routes = {
   speaking: screenSpeaking, writing: screenWriting, mistakes: screenMistakes, fix: screenFix,
   placement: screenPlacement, mock: screenMock, mockrun: screenMockRun, mockreview: screenMockReview, mockscore: screenMockScore,
   progress: screenProgress, settings: screenSettings, credits: screenCredits,
+  grammar: V2.screenGrammar, lesson: V2.screenLesson, drills: DR.screenDrills, drill: DR.screenDrill,
+  real: V2.screenReal, shadow: V2.screenShadow, repeat: V2.screenRepeat, questions: V2.screenQuestions, record: V2.screenRecord,
 };
 function route() {
-  cleanup.forEach(fn => { try { fn(); } catch { } }); cleanup = [];
+  runCleanup();
   const [name, ...args] = (location.hash.replace(/^#\/?/, '') || 'today').split('/');
   if (state.activeMock && name !== 'mockrun') { location.hash = '#/mockrun'; return; }
+  document.body.dataset.mode = name === 'mockrun' ? 'exam' : '';
   (routes[name] || screenToday)(...args.map(decodeURIComponent));
   updateStreak();
 }
@@ -720,6 +739,7 @@ async function boot() {
     C.credits = await (await fetch('data/credits.html')).text();
   } catch (e) { view.innerHTML = `<div class="card">Could not load the study content. Connect to the internet once, then reopen the app.<br><span class="small muted">${esc(e.message)}</span></div>`; return; }
   addEventListener('hashchange', route);
+  initTap();
   onSync(() => { if (location.hash.startsWith('#/settings')) screenSettings(); });
   onSave(updateStreak);
   if (window.speechSynthesis) speechSynthesis.addEventListener?.('voiceschanged', () => { if (location.hash.startsWith('#/settings')) screenSettings(); });

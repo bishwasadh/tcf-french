@@ -3,7 +3,45 @@
  "placement": "data/placement.json",
  "speaking": "data/speaking.json",
  "writing": "data/writing.json",
- "listening": ["data/listening-1.json", "data/listening-2.json", "data/listening-3.json", "data/listening-4.json", "data/listening-5.json", "data/listening-6.json", "data/listening-7.json", "data/listening-8.json"],
- "reading": ["data/reading-1.json", "data/reading-2.json", "data/reading-3.json", "data/reading-4.json", "data/reading-5.json", "data/reading-6.json", "data/reading-7.json", "data/reading-8.json"],
- "mocks": ["data/mock-1.json", "data/mock-2.json", "data/mock-3.json", "data/mock-4.json"]
+ "listening": [
+  "data/listening-1.json",
+  "data/listening-2.json",
+  "data/listening-3.json",
+  "data/listening-4.json",
+  "data/listening-5.json",
+  "data/listening-6.json",
+  "data/listening-7.json",
+  "data/listening-8.json"
+ ],
+ "reading": [
+  "data/reading-1.json",
+  "data/reading-2.json",
+  "data/reading-3.json",
+  "data/reading-4.json",
+  "data/reading-5.json",
+  "data/reading-6.json",
+  "data/reading-7.json",
+  "data/reading-8.json"
+ ],
+ "mocks": [
+  "data/mock-1.json",
+  "data/mock-2.json",
+  "data/mock-3.json",
+  "data/mock-4.json"
+ ],
+ "v2": {
+  "grammar": "data/v2/grammar.json",
+  "verbs": "data/v2/verbs.json",
+  "gender": "data/v2/gender.json",
+  "sounds": "data/v2/sounds.json",
+  "linking": "data/v2/linking.json",
+  "repeat": "data/v2/repeat.json",
+  "question-bank": "data/v2/question-bank.json",
+  "writing-templates": "data/v2/writing-templates.json",
+  "links": "data/v2/links.json",
+  "shadowing": "data/v2/shadowing.json",
+  "lingualibre": "data/v2/lingualibre.json",
+  "tatoeba": "data/v2/tatoeba.json",
+  "glossary": "data/v2/glossary.json"
+ }
 }

@@ -1,0 +1,26 @@
+// Small UI helpers shared by app.js and the Version 2 screens.
+export const $ = s => document.querySelector(s);
+export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let cleanup = [];
+export const onLeave = fn => cleanup.push(fn);
+export function runCleanup() { cleanup.forEach(fn => { try { fn(); } catch { } }); cleanup = []; }
+
+export function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 2600); }
+export async function copy(text, msg = 'Copied. Paste it into your Claude chat.') {
+  try { await navigator.clipboard.writeText(text); toast(msg); }
+  catch { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast('Copied.'); }
+}
+export function render(title, html, { back = null, tab = null } = {}) {
+  $('#title').textContent = title;
+  const b = $('#backBtn'); b.hidden = !back; b.onclick = () => { location.hash = back; };
+  $('#view').innerHTML = html;
+  document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === tab));
+  window.scrollTo(0, 0);
+}
+export const fmtTime = s => { s = Math.max(0, Math.round(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+export const wc = t => (t.trim().match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu) || []).length;
+export const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+export const pick = a => a[Math.floor(Math.random() * a.length)];
+// French text the learner can tap for a meaning (see tap.js).
+export const fr = (s, tag = 'span', cls = '') => `<${tag} lang="fr" class="tapfr ${cls}">${esc(s)}</${tag}>`;
+export const block = (href, ico, name, sub) => `<a class="block" href="${href}"><span class="ico">${ico}</span><span class="grow"><b>${esc(name)}</b><span class="small muted">${sub}</span></span>›</a>`;

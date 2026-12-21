@@ -28,6 +28,13 @@ function blank() {
     activeMock: null,
     phrases: {},              // phraseId -> {ok, date}
     writings: [],             // last texts
+    // Version 2
+    myWords: {},              // id -> {id, fr, lemma, en, ex, date}  (tap-a-word "Save")
+    grammar: {},              // lessonId -> {date, right, of}
+    drills: {},               // kind -> {n, ok, date}; drills.wrong: {itemKey: n}
+    shadow: {},               // day -> {id, mins}
+    repeat: {},               // sentenceId -> {best, date}
+    checkpoint: null,         // {date, mockDate, all5}
   };
 }
 
@@ -85,7 +92,7 @@ export function merge(a, b) {
   const aNewer = (a.updatedAt || 0) >= (b.updatedAt || 0);
   const out = structuredClone(aNewer ? a : b);
   const other = aNewer ? b : a;
-  for (const k of ['cards', 'newIntro', 'done', 'mistakes', 'days', 'mocks', 'phrases']) out[k] ||= {};
+  for (const k of ['cards', 'newIntro', 'done', 'mistakes', 'days', 'mocks', 'phrases', 'myWords', 'grammar', 'drills', 'shadow', 'repeat']) out[k] ||= {};
   out.writings ||= [];
   // cards: keep the one reviewed most recently
   for (const [k, c] of Object.entries(other.cards || {})) {
@@ -111,6 +118,15 @@ export function merge(a, b) {
   }
   for (const [k, v] of Object.entries(other.phrases || {})) out.phrases[k] = out.phrases[k] ? later(out.phrases[k], v, 'date') : v;
   if (!out.placement && other.placement) out.placement = other.placement;
+  // Version 2: keep whichever record is newer; never drop one that only the other device has.
+  for (const k of ['myWords', 'grammar', 'shadow', 'repeat']) for (const [id, v] of Object.entries(other[k] || {})) out[k][id] = out[k][id] ? later(out[k][id], v, 'date') : v;
+  for (const [id, v] of Object.entries(other.drills || {})) {
+    const m = out.drills[id];
+    if (!m) out.drills[id] = v;
+    else if (id === 'wrong') { for (const [w, n] of Object.entries(v)) m[w] = Math.max(n, m[w] || 0); }
+    else if ((v.n || 0) > (m.n || 0)) out.drills[id] = v;
+  }
+  if (!out.checkpoint && other.checkpoint) out.checkpoint = other.checkpoint;
   const seen = new Set(out.writings.map(w => w.id));
   for (const w of other.writings || []) if (!seen.has(w.id)) out.writings.push(w);
   out.writings.sort((x, y) => (x.date < y.date ? -1 : 1)); out.writings = out.writings.slice(-60);

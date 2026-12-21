@@ -1,6 +1,6 @@
 // Loads all study content listed in data/manifest.json.
 // New content batches are added by dropping new files into data/ and listing them in the manifest.
-export const C = { words: [], packs: [], listening: [], reading: [], mocks: [], placement: null, speaking: null, writing: null, byId: {} };
+export const C = { words: [], packs: [], listening: [], reading: [], mocks: [], placement: null, speaking: null, writing: null, byId: {}, v2: {} };
 
 async function get(path) {
   const r = await fetch(path);
@@ -27,7 +27,24 @@ export async function loadContent() {
     m.reading.forEach(it => { it.skill = 'reading'; C.byId[it.id] = it; });
   }
   for (const w of C.words) C.byId[w.id] = w;
+  await loadV2(man.v2 || {});
   return C;
+}
+
+// Version 2 files are optional: the app still works if one is missing or broken.
+// C.v2.<name> is the parsed file, or null. Names: grammar, verbs, gender, sounds, linking, repeat,
+// question-bank, writing-templates, links, shadowing, lingualibre, tatoeba, glossary.
+async function loadV2(list) {
+  const names = Object.keys(list);
+  const res = await Promise.allSettled(names.map(n => get(list[n])));
+  names.forEach((n, i) => { C.v2[n] = res[i].status === 'fulfilled' ? res[i].value : null; });
+  // Glossary: also index the 175 word cards themselves, so tapping a card word always works.
+  const g = C.v2.glossary?.entries || {};
+  C.gloss = g;
+  for (const w of C.words) {
+    const head = w.fr.split('—')[0].trim().toLowerCase();
+    if (!head.includes(' ') && !g[head]) g[head] = { lemma: head, en: w.en.split('—')[0].trim() };
+  }
 }
 
 export const TAGS = {

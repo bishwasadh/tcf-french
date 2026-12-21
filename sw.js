@@ -1,8 +1,8 @@
 // Offline support. Network first (so updates always arrive), saved copy when offline.
 // Bump CACHE when files change.
-const CACHE = 'tcf-french-v1.0.7';
+const CACHE = 'tcf-french-v2.0.0';
 const CORE = ['./', 'index.html', 'styles.css', 'manifest.webmanifest', 'firebase-config.js',
-  'js/app.js', 'js/store.js', 'js/content.js', 'js/speech.js', 'js/scoring.js',
+  'js/app.js', 'js/store.js', 'js/content.js', 'js/speech.js', 'js/scoring.js', 'js/ui.js', 'js/tap.js', 'js/v2.js', 'js/drills.js', 'js/recorder.js',
   'vendor/ts-fsrs.js', 'vendor/firebase.js', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
   'data/manifest.json', 'data/credits.html'];
 // 'reload' skips the browser's own HTTP cache, so a new version never stores old files.
@@ -15,6 +15,8 @@ self.addEventListener('install', e => {
     const man = await (await fetch('data/manifest.json', { cache: 'no-store' })).json();
     const files = [man.words, man.placement, man.speaking, man.writing, ...man.listening, ...man.reading, ...man.mocks];
     await c.addAll(files.map(fresh));
+    // Version 2 files are optional: cache the ones that exist.
+    await Promise.allSettled(Object.values(man.v2 || {}).map(f => c.add(fresh(f))));
     self.skipWaiting();
   })());
 });
