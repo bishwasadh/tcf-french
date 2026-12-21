@@ -1,0 +1,56 @@
+{
+"source": "Original English help written for this app",
+"items": {
+"L1-001": {
+"lines": [
+"Hello! A table for how many people?",
+"For four, please."
+],
+"q": "How many people is the table for?"
+},
+"L1-002": {
+"lines": [
+"What will you have?",
+"A tea, please, with milk."
+],
+"q": "What does the person order?",
+"ch": [
+"A hot milk",
+"A juice",
+"A tea with milk",
+"A coffee"
+]
+},
+"L1-003": {
+"lines": [
+"What time is it?",
+"It's quarter past eight."
+],
+"q": "What time is it?"
+},
+"R1-001": {
+"text": "CITY POOL — Winter hours\nMonday to Friday: 6 a.m. – 9 p.m.\nSaturday and Sunday: 9 a.m. – 5 p.m.",
+"q": "What time does the pool open on Saturday?"
+},
+"R1-002": {
+"text": "Hello Karim,\nTonight's class is cancelled. The teacher is sick.\nSee you Thursday!\nSonia",
+"q": "Why is the class cancelled?",
+"ch": [
+"Sonia is on holiday.",
+"It's snowing.",
+"The room is closed.",
+"The teacher is sick."
+]
+},
+"R1-003": {
+"text": "NO SMOKING\nFine: $250",
+"q": "What does this sign say?",
+"ch": [
+"You have to pay to get in.",
+"Cigarettes cost $250.",
+"You can smoke here.",
+"Smoking is not allowed."
+]
+}
+}
+}

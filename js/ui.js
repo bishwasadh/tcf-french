@@ -11,6 +11,7 @@ export async function copy(text, msg = 'Copied. Paste it into your Claude chat.'
   catch { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast('Copied.'); }
 }
 export function render(title, html, { back = null, tab = null } = {}) {
+  document.querySelector('.fbar')?.remove(); document.body.classList.remove('hasbar');
   $('#title').textContent = title;
   const b = $('#backBtn'); b.hidden = !back; b.onclick = () => { location.hash = back; };
   $('#view').innerHTML = html;
@@ -23,4 +24,4 @@ export const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i
 export const pick = a => a[Math.floor(Math.random() * a.length)];
 // French text the learner can tap for a meaning (see tap.js).
 export const fr = (s, tag = 'span', cls = '') => `<${tag} lang="fr" class="tapfr ${cls}">${esc(s)}</${tag}>`;
-export const block = (href, ico, name, sub) => `<a class="block" href="${href}"><span class="ico">${ico}</span><span class="grow"><b>${esc(name)}</b><span class="small muted">${sub}</span></span>›</a>`;
+export const block = (href, ico, name, sub, k = '') => `<a class="block" ${k ? `data-k="${k}"` : ''} href="${href}"><span class="ico">${ico}</span><span class="grow"><b>${esc(name)}</b><span class="small muted">${sub}</span></span>›</a>`;

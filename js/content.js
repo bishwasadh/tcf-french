@@ -39,6 +39,8 @@ async function loadV2(list) {
   const res = await Promise.allSettled(names.map(n => get(list[n])));
   names.forEach((n, i) => { C.v2[n] = res[i].status === 'fulfilled' ? res[i].value : null; });
   // Glossary: also index the 175 word cards themselves, so tapping a card word always works.
+  // English help for practice questions (v2.1): data/v2/en-practice.json → item.en
+  for (const [id, e] of Object.entries(C.v2['en-practice']?.items || {})) if (C.byId[id]) C.byId[id].en = e;
   const g = C.v2.glossary?.entries || {};
   C.gloss = g;
   for (const w of C.words) {

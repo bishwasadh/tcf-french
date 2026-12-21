@@ -42,6 +42,7 @@
   "shadowing": "data/v2/shadowing.json",
   "lingualibre": "data/v2/lingualibre.json",
   "tatoeba": "data/v2/tatoeba.json",
-  "glossary": "data/v2/glossary.json"
+  "glossary": "data/v2/glossary.json",
+  "en-practice": "data/v2/en-practice.json"
  }
 }

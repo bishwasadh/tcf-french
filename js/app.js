@@ -8,8 +8,9 @@ import { $, esc, onLeave, runCleanup, toast, copy, render, fmtTime, wc, fr, bloc
 import { initTap, playWord, wordExtras, wireExtras, recordingCredit, myWordList } from './tap.js';
 import * as V2 from './v2.js';
 import * as DR from './drills.js';
+import { enMode, EN_LABEL, SKILL_OF, KIND_EN, tipCard, enHtml } from './help.js';
 
-const VERSION = '2.0.1';
+const VERSION = '2.1.0';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -82,18 +83,25 @@ function screenToday() {
   const cp = V2.checkpoint();
   const mins = blocks.reduce((a, b) => a + b.min, 0);
   const doneN = blocks.filter(b => b.done).length;
+  const pct = blocks.length ? Math.round(doneN / blocks.length * 100) : 0;
   const n = streak();
   const weekday = new Date().toLocaleDateString('en-CA', { weekday: 'long', month: 'long', day: 'numeric' });
+  const next = blocks.find(b => !b.done);
   let html = '';
-  if (!state.placement) html += `<div class="card"><h2>Welcome 👋</h2><p>Start with the short placement test (about 15 minutes). It sets your starting level so the progress bars are honest.</p><a class="btn primary wide" href="#/placement">Start placement test</a></div>`;
-  html += `<div class="card"><div class="spread"><div><h2 style="margin:0">Today's plan</h2><div class="muted small">${esc(weekday)} · about ${Math.round(mins / 5) * 5} min</div></div><div class="center"><div class="big">${n}</div><div class="small muted">day streak</div></div></div></div>`;
-  if (cp.status === 'due') html += `<div class="card"><h2>📍 Month-3 checkpoint</h2><p>You've studied 12 weeks. Take one full mock test (all 4 parts) this week. If every skill reaches NCLC 5, your goal moves up to NCLC 7.</p><a class="btn primary wide" href="#/mock">Go to mock test</a></div>`;
-  if (blocks.missed) html += `<div class="note">Easy catch-up: you missed ${blocks.missed} day${blocks.missed > 1 ? 's' : ''}. A little extra is spread over the next few days (marked ↺), no need to do it all at once.</div>`;
-  html += blocks.map(b => `<a class="block ${b.done ? 'done' : ''}" href="${b.href}"><span class="ico">${b.ico}</span><span class="grow"><b>${esc(b.name)}</b><span class="small muted">${b.min} min${b.target ? ` · ${Math.min(b.have, b.target)}/${b.target} ${b.unit}` : b.id === 'words' ? ` · ${wordQueueSize()} cards waiting` : ''}${b.weak ? ' · <b class="warn">+10 min, weakest skill</b>' : ''}${b.catchUp ? ' · ↺' : ''}</span></span><span class="tick">${b.done ? '✓' : '›'}</span></a>`).join('');
-  if (doneN === blocks.length) html += `<div class="goodnote">Plan finished for today. Bien joué ! Extra practice is always open in the Practice tab.</div>`;
+  if (!state.placement) html += `<div class="card"><h2>Welcome 👋</h2><p>Start with a short placement test (about 15 minutes). It finds your starting level, so your plan and progress bars fit you.</p><a class="btn primary wide startbtn" href="#/placement">Start placement test</a></div>`;
+  html += `<div class="card"><div class="hero"><div class="ring" style="--p:${pct}"><div><b>${doneN}/${blocks.length}</b><small>done</small></div></div>
+    <div class="grow"><h2>${doneN === blocks.length ? 'All done today 🎉' : doneN ? 'Keep going' : 'Your plan for today'}</h2><div class="muted small">${esc(weekday)}<br>about ${Math.round(mins / 5) * 5} min${n ? ` · 🔥 ${n} day streak` : ''}</div></div></div>
+    ${next && state.placement ? `<a class="btn primary wide startbtn" href="${next.href}">${doneN ? 'Continue' : 'Start today'}: ${esc(next.name.split(':')[0])} ›</a>` : ''}</div>`;
+  // What you'll learn today (plain English)
+  const L = C.v2.grammar ? V2.todaysLesson() : null;
+  if (L && enMode() !== 'none') html += `<div class="card learn"><div class="lab">What you'll learn today</div><p><b lang="fr">${esc(L.title)}</b><br>${esc(L.explain)}</p>${L.examples?.[0] ? `<p class="small"><span lang="fr" class="tapfr">${esc(L.examples[0][0])}</span> = <i>${esc(L.examples[0][1])}</i></p>` : ''}</div>`;
+  if (cp.status === 'due') html += `<div class="card"><h2>📍 Month-3 checkpoint</h2><p>You've studied for 12 weeks. Take one full mock test (all 4 parts) this week. If every skill reaches NCLC 5, your goal moves up to NCLC 7.</p><a class="btn primary wide" href="#/mock">Go to mock test</a></div>`;
+  if (blocks.missed) html += `<div class="note">Easy catch-up: you missed ${blocks.missed} day${blocks.missed > 1 ? 's' : ''}. A little extra is spread over the next few days (marked ↺). No need to do it all at once.</div>`;
+  html += `<h3 style="margin:18px 4px 4px">Today's steps</h3><ol class="path">` + blocks.map((b, k) => `<li class="${b.done ? 'done' : b === next ? 'next' : ''}" data-k="${SKILL_OF[b.id] || 'extra'}"><span class="num">${b.done ? '✓' : k + 1}</span><a class="block" href="${b.href}"><span class="ico">${b.ico}</span><span class="grow"><b>${esc(b.name)}</b><span class="small muted">${b.min} min${b.target ? ` · ${Math.min(b.have, b.target)}/${b.target} ${b.unit}` : b.id === 'words' ? ` · ${wordQueueSize()} cards waiting` : ''}${b.weak ? ' · <b class="warn">+10 min: your weakest skill</b>' : ''}${b.catchUp ? ' · ↺' : ''}</span></span><span>›</span></a></li>`).join('') + `</ol>`;
+  if (doneN === blocks.length) html += `<div class="goodnote">Plan finished for today. Bien joué ! (Well done!) Extra practice is always open in the Practice tab.</div>`;
   const openM = Object.values(state.mistakes).filter(m => !m.fixed).length;
-  html += `<button class="wide" id="forClaude" style="margin-bottom:8px">📋 Copy today for Claude (mistakes + topic)</button>`;
-  if (openM) html += `<a class="block" href="#/mistakes"><span class="ico">📒</span><span class="grow"><b>Mistake notebook</b><span class="small muted">${openM} to fix</span></span><span>›</span></a>`;
+  if (openM) html += `<a class="block" data-k="writing" href="#/mistakes"><span class="ico">📒</span><span class="grow"><b>Mistake notebook</b><span class="small muted">${openM} to fix</span></span><span>›</span></a>`;
+  html += `<button class="wide ghost" id="forClaude" style="margin:4px 0 8px">📋 Copy today for Claude (mistakes + topic)</button>`;
   if (voiceStatus() === 'none') html += `<div class="note">No French phone voice was found. On iPhone: Settings › Accessibility › Spoken Content › Voices › French, and download an Enhanced voice (Canada and France).</div>`;
   render('Today', html, { tab: 'today' });
   $('#forClaude').onclick = () => copy(V2.forClaudeText());
@@ -147,12 +155,18 @@ function screenWords() {
           ${w.ex ? `<div style="text-align:left;margin-top:6px"><button class="ghost" data-say="${esc(w.ex)}">🔊</button> <i lang="fr" class="tapfr">${esc(w.ex)}</i><div class="muted small">${esc(w.exEn)}</div></div>` : ''}
           <div style="text-align:left">${wordExtras(w)}</div>` : ''}
       </div>
-      ${shown ? rates : `<button class="primary wide" id="show">Show answer</button>`}
+      ${shown ? rates : `<button class="primary wide" id="show">Show answer</button>`}<p class="small muted center" style="margin:8px 0 0">On a computer: Space = show · 1 2 3 4 = rate · P = play</p>
       <p class="small muted center" style="margin-top:12px">${totalKnown} words learned so far · <a href="#/wordlist">browse</a></p>`, { tab: 'words' });
     view.querySelectorAll('[data-say]').forEach(b => b.onclick = () => speak(b.dataset.say, { accent: 'fr', rate: state.settings.rate }));
     wireExtras(view, state.settings.rate);
     $('#hear').onclick = () => playWord(w, state.settings.rate);
     const s = $('#show'); if (s) s.onclick = () => { shown = true; draw(); playWord(w, state.settings.rate); };
+    // Keyboard on PC/laptop: Space = show answer, 1–4 = Again/Hard/Good/Easy, P = play.
+    const key = e => { if (e.target.closest('input,textarea,select')) return;
+      if (e.code === 'Space' && $('#show')) { e.preventDefault(); $('#show').click(); }
+      else if (/^[1-4]$/.test(e.key)) view.querySelector(`[data-rate="${e.key}"]`)?.click();
+      else if (e.key === 'p') $('#hear')?.click(); };
+    document.onkeydown = key; onLeave(() => { if (document.onkeydown === key) document.onkeydown = null; });
     view.querySelectorAll('[data-rate]').forEach(b => b.onclick = () => {
       const r = Number(b.dataset.rate);
       const card = isNew ? createEmptyCard(new Date()) : reviveCard(state.cards[w.id]);
@@ -183,19 +197,19 @@ function screenWordList() {
 function screenPractice() {
   const doneL = C.listening.filter(x => state.done[x.id]).length, doneR = C.reading.filter(x => state.done[x.id]).length;
   render('Practice', `
-    <a class="block" href="#/listening"><span class="ico">🎧</span><span class="grow"><b>Listening</b><span class="small muted">${doneL}/${C.listening.length} done</span></span>›</a>
-    <a class="block" href="#/reading"><span class="ico">📖</span><span class="grow"><b>Reading</b><span class="small muted">${doneR}/${C.reading.length} done</span></span>›</a>
-    <a class="block" href="#/speaking"><span class="ico">🗣️</span><span class="grow"><b>Speaking phrases</b><span class="small muted">Tasks 1, 2 and 3</span></span>›</a>
-    <a class="block" href="#/writing"><span class="ico">✍️</span><span class="grow"><b>Writing</b><span class="small muted">Tasks 1, 2 and 3 with word counter</span></span>›</a>
-    <a class="block" href="#/mistakes"><span class="ico">📒</span><span class="grow"><b>Mistake notebook</b><span class="small muted">${Object.values(state.mistakes).filter(m => !m.fixed).length} to fix</span></span>›</a>
-    ${block('#/grammar', '📐', 'Grammar lessons', C.v2.grammar ? `${Object.keys(state.grammar).length}/${C.v2.grammar.lessons.length} done` : 'coming soon')}
-    ${block('#/drills', '🎯', 'Drills', 'Gender, verbs, numbers, hard sounds, linking words')}
-    ${block('#/repeat', '🔁', 'Repeat after me', C.v2.repeat ? `${C.v2.repeat.sentences.length} sentences with a closeness score` : 'coming soon')}
-    ${block('#/questions', '💬', 'Speaking question bank', C.v2['question-bank'] ? `${C.v2['question-bank'].topics.length} topics for tasks 2 and 3` : 'coming soon')}
-    ${block('#/record', '🎙️', 'Weekly recording', 'Hear yourself improve (stays on this device)')}
-    ${block('#/real', '📻', 'Real French & shadowing', 'Free radio, TV, podcasts and practice sites')}
-    <a class="block" href="#/mock"><span class="ico">📝</span><span class="grow"><b>Mock test</b><span class="small muted">Full TCF Canada timing</span></span>›</a>
-    <a class="block" href="#/wordlist"><span class="ico">🃏</span><span class="grow"><b>Browse words</b><span class="small muted">${C.words.length} words in ${C.packs.length} packs</span></span>›</a>`, { tab: 'practice' });
+    <a class="block" data-k="listening" href="#/listening"><span class="ico">🎧</span><span class="grow"><b>Listening</b><span class="small muted">${doneL}/${C.listening.length} done</span></span>›</a>
+    <a class="block" data-k="reading" href="#/reading"><span class="ico">📖</span><span class="grow"><b>Reading</b><span class="small muted">${doneR}/${C.reading.length} done</span></span>›</a>
+    <a class="block" data-k="speaking" href="#/speaking"><span class="ico">🗣️</span><span class="grow"><b>Speaking phrases</b><span class="small muted">Tasks 1, 2 and 3</span></span>›</a>
+    <a class="block" data-k="writing" href="#/writing"><span class="ico">✍️</span><span class="grow"><b>Writing</b><span class="small muted">Tasks 1, 2 and 3 with word counter</span></span>›</a>
+    <a class="block" data-k="writing" href="#/mistakes"><span class="ico">📒</span><span class="grow"><b>Mistake notebook</b><span class="small muted">${Object.values(state.mistakes).filter(m => !m.fixed).length} to fix</span></span>›</a>
+    ${block('#/grammar', '📐', 'Grammar lessons', C.v2.grammar ? `${Object.keys(state.grammar).length}/${C.v2.grammar.lessons.length} done` : 'coming soon', 'grammar')}
+    ${block('#/drills', '🎯', 'Drills', 'Gender, verbs, numbers, hard sounds, linking words', 'grammar')}
+    ${block('#/repeat', '🔁', 'Repeat after me', C.v2.repeat ? `${C.v2.repeat.sentences.length} sentences with a closeness score` : 'coming soon', 'speaking')}
+    ${block('#/questions', '💬', 'Speaking question bank', C.v2['question-bank'] ? `${C.v2['question-bank'].topics.length} topics for tasks 2 and 3` : 'coming soon', 'speaking')}
+    ${block('#/record', '🎙️', 'Weekly recording', 'Hear yourself improve (stays on this device)', 'speaking')}
+    ${block('#/real', '📻', 'Real French & shadowing', 'Free radio, TV, podcasts and practice sites', 'extra')}
+    <a class="block" data-k="mock" href="#/mock"><span class="ico">📝</span><span class="grow"><b>Mock test</b><span class="small muted">Full TCF Canada timing</span></span>›</a>
+    <a class="block" data-k="words" href="#/wordlist"><span class="ico">🃏</span><span class="grow"><b>Browse words</b><span class="small muted">${C.words.length} words in ${C.packs.length} packs</span></span>›</a>`, { tab: 'practice' });
 }
 
 function nextItem(pool) {
@@ -223,39 +237,53 @@ function recordAnswer(item, ok, src = 'practice') {
 function practiceItem(item, { title, back, onNext, note = '' }) {
   let picked = null, answered = false, cur = -1, playing = false;
   const isL = item.skill === 'listening';
-  const lvlChip = `<span class="chip">${item.lvl}</span>${isL ? `<span class="chip">${{ qc: 'Quebec voice', fr: 'France voice', mix: 'Mixed voices' }[item.acc] || ''}</span>` : `<span class="chip">${esc(item.kind || '')}</span>`}<span class="chip">${esc(TAGS[item.tag] || '')}</span>`;
+  const mode = enMode(); const en = item.en || null;
+  let showEn = mode === 'lots', showWhy = mode === 'lots';
+  const tip = tipCard(item.tag);
+  const lvlChip = `<span class="chip">${item.lvl}</span>${isL ? `<span class="chip">${{ qc: 'Quebec voice', fr: 'France voice', mix: 'Mixed voices' }[item.acc] || ''}</span>` : `<span class="chip">${esc(item.kind || '')}${KIND_EN[item.kind] ? ` (${KIND_EN[item.kind]})` : ''}</span>`}<span class="chip">${esc(TAGS[item.tag] || '')}</span>`;
+  const E = (s, cls) => showEn ? enHtml(s, cls) : '';
   const draw = () => {
     const evSet = new Set(item.ev || []);
-    const lines = isL ? item.lines.map((l, i) => `<div class="line ${i === cur ? 'now' : ''} ${answered && evSet.has(i) ? 'ev' : ''}" data-line="${i}"><span class="sp">${esc(l[0])}:</span>${esc(l[1])}</div>`).join('') : '';
+    const lines = isL ? item.lines.map((l, i) => `<div class="line ${i === cur ? 'now' : ''} ${answered && evSet.has(i) ? 'ev' : ''}" data-line="${i}"><span class="sp">${esc(l[0])}:</span>${esc(l[1])}${E(en?.lines?.[i])}</div>`).join('') : '';
     let text = '';
     if (!isL) {
       let t = esc(item.text);
       if (answered && item.ev) t = t.replace(esc(item.ev), `<mark class="ev">${esc(item.ev)}</mark>`);
-      text = `<div class="text tapfr" lang="fr">${t}</div>`;
+      text = `<div class="text tapfr" lang="fr">${t}</div>${showEn && en?.text ? `<div class="text-en en" lang="en">${esc(en.text)}</div>` : ''}`;
     }
+    const enBtn = en && mode !== 'none' ? `<button class="enbtn ${showEn ? 'on' : ''}" id="enT">${showEn ? 'Hide English' : 'Show English'}</button>` : '';
     render(title, `
-      ${note}
+      ${note}${tip}
+      <div class="skillhead" data-k="${item.skill}"><span class="dot"></span><b>${isL ? 'Listening' : 'Reading'}</b><span class="grow"></span>${enBtn}</div>
       <div class="row" style="margin-bottom:6px">${lvlChip}</div>
       ${item.title ? `<h3 style="margin:4px 0">${esc(item.title)}</h3>` : ''}
       ${text}
       ${isL ? `<div class="player">
         <button id="play" class="primary" data-item="${item.id}">${playing ? '■ Stop' : '▶ Play'}</button>
-        <button id="prev" title="Back one sentence">⏮</button>
-        <button id="again" title="Replay this sentence">🔁</button>
-        <button id="nextL" title="Forward one sentence">⏭</button>
-        <select id="rate" style="width:auto">${[0.7, 0.8, 0.9, 1, 1.1].map(r => `<option value="${r}" ${r === state.settings.rate ? 'selected' : ''}>${r}×</option>`).join('')}</select>
-      </div><div class="small muted">⏮ ⏭ jump one sentence (the phone voice can't skip by seconds).</div>` : ''}
-      <div class="card" style="margin-top:10px"><b lang="fr" class="tapfr">${esc(item.q)}</b>
+        <button id="prev" title="Back one sentence" aria-label="Back one sentence">⏮</button>
+        <button id="again" title="Replay this sentence" aria-label="Replay this sentence">🔁</button>
+        <button id="nextL" title="Forward one sentence" aria-label="Forward one sentence">⏭</button>
+        <select id="rate" style="width:auto" aria-label="Voice speed">${[0.7, 0.8, 0.9, 1, 1.1].map(r => `<option value="${r}" ${r === state.settings.rate ? 'selected' : ''}>${r}×</option>`).join('')}</select>
+      </div><div class="small muted">Press ▶ to listen. ⏮ ⏭ jump one sentence, 🔁 replays it. Slower speed = easier.</div>` : ''}
+      <div class="card" style="margin-top:10px"><b lang="fr" class="tapfr">${esc(item.q)}</b>${E(en?.q)}
+      <div class="small muted" style="margin-top:4px">Pick one answer, then press Check.</div>
       <div class="choices">${item.ch.map((c, i) => {
         let cls = '';
         if (answered) cls = i === item.a ? 'right' : i === picked ? 'wrong' : '';
         else if (i === picked) cls = 'sel';
-        return `<button class="choice ${cls}" data-ch="${i}" ${answered ? 'disabled' : ''}>${'ABCD'[i]}. ${esc(c)}</button>${answered ? `<div class="why">${i === item.a ? '<b>✓ Right:</b> ' : ''}${esc(item.why[i])}</div>` : ''}`;
+        return `<button class="choice ${cls}" data-ch="${i}" ${answered ? 'disabled' : ''}><span>${'ABCD'[i]}. ${esc(c)}${E(en?.ch?.[i])}</span></button>${answered && showWhy ? `<div class="why">${i === item.a ? '<b>✓ Right:</b> ' : ''}${esc(item.why[i])}</div>` : ''}`;
       }).join('')}</div>
-      ${answered ? `<div class="${picked === item.a ? 'goodnote' : 'note'}">${picked === item.a ? 'Correct!' : 'Not this time. It\'s saved in your mistake notebook.'}</div><button class="primary wide" id="next">Next ›</button>` : `<button class="primary wide" id="check" ${picked == null ? 'disabled' : ''}>Check answer</button>`}
+      ${answered ? '' : `<button class="primary wide" id="check" ${picked == null ? 'disabled' : ''}>Check answer</button>`}
       </div>
-      ${isL ? `<div class="transcript ${answered ? '' : 'blur'}" id="tr"><div class="lines tapfr" lang="fr">${lines}</div><div class="cover">Tap to show the transcript</div></div>` : ''}
+      ${isL ? `<div class="transcript ${answered ? '' : 'blur'}" id="tr"><div class="lines tapfr" lang="fr">${lines}</div><div class="cover">Tap to show the words (transcript)</div></div>` : ''}
     `, { back });
+    if (answered) {
+      const ok = picked === item.a;
+      const bar = document.createElement('div');
+      bar.className = 'fbar ' + (ok ? 'good' : 'badf'); bar.setAttribute('role', 'status');
+      bar.innerHTML = `<div class="in"><div class="msg">${ok ? '✓ Correct!' : `✗ Not quite. The answer is ${'ABCD'[item.a]}.`}</div>${ok ? '' : '<div class="small" style="margin:-4px 0 8px">Saved in your mistake notebook to practise again.</div>'}<div class="row">${showWhy ? '' : '<button id="why">Why?</button>'}<button class="primary" id="next">Next ›</button></div></div>`;
+      document.body.appendChild(bar); document.body.classList.add('hasbar');
+    }
     wire();
   };
   const playFrom = async (from, to) => {
@@ -268,6 +296,8 @@ function practiceItem(item, { title, back, onNext, note = '' }) {
     view.querySelectorAll('[data-ch]').forEach(b => b.onclick = () => { picked = Number(b.dataset.ch); draw(); });
     const ck = $('#check'); if (ck) ck.onclick = () => { answered = true; stop(); playing = false; recordAnswer(item, picked === item.a); bump(item.skill); markBlocks(); save(); draw(); };
     const nx = $('#next'); if (nx) nx.onclick = () => { stop(); onNext(); };
+    const wy = $('#why'); if (wy) wy.onclick = () => { showWhy = true; draw(); view.querySelector('.choice.right')?.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
+    const et = $('#enT'); if (et) et.onclick = () => { showEn = !showEn; draw(); };
     if (!isL) return;
     $('#play').onclick = () => { if (playing) { stop(); playing = false; draw(); } else playFrom(cur < 0 || cur >= item.lines.length - 1 ? 0 : cur); };
     $('#prev').onclick = () => playFrom(Math.max(0, cur - 1), Math.max(0, cur - 1));
@@ -680,11 +710,14 @@ function screenSettings() {
     <div class="card"><h2>Backup</h2><div class="row"><button class="grow" id="bk">⬇︎ Download backup</button><label class="btn grow">⬆︎ Restore<input type="file" id="rs" accept="application/json,.json" hidden></label></div></div>
     <div class="card"><h2>Settings</h2>
       <label>Theme<select id="theme"><option value="auto">Match device</option><option value="dark">Dark</option><option value="light">Light</option></select></label>
+      <label style="display:block;margin-top:8px">English help<select id="enh"><option value="auto">Auto (now: ${EN_LABEL[enMode()]}), less as your level goes up</option><option value="lots">Lots: English under every line</option><option value="some">Some: tap "Show English"</option><option value="none">None: French only</option></select></label>
+      <p class="small muted" style="margin:4px 0 0">Mock tests are always French only, like the real exam.</p>
       <label style="display:block;margin-top:8px">Voice speed<select id="rate">${[0.7, 0.8, 0.9, 1, 1.1].map(r => `<option value="${r}">${r}×</option>`).join('')}</select></label>
       <label style="display:block;margin-top:8px">New words per day<select id="npd">${[5, 8, 10, 12, 15, 20].map(r => `<option value="${r}">${r}</option>`).join('')}</select></label>
       <p class="small muted">Voices: Quebec ${hasVoice('qc') ? '✓' : '✗ (download a French (Canada) voice)'} · France ${hasVoice('fr') ? '✓' : '✗'}</p>
       <button class="ghost" id="testv">🔊 Test voices</button></div>
     <div class="card"><a href="#/real">Real French & useful links</a> · <a href="#/credits">Credits & licences</a><p class="small muted">TCF French v${VERSION} · ${C.listening.length} listening, ${C.reading.length} reading practice questions, ${C.mocks.length} mock test${C.mocks.length === 1 ? '' : 's'}, ${C.words.length} words.</p><button class="small" id="upd">Check for update</button></div>`, { tab: 'settings' });
+  $('#enh').value = state.settings.enHelp || 'auto'; $('#enh').onchange = e => { state.settings.enHelp = e.target.value; save(); screenSettings(); };
   $('#theme').value = state.settings.theme; $('#rate').value = String(state.settings.rate); $('#npd').value = String(state.settings.newPerDay);
   $('#theme').onchange = e => { state.settings.theme = e.target.value; applyTheme(); save(); };
   $('#rate').onchange = e => { state.settings.rate = Number(e.target.value); save(); };
