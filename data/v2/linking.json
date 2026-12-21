@@ -1,0 +1,214 @@
+{
+  "words": [
+    {
+      "fr": "mais",
+      "en": "but",
+      "use": "contrast",
+      "ex": "Le logement est petit, mais il est calme.",
+      "exEn": "The apartment is small, but it is quiet."
+    },
+    {
+      "fr": "donc",
+      "en": "so",
+      "use": "result",
+      "ex": "Le bus est en retard, donc je vais marcher.",
+      "exEn": "The bus is late, so I will walk."
+    },
+    {
+      "fr": "parce que",
+      "en": "because",
+      "use": "reason",
+      "ex": "Je reste chez moi parce que je suis fatigué.",
+      "exEn": "I am staying home because I am tired."
+    },
+    {
+      "fr": "pourtant",
+      "en": "yet",
+      "use": "contrast",
+      "ex": "Il pleut. Pourtant, les enfants jouent dehors.",
+      "exEn": "It is raining. Yet the children are playing outside."
+    },
+    {
+      "fr": "d’abord",
+      "en": "first",
+      "use": "sequence",
+      "ex": "D’abord, je prépare mon sac.",
+      "exEn": "First, I pack my bag."
+    },
+    {
+      "fr": "ensuite",
+      "en": "next",
+      "use": "sequence",
+      "ex": "Ensuite, nous prenons le métro.",
+      "exEn": "Next, we take the subway."
+    },
+    {
+      "fr": "enfin",
+      "en": "finally",
+      "use": "sequence",
+      "ex": "Enfin, nous arrivons à la maison.",
+      "exEn": "Finally, we arrive home."
+    },
+    {
+      "fr": "cependant",
+      "en": "however",
+      "use": "contrast",
+      "ex": "Le trajet est long. Cependant, il est agréable.",
+      "exEn": "The journey is long. However, it is pleasant."
+    },
+    {
+      "fr": "par contre",
+      "en": "on the other hand",
+      "use": "contrast",
+      "ex": "La chambre est petite. Par contre, elle est lumineuse.",
+      "exEn": "The room is small. On the other hand, it is bright."
+    },
+    {
+      "fr": "en plus",
+      "en": "in addition",
+      "use": "addition",
+      "ex": "Le magasin est proche. En plus, il ferme tard.",
+      "exEn": "The store is close. In addition, it closes late."
+    },
+    {
+      "fr": "alors",
+      "en": "then",
+      "use": "result",
+      "ex": "Je termine mon cours, alors je t’appelle.",
+      "exEn": "I finish class, then I call you."
+    },
+    {
+      "fr": "puisque",
+      "en": "since",
+      "use": "reason",
+      "ex": "Puisque vous êtes ici, entrons ensemble.",
+      "exEn": "Since you are here, let us go in together."
+    },
+    {
+      "fr": "même si",
+      "en": "even if",
+      "use": "concession",
+      "ex": "Je marche même s’il fait froid.",
+      "exEn": "I walk even if it is cold."
+    },
+    {
+      "fr": "car",
+      "en": "because",
+      "use": "reason",
+      "ex": "Je prends un taxi, car il est tard.",
+      "exEn": "I am taking a taxi because it is late."
+    },
+    {
+      "fr": "ou",
+      "en": "or",
+      "use": "choice",
+      "ex": "Tu préfères le thé ou le café ?",
+      "exEn": "Do you prefer tea or coffee?"
+    },
+    {
+      "fr": "et",
+      "en": "and",
+      "use": "addition",
+      "ex": "Elle lit et son frère écrit.",
+      "exEn": "She reads and her brother writes."
+    },
+    {
+      "fr": "aussi",
+      "en": "also",
+      "use": "addition",
+      "ex": "Je parle aussi anglais au travail.",
+      "exEn": "I also speak English at work."
+    },
+    {
+      "fr": "de plus",
+      "en": "moreover",
+      "use": "addition",
+      "ex": "Le cours est pratique. De plus, il est gratuit.",
+      "exEn": "The class is practical. Moreover, it is free."
+    },
+    {
+      "fr": "par exemple",
+      "en": "for example",
+      "use": "example",
+      "ex": "On peut bouger dehors, par exemple en marchant.",
+      "exEn": "We can be active outside, for example by walking."
+    },
+    {
+      "fr": "en revanche",
+      "en": "by contrast",
+      "use": "contrast",
+      "ex": "Le train coûte plus cher. En revanche, il est rapide.",
+      "exEn": "The train costs more. By contrast, it is fast."
+    },
+    {
+      "fr": "ainsi",
+      "en": "thus",
+      "use": "result",
+      "ex": "Nous partageons les frais. Ainsi, chacun paie moins.",
+      "exEn": "We share the costs. Thus, everyone pays less."
+    },
+    {
+      "fr": "c’est pourquoi",
+      "en": "that is why",
+      "use": "result",
+      "ex": "Mon vélo est cassé. C’est pourquoi je prends le bus.",
+      "exEn": "My bicycle is broken. That is why I take the bus."
+    },
+    {
+      "fr": "avant de",
+      "en": "before",
+      "use": "sequence",
+      "ex": "Je vérifie l’heure avant de partir.",
+      "exEn": "I check the time before leaving."
+    },
+    {
+      "fr": "après avoir",
+      "en": "after having",
+      "use": "sequence",
+      "ex": "Après avoir mangé, je fais la vaisselle.",
+      "exEn": "After eating, I do the dishes."
+    },
+    {
+      "fr": "si",
+      "en": "if",
+      "use": "condition",
+      "ex": "Si vous avez une question, appelez-moi.",
+      "exEn": "If you have a question, call me."
+    },
+    {
+      "fr": "malgré",
+      "en": "despite",
+      "use": "concession",
+      "ex": "Malgré la neige, le magasin est ouvert.",
+      "exEn": "Despite the snow, the store is open."
+    },
+    {
+      "fr": "pendant que",
+      "en": "while",
+      "use": "time",
+      "ex": "Je lis pendant que tu prépares le repas.",
+      "exEn": "I read while you prepare the meal."
+    },
+    {
+      "fr": "depuis que",
+      "en": "since",
+      "use": "time",
+      "ex": "Je marche davantage depuis que je travaille ici.",
+      "exEn": "I walk more since I started working here."
+    },
+    {
+      "fr": "enfin bref",
+      "en": "in short",
+      "use": "summary",
+      "ex": "Enfin bref, nous avons trouvé une solution.",
+      "exEn": "In short, we found a solution."
+    },
+    {
+      "fr": "en conclusion",
+      "en": "in conclusion",
+      "use": "summary",
+      "ex": "En conclusion, ce projet semble utile.",
+      "exEn": "In conclusion, this project seems useful."
+    }
+  ]
+}

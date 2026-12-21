@@ -78,6 +78,10 @@ function genderRound() {
 }
 const TENSES = { present: 'présent', passe_compose: 'passé composé', futur_proche: 'futur proche', conditionnel: 'conditionnel' };
 const PRON = ['je', 'tu', 'il / elle', 'nous', 'vous', 'ils / elles'];
+// "il est allé / elle est allée", "nous sommes allé(e)s" → every accepted spelling
+const expand = f => { const m = f.match(/\(([^)]*)\)/); if (!m) return [f]; return [...expand(f.replace(m[0], '')), ...expand(f.replace(m[0], m[1]))]; };
+const alts = form => form.split(/\s+\/\s+/).flatMap(f => expand(f.replace(/\s+\(/g, '(')));
+const exactStrip = s => s.trim().toLowerCase().replace(/’/g, "'").replace(/^(je |j'|tu |il\/elle |il |elle |on |nous |vous |ils\/elles |ils |elles )/, '');
 const stripPron = s => norm(s).replace(/^(je|j|tu|il elle|il|elle|on|nous|vous|ils elles|ils|elles) /, '');
 function verbRound(tense) {
   const V = C.v2.verbs?.verbs || [];
@@ -87,8 +91,8 @@ function verbRound(tense) {
     const form = v[t][p];
     return { key: `v:${v.id}:${t}`, title: `${TENSES[t]}`, prompt: `<div class="muted small">${esc(v.en)}</div><div class="big" lang="fr">${esc(PRON[p])} · ${esc(v.inf)}</div>`,
       hint: 'Type the verb form (with or without the pronoun)',
-      ok: x => { const a = stripPron(x), b = stripPron(form); return a === b || norm(x) === norm(form); },
-      exact: x => x.trim().toLowerCase().replace(/’/g, "'").replace(/^(je |j'|tu |il\/elle |il |elle |nous |vous |ils\/elles |ils |elles )/, '') === form.toLowerCase().replace(/’/g, "'").replace(/^(je |j'|tu |il\/elle |il |elle |nous |vous |ils\/elles |ils |elles )/, ''),
+      ok: x => alts(form).some(f => stripPron(x) === stripPron(f) || norm(x) === norm(f)),
+      exact: x => alts(form).some(f => exactStrip(x) === exactStrip(f)),
       say: form, reveal: `<b lang="fr">${esc(form)}</b>${v.note ? `<div class="small muted">${esc(v.note)}</div>` : ''}` };
   });
 }
@@ -121,11 +125,11 @@ function numbersRound() {
 }
 
 export const DRILLS = {
-  gender: { name: 'le or la? (gender)', ico: '⚥', make: genderRound, need: 'gender' },
-  verbs: { name: 'Verbs · 4 tenses', ico: '🔤', make: verbRound, need: 'verbs' },
-  numbers: { name: 'Numbers: prices, times, dates, phones', ico: '🔢', make: numbersRound },
-  sounds: { name: 'Hard sounds (u/ou, an/on/in…)', ico: '👂', make: soundsRound, need: 'sounds' },
-  linking: { name: 'Linking words', ico: '🔗', make: linkingRound, need: 'linking' },
+  gender: { short: 'Gender', name: 'le or la? (gender)', ico: '⚥', make: genderRound, need: 'gender' },
+  verbs: { short: 'Verbs', name: 'Verbs · 4 tenses', ico: '🔤', make: verbRound, need: 'verbs' },
+  numbers: { short: 'Numbers', name: 'Numbers: prices, times, dates, phones', ico: '🔢', make: numbersRound },
+  sounds: { short: 'Hard sounds', name: 'Hard sounds (u/ou, an/on/in…)', ico: '👂', make: soundsRound, need: 'sounds' },
+  linking: { short: 'Linking words', name: 'Linking words', ico: '🔗', make: linkingRound, need: 'linking' },
 };
 
 export function screenDrills() {
@@ -144,14 +148,14 @@ export function screenDrill(kind, opt) {
   const rate = () => state.settings.rate;
   const draw = () => {
     if (i >= qs.length) {
-      render(D.name, `<div class="card center"><div class="big">${right}/${qs.length}</div><p>${right === qs.length ? 'Parfait !' : right >= qs.length * .7 ? 'Bien joué !' : 'Keep going, it gets easier.'}</p></div>
+      render(D.short, `<div class="card center"><div class="big">${right}/${qs.length}</div><p>${right === qs.length ? 'Parfait !' : right >= qs.length * .7 ? 'Bien joué !' : 'Keep going, it gets easier.'}</p></div>
         <button class="primary wide" id="again">Another round</button><a class="btn wide" href="#/drills" style="margin-top:8px">All drills</a>`, { back: '#/drills', tab: 'practice' });
       $('#again').onclick = () => { qs = D.make(opt); i = 0; right = 0; draw(); };
       return;
     }
     const q = qs[i];
     const tenseBar = kind === 'verbs' ? `<div class="tabs2">${[['all', 'All'], ...Object.entries(TENSES)].map(([k, n]) => `<button class="${(opt || 'all') === k ? 'on' : ''}" data-tense="${k}">${esc(n)}</button>`).join('')}</div>` : '';
-    render(`${D.name} · ${i + 1}/${qs.length}`, `${tenseBar}
+    render(`${D.short} · ${i + 1}/${qs.length}`, `${tenseBar}
       <div class="card center"><div class="small muted">${esc(q.title)}</div>${q.prompt}
         ${q.say ? `<div class="row" style="justify-content:center"><button id="hear">🔊 ${q.autoplay ? 'Play again' : 'Hear it'}</button>${q.autoplay ? `<button id="slow">🐢 Slowly</button>` : ''}</div>` : ''}</div>
       <div class="card">

@@ -1,0 +1,289 @@
+{
+  "topics": [
+    {
+      "id": "travel",
+      "topic": "Les voyages",
+      "en": "Travel",
+      "task2": [
+        "À quelle heure partez-vous demain ?",
+        "Quel moyen de transport conseillez-vous pour ce trajet ?",
+        "Pouvez-vous me montrer le trajet sur une carte ?",
+        "Combien de temps restez-vous dans cette ville ?",
+        "Où avez-vous acheté votre billet ?"
+      ],
+      "task3": [
+        "Voyager seul est-il préférable à voyager en groupe ?",
+        "Les voyages en train devraient-ils être moins chers ?",
+        "Est-il utile de préparer chaque journée avant un voyage ?",
+        "Les petits villages sont-ils intéressants pour les touristes ?",
+        "Faut-il toujours parler la langue du pays que l’on visite ?"
+      ]
+    },
+    {
+      "id": "family",
+      "topic": "La famille",
+      "en": "Family",
+      "task2": [
+        "À quelle fréquence voyez-vous votre famille ?",
+        "Qu’aimez-vous faire avec vos enfants ?",
+        "Comment organisez-vous les fêtes de famille ?",
+        "Pouvez-vous me dire qui habite près de chez vous ?",
+        "Quand recevez-vous vos cousins ?"
+      ],
+      "task3": [
+        "Est-il important de partager un repas en famille ?",
+        "Les grands-parents devraient-ils participer davantage à la vie des enfants ?",
+        "Est-il facile de rester proche de sa famille à distance ?",
+        "Les tâches ménagères doivent-elles être partagées ?",
+        "Vaut-il mieux vivre près de sa famille ou près de son travail ?"
+      ]
+    },
+    {
+      "id": "work",
+      "topic": "Le travail",
+      "en": "Work",
+      "task2": [
+        "Quels horaires proposez-vous pour ce poste ?",
+        "Comment formez-vous les nouveaux employés ?",
+        "Pouvez-vous décrire une journée dans votre équipe ?",
+        "À qui souhaitez-vous que j’envoie ma candidature ?",
+        "Offrez-vous des possibilités de formation ?"
+      ],
+      "task3": [
+        "Le télétravail améliore-t-il la vie des employés ?",
+        "Les réunions sont-elles toujours utiles ?",
+        "Faut-il privilégier le salaire ou les horaires quand on choisit un emploi ?",
+        "Est-il préférable de travailler seul ou en équipe ?",
+        "Les stages aident-ils à trouver un premier emploi ?"
+      ]
+    },
+    {
+      "id": "housing",
+      "topic": "Le logement",
+      "en": "Housing",
+      "task2": [
+        "Pouvez-vous me préciser le montant du loyer mensuel ?",
+        "Pouvez-vous me faire visiter la cuisine ?",
+        "Quand pouvez-vous remettre les clés ?",
+        "Incluez-vous le chauffage dans le loyer ?",
+        "Comment souhaitez-vous que je signale une réparation ?"
+      ],
+      "task3": [
+        "Vaut-il mieux louer un logement ou en acheter un ?",
+        "Un petit logement peut-il être agréable pour une famille ?",
+        "Les logements devraient-ils être plus proches des transports ?",
+        "Est-il préférable d’habiter au centre-ville ?",
+        "Le calme est-il le critère principal pour choisir un logement ?"
+      ]
+    },
+    {
+      "id": "health",
+      "topic": "La santé",
+      "en": "Health",
+      "task2": [
+        "Pouvez-vous me proposer un rendez-vous cette semaine ?",
+        "À quelle heure ouvrez-vous la clinique ?",
+        "Quels documents devez-vous recevoir avant la visite ?",
+        "Pouvez-vous déplacer mon rendez-vous ?",
+        "Pouvez-vous m’indiquer où se trouve la salle d’attente ?"
+      ],
+      "task3": [
+        "Les activités de plein air favorisent-elles une vie saine ?",
+        "Est-il important de prendre des pauses au travail ?",
+        "Les cours de cuisine sont-ils utiles pour mieux manger ?",
+        "Faut-il encourager les adultes à faire du sport ensemble ?",
+        "Les horaires flexibles aident-ils à mieux se reposer ?"
+      ]
+    },
+    {
+      "id": "food",
+      "topic": "La cuisine",
+      "en": "Food",
+      "task2": [
+        "Quels plats préparez-vous le dimanche ?",
+        "Pouvez-vous me dire ce que contient cette soupe ?",
+        "Où achetez-vous vos légumes frais ?",
+        "Comment préparez-vous ce plat ?",
+        "À quelle heure servez-vous le déjeuner ?"
+      ],
+      "task3": [
+        "Les repas faits maison sont-ils toujours préférables ?",
+        "Est-il utile de cuisiner pour plusieurs jours à la fois ?",
+        "Les marchés locaux devraient-ils être plus nombreux ?",
+        "Les enfants devraient-ils apprendre à cuisiner à l’école ?",
+        "Manger au restaurant est-il une bonne façon de découvrir une région ?"
+      ]
+    },
+    {
+      "id": "sport",
+      "topic": "Le sport",
+      "en": "Sport",
+      "task2": [
+        "Quels cours de sport proposez-vous le soir ?",
+        "Pouvez-vous me prêter du matériel pour le cours ?",
+        "À quelle fréquence vous entraînez-vous ?",
+        "Pouvez-vous m’expliquer comment m’inscrire au club ?",
+        "Où organisez-vous les matchs ?"
+      ],
+      "task3": [
+        "Le sport en équipe est-il plus motivant que le sport individuel ?",
+        "Les installations sportives devraient-elles être gratuites ?",
+        "Est-il nécessaire de participer à des compétitions ?",
+        "La marche suffit-elle comme activité physique quotidienne ?",
+        "Faut-il proposer plus de sport à l’école ?"
+      ]
+    },
+    {
+      "id": "technology",
+      "topic": "La technologie",
+      "en": "Technology",
+      "task2": [
+        "Pouvez-vous me montrer comment fonctionne cette tablette ?",
+        "Quels services proposez-vous en ligne ?",
+        "Pouvez-vous m’envoyer le document numérique ?",
+        "À quelle heure êtes-vous disponible pour expliquer le logiciel ?",
+        "Pouvez-vous me conseiller un appareil simple à utiliser ?"
+      ],
+      "task3": [
+        "Les outils numériques facilitent-ils toujours l’apprentissage ?",
+        "Devrait-on limiter le temps passé devant les écrans ?",
+        "Est-il utile de suivre des cours à distance ?",
+        "Les téléphones ont-ils leur place en classe ?",
+        "Les bibliothèques devraient-elles prêter des ordinateurs ?"
+      ]
+    },
+    {
+      "id": "environment",
+      "topic": "L’environnement",
+      "en": "Environment",
+      "task2": [
+        "Comment organisez-vous le recyclage dans votre immeuble ?",
+        "Pouvez-vous me montrer où déposer les vieux objets ?",
+        "Quels sentiers conseillez-vous près d’ici ?",
+        "Quand organisez-vous le nettoyage du parc ?",
+        "Pouvez-vous m’expliquer comment participer à votre activité écologique ?"
+      ],
+      "task3": [
+        "Les transports publics peuvent-ils réduire la pollution en ville ?",
+        "Les villes devraient-elles planter davantage d’arbres ?",
+        "Faut-il limiter les emballages dans les magasins ?",
+        "Les jardins partagés sont-ils utiles aux habitants ?",
+        "Est-il facile de réduire ses déchets au quotidien ?"
+      ]
+    },
+    {
+      "id": "school",
+      "topic": "L’école",
+      "en": "School",
+      "task2": [
+        "Quels cours proposez-vous le samedi ?",
+        "Pouvez-vous m’expliquer comment choisir un niveau ?",
+        "Pouvez-vous me dire à quelle heure commence votre cours de français ?",
+        "Pouvez-vous me donner mon horaire ?",
+        "Quels livres recommandez-vous pour débuter ?"
+      ],
+      "task3": [
+        "Les devoirs à la maison sont-ils nécessaires ?",
+        "Apprendre en groupe est-il plus efficace ?",
+        "Les cours devraient-ils inclure davantage de projets pratiques ?",
+        "Est-il utile d’apprendre une deuxième langue dès l’enfance ?",
+        "Les examens sont-ils une bonne façon de mesurer les progrès ?"
+      ]
+    },
+    {
+      "id": "city-country",
+      "topic": "La ville et la campagne",
+      "en": "City and country",
+      "task2": [
+        "Depuis combien de temps habitez-vous à la campagne ?",
+        "Quels services trouvez-vous près de chez vous ?",
+        "Comment allez-vous au travail depuis votre village ?",
+        "Pouvez-vous me décrire votre quartier ?",
+        "Où aimez-vous passer vos fins de semaine ?"
+      ],
+      "task3": [
+        "La vie à la campagne est-elle plus agréable que la vie en ville ?",
+        "Peut-on vivre facilement sans voiture hors des grandes villes ?",
+        "Les villes offrent-elles davantage de possibilités aux jeunes ?",
+        "Le coût du logement doit-il influencer le choix d’une ville ?",
+        "Les petites villes sont-elles plus conviviales ?"
+      ]
+    },
+    {
+      "id": "shopping",
+      "topic": "Les achats",
+      "en": "Shopping",
+      "task2": [
+        "Pouvez-vous me dire combien coûte cette veste ?",
+        "Pouvez-vous me montrer une taille plus grande ?",
+        "Pouvez-vous m’expliquer comment échanger cet article ?",
+        "À quelle heure fermez-vous samedi ?",
+        "Acceptez-vous les paiements par carte ?"
+      ],
+      "task3": [
+        "Vaut-il mieux acheter en ligne ou en magasin ?",
+        "Les achats de seconde main sont-ils intéressants ?",
+        "Les promotions poussent-elles les gens à acheter trop de choses ?",
+        "Est-il utile de comparer les prix avant chaque achat ?",
+        "Les petits commerces rendent-ils un quartier plus vivant ?"
+      ]
+    },
+    {
+      "id": "holidays",
+      "topic": "Les vacances et les fêtes",
+      "en": "Holidays",
+      "task2": [
+        "Comment passez-vous les jours fériés ?",
+        "Quels événements organisez-vous cet été ?",
+        "Pouvez-vous me dire quand commence le festival ?",
+        "Où avez-vous passé vos dernières vacances ?",
+        "Pouvez-vous m’aider à réserver une place pour la fête ?"
+      ],
+      "task3": [
+        "Faut-il voyager pendant les vacances pour se reposer ?",
+        "Les fêtes locales renforcent-elles les liens entre voisins ?",
+        "Est-il préférable de prendre de longues vacances ou plusieurs courtes pauses ?",
+        "Les vacances en famille demandent-elles trop d’organisation ?",
+        "Les festivals gratuits attirent-ils un public plus varié ?"
+      ]
+    },
+    {
+      "id": "canada",
+      "topic": "La vie au Canada",
+      "en": "Life in Canada",
+      "task2": [
+        "Pouvez-vous me parler des services de votre quartier ?",
+        "Comment conseillez-vous de se déplacer en hiver ?",
+        "Pouvez-vous m’indiquer où suivre des cours de français ?",
+        "Pouvez-vous m’indiquer où trouver un centre communautaire ?",
+        "Quels événements locaux recommandez-vous ?"
+      ],
+      "task3": [
+        "Les activités de quartier aident-elles les nouveaux arrivants à se faire des amis ?",
+        "Les bibliothèques sont-elles importantes pour la vie locale ?",
+        "Est-il utile de parler plusieurs langues au Canada ?",
+        "Les activités hivernales rendent-elles la saison plus agréable ?",
+        "Les transports en commun devraient-ils être plus fréquents le soir ?"
+      ]
+    },
+    {
+      "id": "culture",
+      "topic": "La culture",
+      "en": "Culture",
+      "task2": [
+        "Quels spectacles présentez-vous ce mois-ci ?",
+        "Pouvez-vous me recommander un livre simple ?",
+        "Comment choisissez-vous les œuvres de cette exposition ?",
+        "Pouvez-vous me dire à quelle heure commence la visite guidée ?",
+        "Où avez-vous acheté vos billets de théâtre ?"
+      ],
+      "task3": [
+        "Les musées devraient-ils proposer une entrée gratuite certains jours ?",
+        "Les films sont-ils un bon moyen d’apprendre une langue ?",
+        "La musique locale mérite-t-elle plus de soutien ?",
+        "Les enfants devraient-ils visiter davantage de lieux culturels ?",
+        "Les festivals permettent-ils de mieux comprendre une région ?"
+      ]
+    }
+  ]
+}

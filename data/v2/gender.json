@@ -1,0 +1,1529 @@
+{
+  "nouns": [
+    {
+      "id": "n001",
+      "noun": "travail",
+      "g": "m",
+      "en": "work"
+    },
+    {
+      "id": "n002",
+      "noun": "emploi",
+      "g": "m",
+      "en": "job"
+    },
+    {
+      "id": "n003",
+      "noun": "bureau",
+      "g": "m",
+      "en": "office"
+    },
+    {
+      "id": "n004",
+      "noun": "collègue",
+      "g": "m",
+      "en": "coworker"
+    },
+    {
+      "id": "n005",
+      "noun": "patron",
+      "g": "m",
+      "en": "boss"
+    },
+    {
+      "id": "n006",
+      "noun": "salaire",
+      "g": "m",
+      "en": "salary"
+    },
+    {
+      "id": "n007",
+      "noun": "contrat",
+      "g": "m",
+      "en": "contract"
+    },
+    {
+      "id": "n008",
+      "noun": "horaire",
+      "g": "m",
+      "en": "schedule"
+    },
+    {
+      "id": "n009",
+      "noun": "poste",
+      "g": "m",
+      "en": "position"
+    },
+    {
+      "id": "n010",
+      "noun": "entretien",
+      "g": "m",
+      "en": "interview"
+    },
+    {
+      "id": "n011",
+      "noun": "dossier",
+      "g": "m",
+      "en": "file"
+    },
+    {
+      "id": "n012",
+      "noun": "projet",
+      "g": "m",
+      "en": "project"
+    },
+    {
+      "id": "n013",
+      "noun": "rapport",
+      "g": "m",
+      "en": "report"
+    },
+    {
+      "id": "n014",
+      "noun": "courriel",
+      "g": "m",
+      "en": "email"
+    },
+    {
+      "id": "n015",
+      "noun": "congé",
+      "g": "m",
+      "en": "leave"
+    },
+    {
+      "id": "n016",
+      "noun": "stage",
+      "g": "m",
+      "en": "internship"
+    },
+    {
+      "id": "n017",
+      "noun": "diplôme",
+      "g": "m",
+      "en": "diploma"
+    },
+    {
+      "id": "n018",
+      "noun": "service",
+      "g": "m",
+      "en": "department"
+    },
+    {
+      "id": "n019",
+      "noun": "entreprise",
+      "g": "f",
+      "en": "company"
+    },
+    {
+      "id": "n020",
+      "noun": "équipe",
+      "g": "f",
+      "en": "team"
+    },
+    {
+      "id": "n021",
+      "noun": "réunion",
+      "g": "f",
+      "en": "meeting"
+    },
+    {
+      "id": "n022",
+      "noun": "collègue",
+      "g": "f",
+      "en": "coworker"
+    },
+    {
+      "id": "n023",
+      "noun": "patronne",
+      "g": "f",
+      "en": "boss"
+    },
+    {
+      "id": "n024",
+      "noun": "paie",
+      "g": "f",
+      "en": "pay"
+    },
+    {
+      "id": "n025",
+      "noun": "carrière",
+      "g": "f",
+      "en": "career"
+    },
+    {
+      "id": "n026",
+      "noun": "formation",
+      "g": "f",
+      "en": "training",
+      "rule": "Nouns ending in -tion are usually feminine."
+    },
+    {
+      "id": "n027",
+      "noun": "candidature",
+      "g": "f",
+      "en": "application"
+    },
+    {
+      "id": "n028",
+      "noun": "entrevue",
+      "g": "f",
+      "en": "interview"
+    },
+    {
+      "id": "n029",
+      "noun": "tâche",
+      "g": "f",
+      "en": "task"
+    },
+    {
+      "id": "n030",
+      "noun": "responsabilité",
+      "g": "f",
+      "en": "responsibility"
+    },
+    {
+      "id": "n031",
+      "noun": "pause",
+      "g": "f",
+      "en": "break"
+    },
+    {
+      "id": "n032",
+      "noun": "expérience",
+      "g": "f",
+      "en": "experience"
+    },
+    {
+      "id": "n033",
+      "noun": "promotion",
+      "g": "f",
+      "en": "promotion",
+      "rule": "Nouns ending in -tion are usually feminine."
+    },
+    {
+      "id": "n034",
+      "noun": "évaluation",
+      "g": "f",
+      "en": "evaluation",
+      "rule": "Nouns ending in -tion are usually feminine."
+    },
+    {
+      "id": "n035",
+      "noun": "présentation",
+      "g": "f",
+      "en": "presentation",
+      "rule": "Nouns ending in -tion are usually feminine."
+    },
+    {
+      "id": "n036",
+      "noun": "profession",
+      "g": "f",
+      "en": "profession"
+    },
+    {
+      "id": "n037",
+      "noun": "logement",
+      "g": "m",
+      "en": "accommodation"
+    },
+    {
+      "id": "n038",
+      "noun": "appartement",
+      "g": "m",
+      "en": "apartment"
+    },
+    {
+      "id": "n039",
+      "noun": "immeuble",
+      "g": "m",
+      "en": "building"
+    },
+    {
+      "id": "n040",
+      "noun": "loyer",
+      "g": "m",
+      "en": "rent"
+    },
+    {
+      "id": "n041",
+      "noun": "quartier",
+      "g": "m",
+      "en": "neighborhood"
+    },
+    {
+      "id": "n042",
+      "noun": "voisin",
+      "g": "m",
+      "en": "neighbor"
+    },
+    {
+      "id": "n043",
+      "noun": "salon",
+      "g": "m",
+      "en": "living room"
+    },
+    {
+      "id": "n044",
+      "noun": "plafond",
+      "g": "m",
+      "en": "ceiling"
+    },
+    {
+      "id": "n045",
+      "noun": "mur",
+      "g": "m",
+      "en": "wall"
+    },
+    {
+      "id": "n046",
+      "noun": "sol",
+      "g": "m",
+      "en": "floor"
+    },
+    {
+      "id": "n047",
+      "noun": "balcon",
+      "g": "m",
+      "en": "balcony"
+    },
+    {
+      "id": "n048",
+      "noun": "garage",
+      "g": "m",
+      "en": "garage"
+    },
+    {
+      "id": "n049",
+      "noun": "meuble",
+      "g": "m",
+      "en": "piece of furniture"
+    },
+    {
+      "id": "n050",
+      "noun": "lit",
+      "g": "m",
+      "en": "bed"
+    },
+    {
+      "id": "n051",
+      "noun": "frigo",
+      "g": "m",
+      "en": "fridge"
+    },
+    {
+      "id": "n052",
+      "noun": "four",
+      "g": "m",
+      "en": "oven"
+    },
+    {
+      "id": "n053",
+      "noun": "chauffage",
+      "g": "m",
+      "en": "heating"
+    },
+    {
+      "id": "n054",
+      "noun": "déménagement",
+      "g": "m",
+      "en": "move"
+    },
+    {
+      "id": "n055",
+      "noun": "maison",
+      "g": "f",
+      "en": "house"
+    },
+    {
+      "id": "n056",
+      "noun": "chambre",
+      "g": "f",
+      "en": "bedroom"
+    },
+    {
+      "id": "n057",
+      "noun": "cuisine",
+      "g": "f",
+      "en": "kitchen"
+    },
+    {
+      "id": "n058",
+      "noun": "salle de bains",
+      "g": "f",
+      "en": "bathroom"
+    },
+    {
+      "id": "n059",
+      "noun": "porte",
+      "g": "f",
+      "en": "door"
+    },
+    {
+      "id": "n060",
+      "noun": "fenêtre",
+      "g": "f",
+      "en": "window"
+    },
+    {
+      "id": "n061",
+      "noun": "clé",
+      "g": "f",
+      "en": "key"
+    },
+    {
+      "id": "n062",
+      "noun": "table",
+      "g": "f",
+      "en": "table"
+    },
+    {
+      "id": "n063",
+      "noun": "chaise",
+      "g": "f",
+      "en": "chair"
+    },
+    {
+      "id": "n064",
+      "noun": "lampe",
+      "g": "f",
+      "en": "lamp"
+    },
+    {
+      "id": "n065",
+      "noun": "douche",
+      "g": "f",
+      "en": "shower"
+    },
+    {
+      "id": "n066",
+      "noun": "baignoire",
+      "g": "f",
+      "en": "bathtub"
+    },
+    {
+      "id": "n067",
+      "noun": "serviette",
+      "g": "f",
+      "en": "towel"
+    },
+    {
+      "id": "n068",
+      "noun": "prise",
+      "g": "f",
+      "en": "socket"
+    },
+    {
+      "id": "n069",
+      "noun": "facture",
+      "g": "f",
+      "en": "bill"
+    },
+    {
+      "id": "n070",
+      "noun": "adresse",
+      "g": "f",
+      "en": "address"
+    },
+    {
+      "id": "n071",
+      "noun": "location",
+      "g": "f",
+      "en": "rental",
+      "rule": "Nouns ending in -tion are usually feminine."
+    },
+    {
+      "id": "n072",
+      "noun": "caution",
+      "g": "f",
+      "en": "deposit",
+      "rule": "Nouns ending in -tion are usually feminine."
+    },
+    {
+      "id": "n073",
+      "noun": "médecin",
+      "g": "m",
+      "en": "doctor"
+    },
+    {
+      "id": "n074",
+      "noun": "dentiste",
+      "g": "m",
+      "en": "dentist"
+    },
+    {
+      "id": "n075",
+      "noun": "pharmacien",
+      "g": "m",
+      "en": "pharmacist"
+    },
+    {
+      "id": "n076",
+      "noun": "rendez-vous",
+      "g": "m",
+      "en": "appointment"
+    },
+    {
+      "id": "n077",
+      "noun": "symptôme",
+      "g": "m",
+      "en": "symptom"
+    },
+    {
+      "id": "n078",
+      "noun": "rhume",
+      "g": "m",
+      "en": "cold"
+    },
+    {
+      "id": "n079",
+      "noun": "mal de tête",
+      "g": "m",
+      "en": "headache"
+    },
+    {
+      "id": "n080",
+      "noun": "dos",
+      "g": "m",
+      "en": "back"
+    },
+    {
+      "id": "n081",
+      "noun": "bras",
+      "g": "m",
+      "en": "arm"
+    },
+    {
+      "id": "n082",
+      "noun": "genou",
+      "g": "m",
+      "en": "knee"
+    },
+    {
+      "id": "n083",
+      "noun": "pied",
+      "g": "m",
+      "en": "foot"
+    },
+    {
+      "id": "n084",
+      "noun": "ventre",
+      "g": "m",
+      "en": "belly"
+    },
+    {
+      "id": "n085",
+      "noun": "traitement",
+      "g": "m",
+      "en": "treatment"
+    },
+    {
+      "id": "n086",
+      "noun": "médicament",
+      "g": "m",
+      "en": "medication"
+    },
+    {
+      "id": "n087",
+      "noun": "comprimé",
+      "g": "m",
+      "en": "tablet"
+    },
+    {
+      "id": "n088",
+      "noun": "sommeil",
+      "g": "m",
+      "en": "sleep"
+    },
+    {
+      "id": "n089",
+      "noun": "stress",
+      "g": "m",
+      "en": "stress"
+    },
+    {
+      "id": "n090",
+      "noun": "repos",
+      "g": "m",
+      "en": "rest"
+    },
+    {
+      "id": "n091",
+      "noun": "clinique",
+      "g": "f",
+      "en": "clinic"
+    },
+    {
+      "id": "n092",
+      "noun": "infirmière",
+      "g": "f",
+      "en": "nurse"
+    },
+    {
+      "id": "n093",
+      "noun": "pharmacie",
+      "g": "f",
+      "en": "pharmacy"
+    },
+    {
+      "id": "n094",
+      "noun": "urgence",
+      "g": "f",
+      "en": "emergency"
+    },
+    {
+      "id": "n095",
+      "noun": "douleur",
+      "g": "f",
+      "en": "pain"
+    },
+    {
+      "id": "n096",
+      "noun": "fièvre",
+      "g": "f",
+      "en": "fever"
+    },
+    {
+      "id": "n097",
+      "noun": "toux",
+      "g": "f",
+      "en": "cough"
+    },
+    {
+      "id": "n098",
+      "noun": "allergie",
+      "g": "f",
+      "en": "allergy"
+    },
+    {
+      "id": "n099",
+      "noun": "tête",
+      "g": "f",
+      "en": "head"
+    },
+    {
+      "id": "n100",
+      "noun": "main",
+      "g": "f",
+      "en": "hand"
+    },
+    {
+      "id": "n101",
+      "noun": "jambe",
+      "g": "f",
+      "en": "leg"
+    },
+    {
+      "id": "n102",
+      "noun": "gorge",
+      "g": "f",
+      "en": "throat"
+    },
+    {
+      "id": "n103",
+      "noun": "dent",
+      "g": "f",
+      "en": "tooth"
+    },
+    {
+      "id": "n104",
+      "noun": "ordonnance",
+      "g": "f",
+      "en": "prescription"
+    },
+    {
+      "id": "n105",
+      "noun": "assurance",
+      "g": "f",
+      "en": "insurance"
+    },
+    {
+      "id": "n106",
+      "noun": "santé",
+      "g": "f",
+      "en": "health"
+    },
+    {
+      "id": "n107",
+      "noun": "fatigue",
+      "g": "f",
+      "en": "tiredness"
+    },
+    {
+      "id": "n108",
+      "noun": "consultation",
+      "g": "f",
+      "en": "consultation",
+      "rule": "Nouns ending in -tion are usually feminine."
+    },
+    {
+      "id": "n109",
+      "noun": "voyage",
+      "g": "m",
+      "en": "trip"
+    },
+    {
+      "id": "n110",
+      "noun": "trajet",
+      "g": "m",
+      "en": "journey"
+    },
+    {
+      "id": "n111",
+      "noun": "billet",
+      "g": "m",
+      "en": "ticket"
+    },
+    {
+      "id": "n112",
+      "noun": "train",
+      "g": "m",
+      "en": "train"
+    },
+    {
+      "id": "n113",
+      "noun": "bus",
+      "g": "m",
+      "en": "bus"
+    },
+    {
+      "id": "n114",
+      "noun": "avion",
+      "g": "m",
+      "en": "plane"
+    },
+    {
+      "id": "n115",
+      "noun": "vélo",
+      "g": "m",
+      "en": "bicycle"
+    },
+    {
+      "id": "n116",
+      "noun": "métro",
+      "g": "m",
+      "en": "subway"
+    },
+    {
+      "id": "n117",
+      "noun": "taxi",
+      "g": "m",
+      "en": "taxi"
+    },
+    {
+      "id": "n118",
+      "noun": "aéroport",
+      "g": "m",
+      "en": "airport"
+    },
+    {
+      "id": "n119",
+      "noun": "passeport",
+      "g": "m",
+      "en": "passport"
+    },
+    {
+      "id": "n120",
+      "noun": "bagage",
+      "g": "m",
+      "en": "luggage"
+    },
+    {
+      "id": "n121",
+      "noun": "siège",
+      "g": "m",
+      "en": "seat"
+    },
+    {
+      "id": "n122",
+      "noun": "départ",
+      "g": "m",
+      "en": "departure"
+    },
+    {
+      "id": "n123",
+      "noun": "retard",
+      "g": "m",
+      "en": "delay"
+    },
+    {
+      "id": "n124",
+      "noun": "hôtel",
+      "g": "m",
+      "en": "hotel"
+    },
+    {
+      "id": "n125",
+      "noun": "plan",
+      "g": "m",
+      "en": "map"
+    },
+    {
+      "id": "n126",
+      "noun": "carrefour",
+      "g": "m",
+      "en": "intersection"
+    },
+    {
+      "id": "n127",
+      "noun": "gare",
+      "g": "f",
+      "en": "station"
+    },
+    {
+      "id": "n128",
+      "noun": "station",
+      "g": "f",
+      "en": "stop",
+      "rule": "Nouns ending in -tion are usually feminine."
+    },
+    {
+      "id": "n129",
+      "noun": "route",
+      "g": "f",
+      "en": "road"
+    },
+    {
+      "id": "n130",
+      "noun": "rue",
+      "g": "f",
+      "en": "street"
+    },
+    {
+      "id": "n131",
+      "noun": "autoroute",
+      "g": "f",
+      "en": "highway"
+    },
+    {
+      "id": "n132",
+      "noun": "valise",
+      "g": "f",
+      "en": "suitcase"
+    },
+    {
+      "id": "n133",
+      "noun": "réservation",
+      "g": "f",
+      "en": "reservation",
+      "rule": "Nouns ending in -tion are usually feminine."
+    },
+    {
+      "id": "n134",
+      "noun": "arrivée",
+      "g": "f",
+      "en": "arrival"
+    },
+    {
+      "id": "n135",
+      "noun": "destination",
+      "g": "f",
+      "en": "destination",
+      "rule": "Nouns ending in -tion are usually feminine."
+    },
+    {
+      "id": "n136",
+      "noun": "frontière",
+      "g": "f",
+      "en": "border"
+    },
+    {
+      "id": "n137",
+      "noun": "carte",
+      "g": "f",
+      "en": "map"
+    },
+    {
+      "id": "n138",
+      "noun": "direction",
+      "g": "f",
+      "en": "direction",
+      "rule": "Nouns ending in -tion are usually feminine."
+    },
+    {
+      "id": "n139",
+      "noun": "correspondance",
+      "g": "f",
+      "en": "connection"
+    },
+    {
+      "id": "n140",
+      "noun": "douane",
+      "g": "f",
+      "en": "customs"
+    },
+    {
+      "id": "n141",
+      "noun": "plage",
+      "g": "f",
+      "en": "beach"
+    },
+    {
+      "id": "n142",
+      "noun": "visite",
+      "g": "f",
+      "en": "visit"
+    },
+    {
+      "id": "n143",
+      "noun": "excursion",
+      "g": "f",
+      "en": "excursion"
+    },
+    {
+      "id": "n144",
+      "noun": "assurance voyage",
+      "g": "f",
+      "en": "travel insurance"
+    },
+    {
+      "id": "n145",
+      "noun": "pain",
+      "g": "m",
+      "en": "bread"
+    },
+    {
+      "id": "n146",
+      "noun": "fromage",
+      "g": "m",
+      "en": "cheese"
+    },
+    {
+      "id": "n147",
+      "noun": "lait",
+      "g": "m",
+      "en": "milk"
+    },
+    {
+      "id": "n148",
+      "noun": "beurre",
+      "g": "m",
+      "en": "butter"
+    },
+    {
+      "id": "n149",
+      "noun": "riz",
+      "g": "m",
+      "en": "rice"
+    },
+    {
+      "id": "n150",
+      "noun": "sel",
+      "g": "m",
+      "en": "salt"
+    },
+    {
+      "id": "n151",
+      "noun": "sucre",
+      "g": "m",
+      "en": "sugar"
+    },
+    {
+      "id": "n152",
+      "noun": "café",
+      "g": "m",
+      "en": "coffee"
+    },
+    {
+      "id": "n153",
+      "noun": "thé",
+      "g": "m",
+      "en": "tea"
+    },
+    {
+      "id": "n154",
+      "noun": "jus",
+      "g": "m",
+      "en": "juice"
+    },
+    {
+      "id": "n155",
+      "noun": "poulet",
+      "g": "m",
+      "en": "chicken"
+    },
+    {
+      "id": "n156",
+      "noun": "poisson",
+      "g": "m",
+      "en": "fish"
+    },
+    {
+      "id": "n157",
+      "noun": "œuf",
+      "g": "m",
+      "en": "egg"
+    },
+    {
+      "id": "n158",
+      "noun": "fruit",
+      "g": "m",
+      "en": "fruit"
+    },
+    {
+      "id": "n159",
+      "noun": "légume",
+      "g": "m",
+      "en": "vegetable"
+    },
+    {
+      "id": "n160",
+      "noun": "repas",
+      "g": "m",
+      "en": "meal"
+    },
+    {
+      "id": "n161",
+      "noun": "déjeuner",
+      "g": "m",
+      "en": "lunch"
+    },
+    {
+      "id": "n162",
+      "noun": "dîner",
+      "g": "m",
+      "en": "dinner"
+    },
+    {
+      "id": "n163",
+      "noun": "pomme",
+      "g": "f",
+      "en": "apple"
+    },
+    {
+      "id": "n164",
+      "noun": "banane",
+      "g": "f",
+      "en": "banana"
+    },
+    {
+      "id": "n165",
+      "noun": "orange",
+      "g": "f",
+      "en": "orange"
+    },
+    {
+      "id": "n166",
+      "noun": "fraise",
+      "g": "f",
+      "en": "strawberry"
+    },
+    {
+      "id": "n167",
+      "noun": "poire",
+      "g": "f",
+      "en": "pear"
+    },
+    {
+      "id": "n168",
+      "noun": "pêche",
+      "g": "f",
+      "en": "peach"
+    },
+    {
+      "id": "n169",
+      "noun": "carotte",
+      "g": "f",
+      "en": "carrot"
+    },
+    {
+      "id": "n170",
+      "noun": "pomme de terre",
+      "g": "f",
+      "en": "potato"
+    },
+    {
+      "id": "n171",
+      "noun": "salade",
+      "g": "f",
+      "en": "salad"
+    },
+    {
+      "id": "n172",
+      "noun": "soupe",
+      "g": "f",
+      "en": "soup"
+    },
+    {
+      "id": "n173",
+      "noun": "pâte",
+      "g": "f",
+      "en": "dough"
+    },
+    {
+      "id": "n174",
+      "noun": "farine",
+      "g": "f",
+      "en": "flour"
+    },
+    {
+      "id": "n175",
+      "noun": "viande",
+      "g": "f",
+      "en": "meat"
+    },
+    {
+      "id": "n176",
+      "noun": "eau",
+      "g": "f",
+      "en": "water"
+    },
+    {
+      "id": "n177",
+      "noun": "bière",
+      "g": "f",
+      "en": "beer"
+    },
+    {
+      "id": "n178",
+      "noun": "assiette",
+      "g": "f",
+      "en": "plate"
+    },
+    {
+      "id": "n179",
+      "noun": "fourchette",
+      "g": "f",
+      "en": "fork"
+    },
+    {
+      "id": "n180",
+      "noun": "cuillère",
+      "g": "f",
+      "en": "spoon"
+    },
+    {
+      "id": "n181",
+      "noun": "magasin",
+      "g": "m",
+      "en": "store"
+    },
+    {
+      "id": "n182",
+      "noun": "prix",
+      "g": "m",
+      "en": "price"
+    },
+    {
+      "id": "n183",
+      "noun": "panier",
+      "g": "m",
+      "en": "basket"
+    },
+    {
+      "id": "n184",
+      "noun": "chariot",
+      "g": "m",
+      "en": "shopping cart"
+    },
+    {
+      "id": "n185",
+      "noun": "ticket",
+      "g": "m",
+      "en": "receipt"
+    },
+    {
+      "id": "n186",
+      "noun": "rabais",
+      "g": "m",
+      "en": "discount"
+    },
+    {
+      "id": "n187",
+      "noun": "achat",
+      "g": "m",
+      "en": "purchase"
+    },
+    {
+      "id": "n188",
+      "noun": "client",
+      "g": "m",
+      "en": "customer"
+    },
+    {
+      "id": "n189",
+      "noun": "vendeur",
+      "g": "m",
+      "en": "salesperson"
+    },
+    {
+      "id": "n190",
+      "noun": "marché",
+      "g": "m",
+      "en": "market"
+    },
+    {
+      "id": "n191",
+      "noun": "rayon",
+      "g": "m",
+      "en": "aisle"
+    },
+    {
+      "id": "n192",
+      "noun": "comptant",
+      "g": "m",
+      "en": "cash"
+    },
+    {
+      "id": "n193",
+      "noun": "budget",
+      "g": "m",
+      "en": "budget"
+    },
+    {
+      "id": "n194",
+      "noun": "vêtement",
+      "g": "m",
+      "en": "clothing"
+    },
+    {
+      "id": "n195",
+      "noun": "chandail",
+      "g": "m",
+      "en": "sweater"
+    },
+    {
+      "id": "n196",
+      "noun": "pantalon",
+      "g": "m",
+      "en": "pants"
+    },
+    {
+      "id": "n197",
+      "noun": "chapeau",
+      "g": "m",
+      "en": "hat"
+    },
+    {
+      "id": "n198",
+      "noun": "cadeau",
+      "g": "m",
+      "en": "gift"
+    },
+    {
+      "id": "n199",
+      "noun": "caisse",
+      "g": "f",
+      "en": "checkout"
+    },
+    {
+      "id": "n200",
+      "noun": "carte bancaire",
+      "g": "f",
+      "en": "bank card"
+    },
+    {
+      "id": "n201",
+      "noun": "monnaie",
+      "g": "f",
+      "en": "change"
+    },
+    {
+      "id": "n202",
+      "noun": "réduction",
+      "g": "f",
+      "en": "discount",
+      "rule": "Nouns ending in -tion are usually feminine."
+    },
+    {
+      "id": "n203",
+      "noun": "vente",
+      "g": "f",
+      "en": "sale"
+    },
+    {
+      "id": "n204",
+      "noun": "cliente",
+      "g": "f",
+      "en": "customer"
+    },
+    {
+      "id": "n205",
+      "noun": "vendeuse",
+      "g": "f",
+      "en": "salesperson"
+    },
+    {
+      "id": "n206",
+      "noun": "boutique",
+      "g": "f",
+      "en": "shop"
+    },
+    {
+      "id": "n207",
+      "noun": "épicerie",
+      "g": "f",
+      "en": "grocery store"
+    },
+    {
+      "id": "n208",
+      "noun": "taille",
+      "g": "f",
+      "en": "size"
+    },
+    {
+      "id": "n209",
+      "noun": "chemise",
+      "g": "f",
+      "en": "shirt"
+    },
+    {
+      "id": "n210",
+      "noun": "veste",
+      "g": "f",
+      "en": "jacket"
+    },
+    {
+      "id": "n211",
+      "noun": "robe",
+      "g": "f",
+      "en": "dress"
+    },
+    {
+      "id": "n212",
+      "noun": "chaussure",
+      "g": "f",
+      "en": "shoe"
+    },
+    {
+      "id": "n213",
+      "noun": "chaussette",
+      "g": "f",
+      "en": "sock"
+    },
+    {
+      "id": "n214",
+      "noun": "couleur",
+      "g": "f",
+      "en": "color"
+    },
+    {
+      "id": "n215",
+      "noun": "qualité",
+      "g": "f",
+      "en": "quality"
+    },
+    {
+      "id": "n216",
+      "noun": "garantie",
+      "g": "f",
+      "en": "warranty"
+    },
+    {
+      "id": "n217",
+      "noun": "cours",
+      "g": "m",
+      "en": "class"
+    },
+    {
+      "id": "n218",
+      "noun": "professeur",
+      "g": "m",
+      "en": "teacher"
+    },
+    {
+      "id": "n219",
+      "noun": "élève",
+      "g": "m",
+      "en": "pupil"
+    },
+    {
+      "id": "n220",
+      "noun": "étudiant",
+      "g": "m",
+      "en": "student"
+    },
+    {
+      "id": "n221",
+      "noun": "cahier",
+      "g": "m",
+      "en": "notebook"
+    },
+    {
+      "id": "n222",
+      "noun": "livre",
+      "g": "m",
+      "en": "book"
+    },
+    {
+      "id": "n223",
+      "noun": "stylo",
+      "g": "m",
+      "en": "pen"
+    },
+    {
+      "id": "n224",
+      "noun": "crayon",
+      "g": "m",
+      "en": "pencil"
+    },
+    {
+      "id": "n225",
+      "noun": "devoir",
+      "g": "m",
+      "en": "homework"
+    },
+    {
+      "id": "n226",
+      "noun": "examen",
+      "g": "m",
+      "en": "exam"
+    },
+    {
+      "id": "n227",
+      "noun": "test",
+      "g": "m",
+      "en": "test"
+    },
+    {
+      "id": "n228",
+      "noun": "résultat",
+      "g": "m",
+      "en": "result"
+    },
+    {
+      "id": "n229",
+      "noun": "mot",
+      "g": "m",
+      "en": "word"
+    },
+    {
+      "id": "n230",
+      "noun": "texte",
+      "g": "m",
+      "en": "text"
+    },
+    {
+      "id": "n231",
+      "noun": "exemple",
+      "g": "m",
+      "en": "example"
+    },
+    {
+      "id": "n232",
+      "noun": "dictionnaire",
+      "g": "m",
+      "en": "dictionary"
+    },
+    {
+      "id": "n233",
+      "noun": "ordinateur",
+      "g": "m",
+      "en": "computer"
+    },
+    {
+      "id": "n234",
+      "noun": "écran",
+      "g": "m",
+      "en": "screen"
+    },
+    {
+      "id": "n235",
+      "noun": "école",
+      "g": "f",
+      "en": "school"
+    },
+    {
+      "id": "n236",
+      "noun": "classe",
+      "g": "f",
+      "en": "classroom"
+    },
+    {
+      "id": "n237",
+      "noun": "leçon",
+      "g": "f",
+      "en": "lesson"
+    },
+    {
+      "id": "n238",
+      "noun": "professeure",
+      "g": "f",
+      "en": "teacher"
+    },
+    {
+      "id": "n239",
+      "noun": "étudiante",
+      "g": "f",
+      "en": "student"
+    },
+    {
+      "id": "n240",
+      "noun": "question",
+      "g": "f",
+      "en": "question",
+      "rule": "Nouns ending in -tion are usually feminine."
+    },
+    {
+      "id": "n241",
+      "noun": "réponse",
+      "g": "f",
+      "en": "answer"
+    },
+    {
+      "id": "n242",
+      "noun": "page",
+      "g": "f",
+      "en": "page"
+    },
+    {
+      "id": "n243",
+      "noun": "phrase",
+      "g": "f",
+      "en": "sentence"
+    },
+    {
+      "id": "n244",
+      "noun": "lettre",
+      "g": "f",
+      "en": "letter"
+    },
+    {
+      "id": "n245",
+      "noun": "gomme",
+      "g": "f",
+      "en": "eraser"
+    },
+    {
+      "id": "n246",
+      "noun": "règle",
+      "g": "f",
+      "en": "ruler"
+    },
+    {
+      "id": "n247",
+      "noun": "note",
+      "g": "f",
+      "en": "grade"
+    },
+    {
+      "id": "n248",
+      "noun": "lecture",
+      "g": "f",
+      "en": "reading"
+    },
+    {
+      "id": "n249",
+      "noun": "bibliothèque",
+      "g": "f",
+      "en": "library"
+    },
+    {
+      "id": "n250",
+      "noun": "salle",
+      "g": "f",
+      "en": "room"
+    },
+    {
+      "id": "n251",
+      "noun": "imprimante",
+      "g": "f",
+      "en": "printer"
+    },
+    {
+      "id": "n252",
+      "noun": "souris",
+      "g": "f",
+      "en": "mouse"
+    }
+  ]
+}

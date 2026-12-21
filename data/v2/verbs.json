@@ -1,0 +1,747 @@
+{
+  "verbs": [
+    {
+      "id": "etre",
+      "inf": "être",
+      "en": "to be",
+      "present": [
+        "je suis",
+        "tu es",
+        "il/elle est",
+        "nous sommes",
+        "vous êtes",
+        "ils/elles sont"
+      ],
+      "passe_compose": [
+        "j’ai été",
+        "tu as été",
+        "il/elle a été",
+        "nous avons été",
+        "vous avez été",
+        "ils/elles ont été"
+      ],
+      "futur_proche": [
+        "je vais être",
+        "tu vas être",
+        "il/elle va être",
+        "nous allons être",
+        "vous allez être",
+        "ils/elles vont être"
+      ],
+      "conditionnel": [
+        "je serais",
+        "tu serais",
+        "il/elle serait",
+        "nous serions",
+        "vous seriez",
+        "ils/elles seraient"
+      ]
+    },
+    {
+      "id": "avoir",
+      "inf": "avoir",
+      "en": "to have",
+      "present": [
+        "j’ai",
+        "tu as",
+        "il/elle a",
+        "nous avons",
+        "vous avez",
+        "ils/elles ont"
+      ],
+      "passe_compose": [
+        "j’ai eu",
+        "tu as eu",
+        "il/elle a eu",
+        "nous avons eu",
+        "vous avez eu",
+        "ils/elles ont eu"
+      ],
+      "futur_proche": [
+        "je vais avoir",
+        "tu vas avoir",
+        "il/elle va avoir",
+        "nous allons avoir",
+        "vous allez avoir",
+        "ils/elles vont avoir"
+      ],
+      "conditionnel": [
+        "j’aurais",
+        "tu aurais",
+        "il/elle aurait",
+        "nous aurions",
+        "vous auriez",
+        "ils/elles auraient"
+      ]
+    },
+    {
+      "id": "aller",
+      "inf": "aller",
+      "en": "to go",
+      "present": [
+        "je vais",
+        "tu vas",
+        "il/elle va",
+        "nous allons",
+        "vous allez",
+        "ils/elles vont"
+      ],
+      "passe_compose": [
+        "je suis allé (e)",
+        "tu es allé (e)",
+        "il est allé / elle est allée",
+        "nous sommes allé (e)(s)",
+        "vous êtes allé (e)(s)",
+        "ils sont allés / elles sont allées"
+      ],
+      "futur_proche": [
+        "je vais aller",
+        "tu vas aller",
+        "il/elle va aller",
+        "nous allons aller",
+        "vous allez aller",
+        "ils/elles vont aller"
+      ],
+      "conditionnel": [
+        "j’irais",
+        "tu irais",
+        "il/elle irait",
+        "nous irions",
+        "vous iriez",
+        "ils/elles iraient"
+      ],
+      "note": "With être, the participle agrees with the subject. Parentheses show possible agreement endings."
+    },
+    {
+      "id": "faire",
+      "inf": "faire",
+      "en": "to do; to make",
+      "present": [
+        "je fais",
+        "tu fais",
+        "il/elle fait",
+        "nous faisons",
+        "vous faites",
+        "ils/elles font"
+      ],
+      "passe_compose": [
+        "j’ai fait",
+        "tu as fait",
+        "il/elle a fait",
+        "nous avons fait",
+        "vous avez fait",
+        "ils/elles ont fait"
+      ],
+      "futur_proche": [
+        "je vais faire",
+        "tu vas faire",
+        "il/elle va faire",
+        "nous allons faire",
+        "vous allez faire",
+        "ils/elles vont faire"
+      ],
+      "conditionnel": [
+        "je ferais",
+        "tu ferais",
+        "il/elle ferait",
+        "nous ferions",
+        "vous feriez",
+        "ils/elles feraient"
+      ]
+    },
+    {
+      "id": "pouvoir",
+      "inf": "pouvoir",
+      "en": "to be able to",
+      "present": [
+        "je peux",
+        "tu peux",
+        "il/elle peut",
+        "nous pouvons",
+        "vous pouvez",
+        "ils/elles peuvent"
+      ],
+      "passe_compose": [
+        "j’ai pu",
+        "tu as pu",
+        "il/elle a pu",
+        "nous avons pu",
+        "vous avez pu",
+        "ils/elles ont pu"
+      ],
+      "futur_proche": [
+        "je vais pouvoir",
+        "tu vas pouvoir",
+        "il/elle va pouvoir",
+        "nous allons pouvoir",
+        "vous allez pouvoir",
+        "ils/elles vont pouvoir"
+      ],
+      "conditionnel": [
+        "je pourrais",
+        "tu pourrais",
+        "il/elle pourrait",
+        "nous pourrions",
+        "vous pourriez",
+        "ils/elles pourraient"
+      ]
+    },
+    {
+      "id": "vouloir",
+      "inf": "vouloir",
+      "en": "to want",
+      "present": [
+        "je veux",
+        "tu veux",
+        "il/elle veut",
+        "nous voulons",
+        "vous voulez",
+        "ils/elles veulent"
+      ],
+      "passe_compose": [
+        "j’ai voulu",
+        "tu as voulu",
+        "il/elle a voulu",
+        "nous avons voulu",
+        "vous avez voulu",
+        "ils/elles ont voulu"
+      ],
+      "futur_proche": [
+        "je vais vouloir",
+        "tu vas vouloir",
+        "il/elle va vouloir",
+        "nous allons vouloir",
+        "vous allez vouloir",
+        "ils/elles vont vouloir"
+      ],
+      "conditionnel": [
+        "je voudrais",
+        "tu voudrais",
+        "il/elle voudrait",
+        "nous voudrions",
+        "vous voudriez",
+        "ils/elles voudraient"
+      ]
+    },
+    {
+      "id": "devoir",
+      "inf": "devoir",
+      "en": "to have to",
+      "present": [
+        "je dois",
+        "tu dois",
+        "il/elle doit",
+        "nous devons",
+        "vous devez",
+        "ils/elles doivent"
+      ],
+      "passe_compose": [
+        "j’ai dû",
+        "tu as dû",
+        "il/elle a dû",
+        "nous avons dû",
+        "vous avez dû",
+        "ils/elles ont dû"
+      ],
+      "futur_proche": [
+        "je vais devoir",
+        "tu vas devoir",
+        "il/elle va devoir",
+        "nous allons devoir",
+        "vous allez devoir",
+        "ils/elles vont devoir"
+      ],
+      "conditionnel": [
+        "je devrais",
+        "tu devrais",
+        "il/elle devrait",
+        "nous devrions",
+        "vous devriez",
+        "ils/elles devraient"
+      ]
+    },
+    {
+      "id": "savoir",
+      "inf": "savoir",
+      "en": "to know",
+      "present": [
+        "je sais",
+        "tu sais",
+        "il/elle sait",
+        "nous savons",
+        "vous savez",
+        "ils/elles savent"
+      ],
+      "passe_compose": [
+        "j’ai su",
+        "tu as su",
+        "il/elle a su",
+        "nous avons su",
+        "vous avez su",
+        "ils/elles ont su"
+      ],
+      "futur_proche": [
+        "je vais savoir",
+        "tu vas savoir",
+        "il/elle va savoir",
+        "nous allons savoir",
+        "vous allez savoir",
+        "ils/elles vont savoir"
+      ],
+      "conditionnel": [
+        "je saurais",
+        "tu saurais",
+        "il/elle saurait",
+        "nous saurions",
+        "vous sauriez",
+        "ils/elles sauraient"
+      ]
+    },
+    {
+      "id": "prendre",
+      "inf": "prendre",
+      "en": "to take",
+      "present": [
+        "je prends",
+        "tu prends",
+        "il/elle prend",
+        "nous prenons",
+        "vous prenez",
+        "ils/elles prennent"
+      ],
+      "passe_compose": [
+        "j’ai pris",
+        "tu as pris",
+        "il/elle a pris",
+        "nous avons pris",
+        "vous avez pris",
+        "ils/elles ont pris"
+      ],
+      "futur_proche": [
+        "je vais prendre",
+        "tu vas prendre",
+        "il/elle va prendre",
+        "nous allons prendre",
+        "vous allez prendre",
+        "ils/elles vont prendre"
+      ],
+      "conditionnel": [
+        "je prendrais",
+        "tu prendrais",
+        "il/elle prendrait",
+        "nous prendrions",
+        "vous prendriez",
+        "ils/elles prendraient"
+      ]
+    },
+    {
+      "id": "venir",
+      "inf": "venir",
+      "en": "to come",
+      "present": [
+        "je viens",
+        "tu viens",
+        "il/elle vient",
+        "nous venons",
+        "vous venez",
+        "ils/elles viennent"
+      ],
+      "passe_compose": [
+        "je suis venu (e)",
+        "tu es venu (e)",
+        "il est venu / elle est venue",
+        "nous sommes venu (e)(s)",
+        "vous êtes venu (e)(s)",
+        "ils sont venus / elles sont venues"
+      ],
+      "futur_proche": [
+        "je vais venir",
+        "tu vas venir",
+        "il/elle va venir",
+        "nous allons venir",
+        "vous allez venir",
+        "ils/elles vont venir"
+      ],
+      "conditionnel": [
+        "je viendrais",
+        "tu viendrais",
+        "il/elle viendrait",
+        "nous viendrions",
+        "vous viendriez",
+        "ils/elles viendraient"
+      ],
+      "note": "With être, the participle agrees with the subject. Parentheses show possible agreement endings."
+    },
+    {
+      "id": "dire",
+      "inf": "dire",
+      "en": "to say",
+      "present": [
+        "je dis",
+        "tu dis",
+        "il/elle dit",
+        "nous disons",
+        "vous dites",
+        "ils/elles disent"
+      ],
+      "passe_compose": [
+        "j’ai dit",
+        "tu as dit",
+        "il/elle a dit",
+        "nous avons dit",
+        "vous avez dit",
+        "ils/elles ont dit"
+      ],
+      "futur_proche": [
+        "je vais dire",
+        "tu vas dire",
+        "il/elle va dire",
+        "nous allons dire",
+        "vous allez dire",
+        "ils/elles vont dire"
+      ],
+      "conditionnel": [
+        "je dirais",
+        "tu dirais",
+        "il/elle dirait",
+        "nous dirions",
+        "vous diriez",
+        "ils/elles diraient"
+      ]
+    },
+    {
+      "id": "parler",
+      "inf": "parler",
+      "en": "to speak",
+      "present": [
+        "je parle",
+        "tu parles",
+        "il/elle parle",
+        "nous parlons",
+        "vous parlez",
+        "ils/elles parlent"
+      ],
+      "passe_compose": [
+        "j’ai parlé",
+        "tu as parlé",
+        "il/elle a parlé",
+        "nous avons parlé",
+        "vous avez parlé",
+        "ils/elles ont parlé"
+      ],
+      "futur_proche": [
+        "je vais parler",
+        "tu vas parler",
+        "il/elle va parler",
+        "nous allons parler",
+        "vous allez parler",
+        "ils/elles vont parler"
+      ],
+      "conditionnel": [
+        "je parlerais",
+        "tu parlerais",
+        "il/elle parlerait",
+        "nous parlerions",
+        "vous parleriez",
+        "ils/elles parleraient"
+      ]
+    },
+    {
+      "id": "mettre",
+      "inf": "mettre",
+      "en": "to put",
+      "present": [
+        "je mets",
+        "tu mets",
+        "il/elle met",
+        "nous mettons",
+        "vous mettez",
+        "ils/elles mettent"
+      ],
+      "passe_compose": [
+        "j’ai mis",
+        "tu as mis",
+        "il/elle a mis",
+        "nous avons mis",
+        "vous avez mis",
+        "ils/elles ont mis"
+      ],
+      "futur_proche": [
+        "je vais mettre",
+        "tu vas mettre",
+        "il/elle va mettre",
+        "nous allons mettre",
+        "vous allez mettre",
+        "ils/elles vont mettre"
+      ],
+      "conditionnel": [
+        "je mettrais",
+        "tu mettrais",
+        "il/elle mettrait",
+        "nous mettrions",
+        "vous mettriez",
+        "ils/elles mettraient"
+      ]
+    },
+    {
+      "id": "voir",
+      "inf": "voir",
+      "en": "to see",
+      "present": [
+        "je vois",
+        "tu vois",
+        "il/elle voit",
+        "nous voyons",
+        "vous voyez",
+        "ils/elles voient"
+      ],
+      "passe_compose": [
+        "j’ai vu",
+        "tu as vu",
+        "il/elle a vu",
+        "nous avons vu",
+        "vous avez vu",
+        "ils/elles ont vu"
+      ],
+      "futur_proche": [
+        "je vais voir",
+        "tu vas voir",
+        "il/elle va voir",
+        "nous allons voir",
+        "vous allez voir",
+        "ils/elles vont voir"
+      ],
+      "conditionnel": [
+        "je verrais",
+        "tu verrais",
+        "il/elle verrait",
+        "nous verrions",
+        "vous verriez",
+        "ils/elles verraient"
+      ]
+    },
+    {
+      "id": "trouver",
+      "inf": "trouver",
+      "en": "to find",
+      "present": [
+        "je trouve",
+        "tu trouves",
+        "il/elle trouve",
+        "nous trouvons",
+        "vous trouvez",
+        "ils/elles trouvent"
+      ],
+      "passe_compose": [
+        "j’ai trouvé",
+        "tu as trouvé",
+        "il/elle a trouvé",
+        "nous avons trouvé",
+        "vous avez trouvé",
+        "ils/elles ont trouvé"
+      ],
+      "futur_proche": [
+        "je vais trouver",
+        "tu vas trouver",
+        "il/elle va trouver",
+        "nous allons trouver",
+        "vous allez trouver",
+        "ils/elles vont trouver"
+      ],
+      "conditionnel": [
+        "je trouverais",
+        "tu trouverais",
+        "il/elle trouverait",
+        "nous trouverions",
+        "vous trouveriez",
+        "ils/elles trouveraient"
+      ]
+    },
+    {
+      "id": "donner",
+      "inf": "donner",
+      "en": "to give",
+      "present": [
+        "je donne",
+        "tu donnes",
+        "il/elle donne",
+        "nous donnons",
+        "vous donnez",
+        "ils/elles donnent"
+      ],
+      "passe_compose": [
+        "j’ai donné",
+        "tu as donné",
+        "il/elle a donné",
+        "nous avons donné",
+        "vous avez donné",
+        "ils/elles ont donné"
+      ],
+      "futur_proche": [
+        "je vais donner",
+        "tu vas donner",
+        "il/elle va donner",
+        "nous allons donner",
+        "vous allez donner",
+        "ils/elles vont donner"
+      ],
+      "conditionnel": [
+        "je donnerais",
+        "tu donnerais",
+        "il/elle donnerait",
+        "nous donnerions",
+        "vous donneriez",
+        "ils/elles donneraient"
+      ]
+    },
+    {
+      "id": "partir",
+      "inf": "partir",
+      "en": "to leave",
+      "present": [
+        "je pars",
+        "tu pars",
+        "il/elle part",
+        "nous partons",
+        "vous partez",
+        "ils/elles partent"
+      ],
+      "passe_compose": [
+        "je suis parti (e)",
+        "tu es parti (e)",
+        "il est parti / elle est partie",
+        "nous sommes parti (e)(s)",
+        "vous êtes parti (e)(s)",
+        "ils sont partis / elles sont parties"
+      ],
+      "futur_proche": [
+        "je vais partir",
+        "tu vas partir",
+        "il/elle va partir",
+        "nous allons partir",
+        "vous allez partir",
+        "ils/elles vont partir"
+      ],
+      "conditionnel": [
+        "je partirais",
+        "tu partirais",
+        "il/elle partirait",
+        "nous partirions",
+        "vous partiriez",
+        "ils/elles partiraient"
+      ],
+      "note": "With être, the participle agrees with the subject. Parentheses show possible agreement endings."
+    },
+    {
+      "id": "habiter",
+      "inf": "habiter",
+      "en": "to live",
+      "present": [
+        "j’habite",
+        "tu habites",
+        "il/elle habite",
+        "nous habitons",
+        "vous habitez",
+        "ils/elles habitent"
+      ],
+      "passe_compose": [
+        "j’ai habité",
+        "tu as habité",
+        "il/elle a habité",
+        "nous avons habité",
+        "vous avez habité",
+        "ils/elles ont habité"
+      ],
+      "futur_proche": [
+        "je vais habiter",
+        "tu vas habiter",
+        "il/elle va habiter",
+        "nous allons habiter",
+        "vous allez habiter",
+        "ils/elles vont habiter"
+      ],
+      "conditionnel": [
+        "j’habiterais",
+        "tu habiterais",
+        "il/elle habiterait",
+        "nous habiterions",
+        "vous habiteriez",
+        "ils/elles habiteraient"
+      ]
+    },
+    {
+      "id": "travailler",
+      "inf": "travailler",
+      "en": "to work",
+      "present": [
+        "je travaille",
+        "tu travailles",
+        "il/elle travaille",
+        "nous travaillons",
+        "vous travaillez",
+        "ils/elles travaillent"
+      ],
+      "passe_compose": [
+        "j’ai travaillé",
+        "tu as travaillé",
+        "il/elle a travaillé",
+        "nous avons travaillé",
+        "vous avez travaillé",
+        "ils/elles ont travaillé"
+      ],
+      "futur_proche": [
+        "je vais travailler",
+        "tu vas travailler",
+        "il/elle va travailler",
+        "nous allons travailler",
+        "vous allez travailler",
+        "ils/elles vont travailler"
+      ],
+      "conditionnel": [
+        "je travaillerais",
+        "tu travaillerais",
+        "il/elle travaillerait",
+        "nous travaillerions",
+        "vous travailleriez",
+        "ils/elles travailleraient"
+      ]
+    },
+    {
+      "id": "comprendre",
+      "inf": "comprendre",
+      "en": "to understand",
+      "present": [
+        "je comprends",
+        "tu comprends",
+        "il/elle comprend",
+        "nous comprenons",
+        "vous comprenez",
+        "ils/elles comprennent"
+      ],
+      "passe_compose": [
+        "j’ai compris",
+        "tu as compris",
+        "il/elle a compris",
+        "nous avons compris",
+        "vous avez compris",
+        "ils/elles ont compris"
+      ],
+      "futur_proche": [
+        "je vais comprendre",
+        "tu vas comprendre",
+        "il/elle va comprendre",
+        "nous allons comprendre",
+        "vous allez comprendre",
+        "ils/elles vont comprendre"
+      ],
+      "conditionnel": [
+        "je comprendrais",
+        "tu comprendrais",
+        "il/elle comprendrait",
+        "nous comprendrions",
+        "vous comprendriez",
+        "ils/elles comprendraient"
+      ]
+    }
+  ]
+}

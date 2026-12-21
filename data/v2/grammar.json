@@ -1,0 +1,2546 @@
+{
+  "lessons": [
+    {
+      "id": "g01",
+      "lvl": "A1",
+      "title": "Un nom masculin",
+      "explain": "Use un before a masculine singular noun.",
+      "examples": [
+        [
+          "Un café, s’il vous plaît.",
+          "A coffee, please."
+        ]
+      ],
+      "check": [
+        {
+          "q": "___ café (one coffee)",
+          "ch": [
+            "une",
+            "des",
+            "un"
+          ],
+          "a": 2
+        },
+        {
+          "q": "___ livre (one book)",
+          "ch": [
+            "les",
+            "un",
+            "la"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Which means a coffee?",
+          "ch": [
+            "un café",
+            "une café",
+            "des café"
+          ],
+          "a": 0
+        }
+      ]
+    },
+    {
+      "id": "g02",
+      "lvl": "A1",
+      "title": "Un nom féminin",
+      "explain": "Use une before a feminine singular noun.",
+      "examples": [
+        [
+          "Une table près de la fenêtre.",
+          "A table near the window."
+        ]
+      ],
+      "check": [
+        {
+          "q": "___ table (one table)",
+          "ch": [
+            "des",
+            "une",
+            "un"
+          ],
+          "a": 1
+        },
+        {
+          "q": "___ chaise (one chair)",
+          "ch": [
+            "une",
+            "un",
+            "les"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Choose a feminine article.",
+          "ch": [
+            "un",
+            "du",
+            "une"
+          ],
+          "a": 2
+        }
+      ]
+    },
+    {
+      "id": "g03",
+      "lvl": "A1",
+      "title": "Les articles définis",
+      "explain": "Le and la mean the. Use l’ before a vowel or silent h.",
+      "examples": [
+        [
+          "L’entrée est à gauche.",
+          "The entrance is on the left."
+        ]
+      ],
+      "check": [
+        {
+          "q": "___ gare (the station)",
+          "ch": [
+            "la",
+            "le",
+            "un"
+          ],
+          "a": 0
+        },
+        {
+          "q": "___ hôtel (the hotel)",
+          "ch": [
+            "la",
+            "les",
+            "l’"
+          ],
+          "a": 2
+        },
+        {
+          "q": "___ bus (the bus)",
+          "ch": [
+            "une",
+            "le",
+            "la"
+          ],
+          "a": 1
+        }
+      ]
+    },
+    {
+      "id": "g04",
+      "lvl": "A1",
+      "title": "Le pluriel des articles",
+      "explain": "Use des for some and les for the with plural nouns.",
+      "examples": [
+        [
+          "Les clés sont sur la table.",
+          "The keys are on the table."
+        ]
+      ],
+      "check": [
+        {
+          "q": "___ clés (the keys)",
+          "ch": [
+            "le",
+            "une",
+            "les"
+          ],
+          "a": 2
+        },
+        {
+          "q": "___ pommes (some apples)",
+          "ch": [
+            "un",
+            "des",
+            "du"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Which article is plural?",
+          "ch": [
+            "les",
+            "la",
+            "un"
+          ],
+          "a": 0
+        }
+      ]
+    },
+    {
+      "id": "g05",
+      "lvl": "A1",
+      "title": "Être au présent",
+      "explain": "Être describes a state or identity. Start with je suis, tu es, il est.",
+      "examples": [
+        [
+          "Je suis prêt pour le cours.",
+          "I am ready for class."
+        ]
+      ],
+      "check": [
+        {
+          "q": "Je ___ prêt.",
+          "ch": [
+            "sommes",
+            "suis",
+            "est"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Elle ___ ici.",
+          "ch": [
+            "est",
+            "es",
+            "êtes"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Tu ___ calme.",
+          "ch": [
+            "suis",
+            "sont",
+            "es"
+          ],
+          "a": 2
+        }
+      ]
+    },
+    {
+      "id": "g06",
+      "lvl": "A1",
+      "title": "Être avec nous et vous",
+      "explain": "Use nous sommes, vous êtes and ils sont. Elles also takes sont.",
+      "examples": [
+        [
+          "Vous êtes au bon endroit.",
+          "You are in the right place."
+        ]
+      ],
+      "check": [
+        {
+          "q": "Nous ___ prêts.",
+          "ch": [
+            "sommes",
+            "êtes",
+            "sont"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Vous ___ ici.",
+          "ch": [
+            "sommes",
+            "est",
+            "êtes"
+          ],
+          "a": 2
+        },
+        {
+          "q": "Elles ___ au travail.",
+          "ch": [
+            "suis",
+            "sont",
+            "est"
+          ],
+          "a": 1
+        }
+      ]
+    },
+    {
+      "id": "g07",
+      "lvl": "A1",
+      "title": "Avoir au présent",
+      "explain": "Avoir means to have. Use j’ai, tu as, il a.",
+      "examples": [
+        [
+          "J’ai un rendez-vous demain.",
+          "I have an appointment tomorrow."
+        ]
+      ],
+      "check": [
+        {
+          "q": "J’___ un sac.",
+          "ch": [
+            "as",
+            "a",
+            "ai"
+          ],
+          "a": 2
+        },
+        {
+          "q": "Tu ___ une idée.",
+          "ch": [
+            "avez",
+            "as",
+            "ai"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Il ___ un vélo.",
+          "ch": [
+            "a",
+            "est",
+            "ont"
+          ],
+          "a": 0
+        }
+      ]
+    },
+    {
+      "id": "g08",
+      "lvl": "A1",
+      "title": "Avoir au pluriel",
+      "explain": "Use nous avons, vous avez, ils or elles ont.",
+      "examples": [
+        [
+          "Nous avons assez de temps.",
+          "We have enough time."
+        ]
+      ],
+      "check": [
+        {
+          "q": "Nous ___ faim.",
+          "ch": [
+            "ont",
+            "avons",
+            "avez"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Vous ___ raison.",
+          "ch": [
+            "avez",
+            "avons",
+            "a"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Ils ___ un plan.",
+          "ch": [
+            "sont",
+            "a",
+            "ont"
+          ],
+          "a": 2
+        }
+      ]
+    },
+    {
+      "id": "g09",
+      "lvl": "A1",
+      "title": "L’âge avec avoir",
+      "explain": "In French, use avoir to state age.",
+      "examples": [
+        [
+          "Ma sœur a vingt ans.",
+          "My sister is twenty."
+        ]
+      ],
+      "check": [
+        {
+          "q": "Elle ___ vingt ans.",
+          "ch": [
+            "a",
+            "est",
+            "fait"
+          ],
+          "a": 0
+        },
+        {
+          "q": "J’___ trente ans.",
+          "ch": [
+            "suis",
+            "as",
+            "ai"
+          ],
+          "a": 2
+        },
+        {
+          "q": "Nous avons dix ___.",
+          "ch": [
+            "année",
+            "ans",
+            "âges"
+          ],
+          "a": 1
+        }
+      ]
+    },
+    {
+      "id": "g10",
+      "lvl": "A1",
+      "title": "Les verbes en -er",
+      "explain": "For parler, remove -er and add -e, -es, -e in the singular.",
+      "examples": [
+        [
+          "Tu parles français au bureau.",
+          "You speak French at the office."
+        ]
+      ],
+      "check": [
+        {
+          "q": "Je ___ français.",
+          "ch": [
+            "parles",
+            "parlez",
+            "parle"
+          ],
+          "a": 2
+        },
+        {
+          "q": "Tu ___ vite.",
+          "ch": [
+            "parlons",
+            "parles",
+            "parle"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Elle ___ doucement.",
+          "ch": [
+            "parle",
+            "parlent",
+            "parles"
+          ],
+          "a": 0
+        }
+      ]
+    },
+    {
+      "id": "g11",
+      "lvl": "A1",
+      "title": "Les verbes en -er au pluriel",
+      "explain": "Add -ons, -ez, -ent for nous, vous, ils or elles.",
+      "examples": [
+        [
+          "Nous travaillons le samedi.",
+          "We work on Saturday."
+        ]
+      ],
+      "check": [
+        {
+          "q": "Nous ___ ici.",
+          "ch": [
+            "travaillent",
+            "travaillons",
+            "travaillez"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Vous ___ ensemble.",
+          "ch": [
+            "travaillez",
+            "travaillons",
+            "travaille"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Ils ___ tôt.",
+          "ch": [
+            "travaille",
+            "travaillez",
+            "travaillent"
+          ],
+          "a": 2
+        }
+      ]
+    },
+    {
+      "id": "g12",
+      "lvl": "A1",
+      "title": "Habiter",
+      "explain": "Habiter means to live somewhere. Use à before a city.",
+      "examples": [
+        [
+          "J’habite à Ottawa.",
+          "I live in Ottawa."
+        ]
+      ],
+      "check": [
+        {
+          "q": "J’___ à Ottawa.",
+          "ch": [
+            "habite",
+            "habites",
+            "habitez"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Nous ___ ici.",
+          "ch": [
+            "habite",
+            "habitent",
+            "habitons"
+          ],
+          "a": 2
+        },
+        {
+          "q": "Vous ___ à Montréal.",
+          "ch": [
+            "habites",
+            "habitez",
+            "habitons"
+          ],
+          "a": 1
+        }
+      ]
+    },
+    {
+      "id": "g13",
+      "lvl": "A1",
+      "title": "Les pronoms sujets",
+      "explain": "Il and elle refer to one person or thing. Ils and elles refer to several.",
+      "examples": [
+        [
+          "Marie arrive. Elle est en avance.",
+          "Marie arrives. She is early."
+        ]
+      ],
+      "check": [
+        {
+          "q": "Paul arrive. ___ est prêt.",
+          "ch": [
+            "Elle",
+            "Elles",
+            "Il"
+          ],
+          "a": 2
+        },
+        {
+          "q": "Les filles arrivent. ___ sont ici.",
+          "ch": [
+            "Il",
+            "Elles",
+            "Elle"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Paul et Marie arrivent. ___ sont prêts.",
+          "ch": [
+            "Ils",
+            "Il",
+            "Elle"
+          ],
+          "a": 0
+        }
+      ]
+    },
+    {
+      "id": "g14",
+      "lvl": "A1",
+      "title": "La négation simple",
+      "explain": "Put ne before the verb and pas after it.",
+      "examples": [
+        [
+          "Je ne travaille pas demain.",
+          "I do not work tomorrow."
+        ]
+      ],
+      "check": [
+        {
+          "q": "Je ___ parle pas vite.",
+          "ch": [
+            "non",
+            "ne",
+            "pas"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Elle ne mange ___ ici.",
+          "ch": [
+            "pas",
+            "ne",
+            "non"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Choose the negative sentence.",
+          "ch": [
+            "Je pas pars ne.",
+            "Je ne pas pars.",
+            "Je ne pars pas."
+          ],
+          "a": 2
+        }
+      ]
+    },
+    {
+      "id": "g15",
+      "lvl": "A1",
+      "title": "La négation devant une voyelle",
+      "explain": "Ne becomes n’ before a vowel sound.",
+      "examples": [
+        [
+          "Il n’habite pas ici.",
+          "He does not live here."
+        ]
+      ],
+      "check": [
+        {
+          "q": "Il ___ arrive pas tôt.",
+          "ch": [
+            "n’",
+            "ne pas",
+            "non"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Je ___ aime pas le thé.",
+          "ch": [
+            "ne",
+            "pas",
+            "n’"
+          ],
+          "a": 2
+        },
+        {
+          "q": "Choose the correct sentence.",
+          "ch": [
+            "On n’a faim pas.",
+            "On n’a pas faim.",
+            "On ne a pas faim."
+          ],
+          "a": 1
+        }
+      ]
+    },
+    {
+      "id": "g16",
+      "lvl": "A1",
+      "title": "Un, une, des après pas",
+      "explain": "In most negative sentences, un, une and des become de or d’.",
+      "examples": [
+        [
+          "Je n’ai pas de voiture.",
+          "I do not have a car."
+        ]
+      ],
+      "check": [
+        {
+          "q": "Je n’ai pas ___ voiture.",
+          "ch": [
+            "une",
+            "des",
+            "de"
+          ],
+          "a": 2
+        },
+        {
+          "q": "Il n’a pas ___ enfants.",
+          "ch": [
+            "une",
+            "d’",
+            "des"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Nous ne prenons pas ___ café.",
+          "ch": [
+            "de",
+            "un",
+            "des"
+          ],
+          "a": 0
+        }
+      ]
+    },
+    {
+      "id": "g17",
+      "lvl": "A1",
+      "title": "Une question avec est-ce que",
+      "explain": "Put est-ce que before a statement to ask a yes-or-no question.",
+      "examples": [
+        [
+          "Est-ce que vous avez une minute ?",
+          "Do you have a minute?"
+        ]
+      ],
+      "check": [
+        {
+          "q": "___ vous avez une minute ?",
+          "ch": [
+            "Mais",
+            "Est-ce que",
+            "Parce que"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Est-ce ___ vous venez ?",
+          "ch": [
+            "que",
+            "qui",
+            "de"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Which asks a question?",
+          "ch": [
+            "Vous ne venez pas.",
+            "Vous venez demain.",
+            "Est-ce que vous venez ?"
+          ],
+          "a": 2
+        }
+      ]
+    },
+    {
+      "id": "g18",
+      "lvl": "A1",
+      "title": "Une question avec où",
+      "explain": "Où asks where. With est-ce que, keep the statement order.",
+      "examples": [
+        [
+          "Où est-ce que vous habitez ?",
+          "Where do you live?"
+        ]
+      ],
+      "check": [
+        {
+          "q": "___ habitez-vous ?",
+          "ch": [
+            "Où",
+            "Quand",
+            "Pourquoi"
+          ],
+          "a": 0
+        },
+        {
+          "q": "___ est-ce que vous partez ? (where)",
+          "ch": [
+            "Quand",
+            "Comment",
+            "Où"
+          ],
+          "a": 2
+        },
+        {
+          "q": "Which asks about a place?",
+          "ch": [
+            "Pourquoi restez-vous ?",
+            "Où allez-vous ?",
+            "Quand partez-vous ?"
+          ],
+          "a": 1
+        }
+      ]
+    },
+    {
+      "id": "g19",
+      "lvl": "A1",
+      "title": "Quand et comment",
+      "explain": "Quand asks when. Comment asks how.",
+      "examples": [
+        [
+          "Quand est-ce que vous commencez ?",
+          "When do you start?"
+        ]
+      ],
+      "check": [
+        {
+          "q": "___ partez-vous demain ? (when)",
+          "ch": [
+            "Où",
+            "Comment",
+            "Quand"
+          ],
+          "a": 2
+        },
+        {
+          "q": "___ allez-vous au travail ? (how)",
+          "ch": [
+            "Pourquoi",
+            "Comment",
+            "Quand"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Choose the word for when.",
+          "ch": [
+            "Quand",
+            "Où",
+            "Qui"
+          ],
+          "a": 0
+        }
+      ]
+    },
+    {
+      "id": "g20",
+      "lvl": "A1",
+      "title": "Pourquoi et parce que",
+      "explain": "Pourquoi asks why. Parce que introduces a reason.",
+      "examples": [
+        [
+          "Je reste ici parce que je suis malade.",
+          "I am staying here because I am sick."
+        ]
+      ],
+      "check": [
+        {
+          "q": "___ restez-vous ? (why)",
+          "ch": [
+            "Quand",
+            "Pourquoi",
+            "Parce que"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Je reste ___ je suis malade.",
+          "ch": [
+            "parce que",
+            "pourquoi",
+            "où"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Which gives a reason?",
+          "ch": [
+            "pourquoi",
+            "quand",
+            "parce que"
+          ],
+          "a": 2
+        }
+      ]
+    },
+    {
+      "id": "g21",
+      "lvl": "A1",
+      "title": "Les adjectifs en -e",
+      "explain": "Many adjectives add -e to agree with a feminine noun.",
+      "examples": [
+        [
+          "Une petite chambre est libre.",
+          "A small room is available."
+        ]
+      ],
+      "check": [
+        {
+          "q": "Une ___ chambre (small)",
+          "ch": [
+            "petite",
+            "petit",
+            "petits"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Un ___ sac (small)",
+          "ch": [
+            "petite",
+            "petites",
+            "petit"
+          ],
+          "a": 2
+        },
+        {
+          "q": "Une chaise est ___. (small)",
+          "ch": [
+            "petits",
+            "petite",
+            "petit"
+          ],
+          "a": 1
+        }
+      ]
+    },
+    {
+      "id": "g22",
+      "lvl": "A1",
+      "title": "Les adjectifs au pluriel",
+      "explain": "Many adjectives add -s in the plural.",
+      "examples": [
+        [
+          "Les rues sont longues.",
+          "The streets are long."
+        ]
+      ],
+      "check": [
+        {
+          "q": "Les chambres sont ___. (small)",
+          "ch": [
+            "petite",
+            "petit",
+            "petites"
+          ],
+          "a": 2
+        },
+        {
+          "q": "Des sacs ___. (small)",
+          "ch": [
+            "petite",
+            "petits",
+            "petit"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Les rues sont ___. (long)",
+          "ch": [
+            "longues",
+            "longue",
+            "long"
+          ],
+          "a": 0
+        }
+      ]
+    },
+    {
+      "id": "g23",
+      "lvl": "A1",
+      "title": "Les adjectifs courants",
+      "explain": "Some adjectives change more: beau becomes belle, and nouveau becomes nouvelle.",
+      "examples": [
+        [
+          "C’est une belle journée.",
+          "It is a beautiful day."
+        ]
+      ],
+      "check": [
+        {
+          "q": "Une ___ journée (beautiful)",
+          "ch": [
+            "bel",
+            "belle",
+            "beau"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Une ___ adresse (new)",
+          "ch": [
+            "nouvelle",
+            "nouveau",
+            "nouveaux"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Un ___ quartier (new)",
+          "ch": [
+            "nouvelle",
+            "nouvelles",
+            "nouveau"
+          ],
+          "a": 2
+        }
+      ]
+    },
+    {
+      "id": "g24",
+      "lvl": "A1",
+      "title": "La place des adjectifs",
+      "explain": "Many adjectives follow the noun. Common adjectives such as petit often come first.",
+      "examples": [
+        [
+          "Un petit appartement lumineux.",
+          "A small, bright apartment."
+        ]
+      ],
+      "check": [
+        {
+          "q": "Choose the natural phrase.",
+          "ch": [
+            "un petit appartement",
+            "un appartement petite",
+            "une petit appartement"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Choose the natural phrase.",
+          "ch": [
+            "une rouge voiture",
+            "un voiture rouge",
+            "une voiture rouge"
+          ],
+          "a": 2
+        },
+        {
+          "q": "Choose the natural phrase.",
+          "ch": [
+            "une petit maison",
+            "une petite maison",
+            "un petite maison"
+          ],
+          "a": 1
+        }
+      ]
+    },
+    {
+      "id": "g25",
+      "lvl": "A1",
+      "title": "À et les villes",
+      "explain": "Use à for being in or going to a city.",
+      "examples": [
+        [
+          "Nous allons à Québec.",
+          "We are going to Quebec City."
+        ]
+      ],
+      "check": [
+        {
+          "q": "Je vais ___ Toronto.",
+          "ch": [
+            "en",
+            "au",
+            "à"
+          ],
+          "a": 2
+        },
+        {
+          "q": "Elle habite ___ Montréal.",
+          "ch": [
+            "du",
+            "à",
+            "au"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Nous allons ___ Ottawa.",
+          "ch": [
+            "à",
+            "en",
+            "au"
+          ],
+          "a": 0
+        }
+      ]
+    },
+    {
+      "id": "g26",
+      "lvl": "A1",
+      "title": "Au et aux",
+      "explain": "À + le becomes au. À + les becomes aux.",
+      "examples": [
+        [
+          "Je vais au marché.",
+          "I am going to the market."
+        ]
+      ],
+      "check": [
+        {
+          "q": "Je vais ___ marché.",
+          "ch": [
+            "en",
+            "au",
+            "à le"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Nous allons ___ bureaux.",
+          "ch": [
+            "aux",
+            "au",
+            "à le"
+          ],
+          "a": 0
+        },
+        {
+          "q": "À + le = ___.",
+          "ch": [
+            "du",
+            "aux",
+            "au"
+          ],
+          "a": 2
+        }
+      ]
+    },
+    {
+      "id": "g27",
+      "lvl": "A1",
+      "title": "À la et à l’",
+      "explain": "Keep à la before a feminine noun. Use à l’ before a vowel sound.",
+      "examples": [
+        [
+          "Elle est à la gare.",
+          "She is at the station."
+        ]
+      ],
+      "check": [
+        {
+          "q": "Il est ___ école.",
+          "ch": [
+            "à l’",
+            "au",
+            "à le"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Je vais ___ banque.",
+          "ch": [
+            "au",
+            "aux",
+            "à la"
+          ],
+          "a": 2
+        },
+        {
+          "q": "Nous sommes ___ hôtel.",
+          "ch": [
+            "au",
+            "à l’",
+            "à le"
+          ],
+          "a": 1
+        }
+      ]
+    },
+    {
+      "id": "g28",
+      "lvl": "A1",
+      "title": "En et au pour les pays",
+      "explain": "Use en with most feminine countries and au with many masculine countries.",
+      "examples": [
+        [
+          "Je vis au Canada, mais elle vit en France.",
+          "I live in Canada, but she lives in France."
+        ]
+      ],
+      "check": [
+        {
+          "q": "Il vit ___ Canada.",
+          "ch": [
+            "en",
+            "à",
+            "au"
+          ],
+          "a": 2
+        },
+        {
+          "q": "Elle va ___ France.",
+          "ch": [
+            "aux",
+            "en",
+            "au"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Nous vivons ___ Québec. (province)",
+          "ch": [
+            "au",
+            "en",
+            "à"
+          ],
+          "a": 0
+        }
+      ]
+    },
+    {
+      "id": "g29",
+      "lvl": "A1",
+      "title": "De et les origines",
+      "explain": "Use de for origin. De + le becomes du, and de + les becomes des.",
+      "examples": [
+        [
+          "Je reviens du marché.",
+          "I am coming back from the market."
+        ]
+      ],
+      "check": [
+        {
+          "q": "Je reviens ___ marché.",
+          "ch": [
+            "de le",
+            "du",
+            "au"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Elle vient ___ France.",
+          "ch": [
+            "de",
+            "du",
+            "des"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Il revient ___ États-Unis.",
+          "ch": [
+            "du",
+            "de",
+            "des"
+          ],
+          "a": 2
+        }
+      ]
+    },
+    {
+      "id": "g30",
+      "lvl": "A1",
+      "title": "De devant une voyelle",
+      "explain": "De becomes d’ before a vowel sound.",
+      "examples": [
+        [
+          "Il vient d’Ottawa.",
+          "He comes from Ottawa."
+        ]
+      ],
+      "check": [
+        {
+          "q": "Elle vient ___ Italie.",
+          "ch": [
+            "d’",
+            "de",
+            "du"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Il parle ___ école.",
+          "ch": [
+            "de la",
+            "du",
+            "d’"
+          ],
+          "a": 2
+        },
+        {
+          "q": "Je viens ___ Montréal.",
+          "ch": [
+            "du",
+            "de",
+            "d’"
+          ],
+          "a": 1
+        }
+      ]
+    },
+    {
+      "id": "g31",
+      "lvl": "A1",
+      "title": "Les articles partitifs",
+      "explain": "Use du, de la or de l’ for an unspecified amount of food or drink.",
+      "examples": [
+        [
+          "Je bois de l’eau.",
+          "I drink water."
+        ]
+      ],
+      "check": [
+        {
+          "q": "Je mange ___ pain.",
+          "ch": [
+            "de la",
+            "des",
+            "du"
+          ],
+          "a": 2
+        },
+        {
+          "q": "Elle boit ___ eau.",
+          "ch": [
+            "des",
+            "de l’",
+            "du"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Nous prenons ___ soupe.",
+          "ch": [
+            "de la",
+            "du",
+            "un"
+          ],
+          "a": 0
+        }
+      ]
+    },
+    {
+      "id": "g32",
+      "lvl": "A1",
+      "title": "Les quantités",
+      "explain": "After a quantity, use de or d’ before the noun.",
+      "examples": [
+        [
+          "Un kilo de pommes, s’il vous plaît.",
+          "A kilo of apples, please."
+        ]
+      ],
+      "check": [
+        {
+          "q": "Une tasse ___ thé.",
+          "ch": [
+            "des",
+            "de",
+            "du"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Deux litres ___ eau.",
+          "ch": [
+            "d’",
+            "de",
+            "du"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Beaucoup ___ livres.",
+          "ch": [
+            "des",
+            "du",
+            "de"
+          ],
+          "a": 2
+        }
+      ]
+    },
+    {
+      "id": "g33",
+      "lvl": "A1",
+      "title": "Le passé composé avec avoir",
+      "explain": "Use the present of avoir plus a past participle. Parler becomes parlé.",
+      "examples": [
+        [
+          "J’ai parlé au directeur.",
+          "I spoke to the manager."
+        ]
+      ],
+      "check": [
+        {
+          "q": "J’___ parlé.",
+          "ch": [
+            "ai",
+            "suis",
+            "vais"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Nous avons ___ . (parler)",
+          "ch": [
+            "parler",
+            "parlons",
+            "parlé"
+          ],
+          "a": 2
+        },
+        {
+          "q": "Elle ___ travaillé.",
+          "ch": [
+            "va",
+            "a",
+            "est"
+          ],
+          "a": 1
+        }
+      ]
+    },
+    {
+      "id": "g34",
+      "lvl": "A1",
+      "title": "Le passé composé en -i et -u",
+      "explain": "Finir becomes fini, and vendre becomes vendu. Use avoir with these verbs.",
+      "examples": [
+        [
+          "Nous avons fini le repas.",
+          "We finished the meal."
+        ]
+      ],
+      "check": [
+        {
+          "q": "Elle a ___ . (finir)",
+          "ch": [
+            "finir",
+            "finie",
+            "fini"
+          ],
+          "a": 2
+        },
+        {
+          "q": "Il a ___ son vélo. (vendre)",
+          "ch": [
+            "vend",
+            "vendu",
+            "vendre"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Vous avez ___ . (finir)",
+          "ch": [
+            "fini",
+            "finissez",
+            "finir"
+          ],
+          "a": 0
+        }
+      ]
+    },
+    {
+      "id": "g35",
+      "lvl": "A1",
+      "title": "Les participes irréguliers",
+      "explain": "Some common verbs have irregular participles, such as fait, pris and vu.",
+      "examples": [
+        [
+          "J’ai pris le bus.",
+          "I took the bus."
+        ]
+      ],
+      "check": [
+        {
+          "q": "Il a ___ le bus. (prendre)",
+          "ch": [
+            "prendre",
+            "pris",
+            "prend"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Nous avons ___ un film. (voir)",
+          "ch": [
+            "vu",
+            "voir",
+            "voyons"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Elle a ___ un gâteau. (faire)",
+          "ch": [
+            "faire",
+            "fais",
+            "fait"
+          ],
+          "a": 2
+        }
+      ]
+    },
+    {
+      "id": "g36",
+      "lvl": "A1",
+      "title": "Le passé composé avec être",
+      "explain": "Aller, venir and partir use être in the passé composé. The participle agrees with the subject.",
+      "examples": [
+        [
+          "Elle est partie tôt.",
+          "She left early."
+        ]
+      ],
+      "check": [
+        {
+          "q": "Elle est ___ tôt. (partir)",
+          "ch": [
+            "partie",
+            "parti",
+            "partir"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Il est ___ à pied. (aller)",
+          "ch": [
+            "allée",
+            "aller",
+            "allé"
+          ],
+          "a": 2
+        },
+        {
+          "q": "Elles sont ___ ici. (venir)",
+          "ch": [
+            "venue",
+            "venues",
+            "venu"
+          ],
+          "a": 1
+        }
+      ]
+    },
+    {
+      "id": "g37",
+      "lvl": "A1",
+      "title": "La négation au passé",
+      "explain": "Put ne and pas around the auxiliary verb.",
+      "examples": [
+        [
+          "Je n’ai pas fini.",
+          "I have not finished."
+        ]
+      ],
+      "check": [
+        {
+          "q": "Choose the correct sentence.",
+          "ch": [
+            "Je ne pas ai fini.",
+            "Je ai ne pas fini.",
+            "Je n’ai pas fini."
+          ],
+          "a": 2
+        },
+        {
+          "q": "Elle ___ pas partie.",
+          "ch": [
+            "ne",
+            "n’est",
+            "ne a"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Nous n’avons ___ compris.",
+          "ch": [
+            "pas",
+            "ne",
+            "non"
+          ],
+          "a": 0
+        }
+      ]
+    },
+    {
+      "id": "g38",
+      "lvl": "A1",
+      "title": "Le futur proche",
+      "explain": "Use the present of aller plus an infinitive for a plan or near future.",
+      "examples": [
+        [
+          "Nous allons visiter le musée.",
+          "We are going to visit the museum."
+        ]
+      ],
+      "check": [
+        {
+          "q": "Je vais ___ demain. (travailler)",
+          "ch": [
+            "travaillé",
+            "travailler",
+            "travaille"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Nous ___ partir.",
+          "ch": [
+            "allons",
+            "allez",
+            "vont"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Elle ___ manger.",
+          "ch": [
+            "vas",
+            "vais",
+            "va"
+          ],
+          "a": 2
+        }
+      ]
+    },
+    {
+      "id": "g39",
+      "lvl": "A2",
+      "title": "La négation au futur proche",
+      "explain": "Put ne and pas around the form of aller.",
+      "examples": [
+        [
+          "Je ne vais pas sortir ce soir.",
+          "I am not going out tonight."
+        ]
+      ],
+      "check": [
+        {
+          "q": "Elle ne ___ pas venir.",
+          "ch": [
+            "va",
+            "vais",
+            "vont"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Nous ___ allons pas partir.",
+          "ch": [
+            "ne pas",
+            "non",
+            "n’"
+          ],
+          "a": 2
+        },
+        {
+          "q": "Choose the correct sentence.",
+          "ch": [
+            "Vous allez ne sortir pas.",
+            "Vous n’allez pas sortir.",
+            "Vous ne pas allez sortir."
+          ],
+          "a": 1
+        }
+      ]
+    },
+    {
+      "id": "g40",
+      "lvl": "A2",
+      "title": "Je voudrais",
+      "explain": "Je voudrais means I would like. It is useful for polite requests.",
+      "examples": [
+        [
+          "Je voudrais un billet pour demain.",
+          "I would like a ticket for tomorrow."
+        ]
+      ],
+      "check": [
+        {
+          "q": "Je ___ un billet. (polite)",
+          "ch": [
+            "veux pas",
+            "voulez",
+            "voudrais"
+          ],
+          "a": 2
+        },
+        {
+          "q": "Vous ___ un café ? (polite)",
+          "ch": [
+            "vouloir",
+            "voudriez",
+            "voudrais"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Choose a polite request.",
+          "ch": [
+            "Je voudrais de l’eau.",
+            "Je veux pas eau.",
+            "Je suis de l’eau."
+          ],
+          "a": 0
+        }
+      ]
+    },
+    {
+      "id": "g41",
+      "lvl": "A2",
+      "title": "Pouvoir et devoir",
+      "explain": "Pouvoir expresses ability or permission. Devoir expresses an obligation.",
+      "examples": [
+        [
+          "Vous pouvez entrer. Vous devez attendre ici.",
+          "You may enter. You must wait here."
+        ]
+      ],
+      "check": [
+        {
+          "q": "Vous ___ entrer. (may)",
+          "ch": [
+            "pouvons",
+            "pouvez",
+            "peut"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Je ___ partir. (must)",
+          "ch": [
+            "dois",
+            "doit",
+            "devez"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Nous ___ attendre. (can)",
+          "ch": [
+            "pouvez",
+            "peut",
+            "pouvons"
+          ],
+          "a": 2
+        }
+      ]
+    },
+    {
+      "id": "g42",
+      "lvl": "A2",
+      "title": "Les pronoms compléments",
+      "explain": "Le, la and les can replace a direct object before a conjugated verb.",
+      "examples": [
+        [
+          "Je regarde le film. Je le regarde.",
+          "I watch the film. I watch it."
+        ]
+      ],
+      "check": [
+        {
+          "q": "Je vois la voiture. Je ___ vois.",
+          "ch": [
+            "la",
+            "le",
+            "les"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Il prend les clés. Il ___ prend.",
+          "ch": [
+            "la",
+            "le",
+            "les"
+          ],
+          "a": 2
+        },
+        {
+          "q": "Tu lis le livre. Tu ___ lis.",
+          "ch": [
+            "les",
+            "le",
+            "la"
+          ],
+          "a": 1
+        }
+      ]
+    },
+    {
+      "id": "g43",
+      "lvl": "A2",
+      "title": "Le pronom y",
+      "explain": "Y often replaces a place introduced by à, en or dans.",
+      "examples": [
+        [
+          "Je vais à la bibliothèque. J’y vais.",
+          "I go to the library. I go there."
+        ]
+      ],
+      "check": [
+        {
+          "q": "Je vais au parc. J’___ vais.",
+          "ch": [
+            "en",
+            "le",
+            "y"
+          ],
+          "a": 2
+        },
+        {
+          "q": "Elle habite à Toronto. Elle ___ habite.",
+          "ch": [
+            "la",
+            "y",
+            "en"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Nous allons à la gare. Nous ___ allons.",
+          "ch": [
+            "y",
+            "en",
+            "les"
+          ],
+          "a": 0
+        }
+      ]
+    },
+    {
+      "id": "g44",
+      "lvl": "A2",
+      "title": "Le pronom en",
+      "explain": "En often replaces a phrase with de or an amount. Keep the number if there is one.",
+      "examples": [
+        [
+          "J’ai trois pommes. J’en ai trois.",
+          "I have three apples. I have three of them."
+        ]
+      ],
+      "check": [
+        {
+          "q": "J’___ ai trois. (apples)",
+          "ch": [
+            "le",
+            "en",
+            "y"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Tu veux du thé ? Oui, j’___ veux.",
+          "ch": [
+            "en",
+            "y",
+            "la"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Il revient de la gare. Il ___ revient.",
+          "ch": [
+            "y",
+            "le",
+            "en"
+          ],
+          "a": 2
+        }
+      ]
+    },
+    {
+      "id": "g45",
+      "lvl": "A2",
+      "title": "Les comparatifs",
+      "explain": "Use plus, moins or aussi before an adjective, followed by que for the comparison.",
+      "examples": [
+        [
+          "Ce bus est plus rapide que le train.",
+          "This bus is faster than the train."
+        ]
+      ],
+      "check": [
+        {
+          "q": "Plus grand ___ moi.",
+          "ch": [
+            "que",
+            "de",
+            "à"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Aussi calme ___ la salle.",
+          "ch": [
+            "de",
+            "en",
+            "que"
+          ],
+          "a": 2
+        },
+        {
+          "q": "Less expensive = ___.",
+          "ch": [
+            "aussi cher",
+            "moins cher",
+            "plus cher"
+          ],
+          "a": 1
+        }
+      ]
+    },
+    {
+      "id": "g46",
+      "lvl": "A2",
+      "title": "Le superlatif",
+      "explain": "Use le, la or les plus or moins with an adjective to compare within a group.",
+      "examples": [
+        [
+          "C’est la rue la plus calme.",
+          "It is the quietest street."
+        ]
+      ],
+      "check": [
+        {
+          "q": "La rue ___ plus calme.",
+          "ch": [
+            "le",
+            "les",
+            "la"
+          ],
+          "a": 2
+        },
+        {
+          "q": "Le bus ___ moins cher.",
+          "ch": [
+            "les",
+            "le",
+            "la"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Les salles ___ plus grandes.",
+          "ch": [
+            "les",
+            "le",
+            "la"
+          ],
+          "a": 0
+        }
+      ]
+    },
+    {
+      "id": "g47",
+      "lvl": "A2",
+      "title": "Le passé récent",
+      "explain": "Venir de plus an infinitive means to have just done something.",
+      "examples": [
+        [
+          "Je viens de terminer.",
+          "I have just finished."
+        ]
+      ],
+      "check": [
+        {
+          "q": "Nous ___ de finir.",
+          "ch": [
+            "vient",
+            "venons",
+            "venez"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Elle vient ___ arriver.",
+          "ch": [
+            "d’",
+            "de",
+            "à"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Je viens de ___ .",
+          "ch": [
+            "parti",
+            "pars",
+            "partir"
+          ],
+          "a": 2
+        }
+      ]
+    },
+    {
+      "id": "g48",
+      "lvl": "A2",
+      "title": "Les verbes réfléchis",
+      "explain": "With se lever, use me, te, se, nous, vous, se before the verb.",
+      "examples": [
+        [
+          "Je me lève à sept heures.",
+          "I get up at seven."
+        ]
+      ],
+      "check": [
+        {
+          "q": "Tu ___ lèves tôt.",
+          "ch": [
+            "te",
+            "me",
+            "se"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Elle ___ lève tôt.",
+          "ch": [
+            "te",
+            "me",
+            "se"
+          ],
+          "a": 2
+        },
+        {
+          "q": "Nous ___ levons tôt.",
+          "ch": [
+            "se",
+            "nous",
+            "vous"
+          ],
+          "a": 1
+        }
+      ]
+    },
+    {
+      "id": "g49",
+      "lvl": "A2",
+      "title": "Le conditionnel de politesse",
+      "explain": "The conditional can make requests softer. Use pourriez with vous and pourriez-vous for a question.",
+      "examples": [
+        [
+          "Pourriez-vous répéter ?",
+          "Could you repeat?"
+        ]
+      ],
+      "check": [
+        {
+          "q": "___-vous répéter ?",
+          "ch": [
+            "Pourrais",
+            "Peut",
+            "Pourriez"
+          ],
+          "a": 2
+        },
+        {
+          "q": "Je ___ demander un renseignement.",
+          "ch": [
+            "voulez",
+            "voudrais",
+            "voudrait"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Vous ___ attendre ici ? (polite)",
+          "ch": [
+            "pourriez",
+            "pourrais",
+            "pouvait"
+          ],
+          "a": 0
+        }
+      ]
+    },
+    {
+      "id": "g50",
+      "lvl": "A2",
+      "title": "L’imparfait pour une habitude",
+      "explain": "Use the imparfait for a past habit or background. Nous parlons gives the stem parl-.",
+      "examples": [
+        [
+          "Je parlais souvent français à la maison.",
+          "I often spoke French at home."
+        ]
+      ],
+      "check": [
+        {
+          "q": "Je ___ souvent. (parler)",
+          "ch": [
+            "parlé",
+            "parlais",
+            "parle"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Nous ___ ici. (habiter, past habit)",
+          "ch": [
+            "habitions",
+            "habitons",
+            "habitez"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Il ___ froid. (faire, past background)",
+          "ch": [
+            "fait",
+            "fera",
+            "faisait"
+          ],
+          "a": 2
+        }
+      ]
+    },
+    {
+      "id": "g51",
+      "lvl": "A2",
+      "title": "Relier deux idées",
+      "explain": "Mais contrasts ideas. Donc introduces a result.",
+      "examples": [
+        [
+          "Il pleut, donc je prends le bus.",
+          "It is raining, so I am taking the bus."
+        ]
+      ],
+      "check": [
+        {
+          "q": "Il pleut, ___ je prends le bus.",
+          "ch": [
+            "donc",
+            "mais",
+            "ou"
+          ],
+          "a": 0
+        },
+        {
+          "q": "C’est petit, ___ c’est pratique.",
+          "ch": [
+            "donc",
+            "car",
+            "mais"
+          ],
+          "a": 2
+        },
+        {
+          "q": "Je rentre ___ je suis fatigué.",
+          "ch": [
+            "ou",
+            "parce que",
+            "mais"
+          ],
+          "a": 1
+        }
+      ]
+    },
+    {
+      "id": "g52",
+      "lvl": "A2",
+      "title": "Donner son avis",
+      "explain": "Use je pense que or à mon avis to introduce an opinion.",
+      "examples": [
+        [
+          "À mon avis, le quartier est agréable.",
+          "In my opinion, the neighborhood is pleasant."
+        ]
+      ],
+      "check": [
+        {
+          "q": "___ mon avis",
+          "ch": [
+            "De",
+            "En",
+            "À"
+          ],
+          "a": 2
+        },
+        {
+          "q": "Je pense ___ vous avez raison.",
+          "ch": [
+            "de",
+            "que",
+            "où"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Which means in my opinion?",
+          "ch": [
+            "à mon avis",
+            "tout de suite",
+            "par exemple"
+          ],
+          "a": 0
+        }
+      ]
+    },
+    {
+      "id": "g53",
+      "lvl": "A2",
+      "title": "Les pronoms relatifs qui et que",
+      "explain": "Qui is the subject of the relative clause. Que is its direct object.",
+      "examples": [
+        [
+          "Voici le livre que je lis.",
+          "Here is the book that I am reading."
+        ]
+      ],
+      "check": [
+        {
+          "q": "La femme ___ travaille ici.",
+          "ch": [
+            "où",
+            "qui",
+            "que"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Le livre ___ je lis.",
+          "ch": [
+            "que",
+            "qui",
+            "dont"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Le bus ___ arrive est plein.",
+          "ch": [
+            "que",
+            "où",
+            "qui"
+          ],
+          "a": 2
+        }
+      ]
+    },
+    {
+      "id": "g54",
+      "lvl": "A2",
+      "title": "Les heures et les rendez-vous",
+      "explain": "Use à for a specific time. Use de and à for a time range.",
+      "examples": [
+        [
+          "Le cours commence à neuf heures.",
+          "Class starts at nine."
+        ]
+      ],
+      "check": [
+        {
+          "q": "Le cours commence ___ neuf heures.",
+          "ch": [
+            "à",
+            "en",
+            "de"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Je travaille ___ huit à quatre heures.",
+          "ch": [
+            "à",
+            "en",
+            "de"
+          ],
+          "a": 2
+        },
+        {
+          "q": "Le rendez-vous est ___ dix heures.",
+          "ch": [
+            "en",
+            "à",
+            "au"
+          ],
+          "a": 1
+        }
+      ]
+    },
+    {
+      "id": "g55",
+      "lvl": "A2",
+      "title": "Si et une condition possible",
+      "explain": "For a possible future condition, use si with the present, then the present or future in the result.",
+      "examples": [
+        [
+          "Si vous avez le temps, appelez-moi.",
+          "If you have time, call me."
+        ]
+      ],
+      "check": [
+        {
+          "q": "Si vous ___ le temps, appelez-moi.",
+          "ch": [
+            "aurez",
+            "avoir",
+            "avez"
+          ],
+          "a": 2
+        },
+        {
+          "q": "Si je peux, je ___ demain.",
+          "ch": [
+            "venu",
+            "viendrai",
+            "venir"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Si elle ___ ici, dites-le-moi.",
+          "ch": [
+            "est",
+            "être",
+            "sera"
+          ],
+          "a": 0
+        }
+      ]
+    },
+    {
+      "id": "g56",
+      "lvl": "A2",
+      "title": "Exprimer un but",
+      "explain": "Use pour plus an infinitive to express a purpose.",
+      "examples": [
+        [
+          "Je prends des notes pour mieux comprendre.",
+          "I take notes to understand better."
+        ]
+      ],
+      "check": [
+        {
+          "q": "Je viens ___ apprendre.",
+          "ch": [
+            "donc",
+            "pour",
+            "mais"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Elle économise pour ___ un vélo.",
+          "ch": [
+            "acheter",
+            "achète",
+            "acheté"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Choose to understand better.",
+          "ch": [
+            "mais comprendre",
+            "donc compris",
+            "pour mieux comprendre"
+          ],
+          "a": 2
+        }
+      ]
+    },
+    {
+      "id": "g57",
+      "lvl": "A2",
+      "title": "Organiser un récit",
+      "explain": "Use d’abord, ensuite and enfin to order events.",
+      "examples": [
+        [
+          "D’abord, je prépare le repas. Ensuite, je mange.",
+          "First I prepare the meal. Then I eat."
+        ]
+      ],
+      "check": [
+        {
+          "q": "___, je prépare le repas. (first)",
+          "ch": [
+            "D’abord",
+            "Enfin",
+            "Pourtant"
+          ],
+          "a": 0
+        },
+        {
+          "q": "___, je mange. (then)",
+          "ch": [
+            "Mais",
+            "Parce que",
+            "Ensuite"
+          ],
+          "a": 2
+        },
+        {
+          "q": "___, je range la cuisine. (finally)",
+          "ch": [
+            "Ou",
+            "Enfin",
+            "Donc"
+          ],
+          "a": 1
+        }
+      ]
+    },
+    {
+      "id": "g58",
+      "lvl": "A2",
+      "title": "Accorder le participe avec être",
+      "explain": "With être, the past participle generally agrees in gender and number with the subject.",
+      "examples": [
+        [
+          "Marie et Léa sont arrivées ensemble.",
+          "Marie and Léa arrived together."
+        ]
+      ],
+      "check": [
+        {
+          "q": "Elles sont ___. (arriver)",
+          "ch": [
+            "arrivé",
+            "arrivés",
+            "arrivées"
+          ],
+          "a": 2
+        },
+        {
+          "q": "Il est ___. (partir)",
+          "ch": [
+            "parties",
+            "parti",
+            "partie"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Elle est ___. (venue)",
+          "ch": [
+            "venue",
+            "venu",
+            "venus"
+          ],
+          "a": 0
+        }
+      ]
+    },
+    {
+      "id": "g59",
+      "lvl": "A2",
+      "title": "Le contraste avec pourtant",
+      "explain": "Pourtant introduces a result that surprises us. Cependant can introduce a contrast.",
+      "examples": [
+        [
+          "Il fait froid. Pourtant, nous sortons.",
+          "It is cold. Yet we are going out."
+        ]
+      ],
+      "check": [
+        {
+          "q": "Il fait froid. ___, nous sortons.",
+          "ch": [
+            "D’abord",
+            "Pourtant",
+            "Parce que"
+          ],
+          "a": 1
+        },
+        {
+          "q": "___, le prix reste élevé. (however)",
+          "ch": [
+            "Cependant",
+            "Ensuite",
+            "Puis"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Which expresses contrast?",
+          "ch": [
+            "d’abord",
+            "ensuite",
+            "pourtant"
+          ],
+          "a": 2
+        }
+      ]
+    },
+    {
+      "id": "g60",
+      "lvl": "A2",
+      "title": "Le discours rapporté simple",
+      "explain": "Use dire que to report a statement. Que becomes qu’ before a vowel.",
+      "examples": [
+        [
+          "Elle dit qu’elle est prête.",
+          "She says that she is ready."
+        ]
+      ],
+      "check": [
+        {
+          "q": "Il dit ___ il arrive.",
+          "ch": [
+            "qu’",
+            "que",
+            "qui"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Elle dit ___ vous avez raison.",
+          "ch": [
+            "qu’",
+            "qui",
+            "que"
+          ],
+          "a": 2
+        },
+        {
+          "q": "Nous ___ que c’est utile.",
+          "ch": [
+            "dites",
+            "disons",
+            "dit"
+          ],
+          "a": 1
+        }
+      ]
+    },
+    {
+      "id": "g61",
+      "lvl": "A2",
+      "title": "Faire une demande formelle",
+      "explain": "Je vous écris pour introduces the purpose of a formal message. Use vous consistently.",
+      "examples": [
+        [
+          "Je vous écris pour demander un renseignement.",
+          "I am writing to ask for information."
+        ]
+      ],
+      "check": [
+        {
+          "q": "Je vous ___ pour demander un renseignement.",
+          "ch": [
+            "écrit",
+            "écrivez",
+            "écris"
+          ],
+          "a": 2
+        },
+        {
+          "q": "Pourriez-___ m’aider ?",
+          "ch": [
+            "nous",
+            "vous",
+            "tu"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Choose a formal greeting.",
+          "ch": [
+            "Madame, Monsieur,",
+            "Salut toi !",
+            "Coucou !"
+          ],
+          "a": 0
+        }
+      ]
+    },
+    {
+      "id": "g62",
+      "lvl": "A2",
+      "title": "Réviser les temps",
+      "explain": "Use the present for now, the passé composé for a completed event and aller plus infinitive for a plan.",
+      "examples": [
+        [
+          "Hier, j’ai travaillé. Demain, je vais me reposer.",
+          "Yesterday I worked. Tomorrow I am going to rest."
+        ]
+      ],
+      "check": [
+        {
+          "q": "Hier, j’___ travaillé.",
+          "ch": [
+            "suis",
+            "ai",
+            "vais"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Demain, je vais ___ .",
+          "ch": [
+            "partir",
+            "parti",
+            "pars"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Maintenant, nous ___ ici.",
+          "ch": [
+            "été",
+            "aller",
+            "sommes"
+          ],
+          "a": 2
+        }
+      ]
+    }
+  ]
+}

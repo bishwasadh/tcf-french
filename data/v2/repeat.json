@@ -1,0 +1,1432 @@
+{
+  "sentences": [
+    {
+      "id": "r001",
+      "lvl": "A1",
+      "fr": "Je travaille le lundi.",
+      "en": "I work on Mondays.",
+      "topic": "work"
+    },
+    {
+      "id": "r002",
+      "lvl": "A1",
+      "fr": "Mon bureau est au deuxième étage.",
+      "en": "My office is on the second floor.",
+      "topic": "work"
+    },
+    {
+      "id": "r003",
+      "lvl": "A1",
+      "fr": "Voici ma collègue Léa.",
+      "en": "This is my coworker Léa.",
+      "topic": "work"
+    },
+    {
+      "id": "r004",
+      "lvl": "A1",
+      "fr": "La réunion commence à neuf heures.",
+      "en": "The meeting starts at nine.",
+      "topic": "work"
+    },
+    {
+      "id": "r005",
+      "lvl": "A1",
+      "fr": "Je prends une pause à midi.",
+      "en": "I take a break at noon.",
+      "topic": "work"
+    },
+    {
+      "id": "r006",
+      "lvl": "A1",
+      "fr": "Vous avez un courriel.",
+      "en": "You have an email.",
+      "topic": "work"
+    },
+    {
+      "id": "r007",
+      "lvl": "A1",
+      "fr": "Le patron est dans son bureau.",
+      "en": "The boss is in the office.",
+      "topic": "work"
+    },
+    {
+      "id": "r008",
+      "lvl": "A1",
+      "fr": "Je cherche un stylo.",
+      "en": "I am looking for a pen.",
+      "topic": "work"
+    },
+    {
+      "id": "r009",
+      "lvl": "A1",
+      "fr": "Nous parlons français ici.",
+      "en": "We speak French here.",
+      "topic": "work"
+    },
+    {
+      "id": "r010",
+      "lvl": "A1",
+      "fr": "Je finis à cinq heures.",
+      "en": "I finish at five.",
+      "topic": "work"
+    },
+    {
+      "id": "r011",
+      "lvl": "A1",
+      "fr": "Mon sac est sous la table.",
+      "en": "My bag is under the table.",
+      "topic": "work"
+    },
+    {
+      "id": "r012",
+      "lvl": "A1",
+      "fr": "Je vais au travail en bus.",
+      "en": "I go to work by bus.",
+      "topic": "work"
+    },
+    {
+      "id": "r013",
+      "lvl": "A1",
+      "fr": "Elle prépare un café.",
+      "en": "She is making coffee.",
+      "topic": "work"
+    },
+    {
+      "id": "r014",
+      "lvl": "A1",
+      "fr": "Nous avons une petite équipe.",
+      "en": "We have a small team.",
+      "topic": "work"
+    },
+    {
+      "id": "r015",
+      "lvl": "A1",
+      "fr": "Vous pouvez entrer.",
+      "en": "You may come in.",
+      "topic": "work"
+    },
+    {
+      "id": "r016",
+      "lvl": "A1",
+      "fr": "Le cours est demain.",
+      "en": "The class is tomorrow.",
+      "topic": "work"
+    },
+    {
+      "id": "r017",
+      "lvl": "A1",
+      "fr": "J’écoute une question.",
+      "en": "I listen to a question.",
+      "topic": "work"
+    },
+    {
+      "id": "r018",
+      "lvl": "A1",
+      "fr": "Je note votre nom.",
+      "en": "I write down your name.",
+      "topic": "work"
+    },
+    {
+      "id": "r019",
+      "lvl": "A1",
+      "fr": "J’habite à Ottawa.",
+      "en": "I live in Ottawa.",
+      "topic": "home"
+    },
+    {
+      "id": "r020",
+      "lvl": "A1",
+      "fr": "Ma chambre est petite.",
+      "en": "My bedroom is small.",
+      "topic": "home"
+    },
+    {
+      "id": "r021",
+      "lvl": "A1",
+      "fr": "La porte est ouverte.",
+      "en": "The door is open.",
+      "topic": "home"
+    },
+    {
+      "id": "r022",
+      "lvl": "A1",
+      "fr": "Voici les clés.",
+      "en": "Here are the keys.",
+      "topic": "home"
+    },
+    {
+      "id": "r023",
+      "lvl": "A1",
+      "fr": "Le chat est sur le lit.",
+      "en": "The cat is on the bed.",
+      "topic": "home"
+    },
+    {
+      "id": "r024",
+      "lvl": "A1",
+      "fr": "Nous avons deux chaises.",
+      "en": "We have two chairs.",
+      "topic": "home"
+    },
+    {
+      "id": "r025",
+      "lvl": "A1",
+      "fr": "La cuisine est à droite.",
+      "en": "The kitchen is on the right.",
+      "topic": "home"
+    },
+    {
+      "id": "r026",
+      "lvl": "A1",
+      "fr": "Il fait froid dehors.",
+      "en": "It is cold outside.",
+      "topic": "home"
+    },
+    {
+      "id": "r027",
+      "lvl": "A1",
+      "fr": "Je ferme la fenêtre.",
+      "en": "I close the window.",
+      "topic": "home"
+    },
+    {
+      "id": "r028",
+      "lvl": "A1",
+      "fr": "Le loyer est cher.",
+      "en": "The rent is expensive.",
+      "topic": "home"
+    },
+    {
+      "id": "r029",
+      "lvl": "A1",
+      "fr": "Il y a un balcon.",
+      "en": "There is a balcony.",
+      "topic": "home"
+    },
+    {
+      "id": "r030",
+      "lvl": "A1",
+      "fr": "Ma voisine est ici.",
+      "en": "My neighbor is here.",
+      "topic": "home"
+    },
+    {
+      "id": "r031",
+      "lvl": "A1",
+      "fr": "Je range mon manteau.",
+      "en": "I put away my coat.",
+      "topic": "home"
+    },
+    {
+      "id": "r032",
+      "lvl": "A1",
+      "fr": "Le salon est calme.",
+      "en": "The living room is quiet.",
+      "topic": "home"
+    },
+    {
+      "id": "r033",
+      "lvl": "A1",
+      "fr": "Je cherche mon téléphone.",
+      "en": "I am looking for my phone.",
+      "topic": "home"
+    },
+    {
+      "id": "r034",
+      "lvl": "A1",
+      "fr": "La lampe est allumée.",
+      "en": "The lamp is on.",
+      "topic": "home"
+    },
+    {
+      "id": "r035",
+      "lvl": "A1",
+      "fr": "Nous mangeons à la maison.",
+      "en": "We eat at home.",
+      "topic": "home"
+    },
+    {
+      "id": "r036",
+      "lvl": "A1",
+      "fr": "La salle de bains est libre.",
+      "en": "The bathroom is free.",
+      "topic": "home"
+    },
+    {
+      "id": "r037",
+      "lvl": "A1",
+      "fr": "Je voudrais un thé.",
+      "en": "I would like tea.",
+      "topic": "food"
+    },
+    {
+      "id": "r038",
+      "lvl": "A1",
+      "fr": "Elle boit de l’eau.",
+      "en": "She drinks water.",
+      "topic": "food"
+    },
+    {
+      "id": "r039",
+      "lvl": "A1",
+      "fr": "Nous achetons du pain.",
+      "en": "We buy bread.",
+      "topic": "food"
+    },
+    {
+      "id": "r040",
+      "lvl": "A1",
+      "fr": "Le lait est dans le frigo.",
+      "en": "The milk is in the fridge.",
+      "topic": "food"
+    },
+    {
+      "id": "r041",
+      "lvl": "A1",
+      "fr": "Tu aimes les pommes.",
+      "en": "You like apples.",
+      "topic": "food"
+    },
+    {
+      "id": "r042",
+      "lvl": "A1",
+      "fr": "La soupe est chaude.",
+      "en": "The soup is hot.",
+      "topic": "food"
+    },
+    {
+      "id": "r043",
+      "lvl": "A1",
+      "fr": "Je prends une salade.",
+      "en": "I will have a salad.",
+      "topic": "food"
+    },
+    {
+      "id": "r044",
+      "lvl": "A1",
+      "fr": "Il manque du sel.",
+      "en": "We are out of salt.",
+      "topic": "food"
+    },
+    {
+      "id": "r045",
+      "lvl": "A1",
+      "fr": "Le marché ouvre à huit heures.",
+      "en": "The market opens at eight.",
+      "topic": "food"
+    },
+    {
+      "id": "r046",
+      "lvl": "A1",
+      "fr": "Deux cafés, s’il vous plaît.",
+      "en": "Two coffees, please.",
+      "topic": "food"
+    },
+    {
+      "id": "r047",
+      "lvl": "A1",
+      "fr": "Je coupe une tomate.",
+      "en": "I cut a tomato.",
+      "topic": "food"
+    },
+    {
+      "id": "r048",
+      "lvl": "A1",
+      "fr": "Vous voulez du riz ?",
+      "en": "Would you like rice?",
+      "topic": "food"
+    },
+    {
+      "id": "r049",
+      "lvl": "A1",
+      "fr": "Le fromage est bon.",
+      "en": "The cheese is good.",
+      "topic": "food"
+    },
+    {
+      "id": "r050",
+      "lvl": "A1",
+      "fr": "Nous faisons le dîner.",
+      "en": "We make dinner.",
+      "topic": "food"
+    },
+    {
+      "id": "r051",
+      "lvl": "A1",
+      "fr": "Elle mange une poire.",
+      "en": "She eats a pear.",
+      "topic": "food"
+    },
+    {
+      "id": "r052",
+      "lvl": "A1",
+      "fr": "Je paie à la caisse.",
+      "en": "I pay at the checkout.",
+      "topic": "food"
+    },
+    {
+      "id": "r053",
+      "lvl": "A1",
+      "fr": "La tasse est sur la table.",
+      "en": "The cup is on the table.",
+      "topic": "food"
+    },
+    {
+      "id": "r054",
+      "lvl": "A1",
+      "fr": "Le jus est froid.",
+      "en": "The juice is cold.",
+      "topic": "food"
+    },
+    {
+      "id": "r055",
+      "lvl": "A1",
+      "fr": "Où est la gare ?",
+      "en": "Where is the station?",
+      "topic": "travel"
+    },
+    {
+      "id": "r056",
+      "lvl": "A1",
+      "fr": "Je vais à Montréal.",
+      "en": "I am going to Montreal.",
+      "topic": "travel"
+    },
+    {
+      "id": "r057",
+      "lvl": "A1",
+      "fr": "Le bus arrive bientôt.",
+      "en": "The bus is arriving soon.",
+      "topic": "travel"
+    },
+    {
+      "id": "r058",
+      "lvl": "A1",
+      "fr": "J’ai un billet de train.",
+      "en": "I have a train ticket.",
+      "topic": "travel"
+    },
+    {
+      "id": "r059",
+      "lvl": "A1",
+      "fr": "Nous partons demain.",
+      "en": "We leave tomorrow.",
+      "topic": "travel"
+    },
+    {
+      "id": "r060",
+      "lvl": "A1",
+      "fr": "Le métro est rapide.",
+      "en": "The subway is fast.",
+      "topic": "travel"
+    },
+    {
+      "id": "r061",
+      "lvl": "A1",
+      "fr": "Je prends un taxi.",
+      "en": "I take a taxi.",
+      "topic": "travel"
+    },
+    {
+      "id": "r062",
+      "lvl": "A1",
+      "fr": "Mon sac est lourd.",
+      "en": "My bag is heavy.",
+      "topic": "travel"
+    },
+    {
+      "id": "r063",
+      "lvl": "A1",
+      "fr": "La rue est à gauche.",
+      "en": "The street is on the left.",
+      "topic": "travel"
+    },
+    {
+      "id": "r064",
+      "lvl": "A1",
+      "fr": "Vous allez où ?",
+      "en": "Where are you going?",
+      "topic": "travel"
+    },
+    {
+      "id": "r065",
+      "lvl": "A1",
+      "fr": "Le train est à quai.",
+      "en": "The train is at the platform.",
+      "topic": "travel"
+    },
+    {
+      "id": "r066",
+      "lvl": "A1",
+      "fr": "Je marche jusqu’au parc.",
+      "en": "I walk to the park.",
+      "topic": "travel"
+    },
+    {
+      "id": "r067",
+      "lvl": "A1",
+      "fr": "Il neige ce matin.",
+      "en": "It is snowing this morning.",
+      "topic": "travel"
+    },
+    {
+      "id": "r068",
+      "lvl": "A1",
+      "fr": "Nous attendons ici.",
+      "en": "We wait here.",
+      "topic": "travel"
+    },
+    {
+      "id": "r069",
+      "lvl": "A1",
+      "fr": "Voici mon passeport.",
+      "en": "Here is my passport.",
+      "topic": "travel"
+    },
+    {
+      "id": "r070",
+      "lvl": "A1",
+      "fr": "La route est longue.",
+      "en": "The road is long.",
+      "topic": "travel"
+    },
+    {
+      "id": "r071",
+      "lvl": "A1",
+      "fr": "Je loue un vélo.",
+      "en": "I rent a bicycle.",
+      "topic": "travel"
+    },
+    {
+      "id": "r072",
+      "lvl": "A1",
+      "fr": "Le vol part à midi.",
+      "en": "The flight leaves at noon.",
+      "topic": "travel"
+    },
+    {
+      "id": "r073",
+      "lvl": "A2",
+      "fr": "Je voudrais prendre rendez-vous à la clinique.",
+      "en": "I would like to make an appointment at the clinic.",
+      "topic": "health"
+    },
+    {
+      "id": "r074",
+      "lvl": "A2",
+      "fr": "J’ai mal à la tête depuis ce matin.",
+      "en": "I have had a headache since this morning.",
+      "topic": "health"
+    },
+    {
+      "id": "r075",
+      "lvl": "A2",
+      "fr": "Est-ce que vous avez de la fièvre ?",
+      "en": "Do you have a fever?",
+      "topic": "health"
+    },
+    {
+      "id": "r076",
+      "lvl": "A2",
+      "fr": "La pharmacie ferme à six heures.",
+      "en": "The pharmacy closes at six.",
+      "topic": "health"
+    },
+    {
+      "id": "r077",
+      "lvl": "A2",
+      "fr": "Je dois boire plus d’eau.",
+      "en": "I need to drink more water.",
+      "topic": "health"
+    },
+    {
+      "id": "r078",
+      "lvl": "A2",
+      "fr": "Mon rendez-vous a été déplacé à jeudi.",
+      "en": "My appointment was moved to Thursday.",
+      "topic": "health"
+    },
+    {
+      "id": "r079",
+      "lvl": "A2",
+      "fr": "Elle s’est reposée après le travail.",
+      "en": "She rested after work.",
+      "topic": "health"
+    },
+    {
+      "id": "r080",
+      "lvl": "A2",
+      "fr": "Je voudrais parler à une pharmacienne.",
+      "en": "I would like to speak to a pharmacist.",
+      "topic": "health"
+    },
+    {
+      "id": "r081",
+      "lvl": "A2",
+      "fr": "J’ai oublié mon ordonnance à la maison.",
+      "en": "I forgot my prescription at home.",
+      "topic": "health"
+    },
+    {
+      "id": "r082",
+      "lvl": "A2",
+      "fr": "Le médecin me reçoit demain matin.",
+      "en": "The doctor is seeing me tomorrow morning.",
+      "topic": "health"
+    },
+    {
+      "id": "r083",
+      "lvl": "A2",
+      "fr": "Je ne peux pas venir cet après-midi.",
+      "en": "I cannot come this afternoon.",
+      "topic": "health"
+    },
+    {
+      "id": "r084",
+      "lvl": "A2",
+      "fr": "La salle d’attente est au rez-de-chaussée.",
+      "en": "The waiting room is on the ground floor.",
+      "topic": "health"
+    },
+    {
+      "id": "r085",
+      "lvl": "A2",
+      "fr": "Nous avons appelé la clinique hier.",
+      "en": "We called the clinic yesterday.",
+      "topic": "health"
+    },
+    {
+      "id": "r086",
+      "lvl": "A2",
+      "fr": "Il a pris une journée de congé.",
+      "en": "He took a day off.",
+      "topic": "health"
+    },
+    {
+      "id": "r087",
+      "lvl": "A2",
+      "fr": "Je me sens mieux aujourd’hui.",
+      "en": "I feel better today.",
+      "topic": "health"
+    },
+    {
+      "id": "r088",
+      "lvl": "A2",
+      "fr": "Mon frère a un rendez-vous chez le dentiste.",
+      "en": "My brother has a dentist appointment.",
+      "topic": "health"
+    },
+    {
+      "id": "r089",
+      "lvl": "A2",
+      "fr": "Elle marche un peu chaque jour.",
+      "en": "She walks a little every day.",
+      "topic": "health"
+    },
+    {
+      "id": "r090",
+      "lvl": "A2",
+      "fr": "Je voudrais connaître les heures d’ouverture.",
+      "en": "I would like to know the opening hours.",
+      "topic": "health"
+    },
+    {
+      "id": "r091",
+      "lvl": "A2",
+      "fr": "Est-ce que cette veste existe en bleu ?",
+      "en": "Does this jacket come in blue?",
+      "topic": "shopping"
+    },
+    {
+      "id": "r092",
+      "lvl": "A2",
+      "fr": "Je cherche une paire de chaussures pour l’hiver.",
+      "en": "I am looking for winter shoes.",
+      "topic": "shopping"
+    },
+    {
+      "id": "r093",
+      "lvl": "A2",
+      "fr": "Le prix est affiché sur la boîte.",
+      "en": "The price is shown on the box.",
+      "topic": "shopping"
+    },
+    {
+      "id": "r094",
+      "lvl": "A2",
+      "fr": "J’ai gardé le reçu dans mon sac.",
+      "en": "I kept the receipt in my bag.",
+      "topic": "shopping"
+    },
+    {
+      "id": "r095",
+      "lvl": "A2",
+      "fr": "Puis-je payer par carte ?",
+      "en": "May I pay by card?",
+      "topic": "shopping"
+    },
+    {
+      "id": "r096",
+      "lvl": "A2",
+      "fr": "Ce chandail est trop grand pour moi.",
+      "en": "This sweater is too big for me.",
+      "topic": "shopping"
+    },
+    {
+      "id": "r097",
+      "lvl": "A2",
+      "fr": "Nous avons trouvé un bon rabais.",
+      "en": "We found a good discount.",
+      "topic": "shopping"
+    },
+    {
+      "id": "r098",
+      "lvl": "A2",
+      "fr": "Je voudrais essayer cette chemise.",
+      "en": "I would like to try on this shirt.",
+      "topic": "shopping"
+    },
+    {
+      "id": "r099",
+      "lvl": "A2",
+      "fr": "La caisse est près de l’entrée.",
+      "en": "The checkout is near the entrance.",
+      "topic": "shopping"
+    },
+    {
+      "id": "r100",
+      "lvl": "A2",
+      "fr": "Je vais acheter les légumes au marché.",
+      "en": "I am going to buy vegetables at the market.",
+      "topic": "shopping"
+    },
+    {
+      "id": "r101",
+      "lvl": "A2",
+      "fr": "Vous pouvez échanger le produit demain.",
+      "en": "You can exchange the product tomorrow.",
+      "topic": "shopping"
+    },
+    {
+      "id": "r102",
+      "lvl": "A2",
+      "fr": "Elle a comparé les prix de deux magasins.",
+      "en": "She compared prices at two stores.",
+      "topic": "shopping"
+    },
+    {
+      "id": "r103",
+      "lvl": "A2",
+      "fr": "Il me faut un panier plus grand.",
+      "en": "I need a bigger basket.",
+      "topic": "shopping"
+    },
+    {
+      "id": "r104",
+      "lvl": "A2",
+      "fr": "La boutique ouvre plus tard le dimanche.",
+      "en": "The shop opens later on Sundays.",
+      "topic": "shopping"
+    },
+    {
+      "id": "r105",
+      "lvl": "A2",
+      "fr": "J’ai payé comptant cette fois-ci.",
+      "en": "I paid cash this time.",
+      "topic": "shopping"
+    },
+    {
+      "id": "r106",
+      "lvl": "A2",
+      "fr": "Je préfère prendre le petit format.",
+      "en": "I prefer to take the small size.",
+      "topic": "shopping"
+    },
+    {
+      "id": "r107",
+      "lvl": "A2",
+      "fr": "Nous cherchons un cadeau pour notre amie.",
+      "en": "We are looking for a gift for our friend.",
+      "topic": "shopping"
+    },
+    {
+      "id": "r108",
+      "lvl": "A2",
+      "fr": "Cette lampe est moins chère que l’autre.",
+      "en": "This lamp is cheaper than the other one.",
+      "topic": "shopping"
+    },
+    {
+      "id": "r109",
+      "lvl": "A2",
+      "fr": "Ma sœur vient nous voir ce week-end.",
+      "en": "My sister is coming to see us this weekend.",
+      "topic": "family"
+    },
+    {
+      "id": "r110",
+      "lvl": "A2",
+      "fr": "Nous allons dîner chez mes parents.",
+      "en": "We are going to have dinner at my parents’ house.",
+      "topic": "family"
+    },
+    {
+      "id": "r111",
+      "lvl": "A2",
+      "fr": "J’ai appelé mon cousin hier soir.",
+      "en": "I called my cousin last night.",
+      "topic": "family"
+    },
+    {
+      "id": "r112",
+      "lvl": "A2",
+      "fr": "Elle habite près de son frère.",
+      "en": "She lives near her brother.",
+      "topic": "family"
+    },
+    {
+      "id": "r113",
+      "lvl": "A2",
+      "fr": "Les enfants jouent dans le jardin.",
+      "en": "The children are playing in the garden.",
+      "topic": "family"
+    },
+    {
+      "id": "r114",
+      "lvl": "A2",
+      "fr": "Mon père aime préparer la soupe.",
+      "en": "My father likes making soup.",
+      "topic": "family"
+    },
+    {
+      "id": "r115",
+      "lvl": "A2",
+      "fr": "Je garde ma nièce samedi matin.",
+      "en": "I am looking after my niece on Saturday morning.",
+      "topic": "family"
+    },
+    {
+      "id": "r116",
+      "lvl": "A2",
+      "fr": "Nous célébrons son anniversaire dimanche.",
+      "en": "We are celebrating her birthday on Sunday.",
+      "topic": "family"
+    },
+    {
+      "id": "r117",
+      "lvl": "A2",
+      "fr": "Ma mère prend le train pour venir.",
+      "en": "My mother is taking the train here.",
+      "topic": "family"
+    },
+    {
+      "id": "r118",
+      "lvl": "A2",
+      "fr": "Je vais envoyer une photo à ma tante.",
+      "en": "I am going to send my aunt a photo.",
+      "topic": "family"
+    },
+    {
+      "id": "r119",
+      "lvl": "A2",
+      "fr": "Son mari travaille le samedi.",
+      "en": "Her husband works on Saturdays.",
+      "topic": "family"
+    },
+    {
+      "id": "r120",
+      "lvl": "A2",
+      "fr": "Nous partageons le repas en famille.",
+      "en": "We share the meal as a family.",
+      "topic": "family"
+    },
+    {
+      "id": "r121",
+      "lvl": "A2",
+      "fr": "Mon fils commence un cours de natation.",
+      "en": "My son is starting a swimming class.",
+      "topic": "family"
+    },
+    {
+      "id": "r122",
+      "lvl": "A2",
+      "fr": "Ma fille préfère lire à la maison.",
+      "en": "My daughter prefers reading at home.",
+      "topic": "family"
+    },
+    {
+      "id": "r123",
+      "lvl": "A2",
+      "fr": "Nous avons passé la soirée ensemble.",
+      "en": "We spent the evening together.",
+      "topic": "family"
+    },
+    {
+      "id": "r124",
+      "lvl": "A2",
+      "fr": "Elle prépare une fête pour sa sœur.",
+      "en": "She is preparing a party for her sister.",
+      "topic": "family"
+    },
+    {
+      "id": "r125",
+      "lvl": "A2",
+      "fr": "Je vais demander à mon oncle de venir.",
+      "en": "I will ask my uncle to come.",
+      "topic": "family"
+    },
+    {
+      "id": "r126",
+      "lvl": "A2",
+      "fr": "Les cousins arrivent après le déjeuner.",
+      "en": "The cousins are arriving after lunch.",
+      "topic": "family"
+    },
+    {
+      "id": "r127",
+      "lvl": "A2",
+      "fr": "Mon téléphone n’a plus de batterie.",
+      "en": "My phone is out of battery.",
+      "topic": "technology"
+    },
+    {
+      "id": "r128",
+      "lvl": "A2",
+      "fr": "Je dois envoyer ce fichier ce soir.",
+      "en": "I need to send this file tonight.",
+      "topic": "technology"
+    },
+    {
+      "id": "r129",
+      "lvl": "A2",
+      "fr": "La connexion est lente aujourd’hui.",
+      "en": "The connection is slow today.",
+      "topic": "technology"
+    },
+    {
+      "id": "r130",
+      "lvl": "A2",
+      "fr": "Vous pouvez ouvrir le document ici.",
+      "en": "You can open the document here.",
+      "topic": "technology"
+    },
+    {
+      "id": "r131",
+      "lvl": "A2",
+      "fr": "J’ai oublié mon chargeur au bureau.",
+      "en": "I forgot my charger at the office.",
+      "topic": "technology"
+    },
+    {
+      "id": "r132",
+      "lvl": "A2",
+      "fr": "Elle a reçu mon message ce matin.",
+      "en": "She received my message this morning.",
+      "topic": "technology"
+    },
+    {
+      "id": "r133",
+      "lvl": "A2",
+      "fr": "Je préfère écrire un courriel court.",
+      "en": "I prefer to write a short email.",
+      "topic": "technology"
+    },
+    {
+      "id": "r134",
+      "lvl": "A2",
+      "fr": "Le cours en ligne commence à dix heures.",
+      "en": "The online class starts at ten.",
+      "topic": "technology"
+    },
+    {
+      "id": "r135",
+      "lvl": "A2",
+      "fr": "Nous utilisons un écran plus grand.",
+      "en": "We use a bigger screen.",
+      "topic": "technology"
+    },
+    {
+      "id": "r136",
+      "lvl": "A2",
+      "fr": "Je vais imprimer la première page.",
+      "en": "I am going to print the first page.",
+      "topic": "technology"
+    },
+    {
+      "id": "r137",
+      "lvl": "A2",
+      "fr": "Le son est trop faible.",
+      "en": "The sound is too quiet.",
+      "topic": "technology"
+    },
+    {
+      "id": "r138",
+      "lvl": "A2",
+      "fr": "Pouvez-vous répéter la dernière phrase ?",
+      "en": "Could you repeat the last sentence?",
+      "topic": "technology"
+    },
+    {
+      "id": "r139",
+      "lvl": "A2",
+      "fr": "J’ai enregistré le travail sur mon ordinateur.",
+      "en": "I saved the work on my computer.",
+      "topic": "technology"
+    },
+    {
+      "id": "r140",
+      "lvl": "A2",
+      "fr": "Il faut fermer cette fenêtre.",
+      "en": "We need to close this window.",
+      "topic": "technology"
+    },
+    {
+      "id": "r141",
+      "lvl": "A2",
+      "fr": "Je lis les nouvelles sur ma tablette.",
+      "en": "I read the news on my tablet.",
+      "topic": "technology"
+    },
+    {
+      "id": "r142",
+      "lvl": "A2",
+      "fr": "Elle montre une photo à son ami.",
+      "en": "She shows a photo to her friend.",
+      "topic": "technology"
+    },
+    {
+      "id": "r143",
+      "lvl": "A2",
+      "fr": "Mon clavier est près de la souris.",
+      "en": "My keyboard is near the mouse.",
+      "topic": "technology"
+    },
+    {
+      "id": "r144",
+      "lvl": "A2",
+      "fr": "Je vais vérifier mon calendrier numérique.",
+      "en": "I will check my digital calendar.",
+      "topic": "technology"
+    },
+    {
+      "id": "r145",
+      "lvl": "B1",
+      "fr": "Le quartier est pratique, même si le loyer est élevé.",
+      "en": "The neighborhood is convenient, even though the rent is high.",
+      "topic": "housing"
+    },
+    {
+      "id": "r146",
+      "lvl": "B1",
+      "fr": "J’aimerais visiter l’appartement avant de décider.",
+      "en": "I would like to view the apartment before deciding.",
+      "topic": "housing"
+    },
+    {
+      "id": "r147",
+      "lvl": "B1",
+      "fr": "Le propriétaire nous a proposé une autre date.",
+      "en": "The landlord offered us another date.",
+      "topic": "housing"
+    },
+    {
+      "id": "r148",
+      "lvl": "B1",
+      "fr": "Nous cherchons un logement qui accepte les animaux.",
+      "en": "We are looking for a pet-friendly home.",
+      "topic": "housing"
+    },
+    {
+      "id": "r149",
+      "lvl": "B1",
+      "fr": "Depuis notre arrivée, nous connaissons mieux le quartier.",
+      "en": "Since arriving, we have gotten to know the neighborhood better.",
+      "topic": "housing"
+    },
+    {
+      "id": "r150",
+      "lvl": "B1",
+      "fr": "La fenêtre ferme mal depuis quelques jours.",
+      "en": "The window has not closed properly for a few days.",
+      "topic": "housing"
+    },
+    {
+      "id": "r151",
+      "lvl": "B1",
+      "fr": "Je vous écris pour signaler un problème de chauffage.",
+      "en": "I am writing to report a heating problem.",
+      "topic": "housing"
+    },
+    {
+      "id": "r152",
+      "lvl": "B1",
+      "fr": "Pourriez-vous envoyer quelqu’un cette semaine ?",
+      "en": "Could you send someone this week?",
+      "topic": "housing"
+    },
+    {
+      "id": "r153",
+      "lvl": "B1",
+      "fr": "Le bruit me dérange surtout le soir.",
+      "en": "The noise bothers me mainly in the evening.",
+      "topic": "housing"
+    },
+    {
+      "id": "r154",
+      "lvl": "B1",
+      "fr": "Nous partageons les tâches pour gagner du temps.",
+      "en": "We share the chores to save time.",
+      "topic": "housing"
+    },
+    {
+      "id": "r155",
+      "lvl": "B1",
+      "fr": "Je préfère un balcon à une grande cuisine.",
+      "en": "I prefer a balcony to a large kitchen.",
+      "topic": "housing"
+    },
+    {
+      "id": "r156",
+      "lvl": "B1",
+      "fr": "Il faut prévoir les frais de déménagement.",
+      "en": "We need to plan for moving costs.",
+      "topic": "housing"
+    },
+    {
+      "id": "r157",
+      "lvl": "B1",
+      "fr": "La visite m’a permis de poser plusieurs questions.",
+      "en": "The viewing allowed me to ask several questions.",
+      "topic": "housing"
+    },
+    {
+      "id": "r158",
+      "lvl": "B1",
+      "fr": "Même sans voiture, on peut faire les courses facilement.",
+      "en": "Even without a car, shopping is easy.",
+      "topic": "housing"
+    },
+    {
+      "id": "r159",
+      "lvl": "B1",
+      "fr": "Je voudrais connaître les règles de l’immeuble.",
+      "en": "I would like to know the building rules.",
+      "topic": "housing"
+    },
+    {
+      "id": "r160",
+      "lvl": "B1",
+      "fr": "Nous avons comparé les logements près du métro.",
+      "en": "We compared apartments near the subway.",
+      "topic": "housing"
+    },
+    {
+      "id": "r161",
+      "lvl": "B1",
+      "fr": "Un voisin nous a aidés à porter les boîtes.",
+      "en": "A neighbor helped us carry the boxes.",
+      "topic": "housing"
+    },
+    {
+      "id": "r162",
+      "lvl": "B1",
+      "fr": "La lumière entre dans le salon le matin.",
+      "en": "The sunlight enters the living room in the morning.",
+      "topic": "housing"
+    },
+    {
+      "id": "r163",
+      "lvl": "B1",
+      "fr": "Je vous remercie de m’avoir reçu en entrevue.",
+      "en": "Thank you for meeting with me for the interview.",
+      "topic": "work"
+    },
+    {
+      "id": "r164",
+      "lvl": "B1",
+      "fr": "J’aimerais mieux comprendre les horaires proposés.",
+      "en": "I would like to understand the proposed hours better.",
+      "topic": "work"
+    },
+    {
+      "id": "r165",
+      "lvl": "B1",
+      "fr": "Nous avons terminé le rapport plus tôt que prévu.",
+      "en": "We finished the report earlier than expected.",
+      "topic": "work"
+    },
+    {
+      "id": "r166",
+      "lvl": "B1",
+      "fr": "Si vous êtes disponible, nous pouvons discuter du projet demain.",
+      "en": "If you are available, we can discuss the project tomorrow.",
+      "topic": "work"
+    },
+    {
+      "id": "r167",
+      "lvl": "B1",
+      "fr": "Je préfère préparer mes questions avant la réunion.",
+      "en": "I prefer to prepare my questions before the meeting.",
+      "topic": "work"
+    },
+    {
+      "id": "r168",
+      "lvl": "B1",
+      "fr": "Notre équipe a trouvé une solution simple.",
+      "en": "Our team found a simple solution.",
+      "topic": "work"
+    },
+    {
+      "id": "r169",
+      "lvl": "B1",
+      "fr": "Il me reste deux tâches à terminer.",
+      "en": "I still have two tasks to finish.",
+      "topic": "work"
+    },
+    {
+      "id": "r170",
+      "lvl": "B1",
+      "fr": "Ma collègue m’a montré comment remplir le formulaire.",
+      "en": "My coworker showed me how to fill out the form.",
+      "topic": "work"
+    },
+    {
+      "id": "r171",
+      "lvl": "B1",
+      "fr": "Bien que le trajet soit long, je prends le train.",
+      "en": "Although the journey is long, I take the train.",
+      "topic": "work"
+    },
+    {
+      "id": "r172",
+      "lvl": "B1",
+      "fr": "Je peux remplacer mon collègue vendredi, si nécessaire.",
+      "en": "I can cover for my coworker on Friday if needed.",
+      "topic": "work"
+    },
+    {
+      "id": "r173",
+      "lvl": "B1",
+      "fr": "Nous avons réparti les tâches selon les disponibilités.",
+      "en": "We divided the tasks according to availability.",
+      "topic": "work"
+    },
+    {
+      "id": "r174",
+      "lvl": "B1",
+      "fr": "Je vous enverrai les détails après le cours.",
+      "en": "I will send you the details after class.",
+      "topic": "work"
+    },
+    {
+      "id": "r175",
+      "lvl": "B1",
+      "fr": "Cette formation m’aide à communiquer plus clairement.",
+      "en": "This training helps me communicate more clearly.",
+      "topic": "work"
+    },
+    {
+      "id": "r176",
+      "lvl": "B1",
+      "fr": "Il serait utile de confirmer la date par courriel.",
+      "en": "It would be useful to confirm the date by email.",
+      "topic": "work"
+    },
+    {
+      "id": "r177",
+      "lvl": "B1",
+      "fr": "J’ai proposé de commencer la réunion plus tôt.",
+      "en": "I suggested starting the meeting earlier.",
+      "topic": "work"
+    },
+    {
+      "id": "r178",
+      "lvl": "B1",
+      "fr": "Nous avons discuté des avantages de chaque option.",
+      "en": "We discussed the advantages of each option.",
+      "topic": "work"
+    },
+    {
+      "id": "r179",
+      "lvl": "B1",
+      "fr": "Je prendrai une pause dès que j’aurai fini cette page.",
+      "en": "I will take a break as soon as I finish this page.",
+      "topic": "work"
+    },
+    {
+      "id": "r180",
+      "lvl": "B1",
+      "fr": "En cas de retard, je préviendrai mon responsable.",
+      "en": "If I am late, I will let my manager know.",
+      "topic": "work"
+    },
+    {
+      "id": "r181",
+      "lvl": "B1",
+      "fr": "En hiver, je vérifie la météo avant de sortir.",
+      "en": "In winter, I check the weather before going out.",
+      "topic": "life-canada"
+    },
+    {
+      "id": "r182",
+      "lvl": "B1",
+      "fr": "J’ai découvert une bibliothèque près de chez moi.",
+      "en": "I discovered a library near my home.",
+      "topic": "life-canada"
+    },
+    {
+      "id": "r183",
+      "lvl": "B1",
+      "fr": "Les voisins organisent un repas pour accueillir les nouveaux résidents.",
+      "en": "The neighbors are organizing a meal to welcome new residents.",
+      "topic": "life-canada"
+    },
+    {
+      "id": "r184",
+      "lvl": "B1",
+      "fr": "Je trouve que les transports publics sont assez pratiques ici.",
+      "en": "I find public transit fairly convenient here.",
+      "topic": "life-canada"
+    },
+    {
+      "id": "r185",
+      "lvl": "B1",
+      "fr": "Nous avons profité du soleil pour marcher au bord du lac.",
+      "en": "We enjoyed the sunshine by walking along the lake.",
+      "topic": "life-canada"
+    },
+    {
+      "id": "r186",
+      "lvl": "B1",
+      "fr": "Je pratique le français lorsque je fais mes courses.",
+      "en": "I practice French while shopping.",
+      "topic": "life-canada"
+    },
+    {
+      "id": "r187",
+      "lvl": "B1",
+      "fr": "La fête du quartier a été déplacée à cause de la pluie.",
+      "en": "The neighborhood festival was moved because of rain.",
+      "topic": "life-canada"
+    },
+    {
+      "id": "r188",
+      "lvl": "B1",
+      "fr": "J’aimerais découvrir les sentiers accessibles en autobus.",
+      "en": "I would like to explore trails accessible by bus.",
+      "topic": "life-canada"
+    },
+    {
+      "id": "r189",
+      "lvl": "B1",
+      "fr": "On peut emprunter des livres à la bibliothèque du quartier.",
+      "en": "You can borrow books from the neighborhood library.",
+      "topic": "life-canada"
+    },
+    {
+      "id": "r190",
+      "lvl": "B1",
+      "fr": "Je préfère préparer des repas à l’avance pendant la semaine.",
+      "en": "I prefer to prepare meals ahead during the week.",
+      "topic": "life-canada"
+    },
+    {
+      "id": "r191",
+      "lvl": "B1",
+      "fr": "Mon amie m’a conseillé un cours de conversation.",
+      "en": "My friend recommended a conversation class.",
+      "topic": "life-canada"
+    },
+    {
+      "id": "r192",
+      "lvl": "B1",
+      "fr": "Nous avons demandé notre chemin à une passante.",
+      "en": "We asked a passerby for directions.",
+      "topic": "life-canada"
+    },
+    {
+      "id": "r193",
+      "lvl": "B1",
+      "fr": "Je comprends mieux les annonces quand je suis reposé.",
+      "en": "I understand announcements better when I am rested.",
+      "topic": "life-canada"
+    },
+    {
+      "id": "r194",
+      "lvl": "B1",
+      "fr": "Même si le bus est en retard, je peux arriver à l’heure.",
+      "en": "Even if the bus is late, I can arrive on time.",
+      "topic": "life-canada"
+    },
+    {
+      "id": "r195",
+      "lvl": "B1",
+      "fr": "À mon avis, les activités locales facilitent les rencontres.",
+      "en": "In my opinion, local activities help people meet.",
+      "topic": "life-canada"
+    },
+    {
+      "id": "r196",
+      "lvl": "B1",
+      "fr": "Je participe à un atelier pour pratiquer la conversation.",
+      "en": "I attend a workshop to practice conversation.",
+      "topic": "life-canada"
+    },
+    {
+      "id": "r197",
+      "lvl": "B1",
+      "fr": "Nous avons choisi une promenade courte à cause du froid.",
+      "en": "We chose a short walk because of the cold.",
+      "topic": "life-canada"
+    },
+    {
+      "id": "r198",
+      "lvl": "B1",
+      "fr": "J’ai appris une nouvelle expression en discutant avec ma voisine.",
+      "en": "I learned a new expression while talking with my neighbor.",
+      "topic": "life-canada"
+    },
+    {
+      "id": "r199",
+      "lvl": "B1",
+      "fr": "Je vérifie les horaires avant de quitter la maison.",
+      "en": "I check the schedules before leaving home.",
+      "topic": "life-canada"
+    },
+    {
+      "id": "r200",
+      "lvl": "B1",
+      "fr": "La bibliothèque propose des activités gratuites le samedi.",
+      "en": "The library offers free activities on Saturdays.",
+      "topic": "life-canada"
+    },
+    {
+      "id": "r201",
+      "lvl": "B1",
+      "fr": "J’aimerais participer à une fête locale cet été.",
+      "en": "I would like to attend a local festival this summer.",
+      "topic": "life-canada"
+    },
+    {
+      "id": "r202",
+      "lvl": "B1",
+      "fr": "Nous avons demandé si la salle était accessible.",
+      "en": "We asked whether the room was accessible.",
+      "topic": "life-canada"
+    },
+    {
+      "id": "r203",
+      "lvl": "B1",
+      "fr": "Je prends des notes pour retenir les expressions utiles.",
+      "en": "I take notes to remember useful expressions.",
+      "topic": "life-canada"
+    },
+    {
+      "id": "r204",
+      "lvl": "B1",
+      "fr": "Il vaut mieux réserver une place à l’avance.",
+      "en": "It is better to book a spot in advance.",
+      "topic": "life-canada"
+    }
+  ]
+}

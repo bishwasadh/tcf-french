@@ -1,0 +1,599 @@
+{
+  "pairs": [
+    {
+      "id": "s01",
+      "sound": "u/ou",
+      "a": "rue",
+      "b": "roue",
+      "hint": "For u, say ee with rounded lips. For ou, round your lips for oo."
+    },
+    {
+      "id": "s02",
+      "sound": "u/ou",
+      "a": "tu",
+      "b": "tout",
+      "hint": "For u, say ee with rounded lips. For ou, round your lips for oo."
+    },
+    {
+      "id": "s03",
+      "sound": "u/ou",
+      "a": "su",
+      "b": "sous",
+      "hint": "For u, say ee with rounded lips. For ou, round your lips for oo."
+    },
+    {
+      "id": "s04",
+      "sound": "u/ou",
+      "a": "lu",
+      "b": "loup",
+      "hint": "For u, say ee with rounded lips. For ou, round your lips for oo."
+    },
+    {
+      "id": "s05",
+      "sound": "u/ou",
+      "a": "vu",
+      "b": "vous",
+      "hint": "For u, say ee with rounded lips. For ou, round your lips for oo."
+    },
+    {
+      "id": "s06",
+      "sound": "u/ou",
+      "a": "du",
+      "b": "doux",
+      "hint": "For u, say ee with rounded lips. For ou, round your lips for oo."
+    },
+    {
+      "id": "s07",
+      "sound": "u/ou",
+      "a": "bu",
+      "b": "boue",
+      "hint": "For u, say ee with rounded lips. For ou, round your lips for oo."
+    },
+    {
+      "id": "s08",
+      "sound": "u/ou",
+      "a": "fut",
+      "b": "fou",
+      "hint": "For u, say ee with rounded lips. For ou, round your lips for oo."
+    },
+    {
+      "id": "s09",
+      "sound": "u/ou",
+      "a": "pu",
+      "b": "poux",
+      "hint": "For u, say ee with rounded lips. For ou, round your lips for oo."
+    },
+    {
+      "id": "s10",
+      "sound": "u/ou",
+      "a": "sur",
+      "b": "sourd",
+      "hint": "For u, say ee with rounded lips. For ou, round your lips for oo."
+    },
+    {
+      "id": "s11",
+      "sound": "u/ou",
+      "a": "pur",
+      "b": "pour",
+      "hint": "For u, say ee with rounded lips. For ou, round your lips for oo."
+    },
+    {
+      "id": "s12",
+      "sound": "u/ou",
+      "a": "jus",
+      "b": "joue",
+      "hint": "For u, say ee with rounded lips. For ou, round your lips for oo."
+    },
+    {
+      "id": "s13",
+      "sound": "u/ou",
+      "a": "dessus",
+      "b": "dessous",
+      "hint": "For u, say ee with rounded lips. For ou, round your lips for oo."
+    },
+    {
+      "id": "s14",
+      "sound": "u/ou",
+      "a": "bûche",
+      "b": "bouche",
+      "hint": "For u, say ee with rounded lips. For ou, round your lips for oo."
+    },
+    {
+      "id": "s15",
+      "sound": "u/ou",
+      "a": "bulle",
+      "b": "boule",
+      "hint": "For u, say ee with rounded lips. For ou, round your lips for oo."
+    },
+    {
+      "id": "s16",
+      "sound": "an/on",
+      "a": "banc",
+      "b": "bon",
+      "hint": "Both are nasal. For an, open the mouth more; for on, round the lips."
+    },
+    {
+      "id": "s17",
+      "sound": "an/on",
+      "a": "temps",
+      "b": "ton",
+      "hint": "Both are nasal. For an, open the mouth more; for on, round the lips."
+    },
+    {
+      "id": "s18",
+      "sound": "an/on",
+      "a": "vent",
+      "b": "vont",
+      "hint": "Both are nasal. For an, open the mouth more; for on, round the lips."
+    },
+    {
+      "id": "s19",
+      "sound": "an/on",
+      "a": "rang",
+      "b": "rond",
+      "hint": "Both are nasal. For an, open the mouth more; for on, round the lips."
+    },
+    {
+      "id": "s20",
+      "sound": "an/on",
+      "a": "sans",
+      "b": "son",
+      "hint": "Both are nasal. For an, open the mouth more; for on, round the lips."
+    },
+    {
+      "id": "s21",
+      "sound": "an/on",
+      "a": "dent",
+      "b": "don",
+      "hint": "Both are nasal. For an, open the mouth more; for on, round the lips."
+    },
+    {
+      "id": "s22",
+      "sound": "an/on",
+      "a": "lent",
+      "b": "long",
+      "hint": "Both are nasal. For an, open the mouth more; for on, round the lips."
+    },
+    {
+      "id": "s23",
+      "sound": "an/on",
+      "a": "pan",
+      "b": "pont",
+      "hint": "Both are nasal. For an, open the mouth more; for on, round the lips."
+    },
+    {
+      "id": "s24",
+      "sound": "an/on",
+      "a": "gant",
+      "b": "gond",
+      "hint": "Both are nasal. For an, open the mouth more; for on, round the lips."
+    },
+    {
+      "id": "s25",
+      "sound": "an/in",
+      "a": "banc",
+      "b": "bain",
+      "hint": "Both are nasal. For in, raise the front of the tongue more."
+    },
+    {
+      "id": "s26",
+      "sound": "an/in",
+      "a": "vent",
+      "b": "vin",
+      "hint": "Both are nasal. For in, raise the front of the tongue more."
+    },
+    {
+      "id": "s27",
+      "sound": "an/in",
+      "a": "rang",
+      "b": "rein",
+      "hint": "Both are nasal. For in, raise the front of the tongue more."
+    },
+    {
+      "id": "s28",
+      "sound": "an/in",
+      "a": "sans",
+      "b": "saint",
+      "hint": "Both are nasal. For in, raise the front of the tongue more."
+    },
+    {
+      "id": "s29",
+      "sound": "an/in",
+      "a": "dent",
+      "b": "daim",
+      "hint": "Both are nasal. For in, raise the front of the tongue more."
+    },
+    {
+      "id": "s30",
+      "sound": "an/in",
+      "a": "lent",
+      "b": "lin",
+      "hint": "Both are nasal. For in, raise the front of the tongue more."
+    },
+    {
+      "id": "s31",
+      "sound": "an/in",
+      "a": "pan",
+      "b": "pain",
+      "hint": "Both are nasal. For in, raise the front of the tongue more."
+    },
+    {
+      "id": "s32",
+      "sound": "an/in",
+      "a": "temps",
+      "b": "teint",
+      "hint": "Both are nasal. For in, raise the front of the tongue more."
+    },
+    {
+      "id": "s33",
+      "sound": "an/in",
+      "a": "gant",
+      "b": "gain",
+      "hint": "Both are nasal. For in, raise the front of the tongue more."
+    },
+    {
+      "id": "s34",
+      "sound": "an/in",
+      "a": "paon",
+      "b": "pain",
+      "hint": "Both are nasal. For in, raise the front of the tongue more."
+    },
+    {
+      "id": "s35",
+      "sound": "on/in",
+      "a": "bon",
+      "b": "bain",
+      "hint": "For on, round the lips. For in, keep them less rounded."
+    },
+    {
+      "id": "s36",
+      "sound": "on/in",
+      "a": "ton",
+      "b": "teint",
+      "hint": "For on, round the lips. For in, keep them less rounded."
+    },
+    {
+      "id": "s37",
+      "sound": "on/in",
+      "a": "vont",
+      "b": "vin",
+      "hint": "For on, round the lips. For in, keep them less rounded."
+    },
+    {
+      "id": "s38",
+      "sound": "on/in",
+      "a": "rond",
+      "b": "rein",
+      "hint": "For on, round the lips. For in, keep them less rounded."
+    },
+    {
+      "id": "s39",
+      "sound": "on/in",
+      "a": "son",
+      "b": "sain",
+      "hint": "For on, round the lips. For in, keep them less rounded."
+    },
+    {
+      "id": "s40",
+      "sound": "on/in",
+      "a": "don",
+      "b": "daim",
+      "hint": "For on, round the lips. For in, keep them less rounded."
+    },
+    {
+      "id": "s41",
+      "sound": "on/in",
+      "a": "pont",
+      "b": "pain",
+      "hint": "For on, round the lips. For in, keep them less rounded."
+    },
+    {
+      "id": "s42",
+      "sound": "on/in",
+      "a": "long",
+      "b": "lin",
+      "hint": "For on, round the lips. For in, keep them less rounded."
+    },
+    {
+      "id": "s43",
+      "sound": "on/in",
+      "a": "mon",
+      "b": "main",
+      "hint": "For on, round the lips. For in, keep them less rounded."
+    },
+    {
+      "id": "s44",
+      "sound": "on/in",
+      "a": "nom",
+      "b": "nain",
+      "hint": "For on, round the lips. For in, keep them less rounded."
+    },
+    {
+      "id": "s45",
+      "sound": "é/è",
+      "a": "été",
+      "b": "était",
+      "hint": "For é, keep the mouth more closed. For è, open it a little more."
+    },
+    {
+      "id": "s46",
+      "sound": "é/è",
+      "a": "mes",
+      "b": "mais",
+      "hint": "For é, keep the mouth more closed. For è, open it a little more."
+    },
+    {
+      "id": "s47",
+      "sound": "é/è",
+      "a": "des",
+      "b": "dès",
+      "hint": "For é, keep the mouth more closed. For è, open it a little more."
+    },
+    {
+      "id": "s48",
+      "sound": "é/è",
+      "a": "pré",
+      "b": "prêt",
+      "hint": "For é, keep the mouth more closed. For è, open it a little more."
+    },
+    {
+      "id": "s49",
+      "sound": "é/è",
+      "a": "fée",
+      "b": "fait",
+      "hint": "For é, keep the mouth more closed. For è, open it a little more."
+    },
+    {
+      "id": "s50",
+      "sound": "é/è",
+      "a": "nez",
+      "b": "naît",
+      "hint": "For é, keep the mouth more closed. For è, open it a little more."
+    },
+    {
+      "id": "s51",
+      "sound": "é/è",
+      "a": "clé",
+      "b": "claie",
+      "hint": "For é, keep the mouth more closed. For è, open it a little more."
+    },
+    {
+      "id": "s52",
+      "sound": "é/è",
+      "a": "chanté",
+      "b": "chantait",
+      "hint": "For é, keep the mouth more closed. For è, open it a little more."
+    },
+    {
+      "id": "s53",
+      "sound": "é/è",
+      "a": "parlé",
+      "b": "parlait",
+      "hint": "For é, keep the mouth more closed. For è, open it a little more."
+    },
+    {
+      "id": "s54",
+      "sound": "é/è",
+      "a": "donné",
+      "b": "donnait",
+      "hint": "For é, keep the mouth more closed. For è, open it a little more."
+    },
+    {
+      "id": "s55",
+      "sound": "eu/ou",
+      "a": "peu",
+      "b": "poux",
+      "hint": "For eu, keep the tongue forward with rounded lips. For ou, move it back."
+    },
+    {
+      "id": "s56",
+      "sound": "eu/ou",
+      "a": "feu",
+      "b": "fou",
+      "hint": "For eu, keep the tongue forward with rounded lips. For ou, move it back."
+    },
+    {
+      "id": "s57",
+      "sound": "eu/ou",
+      "a": "deux",
+      "b": "doux",
+      "hint": "For eu, keep the tongue forward with rounded lips. For ou, move it back."
+    },
+    {
+      "id": "s58",
+      "sound": "eu/ou",
+      "a": "queue",
+      "b": "cou",
+      "hint": "For eu, keep the tongue forward with rounded lips. For ou, move it back."
+    },
+    {
+      "id": "s59",
+      "sound": "eu/ou",
+      "a": "ceux",
+      "b": "sous",
+      "hint": "For eu, keep the tongue forward with rounded lips. For ou, move it back."
+    },
+    {
+      "id": "s60",
+      "sound": "eu/ou",
+      "a": "leur",
+      "b": "lourd",
+      "hint": "For eu, keep the tongue forward with rounded lips. For ou, move it back."
+    },
+    {
+      "id": "s61",
+      "sound": "eu/ou",
+      "a": "peur",
+      "b": "pour",
+      "hint": "For eu, keep the tongue forward with rounded lips. For ou, move it back."
+    },
+    {
+      "id": "s62",
+      "sound": "eu/ou",
+      "a": "beurre",
+      "b": "bourg",
+      "hint": "For eu, keep the tongue forward with rounded lips. For ou, move it back."
+    },
+    {
+      "id": "s63",
+      "sound": "eu/ou",
+      "a": "jeu",
+      "b": "joue",
+      "hint": "For eu, keep the tongue forward with rounded lips. For ou, move it back."
+    },
+    {
+      "id": "s64",
+      "sound": "eu/ou",
+      "a": "vœu",
+      "b": "vous",
+      "hint": "For eu, keep the tongue forward with rounded lips. For ou, move it back."
+    },
+    {
+      "id": "s65",
+      "sound": "r/l",
+      "a": "riz",
+      "b": "lit",
+      "hint": "For French r, use the back of the tongue. For l, touch the ridge behind the teeth."
+    },
+    {
+      "id": "s66",
+      "sound": "r/l",
+      "a": "rue",
+      "b": "lue",
+      "hint": "For French r, use the back of the tongue. For l, touch the ridge behind the teeth."
+    },
+    {
+      "id": "s67",
+      "sound": "r/l",
+      "a": "roue",
+      "b": "loup",
+      "hint": "For French r, use the back of the tongue. For l, touch the ridge behind the teeth."
+    },
+    {
+      "id": "s68",
+      "sound": "r/l",
+      "a": "rat",
+      "b": "la",
+      "hint": "For French r, use the back of the tongue. For l, touch the ridge behind the teeth."
+    },
+    {
+      "id": "s69",
+      "sound": "r/l",
+      "a": "ratte",
+      "b": "latte",
+      "hint": "For French r, use the back of the tongue. For l, touch the ridge behind the teeth."
+    },
+    {
+      "id": "s70",
+      "sound": "r/l",
+      "a": "rame",
+      "b": "lame",
+      "hint": "For French r, use the back of the tongue. For l, touch the ridge behind the teeth."
+    },
+    {
+      "id": "s71",
+      "sound": "r/l",
+      "a": "raie",
+      "b": "lait",
+      "hint": "For French r, use the back of the tongue. For l, touch the ridge behind the teeth."
+    },
+    {
+      "id": "s72",
+      "sound": "r/l",
+      "a": "rare",
+      "b": "lard",
+      "hint": "For French r, use the back of the tongue. For l, touch the ridge behind the teeth."
+    },
+    {
+      "id": "s73",
+      "sound": "r/l",
+      "a": "robe",
+      "b": "lobe",
+      "hint": "For French r, use the back of the tongue. For l, touch the ridge behind the teeth."
+    },
+    {
+      "id": "s74",
+      "sound": "r/l",
+      "a": "roux",
+      "b": "loup",
+      "hint": "For French r, use the back of the tongue. For l, touch the ridge behind the teeth."
+    },
+    {
+      "id": "s75",
+      "sound": "r/l",
+      "a": "car",
+      "b": "cale",
+      "hint": "For French r, use the back of the tongue. For l, touch the ridge behind the teeth."
+    },
+    {
+      "id": "s76",
+      "sound": "r/l",
+      "a": "bar",
+      "b": "balle",
+      "hint": "For French r, use the back of the tongue. For l, touch the ridge behind the teeth."
+    },
+    {
+      "id": "s77",
+      "sound": "r/l",
+      "a": "mare",
+      "b": "malle",
+      "hint": "For French r, use the back of the tongue. For l, touch the ridge behind the teeth."
+    },
+    {
+      "id": "s78",
+      "sound": "r/l",
+      "a": "gare",
+      "b": "gale",
+      "hint": "For French r, use the back of the tongue. For l, touch the ridge behind the teeth."
+    },
+    {
+      "id": "s79",
+      "sound": "final consonant",
+      "a": "petit",
+      "b": "petite",
+      "hint": "Listen for the final consonant in the second word. In the first it is silent."
+    },
+    {
+      "id": "s80",
+      "sound": "final consonant",
+      "a": "gros",
+      "b": "grosse",
+      "hint": "Listen for the final consonant in the second word. In the first it is silent."
+    },
+    {
+      "id": "s81",
+      "sound": "final consonant",
+      "a": "bas",
+      "b": "basse",
+      "hint": "Listen for the final consonant in the second word. In the first it is silent."
+    },
+    {
+      "id": "s82",
+      "sound": "final consonant",
+      "a": "froid",
+      "b": "froide",
+      "hint": "Listen for the final consonant in the second word. In the first it is silent."
+    },
+    {
+      "id": "s83",
+      "sound": "final consonant",
+      "a": "chaud",
+      "b": "chaude",
+      "hint": "Listen for the final consonant in the second word. In the first it is silent."
+    },
+    {
+      "id": "s84",
+      "sound": "final consonant",
+      "a": "vert",
+      "b": "verte",
+      "hint": "Listen for the final consonant in the second word. In the first it is silent."
+    },
+    {
+      "id": "s85",
+      "sound": "final consonant",
+      "a": "fort",
+      "b": "forte",
+      "hint": "Listen for the final consonant in the second word. In the first it is silent."
+    }
+  ]
+}

@@ -19,11 +19,22 @@ Works on iPhone (Add to Home Screen), Windows and Linux in any modern browser. W
 - Progress bars for 4 skills with NCLC 5 and 7 marks
 - Firebase email/password sync, backup and restore, dark mode
 
+## Version 2
+- Grammar: a 10-minute lesson in the daily plan (62 lessons, 3 check questions each)
+- Drills: le/la gender, 20 verbs × 4 tenses, numbers (prices, times, dates, phone numbers), hard sounds, linking words
+- Tap any French word for its meaning and save it to **My words** (reviewed like word cards)
+- Speaking: repeat-after-me with a closeness score, question bank for tasks 2–3, weekly self-recording (stays on the device)
+- Writing: templates and phrases per task, tu/vous mixing warning, "Check my writing" (LanguageTool, needs internet)
+- Real French page (links) and daily shadowing with a real clip (RFI, Francolab)
+- Plan: month-3 checkpoint, +10 min for the weakest skill, easy catch-up after a missed day, "Copy today for Claude"
+- Ready for later data (app works without it): Lingua Libre recordings, Tatoeba sentences, full tap-a-word glossary
+
 ## Content
 All study content is original and lives in `data/`. New batches are added by creating new files
 (e.g. `data/listening-2.json`, `data/mock-2.json`) and listing them in `data/manifest.json`.
 The Python sources used to build the JSON are in `tools/` (`python3 tools/mock1.py` etc.).
-Bump `CACHE` in `sw.js` after any change so installed copies update.
+Version 2 files live in `data/v2/` (built by `tools/v2/*.py`, checked by `python3 tools/check_v2.py`). Any of them may be missing; the app still works.
+Bump `CACHE` in `sw.js` after any change so installed copies update. `python3 tools/check.py` checks everything.
 
 ## Firebase setup (for sync)
 1. Create a free Firebase project, add a Web app, enable **Email/Password** sign-in.

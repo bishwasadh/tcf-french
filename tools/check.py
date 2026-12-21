@@ -51,4 +51,8 @@ problems += [f'word {x["id"]}: missing field' for x in w['words'] if not all(x.g
 
 print('PASS' if not problems else 'PROBLEMS:\n' + '\n'.join(problems))
 print(f'{sum(len(load(f)["items"]) for f in man["listening"])} listening, {sum(len(load(f)["items"]) for f in man["reading"])} reading practice, {len(man["mocks"])} mocks, {len(w["words"])} words')
-sys.exit(1 if problems else 0)
+# Version 2 content (data/v2/): missing files are fine, broken ones are not.
+import subprocess
+print('--- Version 2 files ---')
+v2 = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'check_v2.py')]).returncode
+sys.exit(1 if problems or v2 else 0)

@@ -1,4 +1,4 @@
-# TCF French — status (Dec 19, 2026)
+# TCF French — status (Dec 21, 2026)
 
 ## Done: version 1, built and tested
 - All version 1 features (see README), tested in a browser: placement, word cards, listening, reading,
@@ -27,8 +27,11 @@ and bump `CACHE` in `sw.js`.
 2. Turn on GitHub Pages: repo Settings › Pages › Source: Deploy from a branch › `main` / root.
    The app will then be at https://bishwasadh.github.io/tcf-french/
 
-## Version 2 (agreed, not built yet)
-Lingua Libre audio, Tatoeba sentences, tap-a-word meanings, grammar lessons, verb/gender drills,
-number and hard-sound drills, real clips + shadowing + links page, repeat-after-me closeness mode,
-question bank, weekly self-recording, writing templates, tu/vous flag, LanguageTool button,
-month-3 checkpoint test, weakest-skill extra time, easy catch-up, "Copy for Claude", reminders.
+## Version 2: built and tested (v2.0.0, Dec 21, 2026)
+All V2 features are in (see README). Content: grammar, verbs, gender, sounds, linking, repeat, question bank,
+writing templates (Codex), links + shadowing (Claude). Tested in a browser at phone size: every screen, the
+v1.0.7 → v2 upgrade (old progress kept), offline after first load.
+
+Still to come (after Dec 26, Antigravity): `lingualibre.json` (real recordings), `tatoeba.json` (example
+sentences), `glossary.json` (tap-a-word meanings for all words; until then only the 175 word cards have
+meanings). Drop each file into `data/v2/`, run `python3 tools/check.py`, bump `CACHE` in `sw.js`, push.
