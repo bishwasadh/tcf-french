@@ -1,0 +1,238 @@
+{
+ "items": [
+  {
+   "id": "sh01",
+   "source": "RFI",
+   "title": "Journal en français facile, 18/12/2026",
+   "url": "https://francaisfacile.rfi.fr/fr/podcasts/journal-en-fran%C3%A7ais-facile/20261218-%C3%A9tats-unis-trump-contr%C3%A9-par-le-congr%C3%A8s-isra%C3%ABl-nouvelles-colonies-en-cisjordanie-occup%C3%A9e-europe-amende-record-pour-tiktok",
+   "minutes": 10,
+   "accent": "fr",
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "sh02",
+   "source": "RFI",
+   "title": "Journal en français facile, 17/12/2026",
+   "url": "https://francaisfacile.rfi.fr/fr/podcasts/journal-en-fran%C3%A7ais-facile/20261217-la-france-rend-hommage-%C3%A0-ginette-kolinka-rdc-enqu%C3%AAte-sur-la-radioactivit%C3%A9-qui-pour-succ%C3%A9der-%C3%A0-antonio-guterres",
+   "minutes": 10,
+   "accent": "fr",
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "sh03",
+   "source": "RFI",
+   "title": "Journal en français facile, 16/12/2026",
+   "url": "https://francaisfacile.rfi.fr/fr/podcasts/journal-en-fran%C3%A7ais-facile/20261216-russie-ukraine-%C3%A9change-de-prisonniers-ue-combien-co%C3%BBte-la-guerre-hybride-cin%C3%A9ma-sortie-d-avengers-doomsday",
+   "minutes": 10,
+   "accent": "fr",
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "sh04",
+   "source": "RFI",
+   "title": "Journal en français facile, 15/12/2026",
+   "url": "https://francaisfacile.rfi.fr/fr/podcasts/journal-en-fran%C3%A7ais-facile/20261215-br%C3%A9sil-le-chef-raoni-est-mort-g20-2%E1%B5%89-journ%C3%A9e-%C3%A9change-de-prisonniers-entre-la-russie-et-l-ukraine-la-colombie-coupe-ses-relations-avec-cuba-et-le-nicaragua",
+   "minutes": 10,
+   "accent": "fr",
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "sh05",
+   "source": "RFI",
+   "title": "Journal en français facile, 14/12/2026",
+   "url": "https://francaisfacile.rfi.fr/fr/podcasts/journal-en-fran%C3%A7ais-facile/20261214-usa-sommet-du-g20-isra%C3%ABl-commission-d-enqu%C3%AAte-pour-le-7-octobre-france-marine-le-pen-%C3%A0-la-r%C3%A9union",
+   "minutes": 10,
+   "accent": "fr",
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "sh06",
+   "source": "RFI",
+   "title": "Journal en français facile, 11/12/2026",
+   "url": "https://francaisfacile.rfi.fr/fr/podcasts/journal-en-fran%C3%A7ais-facile/20261211-isra%C3%ABl-a-un-nouveau-premier-ministre-frappes-meurtri%C3%A8res-sur-l-ukraine-la-grande-muraille-de-chine-s-enfonce",
+   "minutes": 10,
+   "accent": "fr",
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "sh07",
+   "source": "RFI",
+   "title": "Journal en français facile, 10/12/2026",
+   "url": "https://francaisfacile.rfi.fr/fr/podcasts/journal-en-fran%C3%A7ais-facile/20261210-la-passeuse-de-m%C3%A9moire-ginette-kolinka-est-morte-isra%C3%ABl-le-vote-au-parlement-a-commenc%C3%A9-discours-annuel-de-vladimir-poutine",
+   "minutes": 10,
+   "accent": "fr",
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "sh08",
+   "source": "RFI",
+   "title": "Journal en français facile, 09/12/2026",
+   "url": "https://francaisfacile.rfi.fr/fr/podcasts/journal-en-fran%C3%A7ais-facile/20261209-gaza-hiver-glacial-cuba-services-publics-payants-canada-l-autrice-d-une-tuerie-aid%C3%A9e-par-chatgpt-france-le-mus%C3%A9e-d-orsay-a-40-ans",
+   "minutes": 10,
+   "accent": "fr",
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "sh09",
+   "source": "RFI",
+   "title": "Journal en français facile, 08/12/2026",
+   "url": "https://francaisfacile.rfi.fr/fr/podcasts/journal-en-fran%C3%A7ais-facile/20261208-allemagne-l-extr%C3%AAme-droite-dirige-une-r%C3%A9gion-bachar-el-assad-a-quitt%C3%A9-la-syrie-il-y-a-2-ans-france-d%C3%A9velopper-l-%C3%A9nergie-nucl%C3%A9aire",
+   "minutes": 10,
+   "accent": "fr",
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "sh10",
+   "source": "RFI",
+   "title": "Journal en français facile, 07/12/2026",
+   "url": "https://francaisfacile.rfi.fr/fr/podcasts/journal-en-fran%C3%A7ais-facile/20261207-vincent-bollor%C3%A9-gifl%C3%A9-juste-avant-le-d%C3%A9but-de-son-proc%C3%A8s-isra%C3%ABl-qui-va-diriger-le-pays-notre-dame-de-paris-les-vitraux-de-la-discorde",
+   "minutes": 10,
+   "accent": "fr",
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "sh11",
+   "source": "RFI",
+   "title": "Journal en français facile, 04/12/2026",
+   "url": "https://francaisfacile.rfi.fr/fr/podcasts/journal-en-fran%C3%A7ais-facile/20261204-russie-les-alli%C3%A9s-de-kiev-veulent-plus-de-sanctions-contre-la-flotte-fant%C3%B4me-france-hommage-national-aux-victimes-de-l-attentat-de-trappes-biodiversit%C3%A9-le-retour-de-l-oryx-d-arabie",
+   "minutes": 10,
+   "accent": "fr",
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "sh12",
+   "source": "RFI",
+   "title": "Journal en français facile, 03/12/2026",
+   "url": "https://francaisfacile.rfi.fr/fr/podcasts/journal-en-fran%C3%A7ais-facile/20261203-climat-l-%C3%A9pisode-el-ni%C3%B1o-le-plus-puissant-jamais-observ%C3%A9-gaza-des-inondations-dramatiques-chine-une-armure-vieille-de-2000-ans-reconstitu%C3%A9e",
+   "minutes": 10,
+   "accent": "fr",
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "sh13",
+   "source": "RFI",
+   "title": "Journal en français facile, 02/12/2026",
+   "url": "https://francaisfacile.rfi.fr/fr/podcasts/journal-en-fran%C3%A7ais-facile/20261202-nouveau-drame-migratoire-au-s%C3%A9n%C3%A9gal-l-ukraine-bombard%C3%A9e-par-la-russie-alain-carpentier-pionnier-du-c%C5%93ur-artificiel-est-mort",
+   "minutes": 10,
+   "accent": "fr",
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "sh14",
+   "source": "RFI",
+   "title": "Journal en français facile, 01/12/2026",
+   "url": "https://francaisfacile.rfi.fr/fr/podcasts/journal-en-fran%C3%A7ais-facile/20261201-l-estonie-ferme-sa-fronti%C3%A8re-avec-la-russie-l-onu-d%C3%A9nonce-de-probables-crimes-contre-l-humanit%C3%A9-commis-par-isra%C3%ABl-au-liban-journ%C3%A9e-mondiale-de-lutte-contre-le-sida",
+   "minutes": 10,
+   "accent": "fr",
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "sh15",
+   "source": "RFI",
+   "title": "Journal en français facile, 30/11/2026",
+   "url": "https://francaisfacile.rfi.fr/fr/podcasts/journal-en-fran%C3%A7ais-facile/20261130-nicolas-sarkozy-condamn%C3%A9-%C3%A0-5-ans-de-prison-ouverture-du-proc%C3%A8s-de-l-ex-dirigeant-philippin-rodrigo-duterte-espagne-pedro-sanchez-d%C3%A9missionne",
+   "minutes": 10,
+   "accent": "fr",
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "sh16",
+   "source": "Francolab (TV5+)",
+   "title": "Vie de vet – Choisir la bonne race de chien",
+   "url": "https://www.tv5plus.ca/francolab/vie-de-vet",
+   "minutes": 2,
+   "accent": "qc",
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "sh17",
+   "source": "Francolab (TV5+)",
+   "title": "Quelles familles! – Les insulaires",
+   "url": "https://www.tv5plus.ca/francolab/quelles-familles",
+   "minutes": 2,
+   "accent": "qc",
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "sh18",
+   "source": "Francolab (TV5+)",
+   "title": "Expédition kayak – Débuter en kayak",
+   "url": "https://www.tv5plus.ca/francolab/expedition-kayak",
+   "minutes": 1,
+   "accent": "qc",
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "sh19",
+   "source": "Francolab (TV5+)",
+   "title": "Comme dans l'espace – Atmosphère",
+   "url": "https://www.tv5plus.ca/francolab/comme-dans-lespace",
+   "minutes": 1,
+   "accent": "qc",
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "sh20",
+   "source": "Francolab (TV5+)",
+   "title": "Ça bouge au Canada – Île de Vancouver",
+   "url": "https://www.tv5plus.ca/francolab/ca-bouge-au-canada",
+   "minutes": 4,
+   "accent": "qc",
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "sh21",
+   "source": "Francolab (TV5+)",
+   "title": "Au nord de la Transcanadienne – C'est encore bon",
+   "url": "https://www.tv5plus.ca/francolab/au-nord-de-la-transcanadienne",
+   "minutes": 3,
+   "accent": "qc",
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "sh22",
+   "source": "Francolab (TV5+)",
+   "title": "De faire et d'aplomb – Violette",
+   "url": "https://www.tv5plus.ca/francolab/de-faire-et-daplomb",
+   "minutes": 4,
+   "accent": "qc",
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "sh23",
+   "source": "Francolab (TV5+)",
+   "title": "La table du fermier – Tout est à faire",
+   "url": "https://www.tv5plus.ca/francolab/la-table-du-fermier",
+   "minutes": 5,
+   "accent": "qc",
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "sh24",
+   "source": "Francolab (TV5+)",
+   "title": "La belle vie – La vie de couple sur un voilier",
+   "url": "https://www.tv5plus.ca/francolab/la-belle-vie",
+   "minutes": 6,
+   "accent": "qc",
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "sh25",
+   "source": "Francolab (TV5+)",
+   "title": "Immigrants de souche – Jean-François Kacou",
+   "url": "https://www.tv5plus.ca/francolab/immigrants-de-souche",
+   "minutes": 8,
+   "accent": "qc",
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "sh26",
+   "source": "Francolab (TV5+)",
+   "title": "Mes États*Nordiques – La cloche a sonné",
+   "url": "https://www.tv5plus.ca/francolab/mes-etats-nordiques",
+   "minutes": 8,
+   "accent": "qc",
+   "checked": "2026-12-21"
+  }
+ ]
+}

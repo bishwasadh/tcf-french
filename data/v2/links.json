@@ -1,0 +1,114 @@
+{
+ "links": [
+  {
+   "id": "rfi-jeff",
+   "section": "listening",
+   "name": "RFI – Journal en français facile",
+   "url": "https://francaisfacile.rfi.fr/fr/podcasts/journal-en-fran%C3%A7ais-facile/",
+   "what": "World news in slow, clear French every day (10 min), with the full transcript.",
+   "free": true,
+   "canada_only": false,
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "francolab",
+   "section": "listening",
+   "name": "Francolab (TV5+)",
+   "url": "https://www.tv5plus.ca/francolab",
+   "what": "Short Canadian videos by level, each with a transcript and vocabulary sheet.",
+   "free": true,
+   "canada_only": false,
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "ohdio",
+   "section": "listening",
+   "name": "OHdio – Radio-Canada",
+   "url": "https://ici.radio-canada.ca/ohdio",
+   "what": "Quebec and Canadian radio and podcasts, live and on demand.",
+   "free": true,
+   "canada_only": false,
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "rc-info",
+   "section": "reading",
+   "name": "Radio-Canada Info",
+   "url": "https://ici.radio-canada.ca/info",
+   "what": "Canadian news in French. Read one short article a day.",
+   "free": true,
+   "canada_only": false,
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "mauril",
+   "section": "speaking",
+   "name": "Mauril (CBC/Radio-Canada)",
+   "url": "https://mauril.ca/",
+   "what": "Free app with real CBC/Radio-Canada clips and speaking exercises.",
+   "free": true,
+   "canada_only": false,
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "languagetool",
+   "section": "writing",
+   "name": "LanguageTool",
+   "url": "https://languagetool.org/fr",
+   "what": "Free grammar and spelling checker (the app uses it for \"Check my writing\").",
+   "free": true,
+   "canada_only": false,
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "oqlf",
+   "section": "writing",
+   "name": "Vitrine linguistique (OQLF)",
+   "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/",
+   "what": "Quebec office of the French language: grammar answers and correct words.",
+   "free": true,
+   "canada_only": false,
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "fei-tcf",
+   "section": "tests",
+   "name": "TCF Canada – France Éducation international",
+   "url": "https://www.france-education-international.fr/test/tcf-canada",
+   "what": "Official TCF Canada page: test parts, sample tasks, how to register.",
+   "free": true,
+   "canada_only": false,
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "ircc-tests",
+   "section": "tests",
+   "name": "IRCC – Language test results",
+   "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/language-test.html",
+   "what": "Government of Canada page on accepted tests and NCLC/CLB levels.",
+   "free": true,
+   "canada_only": false,
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "usito",
+   "section": "words",
+   "name": "Usito",
+   "url": "https://usito.usherbrooke.ca/",
+   "what": "Quebec French dictionary (Université de Sherbrooke).",
+   "free": true,
+   "canada_only": false,
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "wordreference",
+   "section": "words",
+   "name": "WordReference French–English",
+   "url": "https://www.wordreference.com/fren/",
+   "what": "French–English dictionary with example phrases and a forum.",
+   "free": true,
+   "canada_only": false,
+   "checked": "2026-12-21"
+  }
+ ]
+}

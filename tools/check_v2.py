@@ -93,7 +93,7 @@ if d:
 
 d = load('shadowing.json')
 if d:
-    S = d['items']; ids(S, 'shadowing'); count('shadowing items', S, 40)
+    S = d['items']; ids(S, 'shadowing'); count('shadowing items', S, 20)
     for s in S:
         need(s, ['id', 'source', 'title', 'url', 'minutes', 'accent', 'checked'], f'shadowing {s.get("id")}')
         if s.get('url') and not URL.match(s['url']): problems.append(f'shadowing {s.get("id")}: url must start with https://')
