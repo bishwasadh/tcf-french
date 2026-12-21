@@ -1,0 +1,126 @@
+"""Checks the Version 2 content files in data/v2/. Run: python tools/check_v2.py
+Prints PASS, or a list of problems. Missing files are reported as 'not yet' (not an error),
+so it can be run while the work is still in progress. Formats: AI Hub Claude/Projects/TCF-French-V2.md."""
+import json, os, re, sys, collections
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+V2 = os.path.join(ROOT, 'data', 'v2')
+problems, status = [], []
+LEVELS = {'A1', 'A2', 'B1', 'B2'}
+URL = re.compile(r'^https://[^\s]+$')
+
+def load(name):
+    p = os.path.join(V2, name)
+    if not os.path.exists(p):
+        status.append(f'not yet: {name}'); return None
+    try:
+        return json.load(open(p, encoding='utf-8'))
+    except Exception as e:
+        problems.append(f'{name}: not valid JSON ({e})'); return None
+
+def need(obj, keys, where):
+    for k in keys:
+        if obj.get(k) in (None, '', []): problems.append(f'{where}: missing "{k}"')
+
+def ids(items, name):
+    c = collections.Counter(x.get('id') for x in items)
+    problems.extend(f'{name}: duplicate id {i}' for i, n in c.items() if n > 1)
+
+def count(name, items, minimum):
+    status.append(f'{name}: {len(items)} (target {minimum}+)')
+    if len(items) < minimum: problems.append(f'{name}: only {len(items)}, need {minimum}')
+
+d = load('grammar.json')
+if d:
+    L = d['lessons']; ids(L, 'grammar'); count('grammar lessons', L, 40)
+    for x in L:
+        need(x, ['id', 'lvl', 'title', 'explain', 'examples', 'check'], f'grammar {x.get("id")}')
+        for q in x.get('check', []):
+            if len(q.get('ch', [])) < 2 or not 0 <= q.get('a', -1) < len(q.get('ch', [])): problems.append(f'grammar {x["id"]}: bad check question')
+
+d = load('verbs.json')
+if d:
+    V = d['verbs']; count('verbs', V, 20)
+    for v in V:
+        need(v, ['id', 'inf', 'en', 'present', 'passe_compose', 'futur_proche', 'conditionnel'], f'verb {v.get("id")}')
+        for t in ['present', 'passe_compose', 'futur_proche', 'conditionnel']:
+            if len(v.get(t, [])) != 6: problems.append(f'verb {v.get("id")} {t}: needs 6 forms (je, tu, il/elle, nous, vous, ils/elles)')
+
+d = load('gender.json')
+if d:
+    N = d['nouns']; ids(N, 'gender'); count('gender nouns', N, 200)
+    for n in N:
+        need(n, ['id', 'noun', 'g', 'en'], f'gender {n.get("id")}')
+        if n.get('g') not in ('m', 'f'): problems.append(f'gender {n.get("id")}: g must be m or f')
+
+d = load('sounds.json')
+if d:
+    P = d['pairs']; ids(P, 'sounds'); count('sound pairs', P, 60)
+    for p in P: need(p, ['id', 'sound', 'a', 'b', 'hint'], f'sounds {p.get("id")}')
+
+d = load('linking.json')
+if d:
+    W = d['words']; count('linking words', W, 20)
+    for w in W: need(w, ['fr', 'en', 'use', 'ex', 'exEn'], f'linking {w.get("fr")}')
+
+d = load('repeat.json')
+if d:
+    S = d['sentences']; ids(S, 'repeat'); count('repeat sentences', S, 200)
+    for s in S:
+        need(s, ['id', 'lvl', 'fr', 'en'], f'repeat {s.get("id")}')
+        if s.get('lvl') not in LEVELS: problems.append(f'repeat {s.get("id")}: bad lvl')
+
+d = load('question-bank.json')
+if d:
+    T = d['topics']; count('question-bank topics', T, 15)
+    for t in T:
+        need(t, ['id', 'topic', 'en', 'task2', 'task3'], f'topic {t.get("id")}')
+        if len(t.get('task2', [])) < 5 or len(t.get('task3', [])) < 5: problems.append(f'topic {t.get("id")}: needs 5+ task2 and 5+ task3 items')
+
+d = load('writing-templates.json')
+if d:
+    T = d['templates']; count('writing templates', T, 9)
+    for t in T:
+        need(t, ['id', 'task', 'title', 'steps', 'phrases'], f'template {t.get("id")}')
+        if t.get('task') not in ('t1', 't2', 't3'): problems.append(f'template {t.get("id")}: task must be t1/t2/t3')
+
+d = load('links.json')
+if d:
+    K = d['links']; count('links', K, 10)
+    for k in K:
+        need(k, ['id', 'section', 'name', 'url', 'what', 'checked'], f'link {k.get("id")}')
+        if k.get('url') and not URL.match(k['url']): problems.append(f'link {k.get("id")}: url must start with https://')
+        if k.get('section') not in ('listening', 'reading', 'speaking', 'writing', 'tests', 'words'): problems.append(f'link {k.get("id")}: bad section')
+
+d = load('shadowing.json')
+if d:
+    S = d['items']; ids(S, 'shadowing'); count('shadowing items', S, 40)
+    for s in S:
+        need(s, ['id', 'source', 'title', 'url', 'minutes', 'accent', 'checked'], f'shadowing {s.get("id")}')
+        if s.get('url') and not URL.match(s['url']): problems.append(f'shadowing {s.get("id")}: url must start with https://')
+
+d = load('lingualibre.json')
+if d:
+    A = d['audio']; status.append(f'Lingua Libre recordings: {len(A)}')
+    for wid, a in A.items():
+        need(a, ['url', 'speaker', 'license', 'page'], f'lingualibre {wid}')
+        if a.get('license') not in ('CC BY-SA 4.0', 'CC BY-SA 3.0', 'CC BY 4.0', 'CC0'): problems.append(f'lingualibre {wid}: licence not allowed ({a.get("license")})')
+
+d = load('tatoeba.json')
+if d:
+    S = d['sentences']; status.append(f'Tatoeba sentences: {len(S)}')
+    for wid, s in S.items():
+        need(s, ['fr', 'en', 'fr_id', 'en_id'], f'tatoeba {wid}')
+        au = s.get('audio')
+        if au: need(au, ['url', 'author', 'license'], f'tatoeba audio {wid}')
+        if au and au.get('license') not in ('CC BY 4.0', 'CC BY 3.0', 'CC BY-SA 4.0', 'CC BY-SA 3.0', 'CC BY 2.0 FR', 'CC0'): problems.append(f'tatoeba {wid}: audio licence not allowed')
+
+d = load('glossary.json')
+if d:
+    G = d['entries']; status.append(f'glossary entries: {len(G)}')
+    if len(G) < 1500: problems.append(f'glossary: only {len(G)} entries, need 1500+')
+    for form, e in list(G.items())[:50000]:
+        if not e.get('en'): problems.append(f'glossary "{form}": missing en'); break
+
+print('\n'.join(status))
+print('PASS' if not problems else 'PROBLEMS:\n' + '\n'.join(problems[:200]))
+sys.exit(1 if problems else 0)
