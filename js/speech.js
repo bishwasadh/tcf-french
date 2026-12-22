@@ -20,6 +20,13 @@ export function voiceStatus() {
   return !all.length ? 'unknown' : voices.length ? 'ok' : 'none';
 }
 
+// What to do when the device has no French voice (menu names checked Dec 2026).
+export const VOICE_HELP = /iPad|iPhone|iPod/.test(navigator.userAgent)
+  ? 'On iPhone: Settings › Accessibility › Read & Speak (older iPhones: Spoken Content) › Voices › French. Download a voice, then reopen the app.'
+  : /Windows/.test(navigator.userAgent)
+    ? 'On Windows: Settings › Time & language › Language & region › Add a language › French (Canada). Keep “Text-to-speech” ticked, and leave “Set as my Windows display language” unticked. Then restart the browser.'
+    : 'Add a French text-to-speech voice in your device settings, then reopen the app. The app also works well on an iPhone.';
+
 let token = 0;
 export function stop() { token++; if (synth) synth.cancel(); }
 

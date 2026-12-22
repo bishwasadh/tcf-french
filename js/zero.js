@@ -2,7 +2,7 @@
 // Words from finished lessons become word cards (see content.js: w.zl = lesson id).
 import { state, save, today, dayRec, bump } from './store.js';
 import { C } from './content.js';
-import { speak, stop, voiceStatus } from './speech.js';
+import { speak, stop, voiceStatus, VOICE_HELP } from './speech.js';
 import { $, esc, render, onLeave, shuffle } from './ui.js';
 import { recording, playRecording, sayText } from './tap.js';
 import { zeroLessons, zeroDone, nextZero } from './path.js';
@@ -27,7 +27,7 @@ function others(l, it, field, n = 3) {
   for (const x of shuffle(l.items)) if (x !== it && !seen.has(x[field]) && (!it.pron || x.pron !== it.pron) && x.en !== it.en) { seen.add(x[field]); out.push(x[field]); if (out.length === n) break; }
   return out;
 }
-export function buildQuiz(l, voice = true) {
+export function buildQuiz(l, canHear = () => true) {
   const pick = shuffle(l.items); const q = [];
   const ask = (it, type) => {
     if (type === 'hearFr') q.push({ hear: it, q: l.kind === 'letter' ? 'Listen. Which letter is it?' : 'Listen. Which word do you hear?', ch: [it.fr, ...others(l, it, 'fr')], fr: l.kind !== 'letter', it });
@@ -37,7 +37,7 @@ export function buildQuiz(l, voice = true) {
   };
   const plan = { letter: ['hearFr', 'hearFr', 'hearFr', 'frEn', 'hearFr', 'enFr', 'hearFr', 'frEn'], sound: ['hearFr', 'hearFr', 'hearEn', 'hearFr', 'frEn', 'hearFr'],
     dialog: ['hearEn', 'hearEn', 'frEn', 'hearEn'], words: ['frEn', 'hearEn', 'enFr', 'hearEn', 'frEn', 'enFr', 'hearFr'] }[l.kind] || ['frEn', 'hearEn', 'enFr'];
-  plan.forEach((t, i) => ask(pick[i % pick.length], voice ? t : { hearFr: 'enFr', hearEn: 'frEn' }[t] || t));
+  plan.forEach((t, i) => ask(pick[i % pick.length], canHear(pick[i % pick.length]) ? t : { hearFr: 'enFr', hearEn: 'frEn' }[t] || t));
   for (const w of l.quiz) q.push({ q: w.q, ch: w.ch, written: true });
   return q.map(x => ({ ...x, right: x.ch[0], ch: shuffle(x.ch) }));
 }
@@ -46,16 +46,18 @@ export function buildQuiz(l, voice = true) {
 export function screenZeroLesson(id) {
   const L = zeroLessons(); const l = L.find(x => x.id === id);
   if (!l) { screenZero(); return; }
-  const voice = voiceStatus() !== 'none';
+  const hasTts = () => voiceStatus() !== 'none';
+  // Can this item be heard here? With no French voice, only words that have a real recording.
+  const canHear = it => hasTts() || (l.kind !== 'letter' && !!recording(it.fr));
   let step = -1, quiz = null, qi = 0, picked = null, right = 0, first = 0, total = 0;
-  const say = (it, slow) => { stop(); return speak(it.say || sayText(it.fr), { accent: 'fr', rate: slow ? 0.55 : Math.min(state.settings.rate, 0.85) }); };
+  const say = (it, slow) => { stop(); const r = !hasTts() && l.kind !== 'letter' && recording(it.fr); if (r) { playRecording(r); return; } return speak(it.say || sayText(it.fr), { accent: 'fr', rate: slow ? 0.55 : Math.min(state.settings.rate, 0.85) }); };
   const top = (n, of) => `<div class="zbar" role="progressbar" aria-valuenow="${n}" aria-valuemax="${of}"><i style="width:${Math.round(n / of * 100)}%"></i></div>`;
   const all = () => l.items.length + (quiz ? quiz.length : l.quiz.length + 7) + 1;
   const go = d => { step += d; draw(); };
 
   const drawIntro = () => {
     render(l.title, `${top(0, all())}<div class="card zcard"><div class="small muted">Lesson ${L.indexOf(l) + 1} · ${esc(l.unit.replace(/^\d+\. /, ''))}</div><h2 class="zt">${esc(l.title)}</h2>${l.intro.map(p => `<p>${esc(p)}</p>`).join('')}</div>
-      ${voice ? '' : '<div class="note">No French voice was found on this device, so you won\'t hear the words. On iPhone: Settings › Accessibility › Spoken Content › Voices › French.</div>'}
+      ${hasTts() ? '' : `<div class="note"><b>Add a French voice first.</b> This device has none, so ${l.kind === 'letter' ? 'the letters' : 'some words'} would be silent. ${esc(VOICE_HELP)}</div>`}
       <button class="primary wide startbtn" id="nx">Start: listen and repeat ›</button>`, { back: '#/zero', tab: 'practice' });
     $('#nx').onclick = () => { go(1); };
   };
@@ -65,12 +67,12 @@ export function screenZeroLesson(id) {
       <div class="card zcard center"><div class="small muted">Listen, then say it out loud</div>
         <div class="${l.kind === 'letter' ? 'zletter' : 'zword'}" lang="fr">${esc(it.fr)}${l.kind === 'letter' ? ` <span>${esc(it.fr.toLowerCase())}</span>` : ''}</div>
         ${l.kind === 'letter' ? `<div class="zpron">“${esc(it.en)}”</div><p class="muted">${esc(it.note)}</p>` : `<div class="zpron">${esc(it.pron)}</div><div class="zen">${esc(it.en)}</div>${it.note ? `<p class="muted small">${esc(it.note)}</p>` : ''}`}
-        <div class="row" style="justify-content:center;margin-top:12px"><button id="hear">🔊 Hear it</button><button id="slow">🐢 Slowly</button>${rec ? '<button id="real">🎙 Real person</button>' : ''}</div></div>
+        <div class="row" style="justify-content:center;margin-top:12px">${canHear(it) ? '<button id="hear">🔊 Hear it</button>' : ''}${hasTts() ? '<button id="slow">🐢 Slowly</button>' : ''}${rec && hasTts() ? '<button id="real">🎙 Real person</button>' : ''}</div></div>
       <div class="row"><button id="pv" ${step ? '' : 'disabled'} aria-label="Previous">‹</button><button class="primary grow startbtn" style="margin:0" id="nx">${step + 1 < l.items.length ? 'I said it. Next ›' : 'Start the quiz ›'}</button></div>`, { back: '#/zero', tab: 'practice' });
-    $('#hear').onclick = () => say(it); $('#slow').onclick = () => say(it, true);
-    if (rec) $('#real').onclick = () => { stop(); playRecording(rec, () => say(it)); };
+    if ($('#hear')) $('#hear').onclick = () => say(it); if ($('#slow')) $('#slow').onclick = () => say(it, true);
+    if ($('#real')) $('#real').onclick = () => { stop(); playRecording(rec, () => say(it)); };
     $('#pv').onclick = () => go(-1);
-    $('#nx').onclick = () => { if (step + 1 < l.items.length) go(1); else { quiz = buildQuiz(l, voice); first = quiz.length; total = first; qi = 0; step++; draw(); } };
+    $('#nx').onclick = () => { if (step + 1 < l.items.length) go(1); else { quiz = buildQuiz(l, canHear); first = quiz.length; total = first; qi = 0; step++; draw(); } };
     say(it);
   };
   const drawQuiz = () => {

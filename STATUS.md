@@ -46,7 +46,7 @@ sentences), `glossary.json` (tap-a-word meanings for all words; v3.0.0 has 6,900
   **Done: all 560 practice questions (v2.1.1).** New practice files need a matching `tools/en-src/` file;
   then run build_en.py, bump CACHE in sw.js, push.
 
-## Start from zero: v3.0.0 (Dec 21, 2026)
+## Start from zero: v3.0.0–3.0.1 (Dec 21, 2026)
 - For someone who knows no French at all. Path in `js/path.js`: step 0 beginner course → step 1 easy (A1) practice only
   (40 listening + 25 reading) → step 2 full TCF plan with placement test, speaking, writing and weekly mocks.
   More › Settings › My starting point switches it.

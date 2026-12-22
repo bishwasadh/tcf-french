@@ -1,7 +1,7 @@
 import { state, save, today, addDays, daysBetween, dayRec, bump, onSave, exportBackup, importBackup,
   sync, initSync, onSync, signIn, signOutUser, resetPassword, pullRemote } from './store.js';
 import { C, loadContent, TAGS } from './content.js';
-import { speak, stop, playLines, listen, srAvailable, isStandalone, isIOS, safariUrl, similarity, ttsAvailable, hasVoice, voiceStatus } from './speech.js';
+import { speak, stop, playLines, listen, srAvailable, isStandalone, isIOS, safariUrl, similarity, ttsAvailable, hasVoice, voiceStatus, VOICE_HELP } from './speech.js';
 import { POINTS, nclc, nclcLabel, TARGET, MAX, mockScore, estimateFromLevels } from './scoring.js';
 import { fsrs, generatorParameters, createEmptyCard, Rating } from '../vendor/ts-fsrs.js';
 import { $, esc, onLeave, runCleanup, toast, copy, render, fmtTime, wc, fr, block } from './ui.js';
@@ -12,7 +12,7 @@ import * as Z from './zero.js';
 import { stage, fromZero, zeroLessons, zeroDone, nextZero, a1Done, NEED, practicePool } from './path.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, tipCard, enHtml } from './help.js';
 
-const VERSION = '3.0.0';
+const VERSION = '3.0.1';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -127,7 +127,7 @@ function screenToday() {
   const openM = Object.values(state.mistakes).filter(m => !m.fixed).length;
   if (openM) html += `<a class="block" data-k="writing" href="#/mistakes"><span class="ico">📒</span><span class="grow"><b>Mistake notebook</b><span class="small muted">${openM} to fix</span></span><span>›</span></a>`;
   html += `<button class="wide ghost" id="forClaude" style="margin:4px 0 8px">📋 Copy today for Claude (mistakes + topic)</button>`;
-  if (voiceStatus() === 'none') html += `<div class="note">No French phone voice was found. On iPhone: Settings › Accessibility › Spoken Content › Voices › French, and download an Enhanced voice (Canada and France).</div>`;
+  if (voiceStatus() === 'none') html += `<div class="note"><b>Add a French voice first.</b> This device has none, so many words would be silent. ${esc(VOICE_HELP)}</div>`;
   render('Today', html, { tab: 'today' });
   if ($('#notZero')) $('#notZero').onclick = e => { e.preventDefault(); if (!confirm('Skip the beginner course and open the full TCF plan? You can change this any time in More › Settings.')) return; state.path = 'some'; save(); screenToday(); };
   $('#forClaude').onclick = () => copy(V2.forClaudeText());

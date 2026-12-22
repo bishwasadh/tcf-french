@@ -3,7 +3,7 @@
 // Also: real recordings (Lingua Libre) and Tatoeba sentences on word cards.
 import { state, save, today } from './store.js';
 import { C } from './content.js';
-import { speak, stop } from './speech.js';
+import { speak, stop, voiceStatus } from './speech.js';
 import { esc, toast } from './ui.js';
 
 const ELISION = /^(?:l|d|j|m|t|s|n|c|qu|jusqu|lorsqu|puisqu|quoiqu)['’]/i;
@@ -100,7 +100,7 @@ export function playWord(w, rate) {
   const text = sayText(w.fr); const a = recording(w.fr);
   const tts = () => speak(text, { accent: 'fr', rate });
   try { cur?.pause(); } catch { }
-  if (a && bare(w.fr) === text) playRecording(a, tts); else tts();
+  if (a && (bare(w.fr) === text || voiceStatus() === 'none')) playRecording(a, tts); else tts();
 }
 export function recordingCredit(w) {
   const a = recording(w.fr);
