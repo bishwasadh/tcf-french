@@ -3,12 +3,14 @@ import { state, today } from './store.js';
 import { latest } from './v2.js';
 import { nclc } from './scoring.js';
 import { esc } from './ui.js';
+import { stage } from './path.js';
 
 // 'lots' = English always shown · 'some' = tap "English" to show · 'none' = French only.
 // 'auto' (default) starts at Lots and steps down as your mock/placement levels go up.
 export function enMode() {
   const m = state.settings.enHelp || 'auto';
   if (m !== 'auto') return m;
+  if (stage() < 2) return 'lots';
   const lv = ['listening', 'reading'].map(k => { const l = latest(k); return l ? nclc(k, l.score) : null; }).filter(x => x != null);
   if (!lv.length) return 'lots';
   const avg = lv.reduce((a, b) => a + b, 0) / lv.length;
@@ -18,7 +20,7 @@ export const EN_LABEL = { lots: 'Lots', some: 'Some', none: 'None' };
 
 // Which colour a plan block or screen uses.
 export const SKILL_OF = { words: 'words', listening: 'listening', reading: 'reading', speaking: 'speaking', writing: 'writing',
-  grammar: 'grammar', shadowing: 'speaking', mockLR: 'mock', mockWS: 'mock' };
+  grammar: 'grammar', shadowing: 'speaking', zero: 'grammar', repeat: 'speaking', mockLR: 'mock', mockWS: 'mock' };
 
 // Reading text types, in English.
 export const KIND_EN = { article: 'news article', courriel: 'email', annonce: 'ad / notice', avis: 'public notice', message: 'message',

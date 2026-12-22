@@ -1,0 +1,145 @@
+verbs-01|Mais je suis fatigué !|But I'm tired!|14145726|14145631
+verbs-02|J'ai plutôt faim.|I'm kinda hungry.|14133157|12522119
+verbs-04|Je fais une promenade.|I'm taking a walk.|11733837|5859522
+verbs-05|Je peux parler japonais.|I can speak Japanese.|13236083|3456431
+verbs-06|Je voudrais lui parler.|I'd like to speak to her.|13377939|3906818
+verbs-07|Je dois écrire ça.|I need to write this.|14145623|13359370
+verbs-08|Je sais jouer Chopin.|I can play Chopin.|13454612|253924
+verbs-09|Je prends des notes.|I'm taking notes.|11571086|2549298
+verbs-10|Je viens du Texas.|I'm from Texas.|14148211|12129754
+verbs-11|Je dis la vérité.|I'm telling the truth.|4679015|1891146
+verbs-12|Je parle plusieurs langues.|I speak many languages.|12316099|5509204
+verbs-13|Je mets mes chaussures.|I'm putting on my shoes.|10108306|9888761
+verbs-14|Je vois un chat.|I see a cat.|13860859|12292219
+verbs-15|Je trouve ça génial.|I think this is great.|12629432|4980125
+verbs-16|Je donne un exemple.|I give an example.|11387454|11387472
+verbs-17|Je pars ce soir.|I'm leaving tonight.|5155946|2248060
+verbs-18|J'habite en Espagne.|I live in Spain.|13217392|11731098
+verbs-19|Je travaille comme cuisinier.|I work as a cook.|13443220|6979834
+verbs-20|Merci, je comprends tout.|Thank you, I understand everything.|11610669|3527276
+basics-01|Bonjour, mon beau soleil.|Hello, sunshine.|9025651|8885169
+basics-02|Merci pour votre réponse.|Thanks for your answer.|14159969|3134794
+basics-04|Entrez, s'il vous plaît !|Please come in!|13174745|4771536
+basics-05|Excusez-moi une seconde.|Excuse me one second.|8432019|3168268
+basics-06|Donne-moi une semaine.|Give me a week.|7047002|3151531
+basics-07|Bonne fin de semaine.|Have a nice weekend.|1116041|21294
+basics-08|Je sors aujourd'hui.|I'm going out today.|9009599|4424564
+basics-09|Partez avant demain matin.|Leave by tomorrow morning.|13710869|13710865
+basics-10|Nous avons chanté hier.|We sang yesterday.|13706187|13708703
+basics-11|Tom est prêt maintenant.|Tom is ready now.|13908315|2273385
+basics-13|Nous partons demain matin.|We leave tomorrow morning.|11071294|2953686
+basics-14|Je sors ce soir.|I'm going out tonight.|13395074|9101387
+basics-15|Il dure une heure.|It lasts one hour.|8672966|10855004
+basics-19|J'ai l'argent.|I have the money.|13941214|2360394
+basics-20|Ça fera dix dollars.|That will be ten dollars.|14120180|5520682
+basics-22|Veuillez vérifier votre adresse courriel.|Please check your email address.|13929010|13929009
+basics-23|Mon nom est Mary.|My name is Mary.|13183664|11114181
+basics-24|J'ai son adresse.|I have her address.|12498233|12499556
+basics-25|Voici mon numéro de téléphone.|Here's my telephone number.|11499|56196
+basics-26|J'attends ma famille.|I'm waiting for my family.|11726372|12425265
+basics-27|Il était son ami.|He was her friend.|13325058|8537153
+basics-28|Je pense que c'est correct.|I think that's correct.|2398915|2399220
+basics-29|D'accord, à demain !|OK, see you tomorrow.|11979241|9418428
+basics-30|Passez une bonne journée.|Have a good day.|5743773|3326719
+daily-02|Je fais la queue devant l'épicerie.|I queue in front of the grocery store.|1826953|6698282
+daily-04|On va au centre commercial.|We're going to the mall.|11576559|2929335
+daily-05|Les prix ont explosé.|Prices have soared.|11642712|4501544
+daily-08|J'ai la facture.|I have the invoice.|6400069|3823514
+daily-10|J'ai un reçu.|I have a receipt.|548644|531520
+daily-11|Le pain est blanc.|The bread is white.|13799843|12788497
+daily-12|Le lait est frais.|The milk is fresh.|11627582|11630038
+daily-13|J'aime le fromage.|I like cheese.|8352732|5840439
+daily-14|Le poulet est cuit.|The chicken is cooked.|7086904|7088595
+daily-15|Il mange des légumes.|He is eating vegetables.|11383387|8366634
+daily-16|Apportez-moi une boisson !|Bring me a drink.|3645642|1244355
+work-01|Tu es au travail.|You are at work.|13546682|7785092
+work-02|Je veux un emploi.|I want a job.|8232793|2011274
+work-03|J'ai enregistré l'entrevue.|I recorded the interview.|2393629|2392556
+work-05|Mon employeur est très riche.|My employer is very rich.|10022510|13313961
+work-06|Marie est ma collègue.|Mary is my colleague.|10680967|10680968
+work-07|Je cherche le gérant.|I'm looking for the manager.|5419994|3619523
+work-08|Son salaire est élevé.|His salary is high.|2841593|4759786
+work-11|Tom travaille à temps plein.|Tom works full time.|5289378|5158772
+work-12|Tom travaille à temps partiel.|Tom works part-time.|5923069|5019721
+work-13|J'accepte le poste.|I'm taking the job.|3213904|2548665
+work-14|Tom est en congé.|Tom is on leave.|5331609|2648936
+work-16|Je suis en réunion.|I'm in a meeting.|11988508|11632143
+work-17|Je suis au bureau.|I'm at the office.|11145652|5859512
+work-18|J'adore cette entreprise.|I love this company.|5167492|5166592
+work-19|Je suis un client.|I'm a client.|2753132|2247886
+work-20|Je suis en formation.|I'm in training.|7063908|2248041
+work-21|Je manque d'expérience.|I lack experience.|12337422|7114243
+work-22|Nous devrions l'embaucher.|We should hire him.|11253641|3914761
+work-23|Tu vas démissionner ?|Are you going to resign?|7745735|7737859
+work-24|Je suis au chômage.|I am out of work.|427055|258362
+work-25|Vous êtes mon patron.|You're my boss.|5820609|2218210
+work-26|Cette tâche est difficile.|This task is difficult.|6795774|4456662
+work-28|Je suis en pause.|I'm on my break.|11571084|2549503
+work-29|Nous avons un contrat.|We have a contract.|7243107|2548512
+work-30|Elle met son uniforme.|She puts on the uniform.|10719832|10719798
+housing-01|Je suis à la recherche d'un logement.|I'm looking for a place to stay.|12899494|7990266
+housing-02|Mon appartement est minuscule.|My apartment is tiny.|11379225|7538441
+housing-03|Le loyer est cher.|The rent is expensive.|3228995|2002531
+housing-05|Je suis le propriétaire.|I'm the owner.|11056375|3412975
+housing-06|Vous êtes locataire ou propriétaire ?|Are you a tenant or homeowner?|3011485|8893073
+housing-07|C'est ma chambre.|It's my room.|9741927|12200341
+housing-08|Ziri fait la cuisine.|Ziri is cooking.|10975867|10209320
+housing-09|Je dois nettoyer la salle de bain.|I have to clean the bathroom.|7862654|6944262
+housing-10|Elle est au salon.|She's in the living room.|12202810|12237440
+housing-11|Le chauffage est allumé.|The heat is on.|4544961|4544254
+housing-12|L'électricité est fort utile.|Electricity is very useful.|3652186|279145
+housing-13|Le stationnement est interdit ici.|Parking is not allowed here.|11381549|5165279
+housing-14|Regardez cet immeuble rouge.|Look at that red building.|15276|68035
+housing-15|À quel étage ?|Which floor?|9552566|13264435
+housing-16|C'est notre voisin.|He is our neighbour.|9842705|9842739
+housing-17|Il nous faut déménager.|We have to move.|10027339|1893810
+housing-18|L'appartement est entièrement meublé.|The flat comes fully furnished.|10719648|5674798
+housing-21|Je suis au sous-sol.|I'm in the basement.|8010401|5958499
+housing-22|Ils ont la clé.|They have the key.|12200047|12200342
+housing-23|Ma voiture est en réparation.|My car is under repair.|452767|251089
+housing-24|J'adore ce quartier.|I love this neighborhood.|10521485|10521469
+housing-25|Cette maison est à louer.|That house is for rent.|1259595|1258652
+health-01|Cet homme est médecin.|This man is a doctor.|12339881|3054430
+health-02|Nous avons rendez-vous.|We have an appointment.|3271829|2546296
+health-04|On a une urgence.|We have an emergency.|12629236|2547496
+health-05|Je travaille dans une pharmacie.|I work in a pharmacy.|6556174|819846
+health-06|Tom est un pharmacien.|Tom is a pharmacist.|6820787|6662378
+health-07|Tom a besoin d'une ordonnance.|Tom needs a prescription.|3483144|2644847
+health-08|Ce médicament vous aidera.|This medicine will help you.|10705575|413825
+health-10|J’ai mal à la tête !|I have a headache!|12225849|12225852
+health-12|Ma gorge me fait mal.|My throat hurts.|13082765|3256233
+health-13|Mon dos est raide.|My back is stiff.|12178510|5774433
+health-14|J’ai la fièvre.|I have a fever.|10505355|282102
+health-15|J’ai un rhume.|I have a cold.|12229815|321954
+health-16|J'ai la grippe.|I have the flu.|5927018|5852075
+health-18|La douleur a empiré.|The pain got worse.|11885206|10533866
+health-19|L'infirmière vous accompagnera.|The nurse will accompany you.|14061701|14061700
+health-20|Attendez dans la salle d'attente.|Wait in the waiting room.|4233|2358
+health-21|Je suis allergique au blé.|I have a wheat allergy.|12008262|12008214
+health-22|Je me sens lent.|I feel slow.|13304184|13297681
+health-23|Je dois me reposer.|I have to rest.|9485007|2360562
+health-24|Je vais chez le dentiste.|I'm going to the dentist.|8663109|9011730
+travel-01|Elle prépare un voyage.|She's planning a trip.|10498705|5105517
+travel-02|L'autobus va partir.|The bus will leave.|2024035|10855003
+travel-03|Elle attend à l'arrêt de bus.|She's waiting at the bus stop.|9198921|9198456
+travel-04|Ils ont pris le métro.|They took the subway.|13252357|307130
+travel-05|J'habite au centre-ville.|I live downtown.|11264187|5858165
+travel-06|Ziri a réservé un billet.|Ziri booked a ticket.|11964150|10204574
+travel-07|Un aller-retour s'il vous plaît.|A return ticket, please.|5991409|11031290
+travel-09|Allez à l'aéroport.|Go to the airport.|11941487|10312501
+travel-10|Ce vol est complet.|This flight is full.|10541259|10541053
+travel-11|Ma valise est faite.|My suitcase is packed.|12509061|4968956
+travel-12|Mon passeport a expiré.|My passport has expired.|12303722|4135432
+travel-13|La voiture est petite.|The car is small.|13931313|13015506
+travel-14|L'essence est trop chère.|Petrol is too expensive.|10738077|10724997
+travel-15|J'attends le ferry.|I'm waiting for the ferry.|7141542|2819375
+travel-16|Veuillez tourner à gauche !|Please turn to the left.|13152325|6355637
+travel-17|Allez toujours tout droit !|Keep going straight on.|8014351|9440456
+travel-18|Le feu était vert.|The light was green.|10543338|6214657
+travel-19|J'aime cette rue.|I like this street.|13805719|13735679
+travel-20|Arrête-toi au coin.|Stop at the corner.|8396499|2648047
+travel-21|Il sera en retard.|He'll be late.|13546945|8477230
+travel-22|J'ai une réservation.|I have a reservation.|1360227|324726
+travel-23|Cet hôtel est cher.|This hotel is expensive.|11611439|8051050
+travel-24|J'ai une carte.|I have a map.|10800690|5829169
+travel-25|C'est les vacances.|It’s vacation time.|11161512|13364991

@@ -3,7 +3,7 @@
 // Also: real recordings (Lingua Libre) and Tatoeba sentences on word cards.
 import { state, save, today } from './store.js';
 import { C } from './content.js';
-import { speak } from './speech.js';
+import { speak, stop } from './speech.js';
 import { esc, toast } from './ui.js';
 
 const ELISION = /^(?:l|d|j|m|t|s|n|c|qu|jusqu|lorsqu|puisqu|quoiqu)['’]/i;
@@ -53,7 +53,7 @@ function show(word, sentence) {
     ${L.en ? `<div style="font-size:1.1rem;margin:4px 0">${esc(L.en)}</div>` : `<div class="muted small">Not in the word list yet. You can still save it and type the meaning.</div><input type="text" id="tapEn" placeholder="Meaning in English (optional)" style="margin-top:6px">`}
     ${sentence ? `<div class="small muted" style="margin-top:6px" lang="fr">“${esc(sentence)}”</div>` : ''}
     <div class="row" style="margin-top:10px"><button data-say>🔊 Hear it</button><button class="primary grow" data-save ${saved ? 'disabled' : ''}>${saved ? '✓ In My words' : '＋ Save to My words'}</button></div>
-    ${C.v2.glossary ? `<div class="small muted" style="margin-top:6px">Meanings: Wiktionary via kaikki.org (CC BY-SA 4.0)</div>` : ''}`;
+`;
   document.body.appendChild(sheet);
   sheet.querySelector('[data-x]').onclick = close;
   sheet.querySelector('[data-say]').onclick = () => speak(word, { rate: state.settings.rate });
@@ -83,20 +83,28 @@ export function myWordList() {
   return Object.values(state.myWords).map(m => ({ id: m.id, pack: 'mine', fr: m.fr, en: m.en || '(add a meaning)', ex: m.ex, exEn: '', pron: '', qc: '', mine: true }));
 }
 
-// Real recording (Lingua Libre) if there is one, else the phone voice.
+// What the voice should read: no "(f.)", no "…", and "blanc / blanche" becomes "blanc, blanche".
+export const sayText = t => t.split('—')[0].replace(/\(.*?\)/g, '').replace(/…/g, '').replace(/^le\/la\s/, '').replace(/\s*\/\s*/g, ', ').trim();
+// Real recordings (Lingua Libre) are stored per bare word: "le pain" → "pain".
+const bare = t => sayText(t).split(',')[0].replace(/\s*[?!.]+$/, '').replace(/^(?:les?|la|une?|des|du|de la|de l'|mon|ma)\s+(?=\S)|^(?:de )?l'/, '').trim();
+export function recording(t) { return C.v2.lingualibre?.audio?.[bare(t)] || null; }
 let cur;
-export function playWord(w, rate) {
-  const a = C.v2.lingualibre?.audio?.[w.id];
-  const text = w.fr.split('—')[0].trim();
-  if (!a) return speak(text, { accent: 'fr', rate });
+export function playRecording(a, fallback) {
   try { cur?.pause(); } catch { }
-  cur = new Audio(a.url);
-  cur.onerror = () => speak(text, { accent: 'fr', rate });
-  cur.play().catch(() => speak(text, { accent: 'fr', rate }));
+  cur = new Audio(a.url); let failed = false;
+  const fail = () => { if (!failed) { failed = true; fallback?.(); } };
+  cur.onerror = fail; cur.play().catch(fail);
+}
+// The whole card is read by the phone voice (so you also hear le / la); a one-word card uses the real recording.
+export function playWord(w, rate) {
+  const text = sayText(w.fr); const a = recording(w.fr);
+  const tts = () => speak(text, { accent: 'fr', rate });
+  try { cur?.pause(); } catch { }
+  if (a && bare(w.fr) === text) playRecording(a, tts); else tts();
 }
 export function recordingCredit(w) {
-  const a = C.v2.lingualibre?.audio?.[w.id];
-  return a ? `<div class="small muted">🎙 Real recording: <a href="${esc(a.page)}" target="_blank" rel="noopener">${esc(a.speaker)}</a>, Lingua Libre (${esc(a.license)})</div>` : '';
+  const a = recording(w.fr);
+  return a ? `<div class="small muted"><button class="ghost" data-rec>🎙 Real person</button> <a href="${esc(a.page)}" target="_blank" rel="noopener">${esc(a.speaker)}</a>, Lingua Libre (${esc(a.license)})</div>` : '';
 }
 // Tatoeba sentence block for a word card.
 export function wordExtras(w) {
@@ -106,7 +114,8 @@ export function wordExtras(w) {
     <div>${t.audio ? `<button class="ghost" data-tat="${esc(t.audio.url)}" data-txt="${esc(t.fr)}" aria-label="Play recording">🔊</button>` : `<button class="ghost" data-say="${esc(t.fr)}">🔊</button>`} <i lang="fr" class="tapfr">${esc(t.fr)}</i></div>
     <div class="muted small">${esc(t.en)}${t.audio ? ` · 🎙 ${esc(t.audio.author)} (${esc(t.audio.license)})` : ''}</div></div>`;
 }
-export function wireExtras(root, rate) {
+export function wireExtras(root, rate, w) {
+  const rb = root.querySelector('[data-rec]'); if (rb) rb.onclick = () => { stop(); playRecording(recording(w.fr)); };
   root.querySelectorAll('[data-tat]').forEach(b => b.onclick = () => {
     try { cur?.pause(); } catch { }
     cur = new Audio(b.dataset.tat);

@@ -41,6 +41,18 @@ async function loadV2(list) {
   // Glossary: also index the 175 word cards themselves, so tapping a card word always works.
   // English help for practice questions (v2.1): data/v2/en-practice.json → item.en
   for (const [id, e] of Object.entries(C.v2['en-practice']?.items || {})) if (C.byId[id]) C.byId[id].en = e;
+  // "Start from zero" words become word cards once their lesson is done (w.zl = lesson id).
+  const zl = (C.v2.zero?.lessons || []).filter(l => !['letter', 'dialog'].includes(l.kind));
+  if (zl.length) {
+    C.packs.unshift({ id: 'zero', name: 'First words (from your lessons)' });
+    const seen = new Map(C.words.map(w => [w.fr, w]));
+    for (const l of zl) l.items.forEach((it, n) => {
+      const w = seen.get(it.fr);
+      if (w) { w.zl ||= l.id; return; }
+      const nw = { id: `${l.id}-${n + 1}`, pack: 'zero', fr: it.fr, en: it.en, pron: it.pron, note: it.note || '', qc: '', ex: '', exEn: '', zl: l.id, course: true };
+      seen.set(it.fr, nw); C.words.push(nw); C.byId[nw.id] = nw;
+    });
+  }
   const g = C.v2.glossary?.entries || {};
   C.gloss = g;
   for (const w of C.words) {

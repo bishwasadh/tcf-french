@@ -32,9 +32,8 @@ All V2 features are in (see README). Content: grammar, verbs, gender, sounds, li
 writing templates (Codex), links + shadowing (Claude). Tested in a browser at phone size: every screen, the
 v1.0.7 → v2 upgrade (old progress kept), offline after first load.
 
-Still to come (after Dec 26, Antigravity): `lingualibre.json` (real recordings), `tatoeba.json` (example
-sentences), `glossary.json` (tap-a-word meanings for all words; until then only the 175 word cards have
-meanings). Drop each file into `data/v2/`, run `python3 tools/check.py`, bump `CACHE` in `sw.js`, push.
+Done in v3.0.0 (was planned for Antigravity): `lingualibre.json` (real recordings), `tatoeba.json` (example
+sentences), `glossary.json` (tap-a-word meanings for all words; v3.0.0 has 6,900+ words). Drop each file into `data/v2/`, run `python3 tools/check.py`, bump `CACHE` in `sw.js`, push.
 
 ## Beginner redesign: v2.1.0 (Dec 21, 2026)
 - New look: calmer colours, bigger text/buttons, one colour per skill, line icons in the tab bar.
@@ -46,3 +45,13 @@ meanings). Drop each file into `data/v2/`, run `python3 tools/check.py`, bump `C
 - English data: `tools/en-src/<file>.json` → `python3 tools/build_en.py` → `data/v2/en-practice.json`.
   **Done: all 560 practice questions (v2.1.1).** New practice files need a matching `tools/en-src/` file;
   then run build_en.py, bump CACHE in sw.js, push.
+
+## Start from zero: v3.0.0 (Dec 21, 2026)
+- For someone who knows no French at all. Path in `js/path.js`: step 0 beginner course → step 1 easy (A1) practice only
+  (40 listening + 25 reading) → step 2 full TCF plan with placement test, speaking, writing and weekly mocks.
+  More › Settings › My starting point switches it.
+- Course: 40 lessons in 4 units (`tools/zero-src.txt` → `python3 tools/build_zero.py` → `data/v2/zero.json`), screens in `js/zero.js`.
+  Words from finished lessons become word cards.
+- Tap-a-word dictionary: `tools/glossary-src.txt` → `python3 tools/build_glossary.py` → `data/v2/glossary.json`.
+- Real recordings (Lingua Libre links) + real sentences (Tatoeba): `tools/v2/*-src.txt` → `python3 tools/v2/media.py`.
+- Grammar lessons have English titles (`title_en`).

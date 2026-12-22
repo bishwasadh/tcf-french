@@ -39,7 +39,8 @@
           ],
           "a": 0
         }
-      ]
+      ],
+      "title_en": "A masculine noun: un"
     },
     {
       "id": "g02",
@@ -80,7 +81,8 @@
           ],
           "a": 2
         }
-      ]
+      ],
+      "title_en": "A feminine noun: une"
     },
     {
       "id": "g03",
@@ -121,7 +123,8 @@
           ],
           "a": 1
         }
-      ]
+      ],
+      "title_en": "The: le, la, l’"
     },
     {
       "id": "g04",
@@ -162,7 +165,8 @@
           ],
           "a": 0
         }
-      ]
+      ],
+      "title_en": "Plural: des, les"
     },
     {
       "id": "g05",
@@ -203,7 +207,8 @@
           ],
           "a": 2
         }
-      ]
+      ],
+      "title_en": "To be: je suis, tu es, il est"
     },
     {
       "id": "g06",
@@ -244,7 +249,8 @@
           ],
           "a": 1
         }
-      ]
+      ],
+      "title_en": "To be: nous sommes, vous êtes"
     },
     {
       "id": "g07",
@@ -285,7 +291,8 @@
           ],
           "a": 0
         }
-      ]
+      ],
+      "title_en": "To have: j’ai, tu as, il a"
     },
     {
       "id": "g08",
@@ -326,7 +333,8 @@
           ],
           "a": 2
         }
-      ]
+      ],
+      "title_en": "To have: nous avons, vous avez"
     },
     {
       "id": "g09",
@@ -367,7 +375,8 @@
           ],
           "a": 1
         }
-      ]
+      ],
+      "title_en": "Saying your age"
     },
     {
       "id": "g10",
@@ -408,7 +417,8 @@
           ],
           "a": 0
         }
-      ]
+      ],
+      "title_en": "Regular -er verbs: I, you, he/she"
     },
     {
       "id": "g11",
@@ -449,7 +459,8 @@
           ],
           "a": 2
         }
-      ]
+      ],
+      "title_en": "Regular -er verbs: we, you, they"
     },
     {
       "id": "g12",
@@ -490,7 +501,8 @@
           ],
           "a": 1
         }
-      ]
+      ],
+      "title_en": "Saying where you live"
     },
     {
       "id": "g13",
@@ -531,7 +543,8 @@
           ],
           "a": 0
         }
-      ]
+      ],
+      "title_en": "He, she, they"
     },
     {
       "id": "g14",
@@ -572,7 +585,8 @@
           ],
           "a": 2
         }
-      ]
+      ],
+      "title_en": "Saying no: ne … pas"
     },
     {
       "id": "g15",
@@ -613,7 +627,8 @@
           ],
           "a": 1
         }
-      ]
+      ],
+      "title_en": "Saying no before a vowel: n’"
     },
     {
       "id": "g16",
@@ -654,7 +669,8 @@
           ],
           "a": 0
         }
-      ]
+      ],
+      "title_en": "No car, no time: pas de"
     },
     {
       "id": "g17",
@@ -695,7 +711,8 @@
           ],
           "a": 2
         }
-      ]
+      ],
+      "title_en": "Yes/no questions: est-ce que"
     },
     {
       "id": "g18",
@@ -736,7 +753,8 @@
           ],
           "a": 1
         }
-      ]
+      ],
+      "title_en": "Asking where: où"
     },
     {
       "id": "g19",
@@ -777,7 +795,8 @@
           ],
           "a": 0
         }
-      ]
+      ],
+      "title_en": "Asking when and how"
     },
     {
       "id": "g20",
@@ -818,7 +837,8 @@
           ],
           "a": 2
         }
-      ]
+      ],
+      "title_en": "Why and because"
     },
     {
       "id": "g21",
@@ -859,7 +879,8 @@
           ],
           "a": 1
         }
-      ]
+      ],
+      "title_en": "Adjectives: adding -e"
     },
     {
       "id": "g22",
@@ -900,7 +921,8 @@
           ],
           "a": 0
         }
-      ]
+      ],
+      "title_en": "Adjectives in the plural"
     },
     {
       "id": "g23",
@@ -941,7 +963,8 @@
           ],
           "a": 2
         }
-      ]
+      ],
+      "title_en": "Beautiful, new, old: special adjectives"
     },
     {
       "id": "g24",
@@ -982,7 +1005,8 @@
           ],
           "a": 1
         }
-      ]
+      ],
+      "title_en": "Where adjectives go"
     },
     {
       "id": "g25",
@@ -1023,7 +1047,8 @@
           ],
           "a": 0
         }
-      ]
+      ],
+      "title_en": "In or to a city: à"
     },
     {
       "id": "g26",
@@ -1064,7 +1089,8 @@
           ],
           "a": 2
         }
-      ]
+      ],
+      "title_en": "To the: au, aux"
     },
     {
       "id": "g27",
@@ -1105,7 +1131,8 @@
           ],
           "a": 1
         }
-      ]
+      ],
+      "title_en": "To the: à la, à l’"
     },
     {
       "id": "g28",
@@ -1146,7 +1173,8 @@
           ],
           "a": 0
         }
-      ]
+      ],
+      "title_en": "In or to a country: en, au"
     },
     {
       "id": "g29",
@@ -1187,7 +1215,8 @@
           ],
           "a": 2
         }
-      ]
+      ],
+      "title_en": "From: de, du, des"
     },
     {
       "id": "g30",
@@ -1228,7 +1257,8 @@
           ],
           "a": 1
         }
-      ]
+      ],
+      "title_en": "From, before a vowel: d’"
     },
     {
       "id": "g31",
@@ -1269,7 +1299,8 @@
           ],
           "a": 0
         }
-      ]
+      ],
+      "title_en": "Some food and drink: du, de la"
     },
     {
       "id": "g32",
@@ -1310,7 +1341,8 @@
           ],
           "a": 2
         }
-      ]
+      ],
+      "title_en": "Amounts: a kilo of…"
     },
     {
       "id": "g33",
@@ -1351,7 +1383,8 @@
           ],
           "a": 1
         }
-      ]
+      ],
+      "title_en": "The past: I did (with avoir)"
     },
     {
       "id": "g34",
@@ -1392,7 +1425,8 @@
           ],
           "a": 0
         }
-      ]
+      ],
+      "title_en": "The past: finished, sold"
     },
     {
       "id": "g35",
@@ -1433,7 +1467,8 @@
           ],
           "a": 2
         }
-      ]
+      ],
+      "title_en": "The past: irregular verbs"
     },
     {
       "id": "g36",
@@ -1474,7 +1509,8 @@
           ],
           "a": 1
         }
-      ]
+      ],
+      "title_en": "The past: I went (with être)"
     },
     {
       "id": "g37",
@@ -1515,7 +1551,8 @@
           ],
           "a": 0
         }
-      ]
+      ],
+      "title_en": "The past: I didn’t…"
     },
     {
       "id": "g38",
@@ -1556,7 +1593,8 @@
           ],
           "a": 2
         }
-      ]
+      ],
+      "title_en": "The near future: I’m going to…"
     },
     {
       "id": "g39",
@@ -1597,7 +1635,8 @@
           ],
           "a": 1
         }
-      ]
+      ],
+      "title_en": "Not going to…"
     },
     {
       "id": "g40",
@@ -1638,7 +1677,8 @@
           ],
           "a": 0
         }
-      ]
+      ],
+      "title_en": "I would like: je voudrais"
     },
     {
       "id": "g41",
@@ -1679,7 +1719,8 @@
           ],
           "a": 2
         }
-      ]
+      ],
+      "title_en": "Can and must"
     },
     {
       "id": "g42",
@@ -1720,7 +1761,8 @@
           ],
           "a": 1
         }
-      ]
+      ],
+      "title_en": "It, him, her, them"
     },
     {
       "id": "g43",
@@ -1761,7 +1803,8 @@
           ],
           "a": 0
         }
-      ]
+      ],
+      "title_en": "There: y"
     },
     {
       "id": "g44",
@@ -1802,7 +1845,8 @@
           ],
           "a": 2
         }
-      ]
+      ],
+      "title_en": "Some of it: en"
     },
     {
       "id": "g45",
@@ -1843,7 +1887,8 @@
           ],
           "a": 1
         }
-      ]
+      ],
+      "title_en": "Comparing: more, less, as"
     },
     {
       "id": "g46",
@@ -1884,7 +1929,8 @@
           ],
           "a": 0
         }
-      ]
+      ],
+      "title_en": "The most, the least"
     },
     {
       "id": "g47",
@@ -1925,7 +1971,8 @@
           ],
           "a": 2
         }
-      ]
+      ],
+      "title_en": "I have just…"
     },
     {
       "id": "g48",
@@ -1966,7 +2013,8 @@
           ],
           "a": 1
         }
-      ]
+      ],
+      "title_en": "Get up, wash: verbs with se"
     },
     {
       "id": "g49",
@@ -2007,7 +2055,8 @@
           ],
           "a": 0
         }
-      ]
+      ],
+      "title_en": "Polite requests: could you…?"
     },
     {
       "id": "g50",
@@ -2048,7 +2097,8 @@
           ],
           "a": 2
         }
-      ]
+      ],
+      "title_en": "I used to…"
     },
     {
       "id": "g51",
@@ -2089,7 +2139,8 @@
           ],
           "a": 1
         }
-      ]
+      ],
+      "title_en": "Joining ideas: but, so"
     },
     {
       "id": "g52",
@@ -2130,7 +2181,8 @@
           ],
           "a": 0
         }
-      ]
+      ],
+      "title_en": "Giving your opinion"
     },
     {
       "id": "g53",
@@ -2171,7 +2223,8 @@
           ],
           "a": 2
         }
-      ]
+      ],
+      "title_en": "Who and that: qui, que"
     },
     {
       "id": "g54",
@@ -2212,7 +2265,8 @@
           ],
           "a": 1
         }
-      ]
+      ],
+      "title_en": "Times and appointments"
     },
     {
       "id": "g55",
@@ -2253,7 +2307,8 @@
           ],
           "a": 0
         }
-      ]
+      ],
+      "title_en": "If…"
     },
     {
       "id": "g56",
@@ -2294,7 +2349,8 @@
           ],
           "a": 2
         }
-      ]
+      ],
+      "title_en": "In order to: pour"
     },
     {
       "id": "g57",
@@ -2335,7 +2391,8 @@
           ],
           "a": 1
         }
-      ]
+      ],
+      "title_en": "First, then, finally"
     },
     {
       "id": "g58",
@@ -2376,7 +2433,8 @@
           ],
           "a": 0
         }
-      ]
+      ],
+      "title_en": "He/she went: matching endings"
     },
     {
       "id": "g59",
@@ -2417,7 +2475,8 @@
           ],
           "a": 2
         }
-      ]
+      ],
+      "title_en": "However, yet"
     },
     {
       "id": "g60",
@@ -2458,7 +2517,8 @@
           ],
           "a": 1
         }
-      ]
+      ],
+      "title_en": "He said that…"
     },
     {
       "id": "g61",
@@ -2499,7 +2559,8 @@
           ],
           "a": 0
         }
-      ]
+      ],
+      "title_en": "A formal request"
     },
     {
       "id": "g62",
@@ -2540,7 +2601,8 @@
           ],
           "a": 2
         }
-      ]
+      ],
+      "title_en": "Review: past, present, future"
     }
   ]
 }

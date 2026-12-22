@@ -6,6 +6,7 @@ import { speak, stop, listen, srAvailable, isStandalone, isIOS, safariUrl, simil
 import { nclc, nclcLabel, TARGET } from './scoring.js';
 import { $, esc, render, toast, copy, onLeave, fmtTime, pick, shuffle, block } from './ui.js';
 import * as REC from './recorder.js';
+import { planStart } from './path.js';
 
 const SKILLS = ['listening', 'reading', 'writing', 'speaking'];
 const view = () => $('#view');
@@ -22,8 +23,8 @@ export function latest(skill) {
 const fullMock = m => SKILLS.every(k => m[k] != null);
 // Month-3 checkpoint: the first full mock taken after week 12 decides the goal.
 export function checkpoint() {
-  const age = daysBetween(state.createdAt, today());
-  const from = addDays(state.createdAt, 84);
+  const age = daysBetween(planStart(), today());
+  const from = addDays(planStart(), 84);
   if (age < 84) return { status: 'wait', daysLeft: 84 - age };
   const m = Object.values(state.mocks).filter(x => x.date >= from && fullMock(x)).sort((a, b) => (a.date < b.date ? -1 : 1))[0];
   if (!m) return { status: 'due' };
@@ -85,6 +86,12 @@ function drillLabel(k) {
 }
 
 // ================= Grammar (C3) =================
+const GRAMMAR_WORDS = `<details class="tip"><summary>Grammar words in plain English</summary><p>
+  <b>noun</b>: a person, place or thing (table, city) · <b>verb</b>: an action or state (eat, be) · <b>adjective</b>: describes a noun (big, red) ·
+  <b>pronoun</b>: stands in for a noun (he, it) · <b>article</b>: a, the, some · <b>singular / plural</b>: one / more than one ·
+  <b>masculine / feminine</b>: the two groups of French nouns (un / une) · <b>infinitive</b>: the basic form of a verb (to eat = manger) ·
+  <b>past participle</b>: the “eaten” in “I have eaten” · <b>subject</b>: who does the action · <b>direct object</b>: who or what receives it ·
+  <b>negative</b>: saying no or not</p></details>`;
 export function todaysLesson() {
   const L = C.v2.grammar?.lessons || []; if (!L.length) return null;
   const doneToday = L.find(x => state.grammar[x.id]?.date === today());
@@ -96,8 +103,8 @@ export function screenGrammar() {
   if (!L.length) { render('Grammar', `<div class="card muted">Grammar lessons are coming soon.</div>`, { back: '#/practice', tab: 'practice' }); return; }
   const t = todaysLesson();
   const lv = [...new Set(L.map(x => x.lvl))];
-  render('Grammar', `<div class="card"><b>Today's lesson</b><p style="margin:4px 0">${esc(t.title)} <span class="chip">${esc(t.lvl)}</span></p><a class="btn primary wide" href="#/lesson/${esc(t.id)}">${state.grammar[t.id]?.date === today() ? 'Open again' : 'Start (about 10 min)'}</a></div>
-    ${lv.map(l => `<div class="card"><h2>${esc(l)}</h2><ul class="list">${L.filter(x => x.lvl === l).map(x => { const g = state.grammar[x.id]; return `<li><a href="#/lesson/${esc(x.id)}">${esc(x.title)}</a> ${g ? `<span class="chip ${g.right === g.of ? 'ok' : ''}">${g.right}/${g.of}</span>` : ''}</li>`; }).join('')}</ul></div>`).join('')}`, { back: '#/practice', tab: 'practice' });
+  render('Grammar', `<div class="card"><b>Today's lesson</b><p style="margin:4px 0">${esc(t.title_en || t.title)} <span class="chip">${esc(t.lvl)}</span></p><a class="btn primary wide" href="#/lesson/${esc(t.id)}">${state.grammar[t.id]?.date === today() ? 'Open again' : 'Start (about 10 min)'}</a></div>
+    ${lv.map(l => `<div class="card"><h2>${esc(l)}</h2><ul class="list">${L.filter(x => x.lvl === l).map(x => { const g = state.grammar[x.id]; return `<li><a href="#/lesson/${esc(x.id)}">${esc(x.title_en || x.title)}</a> ${g ? `<span class="chip ${g.right === g.of ? 'ok' : ''}">${g.right}/${g.of}</span>` : ''}</li>`; }).join('')}</ul></div>`).join('')}`, { back: '#/practice', tab: 'practice' });
 }
 export function screenLesson(id) {
   const L = C.v2.grammar?.lessons || [];
@@ -106,7 +113,8 @@ export function screenLesson(id) {
   const picks = x.check.map(() => null); let checked = false;
   const draw = () => {
     const right = x.check.filter((q, i) => picks[i] === q.a).length;
-    render(x.title, `<div class="row" style="margin-bottom:6px"><span class="chip">${esc(x.lvl)}</span><span class="chip">Grammar</span></div>
+    render(x.title_en || x.title, `<div class="row" style="margin-bottom:6px"><span class="chip">${esc(x.lvl)}</span><span class="chip">Grammar</span><span class="small muted tapfr" lang="fr">${esc(x.title)}</span></div>
+      ${GRAMMAR_WORDS}
       <div class="card"><p style="margin-top:0;white-space:pre-wrap">${esc(x.explain)}</p>
         <ul class="list">${x.examples.map(([f, e]) => `<li><button class="ghost" data-say="${esc(f)}" aria-label="Listen">🔊</button> <span lang="fr" class="tapfr"><b>${esc(f)}</b></span><div class="small muted">${esc(e)}</div></li>`).join('')}</ul>
         ${x.tip_qc ? `<div class="note">🍁 <b>Quebec:</b> ${esc(x.tip_qc)}</div>` : ''}</div>
@@ -114,7 +122,7 @@ export function screenLesson(id) {
         const cls = checked ? (k === q.a ? 'right' : k === picks[i] ? 'wrong' : '') : k === picks[i] ? 'sel' : '';
         return `<button class="choice ${cls}" data-q="${i}" data-ch="${k}" lang="fr" ${checked ? 'disabled' : ''}>${esc(c)}</button>`;
       }).join('')}</div></div>`).join('')}
-      ${checked ? `<div class="${right === x.check.length ? 'goodnote' : 'note'}">${right}/${x.check.length} right.${right < x.check.length ? ' This lesson comes back later.' : ' Bien joué !'}</div><a class="btn primary wide" href="#/today">Back to today</a><a class="btn wide" href="#/grammar" style="margin-top:8px">All lessons</a>`
+      ${checked ? `<div class="${right === x.check.length ? 'goodnote' : 'note'}">${right}/${x.check.length} right.${right < x.check.length ? ' This lesson comes back later.' : ' Bien joué ! (Well done!)'}</div><a class="btn primary wide" href="#/today">Back to today</a><a class="btn wide" href="#/grammar" style="margin-top:8px">All lessons</a>`
         : `<button class="primary wide" id="ck" ${picks.includes(null) ? 'disabled' : ''}>Check answers</button>`}</div>`, { back: '#/grammar', tab: 'practice' });
     wireSay();
     view().querySelectorAll('[data-q]').forEach(b => b.onclick = () => { picks[b.dataset.q] = Number(b.dataset.ch); draw(); });
@@ -381,7 +389,7 @@ export function creditsV2() {
     const au = [...new Set(TB.filter(s => s.audio).map(s => s.audio.author))].sort();
     parts.push(`<h3>Example sentences</h3><p><b>Tatoeba</b> (tatoeba.org): ${TB.length} sentence pairs, text CC BY 2.0 FR. Each card links to the sentence page, which names its contributors.${au.length ? ` Audio by ${au.map(esc).join(', ')} (licence shown on each card).` : ''}</p>`);
   }
-  if (C.v2.glossary) parts.push(`<h3>Tap-a-word meanings</h3><p>${esc(C.v2.glossary.source || 'Wiktionary via kaikki.org, CC BY-SA 4.0')}. Kept in its own file (data/v2/glossary.json) under CC BY-SA 4.0.</p>`);
+  if (C.v2.glossary) parts.push(`<h3>Tap-a-word meanings</h3><p>${esc(C.v2.glossary.source || 'Written for this app')}.</p>`);
   if (C.v2.links || C.v2.shadowing) parts.push(`<h3>Real French and shadowing</h3><p>Links only. The episodes and pages belong to their publishers (RFI, Radio-Canada and others) and open on their own sites. Nothing from them is stored in this app.</p>`);
   parts.push(`<h3>Writing check</h3><p><b>LanguageTool</b> public API (languagetool.org). Used only when you tap “Check my writing”; your text is sent to LanguageTool for that check.</p>`);
   const own = ['grammar', 'verbs', 'gender', 'sounds', 'linking', 'repeat', 'question-bank', 'writing-templates'].filter(k => C.v2[k]);

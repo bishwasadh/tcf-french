@@ -29,6 +29,14 @@ def count(name, items, minimum):
     status.append(f'{name}: {len(items)} (target {minimum}+)')
     if len(items) < minimum: problems.append(f'{name}: only {len(items)}, need {minimum}')
 
+d = load('zero.json')
+if d:
+    Z = d['lessons']; ids(Z, 'zero'); count('beginner lessons', Z, 40)
+    for x in Z:
+        need(x, ['id', 'unit', 'title', 'kind', 'intro', 'items', 'quiz'], f'zero {x.get("id")}')
+        for q in x['quiz']:
+            if len(set(q['ch'])) != len(q['ch']) or len(q['ch']) < 2: problems.append(f'zero {x["id"]}: bad quiz question "{q["q"]}"')
+
 d = load('grammar.json')
 if d:
     L = d['lessons']; ids(L, 'grammar'); count('grammar lessons', L, 40)

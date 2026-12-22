@@ -175,3 +175,25 @@ body.hasbar main{padding-bottom:150px}
 @keyframes up{from{transform:translateY(100%)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){.fbar{animation:none}}
 body[data-mode=exam] .tip,body[data-mode=exam] .enbtn{display:none}
+
+/* ---------- Start from zero (v3) ---------- */
+.zbar{height:10px;background:var(--chip);border-radius:999px;overflow:hidden;margin:0 0 14px}
+.zbar i{display:block;height:100%;background:var(--c-grammar);border-radius:999px;transition:width .25s}
+.zcard{padding:20px 18px}
+.zcard .zt{font-size:1.35rem;margin:4px 0 8px}
+.zword{font-size:2rem;font-weight:700;line-height:1.25;margin:14px 0 6px;overflow-wrap:anywhere}
+.zletter{font-size:4.6rem;font-weight:700;line-height:1.1;margin:10px 0}
+.zletter span{color:var(--muted);font-weight:500}
+.zpron{font-size:1.15rem;font-weight:600;color:var(--c-grammar)}
+.zen{font-size:1.2rem;margin-top:6px}
+.zq{display:block;font-size:1.12rem;line-height:1.4}
+.zrow{display:flex;align-items:center;gap:12px;color:var(--text);text-decoration:none;min-height:44px}
+.znum{width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:.82rem;font-weight:700;border:2px solid var(--line);color:var(--muted)}
+.znum.ok{background:var(--ok);border-color:var(--ok);color:var(--card)} .znum.nx{background:var(--c-grammar);border-color:var(--c-grammar);color:var(--card)}
+.steps{list-style:none;counter-reset:s;margin:0 0 8px;padding:0}
+.steps li{counter-increment:s;position:relative;padding:0 0 12px 42px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.85rem;border:2px solid var(--line);color:var(--muted)}
+.steps li.on::before{background:var(--c-grammar);border-color:var(--c-grammar);color:var(--card)}
+.steps li.ok::before{content:"✓";background:var(--ok);border-color:var(--ok);color:var(--card)}
+.steps b,.steps span{display:block}
+.later summary{cursor:pointer;font-weight:600;padding:12px 4px;min-height:44px}
