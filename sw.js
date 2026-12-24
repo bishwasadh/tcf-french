@@ -1,6 +1,6 @@
 // Offline support. The saved copy is used first, so the app opens at once, also with a weak signal or none.
 // New files arrive ONLY when CACHE changes: raise it here and VERSION in js/app.js together (tools/check.py compares them).
-const CACHE = 'tcf-french-v5.3.0';
+const CACHE = 'tcf-french-v5.4.0';
 // Voice clips stay saved when the app updates. A changed clip gets a new file name.
 const VOICE = 'tcf-voice';
 async function voiceFile(e) {
@@ -11,8 +11,8 @@ async function voiceFile(e) {
   if (a > z) return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${b.byteLength}` } });
   return new Response(b.slice(a, z + 1), { status: 206, headers: { 'Content-Type': 'audio/mpeg', 'Content-Length': String(z - a + 1), 'Content-Range': `bytes ${a}-${z}/${b.byteLength}`, 'Accept-Ranges': 'bytes' } });
 }
-const CORE = ['./', 'index.html', 'styles.css', 'look.css', 'charts.css', 'manifest.webmanifest', 'firebase-config.js',
-  'js/app.js', 'js/store.js', 'js/content.js', 'js/speech.js', 'js/scoring.js', 'js/ui.js', 'js/motion.js', 'js/art.js', 'js/tap.js', 'js/v2.js', 'js/drills.js', 'js/recorder.js', 'js/help.js', 'js/path.js', 'js/zero.js', 'js/icons.js', 'js/say.js', 'js/learn.js', 'js/build.js', 'js/scenes.js', 'js/ear.js', 'js/feed.js', 'js/practice.js', 'js/recbox.js', 'js/charts.js',
+const CORE = ['./', 'index.html', 'styles.css', 'look.css', 'charts.css', 'search.css', 'manifest.webmanifest', 'firebase-config.js',
+  'js/app.js', 'js/store.js', 'js/content.js', 'js/speech.js', 'js/scoring.js', 'js/ui.js', 'js/motion.js', 'js/art.js', 'js/tap.js', 'js/v2.js', 'js/drills.js', 'js/recorder.js', 'js/help.js', 'js/path.js', 'js/zero.js', 'js/icons.js', 'js/say.js', 'js/learn.js', 'js/build.js', 'js/scenes.js', 'js/ear.js', 'js/feed.js', 'js/practice.js', 'js/recbox.js', 'js/search.js', 'js/charts.js',
   'fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2', 'fonts/atkinson-hyperlegible-next-latin-ext-wght-normal.woff2',
   'fonts/gabarito-latin-wght-normal.woff2', 'fonts/gabarito-latin-ext-wght-normal.woff2',
   'vendor/ts-fsrs.js', 'vendor/firebase.js', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
@@ -31,7 +31,7 @@ self.addEventListener('install', e => {
     const files = [man.words, man.placement, man.speaking, man.writing, ...man.listening, ...man.reading, ...man.mocks];
     await Promise.all(files.map(u => keep(c, u)));
     // Version 2 files are optional: cache the ones that exist.
-    await Promise.allSettled(Object.values(man.v2 || {}).map(u => keep(c, u)));
+    await Promise.allSettled([...Object.values(man.v2 || {}), ...Object.values(man.later || {})].map(u => keep(c, u)));
     self.skipWaiting();
   })());
 });

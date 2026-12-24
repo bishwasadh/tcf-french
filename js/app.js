@@ -17,13 +17,14 @@ import { nextBlock, nextScene, nextEar, markMissed, markKnown, missedNow, missed
 import { TOOLS, toolOpen, dailyTool, screenAnswer, screenDictation, screenPairs, screenMissed, screenFirstText, screenQuickTest } from './practice.js';
 import { screenCharts } from './charts.js';
 import { recordBox } from './recbox.js';
+import { initSearch, screenSearch, screenDictionary, screenWord } from './search.js';
 import { pronHtml, speedHtml, speakPanel, wordByWord, wireWords } from './say.js';
 import { initIcons } from './icons.js';
 import { sceneHtml, trainHtml } from './art.js';
 import { stage, fromZero, zeroLessons, zeroDone, nextZero, a1Done, NEED, practicePool } from './path.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.3.0';
+const VERSION = '5.4.0';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -843,6 +844,7 @@ const routes = {
   progress: screenProgress, settings: screenSettings, credits: screenCredits,
   feed: screenFeed, build: screenBuild, scene: screenScene, ear: screenEar, challenge: screenChallenge, road: screenRoad,
   answer: screenAnswer, dictation: screenDictation, pairs: screenPairs, missed: screenMissed, firsttext: screenFirstText, quicktest: screenQuickTest,
+  search: screenSearch, dictionary: screenDictionary, word: screenWord,
   zero: id => (id ? Z.screenZeroLesson(id) : Z.screenZero()),
   charts: screenCharts, grammar: V2.screenGrammar, lesson: V2.screenLesson, drills: DR.screenDrills, drill: DR.screenDrill,
   real: V2.screenReal, shadow: V2.screenShadow, repeat: V2.screenRepeat, questions: V2.screenQuestions, record: V2.screenRecord,
@@ -851,7 +853,7 @@ function route() {
   runCleanup();
   const [name, ...args] = (location.hash.replace(/^#\/?/, '') || 'today').split('/');
   if (state.activeMock && name !== 'mockrun') { location.hash = '#/mockrun'; return; }
-  document.body.dataset.mode = name === 'mockrun' ? 'exam' : '';
+  document.body.dataset.mode = name === 'mockrun' ? 'exam' : ''; document.body.classList.toggle('finding', name === 'search' || name === 'dictionary');
   (routes[name] || screenToday)(...args.map(decodeURIComponent));
   updateStreak();
 }
@@ -864,7 +866,7 @@ async function boot() {
     C.credits = await (await fetch('data/credits.html')).text();
   } catch (e) { view.innerHTML = `<div class="card">Could not load the study content. Connect to the internet once, then reopen the app.<br><span class="small muted">${esc(e.message)}</span></div>`; return; }
   addEventListener('hashchange', route);
-  initTap(); initIcons(); setMainAccent(state.settings.accent); setPace(state.settings.pace); setTeacher(state.settings.teacher);
+  initTap(); initIcons(); initSearch(); setMainAccent(state.settings.accent); setPace(state.settings.pace); setTeacher(state.settings.teacher);
   document.addEventListener('click', e => {
     const b = e.target.closest?.('[data-teacher]'); if (!b) return;
     state.settings.teacher = b.dataset.teacher; setTeacher(b.dataset.teacher); save(); stop();
