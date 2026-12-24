@@ -1,5 +1,8 @@
 # TCF French — status (Dec 21, 2026)
 
+## v5.2.0 (2026-12-24)
+Woman and man voices switched on: 1,605 and 1,630 clips (computer voices, VoxCPM2). Texts without a clip use the device voice. How to make more: tools/voices/README.md.
+
 ## Done: version 1, built and tested
 - All version 1 features (see README), tested in a browser: placement, word cards, listening, reading,
   speaking drills, writing counter, mistake notebook, full mock (scoring 699/NCLC checked), progress,

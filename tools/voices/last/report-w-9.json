@@ -1,0 +1,1304 @@
+{
+"w|écrit": {
+"ok": true,
+"s": 1.0,
+"heard": "écrit",
+"sec": 0.53,
+"take": 2
+},
+"w|la laveuse": {
+"ok": true,
+"s": 1.0,
+"heard": "La laveuse",
+"sec": 0.98,
+"take": 1
+},
+"w|neuf heures": {
+"ok": true,
+"s": 1.0,
+"heard": "9 heures",
+"sec": 0.7,
+"take": 7
+},
+"w|quatre-vingts": {
+"ok": true,
+"s": 1.0,
+"heard": "80",
+"sec": 0.73,
+"take": 4
+},
+"w|sain": {
+"ok": false,
+"s": 0,
+"heard": "",
+"sec": 0.38,
+"take": 1
+},
+"w|plus": {
+"ok": true,
+"s": 1.0,
+"heard": "plus",
+"sec": 0.51,
+"take": 2
+},
+"w|le déjeuner": {
+"ok": true,
+"s": 1.0,
+"heard": "le déjeuner",
+"sec": 0.89,
+"take": 1
+},
+"w|amie": {
+"ok": true,
+"s": 1.0,
+"heard": "ami",
+"sec": 0.5,
+"take": 1
+},
+"w|le cellulaire": {
+"ok": true,
+"s": 1.0,
+"heard": "le cellulaire",
+"sec": 0.95,
+"take": 1
+},
+"w|janvier": {
+"ok": true,
+"s": 1.0,
+"heard": "janvier",
+"sec": 0.76,
+"take": 1
+},
+"w|nouveau": {
+"ok": true,
+"s": 1.0,
+"heard": "nouveau",
+"sec": 0.61,
+"take": 1
+},
+"w|je mange": {
+"ok": true,
+"s": 1.0,
+"heard": "je mange",
+"sec": 0.82,
+"take": 1
+},
+"w|d'être": {
+"ok": true,
+"s": 1.0,
+"heard": "d'être",
+"sec": 0.54,
+"take": 1
+},
+"w|chantait": {
+"ok": false,
+"s": 0,
+"heard": "",
+"sec": 0.7,
+"take": 1
+},
+"w|une jasette": {
+"ok": true,
+"s": 0.909,
+"heard": "une jazette",
+"sec": 1.0,
+"take": 1
+},
+"w|la carte": {
+"ok": true,
+"s": 1.0,
+"heard": "la carte",
+"sec": 0.77,
+"take": 1
+},
+"w|j'ai  ans": {
+"ok": false,
+"s": 0.375,
+"heard": "il neige",
+"sec": 0.7,
+"take": 3
+},
+"w|l'essence": {
+"ok": true,
+"s": 1.0,
+"heard": "l'essence",
+"sec": 0.87,
+"take": 1
+},
+"w|mare": {
+"ok": false,
+"s": 0,
+"heard": "",
+"sec": 0.54,
+"take": 1
+},
+"w|la main": {
+"ok": true,
+"s": 1.0,
+"heard": "la main",
+"sec": 0.49,
+"take": 1
+},
+"w|pourquoi": {
+"ok": true,
+"s": 1.0,
+"heard": "pourquoi",
+"sec": 0.58,
+"take": 1
+},
+"w|octobre": {
+"ok": true,
+"s": 1.0,
+"heard": "octobre",
+"sec": 0.75,
+"take": 1
+},
+"w|partir": {
+"ok": true,
+"s": 1.0,
+"heard": "partir",
+"sec": 0.78,
+"take": 1
+},
+"w|ceux": {
+"ok": true,
+"s": 1.0,
+"heard": "ce",
+"sec": 0.44,
+"take": 1
+},
+"w|froid": {
+"ok": true,
+"s": 1.0,
+"heard": "Froid",
+"sec": 0.45,
+"take": 1
+},
+"w|la gare": {
+"ok": true,
+"s": 1.0,
+"heard": "la gare",
+"sec": 0.62,
+"take": 2
+},
+"w|vous êtes": {
+"ok": true,
+"s": 1.0,
+"heard": "vous êtes",
+"sec": 1.04,
+"take": 1
+},
+"w|rare": {
+"ok": true,
+"s": 1.0,
+"heard": "rare",
+"sec": 0.48,
+"take": 1
+},
+"w|tout droit": {
+"ok": true,
+"s": 1.0,
+"heard": "tout droit",
+"sec": 0.67,
+"take": 2
+},
+"w|tantôt": {
+"ok": true,
+"s": 1.0,
+"heard": "Tantôt",
+"sec": 0.5,
+"take": 1
+},
+"w|essayez": {
+"ok": true,
+"s": 1.0,
+"heard": "essayez",
+"sec": 0.69,
+"take": 1
+},
+"w|mets": {
+"ok": true,
+"s": 1.0,
+"heard": "mais",
+"sec": 0.3,
+"take": 1
+},
+"w|pleut": {
+"ok": true,
+"s": 1.0,
+"heard": "pleut",
+"sec": 0.36,
+"take": 2
+},
+"w|habites": {
+"ok": true,
+"s": 1.0,
+"heard": "habite",
+"sec": 0.55,
+"take": 1
+},
+"w|en autobus": {
+"ok": true,
+"s": 1.0,
+"heard": "en autobus",
+"sec": 0.88,
+"take": 1
+},
+"w|les livres": {
+"ok": true,
+"s": 1.0,
+"heard": "les livres",
+"sec": 0.73,
+"take": 1
+},
+"w|loup": {
+"ok": true,
+"s": 1.0,
+"heard": "Loup",
+"sec": 0.33,
+"take": 3
+},
+"w|demie": {
+"ok": true,
+"s": 1.0,
+"heard": "demi",
+"sec": 0.61,
+"take": 1
+},
+"w|fête": {
+"ok": true,
+"s": 1.0,
+"heard": "fête",
+"sec": 0.57,
+"take": 1
+},
+"w|fille": {
+"ok": true,
+"s": 0.889,
+"heard": "file",
+"sec": 0.61,
+"take": 1
+},
+"w|le poulet": {
+"ok": true,
+"s": 1.0,
+"heard": "le poulet",
+"sec": 0.69,
+"take": 1
+},
+"w|du pain": {
+"ok": true,
+"s": 1.0,
+"heard": "du pain",
+"sec": 0.56,
+"take": 1
+},
+"w|droite": {
+"ok": true,
+"s": 1.0,
+"heard": "Droite",
+"sec": 0.64,
+"take": 1
+},
+"w|coûtent": {
+"ok": false,
+"s": 0.545,
+"heard": "Cout",
+"sec": 0.49,
+"take": 5
+},
+"w|vous aider": {
+"ok": true,
+"s": 0.9,
+"heard": "Vous aidez",
+"sec": 0.79,
+"take": 1
+},
+"w|nous avons": {
+"ok": true,
+"s": 1.0,
+"heard": "nous avons",
+"sec": 0.59,
+"take": 1
+},
+"w|sourd": {
+"ok": true,
+"s": 1.0,
+"heard": "sourd",
+"sec": 0.59,
+"take": 1
+},
+"w|entrez": {
+"ok": true,
+"s": 1.0,
+"heard": "entrée",
+"sec": 0.46,
+"take": 3
+},
+"w|d'un manteau": {
+"ok": true,
+"s": 1.0,
+"heard": "D'un manteau",
+"sec": 0.85,
+"take": 1
+},
+"w|a": {
+"ok": true,
+"s": 1.0,
+"heard": "à",
+"sec": 0.29,
+"take": 1
+},
+"w|sommes": {
+"ok": true,
+"s": 1.0,
+"heard": "somme",
+"sec": 0.58,
+"take": 1
+},
+"w|le congé": {
+"ok": true,
+"s": 1.0,
+"heard": "le congé",
+"sec": 0.73,
+"take": 1
+},
+"w|une épicerie": {
+"ok": true,
+"s": 1.0,
+"heard": "une épicerie",
+"sec": 0.79,
+"take": 1
+},
+"w|froide": {
+"ok": true,
+"s": 1.0,
+"heard": "froide",
+"sec": 0.53,
+"take": 1
+},
+"w|bien": {
+"ok": true,
+"s": 1.0,
+"heard": "bien",
+"sec": 0.46,
+"take": 1
+},
+"w|la sortie": {
+"ok": true,
+"s": 1.0,
+"heard": "la sortie",
+"sec": 0.9,
+"take": 1
+},
+"w|doux": {
+"ok": false,
+"s": 0,
+"heard": "",
+"sec": 0.42,
+"take": 1
+},
+"w|trouver": {
+"ok": true,
+"s": 1.0,
+"heard": "trouver",
+"sec": 0.6,
+"take": 1
+},
+"w|déjeuner": {
+"ok": true,
+"s": 1.0,
+"heard": "déjeuner",
+"sec": 0.74,
+"take": 1
+},
+"w|comment": {
+"ok": true,
+"s": 1.0,
+"heard": "comment",
+"sec": 0.48,
+"take": 1
+},
+"w|bulle": {
+"ok": true,
+"s": 1.0,
+"heard": "Bulle",
+"sec": 0.69,
+"take": 1
+},
+"w|cool": {
+"ok": true,
+"s": 1.0,
+"heard": "cool",
+"sec": 0.52,
+"take": 1
+},
+"w|ça va ?": {
+"ok": true,
+"s": 1.0,
+"heard": "Ça va ?",
+"sec": 0.42,
+"take": 2
+},
+"w|je ne comprends pas": {
+"ok": true,
+"s": 1.0,
+"heard": "Je ne comprends pas.",
+"sec": 1.08,
+"take": 1
+},
+"w|où habitez-vous ?": {
+"ok": true,
+"s": 1.0,
+"heard": "Où habitez-vous ?",
+"sec": 0.81,
+"take": 1
+},
+"w|il est huit heures": {
+"ok": true,
+"s": 1.0,
+"heard": "Il est 8 heures.",
+"sec": 0.83,
+"take": 1
+},
+"w|en argent comptant": {
+"ok": true,
+"s": 1.0,
+"heard": "en argent comptant",
+"sec": 0.98,
+"take": 1
+},
+"w|je ne parle pas": {
+"ok": true,
+"s": 1.0,
+"heard": "Je ne parle pas.",
+"sec": 0.72,
+"take": 1
+},
+"w|quoi ?": {
+"ok": true,
+"s": 1.0,
+"heard": "Quoi?",
+"sec": 0.35,
+"take": 1
+},
+"w|onze dollars, s'il vous plaît": {
+"ok": true,
+"s": 1.0,
+"heard": "11 dollars, s'il vous plaît.",
+"sec": 1.46,
+"take": 1
+},
+"w|un peu. plus lentement, s'il vous plaît": {
+"ok": true,
+"s": 1.0,
+"heard": "Un peu, plus lentement, s'il vous plaît.",
+"sec": 2.21,
+"take": 1
+},
+"w|merci ! j'apprends le français": {
+"ok": true,
+"s": 1.0,
+"heard": "Merci. J'apprends le français.",
+"sec": 2.04,
+"take": 1
+},
+"w|salon élégance, bonjour": {
+"ok": true,
+"s": 1.0,
+"heard": "salon élégance bonjour",
+"sec": 1.59,
+"take": 1
+},
+"w|bonjour, je voudrais un café et un muffin": {
+"ok": true,
+"s": 1.0,
+"heard": "Bonjour, je voudrais un café et un muffin.",
+"sec": 2.8,
+"take": 1
+},
+"w|merci. et le lait ?": {
+"ok": true,
+"s": 1.0,
+"heard": "Merci. Et le lait ?",
+"sec": 2.24,
+"take": 1
+},
+"w|à droite à la banque. c'est loin ?": {
+"ok": true,
+"s": 1.0,
+"heard": "à droite à la banque c'est loin",
+"sec": 2.15,
+"take": 1
+},
+"w|entrez ! c'est un quatre et demi": {
+"ok": true,
+"s": 1.0,
+"heard": "Entrez, c'est un 4 et demi.",
+"sec": 1.96,
+"take": 3
+},
+"w|merci ! je suis content d'être ici": {
+"ok": true,
+"s": 1.0,
+"heard": "Merci, je suis content d'être ici.",
+"sec": 2.34,
+"take": 1
+},
+"w|moins vingt ? oh non": {
+"ok": true,
+"s": 1.0,
+"heard": "moins vingt oh non",
+"sec": 1.66,
+"take": 1
+},
+"w|d'accord. la pharmacienne va vous parler": {
+"ok": true,
+"s": 1.0,
+"heard": "D'accord. La pharmacienne va vous parler.",
+"sec": 2.2,
+"take": 1
+},
+"w|bonjour ! vous cherchez quelque chose ?": {
+"ok": true,
+"s": 1.0,
+"heard": "Bonjour, vous cherchez quelque chose ?",
+"sec": 2.34,
+"take": 1
+},
+"w|oui ! j'ai magasiné, pis j'ai regardé un film": {
+"ok": true,
+"s": 0.988,
+"heard": "Oui, j'ai magasiné, puis j'ai regardé un film.",
+"sec": 3.35,
+"take": 1
+},
+"w|c'est difficile": {
+"ok": true,
+"s": 1.0,
+"heard": "C'est difficile.",
+"sec": 0.94,
+"take": 1
+},
+"w|ce n'est pas possible": {
+"ok": true,
+"s": 1.0,
+"heard": "Ce n'est pas possible.",
+"sec": 1.11,
+"take": 1
+},
+"w|je cherche la sortie": {
+"ok": true,
+"s": 1.0,
+"heard": "Je cherche la sortie.",
+"sec": 1.16,
+"take": 1
+},
+"w|j'ai une voiture": {
+"ok": true,
+"s": 1.0,
+"heard": "J'ai une voiture.",
+"sec": 1.0,
+"take": 1
+},
+"w|elle a une carte": {
+"ok": true,
+"s": 1.0,
+"heard": "Elle a une carte.",
+"sec": 0.75,
+"take": 1
+},
+"w|je travaille à toronto": {
+"ok": true,
+"s": 1.0,
+"heard": "Je travaille à Toronto.",
+"sec": 1.24,
+"take": 1
+},
+"w|je ne suis pas occupé": {
+"ok": true,
+"s": 0.977,
+"heard": "Je ne suis pas occupée.",
+"sec": 1.06,
+"take": 1
+},
+"w|je finis à huit heures et quart": {
+"ok": true,
+"s": 1.0,
+"heard": "je finis à huit heures et quart",
+"sec": 1.94,
+"take": 1
+},
+"w|je voudrais un thé": {
+"ok": true,
+"s": 1.0,
+"heard": "Je voudrais un thé.",
+"sec": 1.06,
+"take": 1
+},
+"w|pour moi, une poutine, s'il vous plaît": {
+"ok": true,
+"s": 1.0,
+"heard": "Pour moi, une poutine, s'il vous plaît.",
+"sec": 1.94,
+"take": 1
+},
+"w|c'est un peu grand": {
+"ok": true,
+"s": 1.0,
+"heard": "C'est un peu grand.",
+"sec": 0.94,
+"take": 1
+},
+"w|est-ce qu'il y a un stationnement près d'ici ?": {
+"ok": true,
+"s": 1.0,
+"heard": "Est-ce qu'il y a un stationnement près d'ici?",
+"sec": 2.26,
+"take": 1
+},
+"w|je n'aime pas marcher": {
+"ok": true,
+"s": 1.0,
+"heard": "Je n'aime pas marcher.",
+"sec": 1.02,
+"take": 1
+},
+"w|je ne dors pas": {
+"ok": true,
+"s": 1.0,
+"heard": "Je ne dors pas.",
+"sec": 0.9,
+"take": 1
+},
+"w|le rendez-vous": {
+"ok": true,
+"s": 1.0,
+"heard": "Le rendez-vous.",
+"sec": 0.68,
+"take": 1
+},
+"w|c'est où, le cours ?": {
+"ok": true,
+"s": 1.0,
+"heard": "C'est où le cours ?",
+"sec": 1.35,
+"take": 1
+},
+"w|est-ce que vous allez manger ?": {
+"ok": true,
+"s": 1.0,
+"heard": "Est-ce que vous allez manger?",
+"sec": 1.22,
+"take": 1
+},
+"w|je veux commencer": {
+"ok": true,
+"s": 1.0,
+"heard": "Je veux commencer.",
+"sec": 0.96,
+"take": 1
+},
+"w|demain, il va faire frais": {
+"ok": true,
+"s": 1.0,
+"heard": "Demain, il va faire frais.",
+"sec": 1.72,
+"take": 1
+},
+"w|j'ai encore mal au dos": {
+"ok": true,
+"s": 1.0,
+"heard": "J'ai encore mal au dos.",
+"sec": 1.08,
+"take": 1
+},
+"w|avez-vous besoin d'aide ?": {
+"ok": true,
+"s": 1.0,
+"heard": "Avez-vous besoin d'aide?",
+"sec": 1.28,
+"take": 1
+},
+"w|payer maintenant": {
+"ok": true,
+"s": 1.0,
+"heard": "Payé maintenant !",
+"sec": 0.84,
+"take": 2
+},
+"w|est-ce qu'il faut payer maintenant ?": {
+"ok": true,
+"s": 1.0,
+"heard": "Est-ce qu'il faut payer maintenant?",
+"sec": 1.46,
+"take": 1
+},
+"w|je sais que c'est une bonne idée": {
+"ok": true,
+"s": 1.0,
+"heard": "Je sais que c'est une bonne idée.",
+"sec": 1.32,
+"take": 1
+},
+"w|le patron, la patronne": {
+"ok": true,
+"s": 1.0,
+"heard": "Le patron, la patronne.",
+"sec": 1.7,
+"take": 1
+},
+"w|le, la propriétaire": {
+"ok": true,
+"s": 1.0,
+"heard": "Le, la propriétaire",
+"sec": 1.72,
+"take": 1
+},
+"w|le pharmacien, la pharmacienne": {
+"ok": true,
+"s": 1.0,
+"heard": "Le pharmacien, la pharmacienne",
+"sec": 1.94,
+"take": 1
+},
+"w|la réunion commence à neuf heures": {
+"ok": true,
+"s": 0.917,
+"heard": "La réunion commence à 9 h.",
+"sec": 1.62,
+"take": 2
+},
+"w|elle prépare un café": {
+"ok": true,
+"s": 1.0,
+"heard": "Elle prépare un café.",
+"sec": 1.29,
+"take": 1
+},
+"w|le chat est sur le lit": {
+"ok": true,
+"s": 1.0,
+"heard": "Le chat est sur le lit.",
+"sec": 1.24,
+"take": 1
+},
+"w|le salon est calme": {
+"ok": true,
+"s": 1.0,
+"heard": "Le salon est calme.",
+"sec": 1.08,
+"take": 1
+},
+"w|la soupe est chaude": {
+"ok": true,
+"s": 1.0,
+"heard": "La soupe est chaude.",
+"sec": 0.98,
+"take": 1
+},
+"w|elle mange une poire": {
+"ok": true,
+"s": 1.0,
+"heard": "Elle mange une poire.",
+"sec": 1.08,
+"take": 1
+},
+"w|mon sac est lourd": {
+"ok": true,
+"s": 1.0,
+"heard": "Mon sac est lourd.",
+"sec": 0.98,
+"take": 1
+},
+"w|je loue un vélo": {
+"ok": true,
+"s": 1.0,
+"heard": "Je loue un vélo.",
+"sec": 0.96,
+"take": 1
+},
+"w|je voudrais parler à une pharmacienne": {
+"ok": true,
+"s": 1.0,
+"heard": "Je voudrais parler à une pharmacienne.",
+"sec": 1.92,
+"take": 1
+},
+"w|elle marche un peu chaque jour": {
+"ok": true,
+"s": 1.0,
+"heard": "Elle marche un peu chaque jour.",
+"sec": 1.46,
+"take": 1
+},
+"w|je voudrais essayer cette chemise": {
+"ok": true,
+"s": 1.0,
+"heard": "Je voudrais essayer cette chemise.",
+"sec": 1.96,
+"take": 1
+},
+"w|nous cherchons un cadeau pour notre amie": {
+"ok": true,
+"s": 1.0,
+"heard": "Nous cherchons un cadeau pour notre ami.",
+"sec": 1.9,
+"take": 1
+},
+"w|nous célébrons son anniversaire dimanche": {
+"ok": true,
+"s": 1.0,
+"heard": "Nous célébrons son anniversaire dimanche.",
+"sec": 2.27,
+"take": 1
+},
+"w|je vais demander à mon oncle de venir": {
+"ok": true,
+"s": 1.0,
+"heard": "je vais demander à mon oncle de venir",
+"sec": 2.12,
+"take": 1
+},
+"w|le cours en ligne commence à dix heures": {
+"ok": true,
+"s": 1.0,
+"heard": "Le cours en ligne commence à 10 heures.",
+"sec": 1.75,
+"take": 1
+},
+"w|mon clavier est près de la souris": {
+"ok": true,
+"s": 1.0,
+"heard": "Mon clavier est près de la souris.",
+"sec": 1.84,
+"take": 1
+},
+"w|je prends l'autobus à huit heures": {
+"ok": true,
+"s": 1.0,
+"heard": "Je prends l'autobus à 8 heures.",
+"sec": 1.78,
+"take": 1
+},
+"w|je travaille dans un restaurant": {
+"ok": true,
+"s": 1.0,
+"heard": "Je travaille dans un restaurant.",
+"sec": 1.64,
+"take": 1
+},
+"w|aujourd'hui, il fait beau": {
+"ok": true,
+"s": 1.0,
+"heard": "Aujourd'hui, il fait beau.",
+"sec": 1.5,
+"take": 1
+},
+"w|je n'ai pas assez d'argent": {
+"ok": true,
+"s": 1.0,
+"heard": "Je n'ai pas assez d'argent.",
+"sec": 1.13,
+"take": 1
+},
+"w|d'accord, à demain": {
+"ok": true,
+"s": 1.0,
+"heard": "D'accord, à demain.",
+"sec": 1.41,
+"take": 1
+},
+"w|vous payez par carte de débit ?": {
+"ok": true,
+"s": 0.931,
+"heard": "Vous payez par quart de débit.",
+"sec": 1.46,
+"take": 1
+},
+"w|on mange du blé d'inde en août": {
+"ok": true,
+"s": 1.0,
+"heard": "On mange du blé d'Inde en août.",
+"sec": 1.87,
+"take": 2
+},
+"w|je dois parler au gérant": {
+"ok": true,
+"s": 1.0,
+"heard": "Je dois parler au gérant.",
+"sec": 1.32,
+"take": 1
+},
+"w|la réunion commence à dix heures": {
+"ok": true,
+"s": 1.0,
+"heard": "La réunion commence à 10 heures.",
+"sec": 1.74,
+"take": 1
+},
+"w|mon patron est gentil": {
+"ok": true,
+"s": 1.0,
+"heard": "Mon patron est gentil.",
+"sec": 1.26,
+"take": 1
+},
+"w|je signe le bail pour un an": {
+"ok": true,
+"s": 1.0,
+"heard": "Je signe le bail pour un an.",
+"sec": 1.42,
+"take": 1
+},
+"w|j'habite dans un immeuble de six étages": {
+"ok": true,
+"s": 1.0,
+"heard": "J'habite dans un immeuble de 6 étages.",
+"sec": 2.2,
+"take": 1
+},
+"w|il faut faire une réparation urgente": {
+"ok": true,
+"s": 1.0,
+"heard": "Il faut faire une réparation urgente.",
+"sec": 2.26,
+"take": 1
+},
+"w|il faut une ordonnance pour ce médicament": {
+"ok": true,
+"s": 1.0,
+"heard": "Il faut une ordonnance pour ce médicament.",
+"sec": 2.1,
+"take": 1
+},
+"w|l'infirmière prend ma pression": {
+"ok": true,
+"s": 1.0,
+"heard": "L'infirmière prend ma pression.",
+"sec": 1.89,
+"take": 1
+},
+"w|l'arrêt d'autobus est au coin de la rue": {
+"ok": true,
+"s": 1.0,
+"heard": "L'arrêt d'autobus est au coin de la rue.",
+"sec": 1.88,
+"take": 1
+},
+"w|montrez votre passeport, s'il vous plaît": {
+"ok": true,
+"s": 1.0,
+"heard": "Montrez votre passeport, s'il vous plaît.",
+"sec": 1.85,
+"take": 1
+},
+"w|j'ai une réservation au nom de martin": {
+"ok": true,
+"s": 1.0,
+"heard": "J'ai une réservation au nom de Martin.",
+"sec": 2.24,
+"take": 1
+},
+"w|par carte, s'il vous plaît": {
+"ok": true,
+"s": 1.0,
+"heard": "Par carte, s'il vous plaît.",
+"sec": 1.65,
+"take": 1
+},
+"w|merci et bonne journée": {
+"ok": true,
+"s": 1.0,
+"heard": "Merci et bonne journée.",
+"sec": 1.38,
+"take": 1
+},
+"w|chemise": {
+"ok": true,
+"s": 1.0,
+"heard": "chemise",
+"sec": 0.82,
+"take": 2
+},
+"w|n'aime": {
+"ok": true,
+"s": 1.0,
+"heard": "n'aime",
+"sec": 0.51,
+"take": 4
+},
+"w|ma sœur": {
+"ok": false,
+"s": 0.8,
+"heard": "ma soeur",
+"sec": 0.74,
+"take": 2
+},
+"w|mal": {
+"ok": true,
+"s": 1.0,
+"heard": "mal",
+"sec": 0.47,
+"take": 2
+},
+"w|on": {
+"ok": true,
+"s": 1.0,
+"heard": "on",
+"sec": 0.35,
+"take": 2
+},
+"w|je vais": {
+"ok": true,
+"s": 1.0,
+"heard": "je vais",
+"sec": 0.64,
+"take": 2
+},
+"w|carte": {
+"ok": true,
+"s": 1.0,
+"heard": "carte",
+"sec": 0.49,
+"take": 2
+},
+"w|sans": {
+"ok": false,
+"s": 0,
+"heard": "",
+"sec": 0.47,
+"take": 2
+},
+"w|mangé": {
+"ok": true,
+"s": 1.0,
+"heard": "Manger",
+"sec": 0.63,
+"take": 2
+},
+"w|médicaments": {
+"ok": true,
+"s": 1.0,
+"heard": "médicaments",
+"sec": 0.81,
+"take": 2
+},
+"w|le loyer": {
+"ok": true,
+"s": 1.0,
+"heard": "le loyer",
+"sec": 0.74,
+"take": 2
+},
+"w|des bottes": {
+"ok": true,
+"s": 1.0,
+"heard": "des bottes",
+"sec": 0.63,
+"take": 2
+},
+"w|un étudiant": {
+"ok": true,
+"s": 1.0,
+"heard": "un étudiant",
+"sec": 0.89,
+"take": 2
+},
+"w|pain": {
+"ok": false,
+"s": 0,
+"heard": "",
+"sec": 0.3,
+"take": 2
+},
+"w|vers": {
+"ok": true,
+"s": 1.0,
+"heard": "vers",
+"sec": 0.52,
+"take": 3
+},
+"w|l'employeur": {
+"ok": true,
+"s": 1.0,
+"heard": "l'employeur",
+"sec": 0.87,
+"take": 3
+},
+"w|il neige": {
+"ok": true,
+"s": 1.0,
+"heard": "il neige",
+"sec": 0.67,
+"take": 3
+},
+"w|seize": {
+"ok": true,
+"s": 1.0,
+"heard": "16",
+"sec": 0.59,
+"take": 3
+},
+"w|revoir": {
+"ok": true,
+"s": 1.0,
+"heard": "revoir",
+"sec": 0.61,
+"take": 3
+},
+"w|le voyage": {
+"ok": true,
+"s": 1.0,
+"heard": "le voyage",
+"sec": 0.82,
+"take": 3
+},
+"w|eau": {
+"ok": true,
+"s": 1.0,
+"heard": "eau",
+"sec": 0.3,
+"take": 3
+},
+"w|cellulaire": {
+"ok": true,
+"s": 1.0,
+"heard": "cellulaires",
+"sec": 0.87,
+"take": 3
+},
+"w|trop grand": {
+"ok": true,
+"s": 1.0,
+"heard": "trop grands",
+"sec": 0.57,
+"take": 3
+},
+"w|trente-cinq": {
+"ok": true,
+"s": 1.0,
+"heard": "35",
+"sec": 0.83,
+"take": 3
+},
+"w|le café": {
+"ok": true,
+"s": 1.0,
+"heard": "le café",
+"sec": 0.78,
+"take": 3
+},
+"w|prêt": {
+"ok": true,
+"s": 1.0,
+"heard": "prêt",
+"sec": 0.4,
+"take": 3
+},
+"w|mardi": {
+"ok": true,
+"s": 1.0,
+"heard": "mardi",
+"sec": 0.66,
+"take": 3
+},
+"w|une table": {
+"ok": true,
+"s": 1.0,
+"heard": "une table",
+"sec": 0.79,
+"take": 3
+},
+"w|pouvoir": {
+"ok": true,
+"s": 1.0,
+"heard": "pouvoir",
+"sec": 0.64,
+"take": 3
+},
+"w|allez": {
+"ok": true,
+"s": 1.0,
+"heard": "Allez",
+"sec": 0.5,
+"take": 4
+},
+"w|le prix": {
+"ok": true,
+"s": 1.0,
+"heard": "le prix",
+"sec": 0.69,
+"take": 4
+},
+"w|tousser": {
+"ok": false,
+"s": 0.769,
+"heard": "toussé",
+"sec": 0.57,
+"take": 7
+},
+"w|grand, grande": {
+"ok": true,
+"s": 1.0,
+"heard": "grand-grande",
+"sec": 0.81,
+"take": 4
+},
+"w|vous parlez": {
+"ok": true,
+"s": 1.0,
+"heard": "Vous parlez",
+"sec": 0.82,
+"take": 4
+},
+"w|vendeur": {
+"ok": true,
+"s": 1.0,
+"heard": "vendeur",
+"sec": 0.65,
+"take": 4
+},
+"w|montagne": {
+"ok": true,
+"s": 1.0,
+"heard": "Montagne",
+"sec": 0.82,
+"take": 5
+},
+"w|lit": {
+"ok": true,
+"s": 1.0,
+"heard": "Lit",
+"sec": 0.33,
+"take": 5
+},
+"w|gond": {
+"ok": false,
+"s": 0,
+"heard": "",
+"sec": 0.57,
+"take": 5
+},
+"w|dès": {
+"ok": false,
+"s": 0,
+"heard": "",
+"sec": 0.55,
+"take": 7
+},
+"w|sept": {
+"ok": true,
+"s": 1.0,
+"heard": "7",
+"sec": 0.56,
+"take": 7
+},
+"w|j'apprends": {
+"ok": true,
+"s": 1.0,
+"heard": "j'apprends",
+"sec": 0.61,
+"take": 7
+}
+}
