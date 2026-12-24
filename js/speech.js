@@ -52,7 +52,8 @@ export function stop() { token++; if (synth) synth.cancel(); try { clip?.pause()
 
 // One sound or letter name, from our own long recordings, twice. Falls back to the device voice.
 export async function speakSound(t, rate = .85) {
-  const f = clips['~' + t]; if (!f) return speak(t, { rate });
+  const f = clips['~' + t];
+  if (!f) { stop(); const me = token; for (let k = 0; k < 2; k++) { await speak(t, { rate: rate * .75 }); if (me !== token) return false; if (!k) await new Promise(r => setTimeout(r, 600)); if (me !== token) return false; } return true; }
   stop(); const me = token; const a = clip = new Audio('data/audio/' + f); a.playbackRate = Math.max(.5, Math.min(1.4, rate * pace / .85));
   for (let k = 0; k < 2; k++) {
     const ok = await new Promise(r => { a.onended = () => r(true); a.onerror = () => r(null); a.play().catch(() => r(null)); });

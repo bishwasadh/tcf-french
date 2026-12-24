@@ -65,7 +65,7 @@ export function screenZeroLesson(id) {
   const L = zeroLessons(); const l = L.find(x => x.id === id);
   if (!l) { screenZero(); return; }
   const letter = l.kind === 'letter'; const no = L.indexOf(l) + 1; const tts = () => voiceStatus() !== 'none';
-  const canHear = it => tts() || hasClip(letter ? '~' + it.say : it.say || sayText(it.fr)) || (!letter && !!recording(it.fr));
+  const canHear = it => tts() || hasClip(it.say || sayText(it.fr)) || (letter && hasClip('~' + it.say)) || (!letter && !!recording(it.fr));
   const showWords = no > 14;                            // sentences are explained word by word from "I, you, he, she" on
   const S = buildSteps(l, canHear); const first = S.filter(s => s.t === 'q').length;
   let i = -1, right = 0, picked = null, ti = 0, off = null;
@@ -87,7 +87,7 @@ export function screenZeroLesson(id) {
         <div class="${letter ? 'zletter' : 'zword'}" lang="fr">${esc(it.fr)}${letter && it.fr === it.fr.toUpperCase() ? ` <span>${esc(it.fr.toLowerCase())}</span>` : ''}</div>
         ${letter ? `${pronHtml(it.fr, it.en)}<p>${esc(it.note)}</p>` : `<div class="zen">${esc(it.en)}</div>${pronHtml(it.fr, it.pron)}${it.note ? `<p class="muted">${esc(it.note)}</p>` : ''}`}
         <div class="row hearrow">${canHear(it) ? '<button class="primary" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button>' : ''}${rec && tts() ? '<button id="real">Real person</button>' : ''}</div>
-        ${it.ex ? `<button class="exword" id="ex">🎙 <span><b lang="fr">${esc(it.ex[0])}</b> ${esc(it.ex[1])}<span class="small muted sub">Hear a real person say it in a word</span></span></button>` : ''}
+        ${it.ex ? `<button class="exword" id="ex">🎙 <span><span class="small muted sub">Now hear it inside a whole word</span><b lang="fr">${esc(it.ex[0]).split(it.fr).join(`<mark>${esc(it.fr)}</mark>`)}</b> = ${esc(it.ex[1])}${pronHtml(it.ex[0])}${it.ex[2] ? `<span class="small muted sub">${esc(it.ex[2])}</span>` : ''}</span></button>` : ''}
         ${speedHtml()}${showWords ? wordByWord(it.fr) : ''}</section>
       <div class="navrow"><button id="pv" ${i ? '' : 'disabled'} aria-label="Previous">‹</button><button class="primary grow" id="nx">Next</button></div>`, opt);
     wireHear(it); wireWords(view());

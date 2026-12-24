@@ -17,17 +17,8 @@ for t in dict.fromkeys(T):
     b = io.BytesIO()
     with wave.open(b, 'wb') as w: v.synthesize_wav(t if t[-1] in '.!?' else t + '.', w, syn_config=SynthesisConfig(length_scale=1.15))
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', 'pipe:0', '-ac', '1', '-b:a', '32k', p], input=b.getvalue(), check=True)
-# Single sounds and letter names: long and clear, from exact phonemes. A phone reads a lone "é" as "e accent aigu", so these are used on every device.
-V = {'a': 'a', 'é': 'e', 'i': 'i', 'o': 'o', 'ou': 'u', 'an': 'ɑ̃', 'on': 'ɔ̃', 'hein': 'ɛ̃', 'e': 'ø', 'u': 'y', 'bé': 'be', 'cé': 'se', 'dé': 'de', 'effe': 'ɛf', 'gé': 'ʒe', 'ache': 'aʃ', 'ji': 'ʒi', 'ka': 'ka', 'elle': 'ɛl', 'emme': 'ɛm', 'enne': 'ɛn',
-     'pé': 'pe', 'ku': 'ky', 'erre': 'ɛʁ', 'esse': 'ɛs', 'té': 'te', 'vé': 've', 'double vé': 'dublə ve', 'ixe': 'iks', 'i grec': 'i ɡʁɛk', 'zède': 'zɛd'}
-for t in dict.fromkeys(i['say'] for l in J('data/v2/zero.json')['lessons'] if l['kind'] == 'letter' for i in l['items']):
-    q = V[t]; q = 'ˈ' + q + ('ː' if q[-1] in 'aeiouyø\u0303' else '') + '.'; key = '~' + t
-    n = 's' + hashlib.md5((t + q).encode()).hexdigest()[:9] + '.mp3'; m[key] = n; p = os.path.join(R, 'data/audio', n)
-    if os.path.exists(p): continue
-    a = v.phoneme_ids_to_audio(v.phonemes_to_ids(list(q)), SynthesisConfig(length_scale=2.1 if len(V[t]) < 4 else 1.7, noise_scale=.3, noise_w_scale=.3)); a = a[0] if isinstance(a, tuple) else a
-    b = io.BytesIO()
-    with wave.open(b, 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(v.config.sample_rate); w.writeframes((a.ravel() / max(1e-6, abs(a).max()) * 26000).astype('<i2').tobytes())
-    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', 'pipe:0', '-ac', '1', '-b:a', '48k', p], input=b.getvalue(), check=True)
+# Single sounds and letter names ("~a", "~bé" ...) were made and checked one by one with tools/sounds/ (see README there). Keep them as they are.
+m.update({k: n for k, n in J('data/v2/clips.json')['files'].items() if k[0] == '~'})
 keep = set(m.values())
 for f in os.listdir(os.path.join(R, 'data/audio')):
     if f not in keep: os.remove(os.path.join(R, 'data/audio', f))

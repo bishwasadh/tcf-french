@@ -1,15 +1,15 @@
 # n01 | 1. Alphabet and sounds | French sounds you already know | letter
 > You know nothing about French yet, and that is exactly where this course starts. No words today. Only sounds.
 > Good news if you speak Nepali: you already have most French sounds. आ, ए, इ, ओ and उ are all French sounds. So are the nose sounds आँ, ओँ and एँ, which English speakers find very hard.
-> You don't have to speak in this lesson. Press play and listen. Each sound plays twice, slowly. Then you can hear a real person say it inside a word.
+> You don't have to speak in this lesson. Press play and listen. Each sound plays twice, slowly. Under it there is a button with a whole word, said by a real person. Listen for the coloured part.
 a | ah | आ. The same sound as in आमा. | a | ami = friend
-é | ay | ए. A short, clean sound, as in एक. | é | été = summer
-i | ee | इ. In French the letter i always sounds like इ, never like "eye". | i | lit = bed
-o | oh | ओ. The same sound as in ओठ. | o | eau = water
-ou | oo | उ. Two letters, one sound. | ou | vous = you
-an | ahn | आँ. A nose sound, as in आँखा. | an | enfant = child
+é | ay | ए, as in एक. It sounds like the name of the English letter A. The French letter a is different: आ. | é | été = summer
+i | ee | इ. In French the letter i always sounds like इ, never like "eye". | i | midi = noon
+o | oh | ओ. The same sound as in ओठ. | o | dos = back (body) = The s is silent.
+ou | oo | उ. Two letters, one sound. | ou | vous = you = The s is silent.
+an | ahn | आँ. A nose sound, as in आँखा. | an | blanc = white = The c is silent.
 on | ohn | ओँ. A nose sound. Don't say the n. | on | bon = good
-in | an (nose) | एँ. A nose sound. Don't say the n. | hein | main = hand
+in | an (nose) | एँ. A nose sound. Don't say the n. | hein | vin = wine
 ? Which French letters make the sound उ? :: ou :: o :: on
 ? What do you do with the n in "on"? :: send the sound through your nose :: say a clear n :: nothing, it is silent and there is no nose sound
 
