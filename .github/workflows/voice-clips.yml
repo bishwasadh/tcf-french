@@ -1,0 +1,52 @@
+# Makes the woman's and the man's clips. Runs only when tools/voices/run.txt changes on the two-voices branch.
+# run.txt: "<how many texts per part, 0 = all> <minutes>". The result goes to the branch two-voices-clips; nothing goes live by itself.
+name: voice clips
+on:
+  push:
+    branches: [two-voices]
+    paths: [tools/voices/run.txt]
+permissions:
+  contents: read
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        voice: [w, m]
+        part: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: |
+          pip install -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q voxcpm soundfile numpy num2words sherpa-onnx imageio-ffmpeg
+          mkdir -p "$RUNNER_TEMP/asr" && curl -sfL https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-turbo.tar.bz2 | tar xj --strip-components 1 -C "$RUNNER_TEMP/asr"
+      - run: |
+          read -r LIMIT MINUTES < tools/voices/run.txt
+          python -W ignore tools/voices/make_clips.py work --voices ${{ matrix.voice }} --shard ${{ matrix.part }}/9 --limit "$LIMIT" --minutes "$MINUTES" --asr "$RUNNER_TEMP/asr" 2>&1 | grep -vE 'it/s|%\|'
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'clips-${{ matrix.voice }}-${{ matrix.part }}', path: work, retention-days: 5 }
+  collect:
+    needs: make
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - uses: actions/download-artifact@v4
+        with: { path: work, merge-multiple: true }
+      - run: |
+          pip install -q soundfile numpy imageio-ffmpeg
+          python tools/voices/make_clips.py work --pack
+          mkdir -p tools/voices/last && cp work/report*.json tools/voices/last/
+          git config user.name github-actions; git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git checkout -B two-voices-clips; git add -A data/voice data/v2/voices.json tools/voices/last; git commit -qm "Voice clips from run ${{ github.run_id }}"; git push -f origin two-voices-clips

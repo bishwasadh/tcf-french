@@ -2,14 +2,15 @@
   python make_clips.py WORKDIR            makes and checks everything, writes WORKDIR/report.json
   python make_clips.py WORKDIR --pack     writes data/voice/{w,m}/*.mp3 and data/v2/voices.json from the clips that passed
 Voice: VoxCPM2 (openbmb/VoxCPM2, Apache 2.0). ref/ holds two Common Voice speakers (CC0). Checker: Whisper large-v3-turbo.
+On a processor with 4 cores: about 15 s a sentence, no graphics card needed; use --minutes to work in parts.
 Needs: voxcpm soundfile numpy num2words transformers imageio-ffmpeg, and torch with CUDA (a processor alone is very slow)."""
-import argparse, difflib, hashlib, json, os, re, subprocess, sys, time, unicodedata
+import argparse, difflib, glob, hashlib, json, os, re, subprocess, sys, time, unicodedata
 import numpy as np, soundfile as sf
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.dirname(os.path.dirname(H))
 J = lambda f: json.load(open(os.path.join(R, f), encoding='utf-8'))
 ap = argparse.ArgumentParser(); ap.add_argument('work'); ap.add_argument('--pack', action='store_true'); ap.add_argument('--limit', type=int, default=0)
-ap.add_argument('--voices', default='w,m'); ap.add_argument('--takes', type=int, default=7); ap.add_argument('--vox', default='openbmb/VoxCPM2'); ap.add_argument('--asr', default='openai/whisper-large-v3-turbo')
-A = ap.parse_args(); os.makedirs(A.work, exist_ok=True); REP = os.path.join(A.work, 'report.json')
+ap.add_argument('--shard', default='1/1', help='2/10 = the second of ten parts'); ap.add_argument('--voices', default='w,m'); ap.add_argument('--takes', type=int, default=7); ap.add_argument('--minutes', type=float, default=1e9, help='stop after this long; start again to go on'); ap.add_argument('--vox', default='openbmb/VoxCPM2'); ap.add_argument('--asr', default='openai/whisper-large-v3-turbo')
+A = ap.parse_args(); os.makedirs(A.work, exist_ok=True); SH = [int(x) for x in A.shard.split('/')]; REP = os.path.join(A.work, 'report.json' if SH[1] == 1 else f'report-{A.voices}-{SH[0]}.json')
 clean = lambda t: re.sub(r'\s*/\s*', ', ', re.sub(r'\(.*?\)', '', t.split('—')[0]).replace('…', '')).strip()   # same as sayText() in js/tap.js
 plain = lambda t: re.sub(r'\s*[.!…]+\s*$', '', t.lower().replace('’', "'")).strip()                              # same as plain() in js/speech.js
 PAIRS = [clean(x[s]) for x in J('data/v2/sounds.json')['pairs'] for s in 'ab']; STRICT = {plain(t) for t in PAIRS}   # the two words of a pair must be told apart, so these need a perfect match
@@ -24,10 +25,11 @@ def texts():
         k = plain(t)
         if k and (k not in out or (out[k][0].islower() and t[0].isupper() and t[-1] in '.!?')): out[k] = t
     return out
-ALL = texts(); KEYS = list(ALL)[:A.limit or None]
+ALL = texts(); KEYS = list(ALL)[SH[0] - 1::SH[1]][:A.limit or None]
 name = lambda k: hashlib.md5(k.encode()).hexdigest()[:12]
 wav = lambda v, k: os.path.join(A.work, v, name(k) + '.wav')
-rep = json.load(open(REP, encoding='utf-8')) if os.path.exists(REP) else {}
+rep = {}
+for f in (glob.glob(os.path.join(A.work, 'report*.json')) if A.pack else [REP] if os.path.exists(REP) else []): rep.update(json.load(open(f, encoding='utf-8')))
 def save(): json.dump(rep, open(REP + '.tmp', 'w', encoding='utf-8'), ensure_ascii=False, indent=0); os.replace(REP + '.tmp', REP)
 
 if A.pack:
@@ -48,31 +50,49 @@ if A.pack:
 
 import torch
 from num2words import num2words
-from transformers import pipeline
 from voxcpm import VoxCPM
 GPU = torch.cuda.is_available(); print('graphics card:', torch.cuda.get_device_name(0) if GPU else 'none', '| texts', len(KEYS), flush=True)
 vox = VoxCPM.from_pretrained(A.vox, load_denoiser=False, optimize=False) if not os.path.isdir(A.vox) else VoxCPM(A.vox, enable_denoiser=False, optimize=False)
 SR = vox.tts_model.sample_rate
-asr = pipeline('automatic-speech-recognition', A.asr, device=0 if GPU else -1, torch_dtype=torch.float16 if GPU else torch.float32)
+if os.path.exists(os.path.join(A.asr, 'turbo-tokens.txt')):   # sherpa-onnx-whisper-turbo (GitHub k2-fsa/sherpa-onnx, tag asr-models): good on a processor
+    import sherpa_onnx; q = os.path.join(A.asr, 'turbo-'); rec = sherpa_onnx.OfflineRecognizer.from_whisper(encoder=q + 'encoder.int8.onnx', decoder=q + 'decoder.int8.onnx', tokens=q + 'tokens.txt', language='fr', num_threads=torch.get_num_threads())
+    def hear(x): s = rec.create_stream(); s.accept_waveform(16000, x); rec.decode_stream(s); return s.result.text.strip()
+else:
+    from transformers import pipeline
+    asr = pipeline('automatic-speech-recognition', A.asr, device=0 if GPU else -1, dtype=torch.float16 if GPU else torch.float32)
+    def hear(x): return asr({'raw': x, 'sampling_rate': 16000}, generate_kwargs={'language': 'french', 'task': 'transcribe', 'max_new_tokens': 100})['text'].strip()
 PH = J('data/v2/phon.json')['w']; bare = lambda s: ''.join(c for c in unicodedata.normalize('NFD', s) if not unicodedata.combining(c))
 def sound(s):
     """How it sounds, so that words said the same way (il est / il ait, deux / 2) count as the same."""
     s = re.sub(r'\d+', lambda m: num2words(int(m[0]), lang='fr'), s.lower().replace('’', "'"))
     return ''.join(PH[w][1] if w in PH and PH[w][1] else bare(w) for w in re.findall(r"[\w'\-]+", s))
-def score(a, k):
+def listen(a):
     x = np.interp(np.arange(0, len(a), SR / 16000), np.arange(len(a)), a).astype(np.float32); x = np.concatenate([np.zeros(4800, np.float32), x / (np.abs(x).max() + 1e-6) * .7, np.zeros(8000, np.float32)])
-    h = asr({'raw': x, 'sampling_rate': 16000}, generate_kwargs={'language': 'french', 'task': 'transcribe', 'max_new_tokens': 100})['text'].strip()
+    return hear(x)
+def match(h, k):
     n = lambda s: ' '.join(re.findall(r'\w+', s.lower()))
-    if k in STRICT: w = lambda s: [PH.get(x) or x for x in re.findall(r"[\w'\-]+", s.lower())]; return float(n(h) == n(k) or w(h) == w(k)), h
-    return max(difflib.SequenceMatcher(None, sound(h), sound(k)).ratio(), difflib.SequenceMatcher(None, n(h), n(k)).ratio()), h
+    if k in STRICT: w = lambda s: [PH.get(x) or x for x in re.findall(r"[\w'\-]+", s.lower())]; return float(n(h) == n(k) or w(h) == w(k))
+    return max(difflib.SequenceMatcher(None, sound(h), sound(k)).ratio(), difflib.SequenceMatcher(None, n(h), n(k)).ratio())
+def inlist(h, g):
+    "Which words of a slow list were heard, in order. Heard together they are recognised far better than one by one."
+    W = re.findall(r"[\w'’\-]+", h); out = []; i = 0
+    for k in g:
+        n = len(re.findall(r"[\w'’\-]+", k)); best = (0, '', i)
+        for j in range(i, min(len(W), i + 4)):
+            for m in range(max(1, n - 1), n + 3):
+                p = ' '.join(W[j:j + m]); s = match(p, k)
+                if p and s > best[0]: best = (s, p, j + m)
+        out.append(best[:2]); i = best[2] if best[0] >= .6 else i
+    return out
 def edges(a, gap=None):
     f = SR // 100; e = 20 * np.log10(np.sqrt((a[:len(a) // f * f].reshape(-1, f) ** 2).mean(1) + 1e-12)); on = np.where(e > e.max() - 38)[0]
     cut = np.split(on, np.where(np.diff(on) > (gap * 100 if gap else 1e9))[0] + 1); return [a[max(0, (c[0] - 3) * f):(c[-1] + 7) * f] for c in cut if c[-1] - c[0] >= 6]
 def fade(a): a = a.copy(); n = SR // 200; a[:n] *= np.linspace(0, 1, n); a[-4 * n:] *= np.linspace(1, 0, 4 * n); return a
 def say(v, t, seed):
     torch.manual_seed(seed); r = os.path.join(H, 'ref', v); return np.asarray(vox.generate(text=t, prompt_wav_path=r + '.wav', prompt_text=open(r + '.txt', encoding='utf-8').read(), reference_wav_path=r + '.wav', cfg_value=2.0, inference_timesteps=10), dtype=np.float64)
-def keep(v, k, a, take):
-    s, h = score(a, k); d = len(a) / SR; n = max(1, len(re.findall(r'[aeiouyàâéèêëîïôöùûüœ]+', k))); id = v + '|' + k; old = rep.get(id)
+def keep(v, k, a, take, got=None):
+    if not got: h = listen(a); got = (match(h, k), h)
+    s, h = got; d = len(a) / SR; n = max(1, len(re.findall(r'[aeiouyàâéèêëîïôöùûüœ]+', k))); id = v + '|' + k; old = rep.get(id)
     ok = s >= (.999 if k in STRICT else .88) and .09 * n + .1 <= d <= .55 * n + 1.2
     if not old or (ok, s) > (old['ok'], old['s']): sf.write(wav(v, k), fade(a), SR); rep[id] = {'ok': ok, 's': round(s, 3), 'heard': h, 'sec': round(d, 2), 'take': take}
 t0 = time.time()
@@ -82,13 +102,16 @@ for v in A.voices.split(','):
     for take in range(1, A.takes + 1):
         L = todo(short); np.random.default_rng(take).shuffle(L)      # short words are said as a slow list, then cut apart: alone they come out rushed
         for i in range(0, len(L), 6):
+            if time.time() - t0 > A.minutes * 60: sys.exit(print('time is up, passed', sum(r['ok'] for r in rep.values())))
             g = L[i:i + 6]; g += [k for k in ('merci', 'bonjour', 'une table') if k not in g][:max(0, 3 - len(g))]
             P = edges(say(v, ' '.join(k[0].upper() + k[1:] + '...' for k in g), 100 * take + i), .16)
             if len(P) == len(g):
-                for k, a in zip(g, P): keep(v, k, a, take)
+                for k, a, got in zip(g, P, inlist(listen(np.concatenate([np.concatenate([p, np.zeros(SR // 4)]) for p in P])), g)):
+                    if k in KEYS: keep(v, k, a, take, got)
             save()
         L = todo(long)
         for k in L:
+            if time.time() - t0 > A.minutes * 60: sys.exit(print('time is up, passed', sum(r['ok'] for r in rep.values())))
             t = ALL[k]; t = t[0].upper() + t[1:] + ('' if t[-1] in '.!?' else '.')
             P = edges(say(v, t, take))
             if P: keep(v, k, P[0], take)
