@@ -52,5 +52,8 @@
   "first-texts": "data/v2/first-texts.json",
   "quebec": "data/v2/quebec.json",
   "voices": "data/v2/voices.json"
+ },
+ "later": {
+  "dict": "data/v2/dict.json"
  }
 }

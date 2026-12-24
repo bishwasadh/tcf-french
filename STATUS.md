@@ -1,5 +1,12 @@
 # TCF French — status (Dec 21, 2026)
 
+## v5.3.0 (2026-12-24)
+Search button (top right, `#/search`) and dictionary (`#/dictionary`, `#/word/<french>`): `js/search.js`, `search.css`.
+- Finds pages, lessons and words. Words can be typed in French, English, Nepali, or Nepali in English letters. A new page needs a line in PAGES at the top of `js/search.js`.
+- Word list: `data/v2/dict.json`, 12,158 words, made by `tools/build_dict.py` from `glossary.json`, `tools/nepali-src.txt`, `tools/dict-src.txt` and `tools/wiktionary-src.tsv`. It is under `later` in the manifest: saved for offline use, but read only when needed.
+- The Nepali was written by AI and not checked by a person. 6,843 rarer words (Wiktionary) have no Nepali yet.
+- The sheet for a tapped word shows Nepali too. Test: `tools/tests/search.py`.
+
 ## v5.2.1 (2026-12-24)
 Woman and man voices switched on: 1,688 and 1,685 clips (computer voices, VoxCPM2). Texts without a clip use the device voice. How to make more: tools/voices/README.md.
 

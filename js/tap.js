@@ -53,10 +53,19 @@ function show(word, sentence) {
   sheet.innerHTML = `<div class="spread"><div><b lang="fr" style="font-size:1.25rem">${esc(word)}</b>${L.lemma && L.lemma !== clean(word) ? ` <span class="muted small">(${esc(L.lemma)})</span>` : ''}</div><button class="ghost" data-x aria-label="Close">✕</button></div>
     ${pronHtml(L.form)}
     ${L.en ? `<div style="font-size:1.1rem;margin:4px 0">${esc(L.en)}</div>` : `<div class="muted small">Not in the word list yet. You can still save it and type the meaning.</div><input type="text" id="tapEn" placeholder="Meaning in English (optional)" style="margin-top:6px">`}
+    <div data-ne></div>
     ${sentence ? `<div class="small muted" style="margin-top:6px" lang="fr">“${esc(sentence)}”</div>` : ''}
     <div class="row" style="margin-top:10px"><button data-say>🔊 Hear it</button><button class="primary grow" data-save ${saved ? 'disabled' : ''}>${saved ? '✓ In My words' : '＋ Save to My words'}</button></div>
 `;
   document.body.appendChild(sheet);
+  // Nepali, and words the lessons don't have, come from the dictionary (js/search.js), loaded on the first tap
+  const mine = sheet;
+  import('./search.js').then(async m => {
+    await m.loadDict(); if (sheet !== mine) return;
+    const d = m.dictRow(L.lemma) || m.dictRow(L.form); const slot = mine.querySelector('[data-ne]'); if (!d || !slot) return;
+    slot.innerHTML = `${!L.en ? `<div style="font-size:1.1rem">${esc(d.en)}</div>` : ''}${d.ne ? `<div lang="ne" style="font-size:1.1rem">${esc(d.ne)}</div>` : ''}<a class="small" href="#/word/${encodeURIComponent(d.fr)}">Open in the dictionary</a>`;
+    const own = mine.querySelector('#tapEn'); if (own && !own.value) { own.value = d.en; own.previousElementSibling.hidden = true; own.hidden = true; }
+  }).catch(() => { });
   sheet.querySelector('[data-x]').onclick = close;
   sheet.querySelector('[data-say]').onclick = () => speak(word, { rate: state.settings.rate });
   sheet.querySelector('[data-save]').onclick = () => {
