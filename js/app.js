@@ -115,6 +115,12 @@ function streak() {
 function updateStreak() { const n = streak(); $('#streak').textContent = n ? `🔥 ${n}` : ''; $('#streak').title = n ? `${n} days in a row` : ''; }
 
 const meta = b => `${b.min} min${b.target ? `, ${Math.min(b.have, b.target)} of ${b.target} ${b.unit}` : b.id === 'words' ? `, ${wordQueueSize()} waiting` : ''}${b.weak ? ', extra time for your weakest skill' : ''}${b.catchUp ? ', with a little catch-up' : ''}`;
+// Five stops of the course around the next lesson, in the colour of its unit.
+function stopsHtml() {
+  const L = zeroLessons(), i = L.indexOf(nextZero()); if (i < 0) return '';
+  const from = Math.max(0, Math.min(i - 2, L.length - 5)), unit = [...new Set(L.map(l => l.unit))].indexOf(L[i].unit) + 1;
+  return `<div class="stops" aria-hidden="true" style="--ln:var(--l${unit});--to:${[12, 30, 50, 70, 88][i - from]}%">${L.slice(from, from + 5).map((l, k) => `<i class="${from + k === i ? 'nx' : state.zero[l.id] ? 'ok' : ''}"></i>`).join('')}</div>`;
+}
 function screenToday() {
   if (markBlocks()) save();
   const blocks = planFor(); const cp = V2.checkpoint(); const st = stage(); const nz = nextZero();
@@ -124,10 +130,10 @@ function screenToday() {
   const go = (href, label) => `<a class="btn go" href="${href}">${label}</a>`;
   if (st === 2 && !state.placement) html += `<section class="now"><h2>Find your starting level</h2><p>A short test, about 15 minutes. Your plan is then built to fit you.</p>${go('#/placement', 'Start the test')}</section>`;
   else if (next) { const z = st === 0 && next.id === 'zero';
-    html += `<section class="now"><p class="when">${esc(day)}</p><h2>${esc(z ? nz.title : next.name)}</h2><p>${z ? (first ? 'You start with sounds, in English. No reading and no speaking needed yet.' : esc(nz.intro[0])) : `About ${next.min} minutes.`}</p>${go(next.href, first ? 'Start your first lesson' : doneN ? 'Continue' : 'Start')}${first ? '<p class="small"><a href="#" id="notZero">I already know some French</a></p>' : ''}</section>`;
+    html += `<section class="now">${z ? stopsHtml() : ''}<p class="when">${z ? `Lesson ${zeroLessons().indexOf(nz) + 1} of ${zeroLessons().length}` : esc(day)}</p><h2>${esc(z ? nz.title : next.name)}</h2><p>${z ? (first ? 'You start with sounds, in English. No reading and no speaking needed yet.' : esc(nz.intro[0])) : `About ${next.min} minutes.`}</p>${go(next.href, first ? 'Start your first lesson' : doneN ? 'Continue' : 'Start')}${first ? '<p class="small"><a href="#" id="notZero">I already know some French</a></p>' : ''}</section>`;
   } else html += `<section class="now"><p class="when">${esc(day)}</p><h2>Done for today</h2><p lang="fr">Bien joué ! <span lang="en">(Well done!)</span></p>${go('#/feed', 'Relax with the Feed')}</section>`;
   if (cp.status === 'due') html += `<section class="lead"><h2>Month-3 checkpoint</h2><p>You have studied for 12 weeks. Take one full mock test this week. If every skill reaches NCLC 5, your goal moves up to NCLC 7.</p><a class="btn wide" href="#/mock">Go to the mock test</a></section>`;
-  html += `<section class="group"><h3>Today <span class="muted">${doneN} of ${blocks.length} done${left ? `, about ${Math.round(left / 5) * 5 || 5} min left` : ''}</span></h3>${blocks.missed ? `<p class="small muted">You missed ${blocks.missed} day${blocks.missed > 1 ? 's' : ''}. A little extra is spread over the next days. No need to do it all at once.</p>` : ''}
+  html += `<section class="group"><h3>Your plan <span class="muted">${doneN} of ${blocks.length} done${left ? `, about ${Math.round(left / 5) * 5 || 5} min left` : ''}</span></h3>${blocks.missed ? `<p class="small muted">You missed ${blocks.missed} day${blocks.missed > 1 ? 's' : ''}. A little extra is spread over the next days. No need to do it all at once.</p>` : ''}
     <ul class="rows">${blocks.map(b => `<li data-k="${SKILL_OF[b.id] || 'extra'}"><a class="zrow ${b.done ? 'did' : ''}" href="${b.href}"><span class="ico">${b.done ? '✓' : b.ico}</span><span class="grow">${esc(b.name)}<span class="small muted sub">${meta(b)}</span></span></a></li>`).join('')}</ul></section>`;
   if (challengeOpen()) { const c = dayRec().counts.challenge; html += `<section class="group"><h3>If you feel like it</h3><ul class="rows"><li data-k="speaking"><a class="zrow ${c ? 'did' : ''}" href="#/challenge"><span class="ico">${c ? '✓' : '🎤'}</span><span class="grow">One minute of talking<span class="small muted sub">Record yourself and hear how you improve</span></span></a></li></ul></section>`; }
   const L = C.v2.grammar && st > 0 ? V2.todaysLesson() : null;
@@ -213,7 +219,7 @@ function screenWords() {
           ${w.ex ? `<div style="text-align:left;margin-top:6px"><button class="ghost" data-say="${esc(w.ex)}">🔊</button> <i lang="fr" class="tapfr">${esc(w.ex)}</i><div class="muted small">${esc(w.exEn)}</div></div>` : ''}
           <div style="text-align:left">${wordExtras(w)}</div>` : ''}
       </div>
-      ${shown ? rates : `<button class="primary wide" id="show">Show answer</button>`}<p class="small muted center" style="margin:8px 0 0">On a computer: Space = show · 1 2 3 4 = rate · P = play</p>
+      ${shown ? rates : `<button class="primary wide" id="show">Show answer</button>`}<p class="small muted center keys" style="margin:8px 0 0">On a computer: Space = show · 1 2 3 4 = rate · P = play</p>
       <p class="small muted center" style="margin-top:12px">${totalKnown} words learned so far · <a href="#/wordlist">browse</a></p>`, { tab: 'words' });
     view.querySelectorAll('[data-say]').forEach(b => b.onclick = () => speak(b.dataset.say, { rate: state.settings.rate }));
     wireExtras(view, state.settings.rate, w);
