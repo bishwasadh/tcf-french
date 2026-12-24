@@ -1,5 +1,8 @@
 # TCF French — status (Dec 21, 2026)
 
+## v5.4.0 (2026-12-24)
+Charts (`js/charts.js`, `charts.css`, address `#/charts`): alphabet, vowels, small grammar tables. Tap, mouse over, or Play all with time to repeat; "Find it" game. Sound: real people (`data/v2/human.json`, `data/voice/human`, GPL, see its README.txt), made by `tools/human/build_human.py`. être, avoir and l'eau use the computer voice and say so. The pronouns are Lingua Libre links and need internet. No real recording of these sounds alone: é, è, ê, ou, eau, ai, eu, oi, an, on, in. Speakers are not confirmed as Canadian.
+
 ## v5.3.0 (2026-12-24)
 Search button (top right, `#/search`) and dictionary (`#/dictionary`, `#/word/<french>`): `js/search.js`, `search.css`.
 - Finds pages, lessons and words. Words can be typed in French, English, Nepali, or Nepali in English letters. A new page needs a line in PAGES at the top of `js/search.js`.

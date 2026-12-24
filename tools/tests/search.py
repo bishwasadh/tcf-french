@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 OUT = '/tmp/tcf-shots'; os.makedirs(OUT, exist_ok=True); bad = []
 WORDS = [('water', 'eau'), ('to eat', 'manger'), ('mangeons', 'manger'), ('ecole', 'école'), ("l'eau", 'eau'), ('la maison', 'maison'), ('पानी', 'eau'), ('पानि', 'eau'), ('pani', 'eau'), ('paani', 'eau'),
          ('किताब', 'livre'), ('kitab', 'livre'), ('khana', 'nourriture'), ('house', 'maison'), ('bonjour', 'bonjour'), ('bonjoor', 'bonjour'), ('depanneur', 'dépanneur'), ('tuque', 'tuque'), ('thank you', 'merci'), ('धन्यवाद', 'merci'), ('ghar', 'maison'), ('red', 'rouge'), ('doctor', 'médecin')]
-PAGES = [('settings', 'Settings'), ('mock', 'Full mock test'), ('grammar', 'Grammar lessons'), ('व्याकरण', 'Grammar lessons'), ('alphabet', 'The whole road'), ('dictation', 'Type what you hear'), ('progress', 'Progress')]
+PAGES = [('settings', 'Settings'), ('mock', 'Full mock test'), ('grammar', 'Grammar lessons'), ('व्याकरण', 'Grammar lessons'), ('alphabet', 'Alphabet chart'), ('dictation', 'Type what you hear'), ('progress', 'Progress')]
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome')
     for wide in (390, 360):

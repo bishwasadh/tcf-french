@@ -1,0 +1,31 @@
+/* Charts (js/charts.js): alphabet, vowels, small grammar tables. Colours come from look.css. */
+.cstage{position:sticky;top:calc(62px + env(safe-area-inset-top));z-index:4;display:flex;gap:16px;align-items:center;min-height:172px;margin:0 0 14px;padding:16px;border-radius:28px;overflow:hidden;color:#fff;background:linear-gradient(120deg,#4a3488,#a2508a 78%,#c9685f);box-shadow:0 14px 30px -14px rgba(10,8,40,.7);--muted:#f0e2f4}
+.cbig{flex:0 0 116px;min-height:138px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:0;border-radius:22px;background:rgba(255,255,255,.14);color:#fff}
+.cbig b{font:700 4.2rem/1 var(--head)} .cbig b i{font-style:normal;font-size:.55em;opacity:.75;margin-left:4px} .cbig.ask .i{width:58px;height:58px}
+.chint{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 10px;font-size:1.1rem;font-weight:600;line-height:1.2}
+.cside{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px} .cside p{margin:0}
+.cword{display:flex;align-items:center;justify-content:flex-start;gap:10px;width:100%;min-height:52px;padding:8px 12px;border:0;border-radius:16px;background:rgba(255,255,255,.14);color:#fff;text-align:left;line-height:1.25;font-weight:400}
+.cword .i{flex:none;width:24px;height:24px} .cword b{font:650 1.25rem/1.15 var(--head)} .cword mark{background:none;color:#ffdc7a} .cmean{opacity:.9;white-space:nowrap}
+.cword .pron{font-size:.92rem;display:flex;flex-wrap:wrap;gap:0 10px;color:#ffe9b8;margin:0;justify-content:flex-start} .cword.on{background:#fff;color:#1b1740} .cword.on mark{color:#a5306a} .cword.on .pron{color:#4a3488}
+.ctip{font-size:.92rem;line-height:1.35} .cdone{font:650 1.25rem/1.2 var(--head)}
+.turn{position:absolute;left:0;right:0;bottom:0;height:24px;opacity:0;transition:opacity .15s;pointer-events:none;background:#1b1740cc} .turn.on{opacity:1}
+.turn span{position:absolute;inset:0;display:grid;place-items:center;font-size:.82rem;font-weight:700;color:#fff} .turn i{position:absolute;inset:0;background:#d9661a;transform-origin:left;transform:scaleX(0)} .turn.on i{animation:cturn var(--ms) linear both} @keyframes cturn{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.cbar{display:flex;gap:10px;margin-bottom:12px} .cbar button{flex:1;min-height:56px;font-size:1.1rem;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:8px} .cbar [hidden]{display:none}
+.cset:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-bottom:14px} .cset .teacher{flex:1 1 200px;margin:0} .ccheck{display:flex;align-items:center;gap:10px;min-height:44px} .ccheck input{width:22px;height:22px;accent-color:var(--brand)}
+.cgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px} .cgrid.four{grid-template-columns:repeat(4,1fr)} .cfam{font:650 1.1rem/1.2 var(--head);margin:18px 2px 8px} .cfam:first-child{margin-top:0}
+.ctile{position:relative;min-width:0;min-height:88px;padding:8px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;border-radius:18px;background:var(--card);color:var(--text);line-height:1.15;scroll-margin:calc(260px + env(safe-area-inset-top)) 0 calc(96px + env(safe-area-inset-bottom));transition:transform .28s var(--spring),opacity .28s,background-color .2s,color .2s,box-shadow .28s}
+.ctile b{font:700 1.85rem/1.05 var(--head)} .ctile .en,.chint .en{font-style:normal} .ctile .en{padding:0 3px;font-size:.86rem;color:var(--muted);overflow-wrap:anywhere} .ctile .ne{font-size:.92rem;color:var(--red)}
+@media (hover:hover){.ctile:hover{transform:translateY(-3px) scale(1.06);box-shadow:0 10px 22px -10px rgba(10,8,40,.6);z-index:1}}
+.playing .ctile:not(.on){opacity:.42;transform:none} .playing .ctile.done{opacity:.72}
+.ctile.on,.ctile.on:active{transform:scale(1.26)!important;z-index:3;opacity:1;background:#ff8f35;color:#1b1740;box-shadow:0 14px 30px -8px rgba(10,8,40,.75)} .ctile.on .en,.ctile.on .ne{color:#1b1740}
+.cgrid>:nth-child(5n+1).on{transform-origin:left center} .cgrid>:nth-child(5n).on{transform-origin:right center} .cgrid.four>.on{transform-origin:center} .cgrid.four>:nth-child(4n+1).on{transform-origin:left center} .cgrid.four>:nth-child(4n).on{transform-origin:right center}
+.quiz .ctile{min-height:72px} .quiz .ctile :is(.en,.ne){display:none} .quiz .ctile.right{background:var(--ok-bg);color:var(--ok);animation:good .45s var(--spring)} .quiz .ctile.wrong{background:var(--bad-bg);color:var(--bad);animation:nope .4s ease-out}
+.cnote{margin-top:6px}
+.ctable{margin-bottom:34px} .ctable>p{margin:0 2px 10px} .chead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px} .chead h3{font-size:1.35rem;margin:0} .cplay{display:flex;align-items:center;gap:6px;min-height:44px;padding:6px 16px;border-radius:999px}
+.crows{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.crow{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center;width:100%;min-height:64px;padding:10px 16px;border:0;border-radius:18px;background:var(--card);color:var(--text);text-align:left;font-weight:400;line-height:1.25;overflow:hidden;transition:transform .28s var(--spring),opacity .28s,background-color .2s;scroll-margin:90px 0 110px}
+.crow b{font:650 1.4rem/1.15 var(--head)} .crow .pron{display:flex;flex-wrap:wrap;gap:0 10px;margin:2px 0 0;font-size:.95rem;justify-content:flex-start} .crow small{display:block;font-size:.84rem;color:var(--muted);margin-top:2px} .crow .comp{font-weight:700}
+.ctable.playing .crow:not(.on){opacity:.45} .crow.on{transform:scale(1.035);background:#ff8f35;color:#1b1740;z-index:1} .crow.on :is(small,.pron,.pron span){color:#1b1740}
+.crow::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:#1b1740;transform:scaleX(0);transform-origin:left} .crow.turning::after{animation:cturn var(--ms) linear both}
+@media (min-width:760px){.cgrid{grid-template-columns:repeat(7,1fr)} .cgrid>.on{transform-origin:center!important} .cgrid.four{grid-template-columns:repeat(6,1fr)}}
+@media (max-width:374px){.cbig{flex-basis:92px} .cbig b{font-size:3.2rem} .ctile b{font-size:1.5rem} .ctile .en{font-size:.76rem}}
