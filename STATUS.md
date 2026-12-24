@@ -73,7 +73,8 @@ sentences), `glossary.json` (tap-a-word meanings for all words; v3.0.0 has 6,900
 - Speed slider on lesson, sentence, scene and listening screens and in Settings (`state.settings.pace`, `speedHtml()` in `js/say.js`).
 - Browser tests are now in `tools/tests/`.
 
-## Practice features (built Dec 24, 2026)
+## v4.1.0: practice features (Dec 24, 2026)
+- The code for the two Canadian voices is in, but switched off until all clips exist: add `"voices": "data/v2/voices.json"` to `data/manifest.json` to turn it on.
 - New `js/practice.js`: Listen and answer, Sound pairs, Type what you hear, Words you miss, Your first texts (`data/v2/first-texts.json`), Short timed test (12 questions, 15 min). `js/recbox.js`: record a longer answer (speaking questions, mock speaking).
 - Everything draws from finished lessons (`knownItems()` in `js/learn.js`). Tools open after n01, z01 or z09. One short practice a day is in the beginner plan.
 - Words you miss: a wrong answer in a lesson, practice, Feed quiz or word card puts the word in `state.missed`, and its word card comes back at once. It leaves after right answers on two different days.

@@ -1,6 +1,6 @@
 // Offline support. Network first (so updates always arrive), saved copy when offline.
 // Bump CACHE when files change.
-const CACHE = 'tcf-french-v4.0.3';
+const CACHE = 'tcf-french-v4.1.0';
 // Voice clips stay saved when the app updates. A changed clip gets a new file name.
 const VOICE = 'tcf-voice';
 async function voiceFile(e) {
