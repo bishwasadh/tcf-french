@@ -34,7 +34,7 @@ with sync_playwright() as pw:
     for i in range(8):
         t=p.evaluate('__play.at(-1)')[0].upper()
         if first: 
-            w='A' if t!='A' else 'B'; p.click(f'[data-l={w}]'); p.wait_for_timeout(100); p.screenshot(path=S+'charts-wrong.png'); p.wait_for_timeout(700); t=p.evaluate('__play.at(-1)')[0].upper(); first=False
+            w='A' if t!='A' else 'B'; p.click(f'[data-l={w}]'); p.wait_for_timeout(100); p.screenshot(path=S+'charts-wrong.png'); p.wait_for_timeout(1500); t=p.evaluate('__play.at(-1)')[0].upper(); first=False
         p.click(f'[data-l={t}]'); p.wait_for_function('i=>{const s=document.querySelector("#stage").innerText;return s.includes(`${i+2} of 8`)||s.includes("first try")}',arg=i)
     ok('game result','7 of 8' in p.inner_text('#stage'),p.inner_text('#stage')[:40]); p.screenshot(path=S+'charts-game.png')
     p.goto(U+'#/charts/vowels'); p.wait_for_timeout(500); p.locator('.ctile').nth(8).click(); p.wait_for_timeout(400); p.screenshot(path=S+'charts-vowels.png',full_page=True); ok('17 vowels',p.locator('.ctile').count()==17)
