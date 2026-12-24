@@ -176,3 +176,12 @@ input[type=text],input[type=email],input[type=password],input[type=number],selec
 body.focus .lead p:not(.small){font-size:1.15rem;line-height:1.5;margin-bottom:14px}
 .tabs .pill{top:5px}
 .flash{min-height:min(52vh,440px)} .flash .big{font-size:clamp(2.6rem,13vw,4rem);margin-bottom:14px}
+.top{max-width:none;padding-left:max(18px,calc(50% - 342px));padding-right:max(18px,calc(50% - 342px));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+@media (min-width:760px){.tabs{padding-left:calc(50% - 320px);padding-right:calc(50% - 320px)}}
+body.focus .learncard+.primary,body.focus .learncard+.startbtn{margin-top:14px;min-height:58px;border-radius:18px;font-size:1.12rem}
+.hearrow #real{flex:1 0 100%}
+.teacher{display:flex;gap:4px;padding:4px;background:var(--chip);border-radius:16px;margin-top:12px}
+.teacher button{flex:1;min-height:44px;padding:6px 12px;border:0;border-radius:12px;background:none;box-shadow:none;color:var(--muted)}
+.teacher button[aria-pressed=true]{background:var(--card);color:var(--text);box-shadow:0 1px 4px rgba(10,20,45,.16)}
+html,body{overflow-x:clip} body.infeed{overflow:hidden}
+.teacher+.choices,.teacher+input{margin-top:18px}

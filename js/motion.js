@@ -13,6 +13,7 @@ const barWidth = v => parseFloat(v.querySelector('.zbar i')?.style.width) || 0;
 
 export function animateRender(v, { back }) {
   const now = { hash: location.hash || '#/today', back, sig: signature(v), bar: barWidth(v) }; const was = last; last = now;
+  v.getAnimations?.().forEach(a => a.cancel());      // a quick second tap must not leave the new screen half moved
   if (!was || document.body.classList.contains('infeed')) { stops(v); return; }
   if (was.hash === now.hash) {
     const i = v.querySelector('.zbar i');
