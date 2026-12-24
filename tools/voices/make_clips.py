@@ -9,7 +9,7 @@ import numpy as np, soundfile as sf
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.dirname(os.path.dirname(H))
 J = lambda f: json.load(open(os.path.join(R, f), encoding='utf-8'))
 ap = argparse.ArgumentParser(); ap.add_argument('work'); ap.add_argument('--pack', action='store_true'); ap.add_argument('--limit', type=int, default=0)
-ap.add_argument('--shard', default='1/1', help='2/10 = the second of ten parts'); ap.add_argument('--voices', default='w,m'); ap.add_argument('--takes', type=int, default=7); ap.add_argument('--minutes', type=float, default=1e9, help='stop after this long; start again to go on'); ap.add_argument('--vox', default='openbmb/VoxCPM2'); ap.add_argument('--asr', default='openai/whisper-large-v3-turbo')
+ap.add_argument('--shard', default='1/1', help='2/10 = the second of ten parts'); ap.add_argument('--voices', default='w,m'); ap.add_argument('--missing', action='store_true', help='only texts that have no clip yet (one voice at a time), with new takes'); ap.add_argument('--takes', type=int, default=7); ap.add_argument('--minutes', type=float, default=1e9, help='stop after this long; start again to go on'); ap.add_argument('--vox', default='openbmb/VoxCPM2'); ap.add_argument('--asr', default='openai/whisper-large-v3-turbo')
 A = ap.parse_args(); os.makedirs(A.work, exist_ok=True); SH = [int(x) for x in A.shard.split('/')]; REP = os.path.join(A.work, 'report.json' if SH[1] == 1 else f'report-{A.voices}-{SH[0]}.json')
 clean = lambda t: re.sub(r'\s*/\s*', ', ', re.sub(r'\(.*?\)', '', t.split('—')[0]).replace('…', '')).strip()   # same as sayText() in js/tap.js
 plain = lambda t: re.sub(r'\s*[.!…]+\s*$', '', t.lower().replace('’', "'")).strip()                              # same as plain() in js/speech.js
@@ -28,7 +28,10 @@ def texts():
         k = plain(t)
         if (len(k) > 1 or k in 'àay') and k and (k not in out or (out[k][0].islower() and t[0].isupper() and t[-1] in '.!?')): out[k] = t
     return out
-ALL = texts(); KEYS = list(ALL)[SH[0] - 1::SH[1]][:A.limit or None]
+ALL = texts(); KEYS = list(ALL); FIRST = 1
+if A.missing and not A.pack:
+    have = {plain(t) for t in J('data/v2/voices.json')[A.voices]['files']}; KEYS = [k for k in KEYS if k not in have and '  ' not in k]; FIRST = 8
+KEYS = KEYS[SH[0] - 1::SH[1]][:A.limit or None]
 name = lambda k: hashlib.md5(k.encode()).hexdigest()[:12]
 wav = lambda v, k: os.path.join(A.work, v, name(k) + '.wav')
 rep = {}
@@ -39,13 +42,14 @@ if A.pack:
     import imageio_ffmpeg; FF = imageio_ffmpeg.get_ffmpeg_exe(); O = J('data/v2/voices.json') if os.path.exists(os.path.join(R, 'data/v2/voices.json')) else {}
     O['credit'] = 'Two computer voices, made with VoxCPM2 (OpenBMB, Apache 2.0) from recordings that anonymous Canadian speakers gave to Mozilla Common Voice (CC0).'
     for v in ('w', 'm'):
-        d = f'data/voice/{v}/'; os.makedirs(os.path.join(R, d), exist_ok=True); F = {t: n for t, n in O.get(v, {}).get('files', {}).items() if t[0] == '~'}
+        d = f'data/voice/{v}/'; os.makedirs(os.path.join(R, d), exist_ok=True); F = {t: n for t, n in O.get(v, {}).get('files', {}).items() if t[0] == '~' or plain(t) in ALL}
         for k, t in ALL.items():
             r = rep.get(v + '|' + k)
             if not (r and r['ok']): continue
             a, sr = sf.read(wav(v, k)); a = a * min(10 ** ((-19 - 20 * np.log10(np.sqrt((a[np.abs(a) > .01] ** 2).mean()) + 1e-9)) / 20), .84 / np.abs(a).max())
             a = np.concatenate([np.zeros(int(sr * .06)), a, np.zeros(int(sr * .08))]); q = os.path.join(A.work, 'pack.wav'); sf.write(q, a, sr)
             b = subprocess.run([FF, '-loglevel', 'error', '-i', q, '-af', 'highpass=f=60', '-ar', '44100', '-ac', '1', '-b:a', '64k', '-f', 'mp3', '-'], capture_output=True, check=True).stdout
+            for x in [x for x in F if plain(x) == k and x[0] != '~']: del F[x]
             n = hashlib.md5(b).hexdigest()[:10] + '.mp3'; F[t] = n; open(os.path.join(R, d, n), 'wb').write(b)
         for f in set(os.listdir(os.path.join(R, d))) - set(F.values()): os.remove(os.path.join(R, d, f))   # only this tool writes here
         O[v] = {'dir': d, 'files': F}; print(v, len(F), 'clips')
@@ -72,10 +76,22 @@ def sound(s):
 def listen(a):
     x = np.interp(np.arange(0, len(a), SR / 16000), np.arange(len(a)), a).astype(np.float32); x = np.concatenate([np.zeros(4800, np.float32), x / (np.abs(x).max() + 1e-6) * .7, np.zeros(8000, np.float32)])
     return hear(x)
+def spell(w):
+    "Spelling without the silent end, for words that phon.json does not know: poux = pou, sers = ser, écoutez = écouter."
+    w = re.sub(r'(er|ez|ée?s?)$', '1', w.replace('œ', 'oe')) if len(w) > 3 else w.replace('œ', 'oe'); w = re.sub(r'(.)\1', r'\1', w)
+    return re.sub(r'e(s|nt)?$', '+', w) if re.search(r'[^aeiouy1]e(s|nt)?$', w) and len(w) > 3 else re.sub(r'[sxtdpz]+$', '', w)
 def match(h, k):
+    "The best score over the ways the checker may write it: 8h30 = huit heures et demie, 1er = premier; it also sometimes writes a sentence twice."
+    nb = lambda x: 'une' if x == '1' else num2words(int(x), lang='fr'); H = {h}; h = re.sub(r'\b1(er|re)\b', 'premier', h); H.add(h)
+    for m in ({}, {'30': 'et demie', '15': 'et quart'}): H.add(re.sub(r'\b(\d+)\s*h\b\s*(\d*)|\b(\d+)h(\d+)', lambda x: nb(x[1] or x[3]) + (' heure ' if (x[1] or x[3]) == '1' else ' heures ') + (lambda q: m.get(q) or (num2words(int(q), lang='fr') if q else ''))(x[2] or x[4] or ''), h))
+    for x in list(H):
+        w = x.split(); n = len(k.split())
+        if k not in STRICT and len(w) > n and ' '.join(w[n:])[:4].lower() == x[:4].lower(): H.add(' '.join(w[:n]))
+    return max(match1(x, k) for x in H)
+def match1(h, k):
     n = lambda s: ' '.join(re.findall(r'\w+', s.lower()))
-    if k in STRICT: w = lambda s: [PH.get(x) or x for x in re.findall(r"[\w'\-]+", s.lower())]; return float(n(h) == n(k) or w(h) == w(k))
-    return max(difflib.SequenceMatcher(None, sound(h), sound(k)).ratio(), difflib.SequenceMatcher(None, n(h), n(k)).ratio())
+    if k in STRICT: w = lambda s: [PH.get(x) or x for x in re.findall(r"[\w'\-]+", s.lower())]; return float(n(h) == n(k) or w(h) == w(k) or [spell(x) for x in n(h).split()] == [spell(x) for x in n(k).split()])
+    return max(difflib.SequenceMatcher(None, sound(h), sound(k)).ratio(), difflib.SequenceMatcher(None, n(h), n(k)).ratio(), .95 * ([spell(x) for x in n(h).split()] == [spell(x) for x in n(k).split()]))
 def inlist(h, g):
     "Which words of a slow list were heard, in order. Heard together they are recognised far better than one by one."
     W = re.findall(r"[\w'’\-]+", h); out = []; i = 0
@@ -102,7 +118,7 @@ t0 = time.time()
 for v in A.voices.split(','):
     os.makedirs(os.path.join(A.work, v), exist_ok=True); short = [k for k in KEYS if len(k) <= 13 and '?' not in k and ALL[k][-1] not in '!?']; long = [k for k in KEYS if k not in set(short)]
     todo = lambda L: [k for k in L if not rep.get(v + '|' + k, {}).get('ok')]
-    for take in range(1, A.takes + 1):
+    for take in range(FIRST, FIRST + A.takes):
         L = todo(short); np.random.default_rng(take).shuffle(L)      # short words are said as a slow list, then cut apart: alone they come out rushed
         for i in range(0, len(L), 6):
             if time.time() - t0 > A.minutes * 60: sys.exit(print('time is up, passed', sum(r['ok'] for r in rep.values())))
