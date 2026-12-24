@@ -48,8 +48,8 @@
   "phon": "data/v2/phon.json",
   "scenes": "data/v2/scenes.json",
   "clips": "data/v2/clips.json",
-  "voices": "data/v2/voices.json",
   "blocks": "data/v2/blocks.json",
+  "first-texts": "data/v2/first-texts.json",
   "quebec": "data/v2/quebec.json"
  }
 }
