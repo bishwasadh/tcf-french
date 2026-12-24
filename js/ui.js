@@ -12,12 +12,12 @@ export async function copy(text, msg = 'Copied. Paste it into your Claude chat.'
   catch { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast('Copied.'); }
 }
 // Screens where one lesson or talk fills the phone: the tab bar is hidden (see body.focus in look.css).
-const FOCUS = /^#\/(zero|build|scene|ear)\/./;
+const FOCUS = /^#\/((zero|build|scene|ear|pairs|firsttext|dictation)\/.|(answer|missed|repeat)\b)/;
 export function render(title, html, { back = null, tab = null } = {}) {
   document.querySelector('.fbar')?.remove(); document.body.classList.remove('hasbar');
   $('#title').textContent = title;
   const b = $('#backBtn'); b.hidden = !back; b.onclick = () => { location.hash = back; };
-  document.body.classList.toggle('focus', FOCUS.test(location.hash)); document.body.classList.toggle('sub', !!back);
+  document.body.classList.toggle('focus', FOCUS.test(location.hash) || (location.hash === '#/quicktest' && document.body.dataset.mode === 'exam')); document.body.classList.toggle('sub', !!back);
   $('#view').innerHTML = html;
   document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === tab));
   window.scrollTo(0, 0);

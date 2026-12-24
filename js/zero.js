@@ -9,6 +9,7 @@ import { $, esc, render, onLeave, shuffle } from './ui.js';
 import { recording, playRecording, sayText } from './tap.js';
 import { pronHtml, wordByWord, wireWords, speakPanel, speedHtml } from './say.js';
 import { zeroLessons, zeroDone, nextZero } from './path.js';
+import { markMissed } from './learn.js';
 
 const view = () => $('#view');
 
@@ -97,7 +98,8 @@ export function screenZeroLesson(id) {
   };
   const answer = (ok, given) => {
     const q = S[i].q; picked = given; if (ok) { if (!q.again) right++; if (q.it && !q.hear) say(q.it); }
-    else S.splice(Math.min(S.length - (letter ? 0 : 1), i + 4), 0, { t: 'q', q: { ...q, again: true, ch: q.ch && shuffle(q.ch) } });   // comes back a little later
+    else if (q.it && !letter && !q.again) markMissed(q.it);
+    if (!ok) S.splice(Math.min(S.length - (letter ? 0 : 1), i + 4), 0, { t: 'q', q: { ...q, again: true, ch: q.ch && shuffle(q.ch) } });   // comes back a little later
     drawQ(q, ok);
   };
   const drawQ = (q, ok) => {

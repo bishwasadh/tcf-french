@@ -87,7 +87,7 @@ if d:
 d = load('sounds.json')
 if d:
     P = d['pairs']; ids(P, 'sounds'); count('sound pairs', P, 60)
-    for p in P: need(p, ['id', 'sound', 'a', 'b', 'hint'], f'sounds {p.get("id")}')
+    for p in P: need(p, ['id', 'sound', 'a', 'b', 'aEn', 'bEn', 'hint'], f'sounds {p.get("id")}')
 
 d = load('linking.json')
 if d:
@@ -114,6 +114,11 @@ if d:
     for t in T:
         need(t, ['id', 'task', 'title', 'steps', 'phrases'], f'template {t.get("id")}')
         if t.get('task') not in ('t1', 't2', 't3'): problems.append(f'template {t.get("id")}: task must be t1/t2/t3')
+
+d = load('first-texts.json')
+if d:
+    T = d['texts']; ids(T, 'first texts'); count('first texts', T, 5)
+    for t in T: need(t, ['id', 'after', 'title', 'min', 'en', 'fr', 'use', 'check', 'model', 'modelEn'], f'first text {t.get("id")}')
 
 d = load('links.json')
 if d:

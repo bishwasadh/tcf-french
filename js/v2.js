@@ -2,11 +2,14 @@
 // weekly recording, writing help (templates, tu/vous, LanguageTool), plan helpers, Copy for Claude, credits.
 import { state, save, today, addDays, daysBetween, dayRec, bump } from './store.js';
 import { C } from './content.js';
-import { speak, stop, listen, srAvailable, isStandalone, isIOS, safariUrl, similarity } from './speech.js';
+import { speak, stop, isStandalone, isIOS, safariUrl } from './speech.js';
 import { nclc, nclcLabel, TARGET } from './scoring.js';
 import { $, esc, render, toast, copy, onLeave, fmtTime, pick, shuffle, block } from './ui.js';
 import * as REC from './recorder.js';
-import { planStart } from './path.js';
+import { recordBox } from './recbox.js';
+import { pronHtml, wordByWord, wireWords, speakPanel, speedHtml } from './say.js';
+import { knownItems } from './learn.js';
+import { planStart, stage } from './path.js';
 
 const SKILLS = ['listening', 'reading', 'writing', 'speaking'];
 const view = () => $('#view');
@@ -203,67 +206,69 @@ export function speakTabs(on) {
 }
 export function wireTabs() { view().querySelectorAll('[data-go]').forEach(b => b.onclick = () => { location.hash = b.dataset.go; }); }
 
+// Repeat after me: hear it, say it, then hear yourself next to the model. No score.
+const MINE = 'mine';   // sentences from the learner's own lessons
 export function screenRepeat(lvl) {
-  const S = C.v2.repeat?.sentences || [];
-  if (!S.length) { render('Repeat after me', speakTabs('repeat') + `<div class="card muted">Sentences are coming soon.</div>`, { back: '#/practice', tab: 'practice' }); wireTabs(); return; }
-  const lvls = [...new Set(S.map(s => s.lvl))];
-  lvl = lvls.includes(lvl) ? lvl : (state.settings.repeatLvl && lvls.includes(state.settings.repeatLvl) ? state.settings.repeatLvl : lvls[0]);
-  const pool = S.filter(s => s.lvl === lvl).sort((a, b) => ((state.repeat[a.id]?.best || 0) >= .85) - ((state.repeat[b.id]?.best || 0) >= .85) || ((state.repeat[a.id]?.date || '') < (state.repeat[b.id]?.date || '') ? -1 : 1));
-  let i = 0, result = null, heard = '', showText = false, err = '';
+  const S = C.v2.repeat?.sentences || []; const opt = { back: '#/practice', tab: 'practice' };
+  const mine = knownItems().filter(x => !/[,/(…]/.test(x.fr)).map(x => ({ id: 'k:' + x.fr, lvl: MINE, fr: x.fr, en: x.en, pron: x.pron, n: x.n }));
+  const beginner = stage() === 0; const lvls = [...(mine.length ? [MINE] : []), ...(beginner ? [] : [...new Set(S.map(s => s.lvl))])];
+  if (!lvls.length) { render('Repeat after me', `<section class="lead"><h2>Not yet</h2><p>This opens when you finish “Your first French words”. You hear and understand a word first. Saying it comes after.</p><a class="btn primary wide startbtn" href="#/today">Go to today's lesson</a></section>`, opt); return; }
+  const saved = state.settings.repeatLvl;
+  lvl = lvls.includes(lvl) ? lvl : lvls.includes(saved) ? saved : lvls[0];
+  const date = s => state.repeat[s.id]?.date || '';
+  const pool = shuffle(lvl === MINE ? mine : S.filter(s => s.lvl === lvl)).sort((a, b) => (date(a) < date(b) ? -1 : date(a) > date(b) ? 1 : 0)).sort((a, b) => (lvl === MINE && !date(a) && !date(b) ? (b.n > 1) - (a.n > 1) : 0));
+  let i = 0, off = null, said = 0;
   const draw = () => {
-    const s = pool[i % pool.length]; const best = state.repeat[s.id]?.best;
-    const good = pool.filter(x => (state.repeat[x.id]?.best || 0) >= .85).length;
-    render('Repeat after me', `${speakTabs('repeat')}
-      <div class="tabs2">${lvls.map(l => `<button class="${l === lvl ? 'on' : ''}" data-lvl="${l}">${l}</button>`).join('')}</div>
-      <div class="card center"><div class="small muted">${good}/${pool.length} at 85%+ · ${esc(s.topic || '')}</div>
-        <div class="row" style="justify-content:center;margin:10px 0"><button class="primary" data-say="${esc(s.fr)}" data-acc="qc">🔊 Hear it</button><button data-slow>🐢 Slowly</button></div>
-        ${showText ? `<div style="font-size:1.2rem;font-weight:600" lang="fr" class="tapfr">${esc(s.fr)}</div><div class="muted">${esc(s.en)}</div>` : `<button class="ghost" id="st">Show the text</button>`}
-        ${best != null ? `<div class="small muted">Your best: ${Math.round(best * 100)}%</div>` : ''}</div>
-      <div class="card"><div class="small muted">Listen, then say it the same way. Speak it into the app or type it.</div>
-        <div class="row" style="margin-top:8px">${srAvailable ? `<button id="mic">🎤 Speak</button>` : ''}<input type="text" id="typed" class="grow" lang="fr" autocomplete="off" autocapitalize="off" placeholder="Type or dictate here" value="${esc(heard)}"></div>
-        ${err ? `<div class="note">${esc(err)}${isIOS && isStandalone ? ` <a href="${esc(safariUrl())}">Open in Safari</a> to use the mic there.` : ''}</div>` : ''}
-        <button class="wide" id="cmp" style="margin-top:8px">Check how close</button>
-        ${result != null ? `<p class="center">Closeness: <span class="sim ${result >= .85 ? 'ok' : result >= .6 ? 'warn' : 'bad'}">${Math.round(result * 100)}%</span>${heard ? `<br><span class="small muted" lang="fr">Heard: ${esc(heard)}</span>` : ''}</p>` : ''}</div>
-      <button class="primary wide" id="nx">Next sentence ›</button>`, { back: '#/practice', tab: 'practice' });
-    wireTabs(); wireSay();
-    view().querySelector('[data-slow]').onclick = () => speak(s.fr, { accent: 'qc', rate: .65 });
+    const s = pool[i % pool.length]; if (off) off();
+    render('Repeat after me', `${beginner ? '' : speakTabs('repeat')}
+      ${lvls.length > 1 ? `<div class="tabs2">${lvls.map(l => `<button class="${l === lvl ? 'on' : ''}" data-lvl="${l}">${l === MINE ? 'My lessons' : l}</button>`).join('')}</div>` : ''}
+      <h2 class="zq">Listen, then say it the same way</h2>
+      <section class="learncard"><div class="zword tapfr" lang="fr">${esc(s.fr)}</div><div class="zen">${esc(s.en)}</div>${pronHtml(s.fr, s.pron)}
+        <div class="row hearrow"><button class="primary" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button></div>${speedHtml()}<div id="sp"></div>${wordByWord(s.fr)}</section>
+      <p class="small muted">After you record, you hear yourself first and then the model. Nobody is marking you.</p>
+      <div class="navrow"><button id="sk">Skip</button><button class="primary grow" id="nx">I said it, next</button></div>${said ? `<p class="center small muted">${said} said today in this round</p>` : ''}`, opt);
+    wireTabs(); wireWords(view()); off = speakPanel($('#sp'), s);
+    const say = r => { stop(); return speak(s.fr, { rate: r }); };
+    $('#hear').onclick = () => say(Math.min(rate(), .85)); $('#slow').onclick = () => say(.55); say(Math.min(rate(), .85));
     view().querySelectorAll('[data-lvl]').forEach(b => b.onclick = () => { state.settings.repeatLvl = b.dataset.lvl; save(); location.hash = '#/repeat/' + b.dataset.lvl; });
-    const st = $('#st'); if (st) st.onclick = () => { showText = true; draw(); };
-    const score = h => { heard = h; result = similarity(h, s.fr); showText = true; const r = state.repeat[s.id]; state.repeat[s.id] = { best: Math.max(result, r?.best || 0), date: today() }; save(); draw(); };
-    const mic = $('#mic'); if (mic) mic.onclick = async () => { mic.textContent = '… listening'; err = ''; try { const alts = await listen('fr-CA'); score(alts.sort((a, b) => similarity(b, s.fr) - similarity(a, s.fr))[0]); } catch (e) { err = e.message; draw(); } };
-    $('#cmp').onclick = () => { const v = $('#typed').value; if (!v.trim()) { toast('Say or type the sentence first.'); return; } score(v); };
-    $('#nx').onclick = () => { if (result != null) { bump('speaking'); dayRec(); save(); } i++; result = null; heard = ''; showText = false; err = ''; draw(); };
+    const go = ok => { stop(); if (ok) { said++; state.repeat[s.id] = { ...state.repeat[s.id], n: (state.repeat[s.id]?.n || 0) + 1, date: today() }; dayRec(); bump('speaking'); save(); } i++; draw(); };
+    $('#nx').onclick = () => go(true); $('#sk').onclick = () => go(false);
   };
-  onLeave(stop);
+  onLeave(() => { stop(); if (off) off(); });
   draw();
 }
 
+// Questions like the ones in the exam. Task 1 comes with English, because it is the first one a beginner can do.
+const TASK1 = [['Présentez-vous.', 'Introduce yourself.'], ['Parlez-moi de votre famille.', 'Tell me about your family.'], ['Que faites-vous dans la vie ?', 'What do you do for a living?'], ['Où habitez-vous ? Aimez-vous votre quartier ?', 'Where do you live? Do you like your neighbourhood?'],
+  ['Qu\'est-ce que vous aimez faire la fin de semaine ?', 'What do you like to do on the weekend?'], ['Pourquoi apprenez-vous le français ?', 'Why are you learning French?'], ['Racontez une journée normale.', 'Describe a normal day.'], ['Quels sont vos projets au Canada ?', 'What are your plans in Canada?']];
 export function screenQuestions(topicId, task) {
   const T = C.v2['question-bank']?.topics || [];
-  if (!T.length) { render('Question bank', speakTabs('questions') + `<div class="card muted">Questions are coming soon.</div>`, { back: '#/practice', tab: 'practice' }); wireTabs(); return; }
+  if (!T.length) { render('Speaking questions', speakTabs('questions') + `<div class="card muted">Questions are coming soon.</div>`, { back: '#/practice', tab: 'practice' }); wireTabs(); return; }
   const topic = T.find(t => t.id === topicId) || T[0];
-  task = task === 'task3' ? 'task3' : 'task2';
-  let order = shuffle(topic[task]), i = 0, tick, end = 0;
-  const limit = task === 'task2' ? 210 : 270;
+  task = ['task1', 'task2', 'task3'].includes(task) ? task : 'task1';
+  const order = task === 'task1' ? TASK1 : shuffle(topic[task]).map(q => [q, '']); let i = 0, tick, end = 0, off = null;
+  const limit = { task1: 120, task2: 210, task3: 270 }[task];
+  const INFO = { task1: ['Talk about yourself. Short sentences are fine.', '2 minutes (TCF task 1)'], task2: ['Role-play: ask the examiner questions like this one, with vous.', '3 min 30 s to talk (TCF task 2, after 2 min to prepare)'], task3: ['Give your opinion, your reasons and an example.', '4 min 30 s (TCF task 3)'] }[task];
   const draw = () => {
-    const q = order[i % order.length];
-    render('Question bank', `${speakTabs('questions')}
-      <label class="small muted">Topic<select id="tp">${T.map(t => `<option value="${esc(t.id)}" ${t.id === topic.id ? 'selected' : ''}>${esc(t.topic)} · ${esc(t.en)}</option>`).join('')}</select></label>
-      <div class="tabs2" style="margin-top:8px"><button class="${task === 'task2' ? 'on' : ''}" data-task="task2">Task 2 · ask</button><button class="${task === 'task3' ? 'on' : ''}" data-task="task3">Task 3 · opinion</button></div>
-      <div class="card center"><div class="small muted">${task === 'task2' ? 'Role-play: ask the examiner questions like this one (vous).' : 'Answer with your opinion, reasons and an example.'} · ${i % order.length + 1}/${order.length}</div>
-        <div style="font-size:1.2rem;font-weight:600;margin:10px 0" lang="fr" class="tapfr">${esc(q)}</div>
-        <button data-say="${esc(q)}" data-acc="qc">🔊 Hear it</button></div>
-      <div class="card center"><div class="big" id="clock">${fmtTime(end ? (end - Date.now()) / 1000 : limit)}</div><div class="small muted">${task === 'task2' ? '3 min 30 s to talk (TCF task 2, after 2 min prep)' : '4 min 30 s (TCF task 3)'}</div>
-        <button id="tm" style="margin-top:6px">${end ? '■ Stop' : '▶ Start timer'}</button></div>
-      <div class="row"><button class="grow" id="cp">📋 Copy for a Claude voice call</button><button class="primary grow" id="nx">Next ›</button></div>`, { back: '#/practice', tab: 'practice' });
-    wireTabs(); wireSay();
-    $('#tp').onchange = e => { location.hash = `#/questions/${e.target.value}/${task}`; };
+    const [q, en] = order[i % order.length]; if (off) off();
+    render('Speaking questions', `${speakTabs('questions')}
+      <div class="tabs2"><button class="${task === 'task1' ? 'on' : ''}" data-task="task1">1. About you</button><button class="${task === 'task2' ? 'on' : ''}" data-task="task2">2. Ask</button><button class="${task === 'task3' ? 'on' : ''}" data-task="task3">3. Opinion</button></div>
+      ${task === 'task1' ? '' : `<label class="small muted">Topic<select id="tp">${T.map(t => `<option value="${esc(t.id)}" ${t.id === topic.id ? 'selected' : ''}>${esc(t.topic)} · ${esc(t.en)}</option>`).join('')}</select></label>`}
+      <section class="learncard" style="margin-top:12px"><p class="muted" style="margin:0 0 8px">${INFO[0]}</p><div class="zen tapfr" lang="fr"><b>${esc(q)}</b></div>${en ? `<p class="muted" style="margin:4px 0 0">${esc(en)}</p>` : ''}
+        <div class="row hearrow"><button id="hear">🔊 Listen</button><button id="tm">${end ? '■ Stop the timer' : '▶ Start the timer'}</button></div>
+        <p class="small muted"><span class="timer" id="clock">${fmtTime(end ? (end - Date.now()) / 1000 : limit)}</span> ${INFO[1]}</p><div id="rb"></div></section>
+      <div class="navrow"><button id="cp" aria-label="Copy for a Claude voice call">📋 For Claude</button><button class="primary grow" id="nx">Next question</button></div>`, { back: '#/practice', tab: 'practice' });
+    wireTabs(); off = recordBox($('#rb'), { kind: 'ask', prompt: q, max: limit, onSaved: () => { dayRec(); bump('speaking'); save(); } });
+    $('#hear').onclick = () => { stop(); speak(q, { rate: rate() }); };
+    if ($('#tp')) $('#tp').onchange = e => { location.hash = `#/questions/${e.target.value}/${task}`; };
     view().querySelectorAll('[data-task]').forEach(b => b.onclick = () => { location.hash = `#/questions/${topic.id}/${b.dataset.task}`; });
-    $('#tm').onclick = () => { if (end) { end = 0; clearInterval(tick); draw(); return; } end = Date.now() + limit * 1000; clearInterval(tick); tick = setInterval(() => { const l = (end - Date.now()) / 1000; const c = $('#clock'); if (c) c.textContent = fmtTime(l); if (l <= 0) { clearInterval(tick); end = 0; toast('Time is up.'); draw(); } }, 500); draw(); };
-    $('#cp').onclick = () => copy(`Let's practise TCF Canada speaking ${task === 'task2' ? 'task 2 (role-play: I ask you questions, use vous)' : 'task 3 (I give my opinion)'} on the topic "${topic.topic}". Play the examiner. Questions to use:\n- ${order.slice(0, 5).join('\n- ')}\nAt the end, mark me out of 20 and list my 3 main mistakes.`);
-    $('#nx').onclick = () => { i++; end = 0; clearInterval(tick); bump('speaking'); save(); draw(); };
+    const label = () => { const b = $('#tm'); if (b) b.textContent = end ? '■ Stop the timer' : '▶ Start the timer'; const c = $('#clock'); if (c) c.textContent = fmtTime(end ? (end - Date.now()) / 1000 : limit); };
+    $('#tm').onclick = () => { clearInterval(tick); if (end) { end = 0; label(); return; } end = Date.now() + limit * 1000; label(); tick = setInterval(() => { if (end - Date.now() <= 0) { clearInterval(tick); end = 0; toast('Time is up.'); } label(); }, 500); };
+    const about = { task1: 'task 1 (I talk about myself)', task2: `task 2 (role-play: I ask you questions, use vous) on the topic "${topic.topic}"`, task3: `task 3 (I give my opinion) on the topic "${topic.topic}"` }[task];
+    $('#cp').onclick = () => copy(`Let's practise TCF Canada speaking ${about}. Play the examiner. Questions to use:\n- ${order.slice(0, 5).map(x => x[0]).join('\n- ')}\nAt the end, mark me out of 20 and list my 3 main mistakes.`);
+    $('#nx').onclick = () => { stop(); i++; end = 0; clearInterval(tick); draw(); };
   };
-  onLeave(() => clearInterval(tick));
+  onLeave(() => { clearInterval(tick); stop(); if (off) off(); });
   draw();
 }
 
@@ -280,7 +285,7 @@ export async function screenRecord() {
   let recs = [], recorder = null, t0 = 0, tick, err = '';
   const p = weekPrompt(); const wk = isoWeek(today());
   const url = r => { const u = URL.createObjectURL(r.blob); urls.push(u); return u; };
-  const load = async () => { try { recs = (await REC.allRecs()).filter(r => r.kind !== 'day'); } catch { recs = []; } };
+  const load = async () => { try { recs = (await REC.allRecs()).filter(r => !r.kind); } catch { recs = []; } };
   const draw = () => {
     const mine = recs.filter(r => r.week === wk);
     const first = recs[0], last = recs[recs.length - 1];

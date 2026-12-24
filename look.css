@@ -61,7 +61,7 @@ body.focus{--tabh:0px} body.focus .tabs{display:none}
 body.focus main{min-height:calc(100dvh - 56px - env(safe-area-inset-top) - env(safe-area-inset-bottom));display:flex;flex-direction:column;padding-bottom:18px}
 body.focus main>*{flex-shrink:0}
 body.focus .navrow{margin-top:auto;padding-top:14px}
-body.focus main>.startbtn{margin-top:auto} body.focus main>.startbtn~.btn{margin-top:10px}
+body.focus main>.startbtn:not(#play){margin-top:auto} body.focus main>.startbtn~.btn{margin-top:10px}
 body.focus .learncard{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;margin-bottom:0}
 body.focus .lead.center{margin-top:auto} body.focus .lead.center~.startbtn{margin-top:auto}
 
@@ -185,3 +185,7 @@ body.focus .learncard+.primary,body.focus .learncard+.startbtn{margin-top:14px;m
 .teacher button[aria-pressed=true]{background:var(--card);color:var(--text);box-shadow:0 1px 4px rgba(10,20,45,.16)}
 html,body{overflow-x:clip} body.infeed{overflow:hidden}
 .teacher+.choices,.teacher+input{margin-top:18px}
+/* Short practice and Progress */
+.pairbtn{border-radius:24px;border:2px solid var(--line);min-height:150px} .pairbtn b{font-family:var(--head)} .pairbtn.right{animation:good .45s var(--spring)} .pairbtn.wrong{animation:nope .4s ease-out}
+.dict{font-family:var(--head);font-size:1.6rem} .tile{border-radius:22px;padding:18px} .tile b{font-size:2.1rem} .week i{width:40px;height:40px}
+body.focus .lead.center{margin-bottom:auto}

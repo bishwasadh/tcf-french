@@ -18,6 +18,10 @@ for f, p in BL:
     for x in (f[0].replace('{}', p[0]), p[0]): t.setdefault(x, say(x)[1])
 for x in J('data/v2/quebec.json')['words']: t.setdefault(x['fr'], say(x['fr'])[1])
 for x in J('data/words.json')['words']: t.setdefault(x['fr'], say(clean(x['fr']))[1])
+for p in J('data/v2/sounds.json')['pairs']:
+    for x in (p['a'], p['b']): w.setdefault(x, list(say(x)))
+for x in J('data/v2/repeat.json')['sentences']:
+    if x['lvl'] == 'A1': t.setdefault(x['fr'], say(x['fr'])[1])
 w['y'] = ['ee', 'इ']
 json.dump({'w': w, 't': t}, open(os.path.join(R, 'data/v2/phon.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 bad = [k for k, v in t.items() if not v]
