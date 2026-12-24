@@ -12,11 +12,13 @@ ap.add_argument('--voices', default='w,m'); ap.add_argument('--takes', type=int,
 A = ap.parse_args(); os.makedirs(A.work, exist_ok=True); REP = os.path.join(A.work, 'report.json')
 clean = lambda t: re.sub(r'\s*/\s*', ', ', re.sub(r'\(.*?\)', '', t.split('—')[0]).replace('…', '')).strip()   # same as sayText() in js/tap.js
 plain = lambda t: re.sub(r'\s*[.!…]+\s*$', '', t.lower().replace('’', "'")).strip()                              # same as plain() in js/speech.js
+PAIRS = [clean(x[s]) for x in J('data/v2/sounds.json')['pairs'] for s in 'ab']; STRICT = {plain(t) for t in PAIRS}   # the two words of a pair must be told apart, so these need a perfect match
+REPEAT = next(x for x in J('data/v2/repeat.json').values() if isinstance(x, list))
 def texts():
     Z = J('data/v2/zero.json')['lessons']
     T = [i.get('say') or clean(i['fr']) for l in Z if l.get('kind') != 'letter' for i in l['items']] + [x['fr'] for s in J('data/v2/scenes.json')['scenes'] for x in s['lines']] \
       + [y for b in J('data/v2/blocks.json')['blocks'] for f in b['f'] for p in b['p'] for y in (f[0].replace('{}', p[0]), p[0])] + [x['fr'] for x in J('data/v2/quebec.json')['words']] \
-      + [re.sub(r'^le/la\s', '', clean(x['fr'])) for x in J('data/words.json')['words']] + [i['ex'][0] for l in Z for i in l['items'] if i.get('ex')]
+      + [re.sub(r'^le/la\s', '', clean(x['fr'])) for x in J('data/words.json')['words']] + [i['ex'][0] for l in Z for i in l['items'] if i.get('ex')] + PAIRS + [x['fr'] for x in REPEAT if x['lvl'] == 'A1']
     out = {}
     for t in T:
         k = plain(t)
@@ -60,7 +62,9 @@ def sound(s):
 def score(a, k):
     x = np.interp(np.arange(0, len(a), SR / 16000), np.arange(len(a)), a).astype(np.float32); x = np.concatenate([np.zeros(4800, np.float32), x / (np.abs(x).max() + 1e-6) * .7, np.zeros(8000, np.float32)])
     h = asr({'raw': x, 'sampling_rate': 16000}, generate_kwargs={'language': 'french', 'task': 'transcribe', 'max_new_tokens': 100})['text'].strip()
-    n = lambda s: ' '.join(re.findall(r'\w+', s.lower())); return max(difflib.SequenceMatcher(None, sound(h), sound(k)).ratio(), difflib.SequenceMatcher(None, n(h), n(k)).ratio()), h
+    n = lambda s: ' '.join(re.findall(r'\w+', s.lower()))
+    if k in STRICT: w = lambda s: [PH.get(x) or x for x in re.findall(r"[\w'\-]+", s.lower())]; return float(n(h) == n(k) or w(h) == w(k)), h
+    return max(difflib.SequenceMatcher(None, sound(h), sound(k)).ratio(), difflib.SequenceMatcher(None, n(h), n(k)).ratio()), h
 def edges(a, gap=None):
     f = SR // 100; e = 20 * np.log10(np.sqrt((a[:len(a) // f * f].reshape(-1, f) ** 2).mean(1) + 1e-12)); on = np.where(e > e.max() - 38)[0]
     cut = np.split(on, np.where(np.diff(on) > (gap * 100 if gap else 1e9))[0] + 1); return [a[max(0, (c[0] - 3) * f):(c[-1] + 7) * f] for c in cut if c[-1] - c[0] >= 6]
@@ -69,7 +73,7 @@ def say(v, t, seed):
     torch.manual_seed(seed); r = os.path.join(H, 'ref', v); return np.asarray(vox.generate(text=t, prompt_wav_path=r + '.wav', prompt_text=open(r + '.txt', encoding='utf-8').read(), reference_wav_path=r + '.wav', cfg_value=2.0, inference_timesteps=10), dtype=np.float64)
 def keep(v, k, a, take):
     s, h = score(a, k); d = len(a) / SR; n = max(1, len(re.findall(r'[aeiouyàâéèêëîïôöùûüœ]+', k))); id = v + '|' + k; old = rep.get(id)
-    ok = s >= .88 and .09 * n + .1 <= d <= .55 * n + 1.2
+    ok = s >= (.999 if k in STRICT else .88) and .09 * n + .1 <= d <= .55 * n + 1.2
     if not old or (ok, s) > (old['ok'], old['s']): sf.write(wav(v, k), fade(a), SR); rep[id] = {'ok': ok, 's': round(s, 3), 'heard': h, 'sec': round(d, 2), 'take': take}
 t0 = time.time()
 for v in A.voices.split(','):
