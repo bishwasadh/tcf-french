@@ -87,7 +87,7 @@ export function screenZeroLesson(id) {
     render(l.title, `${top()}<section class="learncard">
         <div class="${letter ? 'zletter' : 'zword'}" lang="fr">${esc(it.fr)}${letter && it.fr === it.fr.toUpperCase() ? ` <span>${esc(it.fr.toLowerCase())}</span>` : ''}</div>
         ${letter ? `${pronHtml(it.fr, it.en)}<p>${esc(it.note)}</p>` : `<div class="zen">${esc(it.en)}</div>${pronHtml(it.fr, it.pron)}${it.note ? `<p class="muted">${esc(it.note)}</p>` : ''}`}
-        <div class="row hearrow">${canHear(it) ? '<button class="primary" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button>' : ''}${rec && tts() ? '<button id="real">Real person</button>' : ''}</div>
+        <div class="row hearrow">${canHear(it) ? '<button class="primary" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button>' : ''}${rec && tts() ? '<button id="real">👤 Real person</button>' : ''}</div>
         ${it.ex ? `<button class="exword" id="ex">🎙 <span><span class="small muted sub">Now hear it inside a whole word</span><b lang="fr">${esc(it.ex[0]).split(it.fr).join(`<mark>${esc(it.fr)}</mark>`)}</b> = ${esc(it.ex[1])}${pronHtml(it.ex[0])}${it.ex[2] ? `<span class="small muted sub">${esc(it.ex[2])}</span>` : ''}</span></button>` : ''}
         ${speedHtml()}${showWords ? wordByWord(it.fr) : ''}</section>
       <div class="navrow"><button id="pv" ${i ? '' : 'disabled'} aria-label="Previous">‹</button><button class="primary grow" id="nx">Next</button></div>`, opt);

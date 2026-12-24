@@ -30,8 +30,9 @@ export function animateRender(v, { back }) {
 // The line on Today fills up to the next stop.
 function stops(v) {
   const s = v.querySelector('.stops'); if (!s?.animate || calm()) return;
-  s.animate([{ transform: 'scaleX(0)' }, { transform: 'none' }], { duration: 750, delay: 120, easing: EASE, fill: 'backwards', pseudoElement: '::after' });
-  go(s.querySelector('.nx'), [{ transform: 'scale(.4)' }, { transform: 'scale(1.12)', offset: .7 }, { transform: 'none' }], 480, 600);
+  s.animate([{ transform: 'scaleX(0)' }, { transform: 'none' }], { duration: 1300, delay: 100, easing: EASE, fill: 'backwards', pseudoElement: '::after' });
+  go(s.querySelector('.train'), [{ transform: 'translateX(-320px)' }, { transform: 'none' }], 1400, 100);
+  go(s.querySelector('.nx'), [{ transform: 'scale(.4)' }, { transform: 'scale(1.12)', offset: .7 }, { transform: 'none' }], 480, 1000);
 }
 // The soft shape behind the open tab glides to the new tab.
 export function moveTab() {

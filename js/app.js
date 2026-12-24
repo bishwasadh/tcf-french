@@ -18,6 +18,7 @@ import { TOOLS, toolOpen, dailyTool, screenAnswer, screenDictation, screenPairs,
 import { recordBox } from './recbox.js';
 import { pronHtml, speedHtml, speakPanel, wordByWord, wireWords } from './say.js';
 import { initIcons } from './icons.js';
+import { sceneHtml, trainHtml } from './art.js';
 import { stage, fromZero, zeroLessons, zeroDone, nextZero, a1Done, NEED, practicePool } from './path.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, tipCard, enHtml } from './help.js';
 
@@ -122,7 +123,7 @@ const meta = b => `${b.min} min${b.target ? `, ${Math.min(b.have, b.target)} of 
 function stopsHtml() {
   const L = zeroLessons(), i = L.indexOf(nextZero()); if (i < 0) return '';
   const from = Math.max(0, Math.min(i - 2, L.length - 5)), unit = [...new Set(L.map(l => l.unit))].indexOf(L[i].unit) + 1;
-  return `<div class="stops" aria-hidden="true" style="--ln:var(--l${unit});--to:${[12, 30, 50, 70, 88][i - from]}%">${L.slice(from, from + 5).map((l, k) => `<i class="${from + k === i ? 'nx' : state.zero[l.id] ? 'ok' : ''}"></i>`).join('')}</div>`;
+  return `<div class="stops" aria-hidden="true" style="--ln:var(--l${unit});--to:${[12, 31, 50, 69, 88][i - from]}%">${trainHtml()}${L.slice(from, from + 5).map((l, k) => `<i class="${from + k === i ? 'nx' : state.zero[l.id] ? 'ok' : ''}"></i>`).join('')}</div>`;
 }
 function screenToday() {
   if (markBlocks()) save();
@@ -133,8 +134,8 @@ function screenToday() {
   const go = (href, label) => `<a class="btn go" href="${href}">${label}</a>`;
   if (st === 2 && !state.placement) html += `<section class="now"><h2>Find your starting level</h2><p>A short test, about 15 minutes. Your plan is then built to fit you.</p>${go('#/placement', 'Start the test')}</section>`;
   else if (next) { const z = st === 0 && next.id === 'zero';
-    html += `<section class="now">${z ? stopsHtml() : ''}<p class="when">${z ? `Lesson ${zeroLessons().indexOf(nz) + 1} of ${zeroLessons().length}` : esc(day)}</p><h2>${esc(z ? nz.title : next.name)}</h2><p>${z ? (first ? 'You start with sounds, in English. No reading and no speaking needed yet.' : esc(nz.intro[0])) : `About ${next.min} minutes.`}</p>${go(next.href, first ? 'Start your first lesson' : doneN ? 'Continue' : 'Start')}${first ? '<p class="small"><a href="#" id="notZero">I already know some French</a></p>' : ''}</section>`;
-  } else html += `<section class="now"><p class="when">${esc(day)}</p><h2>Done for today</h2><p lang="fr">Bien joué ! <span lang="en">(Well done!)</span></p>${go('#/feed', 'Relax with the Feed')}</section>`;
+    html += `<section class="now pic">${sceneHtml()}${z ? stopsHtml() : `<div class="stops plain" aria-hidden="true" style="--ln:var(--l1);--to:62%">${trainHtml()}</div>`}<p class="when">${z ? `Lesson ${zeroLessons().indexOf(nz) + 1} of ${zeroLessons().length}` : esc(day)}</p><h2>${esc(z ? nz.title : next.name)}</h2><p>${z ? (first ? 'You start with sounds, in English. No reading and no speaking needed yet.' : esc(nz.intro[0])) : `About ${next.min} minutes.`}</p>${go(next.href, first ? 'Start your first lesson' : doneN ? 'Continue' : 'Start')}${first ? '<p class="small"><a href="#" id="notZero">I already know some French</a></p>' : ''}</section>`;
+  } else html += `<section class="now pic">${sceneHtml()}<p class="when">${esc(day)}</p><h2>Done for today</h2><p lang="fr">Bien joué ! <span lang="en">(Well done!)</span></p>${go('#/feed', 'Relax with the Feed')}</section>`;
   if (cp.status === 'due') html += `<section class="lead"><h2>Month-3 checkpoint</h2><p>You have studied for 12 weeks. Take one full mock test this week. If every skill reaches NCLC 5, your goal moves up to NCLC 7.</p><a class="btn wide" href="#/mock">Go to the mock test</a></section>`;
   html += `<section class="group"><h3>Your plan <span class="muted">${doneN} of ${blocks.length} done${left ? `, about ${Math.round(left / 5) * 5 || 5} min left` : ''}</span></h3>${blocks.missed ? `<p class="small muted">You missed ${blocks.missed} day${blocks.missed > 1 ? 's' : ''}. A little extra is spread over the next days. No need to do it all at once.</p>` : ''}
     <ul class="rows">${blocks.map(b => `<li data-k="${SKILL_OF[b.id] || 'extra'}"><a class="zrow ${b.done ? 'did' : ''}" href="${b.href}"><span class="ico">${b.done ? '✓' : b.ico}</span><span class="grow">${esc(b.name)}<span class="small muted sub">${meta(b)}</span></span></a></li>`).join('')}</ul></section>`;
@@ -791,7 +792,7 @@ function screenSettings() {
       <label style="display:block;margin-top:8px">Theme<select id="theme"><option value="auto">Match device</option><option value="dark">Dark</option><option value="light">Light</option></select></label>
       <label style="display:block;margin-top:8px">English help<select id="enh"><option value="auto">Auto (now: ${EN_LABEL[enMode()]}), less as your level goes up</option><option value="lots">Lots: English under every line</option><option value="some">Some: tap "Show English"</option><option value="none">None: French only</option></select></label>
       <p class="small muted" style="margin:4px 0 0">Mock tests are always French only, like the real exam.</p>
-      <label style="display:block;margin-top:8px">Voice speed</label>${speedHtml()}
+      <label style="display:block;margin-top:8px">Voice speed</label>${speedHtml(true)}
       <label style="display:block;margin-top:8px">New words per day<select id="npd">${[5, 8, 10, 12, 15, 20].map(r => `<option value="${r}">${r}</option>`).join('')}</select></label>
       <label style="display:block;margin-top:8px">Show how to say a word in<select id="pron"><option value="both">English letters and Nepali (नेपाली)</option><option value="ne">Nepali (नेपाली) only</option><option value="en">English letters only</option></select></label>
       ${hasTeachers() ? `<label style="display:block;margin-top:8px">Who speaks<select id="teach"><option value="w">Woman (Canada)</option><option value="m">Man (Canada)</option><option value="device">This device's own voice</option></select></label>

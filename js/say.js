@@ -16,7 +16,10 @@ export function pronHtml(fr, pron) {
 // Woman or man. One listener in app.js handles every pair of buttons (data-teacher).
 const teacherHtml = () => !hasTeachers() || state.settings.accent === 'fr' ? '' : `<div class="teacher" role="group" aria-label="Voice">${[['w', 'Woman'], ['m', 'Man']].map(([k, n]) => `<button data-teacher="${k}" aria-pressed="${(state.settings.teacher || 'w') === k}">${n}</button>`).join('')}</div>`;
 // "Slow ——o—— Fast". One listener in app.js handles every slider (data-pace).
-export const speedHtml = () => `<label class="speed"><span>Slow</span><input type="range" data-pace min="0.5" max="1.3" step="0.1" value="${state.settings.pace || 1}" aria-label="Voice speed"><span>Fast</span></label>${teacherHtml()}`;
+let voiceOpen = false;         // stays open or closed while you go through a lesson
+const speedRow = () => `<label class="speed"><span>Slow</span><input type="range" data-pace min="0.5" max="1.3" step="0.1" value="${state.settings.pace || 1}" aria-label="Voice speed"><span>Fast</span></label>${teacherHtml()}`;
+export const speedHtml = plain => plain ? speedRow() : `<details class="voice" ${voiceOpen ? 'open' : ''}><summary>${hasTeachers() && state.settings.accent !== 'fr' ? 'Speed and voice' : 'Speed'}</summary>${speedRow()}</details>`;
+document.addEventListener('toggle', e => { if (e.target.matches?.('.voice')) voiceOpen = e.target.open; }, true);
 const tokens = fr => fr.split(/\s+/).map(w => w.replace(/^[«"(]+|[»".,!?:;)]+$/g, '')).filter(w => /\p{L}/u.test(w));
 const EL = { j: 'zh', n: 'n', d: 'd', l: 'l', qu: 'k', s: 's', m: 'm', t: 't' };   // j'habite = zh + habite
 const wordEn = w => { const m = /^(j|n|d|l|qu|s|m|t)['’](.+)$/.exec(w); return phon(w)?.[0] || (m && phon(m[2]) ? EL[m[1]] + phon(m[2])[0] : null); };

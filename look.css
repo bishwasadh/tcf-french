@@ -189,3 +189,50 @@ html,body{overflow-x:clip} body.infeed{overflow:hidden}
 .pairbtn{border-radius:24px;border:2px solid var(--line);min-height:150px} .pairbtn b{font-family:var(--head)} .pairbtn.right{animation:good .45s var(--spring)} .pairbtn.wrong{animation:nope .4s ease-out}
 .dict{font-family:var(--head);font-size:1.6rem} .tile{border-radius:22px;padding:18px} .tile b{font-size:2.1rem} .week i{width:40px;height:40px}
 body.focus .lead.center{margin-bottom:auto}
+
+/* ================= Picture and dark cards =================
+   .scene and .train are drawn in js/art.js. Word cards use the same night blue as the sign on Today; the variables are
+   set again inside the card, so everything placed in it gets readable colours by itself. */
+.now{position:relative;box-shadow:0 14px 34px -14px rgba(20,38,77,.55)}
+.now:not(.pic){background-image:radial-gradient(circle at 100% 0,transparent 0 64px,rgba(255,255,255,.055) 65px 84px,transparent 85px 112px,rgba(255,255,255,.04) 113px 132px,transparent 133px)!important}
+.scene{position:relative;height:176px;margin:-22px -22px 0;overflow:hidden} .scene svg{display:block;width:100%;height:100%}
+.pic .stops{margin-top:-20px;height:38px;margin-bottom:14px} .pic>.scene+.when{margin-top:6px}
+.train{position:absolute;z-index:1;width:126px;height:29px;bottom:23px;left:calc(var(--to) - 122px)}
+.stops i.nx{z-index:2}
+.stops.plain::after{border-radius:0;width:100%}
+.snow i{position:absolute;top:-8px;width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:.85;animation:snow var(--d) linear var(--w) infinite}
+@keyframes snow{to{transform:translate(-26px,190px)}}
+@media (min-width:760px){.scene{height:310px;margin:-30px -32px 0}}
+@media (prefers-reduced-motion:reduce){.snow{display:none}}
+
+.learncard,.flash{--card:#24396b;--text:#fff;--muted:#b9c7e4;--line:#3a4e7d;--chip:#24396b;--c-grammar:#ffd35c;--brand:#fff;--brand-ink:#14264d;--ok:#7be0ab;--bad:#ffa79c;--red:#ffd35c;
+  position:relative;color:var(--text);box-shadow:0 14px 34px -14px rgba(20,38,77,.55);
+  background:radial-gradient(circle at 100% 0,transparent 0 84px,rgba(255,255,255,.055) 85px 108px,transparent 109px 142px,rgba(255,255,255,.04) 143px 166px,transparent 167px),var(--night)}
+.learncard .live{color:#fff!important;background:#c5402f!important;border-color:#c5402f!important}
+.learncard,.flash{border-radius:30px} .learncard{padding:30px 24px 22px}
+.learncard .zword{font-size:clamp(2.4rem,12vw,3.4rem);line-height:1.05;margin-bottom:10px;overflow-wrap:break-word}
+.learncard a,.flash a{color:#cfe0ff}
+/* Round listen buttons with the name under them */
+.hearrow{justify-content:center;align-items:flex-start;gap:10px 22px;flex-wrap:nowrap}
+.hearrow button,.hearrow .primary{flex:0 0 84px;flex-direction:column;gap:8px;min-height:0;padding:0;border:0;background:none!important;color:var(--muted);font-size:.92rem;font-weight:600;line-height:1.15}
+.hearrow .primary{flex-basis:96px;color:var(--text)}
+.hearrow button .i{width:58px;height:58px;padding:16px;border-radius:50%;background:var(--card);color:var(--text);margin-top:12px;transition:background-color var(--mid)}
+.hearrow .primary .i{width:82px;height:82px;padding:23px;margin-top:0;background:var(--brand);color:var(--brand-ink)}
+.hearrow #slow{order:-1} .hearrow #real{flex:0 0 84px}
+.hearrow button:active:not(:disabled){transform:scale(.93)}
+.learncard .hearrow{margin-top:auto;padding-top:30px}
+body.focus .learncard{justify-content:flex-start;min-height:min(520px,66dvh)} 
+.learncard .exword{border:0;background:var(--card)}
+/* Speed and voice, closed until wanted */
+.voice{margin-top:14px} .voice summary{list-style:none;width:max-content;margin:0 auto;padding:10px 16px;border-radius:999px;color:var(--muted);font-size:.95rem;font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px}
+.voice summary::-webkit-details-marker{display:none}
+.voice summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(135deg) translate(-2px,2px);transition:transform var(--mid) var(--ease)} .voice[open] summary::after{transform:rotate(-45deg) translate(-2px,2px)}
+.voice .speed{margin-top:0} .voice+.choices,.voice+input,.voice+.pairrow{margin-top:14px}
+.learncard .teacher button[aria-pressed=true],.flash .teacher button[aria-pressed=true]{background:#fff;color:#14264d}
+.learncard .speed input[type=range]::-webkit-slider-thumb{border-color:#24396b}
+.learncard .piece.fx{background:#fff;color:#14264d}
+body.focus .learncard>:first-child{margin-top:auto}
+body.focus main>.learncard+.startbtn:not(#play),body.focus main>.learncard+.primary{margin-top:14px}
+.flash #hear{flex-direction:column;gap:8px;border:0;background:none;padding:0;margin-top:26px} .flash #hear .i{width:82px;height:82px;padding:23px;border-radius:50%;background:#fff;color:#14264d}
+#show{min-height:58px;font-size:1.12rem;border-radius:18px}
+.flash .pron{justify-content:center;margin:10px 0}
