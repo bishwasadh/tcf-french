@@ -1,7 +1,7 @@
 import { state, save, today, addDays, daysBetween, dayRec, bump, onSave, exportBackup, importBackup,
   sync, initSync, onSync, signIn, signOutUser, resetPassword, pullRemote } from './store.js';
 import { C, loadContent, TAGS } from './content.js';
-import { speak, stop, playLines, listen, srAvailable, isStandalone, isIOS, safariUrl, similarity, ttsAvailable, hasVoice, voiceStatus, VOICE_HELP } from './speech.js';
+import { speak, stop, playLines, listen, srAvailable, isStandalone, isIOS, safariUrl, similarity, ttsAvailable, hasVoice, voiceStatus, VOICE_HELP, setMainAccent } from './speech.js';
 import { POINTS, nclc, nclcLabel, TARGET, MAX, mockScore, estimateFromLevels } from './scoring.js';
 import { fsrs, generatorParameters, createEmptyCard, Rating } from '../vendor/ts-fsrs.js';
 import { $, esc, onLeave, runCleanup, toast, copy, render, fmtTime, wc, fr, block } from './ui.js';
@@ -9,10 +9,17 @@ import { initTap, playWord, wordExtras, wireExtras, recordingCredit, myWordList 
 import * as V2 from './v2.js';
 import * as DR from './drills.js';
 import * as Z from './zero.js';
+import { screenBuild } from './build.js';
+import { screenScene } from './scenes.js';
+import { screenEar, screenChallenge, challengeOpen } from './ear.js';
+import { screenFeed } from './feed.js';
+import { nextBlock, nextScene, nextEar } from './learn.js';
+import { pronHtml } from './say.js';
+import { initIcons } from './icons.js';
 import { stage, fromZero, zeroLessons, zeroDone, nextZero, a1Done, NEED, practicePool } from './path.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, tipCard, enHtml } from './help.js';
 
-const VERSION = '3.0.1';
+const VERSION = '4.0.0';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -34,12 +41,20 @@ function planFor(day = today()) {
   const add = (id, ico, name, min, href, target, unit, doneNow) => blocks.push({ id, ico, name, min, href, target, unit, done: d.blocks[id] || doneNow, have: c[id] || 0 });
   const weekday = dow >= 1 && dow <= 5;
   const st = stage();
+  // One extra step a day in the beginner stages: put sentences together, listen to a scene, or a lesson for the ears.
+  const extras = () => {
+    const b = nextBlock(), s = nextScene(), e = nextEar();
+    if (b || c.build) add('build', '🔗', b ? 'Build sentences: ' + b.title : 'Build sentences', 8, b ? '#/build/' + b.id : '#/build', null, '', (c.build || 0) > 0);
+    else if (s || c.scenes) add('scenes', '💬', s ? 'Scene: ' + s.title : 'Scene', 8, s ? '#/scene/' + s.id : '#/scene', null, '', (c.scenes || 0) > 0);
+    if (st === 0 && (e || c.ear)) add('ear', '🎧', 'Listen without looking', 6, e ? '#/ear/' + e.id : '#/ear', null, '', (c.ear || 0) > 0);
+  };
   if (st < 2) {
     // Beginner steps (see path.js). Same plan every day, no tests, no catch-up pressure.
     if (st === 0) {
       const nz = nextZero();
       add('zero', '🔤', `Lesson ${zeroLessons().indexOf(nz) + 1}: ${nz.title}`, 20, '#/zero/' + nz.id, 2, 'lessons');
-      add('words', '🃏', 'Review my words', 10, '#/words', null, '', wordsLeft === 0 && (c.zero || 0) > 0);
+      if (Object.keys(state.cards).length || wordsLeft || c.words) add('words', '🃏', 'Review my words', 10, '#/words', null, '', wordsLeft === 0 && (c.zero || 0) > 0);
+      extras();
     } else {
       add('words', '🃏', 'Word cards', 15, '#/words', null, '', wordsLeft === 0);
       add('listening', '🎧', 'Listening (easy)', 20, '#/listening', 4, 'questions');
@@ -47,6 +62,7 @@ function planFor(day = today()) {
       if (C.v2.grammar) { const L = V2.todaysLesson(); add('grammar', '📐', `Grammar: ${L.title_en || L.title}`, 10, '#/lesson/today', null, '', !!Object.values(state.grammar).find(g => g.date === day)); }
       if (C.v2.repeat) add('repeat', '🗣️', 'Repeat after me', 10, '#/repeat/A1', 5, 'sentences');
       const rb = blocks.find(b => b.id === 'repeat'); if (rb) rb.have = c.speaking || 0;
+      extras();
     }
     blocks.missed = 0;
     for (const b of blocks) if (b.target && b.have >= b.target) b.done = true;
@@ -96,38 +112,30 @@ function streak() {
   while (dayCounts(day)) { n++; day = addDays(day, -1); }
   return n;
 }
-function updateStreak() { const n = streak(); $('#streak').textContent = n ? `🔥 ${n}` : ''; }
+function updateStreak() { const n = streak(); $('#streak').textContent = n ? `🔥 ${n}` : ''; $('#streak').title = n ? `${n} days in a row` : ''; }
 
+const meta = b => `${b.min} min${b.target ? `, ${Math.min(b.have, b.target)} of ${b.target} ${b.unit}` : b.id === 'words' ? `, ${wordQueueSize()} waiting` : ''}${b.weak ? ', extra time for your weakest skill' : ''}${b.catchUp ? ', with a little catch-up' : ''}`;
 function screenToday() {
   if (markBlocks()) save();
-  const blocks = planFor();
-  const cp = V2.checkpoint();
-  const mins = blocks.reduce((a, b) => a + b.min, 0);
-  const doneN = blocks.filter(b => b.done).length;
-  const pct = blocks.length ? Math.round(doneN / blocks.length * 100) : 0;
-  const n = streak();
-  const weekday = new Date().toLocaleDateString('en-CA', { weekday: 'long', month: 'long', day: 'numeric' });
-  const next = blocks.find(b => !b.done);
-  const st = stage(); const nz = nextZero();
-  let html = '';
-  if (st === 0 && !zeroDone()) html += `<div class="card"><h2>Welcome 👋</h2><p>You start from zero here. You don't need to know a single French word, not even the alphabet. Everything is explained in English, one small step at a time.</p><p class="small"><a href="#" id="notZero">I already know some French</a></p></div>`;
-  if (st === 2 && !state.placement) html += `<div class="card"><h2>Welcome 👋</h2><p>Start with a short placement test (about 15 minutes). It finds your starting level, so your plan and progress bars fit you.</p><a class="btn primary wide startbtn" href="#/placement">Start placement test</a></div>`;
-  html += `<div class="card"><div class="hero"><div class="ring" style="--p:${pct}"><div><b>${doneN}/${blocks.length}</b><small>done</small></div></div>
-    <div class="grow"><h2>${doneN === blocks.length ? 'All done today 🎉' : doneN ? 'Keep going' : 'Your plan for today'}</h2><div class="muted small">${esc(weekday)}<br>about ${Math.round(mins / 5) * 5} min${n ? ` · 🔥 ${n} day streak` : ''}</div></div></div>
-    ${next && (state.placement || st < 2) ? `<a class="btn primary wide startbtn" href="${next.href}">${doneN ? 'Continue' : 'Start today'}: ${esc(st === 0 && next.id === 'zero' ? next.name : next.name.split(':')[0])} ›</a>` : ''}</div>`;
-  if (st < 2) html += pathCard(st);
-  if (st === 0 && nz) html += `<div class="card learn"><div class="lab">What you'll learn next</div><p><b>${esc(nz.title)}</b><br>${esc(nz.intro[0])}</p></div>`;
-  // What you'll learn today (plain English)
+  const blocks = planFor(); const cp = V2.checkpoint(); const st = stage(); const nz = nextZero();
+  const doneN = blocks.filter(b => b.done).length; const next = blocks.find(b => !b.done); const left = blocks.filter(b => !b.done).reduce((a, b) => a + b.min, 0);
+  const day = new Date().toLocaleDateString('en-CA', { weekday: 'long', month: 'long', day: 'numeric' });
+  const first = st === 0 && !zeroDone(); let html = '';
+  const go = (href, label) => `<a class="btn go" href="${href}">${label}</a>`;
+  if (st === 2 && !state.placement) html += `<section class="now"><h2>Find your starting level</h2><p>A short test, about 15 minutes. Your plan is then built to fit you.</p>${go('#/placement', 'Start the test')}</section>`;
+  else if (next) { const z = st === 0 && next.id === 'zero';
+    html += `<section class="now"><p class="when">${esc(day)}</p><h2>${esc(z ? nz.title : next.name)}</h2><p>${z ? (first ? 'You start with sounds, in English. No reading and no speaking needed yet.' : esc(nz.intro[0])) : `About ${next.min} minutes.`}</p>${go(next.href, first ? 'Start your first lesson' : doneN ? 'Continue' : 'Start')}${first ? '<p class="small"><a href="#" id="notZero">I already know some French</a></p>' : ''}</section>`;
+  } else html += `<section class="now"><p class="when">${esc(day)}</p><h2>Done for today</h2><p lang="fr">Bien joué ! <span lang="en">(Well done!)</span></p>${go('#/feed', 'Relax with the Feed')}</section>`;
+  if (cp.status === 'due') html += `<section class="lead"><h2>Month-3 checkpoint</h2><p>You have studied for 12 weeks. Take one full mock test this week. If every skill reaches NCLC 5, your goal moves up to NCLC 7.</p><a class="btn wide" href="#/mock">Go to the mock test</a></section>`;
+  html += `<section class="group"><h3>Today <span class="muted">${doneN} of ${blocks.length} done${left ? `, about ${Math.round(left / 5) * 5 || 5} min left` : ''}</span></h3>${blocks.missed ? `<p class="small muted">You missed ${blocks.missed} day${blocks.missed > 1 ? 's' : ''}. A little extra is spread over the next days. No need to do it all at once.</p>` : ''}
+    <ul class="rows">${blocks.map(b => `<li data-k="${SKILL_OF[b.id] || 'extra'}"><a class="zrow ${b.done ? 'did' : ''}" href="${b.href}"><span class="ico">${b.done ? '✓' : b.ico}</span><span class="grow">${esc(b.name)}<span class="small muted sub">${meta(b)}</span></span></a></li>`).join('')}</ul></section>`;
+  if (challengeOpen()) { const c = dayRec().counts.challenge; html += `<section class="group"><h3>If you feel like it</h3><ul class="rows"><li data-k="speaking"><a class="zrow ${c ? 'did' : ''}" href="#/challenge"><span class="ico">${c ? '✓' : '🎤'}</span><span class="grow">One minute of talking<span class="small muted sub">Record yourself and hear how you improve</span></span></a></li></ul></section>`; }
   const L = C.v2.grammar && st > 0 ? V2.todaysLesson() : null;
-  if (L && enMode() !== 'none') html += `<div class="card learn"><div class="lab">What you'll learn today</div><p><b>${esc(L.title_en || L.title)}</b><br>${esc(L.explain)}</p>${L.examples?.[0] ? `<p class="small"><span lang="fr" class="tapfr">${esc(L.examples[0][0])}</span> = <i>${esc(L.examples[0][1])}</i></p>` : ''}</div>`;
-  if (cp.status === 'due') html += `<div class="card"><h2>📍 Month-3 checkpoint</h2><p>You've studied for 12 weeks. Take one full mock test (all 4 parts) this week. If every skill reaches NCLC 5, your goal moves up to NCLC 7.</p><a class="btn primary wide" href="#/mock">Go to mock test</a></div>`;
-  if (blocks.missed) html += `<div class="note">Easy catch-up: you missed ${blocks.missed} day${blocks.missed > 1 ? 's' : ''}. A little extra is spread over the next few days (marked ↺). No need to do it all at once.</div>`;
-  html += `<h3 style="margin:18px 4px 4px">Today's steps</h3><ol class="path">` + blocks.map((b, k) => `<li class="${b.done ? 'done' : b === next ? 'next' : ''}" data-k="${SKILL_OF[b.id] || 'extra'}"><span class="num">${b.done ? '✓' : k + 1}</span><a class="block" href="${b.href}"><span class="ico">${b.ico}</span><span class="grow"><b>${esc(b.name)}</b><span class="small muted">${b.min} min${b.target ? ` · ${Math.min(b.have, b.target)}/${b.target} ${b.unit}` : b.id === 'words' ? ` · ${wordQueueSize()} cards waiting` : ''}${b.weak ? ' · <b class="warn">+10 min: your weakest skill</b>' : ''}${b.catchUp ? ' · ↺' : ''}</span></span><span>›</span></a></li>`).join('') + `</ol>`;
-  if (doneN === blocks.length) html += `<div class="goodnote">Plan finished for today. Bien joué ! (Well done!) Extra practice is always open in the Practice tab.</div>`;
+  if (L && enMode() !== 'none') html += `<section class="lead"><h3>${esc(L.title_en || L.title)}</h3><p>${esc(L.explain)}</p>${L.examples?.[0] ? `<p><span lang="fr" class="tapfr">${esc(L.examples[0][0])}</span><br><span class="muted">${esc(L.examples[0][1])}</span></p>` : ''}</section>`;
+  if (st < 2) html += pathCard(st);
   const openM = Object.values(state.mistakes).filter(m => !m.fixed).length;
-  if (openM) html += `<a class="block" data-k="writing" href="#/mistakes"><span class="ico">📒</span><span class="grow"><b>Mistake notebook</b><span class="small muted">${openM} to fix</span></span><span>›</span></a>`;
-  html += `<button class="wide ghost" id="forClaude" style="margin:4px 0 8px">📋 Copy today for Claude (mistakes + topic)</button>`;
-  if (voiceStatus() === 'none') html += `<div class="note"><b>Add a French voice first.</b> This device has none, so many words would be silent. ${esc(VOICE_HELP)}</div>`;
+  html += `<ul class="rows">${openM ? row('#/mistakes', '📒', 'Mistakes to fix', `${openM} waiting`, 'writing') : ''}<li><button class="zrow plain" id="forClaude"><span class="ico">📋</span><span class="grow">Copy today for Claude<span class="small muted sub">Your mistakes and topic, ready to paste</span></span></button></li></ul>`;
+  if (voiceStatus() === 'none') html += `<div class="note"><b>Using a backup voice.</b> This device has no French voice, so you hear recordings from France. ${esc(VOICE_HELP)}</div>`;
   render('Today', html, { tab: 'today' });
   if ($('#notZero')) $('#notZero').onclick = e => { e.preventDefault(); if (!confirm('Skip the beginner course and open the full TCF plan? You can change this any time in More › Settings.')) return; state.path = 'some'; save(); screenToday(); };
   $('#forClaude').onclick = () => copy(V2.forClaudeText());
@@ -136,11 +144,21 @@ function screenToday() {
 // The three steps from zero to the full TCF plan.
 function pathCard(st) {
   const L = zeroLessons().length;
-  const s = [['Start from zero', `Alphabet, sounds, first words and sentences · ${zeroDone()}/${L} lessons`],
-    ['First real practice', st === 1 ? `Easy questions only · listening ${Math.min(a1Done('listening'), NEED.listening)}/${NEED.listening}, reading ${Math.min(a1Done('reading'), NEED.reading)}/${NEED.reading}` : 'Short, easy listening and reading, with English under every line'],
+  const s = [['Beginner course', `${zeroDone()} of ${L} lessons`],
+    ['First real practice', st === 1 ? `Listening ${Math.min(a1Done('listening'), NEED.listening)} of ${NEED.listening}, reading ${Math.min(a1Done('reading'), NEED.reading)} of ${NEED.reading}` : 'Short, easy listening and reading'],
     ['Full TCF training', 'All levels, speaking, writing and mock tests']];
-  return `<div class="card"><h2>Your path</h2><ol class="steps">${s.map(([n, d], i) => `<li class="${i < st ? 'ok' : i === st ? 'on' : ''}"><b>${n}</b><span class="small muted">${d}</span></li>`).join('')}</ol>${st === 0 ? '<a class="small" href="#/zero">See all lessons</a>' : ''}</div>`;
+  return `<section class="group"><h3>Your road</h3><ol class="steps">${s.map(([n, d], i) => `<li class="${i < st ? 'ok' : i === st ? 'on' : ''}"><b>${n}</b><span class="small muted">${d}</span></li>`).join('')}</ol><p class="small"><a href="#/road">How people get from zero to the exam</a></p></section>`;
 }
+function screenRoad() {
+  const S = [['Sounds first, then listening every day', 'Common advice is 15 to 20 minutes a day, with Quebec voices from the start. In this app: the first lessons, “Listen without looking”, and the Feed.'],
+    ['Small pieces, then sentences', 'You reuse a few short pieces, like c\'est and je voudrais, with new words. In this app: “Build sentences”.'],
+    ['Writing early', 'One learner who started from zero reached level 7 in three skills after 14 months, but writing was one level short and took two more months. In this app: you type what you hear from the first word lessons.'],
+    ['Speaking and recording yourself', 'One learner who reached level 7 while working full-time practised one-on-one and recorded himself. In this app: “One minute of talking”. A real person to talk to helps a lot, too.'],
+    ['Exam practice last', 'Mock tests do not help much before you can follow simple French. That is why the app opens them later.']];
+  render('From zero to the exam', `<section class="lead"><h2>It takes months, and that is normal</h2><p>Guides for complete beginners give about 12 to 18 months of regular study for NCLC 7. NCLC 5 comes earlier. Steady days matter more than long ones.</p></section><ol class="steps road">${S.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol>
+    <p class="small muted">These learner stories come from language schools, which like to share their successes. Read them as examples, not promises. Read more: <a href="https://www.languagenext.com/blog/clb-7-french-timeline/" target="_blank" rel="noopener">LanguageNext</a>, <a href="https://www.frenchclass.in/blog/varshil-tcf-exam-experience/" target="_blank" rel="noopener">French Class</a>, <a href="https://tcfcad.com/en/blog/tcf-canada-from-scratch.html" target="_blank" rel="noopener">TCFcad</a>.</p>`, { back: '#/today', tab: 'today' });
+}
+const row = (href, ico, name, sub, k = 'extra') => `<li data-k="${k}"><a class="zrow" href="${href}"><span class="ico">${ico}</span><span class="grow">${esc(name)}<span class="small muted sub">${sub}</span></span></a></li>`;
 
 // ---------------- Words (FSRS) ----------------
 function packOrder() { return C.packs.map(p => p.id); }
@@ -188,7 +206,7 @@ function screenWords() {
         <div><button class="ghost" id="hear">🔊 Listen</button></div>
         ${shown ? `<hr style="border:0;border-top:1px solid var(--line);width:100%">
           <div style="font-size:1.25rem;font-weight:600">${esc(w.en)}</div>
-          ${w.pron ? `<div class="muted small">Say it: <b>${esc(w.pron)}</b></div>` : ''}
+          ${pronHtml(w.fr, w.pron)}
           ${w.note ? `<div class="muted small">${esc(w.note)}</div>` : ''}
           ${recordingCredit(w)}
           ${w.qc ? `<div class="note" style="text-align:left">🍁 <b>Quebec:</b> ${esc(w.qc)}</div>` : ''}
@@ -197,7 +215,7 @@ function screenWords() {
       </div>
       ${shown ? rates : `<button class="primary wide" id="show">Show answer</button>`}<p class="small muted center" style="margin:8px 0 0">On a computer: Space = show · 1 2 3 4 = rate · P = play</p>
       <p class="small muted center" style="margin-top:12px">${totalKnown} words learned so far · <a href="#/wordlist">browse</a></p>`, { tab: 'words' });
-    view.querySelectorAll('[data-say]').forEach(b => b.onclick = () => speak(b.dataset.say, { accent: 'fr', rate: state.settings.rate }));
+    view.querySelectorAll('[data-say]').forEach(b => b.onclick = () => speak(b.dataset.say, { rate: state.settings.rate }));
     wireExtras(view, state.settings.rate, w);
     $('#hear').onclick = () => playWord(w, state.settings.rate);
     const s = $('#show'); if (s) s.onclick = () => { shown = true; draw(); playWord(w, state.settings.rate); };
@@ -235,23 +253,17 @@ function screenWordList() {
 
 // ---------------- Practice hub ----------------
 function screenPractice() {
-  const st = stage();
+  const st = stage(); const n = k => Object.keys(state[k] || {}).length;
   const doneL = C.listening.filter(x => state.done[x.id]).length, doneR = C.reading.filter(x => state.done[x.id]).length;
-  const head = fromZero() ? `<a class="block" data-k="grammar" href="#/zero"><span class="ico">🔤</span><span class="grow"><b>Start from zero</b><span class="small muted">${zeroDone()}/${zeroLessons().length} lessons · alphabet, sounds, first words</span></span>›</a>` : '';
-  render('Practice', `${head}${st === 0 ? `<details class="later"><summary>Later practice</summary><p class="small muted">These are made for after the beginner course. You can look around, but don't worry if they feel too hard. Your plan opens them one by one.</p>` : ''}
-    <a class="block" data-k="listening" href="#/listening"><span class="ico">🎧</span><span class="grow"><b>Listening</b><span class="small muted">${doneL}/${C.listening.length} done</span></span>›</a>
-    <a class="block" data-k="reading" href="#/reading"><span class="ico">📖</span><span class="grow"><b>Reading</b><span class="small muted">${doneR}/${C.reading.length} done</span></span>›</a>
-    <a class="block" data-k="speaking" href="#/speaking"><span class="ico">🗣️</span><span class="grow"><b>Speaking phrases</b><span class="small muted">Tasks 1, 2 and 3</span></span>›</a>
-    <a class="block" data-k="writing" href="#/writing"><span class="ico">✍️</span><span class="grow"><b>Writing</b><span class="small muted">Tasks 1, 2 and 3 with word counter</span></span>›</a>
-    <a class="block" data-k="writing" href="#/mistakes"><span class="ico">📒</span><span class="grow"><b>Mistake notebook</b><span class="small muted">${Object.values(state.mistakes).filter(m => !m.fixed).length} to fix</span></span>›</a>
-    ${block('#/grammar', '📐', 'Grammar lessons', C.v2.grammar ? `${Object.keys(state.grammar).length}/${C.v2.grammar.lessons.length} done` : 'coming soon', 'grammar')}
-    ${block('#/drills', '🎯', 'Drills', 'Gender, verbs, numbers, hard sounds, linking words', 'grammar')}
-    ${block('#/repeat', '🔁', 'Repeat after me', C.v2.repeat ? `${C.v2.repeat.sentences.length} sentences with a closeness score` : 'coming soon', 'speaking')}
-    ${block('#/questions', '💬', 'Speaking question bank', C.v2['question-bank'] ? `${C.v2['question-bank'].topics.length} topics for tasks 2 and 3` : 'coming soon', 'speaking')}
-    ${block('#/record', '🎙️', 'Weekly recording', 'Hear yourself improve (stays on this device)', 'speaking')}
-    ${block('#/real', '📻', 'Real French & shadowing', 'Free radio, TV, podcasts and practice sites', 'extra')}
-    <a class="block" data-k="mock" href="#/mock"><span class="ico">📝</span><span class="grow"><b>Mock test</b><span class="small muted">Full TCF Canada timing</span></span>›</a>
-    <a class="block" data-k="words" href="#/wordlist"><span class="ico">🃏</span><span class="grow"><b>Browse words</b><span class="small muted">${C.words.length} words in ${C.packs.length} packs</span></span>›</a>${st === 0 ? '</details>' : ''}`, { tab: 'practice' });
+  const B = C.v2.blocks?.blocks || [], S = C.v2.scenes?.scenes || [];
+  const learn = [fromZero() || zeroDone() ? row('#/zero', '🔤', 'Beginner course', `${zeroDone()} of ${zeroLessons().length} lessons`, 'grammar') : row('#/zero', '🔤', 'Beginner course', 'Sounds, first words, first sentences', 'grammar'),
+    row('#/build', '🔗', 'Build sentences', `${n('build')} of ${B.length} done`, 'grammar'), row('#/scene', '💬', 'Scenes in Canada', `${n('scenes')} of ${S.length} done`, 'listening'),
+    row('#/ear', '🎧', 'Listen without looking', 'For walking, cooking or the bus', 'listening'), row('#/challenge', '🎤', 'One minute of talking', challengeOpen() ? 'A new topic every day' : 'Opens after “My name is, I live in”', 'speaking')].join('');
+  const group = (t, h) => `<section class="group"><h3>${t}</h3><ul class="rows">${h}</ul></section>`;
+  const exam = group('Exam skills', row('#/listening', '🎧', 'Listening', `${doneL} of ${C.listening.length} done`, 'listening') + row('#/reading', '📖', 'Reading', `${doneR} of ${C.reading.length} done`, 'reading') + row('#/speaking', '🗣️', 'Speaking phrases', 'Tasks 1, 2 and 3', 'speaking') + row('#/writing', '✍️', 'Writing', 'Tasks 1, 2 and 3 with word counter', 'writing') + row('#/mock', '📝', 'Mock test', 'Full TCF Canada timing', 'mock'))
+    + group('More practice', row('#/grammar', '📐', 'Grammar lessons', C.v2.grammar ? `${n('grammar')} of ${C.v2.grammar.lessons.length} done` : 'Coming soon', 'grammar') + row('#/drills', '🎯', 'Drills', 'Gender, verbs, numbers, hard sounds, linking words', 'grammar') + row('#/repeat', '🔁', 'Repeat after me', `${C.v2.repeat?.sentences.length || 0} sentences`, 'speaking') + row('#/questions', '💬', 'Speaking questions', `${C.v2['question-bank']?.topics.length || 0} topics for tasks 2 and 3`, 'speaking') + row('#/record', '🎙️', 'Weekly recording', 'A longer talk, once a week', 'speaking') + row('#/real', '📻', 'Real French', 'Free radio, TV, podcasts and practice sites', 'extra'));
+  render('Practice', `${st === 0 ? group('For you now', learn) + `<details class="later"><summary>Later: exam practice</summary><p class="small muted">Made for after the beginner course. Your plan opens these step by step.</p>${exam}</details>` : exam + group('From the beginner course', learn)}
+    ${group('Your words', row('#/wordlist', '🃏', 'All words', `${C.words.length} words`, 'words') + row('#/mistakes', '📒', 'Mistake notebook', `${Object.values(state.mistakes).filter(m => !m.fixed).length} to fix`, 'writing'))}`, { tab: 'practice' });
 }
 
 function nextItem(pool) {
@@ -717,7 +729,7 @@ function screenProgress() {
   };
   const weeks = daysBetween(state.createdAt, today()) / 7;
   render('Progress', `${stage() < 2 ? pathCard(stage()) : ''}
-    <div class="card"><h2>Goal: NCLC ${goal7 ? '7 ⭐' : '5'} in all 4 skills</h2>${bars}
+    <div class="card"><h2>Goal: NCLC ${goal7 ? '7' : '5'} in all 4 skills</h2>${bars}
       <div class="small muted">Lines mark NCLC 5 and 7. Scores come from your latest mock (or the placement test until then).</div></div>
     ${(() => { const cp = V2.checkpoint(); const w = V2.weakestSkill();
       return `<div class="card"><h3 style="margin-top:0">📍 Month-3 checkpoint</h3>${cp.status === 'wait' ? `<p class="small">In ${cp.daysLeft} days (after week 12) a full mock decides whether your goal moves up to NCLC 7.</p>` : cp.status === 'due' ? `<p class="small">Due now: take one full mock (all 4 parts).</p><a class="btn primary" href="#/mock">Mock test</a>` : `<p class="small">Mock of ${esc(cp.mock.date)}: ${['listening', 'reading', 'writing', 'speaking'].map(k => `${k[0].toUpperCase()} N${nclcLabel(cp.levels[k])}`).join(' · ')}</p><p class="${cp.all5 ? 'ok' : ''}"><b>${cp.all5 ? 'On track: goal is now NCLC 7 ⭐' : 'Goal stays NCLC 5 for now. Keep going!'}</b></p>`}
@@ -733,7 +745,7 @@ function screenProgress() {
       <tr><td>Open mistakes</td><td>${Object.values(state.mistakes).filter(m => !m.fixed).length}</td></tr>
       <tr><td>Weeks studying</td><td>${weeks.toFixed(1)}</td></tr></table></div>
     <a class="btn wide" href="#/mock">Mock tests</a>
-    <p class="center small"><a href="#/placement">Retake placement test</a></p>`, { tab: 'progress' });
+    <p class="center small"><a href="#/placement">Retake placement test</a></p>`, { back: '#/settings', tab: 'settings' });
 }
 const monthThreeGoal = V2.monthThreeGoal;
 
@@ -741,6 +753,7 @@ const monthThreeGoal = V2.monthThreeGoal;
 function screenSettings() {
   const st = { off: 'Connecting…', 'signed-out': 'Signed out', 'signed-in': 'Signed in', syncing: 'Syncing…', synced: 'Synced ✓', offline: 'Offline — will sync when back online', error: 'Sync error' }[sync.status] || sync.status;
   render('More', `
+    <ul class="rows">${row('#/progress', '🎯', 'My progress', 'Scores, streak and goal', 'mock')}${row('#/road', '📍', 'From zero to the exam', 'How long it takes, and what helped others', 'extra')}</ul>
     <div class="card"><h2>Account & sync</h2>
       ${!sync.enabled ? `<p class="small muted">Sync isn't set up yet (Firebase config missing). Your progress is saved on this device. Use Backup below.</p>` :
       sync.user ? `<p>${esc(sync.user.email)}<br><span class="small muted">${esc(st)}</span></p><div class="row"><button id="syncNow">Sync now</button><button id="out">Sign out</button></div>` :
@@ -758,12 +771,16 @@ function screenSettings() {
       <p class="small muted" style="margin:4px 0 0">Mock tests are always French only, like the real exam.</p>
       <label style="display:block;margin-top:8px">Voice speed<select id="rate">${[0.7, 0.8, 0.9, 1, 1.1].map(r => `<option value="${r}">${r}×</option>`).join('')}</select></label>
       <label style="display:block;margin-top:8px">New words per day<select id="npd">${[5, 8, 10, 12, 15, 20].map(r => `<option value="${r}">${r}</option>`).join('')}</select></label>
+      <label style="display:block;margin-top:8px">Show how to say a word in<select id="pron"><option value="both">English letters and Nepali (नेपाली)</option><option value="ne">Nepali (नेपाली) only</option><option value="en">English letters only</option></select></label>
+      <label style="display:block;margin-top:8px">Main voice<select id="acc"><option value="qc">Canada (Quebec), France if missing</option><option value="fr">France</option></select></label>
       <p class="small muted">Voices: Quebec ${hasVoice('qc') ? '✓' : '✗ (download a French (Canada) voice)'} · France ${hasVoice('fr') ? '✓' : '✗'}</p>
       <button class="ghost" id="testv">🔊 Test voices</button></div>
     <div class="card"><a href="#/real">Real French & useful links</a> · <a href="#/credits">Credits & licences</a><p class="small muted">TCF French v${VERSION} · ${C.listening.length} listening, ${C.reading.length} reading practice questions, ${C.mocks.length} mock test${C.mocks.length === 1 ? '' : 's'}, ${C.words.length} words.</p><button class="small" id="upd">Check for update</button></div>`, { tab: 'settings' });
   $('#pathSel').value = state.path === 'some' ? 'some' : 'zero'; $('#pathSel').onchange = e => { state.path = e.target.value; save(); toast('Your plan was updated ✓'); };
   $('#enh').value = state.settings.enHelp || 'auto'; $('#enh').onchange = e => { state.settings.enHelp = e.target.value; save(); screenSettings(); };
   $('#theme').value = state.settings.theme; $('#rate').value = String(state.settings.rate); $('#npd').value = String(state.settings.newPerDay);
+  $('#pron').value = state.settings.pron || 'both'; $('#pron').onchange = e => { state.settings.pron = e.target.value; save(); };
+  $('#acc').value = state.settings.accent || 'qc'; $('#acc').onchange = e => { state.settings.accent = e.target.value; setMainAccent(e.target.value); save(); };
   $('#theme').onchange = e => { state.settings.theme = e.target.value; applyTheme(); save(); };
   $('#rate').onchange = e => { state.settings.rate = Number(e.target.value); save(); };
   $('#npd').onchange = e => { state.settings.newPerDay = Number(e.target.value); save(); };
@@ -797,6 +814,7 @@ const routes = {
   speaking: screenSpeaking, writing: screenWriting, mistakes: screenMistakes, fix: screenFix,
   placement: screenPlacement, mock: screenMock, mockrun: screenMockRun, mockreview: screenMockReview, mockscore: screenMockScore,
   progress: screenProgress, settings: screenSettings, credits: screenCredits,
+  feed: screenFeed, build: screenBuild, scene: screenScene, ear: screenEar, challenge: screenChallenge, road: screenRoad,
   zero: id => (id ? Z.screenZeroLesson(id) : Z.screenZero()),
   grammar: V2.screenGrammar, lesson: V2.screenLesson, drills: DR.screenDrills, drill: DR.screenDrill,
   real: V2.screenReal, shadow: V2.screenShadow, repeat: V2.screenRepeat, questions: V2.screenQuestions, record: V2.screenRecord,
@@ -818,7 +836,7 @@ async function boot() {
     C.credits = await (await fetch('data/credits.html')).text();
   } catch (e) { view.innerHTML = `<div class="card">Could not load the study content. Connect to the internet once, then reopen the app.<br><span class="small muted">${esc(e.message)}</span></div>`; return; }
   addEventListener('hashchange', route);
-  initTap();
+  initTap(); initIcons(); setMainAccent(state.settings.accent);
   onSync(() => { if (location.hash.startsWith('#/settings')) screenSettings(); });
   onSave(updateStreak);
   if (window.speechSynthesis) speechSynthesis.addEventListener?.('voiceschanged', () => { if (location.hash.startsWith('#/settings')) screenSettings(); });

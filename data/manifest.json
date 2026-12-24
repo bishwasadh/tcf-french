@@ -44,6 +44,11 @@
   "lingualibre": "data/v2/lingualibre.json",
   "tatoeba": "data/v2/tatoeba.json",
   "glossary": "data/v2/glossary.json",
-  "en-practice": "data/v2/en-practice.json"
+  "en-practice": "data/v2/en-practice.json",
+  "phon": "data/v2/phon.json",
+  "scenes": "data/v2/scenes.json",
+  "clips": "data/v2/clips.json",
+  "blocks": "data/v2/blocks.json",
+  "quebec": "data/v2/quebec.json"
  }
 }

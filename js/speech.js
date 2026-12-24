@@ -4,8 +4,14 @@ let voices = [];
 function loadVoices() { voices = synth ? synth.getVoices().filter(v => /^fr/i.test(v.lang)) : []; }
 if (synth) { loadVoices(); synth.onvoiceschanged = loadVoices; }
 
+// The app teaches Canadian French: 'main' = the device's Canadian voice first (Settings can switch it to France).
+let mainAccent = 'qc'; let clips = {}; let clip = null;
+export const setMainAccent = a => { mainAccent = a === 'fr' ? 'fr' : 'qc'; };
+export const setClips = m => { clips = m || {}; };   // backup recordings for devices with no French voice at all
+export const hasClip = t => !!clips[t];
 const score = v => (/enhanced|premium|natural|neural/i.test(v.name) ? 10 : 0) + (v.localService ? 1 : 0);
 export function pickVoice(accent) {
+  if (accent === 'main') accent = mainAccent;
   if (!voices.length) loadVoices();
   const want = accent === 'qc' ? /fr[-_]CA/i : accent === 'fr' ? /fr[-_]FR/i : /fr/i;
   const list = voices.filter(v => want.test(v.lang)).sort((a, b) => score(b) - score(a));
@@ -27,10 +33,27 @@ export const VOICE_HELP = /iPad|iPhone|iPod/.test(navigator.userAgent)
     ? 'On Windows: Settings › Time & language › Language & region › Add a language › French (Canada). Keep “Text-to-speech” ticked, and leave “Set as my Windows display language” unticked. Then restart the browser.'
     : 'Add a French text-to-speech voice in your device settings, then reopen the app. The app also works well on an iPhone.';
 
-let token = 0;
-export function stop() { token++; if (synth) synth.cancel(); }
+// English prompts for the hands-free lessons.
+export function speakEn(text) {
+  return new Promise(res => {
+    if (!synth) return res(false);
+    const u = new SpeechSynthesisUtterance(text); const v = synth.getVoices().filter(x => /^en/i.test(x.lang)).sort((a, b) => /CA|US/.test(b.lang) - /CA|US/.test(a.lang) || score(b) - score(a))[0];
+    if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-CA';
+    u.rate = .95; let d = false; const f = ok => { if (!d) { d = true; clearTimeout(g); res(ok); } };
+    const g = setTimeout(() => f(true), 2500 + text.length * 120); u.onend = () => f(true); u.onerror = () => f(false); synth.speak(u);
+  });
+}
 
-export function speak(text, { accent = 'fr', rate = 0.9 } = {}) {
+let token = 0;
+export function stop() { token++; if (synth) synth.cancel(); try { clip?.pause(); } catch { } }
+
+export function speak(text, { accent = 'main', rate = 0.9 } = {}) {
+  if (accent === 'main') accent = mainAccent;
+  if (clips[text] && voiceStatus() !== 'ok') return new Promise(res => {
+    try { clip?.pause(); } catch { }
+    clip = new Audio('data/audio/' + clips[text]); clip.playbackRate = Math.max(.6, Math.min(1, rate / .85));
+    clip.onended = () => res(true); clip.onpause = () => res(false); clip.onerror = () => res(false); clip.play().catch(() => res(false));
+  });
   return new Promise(resolve => {
     if (!synth) return resolve(false);
     const u = new SpeechSynthesisUtterance(text);
@@ -76,7 +99,7 @@ export const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.
 export async function listen(lang = 'fr-CA') {
   // iOS: recognition can hang if the phone voice was just speaking. Stop the voice first,
   // wait a moment, and always use a brand-new recogniser.
-  if (synth) { token++; synth.cancel(); }
+  stop();
   await new Promise(r => setTimeout(r, 350));
   return new Promise((resolve, reject) => {
     if (!SR) return reject(new Error('Speech recognition is not available here.'));

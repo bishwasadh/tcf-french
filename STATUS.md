@@ -55,3 +55,10 @@ sentences), `glossary.json` (tap-a-word meanings for all words; v3.0.0 has 6,900
 - Tap-a-word dictionary: `tools/glossary-src.txt` → `python3 tools/build_glossary.py` → `data/v2/glossary.json`.
 - Real recordings (Lingua Libre links) + real sentences (Tatoeba): `tools/v2/*-src.txt` → `python3 tools/v2/media.py`.
 - Grammar lessons have English titles (`title_en`).
+
+## Version 4: v4.0.0 (Dec 24, 2026)
+- New: Feed (`js/feed.js`), sentence building (`js/build.js`), scenes (`js/scenes.js`), hands-free lessons and daily minute (`js/ear.js`), speaking panel and Nepali/English pronunciation (`js/say.js`), own icons (`js/icons.js`), new design (`styles.css`, bottom of file), font in `fonts/`.
+- `js/learn.js` decides what is unlocked. Everything new stays locked until its lesson is done.
+- State keys added: `scenes`, `build`, `ear`, `feed`; settings `pron` (both/en/ne) and `accent` (qc/fr). Old progress is kept; course lesson `n01` was added before `z02`, and `z01` moved after the alphabet.
+- Tested: all 41 lessons, 19 blocks, 16 scenes, all screens at 360 and 1280 px in 5 progress states, offline, no-voice device, recording.
+- Not checked by a teacher: lesson text, Nepali spelling (made by rules from espeak-ng).

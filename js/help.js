@@ -20,7 +20,7 @@ export const EN_LABEL = { lots: 'Lots', some: 'Some', none: 'None' };
 
 // Which colour a plan block or screen uses.
 export const SKILL_OF = { words: 'words', listening: 'listening', reading: 'reading', speaking: 'speaking', writing: 'writing',
-  grammar: 'grammar', shadowing: 'speaking', zero: 'grammar', repeat: 'speaking', mockLR: 'mock', mockWS: 'mock' };
+  grammar: 'grammar', shadowing: 'speaking', zero: 'grammar', build: 'grammar', scenes: 'listening', ear: 'listening', repeat: 'speaking', mockLR: 'mock', mockWS: 'mock' };
 
 // Reading text types, in English.
 export const KIND_EN = { article: 'news article', courriel: 'email', annonce: 'ad / notice', avis: 'public notice', message: 'message',

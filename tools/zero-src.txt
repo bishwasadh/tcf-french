@@ -1,14 +1,17 @@
-# z01 | 1. Alphabet and sounds | Your first French words
-> Welcome! You need nothing for this course except your ears and your voice. Every lesson has the same three steps: read a short tip in English, listen and repeat a few words, then a small quiz.
-> Under each French word you'll see how to say it, written with English sounds. CAPITALS mean "say this part a little stronger". In French that is almost always the last part of the word.
-> The most useful habit: say every word out loud, even if it feels silly.
-bonjour | hello, good morning | bohn-ZHOOR | The "zh" is the sound in the middle of "measure".
-merci | thank you | mehr-SEE
-oui | yes | WEE
-non | no | nohn | The final n is not really pronounced. The sound goes through your nose.
-au revoir | goodbye | oh ruh-VWAHR
-? You walk into a store in Montreal. What do you say first? :: bonjour :: au revoir :: non
-? In "au revoir", which part is the strongest? :: the end (vwahr) :: the beginning (oh) :: none of them
+# n01 | 1. Alphabet and sounds | French sounds you already know | letter
+> You know nothing about French yet, and that is exactly where this course starts. No words today. Only sounds.
+> Good news if you speak Nepali: you already have most French sounds. आ, ए, इ, ओ and उ are all French sounds. So are the nose sounds आँ, ओँ and एँ, which English speakers find very hard.
+> You don't have to speak in this lesson. Just press play, listen, and look at the letters.
+a | ah | आ. The same sound as in आमा. | a
+é | ay | ए. A short, clean sound, as in एक. | é
+i | ee | इ. In French the letter i always sounds like इ, never like "eye". | i
+o | oh | ओ. The same sound as in ओठ. | o
+ou | oo | उ. Two letters, one sound. | ou
+an | ahn | आँ. A nose sound, as in आँखा. | an
+on | ohn | ओँ. A nose sound. Don't say the n. | on
+in | an (nose) | एँ. A nose sound. Don't say the n. | hein
+? Which French letters make the sound उ? :: ou :: o :: on
+? What do you do with the n in "on"? :: send the sound through your nose :: say a clear n :: nothing, it is silent and there is no nose sound
 
 # z02 | 1. Alphabet and sounds | The alphabet: A to I | letter
 > Good news: French uses the same 26 letters as English. Only their names are different.
@@ -54,6 +57,18 @@ Y | ee grek | means "Greek I" | i grec
 Z | zed | like Canadian English "zed" | zède
 ? How do you say W in French? :: double V :: double U :: Greek I
 ? "Deux L" when spelling means… :: LL :: two euros :: EL
+
+# z01 | 1. Alphabet and sounds | Your first French words
+> You know the letters now, so here are your first real words. First just listen and learn what they mean. You only try saying them at the end, if you want to.
+> Under each French word you'll see how to say it, written with English sounds. CAPITALS mean "say this part a little stronger". In French that is almost always the last part of the word.
+> The Nepali line under it shows the same sound in Devanagari. It is often closer to real French than the English one.
+bonjour | hello, good morning | bohn-ZHOOR | The "zh" is the sound in the middle of "measure".
+merci | thank you | mehr-SEE
+oui | yes | WEE
+non | no | nohn | The final n is not really pronounced. The sound goes through your nose.
+au revoir | goodbye | oh ruh-VWAHR
+? You walk into a store in Montreal. What do you say first? :: bonjour :: au revoir :: non
+? In "au revoir", which part is the strongest? :: the end (vwahr) :: the beginning (oh) :: none of them
 
 # z05 | 1. Alphabet and sounds | Accents: é, è, ê, ç | sound
 > The little marks on letters are called accents. They are not decoration. They tell you how to say the letter.
@@ -603,7 +618,7 @@ trop grand | too big | troh GRAHN
 
 # z39 | 4. Daily life | Everyday Quebec French
 > Written French is the same everywhere, and it's what you should use in the test. But the TCF Canada audio and real life in Quebec include local words. You only need to recognize these.
-> Quebec speakers often add "-tu" to make a question: "Tu veux-tu ?" It does not mean "you" here. Also, t and d before i or u sound like "ts" and "dz": "tu" = "tsü".
+> Quebec speakers often add "-tu" to make a question: "Tu veux-tu ?" It does not mean "you" here. Also, t and d before i or u sound like "ts" and "dz": "tu" = "tsü". If you speak Nepali, those are close to च and ज.
 bienvenue | you're welcome (Quebec) / welcome | byan-vuh-NÜ
 la fin de semaine | the weekend | lah fan duh suh-MEN | France says "le week-end".
 un char | a car (casual) | uhn SHAR

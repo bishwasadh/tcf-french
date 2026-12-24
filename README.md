@@ -5,7 +5,19 @@ Standard French first, with a Quebec note on every word card. No AI inside: ever
 
 Works on iPhone (Add to Home Screen), Windows and Linux in any modern browser. Works offline once opened.
 
-## Version 1 (this release)
+## Version 4 (this release)
+Made for someone starting from zero, with Canadian French first.
+- **Beginner course** (41 lessons): sounds → alphabet → words → sentences. Listen and understand first; speaking comes last and can be skipped. You also type what you hear.
+- **Feed**: full-screen cards, swipe up. Only shows what was already taught. Says how long you have been there every 15 minutes.
+- **Build sentences**: 19 sets of small pieces (c'est + facile), 261 sentences.
+- **Scenes in Canada**: 16 short talks with questions and role play.
+- **Listen without looking**: hands-free lessons. **One minute of talking**: a daily topic, recorded on the device.
+- **How to say it** in English letters and Nepali (Devanagari) for every word.
+- Uses the device's Canadian French voice; recordings (Piper siwis, CC BY 4.0) are the backup when there is no French voice.
+
+Content sources: `tools/zero-src.txt`, `tools/scenes-src.txt`, `tools/blocks-src.txt`, `data/v2/quebec.json`. After a change run `build_zero.py`, `build_scenes.py`, `build_blocks.py`, then `build_phon.py`, `build_clips.py <model>`, `check_v2.py`.
+
+## Version 1
 - Today's plan (~2 h) with day streak; weekends hold the weekly mock in two parts
 - Placement test on day one (sets starting levels)
 - Word cards with smart review (FSRS via ts-fsrs) — 175 words in 7 packs, Quebec note on each

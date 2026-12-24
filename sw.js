@@ -1,8 +1,9 @@
 // Offline support. Network first (so updates always arrive), saved copy when offline.
 // Bump CACHE when files change.
-const CACHE = 'tcf-french-v3.0.1';
+const CACHE = 'tcf-french-v4.0.0';
 const CORE = ['./', 'index.html', 'styles.css', 'manifest.webmanifest', 'firebase-config.js',
-  'js/app.js', 'js/store.js', 'js/content.js', 'js/speech.js', 'js/scoring.js', 'js/ui.js', 'js/tap.js', 'js/v2.js', 'js/drills.js', 'js/recorder.js', 'js/help.js', 'js/path.js', 'js/zero.js',
+  'js/app.js', 'js/store.js', 'js/content.js', 'js/speech.js', 'js/scoring.js', 'js/ui.js', 'js/tap.js', 'js/v2.js', 'js/drills.js', 'js/recorder.js', 'js/help.js', 'js/path.js', 'js/zero.js', 'js/icons.js', 'js/say.js', 'js/learn.js', 'js/build.js', 'js/scenes.js', 'js/ear.js', 'js/feed.js',
+  'fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2', 'fonts/atkinson-hyperlegible-next-latin-ext-wght-normal.woff2',
   'vendor/ts-fsrs.js', 'vendor/firebase.js', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
   'data/manifest.json', 'data/credits.html'];
 // 'reload' skips the browser's own HTTP cache, so a new version never stores old files.
@@ -35,7 +36,7 @@ self.addEventListener('fetch', e => {
       const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 4000);
       const r = await fetch(e.request, { cache: 'no-cache', signal: ctrl.signal });
       clearTimeout(t);
-      if (r.ok) cache.put(e.request, r.clone());
+      if (r.status === 200) cache.put(e.request, r.clone());
       return r;
     } catch {
       return (await cache.match(e.request, { ignoreSearch: true })) || Response.error();

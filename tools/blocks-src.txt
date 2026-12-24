@@ -1,0 +1,183 @@
+# Sentence building. "## id | after lesson | title" · "why:" · "f:" frame FR | EN ({} = the piece) · "p:" piece FR | EN
+## b01 | z14 | It's easy
+why: C'est means “it is”. Put any describing word after it and you have a real sentence. To say “not”, use ce n'est pas. To ask, put est-ce que in front.
+f: C'est {}. | It's {}.
+f: Ce n'est pas {}. | It's not {}.
+f: Est-ce que c'est {} ? | Is it {}?
+p: facile | easy
+p: difficile | difficult
+p: loin | far
+p: possible | possible
+p: vrai | true
+## b02 | z16 | Where is it?
+why: Où est means “where is”. Voici means “here is”. Add the place or the thing, with its le, la or l'.
+f: Où est {} ? | Where is {}?
+f: Voici {}. | Here is {}.
+f: Je cherche {}. | I'm looking for {}.
+p: le métro | the subway
+p: la sortie | the exit
+p: la pharmacie | the pharmacy
+p: l'arrêt d'autobus | the bus stop
+## b03 | z17 | I have
+why: J'ai means “I have”. Avez-vous means “do you have”. The thing you have stays the same in both.
+f: J'ai {}. | I have {}.
+f: Avez-vous {} ? | Do you have {}?
+f: Elle a {}. | She has {}.
+p: un rendez-vous | an appointment
+p: une question | a question
+p: un billet | a ticket
+p: une carte | a card
+p: une voiture | a car
+## b04 | z18 | Where I live and work
+why: The little word à means “in”, “at” or “to” with a city. One piece, three useful sentences.
+f: J'habite à {}. | I live in {}.
+f: Je travaille à {}. | I work in {}.
+f: Je vais à {}. | I'm going to {}.
+p: Toronto | Toronto
+p: Montréal | Montreal
+p: Ottawa | Ottawa
+p: Québec | Quebec City
+## b05 | z20 | I'm ready
+why: Je suis means “I am”. For “I'm not”, wrap ne and pas around suis. In writing, a woman adds an e to some words: prête, fatiguée, occupée.
+f: Je suis {}. | I'm {}.
+f: Je ne suis pas {}. | I'm not {}.
+f: Êtes-vous {} ? | Are you {}?
+p: prêt | ready
+p: fatigué | tired
+p: occupé | busy
+p: malade | sick
+p: en retard | late
+## b06 | z25 | At nine o'clock
+why: À plus a time means “at”. Learn the time as one piece and drop it at the end.
+f: Le cours commence à {}. | The class starts at {}.
+f: Je finis à {}. | I finish at {}.
+f: On se voit à {}. | See you at {}.
+p: neuf heures | nine o'clock
+p: midi | noon
+p: trois heures et demie | half past three
+p: huit heures et quart | quarter past eight
+## b07 | z27 | I would like
+why: Je voudrais is the polite “I would like”. Est-ce que je peux avoir means “can I have”. Both work in any shop or café.
+f: Je voudrais {}. | I would like {}.
+f: Est-ce que je peux avoir {} ? | Can I have {}?
+f: Pour moi, {}, s'il vous plaît. | For me, {}, please.
+p: un café | a coffee
+p: de l'eau | some water
+p: une poutine | a poutine
+p: un sac | a bag
+p: un thé | a tea
+## b08 | z28 | Too big, very cold
+why: Trop means “too”, très means “very”, un peu means “a bit”. They go right before the describing word, like in English.
+f: C'est très {}. | It's very {}.
+f: C'est trop {}. | It's too {}.
+f: C'est un peu {}. | It's a bit {}.
+p: petit | small
+p: grand | big
+p: cher | expensive
+p: froid | cold
+p: chaud | hot
+## b09 | z30 | Is there one near here?
+why: Il y a means both “there is” and “there are”. Près d'ici means “near here” and goes at the end.
+f: Il y a {} près d'ici. | There is {} near here.
+f: Est-ce qu'il y a {} près d'ici ? | Is there {} near here?
+f: Je cherche {}. | I'm looking for {}.
+p: une pharmacie | a pharmacy
+p: un guichet | an ATM
+p: une épicerie | a grocery store
+p: un arrêt d'autobus | a bus stop
+p: un stationnement | a parking lot
+## b10 | z31 | I like it
+why: J'aime means “I like”. A thing keeps its le or la. An action stays in its basic form: lire, marcher.
+f: J'aime {}. | I like {}.
+f: Je n'aime pas {}. | I don't like {}.
+f: Aimez-vous {} ? | Do you like {}?
+p: le hockey | hockey
+p: la neige | snow
+p: le café | coffee
+p: lire | reading
+p: marcher | walking
+## b11 | z32 | I don't understand
+why: Ne and pas hug the verb: ne before it, pas after it. Nothing else changes.
+f: Je {}. | I {}.
+f: Je ne {} pas. | I don't {}.
+f: Je {} un peu. | I {} a little.
+p: comprends | understand
+p: travaille | work
+p: mange | eat
+p: lis | read
+p: dors | sleep
+## b12 | z33 | What time? When? Where?
+why: Learn the question part as one piece, then add what you are asking about.
+f: À quelle heure est {} ? | What time is {}?
+f: C'est quand, {} ? | When is {}?
+f: C'est où, {} ? | Where is {}?
+p: le cours | the class
+p: le rendez-vous | the appointment
+p: la réunion | the meeting
+p: l'examen | the exam
+## b13 | z34 | I'm going to do it
+why: Je vais plus an action is the easy future, exactly like “I'm going to” in English.
+f: Je vais {}. | I'm going to {}.
+f: Je ne vais pas {}. | I'm not going to {}.
+f: Est-ce que vous allez {} ? | Are you going to {}?
+p: travailler | work
+p: manger | eat
+p: étudier | study
+p: partir | leave
+p: rester à la maison | stay home
+## b14 | z35 | I can, I want to
+why: Je peux means “I can” and je veux means “I want to”. The action after them never changes.
+f: Je peux {}. | I can {}.
+f: Je veux {}. | I want to {}.
+f: Est-ce que je peux {} ? | Can I {}?
+p: entrer | come in
+p: payer par carte | pay by card
+p: vous aider | help you
+p: essayer | try
+p: commencer | start
+## b15 | z36 | Talking about the weather
+why: Il fait literally means “it makes”, but for weather it means “it is”. Demain, il va faire means “tomorrow it's going to be”.
+f: Il fait {}. | It's {}.
+f: Il ne fait pas {}. | It's not {}.
+f: Demain, il va faire {}. | Tomorrow it's going to be {}.
+p: froid | cold
+p: beau | nice out
+p: chaud | hot
+p: frais | cool
+p: doux | mild
+## b16 | z37 | My head hurts
+why: J'ai mal means “I have pain”. Then say where: à la, au or à l' plus the body part.
+f: J'ai mal {}. | My {} hurts.
+f: J'ai encore mal {}. | My {} still hurts.
+f: Avez-vous mal {} ? | Does your {} hurt?
+p: à la tête | head
+p: au dos | back
+p: au ventre | stomach
+p: à la gorge | throat
+## b17 | z38 | I need
+why: J'ai besoin de means “I need” (word for word: I have need of). De becomes d' before a vowel sound.
+f: J'ai besoin {}. | I need {}.
+f: Je n'ai pas besoin {}. | I don't need {}.
+f: Avez-vous besoin {} ? | Do you need {}?
+p: d'aide | help
+p: d'un manteau | a coat
+p: d'un médecin | a doctor
+p: de temps | time
+## b18 | z39 | You have to
+why: Il faut means “you have to” or “we have to”. It never changes, which makes it very easy to use. You will hear it a lot at work and in offices.
+f: Il faut {}. | We have to {}.
+f: Il ne faut pas {}. | We must not {}.
+f: Est-ce qu'il faut {} ? | Do we have to {}?
+p: attendre | wait
+p: signer ici | sign here
+p: payer maintenant | pay now
+p: réserver | book ahead
+## b19 | z40 | Say what you think
+why: Que joins two sentences, like “that” in English. This is how you start giving your opinion, which is what the exam asks you to do later.
+f: Je pense que {}. | I think {}.
+f: Je sais que {}. | I know {}.
+f: Il dit que {}. | He says {}.
+p: c'est une bonne idée | it's a good idea
+p: c'est trop cher | it's too expensive
+p: c'est important | it's important
+p: le cours est facile | the class is easy

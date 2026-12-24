@@ -11,7 +11,7 @@ import { planStart } from './path.js';
 const SKILLS = ['listening', 'reading', 'writing', 'speaking'];
 const view = () => $('#view');
 const rate = () => state.settings.rate;
-const wireSay = (root = view()) => root.querySelectorAll('[data-say]').forEach(b => b.onclick = () => speak(b.dataset.say, { accent: b.dataset.acc || 'fr', rate: rate() }));
+const wireSay = (root = view()) => root.querySelectorAll('[data-say]').forEach(b => b.onclick = () => speak(b.dataset.say, { accent: b.dataset.acc || 'main', rate: rate() }));
 
 // ================= Plan helpers (C8) =================
 export function latest(skill) {
@@ -280,7 +280,7 @@ export async function screenRecord() {
   let recs = [], recorder = null, t0 = 0, tick, err = '';
   const p = weekPrompt(); const wk = isoWeek(today());
   const url = r => { const u = URL.createObjectURL(r.blob); urls.push(u); return u; };
-  const load = async () => { try { recs = await REC.allRecs(); } catch { recs = []; } };
+  const load = async () => { try { recs = (await REC.allRecs()).filter(r => r.kind !== 'day'); } catch { recs = []; } };
   const draw = () => {
     const mine = recs.filter(r => r.week === wk);
     const first = recs[0], last = recs[recs.length - 1];
@@ -389,6 +389,7 @@ export function creditsV2() {
     const au = [...new Set(TB.filter(s => s.audio).map(s => s.audio.author))].sort();
     parts.push(`<h3>Example sentences</h3><p><b>Tatoeba</b> (tatoeba.org): ${TB.length} sentence pairs, text CC BY 2.0 FR. Each card links to the sentence page, which names its contributors.${au.length ? ` Audio by ${au.map(esc).join(', ')} (licence shown on each card).` : ''}</p>`);
   }
+  parts.push(`<h3>Backup voice</h3><p>Recordings for devices without a French voice were made with the Piper voice <b>fr_FR-siwis-medium</b> (CC BY 4.0), trained on the <a href="https://datashare.is.ed.ac.uk/handle/10283/2353" target="_blank" rel="noopener">SIWIS French speech database</a>, University of Edinburgh.</p><h3>Letters and icons</h3><p>Typeface: Atkinson Hyperlegible Next, Braille Institute (SIL Open Font License 1.1). Icons were drawn for this app.</p><h3>How to say it</h3><p>The Nepali spelling of French sounds is made by rules (espeak-ng) and is a guide, not an exact match. The recording is always the best model.</p>`);
   if (C.v2.glossary) parts.push(`<h3>Tap-a-word meanings</h3><p>${esc(C.v2.glossary.source || 'Written for this app')}.</p>`);
   if (C.v2.links || C.v2.shadowing) parts.push(`<h3>Real French and shadowing</h3><p>Links only. The episodes and pages belong to their publishers (RFI, Radio-Canada and others) and open on their own sites. Nothing from them is stored in this app.</p>`);
   parts.push(`<h3>Writing check</h3><p><b>LanguageTool</b> public API (languagetool.org). Used only when you tap “Check my writing”; your text is sent to LanguageTool for that check.</p>`);

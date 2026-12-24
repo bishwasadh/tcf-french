@@ -1,0 +1,182 @@
+# s01 | Saying hello to a neighbour | z09 | You meet your neighbour, Mrs. Tremblay, in the hallway.
+A | Bonjour ! Ça va bien ? | Hello! How are you? | bohn-ZHOOR, sah vah BYAN
+S | Bonjour ! Ça va bien, et vous ? | Hello! I'm fine, and you? | bohn-ZHOOR, sah vah BYAN, ay VOO
+A | Très bien, merci. Il fait froid aujourd'hui ! | Very well, thank you. It's cold today! | treh BYAN mehr-SEE, eel feh FRWAH oh-zhoor-DWEE
+S | Oui, très froid ! | Yes, very cold! | WEE, treh FRWAH
+A | Bonne journée ! | Have a good day! | bun zhoor-NAY
+S | Merci, à demain ! | Thank you, see you tomorrow! | mehr-SEE, ah duh-MAN
+? How is the weather? :: It's cold. :: It's hot. :: It's raining.
+? When will they see each other again? :: tomorrow :: tonight :: next week
+
+# s02 | When you don't understand | z10 | A woman stops you in the street in Montreal. She speaks fast.
+A | Excusez-moi, savez-vous où est le métro ? | Excuse me, do you know where the metro is? | ex-kü-zay-MWAH, sah-vay-VOO oo eh luh may-TROH
+S | Pardon, je ne comprends pas. | Sorry, I don't understand. | par-DOHN, zhuh nuh kohn-prahn PAH
+A | Vous parlez français ? | Do you speak French? | voo par-lay frahn-SAY
+S | Un peu. Plus lentement, s'il vous plaît. | A little. More slowly, please. | uhn PUH, plü lahnt-MAHN seel voo PLEH
+A | Où est le métro ? | Where is the metro? | oo eh luh may-TROH
+S | Je ne sais pas. Désolé ! | I don't know. Sorry! | zhuh nuh say PAH, day-zoh-LAY
+A | Pas de problème. Merci ! | No problem. Thank you! | pah duh proh-BLEM, mehr-SEE
+S | De rien ! | You're welcome! | duh RYAN
+? What is the woman looking for? :: the metro :: a bakery :: her phone
+? What do you ask her to do? :: speak more slowly :: speak English :: call later
+
+# s03 | Meeting someone new | z18 | It's your first evening class. A classmate sits next to you.
+A | Salut ! Je m'appelle Julie. Et toi ? | Hi! My name is Julie. And you? | sah-LÜ, zhuh mah-PEL zhü-LEE, ay TWAH
+S | Je m'appelle Sam. Enchanté ! | My name is Sam. Nice to meet you! | zhuh mah-PEL sam, ahn-shahn-TAY
+A | Tu habites où ? | Where do you live? | tü ah-BEET OO
+S | J'habite à Oshawa. Et toi ? | I live in Oshawa. And you? | zhah-BEET ah oh-shah-WAH, ay TWAH
+A | Moi, j'habite à Toronto. Tu parles bien français ! | I live in Toronto. You speak French well! | mwah zhah-BEET ah toh-rohn-TOH, tü parl BYAN frahn-SAY
+S | Merci ! J'apprends le français. | Thank you! I'm learning French. | mehr-SEE, zhah-prahn luh frahn-SAY
+? Where does Julie live? :: in Toronto :: in Oshawa :: in Montreal
+? What does Julie say about your French? :: You speak it well. :: You speak too fast. :: You need a teacher.
+
+# s04 | Picking up a child at daycare | z19 | You come to pick up your nephew, Léo, at the daycare.
+A | Bonjour ! Vous venez chercher qui ? | Hello! Who are you here to pick up? | bohn-ZHOOR, voo vuh-nay shehr-shay KEE
+S | Bonjour ! Je viens chercher Léo. | Hello! I'm here to pick up Léo. | bohn-ZHOOR, zhuh vyan shehr-shay lay-OH
+A | Vous êtes son père ? | Are you his father? | voo-ZET sohn PEHR
+S | Non, je suis son oncle. | No, I'm his uncle. | nohn, zhuh swee sohn-OHN-kluh
+A | Avez-vous une carte d'identité ? | Do you have a piece of ID? | ah-vay-VOO ün kart dee-dahn-tee-TAY
+S | Oui, voici ma carte. | Yes, here is my card. | WEE, vwah-SEE mah KART
+A | Merci. Léo a bien mangé aujourd'hui. | Thank you. Léo ate well today. | mehr-SEE, lay-OH ah byan mahn-ZHAY oh-zhoor-DWEE
+S | Merci beaucoup. À demain ! | Thank you very much. See you tomorrow! | mehr-see boh-KOO, ah duh-MAN
+? Who are you to Léo? :: his uncle :: his father :: his teacher
+? What does the woman ask to see? :: a piece of ID :: a phone number :: a ticket
+
+# s05 | Booking an appointment by phone | z25 | You call a hair salon.
+A | Salon Élégance, bonjour ! | Élégance Salon, hello! | sah-LOHN ay-lay-GAHNSS, bohn-ZHOOR
+S | Bonjour, je voudrais un rendez-vous, s'il vous plaît. | Hello, I'd like an appointment, please. | bohn-ZHOOR, zhuh voo-dreh uhn rahn-day-VOO seel voo PLEH
+A | Oui. Mardi à dix heures ? | Yes. Tuesday at ten o'clock? | WEE, mar-DEE ah deez UR
+S | Non, je travaille mardi. Jeudi, c'est possible ? | No, I work on Tuesday. Is Thursday possible? | nohn, zhuh trah-vye mar-DEE, zhuh-DEE seh poh-SEE-bluh
+A | Oui, jeudi à quinze heures trente. | Yes, Thursday at 3:30 p.m. | WEE, zhuh-DEE ah kanz ur TRAHNT
+S | C'est parfait. | That's perfect. | seh par-FEH
+A | C'est à quel nom ? | What name is it under? | seh-tah kel NOHN
+S | Sam. S, A, M. Merci ! | Sam. S, A, M. Thank you! | sam, ess ah em, mehr-SEE
+? When is the appointment? :: Thursday at 3:30 p.m. :: Tuesday at 10 a.m. :: Thursday at 5:30 p.m.
+? Why not Tuesday? :: You work that day. :: The salon is closed. :: It's too expensive.
+
+# s06 | At the café | z27 | You order at the counter in a small café in Quebec City.
+A | Bonjour ! Qu'est-ce que je vous sers ? | Hello! What can I get you? | bohn-ZHOOR, kess-kuh zhuh voo SEHR
+S | Bonjour, je voudrais un café et un muffin. | Hello, I would like a coffee and a muffin. | bohn-ZHOOR, zhuh voo-DREH uhn kah-FAY ay uhn muh-FEEN
+A | Un petit café ou un grand ? | A small coffee or a large one? | uhn puh-TEE kah-FAY oo uhn GRAHN
+S | Un grand, s'il vous plaît. | A large one, please. | uhn GRAHN seel voo PLEH
+A | Pour ici ou pour emporter ? | For here or to go? | poor ee-SEE oo poor ahn-por-TAY
+S | Pour emporter. C'est combien ? | To go. How much is it? | poor ahn-por-TAY, seh kohn-BYAN
+A | Sept dollars cinquante. | Seven dollars and fifty cents. | set doh-LAR san-KAHNT
+S | Par carte, merci. | By card, thank you. | par KART, mehr-SEE
+? What size is the coffee? :: large :: small :: medium
+? How much is it? :: $7.50 :: $6.50 :: $17.50
+
+# s07 | At the grocery store | z27 | You can't find the bread, so you ask an employee.
+S | Excusez-moi, où est le pain ? | Excuse me, where is the bread? | ex-kü-zay-MWAH, oo eh luh PAN
+A | Le pain est au fond, à gauche. | The bread is at the back, on the left. | luh PAN eh-toh FOHN, ah GOHSH
+S | Merci. Et le lait ? | Thank you. And the milk? | mehr-SEE, ay luh LEH
+A | À côté du fromage. | Next to the cheese. | ah koh-TAY dü froh-MAHZH
+S | Combien coûtent les pommes ? | How much are the apples? | kohn-BYAN koot lay PUM
+A | Quatre dollars le sac. | Four dollars a bag. | kat-ruh doh-LAR luh SAK
+S | C'est bon, merci ! | That's good, thank you! | seh BOHN, mehr-SEE
+? Where is the bread? :: at the back, on the left :: near the door :: next to the cheese
+? How much is a bag of apples? :: $4 :: $14 :: $40
+
+# s08 | Asking the way | z30 | You are looking for the train station.
+S | Excusez-moi, où est la gare ? | Excuse me, where is the train station? | ex-kü-zay-MWAH, oo eh lah GAR
+A | C'est tout près. Allez tout droit. | It's very close. Go straight ahead. | seh too PREH, ah-lay too DRWAH
+S | Tout droit, d'accord. | Straight ahead, okay. | too DRWAH, dah-KOR
+A | Après, tournez à droite à la banque. | Then turn right at the bank. | ah-PREH, toor-nay ah DRWAHT ah lah BAHNK
+S | À droite à la banque. C'est loin ? | Right at the bank. Is it far? | ah DRWAHT ah lah BAHNK, seh LWAN
+A | Non, cinq minutes à pied. | No, five minutes on foot. | nohn, sank mee-NÜT ah PYAY
+S | Merci beaucoup ! | Thank you very much! | mehr-see boh-KOO
+? Where do you turn right? :: at the bank :: at the station :: at the park
+? How long does it take? :: five minutes on foot :: fifteen minutes on foot :: five minutes by car
+
+# s09 | On the bus | z34 | You get on a bus and want to be sure it's the right one.
+S | Bonjour, est-ce que vous allez au centre-ville ? | Hello, do you go downtown? | bohn-ZHOOR, ess-kuh voo-zah-lay oh sahn-truh-VEEL
+A | Oui, montez ! | Yes, get on! | WEE, mohn-TAY
+S | Combien coûte un billet ? | How much is a ticket? | kohn-BYAN koot uhn bee-YEH
+A | Trois dollars soixante-quinze. | Three dollars and seventy-five cents. | trwah doh-LAR swah-sahnt-KANZ
+S | Je vais à la bibliothèque. C'est quel arrêt ? | I'm going to the library. Which stop is it? | zhuh VEH ah lah bee-blee-oh-TEK, seh kel ah-REH
+A | C'est le quatrième arrêt. | It's the fourth stop. | seh luh kat-ree-YEM ah-REH
+S | Parfait, merci ! | Perfect, thank you! | par-FEH, mehr-SEE
+? Where are you going? :: to the library :: to the bookstore :: to the hospital
+? How much is the ticket? :: $3.75 :: $3.65 :: $13.75
+
+# s10 | Visiting an apartment | z35 | You visit an apartment. The owner opens the door.
+A | Entrez ! C'est un quatre et demi. | Come in! It's a four and a half (two bedrooms). | ahn-TRAY, seh-tuhn kat-ray-duh-MEE
+S | C'est grand ! Il y a combien de chambres ? | It's big! How many bedrooms are there? | seh GRAHN, eel yah kohn-BYAN duh SHAHM-bruh
+A | Deux chambres. La cuisine est ici. | Two bedrooms. The kitchen is here. | duh SHAHM-bruh, lah kwee-ZEEN eh-tee-SEE
+S | Le loyer, c'est combien ? | How much is the rent? | luh lwah-YAY, seh kohn-BYAN
+A | Mille deux cents dollars par mois, chauffé. | Twelve hundred dollars a month, heating included. | meel duh sahn doh-LAR par MWAH, shoh-FAY
+S | Et l'électricité ? | And the electricity? | ay lay-lek-tree-see-TAY
+A | L'électricité n'est pas incluse. | Electricity is not included. | lay-lek-tree-see-TAY neh pah-zan-KLÜZ
+S | Merci. Je vais réfléchir. | Thank you. I'm going to think about it. | mehr-SEE, zhuh veh ray-flay-SHEER
+? What is included in the rent? :: heating :: electricity :: Internet
+? How much is the rent? :: $1,200 a month :: $1,020 a month :: $2,200 a month
+
+# s11 | First day at work | z33 | It's your first day at a restaurant. The manager welcomes you.
+A | Bonjour, bienvenue dans l'équipe ! | Hello, welcome to the team! | bohn-ZHOOR, byan-vuh-NÜ dahn lay-KEEP
+S | Merci ! Je suis content d'être ici. | Thank you! I'm happy to be here. | mehr-SEE, zhuh swee kohn-TAHN deh-truh ee-SEE
+A | Tu commences à neuf heures, et la pause est à midi. | You start at nine, and the break is at noon. | tü koh-MAHNSS ah nuh-VUR, ay lah POHZ eh-tah mee-DEE
+S | D'accord. Où est mon uniforme ? | Okay. Where is my uniform? | dah-KOR, oo eh mohn-ü-nee-FORM
+A | Il est dans le casier, derrière la porte. | It's in the locker, behind the door. | eel eh dahn luh kah-ZYAY, deh-RYEHR lah PORT
+S | À quelle heure est-ce que je finis ? | What time do I finish? | ah kel UR ess-kuh zhuh fee-NEE
+A | Tu finis à dix-sept heures. | You finish at 5 p.m. | tü fee-NEE ah dee-set UR
+S | Parfait, merci ! | Perfect, thank you! | par-FEH, mehr-SEE
+? When is the break? :: at noon :: at nine :: at 5 p.m.
+? Where is the uniform? :: in the locker behind the door :: in the kitchen :: on the table
+
+# s12 | Weather talk in the elevator | z36 | A co-worker gets into the elevator, covered in snow.
+A | Ouf ! Il neige encore ! | Phew! It's snowing again! | OOF, eel NEHZH ahn-KOR
+S | Oui, et il vente beaucoup. | Yes, and it's very windy. | WEE, ay eel VAHNT boh-KOO
+A | Demain, il va faire moins vingt. | Tomorrow it's going to be minus twenty. | duh-MAN, eel vah fehr mwan VAN
+S | Moins vingt ? Oh non ! | Minus twenty? Oh no! | mwan VAN, oh NOHN
+A | Mets ta tuque et tes gants ! | Put on your tuque and your gloves! | meh tah TÜK ay tay GAHN
+S | Oui, et mon gros manteau. | Yes, and my big coat. | WEE, ay mohn groh mahn-TOH
+? What will the temperature be tomorrow? :: −20 :: −10 :: 20
+? What does your co-worker tell you to wear? :: a tuque and gloves :: boots :: a raincoat
+
+# s13 | At the pharmacy | z37 | You have a cold and go to the pharmacy.
+A | Bonjour, je peux vous aider ? | Hello, can I help you? | bohn-ZHOOR, zhuh PUH voo-zay-DAY
+S | Oui, j'ai mal à la gorge. | Yes, I have a sore throat. | WEE, zhay mal ah lah GORZH
+A | Avez-vous de la fièvre ? | Do you have a fever? | ah-vay-VOO duh lah FYEH-vruh
+S | Non, mais je tousse un peu. | No, but I'm coughing a little. | nohn, meh zhuh TOOSS uhn PUH
+A | Prenez-vous des médicaments ? | Are you taking any medicine? | pruh-nay-VOO day may-dee-kah-MAHN
+S | Non, aucun. | No, none. | nohn, oh-KUHN
+A | D'accord. La pharmacienne va vous parler. | Okay. The pharmacist will talk to you. | dah-KOR, lah far-mah-SYEN vah voo par-LAY
+S | Merci beaucoup. | Thank you very much. | mehr-see boh-KOO
+? What hurts? :: your throat :: your head :: your back
+? Who will talk to you next? :: the pharmacist :: a doctor :: the cashier
+
+# s14 | At the clinic reception | z37 | You arrive at a walk-in clinic.
+A | Bonjour. Avez-vous un rendez-vous ? | Hello. Do you have an appointment? | bohn-ZHOOR, ah-vay-VOO uhn rahn-day-VOO
+S | Oui, à dix heures, avec la docteure Roy. | Yes, at ten, with Dr. Roy. | WEE, ah deez UR, ah-VEK lah dok-TUR RWAH
+A | Votre carte d'assurance maladie, s'il vous plaît. | Your health card, please. | voh-truh KART dah-sü-RAHNSS mah-lah-DEE seel voo PLEH
+S | Voilà. | Here you go. | vwah-LAH
+A | Quel est votre numéro de téléphone ? | What is your phone number? | kel eh voh-truh nü-may-ROH duh tay-lay-FUN
+S | C'est écrit sur ma carte. | It's written on my card. | seh-tay-KREE sür mah KART
+A | Parfait. Attendez dans la salle d'attente. | Perfect. Wait in the waiting room. | par-FEH, ah-tahn-DAY dahn lah sal dah-TAHNT
+S | D'accord, merci. | Okay, thank you. | dah-KOR, mehr-SEE
+? What time is the appointment? :: ten o'clock :: two o'clock :: six o'clock
+? What does the receptionist ask for? :: your health card :: your credit card :: a letter
+
+# s15 | Buying a winter coat | z38 | You need a warm coat before January.
+A | Bonjour ! Vous cherchez quelque chose ? | Hello! Are you looking for something? | bohn-ZHOOR, voo shehr-SHAY kel-kuh SHOHZ
+S | Oui, je cherche un manteau chaud. | Yes, I'm looking for a warm coat. | WEE, zhuh SHEHRSH uhn mahn-TOH SHOH
+A | Quelle taille ? | What size? | kel TYE
+S | Moyen. Est-ce que vous avez du noir ? | Medium. Do you have black? | mwah-YAN, ess-kuh voo-zah-vay dü NWAHR
+A | Oui, essayez celui-ci. Il est en solde. | Yes, try this one on. It's on sale. | WEE, ay-say-YAY suh-lwee-SEE, eel eh-tahn SULD
+S | Il est un peu trop petit. | It's a little too small. | eel eh-tuhn PUH troh puh-TEE
+A | Voici un grand. | Here is a large. | vwah-SEE uhn GRAHN
+S | Parfait, je le prends ! | Perfect, I'll take it! | par-FEH, zhuh luh PRAHN
+? What colour do you want? :: black :: blue :: red
+? What is wrong with the first coat? :: It's too small. :: It's too big. :: It's too expensive.
+
+# s16 | Weekend chat, Quebec style | z39 | A friend from Montreal talks to you the way people really speak.
+A | Salut ! T'as-tu passé une belle fin de semaine ? | Hi! Did you have a nice weekend? | sah-LÜ, tah-tü pah-SAY ün bel fan duh suh-MEN
+S | Oui ! J'ai magasiné, pis j'ai regardé un film. | Yes! I went shopping, then I watched a movie. | WEE, zhay mah-gah-zee-NAY, pee zhay ruh-gar-DAY uhn FEELM
+A | Cool ! Moi, chu allé patiner avec ma blonde. | Cool! I went skating with my girlfriend. | KOOL, mwah shü-ah-LAY pah-tee-NAY ah-VEK mah BLOHND
+S | C'est le fun, ça ! | That's fun! | seh luh FUN, SAH
+A | On soupe ensemble vendredi ? | Shall we have supper together on Friday? | ohn SOOP ahn-SAHM-bluh vahn-druh-DEE
+S | Oui, bonne idée ! À quelle heure ? | Yes, good idea! What time? | WEE, bun ee-DAY, ah kel UR
+A | Vers six heures, chez nous. | Around six, at our place. | vehr seez UR, shay NOO
+S | Parfait, à vendredi ! | Perfect, see you Friday! | par-FEH, ah vahn-druh-DEE
+? What does "ma blonde" mean in Quebec? :: my girlfriend :: my blond hair :: my beer
+? When is the supper? :: Friday around six :: Friday at eight :: this weekend

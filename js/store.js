@@ -38,6 +38,10 @@ function blank() {
     // Start from zero (v3)
     path: null,               // null/'zero' = starting from zero, 'some' = already knows some French
     zero: {},                 // lessonId -> {date, right, of}
+    scenes: {},               // sceneId -> {date, right, of, role}
+    build: {},                // sentence block id -> {date, right, of}
+    feed: {},                 // feed card key -> {date, n, know}
+    ear: {},                  // hands-free lesson id -> {date, n}
     stage2At: null,           // day the full TCF plan opened
   };
 }
@@ -96,7 +100,7 @@ export function merge(a, b) {
   const aNewer = (a.updatedAt || 0) >= (b.updatedAt || 0);
   const out = structuredClone(aNewer ? a : b);
   const other = aNewer ? b : a;
-  for (const k of ['cards', 'newIntro', 'done', 'mistakes', 'days', 'mocks', 'phrases', 'myWords', 'grammar', 'drills', 'shadow', 'repeat', 'zero']) out[k] ||= {};
+  for (const k of ['cards', 'newIntro', 'done', 'mistakes', 'days', 'mocks', 'phrases', 'myWords', 'grammar', 'drills', 'shadow', 'repeat', 'zero', 'scenes', 'ear', 'build', 'feed']) out[k] ||= {};
   out.writings ||= [];
   // cards: keep the one reviewed most recently
   for (const [k, c] of Object.entries(other.cards || {})) {
@@ -123,7 +127,7 @@ export function merge(a, b) {
   for (const [k, v] of Object.entries(other.phrases || {})) out.phrases[k] = out.phrases[k] ? later(out.phrases[k], v, 'date') : v;
   if (!out.placement && other.placement) out.placement = other.placement;
   // Version 2: keep whichever record is newer; never drop one that only the other device has.
-  for (const k of ['myWords', 'grammar', 'shadow', 'repeat', 'zero']) for (const [id, v] of Object.entries(other[k] || {})) out[k][id] = out[k][id] ? later(out[k][id], v, 'date') : v;
+  for (const k of ['myWords', 'grammar', 'shadow', 'repeat', 'zero', 'scenes', 'ear', 'build', 'feed']) for (const [id, v] of Object.entries(other[k] || {})) out[k][id] = out[k][id] ? later(out[k][id], v, 'date') : v;
   for (const [id, v] of Object.entries(other.drills || {})) {
     const m = out.drills[id];
     if (!m) out.drills[id] = v;

@@ -1,5 +1,6 @@
 // Loads all study content listed in data/manifest.json.
 // New content batches are added by dropping new files into data/ and listing them in the manifest.
+import { setClips } from './speech.js';
 export const C = { words: [], packs: [], listening: [], reading: [], mocks: [], placement: null, speaking: null, writing: null, byId: {}, v2: {} };
 
 async function get(path) {
@@ -55,6 +56,7 @@ async function loadV2(list) {
   }
   const g = C.v2.glossary?.entries || {};
   C.gloss = g;
+  setClips(C.v2.clips?.files);
   for (const w of C.words) {
     const head = w.fr.split('—')[0].trim().toLowerCase();
     if (!head.includes(' ') && !g[head]) g[head] = { lemma: head, en: w.en.split('—')[0].trim() };

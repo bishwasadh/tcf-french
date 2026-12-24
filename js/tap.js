@@ -5,6 +5,7 @@ import { state, save, today } from './store.js';
 import { C } from './content.js';
 import { speak, stop, voiceStatus } from './speech.js';
 import { esc, toast } from './ui.js';
+import { pronHtml } from './say.js';
 
 const ELISION = /^(?:l|d|j|m|t|s|n|c|qu|jusqu|lorsqu|puisqu|quoiqu)['’]/i;
 const clean = w => w.toLowerCase().replace(/’/g, "'").replace(/^[^\p{L}]+|[^\p{L}'-]+$/gu, '');
@@ -50,6 +51,7 @@ function show(word, sentence) {
   sheet = document.createElement('div');
   sheet.className = 'sheet'; sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-label', 'Word meaning');
   sheet.innerHTML = `<div class="spread"><div><b lang="fr" style="font-size:1.25rem">${esc(word)}</b>${L.lemma && L.lemma !== clean(word) ? ` <span class="muted small">(${esc(L.lemma)})</span>` : ''}</div><button class="ghost" data-x aria-label="Close">✕</button></div>
+    ${pronHtml(L.form)}
     ${L.en ? `<div style="font-size:1.1rem;margin:4px 0">${esc(L.en)}</div>` : `<div class="muted small">Not in the word list yet. You can still save it and type the meaning.</div><input type="text" id="tapEn" placeholder="Meaning in English (optional)" style="margin-top:6px">`}
     ${sentence ? `<div class="small muted" style="margin-top:6px" lang="fr">“${esc(sentence)}”</div>` : ''}
     <div class="row" style="margin-top:10px"><button data-say>🔊 Hear it</button><button class="primary grow" data-save ${saved ? 'disabled' : ''}>${saved ? '✓ In My words' : '＋ Save to My words'}</button></div>
@@ -98,7 +100,7 @@ export function playRecording(a, fallback) {
 // The whole card is read by the phone voice (so you also hear le / la); a one-word card uses the real recording.
 export function playWord(w, rate) {
   const text = sayText(w.fr); const a = recording(w.fr);
-  const tts = () => speak(text, { accent: 'fr', rate });
+  const tts = () => speak(text, { rate });
   try { cur?.pause(); } catch { }
   if (a && (bare(w.fr) === text || voiceStatus() === 'none')) playRecording(a, tts); else tts();
 }

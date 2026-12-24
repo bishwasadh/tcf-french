@@ -1,0 +1,58 @@
+// Everyday scenes in Canada. Listen with the English → two quick questions → play your part (speaking is optional).
+import { state, save, today, dayRec, bump } from './store.js';
+import { C } from './content.js';
+import { speak, stop } from './speech.js';
+import { $, esc, render, onLeave, shuffle } from './ui.js';
+import { pronHtml, wordByWord, wireWords, speakPanel } from './say.js';
+import { openScenes, nextScene, lessonDone } from './learn.js';
+import { zeroLessons } from './path.js';
+
+const view = () => $('#view'); const opt = { back: '#/scene', tab: 'practice' };
+export function screenScene(id) {
+  const all = C.v2.scenes?.scenes || []; const s = all.find(x => x.id === id);
+  if (!s) {
+    const open = new Set(openScenes()), nx = nextScene();
+    render('Scenes in Canada', `<section class="lead"><h2>Short talks from daily life</h2><p>First you listen, with the English under every line. Then you can play your part.</p>${nx ? `<a class="btn primary wide startbtn" href="#/scene/${nx.id}">${esc(nx.title)}</a>` : ''}</section>
+      <ul class="rows">${all.map(x => { const d = state.scenes[x.id], ok = open.has(x); return `<li>${ok ? `<a class="zrow" href="#/scene/${x.id}">` : '<div class="zrow off">'}<span class="znum ${d ? 'ok' : ''}">${d ? '✓' : ok ? '' : '🔒'}</span><span class="grow">${esc(x.title)}<span class="small muted sub">${ok ? esc(x.where) : `Opens after lesson ${zeroLessons().findIndex(l => l.id === x.after) + 1}`}</span></span>${ok ? '</a>' : '</div>'}</li>`; }).join('')}</ul>`, { back: '#/practice', tab: 'practice' }); return;
+  }
+  if (!lessonDone(s.after)) { location.hash = '#/scene'; return; }
+  let run = 0, off = null, en = true; const rate = () => Math.min(state.settings.rate, .9);
+  onLeave(() => { run++; stop(); if (off) off(); });
+  const listenStep = () => {
+    render(s.title, `<section class="lead"><p>${esc(s.where)}</p><div class="row"><button class="primary grow" id="play">▶ Play the talk</button><button id="en">${en ? 'Hide' : 'Show'} English</button></div></section>
+      <div class="chat">${s.lines.map((l, k) => `<button class="bub ${l.who === 'S' ? 'me' : ''}" data-l="${k}"><b lang="fr">${esc(l.fr)}</b>${en ? `<span>${esc(l.en)}</span>` : ''}${pronHtml(l.fr, l.pron)}</button>`).join('')}</div>
+      <p class="small muted">Your lines are on the right. Tap a line to hear it again.</p><button class="primary wide startbtn" id="nx">I listened, next</button>`, opt);
+    const mark = k => view().querySelectorAll('.bub').forEach((b, j) => b.classList.toggle('now', j === k));
+    $('#en').onclick = () => { run++; stop(); en = !en; listenStep(); };
+    $('#play').onclick = async () => { const me = ++run; stop(); for (let k = 0; k < s.lines.length; k++) { if (me !== run) return; mark(k); view().querySelectorAll('.bub')[k]?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); await speak(s.lines[k].fr, { rate: rate() }); await new Promise(r => setTimeout(r, 450)); } if (me === run) mark(-1); };
+    view().querySelectorAll('[data-l]').forEach(b => b.onclick = () => { run++; stop(); mark(+b.dataset.l); speak(s.lines[+b.dataset.l].fr, { rate: .7 }).then(() => b.classList.remove('now')); });
+    $('#nx').onclick = () => { run++; stop(); quiz(0, 0); };
+  };
+  const quiz = (k, right) => {
+    const q = s.quiz[k]; if (!q) return play(0, right);
+    const ch = shuffle(q.ch);
+    render(s.title, `<h2 class="zq">${esc(q.q)}</h2><div class="choices">${ch.map((c, j) => `<button class="choice" data-c="${j}">${esc(c)}</button>`).join('')}</div>`, opt);
+    view().querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
+      const ok = ch[+b.dataset.c] === q.ch[0]; view().querySelectorAll('[data-c]').forEach((x, j) => { x.disabled = true; if (ch[j] === q.ch[0]) x.classList.add('right'); else if (x === b) x.classList.add('wrong'); });
+      view().insertAdjacentHTML('beforeend', `<button class="primary wide startbtn" id="nx">${ok ? 'Correct, next' : 'Next'}</button>`); $('#nx').onclick = () => quiz(k + 1, right + (ok ? 1 : 0));
+    });
+  };
+  const play = (k, right) => {
+    if (off) { off(); off = null; }
+    const l = s.lines[k]; if (!l) return done(right, true);
+    const mine = l.who === 'S';
+    render(s.title, `<p class="muted">${mine ? 'Your turn. Say this line, or just listen.' : 'They say:'}</p><section class="learncard"><div class="zword" lang="fr">${esc(l.fr)}</div><div class="zen">${esc(l.en)}</div>${pronHtml(l.fr, l.pron)}
+      <div class="row hearrow"><button class="${mine ? '' : 'primary'}" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button></div>${mine ? '<div id="sp"></div>' : ''}${wordByWord(l.fr)}</section>
+      <div class="navrow"><button id="sk">Finish here</button><button class="primary grow" id="nx">Next line</button></div>`, opt);
+    $('#hear').onclick = () => speak(l.fr, { rate: rate() }); $('#slow').onclick = () => speak(l.fr, { rate: .55 }); wireWords(view());
+    if (mine) off = speakPanel($('#sp'), l); else speak(l.fr, { rate: rate() });
+    $('#nx').onclick = () => { stop(); play(k + 1, right); }; $('#sk').onclick = () => done(right, false);
+  };
+  const done = (right, role) => {
+    stop(); if (off) { off(); off = null; }
+    state.scenes[s.id] = { date: today(), right, of: s.quiz.length, role: role || !!state.scenes[s.id]?.role }; dayRec(); bump('scenes'); if (role) bump('speaking'); save();
+    const nx = nextScene();
+    render(s.title, `<section class="lead center"><div class="bigicon">🎉</div><h2>Scene finished</h2><p>${right} of ${s.quiz.length} questions right.</p></section>${nx ? `<a class="btn primary wide startbtn" href="#/scene/${nx.id}">Next: ${esc(nx.title)}</a>` : ''}<a class="btn wide" style="margin-top:8px" href="#/today">Back to today</a>`, opt);
+  };
+  listenStep();
+}

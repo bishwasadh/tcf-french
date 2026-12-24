@@ -37,6 +37,30 @@ if d:
         for q in x['quiz']:
             if len(set(q['ch'])) != len(q['ch']) or len(q['ch']) < 2: problems.append(f'zero {x["id"]}: bad quiz question "{q["q"]}"')
 
+# Version 4 files
+CL = (load('clips.json') or {}).get('files', {}); PH = load('phon.json') or {'w': {}, 't': {}}
+Zids = [x['id'] for x in (load('zero.json') or {'lessons': []})['lessons']]
+def said(t, where):
+    if t not in CL or not os.path.exists(os.path.join(ROOT, 'data', 'audio', CL[t])): problems.append(f'{where}: no backup sound for "{t}"')
+    if not PH['t'].get(t) and t not in PH['w']: problems.append(f'{where}: no Nepali for "{t}"')
+d = load('scenes.json')
+if d:
+    count('scenes', d['scenes'], 16); ids(d['scenes'], 'scenes')
+    for x in d['scenes']:
+        if x['after'] not in Zids: problems.append(f'scene {x["id"]}: unknown lesson')
+        for l in x['lines']: need(l, ['who', 'fr', 'en', 'pron'], f'scene {x["id"]}'); said(l['fr'], f'scene {x["id"]}')
+d = load('blocks.json')
+if d:
+    count('sentence blocks', d['blocks'], 19); ids(d['blocks'], 'blocks')
+    for b in d['blocks']:
+        if b['after'] not in Zids: problems.append(f'block {b["id"]}: unknown lesson')
+        for f in b['f']:
+            for p in b['p']: said(f[0].replace('{}', p[0]), f'block {b["id"]}')
+d = load('quebec.json')
+if d:
+    count('Quebec words', d['words'], 20)
+    for x in d['words']: need(x, ['fr', 'en', 'note'], 'quebec'); said(x['fr'], 'quebec')
+
 d = load('grammar.json')
 if d:
     L = d['lessons']; ids(L, 'grammar'); count('grammar lessons', L, 40)
