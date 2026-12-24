@@ -72,7 +72,7 @@ au revoir | goodbye | oh ruh-VWAHR
 
 # z05 | 1. Alphabet and sounds | Accents: é, è, ê, ç | sound
 > The little marks on letters are called accents. They are not decoration. They tell you how to say the letter.
-> é = "ay" (mouth closed, smiling). è and ê = "eh" (mouth more open). ç = always "s". On a, i, o and u, an accent like à, î, ô or ù changes the sound very little or not at all.
+> é = "ay" (mouth closed, smiling). è and ê = "eh" (mouth more open). ç = always "s". On other letters, like à, î, ô or ù, the accent often changes the sound only a little. The recording always shows you.
 > Two dots, as in Noël, mean "say this letter separately": no-EL.
 été | summer | ay-TAY | Two é, two "ay" sounds.
 café | coffee, café | kah-FAY
@@ -88,7 +88,7 @@ très | very | TREH
 
 # z06 | 1. Alphabet and sounds | Vowel teams: ou, oi, au, eu | sound
 > In French, two or three vowels together often make one single sound. Learn these and you can read thousands of words.
-> ou = "oo". oi = "wah". au and eau = "oh". ai = "eh". eu = "uh" with round lips.
+> ou = "oo". oi = "wah". au and eau = "oh". ai = "eh" (at the end of some words, like j'ai, it is "ay"). eu = "uh" with round lips.
 > The u alone is a sound English doesn't have: say "ee" and round your lips.
 rouge | red | ROOZH | ou = oo
 vous | you (polite, or several people) | VOO | ou = oo
@@ -105,7 +105,7 @@ rue | street | RÜ | Say "ree" with your lips in a circle.
 
 # z07 | 1. Alphabet and sounds | Nose sounds: an, on, in | sound
 > When a vowel comes before n or m, French often sends the sound through the nose, and you don't close your mouth for the n. This makes French sound French.
-> an / en = "ahn". on = "ohn". in / ain / un = close to "an" in the English word "can't", through the nose.
+> an / en = "ahn". on = "ohn". in / ain = close to "an" in the English word "can't", through the nose. un = "uh" through the nose. In Quebec you hear the difference clearly.
 > To feel it: say "song" slowly and stop before the "g".
 France | France | FRAHNSS
 enfant | child | ahn-FAHN | en and an are the same sound.
@@ -128,10 +128,10 @@ petit | small | puh-TEE | Silent t.
 hôtel | hotel | oh-TEL | Silent h.
 avec | with | ah-VEK | C is pronounced.
 les amis | the friends | lay-zah-MEE | The s wakes up and sounds like z.
-montagne | mountain | mohn-TAN-yuh | gn = ny, as in canyon.
+montagne | mountain | mohn-TANY | gn = ny, as in canyon.
 chat | cat | SHAH | ch = sh. Silent t.
 quatre | four | KAT-ruh | qu = k.
-famille | family | fah-MEE | ille usually = "ee-yuh".
+famille | family | fah-MEEY | ille here = "ee" with a quick y at the end.
 ? How do you say the h in "hôtel"? :: you don't, it is silent :: like in "house" :: like "k"
 ? "ch" in French sounds like… :: sh :: ch in "chair" :: k
 ? Why does the s in "les amis" sound like z? :: because the next word starts with a vowel :: because it is a question :: it is a mistake
@@ -308,9 +308,9 @@ les grands-parents | the grandparents | lay grahn-pah-RAHN
 ? "le fils" is… :: the son :: the daughter :: the girl
 
 # z20 | 3. About me | Jobs
-> To say your job in French, leave out the "a": je suis cuisinier (I am cook). Many jobs have a masculine and a feminine form.
+> To say your job in French, leave out the "a": je suis cuisinier (word for word “I am cook”). Many jobs have a masculine and a feminine form.
 je travaille | I work | zhuh trah-VYE
-un employé / une employée | an employee | ahn-plwah-YAY
+un employé / une employée | an employee | uhn ahn-plwah-YAY, ün ahn-plwah-YAY
 un étudiant | a student (male) | uhn-ay-tü-DYAHN
 une étudiante | a student (female) | ün ay-tü-DYAHNT | Now you hear the t.
 un cuisinier | a cook (male) | uhn kwee-zee-NYAY
@@ -324,7 +324,7 @@ le travail | the work, the job | luh trah-VYE
 
 # z21 | 3. About me | Days of the week
 > Days have no capital letter in French. The week starts on Monday. Six of the seven days end in "-di", which means "day".
-> "Le lundi" means every Monday. "Lundi" alone means this Monday.
+> "Le lundi" means every Monday. "Lundi" alone means one Monday, usually the one coming or the one just past.
 lundi | Monday | luhn-DEE
 mardi | Tuesday | mar-DEE
 mercredi | Wednesday | mehr-kruh-DEE
@@ -488,7 +488,7 @@ derrière | behind | deh-RYEHR
 ? "Tout droit" means… :: straight ahead :: turn right :: right here
 
 # z31 | 4. Daily life | Everyday verbs
-> Most French verbs end in -er, and they all work the same way. Take off -er and add: je -e, tu -es, il/elle -e, nous -ons, vous -ez, ils/elles -ent.
+> Most French verbs end in -er, and nearly all of them work the same way (aller, to go, is special). Take off -er and add: je -e, tu -es, il/elle -e, nous -ons, vous -ez, ils/elles -ent.
 > Happy surprise: -e, -es and -ent are all silent. So "je parle", "tu parles" and "ils parlent" sound the same.
 parler | to speak | par-LAY
 je parle | I speak | zhuh PARL

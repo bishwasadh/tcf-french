@@ -161,7 +161,7 @@ S | D'accord, merci. | Okay, thank you. | dah-KOR, mehr-SEE
 A | Bonjour ! Vous cherchez quelque chose ? | Hello! Are you looking for something? | bohn-ZHOOR, voo shehr-SHAY kel-kuh SHOHZ
 S | Oui, je cherche un manteau chaud. | Yes, I'm looking for a warm coat. | WEE, zhuh SHEHRSH uhn mahn-TOH SHOH
 A | Quelle taille ? | What size? | kel TYE
-S | Moyen. Est-ce que vous avez du noir ? | Medium. Do you have black? | mwah-YAN, ess-kuh voo-zah-vay dü NWAHR
+S | Moyenne. Est-ce que vous avez du noir ? | Medium. Do you have black? | mwah-YEN, ess-kuh voo-zah-vay dü NWAHR
 A | Oui, essayez celui-ci. Il est en solde. | Yes, try this one on. It's on sale. | WEE, ay-say-YAY suh-lwee-SEE, eel eh-tahn SULD
 S | Il est un peu trop petit. | It's a little too small. | eel eh-tuhn PUH troh puh-TEE
 A | Voici un grand. | Here is a large. | vwah-SEE uhn GRAHN

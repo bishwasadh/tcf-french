@@ -171,7 +171,7 @@ f: Est-ce qu'il faut {} ? | Do we have to {}?
 p: attendre | wait
 p: signer ici | sign here
 p: payer maintenant | pay now
-p: réserver | book ahead
+p: réserver | make a reservation
 ## b19 | z40 | Say what you think
 why: Que joins two sentences, like “that” in English. This is how you start giving your opinion, which is what the exam asks you to do later.
 f: Je pense que {}. | I think {}.
