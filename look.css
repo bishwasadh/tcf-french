@@ -308,3 +308,6 @@ body[data-page=today]:not(.sub) .tabs{background:#24265c}
 .line-map .mini a,.line-map .mini>div{position:relative;display:flex;align-items:center;gap:14px;min-height:46px;padding:4px 0 4px 6px} .line-map .mini .stn{width:16px;height:16px;border-width:4px;margin:0 4px} .line-map .mini .grow{font-weight:400} .line-map .mini>div{color:var(--muted)}
 .kindof{display:inline-flex;align-items:center;gap:6px;white-space:nowrap} .kindof .i{width:18px;height:18px} .line-map.u5{--ln:#c3a2ff} .line-map .nx .kindof{display:none}
 .choices.big.cap .choice::first-letter{text-transform:uppercase} .s5 .lab b{font-size:.92rem}
+/* The road is always an evening picture, so its buttons stay light in the light theme too. */
+body[data-page=today]:not(.sub) .find{color:#fff;background:rgba(255,255,255,.16)}
+body[data-page=today]:not(.sub) .tabs a{color:#c3c4ea} body[data-page=today]:not(.sub) .tabs a.on{color:#ff9a45}
