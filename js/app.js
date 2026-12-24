@@ -15,6 +15,7 @@ import { screenEar, screenChallenge, challengeOpen } from './ear.js';
 import { screenFeed } from './feed.js';
 import { nextBlock, nextScene, nextEar, markMissed, markKnown, missedNow, missedOpen, roundsOf } from './learn.js';
 import { TOOLS, toolOpen, dailyTool, screenAnswer, screenDictation, screenPairs, screenMissed, screenFirstText, screenQuickTest } from './practice.js';
+import { screenCharts } from './charts.js';
 import { recordBox } from './recbox.js';
 import { pronHtml, speedHtml, speakPanel, wordByWord, wireWords } from './say.js';
 import { initIcons } from './icons.js';
@@ -22,7 +23,7 @@ import { sceneHtml, trainHtml } from './art.js';
 import { stage, fromZero, zeroLessons, zeroDone, nextZero, a1Done, NEED, practicePool } from './path.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.2.1';
+const VERSION = '5.3.0';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -281,7 +282,7 @@ function screenPractice() {
   const group = (t, h) => (h ? `<section class="group"><h3>${t}</h3><ul class="rows">${h}</ul></section>` : '');
   const openOf = k => items[k].filter(x => x.open).map(x => x.html).join('');
   const later = Object.values(items).flat().filter(x => !x.open); const no = id => zeroLessons().findIndex(l => l.id === id) + 1;
-  const course = row('#/zero', '🔤', 'Beginner course', fromZero() || zeroDone() ? `${zeroDone()} of ${zeroLessons().length} lessons` : 'Sounds, first words, first sentences', 'grammar');
+  const course = row('#/zero', '🔤', 'Beginner course', fromZero() || zeroDone() ? `${zeroDone()} of ${zeroLessons().length} lessons` : 'Sounds, first words, first sentences', 'grammar') + row('#/charts', '🔤', 'Charts to tap and hear', 'Alphabet, vowels, small grammar tables', 'reading');
   const test = row('#/quicktest', '🎯', 'Short timed test', lastOf('test') || '12 questions in 15 minutes', 'mock') + row('#/mock', '📝', 'Full mock test', 'All 4 parts, with the real TCF Canada times', 'mock');
   const words = row('#/missed', '🔁', 'Words you miss', miss ? `${miss} to practise` : missedOpen().length ? 'Done for today' : 'Words you get wrong come here', 'words') + row('#/wordlist', '🃏', 'All words', `${C.words.length} words`, 'words');
   const exam = group('Exam skills', row('#/listening', '🎧', 'Listening', `${doneL} of ${C.listening.length} done`, 'listening') + row('#/reading', '📖', 'Reading', `${doneR} of ${C.reading.length} done`, 'reading') + row('#/questions', '🗣️', 'Speaking questions', 'Record your answer, tasks 1, 2 and 3', 'speaking') + row('#/writing', '✍️', 'Writing', 'Tasks 1, 2 and 3 with word counter', 'writing') + row('#/mistakes', '📒', 'Mistake notebook', `${Object.values(state.mistakes).filter(m => !m.fixed).length} to fix`, 'writing'))
@@ -843,7 +844,7 @@ const routes = {
   feed: screenFeed, build: screenBuild, scene: screenScene, ear: screenEar, challenge: screenChallenge, road: screenRoad,
   answer: screenAnswer, dictation: screenDictation, pairs: screenPairs, missed: screenMissed, firsttext: screenFirstText, quicktest: screenQuickTest,
   zero: id => (id ? Z.screenZeroLesson(id) : Z.screenZero()),
-  grammar: V2.screenGrammar, lesson: V2.screenLesson, drills: DR.screenDrills, drill: DR.screenDrill,
+  charts: screenCharts, grammar: V2.screenGrammar, lesson: V2.screenLesson, drills: DR.screenDrills, drill: DR.screenDrill,
   real: V2.screenReal, shadow: V2.screenShadow, repeat: V2.screenRepeat, questions: V2.screenQuestions, record: V2.screenRecord,
 };
 function route() {

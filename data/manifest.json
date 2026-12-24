@@ -51,6 +51,7 @@
   "blocks": "data/v2/blocks.json",
   "first-texts": "data/v2/first-texts.json",
   "quebec": "data/v2/quebec.json",
-  "voices": "data/v2/voices.json"
+  "voices": "data/v2/voices.json",
+  "human": "data/v2/human.json"
  }
 }
