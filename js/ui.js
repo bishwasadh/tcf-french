@@ -17,7 +17,7 @@ export function render(title, html, { back = null, tab = null } = {}) {
   document.querySelector('.fbar')?.remove(); document.body.classList.remove('hasbar');
   $('#title').textContent = title;
   const b = $('#backBtn'); b.hidden = !back; b.onclick = () => { location.hash = back; };
-  document.body.classList.toggle('focus', FOCUS.test(location.hash) || (location.hash === '#/quicktest' && document.body.dataset.mode === 'exam')); document.body.classList.toggle('sub', !!back);
+  document.body.classList.toggle('focus', FOCUS.test(location.hash) || (location.hash === '#/quicktest' && document.body.dataset.mode === 'exam')); document.body.classList.toggle('sub', !!back); document.body.dataset.page = back ? '' : tab || '';
   $('#view').innerHTML = html;
   document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === tab));
   window.scrollTo(0, 0);
