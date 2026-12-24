@@ -26,7 +26,7 @@ def texts():
     out = {}
     for t in T:
         k = plain(t)
-        if len(k) > 1 + (k not in 'àay') and (k not in out or (out[k][0].islower() and t[0].isupper() and t[-1] in '.!?')): out[k] = t
+        if (len(k) > 1 or k in 'àay') and k and (k not in out or (out[k][0].islower() and t[0].isupper() and t[-1] in '.!?')): out[k] = t
     return out
 ALL = texts(); KEYS = list(ALL)[SH[0] - 1::SH[1]][:A.limit or None]
 name = lambda k: hashlib.md5(k.encode()).hexdigest()[:12]
