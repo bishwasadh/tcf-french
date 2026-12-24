@@ -16,7 +16,7 @@ for(let g=0;g<3000;g++){if($('.bigicon'))break;const nxt=$('#next');if(nxt){nxt.
 if(!$('.bigicon'))bad.push('never ended');return {st,bad}}"""
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path='/usr/bin/google-chrome')
-    p=page(b,ms=1);p.goto(U);p.wait_for_selector('.now')
+    p=page(b,{'v':1,'settings':{'theme':'auto','rate':.9,'newPerDay':10,'teacher':'device'}},ms=1);p.goto(U);p.wait_for_selector('.now')
     tot={}
     for l in Z:
         r=p.evaluate(JS_LESSON,[l['id'],True])

@@ -1,0 +1,94 @@
+"""Makes the woman's and the man's clips for every word and sentence in the app. Stop and start it any time: finished clips are kept.
+  python make_clips.py WORKDIR            makes and checks everything, writes WORKDIR/report.json
+  python make_clips.py WORKDIR --pack     writes data/voice/{w,m}/*.mp3 and data/v2/voices.json from the clips that passed
+Voice: VoxCPM2 (openbmb/VoxCPM2, Apache 2.0). ref/ holds two Common Voice speakers (CC0). Checker: Whisper large-v3-turbo.
+Needs: voxcpm soundfile numpy num2words transformers imageio-ffmpeg, and torch with CUDA (a processor alone is very slow)."""
+import argparse, difflib, hashlib, json, os, re, subprocess, sys, time, unicodedata
+import numpy as np, soundfile as sf
+H = os.path.dirname(os.path.abspath(__file__)); R = os.path.dirname(os.path.dirname(H))
+J = lambda f: json.load(open(os.path.join(R, f), encoding='utf-8'))
+ap = argparse.ArgumentParser(); ap.add_argument('work'); ap.add_argument('--pack', action='store_true'); ap.add_argument('--limit', type=int, default=0)
+ap.add_argument('--voices', default='w,m'); ap.add_argument('--takes', type=int, default=7); ap.add_argument('--vox', default='openbmb/VoxCPM2'); ap.add_argument('--asr', default='openai/whisper-large-v3-turbo')
+A = ap.parse_args(); os.makedirs(A.work, exist_ok=True); REP = os.path.join(A.work, 'report.json')
+clean = lambda t: re.sub(r'\s*/\s*', ', ', re.sub(r'\(.*?\)', '', t.split('—')[0]).replace('…', '')).strip()   # same as sayText() in js/tap.js
+plain = lambda t: re.sub(r'\s*[.!…]+\s*$', '', t.lower().replace('’', "'")).strip()                              # same as plain() in js/speech.js
+def texts():
+    Z = J('data/v2/zero.json')['lessons']
+    T = [i.get('say') or clean(i['fr']) for l in Z if l.get('kind') != 'letter' for i in l['items']] + [x['fr'] for s in J('data/v2/scenes.json')['scenes'] for x in s['lines']] \
+      + [y for b in J('data/v2/blocks.json')['blocks'] for f in b['f'] for p in b['p'] for y in (f[0].replace('{}', p[0]), p[0])] + [x['fr'] for x in J('data/v2/quebec.json')['words']] \
+      + [re.sub(r'^le/la\s', '', clean(x['fr'])) for x in J('data/words.json')['words']] + [i['ex'][0] for l in Z for i in l['items'] if i.get('ex')]
+    out = {}
+    for t in T:
+        k = plain(t)
+        if k and (k not in out or (out[k][0].islower() and t[0].isupper() and t[-1] in '.!?')): out[k] = t
+    return out
+ALL = texts(); KEYS = list(ALL)[:A.limit or None]
+name = lambda k: hashlib.md5(k.encode()).hexdigest()[:12]
+wav = lambda v, k: os.path.join(A.work, v, name(k) + '.wav')
+rep = json.load(open(REP, encoding='utf-8')) if os.path.exists(REP) else {}
+def save(): json.dump(rep, open(REP + '.tmp', 'w', encoding='utf-8'), ensure_ascii=False, indent=0); os.replace(REP + '.tmp', REP)
+
+if A.pack:
+    import imageio_ffmpeg; FF = imageio_ffmpeg.get_ffmpeg_exe(); O = J('data/v2/voices.json') if os.path.exists(os.path.join(R, 'data/v2/voices.json')) else {}
+    O['credit'] = 'Two computer voices, made with VoxCPM2 (OpenBMB, Apache 2.0) from recordings that anonymous Canadian speakers gave to Mozilla Common Voice (CC0).'
+    for v in ('w', 'm'):
+        d = f'data/voice/{v}/'; os.makedirs(os.path.join(R, d), exist_ok=True); F = {t: n for t, n in O.get(v, {}).get('files', {}).items() if t[0] == '~'}
+        for k, t in ALL.items():
+            r = rep.get(v + '|' + k)
+            if not (r and r['ok']): continue
+            a, sr = sf.read(wav(v, k)); a = a * min(10 ** ((-19 - 20 * np.log10(np.sqrt((a[np.abs(a) > .01] ** 2).mean()) + 1e-9)) / 20), .84 / np.abs(a).max())
+            a = np.concatenate([np.zeros(int(sr * .06)), a, np.zeros(int(sr * .08))]); q = os.path.join(A.work, 'pack.wav'); sf.write(q, a, sr)
+            b = subprocess.run([FF, '-loglevel', 'error', '-i', q, '-af', 'highpass=f=60', '-ar', '44100', '-ac', '1', '-b:a', '64k', '-f', 'mp3', '-'], capture_output=True, check=True).stdout
+            n = hashlib.md5(b).hexdigest()[:10] + '.mp3'; F[t] = n; open(os.path.join(R, d, n), 'wb').write(b)
+        for f in set(os.listdir(os.path.join(R, d))) - set(F.values()): os.remove(os.path.join(R, d, f))   # only this tool writes here
+        O[v] = {'dir': d, 'files': F}; print(v, len(F), 'clips')
+    json.dump(O, open(os.path.join(R, 'data/v2/voices.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':')); sys.exit()
+
+import torch
+from num2words import num2words
+from transformers import pipeline
+from voxcpm import VoxCPM
+GPU = torch.cuda.is_available(); print('graphics card:', torch.cuda.get_device_name(0) if GPU else 'none', '| texts', len(KEYS), flush=True)
+vox = VoxCPM.from_pretrained(A.vox, load_denoiser=False, optimize=False) if not os.path.isdir(A.vox) else VoxCPM(A.vox, enable_denoiser=False, optimize=False)
+SR = vox.tts_model.sample_rate
+asr = pipeline('automatic-speech-recognition', A.asr, device=0 if GPU else -1, torch_dtype=torch.float16 if GPU else torch.float32)
+PH = J('data/v2/phon.json')['w']; bare = lambda s: ''.join(c for c in unicodedata.normalize('NFD', s) if not unicodedata.combining(c))
+def sound(s):
+    """How it sounds, so that words said the same way (il est / il ait, deux / 2) count as the same."""
+    s = re.sub(r'\d+', lambda m: num2words(int(m[0]), lang='fr'), s.lower().replace('’', "'"))
+    return ''.join(PH[w][1] if w in PH and PH[w][1] else bare(w) for w in re.findall(r"[\w'\-]+", s))
+def score(a, k):
+    x = np.interp(np.arange(0, len(a), SR / 16000), np.arange(len(a)), a).astype(np.float32); x = np.concatenate([np.zeros(4800, np.float32), x / (np.abs(x).max() + 1e-6) * .7, np.zeros(8000, np.float32)])
+    h = asr({'raw': x, 'sampling_rate': 16000}, generate_kwargs={'language': 'french', 'task': 'transcribe', 'max_new_tokens': 100})['text'].strip()
+    n = lambda s: ' '.join(re.findall(r'\w+', s.lower())); return max(difflib.SequenceMatcher(None, sound(h), sound(k)).ratio(), difflib.SequenceMatcher(None, n(h), n(k)).ratio()), h
+def edges(a, gap=None):
+    f = SR // 100; e = 20 * np.log10(np.sqrt((a[:len(a) // f * f].reshape(-1, f) ** 2).mean(1) + 1e-12)); on = np.where(e > e.max() - 38)[0]
+    cut = np.split(on, np.where(np.diff(on) > (gap * 100 if gap else 1e9))[0] + 1); return [a[max(0, (c[0] - 3) * f):(c[-1] + 7) * f] for c in cut if c[-1] - c[0] >= 6]
+def fade(a): a = a.copy(); n = SR // 200; a[:n] *= np.linspace(0, 1, n); a[-4 * n:] *= np.linspace(1, 0, 4 * n); return a
+def say(v, t, seed):
+    torch.manual_seed(seed); r = os.path.join(H, 'ref', v); return np.asarray(vox.generate(text=t, prompt_wav_path=r + '.wav', prompt_text=open(r + '.txt', encoding='utf-8').read(), reference_wav_path=r + '.wav', cfg_value=2.0, inference_timesteps=10), dtype=np.float64)
+def keep(v, k, a, take):
+    s, h = score(a, k); d = len(a) / SR; n = max(1, len(re.findall(r'[aeiouyàâéèêëîïôöùûüœ]+', k))); id = v + '|' + k; old = rep.get(id)
+    ok = s >= .88 and .09 * n + .1 <= d <= .55 * n + 1.2
+    if not old or (ok, s) > (old['ok'], old['s']): sf.write(wav(v, k), fade(a), SR); rep[id] = {'ok': ok, 's': round(s, 3), 'heard': h, 'sec': round(d, 2), 'take': take}
+t0 = time.time()
+for v in A.voices.split(','):
+    os.makedirs(os.path.join(A.work, v), exist_ok=True); short = [k for k in KEYS if len(k) <= 13 and '?' not in k and ALL[k][-1] not in '!?']; long = [k for k in KEYS if k not in set(short)]
+    todo = lambda L: [k for k in L if not rep.get(v + '|' + k, {}).get('ok')]
+    for take in range(1, A.takes + 1):
+        L = todo(short); np.random.default_rng(take).shuffle(L)      # short words are said as a slow list, then cut apart: alone they come out rushed
+        for i in range(0, len(L), 6):
+            g = L[i:i + 6]; g += [k for k in ('merci', 'bonjour', 'une table') if k not in g][:max(0, 3 - len(g))]
+            P = edges(say(v, ' '.join(k[0].upper() + k[1:] + '...' for k in g), 100 * take + i), .16)
+            if len(P) == len(g):
+                for k, a in zip(g, P): keep(v, k, a, take)
+            save()
+        L = todo(long)
+        for k in L:
+            t = ALL[k]; t = t[0].upper() + t[1:] + ('' if t[-1] in '.!?' else '.')
+            P = edges(say(v, t, take))
+            if P: keep(v, k, P[0], take)
+            save()
+        print(v, 'take', take, '| still to fix', len(todo(KEYS)), '|', round((time.time() - t0) / 60, 1), 'min', flush=True)
+        if not todo(KEYS): break
+bad = [i for i in rep if not rep[i]['ok']]; print('done. passed', len(rep) - len(bad), 'not passed', len(bad)); [print('  ', i, rep[i]) for i in bad[:60]]

@@ -1,7 +1,7 @@
 // How to say it (English style + Devanagari), word-by-word help, and the optional "Try saying it" panel.
 import { state } from './store.js';
 import { C } from './content.js';
-import { speak, stop, listen, srAvailable, isStandalone, isIOS, safariUrl, similarity, norm } from './speech.js';
+import { speak, stop, hasTeachers, listen, srAvailable, isStandalone, isIOS, safariUrl, similarity, norm } from './speech.js';
 import { $, esc } from './ui.js';
 import * as REC from './recorder.js';
 import { lookup, sayText } from './tap.js';
@@ -13,8 +13,10 @@ export function pronHtml(fr, pron) {
   const m = state.settings.pron || 'both'; const en = pron || phon(String(fr).toLowerCase())?.[0] || byWord(String(fr)); const ne = nep(fr);
   return `<div class="pron">${m !== 'ne' || !ne ? (en ? `<span>${esc(en)}</span>` : '') : ''}${m !== 'en' && ne ? `<span lang="ne">${esc(ne)}</span>` : ''}</div>`;
 }
+// Woman or man. One listener in app.js handles every pair of buttons (data-teacher).
+const teacherHtml = () => !hasTeachers() || state.settings.accent === 'fr' ? '' : `<div class="teacher" role="group" aria-label="Voice">${[['w', 'Woman'], ['m', 'Man']].map(([k, n]) => `<button data-teacher="${k}" aria-pressed="${(state.settings.teacher || 'w') === k}">${n}</button>`).join('')}</div>`;
 // "Slow ——o—— Fast". One listener in app.js handles every slider (data-pace).
-export const speedHtml = () => `<label class="speed"><span>Slow</span><input type="range" data-pace min="0.5" max="1.3" step="0.1" value="${state.settings.pace || 1}" aria-label="Voice speed"><span>Fast</span></label>`;
+export const speedHtml = () => `<label class="speed"><span>Slow</span><input type="range" data-pace min="0.5" max="1.3" step="0.1" value="${state.settings.pace || 1}" aria-label="Voice speed"><span>Fast</span></label>${teacherHtml()}`;
 const tokens = fr => fr.split(/\s+/).map(w => w.replace(/^[«"(]+|[»".,!?:;)]+$/g, '')).filter(w => /\p{L}/u.test(w));
 const EL = { j: 'zh', n: 'n', d: 'd', l: 'l', qu: 'k', s: 's', m: 'm', t: 't' };   // j'habite = zh + habite
 const wordEn = w => { const m = /^(j|n|d|l|qu|s|m|t)['’](.+)$/.exec(w); return phon(w)?.[0] || (m && phon(m[2]) ? EL[m[1]] + phon(m[2])[0] : null); };
