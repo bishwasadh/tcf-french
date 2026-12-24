@@ -271,3 +271,13 @@ body:is([data-page=today],[data-page=practice]) .rows:not(.list) .zrow.off{backg
 .zbar{background:var(--chip)} .zbar i{background:var(--brand)}
 body[data-page=practice] .rows li[data-k=listening]:is(:nth-child(4n+2),:nth-child(4n+3)){--tile:#ff9b6a!important}
 body[data-page=practice] .rows li:not([data-k=listening]):is(:nth-child(4n+2),:nth-child(4n+3)) .zrow:not(.off){background:color-mix(in srgb,var(--tile) 78%,#1b1740)}
+
+/* ---------- A little life ---------- */
+.win{animation:light var(--d) steps(1) var(--w) infinite} @keyframes light{0%,62%{opacity:1}63%,88%{opacity:.12}89%{opacity:1}}
+.beacon{animation:beacon 2.4s ease-in-out infinite} @keyframes beacon{50%{opacity:.15}}
+.smoke circle{opacity:0;transform-box:fill-box;transform-origin:center;animation:smoke 5.1s linear var(--w) infinite} @keyframes smoke{0%{opacity:0;transform:scale(.5)}15%{opacity:.5}100%{opacity:0;transform:translate(9px,-36px) scale(2.4)}}
+.star{opacity:0;animation:star 13s ease-in 4s infinite} @keyframes star{0%{opacity:0;transform:translate(60px,-22px)}1%{opacity:.9}5%,100%{opacity:0;transform:translate(-44px,17px)}}
+.city .train{animation:train 32s 8s infinite} @keyframes train{0%,40%{transform:none;animation-timing-function:cubic-bezier(.6,0,.9,.5)}50%{transform:translateX(760px)}50.01%{transform:translateX(-420px);animation-timing-function:cubic-bezier(.1,.6,.3,1)}62%,100%{transform:none}}
+.now.city .btn.go::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 0 rgba(255,143,53,.55);animation:ring 2.8s ease-out 1.5s infinite;pointer-events:none} @keyframes ring{60%,100%{box-shadow:0 0 0 24px rgba(255,143,53,0)}}
+.confetti{position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden} .confetti i{position:absolute;width:9px;height:14px;border-radius:3px}
+body:is([data-page=today],[data-page=practice]) .rows:not(.list) .zrow:active{transform:scale(.95);opacity:1}

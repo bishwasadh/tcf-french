@@ -19,6 +19,7 @@ export function animateRender(v, { back }) {
     const i = v.querySelector('.zbar i');
     if (i && was.bar !== now.bar) go(i, [{ width: was.bar + '%' }, { width: now.bar + '%' }], 520);
     if (was.sig === now.sig) return;
+    if (v.querySelector('.bigicon') && !v.querySelector('.earbtns')) requestAnimationFrame(() => confetti(v));      // the icon is drawn a moment after the text
     [...v.children].filter(c => !c.matches('.zbar,.navrow')).forEach(c => go(c, slide(26), 300));
     return;
   }
@@ -27,8 +28,31 @@ export function animateRender(v, { back }) {
   else go(v, slide(0, 10), 260);                          // from tab to tab
   stops(v);
 }
-// The train on Today drives in.
-const stops = v => go(v.querySelector('.train'), [{ transform: 'translateX(-420px)' }, { transform: 'none' }], 1700, 100);
+// Today and Practice come to life: the tiles pop up one after another, the word count counts up, the train drives in.
+const POP = [{ opacity: 0, transform: 'translateY(26px) scale(.94)' }, { opacity: 1, transform: 'none' }];
+function stops(v) {
+  if (!['today', 'practice'].includes(document.body.dataset.page) || calm()) return;
+  [...v.querySelectorAll('.rows:not(.list) > li')].slice(0, 8).forEach((li, i) => {
+    go(li, POP, 460, 90 + i * 65);
+    go(li.querySelector('.ico'), [{ transform: 'rotate(-16deg) scale(.7)' }, { transform: 'rotate(9deg) scale(1.1)', offset: .6 }, { transform: 'none' }], 620, 260 + i * 65);
+    li.querySelectorAll('.talk span').forEach((b, k) => go(b, [{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'scale(1.05)', offset: .7 }, { opacity: 1, transform: 'none' }], 420, 520 + i * 65 + k * 480));
+  });
+  const c = v.querySelector('.count'), n = Number(c?.textContent), t0 = performance.now();
+  if (n) { const step = t => { const k = Math.min(1, Math.max(0, (t - t0 - 200) / 800)); c.textContent = Math.round(n * (1 - (1 - k) ** 3)); if (k < 1 && c.isConnected) requestAnimationFrame(step); }; requestAnimationFrame(step); }
+  train(v);
+}
+// A handful of paper bits when something is finished.
+function confetti(v) {
+  const at = v.querySelector('.bigicon .i'); if (!at || calm() || !document.body.animate) return;
+  const r = at.getBoundingClientRect(), box = document.createElement('div'); box.className = 'confetti'; box.setAttribute('aria-hidden', 'true');
+  for (let i = 0; i < 28; i++) {
+    const p = document.createElement('i'), a = Math.PI * (1.1 + .8 * Math.random()), d = 110 + Math.random() * 150; p.style.cssText = `left:${r.x + r.width / 2}px;top:${r.y + r.height / 2}px;background:${['#ff8f35', '#ffc93d', '#9c7bf0', '#69dba0', '#ff9fca'][i % 5]}`;
+    box.append(p); const x = Math.cos(a) * d, y = Math.sin(a) * d;
+    p.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${x}px,${y}px) rotate(200deg)`, opacity: 1, offset: .35, easing: 'ease-in' }, { transform: `translate(${x * 1.25}px,${y + 420}px) rotate(700deg)`, opacity: 0 }], { duration: 1500 + Math.random() * 700, delay: 250, easing: 'cubic-bezier(.1,.8,.3,1)', fill: 'both' });
+  }
+  document.body.append(box); setTimeout(() => box.remove(), 2700);
+}
+const train = v => go(v.querySelector('.train'), [{ transform: 'translateX(-420px)' }, { transform: 'none' }], 1700, 100);
 // The soft shape behind the open tab glides to the new tab.
 export function moveTab() {
   const bar = document.querySelector('.tabs'), on = bar.querySelector('a.on'); let p = bar.querySelector('.pill');
