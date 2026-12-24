@@ -62,25 +62,33 @@ export function buildSteps(l, canHear = () => true) {
 }
 
 // ---------- One lesson ----------
+const PLACE = 'tcf-french-place';                       // where a lesson was left, on this device only
+const place = id => { try { const p = JSON.parse(localStorage.getItem(PLACE)); return p?.id === id && p.i > 0 && p.S?.[p.i]?.t ? p : null; } catch { return null; } };
+export const leftHalfway = id => !!place(id);
 export function screenZeroLesson(id) {
   const L = zeroLessons(); const l = L.find(x => x.id === id);
   if (!l) { screenZero(); return; }
   const letter = l.kind === 'letter'; const no = L.indexOf(l) + 1; const tts = () => voiceStatus() !== 'none';
   const canHear = it => tts() || hasClip(it.say || sayText(it.fr)) || (letter && hasClip('~' + it.say)) || (!letter && !!recording(it.fr));
   const showWords = no > 14;                            // sentences are explained word by word from "I, you, he, she" on
-  const S = buildSteps(l, canHear); const first = S.filter(s => s.t === 'q').length;
+  let S = buildSteps(l, canHear), first = S.filter(s => s.t === 'q').length;
   let i = -1, right = 0, picked = null, ti = 0, off = null;
   const opt = { back: '#/zero', tab: 'practice' };
   const say = (it, slow) => { stop(); if (letter) return speakSound(it.say, slow ? 0.55 : 0.85); const t = it.say || sayText(it.fr); const r = !tts() && !hasClip(t) && !letter && recording(it.fr); if (r) { playRecording(r); return; } return speak(t, { rate: slow ? 0.55 : Math.min(state.settings.rate, 0.85) }); };
   const top = () => `<div class="zbar" role="progressbar" aria-label="Lesson progress" aria-valuenow="${i + 1}" aria-valuemax="${S.length}"><i style="width:${Math.round((i + 1) / S.length * 100)}%"></i></div>`;
-  const next = () => { stop(); if (off) { off(); off = null; } picked = null; ti = 0; i++; draw(); };
+  const next = () => { stop(); if (off) { off(); off = null; } picked = null; ti = 0; i++; keepPlace(); draw(); };
+  const keepPlace = () => { try { if (i > 0 && S[i]) localStorage.setItem(PLACE, JSON.stringify({ id: l.id, i, right, first, S })); else if (i > 0) localStorage.removeItem(PLACE); } catch { } };
   const wireHear = it => { const h = $('#hear'), s = $('#slow'); if (h) h.onclick = () => say(it); if (s) s.onclick = () => say(it, true); };
 
   const drawIntro = () => {
-    render(l.title, `<section class="lead"><p class="small muted">Lesson ${no}, ${esc(l.unit.replace(/^\d+\. /, '').toLowerCase())}</p>${l.intro.map(p => `<p>${esc(p)}</p>`).join('')}</section>
+    const p = place(l.id); const inside = l.kind === 'dialog' ? [] : l.items.map(it => it.fr).filter(t => t.length < 15).slice(0, 9);
+    render(l.title, `<section class="lead"><p class="small muted">Lesson ${no}, ${esc(l.unit.replace(/^\d+\. /, '').toLowerCase())}</p>${l.intro.map(p => `<p>${esc(p)}</p>`).join('')}
+        ${inside.length > 2 ? `<ul class="inside" lang="fr" aria-label="In this lesson">${inside.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
+        ${no === 1 && matchMedia('(pointer:coarse)').matches ? '<p class="small muted" style="margin-top:18px">No sound? Turn off silent mode and turn the volume up.</p>' : ''}</section>
       ${tts() ? '' : `<div class="note">This device has no French voice, so you'll hear a backup voice from France. For a Canadian one: ${esc(VOICE_HELP)}</div>`}
-      <button class="primary wide startbtn" id="nx">Start</button>`, opt);
-    $('#nx').onclick = next;
+      <button class="primary wide startbtn" id="nx">${p ? 'Carry on where you stopped' : 'Start'}</button>${p ? '<button class="wide btn2" id="again">Start again</button>' : ''}`, opt);
+    $('#nx').onclick = () => { if (p) { S = p.S; first = p.first; right = p.right; i = p.i - 1; } next(); };
+    if (p) $('#again').onclick = next;
   };
   const drawLearn = it => {
     const rec = letter ? null : recording(it.fr);
@@ -88,7 +96,7 @@ export function screenZeroLesson(id) {
         <div class="${letter ? 'zletter' : 'zword'}" lang="fr">${esc(it.fr)}${letter && it.fr === it.fr.toUpperCase() ? ` <span>${esc(it.fr.toLowerCase())}</span>` : ''}</div>
         ${letter ? `${pronHtml(it.fr, it.en)}<p>${esc(it.note)}</p>` : `<div class="zen">${esc(it.en)}</div>${pronHtml(it.fr, it.pron)}${it.note ? `<p class="muted">${esc(it.note)}</p>` : ''}`}
         <div class="row hearrow">${canHear(it) ? '<button class="primary" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button>' : ''}${rec && tts() ? '<button id="real">👤 Real person</button>' : ''}</div>
-        ${it.ex ? `<button class="exword" id="ex">🎙 <span><span class="small muted sub">Now hear it inside a whole word</span><b lang="fr">${esc(it.ex[0]).split(it.fr).join(`<mark>${esc(it.fr)}</mark>`)}</b> = ${esc(it.ex[1])}${pronHtml(it.ex[0])}${it.ex[2] ? `<span class="small muted sub">${esc(it.ex[2])}</span>` : ''}</span></button>` : ''}
+        ${it.ex ? `<button class="exword" id="ex">🔊 <span><span class="small muted sub">Now hear it inside a whole word</span><b lang="fr">${esc(it.ex[0]).split(it.fr).join(`<mark>${esc(it.fr)}</mark>`)}</b> = ${esc(it.ex[1])}${pronHtml(it.ex[0])}${it.ex[2] ? `<span class="small muted sub">${esc(it.ex[2])}</span>` : ''}</span></button>` : ''}
         ${speedHtml()}${showWords ? wordByWord(it.fr) : ''}</section>
       <div class="navrow"><button id="pv" ${i ? '' : 'disabled'} aria-label="Previous">‹</button><button class="primary grow" id="nx">Next</button></div>`, opt);
     wireHear(it); wireWords(view());

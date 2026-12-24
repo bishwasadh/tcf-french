@@ -63,6 +63,12 @@ sentences), `glossary.json` (tap-a-word meanings for all words; v3.0.0 has 6,900
 - Tested: all 41 lessons, 19 blocks, 16 scenes, all screens at 360 and 1280 px in 5 progress states, offline, no-voice device, recording.
 - Not checked by a teacher: lesson text, Nepali spelling (made by rules from espeak-ng).
 
+## v5.1.0 (Dec 24, 2026)
+- Opens from the saved copy (sw.js): with 0.6 s delay per file it took 10 s before and 0.1 s now. New files arrive ONLY
+  when `CACHE` in sw.js and `VERSION` in js/app.js are raised together; tools/check.py compares them and the file list.
+- The moving parts of the city are small HTML pieces over a still drawing (js/art.js): main-thread work at rest fell from 38% to 1%.
+- A lesson remembers where it was left (`tcf-french-place`, this device only). Shorter lesson 1 text. Grammar list as rows.
+
 ## v5.0.0 (Dec 24, 2026)
 - New look, picked by the owner: colour tiles in an evening Montréal. Colours, spacing and type are in `look.css` (loads after `styles.css`), movement in `js/motion.js`, the city picture in `js/art.js`, headline font Gabarito (OFL, `fonts/OFL-Gabarito.txt`).
 - Evening is the standard theme; Light is a choice in Settings. `body[data-page]` is the open tab, `body.focus` is a lesson that fills the screen.

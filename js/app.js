@@ -22,7 +22,7 @@ import { sceneHtml, trainHtml } from './art.js';
 import { stage, fromZero, zeroLessons, zeroDone, nextZero, a1Done, NEED, practicePool } from './path.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.1.0';
+const VERSION = '5.2.0';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -129,8 +129,8 @@ function screenToday() {
   // The big tile: the city, the next thing to do, one round button. The whole tile can be tapped.
   const big = (when, name, text, href, label, more = '') => `<section class="now city">${sceneHtml()}<div class="txt${name.length > 17 ? ' long' : ''}">${trainHtml()}<p class="when">${when}</p><h2>${name}</h2>${text ? `<p>${text}</p>` : ''}${more}</div><a class="btn go" href="${href}" aria-label="${label}">▶</a></section>`;
   if (st === 2 && !state.placement) html += `<section class="now"><h2>Find your starting level</h2><p>A short test, about 15 minutes. Your plan is then built to fit you.</p>${go('#/placement', 'Start the test')}</section>`;
-  else if (next) { const z = st === 0 && next.id === 'zero';
-    html += big(z ? `Lesson ${zeroLessons().indexOf(nz) + 1} of ${zeroLessons().length}` : `About ${next.min} minutes`, esc(z ? nz.title : next.name), first ? 'You start with sounds, in English. No reading and no speaking needed yet.' : '', next.href, first ? 'Start your first lesson' : doneN ? 'Continue' : 'Start', first ? '<p class="small"><a href="#" id="notZero">I already know some French</a></p>' : '');
+  else if (next) { const z = st === 0 && next.id === 'zero', half1 = z && Z.leftHalfway(nz.id);
+    html += big(z ? `Lesson ${zeroLessons().indexOf(nz) + 1} of ${zeroLessons().length}` : `About ${next.min} minutes`, esc(z ? nz.title : next.name), first && !half1 ? 'You start with sounds, in English. No reading and no speaking needed yet.' : half1 ? 'Carry on where you stopped' : '', next.href, half1 ? 'Carry on' : first ? 'Start your first lesson' : doneN ? 'Continue' : 'Start', first ? '<p class="small"><a href="#" id="notZero">I already know some French</a></p>' : '');
   } else html += big(esc(day), 'Done for today', '<span lang="fr">Bien joué !</span> (Well done!)', '#/feed', 'Relax with the Feed');
   if (cp.status === 'due') html += `<section class="lead"><h2>Month-3 checkpoint</h2><p>You have studied for 12 weeks. Take one full mock test this week. If every skill reaches NCLC 5, your goal moves up to NCLC 7.</p><a class="btn wide" href="#/mock">Go to the mock test</a></section>`;
   // The rest of today's plan as colour tiles (see "tiles" in look.css). Words show how many wait, a scene shows its first lines.
@@ -813,7 +813,7 @@ function screenSettings() {
   $('#testv').onclick = async () => { if (hasTeachers() && state.settings.teacher !== 'device') await speak('bonjour'); await speak('Bonjour, je suis la voix du Québec.', { accent: 'qc' }); await speak('Bonjour, je suis la voix de France.', { accent: 'fr' }); };
   $('#bk').onclick = exportBackup;
   $('#rs').onchange = async e => { const f = e.target.files[0]; if (!f) return; if (!confirm('Replace the progress on this device with this backup?')) return; try { await importBackup(f); toast('Restored ✓'); screenSettings(); } catch (err) { toast(err.message); } };
-  $('#upd').onclick = async () => { const r = await navigator.serviceWorker?.getRegistration(); if (r) { await r.update(); toast('Checked. If there was an update, it loads next time you open the app.'); } else location.reload(); };
+  $('#upd').onclick = async () => { const r = await navigator.serviceWorker?.getRegistration(); if (r) { await r.update(); toast('Checked. If there is a new version, the app loads it by itself in a moment.'); } else location.reload(); };
   const auth = async create => {
     const em = $('#em').value.trim(), pw = $('#pw').value;
     if (!em || pw.length < 6) { toast('Enter your email and a password of 6+ characters.'); return; }
@@ -876,6 +876,6 @@ async function boot() {
   if (window.speechSynthesis) speechSynthesis.addEventListener?.('voiceschanged', () => { if (location.hash.startsWith('#/settings')) screenSettings(); });
   route();
   initSync();
-  if ('serviceWorker' in navigator) { const had = !!navigator.serviceWorker.controller; navigator.serviceWorker.register('sw.js').catch(() => {}); navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !state.activeMock) location.reload(); }); }
+  if ('serviceWorker' in navigator) { const had = !!navigator.serviceWorker.controller; navigator.serviceWorker.register('sw.js').catch(() => {}); navigator.serviceWorker.addEventListener('controllerchange', () => { if (!had) return; const go = () => { if (!state.activeMock && !document.body.classList.contains('focus')) location.reload(); }; addEventListener('hashchange', () => setTimeout(go)); go(); }); }
 }
 boot();

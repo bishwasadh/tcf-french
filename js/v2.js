@@ -106,8 +106,8 @@ export function screenGrammar() {
   if (!L.length) { render('Grammar', `<div class="card muted">Grammar lessons are coming soon.</div>`, { back: '#/practice', tab: 'practice' }); return; }
   const t = todaysLesson();
   const lv = [...new Set(L.map(x => x.lvl))];
-  render('Grammar', `<div class="card"><b>Today's lesson</b><p style="margin:4px 0">${esc(t.title_en || t.title)} <span class="chip">${esc(t.lvl)}</span></p><a class="btn primary wide" href="#/lesson/${esc(t.id)}">${state.grammar[t.id]?.date === today() ? 'Open again' : 'Start (about 10 min)'}</a></div>
-    ${lv.map(l => `<div class="card"><h2>${esc(l)}</h2><ul class="list">${L.filter(x => x.lvl === l).map(x => { const g = state.grammar[x.id]; return `<li><a href="#/lesson/${esc(x.id)}">${esc(x.title_en || x.title)}</a> ${g ? `<span class="chip ${g.right === g.of ? 'ok' : ''}">${g.right}/${g.of}</span>` : ''}</li>`; }).join('')}</ul></div>`).join('')}`, { back: '#/practice', tab: 'practice' });
+  render('Grammar', `<section class="now"><p>Today's lesson</p><h2>${esc(t.title_en || t.title)}</h2><a class="btn go" href="#/lesson/${esc(t.id)}">${state.grammar[t.id]?.date === today() ? 'Open again' : 'Start (about 10 min)'}</a></section>
+    ${lv.map(l => `<section class="group"><h3>${esc(l)}</h3><ul class="rows list">${L.filter(x => x.lvl === l).map(x => { const g = state.grammar[x.id]; return `<li data-k="grammar"><a class="zrow" href="#/lesson/${esc(x.id)}"><span class="ico">${g ? (g.right === g.of ? '✓' : '🔁') : L.indexOf(x) + 1}</span><span class="grow">${esc(x.title_en || x.title)}${g ? `<span class="small muted sub">${g.right} of ${g.of} right</span>` : ''}</span></a></li>`; }).join('')}</ul></section>`).join('')}`, { back: '#/practice', tab: 'practice' });
 }
 export function screenLesson(id) {
   const L = C.v2.grammar?.lessons || [];

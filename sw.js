@@ -1,6 +1,6 @@
-// Offline support. Network first (so updates always arrive), saved copy when offline.
-// Bump CACHE when files change.
-const CACHE = 'tcf-french-v5.1.0';
+// Offline support. The saved copy is used first, so the app opens at once, also with a weak signal or none.
+// New files arrive ONLY when CACHE changes: raise it here and VERSION in js/app.js together (tools/check.py compares them).
+const CACHE = 'tcf-french-v5.2.0';
 // Voice clips stay saved when the app updates. A changed clip gets a new file name.
 const VOICE = 'tcf-voice';
 async function voiceFile(e) {
@@ -17,18 +17,21 @@ const CORE = ['./', 'index.html', 'styles.css', 'look.css', 'manifest.webmanifes
   'fonts/gabarito-latin-wght-normal.woff2', 'fonts/gabarito-latin-ext-wght-normal.woff2',
   'vendor/ts-fsrs.js', 'vendor/firebase.js', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
   'data/manifest.json', 'data/credits.html'];
-// 'reload' skips the browser's own HTTP cache, so a new version never stores old files.
-const fresh = u => new Request(u, { cache: 'reload' });
-
+// 'reload' skips the browser's own HTTP cache and ?v= skips old copies on GitHub's servers, so a new version never stores old files.
+async function keep(c, u) {
+  const r = await fetch(new Request(`${u}?v=${CACHE}`, { cache: 'reload' })); if (!r.ok) throw new Error(`${u}: ${r.status}`);
+  if (u === 'js/app.js' && !(await r.clone().text()).includes(`VERSION = '${CACHE.replace(/^.*-v/, '')}'`)) throw new Error('The new version is not complete yet');   // stay on the old one, try again next time
+  await c.put(u, r);
+}
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
     const c = await caches.open(CACHE);
-    await c.addAll(CORE.map(fresh));
-    const man = await (await fetch('data/manifest.json', { cache: 'no-store' })).json();
+    await Promise.all(CORE.map(u => keep(c, u)));
+    const man = await (await c.match('data/manifest.json')).json();
     const files = [man.words, man.placement, man.speaking, man.writing, ...man.listening, ...man.reading, ...man.mocks];
-    await c.addAll(files.map(fresh));
+    await Promise.all(files.map(u => keep(c, u)));
     // Version 2 files are optional: cache the ones that exist.
-    await Promise.allSettled(Object.values(man.v2 || {}).map(f => c.add(fresh(f))));
+    await Promise.allSettled(Object.values(man.v2 || {}).map(u => keep(c, u)));
     self.skipWaiting();
   })());
 });
@@ -43,15 +46,8 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || url.origin !== location.origin) return; // Firebase etc. go straight to the network
   if (url.pathname.includes('/data/voice/')) { e.respondWith(voiceFile(e).catch(() => Response.error())); return; }
   e.respondWith((async () => {
-    const cache = await caches.open(CACHE);
-    try {
-      const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 4000);
-      const r = await fetch(e.request, { cache: 'no-cache', signal: ctrl.signal });
-      clearTimeout(t);
-      if (r.status === 200) cache.put(e.request, r.clone());
-      return r;
-    } catch {
-      return (await cache.match(e.request, { ignoreSearch: true })) || Response.error();
-    }
+    const cache = await caches.open(CACHE); const saved = await cache.match(e.request, { ignoreSearch: true });
+    if (saved && !e.request.headers.has('range')) return saved;                     // iPhones want sound files in parts: only the network can do that here
+    try { const r = await fetch(e.request); if (r.status === 200) cache.put(e.request, r.clone()); return r; } catch { return saved || Response.error(); }
   })());
 });

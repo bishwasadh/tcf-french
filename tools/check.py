@@ -49,6 +49,15 @@ w = load(man['words']); wid = collections.Counter(x['id'] for x in w['words'])
 problems += [f'duplicate word id {i}' for i, n in wid.items() if n > 1]
 problems += [f'word {x["id"]}: missing field' for x in w['words'] if not all(x.get(k) for k in ['fr', 'en', 'pron', 'qc', 'ex', 'exEn', 'pack'])]
 
+# The app opens from its saved copy: both version numbers must change together, and every file the page asks for must be saved.
+import re
+def text(p): return open(os.path.join(ROOT, p), encoding='utf-8').read()
+sw, v = text('sw.js'), re.search(r"VERSION = '([^']+)'", text('js/app.js')).group(1)
+if f"CACHE = 'tcf-french-v{v}'" not in sw: problems.append(f'sw.js: CACHE does not match VERSION {v} in js/app.js')
+for f in sorted({f'js/{n}' for n in os.listdir(os.path.join(ROOT, 'js'))} | set(re.findall(r'(?:href|src)="([\w./-]+)"', text('index.html')))):
+    if f"'{f}'" not in sw: problems.append(f'sw.js: {f} is missing from CORE')
+    elif not os.path.exists(os.path.join(ROOT, f)): problems.append(f'index.html: {f} does not exist')
+
 print('PASS' if not problems else 'PROBLEMS:\n' + '\n'.join(problems))
 print(f'{sum(len(load(f)["items"]) for f in man["listening"])} listening, {sum(len(load(f)["items"]) for f in man["reading"])} reading practice, {len(man["mocks"])} mocks, {len(w["words"])} words')
 # Version 2 content (data/v2/): missing files are fine, broken ones are not.

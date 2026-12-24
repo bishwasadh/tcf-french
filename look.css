@@ -273,11 +273,18 @@ body[data-page=practice] .rows li[data-k=listening]:is(:nth-child(4n+2),:nth-chi
 body[data-page=practice] .rows li:not([data-k=listening]):is(:nth-child(4n+2),:nth-child(4n+3)) .zrow:not(.off){background:color-mix(in srgb,var(--tile) 78%,#1b1740)}
 
 /* ---------- A little life ---------- */
-.win{animation:light var(--d) steps(1) var(--w) infinite} @keyframes light{0%,62%{opacity:1}63%,88%{opacity:.12}89%{opacity:1}}
-.beacon{animation:beacon 2.4s ease-in-out infinite} @keyframes beacon{50%{opacity:.15}}
-.smoke circle{opacity:0;transform-box:fill-box;transform-origin:center;animation:smoke 5.1s linear var(--w) infinite} @keyframes smoke{0%{opacity:0;transform:scale(.5)}15%{opacity:.5}100%{opacity:0;transform:translate(9px,-36px) scale(2.4)}}
-.star{opacity:0;animation:star 13s ease-in 4s infinite} @keyframes star{0%{opacity:0;transform:translate(60px,-22px)}1%{opacity:.9}5%,100%{opacity:0;transform:translate(-44px,17px)}}
+/* .moves lies exactly over the drawing. Only opacity and transform move here: the phone does those without redrawing anything. */
+.scene{container-type:size} .moves{position:absolute;bottom:0;left:50%;width:max(100cqw,140.476cqh);aspect-ratio:236/168;transform:translateX(-50%)} .moves i{position:absolute}
+.moves .win{background:#ffd98a;animation:light var(--d) steps(1) var(--w) infinite} @keyframes light{0%,62%{opacity:1}63%,88%{opacity:.12}89%{opacity:1}}
+.moves .beacon{border-radius:50%;background:#ff6b5c;animation:beacon 2.4s ease-in-out infinite} @keyframes beacon{50%{opacity:.15}}
+.moves .smoke{border-radius:50%;background:#e9dcf5;opacity:0;animation:smoke 5.1s linear var(--w) infinite} @keyframes smoke{0%{opacity:0;transform:scale(.5)}15%{opacity:.5}100%{opacity:0;transform:translate(110%,-450%) scale(2.4)}}
+.moves .star{border-radius:9px;background:linear-gradient(90deg,#fff,transparent);opacity:0;animation:star 13s ease-in 4s infinite} @keyframes star{0%{opacity:0;transform:translate(110px,-40px) rotate(-20deg)}1%{opacity:.9}5%,100%{opacity:0;transform:translate(-80px,29px) rotate(-20deg)}}
 .city .train{animation:train 32s 8s infinite} @keyframes train{0%,40%{transform:none;animation-timing-function:cubic-bezier(.6,0,.9,.5)}50%{transform:translateX(760px)}50.01%{transform:translateX(-420px);animation-timing-function:cubic-bezier(.1,.6,.3,1)}62%,100%{transform:none}}
-.now.city .btn.go::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 0 rgba(255,143,53,.55);animation:ring 2.8s ease-out 1.5s infinite;pointer-events:none} @keyframes ring{60%,100%{box-shadow:0 0 0 24px rgba(255,143,53,0)}}
+.now.city .btn.go::after{content:"";position:absolute;inset:0;border-radius:50%;border:4px solid #ff8f35;opacity:0;animation:ring 2.8s ease-out 1.5s infinite;pointer-events:none} @keyframes ring{0%{opacity:.7;transform:none}60%,100%{opacity:0;transform:scale(1.5)}}
 .confetti{position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden} .confetti i{position:absolute;width:9px;height:14px;border-radius:3px}
 body:is([data-page=today],[data-page=practice]) .rows:not(.list) .zrow:active{transform:scale(.95);opacity:1}
+
+/* First screen of a lesson: what is in it, and carrying on after a break */
+.inside{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none} .inside li{min-width:46px;padding:8px 14px;border-radius:14px;background:var(--card);font-family:var(--head);font-weight:600;font-size:1.15rem;text-align:center}
+.lead+.startbtn+.btn2{margin-top:10px}
+@media (hover:none){.keys{display:none}}
