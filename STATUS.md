@@ -62,3 +62,9 @@ sentences), `glossary.json` (tap-a-word meanings for all words; v3.0.0 has 6,900
 - State keys added: `scenes`, `build`, `ear`, `feed`; settings `pron` (both/en/ne) and `accent` (qc/fr). Old progress is kept; course lesson `n01` was added before `z02`, and `z01` moved after the alphabet.
 - Tested: all 41 lessons, 19 blocks, 16 scenes, all screens at 360 and 1280 px in 5 progress states, offline, no-voice device, recording.
 - Not checked by a teacher: lesson text, Nepali spelling (made by rules from espeak-ng).
+
+## v4.0.2 (Dec 23, 2026)
+- Bug found by the owner on his iPhone: the phone's voice read a lone "é" as "l'accent aigu". Single sounds and letter names now play from our own long clips (`~` keys in `data/v2/clips.json`, made in `tools/build_clips.py` from exact phonemes), twice, on every device (`speakSound` in `js/speech.js`).
+- Lesson 1: a real person says each sound inside a word (`ex` in zero.json).
+- Speed slider on lesson, sentence, scene and listening screens and in Settings (`state.settings.pace`, `speedHtml()` in `js/say.js`).
+- Browser tests are now in `tools/tests/`.

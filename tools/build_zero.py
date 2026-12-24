@@ -1,7 +1,7 @@
 """Builds data/v2/zero.json ("Start from zero" course) from tools/zero-src.txt. Run: python3 tools/build_zero.py
 Lesson:  # id | unit | title | kind      (kind: letter, sound, dialog or empty = words)
 Text:    > English paragraph
-Item:    French | English | how to say it | optional note      (letter lessons: LETTER | sound | note | what the voice says)
+Item:    French | English | how to say it | optional note      (letter lessons: LETTER | sound | note | what the voice says | optional real word = meaning)
 Quiz:    ? question :: right answer :: wrong :: wrong"""
 import json, os, sys
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -21,7 +21,7 @@ for n, ln in enumerate(open(os.path.join(R, 'tools', 'zero-src.txt'), encoding='
         p = [x.strip() for x in ln.split('|')]
         if len(p) < 3: bad.append(f'line {n}: item needs French | English | sound'); continue
         it = {'fr': p[0], 'en': p[1], 'pron': p[2]}
-        if L[-1]['kind'] == 'letter': it = {'fr': p[0], 'en': p[1], 'note': p[2], 'say': p[3]}
+        if L[-1]['kind'] == 'letter': it = {'fr': p[0], 'en': p[1], 'note': p[2], 'say': p[3], **({'ex': [x.strip() for x in p[4].split('=')]} if len(p) > 4 else {})}
         elif len(p) > 3: it['note'] = p[3]
         L[-1]['items'].append(it)
 for x in L:

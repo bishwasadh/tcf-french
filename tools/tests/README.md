@@ -1,0 +1,5 @@
+Browser tests (Playwright + Chrome). From the repo root:
+1. `python3 -m http.server 8000 &`
+2. `cd tools/tests && python3 walk_everything.py` (every lesson, sentence set, scene, all screens at 2 widths and 5 progress states; good result: empty error lists `[]`, "done 41")
+3. `python3 offline_novoice_mic.py` and `python3 sounds.py`
+Pictures go to /tmp/tcf-shots. "device voice used: 0" in sounds.py means single sounds play from our own clips.

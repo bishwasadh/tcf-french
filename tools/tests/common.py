@@ -1,0 +1,15 @@
+import json,sys
+from playwright.sync_api import sync_playwright
+U='http://localhost:8000/'; import os; S='/tmp/tcf-shots/'; os.makedirs(S,exist_ok=True); ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+MOCK="""(()=>{const V=[{lang:'fr-CA',name:'Amelie',localService:true},{lang:'en-CA',name:'En',localService:true}];window.__said=[];
+const sy={getVoices:()=>V,cancel(){},speak(u){__said.push([u.lang,u.text]);setTimeout(()=>u.onend&&u.onend({}),%d)},addEventListener(){},speaking:false,pending:false,paused:false,resume(){}};
+Object.defineProperty(window,'speechSynthesis',{value:sy,configurable:true});window.SpeechSynthesisUtterance=class{constructor(t){this.text=t}};})()"""
+def state(n,**k):
+    ids=[l['id'] for l in json.load(open(ROOT+'/data/v2/zero.json'))['lessons']]
+    d={'v':1,'zero':{i:{'date':'2026-12-20','right':5,'of':5} for i in (ids[:n] if isinstance(n,int) else n)}};d.update(k);return d
+def page(b,st=None,dark=False,mock=True,w=390,h=844,ms=20):
+    c=b.new_context(viewport={'width':w,'height':h},color_scheme='dark' if dark else 'light',device_scale_factor=1,service_workers='block');p=c.new_page();p.errs=[]
+    p.on('pageerror',lambda e:p.errs.append(str(e)));p.on('console',lambda m:p.errs.append(m.text) if m.type=='error' and 'upload.wikimedia' not in m.text and 'ERR_' not in m.text and '403' not in m.text else None)
+    if mock:p.add_init_script(MOCK%ms)
+    if st:p.add_init_script("if(!localStorage.getItem('tcf-french-state-v1'))localStorage.setItem('tcf-french-state-v1',%s)"%json.dumps(json.dumps(st)))
+    return p

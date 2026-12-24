@@ -13,6 +13,8 @@ export function pronHtml(fr, pron) {
   const m = state.settings.pron || 'both'; const en = pron || phon(String(fr).toLowerCase())?.[0] || byWord(String(fr)); const ne = nep(fr);
   return `<div class="pron">${m !== 'ne' || !ne ? (en ? `<span>${esc(en)}</span>` : '') : ''}${m !== 'en' && ne ? `<span lang="ne">${esc(ne)}</span>` : ''}</div>`;
 }
+// "Slow ——o—— Fast". One listener in app.js handles every slider (data-pace).
+export const speedHtml = () => `<label class="speed"><span>Slow</span><input type="range" data-pace min="0.5" max="1.3" step="0.1" value="${state.settings.pace || 1}" aria-label="Voice speed"><span>Fast</span></label>`;
 const tokens = fr => fr.split(/\s+/).map(w => w.replace(/^[«"(]+|[»".,!?:;)]+$/g, '')).filter(w => /\p{L}/u.test(w));
 const EL = { j: 'zh', n: 'n', d: 'd', l: 'l', qu: 'k', s: 's', m: 'm', t: 't' };   // j'habite = zh + habite
 const wordEn = w => { const m = /^(j|n|d|l|qu|s|m|t)['’](.+)$/.exec(w); return phon(w)?.[0] || (m && phon(m[2]) ? EL[m[1]] + phon(m[2])[0] : null); };

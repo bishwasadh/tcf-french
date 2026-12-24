@@ -3,7 +3,7 @@ import { state, save, today, dayRec, bump } from './store.js';
 import { C } from './content.js';
 import { speak, stop } from './speech.js';
 import { $, esc, render, onLeave, shuffle } from './ui.js';
-import { pronHtml, wordByWord, wireWords, speakPanel } from './say.js';
+import { pronHtml, wordByWord, wireWords, speakPanel, speedHtml } from './say.js';
 import { openScenes, nextScene, lessonDone } from './learn.js';
 import { zeroLessons } from './path.js';
 
@@ -19,7 +19,7 @@ export function screenScene(id) {
   let run = 0, off = null, en = true; const rate = () => Math.min(state.settings.rate, .9);
   onLeave(() => { run++; stop(); if (off) off(); });
   const listenStep = () => {
-    render(s.title, `<section class="lead"><p>${esc(s.where)}</p><div class="row"><button class="primary grow" id="play">▶ Play the talk</button><button id="en">${en ? 'Hide' : 'Show'} English</button></div></section>
+    render(s.title, `<section class="lead"><p>${esc(s.where)}</p><div class="row"><button class="primary grow" id="play">▶ Play the talk</button><button id="en">${en ? 'Hide' : 'Show'} English</button></div>${speedHtml()}</section>
       <div class="chat">${s.lines.map((l, k) => `<button class="bub ${l.who === 'S' ? 'me' : ''}" data-l="${k}"><b lang="fr">${esc(l.fr)}</b>${en ? `<span>${esc(l.en)}</span>` : ''}${pronHtml(l.fr, l.pron)}</button>`).join('')}</div>
       <p class="small muted">Your lines are on the right. Tap a line to hear it again.</p><button class="primary wide startbtn" id="nx">I listened, next</button>`, opt);
     const mark = k => view().querySelectorAll('.bub').forEach((b, j) => b.classList.toggle('now', j === k));

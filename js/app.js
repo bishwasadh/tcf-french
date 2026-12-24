@@ -1,7 +1,7 @@
 import { state, save, today, addDays, daysBetween, dayRec, bump, onSave, exportBackup, importBackup,
   sync, initSync, onSync, signIn, signOutUser, resetPassword, pullRemote } from './store.js';
 import { C, loadContent, TAGS } from './content.js';
-import { speak, stop, playLines, listen, srAvailable, isStandalone, isIOS, safariUrl, similarity, ttsAvailable, hasVoice, voiceStatus, VOICE_HELP, setMainAccent } from './speech.js';
+import { speak, stop, playLines, listen, srAvailable, isStandalone, isIOS, safariUrl, similarity, ttsAvailable, hasVoice, voiceStatus, VOICE_HELP, setMainAccent, setPace } from './speech.js';
 import { POINTS, nclc, nclcLabel, TARGET, MAX, mockScore, estimateFromLevels } from './scoring.js';
 import { fsrs, generatorParameters, createEmptyCard, Rating } from '../vendor/ts-fsrs.js';
 import { $, esc, onLeave, runCleanup, toast, copy, render, fmtTime, wc, fr, block } from './ui.js';
@@ -14,12 +14,12 @@ import { screenScene } from './scenes.js';
 import { screenEar, screenChallenge, challengeOpen } from './ear.js';
 import { screenFeed } from './feed.js';
 import { nextBlock, nextScene, nextEar } from './learn.js';
-import { pronHtml } from './say.js';
+import { pronHtml, speedHtml } from './say.js';
 import { initIcons } from './icons.js';
 import { stage, fromZero, zeroLessons, zeroDone, nextZero, a1Done, NEED, practicePool } from './path.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, tipCard, enHtml } from './help.js';
 
-const VERSION = '4.0.1';
+const VERSION = '4.0.2';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -769,7 +769,7 @@ function screenSettings() {
       <label style="display:block;margin-top:8px">Theme<select id="theme"><option value="auto">Match device</option><option value="dark">Dark</option><option value="light">Light</option></select></label>
       <label style="display:block;margin-top:8px">English help<select id="enh"><option value="auto">Auto (now: ${EN_LABEL[enMode()]}), less as your level goes up</option><option value="lots">Lots: English under every line</option><option value="some">Some: tap "Show English"</option><option value="none">None: French only</option></select></label>
       <p class="small muted" style="margin:4px 0 0">Mock tests are always French only, like the real exam.</p>
-      <label style="display:block;margin-top:8px">Voice speed<select id="rate">${[0.7, 0.8, 0.9, 1, 1.1].map(r => `<option value="${r}">${r}×</option>`).join('')}</select></label>
+      <label style="display:block;margin-top:8px">Voice speed</label>${speedHtml()}
       <label style="display:block;margin-top:8px">New words per day<select id="npd">${[5, 8, 10, 12, 15, 20].map(r => `<option value="${r}">${r}</option>`).join('')}</select></label>
       <label style="display:block;margin-top:8px">Show how to say a word in<select id="pron"><option value="both">English letters and Nepali (नेपाली)</option><option value="ne">Nepali (नेपाली) only</option><option value="en">English letters only</option></select></label>
       <label style="display:block;margin-top:8px">Main voice<select id="acc"><option value="qc">Canada (Quebec), France if missing</option><option value="fr">France</option></select></label>
@@ -778,11 +778,10 @@ function screenSettings() {
     <div class="card"><a href="#/real">Real French & useful links</a> · <a href="#/credits">Credits & licences</a><p class="small muted">TCF French v${VERSION} · ${C.listening.length} listening, ${C.reading.length} reading practice questions, ${C.mocks.length} mock test${C.mocks.length === 1 ? '' : 's'}, ${C.words.length} words.</p><button class="small" id="upd">Check for update</button></div>`, { tab: 'settings' });
   $('#pathSel').value = state.path === 'some' ? 'some' : 'zero'; $('#pathSel').onchange = e => { state.path = e.target.value; save(); toast('Your plan was updated ✓'); };
   $('#enh').value = state.settings.enHelp || 'auto'; $('#enh').onchange = e => { state.settings.enHelp = e.target.value; save(); screenSettings(); };
-  $('#theme').value = state.settings.theme; $('#rate').value = String(state.settings.rate); $('#npd').value = String(state.settings.newPerDay);
+  $('#theme').value = state.settings.theme; $('#npd').value = String(state.settings.newPerDay);
   $('#pron').value = state.settings.pron || 'both'; $('#pron').onchange = e => { state.settings.pron = e.target.value; save(); };
   $('#acc').value = state.settings.accent || 'qc'; $('#acc').onchange = e => { state.settings.accent = e.target.value; setMainAccent(e.target.value); save(); };
   $('#theme').onchange = e => { state.settings.theme = e.target.value; applyTheme(); save(); };
-  $('#rate').onchange = e => { state.settings.rate = Number(e.target.value); save(); };
   $('#npd').onchange = e => { state.settings.newPerDay = Number(e.target.value); save(); };
   $('#testv').onclick = async () => { await speak('Bonjour, je suis la voix du Québec.', { accent: 'qc' }); await speak('Bonjour, je suis la voix de France.', { accent: 'fr' }); };
   $('#bk').onclick = exportBackup;
@@ -836,7 +835,8 @@ async function boot() {
     C.credits = await (await fetch('data/credits.html')).text();
   } catch (e) { view.innerHTML = `<div class="card">Could not load the study content. Connect to the internet once, then reopen the app.<br><span class="small muted">${esc(e.message)}</span></div>`; return; }
   addEventListener('hashchange', route);
-  initTap(); initIcons(); setMainAccent(state.settings.accent);
+  initTap(); initIcons(); setMainAccent(state.settings.accent); setPace(state.settings.pace);
+  document.addEventListener('change', e => { if (!e.target.matches('[data-pace]')) return; state.settings.pace = Number(e.target.value); setPace(state.settings.pace); save(); document.getElementById('hear')?.click(); });
   onSync(() => { if (location.hash.startsWith('#/settings')) screenSettings(); });
   onSave(updateStreak);
   if (window.speechSynthesis) speechSynthesis.addEventListener?.('voiceschanged', () => { if (location.hash.startsWith('#/settings')) screenSettings(); });

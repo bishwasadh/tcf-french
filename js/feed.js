@@ -2,7 +2,7 @@
 // (plus the next lesson's sounds for someone on day one). Every 15 minutes it tells you the time.
 import { state, save, today, dayRec, bump } from './store.js';
 import { C } from './content.js';
-import { speak, stop } from './speech.js';
+import { speak, speakSound, stop } from './speech.js';
 import { $, esc, render, onLeave, shuffle, pick, toast } from './ui.js';
 import { sayText, recording, playRecording } from './tap.js';
 import { pronHtml } from './say.js';
@@ -51,7 +51,7 @@ export function screenFeed() {
   const more = n => { for (let k = 0; k < n; k++) { const c = draw1(); cards.push(c); F.insertAdjacentHTML('beforeend', html(c, cards.length - 1)); io.observe(F.lastElementChild); } };
   const el = i => F.querySelector(`[data-i="${i}"]`);
   const text = c => (c.t === 'build' ? put(c.f[0], c.p[0]) : c.it.say || sayText(c.it.fr));
-  const play = (c, rate) => { const a = c.t !== 'letter' && c.t !== 'build' && c.t !== 'line' && recording(c.it.fr); if (a && c.t === 'qc' && !rate && navigator.onLine) return new Promise(r => { playRecording(a, () => speak(text(c), { rate: .8 }).then(r)); setTimeout(r, 1800); }); return speak(text(c), { rate: rate || .82 }); };
+  const play = (c, rate) => { const a = c.t !== 'letter' && c.t !== 'build' && c.t !== 'line' && recording(c.it.fr); if (a && c.t === 'qc' && !rate && navigator.onLine) return new Promise(r => { playRecording(a, () => speak(text(c), { rate: .8 }).then(r)); setTimeout(r, 1800); }); return c.t === 'letter' ? speakSound(c.it.say, rate || .85) : speak(text(c), { rate: rate || .82 }); };
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const show = i => el(i)?.querySelectorAll('.hid').forEach(x => x.classList.add('on'));
   const start = async i => {

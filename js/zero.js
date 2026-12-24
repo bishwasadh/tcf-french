@@ -4,10 +4,10 @@
 // Words from finished lessons become word cards (see content.js: w.zl = lesson id).
 import { state, save, today, dayRec, bump } from './store.js';
 import { C } from './content.js';
-import { speak, stop, voiceStatus, VOICE_HELP, hasClip, norm } from './speech.js';
+import { speak, stop, voiceStatus, VOICE_HELP, hasClip, norm, speakSound } from './speech.js';
 import { $, esc, render, onLeave, shuffle } from './ui.js';
 import { recording, playRecording, sayText } from './tap.js';
-import { pronHtml, wordByWord, wireWords, speakPanel } from './say.js';
+import { pronHtml, wordByWord, wireWords, speakPanel, speedHtml } from './say.js';
 import { zeroLessons, zeroDone, nextZero } from './path.js';
 
 const view = () => $('#view');
@@ -65,12 +65,12 @@ export function screenZeroLesson(id) {
   const L = zeroLessons(); const l = L.find(x => x.id === id);
   if (!l) { screenZero(); return; }
   const letter = l.kind === 'letter'; const no = L.indexOf(l) + 1; const tts = () => voiceStatus() !== 'none';
-  const canHear = it => tts() || hasClip(it.say || sayText(it.fr)) || (!letter && !!recording(it.fr));
+  const canHear = it => tts() || hasClip(letter ? '~' + it.say : it.say || sayText(it.fr)) || (!letter && !!recording(it.fr));
   const showWords = no > 14;                            // sentences are explained word by word from "I, you, he, she" on
   const S = buildSteps(l, canHear); const first = S.filter(s => s.t === 'q').length;
   let i = -1, right = 0, picked = null, ti = 0, off = null;
   const opt = { back: '#/zero', tab: 'practice' };
-  const say = (it, slow) => { stop(); const t = it.say || sayText(it.fr); const r = !tts() && !hasClip(t) && !letter && recording(it.fr); if (r) { playRecording(r); return; } return speak(t, { rate: slow ? 0.55 : Math.min(state.settings.rate, 0.85) }); };
+  const say = (it, slow) => { stop(); if (letter) return speakSound(it.say, slow ? 0.55 : 0.85); const t = it.say || sayText(it.fr); const r = !tts() && !hasClip(t) && !letter && recording(it.fr); if (r) { playRecording(r); return; } return speak(t, { rate: slow ? 0.55 : Math.min(state.settings.rate, 0.85) }); };
   const top = () => `<div class="zbar" role="progressbar" aria-label="Lesson progress" aria-valuenow="${i + 1}" aria-valuemax="${S.length}"><i style="width:${Math.round((i + 1) / S.length * 100)}%"></i></div>`;
   const next = () => { stop(); if (off) { off(); off = null; } picked = null; ti = 0; i++; draw(); };
   const wireHear = it => { const h = $('#hear'), s = $('#slow'); if (h) h.onclick = () => say(it); if (s) s.onclick = () => say(it, true); };
@@ -87,9 +87,11 @@ export function screenZeroLesson(id) {
         <div class="${letter ? 'zletter' : 'zword'}" lang="fr">${esc(it.fr)}${letter && it.fr === it.fr.toUpperCase() ? ` <span>${esc(it.fr.toLowerCase())}</span>` : ''}</div>
         ${letter ? `${pronHtml(it.fr, it.en)}<p>${esc(it.note)}</p>` : `<div class="zen">${esc(it.en)}</div>${pronHtml(it.fr, it.pron)}${it.note ? `<p class="muted">${esc(it.note)}</p>` : ''}`}
         <div class="row hearrow">${canHear(it) ? '<button class="primary" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button>' : ''}${rec && tts() ? '<button id="real">Real person</button>' : ''}</div>
-        ${showWords ? wordByWord(it.fr) : ''}</section>
+        ${it.ex ? `<button class="exword" id="ex">🎙 <span><b lang="fr">${esc(it.ex[0])}</b> ${esc(it.ex[1])}<span class="small muted sub">Hear a real person say it in a word</span></span></button>` : ''}
+        ${speedHtml()}${showWords ? wordByWord(it.fr) : ''}</section>
       <div class="navrow"><button id="pv" ${i ? '' : 'disabled'} aria-label="Previous">‹</button><button class="primary grow" id="nx">Next</button></div>`, opt);
     wireHear(it); wireWords(view());
+    if ($('#ex')) $('#ex').onclick = () => { stop(); const a = recording(it.ex[0]); const f = () => speak(it.ex[0], { rate: .7 }); if (a) playRecording(a, f); else f(); };
     if ($('#real')) $('#real').onclick = () => { stop(); playRecording(rec, () => say(it)); };
     $('#pv').onclick = () => { stop(); let k = i - 1; while (k >= 0 && S[k].t !== 'learn') k--; if (k >= 0) { i = k; draw(); } }; $('#nx').onclick = next; say(it);
   };
@@ -100,7 +102,7 @@ export function screenZeroLesson(id) {
   };
   const drawQ = (q, ok) => {
     const done = picked != null; const it = q.it;
-    const hear = q.hear ? `<div class="row hearrow"><button class="primary" id="hear">🔊 Listen again</button><button id="slow">🐢 Slower</button></div>` : '';
+    const hear = q.hear ? `<div class="row hearrow"><button class="primary" id="hear">🔊 Listen again</button><button id="slow">🐢 Slower</button></div>${speedHtml()}` : '';
     let body;
     if (q.type === 'type') body = `<input type="text" id="ty" lang="fr" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type what you hear" value="${esc(done ? picked : '')}" ${done ? 'disabled' : ''}><div class="accents">${[...'éèêàçôîùœ'].map(c => `<button data-ac="${c}" ${done ? 'disabled' : ''}>${c}</button>`).join('')}</div>${done ? '' : '<div class="navrow"><button id="dk">I don\'t know</button><button class="primary grow" id="ck">Check</button></div>'}`;
     else if (q.type === 'tiles') body = `<div class="answerline" id="al" lang="fr">${done ? esc(picked) : ''}</div><div class="tiles" lang="fr">${done ? '' : q.ch.map((w, k) => `<button data-t="${k}">${esc(w)}</button>`).join('')}</div>${done ? '' : '<div class="navrow"><button id="cl">Clear</button><button class="primary grow" id="ck" disabled>Check</button></div>'}`;

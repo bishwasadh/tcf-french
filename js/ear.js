@@ -4,7 +4,7 @@ import { C } from './content.js';
 import { speak, speakEn, stop } from './speech.js';
 import { $, esc, render, onLeave, shuffle, fmtTime, toast } from './ui.js';
 import { sayText } from './tap.js';
-import { pronHtml } from './say.js';
+import { pronHtml, speedHtml } from './say.js';
 import * as REC from './recorder.js';
 import { wordLessons, nextEar, lessonDone } from './learn.js';
 import { stage } from './path.js';
@@ -47,7 +47,7 @@ export function screenEar(id) {
     render(l.title, `<section class="lead center"><div class="bigicon">🎧</div><h2>Finished</h2><p>You heard ${l.items.length} words, several times each.</p></section>${nx ? `<a class="btn primary wide startbtn" href="#/ear/${nx.id}">Next: ${esc(nx.title)}</a>` : ''}<a class="btn wide" style="margin-top:8px" href="#/today">Back to today</a>`, { back: '#/ear', tab: 'practice' });
   };
   render(l.title, `<div class="zbar"><i id="eBar" style="width:0"></i></div><section class="earcard"><p id="eSt" class="muted"></p><div class="zword" id="eFr" lang="fr">${esc(l.title)}</div><div class="zen" id="eEn">${l.items.length} words, about ${Math.max(3, Math.round(Q.length * 9 / 60))} minutes</div><div id="ePr"></div></section>
-    <div class="earbtns"><button id="eBack" aria-label="Back one">⏮</button><button class="primary" id="ePlay">▶ Play</button><button id="eFwd" aria-label="Skip">⏭</button></div>
+    <div class="earbtns"><button id="eBack" aria-label="Back one">⏮</button><button class="primary" id="ePlay">▶ Play</button><button id="eFwd" aria-label="Skip">⏭</button></div>${speedHtml()}
     <p class="small muted center">Keep this screen open. The sound stops when the phone locks, so the app keeps the screen on while it plays.</p>`, { back: '#/ear', tab: 'practice' });
   $('#ePlay').onclick = () => (on ? halt() : go()); const jump = d => { const was = on; halt(); i = Math.max(0, Math.min(Q.length - 1, i + d)); const c = Q[i]; show(c.teach || c.ask, !!c.ask); if (was) go(); };
   $('#eBack').onclick = () => jump(-1); $('#eFwd').onclick = () => jump(1);

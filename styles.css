@@ -293,3 +293,5 @@ body.infeed{overflow:hidden} body.infeed .top{display:none} body.infeed main{max
 @media (min-width:760px){.feed{border-radius:0}.fcard{padding-left:60px}}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .now{background:#17544f;color:#fff}:root:not([data-theme=light]) .now .btn.go{background:#fff;color:#125e5a}:root:not([data-theme=light]) .streak{color:var(--gold)}}
 :root[data-theme=dark] .now{background:#17544f;color:#fff} :root[data-theme=dark] .now .btn.go{background:#fff;color:#125e5a}
+.speed{display:flex;align-items:center;gap:12px;margin:14px 0 0;color:var(--muted);font-size:.92rem} .speed input{flex:1;min-width:0;height:44px;accent-color:var(--brand);margin:0;padding:0;background:none;border:0}
+.exword{width:100%;justify-content:flex-start;text-align:left;gap:12px;margin-top:10px;min-height:58px;font-weight:400} .exword .sub{display:block}

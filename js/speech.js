@@ -7,6 +7,9 @@ if (synth) { loadVoices(); synth.onvoiceschanged = loadVoices; }
 // The app teaches Canadian French: 'main' = the device's Canadian voice first (Settings can switch it to France).
 let mainAccent = 'qc'; let clips = {}; let clip = null;
 export const setMainAccent = a => { mainAccent = a === 'fr' ? 'fr' : 'qc'; };
+// The learner's own speed (the slider). It applies to the teaching voice, not to exam recordings with a set accent.
+let pace = 1;
+export const setPace = p => { pace = Math.max(.4, Math.min(1.4, Number(p) || 1)); };
 export const setClips = m => { clips = m || {}; };   // backup recordings for devices with no French voice at all
 export const hasClip = t => !!clips[t];
 const score = v => (/enhanced|premium|natural|neural/i.test(v.name) ? 10 : 0) + (v.localService ? 1 : 0);
@@ -47,11 +50,22 @@ export function speakEn(text) {
 let token = 0;
 export function stop() { token++; if (synth) synth.cancel(); try { clip?.pause(); } catch { } }
 
+// One sound or letter name, from our own long recordings, twice. Falls back to the device voice.
+export async function speakSound(t, rate = .85) {
+  const f = clips['~' + t]; if (!f) return speak(t, { rate });
+  stop(); const me = token; const a = clip = new Audio('data/audio/' + f); a.playbackRate = Math.max(.5, Math.min(1.4, rate * pace / .85));
+  for (let k = 0; k < 2; k++) {
+    const ok = await new Promise(r => { a.onended = () => r(true); a.onerror = () => r(null); a.play().catch(() => r(null)); });
+    if (me !== token) return false; if (ok === null) return k ? false : speak(t, { rate });
+    if (!k) { await new Promise(r => setTimeout(r, 600)); if (me !== token) return false; a.currentTime = 0; }
+  }
+  return true;
+}
 export function speak(text, { accent = 'main', rate = 0.9 } = {}) {
-  if (accent === 'main') accent = mainAccent;
+  if (accent === 'main') { accent = mainAccent; rate *= pace; }
   if (clips[text] && voiceStatus() !== 'ok') return new Promise(res => {
     try { clip?.pause(); } catch { }
-    clip = new Audio('data/audio/' + clips[text]); clip.playbackRate = Math.max(.6, Math.min(1, rate / .85));
+    clip = new Audio('data/audio/' + clips[text]); clip.playbackRate = Math.max(.5, Math.min(1.4, rate / .85));
     clip.onended = () => res(true); clip.onpause = () => res(false); clip.onerror = () => res(false); clip.play().catch(() => res(false));
   });
   return new Promise(resolve => {
