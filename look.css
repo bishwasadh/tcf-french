@@ -1,0 +1,283 @@
+/* ================= Version 5 look =================
+   Loaded after styles.css and wins over it. Idea: an evening in Montréal. Today and Practice are colour tiles under a
+   violet evening sky. The four units of the course are four metro lines and a lesson is a stop.
+   Colour, spacing and movement are set here only. Screens use the variables below, never fixed colours. */
+@font-face{font-family:"Gabarito";src:url(fonts/gabarito-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2212}
+@font-face{font-family:"Gabarito";src:url(fonts/gabarito-latin-ext-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
+/* Digits only: the reading font draws 0 with a slash, which looks like code. */
+@font-face{font-family:"Digits";src:url(fonts/gabarito-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0030-0039}
+
+:root,:root:not([data-theme=light]),:root[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#1b1d4b; --card:#2a2c63; --text:#f5f2ff; --muted:#bdbce2; --line:#41437f; --chip:#34366f;
+  --brand:#ff8f35; --brand-ink:#1b1740; --night:#2a2560; --night-ink:#fff; --night-soft:#d3c9ec; --night-line:#5a4f93;
+  --ok:#69dba0; --ok-bg:#17443f; --bad:#ff9d92; --bad-bg:#532544; --warn:#f5c65c; --warn-bg:#463650; --hl:#6b5418; --red:#ffb35c;
+  --c-words:#c6b2ff; --c-listening:#ffd35c; --c-reading:#86deb0; --c-speaking:#ffa988; --c-writing:#ff9fca; --c-grammar:#9cc8ff; --c-mock:#c0c4ea; --c-extra:#e6c878;
+}
+:root{
+  --gold:#f2be0a; --l1:#2fb56c; --l2:#ff8f35; --l3:#ffc93d; --l4:#3fa3f2;
+  --head:"Gabarito","Hyper",-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.22,.9,.3,1); --spring:cubic-bezier(.3,1.5,.5,1); --fast:.16s; --mid:.3s; --radius:20px;
+}
+:root[data-theme=light]{
+  color-scheme:light;
+  --bg:#eff3f8; --card:#fff; --text:#14213d; --muted:#54617a; --line:#dbe2ec; --chip:#e3e9f2;
+  --brand:#0b5fcc; --brand-ink:#fff; --night:#14264d; --night-ink:#fff; --night-soft:#b9c7e4; --night-line:#3a4e7d;
+  --ok:#12794a; --ok-bg:#daf3e4; --bad:#b83232; --bad-bg:#fbe4e2; --warn:#855800; --warn-bg:#fdf0cd; --hl:#ffe9a0;
+  --red:#c5402f; --gold:#f2be0a;
+  --l1:#1e9e55; --l2:#ef7d1a; --l3:#f2be0a; --l4:#1c8fe3;
+  --c-words:#6b48bd; --c-listening:#0a69b0; --c-reading:#12794a; --c-speaking:#b34a0a; --c-writing:#ac2f5d; --c-grammar:#0b5fcc; --c-mock:#46566e; --c-extra:#7d5d00;
+}
+
+/* ---------- Type ---------- */
+html,body{font-family:"Digits","Hyper",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.top h1,h2,h3,.big,.now h2,.lead h2,.zword,.zletter,.ffr,.fbig,.zt,.tile b{font-family:var(--head);letter-spacing:-.01em}
+.lead h2{font-size:1.75rem;font-weight:700;line-height:1.12}
+.group h3{font-size:1.2rem;font-weight:650;margin:0 2px 10px}
+.group h3 .muted{font-family:"Digits","Hyper",sans-serif;letter-spacing:0;font-size:.9rem}
+h2.zq{font-size:1.6rem;font-weight:650;line-height:1.18;margin:8px 0 16px}
+.zword{font-size:2.5rem;line-height:1.1}
+.zletter{font-size:6.5rem;line-height:1}
+.zen{color:var(--text)}
+.pron{font-size:1.08rem}
+
+/* ---------- Top bar ---------- */
+.top{padding:calc(8px + env(safe-area-inset-top)) 18px 8px;min-height:calc(56px + env(safe-area-inset-top));max-width:756px;margin:0 auto}
+.top h1{font-size:1.25rem;font-weight:700}
+body:not(.sub) .top h1{font-size:2rem;line-height:1.1;font-weight:750;padding-top:6px}
+.back{width:44px;height:44px;min-height:44px;margin-left:-10px;padding:0;border:0;border-radius:50%;background:none;color:var(--text)}
+.back svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.streak{font-family:var(--head);font-size:1.15rem}
+main{padding:10px 18px 32px}
+
+/* ---------- Tab bar ---------- */
+.tabs a{position:relative;gap:4px;font-size:.75rem;transition:color var(--mid)}
+.tabs a svg{position:relative;z-index:1;transition:transform var(--mid) var(--spring)}
+.tabs a.on svg{transform:translateY(-1px) scale(1.06)}
+.tabs .pill{position:absolute;top:7px;left:0;width:56px;height:32px;border-radius:16px;background:color-mix(in srgb,var(--brand) 15%,transparent);transition:transform .38s var(--ease),opacity var(--mid)}
+/* Lessons use the whole screen: no tab bar, main button at the bottom under the thumb. */
+body.focus{--tabh:0px} body.focus .tabs{display:none}
+body.focus main{min-height:calc(100dvh - 56px - env(safe-area-inset-top) - env(safe-area-inset-bottom));display:flex;flex-direction:column;padding-bottom:18px}
+body.focus main>*{flex-shrink:0}
+body.focus .navrow{margin-top:auto;padding-top:14px}
+body.focus main>.startbtn:not(#play){margin-top:auto} body.focus main>.startbtn~.btn{margin-top:10px}
+body.focus .learncard{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;margin-bottom:0}
+body.focus .lead.center{margin-top:auto} body.focus .lead.center~.startbtn{margin-top:auto}
+
+/* ---------- Buttons ---------- */
+button,.btn{border-radius:16px;min-height:50px;transition:transform var(--fast) var(--ease),background-color var(--mid),border-color var(--mid),color var(--mid),opacity var(--mid)}
+button:active:not(:disabled),.btn:active{transform:scale(.965)}
+button.primary,.btn.primary{font-weight:700}
+.startbtn,.navrow button{min-height:58px;font-size:1.12rem;border-radius:18px}
+.navrow button:first-child:not(.primary){min-width:58px}
+:focus-visible{outline-color:var(--brand)}
+@media (hover:hover){button.primary:hover:not(:disabled),.btn.primary:hover{background:color-mix(in srgb,var(--brand) 88%,var(--text))}}
+
+/* ---------- The sign on Today: what comes next ---------- */
+.now,:root[data-theme=dark] .now,:root:not([data-theme=light]) .now{background:var(--night);color:var(--night-ink)}
+.now{border-radius:28px;padding:22px 22px 22px;margin:4px 0 30px;overflow:hidden}
+.now h2{font-size:2.1rem;font-weight:700;line-height:1.08;margin-bottom:10px}
+.now p{color:var(--night-soft);margin-bottom:20px}
+.now .when{opacity:1;margin-bottom:6px}
+.now .btn.go,:root[data-theme=dark] .now .btn.go,:root:not([data-theme=light]) .now .btn.go{background:#fff;color:#14264d;min-height:60px;border-radius:18px;font-size:1.18rem}
+
+/* ---------- Lists ---------- */
+.group{margin-bottom:30px}
+.rows{border-radius:22px;padding:4px 16px}
+.rows li+li{border-top-color:color-mix(in srgb,var(--line) 70%,transparent)}
+.rows .zrow{min-height:68px;gap:14px;transition:transform var(--fast) var(--ease),opacity var(--fast)}
+.rows a.zrow:active,.rows .zrow.plain:active{transform:scale(.985);opacity:.7}
+.rows a.zrow::after{content:"";width:9px;height:9px;flex:none;margin-right:3px;border:solid var(--muted);border-width:2.2px 2.2px 0 0;transform:rotate(45deg);opacity:.6}
+.zrow .ico{width:44px;height:44px;border-radius:50%;font-size:1.15rem}
+.zrow .grow{font-weight:600} .zrow .sub{font-weight:400}
+.zrow.did .grow{font-weight:500}
+.card,.learncard{border-radius:24px} .card{padding:20px}
+.block{border-radius:20px}
+.zbar{height:12px;margin-bottom:18px} .zbar i{background:var(--brand);transition:none}
+.steps li.on::before,.znum.nx{background:var(--brand);border-color:var(--brand)}
+.later summary{list-style:none;display:flex;align-items:center;gap:10px;font-family:var(--head);font-size:1.2rem;font-weight:650;padding:12px 2px}
+.later summary::-webkit-details-marker{display:none}
+.later summary::before{content:"";width:9px;height:9px;border:solid currentColor;border-width:2.2px 2.2px 0 0;transform:rotate(45deg);transition:transform var(--mid) var(--ease);margin:0 4px}
+.later[open] summary::before{transform:rotate(135deg)}
+
+/* ---------- The course as a metro map ---------- */
+.line-map{--ln:var(--l1);margin:0 0 34px}
+.line-map.u2{--ln:var(--l2)} .line-map.u3{--ln:var(--l3)} .line-map.u4{--ln:var(--l4)}
+.line-map h3{display:flex;align-items:center;gap:12px;font-family:var(--head);font-size:1.35rem;margin:0 0 8px}
+.line-map h3 i{font-style:normal;width:36px;height:36px;border-radius:50%;background:var(--ln);color:#14213d;display:grid;place-items:center;font-size:1.15rem}
+.line-map h3 .muted{font:400 .9rem "Digits","Hyper",sans-serif;margin-left:auto}
+.line-map ol{list-style:none;margin:0;padding:0}
+.line-map li{position:relative}
+.line-map li::before{content:"";position:absolute;left:14px;top:0;bottom:0;width:8px;background:color-mix(in srgb,var(--ln) 28%,var(--bg))}
+.line-map li.ok::before{background:var(--ln)}
+.line-map li:first-child::before{top:50%} .line-map li:last-child::before{bottom:50%}
+.line-map li:first-child::before{border-radius:4px 4px 0 0} .line-map li:last-child::before{border-radius:0 0 4px 4px}
+.line-map a{position:relative;display:flex;align-items:center;gap:14px;min-height:58px;padding:6px 0 6px 6px;color:var(--text);text-decoration:none;line-height:1.25;transition:transform var(--fast) var(--ease)}
+.line-map a:active{transform:scale(.985)}
+.line-map .stn{width:24px;height:24px;flex:none;border-radius:50%;background:var(--bg);border:5px solid color-mix(in srgb,var(--ln) 45%,var(--bg))}
+.line-map li.ok .stn{border-color:var(--ln);background:var(--card)}
+.line-map li.nx a{margin:8px 0;padding:14px 16px 14px 0;color:var(--night-ink);z-index:1}
+.line-map li.nx a::before{content:"";position:absolute;inset:0 0 0 -4px;background:var(--night);border-radius:22px;z-index:-1}
+.line-map li.nx .stn{width:32px;height:32px;margin:0 -2px 0 2px;border:7px solid var(--ln);background:#fff}
+.line-map li.nx b{display:block;font-family:var(--head);font-size:1.25rem}
+.line-map li.nx .small{color:var(--night-soft)}
+.line-map .grow{font-weight:500}
+
+/* ---------- Lesson pieces ---------- */
+.learncard{padding:26px 22px}
+.learncard .zen{font-size:1.45rem;margin-bottom:6px}
+.hearrow{margin-top:22px}
+.choices{gap:10px} .choice{min-height:64px;border-radius:18px;border:2px solid var(--line);font-size:1.1rem;padding:12px 18px}
+.choice.right{animation:good .45s var(--spring)} .choice.wrong{animation:nope .4s ease-out}
+.tiles button{border:2px solid var(--line);min-height:54px} .answerline{font-family:var(--head);font-size:1.6rem}
+.piece{border-radius:18px} .bub{border-radius:22px 22px 22px 6px;padding:12px 16px;transition:transform var(--mid) var(--ease),outline-color var(--mid)} .bub.me{border-radius:22px 22px 6px 22px} .bub.now{transform:scale(1.015)}
+.bub b{font-size:1.08rem} .bub .pron{font-size:.92rem}
+.fbar{border-top:0;border-radius:28px 28px 0 0;padding:20px 20px calc(18px + env(safe-area-inset-bottom));animation:up .36s var(--ease)}
+body:not(.focus) .fbar{padding-bottom:18px}
+.fbar .msg{font-family:var(--head);font-size:1.5rem;font-weight:700}
+.fbar .row button{min-height:58px;border-radius:18px;font-size:1.12rem}
+.fbar.good .primary{background:var(--ok);border-color:var(--ok);color:var(--card)} .fbar.badf .primary{background:var(--bad);border-color:var(--bad);color:var(--card)}
+body.hasbar main{padding-bottom:230px}
+.big{font-size:2.5rem} .flash{min-height:300px} .rate button{min-height:62px;border-radius:16px}
+.sheet{border:0;border-radius:24px;padding:20px;box-shadow:0 12px 44px rgba(10,20,45,.28);animation:sheet .34s var(--ease)}
+#toast{border-radius:999px;padding:12px 20px;transform:translate(-50%,12px);transition:opacity var(--mid),transform .34s var(--ease)} #toast.show{transform:translate(-50%,0)}
+.speed input[type=range]{-webkit-appearance:none;appearance:none;height:44px;background:linear-gradient(var(--chip),var(--chip)) center/100% 8px no-repeat;border-radius:4px}
+.speed input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--brand);border:4px solid var(--card);box-shadow:0 1px 5px rgba(10,20,45,.35)}
+.speed input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--brand);border:4px solid var(--card)}
+input[type=text],input[type=email],input[type=password],input[type=number],select,textarea{border-radius:14px;min-height:50px}
+.bigicon{color:var(--ok)} .bigicon .i{width:104px;height:104px;stroke-width:1.5;animation:pop .55s var(--spring) both}
+.bigicon .i path{stroke-dasharray:20;animation:draw .5s .28s ease-out both}
+
+/* ---------- Feed ---------- */
+.ta{background:linear-gradient(#2a2560,#a2508a)}.tb{background:linear-gradient(#3b1f5c,#c2553f)}.tc{background:linear-gradient(#14264d,#4a3f94)}.td{background:linear-gradient(#123a4d,#2a2560)}
+.fside button{width:58px;height:58px} .fch button{border-radius:18px;min-height:60px} .fauto{border-radius:999px}
+.fen.hid,.fnote.hid{transform:translateY(10px);transition:opacity .4s,transform .45s var(--ease)} .hid.on{transform:none}
+
+/* ---------- Movement ----------
+   Page and step movement is started in js/motion.js. Here: small answers to a tap. */
+@keyframes sheet{from{transform:translate(-50%,40px);opacity:0}to{transform:translateX(-50%);opacity:1}}
+@keyframes good{0%{transform:scale(.97)}60%{transform:scale(1.025)}100%{transform:none}}
+@keyframes nope{25%{transform:translateX(-6px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}100%{transform:none}}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+@keyframes draw{from{stroke-dashoffset:20}to{stroke-dashoffset:0}}
+@supports (interpolate-size:allow-keywords){:root{interpolate-size:allow-keywords}
+  details::details-content{height:0;overflow:clip;opacity:0;transition:height var(--mid) var(--ease),opacity var(--mid),content-visibility var(--mid) allow-discrete} details[open]::details-content{height:auto;opacity:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after,::details-content{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
+@media (pointer:coarse){.keys{display:none}}
+body.focus .lead p:not(.small){font-size:1.15rem;line-height:1.5;margin-bottom:14px}
+.tabs .pill{top:5px}
+.flash{min-height:min(52vh,440px)} .flash .big{font-size:clamp(2.6rem,13vw,4rem);margin-bottom:14px}
+.top{max-width:none;padding-left:max(18px,calc(50% - 342px));padding-right:max(18px,calc(50% - 342px));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+@media (min-width:760px){.tabs{padding-left:calc(50% - 320px);padding-right:calc(50% - 320px)}}
+body.focus .learncard+.primary,body.focus .learncard+.startbtn{margin-top:14px;min-height:58px;border-radius:18px;font-size:1.12rem}
+.hearrow #real{flex:1 0 100%}
+.teacher{display:flex;gap:4px;padding:4px;background:var(--chip);border-radius:16px;margin-top:12px}
+.teacher button{flex:1;min-height:44px;padding:6px 12px;border:0;border-radius:12px;background:none;box-shadow:none;color:var(--muted)}
+.teacher button[aria-pressed=true]{background:var(--card);color:var(--text);box-shadow:0 1px 4px rgba(10,20,45,.16)}
+html,body{overflow-x:clip} body.infeed{overflow:hidden}
+.teacher+.choices,.teacher+input{margin-top:18px}
+/* Short practice and Progress */
+.pairbtn{border-radius:24px;border:2px solid var(--line);min-height:150px} .pairbtn b{font-family:var(--head)} .pairbtn.right{animation:good .45s var(--spring)} .pairbtn.wrong{animation:nope .4s ease-out}
+.dict{font-family:var(--head);font-size:1.6rem} .tile{border-radius:22px;padding:18px} .tile b{font-size:2.1rem} .week i{width:40px;height:40px}
+body.focus .lead.center{margin-bottom:auto}
+
+/* ================= Picture and dark cards =================
+   .scene and .train are drawn in js/art.js. Word cards use the same night blue as the sign on Today; the variables are
+   set again inside the card, so everything placed in it gets readable colours by itself. */
+.now{position:relative;box-shadow:0 14px 34px -14px rgba(20,38,77,.55)}
+.now:not(.pic){background-image:radial-gradient(circle at 100% 0,transparent 0 64px,rgba(255,255,255,.055) 65px 84px,transparent 85px 112px,rgba(255,255,255,.04) 113px 132px,transparent 133px)!important}
+.snow i{position:absolute;top:-8px;width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:.85;animation:snow var(--d) linear var(--w) infinite}
+@keyframes snow{to{transform:translate(-26px,190px)}}
+@media (prefers-reduced-motion:reduce){.snow{display:none}}
+
+.learncard,.flash{--card:#24396b;--text:#fff;--muted:#b9c7e4;--line:#3a4e7d;--chip:#24396b;--c-grammar:#ffd35c;--brand:#fff;--brand-ink:#14264d;--ok:#7be0ab;--bad:#ffa79c;--red:#ffd35c;
+  position:relative;color:var(--text);box-shadow:0 14px 34px -14px rgba(20,38,77,.55);
+  background:radial-gradient(circle at 100% 0,transparent 0 84px,rgba(255,255,255,.055) 85px 108px,transparent 109px 142px,rgba(255,255,255,.04) 143px 166px,transparent 167px),var(--night)}
+.learncard .live{color:#fff!important;background:#c5402f!important;border-color:#c5402f!important}
+.learncard,.flash{border-radius:30px} .learncard{padding:30px 24px 22px}
+.learncard .zword{font-size:clamp(2.4rem,12vw,3.4rem);line-height:1.05;margin-bottom:10px;overflow-wrap:break-word}
+.learncard a,.flash a{color:#cfe0ff}
+/* Round listen buttons with the name under them */
+.hearrow{justify-content:center;align-items:flex-start;gap:10px 22px;flex-wrap:nowrap}
+.hearrow button,.hearrow .primary{flex:0 0 84px;flex-direction:column;gap:8px;min-height:0;padding:0;border:0;background:none!important;color:var(--muted);font-size:.92rem;font-weight:600;line-height:1.15}
+.hearrow .primary{flex-basis:96px;color:var(--text)}
+.hearrow button .i{width:58px;height:58px;padding:16px;border-radius:50%;background:var(--card);color:var(--text);margin-top:12px;transition:background-color var(--mid)}
+.hearrow .primary .i{width:82px;height:82px;padding:23px;margin-top:0;background:var(--brand);color:var(--brand-ink)}
+.hearrow #slow{order:-1} .hearrow #real{flex:0 0 84px}
+.hearrow button:active:not(:disabled){transform:scale(.93)}
+.learncard .hearrow{margin-top:auto;padding-top:30px}
+body.focus .learncard{justify-content:flex-start;min-height:min(520px,66dvh)} 
+.learncard .exword{border:0;background:var(--card)}
+/* Speed and voice, closed until wanted */
+.voice{margin-top:14px} .voice summary{list-style:none;width:max-content;margin:0 auto;padding:10px 16px;border-radius:999px;color:var(--muted);font-size:.95rem;font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px}
+.voice summary::-webkit-details-marker{display:none}
+.voice summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(135deg) translate(-2px,2px);transition:transform var(--mid) var(--ease)} .voice[open] summary::after{transform:rotate(-45deg) translate(-2px,2px)}
+.voice .speed{margin-top:0} .voice+.choices,.voice+input,.voice+.pairrow{margin-top:14px}
+.learncard .teacher button[aria-pressed=true],.flash .teacher button[aria-pressed=true]{background:#fff;color:#14264d}
+.learncard .speed input[type=range]::-webkit-slider-thumb{border-color:#24396b}
+.learncard .piece.fx{background:#fff;color:#14264d}
+body.focus .learncard>:first-child{margin-top:auto}
+body.focus main>.learncard+.startbtn:not(#play),body.focus main>.learncard+.primary{margin-top:14px}
+.flash #hear{flex-direction:column;gap:8px;border:0;background:none;padding:0;margin-top:26px} .flash #hear .i{width:82px;height:82px;padding:23px;border-radius:50%;background:#fff;color:#14264d}
+#show{min-height:58px;font-size:1.12rem;border-radius:18px}
+.flash .pron{justify-content:center;margin:10px 0}
+
+/* ================= Evening ================= */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#2a2560,#1b1d4b 55%,#171a42)}
+html{background:var(--bg)} body{background:none}
+:root[data-theme=light] body::before{background:var(--bg)}
+.top{background:color-mix(in srgb,#2a2560 86%,transparent)} :root[data-theme=light] .top{background:color-mix(in srgb,var(--bg) 92%,transparent)}
+.tabs{background:color-mix(in srgb,var(--card) 88%,transparent);border-top-color:transparent}
+body.focus::before{background:linear-gradient(#221f54,#1b1d4b)} :root[data-theme=light] body.focus::before{background:var(--bg)}
+
+/* The big tile */
+.now.city{padding:0;height:min(58vh,440px);min-height:350px;border-radius:32px;margin-bottom:26px;display:flex;align-items:flex-end}
+.city .scene{position:absolute;inset:0 0 70px} .city .scene svg{display:block;width:100%;height:100%}
+.city .txt{position:relative;z-index:2;width:100%;padding:70px 118px 24px 24px;background:linear-gradient(transparent,#1a1746 96px)}
+.city .train{display:block;position:static;width:118px;height:27px;margin:0 0 12px} .city h2{font-size:clamp(2.1rem,10.500vw,3rem);font-weight:800;line-height:1;margin:0;overflow-wrap:break-word} .city .long h2{font-size:1.95rem;line-height:1.05}
+.city p{margin:8px 0 0} .city .when{margin:0 0 6px;font-size:1.05rem;font-weight:600;color:#fff} .city .small a{position:relative;z-index:4;color:#fff}
+.now.city .btn.go,:root:not([data-theme=light]) .now.city .btn.go,:root[data-theme=dark] .now.city .btn.go{position:absolute;z-index:3;right:22px;bottom:24px;width:84px;height:84px;min-width:0;min-height:0;padding:0;border-radius:50%;background:#ff8f35;color:#1b1740;box-shadow:0 10px 26px rgba(10,8,40,.5);transform:none}
+.city .go .i{width:40px;height:40px} .city .go::before{content:"";position:absolute;inset:-420px -30px -30px -800px}
+.now.city:active .go{transform:scale(.93)!important}
+.now:not(.city){background:linear-gradient(150deg,#4a3488,#a2508a 78%,#d9785f)!important} .now:not(.city) p{color:#fff}
+.now:not(.city) .btn.go{background:#ff8f35!important;color:#1b1740!important}
+@media (min-width:760px){.city .txt{padding:90px 150px 32px 32px}.now.city .btn.go{right:32px!important;bottom:32px!important}}
+
+/* Tiles: the lists on Today and Practice */
+body:is([data-page=today],[data-page=practice]) .rows:not(.list){display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0;background:none;border-radius:0}
+body:is([data-page=today],[data-page=practice]) .rows:not(.list) li{--tile:#4b5194;--on:#fff;border:0;min-width:0}
+.rows li[data-k=words]{--tile:#6544b8!important} .rows li[data-k=reading]{--tile:#0f6f56!important} .rows li[data-k=grammar]{--tile:#2766bd!important}
+.rows li[data-k=speaking]{--tile:#b8452f!important} .rows li[data-k=writing]{--tile:#a83a7a!important} .rows li[data-k=mock]{--tile:#4b5194!important} .rows li[data-k=extra]{--tile:#7a5a1c!important}
+.rows li[data-k=listening]{--tile:#ffc93d!important;--on:#1b1740!important} .rows li.wide[data-k]{--tile:#0f6f56!important;--on:#fff!important}
+body:is([data-page=today],[data-page=practice]) .rows:not(.list) :is(li.wide,li.full,li:last-child:nth-child(odd):not(.js>li)){grid-column:span 2}
+body:is([data-page=today],[data-page=practice]) .rows:not(.list) .zrow{height:100%;min-height:158px;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:16px;padding:18px;border-radius:28px;background:var(--tile);color:var(--on)}
+body:is([data-page=today],[data-page=practice]) .rows:not(.list) .zrow::after{content:none}
+body:is([data-page=today],[data-page=practice]) .rows:not(.list) .zrow .grow{flex:none;width:100%;font-family:var(--head);font-size:1.4rem;font-weight:700;line-height:1.08;color:var(--on);overflow-wrap:break-word}
+body:is([data-page=today],[data-page=practice]) .rows:not(.list) .zrow .sub{font-family:"Digits","Hyper",sans-serif;font-size:.92rem;font-weight:500;line-height:1.25;margin-top:6px;color:var(--on);opacity:.88}
+body:is([data-page=today],[data-page=practice]) .rows:not(.list) .zrow .ico{width:40px;height:40px;background:none;color:var(--on);place-items:start} .rows:not(.list) .zrow .ico .i{width:40px;height:40px}
+body:is([data-page=today],[data-page=practice]) .rows:not(.list) .zrow.did{background:color-mix(in srgb,var(--tile) 38%,var(--bg));color:var(--text)} .zrow.did{--on:var(--text)}
+body:is([data-page=today],[data-page=practice]) .rows:not(.list) .zrow.off{background:var(--card);color:var(--muted);--on:var(--muted)}
+.count{font-family:var(--head);font-size:4rem;font-weight:800;line-height:.85}
+.talk{display:flex;flex-direction:column;gap:8px;width:100%} .talk span{align-self:flex-start;max-width:88%;background:#fff;color:#1b1740;border-radius:20px 20px 20px 6px;padding:9px 15px;font-family:var(--head);font-weight:650;font-size:1.15rem;line-height:1.15} .talk span+span{align-self:flex-end;background:#0a4f3d;color:#fff;border-radius:20px 20px 6px 20px}
+@media (min-width:760px){body:is([data-page=today],[data-page=practice]) .rows:not(.list){grid-template-columns:repeat(4,1fr)} body:is([data-page=today],[data-page=practice]) .rows:not(.list) :is(li.wide,li.full,li:last-child:nth-child(odd):not(.js>li)){grid-column:span 2}}
+
+/* Word cards: the evening sky */
+.learncard,.flash{--card:rgba(255,255,255,.16);--text:#fff;--muted:#e6daf2;--line:rgba(255,255,255,.28);--chip:rgba(255,255,255,.16);--c-grammar:#ffdc7a;--brand:#ff8f35;--brand-ink:#1b1740;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 150' preserveAspectRatio='xMidYMax slice'%3E%3Cpath fill='%23241f56' fill-opacity='.55' d='M0 150V96h34V72h30v30h26V54h34v40h22V34l19-22 19 22v52h30V62h36v36h24V20h5v30h20v44h34V74h30v28h43v48z'/%3E%3C/svg%3E") bottom/100% auto no-repeat,linear-gradient(#2f2768,#6b3f80 58%,#9a4b80)}
+.learncard .hearrow button:not(.primary) .i{background:rgba(255,255,255,.2)}
+.flash #hear .i{background:#ff8f35;color:#1b1740}
+.learncard .teacher button[aria-pressed=true],.flash .teacher button[aria-pressed=true],.learncard .piece.fx{background:#fff;color:#1b1740}
+.line-map li.nx a::before{background:linear-gradient(100deg,#5a3a86,#a2508a)}
+.zbar{background:var(--chip)} .zbar i{background:var(--brand)}
+body[data-page=practice] .rows li[data-k=listening]:is(:nth-child(4n+2),:nth-child(4n+3)){--tile:#ff9b6a!important}
+body[data-page=practice] .rows li:not([data-k=listening]):is(:nth-child(4n+2),:nth-child(4n+3)) .zrow:not(.off){background:color-mix(in srgb,var(--tile) 78%,#1b1740)}
+
+/* ---------- A little life ---------- */
+.win{animation:light var(--d) steps(1) var(--w) infinite} @keyframes light{0%,62%{opacity:1}63%,88%{opacity:.12}89%{opacity:1}}
+.beacon{animation:beacon 2.4s ease-in-out infinite} @keyframes beacon{50%{opacity:.15}}
+.smoke circle{opacity:0;transform-box:fill-box;transform-origin:center;animation:smoke 5.1s linear var(--w) infinite} @keyframes smoke{0%{opacity:0;transform:scale(.5)}15%{opacity:.5}100%{opacity:0;transform:translate(9px,-36px) scale(2.4)}}
+.star{opacity:0;animation:star 13s ease-in 4s infinite} @keyframes star{0%{opacity:0;transform:translate(60px,-22px)}1%{opacity:.9}5%,100%{opacity:0;transform:translate(-44px,17px)}}
+.city .train{animation:train 32s 8s infinite} @keyframes train{0%,40%{transform:none;animation-timing-function:cubic-bezier(.6,0,.9,.5)}50%{transform:translateX(760px)}50.01%{transform:translateX(-420px);animation-timing-function:cubic-bezier(.1,.6,.3,1)}62%,100%{transform:none}}
+.now.city .btn.go::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 0 rgba(255,143,53,.55);animation:ring 2.8s ease-out 1.5s infinite;pointer-events:none} @keyframes ring{60%,100%{box-shadow:0 0 0 24px rgba(255,143,53,0)}}
+.confetti{position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden} .confetti i{position:absolute;width:9px;height:14px;border-radius:3px}
+body:is([data-page=today],[data-page=practice]) .rows:not(.list) .zrow:active{transform:scale(.95);opacity:1}

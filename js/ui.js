@@ -1,4 +1,5 @@
 // Small UI helpers shared by app.js and the Version 2 screens.
+import { animateRender, moveTab } from './motion.js';
 export const $ = s => document.querySelector(s);
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let cleanup = [];
@@ -10,13 +11,17 @@ export async function copy(text, msg = 'Copied. Paste it into your Claude chat.'
   try { await navigator.clipboard.writeText(text); toast(msg); }
   catch { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast('Copied.'); }
 }
+// Screens where one lesson or talk fills the phone: the tab bar is hidden (see body.focus in look.css).
+const FOCUS = /^#\/((zero|build|scene|ear|pairs|firsttext|dictation)\/.|(answer|missed|repeat)\b)/;
 export function render(title, html, { back = null, tab = null } = {}) {
   document.querySelector('.fbar')?.remove(); document.body.classList.remove('hasbar');
   $('#title').textContent = title;
   const b = $('#backBtn'); b.hidden = !back; b.onclick = () => { location.hash = back; };
+  document.body.classList.toggle('focus', FOCUS.test(location.hash) || (location.hash === '#/quicktest' && document.body.dataset.mode === 'exam')); document.body.classList.toggle('sub', !!back); document.body.dataset.page = back ? '' : tab || '';
   $('#view').innerHTML = html;
   document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === tab));
   window.scrollTo(0, 0);
+  moveTab(); animateRender($('#view'), { back });
 }
 export const fmtTime = s => { s = Math.max(0, Math.round(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 export const wc = t => (t.trim().match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu) || []).length;

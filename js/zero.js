@@ -16,11 +16,11 @@ const view = () => $('#view');
 export function screenZero() {
   const L = zeroLessons(), next = nextZero();
   const units = [...new Set(L.map(l => l.unit))];
-  render('Beginner course', `<section class="lead"><h2>${next ? `${zeroDone()} of ${L.length} lessons done` : 'You finished the course'}</h2>
-    <div class="zbar"><i style="width:${Math.round(zeroDone() / L.length * 100)}%"></i></div>
-    ${next ? `<a class="btn primary wide startbtn" href="#/zero/${next.id}">Lesson ${L.indexOf(next) + 1}: ${esc(next.title)}</a>` : ''}</section>
-    ${units.map(u => `<section class="group"><h3>${esc(u.replace(/^\d+\. /, ''))}</h3><ul class="rows">${L.filter(l => l.unit === u).map(l => { const d = state.zero[l.id];
-      return `<li><a class="zrow" href="#/zero/${l.id}"><span class="znum ${d ? 'ok' : l === next ? 'nx' : ''}">${d ? '✓' : L.indexOf(l) + 1}</span><span class="grow">${esc(l.title)}</span>${d ? `<span class="small muted">${d.right} of ${d.of}</span>` : ''}</a></li>`; }).join('')}</ul></section>`).join('')}`, { back: '#/practice', tab: 'practice' });
+  const line = (u, n) => { const M = L.filter(l => l.unit === u); const k = M.filter(l => state.zero[l.id]).length;
+    return `<section class="line-map u${n + 1}"><h3><i>${n + 1}</i>${esc(u.replace(/^\d+\. /, ''))}<span class="muted">${k} of ${M.length}</span></h3><ol>${M.map(l => { const d = state.zero[l.id]; const nx = l === next;
+      return `<li class="${d ? 'ok' : nx ? 'nx' : ''}"><a href="#/zero/${l.id}" ${nx ? 'aria-current="step"' : ''}><span class="stn"></span><span class="grow">${nx ? `<span class="small">Next, lesson ${L.indexOf(l) + 1}</span><b>${esc(l.title)}</b>` : esc(l.title)}</span>${d ? `<span class="small muted">${d.right} of ${d.of}</span>` : ''}</a></li>`; }).join('')}</ol></section>`; };
+  render('Beginner course', `<section class="lead"><h2>${next ? `${zeroDone()} of ${L.length} lessons done` : 'You finished the course'}</h2></section>${units.map(line).join('')}`, { back: '#/practice', tab: 'practice' });
+  if (zeroDone()) document.querySelector('.line-map .nx')?.scrollIntoView({ block: 'center' });
 }
 
 // ---------- Questions ----------
@@ -87,7 +87,7 @@ export function screenZeroLesson(id) {
     render(l.title, `${top()}<section class="learncard">
         <div class="${letter ? 'zletter' : 'zword'}" lang="fr">${esc(it.fr)}${letter && it.fr === it.fr.toUpperCase() ? ` <span>${esc(it.fr.toLowerCase())}</span>` : ''}</div>
         ${letter ? `${pronHtml(it.fr, it.en)}<p>${esc(it.note)}</p>` : `<div class="zen">${esc(it.en)}</div>${pronHtml(it.fr, it.pron)}${it.note ? `<p class="muted">${esc(it.note)}</p>` : ''}`}
-        <div class="row hearrow">${canHear(it) ? '<button class="primary" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button>' : ''}${rec && tts() ? '<button id="real">Real person</button>' : ''}</div>
+        <div class="row hearrow">${canHear(it) ? '<button class="primary" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button>' : ''}${rec && tts() ? '<button id="real">👤 Real person</button>' : ''}</div>
         ${it.ex ? `<button class="exword" id="ex">🎙 <span><span class="small muted sub">Now hear it inside a whole word</span><b lang="fr">${esc(it.ex[0]).split(it.fr).join(`<mark>${esc(it.fr)}</mark>`)}</b> = ${esc(it.ex[1])}${pronHtml(it.ex[0])}${it.ex[2] ? `<span class="small muted sub">${esc(it.ex[2])}</span>` : ''}</span></button>` : ''}
         ${speedHtml()}${showWords ? wordByWord(it.fr) : ''}</section>
       <div class="navrow"><button id="pv" ${i ? '' : 'disabled'} aria-label="Previous">‹</button><button class="primary grow" id="nx">Next</button></div>`, opt);

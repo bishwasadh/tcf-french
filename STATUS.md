@@ -63,6 +63,11 @@ sentences), `glossary.json` (tap-a-word meanings for all words; v3.0.0 has 6,900
 - Tested: all 41 lessons, 19 blocks, 16 scenes, all screens at 360 and 1280 px in 5 progress states, offline, no-voice device, recording.
 - Not checked by a teacher: lesson text, Nepali spelling (made by rules from espeak-ng).
 
+## v5.0.0 (Dec 24, 2026)
+- New look, picked by the owner: colour tiles in an evening Montréal. Colours, spacing and type are in `look.css` (loads after `styles.css`), movement in `js/motion.js`, the city picture in `js/art.js`, headline font Gabarito (OFL, `fonts/OFL-Gabarito.txt`).
+- Evening is the standard theme; Light is a choice in Settings. `body[data-page]` is the open tab, `body.focus` is a lesson that fills the screen.
+- Lists on Today and Practice become tiles by CSS alone (`.rows` without `.list`); `data-k` picks the colour.
+
 ## v4.0.3 (Dec 23, 2026)
 - The v4.0.2 sounds had stray bits ("ee" sounded like "pin"; the owner heard it). All remade and checked with a speech recogniser: `tools/sounds/README.md`. K, Q, i, an, on, in use the device voice, slower and twice.
 - Lesson 1 word button now says it is a whole word, colours the sound and shows how to say it.
