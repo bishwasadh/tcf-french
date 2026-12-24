@@ -1,0 +1,158 @@
+# The small guesses in the beginner course. Run: python3 tools/build_guess.py
+# @lesson id, then one guess per line:   French item | pieces | question | right / wrong / wrong
+#   piece "bon = good"     shows: bon is good
+#   piece "vous ~ voo"     shows: vous sounds like voo
+#   piece without = or ~   is shown as it is
+# An empty question means "So what is <item>?". The first guess opens the lesson, each other one comes right before its own card.
+# Every French form in a piece must be true on its own; the learner puts them together.
+@n01
+i | taxi ~ tak-SEE; ski ~ skee | So how does the French i sound? | ee / eye / uh
+ou | vous ~ voo | So how does ou sound? | oo / ow / oh
+on | bonbon ~ bohn-BOHN | So how does on sound? | ohn, through the nose / oo / own-ee
+@z02
+D | B ~ bay; C ~ say | So how do they say D? | day / dee / duh
+G | D ~ day; zh is the sound in “measure” | G starts with zh and ends like D. How do they say G? | zhay / jee / guh
+I | taxi ~ tak-SEE | So how do they say I? | ee / eye / ih
+@z03
+P | B ~ bay; D ~ day | So how do they say P? | pay / pee / puh
+J | G ~ zhay; I ~ ee | J starts like G and ends like I. How do they say J? | zhee / jay / yee
+M | L ~ ell | So how do they say M? | em / mah / moo
+@z04
+T | P ~ pay; D ~ day | So how do they say T? | tay / tee / tuh
+V | T ~ tay; B ~ bay | So how do they say V? | vay / vee / vuh
+W | double ~ doo-bluh; V ~ vay | W is “double V”. How do they say W? | doo-bluh vay / double you / way
+Y | I ~ ee; grec = Greek | Y is the “Greek I”. How do they say Y? | ee grek / why / yuh
+@z01
+bonjour | bon = good; jour = day | | hello / thank you / goodbye
+au revoir | revoir = to see again | People say it when they leave. So what is au revoir? | goodbye / please / hello
+@z05
+père | mère = mother; père is the other parent | | father / sister / son
+café | ca ~ kah; fé ~ fay | So how does café sound? | kah-FAY / KAFF / kah-FEE
+français | France = France | It is the language of France. So what is français? | French / France / friends
+@z06
+beau | eau ~ oh | So how does beau sound? | boh / byoo / bay-oh
+trois | moi ~ mwah | trois rhymes with moi. How does it sound? | trwah / troys / tree
+eau | You drink it. It has three letters and one sound: oh | | water / bread / milk
+@z07
+bon | bonjour = good day; jour = day | So what is bon? | good / day / night
+enfant | en ~ ahn; fant ~ fahn | So how does enfant sound? | ahn-FAHN / en-FANT / in-fan-TEE
+@z08
+petit | Paris ~ pah-REE; You don't hear the last letter | So how does petit sound? | puh-TEE / peh-TEET / PET-it
+hôtel | The French h is silent | So how does hôtel sound? | oh-TEL / HOH-tel / oh-TAY
+les amis | les = the; amis = friends | | the friends / my friends / the family
+@z09
+bonsoir | bon = good; jour = day; soir = evening | | good evening / good morning / see you tomorrow
+bonne nuit | bonne = good; nuit = night | | good night / good day / good luck
+bonne journée | bonne = good; journée = the whole day | | have a good day / have a good trip / good night
+ça va bien | ça va ? = how's it going?; bien = well | | it's going well / it's going badly / it's going fast
+@z10
+merci beaucoup | merci = thank you; beaucoup = a lot | | thank you very much / no, thank you / you're welcome
+je ne comprends pas | je comprends = I understand; ne … pas = not | | I don't understand / I understand / I don't speak
+plus lentement | plus = more; lentement = slowly | | more slowly / louder / one more time
+je parle un peu français | je parle = I speak; un peu = a little | | I speak a little French / I speak French well / I don't speak French
+@z11
+quatre | A quarter is one of four equal parts | So which number is quatre? | 4 / 5 / 10
+sept | Long ago, September was month number seven | So which number is sept? | 7 / 6 / 8
+@z12
+dix-sept | dix = 10; sept = 7 | | 17 / 70 / 7
+douze | A dozen eggs is twelve eggs | So which number is douze? | 12 / 2 / 20
+dix-neuf | dix = 10; neuf = 9 | | 19 / 90 / 18
+@z13
+ils | il = he; An s at the end often means more than one | | they / we / you
+elles | elle = she; An s at the end often means more than one | | they (only women) / we / her
+@z14
+je suis au Canada | je suis = I am; au Canada = in Canada | | I am in Canada / I love Canada / I am from Canada
+c'est | ce = this, it; est = is | ce and est melt together. So what is c'est? | it is / it has / who is
+je suis fatigué | je suis = I am; fatigué = tired | | I am tired (a man) / I am late / he is tired
+@z15
+une amie | un ami = a friend (a man); une = a, for feminine words | | a friend (a woman) / two friends / my friend
+une maison | une = a; maison = house | | a house / the house / a month
+@z16
+l'eau | la = the; eau = water | la gets shorter before a vowel. So what is l'eau? | the water / the wine / a glass
+les livres | le livre = the book; les = the, for more than one | | the books / the book / my books
+les enfants | les = the, for more than one; enfant = child | | the children / a child / the friends
+@z17
+j'ai faim | j'ai = I have; faim = hunger | | I am hungry / I am thirsty / I am cold
+j'ai trente ans | j'ai = I have; trente = 30; ans = years | You “have” your age. So what is j'ai trente ans? | I am 30 years old / I have 30 friends / I am number 30
+vous avez | vous = you; avez = have | | you have / we have / they have
+@z18
+j'habite à Toronto | j'habite = I live; à = in | | I live in Toronto / I work in Toronto / I come from Toronto
+où habitez-vous ? | où = where; habitez = live; vous = you | | where do you live? / where do you work? / who are you?
+j'apprends le français | j'apprends = I am learning; le français = French | | I am learning French / I speak French / I teach French
+@z19
+les grands-parents | grand = big; parents = parents | | the grandparents / the uncles / the parents
+ma sœur | mon frère = my brother; sœur = sister | | my sister / your sister / my mother
+mes parents | mes = my, for more than one | | my parents / my grandparents / your parents
+@z20
+je travaille | le travail = the work; je = I | | I work / I study / I rest
+une étudiante | un étudiant = a student (a man); une = a, for feminine words | | a student (a woman) / a teacher (a woman) / two students
+un vendeur | vendre = to sell; -eur is like -er in “teacher” | | a salesperson / a buyer / a driver
+@z21
+lundi | lune = moon; -di = day | English does the same: moon day. So what is lundi? | Monday / Sunday / Friday
+demain | à demain = see you tomorrow | So what is demain alone? | tomorrow / today / yesterday
+@z22
+le premier mai | premier = first; mai = May | | May first / March first / the end of May
+l'hiver | It is the season of la neige, the snow | | winter / summer / spring
+@z23
+trente-cinq | trente = 30; cinq = 5 | | 35 / 53 / 25
+vingt et un | vingt = 20; et = and; un = 1 | | 21 / 20 / 31
+soixante-neuf | soixante = 60; neuf = 9 | | 69 / 96 / 59
+@z24
+soixante-quinze | soixante = 60; quinze = 15 | Add them. So what is soixante-quinze? | 75 / 65 / 70
+quatre-vingts | quatre = 4; vingt = 20 | Here you multiply. So what is quatre-vingts? | 80 / 24 / 40
+quatre-vingt-dix | quatre-vingts = 80; dix = 10 | | 90 / 70 / 84
+@z25
+quinze heures | quinze = 15; heures = o'clock; After 12, take away 12 | | 3 p.m. / 5 p.m. / 3 a.m.
+midi | mi- = middle; -di = day | | noon / midnight / Monday
+minuit | mi- = middle; nuit = night | | midnight / noon / evening
+huit heures et demie | huit heures = 8 o'clock; et demie = and a half | | 8:30 / 7:30 / 8:15
+@z26
+du pain | du = some; pain = bread | | bread / butter / a pain
+une pomme | pomme de terre = potato; de terre = of the earth | A potato is an “earth apple”. So what is une pomme? | an apple / an onion / an egg
+de l'eau | de l' = some; eau = water | | water / milk / oil
+@z27
+je voudrais un café | je voudrais = I would like; un café = a coffee | | I would like a coffee / I have a coffee / I don't want coffee
+c'est cher | c'est = it is; cher = expensive | | it's expensive / it's cheap / it's closed
+c'est combien ? | c'est = it is; combien = how much | | how much is it? / what is it? / where is it?
+@z28
+une voiture rouge | une voiture = a car; rouge = red | | a red car / a new car / a red door
+blanc / blanche | vin blanc = white wine; vin = wine | So what is blanc? | white / red / sweet
+@z29
+le centre-ville | centre = centre; ville = city | | downtown / the suburbs / the village
+au marché | le marché = the market; au = at the, to the | | at the market / near the market / after the market
+@z30
+où est la gare ? | où = where; est = is; la gare = the station | | where is the station? / when is the train? / who is at the station?
+à gauche | à droite = to the right; gauche is the other side | | to the left / straight ahead / behind
+près d'ici | près = near; ici = here | | near here / far away / not here
+@z31
+j'aime le café | j'aime = I like; le café = coffee | | I like coffee / I make coffee / I buy coffee
+nous mangeons | manger = to eat; nous = we | | we eat / you eat / we drink
+vous parlez | parler = to speak; vous = you | | you speak / we speak / they speak
+@z32
+je n'aime pas | j'aime = I like; ne … pas = not | | I don't like / I like / I never eat
+je n'ai pas de voiture | j'ai = I have; ne … pas = not; voiture = car | | I don't have a car / I have a car / I don't like cars
+il n'y a pas de problème | il y a = there is; ne … pas = not | | there's no problem / there's a problem / it's my problem
+@z33
+pourquoi ? | pour = for; quoi = what | “For what?” So what is pourquoi? | why? / who? / when?
+quel jour ? | quel = which; jour = day | | which day? / which year? / what time?
+@z34
+je vais manger | je vais = I'm going; manger = to eat | | I'm going to eat / I ate / I don't eat
+je vais au travail | je vais = I'm going; au = to the; travail = work | | I'm going to work / I'm at home / I'm looking for work
+@z35
+la salle de bain | salle = room; bain = bath | | the bathroom / the kitchen / the swimming pool
+@z36
+il fait froid | il fait = it makes; froid = cold | | it's cold / it's hot / it's late
+moins dix | moins = minus; dix = 10 | | minus ten / ten more / minus two
+il neige | la neige = the snow | | it's snowing / it's raining / it's sunny
+@z37
+j'ai mal à la tête | j'ai mal = something hurts; la tête = the head | | I have a headache / I have a cold / my foot hurts
+j'ai besoin d'aide | j'ai besoin de = I need; aide = help | | I need help / I can help / I need water
+@z38
+ce manteau | un manteau = a coat; ce = this | | this coat / my coat / a new coat
+trop grand | trop = too; grand = big | | too big / very small / the biggest
+@z39
+la fin de semaine | la fin = the end; la semaine = the week | | the weekend / Monday / the whole week
+un courriel | courrier = mail; électronique = electronic | The two words were joined. So what is un courriel? | an email / a letter / a phone
+magasiner | un magasin = a store; -er makes it something you do | | to go shopping / to cook / to work
+@z40
+Oui, c'est tout. C'est combien ? | c'est tout = that's all; combien = how much | Sam says: “C'est combien ?” What does Sam want to know? | the price / the time / the address

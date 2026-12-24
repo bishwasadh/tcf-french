@@ -8,20 +8,14 @@ import { speak, stop, voiceStatus, VOICE_HELP, hasClip, norm, speakSound } from 
 import { $, esc, render, onLeave, shuffle } from './ui.js';
 import { recording, playRecording, sayText } from './tap.js';
 import { pronHtml, wordByWord, wireWords, speakPanel, speedHtml } from './say.js';
-import { zeroLessons, zeroDone, nextZero } from './path.js';
+import { zeroLessons } from './path.js';
 import { markMissed } from './learn.js';
+import { screenWholeRoad, finishHtml, lights } from './road.js';
+import { ding, hush } from './ding.js';
 
 const view = () => $('#view');
 
-export function screenZero() {
-  const L = zeroLessons(), next = nextZero();
-  const units = [...new Set(L.map(l => l.unit))];
-  const line = (u, n) => { const M = L.filter(l => l.unit === u); const k = M.filter(l => state.zero[l.id]).length;
-    return `<section class="line-map u${n + 1}"><h3><i>${n + 1}</i>${esc(u.replace(/^\d+\. /, ''))}<span class="muted">${k} of ${M.length}</span></h3><ol>${M.map(l => { const d = state.zero[l.id]; const nx = l === next;
-      return `<li class="${d ? 'ok' : nx ? 'nx' : ''}"><a href="#/zero/${l.id}" ${nx ? 'aria-current="step"' : ''}><span class="stn"></span><span class="grow">${nx ? `<span class="small">Next, lesson ${L.indexOf(l) + 1}</span><b>${esc(l.title)}</b>` : esc(l.title)}</span>${d ? `<span class="small muted">${d.right} of ${d.of}</span>` : ''}</a></li>`; }).join('')}</ol></section>`; };
-  render('Beginner course', `<section class="lead"><h2>${next ? `${zeroDone()} of ${L.length} lessons done` : 'You finished the course'}</h2></section>${units.map(line).join('')}`, { back: '#/practice', tab: 'practice' });
-  if (zeroDone()) document.querySelector('.line-map .nx')?.scrollIntoView({ block: 'center' });
-}
+export const screenZero = screenWholeRoad;                 // the list of lessons is now the whole road (road.js)
 
 // ---------- Questions ----------
 // Wrong choices never look or sound the same as the right one (il / ils, elle / elles).
@@ -42,11 +36,12 @@ export function makeQ(l, it, type, pool = l.items) {
 }
 // The whole lesson as a list of small steps.
 export function buildSteps(l, canHear = () => true) {
-  const S = []; const n = l.items.length; const size = n <= 5 ? n : n % 4 === 1 || n % 4 === 2 ? 3 : 4; const letter = l.kind === 'letter';
+  // The first guess opens the lesson, then its tips one by one. Every other guess comes right before its own card.
+  const G = C.v2.guesses?.lessons?.[l.id] || []; const S = [...G.slice(0, 1).map(g => ({ t: 'guess', g })), ...l.intro.map(p => ({ t: 'tip', p }))]; const n = l.items.length; const size = n <= 5 ? n : n % 4 === 1 || n % 4 === 2 ? 3 : 4; const letter = l.kind === 'letter';
   const alt = t => ({ hearFr: 'enFr', hearEn: 'frEn', type: 'enFr' }[t] || t);
   const q = (it, t, pool) => { const x = makeQ(l, it, canHear(it) ? t : alt(t), pool); if (x.type || x.ch.length > 1) S.push({ t: 'q', q: x }); };
   for (let i = 0; i < n; i += size) {
-    const part = l.items.slice(i, i + size); part.forEach(it => S.push({ t: 'learn', it }));
+    const part = l.items.slice(i, i + size); part.forEach(it => { const g = G.slice(1).find(x => x.fr === it.fr); if (g) S.push({ t: 'guess', g }); S.push({ t: 'learn', it }); });
     const known = l.items.slice(0, i + size);
     shuffle(part).slice(0, 3).forEach((it, k) => q(it, letter || l.kind === 'sound' ? ['hearFr', 'hearFr', 'frEn'][k] : ['hearEn', 'frEn', 'hearFr'][k], known.length > 2 ? known : l.items));
   }
@@ -76,19 +71,40 @@ export function screenZeroLesson(id) {
   const opt = { back: '#/zero', tab: 'practice' };
   const say = (it, slow) => { stop(); if (letter) return speakSound(it.say, slow ? 0.55 : 0.85); const t = it.say || sayText(it.fr); const r = !tts() && !hasClip(t) && !letter && recording(it.fr); if (r) { playRecording(r); return; } return speak(t, { rate: slow ? 0.55 : Math.min(state.settings.rate, 0.85) }); };
   const top = () => `<div class="zbar" role="progressbar" aria-label="Lesson progress" aria-valuenow="${i + 1}" aria-valuemax="${S.length}"><i style="width:${Math.round((i + 1) / S.length * 100)}%"></i></div>`;
-  const next = () => { stop(); if (off) { off(); off = null; } picked = null; ti = 0; i++; keepPlace(); draw(); };
+  const next = () => { hush(); stop(); if (off) { off(); off = null; } picked = null; ti = 0; i++; keepPlace(); draw(); };
   const keepPlace = () => { try { if (i > 0 && S[i]) localStorage.setItem(PLACE, JSON.stringify({ id: l.id, i, right, first, S })); else if (i > 0) localStorage.removeItem(PLACE); } catch { } };
   const wireHear = it => { const h = $('#hear'), s = $('#slow'); if (h) h.onclick = () => say(it); if (s) s.onclick = () => say(it, true); };
 
+  // Only when the lesson was left halfway.
   const drawIntro = () => {
-    const p = place(l.id); const inside = l.kind === 'dialog' ? [] : l.items.map(it => it.fr).filter(t => t.length < 15).slice(0, 9);
-    render(l.title, `<section class="lead"><p class="small muted">Lesson ${no}, ${esc(l.unit.replace(/^\d+\. /, '').toLowerCase())}</p>${l.intro.map(p => `<p>${esc(p)}</p>`).join('')}
-        ${inside.length > 2 ? `<ul class="inside" lang="fr" aria-label="In this lesson">${inside.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
-        ${no === 1 && matchMedia('(pointer:coarse)').matches ? '<p class="small muted" style="margin-top:18px">No sound? Turn off silent mode and turn the volume up.</p>' : ''}</section>
-      ${tts() ? '' : `<div class="note">This device has no French voice, so you'll hear a backup voice from France. For a Canadian one: ${esc(VOICE_HELP)}</div>`}
-      <button class="primary wide startbtn" id="nx">${p ? 'Carry on where you stopped' : 'Start'}</button>${p ? '<button class="wide btn2" id="again">Start again</button>' : ''}`, opt);
-    $('#nx').onclick = () => { if (p) { S = p.S; first = p.first; right = p.right; i = p.i - 1; } next(); };
-    if (p) $('#again').onclick = next;
+    const p = place(l.id);
+    render(l.title, `<section class="guess"><p class="small muted">Lesson ${no}</p><h2>You stopped at step ${p.i + 1} of ${p.S.length}</h2></section>
+      <button class="primary wide startbtn" id="nx">Carry on</button><button class="wide btn2" id="again">Start again</button>`, opt);
+    $('#nx').onclick = () => { S = p.S; first = p.first; right = p.right; i = p.i - 1; next(); }; $('#again').onclick = () => { localStorage.removeItem(PLACE); next(); };
+  };
+  // Small pieces first, then a guess. It is never counted: guessing wrong is part of it.
+  const drawGuess = g => {
+    const it = l.items.find(x => x.fr === g.fr), ch = shuffle(g.ch), after = S[i + 1]; const long = g.fr.length > 14;
+    render(l.title, `${top()}<section class="guess"><p class="bits">${g.p.map(p => (p.txt ? `<span>${esc(p.txt)}</span>` : `<span><b ${/^[a-z]+ is /i.test(p.fr) ? '' : 'lang="fr"'}>${esc(p.fr)}</b> ${p.en ? 'is' : 'sounds like'} ${esc(p.en || p.snd)}</span>`)).join('')}</p>
+        <h2 class="${long || g.q?.length > 40 ? 'long' : ''}">${g.q ? esc(g.q) : `So what is <span lang="fr">${esc(g.fr.replace(/\s*\?$/, ''))}</span>?`}</h2></section>
+      <div class="choices big ${letter || l.kind === 'sound' ? '' : 'cap'}">${ch.map((c, k) => `<button class="choice" data-g="${k}">${esc(c)}</button>`).join('')}</div>
+      ${after ? `<div class="peek"><span class="small muted">Then</span><b>${after.t === 'learn' ? 'Hear how it sounds' : 'One quick tip'}</b></div>` : ''}`, opt);
+    view().querySelectorAll('[data-g]').forEach(b => b.onclick = () => {
+      const c = ch[+b.dataset.g], ok = c === g.ch[0]; view().querySelectorAll('[data-g]').forEach((x, k) => { x.disabled = true; x.classList.add(ch[k] === g.ch[0] ? 'right' : x === b ? 'wrong' : 'rest'); }); document.querySelector('.peek')?.remove();
+      bar(ok, ok ? 'You worked it out' : 'Good try. Look at the pieces again', `<b lang="fr">${esc(g.fr)}</b> = ${esc(it.en === g.ch[0] || letter || /sound/.test(g.q || '') ? g.ch[0] : it.en)}`); ding(ok, () => say(it));
+    });
+  };
+  const drawTip = p => {
+    const from = S.findIndex(s => s.t === 'tip'), all = S.filter(s => s.t === 'tip').length;
+    render(l.title, `${top()}<section class="guess onetip"><p class="small muted">${all > 1 ? `Tip ${i - from + 1} of ${all}` : 'One tip'}</p><p class="say ${p.length > 170 ? 'long' : ''}">${esc(p)}</p>${no === 1 && i === from && matchMedia('(pointer:coarse)').matches ? '<p class="small muted">No sound? Turn off silent mode and turn the volume up.</p>' : ''}</section>
+      ${i === from && !tts() ? `<div class="note">This device has no French voice, so you'll hear a backup voice from France. For a Canadian one: ${esc(VOICE_HELP)}</div>` : ''}
+      <button class="primary wide startbtn" id="nx">Next</button>`, opt);
+    $('#nx').onclick = next;
+  };
+  const bar = (ok, msg, body) => {
+    const el = document.createElement('div'); el.className = 'fbar ' + (ok ? 'good' : 'badf'); el.setAttribute('role', 'status');
+    el.innerHTML = `<div class="in"><div class="msg">${msg}</div>${body ? `<div class="small fbit">${body}</div>` : ''}<div class="row"><button class="primary" id="next">${ok ? 'Next' : 'Got it, next'}</button></div></div>`;
+    document.body.appendChild(el); document.body.classList.add('hasbar'); $('#next').onclick = next; $('#next').focus({ preventScroll: true });
   };
   const drawLearn = it => {
     const rec = letter ? null : recording(it.fr);
@@ -105,8 +121,8 @@ export function screenZeroLesson(id) {
     $('#pv').onclick = () => { stop(); let k = i - 1; while (k >= 0 && S[k].t !== 'learn') k--; if (k >= 0) { i = k; draw(); } }; $('#nx').onclick = next; say(it);
   };
   const answer = (ok, given) => {
-    const q = S[i].q; picked = given; if (ok) { if (!q.again) right++; if (q.it && !q.hear) say(q.it); }
-    else if (q.it && !letter && !q.again) markMissed(q.it);
+    const q = S[i].q; picked = given; if (ok && !q.again) right++; ding(ok, () => { if (q.it && !(ok && q.hear)) say(q.it); });
+    if (!ok && q.it && !letter && !q.again) markMissed(q.it);
     if (!ok) S.splice(Math.min(S.length - (letter ? 0 : 1), i + 4), 0, { t: 'q', q: { ...q, again: true, ch: q.ch && shuffle(q.ch) } });   // comes back a little later
     drawQ(q, ok);
   };
@@ -129,10 +145,8 @@ export function screenZeroLesson(id) {
       $('#cl').onclick = () => { got.length = 0; upd(); }; $('#ck').onclick = () => { const v = got.map(k => q.ch[k]).join(' '); answer(v === q.right, v); };
     } else if (!done) view().querySelectorAll('[data-i]').forEach(b => b.onclick = () => { const v = q.ch[Number(b.dataset.i)]; answer(v === q.right, v); });
     if (!done) return;
-    const bar = document.createElement('div'); bar.className = 'fbar ' + (ok ? 'good' : 'badf'); bar.setAttribute('role', 'status');
     const acc = ok && q.type === 'type' && picked.toLowerCase() !== q.right.toLowerCase();
-    bar.innerHTML = `<div class="in"><div class="msg">${ok ? (acc ? `Right. Written: ${esc(q.right)}` : 'Correct') : `The answer is: ${esc(q.right)}`}</div>${it ? `<div class="small fbit"><b lang="fr">${esc(it.fr)}</b> = ${esc(it.en)}${letter ? '' : pronHtml(it.fr, it.pron)}</div>` : ''}<div class="row"><button class="primary" id="next">${ok ? 'Next' : 'Got it, next'}</button></div></div>`;
-    document.body.appendChild(bar); document.body.classList.add('hasbar'); $('#next').onclick = next; $('#next').focus({ preventScroll: true });
+    bar(ok, ok ? (acc ? `Right. Written: ${esc(q.right)}` : 'Correct') : `The answer is: ${esc(q.right)}`, it ? `<b lang="fr">${esc(it.fr)}</b> = ${esc(it.en)}${letter ? '' : pronHtml(it.fr, it.pron)}` : '');
   };
   const drawTry = items => {
     const it = items[ti];
@@ -145,14 +159,11 @@ export function screenZeroLesson(id) {
   };
   const finish = () => {
     stop(); if (off) { off(); off = null; }
-    const isNew = !state.zero[l.id]; state.zero[l.id] = { date: today(), right, of: first }; dayRec(); bump('zero'); save();
-    const n = C.words.filter(w => w.zl === l.id).length; const nx = nextZero(); const sc = isNew && (C.v2.scenes?.scenes || []).filter(s => s.after === l.id);
-    render(l.title, `<section class="lead center"><div class="bigicon">🎉</div><h2>Lesson ${no} done</h2><p>${right} of ${first} right on the first try.</p>${isNew && n ? `<p class="muted">Its words are now in your word cards and in your Feed.</p>` : ''}</section>
-      ${sc && sc.length ? `<a class="block" data-k="speaking" href="#/scene/${sc[0].id}"><span class="ico">💬</span><span class="grow"><b>New scene: ${esc(sc[0].title)}</b><span class="small muted">You know enough French for it now</span></span></a>` : ''}
-      ${nx ? `<a class="btn primary wide startbtn" href="#/zero/${nx.id}">Next: ${esc(nx.title)}</a>` : `<p>You finished the whole course. Your plan now moves on to real practice, starting with the easiest questions.</p>`}
-      <a class="btn wide" style="margin-top:8px" href="#/today">Back to today</a>`, opt);
+    const isNew = !state.zero[l.id], before = lights().on; state.zero[l.id] = { date: today(), right, of: first }; dayRec(); bump('zero'); save();
+    const words = isNew && !['letter', 'dialog'].includes(l.kind) ? lights().on - before : 0;
+    render(l.title, `<section class="lead center"><div class="bigicon">🎉</div><h2>Lesson ${no} done</h2><p>${right} of ${first} right on the first try.</p>${finishHtml(words).replace('<div class="ends">', '</section><div class="ends">')}`, opt);
   };
-  const draw = () => { if (i < 0) return drawIntro(); const s = S[i]; if (!s) return finish(); if (s.t === 'learn') drawLearn(s.it); else if (s.t === 'q') drawQ(s.q); else drawTry(s.items); };
-  onLeave(() => { stop(); if (off) off(); });
+  const draw = () => { if (i < 0) return place(l.id) ? drawIntro() : next(); const s = S[i]; if (!s) return finish(); if (s.t === 'learn') drawLearn(s.it); else if (s.t === 'guess') drawGuess(s.g); else if (s.t === 'tip') drawTip(s.p); else if (s.t === 'q') drawQ(s.q); else drawTry(s.items); };
+  onLeave(() => { hush(); stop(); if (off) off(); });
   draw();
 }

@@ -13,11 +13,14 @@ export async function copy(text, msg = 'Copied. Paste it into your Claude chat.'
 }
 // Screens where one lesson or talk fills the phone: the tab bar is hidden (see body.focus in look.css).
 const FOCUS = /^#\/((zero|build|scene|ear|pairs|firsttext|dictation)\/.|(answer|missed|repeat)\b)/;
+let here = '', from = '', small = false;       // the screen now, the one before it, and whether the one now is a full-screen lesson
 export function render(title, html, { back = null, tab = null } = {}) {
   document.querySelector('.fbar')?.remove(); document.body.classList.remove('hasbar');
   $('#title').textContent = title;
-  const b = $('#backBtn'); b.hidden = !back; b.onclick = () => { location.hash = back; };
-  document.body.classList.toggle('focus', FOCUS.test(location.hash) || (location.hash === '#/quicktest' && document.body.dataset.mode === 'exam')); document.body.classList.toggle('sub', !!back); document.body.dataset.page = back ? '' : tab || '';
+  const b = $('#backBtn'); b.hidden = !back; const focus = FOCUS.test(location.hash) || (location.hash === '#/quicktest' && document.body.dataset.mode === 'exam');
+  const now = location.hash || '#/today'; if (now !== here) { if (!small) from = here; here = now; small = focus; }
+  b.onclick = () => { location.hash = from === '#/today' && back !== '#/today' ? from : back; };                     // a stop opened from the road goes back to the road
+  document.body.classList.toggle('focus', focus); document.body.classList.toggle('sub', !!back); document.body.dataset.page = back ? '' : tab || '';
   $('#view').innerHTML = html;
   document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === tab));
   window.scrollTo(0, 0);

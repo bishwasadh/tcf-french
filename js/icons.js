@@ -31,6 +31,7 @@ const P = {
   star: '<path d="M12 4l2.4 5 5.6.7-4.1 3.8 1.1 5.5-5-2.8L7 19l1.1-5.5L4 9.7 9.6 9z"/>',
   down: '<path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"/>', up: '<path d="M12 15.5V4.5M7.5 9 12 4.5 16.5 9M5 20h14"/>',
   swipe: '<rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M12 16V8.5M9 11l3-3 3 3"/>',
+  pieces: '<rect x="3.5" y="4.5" width="9" height="6.5" rx="2"/><rect x="11.5" y="13" width="9" height="6.5" rx="2"/><path d="M15.500 5v5M13 7.500h5"/>',
   scene: '<path d="M4 9h16l-1.5 11h-13zM8 9c0-3 1.5-5 4-5s4 2 4 5"/>',
   cross: '<path d="M6 6l12 12M18 6 6 18"/>', check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', lock: '<rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',
   search: '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/>', warn: '<path d="M12 4 3 19.5h18zM12 10v4.5M12 17v.3"/>', hash: '<path d="M9 4 7 20M17 4l-2 16M4.5 9H20M4 15h15.5"/>', link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/>',

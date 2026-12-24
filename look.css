@@ -231,17 +231,8 @@ html{background:var(--bg)} body{background:none}
 body.focus::before{background:linear-gradient(#221f54,#1b1d4b)} :root[data-theme=light] body.focus::before{background:var(--bg)}
 
 /* The big tile */
-.now.city{padding:0;height:min(58vh,440px);min-height:350px;border-radius:32px;margin-bottom:26px;display:flex;align-items:flex-end}
-.city .scene{position:absolute;inset:0 0 70px} .city .scene svg{display:block;width:100%;height:100%}
-.city .txt{position:relative;z-index:2;width:100%;padding:70px 118px 24px 24px;background:linear-gradient(transparent,#1a1746 96px)}
-.city .train{display:block;position:static;width:118px;height:27px;margin:0 0 12px} .city h2{font-size:clamp(2.1rem,10.500vw,3rem);font-weight:800;line-height:1;margin:0;overflow-wrap:break-word} .city .long h2{font-size:1.95rem;line-height:1.05}
-.city p{margin:8px 0 0} .city .when{margin:0 0 6px;font-size:1.05rem;font-weight:600;color:#fff} .city .small a{position:relative;z-index:4;color:#fff}
-.now.city .btn.go,:root:not([data-theme=light]) .now.city .btn.go,:root[data-theme=dark] .now.city .btn.go{position:absolute;z-index:3;right:22px;bottom:24px;width:84px;height:84px;min-width:0;min-height:0;padding:0;border-radius:50%;background:#ff8f35;color:#1b1740;box-shadow:0 10px 26px rgba(10,8,40,.5);transform:none}
-.city .go .i{width:40px;height:40px} .city .go::before{content:"";position:absolute;inset:-420px -30px -30px -800px}
-.now.city:active .go{transform:scale(.93)!important}
 .now:not(.city){background:linear-gradient(150deg,#4a3488,#a2508a 78%,#d9785f)!important} .now:not(.city) p{color:#fff}
 .now:not(.city) .btn.go{background:#ff8f35!important;color:#1b1740!important}
-@media (min-width:760px){.city .txt{padding:90px 150px 32px 32px}.now.city .btn.go{right:32px!important;bottom:32px!important}}
 
 /* Tiles: the lists on Today and Practice */
 body:is([data-page=today],[data-page=practice]) .rows:not(.list){display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0;background:none;border-radius:0}
@@ -273,14 +264,7 @@ body[data-page=practice] .rows li[data-k=listening]:is(:nth-child(4n+2),:nth-chi
 body[data-page=practice] .rows li:not([data-k=listening]):is(:nth-child(4n+2),:nth-child(4n+3)) .zrow:not(.off){background:color-mix(in srgb,var(--tile) 78%,#1b1740)}
 
 /* ---------- A little life ---------- */
-/* .moves lies exactly over the drawing. Only opacity and transform move here: the phone does those without redrawing anything. */
-.scene{container-type:size} .moves{position:absolute;bottom:0;left:50%;width:max(100cqw,140.476cqh);aspect-ratio:236/168;transform:translateX(-50%)} .moves i{position:absolute}
-.moves .win{background:#ffd98a;animation:light var(--d) steps(1) var(--w) infinite} @keyframes light{0%,62%{opacity:1}63%,88%{opacity:.12}89%{opacity:1}}
-.moves .beacon{border-radius:50%;background:#ff6b5c;animation:beacon 2.4s ease-in-out infinite} @keyframes beacon{50%{opacity:.15}}
-.moves .smoke{border-radius:50%;background:#e9dcf5;opacity:0;animation:smoke 5.1s linear var(--w) infinite} @keyframes smoke{0%{opacity:0;transform:scale(.5)}15%{opacity:.5}100%{opacity:0;transform:translate(110%,-450%) scale(2.4)}}
-.moves .star{border-radius:9px;background:linear-gradient(90deg,#fff,transparent);opacity:0;animation:star 13s ease-in 4s infinite} @keyframes star{0%{opacity:0;transform:translate(110px,-40px) rotate(-20deg)}1%{opacity:.9}5%,100%{opacity:0;transform:translate(-80px,29px) rotate(-20deg)}}
-.city .train{animation:train 32s 8s infinite} @keyframes train{0%,40%{transform:none;animation-timing-function:cubic-bezier(.6,0,.9,.5)}50%{transform:translateX(760px)}50.01%{transform:translateX(-420px);animation-timing-function:cubic-bezier(.1,.6,.3,1)}62%,100%{transform:none}}
-.now.city .btn.go::after{content:"";position:absolute;inset:0;border-radius:50%;border:4px solid #ff8f35;opacity:0;animation:ring 2.8s ease-out 1.5s infinite;pointer-events:none} @keyframes ring{0%{opacity:.7;transform:none}60%,100%{opacity:0;transform:scale(1.5)}}
+@keyframes ring{0%{opacity:.7;transform:none}60%,100%{opacity:0;transform:scale(1.5)}}
 .confetti{position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden} .confetti i{position:absolute;width:9px;height:14px;border-radius:3px}
 body:is([data-page=today],[data-page=practice]) .rows:not(.list) .zrow:active{transform:scale(.95);opacity:1}
 
@@ -288,3 +272,39 @@ body:is([data-page=today],[data-page=practice]) .rows:not(.list) .zrow:active{tr
 .inside{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none} .inside li{min-width:46px;padding:8px 14px;border-radius:14px;background:var(--card);font-family:var(--head);font-weight:600;font-size:1.15rem;text-align:center}
 .lead+.startbtn+.btn2{margin-top:10px}
 @media (hover:none){.keys{display:none}}
+
+/* ================= The road (home) =================
+   js/road.js draws the picture to the size of the screen and puts the stops on it. Colours of the stops: one per kind. */
+body[data-page=today]:not(.sub) .top{position:absolute;left:0;right:0;background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;z-index:4}
+body[data-page=today]:not(.sub) .top h1{color:#fff;font-size:2rem;font-weight:800}
+body[data-page=today]:not(.sub) main{max-width:none;padding:0}
+body[data-page=today]:not(.sub) .tabs{background:#24265c}
+.now.roadhome{position:relative;overflow:hidden;margin:0;padding:0;border-radius:0;box-shadow:none;background:#312f70!important;color:#fff}
+.roadhome .art,.roadhome svg{display:block} .roadhome .art>svg{position:absolute;inset:0}
+.where{position:absolute;z-index:3;top:calc(52px + env(safe-area-inset-top));left:max(18px,calc(50% - 342px));right:18px;text-shadow:0 1px 8px rgba(30,20,70,.5)} .where p{margin:0!important;font-weight:500;color:#fff!important}
+.where a{display:inline-block;padding:4px 0;color:#fff;text-decoration:none;font-size:1.05rem} .where b{font-family:var(--head)} .where #notZero{text-decoration:underline;font-size:.95rem}
+.where p i{display:inline-block;width:8px;height:11px;margin-right:8px;border-radius:2px;background:#ffd98a} .where p span::before{content:"";display:inline-block;width:5px;height:5px;margin:0 9px 3px;border-radius:50%;background:#fff;opacity:.7}
+.stop{position:absolute;z-index:2;width:var(--d);height:var(--d);color:#fff;text-decoration:none} .stop::before{content:"";position:absolute;inset:-6px}
+.stop .dot{position:absolute;inset:0;display:grid;place-items:center;border-radius:50%;background:#3fa3f2;border:3px solid #fff;color:#fff;transition:transform var(--fast) var(--ease)} .stop .dot .i{width:52%;height:52%}
+.stop.did .dot{background:#fff;border:0;color:#c65c06} .k-words .dot{background:#ffc93d;color:#1b1740} .k-scene .dot{background:#8f6bf0} .k-build .dot{background:#1f9d6b} .k-text .dot{background:#e0609a} .k-pairs .dot,.k-chart .dot{background:#ff9d6b;color:#1b1740}
+.stop.cur{z-index:3} .stop.cur .dot{background:#ff8f35;color:#1b1740;border:0;box-shadow:0 0 0 7px rgba(255,143,53,.35),0 10px 26px rgba(10,8,40,.45)} .stop.cur .dot::after{content:"";position:absolute;inset:0;border-radius:50%;border:4px solid #ff8f35;opacity:0;animation:ring 2.8s ease-out 1.5s infinite}
+.stop:active .dot{transform:scale(.93)}
+.lab{position:absolute;top:0;height:100%;display:flex;align-items:center} .lab.left{justify-content:flex-end;text-align:right} .lab .in{display:block;text-shadow:0 1px 6px rgba(35,25,85,.65)}
+.lab b{display:block;font-family:var(--head);font-weight:700;font-size:1.06rem;line-height:1.14} .lab small{display:block;font-size:.9rem;line-height:1.25;color:#ece8ff}
+.s4 .lab b,.s5 .lab b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%} .s3 .lab .in,.s4 .lab .in,.s5 .lab .in{max-width:100%;overflow:hidden} .s4 .lab b,.s5 .lab b{font-size:.98rem} .s4 .lab small{font-size:.84rem}
+.cur .lab .in{padding:13px 16px;border-radius:20px;background:#1f1c50;box-shadow:0 12px 26px rgba(15,12,50,.45);text-shadow:none;text-align:left} .cur .lab b{font-size:1.36rem;font-weight:800;line-height:1.06;overflow-wrap:break-word} .cur .lab small{margin-top:5px;font-size:.95rem;color:#cfcdf0}
+.roadhome .snow{position:absolute;inset:0;pointer-events:none} .roadhome .snow i{animation-name:fall;opacity:.6} @keyframes fall{to{transform:translate(-30px,var(--h))}}
+.new{animation:lit .9s var(--ease) calc(.7s + var(--n)*.14s) backwards} @keyframes lit{0%{opacity:0;fill:#fff}45%{opacity:1;fill:#fff}100%{opacity:1}}
+
+/* ---------- Guess and tip: one small thing on the screen ---------- */
+.guess{margin:auto 0;padding:14px 4px} .guess h2{font-size:clamp(2.1rem,10vw,2.9rem);font-weight:800;line-height:1.02;margin:0;text-wrap:balance;overflow-wrap:break-word} .guess h2.long{font-size:clamp(1.6rem,7.200vw,2.1rem);line-height:1.12}
+.bits{margin:0 0 20px;font-size:1.36rem;line-height:1.3} .bits span{display:block;margin-bottom:7px} .bits b{font-family:var(--head);font-size:1.52rem;font-weight:800;color:#ffd35c} :root[data-theme=light] .bits b{color:#a84f00}
+.onetip .say{font-size:1.62rem;line-height:1.36;text-wrap:pretty;margin:10px 0} .onetip .say.long{font-size:1.34rem;line-height:1.45}
+.choices.big{display:grid;gap:11px} .choices.big .choice{min-height:62px;padding:12px 20px;border:0;border-radius:22px;background:#fff;color:#1b1740;font-family:var(--head);font-size:1.24rem;font-weight:700;opacity:1} :root[data-theme=light] .choices.big .choice{box-shadow:0 2px 0 var(--line)}
+.choices.big .right{background:#69dba0;color:#0c3326} .choices.big .wrong{background:#ffb3aa;color:#4e1410} .choices.big .rest{opacity:.45}
+.peek{margin:20px 0 0;padding:14px 20px;border-radius:22px;background:var(--card);display:flex;gap:10px;align-items:baseline} .peek b{font-family:var(--head);font-size:1.1rem}
+.won{display:grid;gap:6px;margin-top:14px;font-size:1.05rem;font-weight:600} .lit{color:var(--warn)} .lit i{display:inline-block;width:9px;height:12px;border-radius:2px;margin-right:4px;background:#ffd98a}
+.ends{display:grid;gap:9px} body.focus .ends{margin-top:0}
+.line-map .mini a,.line-map .mini>div{position:relative;display:flex;align-items:center;gap:14px;min-height:46px;padding:4px 0 4px 6px} .line-map .mini .stn{width:16px;height:16px;border-width:4px;margin:0 4px} .line-map .mini .grow{font-weight:400} .line-map .mini>div{color:var(--muted)}
+.kindof{display:inline-flex;align-items:center;gap:6px;white-space:nowrap} .kindof .i{width:18px;height:18px} .line-map.u5{--ln:#c3a2ff} .line-map .nx .kindof{display:none}
+.choices.big.cap .choice::first-letter{text-transform:uppercase} .s5 .lab b{font-size:.92rem}
