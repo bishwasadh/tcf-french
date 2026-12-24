@@ -8,7 +8,7 @@ with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--autoplay-policy=no-user-gesture-required'])
     p=page(b);p.add_init_script(SPY);p.goto(U+'#/zero/n01');p.wait_for_selector('#nx');p.click('#nx');p.wait_for_timeout(4000)
     ok('woman first, sound a twice',p.evaluate('__p')==[['w/'+V['w']['files']['~a'],1.0]]*2,p.evaluate('__p'))
-    p.click('[data-teacher=m]');p.wait_for_timeout(300);ok('man plays after tap',last(p)[0]=='m/'+V['m']['files']['~a'],last(p))
+    p.click('.voice summary');p.click('[data-teacher=m]');p.wait_for_timeout(300);ok('man plays after tap',last(p)[0]=='m/'+V['m']['files']['~a'],last(p))
     ok('man button marked',p.get_attribute('[data-teacher=m]','aria-pressed')=='true' and p.get_attribute('[data-teacher=w]','aria-pressed')=='false')
     p.evaluate("()=>{const r=document.querySelector('[data-pace]');r.value=.6;r.dispatchEvent(new Event('change',{bubbles:true}))}");p.wait_for_timeout(300);ok('slider slows the man',last(p)==['m/'+V['m']['files']['~a'],.6],last(p))
     ok('device voice not used',p.evaluate('__said.length')==0);p.screenshot(path=S+'teacher.png')
