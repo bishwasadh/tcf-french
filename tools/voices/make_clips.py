@@ -19,11 +19,14 @@ def texts():
     Z = J('data/v2/zero.json')['lessons']
     T = [i.get('say') or clean(i['fr']) for l in Z if l.get('kind') != 'letter' for i in l['items']] + [x['fr'] for s in J('data/v2/scenes.json')['scenes'] for x in s['lines']] \
       + [y for b in J('data/v2/blocks.json')['blocks'] for f in b['f'] for p in b['p'] for y in (f[0].replace('{}', p[0]), p[0])] + [x['fr'] for x in J('data/v2/quebec.json')['words']] \
-      + [re.sub(r'^le/la\s', '', clean(x['fr'])) for x in J('data/words.json')['words']] + [i['ex'][0] for l in Z for i in l['items'] if i.get('ex')] + PAIRS + [x['fr'] for x in REPEAT if x['lvl'] == 'A1']
+      + [re.sub(r'^le/la\s', '', clean(x['fr'])) for x in J('data/words.json')['words']] + [i['ex'][0] for l in Z for i in l['items'] if i.get('ex')] + PAIRS + [x['fr'] for x in REPEAT if x['lvl'] in ('A1', 'A2')] \
+      + [x['ex'] for x in J('data/words.json')['words'] if x.get('ex')] + [y for x in J('data/v2/first-texts.json')['texts'] for y in [x['model']] + [clean(u[0]) for u in x['use']]]
+    # the "Word by word" buttons say one word of a sentence at a time (tokens() in js/say.js)
+    T += [w.lower() for t in [clean(i['fr']) for l in Z if l.get('kind') != 'letter' for i in l['items']] + [x['fr'] for s in J('data/v2/scenes.json')['scenes'] for x in s['lines']] for w in (re.sub(r'^[«"(]+|[»".,!?:;)]+$', '', w) for w in t.split()) if re.search(r'[^\W\d_]', w)]
     out = {}
     for t in T:
         k = plain(t)
-        if k and (k not in out or (out[k][0].islower() and t[0].isupper() and t[-1] in '.!?')): out[k] = t
+        if len(k) > 1 + (k not in 'àay') and (k not in out or (out[k][0].islower() and t[0].isupper() and t[-1] in '.!?')): out[k] = t
     return out
 ALL = texts(); KEYS = list(ALL)[SH[0] - 1::SH[1]][:A.limit or None]
 name = lambda k: hashlib.md5(k.encode()).hexdigest()[:12]
