@@ -1,4 +1,5 @@
 // TCF Canada scoring. Listening and reading: 39 questions worth 0-699, harder questions worth more.
+// The official exam does not publish points per question; these are our estimate.
 // Points per question by level (4 A1, 6 A2, 9 B1, 10 B2, 6 C1, 4 C2 = 699).
 export const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 export const POINTS = { A1: 3, A2: 9, B1: 15, B2: 21, C1: 26, C2: 33 };
@@ -15,6 +16,16 @@ export function nclc(skill, score) {
   const t = skill === 'listening' ? TABLE.listening : skill === 'reading' ? TABLE.reading : TABLE.out20;
   for (const [min, lvl] of t) if (score >= min) return lvl;
   return score > 0 ? 3 : 0; // below NCLC 4
+}
+// The next level up and the score it needs, or null at NCLC 10.
+export function nextLevel(skill, score) {
+  const t = TABLE[skill] || TABLE.out20; const up = t.filter(([min]) => score < min).pop();
+  return up ? { min: up[0], level: up[1] } : null;
+}
+// Where a score sits on a scale of eight equal steps (below 4, then 4 to 10), from 0 to 1. For the gauge.
+export function levelPlace(skill, score) {
+  const cut = [0, ...(TABLE[skill] || TABLE.out20).map(x => x[0]).reverse(), MAX[skill] + 1]; const i = Math.max(0, cut.findIndex(c => score < c) - 1);
+  return Math.min(1, (i + (score - cut[i]) / (cut[i + 1] - cut[i])) / 8);
 }
 export const TARGET = { listening: { 5: 369, 7: 458 }, reading: { 5: 375, 7: 453 }, writing: { 5: 6, 7: 10 }, speaking: { 5: 6, 7: 10 } };
 export const MAX = { listening: 699, reading: 699, writing: 20, speaking: 20 };

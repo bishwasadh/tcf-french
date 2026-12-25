@@ -43,6 +43,12 @@ function playUrl(url, rate) {
     player.play().catch(() => fin(null));
   });
 }
+// Call this in a tap: afterwards an iPhone lets the exam start the next recordings by itself.
+const SILENCE = 'data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQIAAACAgA==';
+export function unlock() {
+  try { endPlay?.(false); player.src = SILENCE; player.play().catch(() => { }); } catch { }
+  try { if (synth) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; synth.speak(u); } } catch { }
+}
 const score = v => (/enhanced|premium|natural|neural/i.test(v.name) ? 10 : 0) + (v.localService ? 1 : 0);
 export function pickVoice(accent) {
   if (accent === 'main') accent = mainAccent;

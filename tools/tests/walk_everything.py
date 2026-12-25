@@ -53,7 +53,7 @@ with sync_playwright() as pw:
     for i in range(45,58):p.evaluate("i=>document.querySelector(`[data-i=\"${i}\"]`)?.scrollIntoView()",i);p.wait_for_timeout(60)
     print('time card',p.locator('text=minutes in the Feed').count(),p.errs)
     # all routes, three stages, phone width overflow
-    R='today words wordlist practice listening reading speaking writing mistakes fix placement mock progress settings credits zero grammar lesson/today drills real shadow repeat questions record feed build scene ear challenge road zero/z20 build/b02 scene/s05 ear/z12'.split()
+    R='today words wordlist practice listening reading speaking writing mistakes fix placement mock timed progress settings credits zero grammar lesson/today drills real shadow repeat questions record feed build scene ear challenge road zero/z20 build/b02 scene/s05 ear/z12'.split()
     ids=[l['id'] for l in Z]
     for name,st in [('new',state(0)),('oldz01',state(['z01','z02'])),('s1',state(41)),('full',{'v':1,'path':'some'}),('s2',state(41,stage2At='2026-12-20',placement={'date':'2026-12-20','listening':200,'reading':200,'writing':4,'speaking':4}))]:
       for w in(360,1280):

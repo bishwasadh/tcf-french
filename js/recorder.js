@@ -20,16 +20,17 @@ function mime() {
   for (const m of ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg']) if (MediaRecorder.isTypeSupported?.(m)) return m;
   return '';
 }
-// start() → returns { stop(): Promise<{blob, mime, secs}> }
-export async function start() {
-  const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+export const openMic = () => navigator.mediaDevices.getUserMedia({ audio: true });
+// start() → returns { stop(): Promise<{blob, mime, secs}> }. With a microphone from openMic(), that one is used and stays open.
+export async function start(open) {
+  const stream = open || await openMic();
   const m = mime(); const rec = new MediaRecorder(stream, m ? { mimeType: m } : undefined);
   const chunks = []; const t0 = Date.now();
   rec.ondataavailable = e => e.data.size && chunks.push(e.data);
   rec.start(1000);
   return {
     stop: () => new Promise(res => {
-      rec.onstop = () => { stream.getTracks().forEach(t => t.stop()); res({ blob: new Blob(chunks, { type: rec.mimeType || m || 'audio/webm' }), mime: rec.mimeType || m, secs: Math.round((Date.now() - t0) / 1000) }); };
+      rec.onstop = () => { if (!open) stream.getTracks().forEach(t => t.stop()); res({ blob: new Blob(chunks, { type: rec.mimeType || m || 'audio/webm' }), mime: rec.mimeType || m, secs: Math.round((Date.now() - t0) / 1000) }); };
       rec.stop();
     }),
   };
