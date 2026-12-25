@@ -1,0 +1,34 @@
+# Turns the raw exam clips of finished runs into the app's clips, on branch exam-voices-clips. Nothing goes live by itself.
+# Runs only when tools/voices/exam-collect.txt changes on the exam-voices branch: one run number of "exam voices" per line, oldest first.
+name: exam collect
+on:
+  push:
+    branches: [exam-voices]
+    paths: [tools/voices/exam-collect.txt]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env: { GH_TOKEN: '${{ github.token }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - shell: bash
+        run: |
+          set -e
+          pip install -q soundfile numpy imageio-ffmpeg
+          mkdir -p tools/voices/exam-last; rm -f tools/voices/exam-last/*
+          for run in $(cat tools/voices/exam-collect.txt); do
+            mkdir -p "$RUNNER_TEMP/$run"
+            for id in $(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?per_page=100" -q '.artifacts[].id'); do
+              gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/a.zip"; unzip -qo "$RUNNER_TEMP/a.zip" -d "$RUNNER_TEMP/$run"
+            done
+            python tools/voices/exam_clips.py pack "$RUNNER_TEMP/$run" | tee "tools/voices/exam-last/pack-$run.txt" | head -3
+            for f in "$RUNNER_TEMP/$run"/exam-report-*.json; do cp "$f" "tools/voices/exam-last/$run-$(basename "$f")"; done
+          done
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B exam-voices-clips; git add -A data/voice/exam data/v2/exam-voices.json tools/voices/exam-last; git commit -qm "Exam clips from runs $(tr '\n' ' ' < tools/voices/exam-collect.txt)"; git push -f origin exam-voices-clips

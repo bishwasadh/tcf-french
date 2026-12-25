@@ -311,3 +311,8 @@ body[data-page=today]:not(.sub) .tabs{background:#24265c}
 /* The road is always an evening picture, so its buttons stay light in the light theme too. */
 body[data-page=today]:not(.sub) .find{color:#fff;background:rgba(255,255,255,.16)}
 body[data-page=today]:not(.sub) .tabs a{color:#c3c4ea} body[data-page=today]:not(.sub) .tabs a.on{color:#ff9a45}
+/* Everyday lessons: a short text, one sentence after the other, each one can be tapped */
+.mtext{background:var(--card);border-radius:22px;padding:16px 18px;margin:0 0 14px;font-size:1.12rem;line-height:1.6;box-shadow:var(--shadow,none)}
+.mtext span{cursor:pointer;border-radius:6px;padding:2px 0} .mtext span.now{background:color-mix(in srgb,var(--gold) 45%,transparent)}
+.mtext i{display:block;font-style:normal;font-size:.95rem;line-height:1.4;color:var(--muted);margin:0 0 10px}
+.line-map a .sub{display:block}

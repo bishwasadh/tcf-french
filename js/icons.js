@@ -38,7 +38,7 @@ const P = {
   split: '<path d="M7 20V9M7 9a3 3 0 1 0 0-.1M17 4v11M17 15a3 3 0 1 0 0 .1"/>', ear: '<path d="M7 10a5 5 0 0 1 10 0c0 4-4 4.5-4 8a2.5 2.5 0 0 1-5 0M9.8 10a2.2 2.2 0 0 1 4.4 0c0 1.5-1.7 1.8-1.7 3.5"/>',
 };
 export const icon = (n, cls = '') => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[n] || P.done}</svg>`;
-const MAP = { '⏱': 'slow', '🔊': 'sound', '🐢': 'slow', '🎤': 'mic', '🎙': 'mic', '🔤': 'letters', '🃏': 'cards', '🎧': 'head', '📖': 'book', '📐': 'rule', '🗣': 'talk', '✍': 'pen', '📝': 'paper', '📒': 'note',
+const MAP = { '⏱': 'slow', '🏙': 'scene', '🔊': 'sound', '🐢': 'slow', '🎤': 'mic', '🎙': 'mic', '🔤': 'letters', '🃏': 'cards', '🎧': 'head', '📖': 'book', '📐': 'rule', '🗣': 'talk', '✍': 'pen', '📝': 'paper', '📒': 'note',
   '🔁': 'loop', '🎯': 'target', '💬': 'talk', '📻': 'radio', '🔥': 'flame', '🍁': 'leaf', '📋': 'copy', '🗑': 'bin', '📍': 'pin', '💡': 'bulb', '🎉': 'done', '▶': 'play', '■': 'stop', '⏮': 'back1', '⏭': 'fwd1',
   '⭐': 'star', '⬇': 'down', '⬆': 'up', '🔒': 'lock', '🔎': 'search', '⚠': 'warn', '🔢': 'hash', '🔗': 'link', '⚥': 'split', '👂': 'ear', '👤': 'person', '✕': 'cross' };
 const RE = new RegExp('(' + Object.keys(MAP).join('|') + ')\\ufe0f?\\ufe0e?', 'u');

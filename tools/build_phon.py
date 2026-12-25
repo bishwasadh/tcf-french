@@ -11,6 +11,8 @@ t = {}
 FIX = {'é': 'ए', 'M': 'एम्'}
 for l in J('data/v2/zero.json')['lessons']:
     for i in l['items']: t[i['fr']] = FIX.get(i['fr']) or say(i.get('say') or clean(i['fr']))[1]
+for l in J('data/v2/middle.json')['lessons']:
+    for i in l['items']: t.setdefault(i['fr'], say(clean(i['fr']))[1])
 for s in J('data/v2/scenes.json')['scenes']:
     for x in s['lines']: t[x['fr']] = say(x['fr'])[1]
 BL = [(f, p) for b in J('data/v2/blocks.json')['blocks'] for f in b['f'] for p in b['p']]
