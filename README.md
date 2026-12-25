@@ -1,5 +1,7 @@
 # TCF French
 
+Working on this app? Read [WORKING.md](WORKING.md) first.
+
 A study web app for the **TCF Canada**, aimed at NCLC 5 (bonus: NCLC 7) in all four skills.
 Standard French first, with a Quebec note on every word card. No AI inside: everything is rule-based.
 

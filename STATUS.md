@@ -1,5 +1,7 @@
 # TCF French — status (Dec 21, 2026)
 
+**Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
+
 ## v5.21.0 (2026-12-25): real feedback on writing and speaking
 The owner agreed to this: record an answer, see which words were wrong and a rough level; type an answer, see the grammar mistakes, a better version and a rough level.
 - Everything is free, with no key and no account. Rule: never a made-up score. Where a level has no real basis, none is shown.
