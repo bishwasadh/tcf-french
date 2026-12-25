@@ -1,6 +1,6 @@
 # TCF French — status (Dec 21, 2026)
 
-## v5.24.0 (2026-12-25): long texts
+## v5.25.0 (2026-12-25): long texts
 - "Long texts" (`js/long.js`, `#/long`, Library > Listen and read): 24 reading texts as long as the ones in the exam, 8 at B1 (about 180 words), 8 at B2 (250), 5 at C1 (340) and 3 at C2 (350). Until now the longest text in the app had 59 words, while the exam gives 60 minutes for 39 questions. Six words first, then the question, then the text, then four answers. After the choice every answer says why it is right or wrong, and the proof is marked in the text. The reasons name the trap ("Word trap", "Too strong", "True, but not the question", "Wrong person"), and the list page explains them.
 - All texts and questions were written for this app. People and studies in them are invented. No French teacher has read them yet. Source `tools/long-src.txt`, then `tools/build_long.py` (checks the proofs, the number of words, and that the length of an answer gives nothing away).
 - Saved in `state.zero` under the id of the text (`lr01`...), with the time for the first question. The 72 questions are in `C.byId` (`js/content.js`), so a wrong answer goes to the mistake notebook and can be asked again there. They are not in the 224 reading questions.
