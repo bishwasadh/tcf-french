@@ -138,7 +138,7 @@ Write: team, idea, why it helps a complete beginner reach the TCF Canada goal, s
 - Duet, big: longer recordings at B1 to C2. The mock test has them since 5.28.0 (68 to 122 words). The listening practice still has 29 to 41 words on average; new texts can be written now, the voices have to wait for the recording jobs.
 - Project, big, recommended first: record our own voices for the newest parts (see "Waiting for someone") before adding more pages. The owner's strongest wish is clear, natural sound, and a beginner copies what they hear.
 - Project, small: the Library has many pages now. Put new practice inside an existing page or on the road, not on a new Library line, so a beginner still sees one clear next step.
-- Duet, not started, small: inside a lesson a question still wants an answer before "Next"; a quiet "Skip" on every question would let the learner pass it too.
+- **Taken by Project, 2026-12-25 16:55 UTC (beginner and everyday lessons, `js/zero.js`):** inside a lesson a question still wants an answer before "Next"; a quiet "Skip" on every question would let the learner pass it too.
 - Duet, not started, needs voices first (lists A and B): role-plays and opinion questions on the themes candidates reported for December 2026: child care and pet care, animals in danger, strict parents, new phones too often, stress, screens under six, living without the local language.
 - Duet, not started: the lessons teach 92 of 100 words of the practice exams, about 95 are needed; the next 300 words need a clip each.
 
