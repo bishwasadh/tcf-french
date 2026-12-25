@@ -93,7 +93,7 @@ export function screenZeroLesson(id) {
   // Only when the lesson was left halfway.
   const drawIntro = () => {
     const p = place(l.id);
-    render(l.title, `<section class="guess"><p class="small muted">Lesson ${no}</p><h2>You stopped at step ${p.i + 1} of ${p.S.length}</h2></section>
+    render(l.title, `<div class="wpic">${stopPicture({ kind: mid ? 'middle' : 'lesson', id: l.id }, { foot: true })}</div><section class="unithead"><p class="small muted">${mid ? 'Lesson' : `Lesson ${no}`}</p><h2>You stopped at step ${p.i + 1} of ${p.S.length}</h2><div class="meter"><i style="width:${(p.i / p.S.length * 100).toFixed(1)}%"></i></div></section>
       <button class="primary wide startbtn" id="nx">Carry on</button><button class="wide btn2" id="again">Start again</button>`, opt);
     $('#nx').onclick = () => { S = p.S; first = p.first; right = p.right; i = p.i - 1; next(); }; $('#again').onclick = () => { localStorage.removeItem(PLACE); next(); };
   };
