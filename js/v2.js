@@ -89,56 +89,6 @@ function drillLabel(k) {
   return null;
 }
 
-// ================= Grammar (C3) =================
-const GRAMMAR_WORDS = `<details class="tip"><summary>Grammar words in plain English</summary><p>
-  <b>noun</b>: a person, place or thing (table, city) · <b>verb</b>: an action or state (eat, be) · <b>adjective</b>: describes a noun (big, red) ·
-  <b>pronoun</b>: stands in for a noun (he, it) · <b>article</b>: a, the, some · <b>singular / plural</b>: one / more than one ·
-  <b>masculine / feminine</b>: the two groups of French nouns (un / une) · <b>infinitive</b>: the basic form of a verb (to eat = manger) ·
-  <b>past participle</b>: the “eaten” in “I have eaten” · <b>subject</b>: who does the action · <b>direct object</b>: who or what receives it ·
-  <b>negative</b>: saying no or not</p></details>`;
-export function todaysLesson() {
-  const L = C.v2.grammar?.lessons || []; if (!L.length) return null;
-  const doneToday = L.find(x => state.grammar[x.id]?.date === today());
-  if (doneToday) return doneToday;
-  return L.find(x => !state.grammar[x.id]) || L.slice().sort((a, b) => (state.grammar[a.id].right / state.grammar[a.id].of) - (state.grammar[b.id].right / state.grammar[b.id].of) || (state.grammar[a.id].date < state.grammar[b.id].date ? -1 : 1))[0];
-}
-export function screenGrammar() {
-  const L = C.v2.grammar?.lessons || [];
-  if (!L.length) { render('Grammar', `<div class="card muted">Grammar lessons are coming soon.</div>`, { back: '#/practice', tab: 'practice' }); return; }
-  const t = todaysLesson();
-  const lv = [...new Set(L.map(x => x.lvl))];
-  render('Grammar', `<section class="now"><p>Today's lesson</p><h2>${esc(t.title_en || t.title)}</h2><a class="btn go" href="#/lesson/${esc(t.id)}">${state.grammar[t.id]?.date === today() ? 'Open again' : 'Start (about 10 min)'}</a></section>
-    ${lv.map(l => `<section class="group"><h3>${esc(l)}</h3><ul class="rows list">${L.filter(x => x.lvl === l).map(x => { const g = state.grammar[x.id]; return `<li data-k="grammar"><a class="zrow" href="#/lesson/${esc(x.id)}"><span class="ico">${g ? (g.right === g.of ? '✓' : '🔁') : L.indexOf(x) + 1}</span><span class="grow">${esc(x.title_en || x.title)}${g ? `<span class="small muted sub">${g.right} of ${g.of} right</span>` : ''}</span></a></li>`; }).join('')}</ul></section>`).join('')}`, { back: '#/practice', tab: 'practice' });
-}
-export function screenLesson(id) {
-  const L = C.v2.grammar?.lessons || [];
-  const x = id === 'today' ? todaysLesson() : L.find(l => l.id === id);
-  if (!x) { location.hash = '#/grammar'; return; }
-  const picks = x.check.map(() => null); let checked = false;
-  const draw = () => {
-    const right = x.check.filter((q, i) => picks[i] === q.a).length;
-    render(x.title_en || x.title, `<div class="row" style="margin-bottom:6px"><span class="chip">${esc(x.lvl)}</span><span class="chip">Grammar</span><span class="small muted tapfr" lang="fr">${esc(x.title)}</span></div>
-      ${GRAMMAR_WORDS}
-      <div class="card"><p style="margin-top:0;white-space:pre-wrap">${esc(x.explain)}</p>
-        <ul class="list">${x.examples.map(([f, e]) => `<li><button class="ghost" data-say="${esc(f)}" aria-label="Listen">🔊</button> <span lang="fr" class="tapfr"><b>${esc(f)}</b></span><div class="small muted">${esc(e)}</div></li>`).join('')}</ul>
-        ${x.tip_qc ? `<div class="note">🍁 <b>Quebec:</b> ${esc(x.tip_qc)}</div>` : ''}</div>
-      <div class="card"><b>Check yourself</b>${x.check.map((q, i) => `<div style="margin-top:10px"><div lang="fr">${i + 1}. ${esc(q.q)}</div><div class="choices">${q.ch.map((c, k) => {
-        const cls = checked ? (k === q.a ? 'right' : k === picks[i] ? 'wrong' : '') : k === picks[i] ? 'sel' : '';
-        return `<button class="choice ${cls}" data-q="${i}" data-ch="${k}" lang="fr" ${checked ? 'disabled' : ''}>${esc(c)}</button>`;
-      }).join('')}</div></div>`).join('')}
-      ${checked ? `<div class="${right === x.check.length ? 'goodnote' : 'note'}">${right}/${x.check.length} right.${right < x.check.length ? ' This lesson comes back later.' : ' Bien joué ! (Well done!)'}</div><a class="btn primary wide" href="#/today">Back to the road</a><a class="btn wide" href="#/grammar" style="margin-top:8px">All lessons</a>`
-        : `<button class="primary wide" id="ck" ${picks.includes(null) ? 'disabled' : ''}>Check answers</button>`}</div>`, { back: '#/grammar', tab: 'practice' });
-    wireSay();
-    view().querySelectorAll('[data-q]').forEach(b => b.onclick = () => { picks[b.dataset.q] = Number(b.dataset.ch); draw(); });
-    const ck = $('#ck'); if (ck) ck.onclick = () => {
-      checked = true; ding(x.check.every((q, i) => picks[i] === q.a));
-      state.grammar[x.id] = { date: today(), right: x.check.filter((q, i) => picks[i] === q.a).length, of: x.check.length };
-      dayRec().blocks.grammar = true; bump('grammar'); save(); draw();
-    };
-  };
-  draw();
-}
-
 // ================= Real French + shadowing (C5) =================
 const SECTIONS = { listening: '🎧 Listening', reading: '📖 Reading', speaking: '🗣️ Speaking', writing: '✍️ Writing', tests: '📝 Tests', words: '🃏 Words' };
 export function screenReal() {
@@ -240,7 +190,7 @@ export function screenRepeat(lvl) {
 }
 
 // Questions like the ones in the exam. Task 1 comes with English, because it is the first one a beginner can do.
-const TASK1 = [['Présentez-vous.', 'Introduce yourself.'], ['Parlez-moi de votre famille.', 'Tell me about your family.'], ['Que faites-vous dans la vie ?', 'What do you do for a living?'], ['Où habitez-vous ? Aimez-vous votre quartier ?', 'Where do you live? Do you like your neighbourhood?'],
+export const TASK1 = [['Présentez-vous.', 'Introduce yourself.'], ['Parlez-moi de votre famille.', 'Tell me about your family.'], ['Que faites-vous dans la vie ?', 'What do you do for a living?'], ['Où habitez-vous ? Aimez-vous votre quartier ?', 'Where do you live? Do you like your neighbourhood?'],
   ['Qu\'est-ce que vous aimez faire la fin de semaine ?', 'What do you like to do on the weekend?'], ['Pourquoi apprenez-vous le français ?', 'Why are you learning French?'], ['Racontez une journée normale.', 'Describe a normal day.'], ['Quels sont vos projets au Canada ?', 'What are your plans in Canada?']];
 export function screenQuestions(topicId, task) {
   const T = C.v2['question-bank']?.topics || [];

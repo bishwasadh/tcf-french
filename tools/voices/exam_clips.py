@@ -10,17 +10,31 @@ ap.add_argument('--asr', default=''); ap.add_argument('--only', default='', help
 LINES = json.load(open(os.path.join(H, 'exam-lines.json'), encoding='utf-8')); os.makedirs(A.work, exist_ok=True)
 
 if A.do == 'pack':
+    import subprocess
+    def slower(a, sr, f, ff):
+        "Same pitch, more time (WSOLA, made for speech)."
+        o = subprocess.run([ff, '-loglevel', 'error', '-f', 'f32le', '-ar', str(sr), '-ac', '1', '-i', '-', '-af', f'atempo={f:.4f}', '-f', 'f32le', '-'], input=a.astype(np.float32).tobytes(), capture_output=True, check=True).stdout
+        return np.frombuffer(o, np.float32).astype(np.float64)
     from finish import finish
     from exam_cast import items, cast, key
     import hashlib, imageio_ffmpeg; FF = imageio_ffmpeg.get_ffmpeg_exe(); d = 'data/voice/exam/'; os.makedirs(os.path.join(R, d), exist_ok=True)
     old = os.path.join(R, 'data/v2/exam-voices.json'); have = json.load(open(old, encoding='utf-8'))['clips'] if os.path.exists(old) else {}
     rep = {}; [rep.update(json.load(open(f, encoding='utf-8'))) for f in glob.glob(os.path.join(A.work, 'exam-report-*.json'))]
     clips = {k: n for k, n in have.items() if k in LINES}
+    CAP = {'A1': 14.5, 'A2': 15.5, 'B1': 16.5}; cap = {}                        # letters a second: the first questions of the exam are spoken slowly, and the man's voice tends to rush
+    for x in items():
+        for v, l in zip(cast(x), x['lines']): cap[key(v, l[1])] = min(cap.get(key(v, l[1]), 99), CAP.get(x['lvl'], 17.5))
+    good = set(open(os.path.join(H, 'exam-accept.txt')).read().split())            # the recogniser wrote the same words another way (3,50 $), looked at by hand
+    def fine(k):
+        r = rep.get(k); return r and (r['ok'] or k in good or r['s'] >= .97 and r['lost'] <= 2 and r['gap'] <= 1 and r['rate'] > 18)      # right words, only too fast: slowed down below
     for k, (v, t) in LINES.items():
-        if rep.get(k, {}).get('ok'):
-            a, sr = sf.read(os.path.join(A.work, k + '.wav')); b = finish(a, sr, v, FF); n = hashlib.md5(b).hexdigest()[:10] + '.mp3'; clips[k] = n; open(os.path.join(R, d, n), 'wb').write(b)
+        if fine(k):
+            a, sr = sf.read(os.path.join(A.work, k + '.wav')); f = max(.72, min(1, cap[k] / rep[k]['rate']))
+            if f < .97 and len(t) >= 12: a = slower(a, sr, f, FF)
+            b = finish(a, sr, v, FF); n = hashlib.md5(b).hexdigest()[:10] + '.mp3'; clips[k] = n; open(os.path.join(R, d, n), 'wb').write(b)
     for f in set(os.listdir(os.path.join(R, d))) - set(clips.values()): os.remove(os.path.join(R, d, f))   # only this tool writes here
     its = {x['id']: [clips.get(key(v, l[1])) for v, l in zip(cast(x), x['lines'])] for x in items()}
+    its = {i: c for i, c in its.items() if all(c)}                              # one missing line = the whole talk stays with the device voice, so the voices never change in the middle
     json.dump({'dir': d, 'clips': clips, 'items': its}, open(old, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     bad = [(k, LINES[k], rep.get(k)) for k in LINES if k not in clips]; print(len(clips), 'clips,', len(bad), 'missing'); [print(b) for b in bad]; sys.exit()
 

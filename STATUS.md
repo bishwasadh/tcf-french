@@ -1,5 +1,46 @@
 # TCF French — status (Dec 21, 2026)
 
+## v5.13.0 (2026-12-25): new grammar lessons
+- 96 lessons (62 before) in seven parts, in the order of Québec's own French course, from A1 to B1, with one part on how people talk in Québec. Each: the reason in simple words (French in colour, sometimes the same idea in Nepali), small pieces to tap, 5 examples with sound and "Play all, and repeat", then 6 to 8 questions, one per screen. A wrong one comes back once.
+- Source `tools/grammar-src.txt` (format at the top), then `tools/build_grammar.py` and `tools/build_phon.py`. Code `js/grammar.js`. `tools/v2/grammar.py` is gone. New ids g63 to g96; the old ids and saved results stay.
+- 12 lessons are stops on the road (4th field in the source = after which course lesson).
+- `tools/voices/make_clips.py` also makes the grammar sentences. Until those clips are in, the device voice says them.
+- Test: `tools/tests/grammar.py`. No French teacher has checked the lessons, and no person has checked the Nepali.
+
+## v5.12.0 (2026-12-25): the app moves
+Asked for by the owner with a video about animation tools (GSAP, Lenis, React Bits). None of them is used: the browser does the same without a download, and stays smooth on a phone.
+- The road can be dragged (`ride()` in `js/road.js`): `pos` is the stop in front of you, with decimals. `place()` puts stops, trees and labels along the curve. A finished stop starts a ride to the next one, and sparks fly to the new windows. The round arrow brings you back to your stop.
+- `js/motion.js`: `turnPage()` slides between screens with view transitions (iPhone 18 and newer; older ones slide only the new screen). `diveInto()` opens a stop from its button. Also: lessons arrive piece by piece, new words rise letter by letter, right answers throw sparks, "5 in a row". The chime climbs with each right answer in a row.
+- `js/wave.js`: the wave behind the listen button follows the players by itself. It shows that sound is playing; it does not measure it.
+- `js/owl.js`: `owlHtml()`, a snowy owl for a passed test only: short test from 70%, mock test when all four skills reach the goal.
+- Vibration works on Android only. Safari on iPhone has no way for it.
+- Phones set to "reduce motion" get no movement: always ask `calm()`.
+- Tests: `tools/tests/road.py`. The other tests switch the page changes off, because they start one frame later (`turn=True` in `page()` switches them on).
+
+## v5.11.0 (2026-12-25): own voices in the exam listening, and a story
+- 441 of 500 listening questions (practice, mock tests, starting test) play our own clips, one voice for each person: `data/voice/exam`, `data/v2/exam-voices.json`. The other 59 have a line that did not pass the check yet; they stay with the device voice as a whole, so a voice never changes in the middle of a talk. New takes: `tools/voices/exam-only.txt` + `exam-run.txt` on branch `exam-voices`, then `exam-collect.txt`.
+- Lines are slowed down by level when the voice rushed (A1 14.5 letters a second, up to 17.5 for B2 and above). Each line was checked by a speech recogniser, not by a person.
+- "Le carnet rouge", a story in 12 short chapters (A2 to B1): `tools/stories-src.txt`, `tools/build_stories.py`, `js/stories.js`, address `#/story`. Progress in `state.zero` under s01 to s12. In the plan a chapter follows every two everyday lessons; in the Library all are open.
+- Tests: `tools/tests/exam.py`, `tools/tests/middle.py`.
+
+## v5.10.0 (2026-12-25): the mock test feels like the real one
+All of it is in `js/mock.js` and `mock.css` (moved out of `js/app.js`). Owner asked for: strict clocks, result as NCLC, review that plays missed clips, timed writing and speaking, and three moving parts (score counts up, gauge fills, timer ring shrinks).
+- Listening runs by itself: recording once, then the question, then 30 seconds to answer (our number, the exam's exact pace is not published). After the app was closed it waits for one tap, because phones block sound without a tap. The clock never waits.
+- Reading: any order, answers can change until the time is up. No level or points are shown during the test.
+- Speaking: task 1 2:00, task 2 2:00 to prepare + 3:30, task 3 4:30, each recorded on the device (`m.sRecs`). English is shown only after the test.
+- Results: `#/mockresult/<attempt>`, `#/mockreview/...`, `#/mockscore/...`. NCLC tables are those of IRCC (checked 2026-12-25). Points per question are our estimate, and the app says so. The app never grades writing or speaking; a mark is typed in.
+- `#/timed`: one writing task (10, 20 or 30 minutes, our split of the 60) or one speaking task. The eight role-plays (`ROLE`) and the texts were not checked by a French teacher.
+- Only wrong answers that were given go to the mistake notebook, not the empty ones.
+- `merge()` in `js/store.js`: a running test stays on its own device, and answers and texts of both devices are kept.
+- Test: `tools/tests/mock.py`.
+
+## v5.9.0 (2026-12-25): everyday lessons after the beginner course
+- 25 lessons, A2 to B1, in five parts (town, home, health and services, work, talking about the world). Topics follow levels 2 to 6 of Québec's own French course. Each: tips, 9 words, 3 sentences, a conversation (sound first, words after the questions), a short text, 4 questions, and links to the grammar lessons that go with it.
+- Source `tools/middle-src.txt`, then `tools/build_middle.py` (makes `data/v2/middle.json`), `tools/voices/exam_cast.py`, `tools/build_phon.py`. Code: `js/middle.js`, and the step player in `js/zero.js`, which both courses share. Address `#/middle`.
+- Progress is in `state.zero` under m01 to m25. `zeroLessons()`, `stage()` and the lights only count the beginner course. The words become cards (pack `middle`). After the beginner course today's plan starts with one everyday lesson a day.
+- Conversations and texts play through `playLines()` with ids like `m01-talk`, so clips in `exam-voices.json` are used as soon as they exist. Until then: the device voice.
+- Test: `tools/tests/middle.py`. No French teacher has checked these lessons.
+
 ## v5.8.0 (2026-12-25): clearer lesson sounds
 - Some word clips held the wrong word (the man said "petite" for "aimer"): `make_clips.py` cut slow lists apart and checked the whole list. `tools/voices/check.py` now compares every short clip, sound by sound, with all short words. `redo.py` + `voice-redo.yml` (branch `clear-sounds`, starts when `redo.txt` changes) make new takes, `pack_redo.py` puts the better ones in. 331 clips replaced. Clips that stayed wrong are out; the other person's clip is used then.
 - `finish.py` is the last step for every clip: the woman gets back the 2 to 4 kHz range her reference lacks, both are a little louder and start after a short silence. Run it once per clip only (`voices.json` has `finished`).

@@ -9,6 +9,7 @@ import { lookup, sayText, recording, playRecording } from './tap.js';
 import { pronHtml, speedHtml, wordByWord, wireWords } from './say.js';
 import { lessonDone } from './learn.js';
 import { zeroLessons } from './path.js';
+import { middleLessons } from './middle.js';
 
 // ---------- What can be found ----------
 // name, extra words people may type (English, French, Nepali), address, icon, colour. New page in the app? Add a line.
@@ -18,6 +19,8 @@ const PAGES = [
   ['Library', 'practice extra look up', '#/practice', '📖', 'extra'],
   ['Dictionary', 'word meaning translate nepali french english sabdakosh शब्दकोश', '#/dictionary', '📖', 'words'],
   ['The whole road', 'beginner course lessons alphabet letters sounds zero start sikai पाठ वर्णमाला', '#/zero', '🔤', 'grammar'],
+  ['Everyday lessons', 'middle lessons after the beginner course a2 b1 daily life work home shopping doctor apartment job quebec conversation reading', '#/middle', '🏙️', 'grammar'],
+  ['Stories', 'story read listen book chapters carnet rouge histoire lire katha कथा', '#/story', '📕', 'reading'],
   ['Charts', 'tap hear table picture alphabet vowels grammar तालिका चार्ट', '#/charts', '🔤', 'grammar'],
   ['Alphabet chart', 'letters abc a to z names spell pronunciation real person varnamala वर्णमाला अक्षर उच्चारण', '#/charts/alphabet', '🔤', 'grammar'],
   ['Vowel chart', 'vowels sounds a é è e i o u ou eau oi an on in un nose swar स्वर उच्चारण', '#/charts/vowels', '🔊', 'listening'],
@@ -44,6 +47,7 @@ const PAGES = [
   ['Writing', 'exam tcf task text correction लेख्ने परीक्षा', '#/writing', '✍️', 'writing'],
   ['Short timed test', 'exam quick test 15 minutes परीक्षा', '#/quicktest', '🎯', 'mock'],
   ['Full mock test', 'exam tcf canada score nclc clb परीक्षा', '#/mock', '📝', 'mock'],
+  ['Timed writing and speaking', 'exam tcf task clock timer practice लेख्ने बोल्ने परीक्षा', '#/timed', '⏱', 'writing'],
   ['Placement test', 'level find my level start', '#/placement', '🎯', 'mock'],
   ['Mistakes to fix', 'wrong answers errors notebook गल्ती', '#/mistakes', '📒', 'writing'],
   ['Weekly recording', 'record voice speaking month', '#/record', '🎙️', 'speaking'],
@@ -62,7 +66,8 @@ function appItems() {
   const out = PAGES.map(([name, more, href, ico, k]) => ({ name, more, href, ico, k, sub: '', page: true }));
   const add = (name, more, href, ico, k, sub, after) => out.push({ name, more, href, ico, k, sub, after });
   zeroLessons().forEach((l, i) => add(l.title, l.items.map(x => `${x.fr} ${x.en}`).join(' '), '#/zero/' + l.id, '🔤', 'grammar', `Beginner course, lesson ${i + 1}`));
-  (C.v2.grammar?.lessons || []).forEach(l => add(l.title_en || l.title, `${l.title} ${l.explain}`, '#/lesson/' + l.id, '📐', 'grammar', `Grammar lesson, ${l.lvl}`));
+  middleLessons().forEach((l, i) => add(l.title, `${l.can} ` + l.items.map(x => `${x.fr} ${x.en}`).join(' '), '#/middle/' + l.id, '🏙️', 'grammar', `Everyday lesson ${i + 1}`));
+  (C.v2.grammar?.lessons || []).forEach(l => add(l.title_en || l.title, `${l.title} ${l.explain.replace(/\*/g, '')}`, '#/lesson/' + l.id, '📐', 'grammar', `Grammar lesson, ${l.lvl}`));
   (C.v2.blocks?.blocks || []).forEach(b => add(b.title, b.f.map(f => f.join(' ')).join(' ') + ' ' + b.p.map(p => p.join(' ')).join(' '), '#/build/' + b.id, '🔗', 'grammar', 'Build sentences', b.after));
   (C.v2.scenes?.scenes || []).forEach(s => add(s.title, s.where + ' ' + s.lines.map(l => `${l.fr} ${l.en}`).join(' '), '#/scene/' + s.id, '💬', 'listening', 'Scene', s.after));
   (C.v2['question-bank']?.topics || []).forEach(t => add(t.en, t.topic, `#/questions/${t.id}/task2`, '🗣️', 'speaking', 'Speaking questions'));
@@ -198,7 +203,7 @@ let sentences = null;
 function allSentences() {
   if (sentences) return sentences; const out = [], seen = new Set();
   const add = (fr, en, pron) => { if (!fr || !en || seen.has(fr) || !/\s/.test(fr.trim()) || /[…/]/.test(fr)) return; seen.add(fr); out.push({ fr, en, pron, set: new Set(fr.toLowerCase().replace(/’/g, "'").split(/[^\p{L}'-]+/u).filter(Boolean).flatMap(t => { const L = lookup(t); return [t, L.form, L.lemma]; })) }); };
-  zeroLessons().forEach(l => l.kind !== 'letter' && l.items.forEach(i => add(i.fr, i.en, i.pron)));
+  [...zeroLessons(), ...middleLessons()].forEach(l => l.kind !== 'letter' && l.items.forEach(i => add(i.fr, i.en, i.pron)));
   (C.v2.scenes?.scenes || []).forEach(s => s.lines.forEach(l => add(l.fr, l.en, l.pron)));
   (C.v2.repeat?.sentences || []).forEach(s => add(s.fr, s.en));
   C.words.forEach(w => add(w.ex, w.exEn)); (C.v2.linking?.words || []).forEach(w => add(w.ex, w.exEn));

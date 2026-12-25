@@ -9,12 +9,18 @@ FIRST_WOMAN = "L7-009 L1-009 L1-011 L1-023 L1-037 L6-022 M1-L-018 P-L-007".split
 def items():
     for f in sorted(glob.glob(os.path.join(R, 'data/listening-*.json'))) + sorted(glob.glob(os.path.join(R, 'data/mock-*.json'))) + [os.path.join(R, 'data/placement.json')]:
         d = json.load(open(f, encoding='utf-8')); yield from d.get('items') or d['listening']
+    yield from json.load(open(os.path.join(R, 'data/v2/stories.json'), encoding='utf-8'))['chapters']            # W and M in the source say who reads
+    # the everyday lessons: conversation (W and M say who speaks), text (one reader), and the lesson's words and sentences in both voices
+    for n, l in enumerate(json.load(open(os.path.join(R, 'data/v2/middle.json'), encoding='utf-8'))['lessons']):
+        yield l['talk']; yield {**l['text'], 'lines': [['wm'[n % 2].upper(), t] for _, t in l['text']['lines']]}
+        for v in 'WM': yield {'id': f"{l['id']}-{v.lower()}", 'lvl': 'A1', 'lines': [[v, re.sub(r'\(.*?\)', '', i['fr']).strip()] for i in l['items']]}
 def first(x):
     if x['id'] in FIRST_MAN: return 'm'
     if x['id'] in FIRST_WOMAN: return 'w'
     if x['lines'][0][0] == 'A' and (re.search(r'\bB\b.*-(t-)?il\b', x['q']) or re.search(r'\b(he|his|him)\b', ' '.join(x['why']), re.I)): return 'w'   # B is a man
     return 'wm'[int(hashlib.md5(x['id'].encode()).hexdigest(), 16) % 2]
 def cast(x):
+    if x['lines'][0][0] in 'WM': return [sp.lower() for sp, _ in x['lines']]
     a = first(x); b = 'm' if a == 'w' else 'w'; one = x['lines'][0][0]
     return [a if sp == one else b for sp, _ in x['lines']]
 key = lambda v, t: hashlib.md5((v + '|' + t).encode()).hexdigest()[:12]

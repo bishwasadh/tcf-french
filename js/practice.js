@@ -8,7 +8,8 @@ import { sayText } from './tap.js';
 import { pronHtml, speedHtml } from './say.js';
 import { lessonDone, knownItems, markMissed, markKnown, missedOpen, missedNow, saveRound, roundsOf } from './learn.js';
 import { zeroLessons, stage } from './path.js';
-import { ding, hush } from './ding.js';
+import { ding, hush, fanfare } from './ding.js';
+import { owlHtml } from './owl.js';
 import { writingHelpHtml, wireWritingHelp } from './v2.js';
 
 const view = () => $('#view'); const opt = { back: '#/practice', tab: 'practice' };
@@ -281,7 +282,8 @@ export function screenQuickTest() {
     if (stage() > 0) items.forEach((it, k) => { if (!ok[k] && run.ans[k] != null) { const m = state.mistakes[it.id]; if (m && !m.fixed) m.n = (m.n || 1) + 1; else state.mistakes[it.id] = { key: it.id, skill: it.skill, itemId: it.id, src: 'test', type: it.tag || 'detail', date: today(), fixed: false, n: 1 }; } });
     save();
     const ans = run.ans; const old = roundsOf('test').slice(-2, -1)[0];
-    render('Test result', `<section class="lead center"><h2 class="big">${right} of ${items.length} right</h2><p>Listening ${l[0]} of ${l[1]}, reading ${r[0]} of ${r[1]}.${old ? ` Last time: ${old.r} of ${old.of}.` : ''}</p><p class="small muted">This test is too short to tell your NCLC level. The full mock test does that.</p></section>
+    const passed = right >= items.length * .7; if (passed) fanfare();
+    render('Test result', `<section class="lead center">${passed ? owlHtml() : ''}<h2 class="big">${right} of ${items.length} right</h2><p>Listening ${l[0]} of ${l[1]}, reading ${r[0]} of ${r[1]}.${old ? ` Last time: ${old.r} of ${old.of}.` : ''}</p><p class="small muted">This test is too short to tell your NCLC level. The full mock test does that.</p></section>
       <section class="group"><h3>Look at the answers</h3>${items.map((it, k) => `<details class="card"><summary><span class="${ok[k] ? 'ok' : 'bad'}">${ok[k] ? '✓' : '✗'}</span> <span lang="fr">${esc(it.q)}</span>${it.en?.q ? `<span class="small muted sub">${esc(it.en.q)}</span>` : ''}</summary>
         <p>Your answer: ${ans[k] == null ? 'none' : `<span lang="fr">${esc(it.ch[ans[k]])}</span>`}<br>Right answer: <b lang="fr">${esc(it.ch[it.a])}</b>${it.en?.ch?.[it.a] ? ` (${esc(it.en.ch[it.a])})` : ''}</p><p class="small">${esc(it.why[it.a])}</p>
         ${it.lines ? it.lines.map((x, j) => `<p class="small" lang="fr">${esc(x[1])}${it.en?.lines?.[j] ? `<span class="en" lang="en">${esc(it.en.lines[j])}</span>` : ''}</p>`).join('') : `<div class="text tapfr" lang="fr">${esc(it.text)}</div>`}</details>`).join('')}</section>

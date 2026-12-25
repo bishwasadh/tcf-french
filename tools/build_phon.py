@@ -11,6 +11,8 @@ t = {}
 FIX = {'é': 'ए', 'M': 'एम्'}
 for l in J('data/v2/zero.json')['lessons']:
     for i in l['items']: t[i['fr']] = FIX.get(i['fr']) or say(i.get('say') or clean(i['fr']))[1]
+for l in J('data/v2/middle.json')['lessons']:
+    for i in l['items']: t.setdefault(i['fr'], say(clean(i['fr']))[1])
 for s in J('data/v2/scenes.json')['scenes']:
     for x in s['lines']: t[x['fr']] = say(x['fr'])[1]
 BL = [(f, p) for b in J('data/v2/blocks.json')['blocks'] for f in b['f'] for p in b['p']]
@@ -22,6 +24,8 @@ for p in J('data/v2/sounds.json')['pairs']:
     for x in (p['a'], p['b']): w.setdefault(x, list(say(x)))
 for x in J('data/v2/repeat.json')['sentences']:
     if x['lvl'] == 'A1': t.setdefault(x['fr'], say(x['fr'])[1])
+for l in J('data/v2/grammar.json')['lessons']:
+    for x in l['examples'] + l['t']: t.setdefault(x[-1] if len(x) > 2 else x[0], say(x[-1] if len(x) > 2 else x[0])[1])
 w['y'] = ['ee', 'इ']
 json.dump({'w': w, 't': t}, open(os.path.join(R, 'data/v2/phon.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 bad = [k for k, v in t.items() if not v]

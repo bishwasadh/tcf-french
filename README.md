@@ -26,7 +26,8 @@ Content sources: `tools/zero-src.txt`, `tools/scenes-src.txt`, `tools/blocks-src
 - Speaking phrase drills for TCF tasks 1–3 (hear, say, speak or type, closeness check)
 - Writing for tasks 1–3 with live word counter and self-check list
 - Mistake notebook (grouped by type, biggest group first, auto-fixed when answered right later)
-- Weekly mock test with real TCF Canada timing, no going back, listening plays once, 0–699 scoring with NCLC
+- Mock test with the TCF Canada times: listening runs by itself and plays once, reading in any order, writing with one clock, speaking task by task with recording. Results as NCLC level, review that plays missed clips again
+- Timed practice of one writing or speaking task
 - Writing/speaking mock marks entered out of 20 after marking with Claude
 - Progress bars for 4 skills with NCLC 5 and 7 marks
 - Firebase email/password sync, backup and restore, dark mode

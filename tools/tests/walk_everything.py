@@ -7,7 +7,7 @@ for(let g=0;g<3000;g++){if($('.bigicon'))break;const nxt=$('#next');if(nxt){nxt.
  if($('[data-g]')){st.guess=(st.guess||0)+1;st.order+='G';const c=[...document.querySelectorAll('[data-g]')];if(c.length!==3)bad.push('guess '+c.length);c[0].click();if(!$('.fbar')||!$('.choice.right'))bad.push('guess stuck');continue}
  if($('.onetip')){st.order+='P';$('#nx').click();continue}
  if($('#sk')){st.try++;st.order+='T';if(st.try>1)$('#sk').click();else $('#nx').click();continue}
- if($('.learncard')){st.learn++;st.order+='L';seen.add(cl($('.zword,.zletter').childNodes[0].data).trim());if(!$('.pron').textContent.trim())bad.push('nopron '+$('.zword,.zletter').textContent);$('#nx').click();continue}
+ if($('.learncard')){st.learn++;st.order+='L';seen.add(cl($('.zword,.zletter').childNodes[0].data??$('.zword').textContent).trim());if(!$('.pron').textContent.trim())bad.push('nopron '+$('.zword,.zletter').textContent);$('#nx').click();continue}
  st.q++;st.order+='Q';const q=$('.zq').textContent;
  if($('#ty')){st.type++;const h=window.__said.at(-1)[1];$('#ty').value=wrong?'zzz':h;wrong=false;$('#ck').click();if(!$('.fbar'))bad.push('type stuck');continue}
  if($('.tiles')){st.tiles++;const en=q.match(/“(.*)”/)[1];const it=l.items.find(i=>i.en===en);const T=[...document.querySelectorAll('[data-t]')];const w=it.fr.replace(/\\(.*?\\)/g,'').replace(/…/g,'').trim().replace(/\\s*[?!.]+$/,'').split(/\\s+/);for(const x of w){const b=T.find(t=>!t.disabled&&cl(t.textContent)===x);if(!b){bad.push('tile '+x);break}b.click()}$('#ck').click();if(!$('.fbar.good'))bad.push('tiles wrong '+en);continue}
@@ -53,7 +53,7 @@ with sync_playwright() as pw:
     for i in range(45,58):p.evaluate("i=>document.querySelector(`[data-i=\"${i}\"]`)?.scrollIntoView()",i);p.wait_for_timeout(60)
     print('time card',p.locator('text=minutes in the Feed').count(),p.errs)
     # all routes, three stages, phone width overflow
-    R='today words wordlist practice listening reading speaking writing mistakes fix placement mock progress settings credits zero grammar lesson/today drills real shadow repeat questions record feed build scene ear challenge road zero/z20 build/b02 scene/s05 ear/z12'.split()
+    R='today words wordlist practice listening reading speaking writing mistakes fix placement mock timed progress settings credits zero grammar lesson/today drills real shadow repeat questions record feed build scene ear challenge road zero/z20 build/b02 scene/s05 ear/z12'.split()
     ids=[l['id'] for l in Z]
     for name,st in [('new',state(0)),('oldz01',state(['z01','z02'])),('s1',state(41)),('full',{'v':1,'path':'some'}),('s2',state(41,stage2At='2026-12-20',placement={'date':'2026-12-20','listening':200,'reading':200,'writing':4,'speaking':4}))]:
       for w in(360,1280):

@@ -17,7 +17,7 @@
 .ctile b{font:700 1.85rem/1.05 var(--head)} .ctile .en,.chint .en{font-style:normal} .ctile .en{padding:0 3px;font-size:.86rem;color:var(--muted);overflow-wrap:anywhere} .ctile .ne{font-size:.92rem;color:var(--red)}
 @media (hover:hover){.ctile:hover{transform:translateY(-3px) scale(1.06);box-shadow:0 10px 22px -10px rgba(10,8,40,.6);z-index:1}}
 .playing .ctile:not(.on){opacity:.42;transform:none} .playing .ctile.done{opacity:.72}
-.ctile.on,.ctile.on:active{transform:scale(1.26)!important;z-index:3;opacity:1;background:#ff8f35;color:#1b1740;box-shadow:0 14px 30px -8px rgba(10,8,40,.75)} .ctile.on .en,.ctile.on .ne{color:#1b1740}
+.cgrid .ctile.on,.cgrid .ctile.on:active{transform:scale(1.26);z-index:3;opacity:1;background:#ff8f35;color:#1b1740;box-shadow:0 14px 30px -8px rgba(10,8,40,.75)} .ctile.on .en,.ctile.on .ne{color:#1b1740}
 .cgrid>:nth-child(5n+1).on{transform-origin:left center} .cgrid>:nth-child(5n).on{transform-origin:right center} .cgrid.four>.on{transform-origin:center} .cgrid.four>:nth-child(4n+1).on{transform-origin:left center} .cgrid.four>:nth-child(4n).on{transform-origin:right center}
 .quiz .ctile{min-height:72px} .quiz .ctile :is(.en,.ne){display:none} .quiz .ctile.right{background:var(--ok-bg);color:var(--ok);animation:good .45s var(--spring)} .quiz .ctile.wrong{background:var(--bad-bg);color:var(--bad);animation:nope .4s ease-out}
 .cnote{margin-top:6px}
@@ -42,3 +42,4 @@
 .dturn{position:relative;overflow:hidden;align-self:center;min-width:200px;min-height:52px;padding:0 24px;border:0;border-radius:26px;background:#1b1740cc;color:#fff;font-size:1.12rem;font-weight:700} .dturn span{position:relative;display:inline-flex;align-items:center;gap:8px} .dturn i{position:absolute;inset:0;background:#d9661a;transform:scaleX(0);transform-origin:left} .dturn.on i{animation:cturn var(--ms) linear both}
 .dpick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px} .dpick b{font-size:3.4rem}
 .dhard{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 14px} .dhard button{min-width:76px;font-size:1.15rem} .dhard [aria-pressed=true]{background:#ff8f35;color:#1b1740;border-color:#ff8f35}
+.ctile :is(.en,.ne){transition:color 0s .17s}

@@ -49,6 +49,20 @@ if d:
     for x in d['scenes']:
         if x['after'] not in Zids: problems.append(f'scene {x["id"]}: unknown lesson')
         for l in x['lines']: need(l, ['who', 'fr', 'en', 'pron'], f'scene {x["id"]}'); said(l['fr'], f'scene {x["id"]}')
+d = load('middle.json')
+if d:
+    count('middle lessons', d['lessons'], 25); ids(d['lessons'], 'middle')
+    for x in d['lessons']:
+        need(x, ['id', 'unit', 'title', 'lvl', 'can', 'intro', 'items', 'talk', 'text'], f'middle {x.get("id")}')
+        for i in x['items']:
+            if not PH['t'].get(i['fr']): problems.append(f'middle {x["id"]}: no Nepali for "{i["fr"]}"')
+        for p in (x['talk'], x['text']):
+            if len(p['lines']) != len(p['en']): problems.append(f'{p["id"]}: lines and English do not match')
+d = load('stories.json')
+if d:
+    count('story chapters', d['chapters'], 12); ids(d['chapters'], 'stories')
+    for x in d['chapters']:
+        if not len(x['lines']) == len(x['en']) == len(x['talk']): problems.append(f'story {x["id"]}: lines and English do not match')
 d = load('blocks.json')
 if d:
     count('sentence blocks', d['blocks'], 19); ids(d['blocks'], 'blocks')
