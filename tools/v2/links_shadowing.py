@@ -16,11 +16,15 @@ links = [
  ('languagetool', 'writing', 'LanguageTool', 'https://languagetool.org/fr', 'Free grammar and spelling checker (the app uses it for "Check my writing").', True, False),
  ('oqlf', 'writing', 'Vitrine linguistique (OQLF)', 'https://vitrinelinguistique.oqlf.gouv.qc.ca/', 'Quebec office of the French language: grammar answers and correct words.', True, False),
  ('fei-tcf', 'tests', 'TCF Canada – France Éducation international', 'https://www.france-education-international.fr/test/tcf-canada', 'Official TCF Canada page: test parts, sample tasks, how to register.', True, False),
+ ('fei-samples', 'tests', 'Official sample tests – France Éducation international', 'https://www.france-education-international.fr/en/test/exemples-epreuves-tcf', 'Examples of all four parts, from the people who make the exam.', True, False),
+ ('tv5-tcf', 'tests', 'TV5MONDE – practice for the TCF', 'https://apprendre.tv5monde.com/fr/tcf', 'Practice made together with the exam team: 40 questions without a clock, or 80 with one. Not made for TCF Canada only.', True, False),
  ('ircc-tests', 'tests', 'IRCC – Language test results', 'https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/language-test.html', 'Government of Canada page on accepted tests and NCLC/CLB levels.', True, False),
  ('usito', 'words', 'Usito', 'https://usito.usherbrooke.ca/', 'Quebec French dictionary (Université de Sherbrooke).', True, False),
  ('wordreference', 'words', 'WordReference French–English', 'https://www.wordreference.com/fren/', 'French–English dictionary with example phrases and a forum.', True, False),
 ]
-json.dump({'links': [dict(id=i, section=s, name=n, url=u, what=w, free=f, canada_only=c, checked=CHECKED) for i, s, n, u, w, f, c in links]},
+# Not opened by Claude (2026-12-25): the first site stops automatic browsers, the second is closed to them here. Two Québec universities (UQAT, Sherbrooke) and TV5MONDE's own help page describe them.
+NOT_OPENED = {'fei-samples', 'tv5-tcf'}
+json.dump({'links': [dict(id=i, section=s, name=n, url=u, what=w, free=f, canada_only=c, checked='' if i in NOT_OPENED else CHECKED) for i, s, n, u, w, f, c in links]},
           open(os.path.join(OUT, 'links.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 # RFI daily news (France accent, 10 min, transcript on the page)

@@ -23,7 +23,8 @@ import { TOOLS, toolOpen, dailyTool, screenAnswer, screenDictation, screenPairs,
 import { screenCharts } from './charts.js';
 import { screenTricky } from './tricky.js';
 import { initMock, screenMock, screenMockStart, screenMockRun, screenMockResult, screenMockReview, screenMockScore, screenTimed } from './mock.js';
-import { screenExam } from './exam.js';
+import { screenExam, sampleLinks } from './exam.js';
+import { screenAsk, askSets, askOpen, asked } from './ask.js';
 import { initSearch, screenSearch, screenDictionary, screenWord } from './search.js';
 import { pronHtml, speedHtml, showPace, speakPanel, wordByWord, wireWords } from './say.js';
 import { initIcons } from './icons.js';
@@ -283,7 +284,7 @@ function screenPractice() {
     listen: [tool('answer'), tool('pairs'), { open: !!nextScene() || n('scenes'), after: S[0]?.after, name: 'Scenes in Canada', html: row('#/scene', '💬', 'Scenes in Canada', `${n('scenes')} of ${S.length} done`, 'listening') },
       { open: toolOpen({ after: 'z01' }), after: 'z01', name: 'Listen without looking', html: row('#/ear', '🎧', 'Listen without looking', 'For walking, cooking or the bus', 'listening') }],
     write: [tool('dictation'), { open: !!nextBlock() || n('build'), after: B[0]?.after, name: 'Build sentences', html: row('#/build', '🔗', 'Build sentences', `${n('build')} of ${B.length} done`, 'grammar') }, tool('firsttext')],
-    speak: [tool('repeat'), { open: challengeOpen(), after: 'z18', name: 'One minute of talking', html: row('#/challenge', '🎤', 'One minute of talking', 'A new topic every day', 'speaking') }],
+    speak: [tool('repeat'), { open: askOpen().length > 0, after: askSets()[0]?.after, name: 'Ask out loud', html: row('#/ask', '🎤', 'Ask out loud', asked() ? `${asked()} of ${askSets().length} done` : 'One question at a time. Like speaking task 2', 'speaking') }, { open: challengeOpen(), after: 'z18', name: 'One minute of talking', html: row('#/challenge', '🎤', 'One minute of talking', 'A new topic every day', 'speaking') }],
   };
   const group = (t, h) => (h ? `<section class="group"><h3>${t}</h3><ul class="rows">${h}</ul></section>` : '');
   const openOf = k => items[k].filter(x => x.open).map(x => x.html).join('');
@@ -367,6 +368,7 @@ function practiceItem(item, { title, back, onNext, note = '' }) {
       ${answered ? '' : `<button class="primary wide" id="check" ${picked == null ? 'disabled' : ''}>Check answer</button>`}
       </div>
       ${isL ? `<div class="transcript ${answered ? '' : 'blur'}" id="tr"><div class="lines tapfr" lang="fr">${lines}</div><div class="cover">Tap to show the words (transcript)</div></div>` : ''}
+      ${isL && sampleLinks()[0] ? `<p class="small muted center">Want the exam makers' own recordings? <a href="${esc(sampleLinks()[0].url)}" target="_blank" rel="noopener">Official samples</a> (needs internet)</p>` : ''}
     `, { back });
     if (answered) {
       const ok = picked === item.a;
@@ -691,7 +693,7 @@ const routes = {
   answer: screenAnswer, dictation: screenDictation, pairs: screenPairs, missed: screenMissed, firsttext: screenFirstText, quicktest: screenQuickTest,
   search: screenSearch, dictionary: screenDictionary, word: screenWord,
   zero: id => (id ? Z.screenZeroLesson(id) : Z.screenZero()), middle: id => (id ? Z.screenZeroLesson(id) : screenMiddleList()), story: screenStories, talk: screenTalks,
-  exam: screenExam, charts: screenCharts, tricky: screenTricky, grammar: screenGrammar, lesson: screenLesson, drills: DR.screenDrills, drill: DR.screenDrill,
+  exam: screenExam, ask: screenAsk, charts: screenCharts, tricky: screenTricky, grammar: screenGrammar, lesson: screenLesson, drills: DR.screenDrills, drill: DR.screenDrill,
   real: V2.screenReal, shadow: V2.screenShadow, repeat: V2.screenRepeat, questions: V2.screenQuestions, record: V2.screenRecord,
 };
 function route() {
