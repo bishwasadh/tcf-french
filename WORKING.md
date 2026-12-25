@@ -33,6 +33,7 @@ Two teams of Claude work on this app at the same time: **Project** (the threads 
 
 ## Found mistakes
 Write: date, team, where, what. Cross it out when it is fixed.
+- 2026-12-25, Project: "peu" has no clip in either voice since 5.20.0 (the wrong one was taken out, the other person never had one), so the device voice says it. `clear-sounds` makes a new one.
 
 ## Ideas
 Write: team, idea, why it helps a complete beginner reach the TCF Canada goal, small or big. Small and safe ones can be built. Big ones wait here with a recommendation. The app must stay simple.
