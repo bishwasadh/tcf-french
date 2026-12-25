@@ -18,7 +18,8 @@ def items():
         for v in 'WM': yield {'id': f"{l['id']}-{v.lower()}", 'lvl': 'A1', 'lines': [[v, re.sub(r'\(.*?\)', '', i['fr']).strip()] for i in l['items']]}
     # exam word cards, "Listening, step by step" and "Words by theme": every line in both voices, for speak()
     J = lambda f: json.load(open(os.path.join(R, 'data/v2', f), encoding='utf-8')); clean = lambda t: re.sub(r'\s+', ' ', t.replace('…', '')).strip()
-    X = [('xw', [x['fr'] for x in J('exam-words.json')['words']]), ('th', [x for t in J('themes.json')['themes'] for x, _ in t['need'] + t['good'] + t['but'] + t['talk']]), ('la', [x for c in J('ladder.json')['climbs'] for x, _ in c['words']]), ('tq', [x for t in J('themes.json')['themes'] for x, _ in t['ask']])]
+    X = [('xw', [x['fr'] for x in J('exam-words.json')['words']]), ('th', [x for t in J('themes.json')['themes'] for x, _ in t['need'] + t['good'] + t['but'] + t['talk']]), ('la', [x for c in J('ladder.json')['climbs'] for x, _ in c['words']]), ('tq', [x for t in J('themes.json')['themes'] for x, _ in t['ask']]),
+         ('ab', [q for t in J('about.json')['topics'] for q in [x[0] for x in t['ask']] + [y for x in t['more'] for y in (x[0], x[2])]] + [x[0] for x in J('about.json')['help']])]
     for i, T in X:
         for v in 'WM': yield {'id': f'{i}-{v.lower()}', 'lvl': 'A1', 'lines': [[v, clean(t)] for t in dict.fromkeys(T)]}
     # "Long recordings": A is a woman, B a man, N a radio voice (the one who does not speak otherwise; alone, woman and man take turns)
