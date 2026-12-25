@@ -2,7 +2,7 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.45.0 (2026-12-25): faster start, mixed grammar, grammar lessons read again
+## v5.46.0 (2026-12-25): faster start, mixed grammar, grammar lessons read again
 - **Faster start.** The app used to load its program first and only then the lessons (65 files). `index.html` now asks for both at the same time (`tcfEarly`; `js/content.js` picks the files up and still loads them itself if that fails), and names every file of the program, 32 were missing. The service worker looks for the exact address first. **A new js file needs a `modulepreload` line in `index.html`**; `tools/tests/fast/load.mjs` says so.
 - **Mixed grammar** (`#/drill/mix`, on top of the grammar page and in Drills): ten questions from ten lessons that are done, without saying which rule it is. What went wrong comes back first, then the oldest lessons. After each answer there is a link to the rule.
 - **All 96 grammar lessons were read a second time** (by Claude, not by a teacher). The French sentences are right, none was changed, so recorded clips stay valid. Changed explanations: `g28` said "Provinces follow the same rule: en Ontario" without the rule for vowels; `g29` asked for *du* and *des* without teaching them; `g42` now has *je l'aime*; `g44` asked for *il en revient* without teaching it; `g45`. Changed questions: `g30` ("une bouteille d'eau" instead of "il parle d'école") and `g58`, which gave its answer away.
