@@ -2,7 +2,7 @@
 from common import *
 Z=json.load(open(ROOT+'/data/v2/zero.json'))['lessons'];F=json.load(open(ROOT+'/data/v2/first-texts.json'))['texts']
 KEY='tcf-french-state-v1';get=lambda p:json.loads(p.evaluate("localStorage['%s']"%KEY))
-def go(p,r):p.goto(U+'#/today');p.wait_for_selector('.now,.lead');p.goto(U+'#/'+r);p.wait_for_timeout(150)
+def go(p,r):p.goto(U+'#/today');p.wait_for_selector('.home,.now,.lead');p.goto(U+'#/'+r);p.wait_for_timeout(150)
 def check(name,ok,info=''):print(('ok  ' if ok else 'BAD ')+name,info if not ok else '')
 def width(p,name):
     o=p.evaluate("document.documentElement.scrollWidth-innerWidth");check(name+' fits the screen',o<=0,o)
@@ -87,7 +87,7 @@ with sync_playwright() as pw:
     # 10. stages: brand new, after lesson 1, after 5, full plan; light and dark, small and large
     for name,st in[('new',state(0)),('l1',state(1)),('l5',state(5)),('l20',state(20)),('full',{'v':1,'path':'some'})]:
         for w,dark in((360,False),(1280,True)):
-            q=page(b,st,w=w,dark=dark,ms=5);q.goto(U);q.wait_for_selector('.now')
+            q=page(b,st,w=w,dark=dark,ms=5);q.goto(U);q.wait_for_selector('.home')
             for r in 'today practice answer dictation pairs pairs/first missed firsttext repeat questions quicktest progress'.split():
                 go(q,r);o=q.evaluate("[document.documentElement.scrollWidth-innerWidth,document.querySelector('#view').textContent.trim().length,(document.body.innerText.match(/[\\u{1F300}-\\u{1FAFF}\\u{2300}-\\u{23FF}\\u{26A0}]|undefined|NaN|lesson 0/gu)||[]).join(' ')]")
                 if o[0]>0 or o[1]<20 or o[2] or q.errs:check(f'{name} {w} {r}',False,[o,q.errs[:2]]);q.errs.clear()
