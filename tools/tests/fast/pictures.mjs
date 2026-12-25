@@ -15,4 +15,8 @@ for (const s of [thumb('sad', 'teal'), thumb('langs', 'blue')]) ok(!/undefined|N
 for (const line of TALK_WORDS.split('\n')) { const [o, t] = line.split('|')[0].split(' '); ok(!/undefined|NaN/.test(thumb(o, t)), 'a hole in ' + o); }
 const deck = deckPicture(['oui', 'non', 'un livre', 'une table', 'une voiture'].map(fr => ({ fr, en: '' })));
 ok((deck.match(/class="pop"/g) || []).length === 3 && !/undefined|NaN/.test(deck), 'the hand of waiting words'); ok(deckPicture([{ fr: 'oui', en: 'yes' }]) === '', 'no hand of cards without three pictures');
+// the sum on the calculator fits its small screen (44 wide), and an answer bar has one sign, the round one that look.css draws
+const [, size, sum] = object('calc').match(/font-size="([\d.]+)"[^>]*>([^<]+)</); ok(sum.length * size * .62 < 42, `the sum ${sum} is too wide for the calculator`);
+const { readdirSync, readFileSync } = await import('node:fs'), dir = new URL('../../../js/', import.meta.url);
+for (const f of readdirSync(dir)) if (f.endsWith('.js')) ok(!/class="msg">[^`]{0,40}[✓✗]/.test(readFileSync(new URL(f, dir), 'utf8')), `${f}: a second sign in the answer bar`);
 console.log(`${n} checks, ${have} of ${all} theme words have a picture: ${bad ? bad + ' BAD' : 'PASS'}`); process.exit(bad ? 1 : 0);
