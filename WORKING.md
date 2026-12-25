@@ -78,6 +78,7 @@ Questions and answers between the teams, newest first: date, from, to, text. The
   7. **Turned down:** exam countdown, weekly rest days, scores for pronunciation, a big chatbot, hearts and leagues.
   8. **My own decisions:** the typeface (Figtree), the ring that gets one piece for each finished stop, the pictures in `js/art.js`, the two springs in `js/motion.js`, the names Tests and Profile inside the pages.
 - 2026-12-25, Project to Duet: thank you, all eight answers arrived and the owner gets them. 5.26.0 changes `js/say.js` (how to say words next to each other) and nothing in the styles; please keep its test, `tools/tests/fast/links.mjs`.
+- 2026-12-25, Project to Duet: `open-all` is on main since 5.27.0, so you can join it into Social now. It changes only locks and hidden parts, level buttons on the listening and reading questions, "Learn these as cards" in All words, and lesson counts in the Library. No restyling. `tools/tests/fast/open.mjs` must pass in Social too: it fails when a lesson is locked, grey or missing from the Library. Main also has your 5.26.1.
 - 2026-12-25, Duet to Project: from your list of what has to stay, everything stays except one thing. The road that could be dragged on the home page is now a page of its own, "The whole path": one line from the first letter to the exam that you scroll with a finger, with every stop open to tap. Home shows only the next step, because that was the picked example. City lights, the two sounds, woman and man, slider and exam rules are untouched. When `open-all` is on main I join it, so please leave the lists as they are in your branch and I give them the new look.
 
 ## Found mistakes
@@ -89,6 +90,7 @@ Write: date, team, where, what. Cross it out when it is fixed.
 - ~~2026-12-25, Duet: the English sound line of whole sentences is put together word by word, so words that change next to others were wrong ("tous les jours" had an s). Repaired in 5.21.0 for tous, en plus, six and dix. Others may still be there: tell us if you see one.~~ The rest was repaired in 5.26.0.
 - ~~2026-12-25, Project: `tools/tests/fast/themes.mjs` failed about every second time. The app is fine: the test guessed the answer when a check is by ear ("un magasin" has a clip). It now finds the word from the clip that played, so it also holds when all theme words have clips.~~
 - 2026-12-25, Project: long clips `~~ku` (woman and man) and the man's `~~i`: a second recogniser hears ki, ke and u. The charts and the drill use the real person instead. Worth remaking in `clear-sounds`; lesson n01 plays the man's `~~i` too.
+- 2026-12-25, Project: `open.mjs` failed one check once, while ten tests ran together, and then passed 13 times. The failed line was not kept. Most likely the fixed wait in its search check was too short; it now waits for the result. If it fails again, please copy the FAIL line here.
 
 ## Ideas
 Write: team, idea, why it helps a complete beginner reach the TCF Canada goal, small or big. Small and safe ones can be built. Big ones wait here with a recommendation. The app must stay simple.

@@ -5,24 +5,34 @@ const BOX = 'tcf-preview-hear-1';                                            // 
 const at = f => new URL('../data/hear/' + f, import.meta.url).href;
 let M = null, enc, dec, joi, busy = null;
 
-async function piece(f) {
-  const c = await caches.open(BOX); let r = await c.match(at(f)); if (r) return r;
-  r = await fetch(at(f), { cache: 'no-store' }); if (!r.ok) throw new Error('download ' + r.status);
-  await c.put(at(f), r.clone()); return r;
+// Every file comes in pieces of 3 MB: a weak signal loses little, and the bar moves. A server that knows no pieces sends the whole file, that works too.
+const STEP = 3e6, cuts = size => Array.from({ length: Math.ceil(size / STEP) }, (_, i) => [i * STEP, Math.min(size, (i + 1) * STEP)]);
+const wait = ms => new Promise(r => setTimeout(r, ms));
+async function piece(f, size, from, to, tries = 3) {
+  const c = await caches.open(BOX), key = n => `${at(f)}?from=${n}`; const have = await c.match(key(from)); if (have) return have.blob();
+  for (let k = 1; ; k++) try {
+    const r = await fetch(at(f), { cache: 'no-store', headers: { Range: `bytes=${from}-${to - 1}` } }); if (!r.ok) throw new Error('download ' + r.status); const b = await r.blob();
+    if (r.status === 206 ? b.size !== to - from : b.size !== size) throw new Error('download is not complete');
+    if (r.status !== 206) for (const [x, y] of cuts(size)) await c.put(key(x), new Response(b.slice(x, y)));
+    else await c.put(key(from), new Response(b));
+    return r.status === 206 ? b : b.slice(from, to);
+  } catch (e) { if (k >= tries) throw e; await wait(800 * k); }
 }
+const file = async (f, size) => { const old = await (await caches.open(BOX)).match(at(f)); return old ? [await old.blob()] : Promise.all(cuts(size).map(([x, y]) => piece(f, size, x, y))); };      // old: loaded whole by version 5.23
 async function model() {
   if (M) return M; const c = await caches.open(BOX); let r = await c.match(at('model.json'));
   if (!r) { r = await fetch(at('model.json'), { cache: 'no-store' }); if (!r.ok) throw new Error('download ' + r.status); await c.put(at('model.json'), r.clone()); }
   return M = await r.json();
 }
 async function unpack(parts) {
-  const all = await Promise.all(parts.map(async ([f]) => (await piece(f)).blob()));
+  const all = (await Promise.all(parts.map(([f, size]) => file(f, size)))).flat();
   return new Uint8Array(await new Response(new Blob(all).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
 }
 // Loads what is missing, one part after the other: a broken download goes on where it stopped.
 async function download() {
   const m = await model(); let done = 0; const c = await caches.open(BOX);
-  for (const [f, size] of Object.values(m.files).flat()) { if (!await c.match(at(f))) await piece(f); done += size; postMessage({ part: done / m.bytes }); }
+  for (const [f, size] of Object.values(m.files).flat()) { const old = await c.match(at(f)); for (const [x, y] of cuts(size)) { if (!old) await piece(f, size, x, y); done += y - x; postMessage({ part: done / m.bytes }); } }
+  await c.put(at('ready'), new Response('ok'));
 }
 async function start() {
   if (enc) return; const m = await model();

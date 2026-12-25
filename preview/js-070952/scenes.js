@@ -6,8 +6,7 @@ import { C } from './content.js';
 import { speak, stop } from './speech.js';
 import { $, esc, render, onLeave, shuffle } from './ui.js';
 import { pronHtml, wordByWord, wireWords, speakPanel, speedHtml } from './say.js';
-import { openScenes, nextScene, lessonDone } from './learn.js';
-import { zeroLessons } from './path.js';
+import { nextScene } from './learn.js';
 import { stopPic, mark, fin } from './social.js';
 import { stopPicture } from './art.js';
 
@@ -15,11 +14,10 @@ const view = () => $('#view'); const opt = { back: '#/scene', tab: 'practice' };
 export function screenScene(id) {
   const all = C.v2.scenes?.scenes || []; const s = all.find(x => x.id === id);
   if (!s) {
-    const open = new Set(openScenes()), nx = nextScene();
+    const nx = nextScene() || all.find(x => !state.scenes[x.id]);
     render('Scenes in Canada', `<section class="lead"><h2>Short talks from daily life</h2><p>First you listen, with the English under every line. Then you can play your part.</p>${nx ? `<a class="btn primary wide startbtn" href="#/scene/${nx.id}">Start: ${esc(nx.title)}</a>` : ''}</section>
-      <ul class="rows">${all.map(x => { const d = state.scenes[x.id], ok = open.has(x); return `<li>${ok ? `<a class="zrow" href="#/scene/${x.id}">` : '<div class="zrow off">'}${stopPic({ kind: 'scene', id: x.id }, mark(d, ok))}<span class="grow">${esc(x.title)}<span class="small muted sub">${ok ? esc(x.where) : `Opens after lesson ${zeroLessons().findIndex(l => l.id === x.after) + 1}`}</span></span>${ok ? '</a>' : '</div>'}</li>`; }).join('')}</ul>`, { back: '#/practice', tab: 'practice' }); return;
+      <ul class="rows">${all.map(x => { const d = state.scenes[x.id]; return `<li><a class="zrow" href="#/scene/${x.id}">${stopPic({ kind: 'scene', id: x.id }, mark(d))}<span class="grow">${esc(x.title)}<span class="small muted sub">${esc(x.where)}</span></span></a></li>`; }).join('')}</ul>`, { back: '#/practice', tab: 'practice' }); return;
   }
-  if (!lessonDone(s.after)) { location.hash = '#/scene'; return; }
   let run = 0, off = null, en = true; const rate = () => Math.min(state.settings.rate, .9);
   onLeave(() => { run++; stop(); if (off) off(); });
   const listenStep = () => {

@@ -100,15 +100,18 @@ export function layWords(line, parts, tile) {
 
 // ---------- Word cards ----------
 // The card you had is kept for a moment, so it can really turn over, or leave to the side.
-function ghostOf(old, now) { const r = now.getBoundingClientRect(), box = layer('ghost'); old.querySelectorAll('[id]').forEach(x => x.removeAttribute('id')); old.style.cssText = `position:absolute;margin:0;left:${r.x}px;top:${r.y}px;width:${r.width}px;height:${r.height}px;background:var(--bg)`; box.append(old); return box; }
-function turnCard(old, now) {
-  const box = ghostOf(old, now), p = 'perspective(900px) '; old.animate([{ transform: p + 'none' }, { transform: p + 'rotateY(-90deg)' }], { duration: 130, easing: 'ease-in', fill: 'forwards' }).onfinish = () => box.remove(); setTimeout(() => box.remove(), 400);
-  go(now, [{ transform: p + 'rotateY(90deg)' }, { transform: p + 'none' }], 341, 130, SOFT); standUp(now.querySelector('.wpic,.fpic'), 300);
+const faces = (old, now) => { const a = old.querySelector('.face'), b = now.querySelector('.face'); if (!a || !b) return null;
+  const r = b.getBoundingClientRect(), box = layer('ghost'), w = document.createElement('div'); w.className = 'flash'; w.style.cssText = `position:absolute;min-height:0;padding:0;margin:0;left:${r.x}px;top:${r.y}px;width:${r.width}px;height:${r.height}px`; a.style.height = '100%'; w.append(a); box.append(w); return [a, b, box]; };
+const under = (now, wait) => [...now.children].filter(c => !c.matches('.deck')).slice(0, 8).forEach((c, i) => go(c, from(0, 12), 300, wait + i * 28));
+function turnCard(old, now) {      // the coloured card turns over, the meaning comes in below it
+  const f = faces(old, now); if (!f) return; const [a, b, box] = f, p = 'perspective(1000px) ';
+  a.animate([{ transform: p + 'none' }, { transform: p + 'scale(1.03) rotateY(-90deg)' }], { duration: 150, easing: 'cubic-bezier(.5,0,.9,.5)', fill: 'forwards' }).onfinish = () => box.remove(); setTimeout(() => box.remove(), 420);
+  go(b, [{ transform: p + 'scale(1.03) rotateY(90deg)' }, { transform: p + 'none' }], 440, 150, SOFT); standUp(b, 280); under(now, 200);
 }
-function nextCard(old, now) {      // "Again" goes left, back into the pile; a word you knew goes right
-  const box = ghostOf(old, now), again = !!tap.el?.closest?.('[data-r="1"],.rate>:first-child'), d = again ? -1 : 1;
-  old.animate([{ transform: 'none', opacity: 1 }, { transform: `translateX(${d * Math.min(420, innerWidth)}px) rotate(${d * 7}deg)`, opacity: .2 }], { duration: 300, easing: 'cubic-bezier(.4,0,.7,.6)', fill: 'forwards' }).onfinish = () => box.remove(); setTimeout(() => box.remove(), 600);
-  go(now, [{ transform: 'translateY(10px) scale(.95)', opacity: .4 }, { transform: 'none', opacity: 1 }], 341, 40, SOFT); standUp(now.querySelector('.wpic'), 160);
+function nextCard(old, now) {      // "Again" goes left, back into the pile; a word you knew goes right. The card below it comes up.
+  const f = faces(old, now); if (!f) return; const [a, b, box] = f, again = !!tap.el?.closest?.('[data-r="1"],[data-rate="1"],.rate>:first-child'), d = again ? -1 : 1;
+  a.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${d * Math.min(420, innerWidth)}px,${again ? 24 : -18}px) rotate(${d * 9}deg)`, opacity: .3 }], { duration: 320, easing: 'cubic-bezier(.4,0,.7,.6)', fill: 'forwards' }).onfinish = () => box.remove(); setTimeout(() => box.remove(), 640);
+  go(b, [{ transform: 'translateY(-9px) scale(.91)' }, { transform: 'none' }], 420, 60, SOFT); const i = now.querySelector('.deck>i'); if (i) go(i, [{ opacity: 0, transform: 'translateY(9px)' }, { opacity: .55, transform: 'none' }], 300, 180); under(now, 80);
 }
 // A letter card turns over when it is tapped: its other side is teal and big, and stays up while the letter sounds.
 export function flip(el, open) {
