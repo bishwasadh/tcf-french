@@ -20,6 +20,7 @@ const PAGES = [
   ['Dictionary', 'word meaning translate nepali french english sabdakosh शब्दकोश', '#/dictionary', '📖', 'words'],
   ['The whole road', 'beginner course lessons alphabet letters sounds zero start sikai पाठ वर्णमाला', '#/zero', '🔤', 'grammar'],
   ['Everyday lessons', 'middle lessons after the beginner course a2 b1 daily life work home shopping doctor apartment job quebec conversation reading', '#/middle', '🏙️', 'grammar'],
+  ['Stories', 'story read listen book chapters carnet rouge histoire lire katha कथा', '#/story', '📕', 'reading'],
   ['Charts', 'tap hear table picture alphabet vowels grammar तालिका चार्ट', '#/charts', '🔤', 'grammar'],
   ['Alphabet chart', 'letters abc a to z names spell pronunciation real person varnamala वर्णमाला अक्षर उच्चारण', '#/charts/alphabet', '🔤', 'grammar'],
   ['Vowel chart', 'vowels sounds a é è e i o u ou eau oi an on in un nose swar स्वर उच्चारण', '#/charts/vowels', '🔊', 'listening'],

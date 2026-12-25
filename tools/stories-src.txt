@@ -1,0 +1,198 @@
+# The story in chapters: "Le carnet rouge" (The red notebook). Built by tools/build_stories.py. Written for this app, A2 to B1.
+# Chapter: ## id | title | level | English title
+# Lines:  W or M = who reads it (woman or man)   ·   "W:" the story   ·   "W-" somebody speaks   ·   French | English
+#         * French | English = a word that helps   ·   ? question :: right :: wrong :: wrong
+
+## s01 | Le carnet | A2 | The notebook
+* un carnet | a notebook
+* un siège | a seat
+* le chauffeur | the driver
+W: Inès habite à Montréal depuis trois mois. | Inès has lived in Montréal for three months.
+W: Le matin, elle prend l'autobus 55 pour aller à son cours de français. | In the morning, she takes the 55 bus to go to her French class.
+W: Aujourd'hui, il neige et l'autobus est presque vide. | Today it is snowing and the bus is almost empty.
+W: Sur le siège à côté d'elle, il y a un petit carnet rouge. | On the seat beside her, there is a small red notebook.
+W- Excusez-moi, monsieur, est-ce que c'est à vous ? | Excuse me, sir, is this yours?
+M- Non, désolé. Donnez-le au chauffeur. | No, sorry. Give it to the driver.
+W: Inès se lève, mais elle ouvre d'abord le carnet. | Inès stands up, but first she opens the notebook.
+W: Il n'y a pas de nom et pas d'adresse. | There is no name and no address.
+W: Il y a seulement une phrase sur la première page : « Cherche la porte bleue. » | There is only one sentence on the first page: "Look for the blue door."
+W: L'autobus s'arrête. C'est son arrêt. | The bus stops. It's her stop.
+W: Inès met le carnet dans son sac et descend. | Inès puts the notebook in her bag and gets off.
+? Where does Inès find the notebook? :: Next to her on the bus :: In the snow at the bus stop :: At her French class
+? What does she do with it in the end? :: She keeps it :: She gives it to the driver :: She gives it to the man
+
+## s02 | La porte bleue | A2 | The blue door
+* une rue | a street
+* une boulangerie | a bakery
+* frapper | to knock
+W: Après le cours, Inès montre le carnet à son ami Karim. | After class, Inès shows the notebook to her friend Karim.
+M- « Cherche la porte bleue. » C'est un jeu ? | "Look for the blue door." Is it a game?
+W- Je ne sais pas. Regarde, il y a un dessin ici. | I don't know. Look, there is a drawing here.
+W: Sur la deuxième page, il y a une petite carte avec le nom d'une rue : la rue Saint-Viateur. | On the second page, there is a little map with the name of a street: Saint-Viateur Street.
+M- Je connais cette rue ! Il y a une très bonne boulangerie. | I know that street! There's a very good bakery.
+W: Ils marchent ensemble dans le froid. | They walk together in the cold.
+W: Il y a des portes rouges, des portes vertes et beaucoup de portes blanches. | There are red doors, green doors and many white doors.
+W: Enfin, au bout de la rue, Inès voit une vieille porte bleue. | At last, at the end of the street, Inès sees an old blue door.
+W: Elle frappe. Personne ne répond. | She knocks. Nobody answers.
+W: Mais sous la porte, il y a une odeur de pain chaud. | But from under the door comes a smell of hot bread.
+? What does Karim know about the street? :: You can buy good bread there :: All its doors are blue :: The owner of the notebook lives there
+? What happens at the blue door? :: Nobody opens :: A baker opens :: Karim has the key
+
+## s03 | La boulangère | A2 | The baker
+* une boulangère | a baker (a woman)
+* reconnaître | to recognize
+* une dame | a lady
+W: Le lendemain, Inès revient à sept heures du matin. | The next day, Inès comes back at seven in the morning.
+W: Cette fois, la porte bleue est ouverte. | This time the blue door is open.
+W: C'est l'arrière de la boulangerie ! | It's the back of the bakery!
+W- Bonjour ! Le magasin est de l'autre côté, mademoiselle. | Hello! The store is on the other side, miss.
+W- Bonjour, madame. Je cherche quelqu'un. Est-ce que vous connaissez ce carnet ? | Hello, ma'am. I'm looking for someone. Do you know this notebook?
+W: La boulangère regarde le carnet pendant longtemps. | The baker looks at the notebook for a long time.
+W- Oui. C'est le carnet de monsieur Tremblay. Il vient ici chaque samedi, à huit heures. | Yes. It's Mr. Tremblay's notebook. He comes here every Saturday, at eight.
+W: Mais la boulangère a l'air triste. | But the baker looks sad.
+W- Samedi passé, il n'est pas venu. | Last Saturday, he didn't come.
+W: Elle donne à Inès un pain chaud et un petit papier avec un numéro de téléphone. | She gives Inès a hot loaf and a small piece of paper with a phone number.
+? Why is the baker worried? :: Mr. Tremblay did not come last week :: Mr. Tremblay did not pay for his bread :: She lost her own notebook
+? What does Inès get? :: Bread and a phone number :: Bread and an address :: The key to the blue door
+
+## s04 | Le message | A2 | The message
+* sonner | to ring
+* une voix | a voice
+* un hôpital | a hospital
+W: Dans sa cuisine, Inès regarde le numéro de téléphone. | In her kitchen, Inès looks at the phone number.
+W: Elle n'aime pas téléphoner en français. C'est difficile ! | She doesn't like phoning in French. It's hard!
+W: Elle écrit ses phrases sur une feuille, puis elle appelle. | She writes her sentences on a sheet of paper, then she calls.
+W: Ça sonne une fois, deux fois, trois fois. | It rings once, twice, three times.
+M- Bonjour, vous êtes bien chez Paul Tremblay. Je ne suis pas là. Laissez un message. | Hello, you've reached Paul Tremblay. I'm not here. Leave a message.
+W: C'est la voix d'un homme âgé, douce et lente. | It's the voice of an old man, soft and slow.
+W- Bonjour, monsieur. Je m'appelle Inès. J'ai votre carnet rouge. Rappelez-moi, s'il vous plaît. | Hello, sir. My name is Inès. I have your red notebook. Call me back, please.
+W: Le soir, son téléphone sonne. Ce n'est pas monsieur Tremblay. C'est une femme. | In the evening, her phone rings. It's not Mr. Tremblay. It's a woman.
+W- Bonjour, je suis Louise, sa fille. Mon père est à l'hôpital. Il est tombé sur la glace. | Hello, I'm Louise, his daughter. My father is in the hospital. He fell on the ice.
+? How does Inès get ready for the call? :: She writes down what she will say :: She asks Karim to call :: She learns the message by singing it
+? Why didn't Mr. Tremblay go to the bakery? :: He had an accident :: He was visiting his daughter :: He lost his phone
+
+## s05 | À l'hôpital | A2 | At the hospital
+* une chambre | a room, a bedroom
+* sourire | to smile
+* la jambe | the leg
+W: Dimanche après-midi, Inès entre dans la chambre 312. | On Sunday afternoon, Inès goes into room 312.
+W: Un homme aux cheveux blancs lit le journal. Sa jambe est dans le plâtre. | A man with white hair is reading the newspaper. His leg is in a cast.
+W- Monsieur Tremblay ? J'ai quelque chose pour vous. | Mr. Tremblay? I have something for you.
+W: Quand il voit le carnet, il sourit comme un enfant. | When he sees the notebook, he smiles like a child.
+M- Mon carnet ! Je pensais qu'il était perdu pour toujours. | My notebook! I thought it was lost forever.
+W- Est-ce que je peux poser une question ? Pourquoi la porte bleue ? | Can I ask a question? Why the blue door?
+M- C'est là que j'ai rencontré ma femme, Rose, en 1968. Elle faisait le pain. | That's where I met my wife, Rose, in 1968. She made the bread.
+W: Il tourne les pages. Il y a douze dessins, douze endroits. | He turns the pages. There are twelve drawings, twelve places.
+M- Chaque année, je visite tous ces endroits pour elle. Mais cette année, avec ma jambe… | Every year, I visit all these places for her. But this year, with my leg…
+? What do the drawings show? :: Places from his life with Rose :: Places he wants to paint :: Hospitals in Montréal
+? What is his problem now? :: He can't walk to the places :: He can't find the notebook :: He can't remember Rose
+
+## s06 | Une promesse | A2 | A promise
+* une promesse | a promise
+* un endroit | a place
+* à sa place | instead of him or her, in his or her place
+W: Dans l'autobus, Inès pense à monsieur Tremblay. | On the bus, Inès thinks about Mr. Tremblay.
+W: Le lendemain, elle retourne à l'hôpital avec une idée. | The next day, she goes back to the hospital with an idea.
+W- Je peux visiter les endroits à votre place. Je vais prendre des photos pour vous. | I can visit the places for you. I'll take pictures for you.
+M- Mais vous ne me connaissez pas ! Pourquoi faire ça ? | But you don't know me! Why do that?
+W- Je suis nouvelle ici. Je connais seulement mon école et l'épicerie. Comme ça, je vais découvrir la ville. | I'm new here. I only know my school and the grocery store. This way, I'll discover the city.
+W: Le vieil homme réfléchit. Puis il lui donne le carnet. | The old man thinks. Then he gives her the notebook.
+M- D'accord. Mais à une condition : vous venez me voir chaque dimanche, et on parle français. | All right. But on one condition: you come and see me every Sunday, and we speak French.
+W- C'est une promesse ! | It's a promise!
+W: Sur la troisième page, il y a une montagne avec une croix. | On the third page, there is a mountain with a cross.
+? What does Inès offer to do? :: Take photos of the places :: Draw the last pages :: Teach him about her country
+? What does he ask for in return? :: A visit every week :: Money for the bus :: A photo of the hospital
+
+## s07 | La montagne | A2 | The mountain
+* une croix | a cross
+* monter | to go up
+* la vue | the view
+W: Le mont Royal n'est pas très haut, mais en février, c'est une aventure. | Mount Royal is not very high, but in February it's an adventure.
+W: Karim est venu avec Inès. Ils ont mis deux pantalons et trois chandails. | Karim came with Inès. They put on two pairs of pants and three sweaters.
+M- J'ai froid aux pieds ! On arrive bientôt ? | My feet are cold! Are we there soon?
+W- Encore dix minutes. Regarde, un écureuil ! | Ten more minutes. Look, a squirrel!
+W: En haut, ils ont vu toute la ville : le fleuve, les ponts, les toits blancs. | At the top, they saw the whole city: the river, the bridges, the white roofs.
+W: Dans le carnet, sous le dessin, Rose avait écrit : « Ici, Paul m'a demandé de l'épouser. J'ai dit non ! » | In the notebook, under the drawing, Rose had written: "Here, Paul asked me to marry him. I said no!"
+M- Non ? Mais pourquoi ? | No? But why?
+W: Inès a tourné la page. « Il faisait moins trente. J'ai dit : demande-moi encore au printemps. » | Inès turned the page. "It was minus thirty. I said: ask me again in the spring."
+? Why did Rose say no at first? :: It was too cold :: She did not love Paul :: She wanted to go to the river
+? How do Inès and Karim keep warm? :: They wear many clothes :: They drink something hot :: They run to the top
+
+## s08 | Le marché | B1 | The market
+* un marchand | a seller, a merchant
+* goûter | to taste
+* offrir | to give, to offer
+W: En mars, le carnet a conduit Inès au marché Jean-Talon. | In March, the notebook led Inès to the Jean-Talon Market.
+W: Rose et Paul y achetaient leurs légumes tous les vendredis. | Rose and Paul used to buy their vegetables there every Friday.
+W: Inès cherchait un marchand qui s'appelait Tonio. Elle a demandé à plusieurs personnes. | Inès was looking for a seller called Tonio. She asked several people.
+M- Tonio ? C'était mon père ! Il a travaillé ici pendant quarante ans. | Tonio? That was my father! He worked here for forty years.
+W: Quand elle a montré le carnet, l'homme a appelé sa sœur, son fils et les voisins. | When she showed the notebook, the man called his sister, his son and the neighbours.
+W: Tout le monde se souvenait de Rose, parce qu'elle chantait en choisissant ses tomates. | Everyone remembered Rose, because she sang while choosing her tomatoes.
+M- Goûtez ce fromage. Et prenez ces pommes pour Paul. Non, non, gardez votre argent ! | Taste this cheese. And take these apples for Paul. No, no, keep your money!
+W: Inès est repartie avec deux sacs pleins et le cœur léger. | Inès left with two full bags and a light heart.
+? Pourquoi les gens du marché se souviennent-ils de Rose ? :: Elle chantait en faisant ses achats. :: Elle travaillait avec Tonio. :: Elle offrait des pommes à tout le monde.
+? Qui est l'homme qui parle avec Inès ? :: Le fils de Tonio :: Un voisin de Paul :: Le nouveau patron du marché
+
+## s09 | La page déchirée | B1 | The torn page
+* déchirer | to tear
+* se fâcher | to get angry
+* le silence | silence
+W: Un dimanche, Inès a remarqué qu'il manquait une page dans le carnet. | One Sunday, Inès noticed that a page was missing from the notebook.
+W: Quelqu'un l'avait déchirée. | Somebody had torn it out.
+W- Monsieur Tremblay, qu'est-ce qu'il y avait ici, entre le marché et le port ? | Mr. Tremblay, what was here, between the market and the port?
+W: Le vieil homme a regardé par la fenêtre. Il y a eu un long silence. | The old man looked out the window. There was a long silence.
+M- La maison de mon frère, à Québec. Nous nous sommes fâchés il y a vingt ans, pour une histoire d'argent. | My brother's house, in Quebec City. We had a falling-out twenty years ago, over some money.
+W- Et depuis ? | And since then?
+M- Rien. Pas une lettre, pas un appel. Rose voulait que je lui écrive. Je ne l'ai jamais fait. | Nothing. Not a letter, not a call. Rose wanted me to write to him. I never did.
+W: Inès n'a pas su quoi dire. Dans sa langue, elle aurait trouvé les mots. En français, elle a simplement pris sa main. | Inès did not know what to say. In her language, she would have found the words. In French, she simply took his hand.
+? Pourquoi les deux frères ne se parlent-ils plus ? :: À cause d'une dispute sur l'argent :: Parce que Rose ne l'aimait pas :: Parce que Québec est trop loin
+? Qu'est-ce que Rose espérait ? :: Que Paul écrive à son frère :: Que Paul vende la maison :: Que Paul déchire la page
+
+## s10 | Le train pour Québec | B1 | The train to Quebec City
+* une enveloppe | an envelope
+* hésiter | to hesitate
+* ressembler à | to look like
+W: Au mois de mai, Inès a pris le train pour Québec avec une enveloppe dans son sac. | In May, Inès took the train to Quebec City with an envelope in her bag.
+W: Monsieur Tremblay avait enfin écrit la lettre. Il lui avait fallu trois semaines. | Mr. Tremblay had finally written the letter. It had taken him three weeks.
+W: Elle a trouvé la maison dans une petite rue du quartier Saint-Jean-Baptiste. | She found the house in a small street in the Saint-Jean-Baptiste neighbourhood.
+W: Devant la porte, elle a hésité. Et s'il refusait de lire la lettre ? | At the door, she hesitated. What if he refused to read the letter?
+W: Un homme a ouvert. Il ressemblait tellement à Paul qu'elle a failli rire. | A man opened. He looked so much like Paul that she almost laughed.
+M- Oui ? Vous vendez quelque chose ? | Yes? Are you selling something?
+W- Non, monsieur. J'apporte une lettre de votre frère. | No, sir. I'm bringing a letter from your brother.
+W: L'homme n'a rien dit. Il a lu la lettre debout, deux fois. Puis il a enlevé ses lunettes. | The man said nothing. He read the letter standing up, twice. Then he took off his glasses.
+M- Entrez. Je fais du café. Vous allez tout me raconter. | Come in. I'll make coffee. You're going to tell me everything.
+? Comment sait-on que la lettre était difficile à écrire ? :: Paul a mis trois semaines à l'écrire. :: Inès a dû la corriger deux fois. :: Paul l'a écrite debout.
+? Comment le frère réagit-il ? :: Il invite Inès chez lui. :: Il refuse de lire la lettre. :: Il se fâche contre elle.
+
+## s11 | La surprise | B1 | The surprise
+* un gâteau | a cake
+* guéri | healed, well again
+* trembler | to shake
+W: En juin, la jambe de monsieur Tremblay était guérie. | In June, Mr. Tremblay's leg was healed.
+W: Inès lui a donné rendez-vous un samedi, à huit heures, devant la porte bleue. | Inès asked him to meet her one Saturday, at eight, in front of the blue door.
+M- Pourquoi si tôt ? Et pourquoi êtes-vous si bien habillée ? | Why so early? And why are you so dressed up?
+W- Vous allez voir. Frappez ! | You'll see. Knock!
+W: La porte s'est ouverte. À l'intérieur, il y avait la boulangère, Louise, Karim et la famille de Tonio. | The door opened. Inside were the baker, Louise, Karim and Tonio's family.
+W: Sur la table, il y avait un énorme gâteau aux pommes. | On the table there was a huge apple cake.
+W: Et au fond de la pièce, un homme aux cheveux blancs attendait, son chapeau à la main. | And at the back of the room, a man with white hair was waiting, his hat in his hand.
+M- Bonjour, Paul. | Hello, Paul.
+W: La voix de son frère tremblait un peu. | His brother's voice was shaking a little.
+W: Paul n'a pas répondu. Il a traversé la pièce et il l'a serré dans ses bras. | Paul did not answer. He crossed the room and hugged him.
+? Qui attendait au fond de la pièce ? :: Le frère de Paul :: Le mari de la boulangère :: Un ami de Louise
+? Pourquoi Inès a-t-elle choisi cet endroit ? :: C'est là que Paul et Rose se sont rencontrés. :: C'est tout près de l'hôpital. :: C'est là que Karim travaille maintenant.
+
+## s12 | La dernière page | B1 | The last page
+* vide | empty
+* tomber amoureux | to fall in love
+* appartenir à | to belong to
+W: L'été est arrivé. Inès parlait maintenant français sans préparer ses phrases sur une feuille. | Summer came. Inès now spoke French without preparing her sentences on paper.
+W: Un dimanche, au parc, monsieur Tremblay lui a tendu le carnet rouge. | One Sunday, in the park, Mr. Tremblay held out the red notebook to her.
+M- Il est à vous maintenant. | It's yours now.
+W- Mais non, c'est votre histoire et celle de Rose ! | No, it's your story, and Rose's!
+M- Notre histoire est complète. Regardez à la fin : il reste vingt pages vides. | Our story is complete. Look at the end: there are twenty empty pages.
+W: Inès a pensé à l'autobus 55, à la neige, à la montagne et au marché. | Inès thought about the 55 bus, the snow, the mountain and the market.
+W: En cherchant les souvenirs d'un autre, elle était tombée amoureuse de la ville. | While looking for someone else's memories, she had fallen in love with the city.
+W: Elle a pris un crayon et elle a dessiné un autobus. | She took a pencil and drew a bus.
+W: Dessous, elle a écrit sa première phrase : « Un matin d'hiver, j'ai trouvé un carnet. » | Under it, she wrote her first sentence: "One winter morning, I found a notebook."
+? Pourquoi monsieur Tremblay donne-t-il le carnet ? :: Pour qu'Inès y mette sa propre histoire :: Parce qu'il veut oublier Rose :: Parce qu'il a acheté un nouveau carnet
+? Qu'est-ce qui a changé pour Inès ? :: Elle se sent chez elle à Montréal. :: Elle veut retourner dans son pays. :: Elle a peur de parler français.

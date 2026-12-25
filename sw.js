@@ -1,6 +1,6 @@
 // Offline support. The saved copy is used first, so the app opens at once, also with a weak signal or none.
 // New files arrive ONLY when CACHE changes: raise it here and VERSION in js/app.js together (tools/check.py compares them).
-const CACHE = 'tcf-french-v5.10.0';
+const CACHE = 'tcf-french-v5.11.0';
 // Voice clips stay saved when the app updates. A changed clip gets a new file name.
 const VOICE = 'tcf-voice';
 async function voiceFile(e) {
@@ -12,7 +12,7 @@ async function voiceFile(e) {
   return new Response(b.slice(a, z + 1), { status: 206, headers: { 'Content-Type': 'audio/mpeg', 'Content-Length': String(z - a + 1), 'Content-Range': `bytes ${a}-${z}/${b.byteLength}`, 'Accept-Ranges': 'bytes' } });
 }
 const CORE = ['./', 'index.html', 'styles.css', 'look.css', 'charts.css', 'search.css', 'mock.css', 'manifest.webmanifest', 'firebase-config.js',
-  'js/app.js', 'js/store.js', 'js/content.js', 'js/speech.js', 'js/scoring.js', 'js/ui.js', 'js/motion.js', 'js/road.js', 'js/ding.js', 'js/tap.js', 'js/v2.js', 'js/drills.js', 'js/recorder.js', 'js/help.js', 'js/path.js', 'js/zero.js', 'js/middle.js', 'js/icons.js', 'js/say.js', 'js/learn.js', 'js/build.js', 'js/scenes.js', 'js/ear.js', 'js/feed.js', 'js/practice.js', 'js/recbox.js', 'js/search.js', 'js/charts.js', 'js/tricky.js', 'js/mock.js',
+  'js/app.js', 'js/store.js', 'js/content.js', 'js/speech.js', 'js/scoring.js', 'js/ui.js', 'js/motion.js', 'js/road.js', 'js/ding.js', 'js/tap.js', 'js/v2.js', 'js/drills.js', 'js/recorder.js', 'js/help.js', 'js/path.js', 'js/zero.js', 'js/middle.js', 'js/stories.js', 'js/icons.js', 'js/say.js', 'js/learn.js', 'js/build.js', 'js/scenes.js', 'js/ear.js', 'js/feed.js', 'js/practice.js', 'js/recbox.js', 'js/search.js', 'js/charts.js', 'js/tricky.js', 'js/mock.js',
   'fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2', 'fonts/atkinson-hyperlegible-next-latin-ext-wght-normal.woff2',
   'fonts/gabarito-latin-wght-normal.woff2', 'fonts/gabarito-latin-ext-wght-normal.woff2',
   'vendor/ts-fsrs.js', 'vendor/firebase.js', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',

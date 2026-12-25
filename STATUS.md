@@ -1,5 +1,11 @@
 # TCF French — status (Dec 21, 2026)
 
+## v5.11.0 (2026-12-25): own voices in the exam listening, and a story
+- 441 of 500 listening questions (practice, mock tests, starting test) play our own clips, one voice for each person: `data/voice/exam`, `data/v2/exam-voices.json`. The other 59 have a line that did not pass the check yet; they stay with the device voice as a whole, so a voice never changes in the middle of a talk. New takes: `tools/voices/exam-only.txt` + `exam-run.txt` on branch `exam-voices`, then `exam-collect.txt`.
+- Lines are slowed down by level when the voice rushed (A1 14.5 letters a second, up to 17.5 for B2 and above). Each line was checked by a speech recogniser, not by a person.
+- "Le carnet rouge", a story in 12 short chapters (A2 to B1): `tools/stories-src.txt`, `tools/build_stories.py`, `js/stories.js`, address `#/story`. Progress in `state.zero` under s01 to s12. In the plan a chapter follows every two everyday lessons; in the Library all are open.
+- Tests: `tools/tests/exam.py`, `tools/tests/middle.py`.
+
 ## v5.10.0 (2026-12-25): the mock test feels like the real one
 All of it is in `js/mock.js` and `mock.css` (moved out of `js/app.js`). Owner asked for: strict clocks, result as NCLC, review that plays missed clips, timed writing and speaking, and three moving parts (score counts up, gauge fills, timer ring shrinks).
 - Listening runs by itself: recording once, then the question, then 30 seconds to answer (our number, the exam's exact pace is not published). After the app was closed it waits for one tap, because phones block sound without a tap. The clock never waits.
