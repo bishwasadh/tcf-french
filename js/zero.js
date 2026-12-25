@@ -7,7 +7,7 @@ import { C } from './content.js';
 import { speak, stop, voiceStatus, VOICE_HELP, hasClip, norm, speakSound, speakQuiz, quizClip, SLOW } from './speech.js';
 import { $, esc, render, onLeave, shuffle } from './ui.js';
 import { recording, playRecording, sayText } from './tap.js';
-import { pronHtml, quebecHtml, wordByWord, wireWords, speakPanel, speedHtml, barSpeed } from './say.js';
+import { pronHtml, neHtml, quebecHtml, wordByWord, wireWords, speakPanel, speedHtml, barSpeed } from './say.js';
 import { zeroLessons } from './path.js';
 import { markMissed } from './learn.js';
 import { screenWholeRoad, finishHtml, lights } from './road.js';
@@ -125,7 +125,7 @@ export function screenZeroLesson(id) {
     const letter = abc(it), rec = letter ? null : recording(it.fr);
     render(l.title, `${top()}<section class="learncard">${wpic(it)}${!i && S[1]?.t === 'tip' ? '<p class="small muted">First, just listen</p>' : ''}${it.use ? '<p class="small muted usetoday">You can use this one today</p>' : ''}
         <div class="${letter ? 'zletter' : 'zword'}" lang="fr">${esc(it.fr)}${letter && it.fr === it.fr.toUpperCase() ? ` <span>${esc(it.fr.toLowerCase())}</span>` : ''}</div>
-        ${letter ? `${pronHtml(it.fr, it.en)}<p>${esc(it.note)}</p>` : `<div class="zen">${esc(it.en)}</div>${pronHtml(it.fr, it.pron)}${quebecHtml(it.fr, it.pron)}${it.note ? `<p class="muted">${esc(it.note)}</p>` : ''}`}
+        ${letter ? `${pronHtml(it.fr, it.en)}<p>${esc(it.note)}</p>` : `<div class="zen">${esc(it.en)}${neHtml(it.fr)}</div>${pronHtml(it.fr, it.pron)}${quebecHtml(it.fr, it.pron)}${it.note ? `<p class="muted">${esc(it.note)}</p>` : ''}`}
         <div class="row hearrow">${canHear(it) ? '<button class="primary" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button>' : ''}${rec && tts() ? '<button id="real">👤 Real person</button>' : ''}</div>
         ${it.ex ? `<button class="exword" id="ex">🔊 <span><span class="small muted sub">Now hear it inside a whole word</span><b lang="fr">${esc(it.ex[0]).split(it.fr).join(`<mark>${esc(it.fr)}</mark>`)}</b> = ${esc(it.ex[1])}${pronHtml(it.ex[0])}${it.ex[2] ? `<span class="small muted sub">${esc(it.ex[2])}</span>` : ''}</span></button>` : ''}
         ${speedHtml()}${showWords ? wordByWord(it.fr) : ''}</section>
@@ -162,12 +162,12 @@ export function screenZeroLesson(id) {
     } else if (!done) view().querySelectorAll('[data-i]').forEach(b => b.onclick = () => { const v = q.ch[Number(b.dataset.i)]; answer(v === q.right, v); });
     if (!done) return;
     const acc = ok && q.type === 'type' && picked.toLowerCase() !== q.right.toLowerCase();
-    bar(ok, ok ? (acc ? `Right. Written: ${esc(q.right)}` : 'Correct') : `The answer is: ${esc(q.right)}`, it ? `<b lang="fr">${esc(it.fr)}</b> = ${esc(it.en)}${letter ? '' : pronHtml(it.fr, it.pron)}` : '', !!it, it && !letter ? wordThumb(it) : '');
+    bar(ok, ok ? (acc ? `Right. Written: ${esc(q.right)}` : 'Correct') : `The answer is: ${esc(q.right)}`, it ? `<b lang="fr">${esc(it.fr)}</b> = ${esc(it.en)}${letter ? '' : neHtml(it.fr, true) + pronHtml(it.fr, it.pron)}` : '', !!it, it && !letter ? wordThumb(it) : '');
   };
   const drawTry = items => {
     const it = items[ti];
     render(l.title, `${top()}<h2 class="zq">Now try saying it, if you want to</h2><p class="muted">You know this one already. Listen once, then say it. Nobody is marking you.</p>
-      <section class="learncard">${wpic(it, 'low')}<div class="zword" lang="fr">${esc(it.fr)}</div><div class="zen">${esc(it.en)}</div>${pronHtml(it.fr, it.pron)}
+      <section class="learncard">${wpic(it, 'low')}<div class="zword" lang="fr">${esc(it.fr)}</div><div class="zen">${esc(it.en)}${neHtml(it.fr)}</div>${pronHtml(it.fr, it.pron)}
         <div class="row hearrow"><button class="primary" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button></div>${speedHtml()}<div id="sp"></div></section>
       <div class="navrow"><button id="sk">Skip speaking</button><button class="primary grow" id="nx">${ti + 1 < items.length ? 'Next word' : 'Finish'}</button></div>`, opt);
     wireHear(it); if (off) off(); off = speakPanel($('#sp'), it);

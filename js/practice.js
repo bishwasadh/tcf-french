@@ -5,7 +5,7 @@ import { C } from './content.js';
 import { speak, speakSound, stop, playLines, preloadLines, norm, quizClip, speakQuiz, SLOW } from './speech.js';
 import { $, esc, render, onLeave, shuffle, fmtTime, toast, wc, copy } from './ui.js';
 import { sayText } from './tap.js';
-import { pronHtml, speedHtml } from './say.js';
+import { pronHtml, neHtml, speedHtml } from './say.js';
 import { lessonDone, practiceItems, markMissed, markKnown, missedOpen, missedNow, saveRound, roundsOf } from './learn.js';
 import { zeroLessons, stage } from './path.js';
 import { ding, hush, fanfare } from './ding.js';
@@ -60,7 +60,7 @@ function round({ kind, title, back, steps, draw, again, more }) {
   onLeave(stop); draw(steps[0], api);
 }
 const wireHear = play => { $('#hear').onclick = () => play(false); $('#slow').onclick = () => play(true); };
-const lineHtml = it => { const p = wordThumb(it); return `${p ? `<span class="thumb">${p}</span>` : ''}<div><b lang="fr">${esc(it.fr)}</b> = ${esc(it.en)}${pronHtml(it.fr, it.pron)}</div>`; };
+const lineHtml = it => { const p = wordThumb(it); return `${p ? `<span class="thumb">${p}</span>` : ''}<div><b lang="fr">${esc(it.fr)}</b> = ${esc(it.en)}${neHtml(it.fr, true)}${pronHtml(it.fr, it.pron)}</div>`; };
 // Missed ones first, then sentences, then single words. Some luck, so rounds differ.
 const choose = (pool, n) => shuffle(pool).map(it => ({ it, w: Math.random() + (state.missed[it.fr] && !state.missed[it.fr].done ? 1.5 : 0) + (it.n > 1 ? .5 : 0) })).sort((a, b) => b.w - a.w).slice(0, n).map(x => x.it);
 

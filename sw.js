@@ -1,6 +1,6 @@
 // Offline support. The saved copy is used first, so the app opens at once, also with a weak signal or none.
 // New files arrive ONLY when CACHE changes: raise it here and VERSION in js/app.js together (tools/check.py compares them).
-const CACHE = 'tcf-french-v5.51.0';
+const CACHE = 'tcf-french-v5.52.0';
 // Voice clips stay saved when the app updates. A changed clip gets a new file name.
 const VOICE = 'tcf-voice';
 // The speech checker (59 MB) has its own box too. js/hear-worker.js fills it, only when the learner asks for it.

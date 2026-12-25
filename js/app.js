@@ -38,7 +38,7 @@ import { initRecordings, screenRecordings, recordings, recordingsDone, nextRecor
 import { screenAbout, abouts, aboutsDone, nextAbout, aboutToday } from './about.js';
 import { screenOpinion, opinions, opinionsDone, nextOpinion, opinionToday } from './opinion.js';
 import { initSearch, screenSearch, screenDictionary, screenWord } from './search.js';
-import { pronHtml, speedHtml, showPace, speakPanel, wordByWord, wireWords } from './say.js';
+import { pronHtml, neHtml, speedHtml, showPace, speakPanel, wordByWord, wireWords } from './say.js';
 import { initIcons } from './icons.js';
 import { hearSettings } from './feedback.js';
 import { screenHome, screenUnit, countWords, stopsOn, cityHtml, lights, DAY } from './road.js';
@@ -52,7 +52,7 @@ import { airHtml, airLine, airOn } from './onair.js';
 import { paperHtml } from './papers.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, TIPS, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.51.0';
+const VERSION = '5.52.0';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -263,7 +263,7 @@ function screenWords(only) {
       <div class="card flash center">
         ${wordCard(w, shown, queue[i + 1])}
         <div><button class="ghost" id="hear">🔊 Listen</button></div>${speedHtml()}
-        ${shown ? `<div class="zen">${esc(w.en)}</div>
+        ${shown ? `<div class="zen">${esc(w.en)}${neHtml(w.fr)}</div>
           ${pronHtml(w.fr, w.pron)}
           ${w.note ? `<div class="muted small">${esc(w.note)}</div>` : ''}
           ${recordingCredit(w)}
@@ -304,7 +304,7 @@ function screenWordList() {
   const html = `<section class="lead"><h2>Every word in one place</h2><p>Tap any French word in the app to see its meaning and save it here.</p></section>${speedHtml({ stick: true })}` + packs.map(p => {
     const ws = allWords().filter(w => w.pack === p.id);
     const n = ws.filter(w => state.cards[w.id]).length;
-    return `<div class="card"><h2>${esc(p.name)} <span class="chip">${n}/${ws.length}</span></h2>${n < ws.length ? `<a class="btn wide" href="#/words/${esc(p.id)}">Learn these as cards</a>${ws.some(w => w.course || w.mine) ? '' : `<a class="btn wide" href="#/sets/${esc(p.id)}">Learn them eight at a time</a>`}` : ''}<details><summary>Show the ${ws.length} words</summary><ul class="list">${ws.map(w => `<li><div class="spread">${wordArt(w) ? `<span class="thumb wt" data-art="${esc(w.fr)}" data-en="${esc(w.en)}"></span>` : ''}<span class="grow"><b lang="fr">${esc(w.fr)}</b> — ${esc(w.en)}</span><span>${w.mine ? `<button class="ghost" data-del="${esc(w.id)}" aria-label="Remove">🗑</button>` : ''}<button class="ghost" data-word="${esc(w.id)}" aria-label="Listen">🔊</button></span></div>${w.qc ? `<div class="small muted">🍁 ${esc(w.qc)}</div>` : ''}${w.mine && w.ex ? `<div class="small muted" lang="fr">${esc(w.ex)}</div>` : ''}</li>`).join('')}</ul></details></div>`;
+    return `<div class="card"><h2>${esc(p.name)} <span class="chip">${n}/${ws.length}</span></h2>${n < ws.length ? `<a class="btn wide" href="#/words/${esc(p.id)}">Learn these as cards</a>${ws.some(w => w.course || w.mine) ? '' : `<a class="btn wide" href="#/sets/${esc(p.id)}">Learn them eight at a time</a>`}` : ''}<details><summary>Show the ${ws.length} words</summary><ul class="list">${ws.map(w => `<li><div class="spread">${wordArt(w) ? `<span class="thumb wt" data-art="${esc(w.fr)}" data-en="${esc(w.en)}"></span>` : ''}<span class="grow"><b lang="fr">${esc(w.fr)}</b> — ${esc(w.en)}${neHtml(w.fr)}</span><span>${w.mine ? `<button class="ghost" data-del="${esc(w.id)}" aria-label="Remove">🗑</button>` : ''}<button class="ghost" data-word="${esc(w.id)}" aria-label="Listen">🔊</button></span></div>${w.qc ? `<div class="small muted">🍁 ${esc(w.qc)}</div>` : ''}${w.mine && w.ex ? `<div class="small muted" lang="fr">${esc(w.ex)}</div>` : ''}</li>`).join('')}</ul></details></div>`;
   }).join('');
   render('All words', html, { back: '#/practice', tab: 'practice' }); onLeave(lazyArt(view));
   view.querySelectorAll('[data-word]').forEach(b => b.onclick = () => playWord(allWords().find(w => w.id === b.dataset.word), state.settings.rate));
@@ -750,7 +750,8 @@ function screenSettings() {
       <label class="pref"><span>Time for French each day</span><select id="dayMin">${LENGTHS.map(([m, n]) => `<option value="${m}">${n}</option>`).join('')}</select></label>
       <p class="small muted">After the beginner course, the plan of each day fits this time.</p>
       <label class="pref"><span>New words per day</span><select id="npd">${[5, 8, 10, 12, 15, 20].map(r => `<option value="${r}">${r}</option>`).join('')}</select></label>
-      <label class="pref"><span>Write how it sounds in</span><select id="pron"><option value="both">English and नेपाली</option><option value="ne">नेपाली only</option><option value="en">English only</option></select></label></div>
+      <label class="pref"><span>Write how it sounds in</span><select id="pron"><option value="both">English and नेपाली</option><option value="ne">नेपाली only</option><option value="en">English only</option></select></label>
+      <label class="pref"><span>Meanings of words in</span><select id="mean"><option value="both">English and नेपाली</option><option value="en">English only</option></select></label></div>
     <div class="card"><h2>Look</h2>
       <label class="pref"><span>Theme</span><select id="theme"><option value="auto">Same as this device</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div>
     <div class="card"><h2>Sound</h2>
@@ -768,6 +769,7 @@ function screenSettings() {
   $('#pathSel').value = state.path === 'some' ? 'some' : 'zero'; $('#pathSel').onchange = e => { state.path = e.target.value; save(); toast('Your plan was updated ✓'); };
   $('#enh').value = state.settings.enHelp || 'auto'; $('#enh').onchange = e => { state.settings.enHelp = e.target.value; save(); screenSettings(); };
   $('#theme').value = ['light', 'dark'].includes(state.settings.theme) ? state.settings.theme : 'auto'; $('#npd').value = String(state.settings.newPerDay); $('#dayMin').value = String(state.settings.dayMin || USUAL);
+  $('#mean').value = state.settings.mean || 'both'; $('#mean').onchange = e => { state.settings.mean = e.target.value; save(); };
   $('#pron').value = state.settings.pron || 'both'; $('#pron').onchange = e => { state.settings.pron = e.target.value; save(); };
   $('#acc').value = state.settings.accent || 'qc'; $('#acc').onchange = e => { state.settings.accent = e.target.value; setMainAccent(e.target.value); save(); screenSettings(); };
   if ($('#teach')) { $('#teach').value = state.settings.teacher || 'w'; $('#teach').onchange = e => { state.settings.teacher = e.target.value; setTeacher(e.target.value); save(); screenSettings(); }; }

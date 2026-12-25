@@ -2,6 +2,12 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.52.0 (2026-12-25): the meaning in Nepali too
+- **Nepali beside English.** Lessons, word cards, sets of new words, the Feed and the list of all words show the meaning in Nepali under the English one (`neHtml` in js/say.js, `data/v2/nepali.json`, 2,076 cards). It is never inside a question, so nothing gets easier to guess. Profile > Learning > "Meanings of words in" turns it off (`state.settings.mean`).
+- The meanings come from `tools/nepali-cards-src.txt` (510 cards: phrases, and words where the card means one thing only, *le vol* = flight) and else from the dictionary. After a change in lessons, word lists or dictionary run `python3 tools/build_nepali.py`; the test `nepali.mjs` says when a card has none.
+- **Dictionary finished.** All 6,900 rarer words are written now: Nepali for all but 88 (names and rude words mostly), and a right English meaning for about 2,900.
+- The Nepali was written by AI and not checked by a person.
+
 ## v5.51.0 (2026-12-25): a new word is shown before it is asked, and a day that fits your time
 - **Word cards teach first.** After the beginner course a card with a word that was never met asked for its meaning at once. Now a new word is shown with its picture, sound, meaning and example ("Got it"), and asked three cards later: four new words, then their questions, then the next four. Words from a lesson that was done are asked at once, as before. Nothing is saved before the first answer (`first`, `seen` in `screenWords`, js/app.js).
 - **The plan of the day fits the time.** On a weekday the full plan listed about three hours, for a learner with two. The minutes were from the first version of the app and too high for the new sets (a listening set was "35 min" and takes 10). Now they are real, and `fitDay` (js/dayplan.js, new) keeps what fits; the rest stands under "If you have more time" and counts like any other. What was not done for the longest time comes first, so every part of the exam comes back within a few days, also with one hour a day. Profile > Learning has "Time for French each day": 30 minutes to 3 hours, 2 hours if nothing is chosen (`state.settings.dayMin`). The weekly mock tests are never left out.
