@@ -2,6 +2,10 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.58.0 (2026-12-25): "je paye" is right too
+- *Payer* has two right spellings, *je paie* and *je paye*, *je paierai* and *je payerai*. The verb questions and the drill "Mixed verbs" called the second one wrong; both count now, and the page of the verb says so (`twoWays` in js/verbforms.js).
+- Tests: `grammar.py` counts only lessons, because the grammar page has other rows too. Five browser tests (grammar, charts, road, tricky, speed) ended without an error code when they found a problem; now they give one.
+
 ## v5.57.0 (2026-12-25): the line to type shows again, and one verb a day
 - Repaired: in "Type like in the exam" the line you have to type did not show, and the running time bar in the speaking screens was too thick, because both used the class `tline`. The typing page uses `tword` now. Before you give a class a base rule in `look.css`, search the file for its name.
 - The plan of the day brings **one verb in one time** (4 minutes, `verbNow` in `planFor`): every day in the beginner's plan, on weekdays in the full plan. It opens the next one that is not learned yet (`nextVerb` in `js/verbs.js`), and it is done when a verb round was finished today.

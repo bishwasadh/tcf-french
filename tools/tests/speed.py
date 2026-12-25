@@ -70,3 +70,4 @@ if __name__=='__main__':
     import concurrent.futures as cf
     with cf.ProcessPoolExecutor(5) as ex: bad=[x for r in ex.map(job,[0,1,2,'use','tests']) for x in r]
     print('PASS' if not bad else 'FAIL %s'%bad)
+    raise SystemExit(bool(bad))

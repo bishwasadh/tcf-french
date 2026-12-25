@@ -8,7 +8,7 @@ import { C } from './content.js';
 import { speak, stop, norm } from './speech.js';
 import { $, esc, render, toast, shuffle, pick, onLeave, block } from './ui.js';
 import { speedHtml } from './say.js';
-import { TIMES } from './verbforms.js';
+import { TIMES, spell } from './verbforms.js';
 
 // ---------- French numbers in words (0–9999), for the number drill ----------
 const U = ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix', 'onze', 'douze', 'treize', 'quatorze', 'quinze', 'seize', 'dix-sept', 'dix-huit', 'dix-neuf'];
@@ -99,11 +99,11 @@ function verbRound(tense) {
   const back = shuffle(V.flatMap(v => T(v).filter(t => wrongW(`v:${v.id}:${t}`) && (!tense || tense === 'all' || t === tense)).map(t => [v, t]))).slice(0, 2);
   return Array.from({ length: ROUND }, (_, k) => {
     const [v, t] = back[k - 4] || (x => [x, tense && tense !== 'all' ? tense : pick(T(x))])(pick(V)), p = rnd(0, 5);
-    const form = v[t][p];
+    const form = v[t][p], every = () => [...alts(form), ...spell(v, t, p)];
     return { key: `v:${v.id}:${t}`, title: 'Put the verb in the right form', who: ['p1', 'p4', 'p7', 'p8', 'p5', 'p3'][p], tint: VT[t], prompt: `<small>${esc(TENSES[t])}</small><div class="zword" lang="fr">${esc(PRON[p])} · ${esc(v.inf)}</div><p>${esc(v.en)}</p>`, tell: true,
       hint: 'With or without the pronoun',
-      ok: x => alts(form).some(f => stripPron(x) === stripPron(f) || norm(x) === norm(f)),
-      exact: x => alts(form).some(f => exactStrip(x) === exactStrip(f)),
+      ok: x => every().some(f => stripPron(x) === stripPron(f) || norm(x) === norm(f)),
+      exact: x => every().some(f => exactStrip(x) === exactStrip(f)),
       say: form, reveal: `<b lang="fr">${esc(form)}</b>${v.note ? `<div class="small muted">${esc(v.note)}</div>` : ''}<div class="small"><a href="#/verb/${v.id}/${t}">See the six forms</a></div>` };
   });
 }

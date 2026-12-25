@@ -51,3 +51,4 @@ with sync_playwright() as pw:
     p=page(b,state(4),w=1280,h=860); p.add_init_script(FAKE); p.goto(U+'#/charts/alphabet'); p.wait_for_timeout(600); p.mouse.click(5,300); p.hover('[data-l=K]'); p.wait_for_timeout(190); ok('mouse over plays',p.evaluate('__play')==['k.mp3'],str(p.evaluate('__play'))); p.screenshot(path=S+'charts-pc.png')
     p=page(b,state(4),w=360,h=740); p.goto(U+'#/charts/alphabet'); p.wait_for_timeout(600); ok('no sideways scroll',p.evaluate('document.documentElement.scrollWidth<=innerWidth')); p.screenshot(path=S+'charts-360.png')
 print('PASS' if not bad else 'FAIL '+str(bad))
+raise SystemExit(bool(bad))

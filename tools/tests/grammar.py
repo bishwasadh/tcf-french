@@ -41,10 +41,11 @@ with sync_playwright() as pw:
     MINE=G[N-1::OF]
     for l in MINE:play(p,l,shots=l['id'] in('g63','g14','g87'))
     s=get(p)['grammar'];need(len(s)==len({'g01',*(l['id'] for l in MINE)}),'not all saved');need(all(v['right']==v['of'] for v in s.values()),'score: '+str([k for k,v in s.items() if v['right']!=v['of']]))
-    if N>1:need(not p.errs,p.errs);b.close();print('PASS' if not bad else ('PROBLEMS',len(bad)));sys.exit()
+    if N>1:need(not p.errs,p.errs);b.close();print('PASS' if not bad else ('PROBLEMS',len(bad)));sys.exit(bool(bad))
     play(p,BY['g64'],wrong=1);g=get(p)['grammar']['g64'];need(g['right']==g['of']-1,'one mistake: '+str(g))
     p.goto(U+'#/lesson/g05');p.wait_for_selector('.gwhy');p.click('#nx');p.evaluate('__said.length=0');p.click('#play');p.wait_for_timeout(3200);n=p.evaluate('__said.length');need(2<=n<=3,f'play all said {n}');p.click('#play');p.wait_for_timeout(1700);need(p.evaluate('__said.length')==n,'stop does not stop')
     need(not p.errs,p.errs)
     q=page(b,state(['n01','z02','z03','z04','z01','z05','z06','z07','z08']+['z%02d'%k for k in range(9,20)],settings={'teacher':'device'}),w=320,h=600);q.goto(U+'#/zero');q.wait_for_selector('.line-map');need(q.locator('a[href="#/lesson/g63"]').count()==1,'not on the road');play(q,BY['g63'],shots=True,w='_small');q.screenshot(path=S+'g_end_small.png');q.goto(U+'#/today');q.wait_for_timeout(500);q.screenshot(path=S+'g_road.png');need(not q.errs,q.errs)
     r=page(b,state(41,settings={'theme':'light','teacher':'device'}));play(r,BY['g15'],shots=True,w='_light');need(not r.errs,r.errs);b.close()
 print('PASS' if not bad else ('PROBLEMS',len(bad)))
+raise SystemExit(bool(bad))
