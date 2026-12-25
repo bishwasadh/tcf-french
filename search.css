@@ -5,7 +5,7 @@
 .streak:not(:empty):not([hidden])+.find{margin-left:4px}
 body.focus .find,body[data-mode=exam] .find,body.finding .find{display:none}
 .fakebox{position:fixed;top:0;left:0;width:1px;height:1px;min-height:0!important;padding:0;border:0;opacity:0;font-size:16px;pointer-events:none}
-.sbox{position:sticky;z-index:4;top:calc(56px + env(safe-area-inset-top));display:flex;align-items:center;gap:4px;margin:4px 0 22px;padding:0 6px 0 14px;border-radius:12px;background:var(--chip);border:0;transition:box-shadow var(--mid)}
+.sbox{position:sticky;z-index:4;top:calc(var(--head,56px) + env(safe-area-inset-top));display:flex;align-items:center;gap:4px;margin:4px 0 22px;padding:0 6px 0 14px;border-radius:12px;background:var(--chip);border:0;transition:box-shadow var(--mid)}
 .sbox:focus-within{box-shadow:0 0 0 2px var(--brand)}
 .sbox .sico{display:grid;color:var(--muted)}
 .sbox input[type=search]{flex:1;min-width:0;min-height:52px;margin:0;padding:0 8px;border:0;outline:0;box-shadow:none!important;background:none;color:var(--text);font:inherit;font-size:1.1rem;-webkit-appearance:none;appearance:none}

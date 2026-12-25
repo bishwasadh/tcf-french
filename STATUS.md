@@ -2,6 +2,13 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.87.0 (2026-12-25): forward and back on every step of the course
+- The owner was stuck on the alphabet (step 6 of the first part): the page counted only the game "Find it", nothing said so, and there was no button to go on.
+- **Every step of the course now has a line under the header: "Step back", "Step 6 of 11", "Next step"**, from its first second, finished or not. Nothing is locked. A step you go past stays open and is not counted as done; the path then suggests the one after it, and going back makes it suggest the earlier one again (`state.skips`, also in backups and sync).
+- The alphabet page says what to do, has "Next step" at its end and after the game.
+- After a finished step, "Next" leads to the step behind it, not past the last one you ever did.
+- New test `course.mjs`: walks through all 138 steps, 12 kinds, with "Next step", and back through all of them.
+
 ## v5.86.0 (2026-12-25): 32 reading questions as long as in the exam
 - The 224 reading questions had about 36 words at B1, but a B1 text of the exam has about 100. Between them and the 24 long texts there was nothing. Now there are **32 more, 4 at A2, 20 at B1 and 8 at B2**, with 50 to 135 words: letters, rules, ads, news and stories from life in Canada (a lease, a laundry room, winter driving, a carpool, a daycare). Every one has its English, the proof in the text and a reason for each answer; the right answer is the longest in 7 of 32. 73 forms added to the dictionary, so every word shows its meaning. Built by `tools/reading9.py`, which also checks the length.
 - **Works without a mouse and for weak eyes**: a new test (`a11y.mjs`) opens 134 pages and looks for fields without a name, buttons inside buttons, things that only a finger can reach, and colours that are too pale, light and dark. One thing found and repaired: the hidden words of a listening question open with the keyboard too.
