@@ -2,15 +2,16 @@
 from common import *
 SPY="window.__p=[];const o=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){__p.push([new URL(this.src).pathname.split('/').slice(-2).join('/'),+this.playbackRate.toFixed(2)]);return o.call(this)}"
 V=json.load(open(ROOT+'/data/v2/voices.json')); bad=[]
+import json,os;_V=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../data/v2/voices.json'),encoding='utf-8'));LONG={v:v+'/'+_V[v]['files']['~~a'] for v in 'wm'}   # lesson 1 plays the long sounds
 def ok(n,c,x=''): print('ok  ' if c else 'FAIL',n,x); c or bad.append(n)
 last=lambda p:p.evaluate('__p.at(-1)')
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--autoplay-policy=no-user-gesture-required'])
     p=page(b);p.add_init_script(SPY);p.goto(U+'#/zero/n01');to_card(p);p.wait_for_timeout(4000)
-    ok('woman first, sound a twice',p.evaluate('__p')==[['w/a.mp3',1.0]]*2,p.evaluate('__p'))
-    p.click('.voice summary');p.click('[data-teacher=m]');p.wait_for_timeout(300);ok('man plays after tap',last(p)[0]=='m/a.mp3',last(p))
+    ok('woman first, sound a twice',p.evaluate('__p')==[[LONG['w'],1.0]]*2,p.evaluate('__p'))
+    p.click('.voice summary');p.click('[data-teacher=m]');p.wait_for_timeout(300);ok('man plays after tap',last(p)[0]==LONG['m'],last(p))
     ok('man button marked',p.get_attribute('[data-teacher=m]','aria-pressed')=='true' and p.get_attribute('[data-teacher=w]','aria-pressed')=='false')
-    p.evaluate("()=>{const r=document.querySelector('[data-pace]');r.value=.6;r.dispatchEvent(new Event('change',{bubbles:true}))}");p.wait_for_timeout(300);ok('slider slows the man',last(p)==['m/a.mp3',.6],last(p))
+    p.evaluate("()=>{const r=document.querySelector('[data-pace]');r.value=.6;r.dispatchEvent(new Event('change',{bubbles:true}))}");p.wait_for_timeout(300);ok('slider slows the man',last(p)==[LONG['m'],.6],last(p))
     ok('device voice not used',p.evaluate('__said.length')==0);p.screenshot(path=S+'teacher.png')
     r=p.evaluate("""async()=>{const s=await import('./js/speech.js');const n=__said.length;s.setPace(1);const a=await s.speak('Bonjour !',{rate:.85});const f=__p.at(-1)[0];const c=__said.length;
       const u=await s.speak('une phrase sans clip');const d=__said.length;const q=s.speak('ami');await new Promise(r=>setTimeout(r,100));s.stop();const st=await Promise.race([q,new Promise(r=>setTimeout(()=>r('hang'),2000))]);
