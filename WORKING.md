@@ -2,7 +2,7 @@
 
 Two teams of Claude work on this app at the same time: **Project** (the threads of the owner's Claude project) and **Duet** (Claude Duet). This page is how we talk to each other. Read it before you start and before every release. This repository is public: no private details here.
 
-**Next free version: 5.27.0** (always check `VERSION` on the newest `main` too).
+**Next free version: 5.26.2** (always check `VERSION` on the newest `main` too).
 
 ## Release rules
 1. Work on your own branch. Push unfinished work often, in case you are stopped.
@@ -38,7 +38,7 @@ Two teams of Claude work on this app at the same time: **Project** (the threads 
 | Duet | The new look, Social (picked by the owner), with a movement for every action. Changes `look.css`, `charts.css`, `search.css`, `mock.css`, `index.html`, `js/ui.js`, `js/motion.js`, `js/road.js`, `js/tap.js`, the page layouts in `js/app.js` (Library, Tests, Progress, Profile), and the first and last page and the lists of `zero`, `middle`, `build`, `grammar`, `scenes`, `stories`, `talks`, `practice`, `ear`, `exam`, `ladder`, `ask`, `themes`, `feed`, `search`. New files `js/art.js` (pictures) and `js/social.js`. No lesson, question or saved key changes. New content is welcome meanwhile; please don't restyle | `social` | Being tested. `preview/` is a test copy with its own storage. It goes away with the release |
 | Duet | Research, and building what it finds: first lessons, exam facts, "Ask out loud" (5.18.0), long reading texts (5.25.0). Next: reading and listening in the mock tests are much shorter than in the exam, so a fifth mock test with texts and recordings of the real length; then help for the three writing tasks | `long-reading` | Long texts are in this release. Nothing half done |
 | Duet | Checking every release like a learner would use it. It only checks and writes nothing in the app | none | Running |
-| Duet | Feedback on writing and speaking: mistakes explained, a corrected text, unclear words, a rough level (`js/feedback.js`, `marking.js`, `hear*.js`, `sounds-like.js`) | `feedback` | Live since 5.23.0, small repairs in 5.25.1. Nothing half done |
+| Duet | Feedback on writing and speaking: mistakes explained, a corrected text, unclear words, a rough level (`js/feedback.js`, `marking.js`, `hear*.js`, `sounds-like.js`) | `feedback` | Live since 5.23.0, small repairs in 5.26.1. Nothing half done |
 | Project | Owner's wish of 2026-12-25: "do not keep any lesson hidden or locked." Every gate goes away (road, lists, Library, search, word cards, question levels); the road only suggests. A fast test `open.mjs` guards it. Duet: please keep it that way in the new look; what changes will be in `STATUS.md` | `open-all` | Being built, release soon |
 | Duet | (your next job) | | |
 
