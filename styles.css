@@ -69,7 +69,7 @@ button.wide,.btn.wide{width:100%}
 .line{padding:2px 4px;border-radius:6px}
 .line .sp{font-weight:700;color:var(--muted);margin-right:4px}
 .line.now{background:var(--chip)}
-.line.ev,.ev{background:var(--hl)}
+.line.ev,.ev{background:var(--hl);color:inherit}
 .player{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
 .player button{min-width:44px;padding:8px 10px}
 .text{white-space:pre-wrap;background:var(--chip);border-radius:10px;padding:12px;font-size:.98rem}

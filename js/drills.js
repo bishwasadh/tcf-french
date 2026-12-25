@@ -91,7 +91,7 @@ function verbRound(tense) {
     const v = pick(V), t = tense && tense !== 'all' ? tense : pick(Object.keys(TENSES)), p = rnd(0, 5);
     const form = v[t][p];
     return { key: `v:${v.id}:${t}`, title: `${TENSES[t]}`, prompt: `<div class="muted small">${esc(v.en)}</div><div class="big" lang="fr">${esc(PRON[p])} · ${esc(v.inf)}</div>`,
-      hint: 'Type the verb form (with or without the pronoun)',
+      hint: 'With or without the pronoun',
       ok: x => alts(form).some(f => stripPron(x) === stripPron(f) || norm(x) === norm(f)),
       exact: x => alts(form).some(f => exactStrip(x) === exactStrip(f)),
       say: form, reveal: `<b lang="fr">${esc(form)}</b>${v.note ? `<div class="small muted">${esc(v.note)}</div>` : ''}` };

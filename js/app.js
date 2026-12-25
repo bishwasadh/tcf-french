@@ -24,13 +24,13 @@ import { initMock, screenMock, screenMockStart, screenMockRun, screenMockResult,
 import { initSearch, screenSearch, screenDictionary, screenWord } from './search.js';
 import { pronHtml, speedHtml, speakPanel, wordByWord, wireWords } from './say.js';
 import { initIcons } from './icons.js';
-import { screenHome, countWords } from './road.js';
+import { screenHome, countWords, stopsOn, DAY } from './road.js';
 import { ding } from './ding.js';
 import { turnPage } from './motion.js';
 import { stage, fromZero, zeroLessons, zeroDone, nextZero, a1Done, NEED, practicePool } from './path.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.13.0';
+const VERSION = '5.13.1';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -120,7 +120,7 @@ function markBlocks() {
 }
 function dayCounts(day) {
   const d = state.days[day]; if (!d) return false;
-  return Object.values(d.blocks).filter(Boolean).length >= 2;
+  return Object.values(d.blocks).filter(Boolean).length >= 2 || (stage() === 0 && stopsOn(day) >= DAY);     // two blocks of the plan, or a full day on the road
 }
 function streak() {
   let n = 0, day = today();
@@ -358,6 +358,7 @@ function practiceItem(item, { title, back, onNext, note = '' }) {
       bar.className = 'fbar ' + (ok ? 'good' : 'badf'); bar.setAttribute('role', 'status');
       bar.innerHTML = `<div class="in"><div class="msg">${ok ? '✓ Correct!' : `✗ Not quite. The answer is ${'ABCD'[item.a]}.`}</div>${ok ? '' : '<div class="small" style="margin:-4px 0 8px">Saved in your mistake notebook to practise again.</div>'}<div class="row">${showWhy ? '' : '<button id="why">Why?</button>'}<button class="primary" id="next">Next ›</button></div></div>`;
       document.body.appendChild(bar); document.body.classList.add('hasbar');
+      const r = view.querySelector('.choice.right'); if (r && r.getBoundingClientRect().bottom > innerHeight - bar.offsetHeight - 100) r.scrollIntoView({ block: 'center' });      // the bar must not hide the right answer
     }
     wire();
   };

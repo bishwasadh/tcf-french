@@ -36,7 +36,7 @@ export const DRILL = [
     J('k + ü', 'Join them: Q', 'Not “koo”. Lips in a circle from the start.', ['u', 'ku'], 'round')], ask: [['Q', 'K']] },
 ];
 const byKey = Object.fromEntries(LETTERS.map(x => [x.k, x]));
-export const trickyDone = () => roundsOf('tricky').some(r => r.date === today());
+export const trickyDone = (day = today()) => roundsOf('tricky').some(r => r.date === day);
 const PREF = 'tcf-french-tricky-slow'; const slowOn = () => { try { return localStorage.getItem(PREF) !== '0'; } catch { return true; } };
 const mouth = l => (l ? `<svg class="dmouth ${l}" viewBox="0 0 120 70" role="img" aria-label="${l === 'wide' ? 'Lips wide, like a smile' : 'Lips in a small circle'}"><ellipse class="lip" cx="60" cy="35" rx="50" ry="17"/><ellipse class="gap" cx="60" cy="35" rx="38" ry="6"/></svg>` : '');
 

@@ -75,6 +75,12 @@ for f in sorted({f'js/{n}' for n in os.listdir(os.path.join(ROOT, 'js'))} | set(
     if f"'{f}'" not in sw: problems.append(f'sw.js: {f} is missing from CORE')
     elif not os.path.exists(os.path.join(ROOT, f)): problems.append(f'index.html: {f} does not exist')
 
+# "How to say it" lines: a line without a vowel means the engine read the word as English (see RIGHT in tools/phon.py).
+ph = load('data/v2/phon.json')['w']; said = {**{k: v[0] for k, v in ph.items()}, **{r[0]: r[4] for r in load('data/v2/dict.json')['rows']}}
+mute = [k for k, v in said.items() if not re.search('[aeiouüAEIOUÜ]', v)]
+if mute != ['qu'] : problems.append(f'how to say it: no vowel in {mute}')
+if ph['dos'][0] != 'DOH' or ph['fils'][0] != 'FEES': problems.append('how to say it: dos and fils are wrong, run tools/build_phon.py')
+
 print('PASS' if not problems else 'PROBLEMS:\n' + '\n'.join(problems))
 print(f'{sum(len(load(f)["items"]) for f in man["listening"])} listening, {sum(len(load(f)["items"]) for f in man["reading"])} reading practice, {len(man["mocks"])} mocks, {len(w["words"])} words')
 # Version 2 content (data/v2/): missing files are fine, broken ones are not.
