@@ -2,6 +2,7 @@
 // each one: the one you hear grows, the others step back. The recordings are real people (data/v2/human.json); the few
 // lines that only have a computer voice say so on the screen.
 // Hints: "zh" is the s in measure, "ü" is ee with round lips. Nepali: झ़ = zh, ज़ = z.
+import { pageThumb } from './art.js';
 import { state, save } from './store.js';
 import { C } from './content.js';
 import { speak, stop, atPace, heard } from './speech.js';
@@ -136,7 +137,7 @@ export function screenCharts(id) {
   if (id === 'vowels') return letterChart({ title: 'The vowels', items: VOWELS, vowels: true, cls: 'four' });
   if (id === 'grammar') return screenTables();
   render('Charts', `<section class="lead"><h2>See it, tap it, say it</h2><p>Tap anything to hear it. Or press Play and repeat after each one.</p></section>
-    <ul class="rows list">${CHARTS.map(([a, i, n, s, k]) => `<li data-k="${k}"><a class="zrow" href="#/charts/${a}"><span class="ico">${icon(i)}</span><span class="grow">${n}<span class="small muted sub">${s}</span></span></a></li>`).join('')}<li data-k="writing"><a class="zrow" href="#/tricky"><span class="ico">${icon('loop')}</span><span class="grow">Tricky letters<span class="small muted sub">G and J, H, R, U, Q. Two minutes a day</span></span></a></li></ul>`, { back: '#/practice', tab: 'practice' });
+    <ul class="rows list">${CHARTS.map(([a, i, n, s, k]) => `<li data-k="${k}"><a class="zrow" href="#/charts/${a}"><span class="thumb">${pageThumb(`#/charts/${a}`)}</span><span class="grow">${n}<span class="small muted sub">${s}</span></span></a></li>`).join('')}<li data-k="writing"><a class="zrow" href="#/tricky"><span class="thumb">${pageThumb('#/tricky')}</span><span class="grow">Tricky letters<span class="small muted sub">G and J, H, R, U, Q. Two minutes a day</span></span></a></li></ul>`, { back: '#/practice', tab: 'practice' });
 }
 
 // ---------- Alphabet and vowels ----------
@@ -223,7 +224,7 @@ function letterChart({ title, items, game = false, families = false, vowels = fa
       f.lock = true; if (!f.tried) f.right++; f.tried = false; b.classList.add('right'); cur = x; stage(); ding(true); await wait(420); if (find !== f) return; await sound(x.snd); await wait(700); if (find !== f || !$('#grid')) return;
       b.classList.remove('right'); f.i++; if (f.i < f.list.length) return ask();
       const n = f.right, of = f.list.length; find = null; saveRound('chart', n, of, { g: 'alphabet' }); save(); drawGrid(); buttons();
-      stage(`<p class="cdone">${n} of ${of} on the first try.</p><p class="ctip">${n === of ? 'You know these.' : 'The ones you mix up get easier each round.'}</p><button class="primary" id="again">Play again</button><a class="btn" href="#/today">Back to the road</a>`); $('#again').onclick = startFind;
+      stage(`<p class="cdone">${n} of ${of} on the first try.</p><p class="ctip">${n === of ? 'You know these.' : 'The ones you mix up get easier each round.'}</p><button class="primary" id="again">Play again</button><a class="btn" href="#/today">Back to your path</a>`); $('#again').onclick = startFind;
     } else {
       f.tried = true; f.lock = true; b.classList.add('wrong'); $('#stage .cside').innerHTML = `<p class="cdone">That one is ${esc(x.k)}, “${esc(x.en)}”.</p><p class="ctip">Hear the difference, then try again.</p>`;
       const me = token; ding(false); await wait(520); if (find !== f || me !== token) return; await sound(x.snd); await wait(450); b.classList.remove('wrong'); if (find !== f || me !== token || !$('#grid')) { f.lock = false; return; } ask('Now this one again. Which is it?');

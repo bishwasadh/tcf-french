@@ -12,6 +12,8 @@ import { lessonDone } from './learn.js';
 import { fromZero, stage } from './path.js';
 import { finishHtml } from './road.js';
 import { icon } from './icons.js';
+import { stopPic, mark as tick, fin } from './social.js';
+import { stopPicture } from './art.js';
 import { ding, hush } from './ding.js';
 
 const view = () => $('#view');
@@ -62,8 +64,8 @@ const LEVEL = { A1: 'First steps', A2: 'Everyday life', B1: 'Longer talks', B2: 
 function screenList() {
   const L = climbs(), n = nextClimb() || L.find(c => !state.zero[c.id]);
   const row = c => { const d = state.zero[c.id];
-    return `<li data-k="listening"><a class="zrow" href="#/ladder/${c.id}"><span class="znum ${d ? 'ok' : c === n ? 'nx' : ''}">${d ? '✓' : L.indexOf(c) + 1}</span><span class="grow">${esc(c.title)}<span class="small muted sub">${d ? `${d.right} of ${d.of} right` : `<span lang="fr">${esc(c.fr)}</span>`}</span></span></a></li>`; };
-  render('Listening, step by step', `<section class="lead"><h2>${climbsDone() ? `${climbsDone()} of ${L.length} done` : 'Slow, then normal, then once only'}</h2><p>In the exam you hear each recording one time. Here you get there in three steps, about 5 minutes at a time.</p></section>
+    return `<li data-k="listening"><a class="zrow" href="#/ladder/${c.id}">${stopPic({ kind: 'listen', id: c.id }, tick(d))}<span class="grow">${esc(c.title)}<span class="small muted sub">${d ? `${d.right} of ${d.of} right` : `<span lang="fr">${esc(c.fr)}</span>`}</span></span></a></li>`; };
+  render('Listening, step by step', `<div class="unitcover">${stopPicture({ kind: 'listen', id: (n || L[0]).id }, { foot: true })}</div><section class="lead"><h2>${climbsDone() ? `${climbsDone()} of ${L.length} done` : 'Slow, then normal, then once only'}</h2><p>In the exam you hear each recording one time. Here you get there in three steps, about 5 minutes at a time.</p></section>
     ${n ? `<a class="btn primary wide startbtn" href="#/ladder/${n.id}">${climbsDone() ? 'Next' : 'Start'}: ${esc(n.title)}</a>` : ''}
     ${Object.keys(LEVEL).map(lv => { const M = L.filter(c => c.lvl === lv); return M.length ? `<section class="group ladlist"><h3>${LEVEL[lv]} <span class="muted">${lv}, ${M.filter(c => state.zero[c.id]).length} of ${M.length}</span></h3><ul class="rows list">${M.map(row).join('')}</ul></section>` : ''; }).join('')}`, { back: '#/practice', tab: 'practice' });
 }
@@ -135,8 +137,8 @@ export function screenLadder(id) {
     const right = res.filter(Boolean).length, old = state.zero[c.id]; state.zero[c.id] = { date: today(), right, of: 3, n: (old?.n || 0) + 1 }; dayRec(); save();
     const n = nextClimb(), more = c.once.some(x => !state.done[x]);
     const word = res[2] ? 'You understood a new recording the first time you heard it. That is what the exam asks.' : right ? 'Once only is the hard part. It gets easier with every one you do.' : 'These were hard ones. Do the same one again tomorrow and you will hear much more.';
-    render(c.title, `<section class="lead center"><div class="bigicon">🎉</div><h2>${right} of 3 right</h2><p>${word}</p><ol class="rungs end">${STEP.map((s, k) => `<li class="${res[k] ? 'ok' : 'no'}">${s}<span class="vh">${res[k] ? ', right' : ', not yet'}</span></li>`).join('')}</ol></section>
-      ${stage() === 0 ? finishHtml() : `<div class="ends"><a class="btn wide primary startbtn" href="#/today">Back to the road</a>${n ? `<a class="btn wide" href="#/ladder/${n.id}">One more: ${esc(n.title)}</a>` : ''}</div>`}
+    render(c.title, `${fin({ stop: { kind: 'listen', id: c.id }, right, of: 3, title: `${right} of 3 right`, text: word })}<section><ol class="rungs end">${STEP.map((s, k) => `<li class="${res[k] ? 'ok' : 'no'}">${s}<span class="vh">${res[k] ? ', right' : ', not yet'}</span></li>`).join('')}</ol></section>
+      ${stage() === 0 ? finishHtml() : `<div class="ends"><a class="btn wide primary startbtn" href="#/today">Back to your path</a>${n ? `<a class="btn wide" href="#/ladder/${n.id}">One more: ${esc(n.title)}</a>` : ''}</div>`}
       <button class="wide" id="again" style="margin-top:9px">${more ? 'Again, with a new last recording' : 'Do it again'}</button>`, opt);
     $('#again').onclick = () => { gone = true; screenLadder(c.id); };
   };

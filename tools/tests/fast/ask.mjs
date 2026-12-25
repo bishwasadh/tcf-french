@@ -8,7 +8,7 @@ const { $, $$, W } = p; const click = s => p.click(s); const last = () => W.__sa
 
 async function play(s, { no = -1, wrong = -1 } = {}) {
   await p.go('#/ask/' + s.id); let n = 0; const b = [];
-  for (; n < 9 && !$('.bigicon'); n++) {
+  for (; n < 9 && !$('.fin'); n++) {
     const q = s.q.find(x => $('.guess h2')?.textContent === x.sit); if (!q) { b.push('no situation ' + p.text().slice(0, 80)); break; }
     click('#hint'); if (!$('#help').textContent.includes(q.start)) b.push('hint'); click('#nx');
     if ($('.zword').textContent.replace(/\u00a0/g, ' ') !== q.fr || $$('.pron span').length < 2) b.push('card ' + q.fr);

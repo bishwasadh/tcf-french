@@ -10,6 +10,8 @@ import { rowsHtml, wireRows } from './ladder.js';
 import { recordBox } from './recbox.js';
 import { stage } from './path.js';
 import { ding, hush } from './ding.js';
+import { stopPic, mark, fin } from './social.js';
+import { stopPicture } from './art.js';
 
 const view = () => $('#view'); const key = id => 't-' + id;
 export const themes = () => C.v2.themes?.themes || [];
@@ -28,7 +30,7 @@ function screenList() {
   const n = nextTheme(), L = themes();
   render('Words by theme', `<section class="lead"><h2>${themesDone() ? `${themesDone()} of ${L.length} themes done` : 'First the words, then the long talk'}</h2><p>In the last speaking task you give your opinion for 4 and a half minutes. It is much easier when you have the words of the theme. One theme takes about 8 minutes.</p></section>
     ${n ? `<a class="btn primary wide startbtn" href="#/theme/${n.id}">${themesDone() ? 'Next' : 'Start'}: ${esc(n.title)}</a>` : ''}
-    <ul class="rows list">${L.map((t, k) => { const d = state.zero[key(t.id)]; return `<li data-k="speaking"><a class="zrow" href="#/theme/${t.id}"><span class="znum ${d ? 'ok' : t === n ? 'nx' : ''}">${d ? '✓' : k + 1}</span><span class="grow">${esc(t.title)}<span class="small muted sub">${d ? (d.talk ? '12 words and your talk' : '12 words. Your talk is next') : `<span lang="fr">${esc(t.fr)}</span>`}</span></span></a></li>`; }).join('')}</ul>
+    <ul class="rows list">${L.map(t => { const d = state.zero[key(t.id)]; return `<li data-k="speaking"><a class="zrow" href="#/theme/${t.id}">${stopPic({ kind: 'theme', id: t.id }, mark(d))}<span class="grow">${esc(t.title)}<span class="small muted sub">${d ? (d.talk ? '12 words and your talk' : '12 words. Your talk is next') : `<span lang="fr">${esc(t.fr)}</span>`}</span></span></a></li>`; }).join('')}</ul>
     <p class="small muted">Written for this app. No French teacher has checked these words and talks yet.</p>`, { back: '#/practice', tab: 'practice' });
 }
 
@@ -85,12 +87,12 @@ export function screenTheme(id, part) {
   };
   const finish = () => {
     const z = state.zero[key(t.id)] || { right: 0, of }, best = z.used || 0; state.zero[key(t.id)] = { ...z, date: today(), talk: today(), used: used.size }; dayRec(); bump('speaking', 2); save(); const n = nextTheme();
-    render(t.title, `<section class="lead center"><div class="bigicon">🎉</div><h2>${used.size ? `You used ${used.size} of your 12 words` : (old?.talk ? 'One more talk on this theme is done' : 'Your first talk on this theme is done')}</h2><p>${best && used.size > best ? `Last time it was ${best}. ` : ''}The words are in your word cards now. ${stage() < 2 ? 'Come back to this theme whenever you like.' : 'When it feels easy, do the same thing with the exam clock.'}</p></section>
-      <div class="ends">${stage() < 2 ? '<a class="btn wide primary startbtn" href="#/today">Back to the road</a>' : `<a class="btn wide primary startbtn" href="#/timed/s/3/${t.id}">With the clock, 4:30</a><a class="btn wide" href="#/today">Back to the road</a>`}${n ? `<a class="btn wide" href="#/theme/${n.id}">Next theme: ${esc(n.title)}</a>` : ''}</div>`, opt);
+    render(t.title, `${fin({ stop: { kind: 'theme', id: t.id }, right: used.size || 1, of: used.size ? 12 : 1, title: `${used.size ? `You used ${used.size} of your 12 words` : (old?.talk ? 'One more talk on this theme is done' : 'Your first talk on this theme is done')}`, text: `${best && used.size > best ? `Last time it was ${best}. ` : ''}The words are in your word cards now. ${stage() < 2 ? 'Come back to this theme whenever you like.' : 'When it feels easy, do the same thing with the exam clock.'}` })}
+      <div class="ends">${stage() < 2 ? '<a class="btn wide primary startbtn" href="#/today">Back to your path</a>' : `<a class="btn wide primary startbtn" href="#/timed/s/3/${t.id}">With the clock, 4:30</a><a class="btn wide" href="#/today">Back to your path</a>`}${n ? `<a class="btn wide" href="#/theme/${n.id}">Next theme: ${esc(n.title)}</a>` : ''}</div>`, opt);
   };
   // Someone who knows the words already may go straight to the talk.
   const drawBack = () => {
-    render(t.title, `<section class="lead center"><div class="bigicon">💬</div><h2>${esc(t.title)}</h2><p>You learned these 12 words. ${old.talk ? 'Talk about it again, or go through the words once more.' : 'Now use them in a talk.'}</p></section>
+    render(t.title, `<div class="wpic">${stopPicture({ kind: 'theme', id: t.id }, { foot: true })}</div><section class="lead center"><h2>${esc(t.title)}</h2><p>You learned these 12 words. ${old.talk ? 'Talk about it again, or go through the words once more.' : 'Now use them in a talk.'}</p></section>
       <button class="primary wide startbtn" id="talk">Go to the talk</button><button class="wide" id="words" style="margin-top:9px">The words again</button>`, opt);
     $('#talk').onclick = () => { i = S.findIndex(s => s.t === 'model'); draw(); }; $('#words').onclick = () => { i = 0; draw(); };
   };

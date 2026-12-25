@@ -8,6 +8,7 @@ import { pronHtml, speedHtml } from './say.js';
 import * as REC from './recorder.js';
 import { wordLessons, nextEar, lessonDone } from './learn.js';
 import { stage } from './path.js';
+import { stopPic, mark, fin, art } from './social.js';
 
 const view = () => $('#view');
 // New word: French, English, French slowly, French. Then it comes back after 1, 3 and 6 other words: "How do you say …?", time to think, answer twice.
@@ -24,7 +25,7 @@ export function screenEar(id) {
   if (!l || !l.items.length) {
     const nx = nextEar() || L.find(x => !state.ear[x.id]);
     render('Listen without looking', `<section class="lead"><h2>Lessons for your ears</h2><p>For walking, cooking or the bus. You hear the French word and its meaning. Later the app asks “How do you say hello?”, waits, and gives the answer. You can answer out loud or in your head.</p>${nx ? `<a class="btn primary wide startbtn" href="#/ear/${nx.id}">${esc(nx.title)}</a>` : '<a class="btn primary wide startbtn" href="#/ear/mix">Mixed review</a>'}</section>
-      <ul class="rows"><li><a class="zrow" href="#/ear/mix"><span class="znum">🔁</span><span class="grow">Mixed review<span class="small muted sub">12 words from your latest lessons</span></span></a></li>${L.map(x => `<li><a class="zrow" href="#/ear/${x.id}"><span class="znum ${state.ear[x.id] ? 'ok' : ''}">${state.ear[x.id] ? '✓' : ''}</span><span class="grow">${esc(x.title)}</span></a></li>`).join('')}</ul>`, { back: '#/practice', tab: 'practice' }); return;
+      <ul class="rows"><li><a class="zrow" href="#/ear/mix">${art('again', 'sun')}<span class="grow">Mixed review<span class="small muted sub">12 words from your latest lessons</span></span></a></li>${L.map(x => `<li><a class="zrow" href="#/ear/${x.id}">${stopPic({ kind: 'lesson', id: x.id }, mark(state.ear[x.id]))}<span class="grow">${esc(x.title)}</span></a></li>`).join('')}</ul>`, { back: '#/practice', tab: 'practice' }); return;
   }
   const Q = buildCues(l.items); let i = 0, on = false, run = 0, lock = null;
   const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -44,7 +45,7 @@ export function screenEar(id) {
   const btn = () => { const b = $('#ePlay'); if (b) b.classList.toggle('playing', on), b.innerHTML = on ? '<svg class="i" viewBox="0 0 24 24"><path d="M8.5 5.5v13M15.5 5.5v13" stroke-width="3"/></svg> Pause' : '▶ Play'; };
   const done = () => {
     halt(); if (l.id !== 'mix') state.ear[l.id] = { date: today(), n: (state.ear[l.id]?.n || 0) + 1 }; dayRec(); bump('ear'); save(); const nx = nextEar();
-    render(l.title, `<section class="lead center"><div class="bigicon">🎧</div><h2>Finished</h2><p>You heard ${l.items.length} words, several times each.</p></section>${nx ? `<a class="btn primary wide startbtn" href="#/ear/${nx.id}">Next: ${esc(nx.title)}</a>` : ''}<a class="btn wide" style="margin-top:8px" href="#/today">Back to the road</a>`, { back: '#/ear', tab: 'practice' });
+    render(l.title, `${fin({ stop: { kind: 'ear', id: l.id }, title: 'Finished', text: `You heard ${l.items.length} words, several times each.` })}${nx ? `<a class="btn primary wide startbtn" href="#/ear/${nx.id}">Next: ${esc(nx.title)}</a>` : ''}<a class="btn wide" style="margin-top:8px" href="#/today">Back to your path</a>`, { back: '#/ear', tab: 'practice' });
   };
   render(l.title, `<div class="zbar"><i id="eBar" style="width:0"></i></div><section class="earcard"><p id="eSt" class="muted"></p><div class="zword" id="eFr" lang="fr">${esc(l.title)}</div><div class="zen" id="eEn">${l.items.length} words, about ${Math.max(3, Math.round(Q.length * 9 / 60))} minutes</div><div id="ePr"></div></section>
     <div class="earbtns"><button id="eBack" aria-label="Back one">⏮</button><button class="primary" id="ePlay">▶ Play</button><button id="eFwd" aria-label="Skip">⏭</button></div>${speedHtml()}

@@ -7,6 +7,8 @@ import { $, esc, render, onLeave, toast } from './ui.js';
 import { saveRound, roundsOf } from './learn.js';
 import { speedHtml } from './say.js';
 
+import { stopPic, mark, fin } from './social.js';
+import { stopPicture } from './art.js';
 const talks = () => C.v2.talks?.talks || [];
 const SORRY = 10, MORE = 11;                             // places in t.lines (see tools/build_talks.py)
 const plain = s => ' ' + (s.toLowerCase().replace(/œ/g, 'oe').normalize('NFD').replace(/[\u0300-\u036f]/g, '').match(/[a-z0-9]+/g) || []).join(' ') + ' ';
@@ -24,7 +26,7 @@ export function screenTalks(id) {
   const t = talks().find(x => x.id === id);
   if (!t) {
     render('Ask and get answers', `<section class="lead"><h2>You ask, the app answers</h2><p>Speak or type your questions in French. The app listens for the main words and answers like the person in the story. The speaking exam has a task just like this.</p></section>
-      <ul class="rows">${talks().map(x => { const r = lastOf(x.id); return `<li data-k="speaking"><a class="zrow" href="#/talk/${x.id}"><span class="znum ${r ? 'ok' : ''}">${r ? '✓' : ''}</span><span class="grow"><b lang="fr">${esc(x.title)}</b><span class="small muted sub">${esc(x.sit)}${r ? ` Last time: ${r.r} of 6 with your own words.` : ''}</span></span></a></li>`; }).join('')}</ul>
+      <ul class="rows">${talks().map(x => { const r = lastOf(x.id); return `<li data-k="speaking"><a class="zrow" href="#/talk/${x.id}">${stopPic({ kind: 'talk', id: x.id }, mark(r))}<span class="grow"><b lang="fr">${esc(x.title)}</b><span class="small muted sub">${esc(x.sit)}${r ? ` Last time: ${r.r} of 6 with your own words.` : ''}</span></span></a></li>`; }).join('')}</ul>
       <p class="small muted">The app does not correct your French here. It only checks if it can tell what you ask.</p>`, { back: '#/practice', tab: 'practice' });
     return;
   }
@@ -72,7 +74,7 @@ export function screenTalks(id) {
   const goOn = () => { if (++back < 2) app(7 + back); else { phase = 'over'; app(9); } };
   const finish = () => {
     stop(); const got = 6 - open.size; saveRound('talk', own.size, 6, { id: t.id }); dayRec(); bump('speaking', 4); save();
-    render(t.title, `<section class="lead center"><div class="bigicon">🎉</div><h2>You found out ${got} of 6 things</h2><p>${own.size === got ? 'All with your own questions.' : `${own.size} with your own questions, ${got - own.size} with help.`}</p></section>
+    render(t.title, `${fin({ stop: { kind: 'talk', id: t.id }, right: got, of: 6, title: `You found out ${got} of 6 things`, text: own.size === got ? 'All with your own questions.' : `${own.size} with your own questions, ${got - own.size} with help.` })}
       <section class="group"><h3>Good questions for this talk</h3>${speedHtml()}<ul class="rows list qlist">${t.goals.map((g, k) => `<li><button class="zrow" data-q="${k}"><span class="ico">🔊</span><span class="grow"><b lang="fr">${esc(g.q)}</b><span class="small muted sub">${esc(g.qEn)}</span></span></button></li>`).join('')}</ul></section>
       <div class="ends"><a class="btn wide primary startbtn" href="#/talk">Choose another talk</a><button class="wide" id="again">Do it again</button></div>`, opt);
     document.querySelectorAll('#view [data-q]').forEach(b => b.onclick = () => { stop(); speak(t.goals[b.dataset.q].q, { rate: .8 }); }); $('#again').onclick = () => screenTalks(id);

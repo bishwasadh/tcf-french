@@ -17,8 +17,8 @@ function inventory(get) {
   for (const [n, k] of [['scenes', 'scenes'], ['blocks', 'blocks'], ['stories', 'chapters'], ['talks', 'talks'], ['first-texts', 'texts'], ['question-bank', 'topics'], ['links', 'links'], ['shadowing', 'items'], ['ask', 'sets'], ['long', 'texts'], ['write', 'guides'], ['ladder', 'climbs'], ['themes', 'themes']]) put(n, (v(n)[k] || []).map(x => x.id));
   put('sentence pieces', (v('blocks').blocks || []).flatMap(b => b.f.flatMap(f => b.p.map(p => f[0].replace('{}', p[0]))))); put('sound pairs', (v('sounds').pairs || []).map(p => p.a + '/' + p.b)); put('repeat sentences', Object.values(v('repeat')).filter(Array.isArray).flat().map(x => x.id || x.fr));
   put('dictionary words', (v('dict').rows || []).map(r => r[0])); put('voice clips', ['w', 'm'].flatMap(k => Object.keys(v('voices')[k]?.files || {}).map(t => k + ' ' + t))); put('exam voices', Object.keys(v('exam-voices').items || {}));
-  const app = get('js/app.js'); put('pages', [...app.slice(app.indexOf('const routes = {'), app.indexOf('function route()')).matchAll(/(?:^|[,{])\s*(\w+)\s*:\s*(?:screen|\(\)|id|DR|V2|Z)/gm)].map(m => m[1]));
-  const sea = get('js/search.js'); put('pages in the search', [...sea.slice(sea.indexOf('const PAGES'), sea.indexOf('];', sea.indexOf('const PAGES'))).matchAll(/^\s*\['([^']+)'/gm)].map(m => m[1])); put('saved kinds of progress', [...get('js/store.js').matchAll(/^    (\w+): [\[{n]/gm)].map(m => m[1]));
+  const app = get('js/app.js'); put('pages', [...app.slice(app.indexOf('const routes = {'), app.indexOf('function route()')).matchAll(/(?:^|[,{])\s*(\w+)\s*:\s*(?:screen|\(\)|id|n =>|DR|V2|Z)/gm)].map(m => m[1]));
+  const sea = get('js/search.js'); put('pages in the search', [...sea.slice(sea.indexOf('const PAGES'), sea.indexOf('];', sea.indexOf('const PAGES'))).matchAll(/^\s*\['[^']+',\s*'[^']*',\s*'([^']+)'/gm)].map(m => m[1])); put('saved kinds of progress', [...get('js/store.js').matchAll(/^    (\w+): [\[{n]/gm)].map(m => m[1]));
   return out;
 }
 const a = inventory(git), b = inventory(now); let bad = 0;

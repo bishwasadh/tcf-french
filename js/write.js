@@ -11,6 +11,8 @@ import { enMode } from './help.js';
 import { ding, hush } from './ding.js';
 import { writingPanel, newDraft, draftMark } from './feedback.js';
 import { tuVous } from './v2.js';
+import { stopPic, mark, fin } from './social.js';
+import { stopPicture } from './art.js';
 
 export const guides = () => C.v2.write?.guides || [];
 export const guidesDone = () => guides().filter(g => state.zero[g.id]).length;
@@ -19,11 +21,11 @@ export const guideToday = () => guides().some(g => state.zero[g.id]?.date === to
 const TASK = { t1: ['Task 1', 'A short message'], t2: ['Task 2', 'A story with your opinion'], t3: ['Task 3', 'Two opinions, then yours'] };
 const sizeOf = g => C.writing.tasks.find(t => t.id === g.task);
 
-const row = (g, i, nx) => { const d = state.zero[g.id]; return `<li data-k="writing"><a class="zrow" href="#/write/${g.id}"><span class="znum ${d ? 'ok' : g === nx ? 'nx' : ''}">${d ? '✓' : i + 1}</span><span class="grow"><span lang="fr">${esc(g.title)}</span><span class="small muted sub">${d ? `Written, ${d.words} words` : esc(g.title_en)}</span></span></a></li>`; };
+const row = (g, i) => { const d = state.zero[g.id]; return `<li data-k="writing"><a class="zrow" href="#/write/${g.id}">${stopPic({ kind: 'write', id: g.id }, mark(d))}<span class="grow">${i + 1}. <span lang="fr">${esc(g.title)}</span><span class="small muted sub">${d ? `Written, ${d.words} words` : esc(g.title_en)}</span></span></a></li>`; };
 // For the page of one exam task (app.js): the guided texts of this task.
 export function guideRows(task) {
-  const L = guides().filter(g => g.task === task); if (!L.length) return ''; const nx = nextGuide(task);
-  return `<section class="group"><h3>Learn it step by step</h3><p class="small muted">Six phrases, a plan, then your own text, one small part at a time.</p><ul class="rows list">${L.map((g, i) => row(g, i, nx)).join('')}</ul></section>`;
+  const L = guides().filter(g => g.task === task); if (!L.length) return '';
+  return `<section class="group"><h3>Learn it step by step</h3><p class="small muted">Six phrases, a plan, then your own text, one small part at a time.</p><ul class="rows list">${L.map(row).join('')}</ul></section>`;
 }
 function screenList() {
   const L = guides(), nx = nextGuide(), some = guidesDone();
@@ -31,7 +33,7 @@ function screenList() {
     ${nx ? `<a class="btn primary wide startbtn" href="#/write/${nx.id}">${some ? 'Next' : 'Start'}: <span lang="fr">${esc(nx.title)}</span></a>` : ''}
     <details class="tip"><summary>What the examiners look for</summary><p><b>Everything the task asks for.</b> If it says when, where and why, all three must be there.</p><p><b>The number of words.</b> A text that is too short, too long, missing or about something else can put the whole writing part below A1. So count, and never leave a task empty.</p><p><b>Joined ideas.</b> First, then, but, because, that is why.</p><p><b>Your own words.</b> In task 3 you may not copy the two documents.</p><p class="small muted">From the description of the test by the Université de Sherbrooke, a test centre.</p></details>
     <details class="tip"><summary>How to share the 60 minutes</summary><p>About 10 minutes for task 1, 20 for task 2 and 25 for task 3. Keep 5 minutes to read everything again: verbs, accents, le or la.</p></details>
-    ${Object.entries(TASK).map(([t, [a, b]]) => { const M = L.filter(g => g.task === t), z = C.writing.tasks.find(x => x.id === t); return `<section class="group"><h3>${a}. ${b} <span class="muted">${z.min} to ${z.max} words</span></h3><ul class="rows list">${M.map((g, i) => row(g, i, nx)).join('')}</ul></section>`; }).join('')}
+    ${Object.entries(TASK).map(([t, [a, b]]) => { const M = L.filter(g => g.task === t), z = C.writing.tasks.find(x => x.id === t); return `<section class="group"><h3>${a}. ${b} <span class="muted">${z.min} to ${z.max} words</span></h3><ul class="rows list">${M.map(row).join('')}</ul></section>`; }).join('')}
     <p class="small muted">Written for this app. The people in the examples are invented. No French teacher has checked them yet.</p>`, { back: '#/writing', tab: 'practice' });
 }
 
@@ -55,7 +57,7 @@ export function screenWrite(id) {
   // 1. The task, and what the reader must find.
   const intro = () => {
     const has = mine.some(x => x?.trim());
-    render(TASK[g.task][0], `${top(0)}<section class="lead"><p class="small muted">${TASK[g.task][1]}, ${task.min} to ${task.max} words</p><h2 lang="fr">${esc(g.title)}</h2></section><section class="learncard">${taskHtml()}</section>
+    render(TASK[g.task][0], `${top(0)}<div class="wpic low">${stopPicture({ kind: 'write', id: g.id }, { foot: true })}</div><section class="lead"><p class="small muted">${TASK[g.task][1]}, ${task.min} to ${task.max} words</p><h2 lang="fr">${esc(g.title)}</h2></section><section class="learncard">${taskHtml()}</section>
       <h3>The reader must find</h3><ul class="need">${g.need.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
       <div class="navrow"><button id="skip">${has ? 'Go on with my text' : 'Write now'}</button><button class="primary grow" id="nx">Learn six phrases</button></div>`, opt);
     $('#nx').onclick = words; $('#skip').onclick = () => { const k = P.findIndex((_, i) => !mine[i]?.trim()); part(has ? (k < 0 ? P.length : k) : 0); };
@@ -127,9 +129,9 @@ export function screenWrite(id) {
   };
   const end = (text, n) => {
     const nx = nextGuide(g.task) || nextGuide(), lvl = draftMark().lvl;
-    render('Text saved', `<section class="lead center"><div class="bigicon">✍️</div><h2>${n} words in French</h2><p>${n < task.min ? `The exam wants at least ${task.min} for this task. Next time, add one more detail to each part.` : n > task.max ? `The exam wants ${task.max} at most for this task. Cut what the reader does not need.` : 'The right length for this task.'}${lvl ? ` Rough level: <b>${esc(lvl)}</b>.` : ''}</p></section>
+    render('Text saved', `${fin({ stop: { kind: 'write', id: g.id }, right: Math.min(n, task.min), of: task.min, title: `${n} words in French`, text: `${n < task.min ? `The exam wants at least ${task.min} for this task. Next time, add one more detail to each part.` : n > task.max ? `The exam wants ${task.max} at most for this task. Cut what the reader does not need.` : 'The right length for this task.'}${lvl ? ` Rough level: <b>${esc(lvl)}</b>.` : ''}` })}
       <h3>Your text</h3><div class="mtext" lang="fr" style="white-space:pre-wrap">${esc(text)}</div><h3>The example</h3><div class="mtext" lang="fr">${P.map(p => `<p class="tapfr" style="white-space:pre-wrap">${esc(p.fr)}</p>`).join('')}</div><p class="small muted">Find one thing in the example that you want to use next time.</p>
-      <div class="ends"><a class="btn wide primary startbtn" href="#/today">Back to the road</a>${nx ? `<a class="btn wide" href="#/write/${nx.id}">Next: <span lang="fr">${esc(nx.title)}</span></a>` : ''}<a class="btn wide" href="#/timed/w/${g.task}">Now with the clock</a></div>`, opt);
+      <div class="ends"><a class="btn wide primary startbtn" href="#/today">Back to your path</a>${nx ? `<a class="btn wide" href="#/write/${nx.id}">Next: <span lang="fr">${esc(nx.title)}</span></a>` : ''}<a class="btn wide" href="#/timed/w/${g.task}">Now with the clock</a></div>`, opt);
   };
   intro();
 }
