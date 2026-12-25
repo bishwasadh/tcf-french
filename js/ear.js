@@ -41,7 +41,7 @@ export function screenEar(id) {
     if (me === run && i >= Q.length) done();
   };
   const halt = () => { on = false; run++; stop(); wake(false); btn(); };
-  const btn = () => { const b = $('#ePlay'); if (b) b.innerHTML = on ? '<svg class="i" viewBox="0 0 24 24"><path d="M8.5 5.5v13M15.5 5.5v13" stroke-width="3"/></svg> Pause' : '▶ Play'; };
+  const btn = () => { const b = $('#ePlay'); if (b) b.classList.toggle('playing', on), b.innerHTML = on ? '<svg class="i" viewBox="0 0 24 24"><path d="M8.5 5.5v13M15.5 5.5v13" stroke-width="3"/></svg> Pause' : '▶ Play'; };
   const done = () => {
     halt(); if (l.id !== 'mix') state.ear[l.id] = { date: today(), n: (state.ear[l.id]?.n || 0) + 1 }; dayRec(); bump('ear'); save(); const nx = nextEar();
     render(l.title, `<section class="lead center"><div class="bigicon">🎧</div><h2>Finished</h2><p>You heard ${l.items.length} words, several times each.</p></section>${nx ? `<a class="btn primary wide startbtn" href="#/ear/${nx.id}">Next: ${esc(nx.title)}</a>` : ''}<a class="btn wide" style="margin-top:8px" href="#/today">Back to the road</a>`, { back: '#/ear', tab: 'practice' });
@@ -84,7 +84,7 @@ export async function screenChallenge() {
   const draw = () => {
     const last = recs[recs.length - 1], first = recs[0];
     render('One minute a day', `<section class="lead">${c.topic ? `<p class="muted">${esc(c.topic)}</p>` : ''}<h2 ${c.fr ? 'lang="fr" class="tapfr"' : ''}>${esc(c.q || c.fr)}</h2><p>Talk for up to one minute. Short sentences are fine, and so are pauses.</p></section>
-      <section class="group"><h3>Sentences you can use</h3><ul class="rows">${c.help.map(([f, e]) => `<li><button class="zrow plain" data-say="${esc(f.replace('…', ''))}"><span class="znum">🔊</span><span class="grow"><b lang="fr">${esc(f)}</b><span class="small muted sub">${esc(e)}</span></span></button></li>`).join('')}</ul></section>
+      <section class="group"><h3>Sentences you can use</h3><ul class="rows">${c.help.map(([f, e]) => `<li><button class="zrow plain" data-say="${esc(f.replace('…', ''))}"><span class="znum">🔊</span><span class="grow"><b lang="fr">${esc(f)}</b><span class="small muted sub">${esc(e)}</span></span></button></li>`).join('')}</ul>${speedHtml()}</section>
       ${!REC.canRecord ? '<div class="note">This browser cannot record here. You can still say it out loud.</div>' : rec ? '<button class="primary wide startbtn live" id="st">■ Stop <span id="ck">0:00</span></button>' : `<button class="primary wide startbtn" id="go">🎤 ${last?.date === today() ? 'Record again' : 'Start talking'}</button>`}
       ${msg ? `<div class="note">${esc(msg)}</div>` : ''}
       ${last ? `<section class="group"><h3>Your recordings</h3><p class="small muted">Latest, ${esc(last.date)}, ${fmtTime(last.secs)}</p><audio controls preload="none" src="${url(last)}"></audio>${first !== last ? `<p class="small muted">Your first one, ${esc(first.date)}, ${fmtTime(first.secs)}</p><audio controls preload="none" src="${url(first)}"></audio>` : ''}<button class="small" id="dl">Delete the latest</button><p class="small muted">Recordings stay on this device only.</p></section>` : ''}`, opt);

@@ -5,6 +5,7 @@ import { C } from './content.js';
 import { stop, playLines, preloadLines, srAvailable, listen, speak, hasExamVoices } from './speech.js';
 import { $, esc, render, onLeave, toast } from './ui.js';
 import { saveRound, roundsOf } from './learn.js';
+import { speedHtml } from './say.js';
 
 const talks = () => C.v2.talks?.talks || [];
 const SORRY = 10, MORE = 11;                             // places in t.lines (see tools/build_talks.py)
@@ -43,7 +44,7 @@ export function screenTalks(id) {
   const draw = () => {
     if (gone) return; const g = t.goals[help];
     render(t.title, `<ul class="finds chips">${t.goals.map((x, k) => `<li class="${open.has(k) ? '' : 'got'}">${esc(x.want)}</li>`).join('')}</ul>
-      <div class="chat" id="log">${log.map(bubble).join('')}</div>
+      <div class="chat" id="log">${log.map(bubble).join('')}</div>${speedHtml({ voice: false })}
       ${phase === 'over' ? '<button class="primary wide startbtn" id="fin">Finish</button>' : `
       ${g ? `<div class="note"><span class="small muted">You could ask:</span><br><b lang="fr">${esc(g.q)}</b><br><span class="small">${esc(g.qEn)}</span><div class="row"><button class="small" id="hq">🔊 Listen</button><button class="small" id="uq">Ask this</button></div></div>` : ''}
       <form id="f" class="asker"><input id="say" type="text" lang="fr" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" placeholder="${phase === 'back' ? 'Your answer in French' : 'Your question in French'}" value="${esc(draft)}">${srAvailable ? `<button type="button" id="mic" aria-label="Speak" ${busy ? 'disabled' : ''}>${busy ? '…' : '🎤'}</button>` : ''}<button class="primary" id="send">Send</button></form>
@@ -72,7 +73,7 @@ export function screenTalks(id) {
   const finish = () => {
     stop(); const got = 6 - open.size; saveRound('talk', own.size, 6, { id: t.id }); dayRec(); bump('speaking', 4); save();
     render(t.title, `<section class="lead center"><div class="bigicon">🎉</div><h2>You found out ${got} of 6 things</h2><p>${own.size === got ? 'All with your own questions.' : `${own.size} with your own questions, ${got - own.size} with help.`}</p></section>
-      <section class="group"><h3>Good questions for this talk</h3><ul class="rows list qlist">${t.goals.map((g, k) => `<li><button class="zrow" data-q="${k}"><span class="ico">🔊</span><span class="grow"><b lang="fr">${esc(g.q)}</b><span class="small muted sub">${esc(g.qEn)}</span></span></button></li>`).join('')}</ul></section>
+      <section class="group"><h3>Good questions for this talk</h3>${speedHtml()}<ul class="rows list qlist">${t.goals.map((g, k) => `<li><button class="zrow" data-q="${k}"><span class="ico">🔊</span><span class="grow"><b lang="fr">${esc(g.q)}</b><span class="small muted sub">${esc(g.qEn)}</span></span></button></li>`).join('')}</ul></section>
       <div class="ends"><a class="btn wide primary startbtn" href="#/talk">Choose another talk</a><button class="wide" id="again">Do it again</button></div>`, opt);
     document.querySelectorAll('#view [data-q]').forEach(b => b.onclick = () => { stop(); speak(t.goals[b.dataset.q].q, { rate: .8 }); }); $('#again').onclick = () => screenTalks(id);
   };

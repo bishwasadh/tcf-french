@@ -3,7 +3,7 @@ from common import *
 import time
 bad=[]
 def ok(n,v,more=''): print('ok ' if v else 'BAD',n,more,flush=True); v or bad.append(n)
-SPY="window.__e=[];const P=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){__e.push(this.src.split('/').slice(-2).join('/')+' '+this.playbackRate);return P.call(this)}"
+SPY="window.__e=[];const P=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){__e.push(this.src.split('/').slice(-2).join('/')+' '+ +this.playbackRate.toFixed(2));return P.call(this)}"
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--autoplay-policy=no-user-gesture-required'])
     p=page(b,state(4,settings={'teacher':'m'}),w=430,h=780); p.add_init_script(SPY); p.goto(U+'#/tricky'); p.wait_for_selector('#go'); p.wait_for_timeout(400); p.screenshot(path=S+'tricky-0.png')
@@ -11,7 +11,7 @@ with sync_playwright() as pw:
     p.click('#go'); n=0; wrong=False; tall=[]; many=[]
     # first screen: left alone, the sound repeats three times and rests; a tap brings it back
     p.wait_for_function("document.querySelector('#turn')?.innerText.includes('Hear it again')",timeout=20000); ok('part repeats 3 times, then rests',p.evaluate('__e.length')==3,str(p.evaluate('__e'))); p.screenshot(path=S+'tricky-rest.png'); p.click('#turn'); p.wait_for_timeout(300); ok('tap brings the sound back',p.evaluate('__e.length')==4)
-    p.evaluate('__e.length=0'); p.click('[data-slow="0"]'); p.click('.dset [data-teacher=w]'); p.wait_for_timeout(400); e=p.evaluate('__e'); ok('voice and speed change on the letter screen, heard at once',e[0]=='m/p-zh.mp3 1' and e[-1]=='w/p-zh.mp3 1',str(e)); p.click('.dset [data-teacher=m]'); p.click('[data-slow="1"]')
+    p.wait_for_function("document.querySelector('#turn')?.innerText.includes('Hear it again')",timeout=20000); p.evaluate('__e.length=0'); p.click('[data-step="0.1"]'); p.wait_for_timeout(300); p.click('.dset [data-teacher=w]'); p.wait_for_timeout(400); e=p.evaluate('__e'); ok('voice and speed change on the letter screen, heard at once',e[0]=='m/p-zh.mp3 0.77' and e[-1]=='w/p-zh.mp3 0.77',str(e)); p.click('.dset [data-teacher=m]'); p.click('[data-step="-0.1"]')
     p.click('#nx'); p.evaluate('__e.length=0'); p.wait_for_function('__e.length>=5',timeout=25000); e=p.evaluate('__e'); ok('joined: parts once, then only the letter',[x.split('/')[1].split('.')[0] for x in e][2]==[x.split('/')[1].split('.')[0] for x in e][4]==[x.split('/')[1].split('.')[0] for x in e][3],str(e)); p.click('#nx')
     allE=set(e); n=2
     while not p.locator('.dhard').count() and n<60:

@@ -4,6 +4,7 @@ import { state, save, today, bump } from './store.js';
 import { C } from './content.js';
 import { speak, stop, norm } from './speech.js';
 import { $, esc, render, toast, shuffle, pick, onLeave, block } from './ui.js';
+import { speedHtml } from './say.js';
 
 // ---------- French numbers in words (0–9999), for the number drill ----------
 const U = ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix', 'onze', 'douze', 'treize', 'quatorze', 'quinze', 'seize', 'dix-sept', 'dix-huit', 'dix-neuf'];
@@ -158,7 +159,7 @@ export function screenDrill(kind, opt) {
     const tenseBar = kind === 'verbs' ? `<div class="tabs2">${[['all', 'All'], ...Object.entries(TENSES)].map(([k, n]) => `<button class="${(opt || 'all') === k ? 'on' : ''}" data-tense="${k}">${esc(n)}</button>`).join('')}</div>` : '';
     render(`${D.short} · ${i + 1}/${qs.length}`, `${tenseBar}
       <div class="card center"><div class="small muted">${esc(q.title)}</div>${q.prompt}
-        ${q.say ? `<div class="row" style="justify-content:center"><button id="hear">🔊 ${q.autoplay ? 'Play again' : 'Hear it'}</button>${q.autoplay ? `<button id="slow">🐢 Slowly</button>` : ''}</div>` : ''}</div>
+        ${q.say ? `<div class="row" style="justify-content:center"><button id="hear">🔊 ${q.autoplay ? 'Play again' : 'Hear it'}</button>${q.autoplay ? `<button id="slow">🐢 Slowly</button>` : ''}</div>${speedHtml()}` : ''}</div>
       <div class="card">
         ${q.choices ? `<div class="choices">${q.choices.map((c, k) => {
           let cls = answered ? (k === q.a ? 'right' : k === picked ? 'wrong' : '') : '';
