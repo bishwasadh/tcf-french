@@ -135,11 +135,12 @@ function screenGo(v, t) {
   const draw = (picked = null, typed = '') => {
     if (i >= Q.length) return end(); const q = Q[i], done = picked !== null;
     const big = done ? q.big.replace(gap, `<span class="blank full">${esc(q.type ? q.type[0] : q.right)}</span>`) : q.big;
+    const listen = `<div class="row" ${done || q.hear ? '' : 'hidden'}><button class="ghost" id="hear">🔊 Listen</button></div>`;      // where it comes only after the answer, it stands under the choices, so that nothing moves
     render(`${v.inf}, ${name}`, `<div class="zbar" role="progressbar" aria-label="Question ${i + 1} of ${Q.length}" aria-valuenow="${i + 1}" aria-valuemax="${Q.length}"><i style="width:${Math.round((i + (done ? 1 : .2)) / Q.length * 100)}%"></i></div>
       <p class="small muted">${q.small}</p><h2 class="zq ${q.long ? 'gapq' : 'vask'}">${big}</h2>${q.sub ? `<p class="muted">${esc(q.sub)}</p>` : ''}
-      <div class="row" ${done || q.hear ? '' : 'hidden'}><button class="ghost" id="hear">🔊 Listen</button></div>
+      ${q.hear ? listen : ''}
       ${q.type ? `<input type="text" id="ans" lang="fr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your answer" value="${esc(typed)}" ${done ? 'disabled' : ''}>${done ? '' : accentBar('ans') + '<button class="primary wide" id="check" style="margin-top:10px">Check</button>'}`
-        : `<div class="choices">${q.ch.map((c, k) => `<button class="choice ${done ? (c === q.right ? 'right' : k === picked ? 'wrong' : '') : ''}" data-i="${k}" ${q.fr ? 'lang="fr"' : ''} ${done ? 'disabled' : ''}><span>${esc(c)}</span></button>`).join('')}</div>`}${done ? '' : SKIP}`, opt); onSkip(() => { skipped++; hush(); stop(); i++; draw(); });
+        : `<div class="choices">${q.ch.map((c, k) => `<button class="choice ${done ? (c === q.right ? 'right' : k === picked ? 'wrong' : '') : ''}" data-i="${k}" ${q.fr ? 'lang="fr"' : ''} ${done ? 'disabled' : ''}><span>${esc(c)}</span></button>`).join('')}</div>`}${q.hear ? '' : listen}${done ? '' : SKIP}`, opt); onSkip(() => { skipped++; hush(); stop(); i++; draw(); });
     const say = () => { stop(); speak(q.say, { rate: .85 }); }; $('#hear').onclick = say; if (done) return;
     const answer = (ok, k, text = '', note = '') => {
       if (ok) right++;
