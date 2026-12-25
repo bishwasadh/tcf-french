@@ -396,7 +396,7 @@ function timedRows() {
   const r = (h, ico, a, b, k) => `<li data-k="${k}"><a class="zrow" href="${h}"><span class="ico">${ico}</span><span class="grow">${a}<span class="small muted sub">${b}</span></span></a></li>`;
   return `<ul class="rows list">${C.writing.tasks.map((t, i) => r('#/timed/w/' + t.id, '✍️', `Writing ${i + 1}, ${['short message', 'article or story', 'two opinions'][i]}`, `${t.min} to ${t.max} words in ${WRITE_MIN[t.id]} minutes`, 'writing')).join('')}${[1, 2, 3].map(n => r('#/timed/s/' + n, '🗣️', `Speaking ${n}, ${SPK[n][0].toLowerCase()}`, SPK[n][1], 'speaking')).join('')}</ul>`;
 }
-const TK = 'timed-writing';
+const TK = 'tcf-preview-timed-writing';
 const exam = on => { document.body.dataset.mode = on ? 'exam' : ''; };
 export function screenTimed(kind, id, theme) {
   onLeave(() => exam(false));
