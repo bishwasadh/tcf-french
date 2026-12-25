@@ -63,7 +63,7 @@ import { airHtml, airLine, airOn } from './onair.js';
 import { paperHtml } from './papers.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, TIPS, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.85.0';
+const VERSION = '5.86.0';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -483,7 +483,7 @@ function practiceItem(item, { title, back, onNext, note = '' }) {
       }).join('')}</div>
       ${answered ? '' : `<button class="primary wide" id="check" ${picked == null ? 'disabled' : ''}>Check answer</button>`}
       </div>${tip.replace('class="tip"', 'class="tip after"')}
-      ${isL && !once() ? `<div class="transcript ${answered ? '' : 'blur'}" id="tr"><div class="lines tapfr" lang="fr">${lines}</div><div class="cover">Tap to show the words (transcript)</div></div>` : ''}
+      ${isL && !once() ? `<div class="transcript ${answered ? '' : 'blur'}" id="tr"><div class="lines tapfr" lang="fr">${lines}</div><button class="cover">Tap to show the words (transcript)</button></div>` : ''}
       ${!isL && !item.long && ['B1', 'B2', 'C1', 'C2'].includes(item.lvl) && longTexts().length ? '<p class="small muted center">Texts get much longer in the exam. Try the <a href="#/long">long texts</a></p>' : ''}
       ${isL && !once() && !item.rec && ['B1', 'B2'].includes(item.lvl) && recordings().length ? '<p class="small muted center">Recordings get much longer in the exam. Try the <a href="#/recordings">long recordings</a></p>' : ''}
       ${isL && !once() && sampleLinks()[0] ? `<p class="small muted center">Want the exam makers' own recordings? <a href="${esc(sampleLinks()[0].url)}" target="_blank" rel="noopener">Official samples</a> (needs internet)</p>` : ''}
@@ -802,7 +802,7 @@ function screenSettings() {
       <label class="pref"><span>New words per day</span><select id="npd">${[5, 8, 10, 12, 15, 20].map(r => `<option value="${r}">${r}</option>`).join('')}</select></label>
       <label class="pref"><span>Write how it sounds in</span><select id="pron"><option value="both">English and नेपाली</option><option value="ne">नेपाली only</option><option value="en">English only</option></select></label>
       <label class="pref"><span>Meanings of words in</span><select id="mean"><option value="both">English and नेपाली</option><option value="en">English only</option></select></label>`)}
-    ${pane('sound', ['radio', 'sun'], 'Sound and voices', `
+    ${pane('sound', ['head', 'sun'], 'Sound and voices', `
       <p class="prefh">Sound speed, for the whole app</p>${speedHtml({ open: true })}<p class="small muted">The same slider is on every screen with sound. Only the tests play at exam speed.</p>
       ${hasTeachers() ? `<label class="pref"><span>Who speaks</span><select id="teach"><option value="w">Woman (Canada)</option><option value="m">Man (Canada)</option><option value="device">This device's own voice</option></select></label>
       <p class="small muted">The woman and the man are computer voices. In exam listening both speak, one voice for each person.</p>` : ''}

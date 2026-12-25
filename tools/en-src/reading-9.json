@@ -1,0 +1,322 @@
+{
+ "R9-001": {
+  "x": "Hello Nina,\nThank you for looking after Filou this week! He eats twice a day, in the morning and in the evening. His dry food is under the sink. He is afraid of the vacuum cleaner, so don't use it when he sleeps in the living room. On Saturday, my sister comes to pick him up at noon. You can leave the key in the mailbox.\nAmélie",
+  "q": "Who comes to pick up Filou on Saturday?",
+  "c": [
+   "Nina",
+   "A neighbour who has the key",
+   "Amélie's sister",
+   "Amélie"
+  ]
+ },
+ "R9-002": {
+  "x": "The language café\nAre you learning French or English? Come and talk with us every Wednesday from 6 to 8 p.m., at the station café. We speak French for one hour, then English for one hour. The meeting is free, but you have to buy a drink. You don't need to sign up. See you on Wednesday!",
+  "q": "What do you have to pay for?",
+  "c": [
+   "A drink",
+   "Nothing at all",
+   "The registration",
+   "The French class"
+  ]
+ },
+ "R9-003": {
+  "x": "No parking\nTomorrow, Tuesday, the city removes the snow in your street. From 7 a.m. to 7 p.m., it is forbidden to leave your car on the side of the even numbers. On Wednesday, it will be the other side. Cars that are in the way of the machines will be moved, and their owner will have to pay $90. Thank you for your help.",
+  "q": "On Tuesday at noon, where can you leave your car?",
+  "c": [
+   "Nowhere in the street",
+   "On both sides of the street",
+   "On the side of the even numbers",
+   "On the side of the odd numbers"
+  ]
+ },
+ "R9-004": {
+  "x": "Hello Mr. Rahman,\nYour appointment for the health insurance card is on Thursday the 14th at 10:15 a.m. Bring your passport and a proof of address, for example a phone bill. Arrive ten minutes early. If you cannot come, call us at least two days before.\nThe service office",
+  "q": "Mr. Rahman cannot come. What is the last day to call?",
+  "c": [
+   "Thursday the 14th",
+   "Tuesday the 12th",
+   "Friday the 15th",
+   "Wednesday the 13th"
+  ]
+ },
+ "R9-005": {
+  "x": "Dear parents,\nFrom January 8, the daycare will open at 7 instead of 7:30 a.m. Several of you had asked us for it, because the first train leaves at 7:20. To get organized, we need to know who will come before 7:30. Answer the short questionnaire before December 20. Please note: the closing time does not change. A child must not stay with us for more than ten hours a day. So if you drop your child off earlier, remember to pick them up earlier too.\nThank you for your trust,\nSylvie, director",
+  "q": "Why is the daycare changing its hours?",
+  "c": [
+   "Some children stay too long in the evening",
+   "Some parents take a train early in the morning",
+   "Too few parents answered",
+   "It wants to close earlier in the evening"
+  ]
+ },
+ "R9-006": {
+  "x": "How long do you keep your phone? In our area, people change it every three years, often while it still works. Karine Dubé, who repairs devices in Sherbrooke, sees this every day. \"Most of the time, it is enough to change the battery. It costs about 80 dollars, ten times less than a new device,\" she explains. Since the fall, she has also been giving a free workshop on the first Saturday of the month. The participants learn to clean their phone and to free up memory. \"Many arrive with the idea of buying another one, and they leave with the old one,\" she says, laughing.",
+  "q": "What does Karine Dubé think?",
+  "c": [
+   "Batteries cost as much as a new device",
+   "Old phones are too hard to repair",
+   "You have to buy a phone every three years",
+   "People often change phones without needing to"
+  ]
+ },
+ "R9-007": {
+  "x": "I drove for twelve years in my country, so I thought that the Canadian winter would not be a problem. My first storm showed me the opposite. At a red light, I braked, and my car went on all by itself! Luckily, there was nobody in front of me. The next day, a colleague took me to a big empty parking lot. For an hour, I learned to brake gently and to turn on the ice. Now I leave twenty minutes earlier when it snows, and I am not afraid any more. I advise all newcomers to do the same before the first storm.",
+  "q": "What does the author advise?",
+  "c": [
+   "To practise in a place without cars",
+   "Never to drive when it snows",
+   "To ask a colleague to drive",
+   "To take the bus during the first winter"
+  ]
+ },
+ "R9-008": {
+  "x": "The building's laundry room\nThe machines are available every day from 8 a.m. to 10 p.m. So that everybody can wash their laundry, you cannot use more than two machines at the same time. When your wash is finished, empty the machine within fifteen minutes. After that, a neighbour has the right to put your laundry in the blue basket. Never put rugs in the machines: one of them broke down last month because of that. If there is a problem, don't try to repair it yourself, call the caretaker.",
+  "q": "What is a neighbour allowed to do?",
+  "c": [
+   "To wash a rug in the evening",
+   "To use three machines at the same time in the morning",
+   "To take out your laundry after a quarter of an hour",
+   "To repair a broken machine"
+  ]
+ },
+ "R9-009": {
+  "x": "Hello Ms. Roy,\nI have been working in your store for two years and I like my team very much. In September, I am going to start an evening course in accounting, on Tuesdays and Thursdays at 6 p.m. On those days, I normally finish at 7 p.m. Could I start an hour and a half earlier in the morning and leave at 5:30 p.m.? I talked about it with Lucie. As it happens, she prefers to work late, and she is ready to replace me at the cash. The course lasts until December.\nThank you for your answer,\nFarid",
+  "q": "What is Farid asking for?",
+  "c": [
+   "To have the store pay for his course",
+   "To swap stores with Lucie",
+   "To work fewer hours until December",
+   "To change his hours two days a week"
+  ]
+ },
+ "R9-010": {
+  "x": "At the elementary school of Saint-Élie, the Grade 3 students spend every Friday morning in the forest, even when it is minus ten. They count trees, measure animal tracks and write short texts. In the beginning, some parents were worried: would their children get sick? After a year, the school noticed the opposite. The students are absent less often, and they concentrate better in the afternoon. The teacher does not hide that the preparation takes her more time than a normal class. But she would not want to go back.",
+  "q": "What did the school notice after a year?",
+  "c": [
+   "The students get sick more often",
+   "The students miss school less often",
+   "The parents want to stop the outings",
+   "The classes are quicker to prepare"
+  ]
+ },
+ "R9-011": {
+  "x": "Subject: your lease\nDear Madam or Sir,\nYour lease ends on June 30. We offer to renew it for one year. From July 1, the rent will go from $1,150 to $1,180 a month. Heating and hot water are still included. You have one month to answer us. If you accept, you have nothing to do: the lease will be renewed automatically. If you refuse the increase or if you wish to leave, you must write to us.\nThe building's management",
+  "q": "What does a tenant who agrees have to do?",
+  "c": [
+   "They must write a letter within a month",
+   "They must sign a new lease",
+   "They don't need to answer",
+   "They must pay for heating separately"
+  ]
+ },
+ "R9-012": {
+  "x": "When I arrived in Moncton, I knew nobody and I did not have a job yet. A neighbour told me about the neighbourhood food bank. I went there to help, two afternoons a week. I put boxes away, I prepared bags and, above all, I spoke French with everybody. Three months later, another volunteer told me that his company was looking for somebody for the warehouse. I got the job the following week. Today I have no free time during the week any more, but I still go there on Saturdays. That is where everything started for me.",
+  "q": "How did the author find his job?",
+  "c": [
+   "Thanks to somebody who helped there with him",
+   "By taking a French class on Saturdays",
+   "By answering an ad",
+   "Thanks to his neighbour"
+  ]
+ },
+ "R9-013": {
+  "x": "Carpool Trois-Rivières to Québec City\nI make this trip for my work from Monday to Thursday, and I am looking for two or three people to share the costs. Departure at 6:45 a.m. in front of the pharmacy, return around 5:30 p.m. The price is $12 a day. You don't have to come every day, but let me know the day before, before 8 p.m. If you forget, you still pay for your seat. In the car, you can sleep, talk or listen to music with earphones. However, we don't eat and we don't smoke.\nPascal",
+  "q": "A passenger does not come on Wednesday. When does he still have to pay?",
+  "c": [
+   "If he told Pascal on Monday",
+   "If he ate in the car",
+   "If he said nothing on Tuesday before 8 p.m.",
+   "If he only comes two days a week"
+  ]
+ },
+ "R9-014": {
+  "x": "Since January, the students of the Vieux-Moulin high school have been preparing the Wednesday meal themselves. In groups of eight, they choose a menu, do the shopping with a budget of $300 and cook for a hundred people. The school's cook helps them, but he does not decide for them. \"The first time, there was not enough rice, and everybody ate bread,\" remembers Mathis, 15. Since then, they have been calculating better. The school has noticed that the students throw away half as much food on that day as on the other days. Next year, they will also cook on Fridays.",
+  "q": "What is different on Wednesdays?",
+  "c": [
+   "Less food is thrown away",
+   "The cook chooses the menu alone",
+   "They always eat rice",
+   "The meal is served later"
+  ]
+ },
+ "R9-015": {
+  "x": "Hello Ms. Nguyen,\nWe have received your message about the lamp that arrived broken. We are sorry. You have two choices. We can send you a new lamp at no cost, but it will only arrive in three weeks. Or we refund you as early as tomorrow. In both cases, you don't need to send back the broken item. Tell us your choice by answering this message before Friday. If we don't hear from you, we will refund you.\nCustomer service",
+  "q": "Ms. Nguyen does not answer. What happens?",
+  "c": [
+   "She has to send back the broken lamp",
+   "She gets another lamp",
+   "She pays for delivery",
+   "She gets her money"
+  ]
+ },
+ "R9-016": {
+  "x": "Should screens be forbidden for small children? At the daycare Les Lucioles, they chose another way. For a month, the parents wrote down how much time their child spent in front of a tablet or the television. Many were surprised: they were thinking of half an hour, and it was often two hours. Then each family chose a moment without screens. For most of them, it was the evening meal. \"We don't lecture anybody,\" explains the educator. \"The parents are tired, and so are we. But when you see the numbers, you feel like changing something.\"",
+  "q": "What does the educator mean?",
+  "c": [
+   "Children watch screens less than before",
+   "It is better to inform than to blame",
+   "Television should be forbidden for children",
+   "Parents should work less"
+  ]
+ },
+ "R9-017": {
+  "x": "Hello Sami,\nI went through the same thing with my daughter when she wanted a phone. In the beginning, I always said no to her, and she thought that I did not trust her. One day, we wrote rules together: no phone at the table, no phone in the bedroom after 9 p.m., and she pays half of the plan herself. She kept almost all of it, probably because she had chosen with me. If you decide alone, it will work less well. And don't forget: if you look at your screen during the meal, your son will do it too!\nGood luck,\nHélène",
+  "q": "According to Hélène, why did the rules work?",
+  "c": [
+   "Her daughter was afraid of her",
+   "Her daughter had helped to choose them",
+   "Hélène had always said no in the beginning",
+   "Hélène paid for the whole plan"
+  ]
+ },
+ "R9-018": {
+  "x": "Sports equipment sale\nYour children have grown and their skates are too small? Bring them to the community centre on Friday, October 3, between 4 and 8 p.m. Our volunteers will set the price with you. The sale will take place on Saturday, from 9 a.m. to 3 p.m. You will receive 80% of the price. The rest will be used to give skates and helmets to families who have little money. Items that have not been sold must be picked up on Saturday before 5 p.m. For safety reasons, we don't accept helmets that are more than five years old.",
+  "q": "What is a part of the money from the sale used for?",
+  "c": [
+   "To repair the old helmets",
+   "To pay the volunteers",
+   "To rent the room of the community centre",
+   "To equip families who need it"
+  ]
+ },
+ "R9-019": {
+  "x": "Before my first job interview in French, I did not sleep all night. I had learned all my answers by heart. But the director started by talking to me about the snow and about the city I come from. As I had prepared nothing about that, I had to improvise. I made mistakes, I searched for my words, and we laughed. At the end, she told me: \"The other candidates were reciting. You, you talk.\" I got the job. Since then, before every difficult situation, I prepare a few ideas, but never whole sentences.",
+  "q": "Why did the director choose this person?",
+  "c": [
+   "They spoke in a natural way",
+   "They came from the same city",
+   "They made no mistakes",
+   "They had prepared the talk about the snow well"
+  ]
+ },
+ "R9-020": {
+  "x": "Every spring, hundreds of frogs cross a road in the Eastern Townships to reach a pond. Many were run over. Four years ago, some residents therefore decided to carry them to the other side, in buckets, on rainy evenings. This year, the municipality built a small tunnel under the road. The volunteers had doubts: would the animals find it? A camera answered the question. In three weeks, more than six hundred frogs went through it. \"We will be able to put our buckets away,\" says Odile, a little sad all the same.",
+  "q": "Why is Odile a little sad?",
+  "c": [
+   "There are fewer frogs than before",
+   "The municipality refused the project",
+   "Her help is not needed any more",
+   "The frogs don't find the tunnel"
+  ]
+ },
+ "R9-021": {
+  "x": "Our residence for older people is looking for somebody for the kitchen\nYou prepare the vegetables, you serve the noon meal and you tidy the dining room. You work from Wednesday to Sunday, from 9 a.m. to 3 p.m. Experience is not necessary: we train you during the first two weeks, and this period is paid. However, you must like being in contact with older people and be able to stay on your feet for a long time. Simple French is enough. Meals are free. Send your resume or come and see us one morning.",
+  "q": "What is required for this job?",
+  "c": [
+   "To have worked in a kitchen before",
+   "To speak very good French",
+   "To be free on Mondays",
+   "To like being with older people"
+  ]
+ },
+ "R9-022": {
+  "x": "Hello everybody,\nThe forecast says freezing rain on Saturday morning. So we cannot climb Mont Pinacle as planned. But we don't want to cancel the day! We suggest an easier walk around the lake, starting at 1 p.m. The rain should stop around noon. The meeting point is directly at the parking lot of the lake, and not in front of the church. Bring crampons, because the trail will be slippery. Those who prefer the mountain can wait for the following Saturday.\nPlease answer me before Friday evening.\nYves",
+  "q": "What is planned for this Saturday?",
+  "c": [
+   "A climb of Mont Pinacle in the morning",
+   "A walk around a lake in the afternoon",
+   "Nothing, the outing is cancelled",
+   "A meeting in front of the church at noon"
+  ]
+ },
+ "R9-023": {
+  "x": "For a year, the buses of Rivière-Blanche have been free for all residents. The result: there are 40% more passengers. They are mostly teenagers and older people, who go out more in the evening and on weekends. However, the traffic in the city has hardly changed. \"The people who went to work by car still do,\" admits the mayor. \"For them, the price was not the problem: there are not enough buses in the morning.\" So the city is going to add three on the most used lines, between 6 and 9 a.m.",
+  "q": "Why do people still go to work by car?",
+  "c": [
+   "The teenagers make too much noise on the bus",
+   "The bus ticket is too expensive",
+   "Buses are too rare in the morning",
+   "The city removed three lines"
+  ]
+ },
+ "R9-024": {
+  "x": "Bus driver exam: the day of your exam\nArrive 45 minutes before the time on your invitation. As soon as the exam has started, the door is closed and nobody who is late is accepted. You must show the ID that you used to sign up. A photo on your phone is not enough. Phones and watches stay in a locker, switched off. You don't need paper or a pen: we give them to you. Between the two parts, you can drink and go to the washroom, but you cannot leave the building.",
+  "q": "What does a candidate have to bring?",
+  "c": [
+   "Their real ID",
+   "A pen and paper",
+   "A photo of their ID",
+   "A watch"
+  ]
+ },
+ "R9-025": {
+  "x": "Every year in January, the stores receive thousands of gifts that nobody wanted. To escape this ritual, some families have decided to stop giving each other objects and to give time instead: a meal prepared together, a day of babysitting, a guitar lesson given by an uncle. The idea is attractive, but it is less simple than it seems. \"Buying a scarf takes ten minutes, keeping a promise needs a real place in the calendar,\" observes the sociologist Annie Forget. According to her survey, one voucher in three is never used. Even so, she does not advise going back to parcels. According to her, it is enough to write a date on the voucher before slipping it into the envelope.",
+  "q": "What is the risk with this kind of gift?",
+  "c": [
+   "It costs more than an object",
+   "Families don't like it",
+   "People forget to keep their promise",
+   "People take it back to the store in January"
+  ]
+ },
+ "R9-026": {
+  "x": "Shouting, punishing, forbidding: for many parents of the past, that was the recipe for a good upbringing. Recent research calls for caution. A child raised in fear does obey, but mostly when somebody is watching. As soon as the adult moves away, the rule disappears with them. Should we conclude that authority is out of date? Not at all, answers the psychologist Marc Tessier. In his eyes, children need clear limits, but they must also understand the reason for them. \"A rule that is explained stays in the child's head, a rule that is imposed stays in the parent's hand,\" he sums up. In other words, the question is not whether to say no, but how to say it.",
+  "q": "What is Marc Tessier's opinion?",
+  "c": [
+   "Rules are needed, as long as they are explained",
+   "Parents should say no less often",
+   "Fear is useful with the youngest",
+   "Authority has no place in the family any more"
+  ]
+ },
+ "R9-027": {
+  "x": "Your article about our village surprised me. You write that tourists \"keep the region alive\", and that is true for the three hotels by the water. But did you ask the other residents what they think of it? In summer, it takes me forty minutes to get to work, instead of ten. The bakery where I used to buy my bread has become a souvenir shop, and my son cannot find a place to live any more, because the owners prefer to rent by the week. I am not asking to close the door to visitors. I simply wish that a part of the money that they leave here be used for those who live here all year.",
+  "q": "What does the writer of this letter wish for?",
+  "c": [
+   "That the hotels close during the summer",
+   "That the newspaper write about the region more often",
+   "That tourists don't come to the village any more",
+   "That the residents benefit from tourism too"
+  ]
+ },
+ "R9-028": {
+  "x": "Can you live in a country without speaking its language? In big cities, the answer is often yes: you find a doctor, a grocer and friends who speak yours. That is exactly what worries Leïla Haddad, who has been welcoming newcomers for twenty years. \"In the first six months, everybody wants to learn. Then life gets organized, and the urgency disappears,\" she says. The problem shows up later, when you have to talk to your child's teacher, dispute a bill or change jobs. That is why her association has moved its classes. They no longer take place at the community centre, but in companies, during the noon break, where people already are.",
+  "q": "Why do the classes take place in companies?",
+  "c": [
+   "The community centre has closed",
+   "People who have stopped learning can be found there",
+   "The employees have to take an exam",
+   "The newcomers are looking for their first job there"
+  ]
+ },
+ "R9-029": {
+  "x": "It had been presented as the office of the future: a big open space, without walls or doors, where ideas would circulate freely. Fifteen years later, many companies are backing out. The employees complain about the noise, wear earphones all day and, curiously, talk to each other less than before: for fear of disturbing, they write to each other. A publishing house in Montréal did not put the walls back up, though. It set up five small closed rooms, which everybody can book for an hour. Since then, the emails between desk neighbours have gone down by a third. The lesson is modest: for people to talk to each other, they must also be allowed to be silent.",
+  "q": "In this text, what does \"font machine arrière\" mean?",
+  "c": [
+   "They move far from the city",
+   "They go back on their decision",
+   "They buy new machines",
+   "They work more slowly"
+  ]
+ },
+ "R9-030": {
+  "x": "\"I work better under pressure\": who has never said this sentence the day before an exam? A team of researchers wanted to know if it was true. Two groups of students received the same assignment, the first three weeks before the due date, the second two days before. The second group claimed that it had been more efficient. The markers did not agree: its texts were shorter and had more mistakes. So where does this impression come from? According to the researchers, we confuse speed and quality. A little stress helps you to start, they conclude, but it never replaces the time that it takes to read your text again.",
+  "q": "What did this study show?",
+  "c": [
+   "Students in a hurry write better texts",
+   "Stress always keeps you from starting",
+   "Three weeks are not enough for an assignment",
+   "Working fast gives a false impression"
+  ]
+ },
+ "R9-031": {
+  "x": "With our site, you rent your car to people in your neighbourhood when you are not using it. You set the price and the days yourself. The insurance is included during the rental, but it covers neither fines nor the inside of the vehicle: so take photos before each departure. We keep a quarter of the amount, and you receive the rest within five days. A driver can cancel for free until noon the day before. If they cancel later, they pay half of the price, and this amount is entirely yours. As for you, after three cancellations in the same year, your ad is removed from the site.",
+  "q": "A driver cancels on the morning of the rental. What does the owner receive?",
+  "c": [
+   "Half of the price",
+   "Nothing at all",
+   "Three quarters of the price",
+   "The whole price"
+  ]
+ },
+ "R9-032": {
+  "x": "My grandmother never told me that she spoke another language. I learned it by chance, when I was twelve, when I heard her arguing on the phone with her sister. When I asked her why she had hidden it from us, she shrugged. At school, she had been punished for three words, and she did not want that to happen to us. For years, I respected her silence. Then, last year, I signed up for a course. At Christmas, I read a card at the table that I had written myself in that language. She corrected two mistakes, in a dry voice. Then she went on talking to me in her language until dessert.",
+  "q": "How does the grandmother react to the card?",
+  "c": [
+   "She pretends not to understand",
+   "She refuses to speak that language",
+   "She is moved, but she does not say so",
+   "She gets angry and leaves the table"
+  ]
+ }
+}
