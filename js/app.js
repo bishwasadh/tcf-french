@@ -312,10 +312,23 @@ function lists() {
   const lastOf = id => { const r = roundsOf(id).pop(); return r ? `Last time ${r.r} of ${r.of} right` : ''; };
   const FACE = { answer: ['hello', 'teal'], pairs: ['ear', 'sun'], dictation: ['pen', 'blue'], firsttext: ['desk', 'pink'], repeat: ['again', 'leaf'] };
   const tool = id => { const t = TOOLS.find(x => x.id === id); return row('#/' + id, FACE[id] || ['ear', 'teal'], t.name, lastOf(id) || t.sub, t.k); };
+  // Speaking, in the order of the exam: about yourself (task 1), asking (task 2), your opinion (task 3), then the rest. The Library shows all of it, the Tests page a part.
+  const SP = {
+    about: row('#/about', ['wave', 'teal'], 'Talk about yourself', aboutsDone() ? `${aboutsDone()} of ${abouts().length} answers ready` : 'Your own answers for speaking task 1', 'speaking'),
+    ask: row('#/ask', ['ask', 'sun'], 'Ask out loud', asked() ? `${asked()} of ${askSets().length} done` : 'One question at a time. Like speaking task 2', 'speaking'),
+    talk: row('#/talk', ['talk', 'pink'], 'Ask and get answers', talksDone() ? `${talksDone()} of ${talkCount()} talks done` : 'You ask, the app answers. Like speaking task 2', 'speaking'),
+    opinion: row('#/opinion', ['bulb', 'blue'], 'Give your opinion', opinionsDone() ? `${opinionsDone()} of ${opinions().length} talks ready` : 'A whole talk, step by step. Like speaking task 3', 'speaking'),
+    theme: row('#/theme', ['cards', 'leaf'], 'Words by theme', themesDone() ? `${themesDone()} of ${themes().length} themes done` : '12 words, then your own talk', 'speaking'),
+    questions: row('#/questions', ['ask', 'teal'], 'Speaking questions', 'Record your answer, tasks 1, 2 and 3', 'speaking'),
+    challenge: row('#/challenge', ['stopw', 'sun'], 'One minute of talking', 'A new topic every day', 'speaking'),
+    repeat: tool('repeat'),
+    speaking: row('#/speaking', ['bubble', 'sun'], 'Speaking phrases', 'Useful sentences for the exam', 'speaking'),
+    record: row('#/record', ['mic', 'red'], 'Weekly recording', 'A longer talk, once a week', 'speaking'),
+  };
   const G = {
-    listen: tool('answer') + row('#/ladder', ['up', 'leaf'], 'Listening, step by step', climbsDone() ? `${climbsDone()} of ${climbs().length} done` : 'Slow, normal, then once only', 'listening') + tool('pairs') + row('#/scene', ['mask', 'teal'], 'Scenes in Canada', `${n('scenes')} of ${S.length} done`, 'listening') + row('#/ear', ['head', 'red'], 'Listen without looking', 'For walking, cooking or the bus', 'listening'),
+    listen: tool('answer') + row('#/ladder', ['up', 'leaf'], 'Listening, step by step', climbsDone() ? `${climbsDone()} of ${climbs().length} done` : 'Slow, normal, then once only', 'listening') + tool('pairs') + row('#/scene', ['mask', 'teal'], 'Scenes in Canada', `${n('scenes')} of ${S.length} done`, 'listening') + row('#/ear', ['bus', 'red'], 'Listen without looking', 'For walking, cooking or the bus', 'listening'),
     write: tool('dictation') + row('#/build', ['puzzle', 'red'], 'Build sentences', `${n('build')} of ${B.length} done`, 'grammar') + tool('firsttext'),
-    speak: row('#/about', ['wave', 'teal'], 'Talk about yourself', aboutsDone() ? `${aboutsDone()} of ${abouts().length} answers ready` : 'Your own answers for speaking task 1', 'speaking') + tool('repeat') + row('#/ask', ['ask', 'sun'], 'Ask out loud', asked() ? `${asked()} of ${askSets().length} done` : 'One question at a time. Like speaking task 2', 'speaking') + row('#/opinion', ['bulb', 'pink'], 'Give your opinion', opinionsDone() ? `${opinionsDone()} of ${opinions().length} talks ready` : 'A whole talk, step by step. Like speaking task 3', 'speaking') + row('#/challenge', ['stopw', 'sun'], 'One minute of talking', 'A new topic every day', 'speaking'),
+    speak: Object.values(SP).join(''),
     test: row('#/exam', ['bulb', 'sand'], 'The exam in plain words', 'What happens, what to bring, the score you need', 'extra') + row('#/quicktest', ['stopw', 'sun'], 'Short timed test', lastOf('test') || '12 questions in 15 minutes', 'mock') + row('#/mock', ['exam', 'sand'], 'Full mock test', 'Real TCF Canada times, result as NCLC level', 'mock') + row('#/timed', ['timer', 'pink'], 'Timed writing and speaking', 'One task with the clock', 'mock') + row('#/placement', ['pin', 'teal'], 'Find your starting level', 'About 15 minutes', 'mock'),
   };
   const R = {
@@ -326,7 +339,7 @@ function lists() {
     listen: row('#/listening', ['head', 'sun'], 'Listening questions', `${doneL} of ${C.listening.length} done`, 'listening') + row('#/recordings', ['radio', 'blue'], 'Long recordings', recordingsDone() ? `${recordingsDone()} of ${recordings().length} done` : 'As long as in the exam: 40 to 80 seconds', 'listening'),
     read: row('#/reading', ['news', 'sand'], 'Reading questions', `${doneR} of ${C.reading.length} done`, 'reading') + row('#/long', ['look', 'teal'], 'Long texts', longDone() ? `${longDone()} of ${longTexts().length} read` : 'As long as in the exam, with the proof for each answer', 'reading'),
     write: row('#/writing', ['pen', 'blue'], 'Exam writing', `The three tasks. ${guidesDone()} of ${guides().length} written step by step`, 'writing') + row('#/mistakes', ['look', 'pink'], 'Mistake notebook', `${openMistakes()} to fix`, 'writing'),
-    speak: row('#/theme', ['cards', 'pink'], 'Words by theme', themesDone() ? `${themesDone()} of ${themes().length} themes done` : '12 words, then your own talk', 'speaking') + row('#/talk', ['talk', 'pink'], 'Ask and get answers', talksDone() ? `${talksDone()} of ${talkCount()} talks done` : 'You ask, the app answers. Like speaking task 2', 'speaking') + row('#/questions', ['ask', 'teal'], 'Speaking questions', 'Record your answer, tasks 1, 2 and 3', 'speaking') + row('#/speaking', ['bubble', 'sun'], 'Speaking phrases', 'Useful sentences for the exam', 'speaking') + row('#/record', ['mic', 'red'], 'Weekly recording', 'A longer talk, once a week', 'speaking'),
+    speak: ['about', 'talk', 'opinion', 'questions', 'theme', 'speaking', 'record'].map(x => SP[x]).join(''),
     real: row('#/real', ['radio', 'sand'], 'Real French', 'Free radio, TV, podcasts and practice sites', 'extra'),
   };
   return { st, miss, G, R, lastOf, group: (t, h) => (h ? `<section class="group"><h3>${t}</h3><ul class="rows">${h}</ul></section>` : '') };
@@ -346,7 +359,7 @@ function screenPractice() {
     ${shelf('grammar', ['blocks', 'leaf'], 'Grammar', `${C.v2.grammar?.lessons.length || 0} lessons, and drills`, R.grammar)}
     ${shelf('listen', ['head', 'sun'], 'Listen and read', `${climbs().length + N('scenes') + longTexts().length + recordings().length} lessons, ${C.listening.length + C.reading.length} questions`, G.listen + R.listen + R.read + R.real)}
     ${shelf('write', ['pen', 'blue'], 'Write', `${N('blocks')} sentence lessons, ${texts.length + guides().length + C.writing.tasks.reduce((a, t) => a + t.prompts.length, 0)} texts`, G.write + R.write)}
-    ${shelf('speak', ['mic', 'pink'], 'Speak', `${abouts().length + askSets().length + opinions().length + themes().length + talkCount()} lessons, all when you want to`, G.speak + R.speak)}
+    ${shelf('speak', ['mic', 'pink'], 'Speak', `${abouts().length + askSets().length + opinions().length + themes().length + talkCount()} lessons, for all three speaking tasks`, G.speak)}
     ${shelf('test', ['exam', 'sand'], 'Test yourself', `${C.mocks.length} full mock tests, short tests`, G.test)}</div>`, { tab: 'today' });
   document.querySelectorAll('.shelf').forEach(d => d.addEventListener('toggle', () => {
     try { if (d.open) sessionStorage.setItem('tcf-french-shelf', d.dataset.shelf); else if (sessionStorage.getItem('tcf-french-shelf') === d.dataset.shelf) sessionStorage.removeItem('tcf-french-shelf'); } catch { }
@@ -359,7 +372,7 @@ function screenTests() {
     exam: ['#/exam', ['desk', ['bulb', 200, 128, 1.7]], 'The exam in plain words', 'What happens, what to bring, the score you need', 'Read it'],
     mock: ['#/mock', ['desk', ['exam', 176, 140, 1.7], ['stopw', 304, 106, .9]], 'Full mock test', 'All four parts with the real TCF Canada times. Your result comes as an NCLC level', 'Open the mock tests'],
     quick: ['#/quicktest', [['flat', 'sun'], ['stopw', 200, 152, 1.9]], 'Short timed test', lastOf('test') || '12 questions, 15 minutes'],
-    timed: ['#/timed', [['flat', 'pink'], ['timer', 200, 152, 1.9]], 'Timed writing and speaking', 'One task with the clock'],
+    timed: ['#/timed', [['flat', 'pink'], ['pen', 142, 146, 1.4], ['mic', 268, 156, 1.35]], 'Timed writing and speaking', 'One task with the clock'],
     level: ['#/placement', [['flat', 'teal'], ['pin', 200, 152, 1.9]], 'Find your starting level', 'About 15 minutes'],
   };
   const top = st === 0 ? 'exam' : st === 2 && !state.placement ? 'level' : 'mock', [href, spec, name, sub, go] = T[top], rest = ['quick', 'mock', 'timed', 'exam', 'level'].filter(k => k !== top);

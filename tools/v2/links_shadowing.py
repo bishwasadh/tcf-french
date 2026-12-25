@@ -8,17 +8,17 @@ CHECKED = '2026-12-21'
 RFI = 'https://francaisfacile.rfi.fr/fr/podcasts/journal-en-fran%C3%A7ais-facile/'
 
 links = [
- ('rfi-jeff', 'listening', 'RFI – Journal en français facile', RFI, 'World news in slow, clear French every day (10 min), with the full transcript.', True, False),
+ ('rfi-jeff', 'listening', 'RFI, Journal en français facile', RFI, 'World news in slow, clear French every day (10 min), with the full transcript.', True, False),
  ('francolab', 'listening', 'Francolab (TV5+)', 'https://www.tv5plus.ca/francolab', 'Short Canadian videos by level, each with a transcript and vocabulary sheet.', True, False),
- ('ohdio', 'listening', 'OHdio – Radio-Canada', 'https://ici.radio-canada.ca/ohdio', 'Quebec and Canadian radio and podcasts, live and on demand.', True, False),
+ ('ohdio', 'listening', 'OHdio, by Radio-Canada', 'https://ici.radio-canada.ca/ohdio', 'Quebec and Canadian radio and podcasts, live and on demand.', True, False),
  ('rc-info', 'reading', 'Radio-Canada Info', 'https://ici.radio-canada.ca/info', 'Canadian news in French. Read one short article a day.', True, False),
  ('mauril', 'speaking', 'Mauril (CBC/Radio-Canada)', 'https://mauril.ca/', 'Free app with real CBC/Radio-Canada clips and speaking exercises.', True, False),
  ('languagetool', 'writing', 'LanguageTool', 'https://languagetool.org/fr', 'Free grammar and spelling checker (the app uses it for "Check my writing").', True, False),
  ('oqlf', 'writing', 'Vitrine linguistique (OQLF)', 'https://vitrinelinguistique.oqlf.gouv.qc.ca/', 'Quebec office of the French language: grammar answers and correct words.', True, False),
- ('fei-tcf', 'tests', 'TCF Canada – France Éducation international', 'https://www.france-education-international.fr/test/tcf-canada', 'Official TCF Canada page: test parts, sample tasks, how to register.', True, False),
- ('fei-samples', 'tests', 'Official sample tests – France Éducation international', 'https://www.france-education-international.fr/en/test/exemples-epreuves-tcf', 'Examples of all four parts, from the people who make the exam.', True, False),
- ('tv5-tcf', 'tests', 'TV5MONDE – practice for the TCF', 'https://apprendre.tv5monde.com/fr/tcf', 'Practice made together with the exam team: 40 questions without a clock, or 80 with one. Not made for TCF Canada only.', True, False),
- ('ircc-tests', 'tests', 'IRCC – Language test results', 'https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/language-test.html', 'Government of Canada page on accepted tests and NCLC/CLB levels.', True, False),
+ ('fei-tcf', 'tests', 'TCF Canada, by France Éducation international', 'https://www.france-education-international.fr/test/tcf-canada', 'Official TCF Canada page: test parts, sample tasks, how to register.', True, False),
+ ('fei-samples', 'tests', 'Official sample tests, by France Éducation international', 'https://www.france-education-international.fr/en/test/exemples-epreuves-tcf', 'Examples of all four parts, from the people who make the exam.', True, False),
+ ('tv5-tcf', 'tests', 'TV5MONDE, practice for the TCF', 'https://apprendre.tv5monde.com/fr/tcf', 'Practice made together with the exam team: 40 questions without a clock, or 80 with one. Not made for TCF Canada only.', True, False),
+ ('ircc-tests', 'tests', 'IRCC, language test results', 'https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/language-test.html', 'Government of Canada page on accepted tests and NCLC/CLB levels.', True, False),
  ('usito', 'words', 'Usito', 'https://usito.usherbrooke.ca/', 'Quebec French dictionary (Université de Sherbrooke).', True, False),
  ('wordreference', 'words', 'WordReference French–English', 'https://www.wordreference.com/fren/', 'French–English dictionary with example phrases and a forum.', True, False),
 ]
