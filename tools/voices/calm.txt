@@ -1,2 +1,2 @@
 all
---minutes 200 --takes 9
+--minutes 170 --takes 10 --seed 900

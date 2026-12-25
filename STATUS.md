@@ -2,6 +2,33 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.99.0 (2026-12-25): pictures that stand somewhere, and Home, Tests and Progress laid out new
+- **Pictures stand somewhere now.** Behind nearly every thing there were the same three round shapes, and side by side that looked like a template. `js/art-sets.js` has eight places (a room, a tiled wall, stripes, light through a window, an arch, hills, snow, a round light), each with a floor and a shadow. The name of the thing decides which one it gets, so it is always the same. What belongs outside stands outside.
+- **A grammar word stands where words stand in a city:** on a street sign, a blackboard, a string of flags, a cinema, the front of a bus, or somebody says it. Before, it was always the same white tile. `wordPlace()` chooses.
+- Listening and talking: the people stand at a table with light behind them, bigger than before and not in circles.
+- **Home:** up to three things to do lie side by side and are swiped like the pictures of a post; dots, arrow keys and the picture that moves a little slower than its card. Each card says where it belongs. Before, "Words to review" stood under "About me, Stop 25 of 32". The list below goes on after them.
+- **Tests:** on top the exam as one line, each part as long as it takes, with your level when there is one. Then the five tests in a row that slides, then "Practise one part" with four buttons. It was about 20 rows of the same weight. Every link of before is on the page, and two more: "Listening, step by step" and "The first questions of the exam".
+- **Progress:** the study time of the last 14 days as columns with the average, the long explanation behind "How far is that?", and the newest words in one row that slides (it was six rows of tiles).
+- New test `looks.mjs` (cards, tests, columns), more in `pictures.mjs`. `ofall` is a new name in `classes.mjs`.
+
+## v5.98.0 (2026-12-25): longer sounds, and the last quick sentences
+- 167 more sentences of the man and 111 of the woman at a calm pace; each one was also checked for swallowed sounds with `tools/voices/clearer.py`.
+- Longer single sounds: woman é, u, ku, ache, erre (0.7 to 1.5 s); man é, è, u, on, erre (0.7 to 1.4 s). All are heard exactly right by `heard()`.
+- Still short or missing as a long sound: woman in, an, on, è, oi, o; man ou, i, ku; both eu. The short clip, the real person or the other voice plays there.
+- `voices.json` may point to `../exam/`: these files are shared, so the packing tools never delete them.
+- Checked by computer only. No French person has listened.
+
+## v5.97.0 (2026-12-25): a day as long as the learner wants, from the first week on
+Found on a walk through day 1, 7, 30 and 45 of the way (a made-up learner played 45 days of the plan).
+- **The beginner course follows "Time for French each day", too.** It ended every day after 3 stops, about 20 minutes, also with 2 hours chosen, so the course took more than six weeks. Now a stop counts as ten minutes: 30 minutes are 3 stops, 1 hour 6, 2 hours 12 (`goal()` in `js/road.js`). Three stops still keep the row of days (`DAY`). Home says how the day is set and where to change it.
+- **Once a day a lesson from before comes back for the ears only** ("Listen without looking"), the oldest one first, when the day has an hour or more. It counts as a stop. Its last page, and the last page of the word cards, lead on along the path now.
+- **A new part says what is different.** For three days after the beginner course, and after the first practice, a short note on the home screen (`newPart`).
+- **Weekends.** The full training had a full mock test every weekend from its first week on. There are five, so they were used up before they could help. Someone who started from zero gets one every fourth weekend now, after twelve weeks every second one; the other weekends are study days with one short task against the clock. Whoever chose the full plan from the start keeps one every weekend. Every test opens at any time, as before.
+- **Grammar in the plan** starts with what the beginner course has not taught (17 lessons such as "A masculine noun: un" come last now, as a review: `TAUGHT` in `js/grammar.js`; the list keeps its order), and with two hours a day there is one every day. The past tense comes about three weeks after the course instead of three months.
+- In the plan "Step by step" is called "Listening" or "Reading" now, because both stood there with the same name.
+- **Sync:** when the connection is bad, the browser may answer with what it remembers of the account, and that may be old. Such an answer is not used any more (`fromCache` in `once()`). Thank you, Project: without the check an old answer could write over newer progress in the account; the test shows it.
+- New test `pace.mjs`; `sync.mjs` has the old answer. No lesson, text, question or saved progress was changed.
+
 ## v5.96.0 (2026-12-25): low lines are easier to tap
 - "Tip", "Model text", "Model answer", "What does it mean?", the templates for writing and the small links under an explanation were 22 to 35 px high, too low for a finger. The area to tap is 44 px or a little less now; the look is the same, only the templates stand a little further apart.
 - Test: `tools/tests/readable.py` opens about 120 kinds of pages on the smallest iPhone and in evening mode, also with an answer on the screen. It looks for pale text, tiny text, cut words, pages that slide sideways, and buttons that are too small or have no name. Apart from the low lines it found nothing to repair.

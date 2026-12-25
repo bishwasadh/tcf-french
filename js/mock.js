@@ -459,7 +459,7 @@ function timedWriting(id) {
   const write = () => {
     exam(true); let over = false;
     const finish = () => { if (over) return; over = true; T.off(); exam(false); const n = wc(R.text);
-      if (n) { keepText({ task: id, prompt: p.id, text: R.text, words: n }); bump('writing'); } if (save()) localStorage.removeItem(TK); after(R.text, Date.now() >= R.end); };
+      if (n) { keepText({ task: id, prompt: p.id, text: R.text, words: n }); bump('writing'); bump('timed'); } if (save()) localStorage.removeItem(TK); after(R.text, Date.now() >= R.end); };
     render(task.short, `${head(`${task.min} to ${task.max} words`)}<p class="tapfr" lang="fr">${esc(p.fr)}</p>${accentBar()}<textarea id="txt" class="tall" lang="fr" spellcheck="false" autocorrect="off" autocomplete="off" aria-label="Your text">${esc(R.text)}</textarea><div class="counter" id="cnt"></div>
       <div class="navrow"><button id="quit">Stop</button><button class="primary grow" id="fin">I have finished</button></div>`, NOBACK);
     const T = clock('#timer', () => R.end, () => mins * 60, 60, finish), ta = $('#txt'), upd = () => { const n = wc(ta.value); $('#cnt').textContent = words(n, task); $('#cnt').className = wordCls(n, task); };
@@ -493,7 +493,7 @@ function timedSpeaking(n, theme) {          // theme: only the questions of this
       speakRun({ title: `Speaking ${n}`, phases, tasks: [t], kind: 'ask', english: true, more: n === 1, foot: '<p class="center small"><button class="ghost small" id="quit">Stop, do not save</button></p>', pos: () => p, move: x => { p = x; }, saved: (_, id) => { recId = id; }, done: after }); };
   };
   const after = () => {
-    exam(false); bump('speaking'); dayRec(); save();
+    exam(false); bump('speaking'); bump('timed'); dayRec(); save();
     render(`Speaking ${n}`, `<section class="lead"><h2>Listen to yourself</h2><p>Listen once. Then check which words were clear.</p></section><section class="card"><p class="tapfr" lang="fr">${esc(t.fr)}</p><div data-rec="${esc(recId)}"></div>${speedHtml({ voice: false })}</section>
       <section class="card"><b>Check it yourself</b>${checks(SPEAK_CHECK[n - 1])}</section>${answerHtml(n === 3 ? t.fr : n === 2 ? `role ${ROLE.findIndex(r => r[0] === t.fr) + 1}` : 'm1 s1', AFTER)}<div class="navrow"><button id="again">Try again</button><a class="btn primary grow" href="#/mock">Finish</a></div>`, HUB);
     fillRecordings([phases[phases.length - 1].secs]); wireAnswers(); $('#again').onclick = intro;

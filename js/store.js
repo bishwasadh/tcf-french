@@ -299,7 +299,9 @@ function same(a, b, top = true) {
 }
 const inTime = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('no answer')), ms))]);      // a phone that slept may never get one
 async function once() {
-  const { m, db } = await fb(), ref = m.doc(db, 'users', sync.user.uid), snap = await m.getDoc(ref), text = snap.exists() ? snap.data().state : '';
+  const { m, db } = await fb(), ref = m.doc(db, 'users', sync.user.uid), snap = await m.getDoc(ref), from = snap.metadata;
+  if (from?.fromCache || from?.hasPendingWrites) throw new Error('not the answer of the account');      // on a bad connection the browser may answer with what it remembers: that may be old, so nothing is joined or written
+  const text = snap.exists() ? snap.data().state : '';
   if (text && text !== known) { const s = JSON.parse(text); waiting = waiting ? merge(s, waiting) : s; }      // unreadable: stop here, never write over it
   const at = state.updatedAt, { json, left } = forCloud(waiting ? merge(state, waiting) : state); sync.onlyHere = left;
   if (!text || !same(JSON.parse(json), JSON.parse(text))) { await m.setDoc(ref, { state: json, updatedAt: Math.max(at || 0, waiting?.updatedAt || 0) }); known = json; } else known = text;

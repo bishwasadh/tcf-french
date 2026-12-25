@@ -1,7 +1,7 @@
 // Where the learner is on the path. Someone starting from zero moves through three steps:
 //   0  "Start from zero" course (alphabet, sounds, first words, first sentences)
 //   1  First practice: only A1 questions, short grammar, repeat-after-me
-//   2  Full TCF plan: all levels, speaking, writing, weekly mock tests
+//   2  Full TCF plan: all levels, speaking, writing, full mock tests (planFor in app.js says when)
 // state.path: null or 'zero' = start from zero · 'some' = already knows some French (goes straight to step 2).
 import { state, save, today } from './store.js';
 import { C } from './content.js';
