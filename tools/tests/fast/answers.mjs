@@ -36,4 +36,20 @@ await p.go('#/questions/travel/task2'); ok(!$('.oneway'), 'not for task 2');
 const w = await boot({ st: state(41, { createdAt: new Date(Date.now() - 15 * 864e5).toISOString().slice(0, 10) }), local: { 'tcf-french-hello': '1' } });
 await w.go('#/record'); await w.until('.oneway', 3000, 'the answer under the question of the week'); ok(true, 'the question of the week has an answer too');
 ok(!w.errs.length && !p.errs.length, 'no errors ' + [...w.errs, ...p.errs].join(' ')); w.close(); p.close();
+// The tests: after a mock test every writing and speaking task has its own answer, and so has a role-play with the clock.
+{
+  const X = J('answers').tests, done = {}; for (let n = 1; n < 6; n++) done['A' + n] = { mockId: 'mock-' + n, date: '2026-12-25', wDone: true, sDone: true, wTexts: ['Bonjour Marc, je suis malade.', '', ''], sRecs: ['', '', ''] };
+  const m = await boot({ st: state(41, { mocks: done, settings: { teacher: 'device', theme: 'auto', rate: .9 } }), local: { 'tcf-french-hello': '1' } }), miss = [];
+  for (let n = 1; n < 6; n++) for (const [part, c] of [['writing', 'w'], ['speaking', 's']]) {
+    await m.go(`#/mockscore/A${n}/${part}`); await m.until('.oneway', 3000, 'the answers of test ' + n);
+    const D = m.$$('.oneway'); if (D.length !== 3 || D.some(d => d.open)) miss.push(`test ${n} ${part}: three closed answers`);
+    for (const [k, d] of D.entries()) {
+      d.open = true; d.dispatchEvent(new m.W.Event('toggle')); await m.until(() => d.querySelector('.tapfr'), 3000, 'an answer');
+      if ([...d.querySelectorAll('.tapfr')].map(x => flat(x.textContent)).join('|') !== X[`m${n} ${c}${k + 1}`].map(x => flat(x[0])).join('|')) miss.push(`test ${n} ${part} ${k + 1}: another text`);
+      if (!!d.querySelector('[data-all]') !== (c === 's')) miss.push(`test ${n} ${part}: only the spoken ones have "Listen"`);
+    }
+  }
+  ok(!miss.length, 'mock tests: 30 tasks, each with its own answer ' + miss.slice(0, 3).join(' / ')); ok(!m.errs.length, 'no errors ' + m.errs.join(' ')); m.close();
+  const src = fs.readFileSync(ROOT + '/js/mock.js', 'utf8'), roles = src.slice(src.indexOf('const ROLE = ['), src.indexOf('const SPK =')).split('\n').filter(l => /^ {2}\[/.test(l)).length; ok(roles === 8 && Object.keys(X).filter(k => k.startsWith('role')).length === 8, 'every role-play with the clock has its questions');
+}
 console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(bad ? 1 : 0);

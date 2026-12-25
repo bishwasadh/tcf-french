@@ -32,6 +32,7 @@ ok(n === 120 && !hit.length, `${n} examples keep all the rules ${hit.slice(0, 12
 const G = J('v2/write').guides.filter(g => examRules(g.parts.map(x => x.fr).join('\n'), { id: g.task }, { task: [g.fr, ...g.docs.map(d => d[0])].join(' . ') }).some(x => x.ok !== true)); ok(!G.length, 'and the twelve guided texts ' + G.map(g => g.id));
 ok(copied("J'habite à Oshawa, près du lac", "Dites où vous habitez : j’habite à oshawa près du lac", 5)[0]?.n === 6, 'capital letters, commas and the two kinds of apostrophe make no difference');
 ok(!copied('un deux trois quatre', 'un deux trois quatre', 5).length && copied('a b c d e x a b c d e', 'a b c d e', 5).length === 2, 'four words are fine, and two copied parts are both found');
+const MA = J('v2/answers').tests, off = []; for (let n = 1; n < 6; n++) J('mock-' + n).writing.forEach((q, k) => { const R = examRules(MA[`m${n} w${k + 1}`].map(x => x[0]).join('\n'), { ...q, id: q.task }, { task: q.fr }).filter(x => x.ok !== true); if (R.length) off.push(`m${n} w${k + 1}: ${R.map(x => x.text).join(' / ')}`); }); ok(!off.length, 'and the possible answers for the mock tests ' + off.join(' | '));
 const tips = examRules('Je veux te parler de mon travail. '.repeat(10), W.tasks[0], {}).filter(x => x.ok === null); ok(tips.length === 2, 'a message without hello and goodbye: two tips'); ok(examRules('Le télétravail est bien. '.repeat(35), W.tasks[2], {}).filter(x => x.ok === null).length === 2, 'task 3 without the two sides and an opinion: two tips');
 ok(!examRules('', W.tasks[0]).length, 'nothing written: no box');
 

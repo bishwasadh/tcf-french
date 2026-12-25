@@ -204,28 +204,28 @@ export const keepFlow = f => { if (f.mark) { saveRound('speak', f.mark, 20, { ra
 // Questions like the ones in the exam. Task 1 comes with English, because it is the first one a beginner can do.
 export const TASK1 = [['Présentez-vous.', 'Introduce yourself.'], ['Parlez-moi de votre famille.', 'Tell me about your family.'], ['Que faites-vous dans la vie ?', 'What do you do for a living?'], ['Où habitez-vous ? Aimez-vous votre quartier ?', 'Where do you live? Do you like your neighbourhood?'],
   ['Qu\'est-ce que vous aimez faire la fin de semaine ?', 'What do you like to do on the weekend?'], ['Pourquoi apprenez-vous le français ?', 'Why are you learning French?'], ['Racontez une journée normale.', 'Describe a normal day.'], ['Quels sont vos projets au Canada ?', 'What are your plans in Canada?']];
-// One possible answer for every question of speaking task 3 (data/v2/answers.json, read when somebody opens it): opinion, two reasons, the other side, the end.
+// Possible answers (data/v2/answers.json, read when somebody opens one). q = a question of speaking task 3 (opinion, two reasons, the other side, the end),
+// or a task of the tests: "m1 w1" (mock test 1, writing task 1), "m1 s2", "role 3" (role-play with the clock).
 let answers = null;
-const PARTS = ['Your opinion', 'A first reason', 'A second reason', 'The other side', 'The end'];
-const answerAt = q => { for (const t of C.v2['question-bank']?.topics || []) { const k = t.task3.indexOf(q); if (k >= 0) return [t.id, k]; } return null; };
-const answerHtml = q => (answerAt(q) ? `<details class="card oneway"><summary>One possible answer</summary><p class="small muted">Try it yourself first. Then read this one, and take what you like.</p><div class="noen"></div></details>` : '');
-function wireAnswer(q) {
-  const D = $('.oneway'); if (!D) return;
-  const box = D.lastElementChild; let on = false;
+const PARTS = ['Your opinion', 'A first reason', 'A second reason', 'The other side', 'The end'], TEST = /^(m\d [ws]\d|role \d)$/;
+const answerAt = q => { if (TEST.test(q)) return [q]; for (const t of C.v2['question-bank']?.topics || []) { const k = t.task3.indexOf(q); if (k >= 0) return [t.id, k]; } return null; };
+export const answerHtml = (q, tip = 'Try it yourself first. Then read this one, and take what you like.') => (answerAt(q) ? `<details class="card oneway" data-q="${esc(q)}"><summary>One possible answer</summary><p class="small muted">${tip}</p><div class="noen"></div></details>` : '');
+export const wireAnswers = () => view().querySelectorAll('.oneway').forEach(D => {
+  const box = D.lastElementChild, q = D.dataset.q, [t, k] = answerAt(q); let on = false;
   D.ontoggle = async () => {
     if (!D.open || box.children.length) return;
-    try { answers ||= (await (await fetch('data/v2/answers.json')).json()).topics; } catch { }
-    const [t, k] = answerAt(q), L = answers?.[t]?.[k]; if (!L) { box.innerHTML = '<p class="note">It could not be loaded. Close it and open it again when you are online.</p>'; D.addEventListener('toggle', () => { box.innerHTML = ''; }, { once: true }); return; }
-    box.innerHTML = `<div class="mtext">${L.map(([fr, en], i) => `<p class="small muted">${PARTS[i]}</p><p class="tapfr" lang="fr">${esc(fr)}</p><p class="small muted en">${esc(en)}</p>`).join('')}</div><div class="row hearrow"><button data-all>🔊 Listen</button><button data-en aria-pressed="false">Show English</button></div>`;
+    try { answers ||= await (await fetch('data/v2/answers.json')).json(); } catch { }
+    const L = k === undefined ? answers?.tests?.[t] : answers?.topics?.[t]?.[k]; if (!L) { box.innerHTML = '<p class="note">It could not be loaded. Close it and open it again when you are online.</p>'; D.addEventListener('toggle', () => { box.innerHTML = ''; }, { once: true }); return; }
+    box.innerHTML = `<div class="mtext">${L.map(([fr, en], i) => `${k === undefined ? '' : `<p class="small muted">${PARTS[i]}</p>`}<p class="tapfr" lang="fr">${esc(fr)}</p>${fr === en ? '' : `<p class="small muted en">${esc(en)}</p>`}`).join('')}</div><div class="row hearrow">${/ w\d$/.test(t) ? '' : '<button data-all>🔊 Listen</button>'}<button data-en aria-pressed="false">Show English</button></div>`;
     const all = box.querySelector('[data-all]'), en = box.querySelector('[data-en]'), P = box.querySelectorAll('.tapfr');
     en.onclick = () => { const off = box.classList.toggle('noen'); en.textContent = off ? 'Show English' : 'Hide English'; en.setAttribute('aria-pressed', !off); };
-    all.onclick = async () => {
+    if (all) all.onclick = async () => {
       if (on) { stop(); return; }
       on = true; all.textContent = '■ Stop'; await speakRow(L.map(([fr], i) => ({ fr, k: i, gap: 350 })), { rate: rate(), onItem: i => P.forEach((p, n) => p.classList.toggle('now', n === i)) });
       on = false; P.forEach(p => p.classList.remove('now')); if (all.isConnected) all.textContent = '🔊 Listen';
     };
   };
-}
+});
 
 export function screenQuestions(topicId, task) {
   const T = C.v2['question-bank']?.topics || [];
@@ -245,7 +245,7 @@ export function screenQuestions(topicId, task) {
         <div class="row hearrow"><button id="hear">🔊 Listen</button><button id="tm">${end ? '■ Stop the timer' : '▶ Start the timer'}</button></div>${speedHtml()}
         <p class="small muted"><span class="timer" id="clock">${fmtTime(end ? (end - Date.now()) / 1000 : limit)}</span> ${INFO[1]}</p><span class="tline" id="tl" style="--d:${limit}s"><i></i></span><div id="rb"></div></section>${task === 'task3' ? answerHtml(q) : ''}${task === 'task1' && C.v2.about ? '<a class="btn wide" href="#/about">Build your own answers, step by step</a>' : ''}${task === 'task2' && C.v2.talks ? '<a class="btn wide" href="#/talk">Practise with answers: you ask, the app replies</a>' : ''}${task === 'task3' && C.v2.opinion ? '<a class="btn wide" href="#/opinion">Build a whole talk, step by step</a>' : ''}${task === 'task3' && hasTheme(topic.id) ? `<a class="btn wide" href="#/theme/${esc(topic.id)}">${state.zero['t-' + topic.id] ? 'The words of this theme' : 'First learn 12 words for this theme'}</a>` : ''}
       <div class="navrow"><button id="cp" aria-label="Copy for a Claude voice call">📋 For Claude</button><button class="primary grow" id="nx">Next question</button></div>`, { back: '#/practice', tab: 'practice' });
-    wireTabs(); off = recordBox($('#rb'), { kind: 'ask', prompt: q, max: limit, onSaved: () => { dayRec(); bump('speaking'); save(); }, onMark: keepFlow }); wireAnswer(q);
+    wireTabs(); off = recordBox($('#rb'), { kind: 'ask', prompt: q, max: limit, onSaved: () => { dayRec(); bump('speaking'); save(); }, onMark: keepFlow }); wireAnswers();
     $('#hear').onclick = () => { stop(); speak(q, { rate: rate() }); };
     if ($('#tp')) $('#tp').onchange = e => { location.hash = `#/questions/${e.target.value}/${task}`; };
     view().querySelectorAll('[data-task]').forEach(b => b.onclick = () => { location.hash = `#/questions/${topic.id}/${b.dataset.task}`; });
@@ -289,7 +289,7 @@ export async function screenRecord() {
         <div class="small muted">Latest: ${niceDay(last.date)}, ${fmtTime(last.secs)}</div><audio controls preload="none" src="${url(last)}"></audio></div>` : ''}
       ${recs.length ? `<div class="card"><b>All recordings (${recs.length})</b><ul class="list">${recs.slice().reverse().map(r => `<li><div class="spread small"><span>${niceDay(r.date)}, ${fmtTime(r.secs)}</span><button class="ghost" data-del="${esc(r.id)}" aria-label="Delete">🗑</button></div><div class="small muted" lang="fr">${esc(r.prompt)}</div><audio controls preload="none" src="${url(r)}"></audio></li>`).join('')}</ul></div>` : ''}
       <p class="small muted">🔒 Recordings stay on this device only. They are not synced to your other devices and are not in backups.</p>`, { back: '#/practice', tab: 'practice' });
-    wireTabs(); wireAnswer(p.q);
+    wireTabs(); wireAnswers();
     const rb = $('#rec'); if (rb) rb.onclick = async () => {
       err = '';
       try { recorder = await REC.start(); t0 = Date.now(); draw(); tick = setInterval(() => { const c = $('#clock'); if (c) c.textContent = fmtTime((Date.now() - t0) / 1000); }, 500); }

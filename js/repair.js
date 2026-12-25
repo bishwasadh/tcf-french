@@ -61,7 +61,7 @@ const lesson = x => [choose(x, x.s[0]), ...shuffle([judge(x, x.s[1], Math.random
 function mixed() {
   const did = repairs().filter(x => state.zero[x.id]), pool = did.length >= 3 ? did : repairs(), weak = x => (state.zero[x.id] ? state.zero[x.id].right / state.zero[x.id].of : 1), L = shuffle(pool).sort((a, b) => weak(a) - weak(b));
   const kinds = shuffle([tap, tap, tap, write, write, write, choose, (x, s) => judge(x, s, true), (x, s) => judge(x, s, false), null]), used = new Set();
-  return shuffle(kinds).map((make, i) => { const x = L[i % L.length], S = make ? x.s.filter(s => 'w' in s && !used.has(s)) : [x.s[3]], s = S.length ? pick(S) : x.s[3]; used.add(s); return 'w' in s ? make(x, s) : judge(x, s, false); });
+  return shuffle(kinds).map((make, i) => { const x = L[i % L.length], S = make ? x.s.filter(s => 'w' in s && !used.has(s)) : [x.s[3]], s = S.length ? pick(S) : x.s[3]; used.add(s); return 'w' in s ? make(x, s) : judge(x, s, false); }).sort((a, b) => (a.kind === 'type') - (b.kind === 'type'));      // the three to write come last
 }
 // Capital letters, the final point, spaces and the kind of apostrophe do not count. A missing accent is pointed out, unless the accent is the mistake.
 export const flat = s => s.toLowerCase().replace(/[’`´]/g, "'").replace(/œ/g, 'oe').replace(/[-,]/g, ' ').replace(/\s*([?!.;:])\s*/g, '$1 ').replace(/'\s+/g, "'").replace(/\s+/g, ' ').trim().replace(/[\s.?!]+$/, ''), bare = s => flat(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '');
