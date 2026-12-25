@@ -2,11 +2,18 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.69.0 (2026-12-25): the man speaks slower
+## v5.70.0 (2026-12-25): the man speaks slower
 - 569 sentences of the man and 152 of the woman were spoken again at a calmer pace. Middle speed of the man's sentences: 22 letters a second before, 16 now, the same as the woman. Nothing is stretched: the model hears a slowed copy of the speaker first and follows that pace (`tools/voices/calm.py`, `pack_calm.py`).
 - Most of the 39 clips that a speech recogniser had heard wrong are among them. Kept as they were, because the old clip was right after all or the new take was not better: woman "ça va ?", "Elle a la grippe.", "la carte d'assurance maladie"; man "Et l'électricité ?", "Mon sac est lourd.", "Voulez-vous votre reçu ?", "avoir mal à", "Mes parents habitent à".
 - A new take went in only when the right words were heard, the single sounds were about as good as before, and noise and pitch were normal. About 110 of the man's sentences are still quick (69 over 20 letters a second).
 - Checked by computer only. No French person has listened.
+
+## v5.69.0 (2026-12-25): a possible answer for every opinion question
+- Speaking questions, part 3 (Opinion): under each of the 75 questions waits "One possible answer". It opens on a tap, after your own try: your opinion, two reasons, the other side, the end, about 60 easy words. The English is one more tap away, "Listen" reads it line by line, and every word can be tapped. The question of the week (Weekly recording) has one too.
+- Tap a word: 632 forms had no meaning ("mangez", "montagnes", "blanches"). Now every French word in the lessons, texts and questions has one.
+- Path: stops that stand next to each other no longer show the same picture (four clocks in a row, for example), and the three alphabet lessons show their own letters.
+- Library, Write: the number of lessons counts the new ones too. Four example sentences of the 960 words are better.
+- New: `tools/answers-src.txt`, `tools/build_answers.py`, `data/v2/answers.json`, `tools/tests/fast/answers.mjs`.
 
 ## v5.68.0 (2026-12-25): small repairs
 - "Better sentences" and the answers of "Typical mistakes": the small lines stand on lines of their own ("Two sentences" had stuck to the sentence).

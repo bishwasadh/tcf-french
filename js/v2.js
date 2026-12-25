@@ -3,7 +3,7 @@
 import { ding } from './ding.js';
 import { state, save, today, addDays, daysBetween, dayRec, bump } from './store.js';
 import { C } from './content.js';
-import { speak, stop, isStandalone, isIOS, safariUrl } from './speech.js';
+import { speak, speakRow, stop, isStandalone, isIOS, safariUrl } from './speech.js';
 import { nclc, nclcLabel, TARGET } from './scoring.js';
 import { $, esc, render, toast, copy, onLeave, fmtTime, niceDay, pick, shuffle, block } from './ui.js';
 import * as REC from './recorder.js';
@@ -204,6 +204,29 @@ export const keepFlow = f => { if (f.mark) { saveRound('speak', f.mark, 20, { ra
 // Questions like the ones in the exam. Task 1 comes with English, because it is the first one a beginner can do.
 export const TASK1 = [['Présentez-vous.', 'Introduce yourself.'], ['Parlez-moi de votre famille.', 'Tell me about your family.'], ['Que faites-vous dans la vie ?', 'What do you do for a living?'], ['Où habitez-vous ? Aimez-vous votre quartier ?', 'Where do you live? Do you like your neighbourhood?'],
   ['Qu\'est-ce que vous aimez faire la fin de semaine ?', 'What do you like to do on the weekend?'], ['Pourquoi apprenez-vous le français ?', 'Why are you learning French?'], ['Racontez une journée normale.', 'Describe a normal day.'], ['Quels sont vos projets au Canada ?', 'What are your plans in Canada?']];
+// One possible answer for every question of speaking task 3 (data/v2/answers.json, read when somebody opens it): opinion, two reasons, the other side, the end.
+let answers = null;
+const PARTS = ['Your opinion', 'A first reason', 'A second reason', 'The other side', 'The end'];
+const answerAt = q => { for (const t of C.v2['question-bank']?.topics || []) { const k = t.task3.indexOf(q); if (k >= 0) return [t.id, k]; } return null; };
+const answerHtml = q => (answerAt(q) ? `<details class="card oneway"><summary>One possible answer</summary><p class="small muted">Try it yourself first. Then read this one, and take what you like.</p><div class="noen"></div></details>` : '');
+function wireAnswer(q) {
+  const D = $('.oneway'); if (!D) return;
+  const box = D.lastElementChild; let on = false;
+  D.ontoggle = async () => {
+    if (!D.open || box.children.length) return;
+    try { answers ||= (await (await fetch('data/v2/answers.json')).json()).topics; } catch { }
+    const [t, k] = answerAt(q), L = answers?.[t]?.[k]; if (!L) { box.innerHTML = '<p class="note">It could not be loaded. Close it and open it again when you are online.</p>'; D.addEventListener('toggle', () => { box.innerHTML = ''; }, { once: true }); return; }
+    box.innerHTML = `<div class="mtext">${L.map(([fr, en], i) => `<p class="small muted">${PARTS[i]}</p><p class="tapfr" lang="fr">${esc(fr)}</p><p class="small muted en">${esc(en)}</p>`).join('')}</div><div class="row hearrow"><button data-all>🔊 Listen</button><button data-en aria-pressed="false">Show English</button></div>`;
+    const all = box.querySelector('[data-all]'), en = box.querySelector('[data-en]'), P = box.querySelectorAll('.tapfr');
+    en.onclick = () => { const off = box.classList.toggle('noen'); en.textContent = off ? 'Show English' : 'Hide English'; en.setAttribute('aria-pressed', !off); };
+    all.onclick = async () => {
+      if (on) { stop(); return; }
+      on = true; all.textContent = '■ Stop'; await speakRow(L.map(([fr], i) => ({ fr, k: i, gap: 350 })), { rate: rate(), onItem: i => P.forEach((p, n) => p.classList.toggle('now', n === i)) });
+      on = false; P.forEach(p => p.classList.remove('now')); if (all.isConnected) all.textContent = '🔊 Listen';
+    };
+  };
+}
+
 export function screenQuestions(topicId, task) {
   const T = C.v2['question-bank']?.topics || [];
   if (!T.length) { render('Speaking questions', speakTabs('questions') + `<div class="card muted">Questions are coming soon.</div>`, { back: '#/practice', tab: 'practice' }); wireTabs(); return; }
@@ -220,9 +243,9 @@ export function screenQuestions(topicId, task) {
       ${host(`<div class="zword tapfr" lang="fr">${esc(q)}</div>${en ? `<p>${esc(en)}</p>` : ''}`, { who: examiner(), tint: { task1: 'teal', task2: 'sun', task3: 'pink' }[task], long: q.length > 38 })}
       <section class="learncard"><p class="muted">${INFO[0]}</p>
         <div class="row hearrow"><button id="hear">🔊 Listen</button><button id="tm">${end ? '■ Stop the timer' : '▶ Start the timer'}</button></div>${speedHtml()}
-        <p class="small muted"><span class="timer" id="clock">${fmtTime(end ? (end - Date.now()) / 1000 : limit)}</span> ${INFO[1]}</p><span class="tline" id="tl" style="--d:${limit}s"><i></i></span><div id="rb"></div></section>${task === 'task1' && C.v2.about ? '<a class="btn wide" href="#/about">Build your own answers, step by step</a>' : ''}${task === 'task2' && C.v2.talks ? '<a class="btn wide" href="#/talk">Practise with answers: you ask, the app replies</a>' : ''}${task === 'task3' && C.v2.opinion ? '<a class="btn wide" href="#/opinion">Build a whole talk, step by step</a>' : ''}${task === 'task3' && hasTheme(topic.id) ? `<a class="btn wide" href="#/theme/${esc(topic.id)}">${state.zero['t-' + topic.id] ? 'The words of this theme' : 'First learn 12 words for this theme'}</a>` : ''}
+        <p class="small muted"><span class="timer" id="clock">${fmtTime(end ? (end - Date.now()) / 1000 : limit)}</span> ${INFO[1]}</p><span class="tline" id="tl" style="--d:${limit}s"><i></i></span><div id="rb"></div></section>${task === 'task3' ? answerHtml(q) : ''}${task === 'task1' && C.v2.about ? '<a class="btn wide" href="#/about">Build your own answers, step by step</a>' : ''}${task === 'task2' && C.v2.talks ? '<a class="btn wide" href="#/talk">Practise with answers: you ask, the app replies</a>' : ''}${task === 'task3' && C.v2.opinion ? '<a class="btn wide" href="#/opinion">Build a whole talk, step by step</a>' : ''}${task === 'task3' && hasTheme(topic.id) ? `<a class="btn wide" href="#/theme/${esc(topic.id)}">${state.zero['t-' + topic.id] ? 'The words of this theme' : 'First learn 12 words for this theme'}</a>` : ''}
       <div class="navrow"><button id="cp" aria-label="Copy for a Claude voice call">📋 For Claude</button><button class="primary grow" id="nx">Next question</button></div>`, { back: '#/practice', tab: 'practice' });
-    wireTabs(); off = recordBox($('#rb'), { kind: 'ask', prompt: q, max: limit, onSaved: () => { dayRec(); bump('speaking'); save(); }, onMark: keepFlow });
+    wireTabs(); off = recordBox($('#rb'), { kind: 'ask', prompt: q, max: limit, onSaved: () => { dayRec(); bump('speaking'); save(); }, onMark: keepFlow }); wireAnswer(q);
     $('#hear').onclick = () => { stop(); speak(q, { rate: rate() }); };
     if ($('#tp')) $('#tp').onchange = e => { location.hash = `#/questions/${e.target.value}/${task}`; };
     view().querySelectorAll('[data-task]').forEach(b => b.onclick = () => { location.hash = `#/questions/${topic.id}/${b.dataset.task}`; });
@@ -256,7 +279,7 @@ export async function screenRecord() {
     const weeksApart = first && last ? Math.round(daysBetween(first.date, last.date) / 7) : 0;
     render('Weekly recording', `${speakTabs('record')}
       ${host(`<b class="small">This week</b><div class="zword tapfr" lang="fr">${esc(p.q)}</div>`, { who: examiner(), tint: 'red', long: p.q.length > 38 })}
-      <p class="muted">Speak for 2 to 4 minutes, like TCF task 3. Record once a week and hear yourself improve.</p>
+      <p class="muted">Speak for 2 to 4 minutes, like TCF task 3. Record once a week and hear yourself improve.</p>${answerHtml(p.q)}
       <div class="card center">${!REC.canRecord ? `<div class="note">Recording isn't available in this browser.${isIOS && isStandalone ? ` <a href="${esc(safariUrl())}">Open in Safari</a> and try there.` : ''}</div>` :
         recorder ? `<button class="recbtn live" id="stopr"><span class="dot"></span><b id="clock">0:00</b>Stop and save</button>` :
         `<button class="recbtn" id="rec"><span class="dot"></span>Record ${mine.length ? 'again' : 'this week'}</button>`}
@@ -266,7 +289,7 @@ export async function screenRecord() {
         <div class="small muted">Latest: ${niceDay(last.date)}, ${fmtTime(last.secs)}</div><audio controls preload="none" src="${url(last)}"></audio></div>` : ''}
       ${recs.length ? `<div class="card"><b>All recordings (${recs.length})</b><ul class="list">${recs.slice().reverse().map(r => `<li><div class="spread small"><span>${niceDay(r.date)}, ${fmtTime(r.secs)}</span><button class="ghost" data-del="${esc(r.id)}" aria-label="Delete">🗑</button></div><div class="small muted" lang="fr">${esc(r.prompt)}</div><audio controls preload="none" src="${url(r)}"></audio></li>`).join('')}</ul></div>` : ''}
       <p class="small muted">🔒 Recordings stay on this device only. They are not synced to your other devices and are not in backups.</p>`, { back: '#/practice', tab: 'practice' });
-    wireTabs();
+    wireTabs(); wireAnswer(p.q);
     const rb = $('#rec'); if (rb) rb.onclick = async () => {
       err = '';
       try { recorder = await REC.start(); t0 = Date.now(); draw(); tick = setInterval(() => { const c = $('#clock'); if (c) c.textContent = fmtTime((Date.now() - t0) / 1000); }, 500); }
