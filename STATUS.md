@@ -2,6 +2,20 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.23.0 (2026-12-25): real feedback on writing and speaking
+The owner agreed to this: record an answer, see which words were wrong and a rough level; type an answer, see the grammar mistakes, a better version and a rough level.
+- Everything is free, with no key and no account. Rule: never a made-up score. Where a level has no real basis, none is shown.
+- Writing (`js/marking.js`, `writingPanel()` in `js/feedback.js`): the text goes to LanguageTool, only after a tap, and the button says so. The app adds its own rules, repairs the text, checks it again (up to three times), and explains every mistake in simple English with a link to the grammar lesson. "Your text, corrected" changes only the mistakes.
+- Rough level for writing: TCFLE-8 (Wilkens et al., EMNLP 2023) has 6,569 real TCF texts with their level; mistakes per word follow the level best (-0.77). The numbers are read from its Figure 2, so they are close, not exact. `ceiling()` looks at the sentence structures, so an easy text without mistakes is not called C1. Never above B2, never under 40 words.
+- Speaking (`js/hear.js`, `js/hear-worker.js`, `js/sounds-like.js`): a French speech model (Kroko ASR, 59 MB, `data/hear/`, built by `tools/build_hear.py`) runs on the device. No sound leaves it. The learner taps to download it once; it has its own box `tcf-hear-1` that an app update keeps, and works offline. "Remove it" is in Settings, Speech checker. The sounds of the words are compared (`data/v2/heard.json`, built by `tools/build_heard.py`), so "ses" for "c'est" is no mistake.
+- It finds words a listener would not understand. Measured with computer voices: 98% of clear words are accepted; of single wrong sounds only about 4 in 10 are found. The screen says this. It must never be called an accent score.
+- Rough level for speaking is only about how smoothly someone talks (syllables per minute, against Tavakoli, Nakatsuhara and Hunter 2020: 32 people, in English). It needs 25 seconds of talking, never gives more than 9 of 20, and the screen says what it leaves out.
+- Mock test: the same checks in the writing and speaking results. "Put N in the box" is a suggestion; a mark saved this way has `writingBy` / `speakingBy` = `app`, and Progress says "rough level from the app".
+- Recordings are now made as AAC first (`js/recorder.js`), because Safari cannot read Opus inside mp4.
+- The level estimate on Progress uses the last three checked texts or answers when they are newer than the last mock test. New fields: `mark` and `lvl` in `state.writings`, rounds with `k: 'speak'`.
+- Not checked: a real iPhone microphone, Safari on an iPhone (only WebKit on Linux), a real learner's voice, the explanations by a French teacher.
+- Test: `tools/tests/feedback.py`.
+
 ## v5.22.0 (2026-12-25)
 Vowel chart and tricky-letters drill use the long-spoken computer voices (`~~` in voices.json) as soon as a clip is there; bad files are passed over by name (`SKIP` in `js/charts.js`), so a remade clip needs no other change. Passed over now: ku (heard as ki or ke) and the man's i (heard as u). The chart says who speaks. In the drill's “which one do you hear” both answers stay real people, so the voice gives nothing away.
 

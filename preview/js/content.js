@@ -1,0 +1,80 @@
+// Loads all study content listed in data/manifest.json.
+// New content batches are added by dropping new files into data/ and listing them in the manifest.
+import { setClips, setVoiceSets, setHuman, setExamVoices } from './speech.js';
+export const C = { words: [], packs: [], listening: [], reading: [], mocks: [], placement: null, speaking: null, writing: null, byId: {}, v2: {} };
+
+async function get(path) {
+  const r = await fetch(path.replace(/^data\//, '../data/'));      // the lists in manifest.json start at the app's own folder
+  if (!r.ok) throw new Error('Could not load ' + path);
+  return r.json();
+}
+
+export async function loadContent() {
+  const man = await get('../data/manifest.json');
+  const [words, place, speak, write, ...rest] = await Promise.all([
+    get(man.words), get(man.placement), get(man.speaking), get(man.writing),
+    ...man.listening.map(get), ...man.reading.map(get), ...man.mocks.map(get),
+  ]);
+  C.packs = words.packs; C.words = words.words;
+  C.placement = place; C.speaking = speak; C.writing = write;
+  const nL = man.listening.length, nR = man.reading.length;
+  C.listening = rest.slice(0, nL).flatMap(f => f.items);
+  C.reading = rest.slice(nL, nL + nR).flatMap(f => f.items);
+  C.mocks = rest.slice(nL + nR);
+  for (const it of C.listening) { it.skill = 'listening'; C.byId[it.id] = it; }
+  for (const it of C.reading) { it.skill = 'reading'; C.byId[it.id] = it; }
+  for (const m of C.mocks) {
+    m.listening.forEach(it => { it.skill = 'listening'; C.byId[it.id] = it; });
+    m.reading.forEach(it => { it.skill = 'reading'; C.byId[it.id] = it; });
+  }
+  for (const w of C.words) C.byId[w.id] = w;
+  await loadV2(man.v2 || {});
+  return C;
+}
+
+// Version 2 files are optional: the app still works if one is missing or broken.
+// C.v2.<name> is the parsed file, or null. Names: grammar, verbs, gender, sounds, linking, repeat,
+// question-bank, writing-templates, links, shadowing, lingualibre, tatoeba, glossary.
+async function loadV2(list) {
+  const names = Object.keys(list);
+  const res = await Promise.allSettled(names.map(n => get(list[n])));
+  names.forEach((n, i) => { C.v2[n] = res[i].status === 'fulfilled' ? res[i].value : null; });
+  // Glossary: also index the 175 word cards themselves, so tapping a card word always works.
+  // English help for practice questions (v2.1): data/v2/en-practice.json → item.en
+  for (const [id, e] of Object.entries(C.v2['en-practice']?.items || {})) if (C.byId[id]) C.byId[id].en = e;
+  // "Start from zero" words become word cards once their lesson is done (w.zl = lesson id).
+  const zl = [...(C.v2.zero?.lessons || []), ...(C.v2.middle?.lessons || []).map(l => ({ ...l, pack: 'middle', items: l.items.filter(it => !it.s) }))].filter(l => !['letter', 'dialog'].includes(l.kind));
+  if (zl.length) {
+    C.packs.unshift({ id: 'zero', name: 'First words (from your lessons)' }, { id: 'middle', name: 'Everyday words (from your lessons)' });
+    const seen = new Map(C.words.map(w => [w.fr, w]));
+    for (const l of zl) l.items.forEach((it, n) => {
+      const w = seen.get(it.fr);
+      if (w) { w.zl ||= l.id; return; }
+      const nw = { id: `${l.id}-${n + 1}`, pack: l.pack || 'zero', fr: it.fr, en: it.en, pron: it.pron || '', note: it.note || '', qc: '', ex: '', exEn: '', zl: l.id, course: true };
+      seen.set(it.fr, nw); C.words.push(nw); C.byId[nw.id] = nw;
+    });
+  }
+  // The words the exam questions use most (tools/build_exam_words.py): new cards after all the others.
+  const X = C.v2['exam-words'];
+  if (X) { const have = new Set(C.words.map(w => w.fr)); C.packs.push(...X.packs); for (const x of X.words) if (!have.has(x.fr)) { const w = { pron: '', note: '', qc: '', ...x }; C.words.push(w); C.byId[w.id] = w; } }
+  // Words by theme (themes.js) become cards when their theme is done. A word that is taught somewhere else stays as it is.
+  const have = new Set(C.words.map(w => w.fr)); C.packs.push({ id: 'theme', name: 'Words by theme (for speaking)' });
+  for (const t of C.v2.themes?.themes || []) [...t.need, ...t.good, ...t.but].forEach(([fr, en], n) => { if (have.has(fr)) return; const w = { id: `t-${t.id}-${n + 1}`, pack: 'theme', fr, en, pron: '', note: '', qc: '', ex: '', exEn: '', zl: 't-' + t.id, course: true }; C.words.push(w); C.byId[w.id] = w; });
+  for (const x of C.v2['writing-examples']?.topics || []) C.writing.tasks.find(t => t.id === x.id.split('-')[0])?.prompts.push(x);   // more topics (tools/writing-src.txt)
+  const g = C.v2.glossary?.entries || {};
+  C.gloss = g;
+  setClips(C.v2.clips?.files); setVoiceSets(C.v2.voices); setHuman(C.v2.human); setExamVoices(C.v2['exam-voices']);
+  for (const w of C.words) {
+    const head = w.fr.split('—')[0].trim().toLowerCase();
+    if (!head.includes(' ') && !g[head]) g[head] = { lemma: head, en: w.en.split('—')[0].trim() };
+  }
+}
+
+export const TAGS = {
+  detail: 'Missed a detail',
+  number: 'Numbers, prices, times, dates',
+  vocab: 'Unknown word or expression',
+  gist: 'Main idea or purpose',
+  inference: 'Implied meaning or attitude',
+  speed: 'Too fast / connected speech',
+};
