@@ -2,6 +2,10 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.68.0 (2026-12-25): small repairs
+- "Better sentences" and the answers of "Typical mistakes": the small lines stand on lines of their own ("Two sentences" had stuck to the sentence).
+- The old letters (Atkinson Hyperlegible) are not loaded any more: every page uses Figtree. Each update is 53 KB smaller.
+
 ## v5.67.0 (2026-12-25): better sentences
 - **"Better sentences"** (`#/join`, lessons `#/join/jn01` to `jn20` and `#/join/sy01` to `sy10`, `#/join/mix`). Part 1 joins two short sentences into one, each lesson with one linking word (mais, parce que, qui, où, même si, dont, en + -ant and so on). Part 2 says one idea in other words, because the exam wants the two documents of writing task 3 reworded and does not count copied sentences. A lesson shows one example and the reason, then asks five short questions: choose the word, put the pieces in order, find the right one, write it. Joining sentences like this is a well-studied way to better writing (LINCS, the adult education service of the US Department of Education). Source `tools/join-src.txt`, builder `tools/build_join.py`, test `join.mjs`. Progress in `state.zero`.
 - What you write yourself counts when nearly every word is there and the linking word too; the page then says "Nearly the same as yours" and shows the difference.
