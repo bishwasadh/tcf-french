@@ -131,7 +131,14 @@ export function answerPanel(box, { blob, max = 0, onMark }) {
 }
 // For the settings page: how to get the space back.
 export async function hearSettings(box) {
-  if (!canHear || !box) return; const have = await hearReady(); if (!box.isConnected) return;
-  box.innerHTML = have ? `<p class="small">The speech checker is on this device (${HEAR_MB} MB).</p><button class="small" data-drop>Remove it</button>` : `<p class="small muted">Not on this device yet. You can get it on any screen where you record yourself.</p>`;
-  const b = box.querySelector('[data-drop]'); if (b) b.onclick = async () => { if (!confirm('Remove the speech checker? Your recordings and progress stay. You can get it again later.')) return; await dropHear(); toast('Removed'); hearSettings(box); };
+  if (!canHear || !box) return; const have = await hearReady(); if (!box.isConnected) return; if (!have) return getReady(box, () => hearSettings(box));
+  box.innerHTML = `<p class="small">It is on this device (${HEAR_MB} MB) and works without internet. After you record yourself, it shows which words were clear.</p><div class="row"><button class="small" data-try>Test it</button><button class="small" data-drop>Remove it</button></div><p class="small muted" data-st role="status"></p>`;
+  const st = box.querySelector('[data-st]'), b = box.querySelector('[data-try]');
+  // The app's own voice says a sentence into the checker, so this works without a microphone.
+  b.onclick = async () => {
+    const { dir, files } = C.v2.voices?.w || {}, say = Object.keys(files || {}).filter(k => !k.startsWith('~') && k.split(' ').length > 4)[0]; if (!say) return; b.disabled = true; st.textContent = 'Listening to a sentence of the app…';
+    try { await need(); const r = await hear(await (await fetch(dir + files[say])).blob()), W = compare(say, r.words), ok = W.filter(w => w.ok === 'yes').length; st.innerHTML = `The app said “<span lang="fr">${esc(say)}</span>” It understood ${ok} of ${W.length} words. ${ok > W.length / 2 ? 'It works on this device.' : 'It does not work well on this device.'}`; }
+    catch (e) { st.textContent = e.message || 'It did not work on this device.'; } b.disabled = false;
+  };
+  box.querySelector('[data-drop]').onclick = async () => { if (!confirm('Remove the speech checker? Your recordings and progress stay. You can get it again later.')) return; await dropHear(); toast('Removed'); hearSettings(box); };
 }

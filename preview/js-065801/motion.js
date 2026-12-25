@@ -53,7 +53,7 @@ export function swapLook(change) {
 const signature = v => ['h2', '.say', '.zword', '.zletter', '.big', '.askline'].map(s => v.querySelector(s)?.textContent || '').join('|');
 const barWidth = v => parseFloat(v.querySelector('.zbar i')?.style.width) || 0;
 export function animateRender(v, { back }) {
-  const now = { hash: location.hash || '#/today', back, sig: signature(v), bar: barWidth(v), card: v.querySelector('.flash'), open: !!v.querySelector('.flash~.rate,.flash .zen,[data-r]') }, was = last; last = now;
+  const now = { hash: location.hash || '#/today', back, sig: signature(v), bar: barWidth(v), card: v.querySelector('.flash'), open: !!v.querySelector('.flash~.rate,.flash .zen,[data-r]'), pic: v.querySelector('.wpic')?.innerHTML }, was = last; last = now;
   document.querySelectorAll('.fx.ghost').forEach(x => x.remove()); if (!v.animate) return;
   const same = was?.hash === now.hash; if (same && was.sig === now.sig && was.open === now.open) return fillBar(v, was, now);
   if (calm() || exam()) { if (was && !turning) v.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 140, easing: 'ease-out' }); return; }
@@ -63,7 +63,7 @@ export function animateRender(v, { back }) {
     if (now.card && was.card && was.sig === now.sig) return turnCard(was.card, now.card);
     if (v.querySelector('.finring,.bigicon') && !v.querySelector('.earbtns,#play')) return celebrate(v);
     if (now.card && was.card) return nextCard(was.card, now.card);
-    return arrive(v, now.bar < was.bar ? -1 : 1);
+    return arrive(v, now.bar < was.bar ? -1 : 1, now.pic !== was.pic);
   }
   if (!turning && was) go(v, now.hash === was.back ? from(-28) : back ? from(28) : from(0, 8), 280);       // browsers that can't slide the old screen out
   if (v.querySelector('.finring')) return celebrate(v);
@@ -76,10 +76,11 @@ function fillBar(v, was, now) { const i = v.querySelector('.zbar i'); if (!i || 
 
 // ---------- One step of a lesson ----------
 // It comes in piece by piece from the side you are going to: first what you read, then what you tap. The things in the picture jump up last.
-function arrive(v, dir = 1) {
+function arrive(v, dir = 1, fresh = true) {
   const parts = [...v.children].filter(c => !c.matches('.zbar,.navrow,.examhead,.startbtn')).flatMap(c => (c.matches('.choices,.guess,.pairrow') ? [...c.children].flatMap(x => (x.matches('.bits') ? [...x.children] : [x])) : c.matches('.learncard') ? [...c.children].filter(x => !x.matches('.wpic')) : [c])).slice(0, 10);
   parts.forEach((c, i) => go(c, c.matches('.choice') ? from(0, 14, .985) : from(18 * dir), 300, i * 30));
-  const p = v.querySelector('.wpic'); if (p) { go(p.querySelector('.art'), [{ opacity: 0, transform: 'scale(1.06)' }, { opacity: 1, transform: 'none' }], 420); standUp(p, 90); }
+  const p = fresh && v.querySelector('.wpic'); if (p) {      // the same picture as before stays where it is
+    go(p.querySelector('.art'), [{ opacity: 0, transform: 'scale(1.06)' }, { opacity: 1, transform: 'none' }], 420); standUp(p, 90); }
   letters(v.querySelector('.zword'), 40);
 }
 // Everything that stands in a picture jumps up from the ground, one after another.
