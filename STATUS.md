@@ -2,6 +2,9 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.41.0 (2026-12-25): the new texts read a second time
+- "Talk about yourself", "Give your opinion", the 20 long recordings, the 960 words and the 14 new talks were read again (by Claude, not by a teacher). Four sentences changed: "la pêche sur glace", "l'égalité entre hommes et femmes est un droit", "ne porte pas de jugement trop vite", "on ne manque aucun cours" (it said that there is no lack of classes). One note under "une hausse" is clearer.
+
 ## v5.40.0 (2026-12-25): more talks for speaking task 2, and a round like in the exam
 - **Why:** candidates who report their exam topics in 2026 name travel, going out, housing, moving, courses, children and services most often for the second speaking task. The app had ten talks where you ask and it answers; most of these themes were missing.
 - **"Ask and get answers"** has 24 talks now (`r11` to `r24`): a week in the sun, a music festival, a friend's new town, a room to rent, a cooking class, a babysitter, the library, a rented car, a dentist, the train across Canada, adopting a cat, the street party, college, a summer camp. In six of them you talk with somebody you say "tu" to. The list has two groups, A2 and B1; everything is open.

@@ -323,7 +323,7 @@ pousser | to grow (a plant); to push | Les tomates [poussent] bien ici. | Tomato
 une récolte | a harvest | La [récolte] est bonne cette année. | The harvest is good this year.
 une plante | a plant | Cette [plante] a besoin de soleil. | This plant needs sun.
 la chasse | hunting | [La chasse] commence en octobre. | Hunting starts in October.
-la pêche | fishing; a peach | Mon oncle aime la [pêche] sur la glace. | My uncle loves ice fishing.
+la pêche | fishing; a peach | Mon oncle aime la [pêche] sur glace. | My uncle loves ice fishing.
 attraper | to catch | J'ai [attrapé] un gros poisson. | I caught a big fish.
 nourrir | to feed | Qui va [nourrir] le chat ? | Who is going to feed the cat?
 mordre | to bite | Ce chien ne [mord] pas. | This dog doesn't bite.
@@ -585,7 +585,7 @@ une coutume | a custom | C'est une vieille [coutume] d'ici. | It's an old custom
 une guerre | a war | Son pays était en [guerre]. | His country was at war.
 la paix | peace | Tout le monde veut [la paix]. | Everybody wants peace.
 la pauvreté | poverty | Cet organisme lutte contre la [pauvreté]. | This organization fights poverty.
-une égalité | equality | L'[égalité] entre hommes et femmes est une loi. | Equality between men and women is a law.
+une égalité | equality | L'[égalité] entre hommes et femmes est un droit. | Equality between men and women is a right.
 un voleur | a thief | Le [voleur] est parti en courant. | The thief ran away.
 un témoin | a witness | Un [témoin] a tout vu. | A witness saw everything.
 un incendie | a fire (that burns a building) | L'[incendie] a commencé la nuit. | The fire started at night.
@@ -612,7 +612,7 @@ une ressource | a resource | L'eau est une [ressource] importante. | Water is an
 un danger | a danger | Il n'y a pas de [danger]. | There is no danger.
 une conséquence | a consequence | La pollution a des [conséquences]. | Pollution has consequences.
 une baisse | a drop, a decrease | On voit une [baisse] des prix. | We see a drop in prices.
-une hausse | a rise, an increase | La [hausse] des loyers continue. | Rents keep rising. | In Québec also: une augmentation.
+une hausse | a rise, an increase | La [hausse] des loyers continue. | Rents keep rising. | People also say une augmentation.
 un effort | an effort | Chacun doit faire un [effort]. | Everybody has to make an effort.
 concret | real, practical | Donnez un exemple [concret]. | Give a practical example. | Feminine: concrète.
 détruire | to destroy | Le feu a [détruit] la forêt. | The fire destroyed the forest.
@@ -882,7 +882,7 @@ un débat | a debate | Il y a un [débat] à la radio. | There is a debate on th
 une discussion | a discussion | On a eu une longue [discussion]. | We had a long discussion.
 une rencontre | a meeting | La [rencontre] est à dix heures. | The meeting is at ten.
 une évaluation | an assessment | L'[évaluation] se fait en ligne. | The assessment is done online.
-un jugement | a judgment | Ne fais pas un [jugement] trop vite. | Don't judge too quickly.
+un jugement | a judgment | Ne porte pas de [jugement] trop vite. | Don't judge too quickly.
 une subvention | a grant, public money | Le projet a reçu une [subvention]. | The project received a grant.
 la communication | communication | [La communication] est difficile entre eux. | Communication is difficult between them.
 la patience | patience | Il faut de la [patience] avec les enfants. | You need patience with children.
