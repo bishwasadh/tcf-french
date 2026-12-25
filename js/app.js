@@ -33,6 +33,7 @@ import { initSets, screenSets, setsDone, allSets, nextSet } from './sets.js';
 import { screenWrite, guides, guidesDone, nextGuide, guideToday, guideRows } from './write.js';
 import { initRecordings, screenRecordings, recordings, recordingsDone, nextRecording, recordingToday } from './recordings.js';
 import { screenAbout, abouts, aboutsDone, nextAbout, aboutToday } from './about.js';
+import { screenOpinion, opinions, opinionsDone, nextOpinion, opinionToday } from './opinion.js';
 import { initSearch, screenSearch, screenDictionary, screenWord } from './search.js';
 import { pronHtml, speedHtml, showPace, speakPanel, wordByWord, wireWords } from './say.js';
 import { initIcons } from './icons.js';
@@ -118,7 +119,7 @@ function planFor(day = today()) {
     add('listening', '🎧', ...listenNow('Listening', 35), 6, 'questions');
     { const t = dow % 2 && !longToday() && nextLong(); add('reading', '📖', t ? 'Long text: ' + t.title_en : 'Reading', 25, t ? '#/long/' + t.id : '#/reading', 4, 'questions'); }      // Monday, Wednesday, Friday: one text as long as in the exam (long.js); its three questions count
     { const t = nextTheme(); if (weekday && (t || themeToday())) add('theme', '🗣️', t && !themeToday() ? 'Words by theme: ' + t.title : 'Words by theme', 8, t && !themeToday() ? '#/theme/' + t.id : '#/theme', null, '', themeToday()); }      // one theme a day, all 15 in three weeks
-    { const a = !aboutToday() && nextAbout(); add('speaking', '🗣️', a ? 'About you: ' + a.title_en : 'Speaking phrases', 20, a ? '#/about/' + a.id : '#/speaking', 8, a ? 'sentences' : 'phrases'); }      // the 12 topics of speaking task 1 first (about.js), then the phrases
+    { const a = !aboutToday() && nextAbout(), o = !a && !aboutToday() && !opinionToday() && nextOpinion(); add('speaking', '🗣️', a ? 'About you: ' + a.title_en : o ? 'Your opinion: ' + o.title_en : 'Speaking phrases', 20, a ? '#/about/' + a.id : o ? '#/opinion/' + o.id : '#/speaking', 8, a || o ? 'sentences' : 'phrases'); }      // the 12 topics of speaking task 1 first (about.js), then the 12 questions of task 3 (opinion.js), then the phrases
     { const g = !guideToday() && nextGuide(); add('writing', '✍️', g ? 'Write: ' + g.title_en : 'Writing', 15, g ? '#/write/' + g.id : '#/writing', 1, 'text'); }      // the 12 guided texts first (write.js), then the exam topics
   }
   // Version 2 blocks (only when their content exists)
@@ -314,7 +315,7 @@ function lists() {
   const G = {
     listen: tool('answer') + row('#/ladder', ['up', 'leaf'], 'Listening, step by step', climbsDone() ? `${climbsDone()} of ${climbs().length} done` : 'Slow, normal, then once only', 'listening') + tool('pairs') + row('#/scene', ['mask', 'teal'], 'Scenes in Canada', `${n('scenes')} of ${S.length} done`, 'listening') + row('#/ear', ['head', 'red'], 'Listen without looking', 'For walking, cooking or the bus', 'listening'),
     write: tool('dictation') + row('#/build', ['puzzle', 'red'], 'Build sentences', `${n('build')} of ${B.length} done`, 'grammar') + tool('firsttext'),
-    speak: row('#/about', ['wave', 'teal'], 'Talk about yourself', aboutsDone() ? `${aboutsDone()} of ${abouts().length} answers ready` : 'Your own answers for speaking task 1', 'speaking') + tool('repeat') + row('#/ask', ['ask', 'sun'], 'Ask out loud', asked() ? `${asked()} of ${askSets().length} done` : 'One question at a time. Like speaking task 2', 'speaking') + row('#/challenge', ['stopw', 'sun'], 'One minute of talking', 'A new topic every day', 'speaking'),
+    speak: row('#/about', ['wave', 'teal'], 'Talk about yourself', aboutsDone() ? `${aboutsDone()} of ${abouts().length} answers ready` : 'Your own answers for speaking task 1', 'speaking') + tool('repeat') + row('#/ask', ['ask', 'sun'], 'Ask out loud', asked() ? `${asked()} of ${askSets().length} done` : 'One question at a time. Like speaking task 2', 'speaking') + row('#/opinion', ['bulb', 'pink'], 'Give your opinion', opinionsDone() ? `${opinionsDone()} of ${opinions().length} talks ready` : 'A whole talk, step by step. Like speaking task 3', 'speaking') + row('#/challenge', ['stopw', 'sun'], 'One minute of talking', 'A new topic every day', 'speaking'),
     test: row('#/exam', ['bulb', 'sand'], 'The exam in plain words', 'What happens, what to bring, the score you need', 'extra') + row('#/quicktest', ['stopw', 'sun'], 'Short timed test', lastOf('test') || '12 questions in 15 minutes', 'mock') + row('#/mock', ['exam', 'sand'], 'Full mock test', 'Real TCF Canada times, result as NCLC level', 'mock') + row('#/timed', ['timer', 'pink'], 'Timed writing and speaking', 'One task with the clock', 'mock') + row('#/placement', ['pin', 'teal'], 'Find your starting level', 'About 15 minutes', 'mock'),
   };
   const R = {
@@ -345,7 +346,7 @@ function screenPractice() {
     ${shelf('grammar', ['blocks', 'leaf'], 'Grammar', `${C.v2.grammar?.lessons.length || 0} lessons, and drills`, R.grammar)}
     ${shelf('listen', ['head', 'sun'], 'Listen and read', `${climbs().length + N('scenes') + longTexts().length + recordings().length} lessons, ${C.listening.length + C.reading.length} questions`, G.listen + R.listen + R.read + R.real)}
     ${shelf('write', ['pen', 'blue'], 'Write', `${N('blocks')} sentence lessons, ${texts.length + guides().length + C.writing.tasks.reduce((a, t) => a + t.prompts.length, 0)} texts`, G.write + R.write)}
-    ${shelf('speak', ['mic', 'pink'], 'Speak', `${abouts().length + askSets().length + themes().length + talkCount()} lessons, all when you want to`, G.speak + R.speak)}
+    ${shelf('speak', ['mic', 'pink'], 'Speak', `${abouts().length + askSets().length + opinions().length + themes().length + talkCount()} lessons, all when you want to`, G.speak + R.speak)}
     ${shelf('test', ['exam', 'sand'], 'Test yourself', `${C.mocks.length} full mock tests, short tests`, G.test)}</div>`, { tab: 'today' });
   document.querySelectorAll('.shelf').forEach(d => d.addEventListener('toggle', () => {
     try { if (d.open) sessionStorage.setItem('tcf-french-shelf', d.dataset.shelf); else if (sessionStorage.getItem('tcf-french-shelf') === d.dataset.shelf) sessionStorage.removeItem('tcf-french-shelf'); } catch { }
@@ -786,7 +787,7 @@ const routes = {
   answer: screenAnswer, dictation: screenDictation, pairs: screenPairs, missed: screenMissed, firsttext: screenFirstText, quicktest: screenQuickTest,
   search: screenSearch, dictionary: screenDictionary, word: screenWord,
   zero: id => (id ? Z.screenZeroLesson(id) : Z.screenZero()), middle: id => (id ? Z.screenZeroLesson(id) : screenMiddleList()), story: screenStories, talk: screenTalks,
-  exam: screenExam, ask: screenAsk, ladder: screenLadder, theme: screenTheme, long: screenLong, write: screenWrite, about: screenAbout, recordings: screenRecordings, sets: screenSets, charts: screenCharts, tricky: screenTricky, grammar: screenGrammar, lesson: screenLesson, drills: DR.screenDrills, drill: DR.screenDrill,
+  exam: screenExam, ask: screenAsk, ladder: screenLadder, theme: screenTheme, long: screenLong, write: screenWrite, about: screenAbout, opinion: screenOpinion, recordings: screenRecordings, sets: screenSets, charts: screenCharts, tricky: screenTricky, grammar: screenGrammar, lesson: screenLesson, drills: DR.screenDrills, drill: DR.screenDrill,
   real: V2.screenReal, shadow: V2.screenShadow, repeat: V2.screenRepeat, questions: V2.screenQuestions, record: V2.screenRecord,
 };
 function route() {
