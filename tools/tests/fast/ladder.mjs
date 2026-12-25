@@ -23,15 +23,17 @@ async function climb(p, c, wrong = -1) {
     if (k === 2) {
       ok(!$('.choice') && !$('[data-pace]') && !$('#en'), c.id + ' once only: no question, no English and no slider before it is heard');
       $('#play').click(); ok($('#play').disabled, c.id + ' the button cannot be pressed twice'); await p.until('.choice', 9000, 'the question of ' + c.id); ok(!$('#play'), c.id + ' no second play');
-    } else { $('#play').click(); ok($('[data-pace]'), c.id + ' slider'); await p.until(() => clips(p).length, 4000, 'the sound of ' + c.id); }
+    } else { press(p); ok($('.air .spk'), c.id + ' the people are on the screen'); ok($('[data-pace]'), c.id + ' slider'); await p.until(() => clips(p).length, 4000, 'the sound of ' + c.id); }
     const [url, rate] = clips(p)[0], it = [c.slow, c.normal, ...c.once].map(i => Q[i]).find(x => JSON.stringify(V.items[x.id]).includes(url.split('/').pop())); out.rates.push(rate);
     ok(it && flat($('.ladq').childNodes[0].textContent) === flat(it.q), c.id + ' the question belongs to the recording', url); if (!it) return out; if (k === 2) { out.last = it.id; ok(clips(p).length === it.lines.length, c.id + ' the whole recording plays, once', clips(p).length); }
     $$('[data-c]')[k === wrong ? (it.a + 1) % 4 : it.a].click(); ok($$('.choice.right').length === 1 && $$('.choice.wrong').length === (k === wrong ? 1 : 0), c.id + ' the answer is marked'); ok(flat($('.fbit').textContent) === flat(it.why[it.a]), c.id + ' the reason is shown'); p.click('#next');
-    ok($$('[data-l]').length === it.lines.length && $$('[data-l] span').length === it.lines.length, c.id + ' what they said, with English'); ok($('[data-pace]'), c.id + ' slider next to what they said'); $('#nx').click();
+    ok($$('[data-l]').length === it.lines.length && $$('[data-l]>span:not(.ava)').length === it.lines.length && $$('.ava').length > 0, c.id + ' what they said, with English'); ok($('[data-pace]'), c.id + ' slider next to what they said'); $('#nx').click();
   }
-  ok($('.bigicon'), c.id + ' has an end', p.text().slice(0, 120)); return out;
+  ok($('.fin'), c.id + ' has an end', p.text().slice(0, 120)); return out;
 }
 const stopAll = p => { p.W.__p.length = 0; };
+// The button stops a recording that is playing, so it is pressed twice then.
+const press = p => { const b = p.$('#play'); if (b.getAttribute('aria-label') === 'Stop') b.click(); p.$('#play').click(); };
 
 // 1. All of them, some answers wrong
 let p = await boot({ st: state(41), ms: 0 }), odd = 0;
@@ -43,12 +45,12 @@ await p.go('#/ladder'); ok(p.text().includes(`${some || L.length} of ${L.length}
 
 // 2. Again brings a new last recording; the slider changes the slow step
 p = await boot({ st: state(41), ms: 0 }); const a = await climb(p, L[0]); p.click('#again'); const b = await climb(p, L[0]); ok(a.last === L[0].once[0] && b.last === L[0].once[1], 'again: another last recording', [a.last, b.last]); p.close();
-p = await boot({ st: state(41, { settings: { pace: .8 } }), ms: 0 }); await p.go('#/ladder/c01'); p.click('#nx'); for (let k = 0; k < 2; k++) { p.$$('[data-c]')[0].click(); p.click('#next'); } stopAll(p); p.click('#play'); await p.wait(20); ok(Math.abs(clips(p)[0]?.[1] - .6) < .001, 'the slider makes the slow step slower', clips(p)[0]); p.close();
+p = await boot({ st: state(41, { settings: { pace: .8 } }), ms: 0 }); await p.go('#/ladder/c01'); p.click('#nx'); for (let k = 0; k < 2; k++) { p.$$('[data-c]')[0].click(); p.click('#next'); } stopAll(p); press(p); await p.wait(20); ok(Math.abs(clips(p)[0]?.[1] - .6) < .001, 'the slider makes the slow step slower', clips(p)[0]); p.close();
 
-// 3. Locks, road, Library, search
+// 3. Always open, road, Library, search
 const at = J('data/v2/zero.json').lessons.findIndex(l => l.id === L[0].after) + 1;
-p = await boot({ st: state(at - 1) }); await p.go('#/ladder'); ok(!p.$('a[href^="#/ladder/c"]') && /Opens after lesson/.test(p.text()), 'closed before its lesson'); await p.go('#/ladder/c01'); ok(!p.$('[data-r]'), 'a closed one does not open'); p.close();
-p = await boot({ st: state(at) }); await p.go('#/ladder'); ok(p.$('a[href="#/ladder/c01"]') && !p.$('a[href="#/ladder/c03"]'), 'open after its lesson'); await p.go('#/today'); await p.wait(20); ok(p.$('a[href="#/ladder/c01"]'), 'a stop on the road', p.$$('#view a').map(x => x.getAttribute('href')).join(' ')); await p.go('#/practice'); ok(p.$('a[href="#/ladder"]'), 'in the Library'); p.close();
+p = await boot({ st: state(at - 1) }); await p.go('#/ladder'); ok(L.every(l => p.$(`a[href="#/ladder/${l.id}"]`)), 'all open before their lesson'); await p.go('#/ladder/c01'); ok(p.$('[data-r]'), 'and it starts'); p.close();
+p = await boot({ st: state(at) }); await p.go('#/ladder'); ok(p.$('a[href="#/ladder/c01"]'), 'open after its lesson'); await p.go('#/today'); await p.wait(20); ok(p.$('a[href="#/ladder/c01"]'), 'a stop on the road', p.$$('#view a').map(x => x.getAttribute('href')).join(' ')); await p.go('#/practice'); ok(p.$('a[href="#/ladder"]'), 'in the Library'); p.close();
 p = await boot({ st: state(41) }); await p.go('#/search'); const f = p.$('#view input'); f.value = L[14].title; f.dispatchEvent(new p.W.Event('input', { bubbles: true })); await p.wait(300); ok(p.$(`a[href="#/ladder/${L[14].id}"]`), 'search finds one'); p.close();
 
 // 4. Listening questions: the same three speeds

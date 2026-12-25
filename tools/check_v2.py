@@ -67,6 +67,31 @@ d = load('writing-examples.json')
 if d:
     count('writing examples', list(d['examples']), 30); have = {p['id'] for t in json.load(open(os.path.join(ROOT, 'data/writing.json'), encoding='utf-8'))['tasks'] for p in t['prompts']} | {x['id'] for x in d['topics']}
     if have != set(d['examples']): problems.append(f'writing examples: {have ^ set(d["examples"])}')
+d = load('long.json')
+if d:
+    count('long texts', d['texts'], 24); ids(d['texts'], 'long')
+    for x in d['texts']:
+        whole = '\n'.join(x['fr'])
+        if len(x['fr']) != len(x['en']) or len(x['words']) != 6 or len(x['q']) != 3: problems.append(f'long {x["id"]}: paragraphs, words or questions are missing')
+        for q in x['q']:
+            if q['ev'] not in whole or len(set(q['ch'])) != 4 or not (len(q['ch']) == len(q['en']) == len(q['why']) == 4) or not 0 <= q['a'] < 4: problems.append(f'long {q["id"]}: proof, answers or reasons are wrong')
+d = load('write.json')
+if d:
+    count('guided writing', d['guides'], 12); ids(d['guides'], 'write')
+    for x in d['guides']:
+        if x['task'] not in ('t1', 't2', 't3') or len(x['words']) != 6 or len(x['q']) != 3 or not all(p['l'] and p['do'] and p['start'] and p['fr'] for p in x['parts']): problems.append(f'write {x["id"]}: phrases, questions or parts are missing')
+d = load('about.json')
+if d:
+    count('talk about yourself', d['topics'], 12); ids(d['topics'], 'about')
+    for x in d['topics']:
+        if len(x['ask']) != 3 or len(x['lines']) != 7 or len(x['more']) != 2 or not x['want']: problems.append(f'about {x["id"]}: questions or sentences are missing')
+        for l in x['lines']:
+            if any(f'{{{k + 1}}}' not in l[t] for t in ('fr', 'en') for k in range(len(l['s']))) or not all(3 <= len(s) <= 6 and all(len(o) == 2 and all(o) for o in s) for s in l['s']): problems.append(f'about {x["id"]}: {l["goal"]}: gaps or choices are wrong')
+d = load('core-words.json')
+if d:
+    count('words for NCLC 5', d['words'], 960); ids(d['words'], 'core')
+    for x in d['words']:
+        if x['gap'] not in x['ex'] or x['pack'] not in {p['id'] for p in d['packs']}: problems.append(f'core {x["id"]}: the word is not in its example')
 d = load('ask.json')
 if d:
     count('ask out loud', d['sets'], 12); ids(d['sets'], 'ask')

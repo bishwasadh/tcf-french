@@ -7,6 +7,9 @@ import { $, esc, render, onLeave, toast } from './ui.js';
 import { saveRound, roundsOf } from './learn.js';
 import { speedHtml } from './say.js';
 
+import { stopPic, mark, fin } from './social.js';
+import { stopPicture, talkFace } from './art.js';
+import { dress } from './host.js';
 const talks = () => C.v2.talks?.talks || [];
 const SORRY = 10, MORE = 11;                             // places in t.lines (see tools/build_talks.py)
 const plain = s => ' ' + (s.toLowerCase().replace(/œ/g, 'oe').normalize('NFD').replace(/[\u0300-\u036f]/g, '').match(/[a-z0-9]+/g) || []).join(' ') + ' ';
@@ -24,7 +27,7 @@ export function screenTalks(id) {
   const t = talks().find(x => x.id === id);
   if (!t) {
     render('Ask and get answers', `<section class="lead"><h2>You ask, the app answers</h2><p>Speak or type your questions in French. The app listens for the main words and answers like the person in the story. The speaking exam has a task just like this.</p></section>
-      <ul class="rows">${talks().map(x => { const r = lastOf(x.id); return `<li data-k="speaking"><a class="zrow" href="#/talk/${x.id}"><span class="znum ${r ? 'ok' : ''}">${r ? '✓' : ''}</span><span class="grow"><b lang="fr">${esc(x.title)}</b><span class="small muted sub">${esc(x.sit)}${r ? ` Last time: ${r.r} of 6 with your own words.` : ''}</span></span></a></li>`; }).join('')}</ul>
+      <ul class="rows">${talks().map(x => { const r = lastOf(x.id); return `<li data-k="speaking"><a class="zrow" href="#/talk/${x.id}">${stopPic({ kind: 'talk', id: x.id }, mark(r))}<span class="grow"><b lang="fr">${esc(x.title)}</b><span class="small muted sub">${esc(x.sit)}${r ? ` Last time: ${r.r} of 6 with your own words.` : ''}</span></span></a></li>`; }).join('')}</ul>
       <p class="small muted">The app does not correct your French here. It only checks if it can tell what you ask.</p>`, { back: '#/practice', tab: 'practice' });
     return;
   }
@@ -36,7 +39,7 @@ export function screenTalks(id) {
   preloadLines(t); onLeave(() => { gone = true; stop(); });
 
   const intro = () => {
-    render(t.title, `<section class="lead"><p class="small muted">You talk with ${esc(t.role)}</p><h2>${esc(t.sit)}</h2><p>Find out these six things. Ask in any order, in your own words.</p></section>
+    render(t.title, `<div class="wpic low">${stopPicture({ kind: 'talk', id: t.id }, { foot: true })}</div><section class="lead"><p class="small muted">You talk with ${esc(t.role)}</p><h2>${esc(t.sit)}</h2><p>Find out these six things. Ask in any order, in your own words.</p></section>
       <ul class="finds">${t.goals.map(g => `<li>${esc(g.want)}</li>`).join('')}</ul><button class="primary wide startbtn" id="go">Start</button>`, opt);
     $('#go').onclick = () => { phase = 'ask'; app(0); };
   };
@@ -47,9 +50,10 @@ export function screenTalks(id) {
       <div class="chat" id="log">${log.map(bubble).join('')}</div>${speedHtml({ voice: false })}
       ${phase === 'over' ? '<button class="primary wide startbtn" id="fin">Finish</button>' : `
       ${g ? `<div class="note"><span class="small muted">You could ask:</span><br><b lang="fr">${esc(g.q)}</b><br><span class="small">${esc(g.qEn)}</span><div class="row"><button class="small" id="hq">🔊 Listen</button><button class="small" id="uq">Ask this</button></div></div>` : ''}
-      <form id="f" class="asker"><input id="say" type="text" lang="fr" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" placeholder="${phase === 'back' ? 'Your answer in French' : 'Your question in French'}" value="${esc(draft)}">${srAvailable ? `<button type="button" id="mic" aria-label="Speak" ${busy ? 'disabled' : ''}>${busy ? '…' : '🎤'}</button>` : ''}<button class="primary" id="send">Send</button></form>
+      <form id="f" class="asker"><input id="say" type="text" lang="fr" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" placeholder="${phase === 'back' ? 'Answer in French' : 'Ask in French'}" value="${esc(draft)}">${srAvailable ? `<button type="button" id="mic" aria-label="Speak" ${busy ? 'disabled' : ''}>${busy ? '…' : '🎤'}</button>` : ''}<button class="primary" id="send">Send</button></form>
       <div class="row">${phase === 'ask' ? `<button class="small" id="hp">Help me ask</button>` : '<button class="small" id="skip">Skip</button>'}<button class="small" id="en">${en ? 'Hide' : 'Show'} English</button>${phase === 'ask' && open.size < 6 ? '<button class="small" id="enough">That is all</button>' : ''}</div>
       ${log.length < 3 ? `<p class="small muted">${srAvailable ? 'Tap 🎤 and speak, or type.' : 'Type your question. You can also tap the microphone on your phone\'s keyboard and speak, if the keyboard is set to French.'} Tap a line to hear it slowly.</p>` : ''}`}`, opt);
+    dress($('#view'), talkFace(t.id)); fresh();
     document.querySelectorAll('#view [data-l]').forEach(b => b.onclick = () => { stop(); playLines(t, log[b.dataset.l].k, log[b.dataset.l].k, { rate: rate(true) }); });
     const on = (s, f) => { const b = $(s); if (b) b.onclick = f; };
     on('#fin', finish); on('#en', () => { keep(); en = !en; draw(); }); on('#skip', () => { stop(); goOn(); }); on('#enough', () => { stop(); askBack(); });
@@ -57,6 +61,8 @@ export function screenTalks(id) {
     on('#mic', async () => { stop(); keep(); busy = true; draw(); try { const h = await listen('fr-CA'); busy = false; if (!gone) send(h[0], true); } catch (e) { busy = false; draw(); toast(e.message); } });
     if ($('#f')) { $('#f').onsubmit = e => { e.preventDefault(); send($('#say').value.trim(), true); }; $('#log').lastElementChild?.scrollIntoView({ block: 'nearest' }); window.scrollTo(0, document.body.scrollHeight); }
   };
+  // Only the lines that are new since the last drawing come in with a movement.
+  let shown = 0; const fresh = () => { const L = document.querySelectorAll('#log .bub'); for (let i = shown; i < L.length; i++) { L[i].classList.add('new'); L[i].style.setProperty('--n', i - shown); } shown = L.length; };
   const keep = () => { draft = $('#say')?.value || ''; };
   const send = (text, mine) => {
     if (!text) return; stop(); draft = ''; log.push({ me: text });
@@ -72,7 +78,7 @@ export function screenTalks(id) {
   const goOn = () => { if (++back < 2) app(7 + back); else { phase = 'over'; app(9); } };
   const finish = () => {
     stop(); const got = 6 - open.size; saveRound('talk', own.size, 6, { id: t.id }); dayRec(); bump('speaking', 4); save();
-    render(t.title, `<section class="lead center"><div class="bigicon">🎉</div><h2>You found out ${got} of 6 things</h2><p>${own.size === got ? 'All with your own questions.' : `${own.size} with your own questions, ${got - own.size} with help.`}</p></section>
+    render(t.title, `${fin({ stop: { kind: 'talk', id: t.id }, right: got, of: 6, title: `You found out ${got} of 6 things`, text: own.size === got ? 'All with your own questions.' : `${own.size} with your own questions, ${got - own.size} with help.` })}
       <section class="group"><h3>Good questions for this talk</h3>${speedHtml()}<ul class="rows list qlist">${t.goals.map((g, k) => `<li><button class="zrow" data-q="${k}"><span class="ico">🔊</span><span class="grow"><b lang="fr">${esc(g.q)}</b><span class="small muted sub">${esc(g.qEn)}</span></span></button></li>`).join('')}</ul></section>
       <div class="ends"><a class="btn wide primary startbtn" href="#/talk">Choose another talk</a><button class="wide" id="again">Do it again</button></div>`, opt);
     document.querySelectorAll('#view [data-q]').forEach(b => b.onclick = () => { stop(); speak(t.goals[b.dataset.q].q, { rate: .8 }); }); $('#again').onclick = () => screenTalks(id);

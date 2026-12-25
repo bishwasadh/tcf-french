@@ -18,7 +18,7 @@ for(let g=0;g<3000;g++){if($('.bigicon'))break;const nxt=$('#next');if(nxt){nxt.
 if(!$('.bigicon'))bad.push('never ended');return {st,bad}}"""
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path='/usr/bin/google-chrome')
-    p=page(b,{'v':1,'settings':{'theme':'auto','rate':.9,'newPerDay':10,'teacher':'device'}},ms=1);p.goto(U);p.wait_for_selector('.stop')
+    p=page(b,{'v':1,'settings':{'theme':'auto','rate':.9,'newPerDay':10,'teacher':'device'}},ms=1);p.goto(U);p.wait_for_selector('.home')
     tot={}
     for l in Z:
         r=p.evaluate(JS_LESSON,[l['id'],True])
@@ -57,7 +57,7 @@ with sync_playwright() as pw:
     ids=[l['id'] for l in Z]
     for name,st in [('new',state(0)),('oldz01',state(['z01','z02'])),('s1',state(41)),('full',{'v':1,'path':'some'}),('s2',state(41,stage2At='2026-12-20',placement={'date':'2026-12-20','listening':200,'reading':200,'writing':4,'speaking':4}))]:
       for w in(360,1280):
-        q=page(b,st,w=w,ms=1);q.goto(U);q.wait_for_selector('.stop')
+        q=page(b,st,w=w,ms=1);q.goto(U);q.wait_for_selector('.home')
         for r in R:
             q.goto(U+'#/'+r);q.wait_for_timeout(70)
             o=q.evaluate("[document.documentElement.scrollWidth-innerWidth,document.querySelector('#view').textContent.trim().length, (document.body.innerText.match(/[\\u{1F300}-\\u{1FAFF}\\u{2300}-\\u{23FF}\\u{26A0}]/gu)||[]).join('')]")

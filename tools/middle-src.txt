@@ -502,7 +502,7 @@ t: Si vous recevez un message comme cela, ne répondez pas. | If you get a messa
 
 ## m16 | 7. Health and services | Forms and official papers | A2 | Fill in a form and ask what is missing
 g: g68
-> In Québec, you get a driver's licence at the SAAQ and a health card from the RAMQ. People say the letters or the word: "la saack", "la ram-kiou".
+> In Québec, you get a driver's licence at the SAAQ and a health card from the RAMQ. People often say SAAQ as one word: "la sack".
 > On forms, "nom" is the family name and "prénom" is the first name.
 word: le prénom | the first name
 word: une adresse | an address
@@ -725,7 +725,7 @@ W: Selon la police, personne n'est gravement blessé. | According to the police,
 W: La route devrait ouvrir vers quinze heures. | The road should open around 3 p.m.
 M: À Montréal, la ville annonce cinquante nouveaux autobus électriques pour l'an prochain. | In Montréal, the city announces fifty new electric buses for next year.
 M: Le prix du billet, lui, va augmenter de dix cents en janvier. | The ticket price, however, will go up by ten cents in January.
-? Pourquoi la route 132 est-elle fermée ? :: Deux véhicules se sont frappés. :: Il y a trop de neige près de Rimouski. :: La police fait des travaux.
+? Pourquoi la route 132 est-elle fermée ? :: Deux véhicules se sont heurtés. :: Il y a trop de neige près de Rimouski. :: La police fait des travaux.
 ? Qu'est-ce qui change en janvier à Montréal ? :: Le prix du transport :: L'horaire des autobus :: Le nombre de routes
 text: A short news article
 t: Une petite école de Gaspésie, qui devait fermer en juin, va rester ouverte. | A small school in the Gaspé region that was supposed to close in June will stay open.

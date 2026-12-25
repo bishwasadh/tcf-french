@@ -9,9 +9,13 @@ import { $, esc, render, toast, copy, onLeave, fmtTime, pick, shuffle, block } f
 import * as REC from './recorder.js';
 import { recordBox } from './recbox.js';
 import { pronHtml, wordByWord, wireWords, speakPanel, speedHtml } from './say.js';
-import { knownItems } from './learn.js';
-import { planStart, stage } from './path.js';
+import { knownItems, saveRound, roundsOf } from './learn.js';
+import { planStart } from './path.js';
 import { askEn, hasTheme } from './themes.js';
+import { host, examiner } from './host.js';
+import { art } from './social.js';
+import { writingPanel, answerPanel, newDraft, draftMark } from './feedback.js';
+export { draftMark };
 
 const SKILLS = ['listening', 'reading', 'writing', 'speaking'];
 const view = () => $('#view');
@@ -21,7 +25,10 @@ const wireSay = (root = view()) => root.querySelectorAll('[data-say]').forEach(b
 // ================= Plan helpers (C8) =================
 export function latest(skill) {
   const ms = Object.values(state.mocks).filter(m => m[skill] != null).sort((a, b) => ((a[skill + 'Date'] || a.date) < (b[skill + 'Date'] || b.date) ? 1 : -1));
-  if (ms.length) return { score: ms[0][skill], src: `mock, ${ms[0][skill + 'Date'] || ms[0].date}` };
+  // Newer than the last mock: the rough levels of the last texts or spoken answers that the app checked (js/feedback.js).
+  const since = ms.length ? ms[0][skill + 'Date'] || ms[0].date : '', mine = (skill === 'writing' ? state.writings.filter(w => w.mark && w.date > since).map(w => w.mark) : skill === 'speaking' ? roundsOf('speak').filter(r => r.date > since).map(r => r.r) : []).slice(-3);
+  if (mine.length > 1) return { score: Math.round(mine.reduce((a, b) => a + b, 0) / mine.length), src: skill === 'writing' ? `rough, from the last ${mine.length} texts the app checked` : `rough, from how smoothly you talked in ${mine.length} answers` };
+  if (ms.length) return { score: ms[0][skill], src: `mock, ${ms[0][skill + 'Date'] || ms[0].date}${ms[0][skill + 'By'] === 'app' ? ', rough level from the app' : ''}` };
   if (state.placement) return { score: state.placement[skill], src: 'placement estimate' };
   return null;
 }
@@ -92,14 +99,15 @@ function drillLabel(k) {
 
 // ================= Real French + shadowing (C5) =================
 const SECTIONS = { listening: '🎧 Listening', reading: '📖 Reading', speaking: '🗣️ Speaking', writing: '✍️ Writing', tests: '📝 Tests', words: '🃏 Words' };
+const SEC_ART = { listening: ['head', 'sun'], reading: ['news', 'sand'], speaking: ['mic', 'pink'], writing: ['pen', 'blue'], tests: ['exam', 'teal'], words: ['cards', 'red'] };
 export function screenReal() {
   const K = C.v2.links?.links || [];
-  let html = `<p class="small muted">Free real French from other sites. These are links only: nothing is copied into the app, and they need internet.</p>`;
-  if (C.v2.shadowing) html += block('#/shadow', '🗣️', "Today's shadowing", '20–30 min with a real clip and its transcript');
+  let html = `<section class="lead"><h2>French from real life</h2><p>Free radio, videos and articles from other sites. These are links only: nothing is copied into the app, and they need internet.</p></section>`;
+  if (C.v2.shadowing) html += `<ul class="rows"><li data-k="speaking"><a class="zrow" href="#/shadow">${art('radio', 'leaf')}<span class="grow">Today's shadowing<span class="small muted sub">20 to 30 minutes with a real clip and its transcript</span></span></a></li></ul>`;
   if (!K.length) html += `<div class="card muted">The link list is coming soon.</div>`;
   for (const [s, name] of Object.entries(SECTIONS)) {
     const list = K.filter(k => k.section === s); if (!list.length) continue;
-    html += `<div class="card"><h2>${name}</h2><ul class="list">${list.map(k => `<li><a href="${esc(k.url)}" target="_blank" rel="noopener"><b>${esc(k.name)}</b></a> ${k.free === false ? '<span class="chip">paid</span>' : '<span class="chip">free</span>'}${k.canada_only ? '<span class="chip">🇨🇦 Canada only</span>' : ''}<div class="small muted">${esc(k.what)}</div></li>`).join('')}</ul></div>`;
+    html += `<div class="card"><h2 class="picth">${art(...SEC_ART[s])}${name.replace(/^\S+ /, '')}</h2><ul class="list">${list.map(k => `<li><a href="${esc(k.url)}" target="_blank" rel="noopener"><b>${esc(k.name)}</b></a> ${k.free === false ? '<span class="chip">paid</span>' : '<span class="chip">free</span>'}${k.canada_only ? '<span class="chip">🇨🇦 Canada only</span>' : ''}<div class="small muted">${esc(k.what)}</div></li>`).join('')}</ul></div>`;
   }
   const dates = K.map(k => k.checked).filter(Boolean).sort();
   if (dates.length) html += `<p class="small muted center">Links last checked ${esc(dates[0])}${dates[0] !== dates[dates.length - 1] ? `–${esc(dates[dates.length - 1])}` : ''}.</p>`;
@@ -163,8 +171,7 @@ const MINE = 'mine';   // sentences from the learner's own lessons
 export function screenRepeat(lvl) {
   const S = C.v2.repeat?.sentences || []; const opt = { back: '#/practice', tab: 'practice' };
   const mine = knownItems().filter(x => !/[,/(…]/.test(x.fr)).map(x => ({ id: 'k:' + x.fr, lvl: MINE, fr: x.fr, en: x.en, pron: x.pron, n: x.n }));
-  const beginner = stage() === 0; const lvls = [...(mine.length ? [MINE] : []), ...(beginner ? [] : [...new Set(S.map(s => s.lvl))])];
-  if (!lvls.length) { render('Repeat after me', `<section class="lead"><h2>Not yet</h2><p>This opens when you finish “Your first French words”. You hear and understand a word first. Saying it comes after.</p><a class="btn primary wide startbtn" href="#/today">Back to the road</a></section>`, opt); return; }
+  const lvls = [...(mine.length ? [MINE] : []), ...new Set(S.map(s => s.lvl))];
   const saved = state.settings.repeatLvl;
   lvl = lvls.includes(lvl) ? lvl : lvls.includes(saved) ? saved : lvls[0];
   const date = s => state.repeat[s.id]?.date || '';
@@ -172,12 +179,12 @@ export function screenRepeat(lvl) {
   let i = 0, off = null, said = 0;
   const draw = () => {
     const s = pool[i % pool.length]; if (off) off();
-    render('Repeat after me', `${beginner ? '' : speakTabs('repeat')}
+    render('Repeat after me', `${speakTabs('repeat')}
       ${lvls.length > 1 ? `<div class="tabs2">${lvls.map(l => `<button class="${l === lvl ? 'on' : ''}" data-lvl="${l}">${l === MINE ? 'My lessons' : l}</button>`).join('')}</div>` : ''}
-      <h2 class="zq">Listen, then say it the same way</h2>
-      <section class="learncard"><div class="zword tapfr" lang="fr">${esc(s.fr)}</div><div class="zen">${esc(s.en)}</div>${pronHtml(s.fr, s.pron)}
+      ${host(`<div class="zword tapfr" lang="fr">${esc(s.fr)}</div>`, { tint: 'pink', long: s.fr.length > 38 })}
+      <section class="learncard"><h2 class="zq">Listen, then say it the same way</h2><div class="zen">${esc(s.en)}</div>${pronHtml(s.fr, s.pron)}
         <div class="row hearrow"><button class="primary" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button></div>${speedHtml()}<div id="sp"></div>${wordByWord(s.fr)}</section>
-      <p class="small muted">After you record, you hear yourself first and then the model. Nobody is marking you.</p>
+      <p class="small muted">After you record, you hear yourself first and then the model. No marks here: “Which words were clear?” only shows you what to say again.</p>
       <div class="navrow"><button id="sk">Skip</button><button class="primary grow" id="nx">I said it, next</button></div>${said ? `<p class="center small muted">${said} said today in this round</p>` : ''}`, opt);
     wireTabs(); wireWords(view()); off = speakPanel($('#sp'), s);
     const say = r => { stop(); return speak(s.fr, { rate: r }); };
@@ -190,6 +197,8 @@ export function screenRepeat(lvl) {
   draw();
 }
 
+// A rough level from a checked answer goes into the practice results (see latest()).
+export const keepFlow = f => { if (f.mark) { saveRound('speak', f.mark, 20, { rate: f.rate }); save(); } };
 // Questions like the ones in the exam. Task 1 comes with English, because it is the first one a beginner can do.
 export const TASK1 = [['Présentez-vous.', 'Introduce yourself.'], ['Parlez-moi de votre famille.', 'Tell me about your family.'], ['Que faites-vous dans la vie ?', 'What do you do for a living?'], ['Où habitez-vous ? Aimez-vous votre quartier ?', 'Where do you live? Do you like your neighbourhood?'],
   ['Qu\'est-ce que vous aimez faire la fin de semaine ?', 'What do you like to do on the weekend?'], ['Pourquoi apprenez-vous le français ?', 'Why are you learning French?'], ['Racontez une journée normale.', 'Describe a normal day.'], ['Quels sont vos projets au Canada ?', 'What are your plans in Canada?']];
@@ -206,15 +215,16 @@ export function screenQuestions(topicId, task) {
     render('Speaking questions', `${speakTabs('questions')}
       <div class="tabs2"><button class="${task === 'task1' ? 'on' : ''}" data-task="task1">1. About you</button><button class="${task === 'task2' ? 'on' : ''}" data-task="task2">2. Ask</button><button class="${task === 'task3' ? 'on' : ''}" data-task="task3">3. Opinion</button></div>
       ${task === 'task1' ? '' : `<label class="small muted">Topic<select id="tp">${T.map(t => `<option value="${esc(t.id)}" ${t.id === topic.id ? 'selected' : ''}>${esc(t.topic)} · ${esc(t.en)}</option>`).join('')}</select></label>`}
-      <section class="learncard" style="margin-top:12px"><p class="muted" style="margin:0 0 8px">${INFO[0]}</p><div class="zen tapfr" lang="fr"><b>${esc(q)}</b></div>${en ? `<p class="muted" style="margin:4px 0 0">${esc(en)}</p>` : ''}
+      ${host(`<div class="zword tapfr" lang="fr">${esc(q)}</div>${en ? `<p>${esc(en)}</p>` : ''}`, { who: examiner(), tint: { task1: 'teal', task2: 'sun', task3: 'pink' }[task], long: q.length > 38 })}
+      <section class="learncard"><p class="muted">${INFO[0]}</p>
         <div class="row hearrow"><button id="hear">🔊 Listen</button><button id="tm">${end ? '■ Stop the timer' : '▶ Start the timer'}</button></div>${speedHtml()}
-        <p class="small muted"><span class="timer" id="clock">${fmtTime(end ? (end - Date.now()) / 1000 : limit)}</span> ${INFO[1]}</p><div id="rb"></div></section>${task === 'task2' && C.v2.talks ? '<a class="btn wide" href="#/talk">Practise with answers: you ask, the app replies</a>' : ''}${task === 'task3' && hasTheme(topic.id) ? `<a class="btn wide" href="#/theme/${esc(topic.id)}">${state.zero['t-' + topic.id] ? 'The words of this theme' : 'First learn 12 words for this theme'}</a>` : ''}
+        <p class="small muted"><span class="timer" id="clock">${fmtTime(end ? (end - Date.now()) / 1000 : limit)}</span> ${INFO[1]}</p><span class="tline" id="tl" style="--d:${limit}s"><i></i></span><div id="rb"></div></section>${task === 'task1' && C.v2.about ? '<a class="btn wide" href="#/about">Build your own answers, step by step</a>' : ''}${task === 'task2' && C.v2.talks ? '<a class="btn wide" href="#/talk">Practise with answers: you ask, the app replies</a>' : ''}${task === 'task3' && hasTheme(topic.id) ? `<a class="btn wide" href="#/theme/${esc(topic.id)}">${state.zero['t-' + topic.id] ? 'The words of this theme' : 'First learn 12 words for this theme'}</a>` : ''}
       <div class="navrow"><button id="cp" aria-label="Copy for a Claude voice call">📋 For Claude</button><button class="primary grow" id="nx">Next question</button></div>`, { back: '#/practice', tab: 'practice' });
-    wireTabs(); off = recordBox($('#rb'), { kind: 'ask', prompt: q, max: limit, onSaved: () => { dayRec(); bump('speaking'); save(); } });
+    wireTabs(); off = recordBox($('#rb'), { kind: 'ask', prompt: q, max: limit, onSaved: () => { dayRec(); bump('speaking'); save(); }, onMark: keepFlow });
     $('#hear').onclick = () => { stop(); speak(q, { rate: rate() }); };
     if ($('#tp')) $('#tp').onchange = e => { location.hash = `#/questions/${e.target.value}/${task}`; };
     view().querySelectorAll('[data-task]').forEach(b => b.onclick = () => { location.hash = `#/questions/${topic.id}/${b.dataset.task}`; });
-    const label = () => { const b = $('#tm'); if (b) b.textContent = end ? '■ Stop the timer' : '▶ Start the timer'; const c = $('#clock'); if (c) c.textContent = fmtTime(end ? (end - Date.now()) / 1000 : limit); };
+    const label = () => { const b = $('#tm'); if (b) b.textContent = end ? '■ Stop the timer' : '▶ Start the timer'; const c = $('#clock'); if (c) c.textContent = fmtTime(end ? (end - Date.now()) / 1000 : limit); $('#tl')?.classList.toggle('run', !!end); };
     $('#tm').onclick = () => { clearInterval(tick); if (end) { end = 0; label(); return; } end = Date.now() + limit * 1000; label(); tick = setInterval(() => { if (end - Date.now() <= 0) { clearInterval(tick); end = 0; toast('Time is up.'); } label(); }, 500); };
     const about = { task1: 'task 1 (I talk about myself)', task2: `task 2 (role-play: I ask you questions, use vous) on the topic "${topic.topic}"`, task3: `task 3 (I give my opinion) on the topic "${topic.topic}"` }[task];
     $('#cp').onclick = () => copy(`Let's practise TCF Canada speaking ${about}. Play the examiner. Questions to use:\n- ${order.slice(0, 5).map(x => x[0]).join('\n- ')}\nAt the end, mark me out of 20 and list my 3 main mistakes.`);
@@ -243,10 +253,11 @@ export async function screenRecord() {
     const first = recs[0], last = recs[recs.length - 1];
     const weeksApart = first && last ? Math.round(daysBetween(first.date, last.date) / 7) : 0;
     render('Weekly recording', `${speakTabs('record')}
-      <div class="card"><b>This week</b><p style="margin:6px 0" lang="fr" class="tapfr">${esc(p.q)}</p><p class="small muted" style="margin:0">Speak for 2–4 minutes, like TCF task 3. Record once a week and hear yourself improve.</p></div>
+      ${host(`<b class="small">This week</b><div class="zword tapfr" lang="fr">${esc(p.q)}</div>`, { who: examiner(), tint: 'red', long: p.q.length > 38 })}
+      <p class="muted">Speak for 2 to 4 minutes, like TCF task 3. Record once a week and hear yourself improve.</p>
       <div class="card center">${!REC.canRecord ? `<div class="note">Recording isn't available in this browser.${isIOS && isStandalone ? ` <a href="${esc(safariUrl())}">Open in Safari</a> and try there.` : ''}</div>` :
-        recorder ? `<div class="big bad" id="clock">● 0:00</div><button class="primary wide" id="stopr" style="margin-top:8px">■ Stop and save</button>` :
-        `<button class="primary wide" id="rec">● Record ${mine.length ? 'again' : 'this week'}</button>`}
+        recorder ? `<button class="recbtn live" id="stopr"><span class="dot"></span><b id="clock">0:00</b>Stop and save</button>` :
+        `<button class="recbtn" id="rec"><span class="dot"></span>Record ${mine.length ? 'again' : 'this week'}</button>`}
         ${err ? `<div class="note">${esc(err)}${isIOS && isStandalone ? ` <a href="${esc(safariUrl())}">Open in Safari</a> to use the mic there.` : ''}</div>` : ''}</div>
       ${recs.length ? speedHtml({ voice: false }) : ''}${recs.length >= 2 ? `<div class="card"><b>Then and now</b>${weeksApart >= 8 ? ' <span class="chip">month 1 vs month 3</span>' : ` <span class="small muted">(after 3 months this compares month 1 with month 3)</span>`}
         <div class="small muted" style="margin-top:6px">First · ${esc(first.date)} · ${fmtTime(first.secs)}</div><audio controls preload="none" src="${url(first)}"></audio>
@@ -256,7 +267,7 @@ export async function screenRecord() {
     wireTabs();
     const rb = $('#rec'); if (rb) rb.onclick = async () => {
       err = '';
-      try { recorder = await REC.start(); t0 = Date.now(); draw(); tick = setInterval(() => { const c = $('#clock'); if (c) c.textContent = '● ' + fmtTime((Date.now() - t0) / 1000); }, 500); }
+      try { recorder = await REC.start(); t0 = Date.now(); draw(); tick = setInterval(() => { const c = $('#clock'); if (c) c.textContent = fmtTime((Date.now() - t0) / 1000); }, 500); }
       catch (e) { err = e.name === 'NotAllowedError' ? 'Microphone permission was refused.' : 'Could not start recording: ' + e.message; recorder = null; draw(); }
     };
     const sb = $('#stopr'); if (sb) sb.onclick = async () => {
@@ -280,8 +291,7 @@ export const exampleHtml = id => { const x = example(id); return x ? `<div class
 export function writingHelpHtml(taskId) {
   const T = (C.v2['writing-templates']?.templates || []).filter(t => t.task === taskId);
   return `<div class="note" id="tuvous" hidden></div>
-    <button class="wide" id="lt" style="margin-top:8px">🔎 Check my writing (LanguageTool, needs internet)</button>
-    <div id="ltOut"></div>
+    <div id="ltOut" style="margin-top:10px"></div>
     ${T.length ? `<div class="card" style="margin-top:10px"><b>Templates & useful phrases</b>${T.map(t => `<details style="margin-top:8px"><summary>${esc(t.title)}</summary>
       <ol class="small">${t.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
       <ul class="list">${t.phrases.map(([f, e]) => `<li class="spread"><span><span lang="fr" class="tapfr">${esc(f)}</span><div class="small muted">${esc(e)}</div></span><button class="ghost" data-ins="${esc(f)}" aria-label="Insert">＋</button></li>`).join('')}</ul>
@@ -295,8 +305,8 @@ export function tuVous(text) {
   const vous = count(/(?<![\p{L}])(?:vous|votre|vos|vôtre)(?![\p{L}])/gu);
   return { tu, vous, mixed: tu > 0 && vous > 0 };
 }
-const ltTimes = [];
-export function wireWritingHelp(ta) {
+export function wireWritingHelp(ta, taskId) {
+  newDraft();
   const flag = () => {
     const r = tuVous(ta.value), el = $('#tuvous'); if (!el) return;
     el.hidden = !r.mixed;
@@ -309,32 +319,7 @@ export function wireWritingHelp(ta) {
     ta.value = pre + sp + add + ' ' + ta.value.slice(e); ta.focus(); const p = s + sp.length + add.length + 1; ta.setSelectionRange(p, p);
     ta.dispatchEvent(new Event('input'));
   });
-  $('#lt').onclick = async () => {
-    const out = $('#ltOut'); const text = ta.value;
-    if (text.trim().length < 10) { toast('Write a bit more first.'); return; }
-    if (!navigator.onLine) { out.innerHTML = `<div class="note">You're offline. The check needs internet.</div>`; return; }
-    const now = Date.now(); while (ltTimes.length && now - ltTimes[0] > 60000) ltTimes.shift();
-    if (ltTimes.length >= 20) { out.innerHTML = `<div class="note">Too many checks in one minute. Wait a little and try again.</div>`; return; }
-    ltTimes.push(now);
-    $('#lt').disabled = true; out.innerHTML = `<p class="small muted">Checking…</p>`;
-    try {
-      const r = await fetch('https://api.languagetool.org/v2/check', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ text, language: 'fr' }) });
-      if (!r.ok) throw new Error(r.status === 429 ? 'The free checker is busy. Try again in a minute.' : 'Checker error ' + r.status);
-      const d = await r.json(); const M = d.matches || [];
-      out.innerHTML = !M.length ? `<div class="goodnote">No problems found. (A machine check can miss things: still use the self-check list.)</div>`
-        : `<div class="card"><b>${M.length} thing${M.length > 1 ? 's' : ''} to look at</b><ul class="list">${M.map((m, i) => {
-          const c = m.context; const before = c.text.slice(0, c.offset), bad = c.text.slice(c.offset, c.offset + c.length), after = c.text.slice(c.offset + c.length);
-          return `<li class="small"><div lang="fr">…${esc(before)}<mark class="ltbad">${esc(bad)}</mark>${esc(after)}…</div><div>${esc(m.message)}</div>${m.replacements?.length ? `<div class="row" style="margin-top:4px">${m.replacements.slice(0, 3).map(x => `<button class="small" data-fix="${i}" data-val="${esc(x.value)}" lang="fr">${esc(x.value || '(remove)')}</button>`).join('')}</div>` : ''}</li>`;
-        }).join('')}</ul><p class="small muted">Checked by LanguageTool (languagetool.org, free public service). Your text is sent to it only when you tap Check.</p></div>`;
-      out.querySelectorAll('[data-fix]').forEach(b => b.onclick = () => {
-        const m = M[b.dataset.fix];
-        if (ta.value !== text) { toast('The text changed since the check. Check again first.'); return; }
-        ta.value = text.slice(0, m.offset) + b.dataset.val + text.slice(m.offset + m.length);
-        ta.dispatchEvent(new Event('input')); $('#lt').click();
-      });
-    } catch (e) { out.innerHTML = `<div class="note">${esc(e.message === 'Failed to fetch' ? 'Could not reach the checker. Check your internet.' : e.message)}</div>`; }
-    finally { const b = $('#lt'); if (b) b.disabled = false; }
-  };
+  writingPanel($('#ltOut'), { text: () => ta.value, put: x => { ta.value = x; ta.dispatchEvent(new Event('input')); }, task: C.writing.tasks.find(t => t.id === taskId) || {} });
 }
 
 // ================= Credits for Version 2 content (C1) =================
@@ -356,7 +341,8 @@ export function creditsV2() {
   if (C.v2.glossary) parts.push(`<h3>Tap-a-word meanings</h3><p>${esc(C.v2.glossary.source || 'Written for this app')}.</p>`);
   parts.push(`<h3>Dictionary</h3><p>The Nepali meanings were written by AI for this app. No person has checked them yet. The rarer words, and le or la for many words, come from <b>Wiktionary</b> (en.wiktionary.org, CC BY-SA 4.0), read with wiktextract; that part of the word list keeps the same licence. How to say each word was worked out by a program.</p>`);
   if (C.v2.links || C.v2.shadowing) parts.push(`<h3>Real French and shadowing</h3><p>Links only. The episodes and pages belong to their publishers (RFI, Radio-Canada and others) and open on their own sites. Nothing from them is stored in this app.</p>`);
-  parts.push(`<h3>Writing check</h3><p><b>LanguageTool</b> public API (languagetool.org). Used only when you tap “Check my writing”; your text is sent to LanguageTool for that check.</p>`);
+  parts.push(`<h3>Writing check</h3><p><b>LanguageTool</b> public API (languagetool.org). Used only when you tap a check button; your text is sent to LanguageTool for that check. The rough level uses numbers published in “TCFLE-8: a Corpus of Learner Written Productions for French as a Foreign Language” (Wilkens, Pintard, Alfter, Folny, François, EMNLP 2023).</p>`);
+  parts.push(`<h3>Speech check</h3><p>Runs on your device. Model: <b>Kroko ASR</b>, French community model by Banafo (huggingface.co/Banafo/Kroko-ASR, CC BY-SA), packed by k2-fsa for sherpa-onnx. Engine: ONNX Runtime Web by Microsoft (MIT). How words sound: espeak-ng; part of the word list: wordfreq by Robyn Speer (CC BY-SA 4.0). The numbers for smooth talking are from Tavakoli, Nakatsuhara and Hunter, “Aspects of Fluency Across Assessed Levels of Speaking Proficiency” (2020).</p>`);
   const own = ['grammar', 'verbs', 'gender', 'sounds', 'linking', 'repeat', 'question-bank', 'writing-templates'].filter(k => C.v2[k]);
   if (own.length) parts.push(`<h3>Version 2 study content</h3><p>Grammar lessons, verb tables, gender and sound lists, linking words, repeat sentences, speaking questions and writing templates are original, written for this app.</p>`);
   return parts.join('');

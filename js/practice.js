@@ -6,20 +6,21 @@ import { speak, speakSound, stop, playLines, preloadLines, norm, quizClip, speak
 import { $, esc, render, onLeave, shuffle, fmtTime, toast, wc, copy } from './ui.js';
 import { sayText } from './tap.js';
 import { pronHtml, speedHtml } from './say.js';
-import { lessonDone, knownItems, markMissed, markKnown, missedOpen, missedNow, saveRound, roundsOf } from './learn.js';
+import { lessonDone, practiceItems, markMissed, markKnown, missedOpen, missedNow, saveRound, roundsOf } from './learn.js';
 import { zeroLessons, stage } from './path.js';
 import { ding, hush, fanfare } from './ding.js';
 import { owlHtml } from './owl.js';
 import { writingHelpHtml, wireWritingHelp } from './v2.js';
+import { stopPic, mark, voiceMsg, fin, art, wordBar, fillBar } from './social.js';
+import { wordPicture, wordThumb } from './art.js';
 
 const view = () => $('#view'); const opt = { back: '#/practice', tab: 'practice' };
 const textOf = it => it.say || sayText(it.fr);
 const say = (it, slow) => { stop(); return speak(textOf(it), { rate: slow ? SLOW : Math.min(state.settings.rate, .85) }); };
 // A question by ear: said once, then a short word once more slowly, until something is tapped or typed.
 const ask = it => { stop(); let open = true; const shut = () => { open = false; }; for (const e of ['click', 'input']) view().addEventListener(e, shut, { once: true, capture: true }); return speakQuiz(textOf(it), Math.min(state.settings.rate, .85), () => open && !!$('#hear')); };
-const lessonNo = id => zeroLessons().findIndex(l => l.id === id) + 1;
 
-// ---------- What is open, and what to do next ----------
+// ---------- The tools, and what to do next ----------
 const FIRST = 'z01';   // the first lesson with whole words
 export const TOOLS = [
   { id: 'answer', ico: '🎧', name: 'Listen and answer', sub: 'Hear something you know, then answer one question', k: 'listening', after: FIRST },
@@ -28,13 +29,13 @@ export const TOOLS = [
   { id: 'firsttext', ico: '📝', name: 'Your first texts', sub: 'Small messages, with sentences to help you', k: 'writing', after: 'z09' },
   { id: 'repeat', ico: '🔁', name: 'Repeat after me', sub: 'Record yourself and compare. You can always skip it', k: 'speaking', after: FIRST },
 ];
-export const toolOpen = t => lessonDone(t.after);
 // One short round a day in the plan. It changes every day.
 export function dailyTool() {
-  const open = TOOLS.filter(t => ['answer', 'pairs', 'dictation'].includes(t.id) && toolOpen(t));
+  const open = TOOLS.filter(t => ['answer', 'pairs', 'dictation'].includes(t.id) && lessonDone(t.after));
   return open[Math.abs(daysBetween(state.createdAt, today())) % (open.length || 1)] || null;
 }
 
+const FINPIC = { answer: 'listening', dictation: 'text' };        // the picture on the last page of a round
 // ---------- A round: some questions, one at a time. A wrong one comes back once at the end. ----------
 function round({ kind, title, back, steps, draw, again, more }) {
   let i = 0, right = 0; const of = steps.length; const o = { ...opt, back };
@@ -51,17 +52,15 @@ function round({ kind, title, back, steps, draw, again, more }) {
   };
   const finish = () => {
     const old = roundsOf(kind).filter(x => x.g === more?.g).pop(); saveRound(kind, right, of, more); dayRec(); bump('prac'); save(); const m = missedNow().length;
-    render(title, `<section class="lead center"><div class="bigicon">🎉</div><h2>${right} of ${of} right</h2><p>${right === of ? 'All of them. Well done!' : right >= of * .6 ? 'Good work.' : 'These were hard ones. They get easier each time you hear them.'}${old ? ` Last time: ${old.r} of ${old.of}.` : ''}</p></section>
-      <button class="primary wide startbtn" id="again">Another round</button>${m ? `<a class="btn wide" style="margin-top:8px" href="#/missed">Practise the words you missed (${m})</a>` : ''}<a class="btn wide" style="margin-top:8px" href="#/today">Back to the road</a>`, o);
+    render(title, `${fin({ stop: { kind: FINPIC[kind] || kind }, right, of, title: `${right} of ${of} right`, text: `${right === of ? 'All of them. Well done!' : right >= of * .6 ? 'Good work.' : 'These were hard ones. They get easier each time you hear them.'}${old ? ` Last time: ${old.r} of ${old.of}.` : ''}` })}
+      <button class="primary wide startbtn" id="again">Another round</button>${m ? `<a class="btn wide" style="margin-top:8px" href="#/missed">Practise the words you missed (${m})</a>` : ''}<a class="btn wide" style="margin-top:8px" href="#/today">Back to your path</a>`, o);
     $('#again').onclick = again;
   };
   const api = { show, next, result };
   onLeave(stop); draw(steps[0], api);
 }
-const locked = (title, text, after) => render(title, `<section class="lead"><h2>Opens after lesson ${lessonNo(after)}</h2><p>${text}</p><a class="btn primary wide startbtn" href="#/today">Back to the road</a></section>`, opt);
-const hearRow = '<div class="row hearrow"><button class="primary" id="hear">🔊 Listen again</button><button id="slow">🐢 Slower</button></div>';
 const wireHear = play => { $('#hear').onclick = () => play(false); $('#slow').onclick = () => play(true); };
-const lineHtml = it => `<b lang="fr">${esc(it.fr)}</b> = ${esc(it.en)}${pronHtml(it.fr, it.pron)}`;
+const lineHtml = it => { const p = wordThumb(it); return `${p ? `<span class="thumb">${p}</span>` : ''}<div><b lang="fr">${esc(it.fr)}</b> = ${esc(it.en)}${pronHtml(it.fr, it.pron)}</div>`; };
 // Missed ones first, then sentences, then single words. Some luck, so rounds differ.
 const choose = (pool, n) => shuffle(pool).map(it => ({ it, w: Math.random() + (state.missed[it.fr] && !state.missed[it.fr].done ? 1.5 : 0) + (it.n > 1 ? .5 : 0) })).sort((a, b) => b.w - a.w).slice(0, n).map(x => x.it);
 
@@ -75,11 +74,10 @@ export function listenQ(it, pool) {
   return { it, q: 'Listen. What does it mean?', right: it.en, ch: shuffle([it.en, ...out]) };
 }
 export function screenAnswer() {
-  const pool = knownItems().filter(it => quizClip(textOf(it)));
-  if (!lessonDone(FIRST) || pool.length < 4) return locked('Listen and answer', 'You hear a word or a sentence you know, and answer one question about it.', FIRST);
+  const pool = practiceItems(it => !!quizClip(textOf(it)));
   round({ kind: 'answer', title: 'Listen and answer', steps: choose(pool, 8).map(it => listenQ(it, pool)), again: screenAnswer, back: '#/practice',
     draw: (s, r) => {
-      r.show(`<h2 class="zq">${s.q}</h2>${s.hint ? `<div class="zen askline">${esc(s.hint)}</div>` : ''}${hearRow}${speedHtml()}<div class="choices">${s.ch.map((c, k) => `<button class="choice" data-c="${k}">${esc(c)}</button>`).join('')}</div>`);
+      r.show(`<h2 class="zq">${s.q}</h2>${s.hint ? `<div class="zen askline">${esc(s.hint)}</div>` : ''}${voiceMsg()}${speedHtml()}<div class="choices">${s.ch.map((c, k) => `<button class="choice" data-c="${k}">${esc(c)}</button>`).join('')}</div>`);
       wireHear(slow => say(s.it, slow)); ask(s.it);
       view().querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
         const ok = s.ch[+b.dataset.c] === s.right;
@@ -103,15 +101,14 @@ export function sameWords(typed, right) {
   return ok;
 }
 export function screenDictation(mode) {
-  const all = knownItems().filter(it => typable(it) && quizClip(textOf(it))); const short = all.filter(it => it.n === 1), long = all.filter(it => it.n > 1);
-  if (!lessonDone(FIRST) || all.length < 3) return locked('Type what you hear', 'You hear a word you know and type it. Accents are allowed to be missing.', FIRST);
+  const all = practiceItems(it => typable(it) && !!quizClip(textOf(it))); const short = all.filter(it => it.n === 1), long = all.filter(it => it.n > 1);
   if (mode !== 'words' && mode !== 'sentences') mode = long.length >= 6 && lessonDone('z14') ? 'sentences' : 'words';
   let pool = mode === 'words' ? short : long; if (pool.length < 3) { pool = all; mode = ''; }
   round({ kind: 'dictation', title: 'Type what you hear', steps: choose(pool, 6).map(it => ({ it })), again: () => screenDictation(mode), back: '#/practice',
     draw: (s, r) => {
       const right = textOf(s.it).trim();
       r.show(`${short.length >= 3 && long.length >= 3 ? `<div class="tabs2">${[['words', 'Words'], ['sentences', 'Sentences']].map(([m, n]) => `<button class="${m === mode ? 'on' : ''}" data-m="${m}">${n}</button>`).join('')}</div>` : ''}
-        <h2 class="zq">Listen and type what you hear</h2>${hearRow}${speedHtml()}
+        <h2 class="zq">Listen and type what you hear</h2>${voiceMsg()}${speedHtml()}
         <input type="text" id="ty" lang="fr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Type what you hear">
         <div class="accents">${[...'éèêàçôîùœ'].map(c => `<button data-ac="${c}">${c}</button>`).join('')}</div>
         <div id="hint"></div><div class="navrow"><button id="hb">Give me a hint</button><button class="primary grow" id="ck">Check</button></div>`);
@@ -147,11 +144,10 @@ function pairsOf(g) {
 const sideEx = g => { const p = pairsOf(g)[0]; return p ? `<span lang="fr">${esc(p.a)}</span> and <span lang="fr">${esc(p.b)}</span>` : ''; };
 export function screenPairs(id) {
   const g = GROUPS.find(x => x.id === id); const o = { ...opt };
-  if (!g || !lessonDone(g.after) || !pairsOf(g).length) {
-    const last = k => roundsOf('pairs').filter(x => x.g === k).pop(); const open = GROUPS.filter(x => lessonDone(x.after) && pairsOf(x).length), later = GROUPS.filter(x => !lessonDone(x.after));
+  if (!g || !pairsOf(g).length) {
+    const last = k => roundsOf('pairs').filter(x => x.g === k).pop(); const all = GROUPS.filter(x => pairsOf(x).length);
     render('Sound pairs', `<section class="lead"><h2>Two sounds that are easy to mix up</h2><p>First you compare them as often as you like. Then you hear one and choose. No speaking needed.</p></section>
-      ${open.length ? `<ul class="rows">${open.map(x => { const l = last(x.id); return `<li><a class="zrow" href="#/pairs/${x.id}"><span class="znum ${l ? 'ok' : ''}">${l ? '✓' : ''}</span><span class="grow">${esc(x.title)}<span class="small muted sub">${sideEx(x)}${l ? `, last time ${l.r} of ${l.of}` : ''}</span></span></a></li>`; }).join('')}</ul>` : '<p class="muted">These open after your first lesson.</p>'}
-      ${later.length ? `<details class="later"><summary>Opens later (${later.length})</summary><ul class="rows">${later.map(x => `<li><div class="zrow off"><span class="znum">🔒</span><span class="grow">${esc(x.title)}<span class="small muted sub">After lesson ${lessonNo(x.after)}</span></span></div></li>`).join('')}</ul></details>` : ''}`, o); return;
+      <ul class="rows">${all.map(x => { const l = last(x.id); return `<li><a class="zrow" href="#/pairs/${x.id}">${stopPic({ kind: 'pairs', id: x.id }, mark(l))}<span class="grow">${esc(x.title)}<span class="small muted sub">${sideEx(x)}${l ? `, last time ${l.r} of ${l.of}` : ''}</span></span></a></li>`; }).join('')}</ul>`, o); return;
   }
   const wrong = p => state.drills.wrong?.['s:' + p.id] || 0; const all = shuffle(pairsOf(g)).sort((a, b) => wrong(b) - wrong(a));
   const play = (p, side, slow) => { stop(); return p.letters ? speakSound(side ? p.sayB : p.sayA, slow ? SLOW : .85, true) : speak(side ? p.b : p.a, { rate: slow ? SLOW : .85 }); };
@@ -169,7 +165,7 @@ export function screenPairs(id) {
     const steps = shuffle(Array.from({ length: 8 }, (_, n) => ({ p: all[n % Math.min(all.length, 6)], t: Math.random() < .5 ? 0 : 1 })));
     round({ kind: 'pairs', title: g.title, back: '#/pairs', steps, more: { g: g.id }, again: () => screenPairs(g.id),
       draw: (s, r) => {
-        r.show(`<h2 class="zq">Which one do you hear?</h2>${hearRow}${speedHtml()}<div class="pairrow">${cardBtn(s.p, 0, 'data-c')}${cardBtn(s.p, 1, 'data-c')}</div>`);
+        r.show(`<h2 class="zq">Which one do you hear?</h2>${voiceMsg()}${speedHtml()}<div class="pairrow">${cardBtn(s.p, 0, 'data-c')}${cardBtn(s.p, 1, 'data-c')}</div>`);
         const go = slow => play(s.p, s.t, slow); wireHear(go); if (s.p.letters) go(); else ask({ say: s.t ? s.p.b : s.p.a });
         view().querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
           const ok = +b.dataset.c === s.t; const w = state.drills.wrong ||= {}, id = 's:' + s.p.id; const d = state.drills.sounds ||= { n: 0, ok: 0 }; d.n++; d.date = today();
@@ -192,14 +188,14 @@ export function screenMissed() {
     const m = list[i];
     if (!m) {
       if (i) { dayRec(); bump('prac'); save(); } const more = missedNow().length;
-      render('Words you miss', `<section class="lead center"><div class="bigicon">${i ? '🎉' : '🃏'}</div><h2>${i ? `You knew ${knew} of ${i}` : all.length ? 'Done for today' : 'Nothing here right now'}</h2><p>${i || all.length ? 'A word leaves this list when you know it on two different days.' : 'When you get a word wrong in a lesson or in practice, it comes here, so you can meet it again.'}</p></section>
+      render('Words you miss', `${i ? fin({ stop: { kind: 'words' }, right: knew, of: i, title: `You knew ${knew} of ${i}`, text: 'A word leaves this list when you know it on two different days.' }) : `<section class="lead center">${art('cards', 'sun', 'huge')}<h2>${all.length ? 'Done for today' : 'Nothing here right now'}</h2><p>${all.length ? 'A word leaves this list when you know it on two different days.' : 'When you get a word wrong in a lesson or in practice, it comes here, so you can meet it again.'}</p></section>`}
         ${more && i ? '<button class="primary wide startbtn" id="again">Go through the rest</button>' : ''}<a class="btn wide" style="margin-top:8px" href="#/practice">Back to practice</a>
         ${all.length ? `<section class="group" style="margin-top:20px"><h3>On your list <span class="muted">${all.length}</span></h3>${speedHtml()}<ul class="rows">${all.slice(0, 40).map(x => `<li><div class="zrow"><span class="grow"><b lang="fr">${esc(x.fr)}</b><span class="small muted sub">${esc(x.en)}${x.ok ? ', known once' : ''}</span></span><button class="ghost" data-h="${esc(x.fr)}" aria-label="Listen">🔊</button></div></li>`).join('')}</ul></section>` : ''}`, opt);
       if ($('#again')) $('#again').onclick = screenMissed; view().querySelectorAll('[data-h]').forEach(b => b.onclick = () => say(state.missed[b.dataset.h])); return;
     }
     const back = m.ok > 0;   // second time: from English to French
     render('Words you miss', `<div class="zbar"><i style="width:${Math.round((i + 1) / list.length * 100)}%"></i></div><h2 class="zq">${back ? 'How do you say this in French?' : 'Do you remember this one?'}</h2>
-      <section class="learncard center"><div class="zword" ${back && !shown ? '' : 'lang="fr"'}>${esc(back && !shown ? m.en : m.fr)}</div>${shown ? `<div class="zen">${esc(m.en)}</div>${pronHtml(m.fr, m.pron)}` : '<p class="muted">Think first, then look.</p>'}
+      <section class="learncard center">${shown || back ? (p => (p ? `<div class="wpic low">${p}</div>` : ''))(wordPicture(m, null, { foot: true })) : ''}<div class="zword" ${back && !shown ? '' : 'lang="fr"'}>${esc(back && !shown ? m.en : m.fr)}</div>${shown ? `<div class="zen">${esc(m.en)}</div>${pronHtml(m.fr, m.pron)}` : '<p class="muted">Think first, then look.</p>'}
         ${back && !shown ? '' : `<div class="row hearrow"><button class="${shown ? '' : 'primary'}" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button></div>${speedHtml()}`}</section>
       <div class="navrow">${shown ? '<button class="grow" id="no">Not yet</button><button class="primary grow" id="yes">I knew it</button>' : '<button class="primary grow" id="sh">Show the answer</button>'}</div>`, opt);
     if ($('#hear')) { wireHear(slow => say(m, slow)); say(m); }
@@ -213,17 +209,17 @@ export function screenMissed() {
 // ================= 5. Your first texts =================
 export function screenFirstText(id) {
   const all = C.v2['first-texts']?.texts || []; const t = all.find(x => x.id === id); const done = x => state.writings.filter(w => w.task === 'first' && w.prompt === x.id);
-  if (!t || !lessonDone(t.after)) {
+  if (!t) {
     render('Your first texts', `<section class="lead"><h2>Write small, real messages</h2><p>You get a task and some sentences to help you. The last ones look like task 1 of the exam.</p></section>
-      <ul class="rows">${all.map(x => { const ok = lessonDone(x.after), d = done(x).length; return `<li>${ok ? `<a class="zrow" href="#/firsttext/${x.id}">` : '<div class="zrow off">'}<span class="znum ${d ? 'ok' : ''}">${d ? '✓' : ok ? '' : '🔒'}</span><span class="grow">${esc(x.title)}<span class="small muted sub">${ok ? `About ${x.min} words` : `Opens after lesson ${lessonNo(x.after)}`}</span></span>${ok ? '</a>' : '</div>'}</li>`; }).join('')}</ul>`, opt); return;
+      <ul class="rows">${all.map(x => { const d = done(x).length; return `<li><a class="zrow" href="#/firsttext/${x.id}">${stopPic({ kind: 'text', id: x.id }, mark(d))}<span class="grow">${esc(x.title)}<span class="small muted sub">About ${x.min} words</span></span></a></li>`; }).join('')}</ul>`, opt); return;
   }
   const dk = 'draft-first-' + t.id; const o = { ...opt, back: '#/firsttext' }; onLeave(stop);
   render(t.title, `<section class="lead"><h2>${esc(t.title)}</h2><p>${esc(t.en)}</p><p class="small muted" lang="fr">${esc(t.fr)}</p></section>
-    <textarea id="txt" lang="fr" spellcheck="false" autocapitalize="sentences" placeholder="Écrivez ici…" aria-label="Your text">${esc(localStorage.getItem(dk) || '')}</textarea><div class="counter" id="cnt"></div>
+    <textarea id="txt" lang="fr" spellcheck="false" autocapitalize="sentences" placeholder="Écrivez ici…" aria-label="Your text">${esc(localStorage.getItem(dk) || '')}</textarea>${wordBar(t.min, Math.round(t.min * 2.5))}<div class="counter" id="cnt"></div>
     <div class="accents">${[...'éèêàçôîùœ'].map(c => `<button data-ac="${c}">${c}</button>`).join('')}</div>
     <section class="group"><h3>Tap a sentence to use it</h3>${speedHtml()}<ul class="rows">${t.use.map(([f, e]) => `<li><div class="zrow"><button class="ghost" data-h="${esc(f)}" aria-label="Listen">🔊</button><button class="zrow plain" data-ins="${esc(f)}"><span class="grow"><b lang="fr">${esc(f)}</b><span class="small muted sub">${esc(e)}</span></span></button></div></li>`).join('')}</ul></section>
     <button class="primary wide startbtn" id="save">I am done, compare with an example</button>`, o);
-  const ta = $('#txt'); const upd = () => { const n = wc(ta.value); $('#cnt').textContent = `${n} words, aim for about ${t.min}`; $('#cnt').className = 'counter ' + (n >= t.min ? 'okc' : ''); localStorage.setItem(dk, ta.value); };
+  const ta = $('#txt'); const upd = () => { const n = wc(ta.value); fillBar(n); $('#cnt').textContent = `${n} words, aim for about ${t.min}`; $('#cnt').className = 'counter ' + (n >= t.min ? 'okc' : ''); localStorage.setItem(dk, ta.value); };
   const ins = x => { const p = ta.selectionStart; const gap = p && !/\s$/.test(ta.value.slice(0, p)) && x.length > 1 ? ' ' : ''; ta.setRangeText(gap + x, p, ta.selectionEnd, 'end'); upd(); };
   ta.oninput = upd; upd();
   view().querySelectorAll('[data-ac]').forEach(b => b.onclick = () => { ins(b.dataset.ac); ta.focus(); });
@@ -238,7 +234,7 @@ export function screenFirstText(id) {
       <section class="group"><h3>Your text</h3><textarea id="mine" lang="fr" spellcheck="false" style="min-height:110px" aria-label="Your text">${esc(text)}</textarea>${writingHelpHtml('first')}</section>
       <section class="group"><h3>One way to write it</h3><div class="card"><p lang="fr" class="tapfr" style="margin-top:0">${esc(t.model)}</p><p class="small muted">${esc(t.modelEn)}</p><button id="hear">🔊 Listen</button>${speedHtml()}</div></section>
       <button class="wide" id="cp">📋 Copy it, to ask Claude for corrections</button><a class="btn primary wide startbtn" href="#/firsttext">Done</a>`, o);
-    wireWritingHelp($('#mine')); $('#hear').onclick = () => { stop(); speak(t.model, { rate: .75 }); };
+    wireWritingHelp($('#mine'), 'first'); $('#hear').onclick = () => { stop(); speak(t.model, { rate: .75 }); };
     $('#cp').onclick = () => copy(`I am a beginner in French. Please correct my text in simple English. Show each mistake, the right form and one short reason.\n\nTask: ${t.en}\n\nMy text:\n${$('#mine').value}`);
   };
 }
@@ -256,7 +252,7 @@ export function screenQuickTest() {
   const keep = () => localStorage.setItem(QK, JSON.stringify(run)); let tick; onLeave(() => { clearInterval(tick); stop(); document.body.dataset.mode = ''; });
   const intro = () => {
     const last = roundsOf('test').pop();
-    render('Short timed test', `<section class="lead"><h2>A small taste of the exam</h2><p>6 listening and 6 reading questions in ${MIN} minutes. That is about the same time per question as the real TCF Canada.</p><p>Like the real one, it is all in French, each recording plays once, and you can't go back.</p>
+    render('Short timed test', `<section class="lead"><h2>A small taste of the exam</h2><p>6 listening and 6 reading questions in ${MIN} minutes. That is about the same time per question as the real TCF Canada.</p><p>Like the real one, it is all in French and each recording plays once. This short test always goes forward. In the real reading part you can go back and change an answer.</p>
       ${stage() === 0 ? '<div class="note">You are still in the beginner course, so most of it will be too hard for now. That is normal. Try it to see what the exam looks like, or come back after your lessons.</div>' : ''}${last ? `<p class="muted">Last time: ${last.r} of ${last.of} right.</p>` : ''}</section>
       <button class="primary wide startbtn" id="go">Start the ${MIN} minutes</button><a class="btn wide" style="margin-top:8px" href="#/mock">See the full mock test</a>`, opt);
     $('#go').onclick = () => { run = { ids: pickTest(), ans: [], end: Date.now() + MIN * 60e3, played: false }; keep(); start(); };

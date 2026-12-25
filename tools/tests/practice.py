@@ -2,7 +2,7 @@
 from common import *
 Z=json.load(open(ROOT+'/data/v2/zero.json'))['lessons'];F=json.load(open(ROOT+'/data/v2/first-texts.json'))['texts']
 KEY='tcf-french-state-v1';get=lambda p:json.loads(p.evaluate("localStorage['%s']"%KEY))
-def go(p,r):p.goto(U+'#/today');p.wait_for_selector('.now,.lead');p.goto(U+'#/'+r);p.wait_for_timeout(150)
+def go(p,r):p.goto(U+'#/today');p.wait_for_selector('.home,.now,.lead');p.goto(U+'#/'+r);p.wait_for_timeout(150)
 def check(name,ok,info=''):print(('ok  ' if ok else 'BAD ')+name,info if not ok else '')
 def width(p,name):
     o=p.evaluate("document.documentElement.scrollWidth-innerWidth");check(name+' fits the screen',o<=0,o)
@@ -12,7 +12,7 @@ with sync_playwright() as pw:
     old=state(41,cards={'z01-1':{'due':'2027-01-20T00:00:00.000Z','stability':9,'difficulty':5,'elapsed_days':1,'scheduled_days':9,'reps':3,'lapses':0,'state':2,'last_review':'2026-12-20T00:00:00.000Z','learning_steps':0}},
         build={'b01':{'date':'2026-12-20','right':5,'of':6},'b07':{'date':'2026-12-20','right':5,'of':6}},scenes={'s01':{'date':'2026-12-20','right':2,'of':2}},writings=[{'id':'w1','date':'2026-12-20','task':'t1','prompt':'t1-1','text':'Bonjour','words':1}],createdAt='2026-12-01',settings={'theme':'auto','rate':.9,'newPerDay':10,'teacher':'device'})
     # 1. old saved progress opens unchanged
-    p=page(b,old,ms=5);p.goto(U);p.wait_for_selector('.now');p.evaluate("()=>{document.querySelector('.tabs [data-tab=practice]').click()}");p.wait_for_timeout(200)
+    p=page(b,old,ms=5);p.goto(U);p.wait_for_selector('.home');p.evaluate("()=>{location.hash='#/practice'}");p.wait_for_timeout(200)
     s=get(p) ;check('old progress kept',len(s['zero'])==41 and s['build']['b01']['right']==5 and s['writings'][0]['id']=='w1' and 'z01-1' in s['cards'])
     # 2. listen and answer: wrong once, then right
     go(p,'answer');n=0;wrong=None
@@ -87,7 +87,7 @@ with sync_playwright() as pw:
     # 10. stages: brand new, after lesson 1, after 5, full plan; light and dark, small and large
     for name,st in[('new',state(0)),('l1',state(1)),('l5',state(5)),('l20',state(20)),('full',{'v':1,'path':'some'})]:
         for w,dark in((360,False),(1280,True)):
-            q=page(b,st,w=w,dark=dark,ms=5);q.goto(U);q.wait_for_selector('.now')
+            q=page(b,st,w=w,dark=dark,ms=5);q.goto(U);q.wait_for_selector('.home')
             for r in 'today practice answer dictation pairs pairs/first missed firsttext repeat questions quicktest progress'.split():
                 go(q,r);o=q.evaluate("[document.documentElement.scrollWidth-innerWidth,document.querySelector('#view').textContent.trim().length,(document.body.innerText.match(/[\\u{1F300}-\\u{1FAFF}\\u{2300}-\\u{23FF}\\u{26A0}]|undefined|NaN|lesson 0/gu)||[]).join(' ')]")
                 if o[0]>0 or o[1]<20 or o[2] or q.errs:check(f'{name} {w} {r}',False,[o,q.errs[:2]]);q.errs.clear()
@@ -97,8 +97,8 @@ with sync_playwright() as pw:
     # Three stops on the road make a full day: home, progress and the flame must agree.
     T=p.evaluate("(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})()");st=state(14)
     st['build']={'b01':{'date':T,'right':5,'of':5}};st['scenes']={k:{'date':T,'right':2,'of':2} for k in('s01','s02')};st['days']={T:{'blocks':{},'counts':{'build':1,'scenes':2}}}
-    p=page(b,st);p.goto(U);p.wait_for_selector('.stop');p.wait_for_timeout(200);check('three stops give the flame','1' in p.locator('#streak').inner_text(),p.locator('#streak').inner_text())
-    st['scenes'].pop('s02');p=page(b,st);p.goto(U);p.wait_for_selector('.stop');p.wait_for_timeout(200);check('two stops do not',p.locator('#streak').inner_text()=='',p.locator('#streak').inner_text())
+    p=page(b,st);p.goto(U);p.wait_for_selector('.home');p.wait_for_timeout(200);check('three stops give the flame','1' in p.locator('#streak').inner_text(),p.locator('#streak').inner_text())
+    st['scenes'].pop('s02');p=page(b,st);p.goto(U);p.wait_for_selector('.home');p.wait_for_timeout(200);check('two stops do not',p.locator('#streak').inner_text()=='',p.locator('#streak').inner_text())
     # After an answer the bar at the bottom must not hide the right one.
     p=page(b,state(41));p.goto(U+'#/reading');p.wait_for_selector('[data-ch]');p.locator('[data-ch="0"]').click();p.click('#check');p.wait_for_timeout(600)
     check('right answer is above the bar',p.evaluate("()=>document.querySelector('.choice.right').getBoundingClientRect().bottom<document.querySelector('.fbar').getBoundingClientRect().top"))

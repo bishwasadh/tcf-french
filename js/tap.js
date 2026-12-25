@@ -6,6 +6,7 @@ import { C } from './content.js';
 import { speak, stop, voiceStatus, atPace, heard } from './speech.js';
 import { esc, toast } from './ui.js';
 import { pronHtml, speedHtml } from './say.js';
+import { dropSheet, hop } from './motion.js';
 
 const ELISION = /^(?:l|d|j|m|t|s|n|c|qu|jusqu|lorsqu|puisqu|quoiqu)['’]/i;
 const clean = w => w.toLowerCase().replace(/’/g, "'").replace(/^[^\p{L}]+|[^\p{L}'-]+$/gu, '');
@@ -42,7 +43,7 @@ function wordAt(x, y, host) {
 }
 
 let sheet;
-function close() { if (sheet) { sheet.remove(); sheet = null; } }
+function close() { if (sheet) { dropSheet(sheet); sheet = null; } }
 function show(word, sentence) {
   close();
   const L = lookup(word);
@@ -68,7 +69,7 @@ function show(word, sentence) {
   }).catch(() => { });
   sheet.querySelector('[data-x]').onclick = close;
   sheet.querySelector('[data-say]').onclick = () => speak(word, { rate: state.settings.rate });
-  sheet.querySelector('[data-save]').onclick = () => {
+  sheet.querySelector('[data-save]').onclick = () => { hop(sheet.querySelector('[data-save]'));
     const en = L.en || sheet.querySelector('#tapEn')?.value.trim() || '';
     state.myWords[id] = { id, fr: L.lemma || L.form, form: word, en, ex: sentence || '', date: today() };
     save(); toast('Saved to My words ✓'); close();

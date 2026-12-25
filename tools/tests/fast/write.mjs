@@ -1,0 +1,60 @@
+// Write it step by step: all 12 texts from the task to the saved text, an empty part, a draft that waits, the example, the plan, the pages that lead there.
+import { boot, state, ROOT } from './kit.mjs';
+import fs from 'node:fs';
+let bad = 0;
+const ok = (x, what) => { if (!x) bad++; console.log(x ? 'ok ' : 'BAD', what); };
+const flat = s => String(s ?? '').replace(/\s+/g, ' ').trim();
+const G = JSON.parse(fs.readFileSync(ROOT + '/data/v2/write.json')).guides, local = { 'tcf-french-hello': '1' };
+const st = () => state(41, { settings: { teacher: 'device', theme: 'auto', rate: .9 } });
+const p = await boot({ st: st(), local }); const { $, $$ } = p, click = s => p.click(s);
+const put = (el, v) => { el.value = v; el.dispatchEvent(new p.W.Event('input')); };
+const whole = g => flat(g.parts.map(x => x.fr).join('\n'));
+
+async function write(g, miss) {
+  const b = []; await p.go('#/write/' + g.id); const t = flat(p.text());
+  if (!t.includes(flat(g.fr)) || !t.includes(flat(g.en)) || g.docs.some(d => !t.includes(flat(d[0]))) || $$('.need li').length !== g.need.length) b.push('the task is not all there');
+  click('#nx'); if ($$('[data-r]').length !== 6 || !$('[data-pace]')) b.push('phrases or slider'); click('#nx');
+  for (let k = 0; k < 5; k++) {
+    const q = flat($('.zq').textContent), w = g.words.find(x => flat(x[0]) === q), own = g.q.find(x => flat(x.q) === q), ch = $$('[data-i]');
+    if (ch.length !== 3 || !(w || own)) { b.push('question ' + q); break; }
+    const right = ch.findIndex(c => flat(c.textContent) === flat(w ? w[1] : own.ch[own.a])), wrong = miss && !k;
+    ch[wrong ? (right + 1) % 3 : right].click();
+    if (!$('.fbar.' + (wrong ? 'badf' : 'good')) || $$('.choice.right').length !== 1 || (own && !flat($('.fbar').textContent).includes(flat(own.why)))) b.push('after question ' + (k + 1));
+    click('#next');
+  }
+  for (let k = 0; k < g.parts.length - 1; k++) {
+    const c = $$('[data-p]').find(x => flat(x.textContent) === g.parts[k].l); if (!c) { b.push('plan ' + k); break; }
+    if (!k) { const no = $$('[data-p]').find(x => x !== c); no.click(); if (!no.disabled || $('.plan')) b.push('a wrong tap counts'); }
+    c.click();
+  }
+  if ($$('.plan li').length !== g.parts.length) b.push('the plan is not complete'); click('#nx');
+  for (const [k, x] of g.parts.entries()) {
+    if (flat($('.lead h2').textContent) !== x.l || $$('[data-s]').length !== x.start.length || !flat($('#ex').textContent).includes(flat(x.fr))) b.push('part ' + (k + 1));
+    if (g.docs.length && k < 3 && !flat(p.text()).includes(flat(g.docs[1][0]))) b.push('documents are gone');
+    $$('[data-s]')[0].click(); const s = $('#txt').value; if (!s.trim() || s.includes('…')) b.push('start: ' + s);
+    put($('#txt'), x.fr); click('#nx');
+  }
+  if (flat($('#txt').value) !== whole(g)) b.push('the whole text is not whole');
+  if (!/good length/.test($('#cnt').textContent)) b.push($('#cnt').textContent);
+  if (!$('#chk [data-check]')) b.push('no check'); return b;
+}
+for (const g of G) {
+  const miss = g === G[1], b = await write(g, miss); click('#save'); const S = p.store(), w = S.writings.at(-1), z = S.zero[g.id] || {};
+  if (w?.prompt !== g.id || w.task !== g.task || w.words !== g.n || z.words !== g.n || z.right !== (miss ? 4 : 5) || z.of !== 5) b.push('not saved well ' + JSON.stringify(z));
+  if (p.W.localStorage.getItem('draft-' + g.id)) b.push('the draft is still there'); if (!/The right length/.test(p.text())) b.push('no word about the length');
+  ok(!b.length, `${g.id} ${g.task} ${g.title_en} ${b.slice(0, 3).join('; ')}`);
+}
+await p.go('#/write'); ok(/12 of 12 written/.test(p.text()) && $$('.zrow').length === 12 && !$('.startbtn'), 'list when all are written');
+ok(!p.errs.length, 'no errors ' + (p.errs[0] || '')); p.close();
+
+const q = await boot({ st: st(), local }), L = G.filter(g => g.task === 't2'); await q.go('#/writing/t2');
+ok(L.every(g => q.$(`a[href="#/write/${g.id}"]`)), 'the page of a task leads to its four texts');
+await q.go('#/write/' + L[0].id); q.click('#skip'); ok(q.$('#txt') && /Part 1 of/.test(q.$('#title').textContent), 'you can write at once, nothing is closed');
+const t = q.$('#txt'); t.value = 'Bonjour. '; t.setSelectionRange(9, 9); t.dispatchEvent(new q.W.Event('input')); q.$$('[data-s]')[0].click();
+ok(/^Bonjour\. \S/.test(t.value) && !/ {2}/.test(t.value), 'a start goes where the cursor is: ' + t.value);
+q.click('#nx'); q.click('#nx'); ok(/Part 2/.test(q.$('#title').textContent), 'an empty part asks once'); q.click('#nx'); ok(/Part 3/.test(q.$('#title').textContent), 'and can be left out');
+await q.go('#/today'); await q.go('#/write/' + L[0].id); ok(/Go on with my text/.test(q.$('#skip').textContent), 'the draft waits');
+q.click('#skip'); ok(/Part 2/.test(q.$('#title').textContent), 'and goes on at the first empty part'); q.click('#bk'); ok(q.$('#txt').value.startsWith('Bonjour.'), 'with what was written');
+await q.go('#/search'); q.$('#sq').value = L[0].title_en; q.$('#sq').dispatchEvent(new q.W.Event('input', { bubbles: true }));
+ok(await q.until(`#view a[href="#/write/${L[0].id}"]`, 4000).catch(() => null), 'the search finds one'); ok(!q.errs.length, 'no errors ' + (q.errs[0] || '')); q.close();
+console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(0);

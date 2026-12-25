@@ -1,3 +1,4 @@
+// node lessons.mjs [1/3] walks a third of them, so three can run side by side.
 // Walks every lesson of the beginner course and the everyday lessons to the end, first with a wrong answer.
 import { boot, lessons, ROOT } from './kit.mjs';
 import fs from 'node:fs';
@@ -6,7 +7,7 @@ export async function walk(p, l, base = '#/zero/') {
   await p.go(base + l.id); if (p.$('#again')) p.$('#again').click();
   let wrong = true, order = ''; const bad = [], st = {}, met = new Set(), known = {}; const { $, $$, W } = p; const n = k => { st[k] = (st[k] || 0) + 1; };
   for (let g = 0; g < 3000; g++) {
-    if ($('.bigicon')) break;
+    if ($('.fin')) break;
     const nx = $('#next'); if (nx) { nx.click(); continue; }
     if ($('[data-g]')) { n('guess'); order += 'G'; $$('[data-g]')[0].click(); if (!$('.fbar') || !$('.choice.right')) bad.push('guess stuck'); const w = ($('.fbar .fbit b')?.textContent || '').replace(/\s+/g, ' '); if (!met.has(w)) bad.push('asked before it was taught: ' + w); continue; }
     if ($('.onetip')) { n('tip'); order += 'P'; $('#nx').click(); continue; }
@@ -20,18 +21,18 @@ export async function walk(p, l, base = '#/zero/') {
     if ($('#play')) { $('#play').click(); await p.wait(20); order += 'p'; continue; }
     bad.push('stuck: ' + p.text().slice(0, 160)); break;
   }
-  if (!$('.bigicon')) bad.push('never ended');
+  if (!$('.fin')) bad.push('never ended'); else if (!$('.finring') || !$('.ends a')) bad.push('no way on from the last page');
   return { st, order, bad };
 }
 if (process.argv[1].endsWith('lessons.mjs')) {
-  const p = await boot({ st: { v: 1, settings: { teacher: 'device', rate: .9, newPerDay: 10, theme: 'auto' } } }); const tot = {}; let fails = 0;
-  for (const l of Z) {
+  const p = await boot({ st: { v: 1, settings: { teacher: 'device', rate: .9, newPerDay: 10, theme: 'auto' } } }); const tot = {}; let fails = 0; const [a, b] = (process.argv[2] || '1/1').split('/').map(Number), mine = (_, i) => i % b === a - 1; let done = 0;
+  for (const l of Z.filter(mine)) { done++;
     const r = await walk(p, l); if (r.bad.length) { fails++; console.log(l.id, r.bad.slice(0, 3)); }
     if (['n01', 'z02', 'z01', 'z13'].includes(l.id)) console.log(l.id, r.order);
     if (!(l === Z[0] ? /^P+L/ : /^LP+L/).test(r.order)) { fails++; console.log(l.id, 'opens wrong', r.order.slice(0, 9)); }
     for (const k in r.st) tot[k] = (tot[k] || 0) + r.st[k];
   }
-  for (const l of M) { const r = await walk(p, l, '#/middle/'); if (r.bad.length) { fails++; console.log(l.id, r.bad.slice(0, 3)); } }
-  console.log(JSON.stringify(tot), 'saved', Object.keys(p.store().zero).length, 'of', Z.length + M.length, p.errs.slice(0, 3));
+  for (const l of M.filter(mine)) { done++; const r = await walk(p, l, '#/middle/'); if (r.bad.length) { fails++; console.log(l.id, r.bad.slice(0, 3)); } }
+  console.log(JSON.stringify(tot), 'saved', Object.keys(p.store().zero).length, 'of', done, p.errs.slice(0, 3));
   console.log(fails || p.errs.length ? 'BAD' : 'PASS'); process.exit(0);
 }

@@ -6,6 +6,9 @@ import { C } from './content.js';
 import { playLines, preloadLines, speak, stop, hasExamVoices } from './speech.js';
 import { $, esc, render } from './ui.js';
 import { speedHtml } from './say.js';
+import { stopPic, mark } from './social.js';
+import { stopPicture } from './art.js';
+import { dress } from './host.js';
 
 export const middleLessons = () => C.v2.middle?.lessons || [];
 export const middleDone = () => middleLessons().filter(l => state.zero[l.id]).length;
@@ -28,8 +31,9 @@ export function drawTalk(l, s, { top, opt, next }) {
   render(l.title, s.open ? `${top}<h2 class="zq">Now read what they said</h2><p class="muted">Tap a line to hear it slowly.</p>${speedHtml({ stick: true })}
       <div class="chat">${T.lines.map(([w, fr], k) => `<button class="bub ${w === T.lines[0][0] ? '' : 'me'}" data-l="${k}"><b lang="fr">${esc(fr)}</b><span>${esc(T.en[k])}</span></button>`).join('')}</div>
       <div class="navrow"><button id="play">🔊 Play all</button><button class="primary grow" id="nx">Next</button></div>`
-    : `${top}<section class="lead center"><div class="bigicon">🎧</div><h2>Listen to a conversation</h2><p>${T.lines.some(x => x[0] === 'W') ? 'A woman and a man are talking.' : ''} Try to get the main idea. Two questions come after it.</p></section>
+    : `${top}<div class="wpic">${stopPicture({ kind: 'middle', id: l.id }, { foot: true })}</div><section class="lead center"><h2>Listen to a conversation</h2><p>${T.lines.some(x => x[0] === 'W') ? 'A woman and a man are talking.' : ''} Try to get the main idea. Two questions come after it.</p></section>
       <button class="wide btn2" id="play">🔊 Play</button>${speedHtml()}<button class="primary wide startbtn" id="nx">I listened, next</button>`, opt);
+  if (s.open) dress($('#view'), T.lines[0][0] === 'M' ? 'p7' : 'p2');
   const mark = marker(); $('#play').onclick = () => { stop(); playAll(T, s.open ? mark : undefined); }; $('#nx').onclick = next;
   document.querySelectorAll('#view [data-l]').forEach(b => b.onclick = () => { stop(); playOne(T, +b.dataset.l, mark); });
   if (!s.open) playAll(T);
@@ -51,20 +55,20 @@ export function wireAbove(l, q) { if (q.ctx === 'talk') $('#again').onclick = ()
 
 export function middleEnd(l) {
   const n = nextMiddle(); const G = (l.g || []).map(id => C.v2.grammar?.lessons?.find(g => g.id === id)).filter(g => g && !state.grammar[g.id]);
-  return `<p>You can now: ${esc(l.can[0].toLowerCase() + l.can.slice(1))}.</p></section>
+  return `<p class="won">You can now: ${esc(l.can[0].toLowerCase() + l.can.slice(1))}.</p>
     ${G.length ? `<section class="group"><h3>Grammar that goes with it</h3><ul class="rows list">${G.map(g => `<li data-k="grammar"><a class="zrow" href="#/lesson/${g.id}"><span class="ico">📐</span><span class="grow">${esc(g.title_en || g.title)}</span></a></li>`).join('')}</ul></section>` : ''}
-    <div class="ends"><a class="btn wide primary startbtn" href="#/today">Back to the road</a>${n ? `<a class="btn wide" href="#/middle/${n.id}">One more: ${esc(n.title)}</a>` : ''}</div>`;
+    <div class="ends"><a class="btn wide primary startbtn" href="#/today">Back to your path</a>${n ? `<a class="btn wide" href="#/middle/${n.id}">One more: ${esc(n.title)}</a>` : ''}</div>`;
 }
 
 export function middleParts(num = 1) {
   const L = middleLessons(), nx = nextMiddle();
   return [...new Set(L.map(l => l.unit))].map((u, k) => { const M = L.filter(l => l.unit === u);
-    return `<section class="line-map u${(num + k - 1) % 4 + 1}"><h3><i>${num + k}</i>${esc(u.replace(/^\d+\. /, ''))}<span class="muted">${M.filter(l => state.zero[l.id]).length} of ${M.length}</span></h3><ol>${M.map(l => { const d = state.zero[l.id], now = l === nx;
-      return `<li class="${d ? 'ok' : now ? 'nx' : ''}"><a href="#/middle/${l.id}"><span class="stn"></span><span class="grow">${now ? '<span class="small">Next lesson</span>' : ''}<b>${esc(l.title)}</b><span class="small muted sub">${esc(l.can)}</span></span></a></li>`; }).join('')}</ol></section>`; }).join('');
+    return `<section class="line-map u${(num + k - 1) % 4 + 1}"><h3>${esc(u.replace(/^\d+\. /, ''))}<span class="muted">${M.filter(l => state.zero[l.id]).length} of ${M.length}</span></h3><ol>${M.map(l => { const d = state.zero[l.id], now = l === nx;
+      return `<li class="${d ? 'ok' : now ? 'nx' : ''}"><a href="#/middle/${l.id}">${stopPic({ kind: 'middle', id: l.id }, mark(d))}<span class="grow">${now ? '<span class="small">Next lesson</span>' : ''}<b>${esc(l.title)}</b><span class="small muted sub">${esc(l.can)}</span></span></a></li>`; }).join('')}</ol></section>`; }).join('');
 }
 export function screenMiddleList() {
   const nx = nextMiddle();
-  render('Everyday lessons', `<section class="lead"><h2>${middleDone()} of ${middleLessons().length} lessons done</h2><p>From your first sentences to the exam questions. Each lesson has useful words, a conversation and a short text, all about daily life in Québec.</p>
-    ${nx ? `<a class="btn primary wide startbtn" href="#/middle/${nx.id}">${esc(nx.title)}</a>` : ''}</section>${middleParts()}
+  render('Everyday lessons', `<div class="unitcover">${stopPicture({ kind: 'middle', id: (nx || middleLessons()[0])?.id }, { foot: true })}</div><section class="lead"><h2>${middleDone()} of ${middleLessons().length} lessons done</h2><p>From your first sentences to the exam questions. Each lesson has useful words, a conversation and a short text, all about daily life in Québec.</p>
+    ${nx ? `<a class="btn primary wide startbtn" href="#/middle/${nx.id}">Start: ${esc(nx.title)}</a>` : ''}</section>${middleParts()}
     <p class="small muted">Written with the topics of Québec's own French course for newcomers. No French teacher has checked these lessons yet.</p>`, { back: '#/practice', tab: 'practice' });
 }

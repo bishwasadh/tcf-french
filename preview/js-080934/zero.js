@@ -1,0 +1,188 @@
+// Beginner course. One small thing per screen, always in this order:
+//   tip in English → meet 3-4 words (listen, meaning, sound) → quick check → … → mixed quiz → optional "try saying it".
+// Nothing asks the learner to speak before the word is understood, and speaking can always be skipped.
+// Words from finished lessons become word cards (see content.js: w.zl = lesson id).
+import { state, save, today, dayRec, bump } from './store.js';
+import { C } from './content.js';
+import { speak, stop, voiceStatus, VOICE_HELP, hasClip, norm, speakSound, speakQuiz, quizClip, SLOW } from './speech.js';
+import { $, esc, render, onLeave, shuffle } from './ui.js';
+import { recording, playRecording, sayText } from './tap.js';
+import { pronHtml, quebecHtml, wordByWord, wireWords, speakPanel, speedHtml, barSpeed } from './say.js';
+import { zeroLessons } from './path.js';
+import { markMissed } from './learn.js';
+import { screenWholeRoad, finishHtml, lights } from './road.js';
+import { stopPicture, letterPicture, wordPicture, wordArt, wordThumb } from './art.js';
+import { voiceMsg, fin, wordWall, art } from './social.js';
+import { layWords, hop } from './motion.js';
+import { ding, hush } from './ding.js';
+import { middleLessons, middleSteps, drawTalk, drawText, aboveQ, wireAbove, middleEnd } from './middle.js';
+
+const view = () => $('#view');
+
+export const screenZero = screenWholeRoad;                 // the list of lessons is now the whole path (road.js)
+
+// ---------- Questions ----------
+// Wrong choices never look or sound the same as the right one (il / ils, elle / elles).
+function others(pool, it, field, n = 3) {
+  const seen = new Set([it[field]]); const out = [];
+  for (const x of shuffle(pool)) if (x !== it && !seen.has(x[field]) && (!it.pron || x.pron !== it.pron) && x.en !== it.en) { seen.add(x[field]); out.push(x[field]); if (out.length === n) break; }
+  return out;
+}
+const words = fr => fr.replace(/\s*[?!.]+$/, '').split(/\s+/);
+export function makeQ(l, it, type, pool = l.items) {
+  const letter = l.kind === 'letter'; const mk = (o, ch) => ({ ...o, it, right: ch[0], ch: shuffle(ch) });
+  if (type === 'hearFr') return mk({ hear: true, q: letter ? 'Listen. Which one is it?' : 'Listen. Which word do you hear?', fr: !letter }, [it.fr, ...others(pool, it, 'fr')]);
+  if (type === 'hearEn') return mk({ hear: true, q: 'Listen. What does it mean?' }, [it.en, ...others(pool, it, 'en')]);
+  if (type === 'frEn') return mk({ show: it.fr, q: letter ? 'How does this sound?' : 'What does this mean?' }, [it.en, ...others(pool, it, 'en')]);
+  if (type === 'enFr') return mk({ q: letter ? `Which one sounds like “${it.en}”?` : `Which one means “${it.en}”?`, fr: !letter }, [it.fr, ...others(pool, it, 'fr')]);
+  if (type === 'type') return { type: 'type', hear: true, q: 'Listen and type what you hear', it, right: sayText(it.fr) };
+  if (type === 'tiles') { const w = words(sayText(it.fr)); return { type: 'tiles', q: `Put the words in order: “${it.en}”`, it, right: w.join(' '), ch: shuffle(w) }; }
+}
+// The whole lesson as a list of small steps.
+export function buildSteps(l, canHear = () => true) {
+  // Nothing is asked before it was heard and explained (owner, 2026-12-23): the first word opens the lesson with its sound and meaning,
+  // then the tips one by one, then the other words. A guess from small pieces comes after the cards of its words, never before them.
+  // Only the very first lesson starts with its tips, because they say what will happen.
+  const G = C.v2.guesses?.lessons?.[l.id] || []; const open = l.id === zeroLessons()[0]?.id ? 0 : 1; const S = [...l.items.slice(0, open).map(it => ({ t: 'learn', it })), ...l.intro.map(p => ({ t: 'tip', p }))]; const n = l.items.length; const size = n <= 5 ? n : n % 4 === 1 || n % 4 === 2 ? 3 : 4; const letter = l.kind === 'letter';
+  const alt = t => ({ hearFr: 'enFr', hearEn: 'frEn', type: 'enFr' }[t] || t);
+  const q = (it, t, pool) => { const x = makeQ(l, it, canHear(it) ? t : alt(t), pool); if (x.type || x.ch.length > 1) S.push({ t: 'q', q: x }); };
+  for (let i = 0; i < n; i += size) {
+    const part = l.items.slice(i, i + size); part.forEach((it, k) => { if (i + k >= open) S.push({ t: 'learn', it }); }); part.forEach(it => { const g = G.find(x => x.fr === it.fr); if (g) S.push({ t: 'guess', g }); });
+    const known = l.items.slice(0, i + size);
+    shuffle(part).slice(0, 3).forEach((it, k) => q(it, letter || l.kind === 'sound' ? ['hearFr', 'hearFr', 'frEn'][k] : ['hearEn', 'frEn', 'hearFr'][k], known.length > 2 ? known : l.items));
+  }
+  const mix = shuffle(l.items);
+  mix.slice(0, 4).forEach((it, k) => q(it, letter ? ['enFr', 'hearFr', 'frEn', 'hearFr'][k] : ['enFr', 'hearEn', 'enFr', 'hearFr'][k]));
+  if (!letter) {
+    const t = mix.filter(it => { const w = words(sayText(it.fr)); return !/[,/]/.test(sayText(it.fr)) && w.length >= 3 && w.length <= 7 && new Set(w).size === w.length && l.items.filter(x => x.en === it.en).length === 1; }).slice(0, 2); t.forEach(it => q(it, 'tiles'));
+    mix.filter(it => words(sayText(it.fr)).length === 1 && !/[,/]/.test(sayText(it.fr))).slice(0, 2).forEach(it => q(it, 'type'));
+  }
+  for (const w of l.quiz) S.push({ t: 'q', q: { q: w.q, right: w.ch[0], ch: shuffle(w.ch) } });
+  if (l.talk) S.push(...middleSteps(l));
+  // Two real words at the end of a letter lesson, to use the same day. They are taught again in the word lessons.
+  const P = l.phrases || []; P.forEach(it => S.push({ t: 'learn', it }));
+  P.forEach(it => S.push({ t: 'q', q: { hear: canHear(it), show: canHear(it) ? '' : it.fr, q: canHear(it) ? 'Listen. What does it mean?' : 'What does this mean?', it, right: it.en, ch: shuffle([...P.map(x => x.en), P.some(x => x.en === 'yes') ? 'maybe' : 'good night']) } }));
+  if (!letter) S.push({ t: 'try', items: mix.slice(0, 3) });
+  return S;
+}
+
+// ---------- One lesson ----------
+const PLACE = 'tcf-preview-place';                       // where a lesson was left, on this device only
+const place = id => { try { const p = JSON.parse(localStorage.getItem(PLACE)); return p?.id === id && p.i > 0 && p.S?.[p.i]?.t ? p : null; } catch { return null; } };
+export const leftHalfway = id => !!place(id);
+export function screenZeroLesson(id) {
+  const mid = !!middleLessons().find(x => x.id === id); const L = mid ? middleLessons() : zeroLessons(); const l = L.find(x => x.id === id);   // the middle lessons (middle.js) use the same steps
+  if (!l) { screenZero(); return; }
+  const letter = l.kind === 'letter'; const no = L.indexOf(l) + 1; const tts = () => voiceStatus() !== 'none';
+  const abc = it => letter && !it.use;                    // a letter or a sound, not one of the real words at the end
+  const canHear = it => tts() || hasClip(it.say || sayText(it.fr)) || (abc(it) && hasClip('~' + it.say)) || (!abc(it) && !!recording(it.fr));
+  const here = { kind: mid ? 'middle' : 'lesson', id: l.id };          // its picture (art.js)
+  // The picture of a word, or of the word it is used in; without one the picture of the lesson.
+  const wpic = (it, cls = '') => { const p = abc(it) ? it.ex && wordArt({ fr: it.ex[0], en: it.ex[1] }) && wordPicture({ fr: it.ex[0], en: it.ex[1] }, null, { foot: true }) : wordPicture(it, here, { foot: true }); return p ? `<div class="wpic ${cls || (abc(it) ? 'low' : '')}">${p}</div>` : abc(it) ? `<div class="wpic ltr">${letterPicture(it.fr, l.items.indexOf(it))}</div>` : ''; };
+  const showWords = mid || no > 14;                            // sentences are explained word by word from "I, you, he, she" on
+  const quizHear = it => canHear(it) && quizClip(abc(it) ? '~' + it.say : it.say || sayText(it.fr));   // questions by ear only with a checked clip
+  let S = buildSteps(l, quizHear), first = S.filter(s => s.t === 'q').length;
+  let i = -1, right = 0, picked = null, ti = 0, off = null;
+  const opt = { back: mid ? '#/middle' : '#/zero', tab: 'practice' };
+  const say = (it, slow) => { stop(); if (abc(it)) return speakSound(it.say, slow ? SLOW : 0.85, l.id === 'n01'); const t = it.say || sayText(it.fr); const r = !tts() && !hasClip(t) && recording(it.fr); if (r) { playRecording(r); return; } return speak(t, { rate: slow ? SLOW : Math.min(state.settings.rate, 0.85) }); };
+  const top = () => `<div class="zbar" role="progressbar" aria-label="Lesson progress" aria-valuenow="${i + 1}" aria-valuemax="${S.length}"><i style="width:${Math.round((i + 1) / S.length * 100)}%"></i></div>`;
+  const next = () => { hush(); stop(); if (off) { off(); off = null; } picked = null; ti = 0; i++; keepPlace(); draw(); };
+  const keepPlace = () => { try { if (i > 0 && S[i]) localStorage.setItem(PLACE, JSON.stringify({ id: l.id, i, right, first, S })); else if (i > 0) localStorage.removeItem(PLACE); } catch { } };
+  const wireHear = it => { const h = $('#hear'), s = $('#slow'); if (h) h.onclick = () => say(it); if (s) s.onclick = () => say(it, true); };
+
+  // Only when the lesson was left halfway.
+  const drawIntro = () => {
+    const p = place(l.id);
+    render(l.title, `<div class="wpic">${stopPicture({ kind: mid ? 'middle' : 'lesson', id: l.id }, { foot: true })}</div><section class="unithead"><p class="small muted">${mid ? 'Lesson' : `Lesson ${no}`}</p><h2>You stopped at step ${p.i + 1} of ${p.S.length}</h2><div class="meter"><i style="width:${(p.i / p.S.length * 100).toFixed(1)}%"></i></div></section>
+      <button class="primary wide startbtn" id="nx">Carry on</button><button class="wide btn2" id="again">Start again</button>`, opt);
+    $('#nx').onclick = () => { S = p.S; first = p.first; right = p.right; i = p.i - 1; next(); }; $('#again').onclick = () => { localStorage.removeItem(PLACE); next(); };
+  };
+  // The small pieces of a word you just met, and what they make together. It is never counted.
+  const drawGuess = g => {
+    const it = l.items.find(x => x.fr === g.fr), ch = shuffle(g.ch); const long = g.fr.length > 14;
+    render(l.title, `${top()}<section class="guess">${art(state.settings.teacher === 'm' ? 'p7' : 'p2', state.settings.teacher === 'm' ? 'sun' : 'red', 'says')}<p class="bits">${g.p.map(p => (p.txt ? `<span>${esc(p.txt)}</span>` : `<span><b ${/^[a-z]+ is /i.test(p.fr) ? '' : 'lang="fr"'}>${esc(p.fr)}</b> ${p.en ? 'is' : 'sounds like'} ${esc(p.en || p.snd)}</span>`)).join('')}</p>
+        <h2 class="${long || g.q?.length > 40 ? 'long' : ''}">${g.q ? esc(g.q) : `So what is <span lang="fr">${esc(g.fr.replace(/\s*\?$/, ''))}</span>?`}</h2></section>
+      <div class="choices big ${letter || l.kind === 'sound' ? '' : 'cap'}">${ch.map((c, k) => `<button class="choice" data-g="${k}">${esc(c)}</button>`).join('')}</div>
+`, opt);
+    view().querySelectorAll('[data-g]').forEach(b => b.onclick = () => {
+      const c = ch[+b.dataset.g], ok = c === g.ch[0]; view().querySelectorAll('[data-g]').forEach((x, k) => { x.disabled = true; x.classList.add(ch[k] === g.ch[0] ? 'right' : x === b ? 'wrong' : 'rest'); });
+      bar(ok, ok ? 'You worked it out' : 'Good try. Look at the pieces again', `<b lang="fr">${esc(g.fr)}</b> = ${esc(it.en === g.ch[0] || letter || /sound/.test(g.q || '') ? g.ch[0] : it.en)}`); ding(ok, () => say(it));
+    });
+  };
+  const drawTip = p => {
+    const from = S.findIndex(s => s.t === 'tip'), all = S.filter(s => s.t === 'tip').length;
+    render(l.title, `${top()}<div class="wpic low">${stopPicture(here, { foot: true })}</div><section class="guess onetip"><p class="small muted">${all > 1 ? `Tip ${i - from + 1} of ${all}` : 'One tip'}</p><p class="say ${p.length > 170 ? 'long' : ''}">${esc(p)}</p>${no === 1 && !mid && i === from && matchMedia('(pointer:coarse)').matches ? '<p class="small muted">No sound? Turn off silent mode and turn the volume up.</p>' : ''}</section>
+      ${i === from && !tts() ? `<div class="note">This device has no French voice, so you'll hear a backup voice from France. For a Canadian one: ${esc(VOICE_HELP)}</div>` : ''}
+      <button class="primary wide startbtn" id="nx">Next</button>`, opt);
+    $('#nx').onclick = next;
+  };
+  const bar = (ok, msg, body, said = true, pic = '') => {      // said: the answer is also spoken
+    const el = document.createElement('div'); el.className = 'fbar ' + (ok ? 'good' : 'badf'); el.setAttribute('role', 'status');
+    el.innerHTML = `<div class="in"><div class="msg">${msg}</div>${body ? `<div class="small fbit">${pic ? `<span class="thumb">${pic}</span>` : ''}<div>${body}</div></div>` : ''}${said ? barSpeed() : ''}<div class="row"><button class="primary" id="next">${ok ? 'Next' : 'Got it, next'}</button></div></div>`;
+    document.body.appendChild(el); document.body.classList.add('hasbar'); $('#next').onclick = next; $('#next').focus({ preventScroll: true });
+  };
+  const drawLearn = it => {
+    const letter = abc(it), rec = letter ? null : recording(it.fr);
+    render(l.title, `${top()}<section class="learncard">${wpic(it)}${!i && S[1]?.t === 'tip' ? '<p class="small muted">First, just listen</p>' : ''}${it.use ? '<p class="small muted usetoday">You can use this one today</p>' : ''}
+        <div class="${letter ? 'zletter' : 'zword'}" lang="fr">${esc(it.fr)}${letter && it.fr === it.fr.toUpperCase() ? ` <span>${esc(it.fr.toLowerCase())}</span>` : ''}</div>
+        ${letter ? `${pronHtml(it.fr, it.en)}<p>${esc(it.note)}</p>` : `<div class="zen">${esc(it.en)}</div>${pronHtml(it.fr, it.pron)}${quebecHtml(it.fr, it.pron)}${it.note ? `<p class="muted">${esc(it.note)}</p>` : ''}`}
+        <div class="row hearrow">${canHear(it) ? '<button class="primary" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button>' : ''}${rec && tts() ? '<button id="real">👤 Real person</button>' : ''}</div>
+        ${it.ex ? `<button class="exword" id="ex">🔊 <span><span class="small muted sub">Now hear it inside a whole word</span><b lang="fr">${esc(it.ex[0]).split(it.fr).join(`<mark>${esc(it.fr)}</mark>`)}</b> = ${esc(it.ex[1])}${pronHtml(it.ex[0])}${it.ex[2] ? `<span class="small muted sub">${esc(it.ex[2])}</span>` : ''}</span></button>` : ''}
+        ${speedHtml()}${showWords ? wordByWord(it.fr) : ''}</section>
+      <div class="navrow"><button id="pv" ${i ? '' : 'disabled'} aria-label="Previous">‹</button><button class="primary grow" id="nx">Next</button></div>`, opt);
+    wireHear(it); wireWords(view());
+    if ($('#ex')) $('#ex').onclick = () => { stop(); const a = recording(it.ex[0]); const f = () => speak(it.ex[0], { rate: .7 }); if (a) playRecording(a, f); else f(); };
+    if ($('#real')) $('#real').onclick = () => { stop(); playRecording(rec, () => say(it)); };
+    $('#pv').onclick = () => { stop(); let k = i - 1; while (k >= 0 && S[k].t !== 'learn') k--; if (k >= 0) { i = k; draw(); } }; $('#nx').onclick = next; say(it);
+  };
+  const answer = (ok, given) => {
+    const q = S[i].q; picked = given; if (ok && !q.again) right++; ding(ok, () => { if (q.it && !(ok && q.hear)) say(q.it); });
+    if (!ok && q.it && !abc(q.it) && !q.again) markMissed(q.it);
+    if (!ok) S.splice(Math.min(S.length - (letter ? 0 : 1), i + 4), 0, { t: 'q', q: { ...q, again: true, ch: q.ch && shuffle(q.ch) } });   // comes back a little later
+    drawQ(q, ok);
+  };
+  const drawQ = (q, ok) => {
+    const done = picked != null; const it = q.it, letter = abc(it || {});
+    const hear = q.hear ? `${voiceMsg()}${speedHtml()}` : '';
+    let body;
+    if (q.type === 'type') body = `<input type="text" id="ty" lang="fr" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type what you hear" value="${esc(done ? picked : '')}" ${done ? 'disabled' : ''}><div class="accents">${[...'éèêàçôîùœ'].map(c => `<button data-ac="${c}" ${done ? 'disabled' : ''}>${c}</button>`).join('')}</div>${done ? '' : '<div class="navrow"><button id="dk">I don\'t know</button><button class="primary grow" id="ck">Check</button></div>'}`;
+    else if (q.type === 'tiles') body = `<div class="answerline" id="al" lang="fr">${done ? esc(picked) : ''}</div><div class="tiles" lang="fr">${done ? '' : q.ch.map((w, k) => `<button data-t="${k}">${esc(w)}</button>`).join('')}</div>${done ? '' : '<div class="navrow"><button id="cl">Clear</button><button class="primary grow" id="ck" disabled>Check</button></div>'}${speedHtml()}`;
+    else body = `<div class="choices">${q.ch.map((c, k) => `<button class="choice ${done ? (c === q.right ? 'right' : c === picked ? 'wrong' : '') : ''}" data-i="${k}" ${q.fr ? 'lang="fr"' : ''} ${done ? 'disabled' : ''}>${esc(c)}</button>`).join('')}</div>`;
+    render(l.title, `${top()}${q.ctx ? aboveQ(l, q) : ''}<h2 class="zq">${esc(q.q)}</h2>${hear}${q.show ? `<div class="${letter ? 'zletter' : 'zword'}" lang="fr">${esc(q.show)}</div>` : ''}${body}`, opt);
+    if (q.ctx) wireAbove(l, q);
+    if (q.hear) { wireHear(it); if (!done) { if (letter) say(it); else { stop(); let open = true; view().addEventListener('click', () => { open = false; }, { once: true, capture: true }); speakQuiz(it.say || sayText(it.fr), Math.min(state.settings.rate, .85), () => open && picked == null && S[i]?.q === q && !!$('#hear')); } } }
+    if (!done && q.type === 'type') {
+      const ty = $('#ty'); const go = () => { const v = ty.value.trim(); if (v) answer(norm(v) === norm(q.right) || norm(v) === norm(it.en), v); };
+      $('#ck').onclick = go; $('#dk').onclick = () => answer(false, '…'); ty.onkeydown = e => { if (e.key === 'Enter') go(); };
+      view().querySelectorAll('[data-ac]').forEach(b => b.onclick = () => { ty.setRangeText(b.dataset.ac, ty.selectionStart, ty.selectionEnd, 'end'); ty.focus(); });
+    } else if (!done && q.type === 'tiles') {
+      const got = []; const upd = b => { layWords($('#al'), got.map(k => q.ch[k]), b); view().querySelectorAll('[data-t]').forEach(b => { b.disabled = got.includes(Number(b.dataset.t)); }); $('#ck').disabled = got.length !== q.ch.length; };
+      view().querySelectorAll('[data-t]').forEach(b => b.onclick = () => { got.push(Number(b.dataset.t)); speak(b.textContent, { rate: .8 }); upd(b); });
+      $('#cl').onclick = () => { got.length = 0; upd(); }; $('#ck').onclick = () => { const v = got.map(k => q.ch[k]).join(' '); answer(v === q.right, v); };
+    } else if (!done) view().querySelectorAll('[data-i]').forEach(b => b.onclick = () => { const v = q.ch[Number(b.dataset.i)]; answer(v === q.right, v); });
+    if (!done) return;
+    const acc = ok && q.type === 'type' && picked.toLowerCase() !== q.right.toLowerCase();
+    bar(ok, ok ? (acc ? `Right. Written: ${esc(q.right)}` : 'Correct') : `The answer is: ${esc(q.right)}`, it ? `<b lang="fr">${esc(it.fr)}</b> = ${esc(it.en)}${letter ? '' : pronHtml(it.fr, it.pron)}` : '', !!it, it && !letter ? wordThumb(it) : '');
+  };
+  const drawTry = items => {
+    const it = items[ti];
+    render(l.title, `${top()}<h2 class="zq">Now try saying it, if you want to</h2><p class="muted">You know this one already. Listen once, then say it. Nobody is marking you.</p>
+      <section class="learncard">${wpic(it, 'low')}<div class="zword" lang="fr">${esc(it.fr)}</div><div class="zen">${esc(it.en)}</div>${pronHtml(it.fr, it.pron)}
+        <div class="row hearrow"><button class="primary" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button></div>${speedHtml()}<div id="sp"></div></section>
+      <div class="navrow"><button id="sk">Skip speaking</button><button class="primary grow" id="nx">${ti + 1 < items.length ? 'Next word' : 'Finish'}</button></div>`, opt);
+    wireHear(it); if (off) off(); off = speakPanel($('#sp'), it);
+    $('#sk').onclick = finish; $('#nx').onclick = () => { stop(); if (++ti < items.length) drawTry(items); else finish(); };
+  };
+  const finish = () => {
+    stop(); if (off) { off(); off = null; }
+    const isNew = !state.zero[l.id], before = lights().on; state.zero[l.id] = { date: today(), right, of: first }; dayRec(); bump(mid ? 'middle' : 'zero'); save();
+    if (mid) return render(l.title, `${fin({ stop: here, right, of: first, title: `Lesson ${no} of ${L.length} done`, text: esc(l.title), n: [[right, `of ${first} right the first time`], [l.items.length, 'words and sentences']] })}${wordWall(l.items.slice(0, 9))}${middleEnd(l)}`, opt), wall(l.items);
+    const words = isNew ? lights().on - before : 0;
+    const got = letter ? [...(l.phrases || []), ...l.items] : l.kind === 'dialog' ? [] : l.items;
+    render(l.title, `${fin({ stop: here, right, of: first, title: `Lesson ${no} done`, text: esc(l.title), n: [[right, `of ${first} right the first time`], ...(got.length ? [[got.length, letter ? 'sounds and words' : 'words']] : []), [lights().on, 'lights in your city']] })}${got.length ? `<h3 class="wallh">${letter ? 'What you can read now' : 'Your new words'}</h3>${wordWall(got.slice(0, 9))}` : ''}${finishHtml(words)}`, opt); wall(got);
+  };
+  const wall = items => view().querySelectorAll('[data-hearw]').forEach((b, k) => b.onclick = () => { hop(b.firstElementChild); say(items[k]); });
+  const draw = () => { if (i < 0) return place(l.id) ? drawIntro() : next(); const s = S[i]; if (!s) return finish(); if (s.t === 'learn') drawLearn(s.it); else if (s.t === 'guess') drawGuess(s.g); else if (s.t === 'tip') drawTip(s.p); else if (s.t === 'q') drawQ(s.q); else if (s.t === 'talk') drawTalk(l, s, { top: top(), opt, next }); else if (s.t === 'text') drawText(l, { top: top(), opt, next }); else drawTry(s.items); };
+  onLeave(() => { hush(); stop(); if (off) off(); });
+  draw();
+}
