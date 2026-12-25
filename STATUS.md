@@ -2,6 +2,13 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.72.0 (2026-12-25): the check of your own texts marks no right French any more
+- "Typical mistakes in your text" looked for patterns that are wrong in most cases, and marked some right sentences too. A list of 273 hard right sentences from the checker had 63 marks. Now it has 2, and those two are real mistakes.
+- What changed: where a rule can't be sure, it marks nothing. For example "a" after a verb becomes "à" only when a place, a time or an act follows and no "où, qui, que" stands before; "pour trois mois" is left alone, because it can be a plan; "il est mon voisin" and "un délicieux repas" are left alone; "un" and "pas un" have fewer nouns; "elle est fort sympathique", "il a parti son commerce" (Québec) and "j'en ai assez du bruit" are right.
+- Still found and repaired: 163 of the 180 wrong sentences of the lessons (before: 167). 7,146 French texts of the app: none is marked.
+- The lesson "It's a good film: c'est" teaches un, une and des only: three of its sentences are new.
+- New test list: `tools/tests/fast/right-french.txt` (525 sentences). A sentence that is marked by mistake goes in there first, then the rule is repaired.
+
 ## v5.71.0 (2026-12-25): the man speaks slower
 - 569 sentences of the man and 152 of the woman were spoken again at a calmer pace. Middle speed of the man's sentences: 22 letters a second before, 16 now, the same as the woman. Nothing is stretched: the model hears a slowed copy of the speaker first and follows that pace (`tools/voices/calm.py`, `pack_calm.py`).
 - Most of the 39 clips that a speech recogniser had heard wrong are among them. Kept as they were, because the old clip was right after all or the new take was not better: woman "ça va ?", "Elle a la grippe.", "la carte d'assurance maladie"; man "Et l'électricité ?", "Mon sac est lourd.", "Voulez-vous votre reçu ?", "avoir mal à", "Mes parents habitent à".
