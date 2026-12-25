@@ -1,5 +1,20 @@
 # TCF French — status (Dec 21, 2026)
 
+## v5.16.1 (2026-12-25): a short Library, small repairs
+- Library: one line for each part (`shelf()` in `screenPractice`, `js/app.js`). A tap opens it, one at a time; the open one is kept in sessionStorage `tcf-french-shelf`. New pages go in one of the lists in `R`. The page went from about 4,000 px to about 900 px for a finished learner.
+- The answer bar in full-screen lessons sits at the bottom edge on iPhones (`body.focus .fbar`).
+- Road: shorter plan labels (", extra time"), no still stars behind the words at the top.
+
+## v5.16.0 (2026-12-25): the sound speed slider is everywhere
+Asked for by the owner: "there has to be the sound speed slider. Everywhere where the sound is."
+- One slider, always visible, on every screen that plays French (`speedHtml()` in `js/say.js`). The round part shows the speed; Slow and Fast move it one step; the small line is the normal speed. "Voice" next to it opens woman / man. When an answer is said out loud on a screen without a slider, the answer bar has one (`barSpeed()`).
+- One number for the whole app, `state.settings.pace` (0.5 to 1.3), kept and synced. Every player gets its speed in `atPace()` in `js/speech.js`: each sound has its usual speed and the slider multiplies it. New since this version: exam-style listening, everyday lessons, story, talks, recordings of real people, the learner's own recordings. The voice does not get higher or lower.
+- A sound that is playing changes at once. The device voice cannot, so it says the line again. When nothing plays you hear the last sound again.
+- The speed list of the listening questions (`settings.rate`) is gone; a speed chosen there moves to the slider once (`oneSpeed()` in `js/store.js`). `settings.rate` stays at 0.9. Slow / Normal in the tricky-letters drill is gone too; the drill is still 0.7 when the slider is at 1.
+- The tests have no slider and play at their own speed (`real: true`): mock test, short timed test, starting test. The owner wants tests like the real exam. The mock review has it.
+- New screen with sound: put `speedHtml()` on it. `common.py` reports "NO SLIDER" when a French sound plays without one, in every browser test.
+- Test: `tools/tests/speed.py`. Not tested on a real iPhone or in Safari.
+
 ## v5.15.1 (2026-12-25)
 The hello page lay under the title on a new device: `data-page=today` is only for the road.
 

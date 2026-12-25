@@ -6,6 +6,7 @@ import { speak, stop } from './speech.js';
 import { $, esc, toast } from './ui.js';
 import { markText, changes, goodThings, linksIn, syllables, textWords, LV } from './marking.js';
 import { compare, wordsOf, setHeardWords, hasHeardWords } from './sounds-like.js';
+import { barSpeed } from './say.js';
 import { canHear, hearReady, getHear, dropHear, hear, HEAR_MB } from './hear.js';
 
 const need = async () => { if (!hasHeardWords()) try { setHeardWords(await (await fetch('data/v2/heard.json')).json()); } catch { } };
@@ -44,7 +45,7 @@ export function writingPanel(box, { text, put, task = {}, spoken = false, onMark
       ${all.length && !spoken ? `<p class="fb-text" lang="fr">${marked(t, all)}</p>` : ''}
       ${n ? `<ol class="fb-list">${big.map(m => missHtml(m, all.indexOf(m))).join('')}${r.later.map(m => missHtml(m, -1)).join('')}</ol>` : ''}
       ${tiny.length ? `<details class="fb-tiny"><summary>${tiny.length} small detail${tiny.length > 1 ? 's' : ''}</summary><ul class="fb-list">${tiny.map(m => missHtml(m, all.indexOf(m))).join('')}</ul></details>` : ''}
-      ${same ? '' : `<h3 class="fb-h">Your text, corrected</h3><p class="fb-text good" lang="fr">${changes(t, r.better).map(x => (x.new ? `<mark class="fb-new">${esc(x.t)}</mark>` : esc(x.t))).join('')}</p><div class="row"><button data-say>🔊 Listen</button>${put ? '<button data-put>Use this version</button>' : ''}</div><p class="small muted">Only the mistakes are changed. Your ideas and your style stay as they are.</p>`}
+      ${same ? '' : `<h3 class="fb-h">Your text, corrected</h3><p class="fb-text good" lang="fr">${changes(t, r.better).map(x => (x.new ? `<mark class="fb-new">${esc(x.t)}</mark>` : esc(x.t))).join('')}</p><div class="row"><button data-say>🔊 Listen</button>${put ? '<button data-put>Use this version</button>' : ''}</div>${barSpeed()}<p class="small muted">Only the mistakes are changed. Your ideas and your style stay as they are.</p>`}
       ${l ? levelBox(l.level, l.mark, '', WHY_W(l)) : spoken ? '' : '<p class="small muted">Write at least 40 words to see a rough level.</p>'}
       ${topM && top[1] > 1 ? `<section class="fb-next"><b>Work on this first: ${esc(topM.title.charAt(0).toLowerCase() + topM.title.slice(1))}</b><p>It comes up ${top[1]} times in this text.</p>${lessonLink(topM.lesson)}</section>` : ''}
       ${!spoken && l && task.min && linksIn(t).length < 2 ? `<section class="fb-next"><b>Join your sentences</b><p>Try two linking words, for example <span lang="fr">parce que</span>, <span lang="fr">donc</span> or <span lang="fr">ensuite</span>.</p>${lessonLink('g51')}</section>` : ''}
@@ -120,7 +121,7 @@ export function answerPanel(box, { blob, max = 0, onMark }) {
     let mine = said; const ta = box.querySelector('.fb-mine textarea'), out = box.querySelector('[data-out]');
     box.querySelector('[data-cmp]').onclick = () => {
       mine = ta.value.trim(); const W = compare(mine, r.words), bad = W.filter(w => w.ok !== 'yes');
-      out.innerHTML = `<p class="fb-text" lang="fr">${lit(W)}</p>${bad.length ? `<ul class="fb-list">${bad.slice(0, 8).map(w => wordRow(w, W.indexOf(w))).join('')}</ul>` : '<p>Every word was understood. If it is not what you said, change the text first.</p>'}`;
+      out.innerHTML = `<p class="fb-text" lang="fr">${lit(W)}</p>${bad.length ? `${barSpeed()}<ul class="fb-list">${bad.slice(0, 8).map(w => wordRow(w, W.indexOf(w))).join('')}</ul>` : '<p>Every word was understood. If it is not what you said, change the text first.</p>'}`;
       out.querySelectorAll('[data-hear]').forEach(b => { b.onclick = () => { stop(); speak(W[b.dataset.hear].w.replace(/'$/, ''), { rate: .7 }); }; });
     };
     writingPanel(box.querySelector('[data-gram]'), { text: () => ta.value.trim() || mine, spoken: true }); return f;

@@ -89,7 +89,7 @@ document.addEventListener('answered', e => requestAnimationFrame(() => {
 const POP = [{ opacity: 0, transform: 'translateY(26px) scale(.94)' }, { opacity: 1, transform: 'none' }];
 function stops(v) {
   if (!['today', 'practice'].includes(document.body.dataset.page) || calm()) return;
-  [...v.querySelectorAll('.rows:not(.list) > li')].slice(0, 8).forEach((li, i) => {
+  [...v.querySelectorAll('.shelf')].slice(0, 9).forEach((li, i) => {
     go(li, POP, 460, 90 + i * 65);
     go(li.querySelector('.ico'), [{ transform: 'rotate(-16deg) scale(.7)' }, { transform: 'rotate(9deg) scale(1.1)', offset: .6 }, { transform: 'none' }], 620, 260 + i * 65);
     li.querySelectorAll('.talk span').forEach((b, k) => go(b, [{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'scale(1.05)', offset: .7 }, { opacity: 1, transform: 'none' }], 420, 520 + i * 65 + k * 480));

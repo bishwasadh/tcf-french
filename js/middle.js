@@ -25,7 +25,7 @@ export const marker = () => k => document.querySelectorAll('#view [data-l]').for
 // First time: only the sound. After the questions: the same conversation with its words and the English.
 export function drawTalk(l, s, { top, opt, next }) {
   const T = l.talk; preloadLines(T);
-  render(l.title, s.open ? `${top}<h2 class="zq">Now read what they said</h2><p class="muted">Tap a line to hear it slowly.</p>
+  render(l.title, s.open ? `${top}<h2 class="zq">Now read what they said</h2><p class="muted">Tap a line to hear it slowly.</p>${speedHtml({ stick: true })}
       <div class="chat">${T.lines.map(([w, fr], k) => `<button class="bub ${w === T.lines[0][0] ? '' : 'me'}" data-l="${k}"><b lang="fr">${esc(fr)}</b><span>${esc(T.en[k])}</span></button>`).join('')}</div>
       <div class="navrow"><button id="play">🔊 Play all</button><button class="primary grow" id="nx">Next</button></div>`
     : `${top}<section class="lead center"><div class="bigicon">🎧</div><h2>Listen to a conversation</h2><p>${T.lines.some(x => x[0] === 'W') ? 'A woman and a man are talking.' : ''} Try to get the main idea. Two questions come after it.</p></section>
@@ -39,14 +39,14 @@ const wireText = T => document.querySelectorAll('#view .mtext [data-l]').forEach
 export function drawText(l, { top, opt, next }) {
   const T = l.text; let en = false; preloadLines(T);
   const draw = () => {
-    render(l.title, `${top}<h2 class="zq">${esc(T.title)}</h2><p class="muted">Read it once. Tap a sentence to hear it.</p>${textBox(T, en)}
+    render(l.title, `${top}<h2 class="zq">${esc(T.title)}</h2><p class="muted">Read it once. Tap a sentence to hear it.</p>${speedHtml({ stick: true })}${textBox(T, en)}
       <div class="row"><button id="play">🔊 Listen to it all</button><button id="en">${en ? 'Hide' : 'Show'} English</button></div><button class="primary wide startbtn" id="nx">I read it, next</button>`, opt);
     wireText(T); $('#play').onclick = () => { stop(); playAll(T, marker()); }; $('#en').onclick = () => { stop(); en = !en; draw(); }; $('#nx').onclick = next;
   };
   draw();
 }
 // What stands above a question about the conversation or the text.
-export const aboveQ = (l, q) => (q.ctx === 'talk' ? '<div class="row hearrow"><button id="again">🔊 Listen again</button></div>' : q.ctx === 'text' ? textBox(l.text) : '');
+export const aboveQ = (l, q) => (q.ctx === 'talk' ? '<div class="row hearrow"><button id="again">🔊 Listen again</button></div>' : q.ctx === 'text' ? textBox(l.text) : '') + (q.ctx ? speedHtml({ replay: '#again' }) : '');
 export function wireAbove(l, q) { if (q.ctx === 'talk') $('#again').onclick = () => { stop(); playAll(l.talk); }; if (q.ctx === 'text') wireText(l.text); }
 
 export function middleEnd(l) {

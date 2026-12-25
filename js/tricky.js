@@ -1,13 +1,14 @@
 // The two-minute drill for the letters that are hard for the learner: G and J, H, R, U, Q (U first, because Q is k + U).
 // One small thing on each screen: a part, then the next part, then both joined. The sound comes back by itself with time to say it,
 // so there is only one button, Next. (The first version had five letters and three buttons on every screen: the owner found it disorganized.)
-// Sounds are real people at 0.7 speed. The app never judges how the learner speaks; it only asks what they hear.
+// Sounds are real people at 0.7 speed, and the slider makes them slower or faster. The app never judges how the learner speaks; it only asks what they hear.
 import { state, save, today, dayRec, bump } from './store.js';
 import { $, esc, render, onLeave, shuffle } from './ui.js';
 import { icon } from './icons.js';
 import { ding } from './ding.js';
 import { saveRound, roundsOf } from './learn.js';
 import { LETTERS, sound, halt, wait, keepClips } from './charts.js';
+import { speedHtml } from './say.js';
 
 // A step: what to do, a hint, the sounds in order, what to show, the lips (wide, or closing to a circle).
 // join: from the second time on, only the finished letter comes back.
@@ -37,7 +38,7 @@ export const DRILL = [
 ];
 const byKey = Object.fromEntries(LETTERS.map(x => [x.k, x]));
 export const trickyDone = (day = today()) => roundsOf('tricky').some(r => r.date === day);
-const PREF = 'tcf-french-tricky-slow'; const slowOn = () => { try { return localStorage.getItem(PREF) !== '0'; } catch { return true; } };
+const DRILL_SPEED = .7;      // the owner's choice for this drill
 const mouth = l => (l ? `<svg class="dmouth ${l}" viewBox="0 0 120 70" role="img" aria-label="${l === 'wide' ? 'Lips wide, like a smile' : 'Lips in a small circle'}"><ellipse class="lip" cx="60" cy="35" rx="50" ry="17"/><ellipse class="gap" cx="60" cy="35" rx="38" ry="6"/></svg>` : '');
 
 // Every screen in order. A letter ends with "which one do you hear?".
@@ -47,17 +48,10 @@ export function screenTricky() {
   const opt = { back: '#/charts', tab: 'practice' }; const hard = new Set(roundsOf('tricky').pop()?.hard || []);
   let at = 0, run = 0, right = 0, asked = 0;
   const live = me => me === run; const halted = () => { run++; halt(); };
-  const speed = () => (slowOn() ? .7 : 1);
   const top = () => `<div class="zbar" role="progressbar" aria-label="Progress" aria-valuenow="${at + 1}" aria-valuemax="${SCREENS.length}"><i style="width:${Math.round((at + 1) / SCREENS.length * 100)}%"></i></div>`;
   // Voice and speed, on every letter screen. A change is heard at once: replay plays this screen's sound again.
-  const pair = (name, key, now, list) => `<div class="teacher" role="group" aria-label="${name}">${list.map(([k, n]) => `<button data-${key}="${k}" aria-pressed="${now === k}">${n}</button>`).join('')}</div>`;
-  const setRow = () => `<div class="dset">${pair('Voice', 'teacher', state.settings.teacher === 'm' ? 'm' : 'w', [['w', 'Woman'], ['m', 'Man']])}${pair('Speed', 'slow', slowOn() ? '1' : '0', [['1', 'Slow'], ['0', 'Normal']])}</div>`;
-  const onSet = replay => {
-    document.querySelectorAll('.dset button').forEach(b => b.onclick = () => {
-      if (b.dataset.slow) { try { localStorage.setItem(PREF, b.dataset.slow); } catch { } document.querySelectorAll('[data-slow]').forEach(x => x.setAttribute('aria-pressed', x === b)); }
-      if (!(b.dataset.teacher && $('#hear'))) setTimeout(replay);   // after app.js saved the voice; it also presses #hear itself
-    });
-  };
+  const setRow = () => { const now = state.settings.teacher === 'm' ? 'm' : 'w'; return `<div class="dset"><div class="teacher" role="group" aria-label="Voice">${[['w', 'Woman'], ['m', 'Man']].map(([k, n]) => `<button data-teacher="${k}" aria-pressed="${now === k}">${n}</button>`).join('')}</div>${speedHtml({ voice: false, replay: '#turn,#hear' })}</div>`; };
+  const onSet = replay => document.querySelectorAll('.dset [data-teacher]').forEach(b => b.onclick = () => { if (!$('#hear')) setTimeout(replay); });   // after app.js saved the voice; it also presses #hear itself
   const label = d => `<p class="dname">${d.id === 'GJ' ? 'The letters G and J' : `The letter ${d.name}`}</p>`;
 
   const intro = () => {
@@ -79,7 +73,7 @@ export function screenTricky() {
       halted(); const me = run, n = s.join ? (hard.has(d.id) ? 10 : 6) : 3;
       for (let i = 0; i < n; i++) {
         say('Listen'); const list = s.join && i ? s.snd.slice(-1) : s.snd; const big = $('.dbig'); big.classList.remove('beat'); big.offsetWidth; big.classList.add('beat');
-        for (const [k, x] of list.entries()) { if (k) { await wait(220); if (!live(me)) return; } await sound(x, speed()); if (!live(me)) return; }
+        for (const [k, x] of list.entries()) { if (k) { await wait(220); if (!live(me)) return; } await sound(x, DRILL_SPEED); if (!live(me)) return; }
         const ms = list.length > 1 ? 1900 : 1500; say('Your turn', ms); await wait(ms); if (!live(me)) return;
       }
       say(`${icon('sound')} Hear it again`);
@@ -88,13 +82,13 @@ export function screenTricky() {
   };
 
   const question = ({ d, q }) => {
-    const me = run, want = q[0]; asked++; const play = () => { halt(); sound(byKey[want].snd, speed()); };
+    const me = run, want = q[0]; asked++; const play = () => { halt(); sound(byKey[want].snd, DRILL_SPEED); };
     render('Tricky letters', `${top()}${setRow()}<section class="guess dask"><button class="hearbig" id="hear" aria-label="Listen again">${icon('sound')}</button><h2>Which one do you hear?</h2></section>
       <div class="dpick">${shuffle(q).map(k => `<button class="pairbtn" data-k="${k}"><b lang="fr">${k}</b></button>`).join('')}</div>`, opt);
     $('#hear').onclick = play; onSet(() => { if (!$('#hear')?.disabled) play(); }); play(); const all = [...document.querySelectorAll('.dpick [data-k]')];
     all.forEach(b => b.onclick = async () => {
       const ok = b.dataset.k === want; if (ok) right++; halt(); ding(ok); $('#hear').disabled = true; all.forEach(x => { x.disabled = true; if (x.dataset.k === want) x.classList.add('right'); }); if (!ok) b.classList.add('wrong');
-      $('.dask h2').textContent = ok ? 'Yes' : `It was ${want}: “${byKey[want].en}”`; if (!ok) { await wait(520); if (!live(me)) return; await sound(byKey[want].snd, speed()); } await wait(ok ? 750 : 900); if (live(me)) next();
+      $('.dask h2').textContent = ok ? 'Yes' : `It was ${want}: “${byKey[want].en}”`; if (!ok) { await wait(520); if (!live(me)) return; await sound(byKey[want].snd, DRILL_SPEED); } await wait(ok ? 750 : 900); if (live(me)) next();
     });
   };
 
