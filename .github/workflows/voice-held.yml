@@ -15,7 +15,7 @@ jobs:
       fail-fast: false
       matrix:
         voice: [w, m]
-        part: [1, 2, 3, 4, 5, 6]
+        part: [1, 2, 3, 4, 5, 6, 7, 8, 9]
     steps:
       - uses: actions/checkout@v4
         with: { persist-credentials: false }
@@ -23,9 +23,9 @@ jobs:
         with: { python-version: '3.11' }
       - run: |
           pip install -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
-          pip install -q voxcpm soundfile numpy scipy huggingface_hub piper-tts
+          pip install -q voxcpm soundfile numpy scipy huggingface_hub piper-tts praat-parselmouth
           which ffmpeg || (sudo apt-get update -q && sudo apt-get install -qy ffmpeg)
-      - run: python -W ignore tools/voices/held.py work --voice ${{ matrix.voice }} --part ${{ matrix.part }}/6 $(cat tools/voices/held.txt) 2>&1 | grep --line-buffered -vE 'it/s|%\|'
+      - run: python -W ignore tools/voices/held.py work --voice ${{ matrix.voice }} --part ${{ matrix.part }}/9 $(cat tools/voices/held.txt) 2>&1 | grep --line-buffered -vE 'it/s|%\|'
         shell: bash
       - uses: actions/upload-artifact@v4
         if: always()
