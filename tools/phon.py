@@ -12,7 +12,7 @@ K = {'p': ('p', 'प'), 'b': ('b', 'ब'), 't': ('t', 'त'), 'd': ('d', 'द'),
 def raw(text):
     return ' '.join(''.join(s) for s in _P.phonemize('fr', text))
 # Words the engine reads wrongly (often as English): word -> its real sounds. Final -ct is silent in aspect, respect, suspect; "correct" is said the Québec way.
-RIGHT = {k: v for l in '''dos do;fils fis;roy ʁwa;bruns bʁœ̃;emprunts ɑ̃pʁœ̃;jouent ʒu;échouent eʃu;floues flu;flouer flue;consomment kɔ̃sɔm;roulent ʁul;paravent paʁavɑ̃;jeun ʒœ̃
+RIGHT = {k: v for l in '''dos do;calgary kalɡaʁi;fils fis;roy ʁwa;bruns bʁœ̃;emprunts ɑ̃pʁœ̃;jouent ʒu;échouent eʃu;floues flu;flouer flue;consomment kɔ̃sɔm;roulent ʁul;paravent paʁavɑ̃;jeun ʒœ̃
 ben bɛ̃;avant-hier avɑ̃tjɛʁ;aspect aspɛ;respect ʁɛspɛ;suspect syspɛ;suspects syspɛ;correct koʁɛk;feta feta;fun fɔn;muffin mɔfin;solder sɔlde;fjord fjɔʁd;camping kɑ̃piŋ;jogging dʒɔɡiŋ
 shopping ʃɔpiŋ;lunch lœnʃ;puzzle pœzl;stress stʁɛs;anti-stress ɑ̃tistʁɛs;express ɛkspʁɛs;ferry fɛʁi;smoothie smuði;hull œl;duluth dylyt;jarry ʒaʁi;mary maʁi;montmorency mɔ̃moʁɑ̃si
 sherbrooke ʃɛʁbʁuk;sainte-foy sɛ̃tfwa;wellington wɛliŋtɔn;winnipeg winipɛɡ
