@@ -44,7 +44,7 @@ for (const g of G) {
   if (p.W.localStorage.getItem('draft-' + g.id)) b.push('the draft is still there'); if (!/The right length/.test(p.text())) b.push('no word about the length');
   ok(!b.length, `${g.id} ${g.task} ${g.title_en} ${b.slice(0, 3).join('; ')}`);
 }
-await p.go('#/write'); ok(/12 of 12 written/.test(p.text()) && $$('.zrow').length === 12 && !$('.startbtn'), 'list when all are written');
+await p.go('#/write'); ok(/12 of 12 written/.test(p.text()) && $$('.zrow[href^="#/write/"]').length === 12 && !$('.startbtn'), 'list when all are written');
 ok(!p.errs.length, 'no errors ' + (p.errs[0] || '')); p.close();
 
 const q = await boot({ st: st(), local }), L = G.filter(g => g.task === 't2'); await q.go('#/writing/t2');

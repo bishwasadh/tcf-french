@@ -2,6 +2,7 @@
 // and timed practice of one writing or speaking task. Texts and recordings can be checked (js/feedback.js): mistakes, unclear words and a rough level.
 // Times: listening 35 min, reading 60 min (39 questions each), writing 60 min, speaking 2 + 5:30 (2 to prepare) + 4:30 = 12 min.
 import { thumb } from './art.js';
+import { airHtml, airLine, airOn } from './onair.js';
 import { host, examiner } from './host.js';
 import { state, save, today, daysBetween, addDays, dayRec, bump } from './store.js';
 import { C } from './content.js';
@@ -175,13 +176,13 @@ function runListening(mock, m) {
     const h = head(`Question ${n + 1} of 39`);
     if (it.first) return first(it, n, h);
     if (!A.played) {
-      render('Listening', `${h}<section class="learncard center" id="now"><div class="big" id="st">${live ? 'Get ready' : 'The test is waiting'}</div><p class="muted">The question comes after the recording.</p>${live ? '' : '<button class="primary wide" id="play">▶ Go on</button>'}</section>${endLink}`, NOBACK);
+      render('Listening', `${h}<section id="now">${airHtml(it, { mode: 'once' })}<h2 class="center" id="st">${live ? 'Get ready' : 'The test is waiting'}</h2><p class="muted center">${live ? '' : 'Press the round button to go on. '}The question comes after the recording.</p></section>${endLink}`, NOBACK);
       const go = async () => {
-        const B = run(); if (!B || B.idx !== n || over) return; live = true; B.played = true; save(); if ($('#st')) { $('#st').textContent = 'Listen'; $('#now').classList.add('on'); } if ($('#play')) $('#play').remove();
-        if (await playLines(it, 0, it.lines.length - 1, { rate: 1, real: true }) === false) return;
+        const B = run(); clearTimeout(wait); if (!B || B.idx !== n || B.played || over) return; live = true; B.played = true; save(); if ($('#st')) { $('#st').textContent = 'Listen'; $('#now').classList.add('on'); $('#play').disabled = true; airOn(it, true); }
+        if (await playLines(it, 0, it.lines.length - 1, { rate: 1, real: true, onLine: i => airLine(it, i, 1) }) === false) return;
         const D = run(); if (!D || D.idx !== n || over || !$('#now')) return; D.qEnd = Date.now() + secsFor(mock, it) * 1000; save(); draw();
       };
-      if (live) wait = setTimeout(go, 1800); else $('#play').onclick = () => { unlock(); go(); };
+      $('#play').onclick = () => { unlock(); go(); }; if (live) wait = setTimeout(go, 1800);
     } else {
       render('Listening', `${h}<h2 class="zq" lang="fr">${esc(it.q)}</h2>${choices(it, A.pick)}
         <div class="navrow"><button class="primary grow" id="nx">${A.pick == null ? 'Go on without an answer' : 'Next question'} ${timer('qt')}</button></div>${endLink}`, NOBACK);

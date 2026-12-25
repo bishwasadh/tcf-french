@@ -6,7 +6,7 @@
 import { state, save, today, dayRec, bump } from './store.js';
 import { C } from './content.js';
 import { speak, speakRow, stop, unlock, ownClip } from './speech.js';
-import { $, esc, render, onLeave, shuffle } from './ui.js';
+import { $, esc, render, onLeave, shuffle, answerBar } from './ui.js';
 import { pronHtml, speedHtml } from './say.js';
 import { rowsHtml, wireRows } from './ladder.js';
 import { lessonDone, saveRound, roundsOf } from './learn.js';
@@ -94,11 +94,6 @@ export function screenFirstear(id) {
   onLeave(() => { gone = true; hush(); halt(); stop(); });
   const top = () => `<div class="zbar" role="progressbar" aria-label="Progress" aria-valuenow="${i + 1}" aria-valuemax="${S.length}"><i style="width:${Math.round((i + 1) / S.length * 100)}%"></i></div>`;
   const next = () => { hush(); halt(); halt = stop; turn++; on = false; stop(); i++; draw(); };
-  const bar = (ok, msg, body) => {
-    const el = document.createElement('div'); el.className = 'fbar ' + (ok ? 'good' : 'badf'); el.setAttribute('role', 'status');
-    el.innerHTML = `<div class="in"><div class="msg">${msg}</div>${body ? `<div class="small fbit">${body}</div>` : ''}<div class="row"><button class="primary" id="next">${ok ? 'Next' : 'Got it, next'}</button></div></div>`;
-    document.body.appendChild(el); document.body.classList.add('hasbar'); $('#next').onclick = next; $('#next').focus({ preventScroll: true });
-  };
 
   const TEACH = [['First, some sentences', 'You will hear these. Say each one out loud after the voice.'], ['Now four questions', 'Learn what they ask. Then you hear each one with four answers.']];
   const drawLearn = ({ k }) => {
@@ -114,7 +109,7 @@ export function screenFirstear(id) {
     view().querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
       if (done) return; done = true; quiet(x); const j = +b.dataset.c, ok = j === x.a; res[k] = ok; ding(ok); bump('listening'); save();
       reveal(x, j); setTimeout(() => view().querySelector('.arow.open')?.parentNode.scrollIntoView({ block: 'end', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }), 60);      // all four stand over the bar
-      bar(ok, ok ? 'Correct' : `The answer is ${ABC[x.a]}`, `${q.ask ? `<b lang="fr">${esc(q.ask)}</b> ${esc(en(q.ask))}<br>` : ''}${esc(q.why)}`);
+      answerBar(ok, ok ? 'Correct' : `The answer is ${ABC[x.a]}`, `${q.ask ? `<b lang="fr">${esc(q.ask)}</b> ${esc(en(q.ask))}<br>` : ''}${esc(q.why)}`, next);
     });
     start();
   };

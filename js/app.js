@@ -31,6 +31,7 @@ import { initLadder, screenLadder, climbs, climbsDone, climbToday, nextClimb, wh
 import { screenTheme, themes, themesDone, nextTheme, themeToday } from './themes.js';
 import { initKeys, keysHelp } from './keys.js';
 import { firstToday, nextFirst, firstDone, screenFirstear } from './firstear.js';
+import { screenExamFr, nextFr, frToday, frDone } from './examfr.js';
 import { initReadsteps, screenReadsteps, readsteps, readstepsDone, nextReadstep, readstepToday } from './readsteps.js';
 import { initLong, screenLong, longTexts, longDone, nextLong, longToday } from './long.js';
 import { initSets, screenSets, setsDone, allSets, nextSet, listFace } from './sets.js';
@@ -55,7 +56,7 @@ import { airHtml, airLine, airOn } from './onair.js';
 import { paperHtml } from './papers.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, TIPS, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.62.0';
+const VERSION = '5.63.0';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -89,6 +90,7 @@ function planFor(day = today()) {
   const mid = () => { const m = nextMiddle(); if (fromZero() && (m || middleToday())) add('middle', '🏙️', m && !middleToday() ? 'Lesson: ' + m.title : 'Everyday lesson', 15, m && !middleToday() ? '#/middle/' + m.id : '#/middle', null, '', middleToday()); const s = fromZero() && !chapterToday() && chapterDue(); if (s || (fromZero() && chapterToday())) add('story', '📕', s ? 'Story: ' + s.title : 'Story', 8, s ? '#/story/' + s.id : '#/story', null, '', chapterToday()); };
   // Listening starts with one step-by-step set a day (ladder.js), as long as there are new ones; its three questions count. Every third day it is a set of the first questions of the exam (firstear.js).
   const listenNow = name => { const f = !climbToday() && !firstToday() && firstDone() * 2 < climbsDone() && nextFirst(); if (f) return ['First questions: ' + f.title, 8, '#/firstear/' + f.id]; const n = !climbToday() && !firstToday() && nextClimb(); const r = !n && stage() === 2 && !recordingToday() && nextRecording(); return n ? ['Step by step: ' + n.title, 10, '#/ladder/' + n.id] : r ? ['Long recording: ' + r.title_en, 12, '#/recordings/' + r.id] : [name, 15, '#/listening']; };      // then the long recordings (recordings.js)
+  const examFr = () => !readstepToday() && !frToday() && frDone() * 3 < readstepsDone() && nextFr();      // after every third way of reading: what the instructions of the exam say (examfr.js)
   const cards = () => add('words', '🃏', 'Word cards', Math.min(25, Math.max(5, Math.round(wordsLeft * .5))), '#/words', null, '', wordsLeft === 0);      // about half a minute for each card
   const talkNow = lvl => { const t = !talkToday() && nextTalk(lvl); if (t || talkToday()) add('talk', '💬', t ? 'Ask and get answers: ' + t.title : 'Ask and get answers', 8, t ? '#/talk/' + t.id : '#/talk', null, '', talkToday()); };      // speaking task 2, one talk a day (talks.js)
   const verbNow = () => { const n = !verbToday() && nextVerb(); if (verbs().length && (n || verbToday())) add('verb', '📐', n ? `Verb: ${verbTitle(n)}` : 'Verbs', 4, n ? `#/verb/${n.v.id}/${n.t}` : '#/verbs', null, '', verbToday()); };      // one verb in one time a day (verbs.js)
@@ -103,7 +105,7 @@ function planFor(day = today()) {
       mid();
       cards();
       add('listening', '🎧', ...listenNow('Listening (easy)'), 4, 'questions');
-      { const r = !readstepToday() && nextReadstep(); add('reading', '📖', r ? 'Step by step: ' + r.title : 'Reading (easy)', 8, r ? '#/reads/' + r.id : '#/reading', 3, 'questions'); }      // one way of reading a day (readsteps.js), as long as there are new ones; its four questions count
+      { const x = examFr(), r = !x && !readstepToday() && !frToday() && nextReadstep(); add('reading', '📖', x ? 'Exam French: ' + x.title : r ? 'Step by step: ' + r.title : 'Reading (easy)', 8, x ? '#/examfr/' + x.id : r ? '#/reads/' + r.id : '#/reading', 3, 'questions'); }      // one way of reading a day (readsteps.js), as long as there are new ones; its four questions count
       if (C.v2.grammar) { const L = todaysLesson(); add('grammar', '📐', `Grammar: ${L.title_en || L.title}`, 10, '#/lesson/today', null, '', !!Object.values(state.grammar).find(g => g.date === day)); }
       verbNow();
       if (C.v2.repeat) add('repeat', '🗣️', 'Repeat after me', 5, '#/repeat/A1', 5, 'sentences');
@@ -128,7 +130,7 @@ function planFor(day = today()) {
     mid();
     cards();
     add('listening', '🎧', ...listenNow('Listening'), 6, 'questions');
-    { const t = dow % 2 && !longToday() && nextLong(), r = !t && !readstepToday() && nextReadstep(); add('reading', '📖', t ? 'Long text: ' + t.title_en : r ? 'Step by step: ' + r.title : 'Reading', t ? 15 : 10, t ? '#/long/' + t.id : r ? '#/reads/' + r.id : '#/reading', 4, 'questions'); }      // Monday, Wednesday, Friday: one text as long as in the exam (long.js); its three questions count. The other days: how to read, step by step
+    { const t = dow % 2 && !longToday() && nextLong(), x = !t && examFr(), r = !t && !x && !readstepToday() && !frToday() && nextReadstep(); add('reading', '📖', t ? 'Long text: ' + t.title_en : x ? 'Exam French: ' + x.title : r ? 'Step by step: ' + r.title : 'Reading', t ? 15 : 10, t ? '#/long/' + t.id : x ? '#/examfr/' + x.id : r ? '#/reads/' + r.id : '#/reading', 4, 'questions'); }      // Monday, Wednesday, Friday: one text as long as in the exam (long.js); its three questions count. The other days: how to read, step by step
     { const t = nextTheme(); if (weekday && (t || themeToday())) add('theme', '🗣️', t && !themeToday() ? 'Words by theme: ' + t.title : 'Words by theme', 8, t && !themeToday() ? '#/theme/' + t.id : '#/theme', null, '', themeToday()); }      // one theme a day, all 15 in three weeks
     { const a = !aboutToday() && nextAbout(), o = !a && !aboutToday() && !opinionToday() && nextOpinion(); add('speaking', '🗣️', a ? 'About you: ' + a.title_en : o ? 'Your opinion: ' + o.title_en : 'Speaking phrases', o ? 15 : 10, a ? '#/about/' + a.id : o ? '#/opinion/' + o.id : '#/speaking', 8, a || o ? 'sentences' : 'phrases'); }      // the 12 topics of speaking task 1 first (about.js), then the 24 questions of task 3 (opinion.js), then the phrases
     talkNow();
@@ -844,7 +846,7 @@ const routes = {
   answer: screenAnswer, dictation: screenDictation, pairs: screenPairs, missed: screenMissed, firsttext: screenFirstText, quicktest: screenQuickTest,
   search: screenSearch, dictionary: screenDictionary, word: screenWord,
   zero: id => (id ? Z.screenZeroLesson(id) : Z.screenZero()), middle: id => (id ? Z.screenZeroLesson(id) : screenMiddleList()), story: screenStories, talk: screenTalks,
-  exam: screenExam, ask: screenAsk, ladder: screenLadder, firstear: screenFirstear, reads: screenReadsteps, theme: screenTheme, long: screenLong, write: screenWrite, about: screenAbout, opinion: screenOpinion, recordings: screenRecordings, sets: screenSets, verbs: () => screenVerbs(), verb: screenVerbs, typing: screenTyping, charts: screenCharts, tricky: screenTricky, grammar: screenGrammar, lesson: screenLesson, drills: DR.screenDrills, drill: DR.screenDrill,
+  exam: screenExam, examfr: screenExamFr, ask: screenAsk, ladder: screenLadder, firstear: screenFirstear, reads: screenReadsteps, theme: screenTheme, long: screenLong, write: screenWrite, about: screenAbout, opinion: screenOpinion, recordings: screenRecordings, sets: screenSets, verbs: () => screenVerbs(), verb: screenVerbs, typing: screenTyping, charts: screenCharts, tricky: screenTricky, grammar: screenGrammar, lesson: screenLesson, drills: DR.screenDrills, drill: DR.screenDrill,
   real: V2.screenReal, shadow: V2.screenShadow, repeat: V2.screenRepeat, questions: V2.screenQuestions, record: V2.screenRecord,
 };
 function route() {

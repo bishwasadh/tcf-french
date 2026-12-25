@@ -2,6 +2,13 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.63.0 (2026-12-25): the French of the exam
+- In the exam every instruction is in French, and nothing in the app taught that French. "The French of the exam" (`#/examfr`, lessons `#/examfr/xf1` to `xf4`) has four short lessons: on the screen and in the room, what the question asks, the writing tasks, what the examiner says. Each one shows ten lines with sound, English and Nepali, asks four questions about them, and does that twice. The questions show an instruction in French and ask what you have to do.
+- The French is ours, written after the kinds of instructions in the exam makers' handbook of September 2026; nothing is copied from their tests. Source `tools/examfr-src.txt`, builder `tools/build_examfr.py`.
+- A line to it stands on the exam page, in "Reading, step by step" and on the writing page. In the plan of the day a lesson comes after every third reading step until all four are done. Progress is in `state.zero.xf1` to `xf4`, like every other lesson.
+- Mock test, listening: while a recording plays you now see the people who speak and a bar for each sentence, like in the listening practice, instead of a dark box with the word "Listen". Nothing else about the test changed.
+- The green or red bar under a question is now one function, `answerBar` in `js/ui.js`, used by this page and by "The first listening questions".
+
 ## v5.62.0 (2026-12-25): a mock test starts like the exam
 - The first four listening questions of a new mock test are now the kind whose answers are only heard: two pictures, two spoken questions, taken by chance from "The first listening questions". You can pick a letter while you listen, and then have 8 seconds. `m.first` in `state.mocks` keeps which ones they are ("fe03-1:2031w" = set, question, order of the sentences, voice), so they come back after a break and in the review, with picture, all sentences, sound and reason. The next test takes others.
 - A test begun or finished before this version keeps its own first four questions. Nothing is gone: those 20 questions (four from each of the five tests) are now in "Listening questions", level A1.

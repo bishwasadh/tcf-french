@@ -90,6 +90,11 @@ if d:
         if len(x['ask']) != 3 or len(x['lines']) != 7 or len(x['more']) != 2 or not x['want']: problems.append(f'about {x["id"]}: questions or sentences are missing')
         for l in x['lines']:
             if any(f'{{{k + 1}}}' not in l[t] for t in ('fr', 'en') for k in range(len(l['s']))) or not all(3 <= len(s) <= 6 and all(len(o) == 2 and all(o) for o in s) for s in l['s']): problems.append(f'about {x["id"]}: {l["goal"]}: gaps or choices are wrong')
+d = load('examfr.json')
+if d:
+    count('the French of the exam', d['lessons'], 4); ids(d['lessons'], 'examfr')
+    for x in d['lessons']:
+        if [(len(p['rows']), len(p['ask'])) for p in x['parts']] != [(10, 4)] * 2 or any(len(r) != 3 or not all(r) for p in x['parts'] for r in p['rows']) or any(len(set(q['ch'])) != 3 or not q['why'] or ('fr' in q) == ('note' in q) for p in x['parts'] for q in p['ask']): problems.append(f'examfr {x["id"]}: a line or a question is not complete')
 d = load('firstear.json')
 if d:
     count('the first listening questions', d['sets'], 12); ids(d['sets'], 'firstear')

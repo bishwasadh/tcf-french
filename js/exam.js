@@ -9,6 +9,7 @@ import { stopPic, art } from './social.js';
 import { picture } from './art.js';
 import { C } from './content.js';
 import { firstRow } from './ladder.js';
+import { frRow } from './examfr.js';
 
 const PARTS = [
   ['listening', '🎧', 'Listening', '35 minutes, 39 questions', 'Talks, phone calls, announcements, then radio and TV. Each recording plays once, and the question comes after it. The first ones have nothing to read: you only hear the answers. They get harder, so take all the points at the start.', '#/listening'],
@@ -59,7 +60,7 @@ export function screenExam() {
     <section class="group"><h3>The score you need</h3><div class="card"><table class="sc"><thead><tr><th>Part</th><th>NCLC 5</th><th>NCLC 7</th></tr></thead><tbody>${PARTS.map(([k, , n]) => `<tr><td>${n}</td><td>${TARGET[k][5]}</td><td>${TARGET[k][7]}</td></tr>`).join('')}</tbody></table>
       <p class="small muted">Listening and reading go up to 699, writing and speaking up to 20. Your goal in this app is NCLC ${goal} in every part.</p></div></section>
     ${samples()}
-    ${firstRow()}<ul class="rows"><li><a class="zrow" href="#/typing">${art('keys', 'teal')}<span class="grow">Type like in the exam<span class="small muted sub">The French Canadian keyboard, with a clock</span></span></a></li></ul>
+    ${frRow()}${firstRow()}<ul class="rows"><li><a class="zrow" href="#/typing">${art('keys', 'teal')}<span class="grow">Type like in the exam<span class="small muted sub">The French Canadian keyboard, with a clock</span></span></a></li></ul>
     ${LISTS.map(([h, L]) => `<section class="group"><h3>${h}</h3><div class="card"><ul class="rules">${L.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></section>`).join('')}
     <a class="btn primary wide" href="#/mock">Try the full mock test</a>
     <p class="small muted">Checked in December 2026. Prices and rules can change, so look at your test centre's page before you pay. Official pages: <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/language-test.html" target="_blank" rel="noopener">scores Canada accepts</a>, <a href="https://www.france-education-international.fr/test/tcf-canada?langue=en" target="_blank" rel="noopener">about the test</a>.</p>`, { back: '#/practice', tab: 'practice' });
