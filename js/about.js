@@ -12,7 +12,7 @@ import { recordBox } from './recbox.js';
 import { saveRound } from './learn.js';
 import { stage } from './path.js';
 import { ding, hush } from './ding.js';
-import { stopPic, mark, voiceMsg, fin, art } from './social.js';
+import { stopPic, mark, fin, art } from './social.js';
 import { stopPicture } from './art.js';
 import { icon } from './icons.js';
 import { host, examiner } from './host.js';
@@ -93,7 +93,7 @@ export function screenAbout(id) {
   const quiz = k => {
     if (k >= Q.length) return build(0);
     const [of, [fr, en]] = Q[k], ear = quizClip(fr), ch = shuffle([of.want, ...shuffle([...new Set([t.want, ...other.map(x => x.want)])].filter(w => w !== of.want)).slice(0, 2)]);
-    render(title, `${top(1 + k)}<h2 class="zq">What does the examiner want to know?</h2>${ear ? '' : `<div class="zword" lang="fr">${esc(fr)}</div>`}${ear ? voiceMsg() : '<div class="row hearrow"><button class="primary" id="hear">🔊 Listen</button></div>'}${speedHtml()}<div class="choices">${ch.map((c, i) => `<button class="choice" data-c="${i}"><span>${esc(c[0].toUpperCase() + c.slice(1))}</span></button>`).join('')}</div>`, LIST);
+    render(title, `${top(1 + k)}<h2 class="zq">What does the examiner want to know?</h2>${host(ear ? '<p>Listen to my question.</p>' : `<div class="zword" lang="fr">${esc(fr)}</div>`, { who: examiner(), tint: 'teal', long: fr.length > 38 })}${LISTEN}${speedHtml()}<div class="choices">${ch.map((c, i) => `<button class="choice" data-c="${i}"><span>${esc(c[0].toUpperCase() + c.slice(1))}</span></button>`).join('')}</div>`, LIST);
     $('#hear').onclick = () => say(fr); if ($('#slow')) $('#slow').onclick = () => say(fr, .6); say(fr);
     all('[data-c]').forEach(b => b.onclick = () => {
       const ok = ch[+b.dataset.c] === of.want; asked++; if (ok) right++; all('[data-c]').forEach((x, i) => { x.disabled = true; if (ch[i] === of.want) x.classList.add('right'); else if (x === b) x.classList.add('wrong'); });
