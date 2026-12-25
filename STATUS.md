@@ -2,6 +2,16 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.38.0 (2026-12-25): give your opinion, speaking task 3
+- **Why:** the last speaking task is the longest, up to 4 minutes 30 without time to prepare, and people who took the exam say it is the one where they run dry. The app had words, model talks and a clock for it, but nothing that leads from a question to an own talk, and nobody who disagrees with you.
+- **"Give your opinion"** (`js/opinion.js`, `#/opinion`): 12 everyday questions (a pet, getting up early, phones at the table, learning alone, a car, sharing a flat, working while studying, volunteering, the four-day week, social media, money, machines and teachers), about 10 minutes each: the question and four words, two or three small questions, then yes or no, two or three reasons that bring their own example, the other side and an end. All sentences are whole and right from the start. After that: what each kind of sentence is for (its first words tell you), the talk without reading, the whole talk with only its first words, and an examiner who is not convinced, twice.
+- **Both sides** of every question can be done. **Like in the exam** (`#/opinion/debate`): one of the finished talks, then four more questions, one clock to 4:30, one recording. **When you need time** (`#/opinion/help`): eight sentences that give you a few seconds or say no politely.
+- Where: Library > Speak, next to "Talk about yourself" (task 1) and "Ask out loud" (task 2); Speaking questions (task 3), Words by theme, the search. In the exam stage the daily plan offers one a day after the 12 topics about yourself. Nothing is closed.
+- Saved in `state.zero` (`op01` ...): `side`, `r` (the chosen reasons, by place), `both`. **Never change the order of the reasons in the source.** An unfinished talk waits in localStorage (`draft-op01`).
+- `js/aloud.js` holds the steps that this and "Talk about yourself" share: sentences without reading, the examiner who asks by ear.
+- The picture on top of "Long recordings" is no longer cut off.
+- Source `tools/opinion-src.txt`, then `tools/build_opinion.py`. No French teacher has read it yet. Test: `tools/tests/fast/opinion.mjs` (all 12 questions, both sides).
+
 ## v5.37.0 (2026-12-25): quick rounds, word pages and settings in the new look, 130 more words with a picture
 - **Quick rounds** (le or la, verbs, numbers, hard sounds, linking words) look like the rest of the app now: a picture or a person who asks, a line that fills with each question, big buttons, and a last page with a ring for the score. The sound button of verbs and gaps is called "Hear the answer", because it says it.
 - **Pictures of words:** 205 of the 252 nouns of "le or la?" have a picture (76 before), 28 of them newly drawn: suitcase, basket, giraffe, wall, cake and others. The same pictures show on the dictionary's word pages, on word cards and on the alphabet page. `wordArt` finds "la voiture" and "voiture" through "une voiture"; `le livre` and `la livre` stay apart; `TWO` holds words with a second meaning (pêche).
