@@ -2,6 +2,11 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.91.0 (2026-12-25): every question of a lesson can be skipped
+- The owner: "do not lock anything. I should be able to go forward or back." The steps of the course had it since 5.87.0, but inside a lesson a question still wanted an answer. Now every question of the beginner and everyday lessons has a quiet **"Skip"**: choosing, typing, putting words in order, and working out a word from its pieces.
+- What you skip is not marked, does not come back and goes to no list of mistakes. The last page says how many there were ("5 skipped"), also when the lesson was left halfway.
+- Tests: `skip.mjs` passes every question of all lessons; `update_real.py` and `stuck_real.py` try an update and a broken version in a real browser.
+
 ## v5.90.0 (2026-12-25): progress syncs by itself
 - The owner: "I don't have to press sync every time." Signed in, the app now syncs without a button: a moment after a change (at most every 15 seconds while you work), when you leave the app, when you come back to it, when the internet is back, and every five minutes while it is open. "Sync now" is still there.
 - **A device with old progress can't write over newer progress any more.** Until now a change was sent without looking at what the account had. Now every sync reads the account first, joins both, and writes only when the account lacks something. Progress in the account that can't be read is never written over.
