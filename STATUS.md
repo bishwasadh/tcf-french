@@ -2,6 +2,11 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.32.0 (2026-12-25): the texts read a second time
+- Every French and English line of the everyday lessons, the story, "Ask out loud" and "Words by theme" was read again (by Claude, not by a teacher). Five lines were not good and are changed: "trop dépenser" (it was "dépenser trop", on the card and in the model talk), "lors du dernier jour férié", "se sont heurtés" for two trucks, and the tip about SAAQ, which gave a wrong way to say RAMQ.
+- `tools/voices/exam_cast.py` knows who speaks in Mock test 5, and `exam-lines.json` holds its lines for the recordings.
+- `road.py`, `middle.py`, `walk_everything.py`, `talks.py`, `grammar.py` and `practice.py` pass on the new look (`practice.py` had one old waiting step).
+
 ## v5.31.0 (2026-12-25): listening with people, reading texts that look real
 - **Listening questions show who speaks** (`js/onair.js`, also in "Listening, step by step"): a woman and a man with the letters A and B, or a radio for an announcement. Whoever speaks moves their mouth and their circle opens up, and each sentence has its own bar that fills while it plays. One round button plays and stops; back, again and on are still there. The mock tests stay plain and still, like the exam.
 - Who is the woman and who is the man comes from `js/cast.js`, made by `python3 tools/build_cast.py` out of `tools/voices/exam_cast.py`. Project: please run it again if you change who speaks (`--check` compares).
