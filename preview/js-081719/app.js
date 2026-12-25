@@ -31,6 +31,7 @@ import { screenTheme, themes, themesDone, nextTheme, themeToday } from './themes
 import { initLong, screenLong, longTexts, longDone, nextLong, longToday } from './long.js';
 import { initSets, screenSets, setsDone, allSets, nextSet } from './sets.js';
 import { screenWrite, guides, guidesDone, nextGuide, guideToday, guideRows } from './write.js';
+import { screenAbout, abouts, aboutsDone, nextAbout, aboutToday } from './about.js';
 import { initSearch, screenSearch, screenDictionary, screenWord } from './search.js';
 import { pronHtml, speedHtml, showPace, speakPanel, wordByWord, wireWords } from './say.js';
 import { initIcons } from './icons.js';
@@ -46,7 +47,7 @@ import { airHtml, airLine, airOn } from './onair.js';
 import { paperHtml } from './papers.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, TIPS, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.33.0';
+const VERSION = '5.35.0';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -95,6 +96,7 @@ function planFor(day = today()) {
       if (C.v2.grammar) { const L = todaysLesson(); add('grammar', '📐', `Grammar: ${L.title_en || L.title}`, 10, '#/lesson/today', null, '', !!Object.values(state.grammar).find(g => g.date === day)); }
       if (C.v2.repeat) add('repeat', '🗣️', 'Repeat after me', 10, '#/repeat/A1', 5, 'sentences');
       const rb = blocks.find(b => b.id === 'repeat'); if (rb) rb.have = c.speaking || 0;
+      { const a = !aboutToday() && nextAbout(); if (a || aboutToday()) add('about', '🗣️', a ? 'About you: ' + a.title_en : 'About you', 10, a ? '#/about/' + a.id : '#/about', null, '', aboutToday()); }      // the first two minutes of the speaking exam, one topic a day
       extras();
     }
     blocks.missed = 0;
@@ -115,7 +117,7 @@ function planFor(day = today()) {
     add('listening', '🎧', ...listenNow('Listening', 35), 6, 'questions');
     { const t = dow % 2 && !longToday() && nextLong(); add('reading', '📖', t ? 'Long text: ' + t.title_en : 'Reading', 25, t ? '#/long/' + t.id : '#/reading', 4, 'questions'); }      // Monday, Wednesday, Friday: one text as long as in the exam (long.js); its three questions count
     { const t = nextTheme(); if (weekday && (t || themeToday())) add('theme', '🗣️', t && !themeToday() ? 'Words by theme: ' + t.title : 'Words by theme', 8, t && !themeToday() ? '#/theme/' + t.id : '#/theme', null, '', themeToday()); }      // one theme a day, all 15 in three weeks
-    add('speaking', '🗣️', 'Speaking phrases', 20, '#/speaking', 8, 'phrases');
+    { const a = !aboutToday() && nextAbout(); add('speaking', '🗣️', a ? 'About you: ' + a.title_en : 'Speaking phrases', 20, a ? '#/about/' + a.id : '#/speaking', 8, a ? 'sentences' : 'phrases'); }      // the 12 topics of speaking task 1 first (about.js), then the phrases
     { const g = !guideToday() && nextGuide(); add('writing', '✍️', g ? 'Write: ' + g.title_en : 'Writing', 15, g ? '#/write/' + g.id : '#/writing', 1, 'text'); }      // the 12 guided texts first (write.js), then the exam topics
   }
   // Version 2 blocks (only when their content exists)
@@ -311,7 +313,7 @@ function lists() {
   const G = {
     listen: tool('answer') + row('#/ladder', ['up', 'leaf'], 'Listening, step by step', climbsDone() ? `${climbsDone()} of ${climbs().length} done` : 'Slow, normal, then once only', 'listening') + tool('pairs') + row('#/scene', ['mask', 'teal'], 'Scenes in Canada', `${n('scenes')} of ${S.length} done`, 'listening') + row('#/ear', ['head', 'red'], 'Listen without looking', 'For walking, cooking or the bus', 'listening'),
     write: tool('dictation') + row('#/build', ['puzzle', 'red'], 'Build sentences', `${n('build')} of ${B.length} done`, 'grammar') + tool('firsttext'),
-    speak: tool('repeat') + row('#/ask', ['ask', 'sun'], 'Ask out loud', asked() ? `${asked()} of ${askSets().length} done` : 'One question at a time. Like speaking task 2', 'speaking') + row('#/challenge', ['stopw', 'sun'], 'One minute of talking', 'A new topic every day', 'speaking'),
+    speak: row('#/about', ['wave', 'teal'], 'Talk about yourself', aboutsDone() ? `${aboutsDone()} of ${abouts().length} answers ready` : 'Your own answers for speaking task 1', 'speaking') + tool('repeat') + row('#/ask', ['ask', 'sun'], 'Ask out loud', asked() ? `${asked()} of ${askSets().length} done` : 'One question at a time. Like speaking task 2', 'speaking') + row('#/challenge', ['stopw', 'sun'], 'One minute of talking', 'A new topic every day', 'speaking'),
     test: row('#/exam', ['bulb', 'sand'], 'The exam in plain words', 'What happens, what to bring, the score you need', 'extra') + row('#/quicktest', ['stopw', 'sun'], 'Short timed test', lastOf('test') || '12 questions in 15 minutes', 'mock') + row('#/mock', ['exam', 'sand'], 'Full mock test', 'Real TCF Canada times, result as NCLC level', 'mock') + row('#/timed', ['timer', 'pink'], 'Timed writing and speaking', 'One task with the clock', 'mock') + row('#/placement', ['pin', 'teal'], 'Find your starting level', 'About 15 minutes', 'mock'),
   };
   const R = {
@@ -342,7 +344,7 @@ function screenPractice() {
     ${shelf('grammar', ['blocks', 'leaf'], 'Grammar', `${C.v2.grammar?.lessons.length || 0} lessons, and drills`, R.grammar)}
     ${shelf('listen', ['head', 'sun'], 'Listen and read', `${climbs().length + N('scenes') + longTexts().length} lessons, ${C.listening.length + C.reading.length} questions`, G.listen + R.listen + R.read + R.real)}
     ${shelf('write', ['pen', 'blue'], 'Write', `${N('blocks')} sentence lessons, ${texts.length + guides().length + C.writing.tasks.reduce((a, t) => a + t.prompts.length, 0)} texts`, G.write + R.write)}
-    ${shelf('speak', ['mic', 'pink'], 'Speak', `${askSets().length + themes().length + talkCount()} lessons, all when you want to`, G.speak + R.speak)}
+    ${shelf('speak', ['mic', 'pink'], 'Speak', `${abouts().length + askSets().length + themes().length + talkCount()} lessons, all when you want to`, G.speak + R.speak)}
     ${shelf('test', ['exam', 'sand'], 'Test yourself', `${C.mocks.length} full mock tests, short tests`, G.test)}</div>`, { tab: 'today' });
   document.querySelectorAll('.shelf').forEach(d => d.addEventListener('toggle', () => {
     try { if (d.open) sessionStorage.setItem('tcf-preview-shelf', d.dataset.shelf); else if (sessionStorage.getItem('tcf-preview-shelf') === d.dataset.shelf) sessionStorage.removeItem('tcf-preview-shelf'); } catch { }
@@ -715,22 +717,26 @@ function screenSettings() {
        <p class="small"><a href="#" id="forgot">Forgot password?</a></p>`}
     </div>
     <div class="card"><h2>Backup</h2><div class="row"><button class="grow" id="bk" aria-label="Download backup">⬇︎ Download</button><label class="btn grow">⬆︎ Restore<input type="file" id="rs" accept="application/json,.json" hidden></label></div></div>
-    <div class="card"><h2>Settings</h2>
-      <label>My starting point<select id="pathSel"><option value="zero">I start from zero</option><option value="some">I already know some French (full plan)</option></select></label>
-      <label style="display:block;margin-top:8px">Theme<select id="theme"><option value="auto">Same as this device</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
-      <label style="display:block;margin-top:8px">English help<select id="enh"><option value="auto">Auto (now: ${EN_LABEL[enMode()]}), less as your level goes up</option><option value="lots">Lots: English under every line</option><option value="some">Some: tap "Show English"</option><option value="none">None: French only</option></select></label>
-      <p class="small muted" style="margin:4px 0 0">Mock tests are always French only, like the real exam.</p>
-      <label style="display:block;margin-top:8px">Sound speed, for the whole app</label>${speedHtml({ open: true })}<p class="small muted" style="margin:4px 0 0">The same slider is on every screen with sound. Only the tests play at exam speed.</p>
-      <label style="display:block;margin-top:8px">Sounds for right and wrong answers<select id="dings"><option value="on">On</option><option value="off">Off</option></select></label>
-      <label style="display:block;margin-top:8px">New words per day<select id="npd">${[5, 8, 10, 12, 15, 20].map(r => `<option value="${r}">${r}</option>`).join('')}</select></label>
-      <label style="display:block;margin-top:8px">Show how to say a word in<select id="pron"><option value="both">English letters and Nepali (नेपाली)</option><option value="ne">Nepali (नेपाली) only</option><option value="en">English letters only</option></select></label>
-      ${hasTeachers() ? `<label style="display:block;margin-top:8px">Who speaks<select id="teach"><option value="w">Woman (Canada)</option><option value="m">Man (Canada)</option><option value="device">This device's own voice</option></select></label>
-      <p class="small muted" style="margin:4px 0 0">The woman and the man are computer voices. In exam listening both speak, one voice for each person.</p>` : ''}
-      <label style="display:block;margin-top:8px">Main voice<select id="acc"><option value="qc">Canada (Quebec), France if missing</option><option value="fr">France</option></select></label>
-      <p class="small muted">Voices: Quebec ${hasVoice('qc') ? '✓' : '✗ (download a French (Canada) voice)'} · France ${hasVoice('fr') ? '✓' : '✗'}</p>
-      <button class="ghost" id="testv">🔊 Test voices</button></div>
+    <div class="card"><h2>Learning</h2>
+      <label class="pref"><span>My starting point</span><select id="pathSel"><option value="zero">I start from zero</option><option value="some">I know some French</option></select></label>
+      <p class="small muted">If you know some French, you get the full exam plan at once.</p>
+      <label class="pref"><span>English help</span><select id="enh"><option value="auto">Auto (now: ${EN_LABEL[enMode()]})</option><option value="lots">Lots: English under every line</option><option value="some">Some: tap "Show English"</option><option value="none">None: French only</option></select></label>
+      <p class="small muted">Auto gives you less English as your level goes up. Mock tests are always French only, like the real exam.</p>
+      <label class="pref"><span>New words per day</span><select id="npd">${[5, 8, 10, 12, 15, 20].map(r => `<option value="${r}">${r}</option>`).join('')}</select></label>
+      <label class="pref"><span>Write how it sounds in</span><select id="pron"><option value="both">English and नेपाली</option><option value="ne">नेपाली only</option><option value="en">English only</option></select></label></div>
+    <div class="card"><h2>Look</h2>
+      <label class="pref"><span>Theme</span><select id="theme"><option value="auto">Same as this device</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div>
+    <div class="card"><h2>Sound</h2>
+      <p class="prefh">Sound speed, for the whole app</p>${speedHtml({ open: true })}<p class="small muted">The same slider is on every screen with sound. Only the tests play at exam speed.</p>
+      ${hasTeachers() ? `<label class="pref"><span>Who speaks</span><select id="teach"><option value="w">Woman (Canada)</option><option value="m">Man (Canada)</option><option value="device">This device's own voice</option></select></label>
+      <p class="small muted">The woman and the man are computer voices. In exam listening both speak, one voice for each person.</p>` : ''}
+      <label class="pref"><span>Main voice</span><select id="acc"><option value="qc">Canada (Quebec)</option><option value="fr">France</option></select></label>
+      <p class="small muted">If your device has no Quebec voice, you hear the French one. On this device: Quebec ${hasVoice('qc') ? '✓' : '✗ (download a French (Canada) voice)'} · France ${hasVoice('fr') ? '✓' : '✗'}</p>
+      <label class="pref"><span>Sounds for right and wrong answers</span><select id="dings"><option value="on">On</option><option value="off">Off</option></select></label>
+      <button class="wide" id="testv" style="margin-top:14px">🔊 Test voices</button></div>
     <div class="card"><h2>Speech checker</h2><div id="hearBox"></div></div>
-    <div class="card"><a href="#/real">Real French & useful links</a> · <a href="#/credits">Credits & licences</a><p class="small muted">TCF French v${VERSION} · ${C.listening.length} listening, ${C.reading.length} reading practice questions, ${C.mocks.length} mock test${C.mocks.length === 1 ? '' : 's'}, ${C.words.length} words.</p><button class="small" id="upd">Check for update</button></div>`, { tab: 'settings' });
+    <div class="card"><ul class="rows"><li><a class="zrow" href="#/real">${art('radio', 'leaf')}<span class="grow">Real French and useful links</span></a></li><li><a class="zrow" href="#/credits">${art('heart', 'pink')}<span class="grow">Credits and licences</span></a></li></ul>
+      <button class="wide" id="upd" style="margin-top:8px">Check for update</button><p class="small muted">TCF French v${VERSION} · ${C.listening.length} listening, ${C.reading.length} reading practice questions, ${C.mocks.length} mock test${C.mocks.length === 1 ? '' : 's'}, ${C.words.length} words.</p></div>`, { tab: 'settings' });
   $('#pathSel').value = state.path === 'some' ? 'some' : 'zero'; $('#pathSel').onchange = e => { state.path = e.target.value; save(); toast('Your plan was updated ✓'); };
   $('#enh').value = state.settings.enHelp || 'auto'; $('#enh').onchange = e => { state.settings.enHelp = e.target.value; save(); screenSettings(); };
   $('#theme').value = ['light', 'dark'].includes(state.settings.theme) ? state.settings.theme : 'auto'; $('#npd').value = String(state.settings.newPerDay);
@@ -778,7 +784,7 @@ const routes = {
   answer: screenAnswer, dictation: screenDictation, pairs: screenPairs, missed: screenMissed, firsttext: screenFirstText, quicktest: screenQuickTest,
   search: screenSearch, dictionary: screenDictionary, word: screenWord,
   zero: id => (id ? Z.screenZeroLesson(id) : Z.screenZero()), middle: id => (id ? Z.screenZeroLesson(id) : screenMiddleList()), story: screenStories, talk: screenTalks,
-  exam: screenExam, ask: screenAsk, ladder: screenLadder, theme: screenTheme, long: screenLong, write: screenWrite, sets: screenSets, charts: screenCharts, tricky: screenTricky, grammar: screenGrammar, lesson: screenLesson, drills: DR.screenDrills, drill: DR.screenDrill,
+  exam: screenExam, ask: screenAsk, ladder: screenLadder, theme: screenTheme, long: screenLong, write: screenWrite, about: screenAbout, sets: screenSets, charts: screenCharts, tricky: screenTricky, grammar: screenGrammar, lesson: screenLesson, drills: DR.screenDrills, drill: DR.screenDrill,
   real: V2.screenReal, shadow: V2.screenShadow, repeat: V2.screenRepeat, questions: V2.screenQuestions, record: V2.screenRecord,
 };
 function route() {

@@ -135,13 +135,11 @@ export function screenShadow() {
   const persist = () => localStorage.setItem(key, JSON.stringify(run));
   const draw = () => {
     const done = state.shadow[today()];
-    render('Shadowing', `<div class="card"><div class="row"><span class="chip">${esc(it.source)}</span><span class="chip">${{ fr: '🇫🇷 France', qc: '🍁 Quebec', af: '🌍 Africa' }[it.accent] || esc(it.accent)}</span><span class="chip">clip ${esc(it.minutes)} min</span></div>
-        <h3 style="margin:8px 0">${esc(it.title)}</h3>
-        <a class="btn primary wide" href="${esc(it.url)}" target="_blank" rel="noopener">Open the episode ↗</a>
-        <p class="small muted">Opens on the broadcaster's site (needs internet). Use its transcript there. Come back here to tick the steps.</p></div>
-      <div class="card center"><div class="big" id="clock">${fmtTime(secs())}</div><div class="small muted">aim for 20–30 min</div>
-        <div class="row" style="justify-content:center;margin-top:8px"><button id="tm" class="${run.at ? '' : 'primary'}">${run.at ? '⏸ Pause' : secs() ? '▶ Continue' : '▶ Start timer'}</button></div></div>
-      <div class="card"><b>Steps</b>${STEPS.map((s, i) => `<label class="check"><input type="checkbox" data-st="${i}" ${run.steps[i] ? 'checked' : ''}> <span>${esc(s)}</span></label>`).join('')}</div>
+    render('Shadowing', `<section class="lead"><h2>${esc(it.title)}</h2><p>${esc(it.source)}, ${{ fr: 'France', qc: 'Quebec', af: 'Africa' }[it.accent] || esc(it.accent)}. The clip is ${esc(it.minutes)} minutes long.</p>
+        <a class="btn primary wide" href="${esc(it.url)}" target="_blank" rel="noopener">Open the episode ↗</a></section>
+      <p class="small muted">It opens on the broadcaster's site and needs internet. Use the text there, then come back here to tick the steps.</p>
+      <div class="shclock ${run.at ? 'on' : ''}"><span><b id="clock">${fmtTime(secs())}</b><small>Aim for 20 to 30 minutes</small></span><button id="tm" class="${run.at ? '' : 'primary'}">${run.at ? '⏸ Pause' : secs() ? '▶ Continue' : '▶ Start timer'}</button><i id="shbar" style="transform:scaleX(${Math.min(1, secs() / target).toFixed(3)})"></i></div>
+      <section class="group"><h3>Steps</h3>${STEPS.map((s, i) => `<label class="check"><input type="checkbox" data-st="${i}" ${run.steps[i] ? 'checked' : ''}> <span>${esc(s)}</span></label>`).join('')}</section>
       ${done ? `<div class="goodnote">Done for today: ${done.mins} min ✓</div>` : `<button class="primary wide" id="fin">Finish shadowing</button>`}`, { back: '#/real', tab: 'practice' });
     $('#tm').onclick = () => { if (run.at) { run.secs = secs(); run.at = null; } else run.at = Date.now(); persist(); draw(); };
     view().querySelectorAll('[data-st]').forEach(c => c.onchange = () => { run.steps[c.dataset.st] = c.checked; persist(); });
@@ -153,7 +151,7 @@ export function screenShadow() {
       if (mins >= 15) dayRec().blocks.shadowing = true;
       bump('shadowing'); save(); toast('Saved ✓'); draw();
     };
-    clearInterval(tick); tick = setInterval(() => { const c = $('#clock'); if (c) c.textContent = fmtTime(secs()); if (secs() >= target && run.at && !run.beeped) { run.beeped = true; persist(); toast('20 minutes done. Keep going to 30 if you can.'); } }, 1000);
+    clearInterval(tick); tick = setInterval(() => { const c = $('#clock'); if (c) { c.textContent = fmtTime(secs()); $('#shbar').style.transform = `scaleX(${Math.min(1, secs() / target).toFixed(3)})`; } if (secs() >= target && run.at && !run.beeped) { run.beeped = true; persist(); toast('20 minutes done. Keep going to 30 if you can.'); } }, 1000);
   };
   onLeave(() => { clearInterval(tick); });
   draw();
@@ -218,7 +216,7 @@ export function screenQuestions(topicId, task) {
       ${host(`<div class="zword tapfr" lang="fr">${esc(q)}</div>${en ? `<p>${esc(en)}</p>` : ''}`, { who: examiner(), tint: { task1: 'teal', task2: 'sun', task3: 'pink' }[task], long: q.length > 38 })}
       <section class="learncard"><p class="muted">${INFO[0]}</p>
         <div class="row hearrow"><button id="hear">🔊 Listen</button><button id="tm">${end ? '■ Stop the timer' : '▶ Start the timer'}</button></div>${speedHtml()}
-        <p class="small muted"><span class="timer" id="clock">${fmtTime(end ? (end - Date.now()) / 1000 : limit)}</span> ${INFO[1]}</p><span class="tline" id="tl" style="--d:${limit}s"><i></i></span><div id="rb"></div></section>${task === 'task2' && C.v2.talks ? '<a class="btn wide" href="#/talk">Practise with answers: you ask, the app replies</a>' : ''}${task === 'task3' && hasTheme(topic.id) ? `<a class="btn wide" href="#/theme/${esc(topic.id)}">${state.zero['t-' + topic.id] ? 'The words of this theme' : 'First learn 12 words for this theme'}</a>` : ''}
+        <p class="small muted"><span class="timer" id="clock">${fmtTime(end ? (end - Date.now()) / 1000 : limit)}</span> ${INFO[1]}</p><span class="tline" id="tl" style="--d:${limit}s"><i></i></span><div id="rb"></div></section>${task === 'task1' && C.v2.about ? '<a class="btn wide" href="#/about">Build your own answers, step by step</a>' : ''}${task === 'task2' && C.v2.talks ? '<a class="btn wide" href="#/talk">Practise with answers: you ask, the app replies</a>' : ''}${task === 'task3' && hasTheme(topic.id) ? `<a class="btn wide" href="#/theme/${esc(topic.id)}">${state.zero['t-' + topic.id] ? 'The words of this theme' : 'First learn 12 words for this theme'}</a>` : ''}
       <div class="navrow"><button id="cp" aria-label="Copy for a Claude voice call">📋 For Claude</button><button class="primary grow" id="nx">Next question</button></div>`, { back: '#/practice', tab: 'practice' });
     wireTabs(); off = recordBox($('#rb'), { kind: 'ask', prompt: q, max: limit, onSaved: () => { dayRec(); bump('speaking'); save(); }, onMark: keepFlow });
     $('#hear').onclick = () => { stop(); speak(q, { rate: rate() }); };

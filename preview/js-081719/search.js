@@ -1,7 +1,8 @@
 // The search button: finds pages, lessons and words from one box, and the dictionary (French, English, Nepali).
 // #/search = everything, #/dictionary = words only, #/word/<french> = one word. Works offline.
 // The word list (data/v2/dict.json, made by tools/build_dict.py) is loaded the first time it is needed, so the app still opens fast.
-import { pageThumb, stopThumb, wordArt, wordThumb } from './art.js';
+import { pageThumb, stopThumb, wordArt, wordThumb, wordPicture } from './art.js';
+import { stopPic } from './social.js';
 import { state, save, today } from './store.js';
 import { C } from './content.js';
 import { speak, stop } from './speech.js';
@@ -51,6 +52,8 @@ const PAGES = [
   ['Speaking phrases', 'exam useful sentences opinion', '#/speaking', '💬', 'speaking'],
   ['Writing', 'exam tcf task text correction लेख्ने परीक्षा', '#/writing', '✍️', 'writing'],
   ['Learn new words', 'vocabulary words nclc 5 b1 sets of eight lists cards coverage शब्द', '#/sets', '🃏', 'words'],
+  ['Talk about yourself', 'speaking task 1 exam oral about me introduce yourself family work day hobbies interview answers questions examiner मेरो बारेमा परिचय बोल्ने परीक्षा', '#/about', '🗣️', 'speaking'],
+  ['The interview', 'speaking task 1 examiner questions about me practice oral', '#/about/interview', '🎤', 'speaking'],
   ['Write step by step', 'exam tcf writing task 1 2 3 guided plan phrases how to start message article two opinions documents example examiners लेख्ने परीक्षा', '#/write', '✍️', 'writing'],
   ['Short timed test', 'exam quick test 15 minutes परीक्षा', '#/quicktest', '🎯', 'mock'],
   ['Full mock test', 'exam tcf canada score nclc clb परीक्षा', '#/mock', '📝', 'mock'],
@@ -83,6 +86,7 @@ function appItems() {
   (C.v2.themes?.themes || []).forEach(t => add('Words: ' + t.title, t.fr + ' ' + [...t.need, ...t.good, ...t.but].map(w => w.join(' ')).join(' '), '#/theme/' + t.id, '🃏', 'speaking', 'Words by theme'));
   (C.v2.long?.texts || []).forEach(t => add(t.title_en, `${t.title} ${t.theme} ` + t.words.map(w => w.join(' ')).join(' '), '#/long/' + t.id, '📝', 'reading', `Long text, ${t.lvl}`));
   (C.v2.write?.guides || []).forEach(g => add('Write: ' + g.title_en, g.title + ' ' + g.words.map(w => w.join(' ')).join(' '), '#/write/' + g.id, '✍️', 'writing', `Step by step, writing task ${g.task[1]}`));
+  (C.v2.about?.topics || []).forEach(t => add('About you: ' + t.title_en, `${t.title} ${t.ask.map(a => a.join(' ')).join(' ')} ${t.lines.map(l => l.goal).join(' ')}`, '#/about/' + t.id, '🗣️', 'speaking', 'Talk about yourself', t.after));
   (C.v2.ask?.sets || []).forEach(s => add(s.title, s.q.map(q => `${q.fr} ${q.en} ${q.sit}`).join(' '), '#/ask/' + s.id, '🎤', 'speaking', 'Ask out loud', s.after));
   (C.v2['question-bank']?.topics || []).forEach(t => add(t.en, t.topic, `#/questions/${t.id}/task2`, '🗣️', 'speaking', 'Speaking questions'));
   (C.v2['first-texts']?.texts || []).forEach(t => add(t.title, t.en, '#/firsttext/' + t.id, '📝', 'writing', 'Your first texts', t.after));
@@ -156,6 +160,7 @@ const RECENT = 'tcf-preview-searches';     // on this device only
 const recent = () => { try { return JSON.parse(localStorage.getItem(RECENT)) || []; } catch { return []; } };
 const remember = q => { q = q.trim(); if (q.length < 2) return; try { localStorage.setItem(RECENT, JSON.stringify([q, ...recent().filter(x => x.toLowerCase() !== q.toLowerCase())].slice(0, 8))); } catch { } };
 let typed = '', cameFrom = '#/today', scrollY0 = 0, inside = false;
+const NOUN = /^(m|f|mf)$/;
 const TYPES = { m: 'masculine, le', f: 'feminine, la', mf: 'le or la', v: 'verb', adj: 'describing word', adv: 'adverb', prep: 'small linking word', conj: 'linking word', intj: 'exclamation', pron: 'pronoun' };
 const wordRow = ({ w, why }) => `<li class="wrow"><a href="#/word/${encodeURIComponent(w.fr)}"><span class="wfr" lang="fr">${esc(w.fr)}</span>${w.qc ? '<span class="qc">Quebec</span>' : ''}<span class="wen">${esc(w.en)}</span>${w.ne ? `<span class="wne" lang="ne">${esc(w.ne)}</span>` : ''}${why ? `<span class="small muted">${esc(why)}</span>` : ''}</a><button class="ghost" data-hear="${esc(w.fr)}" aria-label="Listen to ${esc(w.fr)}">🔊</button></li>`;
 const appRow = x => { const pic = pageThumb(x.href.replace(/\/$/, '')) || (x.stop ? stopThumb(x.stop) : '');
@@ -243,7 +248,8 @@ export async function screenWord(fr) {
   const id = 'my-' + w.fr.replace(/\s+/g, '_'); const has = () => !!state.myWords[id] || C.words.some(x => state.cards[x.id] && norm(sayText(x.fr)).replace(ART, '') === norm(w.fr));
   const rec = recording(w.fr); const type = TYPES[w.type];
   const pron = w.pe ? `<div class="pron">${(state.settings.pron || 'both') !== 'ne' ? `<span>${esc(w.pe)}</span>` : ''}${state.settings.pron !== 'en' ? `<span lang="ne">${esc(w.pn)}</span>` : ''}</div>` : pronHtml(w.fr);
-  render('Dictionary', `<section class="learncard wordcard"><div class="zword" lang="fr">${esc(w.fr)}</div>${pron}
+  const pic = wordPicture({ fr: w.fr, en: w.en, g: NOUN.test(w.type) && w.type }, null, { foot: true });
+  render('Dictionary', `<section class="learncard wordcard">${pic ? `<div class="wpic low">${pic}</div>` : ''}<div class="zword" lang="fr">${esc(w.fr)}</div>${pron}
       ${W.map(x => `<div class="mean"><span class="lang">English</span><div class="zen">${esc(x.en)}</div><span class="lang">Nepali</span><div class="zen" ${x.ne ? 'lang="ne"' : ''}>${x.ne ? esc(x.ne) : '<span class="muted small">Not in the list yet</span>'}</div></div>`).join('')}
       <p class="small muted">${[type && type, w.qc && 'used in Quebec'].filter(Boolean).map(esc).join(', ')}</p>
       <div class="row hearrow"><button class="primary" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button>${rec ? '<button id="real">🎙 Real person</button>' : ''}</div>${speedHtml()}</section>
@@ -252,7 +258,7 @@ export async function screenWord(fr) {
     ${S.length ? `<section class="group" style="margin-top:26px"><h3>In a sentence</h3><ul class="rows list">${S.map(s => `<li class="srow"><button class="ghost" data-hear="${esc(s.fr)}" aria-label="Listen">🔊</button><span><span lang="fr" class="tapfr">${esc(s.fr)}</span><span class="muted">${esc(s.en)}</span></span></li>`).join('')}</ul></section>` : ''}
     ${verb ? `<section class="group"><h3>Now (present tense)</h3><ul class="rows list">${verb.present.map(p => `<li class="srow"><button class="ghost" data-hear="${esc(p.replace(/^(ils?)\/elles?/, '$1'))}" aria-label="Listen">🔊</button><span lang="fr">${esc(p)}</span></li>`).join('')}</ul></section>` : ''}
     ${phrase ? wordByWord(w.fr) : ''}
-    ${inL.length ? `<section class="group"><h3>You learn it in</h3><ul class="rows list">${inL.map(l => `<li data-k="grammar"><a class="zrow" href="#/zero/${l.id}"><span class="ico">🔤</span><span class="grow">${esc(l.title)}<span class="small muted sub">Lesson ${no(l.id)}</span></span></a></li>`).join('')}</ul></section>` : ''}
+    ${inL.length ? `<section class="group"><h3>You learn it in</h3><ul class="rows list">${inL.map(l => `<li data-k="grammar"><a class="zrow" href="#/zero/${l.id}">${stopPic({ kind: 'lesson', id: l.id })}<span class="grow">${esc(l.title)}<span class="small muted sub">Lesson ${no(l.id)}</span></span></a></li>`).join('')}</ul></section>` : ''}
     <p class="small muted">${w.src ? 'Meaning from <a href="https://en.wiktionary.org/wiki/' + encodeURIComponent(w.fr) + '#French" target="_blank" rel="noopener">Wiktionary</a> (CC BY-SA 4.0).' : 'The Nepali was written by AI. No person has checked it yet.'}</p>`, { back });
   $('#hear').onclick = () => say(w.fr); $('#slow').onclick = () => say(w.fr, .55); if (rec) $('#real').onclick = () => { stop(); playRecording(rec, () => say(w.fr)); };
   $('#view').querySelectorAll('[data-hear]').forEach(b => b.onclick = () => say(b.dataset.hear)); wireWords($('#view'));

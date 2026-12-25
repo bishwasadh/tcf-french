@@ -19,7 +19,7 @@ const secs = text => .5 + text.length * .068;      // about how long a sentence 
 export function airHtml(it, { mode = '', playing = false, cur = -1, heard = false, label = '' } = {}) {
   const P = people(it), [c, c2] = TINT[TONE[hash(it.id) % TONE.length]], fresh = seen !== it.id; seen = it.id;
   const now = playing && live.id === it.id ? live.i : -1, past = Math.max(cur, now), gone = now >= 0 ? (performance.now() - live.t) / 1000 : 0;
-  const who = p => (p ? `<span class="spk ${now >= 0 && it.lines[now][0] === p.sp ? 'on' : ''}" data-sp="${esc(p.sp)}"><span class="face">${p.face ? talker(p.face) : thumb('radio', 'sun')}</span>${p.face ? `<b>${esc(p.sp)}</b>` : ''}</span>` : '<span></span>');
+  const who = p => (p ? `<span class="spk ${now >= 0 && it.lines[now][0] === p.sp ? 'on' : ''}" data-sp="${esc(p.sp)}"><span class="pface">${p.face ? talker(p.face) : thumb('radio', 'sun')}</span>${p.face ? `<b>${esc(p.sp)}</b>` : ''}</span>` : '<span></span>');
   const eq = '<span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>', once = mode === 'once';
   const name = label || (once ? (heard ? 'Played once' : 'Play, once only') : 'Play');
   return `<div class="air ${playing ? 'playing' : ''} ${fresh ? 'fresh' : ''} ${once ? 'once' : ''}" data-air="${esc(it.id)}" style="--c:${c};--c2:${c2}">
