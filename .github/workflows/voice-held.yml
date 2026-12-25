@@ -1,0 +1,45 @@
+# Single sounds and tricky letter names spoken long (tools/voices/held.py). Runs only when tools/voices/held.txt changes on the clear-sounds branch.
+# held.txt: options, e.g. "--minutes 30". The takes go to the branch held-takes; nothing goes live by itself.
+name: voice held
+on:
+  push:
+    branches: [clear-sounds]
+    paths: [tools/voices/held.txt]
+permissions:
+  contents: read
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    strategy:
+      fail-fast: false
+      matrix:
+        voice: [w, m]
+        part: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: |
+          pip install -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q voxcpm soundfile numpy scipy huggingface_hub piper-tts
+          which ffmpeg || (sudo apt-get update -q && sudo apt-get install -qy ffmpeg)
+      - run: python -W ignore tools/voices/held.py work --voice ${{ matrix.voice }} --part ${{ matrix.part }}/6 $(cat tools/voices/held.txt) 2>&1 | grep --line-buffered -vE 'it/s|%\|'
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'held-${{ matrix.voice }}-${{ matrix.part }}', path: work, retention-days: 5 }
+  collect:
+    needs: make
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: takes, merge-multiple: true }
+      - run: |
+          git config user.name github-actions; git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git checkout --orphan held-takes; git rm -rfq --cached .; git add -f takes; git commit -qm "Takes from run ${{ github.run_id }}"; git push -f origin held-takes
