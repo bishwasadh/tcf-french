@@ -71,7 +71,7 @@ export function screenAsk(id) {
 function list() {
   const open = new Set(askOpen()), L = askSets(), next = L.find(s => open.has(s) && !askDone(s.id)), old = L.some(s => askDone(s.id)); const no = id => zeroLessons().findIndex(l => l.id === id) + 1;
   render('Ask out loud', `<section class="lead"><h2>One situation, one question</h2><p>You ask, someone answers, and you say what they told you. In the speaking exam, task 2 is all about asking.</p>
-      ${next ? `<a class="btn primary wide startbtn" href="#/ask/${next.id}">${esc(next.title)}</a>` : ''}${old ? `<a class="btn wide ${next ? 'btn2' : 'primary startbtn'}" href="#/ask/mix">Three questions from before</a>` : ''}</section>
+      ${next ? `<a class="btn primary wide startbtn" href="#/ask/${next.id}">Start: ${esc(next.title)}</a>` : ''}${old ? `<a class="btn wide ${next ? 'btn2' : 'primary startbtn'}" href="#/ask/mix">Three questions from before</a>` : ''}</section>
     <ul class="rows list">${L.map(s => { const d = askDone(s.id), ok = open.has(s); return `<li>${ok ? `<a class="zrow" href="#/ask/${s.id}">` : '<div class="zrow off">'}${stopPic({ kind: 'ask', id: s.id }, mark(d, ok))}<span class="grow">${esc(s.title)}<span class="small muted sub">${d ? `Understood ${d.r} of ${d.of}` : ok ? '3 questions, about 4 minutes' : `Opens after lesson ${no(s.after)}`}</span></span>${ok ? '</a>' : '</div>'}</li>`; }).join('')}</ul>
     <p class="small muted">When these are easy, go on to <a href="#/talk">Ask and get answers</a>, where you ask six things in one talk.</p>`, { back: '#/practice', tab: 'practice' });
 }

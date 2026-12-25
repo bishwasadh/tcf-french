@@ -67,6 +67,6 @@ export function middleParts(num = 1) {
 export function screenMiddleList() {
   const nx = nextMiddle();
   render('Everyday lessons', `<div class="unitcover">${stopPicture({ kind: 'middle', id: (nx || middleLessons()[0])?.id }, { foot: true })}</div><section class="lead"><h2>${middleDone()} of ${middleLessons().length} lessons done</h2><p>From your first sentences to the exam questions. Each lesson has useful words, a conversation and a short text, all about daily life in Québec.</p>
-    ${nx ? `<a class="btn primary wide startbtn" href="#/middle/${nx.id}">${esc(nx.title)}</a>` : ''}</section>${middleParts()}
+    ${nx ? `<a class="btn primary wide startbtn" href="#/middle/${nx.id}">Start: ${esc(nx.title)}</a>` : ''}</section>${middleParts()}
     <p class="small muted">Written with the topics of Québec's own French course for newcomers. No French teacher has checked these lessons yet.</p>`, { back: '#/practice', tab: 'practice' });
 }
