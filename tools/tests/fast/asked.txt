@@ -1,0 +1,146 @@
+# Questions a learner could ask in the talks (data/v2/talks.json), in other words than ours. talks.mjs asks them all: each must be understood as the thing of its line.
+# r01 1: talk r01, first thing to find out
+r01 1: Vous demandez combien par mois ? | Ça fait combien, l'appartement ? | C'est quoi le prix ?
+r01 2: L'électricité, c'est dans le prix ? | Le chauffage est inclus ? | Je dois payer l'eau et le chauffage ? | Qu'est-ce qui est inclus dans le loyer ?
+r01 3: Il y a combien de chambres ? | C'est un trois et demi ? | L'appartement a combien de pièces ? | Est-ce qu'il est grand ?
+r01 4: Quand est-ce que je peux emménager ? | À partir de quelle date ? | C'est libre maintenant ? | Il est disponible le premier juillet ?
+r01 5: Est-ce qu'il y a un arrêt d'autobus près ? | Le métro est loin ? | C'est près du métro ? | C'est à combien de minutes du métro ?
+r01 6: Je peux le voir demain ? | Est-ce que je peux visiter ce soir ? | Quand est-ce que je peux visiter ? | On peut passer samedi ?
+r02 1: Qu'est-ce qu'on peut faire ici ? | Quels sports avez-vous ? | Il y a une piscine ? | Vous avez du yoga ?
+r02 2: C'est combien par mois ? | Quel est le prix de l'abonnement ? | Ça coûte cher ?
+r02 3: Vous ouvrez à quelle heure ? | C'est ouvert le dimanche ? | Quand est-ce que vous fermez ?
+r02 4: Je suis débutant, c'est possible ? | Je n'ai jamais fait de sport, est-ce que je peux venir ? | Est-ce que c'est difficile ?
+r02 5: Qu'est-ce que je dois apporter ? | J'ai besoin de quoi ? | Faut-il des souliers spéciaux ? | Est-ce que je dois prendre une serviette ?
+r02 6: Le premier cours est gratuit ? | Je peux essayer une fois ? | Est-ce qu'il y a un essai ?
+r03 1: Le cours commence quand ? | C'est quand, le début ? | Quelle est la date du premier cours ?
+r03 2: C'est quels jours ? | C'est le soir ou le matin ? | À quelle heure sont les cours ? | Combien de fois par semaine ?
+r03 3: Combien ça coûte ? | C'est gratuit ? | Quel est le prix du cours ?
+r03 4: Il y a combien d'élèves ? | Les groupes sont grands ? | On est combien dans la classe ?
+r03 5: Comment savez-vous mon niveau ? | Est-ce qu'il y a un test ? | Je dois passer un examen ?
+r03 6: Quels papiers est-ce qu'il faut ? | Qu'est-ce que je dois apporter ? | Comment est-ce que je m'inscris ? | J'ai besoin de mon passeport ?
+r04 1: Tu le vends combien ? | C'est combien ? | Tu veux combien pour le vélo ? | Il est cher ?
+r04 2: Il a quel âge ? | Il est neuf ? | Tu l'as acheté quand ? | Tu l'as depuis longtemps ?
+r04 3: Est-ce que tout marche bien ? | Il y a un problème ? | Les freins sont bons ? | Il est en bon état ?
+r04 4: Pourquoi tu le vends ? | Pourquoi est-ce que tu vends ton vélo ?
+r04 5: Je peux l'essayer ? | Est-ce que je peux faire un tour ? | Je peux le voir et l'essayer ?
+r04 6: Le casque est compris ? | Tu donnes le cadenas aussi ? | Est-ce qu'il y a un cadenas ?
+r05 1: On y va comment ? | Tu y es allée en train ? | C'est loin en voiture ? | Combien de temps dure le voyage ?
+r05 2: Qu'est-ce qu'on peut visiter ? | Qu'est-ce qu'il y a à voir ? | Qu'est-ce que je dois voir ?
+r05 3: Où est-ce qu'on peut dormir ? | Tu connais un bon hôtel ? | Où est-ce que tu as dormi ?
+r05 4: Il fait froid là-bas ? | Quel temps fait-il ? | Qu'est-ce que je dois porter ?
+r05 5: Est-ce qu'il y a une fête ? | Il y a des festivals en ce moment ? | Il y a quelque chose de spécial cette fin de semaine ?
+r05 6: Où est-ce qu'on mange bien ? | Tu connais un bon restaurant ? | Qu'est-ce qu'il faut manger ?
+r06 1: Quel est le salaire ? | Je vais gagner combien ? | C'est payé combien de l'heure ?
+r06 2: Je commence à quelle heure ? | Je travaille quels jours ? | C'est à temps plein ? | Est-ce que je travaille la fin de semaine ?
+r06 3: Qu'est-ce que je vais faire ? | En quoi consiste le travail ? | Quelles sont les tâches ?
+r06 4: Est-ce qu'il y a une formation ? | Quelqu'un va m'aider au début ? | Qui va me montrer le travail ?
+r06 5: J'ai combien de semaines de vacances ? | Est-ce qu'il y a des congés ? | Qu'est-ce que je fais si je suis malade ?
+r06 6: Comment est-ce qu'on vient ici ? | Est-ce qu'il y a un stationnement ? | L'autobus passe près d'ici ? | C'est près du métro ?
+r07 1: Vous avez une place pour ma fille ? | Il y a une liste d'attente ? | Est-ce que c'est plein ?
+r07 2: Combien est-ce que ça coûte par jour ? | Quel est le prix ? | C'est cher ?
+r07 3: Vous ouvrez à quelle heure ? | La garderie ferme à quelle heure ? | Quelles sont les heures ?
+r07 4: Qu'est-ce que les enfants mangent ? | Le dîner est compris ? | Ma fille a une allergie, est-ce que c'est un problème ? | Je dois apporter un lunch ?
+r07 5: Que font les enfants ? | Ils jouent dehors ? | Comment est une journée ? | Quelles sont les activités ?
+r07 6: Il y a combien d'enfants par éducatrice ? | Les groupes sont grands ? | Combien d'enfants est-ce qu'il y a ?
+r08 1: Nous sommes quinze, c'est possible ? | Vous avez une grande table ? | Je voudrais réserver pour samedi. | Vous avez de la place pour un groupe ?
+r08 2: C'est combien par personne ? | Quel est le prix du menu ? | Ça coûte combien ?
+r08 3: Avez-vous des plats végétariens ? | Ma sœur ne mange pas de viande, qu'est-ce que vous avez ? | Est-ce que vous avez quelque chose sans porc ?
+r08 4: On peut apporter un gâteau ? | Je peux venir avec mon gâteau ? | Est-ce que vous faites un gâteau d'anniversaire ?
+r08 5: On peut mettre de la musique ? | Est-ce qu'on peut danser ? | La musique, c'est possible ?
+r08 6: Et si je dois annuler ? | Comment est-ce que j'annule ? | Est-ce que je dois payer un dépôt ? | Je peux changer la date ?
+r09 1: C'est combien par mois ? | Quel est le prix du forfait ? | Ça coûte cher ?
+r09 2: J'ai combien de gigas ? | Il y a combien de données ? | Est-ce que l'internet est illimité ?
+r09 3: Je peux appeler le Népal ? | Les appels à l'étranger sont compris ? | Est-ce que je peux téléphoner dans mon pays ?
+r09 4: Le contrat dure combien de temps ? | Il y a un contrat ? | Je peux arrêter quand je veux ? | C'est pour deux ans ?
+r09 5: Est-ce que je peux garder mon numéro ? | Mon numéro va changer ?
+r09 6: Je dois acheter un nouveau téléphone ? | Mon téléphone marche avec ce forfait ? | J'ai déjà un cellulaire, ça va ?
+r10 1: Qu'est-ce que je vais faire ? | Que font les bénévoles ? | C'est quel genre de travail ?
+r10 2: C'est combien d'heures par semaine ? | C'est quels jours ? | Ça prend beaucoup de temps ?
+r10 3: Je ne parle pas bien français, c'est un problème ? | Quel niveau de français est-ce qu'il faut ? | Est-ce que mon français est assez bon ?
+r10 4: C'est où ? | Où est-ce que ça se trouve ? | Quelle est l'adresse ? | C'est loin d'ici ?
+r10 5: Est-ce que vous donnez une lettre ? | Je peux avoir une référence ? | Est-ce que je reçois un papier à la fin ?
+r10 6: Je peux commencer quand ? | Quand est-ce que ça commence ? | Est-ce que je peux commencer lundi ?
+r11 1: Où est-ce que vous me conseillez d'aller ? | Quelle destination est la meilleure ? | Quel pays est beau en hiver ? | Vous recommandez quoi ?
+r11 2: Combien coûte une semaine ? | C'est quoi le prix ? | Ça fait combien pour deux ?
+r11 3: Les repas sont compris ? | Qu'est-ce qui est inclus ? | On mange à l'hôtel ?
+r11 4: Le vol dure combien de temps ? | C'est un vol direct ? | C'est long en avion ?
+r11 5: J'ai besoin d'un visa ? | Quels papiers est-ce qu'il faut ? | Il faut un passeport ?
+r11 6: Et si je tombe malade ? | Est-ce qu'on peut annuler ? | Vous remboursez si je ne peux pas partir ?
+r12 1: C'était où ? | Dans quelle ville ? | C'est loin d'ici ?
+r12 2: C'est quel genre de musique ? | Quels groupes est-ce que tu as vus ? | Qui a chanté ? | Tu as aimé la musique ?
+r12 3: Le billet coûte combien ? | C'était cher ? | Tu as payé combien ?
+r12 4: Tu as dormi où ? | Vous avez fait du camping ? | Tu avais un hôtel ?
+r12 5: Tu y es allée avec qui ? | Tu étais seule ? | Avec tes amis ?
+r12 6: Quand est-ce qu'il faut réserver ? | C'est quand l'année prochaine ? | Quand est-ce que je dois acheter les billets ?
+r13 1: Pourquoi est-ce que tu as déménagé ? | Pour quelle raison ? | Pourquoi cette ville ?
+r13 2: Tu paies combien pour ton appartement ? | Les loyers sont chers ? | C'est cher, un logement ?
+r13 3: Les gens sont gentils ? | Comment sont les voisins ? | Tu as des amis là-bas ?
+r13 4: Est-ce qu'il faut une voiture ? | Il y a des autobus ? | Comment est-ce que tu te déplaces ?
+r13 5: Qu'est-ce que tu fais la fin de semaine ? | Qu'est-ce qu'on peut faire là-bas ? | Il y a des choses à faire ?
+r13 6: C'est facile de trouver un travail ? | Est-ce qu'il y a des emplois ? | Tu as trouvé un travail ?
+r14 1: La chambre coûte combien ? | Quel est le loyer ? | C'est combien par mois ?
+r14 2: Vous êtes combien ? | Il y a combien de colocataires ? | Combien de personnes habitent ici ? | Qui habite dans l'appartement ?
+r14 3: La chambre est meublée ? | Il y a un lit ? | Est-ce que je dois acheter des meubles ?
+r14 4: C'est dans quel quartier ? | Où est l'appartement ? | Le métro est près ? | Quelle est l'adresse ?
+r14 5: Est-ce que je peux fumer ? | Il y a des règles ? | Les animaux sont acceptés ? | Je peux inviter des amis ?
+r14 6: Quand est-ce que je peux emménager ? | C'est libre quand ? | La chambre est libre à partir de quand ? | Je peux venir en janvier ?
+r15 1: C'est quel jour ? | Le cours est à quelle heure ? | C'est quand ?
+r15 2: Qu'est-ce qu'on prépare ? | On fait quels plats ? | Qu'est-ce qu'on apprend ? | On cuisine quoi ?
+r15 3: Ça coûte combien ? | Quel est le prix ? | C'est cher ?
+r15 4: Qu'est-ce que je dois apporter ? | J'ai besoin d'un tablier ? | Est-ce que les ingrédients sont compris ?
+r15 5: On est combien ? | Il y a combien de personnes ? | C'est un petit groupe ?
+r15 6: Comment est-ce que je m'inscris ? | Je peux réserver par téléphone ? | Où est-ce que je peux m'inscrire ?
+r16 1: Vous avez de l'expérience ? | Vous avez déjà gardé des enfants ? | Vous faites ça depuis longtemps ?
+r16 2: Vous êtes libre quand ? | Vous pouvez venir le samedi ? | Quels jours est-ce que vous travaillez ? | Vous êtes disponible le soir ?
+r16 3: C'est combien de l'heure ? | Quel est votre tarif ? | Vous demandez combien ?
+r16 4: Qu'est-ce que vous faites avec les enfants ? | Vous jouez à quoi ? | Est-ce que vous aidez avec les devoirs ?
+r16 5: Qu'est-ce que vous faites s'il y a un accident ? | Et si mon fils est malade ? | Vous connaissez les premiers soins ?
+r16 6: Vous avez des références ? | Est-ce que je peux appeler une autre famille ? | Je peux parler à une famille ?
+r17 1: Comment est-ce que je peux avoir une carte ? | Qu'est-ce qu'il faut pour s'inscrire ? | La carte est gratuite ? | Je voudrais une carte, s'il vous plaît.
+r17 2: Je peux prendre combien de livres ? | Combien de livres est-ce que je peux emprunter ?
+r17 3: Je peux les garder combien de temps ? | Quand est-ce que je dois les rendre ? | C'est pour combien de semaines ?
+r17 4: Vous avez des livres faciles en français ? | Il y a des cours de français ? | Je suis débutant, vous avez quelque chose pour moi ?
+r17 5: Il y a des ordinateurs ? | Je peux utiliser internet ? | Je peux imprimer ici ?
+r17 6: Vous fermez à quelle heure ? | C'est ouvert le dimanche ? | Quelles sont les heures d'ouverture ?
+r18 1: C'est combien par jour ? | Combien coûte la voiture ? | Quel est le prix pour trois jours ?
+r18 2: L'assurance est comprise ? | Et si j'ai un accident ? | Est-ce que je dois prendre une assurance ?
+r18 3: Quel permis est-ce qu'il faut ? | Mon permis est étranger, ça va ? | J'ai besoin de quels papiers ?
+r18 4: Il y a une limite de kilomètres ? | Je peux rouler combien de kilomètres ? | Les kilomètres sont illimités ?
+r18 5: Où est-ce que je rends la voiture ? | Je dois ramener la voiture ici ? | Est-ce que je peux la laisser à Montréal ?
+r18 6: Vous avez un siège pour bébé ? | Il y a des pneus d'hiver ? | Est-ce que la voiture est bonne dans la neige ?
+r19 1: Vous prenez de nouveaux patients ? | Je suis nouveau, c'est possible ? | Vous acceptez des nouveaux clients ?
+r19 2: Quand est-ce que je peux venir ? | Je voudrais un rendez-vous. | Vous avez de la place cette semaine ? | C'est possible demain ?
+r19 3: Un nettoyage coûte combien ? | C'est combien ? | Quel est le prix ?
+r19 4: Est-ce que vous prenez mon assurance ? | Mon assurance paie combien ? | Je dois payer tout de suite ?
+r19 5: Est-ce que quelqu'un parle anglais ? | Le dentiste parle quelles langues ? | Vous parlez népalais ?
+r19 6: C'est où ? | Quelle est votre adresse ? | C'est près du métro ? | Comment est-ce qu'on y va ?
+r20 1: Ça a duré combien de temps ? | C'était long ? | Tu es resté combien de jours dans le train ?
+r20 2: Ça a coûté combien ? | Le billet était cher ? | Tu as payé combien ?
+r20 3: Tu as bien dormi ? | Il y avait des lits ? | Comment étaient les nuits ?
+r20 4: Tu as mangé quoi ? | Il y a un restaurant dans le train ? | La nourriture était bonne ?
+r20 5: C'était quoi le plus bel endroit ? | Qu'est-ce que tu as préféré ? | Qu'est-ce que tu as aimé le plus ?
+r20 6: Tu as un conseil pour moi ? | Qu'est-ce que je dois apporter ? | Tu recommandes ce voyage ? | Tu veux le refaire ?
+r21 1: Il a quel âge ? | C'est un jeune chat ? | Il est vieux ?
+r21 2: Il est gentil ? | Il est comment ? | Est-ce qu'il est calme ?
+r21 3: Il est en bonne santé ? | Est-ce qu'il a ses vaccins ? | Il est malade ?
+r21 4: Qu'est-ce que je dois acheter ? | Qu'est-ce qu'il mange ? | J'ai besoin de quoi à la maison ?
+r21 5: Combien ça coûte ? | L'adoption est gratuite ? | Est-ce qu'il y a des frais ?
+r21 6: Il aime les enfants ? | J'ai un bébé, ça va ? | Il est bien avec d'autres animaux ? | J'ai déjà un chien, c'est possible ?
+r22 1: C'est quand ? | La fête commence à quelle heure ? | C'est quel jour ?
+r22 2: C'est où ? | On fait ça dans la rue ? | Ça se passe où ?
+r22 3: Qu'est-ce que je peux apporter ? | J'apporte un dessert ? | Est-ce que je fais un plat ?
+r22 4: Je peux aider ? | Vous avez besoin d'aide ? | Qu'est-ce qu'il faut préparer ?
+r22 5: Il y a des jeux pour les enfants ? | Qu'est-ce qu'il y a pour les petits ? | Mes enfants peuvent venir ?
+r22 6: Et s'il pleut ? | Qu'est-ce qu'on fait s'il y a de la pluie ? | Et s'il fait mauvais ?
+r23 1: Tu étudies quoi ? | C'est quel programme ? | Tu fais quoi comme études ?
+r23 2: C'est cher ? | Tu paies combien ? | Combien coûtent les études ?
+r23 3: Il faut quel niveau de français ? | Il y a un test de français ? | Est-ce que tous les cours sont en français ?
+r23 4: Tu as combien d'heures de cours ? | Tu as des cours le soir ? | C'est quoi ton horaire ?
+r23 5: Tu travailles aussi ? | On peut travailler en même temps ? | Tu as un emploi ?
+r23 6: Quand est-ce qu'il faut s'inscrire ? | C'est quand la date limite ? | Comment est-ce qu'on s'inscrit ?
+r24 1: Qu'est-ce que les enfants font ? | Quelles sont les activités ? | Ils font du sport ?
+r24 2: Le camp commence à quelle heure ? | Ça finit à quelle heure ? | Quel est l'horaire ?
+r24 3: Combien coûte une semaine ? | Quel est le prix ? | C'est cher ?
+r24 4: Est-ce que le dîner est compris ? | Je dois faire un lunch ? | Les enfants mangent où ?
+r24 5: Il y a combien d'enfants par groupe ? | Les groupes sont grands ? | Il y a combien de moniteurs ?
+r24 6: Qu'est-ce qu'il faut apporter ? | Qu'est-ce que je mets dans le sac ? | Il a besoin d'un maillot ?
