@@ -2,10 +2,13 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.22.0 (2026-12-25): more own voices
+## v5.23.0 (2026-12-25): more own voices
 - 463 of 500 listening questions now play our own clips (were 441). The other 37 stay with the device voice as a whole.
 - 282 new clips for the words and sentences of the everyday lessons, woman and man. `tools/voices/lesson_voices.py` adds them to `data/v2/voices.json`; the files stay in `data/voice/exam`, so the names there start with `../exam/`. Words up to 13 letters also passed the sound-by-sound check of `check.py`; 8 did not and are being made again.
 - Still to make: about 610 lines (last exam lines, story, talks, rest of the everyday lessons).
+
+## v5.22.0 (2026-12-25)
+Vowel chart and tricky-letters drill use the long-spoken computer voices (`~~` in voices.json) as soon as a clip is there; bad files are passed over by name (`SKIP` in `js/charts.js`), so a remade clip needs no other change. Passed over now: ku (heard as ki or ke) and the man's i (heard as u). The chart says who speaks. In the drill's “which one do you hear” both answers stay real people, so the voice gives nothing away.
 
 ## v5.21.0 (2026-12-25): clearer listening questions
 Small repairs after looking at 5.19.0 in the live app.
