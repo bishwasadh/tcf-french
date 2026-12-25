@@ -122,7 +122,7 @@ let D = null, loading = null;
 export function loadDict() {
   return loading ||= fetch('data/v2/dict.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => {
     const parts = s => s.replace(/\([^)]*\)/g, ' ').split(/[,/]/).map(x => x.trim()).filter(Boolean);
-    D = j.rows.map(([fr, en, ne, type, pe, pn, src], i) => ({ i, fr, en, ne, type, pe, pn, src, qc: /Quebec/.test(en), f: norm(fr), e: parts(en).map(x => norm(x).replace(/^(?:to|the|an?) /, '')), n: parts(ne).map(nep), r: parts(ne).map(roman) }));
+    D = j.rows.map(([fr, en, ne, type, pe, pn, src], i) => ({ i, fr, en, ne, type, pe, pn, src: src ? 1 : 0, wik: src === 1, qc: /Quebec/.test(en), f: norm(fr), e: parts(en).map(x => norm(x).replace(/^(?:to|the|an?) /, '')), n: parts(ne).map(nep), r: parts(ne).map(roman) }));
     return D;
   }).catch(e => { loading = null; throw e; });
 }
@@ -268,7 +268,7 @@ export async function screenWord(fr) {
     ${verb ? `<section class="group"><h3>Now (present tense)</h3><ul class="rows list">${verb.present.map(p => `<li class="srow"><button class="ghost" data-hear="${esc(p.replace(/^(ils?)\/elles?/, '$1'))}" aria-label="Listen">🔊</button><span lang="fr">${esc(p)}</span></li>`).join('')}</ul></section>` : ''}
     ${phrase ? wordByWord(w.fr) : ''}
     ${inL.length ? `<section class="group"><h3>You learn it in</h3><ul class="rows list">${inL.map(l => `<li data-k="grammar"><a class="zrow" href="#/zero/${l.id}">${stopPic({ kind: 'lesson', id: l.id })}<span class="grow">${esc(l.title)}<span class="small muted sub">Lesson ${no(l.id)}</span></span></a></li>`).join('')}</ul></section>` : ''}
-    <p class="small muted">${w.src ? 'Meaning from <a href="https://en.wiktionary.org/wiki/' + encodeURIComponent(w.fr) + '#French" target="_blank" rel="noopener">Wiktionary</a> (CC BY-SA 4.0).' : 'The Nepali was written by AI. No person has checked it yet.'}</p>`, { back });
+    <p class="small muted">${w.wik ? 'Meaning from <a href="https://en.wiktionary.org/wiki/' + encodeURIComponent(w.fr) + '#French" target="_blank" rel="noopener">Wiktionary</a> (CC BY-SA 4.0).' + (w.ne ? ' The Nepali was written by AI. No person has checked it yet.' : '') : `The ${w.src ? 'meanings were' : 'Nepali was'} written by AI. No person has checked ${w.src ? 'them' : 'it'} yet.`}</p>`, { back });
   $('#hear').onclick = () => say(w.fr); $('#slow').onclick = () => say(w.fr, .55); if (rec) $('#real').onclick = () => { stop(); playRecording(rec, () => say(w.fr)); };
   $('#view').querySelectorAll('[data-hear]').forEach(b => b.onclick = () => say(b.dataset.hear)); wireWords($('#view'));
   $('#sv').onclick = e => { state.myWords[id] = { id, fr: w.fr, form: w.fr, en: w.en + (w.ne ? ` · ${w.ne}` : ''), ex: S[0]?.fr || '', date: today() }; save(); toast('Added to your word cards ✓'); e.target.disabled = true; e.target.textContent = '✓ In your word cards'; };
