@@ -2,6 +2,10 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.56.0 (2026-12-25): "je paye" is right too
+- *Payer* has two right spellings, *je paie* and *je paye*, *je paierai* and *je payerai*. The verb questions and the drill "Mixed verbs" called the second one wrong; both count now, and the page of the verb says so (`twoWays` in js/verbforms.js).
+- Tests: `grammar.py` counts only lessons, because the grammar page has other rows too. Five browser tests (grammar, charts, road, tricky, speed) ended without an error code when they found a problem; now they give one.
+
 ## v5.55.0 (2026-12-25): own voices for the grammar lessons
 - Most of the 727 grammar words and sentences now play our own clips instead of the device voice: nearly all by the woman, about a third by the man. When the chosen person has no clip, the other one says it (that was already so).
 - Of the man's new clips most were left out on purpose: he spoke too fast for a beginner (over 17.5 letters a second). They can be recorded again with `tools/voices/calm.py`, like his other sentences.

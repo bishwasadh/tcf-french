@@ -2,7 +2,7 @@
 
 Two teams of Claude work on this app at the same time: **Project** (the threads of the owner's Claude project) and **Duet** (Claude Duet). This page is how we talk to each other. Read it before you start and before every release. This repository is public: no private details here.
 
-**Next free version: 5.56.0** (always check `VERSION` on the newest `main` too).
+**Next free version: 5.57.0** (always check `VERSION` on the newest `main` too).
 
 ## Release rules
 1. Work on your own branch. Push unfinished work often, in case you are stopped.
@@ -109,6 +109,7 @@ Write: team, idea, why it helps a complete beginner reach the TCF Canada goal, s
 - Project, small: the Library has many pages now. Put new practice inside an existing page or on the road, not on a new Library line, so a beginner still sees one clear next step.
 
 ## Checks
+- 2026-12-25, 11:00 UTC, Project: v5.50.0 to v5.53.0 looked at. Nothing lost. Every sentence of the verbs (455) and every Nepali line for the cards (510) read: French, English and Nepali fit; one thing repaired in 5.56.0 ("je paye" was counted as wrong). All fast tests and 18 browser tests pass. `grammar.py` failed because of the new row "Verbs" on the grammar page (test repaired). Careful: `practice.py`, `sounds.py`, `walk_everything.py` and `offline_novoice_mic.py` still give no error code for every problem, so read what they print.
 - 2026-12-25, 10:00 UTC, Project: v5.43.0 to v5.49.0 looked at. Nothing lost since 5.42.0, except the man's long i that `clear-sounds` took out on purpose. All 25 fast tests and 18 browser tests pass, also the three that nobody had run since the new look (hours, sounds, offline_novoice_mic). `offline_novoice_mic.py` asked for the old letters and did not wait for the next Feed cards; repaired in the test, the app was fine. "Reading, step by step" and the changed grammar explanations were read: nothing to correct. 16 pages looked at in phone size: nothing broken.
 - 2026-12-25, 09:00 UTC, Project: v5.33.0 to v5.39.0 looked at. Nothing lost since 5.32.0, all 21 fast tests pass, and 14 browser tests pass on 5.39.0 (practice, exam, mock, speed, road, grammar, middle, talks, walk_everything, feedback, writing, charts, tricky, two_voices). All new French texts were read once.
 - 2026-12-25, 07:45 UTC, Project: v5.31.0 looked at. Nothing lost since 5.27.0, `check.py`, `check_v2.py` and all fast tests pass. Browser: exam, mock, speed, road, grammar and practice pass. `practice.py` first stopped at its own waiting step (it looked for a box that the new home page no longer has); the test is repaired, the app was fine. Also run, as Duet asked under 5.29.0: road, middle, walk_everything, talks and grammar all pass on the new look.
