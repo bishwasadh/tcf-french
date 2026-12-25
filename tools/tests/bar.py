@@ -1,7 +1,7 @@
 # After a wrong answer on a small phone: is the right answer in view, above the bar? And do the choices of the verbs and the word sets stay where they are?
 from common import *
 
-PAGES = ['#/lesson/g01', '#/repair/tm01', '#/join/jn04', '#/examfr/xf1', '#/ladder/c01', '#/recordings/lh01', '#/long/lr01', '#/pairs/first', '#/sets/co01/1', '#/answer', '#/theme/travel', '#/opinion/op01', '#/about/ab01',
+PAGES = ['#/lesson/g01', '#/repair/tm01', '#/join/jn04', '#/examfr/xf1', '#/almost/kn01', '#/ladder/c01', '#/recordings/lh01', '#/long/lr01', '#/pairs/first', '#/sets/co01/1', '#/answer', '#/theme/travel', '#/opinion/op01', '#/about/ab01',
          '#/verb/etre/present/go', '#/zero/z05', '#/middle/m02', '#/firstear/fe01', '#/reading']
 CHOICES = "[...document.querySelectorAll('.choice:not(:disabled),.pairbtn[data-c]')].filter(x=>x.offsetParent)"
 SEE = "()=>{const b=document.querySelector('.fbar'),r=[...document.querySelectorAll('.choice.right,.pairbtn.right')].at(-1);return b&&r?Math.round(b.getBoundingClientRect().top-r.getBoundingClientRect().bottom):null}"

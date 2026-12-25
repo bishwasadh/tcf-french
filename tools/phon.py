@@ -28,6 +28,8 @@ maghrébin maɡʁebɛ̃;éthanol etanɔl;curling kœʁliŋ;habitions abitjɔ̃
 laid lɛ;tofu tofu;goyave ɡojav;jean dʒin;jeans dʒin;badminton badmintɔn;single siŋɡœl;derby dɛʁbi;cocktail kɔktɛl;barbecue baʁbəkju;mas ma;designer dizajnœʁ;scooter skutœʁ;bacon bekɔn;spencer spɛnsœʁ;handball ɑ̃dbal
 chut ʃyt;dilemme dilɛm;suspens syspɑ̃;ace ɛs;hit it;mile majl;tempo tɛmpo;chantilly ʃɑ̃tiji;gentleman dʒɛntlœman;ciao tʃao;skate skɛt;djihad dʒiad;fœtus fetys;joug ʒu;haïtien aisjɛ̃;beurk bœʁk;ouïe wi;barman baʁman
 millet mijɛ;raz ʁa;capillaire kapilɛʁ;libyen libjɛ̃;psyché psiʃe;cognitif kɔɡnitif;summum sɔmɔm;skipper skipœʁ;yin jin;dual dɥal;hardware aʁdwɛʁ;dandy dɑ̃di;kiwi kiwi;flamenco flamɛnko;prouesse pʁuɛs;waters watɛʁ
+pizza pidza;emmène ɑ̃mɛn;eut y;faisons-nous fəzɔ̃nu;foot fut;haddad adad;hindi indi;oublierai ubliʁe;n'oublierai nubliʁe;vérifiera veʁifiʁa;porc pɔʁ;vingt-huit vɛ̃tyit;benjamin bɛ̃ʒamɛ̃;tournevis tuʁnəvis;miam mjam;album albɔm;agenda aʒɛ̃da;anaïs anais;caoutchouc kautʃu;clown klun;clowns klun;cool kul;couscous kuskus;alcool alkɔl;emmènerai ɑ̃mɛnʁe;gym ʒim;garderais ɡaʁdəʁɛ;paiera pɛʁa;pizzas pidza;pouding pudiŋ
+ressemblait ʁəsɑ̃blɛ;s'asseoir saswaʁ;sculpture skyltyʁ;sculptures skyltyʁ;stricts stʁikt;félix feliks;vietnam vjɛtnam;zoo zo;zoos zo;eh e;deuxièmement døzjɛmmɑ̃;soixantaine swasɑ̃tɛn;cerf-volant sɛʁvɔlɑ̃;cerfs-volants sɛʁvɔlɑ̃;faisiez fəzje
 anorexie anoʁɛksi;speaker spikœʁ;contresens kɔ̃tʁəsɑ̃s;cutter kœtœʁ'''.replace('\n', ';').split(';') for k, v in [l.split(' ')]}
 bare = lambda s: re.sub('[ˈˌː-]', '', s)
 WRONG = {k: bare(raw(k)) for k in RIGHT}
@@ -64,6 +66,7 @@ def english(word):
         gap = b - a - 1; s = b
         if gap >= 1: s = b - 1
         if gap >= 2 and u[b - 1][1] in 'lʁrjwɥ' and u[b - 2][1] not in 'lʁrjwɥmnɲ': s = b - 2
+        if gap >= 2 and u[b - 1][1] in 'jwɥ' and u[b - 2][1] in 'lʁrmnɲ': s = b - 3 if gap >= 3 and u[b - 2][1] in 'lʁr' and u[b - 3][1] in 'pbtdkɡgfv' else b - 2      # em-ploi, en-droit, ma-té-riel, pa-nier: the r, l, m or n goes with the next vowel ("pahn-yay" would read as a nasal sound)
         if gap == 1: s = b - 1
         cuts.append(s)
     syl, st = [], 0

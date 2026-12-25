@@ -1,6 +1,7 @@
 // Words in sets of eight (data/v2/core-words.json, source tools/core-src.txt, and the other word lists): four words, four questions, four more, then the same words in their sentences.
 // A word that went wrong comes back at the end. After a set its words are word cards like all others, and the cards bring them back before they are forgotten (app.js).
 // Progress is kept in state.zero under "set-<list>-<number>", so it syncs. The word cards (state.cards) decide what counts as learned.
+import { almostRow } from './almost.js';
 import { state, save, today, dayRec } from './store.js';
 import { C } from './content.js';
 import { speak, stop } from './speech.js';
@@ -45,7 +46,7 @@ function screenLists() {
   render('Learn new words', `<section class="lead"><h2>Eight words at a time</h2><p>First you hear and see each word. Then short questions, then the word in a sentence. About five minutes for one set.</p></section>${p === null ? '' : bar(p)}
     ${nx ? `<a class="btn primary wide startbtn" href="#/sets/${nx.id}/${nx.n}">Start: ${esc(coreLists().find(x => x.id === nx.id).name)}, set ${nx.n}</a>` : ''}
     <section class="group"><h3>Words for NCLC 5 <span class="muted">${coreLists().reduce((a, x) => a + wordsOf(x.id).length, 0)} words</span></h3><ul class="rows list">${coreLists().map(row).join('')}</ul></section>
-    <section class="group"><h3>More lists</h3><ul class="rows list">${otherLists().map(row).join('')}</ul></section>
+    ${almostRow()}<section class="group"><h3>More lists</h3><ul class="rows list">${otherLists().map(row).join('')}</ul></section>
     <p class="small muted">The number is counted in the app's own practice questions, mock tests and long texts. The 95 comes from studies about reading in a second language.</p>`, { back: '#/practice', tab: 'practice' });
 }
 function screenList(id) {

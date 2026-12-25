@@ -3,7 +3,7 @@
 import { state, save, today, dayRec, bump } from './store.js';
 import { C } from './content.js';
 import { speak, stop, quizClip, speakQuiz, SLOW } from './speech.js';
-import { $, esc, render, onLeave, shuffle, SKIP, onSkip } from './ui.js';
+import { $, esc, render, onLeave, shuffle, SKIP, onSkip, onBack } from './ui.js';
 import { pronHtml, speedHtml, barSpeed, wordByWord, wireWords } from './say.js';
 import { ding, hush } from './ding.js';
 import { finishHtml } from './road.js';
@@ -29,15 +29,18 @@ const WORDS = `<details class="tip"><summary>Grammar words in plain English</sum
   <li><b>conditionnel</b>: what you would do (je mangerais)</li>
   <li><b>subjonctif</b>: the form after il faut que</li></ul></details>`;
 
+// What the beginner course already taught (grammar lesson -> lesson of the course). In the plan these come last, as a review, so that the first weeks after the course bring something new. The list keeps its order.
+const TAUGHT = { g01: 'z15', g02: 'z15', g03: 'z16', g13: 'z13', g05: 'z14', g06: 'z14', g07: 'z17', g08: 'z17', g09: 'z17', g12: 'z18', g14: 'z32', g15: 'z32', g17: 'z33', g18: 'z33', g19: 'z33', g38: 'z34', g40: 'z27' };
+const nextNew = L => { const open = L.filter(x => !state.grammar[x.id]); return open.find(x => !state.zero[TAUGHT[x.id]]) || open[0]; };
 // The first lesson not done yet, in the order of the list; when all are done, the weakest and oldest one.
 export function todaysLesson() {
   const L = all(); if (!L.length) return null; const g = state.grammar;
-  return L.find(x => g[x.id]?.date === today()) || L.find(x => !g[x.id]) || L.slice().sort((a, b) => g[a.id].right / g[a.id].of - g[b.id].right / g[b.id].of || (g[a.id].date < g[b.id].date ? -1 : 1))[0];
+  return L.find(x => g[x.id]?.date === today()) || nextNew(L) || L.slice().sort((a, b) => g[a.id].right / g[a.id].of - g[b.id].right / g[b.id].of || (g[a.id].date < g[b.id].date ? -1 : 1))[0];
 }
 
 export function screenGrammar() {
   const L = all(); if (!L.length) { render('Grammar', '<div class="card muted">Grammar lessons are coming soon.</div>', { back: '#/practice', tab: 'practice' }); return; }
-  const t = L.find(x => !state.grammar[x.id]) || todaysLesson(); const G = state.grammar;
+  const t = nextNew(L) || todaysLesson(); const G = state.grammar;
   const row = x => { const g = G[x.id]; return `<li data-k="grammar"><a class="zrow" href="#/lesson/${esc(x.id)}">${stopPic({ kind: 'grammar', id: x.id }, mark(g))}<span class="grow">${L.indexOf(x) + 1}. ${esc(x.title_en)}${g ? `<span class="small muted sub">${g.right} of ${g.of} right</span>` : ''}</span></a></li>`; };
   render('Grammar', `<section class="now">${stopPic({ kind: 'grammar', id: t.id })}<p>${G[t.id] ? 'Good to repeat' : 'Next lesson'}</p><h2>${esc(t.title_en)}</h2><a class="btn go" href="#/lesson/${esc(t.id)}">Start, about 6 min</a></section>
     <ul class="rows list"><li data-k="grammar"><a class="zrow" href="#/drill/mix">${stopPic({ kind: 'mix' }, '')}<span class="grow">Mixed questions<span class="small muted sub">Ten from the lessons you did, 3 minutes</span></span></a></li><li data-k="grammar"><a class="zrow" href="#/verbs">${art('blocks', 'sun')}<span class="grow">Verbs<span class="small muted sub">All forms of the 65 you need most, one at a time</span></span></a></li></ul>
@@ -60,13 +63,13 @@ export function screenLesson(id) {
   if (!x) { location.hash = '#/grammar'; return; }
   const S = buildSteps(x), of = S.filter(s => s.t === 'pick' || s.t === 'order').length; let i = 0, right = 0, run = 0, skipped = 0;
   const halt = () => { run++; stop(); }; onLeave(() => { hush(); halt(); });
-  const show = html => render(x.title_en, `<div class="zbar" role="progressbar" aria-label="Lesson progress" aria-valuenow="${i + 1}" aria-valuemax="${S.length}"><i style="width:${Math.round((i + 1) / S.length * 100)}%"></i></div>${html}`, opt);
-  const next = () => { hush(); halt(); i++; draw(); }, pass = () => { if (!S[i].again) skipped++; next(); };
+  const show = html => render(x.title_en, `<div class="zbar" role="progressbar" aria-label="Lesson progress" aria-valuenow="${i + 1}" aria-valuemax="${S.length}"><i style="width:${Math.round((i + 1) / S.length * 100)}%"></i></div>${html}`, opt), back = () => onBack(i ? () => { hush(); halt(); i--; draw(); } : null);
+  const next = () => { hush(); halt(); i++; draw(); }, pass = () => { const s = S[i]; if (!s.again && !s.met && !s.gone) { skipped++; s.gone = true; } next(); };
   const line = (fr, en) => `<b lang="fr">${esc(fr)}</b> = ${esc(en)}${pronHtml(fr)}`;
 
   // One answer, then a bar with the right one. A wrong one comes back once at the end.
   const result = (ok, msg, body, say) => {
-    halt(); const s = S[i]; if (ok && !s.again) right++; if (!ok && !s.again) S.push({ ...s, again: true, ch: s.ch && shuffle(s.ch) });
+    halt(); const s = S[i]; if (s.gone) { skipped--; s.gone = false; } if (ok && !s.again && !s.met) right++; if (!ok && !s.again && !s.met) S.push({ ...s, again: true, ch: s.ch && shuffle(s.ch) }); s.met = true;
     const el = document.createElement('div'); el.className = 'fbar ' + (ok ? 'good' : 'badf'); el.setAttribute('role', 'status');
     el.innerHTML = `<div class="in"><div class="msg">${msg}</div><div class="small fbit">${body}</div>${say ? barSpeed() : ''}<div class="row"><button class="primary" id="next">${ok ? 'Next' : 'Got it, next'}</button></div></div>`;
     document.body.appendChild(el); document.body.classList.add('hasbar'); $('#next').onclick = next; $('#next').focus({ preventScroll: true }); ding(ok, say && (() => speak(say, { rate: rate() })));
@@ -126,7 +129,7 @@ export function screenLesson(id) {
 
   const draw = () => {
     const s = S[i];
-    if (s) { ({ why: drawWhy, hear: drawHear, pick: drawPick, order: drawOrder })[s.t](s); return; }
+    if (s) { ({ why: drawWhy, hear: drawHear, pick: drawPick, order: drawOrder })[s.t](s); back(); return; }
     state.grammar[x.id] = { date: today(), right, of }; dayRec().blocks.grammar = true; bump('grammar'); save();
     const L = all(), nx = L.slice(L.indexOf(x) + 1).find(y => !state.grammar[y.id]);
     render(x.title_en, `${fin({ stop: { kind: 'grammar', id: x.id }, right, of, skipped, title: 'Lesson finished', text: `${right} of ${of} right on the first try.${right < of - 1 ? ' You can do it again tomorrow.' : ''}` })}${finishHtml()}

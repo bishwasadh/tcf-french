@@ -4,7 +4,7 @@
 import { save, dayRec, bump } from './store.js';
 import { C } from './content.js';
 import { speak, stop, SLOW } from './speech.js';
-import { $, esc, render, onLeave, shuffle, SKIP, onSkip } from './ui.js';
+import { $, esc, render, onLeave, shuffle, SKIP, onSkip, onBack } from './ui.js';
 import { pronHtml, quebecHtml, speakPanel, speedHtml, barSpeed } from './say.js';
 import { lessonDone, saveRound, roundsOf } from './learn.js';
 import { finishHtml } from './road.js';
@@ -33,7 +33,7 @@ export function screenAsk(id) {
     render(title, `${top(0)}<div class="wpic low">${stopPicture({ kind: 'ask', id: set?.id }, { foot: true })}</div><section class="guess"><p class="small muted">${x.again ? 'Once more' : `Question ${i + 1} of ${all}`}</p><h2 class="long">${esc(q.sit)}</h2><p id="help" class="small muted">Say it out loud in French, in your own way.</p></section>
       <div class="navrow"><button id="hint">First words</button><button class="primary grow" id="nx">Show me the question</button></div>`, opt);
     $('#hint').onclick = () => { $('#help').innerHTML = `It starts with <b lang="fr">${esc(q.start)}…</b>`; $('#hint').disabled = true; };
-    $('#nx').onclick = model;
+    $('#nx').onclick = model; onBack(i ? () => { i--; answer(); } : null);
   };
   // 2. A good question, its sound, other ways to ask, and recording for who wants it.
   const model = () => {
@@ -44,16 +44,16 @@ export function screenAsk(id) {
       <div class="navrow"><button id="no">Not yet</button><button class="primary grow" id="yes">I asked it</button></div>`, opt);
     $('#hear').onclick = () => say(); $('#slow').onclick = () => say(true); off = speakPanel($('#sp'), { fr: q.fr, en: q.en, pron: q.pron }); say();
     document.querySelectorAll('#view [data-alt]').forEach(b => b.onclick = () => { stop(); speak(q.alt[+b.dataset.alt], { rate: .8 }); });
-    $('#yes').onclick = () => { if (!S[i].again) said++; answer(); }; $('#no').onclick = () => { if (!S[i].again) S.push({ q, again: true }); answer(); };
+    const x = S[i]; $('#yes').onclick = () => { if (!x.again && !x.told) said++; x.told = true; answer(); }; $('#no').onclick = () => { if (!x.again && !x.told) S.push({ q, again: true }); x.told = true; answer(); }; onBack(situation);
   };
   // 3. The other person answers: sound first, the words after the choice.
   const answer = () => {
-    clear(); const { q, again: old } = S[i], ch = shuffle(q.a.ch), say = slow => { stop(); return speak(q.a.fr, { rate: slow ? SLOW : .85 }); };
+    clear(); const X = S[i], { q, again: old } = X, ch = shuffle(q.a.ch), say = slow => { stop(); return speak(q.a.fr, { rate: slow ? SLOW : .85 }); };
     render(title, `${top(2)}<h2 class="zq">They answer. What do they say?</h2>${voiceMsg()}${speedHtml()}
-      <div class="choices">${ch.map((c, k) => `<button class="choice" data-i="${k}">${esc(c)}</button>`).join('')}</div>${SKIP}`, opt); onSkip(() => { if (!old) skipped++; i++; situation(); });
+      <div class="choices">${ch.map((c, k) => `<button class="choice" data-i="${k}">${esc(c)}</button>`).join('')}</div>${SKIP}`, opt); onSkip(() => { if (!old && !X.met && !X.gone) { skipped++; X.gone = true; } i++; situation(); }); onBack(model);
     $('#hear').onclick = () => say(); $('#slow').onclick = () => say(true); say();
     document.querySelectorAll('#view [data-i]').forEach(b => b.onclick = () => {
-      const ok = ch[+b.dataset.i] === q.a.ch[0]; if (ok && !old) right++; stop();
+      const ok = ch[+b.dataset.i] === q.a.ch[0]; if (X.gone) { skipped--; X.gone = false; } if (ok && !old && !X.met) right++; X.met = true; stop();
       document.querySelectorAll('#view [data-i]').forEach((x, k) => { x.disabled = true; if (ch[k] === q.a.ch[0]) x.classList.add('right'); else if (x === b) x.classList.add('wrong'); });
       const el = document.createElement('div'); el.className = 'fbar ' + (ok ? 'good' : 'badf'); el.setAttribute('role', 'status');
       el.innerHTML = `<div class="in"><div class="msg">${ok ? 'You understood' : 'Not quite'}</div><div class="small fbit"><b lang="fr">${esc(q.a.fr)}</b> = ${esc(q.a.ch[0])}${pronHtml(q.a.fr)}</div>${barSpeed()}<div class="row"><button class="primary" id="next">Next</button></div></div>`;

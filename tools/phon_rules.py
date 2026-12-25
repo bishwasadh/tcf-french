@@ -17,9 +17,9 @@ RULES = [(re.compile(p), s) for p, s in [
     (r'eaux?', 'o'), (r'aux$', 'o'), (r'aud$|aut$|auds$|auts$', 'o'), (r'au', 'o'),
     (r'(?<=[cg])ueill?', 'œj'), (r'ouill', 'uj'), (r'ouil$', 'uj'), (r'(?:euill|ueill|œill)', 'œj'), (r'(?:euil|ueil|œil)', 'œj'), (r'eill', 'ɛj'), (r'eil(?=s?$)', 'ɛj'), (r'aill', 'aj'), (r'ail(?=s?$)', 'aj'), (r'uill', 'yij'),
     (r'ouin', 'wɛ̃'), (r'oin' + NV, 'wɛ̃'), (r'oy(?=[' + VO + '])', 'waj'), (r'o[iîy]', 'wa'), (r'ou(?=[' + VO.replace('e', '') + '])', 'w'), (r'ou(?=e[^su$])', 'w'), (r'o[uùû]', 'u'),
-    (r'ay(?=[' + VO + '])', 'ɛj'), (r'uy(?=[' + VO + '])', 'yij'), (r'ey(?=[' + VO + '])', 'ɛj'),
+    (r'(?<=^p)ays', 'ɛiz'), (r'ay(?=[' + VO + '])', 'ɛj'), (r'uy(?=[' + VO + '])', 'yij'), (r'ey(?=[' + VO + '])', 'ɛj'),
     (r'(?:ain|aim|ein|eim)' + NV, 'ɛ̃'), (r'yen' + NV, 'jɛ̃'), (r'ien(?=s?$|dr|dra|[gst])' + NV, 'jɛ̃'), (r'éen(?=s?$)', 'eɛ̃'), (r'(?:in|im|în|yn|ym|ïn)' + NV, 'ɛ̃'), (r'(?:an|am|en|em|ân)' + NV, 'ɑ̃'), (r'(?:on|om)' + NV, 'ɔ̃'), (r'(?:un|um)' + NV, 'œ̃'),
-    (r'emm(?=[a])', 'am'), (r'enn(?=uy|iv)', 'ɑ̃n'), (r'emm(?=[êeé]n)', 'ɑ̃m'),
+    (r'emm(?=ent?$)', 'am'), (r'emm(?=[a])', 'am'), (r'enn(?=uy|iv)', 'ɑ̃n'), (r'emm(?=[êeé]n)', 'ɑ̃m'),
     (r'(?:œu|eu|eû)', 'œ'), (r'œ', 'e'), (r'aî|ai|ei|aë', 'ɛ'), (r'aï', 'ai'), (r'aü', 'ay'), (r'[èêë]', 'ɛ'), (r'é', 'e'), (r'[aàâä]', 'a'), (r'[oôö]', 'o'),
     (r'ch(?=[rln]|olog|ol[eé]|est|iatr)', 'k'), (r'sh', 'ʃ'), (r'sch', 'ʃ'), (r'(?<=psy)ch', 'k'), (r'ch', 'ʃ'), (r'ph', 'f'), (r'th', 't'), (r'rh', 'ʁ'), (r'gn(?=[' + VO + '])(?!es?$)', 'nj'), (r'gn', 'ɲ'), (r'gu(?=is[tm])', 'ɡy'), (r'g(?=ueil)', 'ɡ'), (r'gu(?=ai|[eéèêiîy])', 'ɡ'), (r'geu', 'ʒœ'), (r'ge(?=[aoâôu])', 'ʒ'), (r'gg(?=[eéèi])', 'ɡʒ'), (r'gg', 'ɡ'), (r'g(?=[eéèêiîy])', 'ʒ'), (r'g', 'ɡ'),
     (r'cc(?=[eéèêiîy])', 'ks'), (r'cc?(?=ueil)', 'k'), (r'cc|cqu|ck', 'k'), (r'sc(?=[eéèêiîy])', 's'), (r'c(?=[eéèêiîyœ])|ç', 's'), (r'c', 'k'), (r'qu|q', 'k'),
@@ -76,6 +76,7 @@ def sounds(w, lemma=''):
     return ''.join('lə' if x == 'le' else part(x, lemma if '-' not in w else '') for x in re.split(r"[-']", w) if x)
 KNOWN = {}
 ODD = dict(x.split(' ') for x in 'ment mɑ̃;mentions mɑ̃tjɔ̃;orienté ɔʁjɑ̃te;quelques-uns kɛlkəzœ̃;inexacts inɛɡza'.split(';'))      # words that no rule gets right
+ODD.update({k: phon.RIGHT[k] for k in "pizza emmène eut faisons-nous foot haddad hindi oublierai n'oublierai vérifiera porc vingt-huit benjamin tournevis miam album agenda anaïs caoutchouc clown clowns cool couscous alcool emmènerai gym garderais paiera pizzas pouding ressemblait s'asseoir sculpture sculptures stricts félix vietnam zoo zoos eh deuxièmement soixantaine cerf-volant cerfs-volants faisiez".split()})
 def same(w, lemma):
     "Other forms of the word that sound the same (parle, parles, parlent): the engine may have read one of them."
     out = [w[:-1]] if re.search('[sx]$', w) and len(w) > 3 else []
