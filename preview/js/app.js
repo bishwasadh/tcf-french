@@ -531,7 +531,7 @@ function screenWriting(taskId, promptId) {
   const task = tasks.find(t => t.id === taskId) || tasks[0];
   const k = (daysBetween(state.createdAt, today()) + 0) % task.prompts.length;
   const prompt = task.prompts.find(p => p.id === promptId) || task.prompts[Math.abs(k)];
-  const draftKey = 'draft-' + task.id + '-' + prompt.id;
+  const draftKey = 'tcf-preview-draft-' + task.id + '-' + prompt.id;
   const draft = localStorage.getItem(draftKey) || '';
   render('Writing', `
     <div class="tabs2">${tasks.map(t => `<button class="${t.id === task.id ? 'on' : ''}" data-task="${t.id}">${esc(t.short)}</button>`).join('')}</div>

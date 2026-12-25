@@ -119,7 +119,7 @@ const STEPS = ['Listen once without the text. What is it about?', 'Listen again 
 export function screenShadow() {
   const it = shadowItem();
   if (!it) { render('Shadowing', `<div class="card muted">Shadowing clips are coming soon.</div>`, { back: '#/real' }); return; }
-  const key = 'shadow-run-' + today();
+  const key = 'tcf-preview-shadow-run-' + today();
   const run = JSON.parse(localStorage.getItem(key) || 'null') || { id: it.id, secs: 0, steps: [], at: null };
   const target = 20 * 60;
   let tick;
