@@ -15,6 +15,7 @@ import { stopPic, mark, fin, wordBar, fillBar } from './social.js';
 import { stopPicture } from './art.js';
 import { frRow } from './examfr.js';
 import { repairRow } from './repair.js';
+import { joinRow } from './join.js';
 
 export const guides = () => C.v2.write?.guides || [];
 export const guidesDone = () => guides().filter(g => state.zero[g.id]).length;
@@ -35,7 +36,7 @@ function screenList() {
     ${nx ? `<a class="btn primary wide startbtn" href="#/write/${nx.id}"><span>${some ? 'Next' : 'Start'}: <span lang="fr">${esc(nx.title)}</span></span></a>` : ''}
     <details class="tip"><summary>What the examiners look for</summary><p><b>Everything the task asks for.</b> If it says when, where and why, all three must be there.</p><p><b>The number of words.</b> A text that is too short, too long, missing or about something else can put the whole writing part below A1. So count, and never leave a task empty.</p><p><b>Joined ideas.</b> First, then, but, because, that is why.</p><p><b>Your own words.</b> In task 3 you may not copy the two documents.</p><p class="small muted">From the description of the test by the Université de Sherbrooke, a test centre.</p></details>
     <details class="tip"><summary>How to share the 60 minutes</summary><p>About 10 minutes for task 1, 20 for task 2 and 25 for task 3. Keep 5 minutes to read everything again: verbs, accents, le or la.</p></details>
-    ${frRow()}${repairRow()}
+    ${frRow()}${joinRow()}${repairRow()}
     ${Object.entries(TASK).map(([t, [a, b]]) => { const M = L.filter(g => g.task === t), z = C.writing.tasks.find(x => x.id === t); return `<section class="group"><h3>${a}. ${b} <span class="muted">${z.min} to ${z.max} words</span></h3><ul class="rows list">${M.map(row).join('')}</ul></section>`; }).join('')}
     <p class="small muted">Written for this app. The people in the examples are invented. No French teacher has checked them yet.</p>`, { back: '#/writing', tab: 'practice' });
 }

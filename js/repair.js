@@ -64,7 +64,7 @@ function mixed() {
   return shuffle(kinds).map((make, i) => { const x = L[i % L.length], S = make ? x.s.filter(s => 'w' in s && !used.has(s)) : [x.s[3]], s = S.length ? pick(S) : x.s[3]; used.add(s); return 'w' in s ? make(x, s) : judge(x, s, false); });
 }
 // Capital letters, the final point, spaces and the kind of apostrophe do not count. A missing accent is pointed out, unless the accent is the mistake.
-const flat = s => s.toLowerCase().replace(/[’`´]/g, "'").replace(/œ/g, 'oe').replace(/[-,]/g, ' ').replace(/\s*([?!.;:])\s*/g, '$1 ').replace(/'\s+/g, "'").replace(/\s+/g, ' ').trim().replace(/[\s.?!]+$/, ''), bare = s => flat(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+export const flat = s => s.toLowerCase().replace(/[’`´]/g, "'").replace(/œ/g, 'oe').replace(/[-,]/g, ' ').replace(/\s*([?!.;:])\s*/g, '$1 ').replace(/'\s+/g, "'").replace(/\s+/g, ' ').trim().replace(/[\s.?!]+$/, ''), bare = s => flat(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 export function check(typed, s) {
   const all = [s.r, ...(s.o || [])].map(r => s.a + r + s.z);
   if (all.some(r => flat(r) === flat(typed))) return { ok: true, exact: true };

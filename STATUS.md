@@ -2,6 +2,13 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.67.0 (2026-12-25): better sentences
+- **"Better sentences"** (`#/join`, lessons `#/join/jn01` to `jn20` and `#/join/sy01` to `sy10`, `#/join/mix`). Part 1 joins two short sentences into one, each lesson with one linking word (mais, parce que, qui, où, même si, dont, en + -ant and so on). Part 2 says one idea in other words, because the exam wants the two documents of writing task 3 reworded and does not count copied sentences. A lesson shows one example and the reason, then asks five short questions: choose the word, put the pieces in order, find the right one, write it. Joining sentences like this is a well-studied way to better writing (LINCS, the adult education service of the US Department of Education). Source `tools/join-src.txt`, builder `tools/build_join.py`, test `join.mjs`. Progress in `state.zero`.
+- What you write yourself counts when nearly every word is there and the linking word too; the page then says "Nearly the same as yours" and shows the difference.
+- After a text of short sentences with hardly a linking word, a tip leads to the lessons. In the plan of the day: one lesson on weekdays, six minutes.
+- The line that says how a sentence sounds left numbers out ("J'ai 30 ans" was "zhay ahn"). Now it reads them, times, dollars and percent too.
+- "Typical mistakes": more air over "In your own texts".
+
 ## v5.66.0 (2026-12-25): typical mistakes
 - **"Typical mistakes"** (`#/repair`, lessons `#/repair/tm01` to `tm30`, `#/repair/mix`): the 30 things that teachers of English speakers correct most ("je suis 30 ans", "je visite mes amis", "si j'aurais"). A lesson shows the mistake beside the right sentence, says why (and what Nepali does), then asks six short questions: which one is right, is this right, tap the mistake, write it right. One sentence of the six is always right as it stands, so you also learn where the mistake is none. The mixed round takes ten sentences from what you did. Source `tools/repair-src.txt`, builder `tools/build_repair.py`. Progress in `state.zero.tm01` to `tm30`.
 - **After each text** a box names the typical mistakes in it, with the repair and the lesson for each. This runs on the device, without the internet (`js/typical.js`, used by `ownMistakes` in `js/marking.js`, so "Check my text" shows them too). It finds 167 of 180 wrong sentences and marks none of the 7,146 right French texts of the app (`tools/tests/fast/typical.mjs`). It is not a full check: a text without this box can still have mistakes.

@@ -32,6 +32,7 @@ import { screenTheme, themes, themesDone, nextTheme, themeToday } from './themes
 import { initKeys, keysHelp } from './keys.js';
 import { firstToday, nextFirst, firstDone, screenFirstear } from './firstear.js';
 import { screenExamFr, nextFr, frToday, frDone } from './examfr.js';
+import { screenJoin, joins, joinsDone, nextJoin, joinToday } from './join.js';
 import { screenRepair, repairs, repairsDone, nextRepair, repairToday } from './repair.js';
 import { initReadsteps, screenReadsteps, readsteps, readstepsDone, nextReadstep, readstepToday } from './readsteps.js';
 import { initLong, screenLong, longTexts, longDone, nextLong, longToday } from './long.js';
@@ -57,7 +58,7 @@ import { airHtml, airLine, airOn } from './onair.js';
 import { paperHtml } from './papers.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, TIPS, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.66.0';
+const VERSION = '5.67.0';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -140,7 +141,7 @@ function planFor(day = today()) {
   }
   // Version 2 blocks (only when their content exists)
   if (weekday && C.v2.grammar) { const L = todaysLesson(); add('grammar', '📐', `Grammar: ${L.title_en || L.title}`, 10, '#/lesson/today', null, '', !!Object.values(state.grammar).find(g => g.date === day)); }
-  if (weekday) { verbNow(); repairNow(); }
+  if (weekday) { verbNow(); repairNow(); { const n = !joinToday() && nextJoin(); if (joins().length) add('join', '🔗', n ? `Better sentences: ${n.title}` : 'Better sentences', 6, n ? '#/join/' + n.id : joinToday() ? '#/join' : '#/join/mix', null, '', joinToday()); } }      // one lesson a day on joining sentences or saying them another way (join.js)
   if (weekday && C.v2.shadowing) add('shadowing', '🗣️', 'Shadowing a real clip', 15, '#/shadow', null, '', (state.shadow[day]?.mins || 0) >= 15);
   // Weakest skill gets +10 min (nothing else is cut)
   const weak = V2.weakestSkill();
@@ -369,7 +370,7 @@ function lists() {
     grammar: row('#/grammar', ['blocks', 'leaf'], 'Grammar lessons', C.v2.grammar ? `${n('grammar')} of ${C.v2.grammar.lessons.length} done` : 'Coming soon', 'grammar') + (verbs().length ? row('#/verbs', ['blocks', 'sun'], 'Verbs', verbsStarted() ? `${verbsStarted()} of ${verbs().length} started` : `${verbs().length} verbs, seven times each`, 'grammar') : '') + row('#/drills', ['num', 'blue', '', { n: '1 2' }], 'Drills', 'Gender, verbs, numbers, linking words', 'grammar'),
     listen: row('#/listening', ['head', 'sun'], 'Listening questions', `${doneL} of ${C.listening.length} done`, 'listening') + row('#/recordings', ['radio', 'blue'], 'Long recordings', recordingsDone() ? `${recordingsDone()} of ${recordings().length} done` : 'As long as in the exam: 40 to 80 seconds', 'listening'),
     read: row('#/reads', ['target', 'leaf'], 'Reading, step by step', readstepsDone() ? `${readstepsDone()} of ${readsteps().length} done` : 'How to find the answer without knowing every word', 'reading') + row('#/reading', ['news', 'sand'], 'Reading questions', `${doneR} of ${C.reading.length} done`, 'reading') + row('#/long', ['look', 'teal'], 'Long texts', longDone() ? `${longDone()} of ${longTexts().length} read` : 'As long as in the exam, with the proof for each answer', 'reading'),
-    write: row('#/writing', ['pen', 'blue'], 'Exam writing', `The three tasks. ${guidesDone()} of ${guides().length} written step by step`, 'writing') + row('#/typing', ['keys', 'teal'], 'Type like in the exam', typingDone() ? `${typingDone()} of ${TYPING.length} lessons done` : 'The French Canadian keyboard, and how fast you are', 'writing') + row('#/repair', ['trap', 'red'], 'Typical mistakes', repairsDone() ? `${repairsDone()} of ${repairs().length} done` : 'Find them and repair them, before the exam does', 'writing') + row('#/mistakes', ['look', 'pink'], 'Mistake notebook', `${openMistakes()} to fix`, 'writing'),
+    write: row('#/writing', ['pen', 'blue'], 'Exam writing', `The three tasks. ${guidesDone()} of ${guides().length} written step by step`, 'writing') + row('#/typing', ['keys', 'teal'], 'Type like in the exam', typingDone() ? `${typingDone()} of ${TYPING.length} lessons done` : 'The French Canadian keyboard, and how fast you are', 'writing') + row('#/repair', ['trap', 'red'], 'Typical mistakes', repairsDone() ? `${repairsDone()} of ${repairs().length} done` : 'Find them and repair them, before the exam does', 'writing') + row('#/join', ['blocks', 'blue'], 'Better sentences', joinsDone() ? `${joinsDone()} of ${joins().length} done` : 'Join two short ones, or say one another way', 'writing') + row('#/mistakes', ['look', 'pink'], 'Mistake notebook', `${openMistakes()} to fix`, 'writing'),
     speak: ['about', 'talk', 'opinion', 'questions', 'theme', 'speaking', 'record'].map(x => SP[x]).join(''),
     real: row('#/real', ['radio', 'sand'], 'Real French', 'Free radio, TV, podcasts and practice sites', 'extra'),
   };
@@ -848,7 +849,7 @@ const routes = {
   answer: screenAnswer, dictation: screenDictation, pairs: screenPairs, missed: screenMissed, firsttext: screenFirstText, quicktest: screenQuickTest,
   search: screenSearch, dictionary: screenDictionary, word: screenWord,
   zero: id => (id ? Z.screenZeroLesson(id) : Z.screenZero()), middle: id => (id ? Z.screenZeroLesson(id) : screenMiddleList()), story: screenStories, talk: screenTalks,
-  exam: screenExam, examfr: screenExamFr, repair: screenRepair, ask: screenAsk, ladder: screenLadder, firstear: screenFirstear, reads: screenReadsteps, theme: screenTheme, long: screenLong, write: screenWrite, about: screenAbout, opinion: screenOpinion, recordings: screenRecordings, sets: screenSets, verbs: () => screenVerbs(), verb: screenVerbs, typing: screenTyping, charts: screenCharts, tricky: screenTricky, grammar: screenGrammar, lesson: screenLesson, drills: DR.screenDrills, drill: DR.screenDrill,
+  exam: screenExam, examfr: screenExamFr, repair: screenRepair, join: screenJoin, ask: screenAsk, ladder: screenLadder, firstear: screenFirstear, reads: screenReadsteps, theme: screenTheme, long: screenLong, write: screenWrite, about: screenAbout, opinion: screenOpinion, recordings: screenRecordings, sets: screenSets, verbs: () => screenVerbs(), verb: screenVerbs, typing: screenTyping, charts: screenCharts, tricky: screenTricky, grammar: screenGrammar, lesson: screenLesson, drills: DR.screenDrills, drill: DR.screenDrill,
   real: V2.screenReal, shadow: V2.screenShadow, repeat: V2.screenRepeat, questions: V2.screenQuestions, record: V2.screenRecord,
 };
 function route() {
