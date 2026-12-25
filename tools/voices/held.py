@@ -31,7 +31,7 @@ while time.time() - t0 < A.minutes * 60:
             if not whole or len(a) / SR > 1.7: continue
             r = (WW if k in LOST else W).score(a, SR, k); r.update(sec=round(len(a) / SR, 2), text=L[n // 4 % len(L)], n=n)
             if not r['right']: continue
-            r['worth'] = round(worth(k, r), 2); r['file'] = f'{v}_{k}_{n}_{len(rep[k])}.wav'; sf.write(os.path.join(A.work, r['file']), a, SR); rep[k] = sorted([*rep[k], r], key=lambda x: -x['worth'])
+            r['worth'] = round(worth(k, r), 2); r['file'] = f'{v}_{k}_{n}_{int(1000 * time.time()) % 10 ** 7}.wav'; sf.write(os.path.join(A.work, r['file']), a, SR); rep[k] = sorted([*rep[k], r], key=lambda x: -x['worth'])
             for x in rep[k][6:]: os.remove(os.path.join(A.work, x['file']))
             rep[k] = rep[k][:6]
     n += 1; json.dump(rep, open(os.path.join(A.work, f'held-{v}-{me}.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0); print(n, round((time.time() - t0) / 60, 1), {k: [(x['sec'], x['margin']) for x in rep[k][:2]] for k in MINE}, flush=True)
