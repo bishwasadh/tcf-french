@@ -51,7 +51,8 @@ function swap(node) {
     const m = RE.exec(t); if (!m) return;
     const box = document.createElement('template'); box.innerHTML = icon(MAP[m[1]]);
     const rest = node.splitText(m.index); rest.data = rest.data.slice(m[0].length);
-    node.parentNode.insertBefore(box.content, rest); swap(rest);
+    const b = node.parentElement.closest('button'); node.parentNode.insertBefore(box.content, rest); if (m[1] === '🔊' && b && !b.textContent.trim() && !b.hasAttribute('aria-label')) b.setAttribute('aria-label', 'Listen');      // a screen reader needs a name
+    swap(rest);
   } else if (node.nodeType === 1) [...node.childNodes].forEach(swap);
 }
 // Runs before the browser paints, so the emoji are never visible.

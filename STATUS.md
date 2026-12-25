@@ -1,5 +1,15 @@
 # TCF French — status (Dec 21, 2026)
 
+## v5.15.0 (2026-12-25): a better first day
+From the research "TCF French app: what to change first" (14 ranked changes): numbers 2, 4 (first step), 5, 9 and 13.
+- Lesson 1 explains before it asks. In the first lesson every guess now waits for its card (`open` in `buildSteps()`, `js/zero.js`); the other lessons still open with a guess.
+- The four letter lessons each end with two real words to use the same day: bonjour, merci, ça va, oui, non, s'il vous plaît, au revoir. Source: lines with `+` in `tools/zero-src.txt` (`phrases` in `zero.json`). They light windows in the city. They are taught again in z01, z09 and z10, and only there do they become word cards.
+- Québec sound of t and d: `quebecHtml()` in `js/say.js` writes "In Québec you often hear puh-TSEE" on the card of a new word, made by a rule from the English line. Not shown when the voice is set to France. The tip is in the lesson with tu (z13), no longer only in lesson 40.
+- `js/exam.js`, `#/exam`, "The exam in plain words": parts, scores needed, price, 20 days between tries, what to bring, results. Facts checked on 2026-12-25, sources at the top of the file. Check them again now and then.
+- A new device starts with a short hello (`screenHello()` in `js/app.js`, remembered in `tcf-french-hello` on the device). It is not shown to someone with progress. The page shows a small sound wave until the app has started, and nothing waits for the licences file any more.
+- Icon buttons with only a loudspeaker have a name for screen readers (`js/icons.js`).
+- New quick tests that need no browser: `tools/tests/fast` (see `tools/tests/README.md`). The Playwright tests were adapted (hello page, order of lesson 1) but not run for this version.
+
 ## v5.14.0 (2026-12-25): two-way talks, writing examples
 - "Ask and get answers" (`js/talks.js`, `#/talk`, Library > Exam skills, and a button in Speaking questions, part 2): 10 situations, 6 things to find out in each. The learner speaks, types or uses the keyboard's microphone; the app finds the key words and answers, then asks two questions back. Like task 2 of the speaking exam.
 - Source `tools/talks-src.txt`, built by `tools/build_talks.py`, which also checks that every model question finds its own answer. No marks for French or pronunciation, on purpose. Results are `state.rounds` with `k: 'talk'`.
