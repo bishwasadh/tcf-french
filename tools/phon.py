@@ -32,6 +32,7 @@ anorexie anoʁɛksi;speaker spikœʁ;contresens kɔ̃tʁəsɑ̃s;cutter kœtœʁ
 bare = lambda s: re.sub('[ˈˌː-]', '', s)
 WRONG = {k: bare(raw(k)) for k in RIGHT}
 RESPELL = [(r'\bquatre-vingt-', 'quatre-vin-'),          # the t is silent in 81 to 99
+           (r'(?i)\ballons-y\b', 'allon-zi'), (r'(?i)\bvas-y\b', 'va-zi'), (r'(?i)\bsent-il\b', 'san-til'), (r'(?i)\b(\w*(?:r|vien))[td]-(il|elle|on)\b', r'\1-t\2'), (r'(?i)\bdix-neuf (?=heures|ans)', 'diz-neuf '),      # y was read as the name of the letter
            (r'\bneuf heures\b', 'neuve heures'), (r"\b(heure|minute|habite|commence|cour|dor|avantage|personne|pomme)s (?=[aeiouyàéêh])", r'\1 ')]     # no z sound is carried over here
 DROPPED = {}                                             # sounds left out because no table below knows them: must stay empty
 def ipa(text):
@@ -81,5 +82,6 @@ def nepali(word):
         elif t == 'V': s += V[c][2] if i and u[i - 1][0] == 'K' else V[c][1]
     return s
 def say(text, sep=' '):
+    if text == 'y': return 'EE', 'इ'          # the word y (there), not the letter
     parts = [w for w in re.split(r'[\s?!.,;:…«»"]+', ipa(text)) if units(w)]
     return sep.join(filter(None, map(english, parts))), sep.join(filter(None, map(nepali, parts)))

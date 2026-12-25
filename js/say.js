@@ -53,9 +53,18 @@ document.addEventListener('click', e => {
 const tokens = fr => fr.split(/\s+/).map(w => w.replace(/^[«"(]+|[»".,!?:;)…]+$/g, '')).filter(w => /\p{L}/u.test(w));
 const EL = { j: 'zh', n: 'n', d: 'd', l: 'l', qu: 'k', s: 's', m: 'm', t: 't' };   // j'habite = zh + habite
 const wordEn = w => { const m = /^(j|n|d|l|qu|s|m|t)['’](.+)$/.exec(w); return phon(w)?.[0] || (m && phon(m[2]) ? EL[m[1]] + phon(m[2])[0] : null); };
-// Words that sound different next to some other words: tous les jours = too, en plus = plüs, dix minutes = dee. was, next: the words around it; next is empty after a comma.
-const beside = (w, was, next) => (w === 'tous' && /^(les|ces|mes|tes|ses|nos|vos|leurs)$/.test(next) ? 'too' : w === 'plus' && was === 'en' ? 'plüs' : (w === 'six' || w === 'dix') && /^[bcdfgjklmnpqrstvwxz]/.test(next) ? (w === 'six' ? 'see' : 'dee') : '');
-const byWord = fr => { const raw = fr.toLowerCase().split(/\s+/).filter(w => /\p{L}/u.test(w)); const p = tokens(fr.toLowerCase()).map((w, i, T) => { const x = beside(w, T[i - 1], raw[i] === w ? T[i + 1] || '' : '') || wordEn(w); return x && !x.includes('-') ? x.toLowerCase() : x; }); return p.length && p.every(Boolean) ? p.join(' ') : ''; };
+// Words that sound different next to some other words: tous les jours = too, en plus = plüs, dix minutes = dee, neuf heures = nuhv, les amis = layz. was, next: the words around it; next is empty after a comma.
+// The last letter is heard in front of a vowel, but never before et, ou, onze, oui or an "aspirated" h. The same lists are in tools/phon_join.py.
+const LINK = Object.fromEntries([['z', 'les des aux ces mes tes ses nos vos leurs nous vous ils elles chers deux trois dans sans chez très plus'], ['n', 'un en on mon ton son'], ['t', 'est quand']].flatMap(([c, L]) => L.split(' ').map(w => [w, c])));
+const ALONE = /^(?:(?:et|ou|onze|onzième|oui|huit|huitième|hiérarchie|hasard|haricots?|héros|haut|haute|hauts|hautes|hauteur|hockey|hamburgers?|honte|hors|halls?|halte|hausse|haine|harcèlement|homards?|housse|huées?|hublot|hibou|hâte)$|handicap|hollandais|hongrois|y(?!eux$|vette$|ves$)\p{L})/u;
+const APART = /^(?:(?:nous|vous|ils|elles|un|on) (?:à|au|aux|en)|(?:ils|elles) aussi|plus (?:à|au|aux|il|elle|on|un|une))$/;
+const linked = (w, next) => /^[aeiouyhàâéèêëîïôûœ]/.test(next) && !ALONE.test(next) && !APART.test(`${w} ${next}`);
+const beside = (w, was, next) => (w === 'tous' && /^(les|ces|mes|tes|ses|nos|vos|leurs)$/.test(next) ? 'too' : w === 'plus' && was === 'en' ? 'plüs' : /^(dix-)?neuf$/.test(w) && /^(heures|ans)$/.test(next) ? (w === 'neuf' ? 'nuhv' : 'deez-NUHV')
+  : (w === 'six' || w === 'dix') && linked(w, next) ? (w === 'six' ? 'seez' : 'deez') : (w === 'six' || w === 'dix') && /^[bcdfgjklmnpqrstvwxz]/.test(next) ? (w === 'six' ? 'see' : 'dee') : '');
+const byWord = fr => {
+  const raw = fr.toLowerCase().split(/\s+/).filter(w => /\p{L}/u.test(w)); const p = tokens(fr.toLowerCase()).map((w, i, T) => { const next = raw[i].endsWith(w) ? T[i + 1] || '' : ''; const x = beside(w, T[i - 1], next) || wordEn(w); return x && (x.includes('-') ? x : x.toLowerCase()) + (LINK[w] && !(w === 'plus' && T[i - 1] === 'en') && linked(w, next) ? LINK[w] : ''); });
+  return p.length && p.every(Boolean) ? p.join(' ') : '';
+};
 export function wordByWord(fr) {
   const t = tokens(fr); if (t.length < 2) return '';
   return `<details class="wbw"><summary>Word by word</summary><div>${t.map(w => { const L = lookup(w); return `<button data-w="${esc(w)}"><b lang="fr">${esc(w)}</b><span>${esc((L.en || '').split(/[,(;]/)[0].trim() || '–')}</span></button>`; }).join('')}</div></details>`;

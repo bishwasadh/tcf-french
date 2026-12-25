@@ -46,7 +46,7 @@ Put your team name behind a task when you take it. Report what you changed and w
 - FREE: second read of the story, `tools/stories-src.txt`.
 - FREE: second read of `tools/ask-src.txt` and `tools/themes-src.txt`: is each question natural in Québec, and is only one answer right?
 - FREE: second read of the grammar lessons, `tools/grammar-src.txt`, part by part.
-- FREE: look for wrong sound lines in `data/v2/phon.json` where words change next to others (like "tous les jours"). Repair them in the tools (`tools/phon.py`, `tools/phon_join.py`), not in the built file.
+- TAKEN by Project, 2026-12-25: look for wrong sound lines in `data/v2/phon.json` where words change next to others (like "tous les jours"). Repair them in the tools (`tools/phon.py`, `tools/phon_join.py`), not in the built file.
 - FREE: Nepali meanings for the dictionary words that have none (`tools/nepali-src.txt`, then `tools/build_dict.py`), most common words first, about 300 at a time.
 
 After a change in a source file run its build tool, and don't change ids: they are saved progress. A changed French sentence loses its own voice clip, so change one only when it is really wrong, and list it here.
