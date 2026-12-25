@@ -67,7 +67,7 @@ function appItems() {
   const add = (name, more, href, ico, k, sub, after) => out.push({ name, more, href, ico, k, sub, after });
   zeroLessons().forEach((l, i) => add(l.title, l.items.map(x => `${x.fr} ${x.en}`).join(' '), '#/zero/' + l.id, '🔤', 'grammar', `Beginner course, lesson ${i + 1}`));
   middleLessons().forEach((l, i) => add(l.title, `${l.can} ` + l.items.map(x => `${x.fr} ${x.en}`).join(' '), '#/middle/' + l.id, '🏙️', 'grammar', `Everyday lesson ${i + 1}`));
-  (C.v2.grammar?.lessons || []).forEach(l => add(l.title_en || l.title, `${l.title} ${l.explain}`, '#/lesson/' + l.id, '📐', 'grammar', `Grammar lesson, ${l.lvl}`));
+  (C.v2.grammar?.lessons || []).forEach(l => add(l.title_en || l.title, `${l.title} ${l.explain.replace(/\*/g, '')}`, '#/lesson/' + l.id, '📐', 'grammar', `Grammar lesson, ${l.lvl}`));
   (C.v2.blocks?.blocks || []).forEach(b => add(b.title, b.f.map(f => f.join(' ')).join(' ') + ' ' + b.p.map(p => p.join(' ')).join(' '), '#/build/' + b.id, '🔗', 'grammar', 'Build sentences', b.after));
   (C.v2.scenes?.scenes || []).forEach(s => add(s.title, s.where + ' ' + s.lines.map(l => `${l.fr} ${l.en}`).join(' '), '#/scene/' + s.id, '💬', 'listening', 'Scene', s.after));
   (C.v2['question-bank']?.topics || []).forEach(t => add(t.en, t.topic, `#/questions/${t.id}/task2`, '🗣️', 'speaking', 'Speaking questions'));

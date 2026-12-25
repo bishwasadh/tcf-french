@@ -1,5 +1,12 @@
 # TCF French — status (Dec 21, 2026)
 
+## v5.13.0 (2026-12-25): new grammar lessons
+- 96 lessons (62 before) in seven parts, in the order of Québec's own French course, from A1 to B1, with one part on how people talk in Québec. Each: the reason in simple words (French in colour, sometimes the same idea in Nepali), small pieces to tap, 5 examples with sound and "Play all, and repeat", then 6 to 8 questions, one per screen. A wrong one comes back once.
+- Source `tools/grammar-src.txt` (format at the top), then `tools/build_grammar.py` and `tools/build_phon.py`. Code `js/grammar.js`. `tools/v2/grammar.py` is gone. New ids g63 to g96; the old ids and saved results stay.
+- 12 lessons are stops on the road (4th field in the source = after which course lesson).
+- `tools/voices/make_clips.py` also makes the grammar sentences. Until those clips are in, the device voice says them.
+- Test: `tools/tests/grammar.py`. No French teacher has checked the lessons, and no person has checked the Nepali.
+
 ## v5.12.0 (2026-12-25): the app moves
 Asked for by the owner with a video about animation tools (GSAP, Lenis, React Bits). None of them is used: the browser does the same without a download, and stays smooth on a phone.
 - The road can be dragged (`ride()` in `js/road.js`): `pos` is the stop in front of you, with decimals. `place()` puts stops, trees and labels along the curve. A finished stop starts a ride to the next one, and sparks fly to the new windows. The round arrow brings you back to your stop.
