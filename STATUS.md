@@ -2,6 +2,12 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.50.0 (2026-12-25): better meanings in the dictionary, three small repairs
+- **Dictionary.** Of the 6,900 rarer words, which come from Wiktionary, the 3,300 most common now have a Nepali meaning (they had none), and about 1,480 a new English one, because Wiktionary often names a rare meaning first: *gendarme* was "firebug", *fiancée* "a large yellow underwing", *usure* "usury", *abonné* "plagued". Very rude words say so. Source `tools/rare-src.txt`, tool `tools/dict_rare.py` (no sound engine needed), test `dictionary.mjs`. The page of a word says whether its meaning is from Wiktionary or written by AI. No person has checked them yet. No word was taken out.
+- **Ask and get answers:** "rendez-vous" no longer counts as saying *vous*; at the end of a talk the page stays at the goodbye instead of jumping to the top.
+- **Keys:** in a mock test the left arrow does nothing any more; only the numbers work there.
+- No lesson, page or saved progress was changed.
+
 ## v5.49.0 (2026-12-25): one sound repaired
 - The man's long "i" (lesson 1) could be heard as u, so it is out. The real person says it until a clearer one is made.
 - `tools/check.py` now also checks that every clip in `voices.json` is there.
