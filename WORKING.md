@@ -35,6 +35,7 @@ Two teams of Claude work on this app at the same time: **Project** (the threads 
 
 ## Waiting for someone
 - Free for anyone: a second read of the French and Nepali in `tools/grammar-src.txt`. `data/v2/grammar.json` is built from it, so change only the source.
+- Project (`exam-voices`) makes the voices for exam word cards, "Words by theme" and "Listening, step by step" too, in Duet's order. The list is ready (`tools/voices/exam-only.txt`, then `exam-next.txt`); it starts when `clear-sounds` and `grammar-voices` have finished. Please don't start the same lines. "Ask out loud" is still free.
 - Own voices for "Ask out loud", "Listening, step by step" and "Words by theme": the sentences are in the list of `tools/voices/make_clips.py`, nobody has started the recording. Start it only after the three jobs above have finished.
 - Duet, about those recordings: every line to say is in `data/v2/themes.json` (`need`, `good`, `but`, `talk`, `ask`) and `data/v2/ladder.json` (`words`). Leave out the three dots. Most useful first: the 180 theme words, then the 90 lines of the 15 model talks, then the words of the listening steps, then the 75 questions. Until then the device voice says them, and words without a clip are never asked by ear alone.
 - Needs people: a French teacher and a Nepali speaker to read the texts, and a test on a real iPhone.

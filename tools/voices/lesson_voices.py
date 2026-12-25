@@ -1,4 +1,4 @@
-"""Lets speak() use the clips of the everyday lessons' words and sentences: adds them to data/v2/voices.json (woman and man).
+"""Lets speak() use the clips of the everyday lessons, exam word cards, listening steps and themes: adds them to data/v2/voices.json (woman and man).
 The clips stay in data/voice/exam, where exam_clips.py packs them; voices.json points to them with ../exam/.
 Short words (up to 13 letters) must also pass check.py, because the recogniser guesses the word it expects. Never replaces a clip.
 Run after exam-voices.json changes: python3 tools/voices/lesson_voices.py   (needs torch transformers scipy piper-tts huggingface_hub ffmpeg)"""
@@ -7,7 +7,7 @@ H = os.path.dirname(os.path.abspath(__file__)); R = os.path.dirname(os.path.dirn
 from exam_cast import items, key
 P = os.path.join(R, 'data/v2/voices.json'); V = json.load(open(P, encoding='utf-8')); X = json.load(open(os.path.join(R, 'data/v2/exam-voices.json'), encoding='utf-8'))
 for v in 'wm': V[v]['files'] = {t: n for t, n in V[v]['files'].items() if not n.startswith('../exam/') or n[8:] in set(X['clips'].values())}
-new = [(v, t, X['clips'][key(v, t)]) for x in items() if re.fullmatch(r'm\d\d-[wm]|xw-[wm]\d+', x['id']) for v, t in ((s.lower(), t) for s, t in x['lines']) if t not in V[v]['files'] and key(v, t) in X['clips']]
+new = [(v, t, X['clips'][key(v, t)]) for x in items() if re.fullmatch(r'(m\d\d|xw|th|la|tq)-[wm]', x['id']) for v, t in ((s.lower(), t) for s, t in x['lines']) if t not in V[v]['files'] and key(v, t) in X['clips']]
 S = [n for n in new if len(n[1]) <= 13]; good = [n for n in new if len(n[1]) > 13]; bad = []
 if S:
     import check
