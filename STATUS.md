@@ -1,10 +1,20 @@
 # TCF French — status (Dec 21, 2026)
 
+**Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
+
 ## v5.26.0 (2026-12-25): sound lines of words next to each other
 - "How to say it" now links words the way people say them: les amis = layz, quand on = kahnt, neuf heures = nuhv, dix heures = deez. Before, the English line never did, and 32 Devanagari lines missed it ("les habitants", "mon ami"). Nothing is linked over a comma, nor before et, ou, onze, huit or haut.
 - "vas-y" and "allons-y" ended in "GREHK" (y read as the name of the letter), "y" in the dictionary too. "dort-il", "court-il", "part-il", "sert-on", "sent-il", "vient-il" have their t.
 - The rule is in `js/say.js` (English) and `tools/phon_join.py` (Devanagari); the two lists must stay the same. Test: `tools/tests/fast/links.mjs`. Not checked by a French teacher.
 - Nine exam word cards have a new example, because the old one showed another meaning (casque, œuvre, arrivée, vide, risque, lieu, court, revenir, consulter). They are in `OWN` in `tools/build_exam_words.py`.
+
+## v5.25.1 (2026-12-25): small repairs in the feedback
+After trying 5.23.0 on the live page with the real LanguageTool service.
+- "achete" becomes achète or acheté by its place in the sentence (`accented()` in `js/marking.js`), and "Premierement," at the start of a sentence is no longer taken for a name.
+- When the second look at a text changes a word again (tu veut, tu veux, que tu veuilles), the list shows the last form and its reason, the same as in the corrected text.
+- Names in the last line of a message are left alone.
+- Me, Speech checker: get it there too, and "Test it" lets the app's own voice speak into it, so it can be tried without a microphone.
+- Test: `tools/tests/fast/marking.mjs`.
 
 ## v5.25.0 (2026-12-25): long texts
 - "Long texts" (`js/long.js`, `#/long`, Library > Listen and read): 24 reading texts as long as the ones in the exam, 8 at B1 (about 180 words), 8 at B2 (250), 5 at C1 (340) and 3 at C2 (350). Until now the longest text in the app had 59 words, while the exam gives 60 minutes for 39 questions. Six words first, then the question, then the text, then four answers. After the choice every answer says why it is right or wrong, and the proof is marked in the text. The reasons name the trap ("Word trap", "Too strong", "True, but not the question", "Wrong person"), and the list page explains them.
@@ -14,8 +24,6 @@
 - 534 more words with a meaning for the tap dictionary (`tools/glossary-src.txt`, last part): every word of the long texts except names.
 - "Ask out loud" fills the whole screen now, so its buttons are always in reach and an update never restarts a set; the other ways to ask are folded. The short timed test no longer says that you can't go back in the exam: in reading you can.
 - Test: `tools/tests/fast/long.mjs`.
-
-**Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
 ## v5.24.0 (2026-12-25): more own voices
 - 463 of 500 listening questions now play our own clips (were 441). The other 37 stay with the device voice as a whole.
