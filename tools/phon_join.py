@@ -13,7 +13,7 @@ def linked(rest):
     "rest = the text from a word on. True when its last letter is heard in the next word: only a space between them, and a vowel next."
     m = re.match(r"[^\W\d_]+ ([aeiouyhàâéèêëîïôûœ].*)", rest); return bool(m) and not ALONE.match(m[1]) and not APART.match(rest)
 MORE = {'brisé': ['bree-ZAY', 'ब्रिज़े'], 'climatique': ['klee-mah-TEEK', 'क्लिमातिक्'], 'malades': ['mah-LAHD', 'मालाद्'], 'occupés': ['oh-kü-PAY', 'ओक्युपे'], 'officielles': ['oh-fee-SYEHL', 'ओफिस्येल्'],
-        'rangent': ['RAHNZH', 'राँझ़्'], 'sous-titres': ['soo-TEETR', 'सुतित्र्'], 'souvient': ['soo-VYAN', 'सुभ्येँ'], 'transporte': ['trahns-POHRT', 'त्राँस्पोर्‍त्']}             # words that neither list has: English style, Devanagari
+        'rangent': ['RAHNZH', 'राँझ़्'], 'sous-titres': ['soo-TEETR', 'सुतित्र्'], 'souvient': ['soo-VYAN', 'सुभ्येँ'], 'm': ['EHM', 'एम्'], 's': ['EHS', 'एस्'], 'tcf': ['tay-say-EHF', 'तेसेएफ्'], 'transporte': ['trahns-POHRT', 'त्राँस्पोर्‍त्']}             # words that neither list has: English style, Devanagari
 def glue(con, ne):
     "A consonant in front of a word: before a vowel it carries the vowel sign."
     return con + SIGN[ne[0]] + ne[1:] if ne and ne[0] in SIGN else con + '्' + ne if ne else con

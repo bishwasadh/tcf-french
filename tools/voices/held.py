@@ -1,14 +1,15 @@
 """Single sounds and tricky letter names, spoken long by the voice itself (stretching a short clip sounds robotic).
   python held.py WORKDIR --voice w --part 1/6 --minutes 30     (on GitHub: workflow voice-held.yml)
 Keeps the best takes of each sound as WORKDIR/<voice>_<sound>_<n>.wav with a list held-*.json. pick_held.py puts the chosen ones in the app."""
-import argparse, json, os, sys, time
+import argparse, json, os, subprocess, sys, time
 import numpy as np, parselmouth as pm, soundfile as sf
 ap = argparse.ArgumentParser(); ap.add_argument('work'); ap.add_argument('--voice'); ap.add_argument('--part', default='1/1'); ap.add_argument('--minutes', type=float, default=30)
 ap.add_argument('--only', help='some sounds: ou,an,on'); A = ap.parse_args(); v = A.voice; me, of = map(int, A.part.split('/')); os.makedirs(A.work, exist_ok=True); H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 import check; from check import *
 from voxcpm import VoxCPM
 TB = {k: list(x) for k, x in VOWELS.items()}; TB.update({'oi': ['wa'], 'gé': [NFD('ʒe')], 'ji': ['ʒi'], 'ache': [NFD('aʃ')], 'erre': [NFD('ɛʁ')], 'ku': ['ky'], 'bé': ['be'], 'ka': ['ka'], 'wou': ['wu'], 'té': ['te']}); W = Words(TB)
-V = json.load(open(os.path.join(R, 'data/v2/voices.json'), encoding='utf-8')); LOST = {'eau': ['Eau...', "L'eau... l'eau... eau...", 'Ô...'], 'est': ['Est...', 'Haie...', 'Ait...'], 'nain': ['Un nain... un nain...', 'Nain...'], 'tu': ['Tu...', 'Tu vas... tu...', 'Tue...'], 'œufs': ['Eux...', 'Deux... œufs...'], 'es': ['Est...', 'Haie...']}
+V = json.load(open(os.path.join(R, 'data/v2/voices.json'), encoding='utf-8')); LOST = {'eau': ['Eau...', "L'eau... l'eau... eau...", 'Ô...'], 'est': ['Est...', 'Haie...', 'Ait...'], 'nain': ['Un nain... un nain...', 'Nain...'], 'tu': ['Tu...', 'Tu vas... tu...', 'Tue...'], 'œufs': ['Eux...', 'Deux... œufs...'], 'es': ['Est...', 'Haie...'], 'peu': ['Peu... peu...', 'Un peu... un peu...', 'Peu.']}
+MORE = {'ou': ['Où... où...', 'Hou !', 'Houx... houx...'], 'eu': ['Eux... eux...', 'Euh... euh...', 'Œufs... œufs...'], 'o': ['Oh... oh...', 'Eau... eau...', 'Haut... haut...'], 'u': ['Eu... eu...', 'Hue ! Hue !', 'U... u...'], 'i': ['Y... y...', 'Hi ! Hi !', 'I... i...'], 'an': ['An... an...', 'En... en...', 'Hans... an...'], 'on': ['On... on...', 'Ont... ont...', 'Hon... hon...']}   # plain words, said after a slowed copy of the speaker
 WW = Words({k: sounds(k) for k in {*[k for x in 'wm' for k in V[x]['files'] if short(k)], *LOST}})
 # Texts with the letter written many times are the ones the voice holds; plain words come out short.
 T = {'é': ['Éééééé...', 'Ééééé, éééé...', 'Hééééé...'], 'ou': ['Ouuuuuu...', 'Ouuuu, ouuuu...', 'Houuuuu...', 'Oouuuu...'], 'an': ['Aaaaan...', 'Aaaan, aaaan...', 'Eeeennn...', 'Haaaan...', 'Annn, annn...'], 'on': ['Oooonn...', 'Ooonn, ooonn...', 'Hooonn...', 'Onnnn...', 'Oooooon.'],
@@ -24,8 +25,10 @@ MINE = (A.only.split(',') if A.only else list(T))[me - 1::of]
 vox = VoxCPM.from_pretrained('openbmb/VoxCPM2', load_denoiser=False, optimize=False); SR = vox.tts_model.sample_rate; ref = os.path.join(H, 'ref', v); PT = open(ref + '.txt', encoding='utf-8').read()
 def say(t, n):
     torch.manual_seed(5000 + 1000 * me + n); k = dict(cfg_value=(2.0, 2.6)[n % 2], inference_timesteps=14, max_len=30, retry_badcase=False)
-    if n % 4 >= 2: return np.asarray(vox.generate(text='(very slow and clear, holding the vowel)' + t, reference_wav_path=ref + '.wav', **k), dtype=float)
+    if n % 4 == 2: return np.asarray(vox.generate(text='(very slow and clear, holding the vowel)' + t, reference_wav_path=ref + '.wav', **k), dtype=float)
+    if n % 4 == 3: return np.asarray(vox.generate(text=t, prompt_wav_path=slow, prompt_text=PT, reference_wav_path=ref + '.wav', **k), dtype=float)      # follows the pace of the slowed copy
     return np.asarray(vox.generate(text=t, prompt_wav_path=ref + '.wav', prompt_text=PT, reference_wav_path=ref + '.wav', **k), dtype=float)
+slow = os.path.join(A.work, 'slow.wav'); subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', ref + '.wav', '-af', 'atempo=0.6', slow], check=True)
 def pieces(a):
     f = SR // 100; e = 20 * np.log10(np.sqrt((a[:len(a) // f * f].reshape(-1, f) ** 2).mean(1) + 1e-12)); on = np.where(e > e.max() - 36)[0]
     return [(a[max(0, (c[0] - 3) * f):(c[-1] + 12) * f], c[-1] < len(e) - 3) for c in np.split(on, np.where(np.diff(on) > 16)[0] + 1) if c[-1] - c[0] >= 25]
@@ -33,7 +36,7 @@ def worth(k, r): return min(r['margin'], 5) + .5 * max(r['fit'], -12) + 4 * min(
 rep = {k: [] for k in MINE}; t0 = time.time(); n = 0
 while time.time() - t0 < A.minutes * 60:
     for k in MINE:
-        L = T[k]
+        L = MORE[k] if n % 4 == 3 and k in MORE else T[k]
         for a, whole in pieces(say(' '.join([L[n // 2 % len(L)]] * (1 + n % 2 if k in LOST else 1)), n)):
             if not whole or len(a) / SR > 1.7: continue
             r = (WW if k in LOST else W).score(a, SR, k); r.update(sec=round(len(a) / SR, 2), text=L[n // 2 % len(L)], n=n)

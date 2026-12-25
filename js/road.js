@@ -6,7 +6,7 @@ import { state, today, dayRec } from './store.js';
 import { C } from './content.js';
 import { $, esc, render } from './ui.js';
 import { icon } from './icons.js';
-import { stopPicture, stopSpec } from './art.js';
+import { stopPicture, stopSpec, deckPicture } from './art.js';
 import { art, stopPic, mark, ring } from './social.js';
 import { speak, stop } from './speech.js';
 import { zeroLessons, fromZero, stage } from './path.js';
@@ -16,7 +16,7 @@ import { trickyDone } from './tricky.js';
 import { middleLessons, middleParts } from './middle.js';
 
 export const DAY = 3;                                     // stops that make a full day
-const KIND = { lesson: ['letters', 'Lesson, about 8 min'], words: ['cards', 'Your words, about 5 min'], build: ['pieces', 'Build sentences, 6 min'], scene: ['talk', 'A real scene, 6 min'], text: ['pen', 'Your own text, 5 min'], pairs: ['ear', 'Hear the difference, 3 min'], chart: ['sound', 'Hear a letter, tap it, 4 min'], tricky: ['loop', 'Daily drill, about 2 min'], listen: ['head', 'Listen in three steps, 5 min'], grammar: ['rule', 'Grammar, 6 min'], ask: ['mic', 'Ask out loud, 4 min'] };
+const KIND = { lesson: ['letters', 'Lesson, about 8 min'], words: ['cards', 'Your words, about 5 min'], build: ['pieces', 'Build sentences, 6 min'], scene: ['talk', 'A real scene, 6 min'], text: ['pen', 'Your own text, 5 min'], about: ['person', 'Your own answer, 10 min'], pairs: ['ear', 'Hear the difference, 3 min'], chart: ['sound', 'Hear a letter, tap it, 4 min'], tricky: ['loop', 'Daily drill, about 2 min'], listen: ['head', 'Listen in three steps, 5 min'], reads: ['target', 'Read like in the exam, 6 min'], grammar: ['rule', 'Grammar, 6 min'], ask: ['mic', 'Ask out loud, 4 min'] };
 const UNIT = l => l.unit.replace(/^\d+\. /, '');
 
 // ---------- The order ----------
@@ -30,8 +30,10 @@ export function allStops() {
     for (const b of C.v2.blocks?.blocks || []) if (b.after === l.id) add('build', b.id, b.title, '#/build/' + b.id, state.build[b.id]?.date, l);
     for (const g of C.v2.grammar?.lessons || []) if (g.after === l.id) add('grammar', g.id, g.title_en, '#/lesson/' + g.id, state.grammar[g.id]?.date, l);
     for (const c of C.v2.ladder?.climbs || []) if (c.after === l.id) add('listen', c.id, c.title, '#/ladder/' + c.id, state.zero[c.id]?.date, l);
+    for (const r of C.v2.readsteps?.steps || []) if (r.after === l.id) add('reads', r.id, r.title, '#/reads/' + r.id, state.zero[r.id]?.date, l);
     for (const s of C.v2.scenes?.scenes || []) if (s.after === l.id) add('scene', s.id, s.title, '#/scene/' + s.id, state.scenes[s.id]?.date, l);
     for (const a of C.v2.ask?.sets || []) if (a.after === l.id) add('ask', a.id, a.title, '#/ask/' + a.id, roundsOf('ask').filter(r => r.id === a.id).pop()?.date, l);
+    for (const a of C.v2.about?.topics || []) if (a.after === l.id) add('about', a.id, a.title_en, '#/about/' + a.id, state.zero[a.id]?.date, l);
     for (const t of C.v2['first-texts']?.texts || []) if (t.after === l.id) add('text', t.id, t.title, '#/firsttext/' + t.id, texts[t.id], l);
   }
   return out;
@@ -41,8 +43,8 @@ export function nextStop(all = allStops()) {
   const last = all.reduce((a, s, i) => (s.done ? i : a), -1);
   return all.slice(last + 1).find(s => !s.done) || all.find(s => !s.done) || null;
 }
-let waiting = () => 0;                                   // how many word cards wait today (app.js knows)
-export const countWords = fn => { waiting = fn; };
+let waiting = () => 0, waitingWords = () => [];          // how many word cards wait today, and which (app.js knows)
+export const countWords = (fn, list) => { waiting = fn; waitingWords = list; };
 // What to do now, and what follows. First something new, then the daily things (words, the letter drill), then on along the road.
 function ahead(all) {
   const s = nextStop(all), rest = all.slice(all.indexOf(s) + 1).filter(x => !x.done); if (!s) return { cur: null, next: [], at: null };
@@ -125,7 +127,7 @@ export function screenHome({ plan, firstTime, onKnow, notice }) {
   const item = s => `<li><a class="zrow ${s.done ? 'did' : ''}" href="${s.href}">${stopPic(s, mark(s.done))}<span class="grow">${esc(s.title)}<span class="small muted sub">${esc(s.done ? 'Done' : s.sub || KIND[s.kind]?.[1] || '')}</span></span></a></li>`;
   render('TCF French', `<div class="home">${stories(where.name, today, was !== null && was !== String(key))}
     <article class="post"><div class="who"><a class="thumb" href="${where.href}" aria-label="${esc(where.name)}">${where.face.replace(/^<span class="thumb ">|<\/span>$/g, '')}</a><div><b>${esc(where.name)}</b><small>${esc(where.sub)}</small></div><a class="more" href="${where.href}">See all</a></div>
-      <a class="pic" id="goPic" href="${cur.href}" aria-label="${esc(cur.title)}">${stopPicture(cur, { foot: true })}${OUTSIDE.has(spec[0]) ? snowfall() : ''}</a>
+      <a class="pic" id="goPic" href="${cur.href}" aria-label="${esc(cur.title)}">${(cur.kind === 'words' && deckPicture(waitingWords(), { foot: true })) || stopPicture(cur, { foot: true })}${OUTSIDE.has(spec[0]) ? snowfall() : ''}</a>
       <div class="txt">${word ? `<b class="pword ${word.length > 12 ? 'long' : ''}" lang="fr">${esc(word)}</b>` : ''}<h2>${esc(cur.title)}</h2><p>${esc(small)}</p></div>
       <div class="act"><a class="btn primary" id="goNow" href="${cur.href}">${/^Carry on/.test(small) ? 'Carry on' : cur.kind === 'feed' ? 'Open the Feed' : 'Start'}</a>${word ? `<button id="hearWord" aria-label="Listen to ${esc(word)}">${icon('sound')}</button>` : ''}</div>
       ${firstTime ? '<p class="txt small"><a href="#" id="notZero">I already know some French</a></p>' : ''}${notice || ''}</article>

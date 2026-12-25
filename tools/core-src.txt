@@ -1,0 +1,992 @@
+# Words for NCLC 5 that no lesson teaches. One line: French | English | example with the word in [brackets] | English of the example | note (may be missing)
+# A line that starts with "= " opens a set list: = id | name | what you can do with it. Four sets of eight words each. Then: python3 tools/build_core.py
+= co01 | Joining ideas | Say but, because and so
+mais | but | Je veux venir, [mais] je travaille. | I want to come, but I'm working.
+parce que | because | Je reste ici [parce que] je suis malade. | I'm staying here because I'm sick.
+si | if | [Si] tu veux, on peut partir. | If you want, we can leave.
+car | because (more formal) | Le parc est fermé, [car] il neige trop. | The park is closed, because it is snowing too much.
+c'est pourquoi | that is why | Il pleut, [c'est pourquoi] je prends le bus. | It's raining, that is why I take the bus.
+cependant | however | L'hôtel est beau. [Cependant], il est cher. | The hotel is beautiful. However, it is expensive.
+sinon | otherwise, or else | Pars maintenant, [sinon] tu vas être en retard. | Leave now, or else you'll be late.
+lorsque | when | [Lorsque] j'arrive, tout le monde dort. | When I arrive, everybody is asleep.
+encore | still, again | Il est midi et tu dors [encore] ! | It's noon and you are still sleeping!
+même si | even if, even though | Je marche [même si] c'est loin. | I walk even though it's far.
+ni | neither, nor | Je ne bois [ni] café ni thé. | I drink neither coffee nor tea.
+en effet | indeed, that's right | Tu es fatigué ? [En effet], j'ai mal dormi. | You're tired? Indeed, I slept badly.
+au contraire | on the contrary | Je ne suis pas triste, [au contraire] ! | I'm not sad, on the contrary!
+grâce à | thanks to | J'ai trouvé un emploi [grâce à] ma voisine. | I found a job thanks to my neighbour.
+à part | apart from | [À part] lui, tout le monde est là. | Apart from him, everybody is here.
+afin de | in order to | Je note tout [afin de] ne rien oublier. | I write everything down in order to forget nothing.
+ainsi | in this way, thus | Prends le métro, tu vas arriver plus vite [ainsi]. | Take the metro, you'll get there faster that way.
+notamment | especially, for example | J'aime les fruits, [notamment] les pommes. | I like fruit, especially apples.
+en revanche | on the other hand | Il parle bien. [En revanche], il écrit mal. | He speaks well. On the other hand, he writes badly.
+de plus | moreover, what is more | C'est petit. [De plus], c'est bruyant. | It's small. What is more, it's noisy.
+enfin | finally, at last | Le printemps est [enfin] arrivé ! | Spring has finally arrived!
+autrement | differently, otherwise | Il faut faire [autrement]. | We have to do it differently.
+puisque | since, as | [Puisque] tu es là, aide-moi. | Since you're here, help me.
+tandis que | while, whereas | Elle travaille [tandis que] lui, il dort. | She works while he sleeps.
+peut-être | maybe | Il va [peut-être] neiger ce soir. | It may snow tonight.
+bien sûr | of course | Tu viens ? [Bien sûr] ! | Are you coming? Of course!
+justement | exactly, as it happens | Je voulais [justement] te parler. | As it happens, I wanted to talk to you.
+vers | towards; around (a time) | Je finis [vers] cinq heures. | I finish around five o'clock.
+sauf | except | C'est ouvert tous les jours, [sauf] le lundi. | It's open every day except Monday.
+selon moi | in my opinion | [Selon moi], c'est une bonne idée. | In my opinion, it's a good idea.
+quant à | as for | [Quant à] moi, je reste à la maison. | As for me, I'm staying home.
+tant que | as long as | Je reste ici [tant que] tu as besoin de moi. | I'll stay here as long as you need me.
+= co02 | Time and place | Say when, how often and where exactly
+chez | at the home of, at | Ce soir, on mange [chez] mes parents. | Tonight we're eating at my parents' home.
+un mois | a month | Le cours dure un [mois]. | The course lasts a month.
+un siècle | a century | Cette maison a un [siècle]. | This house is a century old.
+le printemps | spring | Au [printemps], la neige part. | In spring, the snow goes away.
+le lendemain | the next day | [Le lendemain], elle est partie à Québec. | The next day, she left for Québec City.
+la veille | the day before | [La veille] de l'examen, je me repose. | The day before the exam, I rest.
+une soirée | an evening; a party | On a passé une belle [soirée]. | We spent a lovely evening.
+un retour | a return, a way back | Je t'appelle à mon [retour]. | I'll call you when I get back.
+un départ | a departure | Le [départ] est à huit heures. | The departure is at eight o'clock.
+autrefois | in the past, long ago | [Autrefois], il y avait une ferme ici. | Long ago, there was a farm here.
+parfois | sometimes | Je travaille [parfois] le samedi. | I sometimes work on Saturdays.
+rarement | rarely | Il mange [rarement] au restaurant. | He rarely eats at the restaurant.
+actuellement | at the moment, currently | [Actuellement], je cherche un logement. | At the moment, I'm looking for a place to live. | Not "actually".
+un instant | a moment, an instant | Attendez un [instant], s'il vous plaît. | Wait a moment, please.
+une durée | a length of time | Quelle est la [durée] du voyage ? | How long is the trip?
+suivant | next, following | Au [suivant], s'il vous plaît ! | Next, please!
+ailleurs | somewhere else | C'est complet, il faut chercher [ailleurs]. | It's full, we have to look somewhere else.
+autour de | around | Il y a des arbres [autour de] la maison. | There are trees around the house.
+au milieu de | in the middle of | La table est [au milieu de] la cuisine. | The table is in the middle of the kitchen.
+au bout de | at the end of | La poste est [au bout de] la rue. | The post office is at the end of the street.
+au fond de | at the back of, at the bottom of | Les toilettes sont [au fond de] la salle. | The washrooms are at the back of the room.
+en haut | upstairs, at the top | Ma chambre est [en haut]. | My bedroom is upstairs.
+partout | everywhere | Il y a de la neige [partout]. | There is snow everywhere.
+nulle part | nowhere | Je ne trouve mes clés [nulle part]. | I can't find my keys anywhere.
+le sud | the south | Ils passent l'hiver dans [le sud]. | They spend the winter in the south.
+l'est | the east | Elle habite dans [l'est] de la ville. | She lives in the east of the city.
+l'ouest | the west | Le vent vient de [l'ouest]. | The wind comes from the west.
+un étranger | a foreigner; à l'étranger = abroad | Il travaille à l'[étranger]. | He works abroad.
+une île | an island | Montréal est une [île]. | Montréal is an island.
+un chemin | a path, a way | Je connais un [chemin] plus court. | I know a shorter way.
+une étape | a step, a stage | La première [étape], c'est le formulaire. | The first step is the form.
+tout à coup | suddenly | [Tout à coup], la lumière s'est éteinte. | Suddenly, the light went out.
+= co03 | The body and health | Say what hurts and what the doctor told you
+le corps | the body | Le sport est bon pour [le corps]. | Sport is good for the body.
+une bouche | a mouth | Ouvrez la [bouche], s'il vous plaît. | Open your mouth, please.
+un nez | a nose | J'ai le [nez] bouché. | My nose is blocked.
+une oreille | an ear | L'enfant a mal à une [oreille]. | The child has an ear ache.
+une dent | a tooth | Je me brosse les [dents] deux fois par jour. | I brush my teeth twice a day.
+un cheveu | a hair; des cheveux = hair | Elle a les [cheveux] longs. | She has long hair.
+un visage | a face | Il a le [visage] tout rouge. | His face is all red.
+un cœur | a heart | Son [cœur] bat trop vite. | Her heart is beating too fast.
+un bras | an arm | Elle porte le bébé dans ses [bras]. | She carries the baby in her arms.
+une jambe | a leg | Il s'est cassé la [jambe]. | He broke his leg.
+une épaule | a shoulder | J'ai mal à l'[épaule] droite. | My right shoulder hurts.
+un doigt | a finger | Je me suis coupé le [doigt]. | I cut my finger.
+un estomac | a stomach | Je prends ce médicament pour l'[estomac]. | I take this medicine for my stomach.
+la peau | skin | J'ai [la peau] sèche en hiver. | I have dry skin in winter.
+le sang | blood | On va faire une prise de [sang]. | We're going to do a blood test.
+un poids | a weight | Il a perdu du [poids]. | He has lost weight.
+une blessure | an injury, a wound | La [blessure] n'est pas grave. | The injury is not serious.
+un spécialiste | a specialist | Le [spécialiste] soigne les genoux et le dos. | The specialist treats knees and backs.
+un soin | care, a treatment | Les [soins] sont gratuits ici. | Care is free here.
+soigner | to treat, to look after | Une infirmière va vous [soigner]. | A nurse will treat you.
+un vaccin | a vaccine | Il y a un [vaccin] contre la grippe. | There is a vaccine against the flu.
+une température | a temperature; a fever | Prends sa [température], il a chaud. | Take his temperature, he is hot.
+souffrir | to suffer, to be in pain | Elle [souffre] beaucoup du dos. | Her back hurts her a lot.
+respiratoire | respiratory, of breathing | Il a un problème [respiratoire]. | He has a breathing problem.
+enceinte | pregnant | Ma sœur est [enceinte] de six mois. | My sister is six months pregnant.
+épuisé | exhausted; sold out | Après le travail, je suis [épuisé]. | After work, I'm exhausted.
+en forme | fit, in good shape | Elle court pour rester [en forme]. | She runs to stay in shape.
+dentaire | dental | L'assurance [dentaire] est comprise. | Dental insurance is included.
+fumer | to smoke | Il est interdit de [fumer] ici. | Smoking is not allowed here.
+grossir | to put on weight | J'ai [grossi] pendant les fêtes. | I put on weight over the holidays.
+un régime | a diet | Le médecin lui a donné un [régime] sans sel. | The doctor gave him a diet without salt.
+le bien-être | well-being | Marcher, c'est bon pour [le bien-être]. | Walking is good for your well-being.
+= co04 | Feelings and character | Say how you feel and what people are like
+content | happy, pleased | Je suis [content] de te voir. | I'm happy to see you. | A woman says contente.
+triste | sad | Pourquoi es-tu [triste] ? | Why are you sad?
+fâché | angry, upset | Elle est [fâchée] contre moi. | She is angry with me.
+inquiet | worried | Je suis [inquiet] pour mon examen. | I'm worried about my exam. | A woman says inquiète.
+déçu | disappointed | Il est [déçu] du résultat. | He is disappointed with the result.
+fier | proud | Je suis [fier] de mon travail. | I'm proud of my work. | A woman says fière.
+désolé | sorry | [Désolé], je suis en retard. | Sorry, I'm late.
+gêné | embarrassed, shy about something | Je suis [gêné] de parler français. | I feel shy about speaking French.
+gentil | kind, nice | Nos voisins sont très [gentils]. | Our neighbours are very kind. | Feminine: gentille.
+poli | polite | Sois [poli] avec les clients. | Be polite to the customers.
+impoli | rude, impolite | C'est [impoli] de crier. | It's rude to shout.
+timide | shy | Mon fils est un peu [timide]. | My son is a little shy.
+drôle | funny | Ce film est vraiment [drôle]. | This film is really funny.
+honnête | honest | Un vendeur [honnête] dit la vérité. | An honest seller tells the truth.
+prudent | careful | Sois [prudent], la route est glissante. | Be careful, the road is slippery.
+curieux | curious | Les enfants sont [curieux] de tout. | Children are curious about everything.
+paresseux | lazy | Le dimanche, je suis [paresseux]. | On Sundays, I'm lazy.
+sérieux | serious, reliable | On cherche quelqu'un de [sérieux]. | We're looking for someone reliable.
+intelligent | clever, intelligent | C'est une question [intelligente]. | That's a clever question.
+fou | crazy | Tu es [fou] de sortir sans manteau ! | You're crazy to go out without a coat! | Feminine: folle.
+la colère | anger | Il parle avec [colère]. | He speaks with anger.
+la joie | joy | Quelle [joie] de vous voir ! | What a joy to see you!
+le bonheur | happiness | L'argent ne fait pas [le bonheur]. | Money doesn't buy happiness.
+un sentiment | a feeling | C'est un [sentiment] étrange. | It's a strange feeling.
+une humeur | a mood | Elle est de bonne [humeur] ce matin. | She is in a good mood this morning.
+un sourire | a smile | Son [sourire] est magnifique. | Her smile is beautiful.
+rire | to laugh | Cette histoire me fait [rire]. | This story makes me laugh.
+pleurer | to cry | Le bébé [pleure] toute la nuit. | The baby cries all night.
+s'inquiéter | to worry | Ne t'[inquiète] pas, tout va bien. | Don't worry, everything is fine.
+avoir honte | to be ashamed | Il n'y a pas de raison d'[avoir honte]. | There is no reason to be ashamed.
+un caractère | a character, a temperament | Elle a un [caractère] fort. | She has a strong character.
+le courage | courage | Il faut du [courage] pour recommencer. | It takes courage to start again.
+= co05 | People and relations | Talk about people, love and family life
+un homme | a man | Un [homme] attend devant la porte. | A man is waiting in front of the door.
+un copain | a friend; a boyfriend | Il joue au hockey avec ses [copains]. | He plays hockey with his friends. | In Québec, chum is very common too.
+une voix | a voice | Elle a une belle [voix]. | She has a beautiful voice.
+un oncle | an uncle | Mon [oncle] vit à Ottawa. | My uncle lives in Ottawa.
+une grand-mère | a grandmother | Ma [grand-mère] fait un bon pain. | My grandmother makes good bread.
+un grand-père | a grandfather | Son [grand-père] était fermier. | His grandfather was a farmer.
+un neveu | a nephew | Mon [neveu] a cinq ans. | My nephew is five.
+une nièce | a niece | Je garde ma [nièce] ce soir. | I'm looking after my niece tonight.
+un couple | a couple | Un jeune [couple] a loué le logement. | A young couple rented the place.
+l'amour | love | C'est une histoire d'[amour]. | It's a love story.
+l'amitié | friendship | L'[amitié] est importante pour moi. | Friendship is important to me.
+célibataire | single, not married | Mon frère est encore [célibataire]. | My brother is still single.
+divorcé | divorced | Ses parents sont [divorcés]. | Her parents are divorced.
+se séparer | to separate, to split up | Ils [se séparent] après dix ans. | They are splitting up after ten years.
+un mariage | a wedding, a marriage | Le [mariage] est dans un grand jardin. | The wedding is in a big garden.
+la jeunesse | youth, young people | Dans sa [jeunesse], elle dansait. | In her youth, she used to dance.
+un adolescent | a teenager | Les [adolescents] dorment beaucoup. | Teenagers sleep a lot.
+un aîné | the oldest child; a senior | Les [aînés] paient moins cher. | Seniors pay less.
+un retraité | a retired person | Des [retraités] marchent dans le parc. | Retired people are walking in the park.
+grandir | to grow up | J'ai [grandi] dans un village. | I grew up in a village.
+vieillir | to get old | Personne n'aime [vieillir]. | Nobody likes getting old.
+mourir | to die | Son chat est [mort] hier. | His cat died yesterday.
+faire connaissance | to get to know someone | On a [fait connaissance] au travail. | We got to know each other at work.
+se disputer | to argue, to have a fight | Ils [se disputent] pour l'argent. | They argue about money.
+remercier | to thank | Je vous [remercie] de votre aide. | Thank you for your help.
+féliciter | to congratulate | On l'a [félicitée] pour son diplôme. | We congratulated her on her diploma.
+saluer | to say hello to, to greet | Il [salue] tout le monde le matin. | He says hello to everybody in the morning.
+embrasser | to kiss, to hug | Elle [embrasse] sa mère. | She kisses her mother.
+raconter | to tell (a story) | [Raconte]-moi ta journée. | Tell me about your day.
+mentir | to lie | Je n'aime pas [mentir]. | I don't like lying.
+une vérité | a truth | Dis-moi la [vérité]. | Tell me the truth.
+un secret | a secret | C'est un [secret], ne dis rien. | It's a secret, don't say anything.
+= co06 | Things at home | Name what is in a home and what breaks
+un mur | a wall | On va peindre les [murs] en blanc. | We're going to paint the walls white.
+un plancher | a floor | Le [plancher] est encore mouillé. | The floor is still wet. | In Québec people say plancher; sol is the general word.
+un plafond | a ceiling | De l'eau coule du [plafond]. | Water is dripping from the ceiling.
+une armoire | a cupboard | Les verres sont dans l'[armoire]. | The glasses are in the cupboard.
+une étagère | a shelf | Mets les livres sur l'[étagère]. | Put the books on the shelf.
+un fauteuil | an armchair | Grand-papa dort dans son [fauteuil]. | Grandpa is sleeping in his armchair.
+un tapis | a rug, a carpet | Le chat dort sur le [tapis]. | The cat sleeps on the rug.
+un rideau | a curtain | Ferme les [rideaux], il y a trop de soleil. | Close the curtains, there is too much sun.
+un miroir | a mirror | Il se regarde dans le [miroir]. | He looks at himself in the mirror.
+une lampe | a lamp | La [lampe] du salon ne marche plus. | The living room lamp doesn't work any more.
+un drap | a bed sheet | Je lave les [draps] chaque semaine. | I wash the sheets every week.
+une serviette | a towel; a napkin | Prends une [serviette] pour la piscine. | Take a towel for the pool.
+un savon | soap | Il n'y a plus de [savon]. | There is no more soap.
+un frigo | a fridge | Le lait est dans le [frigo]. | The milk is in the fridge.
+une poêle | a frying pan | Fais cuire les œufs dans la [poêle]. | Cook the eggs in the frying pan.
+une casserole | a saucepan | Fais bouillir l'eau dans une [casserole]. | Boil the water in a saucepan.
+un couteau | a knife | Attention, ce [couteau] coupe bien. | Careful, this knife is sharp.
+une fourchette | a fork | Il manque une [fourchette] sur la table. | There is a fork missing on the table.
+une cuillère | a spoon | Une [cuillère] de sucre, s'il te plaît. | One spoon of sugar, please.
+une poubelle | a garbage can | La [poubelle] est pleine. | The garbage can is full.
+un robinet | a tap, a faucet | Le [robinet] de la cuisine coule. | The kitchen tap is dripping.
+une serrure | a lock (in a door) | Il faut changer la [serrure]. | The lock has to be changed.
+une sonnette | a doorbell | La [sonnette] ne marche pas, frappez. | The doorbell doesn't work, knock.
+une clôture | a fence | Il y a une [clôture] autour de la cour. | There is a fence around the yard.
+une cour | a yard | Les enfants jouent dans la [cour]. | The children are playing in the yard.
+un balcon | a balcony | On déjeune sur le [balcon]. | We have breakfast on the balcony.
+un plombier | a plumber | Le [plombier] arrive à dix heures. | The plumber is coming at ten.
+un concierge | a janitor, a caretaker | Demande les clés au [concierge]. | Ask the janitor for the keys.
+ranger | to tidy, to put away | [Range] ta chambre, s'il te plaît. | Tidy your room, please.
+balayer | to sweep | Je [balaie] la cuisine après le repas. | I sweep the kitchen after the meal.
+couler | to leak, to run (water) | L'eau [coule] depuis hier. | The water has been leaking since yesterday.
+emménager | to move in | On va [emménager] le premier juillet. | We're moving in on July first.
+= co07 | Food and cooking | Shop, cook and talk about a meal
+du sel | salt | Ajoute un peu de [sel]. | Add a little salt.
+du poivre | pepper | Je n'aime pas le [poivre]. | I don't like pepper.
+du thé | tea | Elle boit du [thé] le matin. | She drinks tea in the morning.
+du riz | rice | On mange du [riz] presque chaque jour. | We eat rice almost every day.
+du poisson | fish | Ce [poisson] vient du fleuve. | This fish comes from the river.
+du porc | pork | Il ne mange pas de [porc]. | He doesn't eat pork.
+du bœuf | beef | La soupe au [bœuf] est prête. | The beef soup is ready.
+du miel | honey | Je mets du [miel] dans mon thé. | I put honey in my tea.
+de la farine | flour | Il faut de la [farine] pour le pain. | You need flour for bread.
+de la confiture | jam | Du pain avec de la [confiture], miam ! | Bread with jam, yum!
+du sirop d'érable | maple syrup | Le [sirop d'érable] vient du Québec. | The maple syrup comes from Québec.
+une crêpe | a pancake, a crêpe | Le dimanche, on fait des [crêpes]. | On Sundays we make pancakes.
+un oignon | an onion | Coupe l'[oignon] en petits morceaux. | Cut the onion into small pieces.
+une carotte | a carrot | Les lapins aiment les [carottes]. | Rabbits like carrots.
+une pomme de terre | a potato | Épluche les [pommes de terre]. | Peel the potatoes. | People also say une patate.
+une poire | a pear | Cette [poire] est très sucrée. | This pear is very sweet.
+du raisin | grapes | Achète du [raisin] vert. | Buy green grapes.
+une tarte | a pie | Une [tarte] aux pommes, c'est simple. | An apple pie is simple.
+une collation | a snack | Les enfants ont une [collation] à dix heures. | The children have a snack at ten. | The Canadian word for a snack.
+la nourriture | food | Il y a trop de [nourriture]. | There is too much food.
+un goût | a taste | Cette soupe a bon [goût]. | This soup tastes good.
+une odeur | a smell | Quelle bonne [odeur] ! | What a good smell!
+sucré | sweet | Ce jus est trop [sucré]. | This juice is too sweet.
+salé | salty | L'eau de la mer est [salée]. | Sea water is salty.
+épicé | spicy | La cuisine de mon pays est [épicée]. | The food of my country is spicy.
+cru | raw | Je ne mange pas de poisson [cru]. | I don't eat raw fish.
+cuire | to cook, to bake | Le poulet [cuit] pendant une heure. | The chicken cooks for an hour.
+éplucher | to peel | [Épluche] les carottes, s'il te plaît. | Peel the carrots, please.
+un pourboire | a tip | On laisse un [pourboire] de quinze pour cent. | People leave a tip of fifteen percent.
+une addition | a bill in a restaurant | L'[addition], s'il vous plaît. | The bill, please. | In Québec people often say la facture.
+végétarien | vegetarian | Avez-vous un plat [végétarien] ? | Do you have a vegetarian dish?
+avoir envie de | to feel like, to want | J'[ai envie] d'une bonne soupe. | I feel like a good soup.
+= co08 | Clothes and looks | Buy clothes and describe someone
+une robe | a dress | Elle porte une [robe] rouge. | She is wearing a red dress.
+une jupe | a skirt | Cette [jupe] est trop courte. | This skirt is too short.
+une chaussette | a sock | J'ai besoin de [chaussettes] chaudes. | I need warm socks. | In Québec people say un bas too.
+une chaussure | a shoe | Enlevez vos [chaussures] à l'entrée. | Take off your shoes at the entrance. | In Québec: un soulier.
+un sac à main | a handbag | Elle a oublié son [sac à main]. | She forgot her handbag.
+une poche | a pocket | Tes clés sont dans ta [poche]. | Your keys are in your pocket.
+un bouton | a button | Il manque un [bouton] à ma chemise. | There is a button missing on my shirt.
+la laine | wool | Un chandail de [laine] tient chaud. | A wool sweater keeps you warm.
+le coton | cotton | Je préfère les draps en [coton]. | I prefer cotton sheets.
+le cuir | leather | Ces bottes sont en [cuir]. | These boots are made of leather.
+des lunettes | glasses | Je ne vois rien sans mes [lunettes]. | I can't see anything without my glasses.
+une montre | a watch | Ma [montre] est en retard. | My watch is slow.
+un bijou | a piece of jewellery | Ce [bijou] vient de ma mère. | This piece of jewellery comes from my mother.
+une taille | a size; a waist | Quelle [taille] faites-vous ? | What size are you?
+une pointure | a shoe size | Quelle est votre [pointure] ? | What is your shoe size?
+une cabine d'essayage | a fitting room | Les [cabines d'essayage] sont au fond. | The fitting rooms are at the back.
+repasser | to iron; to come by again | Je [repasse] ma chemise. | I'm ironing my shirt.
+s'habiller | to get dressed | Il faut [s'habiller] chaudement. | You have to dress warmly.
+enlever | to take off, to remove | [Enlève] ton manteau, il fait chaud. | Take off your coat, it's hot.
+large | wide, loose | Ce pantalon est trop [large]. | These pants are too loose. | Not "large" in English.
+étroit | narrow, tight | Le couloir est très [étroit]. | The hallway is very narrow.
+serré | tight | Ces souliers sont trop [serrés]. | These shoes are too tight.
+joli | pretty | C'est un [joli] foulard. | It's a pretty scarf.
+laid | ugly | Je trouve ce fauteuil [laid]. | I find this armchair ugly.
+mince | thin, slim | Elle est grande et [mince]. | She is tall and slim.
+gros | big, fat | C'est un [gros] chien. | It's a big dog. | Feminine: grosse.
+chauve | bald | Mon grand-père est [chauve]. | My grandfather is bald.
+une barbe | a beard | Il a une longue [barbe]. | He has a long beard.
+une marque | a brand; a mark | Quelle [marque] de téléphone as-tu ? | What brand of phone do you have?
+à la mode | in fashion | Ces bottes sont [à la mode]. | These boots are in fashion.
+usagé | used, second-hand | J'achète des vêtements [usagés]. | I buy second-hand clothes. | The Canadian word; in France: d'occasion.
+un foulard | a scarf | Mets ton [foulard], il vente. | Put on your scarf, it's windy.
+= co09 | Weather and nature | Understand a forecast and describe a place
+la pluie | rain | On annonce de la [pluie] demain. | Rain is expected tomorrow.
+le ciel | the sky | [Le ciel] est bleu ce matin. | The sky is blue this morning.
+un nuage | a cloud | Il y a de gros [nuages] noirs. | There are big black clouds.
+un orage | a thunderstorm | L'[orage] a coupé le courant. | The thunderstorm cut the power.
+le verglas | black ice, freezing rain | Attention au [verglas] sur les routes. | Watch out for ice on the roads.
+la poudrerie | blowing snow | On ne voit rien dans la [poudrerie]. | You can't see anything in the blowing snow. | A word from Québec.
+la météo | the weather forecast | Regarde la [météo] avant de partir. | Look at the forecast before you leave.
+un degré | a degree | Il fait moins vingt [degrés]. | It's minus twenty degrees.
+neiger | to snow | Il va [neiger] toute la nuit. | It's going to snow all night.
+geler | to freeze | Le lac [gèle] en décembre. | The lake freezes in December.
+fondre | to melt | La neige [fond] vite au soleil. | Snow melts fast in the sun.
+humide | humid, damp | L'été est chaud et [humide]. | The summer is hot and humid.
+sec | dry | L'air est très [sec] en hiver. | The air is very dry in winter. | Feminine: sèche.
+doux | mild; soft | Il fait [doux] pour un mois de mars. | It's mild for a month of March. | Feminine: douce.
+la mer | the sea | On passe nos vacances à la [mer]. | We spend our holidays by the sea.
+un lac | a lake | Il y a un [lac] près du chalet. | There is a lake near the cottage.
+une forêt | a forest | On marche dans la [forêt]. | We're walking in the forest.
+une colline | a hill | La maison est sur une [colline]. | The house is on a hill.
+la terre | the earth, the ground; soil | Les enfants jouent dans la [terre]. | The children are playing in the dirt.
+le sable | sand | [Le sable] est chaud. | The sand is hot.
+une pierre | a stone | C'est une vieille maison en [pierre]. | It's an old stone house.
+le bois | wood; the woods | Une table en [bois] coûte cher. | A wooden table is expensive.
+une herbe | grass; a herb | On mange assis dans l'[herbe]. | We eat sitting in the grass.
+une feuille | a leaf; a sheet of paper | Les [feuilles] tombent en octobre. | The leaves fall in October.
+une branche | a branch | Une [branche] est tombée sur l'auto. | A branch fell on the car.
+une étoile | a star | On voit bien les [étoiles] ici. | You can see the stars well here.
+la lune | the moon | [La lune] est pleine ce soir. | The moon is full tonight.
+un paysage | a landscape | Le [paysage] est magnifique en automne. | The landscape is beautiful in fall.
+une ombre | shade; a shadow | Assieds-toi à l'[ombre]. | Sit in the shade.
+une tempête de neige | a snowstorm | L'avion est en retard à cause d'une [tempête de neige]. | The plane is late because of a snowstorm.
+déneiger | to clear the snow | Il faut [déneiger] l'entrée. | We have to clear the driveway of snow.
+une averse | a rain shower | On annonce des [averses] cet après-midi. | They're forecasting showers this afternoon.
+= co10 | Animals and the country | Talk about farms, animals and gardens
+une grange | a barn | Les vaches dorment dans la [grange]. | The cows sleep in the barn.
+une ferme | a farm | On achète nos œufs à la [ferme]. | We buy our eggs at the farm.
+un fermier | a farmer | Le [fermier] se lève à cinq heures. | The farmer gets up at five.
+un champ | a field | Il y a un [champ] derrière l'école. | There is a field behind the school.
+un cheval | a horse | Elle a peur des [chevaux]. | She is afraid of horses.
+une vache | a cow | Les [vaches] sont dans le champ. | The cows are in the field.
+une poule | a hen | Nos [poules] donnent dix œufs par jour. | Our hens give ten eggs a day.
+un cochon | a pig | Le [cochon] mange de tout. | Pigs eat everything.
+un mouton | a sheep | La laine vient du [mouton]. | Wool comes from sheep.
+un lapin | a rabbit | Un [lapin] mange nos salades. | A rabbit is eating our lettuces.
+un oiseau | a bird | J'entends les [oiseaux] le matin. | I hear the birds in the morning.
+un ours | a bear | On a vu un [ours] près de la route. | We saw a bear near the road.
+un orignal | a moose | Un [orignal] traverse la route. | A moose is crossing the road.
+un loup | a wolf | La nuit, on entend les [loups]. | At night, you can hear the wolves.
+un écureuil | a squirrel | L'[écureuil] cache sa nourriture. | The squirrel hides its food.
+une abeille | a bee | Les [abeilles] font du miel. | Bees make honey.
+une mouche | a fly | Il y a une [mouche] dans ma soupe ! | There is a fly in my soup!
+un moustique | a mosquito | En juin, il y a beaucoup de [moustiques]. | In June there are a lot of mosquitoes. | In Québec: un maringouin.
+un insecte | an insect | Cet [insecte] n'est pas dangereux. | This insect isn't dangerous.
+sauvage | wild | Ne donnez rien aux animaux [sauvages]. | Don't give anything to wild animals.
+arroser | to water | J'[arrose] les plantes deux fois par semaine. | I water the plants twice a week.
+pousser | to grow (a plant); to push | Les tomates [poussent] bien ici. | Tomatoes grow well here.
+une récolte | a harvest | La [récolte] est bonne cette année. | The harvest is good this year.
+une plante | a plant | Cette [plante] a besoin de soleil. | This plant needs sun.
+la chasse | hunting | [La chasse] commence en octobre. | Hunting starts in October.
+la pêche | fishing; a peach | Mon oncle aime la [pêche] sur glace. | My uncle loves ice fishing.
+attraper | to catch | J'ai [attrapé] un gros poisson. | I caught a big fish.
+nourrir | to feed | Qui va [nourrir] le chat ? | Who is going to feed the cat?
+mordre | to bite | Ce chien ne [mord] pas. | This dog doesn't bite.
+une ruche | a beehive | Il y a deux [ruches] sur le toit. | There are two beehives on the roof.
+une érablière | a sugar maple farm | On mange à l'[érablière] en mars. | We eat at the sugar maple farm in March.
+une cabane | a cabin, a hut | Ils ont construit une [cabane] dans l'arbre. | They built a tree house.
+= co11 | In the city | Get around and describe an area
+un bâtiment | a building | C'est le grand [bâtiment] gris. | It's the big grey building.
+un édifice | a (large) building | Cet [édifice] a trente étages. | This building has thirty floors.
+une usine | a factory | Il travaille dans une [usine] de papier. | He works in a paper factory.
+une église | a church | L'[église] est au coin de la rue. | The church is on the corner.
+une mairie | a town hall | Demandez le permis à la [mairie]. | Ask for the permit at the town hall. | In Québec: l'hôtel de ville.
+un théâtre | a theatre | Le [théâtre] est à côté du métro. | The theatre is next to the metro.
+un stade | a stadium | Le [stade] est plein ce soir. | The stadium is full tonight.
+un carrefour | an intersection | Tournez à gauche au [carrefour]. | Turn left at the intersection.
+un feu de circulation | a traffic light | Arrêtez au [feu de circulation]. | Stop at the traffic light.
+un passage piéton | a crosswalk | Traverse au [passage piéton]. | Cross at the crosswalk.
+un piéton | a pedestrian | Les [piétons] ont la priorité. | Pedestrians have the right of way.
+une autoroute | a highway | L'[autoroute] est bloquée vers le nord. | The highway is blocked northbound.
+un bouchon | a traffic jam; a cork | Il y a un gros [bouchon] sur le pont. | There is a big traffic jam on the bridge.
+un chantier | a construction site | Le [chantier] fait du bruit dès sept heures. | The construction site is noisy from seven.
+un détour | a detour | Il faut faire un [détour] par la rue Roy. | We have to take a detour by Roy Street.
+une amende | a fine | J'ai reçu une [amende] de cent dollars. | I got a hundred-dollar fine.
+un conducteur | a driver | Le [conducteur] attend les passagers. | The driver is waiting for the passengers.
+conduire | to drive | Je ne sais pas [conduire]. | I can't drive.
+stationner | to park | On ne peut pas [stationner] ici. | You can't park here. | In France: se garer.
+rouler | to drive, to go (a vehicle) | Ne [roule] pas trop vite. | Don't drive too fast.
+une vitesse | a speed | La [vitesse] est limitée à cinquante. | The speed is limited to fifty.
+un terminus | the last stop | L'autobus attend au [terminus]. | The bus is waiting at the last stop.
+une correspondance | a connection, a transfer | Vous avez une [correspondance] à Berri. | You have a transfer at Berri.
+un guichet | a ticket window, a counter | Les billets s'achètent au [guichet]. | Tickets are bought at the ticket window.
+une sortie | an exit; an outing | La [sortie] est derrière vous. | The exit is behind you.
+un pompier | a firefighter | Les [pompiers] arrivent en cinq minutes. | The firefighters arrive in five minutes.
+un policier | a police officer | Un [policier] règle la circulation. | A police officer is directing traffic.
+un maire | a mayor | Le [maire] promet de nouveaux autobus. | The mayor promises new buses.
+un voisinage | a neighbourhood, the neighbours | Tout le [voisinage] se connaît. | The whole neighbourhood knows each other.
+urbain | urban, of the city | La vie [urbaine] me convient. | City life suits me.
+désert | empty, with nobody there | Le dimanche, la rue est [déserte]. | On Sundays, the street is empty. | Feminine: déserte.
+gratter | to scrape, to scratch | Je dois [gratter] les vitres de l'auto. | I have to scrape the car windows.
+= co12 | Travel and holidays | Plan a trip and sort out problems
+un avion | a plane | L'[avion] part dans une heure. | The plane leaves in an hour.
+une escale | a stopover | On fait une [escale] à Halifax. | We have a stopover in Halifax.
+une douane | customs | Il y a une longue file à la [douane]. | There is a long line at customs.
+une frontière | a border | On passe la [frontière] en auto. | We cross the border by car.
+un visa | a visa | Il faut un [visa] pour ce pays. | You need a visa for this country.
+une excursion | a day trip | On fait une [excursion] sur l'île. | We're taking a day trip to the island.
+une croisière | a cruise | Ils font une [croisière] sur le fleuve. | They're taking a cruise on the river.
+un itinéraire | a route, an itinerary | Voici l'[itinéraire] du voyage. | Here is the itinerary for the trip.
+un guide | a guide | Le [guide] parle trois langues. | The guide speaks three languages.
+un touriste | a tourist | Les [touristes] adorent le Vieux-Port. | Tourists love the Old Port.
+une auberge | an inn, a hostel | On dort dans une petite [auberge]. | We're sleeping in a small inn.
+une tente | a tent | La [tente] est facile à monter. | The tent is easy to put up.
+le camping | camping | On fait du [camping] en août. | We go camping in August.
+une carte routière | a road map | J'aime encore les [cartes routières]. | I still like road maps.
+direct | direct | C'est un vol [direct], sans arrêt. | It's a direct flight, with no stops.
+une navette | a shuttle | Une [navette] va à l'aéroport. | A shuttle goes to the airport.
+une chute | a waterfall; a fall | Les [chutes] sont gelées en hiver. | The falls are frozen in winter.
+une découverte | a discovery | Ce village est une belle [découverte]. | This village is a lovely discovery.
+un hébergement | a place to stay | On cherche un [hébergement] pas cher. | We're looking for a cheap place to stay.
+atterrir | to land | L'avion vient d'[atterrir]. | The plane has just landed.
+décoller | to take off | On [décolle] dans dix minutes. | We take off in ten minutes.
+embarquer | to board, to get in | Les passagers peuvent [embarquer]. | Passengers may board. | In Québec people also "embarquent" in a car.
+bouger | to move | Ne [bouge] pas, je prends une photo. | Don't move, I'm taking a picture.
+rejoindre | to join, to meet up with | Je te [rejoins] à la gare. | I'll meet you at the station.
+emmener | to take (someone) along | J'[emmène] les enfants à la mer. | I'm taking the children to the sea.
+accompagner | to go with, to come with | Tu peux m'[accompagner] à la banque ? | Can you come with me to the bank?
+quitter | to leave (a place, a person) | Elle [quitte] le bureau à cinq heures. | She leaves the office at five.
+se perdre | to get lost | On s'est [perdus] dans la vieille ville. | We got lost in the old town.
+se dépêcher | to hurry up | [Dépêche-toi], le train part ! | Hurry up, the train is leaving!
+prolonger | to extend, to make longer | On veut [prolonger] notre séjour. | We want to extend our stay.
+touristique | for tourists | C'est un quartier très [touristique]. | It's a very touristy area.
+inoubliable | unforgettable | C'était un voyage [inoubliable]. | It was an unforgettable trip.
+= co13 | Finding work | Read a job ad and talk in an interview
+un recruteur | a recruiter | Le [recruteur] m'a rappelé. | The recruiter called me back.
+une affiche | a poster, a notice | J'ai vu une [affiche] : on embauche ! | I saw a notice: they're hiring!
+un candidat | an applicant | Cinq [candidats] ont une entrevue. | Five applicants have an interview.
+une compétence | a skill | Quelles sont vos [compétences] ? | What are your skills?
+un diplôme | a diploma, a degree | Mon [diplôme] est reconnu ici. | My diploma is recognized here.
+une exigence | a requirement | Le français est une [exigence] du poste. | French is a requirement of the job.
+une référence | a reference | Avez-vous des [références] ? | Do you have references?
+variable | variable, changing | Les heures sont [variables]. | The hours vary.
+le temps partiel | part time | Elle travaille à [temps partiel]. | She works part time.
+un quart de travail | a shift | Mon [quart de travail] finit à minuit. | My shift ends at midnight. | A word from Québec.
+les heures supplémentaires | overtime | Il fait des [heures supplémentaires]. | He is working overtime.
+une augmentation | a raise, an increase | J'ai demandé une [augmentation]. | I asked for a raise.
+une prime | a bonus | On reçoit une [prime] à Noël. | We get a bonus at Christmas.
+un syndicat | a union | Le [syndicat] parle avec la direction. | The union is talking with the management.
+une grève | a strike | Les chauffeurs sont en [grève]. | The drivers are on strike.
+la retraite | retirement | Il prend sa [retraite] en juin. | He retires in June.
+un travail d'équipe | teamwork | Le [travail d'équipe] est important ici. | Teamwork is important here.
+un directeur | a director, a manager | Le [directeur] veut vous voir. | The director wants to see you. | A woman: une directrice.
+manuel | manual, done by hand | J'aime le travail [manuel]. | I like working with my hands. | Feminine: manuelle.
+un ouvrier | a worker, a labourer | Les [ouvriers] réparent le pont. | The workers are repairing the bridge.
+un coiffeur | a hairdresser | Mon [coiffeur] parle tout le temps. | My hairdresser talks all the time.
+un journaliste | a journalist | Une [journaliste] pose des questions. | A journalist is asking questions.
+un avocat | a lawyer; an avocado | Il faut parler à un [avocat]. | You need to talk to a lawyer.
+un ingénieur | an engineer | Elle est [ingénieure] à Laval. | She is an engineer in Laval.
+un informaticien | an IT specialist | L'[informaticien] répare mon ordinateur. | The IT specialist is fixing my computer.
+postuler | to apply (for a job) | J'ai [postulé] à trois endroits. | I applied in three places.
+engager | to hire | Le magasin [engage] deux vendeurs. | The store is hiring two salespeople.
+gagner sa vie | to earn a living | Il [gagne sa vie] comme cuisinier. | He earns his living as a cook.
+diriger | to run, to manage | Elle [dirige] une petite équipe. | She runs a small team.
+remettre | to hand in; to put back | [Remettez] le formulaire à l'accueil. | Hand in the form at the desk.
+débutant | beginner | Un cours pour [débutants] commence lundi. | A course for beginners starts Monday.
+autonome | independent, able to work alone | On cherche une personne [autonome]. | We're looking for someone independent.
+= co14 | Money and shopping | Pay, compare and complain
+la monnaie | change, coins | Vous avez [la monnaie] de vingt dollars ? | Do you have change for twenty dollars?
+une dette | a debt | Il a fini de payer ses [dettes]. | He has finished paying his debts.
+un prêt | a loan | La banque nous a accordé un [prêt]. | The bank gave us a loan.
+le crédit | credit | Vous payez par carte de [crédit] ? | Are you paying by credit card?
+une dépense | an expense | On note toutes nos [dépenses]. | We write down all our expenses.
+un revenu | an income | Son [revenu] a augmenté. | His income went up.
+les taxes | taxes added to a price | Au Québec, les [taxes] s'ajoutent au prix. | In Québec, taxes are added to the price.
+un pourcentage | a percentage | Quel [pourcentage] gardez-vous ? | What percentage do you keep?
+un paiement | a payment | Le [paiement] se fait en ligne. | The payment is made online.
+un rabais | a discount | Il y a un [rabais] de dix dollars. | There is a ten-dollar discount.
+une promotion | a special offer; a promotion | Les pommes sont en [promotion]. | Apples are on special.
+une garantie | a warranty | La [garantie] dure deux ans. | The warranty lasts two years.
+une plainte | a complaint | J'ai fait une [plainte] au magasin. | I made a complaint to the store.
+un consommateur | a consumer | Les [consommateurs] comparent les prix. | Consumers compare prices.
+un caissier | a cashier | La [caissière] a oublié mon rabais. | The cashier forgot my discount. | A woman: une caissière.
+une vitrine | a shop window | J'ai vu cette robe dans la [vitrine]. | I saw this dress in the shop window.
+un marchand | a shopkeeper, a merchant | Le [marchand] de fruits est gentil. | The fruit seller is nice.
+une épargne | savings | Elle met son [épargne] à la banque. | She puts her savings in the bank.
+coûter les yeux de la tête | to cost a fortune | Ce manteau [coûte les yeux de la tête] ! | This coat costs a fortune!
+valoir | to be worth | Ce vélo [vaut] trois cents dollars. | This bike is worth three hundred dollars.
+rembourser | to refund, to pay back | Le magasin m'a [remboursé]. | The store refunded me.
+compter | to count | [Compte] ton argent avant de partir. | Count your money before you leave.
+se plaindre | to complain | Les clients [se plaignent] du bruit. | The customers complain about the noise.
+emballer | to wrap, to pack | Pouvez-vous [emballer] ce cadeau ? | Can you wrap this gift?
+fabriquer | to make, to manufacture | Ces bottes sont [fabriquées] au Canada. | These boots are made in Canada.
+échanger | to exchange | Je veux [échanger] ce manteau. | I want to exchange this coat.
+bon marché | cheap | Ce restaurant est [bon marché]. | This restaurant is cheap.
+abordable | affordable | On cherche un logement [abordable]. | We're looking for an affordable place.
+cassé | broken | L'écran est arrivé [cassé]. | The screen arrived broken.
+abîmer | to damage | La pluie a [abîmé] le colis. | The rain damaged the parcel.
+tout neuf | brand new | Mon vélo est [tout neuf]. | My bike is brand new.
+une file d'attente | a line, a queue | La [file d'attente] est longue. | The line is long.
+= co15 | School and learning | Talk about classes and progress
+l'orthographe | spelling | Je fais attention à l'[orthographe]. | I pay attention to spelling.
+une histoire | a story; history | Raconte-moi une [histoire]. | Tell me a story.
+les mathématiques | mathematics | Il est bon en [mathématiques]. | He is good at math.
+la science | science | Elle étudie [la science] des plantes. | She studies plant science.
+un résumé | a summary | Écris un [résumé] du texte. | Write a summary of the text.
+une note | a grade; a note | J'ai eu une bonne [note]. | I got a good grade.
+un bulletin | a report card; a bulletin | Le [bulletin] arrive en novembre. | The report card comes in November.
+une rentrée | the start of the school year | La [rentrée] est le 28 août. | School starts on August 28.
+un cégep | a college in Québec | Après le secondaire, il va au [cégep]. | After high school, he goes to cégep. | Only in Québec: two or three years between high school and university.
+une bourse | a scholarship | Elle a reçu une [bourse] d'études. | She received a scholarship.
+une connaissance | knowledge; an acquaintance | J'ai de bonnes [connaissances] en français. | I have a good knowledge of French.
+la grammaire | grammar | [La grammaire] demande du temps. | Grammar takes time.
+le vocabulaire | vocabulary | Mon [vocabulaire] augmente chaque jour. | My vocabulary grows every day.
+une phrase | a sentence | Écris une [phrase] avec ce mot. | Write a sentence with this word.
+un verbe | a verb | Ce [verbe] est irrégulier. | This verb is irregular.
+une faute | a mistake | Il y a deux [fautes] dans ta lettre. | There are two mistakes in your letter.
+un brouillon | a rough draft | Fais d'abord un [brouillon]. | First make a rough draft.
+un crayon | a pencil | Écris ton nom au [crayon]. | Write your name in pencil. | In Québec, un crayon can be a pen too.
+un stylo | a pen | Tu peux me prêter un [stylo] ? | Can you lend me a pen?
+un tableau | a board; a painting; a table | La réponse est au [tableau]. | The answer is on the board.
+un résultat | a result | Les [résultats] arrivent en juin. | The results come in June.
+un progrès | progress | Tu fais des [progrès] ! | You're making progress!
+une épreuve | a test, a part of an exam | L'[épreuve] dure une heure. | The test lasts an hour.
+une solution | a solution | On va trouver une [solution]. | We're going to find a solution.
+la mémoire | memory | J'ai une mauvaise [mémoire]. | I have a bad memory.
+étudier | to study | J'[étudie] deux heures par jour. | I study two hours a day.
+enseigner | to teach | Elle [enseigne] le français aux adultes. | She teaches French to adults.
+corriger | to correct | Pouvez-vous [corriger] mon texte ? | Can you correct my text?
+traduire | to translate | [Traduis] cette phrase en anglais. | Translate this sentence into English.
+deviner | to guess | [Devine] qui j'ai vu ! | Guess who I saw!
+se tromper | to make a mistake, to be wrong | Tout le monde peut [se tromper]. | Everybody can make a mistake.
+faire semblant | to pretend | Il [fait semblant] de comprendre. | He pretends to understand.
+= co16 | Phone, computer, media | Use a device and talk about the news
+un clavier | a keyboard | Le [clavier] est en français. | The keyboard is in French.
+une souris | a mouse | La [souris] ne marche plus. | The mouse doesn't work any more.
+une imprimante | a printer | L'[imprimante] n'a plus de papier. | The printer is out of paper.
+un logiciel | software, a program | Ce [logiciel] corrige les textes. | This program corrects texts.
+un fichier | a file | Envoyez-moi le [fichier]. | Send me the file.
+un mot de passe | a password | J'ai oublié mon [mot de passe]. | I forgot my password.
+un lien | a link | Cliquez sur le [lien]. | Click on the link.
+un texto | a text message | Envoie-moi un [texto]. | Send me a text.
+une pile | a battery | Il faut changer les [piles]. | The batteries need changing.
+un chargeur | a charger | As-tu un [chargeur] ? | Do you have a charger?
+un journal | a newspaper; a diary | Mon père lit le [journal] chaque matin. | My father reads the newspaper every morning.
+une revue | a magazine | J'achète une [revue] de cuisine. | I buy a cooking magazine.
+les nouvelles | the news | Tu as écouté les [nouvelles] ? | Did you listen to the news?
+une chaîne | a (TV) channel; a chain | C'est sur quelle [chaîne] ? | What channel is it on?
+la télévision | television | On regarde peu la [télévision]. | We don't watch much television.
+la radio | the radio | J'écoute la [radio] en français. | I listen to the radio in French.
+une publicité | an ad, advertising | Il y a trop de [publicité]. | There are too many ads.
+un titre | a title | Quel est le [titre] du livre ? | What's the title of the book?
+un auteur | an author | L'[auteur] parle de son enfance. | The author talks about his childhood.
+un lecteur | a reader | Les [lecteurs] ont aimé l'article. | The readers liked the article.
+un commentaire | a comment | Lisez les [commentaires] des clients. | Read the customers' comments.
+télécharger | to download | Je [télécharge] l'application. | I'm downloading the app.
+imprimer | to print | Peux-tu [imprimer] ce billet ? | Can you print this ticket?
+effacer | to delete, to erase | J'ai [effacé] le message. | I deleted the message.
+afficher | to display, to post | L'écran [affiche] l'heure. | The screen shows the time.
+publier | to publish, to post | Elle a [publié] une photo. | She posted a photo.
+allonger | to make longer; s'allonger = to lie down | On va [allonger] la rampe. | We're going to make the ramp longer.
+brancher | to plug in | [Branche] le chargeur ici. | Plug the charger in here.
+raccrocher | to hang up | Ne [raccrochez] pas, s'il vous plaît. | Please don't hang up.
+transmettre | to pass on, to transmit | Je vais [transmettre] votre message. | I'll pass on your message.
+informatique | of computers | Il y a une panne [informatique]. | There is a computer failure.
+automatique | automatic | Les portes sont [automatiques]. | The doors are automatic.
+= co17 | Free time and culture | Talk about what you like to do
+un loisir | a leisure activity, a hobby | Mes [loisirs] sont la lecture et le vélo. | My hobbies are reading and cycling.
+une chanson | a song | Je connais cette [chanson]. | I know this song.
+un chanteur | a singer | Ce [chanteur] vient d'Acadie. | This singer comes from Acadia.
+une danse | a dance | Cette [danse] est facile. | This dance is easy.
+un film | a film, a movie | On regarde un [film] ce soir ? | Shall we watch a movie tonight?
+un acteur | an actor | Cet [acteur] est très connu. | This actor is very well known.
+une scène | a stage; a scene | Le groupe monte sur [scène]. | The band goes on stage.
+un festival | a festival | Le [festival] dure dix jours. | The festival lasts ten days.
+une guitare | a guitar | Il joue de la [guitare]. | He plays the guitar.
+un piano | a piano | Le [piano] est dans le salon. | The piano is in the living room.
+un dessin | a drawing | Ta fille a fait un beau [dessin]. | Your daughter made a nice drawing.
+une image | a picture, an image | Regardez l'[image] à la page dix. | Look at the picture on page ten.
+un jouet | a toy | Ramasse tes [jouets], s'il te plaît. | Pick up your toys, please.
+une poupée | a doll | Elle dort avec sa [poupée]. | She sleeps with her doll.
+un ballon | a ball; a balloon | Lance-moi le [ballon] ! | Throw me the ball!
+un joueur | a player | Il manque un [joueur] dans l'équipe. | The team is one player short.
+le hockey | hockey | Au Québec, [le hockey], c'est sacré. | In Québec, hockey is sacred.
+le ski | skiing | On fait du [ski] en février. | We go skiing in February.
+le soccer | soccer | Ma fille joue au [soccer]. | My daughter plays soccer. | In France: le football.
+un plaisir | a pleasure | C'est un [plaisir] de vous lire. | It's a pleasure to read you.
+danser | to dance | On a [dansé] toute la nuit. | We danced all night.
+chanter | to sing | Elle [chante] dans une chorale. | She sings in a choir.
+dessiner | to draw | Il [dessine] des maisons. | He draws houses.
+patiner | to skate | On [patine] sur le lac. | We skate on the lake.
+s'amuser | to have fun | Les enfants [s'amusent] dehors. | The children are having fun outside.
+se baigner | to go for a swim | On peut [se baigner] ici. | You can swim here.
+assister à | to attend | J'ai [assisté à] un beau concert. | I attended a beautiful concert.
+collectionner | to collect | Il [collectionne] les timbres. | He collects stamps.
+célèbre | famous | C'est une chanson [célèbre]. | It's a famous song.
+populaire | popular | Ce sport est très [populaire]. | This sport is very popular.
+amusant | fun, amusing | C'est un jeu [amusant]. | It's a fun game.
+passionnant | exciting, fascinating | Ce livre est [passionnant]. | This book is fascinating.
+= co18 | Living together in Canada | Understand news about society and rights
+la loi | the law | [La loi] protège les locataires. | The law protects tenants.
+un droit | a right | Vous avez [droit] à un avocat. | You have the right to a lawyer.
+un gouvernement | a government | Le [gouvernement] aide les familles. | The government helps families.
+un ministre | a minister (government) | La [ministre] répond aux journalistes. | The minister answers the journalists.
+une élection | an election | Les [élections] sont en octobre. | The elections are in October.
+voter | to vote | Les citoyens [votent] dimanche. | Citizens vote on Sunday.
+la citoyenneté | citizenship | Elle demande la [citoyenneté]. | She is applying for citizenship.
+l'immigration | immigration | Le bureau de l'[immigration] est fermé. | The immigration office is closed.
+un immigrant | an immigrant | Beaucoup d'[immigrants] s'installent ici. | Many immigrants settle here.
+un réfugié | a refugee | La ville accueille des [réfugiés]. | The city welcomes refugees.
+une communauté | a community | Notre [communauté] est petite. | Our community is small.
+une société | a society; a company | La [société] change vite. | Society is changing fast.
+une population | a population | La [population] vieillit. | The population is getting older.
+une majorité | a majority | La [majorité] est d'accord. | The majority agrees.
+une aide financière | financial help | Il existe une [aide financière] pour les études. | There is financial help for studies.
+un interprète | an interpreter | Je voudrais un [interprète]. | I would like an interpreter.
+une langue maternelle | a mother tongue | Ma [langue maternelle] est le népalais. | My mother tongue is Nepali.
+un francophone | a French speaker | Il y a des [francophones] partout au Canada. | There are French speakers all over Canada.
+une culture | a culture | On partage notre [culture]. | We share our culture.
+une coutume | a custom | C'est une vieille [coutume] d'ici. | It's an old custom from here.
+une guerre | a war | Son pays était en [guerre]. | His country was at war.
+la paix | peace | Tout le monde veut [la paix]. | Everybody wants peace.
+la pauvreté | poverty | Cet organisme lutte contre la [pauvreté]. | This organization fights poverty.
+une égalité | equality | L'[égalité] entre hommes et femmes est un droit. | Equality between men and women is a right.
+un voleur | a thief | Le [voleur] est parti en courant. | The thief ran away.
+un témoin | a witness | Un [témoin] a tout vu. | A witness saw everything.
+un incendie | a fire (that burns a building) | L'[incendie] a commencé la nuit. | The fire started at night.
+obéir | to obey | Il faut [obéir] à la loi. | You have to obey the law.
+accueillir | to welcome | Nous [accueillons] les nouveaux élèves. | We welcome the new students.
+s'installer | to settle, to move in | Ils [s'installent] à Moncton. | They are settling in Moncton.
+se sentir chez soi | to feel at home | Je [me sens chez moi] à Moncton. | I feel at home in Moncton.
+appartenir à | to belong to | Ce vélo [appartient à] ma sœur. | This bike belongs to my sister.
+= co19 | Protecting nature | Give your opinion about the environment
+l'environnement | the environment | Il faut protéger l'[environnement]. | We must protect the environment.
+le climat | the climate | [Le climat] change partout. | The climate is changing everywhere.
+le réchauffement | warming | [Le réchauffement] fait fondre la glace. | Warming is melting the ice.
+le recyclage | recycling | [Le recyclage] passe le mardi. | Recycling is picked up on Tuesdays.
+le compost | compost | On met les fruits abîmés au [compost]. | We put damaged fruit in the compost.
+le plastique | plastic | Les sacs en [plastique] sont interdits. | Plastic bags are banned.
+durable | lasting, sustainable | On cherche une solution [durable]. | We are looking for a lasting solution.
+écologique | good for the environment | Le vélo est plus [écologique]. | Cycling is better for the environment.
+une espèce | a species, a kind | Cette [espèce] disparaît. | This species is disappearing.
+une sécheresse | a drought | La [sécheresse] dure depuis mai. | The drought has lasted since May.
+une inondation | a flood | L'[inondation] a touché dix rues. | The flood affected ten streets.
+la fumée | smoke | [La fumée] vient de la forêt. | The smoke comes from the forest.
+le pétrole | oil (petroleum) | [Le pétrole] coûte de plus en plus cher. | Oil costs more and more.
+une ressource | a resource | L'eau est une [ressource] importante. | Water is an important resource.
+un danger | a danger | Il n'y a pas de [danger]. | There is no danger.
+une conséquence | a consequence | La pollution a des [conséquences]. | Pollution has consequences.
+une baisse | a drop, a decrease | On voit une [baisse] des prix. | We see a drop in prices.
+une hausse | a rise, an increase | La [hausse] des loyers continue. | Rents keep rising. | People also say une augmentation.
+un effort | an effort | Chacun doit faire un [effort]. | Everybody has to make an effort.
+concret | real, practical | Donnez un exemple [concret]. | Give a practical example. | Feminine: concrète.
+détruire | to destroy | Le feu a [détruit] la forêt. | The fire destroyed the forest.
+disparaître | to disappear | Mon chat a [disparu]. | My cat has disappeared.
+empêcher | to prevent, to stop | Le bruit m'[empêche] de dormir. | The noise stops me from sleeping.
+améliorer | to improve | Je veux [améliorer] mon français. | I want to improve my French.
+une ampoule | a light bulb | Je change l'[ampoule] de la cuisine. | I'm changing the kitchen light bulb.
+trier | to sort | On [trie] nos déchets. | We sort our garbage.
+polluant | polluting | Les vieux camions sont [polluants]. | Old trucks pollute.
+réagir | to react | Il faut [réagir] maintenant. | We have to react now.
+nuisible | harmful | Cet insecte est [nuisible]. | This insect is harmful.
+sain | healthy | Manger [sain], c'est facile. | Eating healthy is easy.
+en danger | in danger | Ces oiseaux sont [en danger]. | These birds are in danger.
+l'énergie solaire | solar energy | L'[énergie solaire] coûte moins cher qu'avant. | Solar energy costs less than before.
+= co20 | Saying what you think | Agree, refuse, explain and convince
+proposer | to suggest, to offer | Je [propose] de partir plus tôt. | I suggest leaving earlier.
+refuser | to refuse, to turn down | Il a [refusé] notre offre. | He turned down our offer.
+croire | to believe | Je [crois] que tu as raison. | I believe you're right.
+supposer | to suppose, to guess | Je [suppose] qu'il dort. | I guess he is sleeping.
+espérer | to hope | J'[espère] réussir l'examen. | I hope to pass the exam.
+souhaiter | to wish | Je vous [souhaite] une bonne année. | I wish you a happy new year.
+conclure | to conclude | Pour [conclure], je dirais oui. | To conclude, I would say yes.
+affirmer | to state, to claim | Il [affirme] que c'est vrai. | He claims that it's true.
+nier | to deny | Elle [nie] avoir pris l'argent. | She denies taking the money.
+avouer | to admit, to confess | J'[avoue] que j'ai oublié. | I admit that I forgot.
+convaincre | to convince | Tu m'as [convaincu]. | You've convinced me.
+rassurer | to reassure | Le médecin nous a [rassurés]. | The doctor reassured us.
+recommander | to recommend | Je vous [recommande] ce restaurant. | I recommend this restaurant.
+critiquer | to criticize | Il [critique] tout le monde. | He criticizes everybody.
+reprocher | to blame someone for | Elle lui [reproche] son retard. | She blames him for being late.
+prévenir | to warn, to let know | [Préviens]-moi si tu es en retard. | Let me know if you're late.
+préciser | to specify, to make clear | Pouvez-vous [préciser] l'heure ? | Can you say exactly what time?
+résumer | to sum up | [Résume] le texte en trois phrases. | Sum up the text in three sentences.
+souligner | to point out; to underline | L'auteur [souligne] un problème. | The author points out a problem.
+admettre | to admit | J'[admets] que c'est difficile. | I admit that it's difficult.
+avoir tort | to be wrong | Tu [as tort] d'attendre. | You're wrong to wait.
+une opinion | an opinion | Quelle est ton [opinion] ? | What's your opinion?
+un choix | a choice | C'est un [choix] difficile. | It's a difficult choice.
+une décision | a decision | J'ai pris une [décision]. | I have made a decision.
+un doute | a doubt | J'ai un [doute] sur la date. | I have a doubt about the date.
+un but | a goal, an aim | Mon [but] est de parler français. | My goal is to speak French.
+un objectif | an objective, a target | L'[objectif] est clair. | The objective is clear.
+un argument | an argument, a reason | Son [argument] est bon. | Her argument is good.
+un point de vue | a point of view | Je comprends ton [point de vue]. | I understand your point of view.
+évident | obvious | C'est [évident] ! | It's obvious!
+inutile de | no need to | [Inutile de] crier, j'entends. | No need to shout, I can hear.
+d'après | according to | [D'après] la météo, il va neiger. | According to the forecast, it's going to snow.
+= co21 | Things you do every day | Use the most common verbs
+croiser | to run into, to pass | J'ai [croisé] ton frère au marché. | I ran into your brother at the market.
+montrer | to show | [Montre]-moi tes photos. | Show me your photos.
+cacher | to hide | Il [cache] les cadeaux. | He is hiding the presents.
+tenir | to hold | [Tiens] la porte, s'il te plaît. | Hold the door, please.
+tirer | to pull | [Tirez] pour ouvrir. | Pull to open.
+lancer | to throw; to launch | Il [lance] une balle au chien. | He throws a ball to the dog.
+soulever | to lift | Je ne peux pas [soulever] cette boîte. | I can't lift this box.
+toucher | to touch | Ne [touche] pas, c'est chaud ! | Don't touch, it's hot!
+frapper | to knock, to hit | [Frappez] avant d'entrer. | Knock before you come in.
+casser | to break | J'ai [cassé] un verre. | I broke a glass.
+serrer | to squeeze, to tighten; serrer la main = to shake hands | Il [serre] la main de son patron. | He shakes his boss's hand.
+s'asseoir | to sit down | [Asseyez-vous], je vous prie. | Please sit down.
+se coucher | to go to bed | Je [me couche] à onze heures. | I go to bed at eleven.
+se réveiller | to wake up | Je [me réveille] avant le bébé. | I wake up before the baby.
+s'endormir | to fall asleep | Il [s'endort] devant la télé. | He falls asleep in front of the TV.
+rêver | to dream | J'ai [rêvé] de mon village. | I dreamed about my village.
+sauter | to jump | Le chat [saute] sur la table. | The cat jumps on the table.
+descendre | to go down, to get off | Je [descends] à la prochaine station. | I get off at the next station.
+sonner | to ring | Le téléphone [sonne]. | The phone is ringing.
+crier | to shout | Pourquoi tu [cries] ? | Why are you shouting?
+se taire | to be quiet, to stop talking | [Tais-toi], j'écoute la radio. | Be quiet, I'm listening to the radio.
+téléphoner | to phone | Je vais [téléphoner] à ma mère. | I'm going to phone my mother.
+contacter | to contact | [Contactez]-nous par courriel. | Contact us by email.
+imaginer | to imagine | [Imagine] une maison au bord de l'eau. | Imagine a house by the water.
+réfléchir | to think, to think over | Je dois [réfléchir] avant de répondre. | I have to think before I answer.
+remarquer | to notice | As-tu [remarqué] son nouveau sac ? | Did you notice her new bag?
+reconnaître | to recognize | Je ne t'ai pas [reconnu] ! | I didn't recognize you!
+ressembler à | to look like | Elle [ressemble à] sa mère. | She looks like her mother.
+se moquer de | to make fun of | Ne [te moque pas de] moi ! | Don't make fun of me!
+recommencer | to start again | On va [recommencer] demain. | We'll start again tomorrow.
+cesser | to stop | Il a [cessé] de fumer. | He stopped smoking.
+terminer | to finish, to end | Je [termine] à quatre heures. | I finish at four.
+= co22 | Change and plans | Say what changes and what you want to do
+évoluer | to change, to evolve | Une langue [évolue] avec le temps. | A language changes over time.
+baisser | to lower, to go down | [Baisse] la musique, s'il te plaît. | Turn down the music, please.
+transformer | to change, to turn into | On a [transformé] le garage en bureau. | We turned the garage into an office.
+construire | to build | On [construit] une école ici. | They are building a school here.
+créer | to create | Elle a [créé] sa compagnie. | She created her company.
+développer | to develop | On [développe] un nouveau service. | We are developing a new service.
+supprimer | to remove, to cut | La ville va [supprimer] cette ligne. | The city is going to cut this line.
+retirer | to take out, to withdraw | Je [retire] de l'argent au guichet. | I'm taking out money at the machine.
+obtenir | to get, to obtain | J'ai [obtenu] mon permis ! | I got my licence!
+atteindre | to reach | Elle a [atteint] son but. | She reached her goal.
+décider | to decide | On a [décidé] de rester. | We decided to stay.
+oser | to dare | Je n'[ose] pas demander. | I don't dare to ask.
+réaliser | to carry out, to achieve | Il a [réalisé] son rêve. | He achieved his dream.
+repousser | to postpone, to push back | La réunion est [repoussée] à jeudi. | The meeting is postponed to Thursday.
+convenir | to suit | Est-ce que lundi vous [convient] ? | Does Monday suit you?
+s'habituer à | to get used to | Je [m'habitue au] froid. | I'm getting used to the cold.
+abandonner | to give up, to abandon | N'[abandonne] pas maintenant ! | Don't give up now!
+renoncer à | to give up (an idea) | J'ai [renoncé à] ce voyage. | I gave up on this trip.
+empirer | to get worse | Le problème [empire] chaque jour. | The problem gets worse every day.
+tenter | to try, to attempt | Elle [tente] sa chance à Toronto. | She is trying her luck in Toronto.
+aider | to help | Je peux vous [aider] ? | Can I help you?
+faciliter | to make easier | Cette application [facilite] la vie. | This app makes life easier.
+permettre de | to allow, to make possible | Le pont [permet de] traverser. | The bridge makes it possible to cross.
+exiger | to demand, to require | Ce travail [exige] de la patience. | This work requires patience.
+s'occuper de | to take care of | Je [m'occupe des] enfants. | I take care of the children.
+gérer | to manage, to handle | Elle [gère] bien son temps. | She manages her time well.
+prendre soin de | to take care of | [Prends soin de] toi. | Take care of yourself.
+une initiative | an initiative | C'est une belle [initiative]. | It's a nice initiative.
+une occasion | an opportunity, a chance | C'est une bonne [occasion]. | It's a good opportunity.
+une chance | luck; a chance | Bonne [chance] pour ton examen ! | Good luck with your exam!
+un rêve | a dream | Son [rêve] est de voir la mer. | Her dream is to see the sea.
+l'avenir | the future | Je pense à [l'avenir]. | I'm thinking about the future.
+= co23 | Describing things | Say what something is like
+vieux | old | C'est un [vieux] quartier. | It's an old neighbourhood. | Feminine: vieille.
+haut | high, tall | Ce mur est trop [haut]. | This wall is too high.
+énorme | huge | Ce chien est [énorme] ! | This dog is huge!
+léger | light (not heavy) | Mon sac est [léger]. | My bag is light. | Feminine: légère.
+lent | slow | Internet est [lent] ce soir. | The internet is slow tonight.
+dur | hard | Ce pain est [dur]. | This bread is hard.
+mou | soft | Le beurre est [mou]. | The butter is soft. | Feminine: molle.
+rond | round | On a une table [ronde]. | We have a round table.
+carré | square | La boîte est [carrée]. | The box is square.
+sale | dirty | Tes mains sont [sales]. | Your hands are dirty.
+clair | clear; light (colour) | Son explication est [claire]. | His explanation is clear.
+sombre | dark | Le couloir est [sombre]. | The hallway is dark.
+profond | deep | L'eau est [profonde] ici. | The water is deep here.
+pareil | the same, alike | Nos manteaux sont [pareils]. | Our coats are the same.
+différent | different | C'est [différent] dans mon pays. | It's different in my country.
+nécessaire | necessary | Ce n'est pas [nécessaire]. | It's not necessary.
+important | important | C'est un jour [important]. | It's an important day.
+possible | possible | C'est [possible] demain ? | Is it possible tomorrow?
+impossible | impossible | Il est [impossible] de dormir ici. | It's impossible to sleep here.
+vrai | true | C'est [vrai] ? | Is it true?
+faux | false, wrong | La réponse est [fausse]. | The answer is wrong. | Feminine: fausse.
+parfait | perfect | C'est [parfait], merci ! | It's perfect, thank you!
+mauvais | bad | C'est une [mauvaise] idée. | It's a bad idea.
+pire | worse | C'est [pire] qu'hier. | It's worse than yesterday.
+meilleur | better, best | Ce café est [meilleur]. | This coffee is better.
+excellent | excellent | Votre français est [excellent]. | Your French is excellent.
+étrange | strange | J'entends un bruit [étrange]. | I hear a strange noise.
+riche | rich | Ils ne sont pas [riches]. | They're not rich.
+pauvre | poor | C'est un pays [pauvre]. | It's a poor country.
+compliqué | complicated | Ce formulaire est [compliqué]. | This form is complicated.
+agréable | pleasant | Le quartier est [agréable]. | The area is pleasant.
+prêt | ready | Le souper est [prêt] ! | Supper is ready! | Feminine: prête.
+= co24 | How much, how many | Compare, estimate and understand numbers
+un nombre | a number | Le [nombre] de places est limité. | The number of seats is limited.
+un chiffre | a figure, a digit | Ce [chiffre] me surprend. | This figure surprises me.
+la plupart | most | [La plupart] des gens prennent l'autobus. | Most people take the bus.
+certains | some (people, things) | [Certains] préfèrent l'hiver. | Some people prefer winter.
+aucun | no, not any | Je n'ai [aucun] problème. | I have no problem.
+chacun | each one, everybody | [Chacun] paie son repas. | Everybody pays for their own meal.
+quelque chose | something | Tu veux boire [quelque chose] ? | Do you want something to drink?
+quelques-uns | a few | J'ai lu [quelques-uns] de ses livres. | I've read a few of his books.
+autant | as much, as many | Il gagne [autant] que moi. | He earns as much as I do.
+davantage | more (formal) | Il faut dormir [davantage]. | You need to sleep more.
+une moyenne | an average | En [moyenne], je dors sept heures. | On average, I sleep seven hours.
+un tiers | a third | Un [tiers] des élèves est absent. | A third of the students are absent.
+le double | twice as much | On paie [le double] ici. | You pay twice as much here.
+une dizaine | about ten | Il y a une [dizaine] de personnes. | There are about ten people.
+une centaine | about a hundred | Une [centaine] de voisins sont venus. | About a hundred neighbours came.
+un million | a million | La ville a deux [millions] d'habitants. | The city has two million inhabitants.
+maximal | maximum | Le poids [maximal] est de vingt kilos. | The maximum weight is twenty kilos.
+une hauteur | a height | La [hauteur] du pont est de quatre mètres. | The height of the bridge is four metres.
+une longueur | a length | Nage deux [longueurs] de piscine. | Swim two lengths of the pool.
+un mètre | a metre | La table fait un [mètre]. | The table is one metre long.
+un litre | a litre | Achète deux [litres] de lait. | Buy two litres of milk.
+une part | a share, a piece | Tu veux une [part] de tarte ? | Do you want a piece of pie?
+un tas | a pile; un tas de = lots of | J'ai un [tas] de choses à faire. | I have lots of things to do.
+plein de | lots of, full of | Il y a [plein de] monde. | There are lots of people.
+mesurer | to measure | Je [mesure] un mètre soixante-dix. | I'm one metre seventy tall.
+peser | to weigh | Le colis [pèse] cinq kilos. | The parcel weighs five kilos.
+dépasser | to go over, to pass | Ne [dépassez] pas dix minutes. | Don't go over ten minutes.
+une portion | a portion | C'est une petite [portion]. | It's a small portion.
+total | total, complete | C'est le prix [total] ? | Is it the total price?
+entier | whole | J'ai lu le livre [entier]. | I read the whole book.
+exact | exact, correct | Quelle est l'heure [exacte] ? | What is the exact time?
+à peu près | about, more or less | Ça coûte [à peu près] vingt dollars. | It costs about twenty dollars.
+= co25 | Problems and rules | Read notices and explain what went wrong
+interdit | forbidden, not allowed | Il est [interdit] de stationner ici. | Parking is not allowed here.
+obligé | forced, obliged | Je suis [obligé] de partir. | I have to leave.
+une panne d'électricité | a power failure | Il y a une [panne d'électricité]. | There is a power failure.
+une fuite d'eau | a water leak | On a une [fuite d'eau] dans la salle de bain. | We have a water leak in the bathroom.
+une absence | an absence | Expliquez votre [absence]. | Explain your absence.
+un oubli | something forgotten | C'est un simple [oubli]. | I simply forgot.
+un malentendu | a misunderstanding | C'est un [malentendu]. | It's a misunderstanding.
+un conflit | a conflict | Il y a un [conflit] entre voisins. | There is a conflict between neighbours.
+une excuse | an excuse; an apology | Je vous dois des [excuses]. | I owe you an apology.
+un effet | an effect | Ce médicament a peu d'[effets]. | This medicine has few effects.
+un cas | a case | En [cas] de feu, sortez. | In case of fire, get out.
+une mesure | a measure, a step | La ville prend des [mesures]. | The city is taking measures.
+une condition | a condition | J'accepte, à une [condition]. | I accept, on one condition.
+un délai | a time limit, a delay | Le [délai] est de trente jours. | The time limit is thirty days.
+un avertissement | a warning | C'est le dernier [avertissement]. | It's the last warning.
+une consigne | an instruction | Lisez bien les [consignes]. | Read the instructions carefully.
+un usage | a use | C'est pour un [usage] à l'extérieur. | It's for outdoor use.
+un usager | a user (of a service) | Les [usagers] du métro sont fâchés. | Metro users are angry.
+un public | an audience, the public | Le musée est ouvert au [public]. | The museum is open to the public.
+un dommage | damage; c'est dommage = what a pity | Tu ne viens pas ? C'est [dommage]. | You're not coming? What a pity.
+arriver à | to manage to | Je n'[arrive] pas à ouvrir la porte. | I can't manage to open the door.
+se passer | to happen | Qu'est-ce qui [se passe] ? | What's happening?
+déranger | to disturb, to bother | Ne pas [déranger]. | Do not disturb.
+échapper | to drop (in Québec); to escape | J'ai [échappé] mon téléphone. | I dropped my phone. | In Québec this means to drop something.
+prouver | to prove | Pouvez-vous [prouver] votre adresse ? | Can you prove your address?
+résoudre | to solve | On va [résoudre] le problème. | We're going to solve the problem.
+une infraction | an offence | Rouler trop vite est une [infraction]. | Driving too fast is an offence.
+craindre | to fear, to be afraid of | Je [crains] d'arriver en retard. | I'm afraid of being late.
+risquer | to risk | Tu [risques] de perdre ta place. | You might lose your seat.
+volontiers | gladly, with pleasure | Un café ? [Volontiers] ! | A coffee? With pleasure!
+la gratuité | being free of charge | La [gratuité] aide les familles. | Making it free helps families.
+valide | valid | Votre carte n'est plus [valide]. | Your card is no longer valid.
+= co26 | Exam texts: small words | Follow who and what a text is talking about
+ton | your (to one person you know) | C'est [ton] manteau ? | Is this your coat? | With a feminine word: ta. With several things: tes.
+lui | him, to him, to her | Je [lui] parle au téléphone. | I'm talking to him on the phone.
+eux | them (men, or a mixed group) | Je travaille avec [eux]. | I work with them. | Only women: elles.
+celui | the one | Je préfère [celui] de gauche. | I prefer the one on the left. | Feminine: celle.
+ceci | this | Lisez [ceci] avant de signer. | Read this before you sign.
+lequel | which one | [Lequel] veux-tu, le bleu ou le noir ? | Which one do you want, the blue or the black? | Feminine: laquelle.
+là | there, here | Est-ce que Marc est [là] ? | Is Marc there?
+lui-même | himself | Il a réparé sa voiture [lui-même]. | He repaired his car himself.
+tel | such | Une [telle] erreur arrive souvent. | Such a mistake happens often. | Feminine: telle.
+certes | certainly, it is true that | C'est cher, [certes], mais c'est bon. | It is expensive, it's true, but it's good.
+durant | during | Il pleut souvent [durant] l'été. | It often rains during the summer.
+hors de | outside, out of | Gardez ce produit [hors de] portée des enfants. | Keep this product out of reach of children.
+auprès de | with, from (a person or an office) | Renseignez-vous [auprès de] l'accueil. | Ask at the reception desk.
+envers | towards (a person) | Elle est gentille [envers] tout le monde. | She is kind to everybody.
+contrairement à | unlike | [Contrairement à] moi, il aime l'hiver. | Unlike me, he likes winter.
+exactement | exactly | Il est [exactement] midi. | It is exactly noon.
+précisément | precisely | Que voulez-vous dire [précisément] ? | What do you mean precisely?
+parfaitement | perfectly | Elle parle [parfaitement] anglais. | She speaks English perfectly.
+nettement | clearly, much | Il va [nettement] mieux. | He is much better.
+cordialement | kind regards (at the end of an email) | [Cordialement], Nadia Roy. | Kind regards, Nadia Roy.
+une façon | a way | C'est une bonne [façon] d'apprendre. | It's a good way to learn.
+un sens | a meaning; a direction | Quel est le [sens] de ce mot ? | What is the meaning of this word?
+un état | a condition, a state | Le vélo est en bon [état]. | The bike is in good condition.
+un niveau | a level | Quel est votre [niveau] de français ? | What is your level of French?
+un rôle | a role, a part | Le juge a un [rôle] important. | The judge has an important role.
+un intérêt | an interest | Ce livre a peu d'[intérêt]. | This book is of little interest.
+une origine | an origin, where something comes from | Quelle est l'[origine] de ce mot ? | What is the origin of this word?
+un terme | a term, a word | Ce [terme] est difficile. | This term is difficult.
+un genre | a kind, a type | Je n'aime pas ce [genre] de musique. | I don't like this kind of music.
+un ordre | an order | Mettez les phrases en [ordre]. | Put the sentences in order.
+un critère | a criterion, what you choose by | Le prix est mon premier [critère]. | The price is my first criterion.
+un détail | a detail | Il manque un [détail]. | A detail is missing.
+= co27 | Exam texts: people and groups | Know who speaks and who decides
+une municipalité | a town, the town office | La [municipalité] ramasse les feuilles. | The town picks up the leaves.
+un visiteur | a visitor | Les [visiteurs] entrent par ici. | Visitors come in this way.
+un chercheur | a researcher | Des [chercheurs] étudient le sommeil. | Researchers are studying sleep.
+un commerçant | a shop owner | Les [commerçants] de la rue sont inquiets. | The shop owners on the street are worried.
+un participant | a participant | Chaque [participant] reçoit un repas. | Each participant gets a meal.
+un comité | a committee | Le [comité] se réunit le jeudi. | The committee meets on Thursdays.
+une association | an association | Cette [association] aide les aînés. | This association helps seniors.
+une coopérative | a cooperative | Notre immeuble est une [coopérative]. | Our building is a cooperative.
+un ministère | a government department | Écrivez au [ministère] de la Santé. | Write to the Department of Health.
+un expert | an expert | Un [expert] répond à vos questions. | An expert answers your questions.
+un acheteur | a buyer | L'[acheteur] veut voir la maison. | The buyer wants to see the house.
+un utilisateur | a user (of a program) | L'application a mille [utilisateurs]. | The app has a thousand users.
+un automobiliste | a driver, a motorist | Un [automobiliste] a oublié ses phares. | A motorist forgot his headlights.
+un élu | an elected official | Les [élus] votent ce soir. | The elected officials vote tonight.
+une génération | a generation | Trois [générations] vivent ici. | Three generations live here.
+l'enfance | childhood | Il parle de son [enfance]. | He talks about his childhood.
+une organisation | an organization | L'[organisation] cherche des bénévoles. | The organization is looking for volunteers.
+la recherche | research; a search | [La recherche] coûte cher. | Research is expensive.
+un discours | a speech | Son [discours] est trop long. | His speech is too long.
+un débat | a debate | Il y a un [débat] à la radio. | There is a debate on the radio.
+une discussion | a discussion | On a eu une longue [discussion]. | We had a long discussion.
+une rencontre | a meeting | La [rencontre] est à dix heures. | The meeting is at ten.
+une évaluation | an assessment | L'[évaluation] se fait en ligne. | The assessment is done online.
+un jugement | a judgment | Ne porte pas de [jugement] trop vite. | Don't judge too quickly.
+une subvention | a grant, public money | Le projet a reçu une [subvention]. | The project received a grant.
+la communication | communication | [La communication] est difficile entre eux. | Communication is difficult between them.
+la patience | patience | Il faut de la [patience] avec les enfants. | You need patience with children.
+une promesse | a promise | Tiens ta [promesse] ! | Keep your promise!
+une émotion | an emotion | Elle cache ses [émotions]. | She hides her emotions.
+une attitude | an attitude | Son [attitude] a changé. | His attitude has changed.
+une ambiance | an atmosphere | Il y a une bonne [ambiance] au travail. | There is a good atmosphere at work.
+la politesse | politeness | [La politesse] ne coûte rien. | Politeness costs nothing.
+= co28 | Exam texts: verbs 1 | Understand what a text says and does
+présenter | to introduce, to present | Je vous [présente] ma voisine. | Let me introduce my neighbour.
+entrer | to go in, to come in | [Entrez], la porte est ouverte. | Come in, the door is open.
+révéler | to reveal | L'enquête [révèle] un problème. | The investigation reveals a problem.
+défendre | to defend; to forbid | Elle [défend] ses idées. | She defends her ideas.
+décrire | to describe | [Décrivez] votre appartement. | Describe your apartment.
+mentionner | to mention | Il n'a pas [mentionné] le prix. | He didn't mention the price.
+repartir | to leave again | On [repart] demain matin. | We're leaving again tomorrow morning.
+retenir | to remember; to hold back | [Retiens] bien ce numéro. | Remember this number.
+signifier | to mean | Que [signifie] ce mot ? | What does this word mean?
+reprendre | to start again, to take back | Les cours [reprennent] en janvier. | Classes start again in January.
+paraître | to seem; to come out | Il [paraît] fatigué. | He seems tired.
+mener | to lead | Ce chemin [mène] au lac. | This path leads to the lake.
+se méfier de | to be careful with, not to trust | [Méfiez-vous des] prix trop bas. | Be careful with prices that are too low.
+juger | to judge | Ne [juge] pas un livre à sa couverture. | Don't judge a book by its cover.
+exister | to exist | Ce magasin [existe] depuis vingt ans. | This store has existed for twenty years.
+adopter | to adopt | Ils ont [adopté] un chien. | They adopted a dog.
+éclairer | to light up, to give light | Cette lampe [éclaire] bien. | This lamp gives good light.
+élargir | to widen | La ville va [élargir] le trottoir. | The city is going to widen the sidewalk.
+multiplier | to multiply | [Multipliez] ce nombre par deux. | Multiply this number by two.
+vanter | to praise, to say good things about | La publicité [vante] un savon. | The ad praises a soap.
+produire | to produce, to make | Cette ferme [produit] du lait. | This farm produces milk.
+interroger | to question, to ask | Le journaliste [interroge] des passants. | The journalist is questioning people in the street.
+ignorer | not to know; to ignore | J'[ignore] son adresse. | I don't know his address.
+confondre | to mix up, to confuse | Je [confonds] toujours ces deux mots. | I always mix up these two words.
+distribuer | to hand out | Elle [distribue] les cahiers. | She hands out the notebooks.
+rapprocher | to bring closer | La musique [rapproche] les gens. | Music brings people closer.
+s'intéresser à | to be interested in | Il [s'intéresse à] l'histoire. | He is interested in history.
+assurer | to assure; to insure | Je vous [assure] que c'est vrai. | I assure you that it's true.
+agir | to act | Il faut [agir] vite. | We must act fast.
+observer | to watch, to observe | Elle [observe] les oiseaux. | She watches the birds.
+inventer | to invent, to make up | Il [invente] des histoires. | He makes up stories.
+pratiquer | to practise, to do (a sport) | Je [pratique] mon français chaque jour. | I practise my French every day.
+= co29 | Exam texts: verbs 2 and nouns | Find the idea of a longer text
+rédiger | to write (a text) | Je dois [rédiger] une lettre. | I have to write a letter.
+déclarer | to state, to declare | Rien à [déclarer] ? | Anything to declare?
+modifier | to change, to modify | On peut [modifier] la réservation. | You can change the reservation.
+négocier | to negotiate | Ils [négocient] le prix. | They are negotiating the price.
+justifier | to justify, to give reasons for | [Justifiez] votre réponse. | Give reasons for your answer.
+exprimer | to express | C'est difficile d'[exprimer] cette idée. | It's difficult to express this idea.
+approuver | to approve of | Mes parents [approuvent] mon choix. | My parents approve of my choice.
+contester | to dispute, to challenge | Il veut [contester] l'amende. | He wants to dispute the fine.
+copier | to copy | Ne [copie] pas la réponse. | Don't copy the answer.
+renforcer | to strengthen | Ce sport [renforce] le dos. | This sport strengthens the back.
+transporter | to carry, to transport | Ce camion [transporte] des fruits. | This truck carries fruit.
+lever | to raise, to lift | [Levez] la main pour parler. | Raise your hand to speak.
+vider | to empty | [Vide] la poubelle, s'il te plaît. | Empty the garbage can, please.
+retarder | to delay, to make late | La neige [retarde] les trains. | The snow is delaying the trains.
+adorer | to love (a thing) | J'[adore] cette chanson ! | I love this song!
+apparaître | to appear | Un message [apparaît] à l'écran. | A message appears on the screen.
+une demande | a request, an application | Votre [demande] est acceptée. | Your application is accepted.
+un texte | a text | Lisez le [texte] deux fois. | Read the text twice.
+une situation | a situation | La [situation] est grave. | The situation is serious.
+une critique | a criticism; a review | J'ai lu une bonne [critique] de ce film. | I read a good review of this film.
+une technique | a technique, a method | Cette [technique] marche bien. | This technique works well.
+une difficulté | a difficulty | J'ai de la [difficulté] à dormir. | I have difficulty sleeping.
+un succès | a success | La fête est un [succès]. | The party is a success.
+une réalité | a reality | La [réalité] est différente. | The reality is different.
+une perte | a loss, a waste | C'est une [perte] de temps. | It's a waste of time.
+une protection | a protection | Portez une [protection] pour les yeux. | Wear eye protection.
+une construction | a construction, building work | La [construction] dure un an. | The construction takes a year.
+une installation | a facility; an installation | L'[installation] est gratuite. | Installation is free.
+la gestion | management | Elle étudie la [gestion]. | She studies management.
+une force | a strength, a force | Il n'a plus de [force]. | He has no strength left.
+une valeur | a value | Ce tableau a peu de [valeur]. | This painting has little value.
+un traitement | a treatment | Le [traitement] dure dix jours. | The treatment lasts ten days.
+= co30 | Exam texts: describing words | Understand what a text thinks of something
+professionnel | professional | C'est un cuisinier [professionnel]. | He is a professional cook. | Feminine: professionnelle.
+annuel | yearly | C'est la fête [annuelle] du quartier. | It's the yearly neighbourhood party.
+collectif | shared, of a group | Il y a un jardin [collectif] ici. | There is a shared garden here. | Feminine: collective.
+sportif | athletic, sports | Mon frère est très [sportif]. | My brother is very athletic. | Feminine: sportive.
+économique | economical, cheap to use; economic | Cette voiture est [économique]. | This car is cheap to run.
+alimentaire | of food | C'est une banque [alimentaire]. | It's a food bank.
+humain | human | L'erreur est [humaine]. | To err is human.
+ordinaire | ordinary | C'est un lundi [ordinaire]. | It's an ordinary Monday.
+modeste | modest, small | Leur maison est [modeste]. | Their house is modest.
+essentiel | essential | Le sommeil est [essentiel]. | Sleep is essential. | Feminine: essentielle.
+silencieux | silent, quiet | Le moteur est [silencieux]. | The engine is silent.
+régional | regional | On mange des fromages [régionaux]. | We eat regional cheeses.
+national | national | C'est une fête [nationale]. | It's a national holiday.
+précis | precise, exact | Donnez-moi une date [précise]. | Give me a precise date.
+faible | weak, low | Le son est trop [faible]. | The sound is too low.
+véritable | real, true | C'est une [véritable] amie. | She is a true friend.
+remarquable | remarkable | Elle a fait un travail [remarquable]. | She did remarkable work.
+rare | rare | Cet oiseau est [rare] ici. | This bird is rare here.
+actuel | current, present | Mon emploi [actuel] me plaît. | I like my current job. | Not "actual".
+supérieur | higher, upper | J'habite à l'étage [supérieur]. | I live on the floor above.
+secondaire | secondary | Ma fille est à l'école [secondaire]. | My daughter is in high school.
+visible | visible | La lune est bien [visible] ce soir. | The moon is clearly visible tonight.
+stable | stable, steady | Je cherche un emploi [stable]. | I'm looking for a steady job.
+neutre | neutral | Gardez un ton [neutre]. | Keep a neutral tone.
+positif | positive | Restons [positifs] ! | Let's stay positive!
+physique | physical | C'est un travail [physique]. | It's a physical job.
+exceptionnel | exceptional | Le musée a une ouverture [exceptionnelle] lundi. | The museum has a special opening on Monday.
+identique | identical | Ces deux photos sont [identiques]. | These two photos are identical.
+complexe | complex | La question est [complexe]. | The question is complex.
+moderne | modern | J'aime les immeubles [modernes]. | I like modern buildings.
+intéressant | interesting | Ce cours est très [intéressant]. | This class is very interesting.
+absurde | absurd, making no sense | Cette règle est [absurde]. | This rule makes no sense.

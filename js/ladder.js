@@ -6,6 +6,7 @@ import { state, save, today, dayRec, bump } from './store.js';
 import { C } from './content.js';
 import { speak, stop, playLines, preloadLines, quizClip } from './speech.js';
 import { $, esc, render, onLeave, shuffle } from './ui.js';
+import { wordThumb } from './art.js';
 import { pronHtml, speedHtml } from './say.js';
 import { enMode, enHtml } from './help.js';
 import { lessonDone } from './learn.js';
@@ -15,7 +16,8 @@ import { icon } from './icons.js';
 import { stopPic, mark as tick, fin } from './social.js';
 import { stopPicture } from './art.js';
 import { ding, hush } from './ding.js';
-import { airHtml, airLine, airOn } from './onair.js';
+import { airHtml, airLine, airOn, firstFace } from './onair.js';
+import { dress } from './host.js';
 
 const view = () => $('#view');
 export const SLOW_STEP = .75;                          // the usual speed of the slow step; the slider makes it slower or faster
@@ -30,9 +32,10 @@ export const climbToday = () => climbs().some(c => state.zero[c.id]?.date === to
 export const nextClimb = () => climbs().find(c => climbFits(c) && !state.zero[c.id] && (fromZero() || c.lvl !== 'A1')) || null;
 
 // ---------- A list of words or sentences: tap one, or play all with time to repeat (also used by themes.js) ----------
-// rows = [[French, English], ...]
-export const rowsHtml = (rows, { one = false } = {}) => `<div class="cbar"><button class="primary" id="play"></button></div>${speedHtml()}
-  <div class="crows grows">${rows.map(([fr, en], k) => `<button class="crow ${one ? 'one' : ''}" data-r="${k}"><span><b lang="fr">${esc(fr)}</b>${pronHtml(fr)}</span><span>${esc(en)}</span></button>`).join('')}</div>`;
+// rows = [[French, English], ...]. When at least half of the words have a picture, each word gets a card with its picture, like in the word sets.
+const picCards = (rows, always) => { const P = rows.map(([fr, en]) => wordThumb({ fr, en })); return always || P.filter(Boolean).length * 2 >= rows.length ? P : null; };
+export const rowsHtml = (rows, { one = false, pics = false } = {}) => `<div class="cbar"><button class="primary" id="play"></button></div>${speedHtml()}
+  <div class="crows grows">${(P => (P ? rows.map(([fr, en], k) => `<div class="mword ${P[k] ? '' : 'noart'}"><button class="crow one" data-r="${k}">${P[k] ? `<span class="thumb">${P[k]}</span>` : ''}<span><b lang="fr">${esc(fr)}</b>${pronHtml(fr)}<span class="mean">${esc(en)}</span></span></button></div>`) : rows.map(([fr, en], k) => `<button class="crow ${one ? 'one' : ''}" data-r="${k}"><span><b lang="fr">${esc(fr)}</b>${pronHtml(fr)}</span><span>${esc(en)}</span></button>`)).join(''))(one ? null : picCards(rows, pics))}</div>`;
 const spoken = fr => fr.replace(/…/g, '').replace(/\s+([?!])/g, ' $1').trim();
 export function wireRows(rows, rate = .8) {            // returns halt(): call it before the next screen
   let run = 0, playing = false; const B = [...view().querySelectorAll('[data-r]')], live = me => run === me && !!B[0]?.isConnected;
@@ -136,7 +139,7 @@ export function screenLadder(id) {
   const READ = ['Same recording, normal speed', 'What they said', 'Now hear it again'];
   const drawRead = ({ it, k }) => {
     render(c.title, `${top()}${rungs(k)}<h2 class="zq">${READ[k]}</h2><p class="muted">Follow the words while you listen. Tap a line to hear it slowly.</p>${speedHtml({ voice: false, stick: true, replay: '#play' })}${chat(it)}
-      <div class="navrow"><button id="play">🔊 Play</button><button class="primary grow" id="nx">Next</button></div>`, opt);
+      <div class="navrow"><button id="play">🔊 Play</button><button class="primary grow" id="nx">Next</button></div>`, opt); dress(view(), firstFace(it));
     const all = () => play(it, { onLine: mark }); $('#play').onclick = all; $('#nx').onclick = next; if (k === 0) all();
     view().querySelectorAll('[data-l]').forEach(b => b.onclick = () => { stop(); playLines(it, +b.dataset.l, +b.dataset.l, { rate: SLOW_STEP, onLine: mark }); });
   };

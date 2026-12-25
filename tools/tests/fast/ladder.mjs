@@ -27,7 +27,7 @@ async function climb(p, c, wrong = -1) {
     const [url, rate] = clips(p)[0], it = [c.slow, c.normal, ...c.once].map(i => Q[i]).find(x => JSON.stringify(V.items[x.id]).includes(url.split('/').pop())); out.rates.push(rate);
     ok(it && flat($('.ladq').childNodes[0].textContent) === flat(it.q), c.id + ' the question belongs to the recording', url); if (!it) return out; if (k === 2) { out.last = it.id; ok(clips(p).length === it.lines.length, c.id + ' the whole recording plays, once', clips(p).length); }
     $$('[data-c]')[k === wrong ? (it.a + 1) % 4 : it.a].click(); ok($$('.choice.right').length === 1 && $$('.choice.wrong').length === (k === wrong ? 1 : 0), c.id + ' the answer is marked'); ok(flat($('.fbit').textContent) === flat(it.why[it.a]), c.id + ' the reason is shown'); p.click('#next');
-    ok($$('[data-l]').length === it.lines.length && $$('[data-l] span').length === it.lines.length, c.id + ' what they said, with English'); ok($('[data-pace]'), c.id + ' slider next to what they said'); $('#nx').click();
+    ok($$('[data-l]').length === it.lines.length && $$('[data-l]>span:not(.ava)').length === it.lines.length && $$('.ava').length > 0, c.id + ' what they said, with English'); ok($('[data-pace]'), c.id + ' slider next to what they said'); $('#nx').click();
   }
   ok($('.fin'), c.id + ' has an end', p.text().slice(0, 120)); return out;
 }

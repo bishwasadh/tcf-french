@@ -9,6 +9,7 @@ import { ding } from './ding.js';
 import { saveRound, roundsOf } from './learn.js';
 import { LETTERS, sound, halt, wait, keepClips } from './charts.js';
 import { speedHtml } from './say.js';
+import { picture } from './art.js';
 
 // A step: what to do, a hint, the sounds in order, what to show, the lips (wide, or closing to a circle).
 // join: from the second time on, only the finished letter comes back.
@@ -55,7 +56,7 @@ export function screenTricky() {
   const label = d => `<p class="dname">${d.id === 'GJ' ? 'The letters G and J' : `The letter ${d.name}`}</p>`;
 
   const intro = () => {
-    render('Tricky letters', `<section class="guess"><p class="bits"><span>Five sounds, two minutes</span></p><h2>Listen. Then say it out loud.</h2><p class="muted small">Some sounds are a computer voice, because it can say them long. The others are real people.</p></section>
+    render('Tricky letters', `<div class="wpic low">${picture([['flat', 'pink'], ['lips', 138, 158, 1.2], ['tile', 274, 156, 1.05, { t: 'é' }]], { foot: true })}</div><section class="guess"><p class="bits"><span>Five sounds, two minutes</span></p><h2>Listen. Then say it out loud.</h2><p class="muted small">Some sounds are a computer voice, because it can say them long. The others are real people.</p></section>
       <button class="primary wide startbtn" id="go">Start</button>`, opt);
     $('#go').onclick = () => { at = 0; right = asked = 0; show(); };
   };

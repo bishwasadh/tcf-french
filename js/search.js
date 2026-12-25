@@ -1,7 +1,8 @@
 // The search button: finds pages, lessons and words from one box, and the dictionary (French, English, Nepali).
 // #/search = everything, #/dictionary = words only, #/word/<french> = one word. Works offline.
 // The word list (data/v2/dict.json, made by tools/build_dict.py) is loaded the first time it is needed, so the app still opens fast.
-import { pageThumb, stopThumb } from './art.js';
+import { pageThumb, stopThumb, wordArt, wordThumb, wordPicture } from './art.js';
+import { stopPic } from './social.js';
 import { state, save, today } from './store.js';
 import { C } from './content.js';
 import { speak, stop } from './speech.js';
@@ -23,6 +24,7 @@ const PAGES = [
   ['Everyday lessons', 'middle lessons after the beginner course a2 b1 daily life work home shopping doctor apartment job quebec conversation reading', '#/middle', '🏙️', 'grammar'],
   ['Ask and get answers', 'talk conversation dialogue speaking task 2 two way role play question answer kurakani कुराकानी', '#/talk', '💬', 'speaking'],
   ['Stories', 'story read listen book chapters carnet rouge histoire lire katha कथा', '#/story', '📕', 'reading'],
+  ['Long recordings', 'listening long recording interview news radio lecture exam b1 b2 c1 one minute once only comprehension orale सुन्ने परीक्षा', '#/recordings', '🎧', 'listening'],
   ['Long texts', 'reading long article essay opinion exam b1 b2 c1 c2 proof traps comprehension ecrite lire texte padhnu पढ्नु', '#/long', '📝', 'reading'],
   ['Charts', 'tap hear table picture alphabet vowels grammar तालिका चार्ट', '#/charts', '🔤', 'grammar'],
   ['Alphabet chart', 'letters abc a to z names spell pronunciation real person varnamala वर्णमाला अक्षर उच्चारण', '#/charts/alphabet', '🔤', 'grammar'],
@@ -43,13 +45,20 @@ const PAGES = [
   ['One minute of talking', 'speaking record challenge बोल्ने', '#/challenge', '🎤', 'speaking'],
   ['Grammar lessons', 'rules verbs articles le la un une व्याकरण', '#/grammar', '📐', 'grammar'],
   ['Drills', 'practice exercises gender verbs numbers linking', '#/drills', '🎯', 'grammar'],
+  ['Mixed grammar', 'review repeat rules mix ten questions practice grammar lessons done test vyakaran व्याकरण', '#/drill/mix', '🧩', 'grammar'],
   ['Listening practice', 'exam tcf questions audio सुन्ने परीक्षा', '#/listening', '🎧', 'listening'],
   ['Listening, step by step', 'slow normal once only ladder exam tcf audio easy listening practice sunne सुन्ने परीक्षा', '#/ladder', '🎧', 'listening'],
+  ['Reading, step by step', 'how to read exam tcf find the answer line tricks signs ads messages prices hours main idea unknown word clock speed padhnu पढ्ने परीक्षा', '#/reads', '📖', 'reading'],
   ['Reading practice', 'exam tcf questions text पढ्ने परीक्षा', '#/reading', '📖', 'reading'],
   ['Speaking questions', 'exam tcf task oral examiner बोल्ने परीक्षा', '#/questions', '🗣️', 'speaking'],
   ['Words by theme', 'vocabulary themes speaking task 3 opinion long talk words travel family work housing health food sport technology environment school shopping canada culture बोल्ने शब्द परीक्षा', '#/theme', '🃏', 'speaking'],
   ['Speaking phrases', 'exam useful sentences opinion', '#/speaking', '💬', 'speaking'],
   ['Writing', 'exam tcf task text correction लेख्ने परीक्षा', '#/writing', '✍️', 'writing'],
+  ['Learn new words', 'vocabulary words nclc 5 b1 sets of eight lists cards coverage शब्द', '#/sets', '🃏', 'words'],
+  ['Talk about yourself', 'speaking task 1 exam oral about me introduce yourself family work day hobbies interview answers questions examiner मेरो बारेमा परिचय बोल्ने परीक्षा', '#/about', '🗣️', 'speaking'],
+  ['The interview', 'speaking task 1 examiner questions about me practice oral', '#/about/interview', '🎤', 'speaking'],
+  ['Give your opinion', 'speaking task 3 opinion point of view argue reasons examples debate yes no agree disagree long talk oral examiner विचार बोल्ने परीक्षा', '#/opinion', '🗣️', 'speaking'],
+  ['When you need time', 'speaking exam sentences to think good question polite disagree help examiner opinion', '#/opinion/help', '🗣️', 'speaking'],
   ['Write step by step', 'exam tcf writing task 1 2 3 guided plan phrases how to start message article two opinions documents example examiners लेख्ने परीक्षा', '#/write', '✍️', 'writing'],
   ['Short timed test', 'exam quick test 15 minutes परीक्षा', '#/quicktest', '🎯', 'mock'],
   ['Full mock test', 'exam tcf canada score nclc clb परीक्षा', '#/mock', '📝', 'mock'],
@@ -79,9 +88,14 @@ function appItems() {
   (C.v2.blocks?.blocks || []).forEach(b => add(b.title, b.f.map(f => f.join(' ')).join(' ') + ' ' + b.p.map(p => p.join(' ')).join(' '), '#/build/' + b.id, '🔗', 'grammar', 'Build sentences', b.after));
   (C.v2.scenes?.scenes || []).forEach(s => add(s.title, s.where + ' ' + s.lines.map(l => `${l.fr} ${l.en}`).join(' '), '#/scene/' + s.id, '💬', 'listening', 'Scene', s.after));
   (C.v2.ladder?.climbs || []).forEach(c => add(c.title, c.fr + ' ' + c.words.map(w => w.join(' ')).join(' '), '#/ladder/' + c.id, '🎧', 'listening', 'Listening, step by step', c.after));
+  (C.v2.readsteps?.steps || []).forEach(s => add(s.title, `${s.fr} ${s.tip.replace(/\*/g, '')} ` + s.words.map(w => w.join(' ')).join(' '), '#/reads/' + s.id, '📖', 'reading', 'Reading, step by step', s.after));
   (C.v2.themes?.themes || []).forEach(t => add('Words: ' + t.title, t.fr + ' ' + [...t.need, ...t.good, ...t.but].map(w => w.join(' ')).join(' '), '#/theme/' + t.id, '🃏', 'speaking', 'Words by theme'));
+  (C.v2.talks?.talks || []).forEach(t => add(t.title, `${t.sit} ${t.role} ${t.goals.map(g => `${g.want} ${g.q}`).join(' ')}`, '#/talk/' + t.id, '💬', 'speaking', 'You ask, the app answers'));
+  (C.v2.opinion?.topics || []).forEach(t => add('Your opinion: ' + t.title_en, `${t.title} ${t.q.join(' ')} ${t.words.map(w => w.join(' ')).join(' ')}`, '#/opinion/' + t.id, '🗣️', 'speaking', 'Give your opinion'));
+  (C.v2.recordings?.items || []).forEach(t => add(t.title_en, `${t.title} ${t.theme} ` + t.words.map(w => w.join(' ')).join(' '), '#/recordings/' + t.id, '🎧', 'listening', `Long recording, ${t.lvl}`));
   (C.v2.long?.texts || []).forEach(t => add(t.title_en, `${t.title} ${t.theme} ` + t.words.map(w => w.join(' ')).join(' '), '#/long/' + t.id, '📝', 'reading', `Long text, ${t.lvl}`));
   (C.v2.write?.guides || []).forEach(g => add('Write: ' + g.title_en, g.title + ' ' + g.words.map(w => w.join(' ')).join(' '), '#/write/' + g.id, '✍️', 'writing', `Step by step, writing task ${g.task[1]}`));
+  (C.v2.about?.topics || []).forEach(t => add('About you: ' + t.title_en, `${t.title} ${t.ask.map(a => a.join(' ')).join(' ')} ${t.lines.map(l => l.goal).join(' ')}`, '#/about/' + t.id, '🗣️', 'speaking', 'Talk about yourself', t.after));
   (C.v2.ask?.sets || []).forEach(s => add(s.title, s.q.map(q => `${q.fr} ${q.en} ${q.sit}`).join(' '), '#/ask/' + s.id, '🎤', 'speaking', 'Ask out loud', s.after));
   (C.v2['question-bank']?.topics || []).forEach(t => add(t.en, t.topic, `#/questions/${t.id}/task2`, '🗣️', 'speaking', 'Speaking questions'));
   (C.v2['first-texts']?.texts || []).forEach(t => add(t.title, t.en, '#/firsttext/' + t.id, '📝', 'writing', 'Your first texts', t.after));
@@ -155,6 +169,7 @@ const RECENT = 'tcf-french-searches';     // on this device only
 const recent = () => { try { return JSON.parse(localStorage.getItem(RECENT)) || []; } catch { return []; } };
 const remember = q => { q = q.trim(); if (q.length < 2) return; try { localStorage.setItem(RECENT, JSON.stringify([q, ...recent().filter(x => x.toLowerCase() !== q.toLowerCase())].slice(0, 8))); } catch { } };
 let typed = '', cameFrom = '#/today', scrollY0 = 0, inside = false;
+const NOUN = /^(m|f|mf)$/;
 const TYPES = { m: 'masculine, le', f: 'feminine, la', mf: 'le or la', v: 'verb', adj: 'describing word', adv: 'adverb', prep: 'small linking word', conj: 'linking word', intj: 'exclamation', pron: 'pronoun' };
 const wordRow = ({ w, why }) => `<li class="wrow"><a href="#/word/${encodeURIComponent(w.fr)}"><span class="wfr" lang="fr">${esc(w.fr)}</span>${w.qc ? '<span class="qc">Quebec</span>' : ''}<span class="wen">${esc(w.en)}</span>${w.ne ? `<span class="wne" lang="ne">${esc(w.ne)}</span>` : ''}${why ? `<span class="small muted">${esc(why)}</span>` : ''}</a><button class="ghost" data-hear="${esc(w.fr)}" aria-label="Listen to ${esc(w.fr)}">🔊</button></li>`;
 const appRow = x => { const pic = pageThumb(x.href.replace(/\/$/, '')) || (x.stop ? stopThumb(x.stop) : '');
@@ -202,12 +217,20 @@ function box(only) {
   if (wanted || (!typed && matchMedia('(pointer:fine)').matches)) inp.focus({ preventScroll: true });
   loadDict().then(draw).catch(() => { if (out.isConnected) out.innerHTML = '<div class="note">The dictionary could not be opened. Connect to the internet once and try again.</div>'; });
 }
+// Nine words with a picture, other ones every day. A tap opens the word.
+function wall() {
+  if (!D) return ''; const seen = new Set(), day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
+  const L = zeroLessons().filter(l => l.kind !== 'letter').flatMap(l => l.items).filter(i => wordArt(i) && wordArt(i)[0] !== 'num').map(i => ({ i, w: dictRow(sayText(i.fr).toLowerCase().replace(ART, '')) })).filter(x => x.w && !seen.has(x.w.fr) && seen.add(x.w.fr));
+  const n = Math.min(9, L.length - L.length % 3), seg = Math.floor(L.length / Math.max(1, n));      // one from each ninth of the course, and never the same picture twice
+  const used = new Set(), nine = Array.from({ length: n }, (_, k) => { const S = Array.from({ length: seg }, (_, j) => L[k * seg + (day + k * 3 + j) % seg]), x = S.find(y => !used.has(wordArt(y.i)[0])) || S[0]; used.add(wordArt(x.i)[0]); return x; });
+  return n ? `<section class="group"><h3>Nine words for today</h3><div class="wgrid" lang="fr">${nine.map(x => `<a href="#/word/${encodeURIComponent(x.w.fr)}">${wordThumb(x.i)}<span class="w">${esc(x.w.fr)}</span></a>`).join('')}</div></section>` : '';
+}
 function empty(only) {
   const r = recent(); const chip = t => `<button data-try="${esc(t)}"${isNe(t) ? ' lang="ne"' : ''}>${esc(t)}</button>`;
   return `${r.length ? `<section class="group"><h3>Last searches</h3><div class="chips">${r.map(chip).join('')}</div><button class="ghost small" id="clr">Clear the list</button></section>` : ''}
     <section class="group"><h3>Try one</h3><div class="chips">${(only ? ['bonjour', 'water', 'पानी', 'pani', 'dépanneur'] : ['bonjour', 'water', 'पानी', 'numbers', 'grammar', 'settings']).map(chip).join('')}</div></section>
     <p class="muted">Type in French, English or Nepali. You can leave out the accents, and you can write Nepali with English letters.</p>
-    ${only ? '' : `<section class="group"><h3>Go to</h3><ul class="rows list">${appItems().filter(x => ['#/dictionary', '#/zero', '#/grammar', '#/mock', '#/progress'].includes(x.href)).map(appRow).join('')}</ul></section>`}`;
+    ${only ? wall() : `<section class="group"><h3>Go to</h3><ul class="rows list">${appItems().filter(x => ['#/dictionary', '#/zero', '#/grammar', '#/mock', '#/progress'].includes(x.href)).map(appRow).join('')}</ul></section>`}`;
 }
 
 // ---------- One word ----------
@@ -234,7 +257,8 @@ export async function screenWord(fr) {
   const id = 'my-' + w.fr.replace(/\s+/g, '_'); const has = () => !!state.myWords[id] || C.words.some(x => state.cards[x.id] && norm(sayText(x.fr)).replace(ART, '') === norm(w.fr));
   const rec = recording(w.fr); const type = TYPES[w.type];
   const pron = w.pe ? `<div class="pron">${(state.settings.pron || 'both') !== 'ne' ? `<span>${esc(w.pe)}</span>` : ''}${state.settings.pron !== 'en' ? `<span lang="ne">${esc(w.pn)}</span>` : ''}</div>` : pronHtml(w.fr);
-  render('Dictionary', `<section class="learncard wordcard"><div class="zword" lang="fr">${esc(w.fr)}</div>${pron}
+  const pic = wordPicture({ fr: w.fr, en: w.en, g: NOUN.test(w.type) && w.type }, null, { foot: true });
+  render('Dictionary', `<section class="learncard wordcard">${pic ? `<div class="wpic low">${pic}</div>` : ''}<div class="zword" lang="fr">${esc(w.fr)}</div>${pron}
       ${W.map(x => `<div class="mean"><span class="lang">English</span><div class="zen">${esc(x.en)}</div><span class="lang">Nepali</span><div class="zen" ${x.ne ? 'lang="ne"' : ''}>${x.ne ? esc(x.ne) : '<span class="muted small">Not in the list yet</span>'}</div></div>`).join('')}
       <p class="small muted">${[type && type, w.qc && 'used in Quebec'].filter(Boolean).map(esc).join(', ')}</p>
       <div class="row hearrow"><button class="primary" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button>${rec ? '<button id="real">🎙 Real person</button>' : ''}</div>${speedHtml()}</section>
@@ -243,7 +267,7 @@ export async function screenWord(fr) {
     ${S.length ? `<section class="group" style="margin-top:26px"><h3>In a sentence</h3><ul class="rows list">${S.map(s => `<li class="srow"><button class="ghost" data-hear="${esc(s.fr)}" aria-label="Listen">🔊</button><span><span lang="fr" class="tapfr">${esc(s.fr)}</span><span class="muted">${esc(s.en)}</span></span></li>`).join('')}</ul></section>` : ''}
     ${verb ? `<section class="group"><h3>Now (present tense)</h3><ul class="rows list">${verb.present.map(p => `<li class="srow"><button class="ghost" data-hear="${esc(p.replace(/^(ils?)\/elles?/, '$1'))}" aria-label="Listen">🔊</button><span lang="fr">${esc(p)}</span></li>`).join('')}</ul></section>` : ''}
     ${phrase ? wordByWord(w.fr) : ''}
-    ${inL.length ? `<section class="group"><h3>You learn it in</h3><ul class="rows list">${inL.map(l => `<li data-k="grammar"><a class="zrow" href="#/zero/${l.id}"><span class="ico">🔤</span><span class="grow">${esc(l.title)}<span class="small muted sub">Lesson ${no(l.id)}</span></span></a></li>`).join('')}</ul></section>` : ''}
+    ${inL.length ? `<section class="group"><h3>You learn it in</h3><ul class="rows list">${inL.map(l => `<li data-k="grammar"><a class="zrow" href="#/zero/${l.id}">${stopPic({ kind: 'lesson', id: l.id })}<span class="grow">${esc(l.title)}<span class="small muted sub">Lesson ${no(l.id)}</span></span></a></li>`).join('')}</ul></section>` : ''}
     <p class="small muted">${w.src ? 'Meaning from <a href="https://en.wiktionary.org/wiki/' + encodeURIComponent(w.fr) + '#French" target="_blank" rel="noopener">Wiktionary</a> (CC BY-SA 4.0).' : 'The Nepali was written by AI. No person has checked it yet.'}</p>`, { back });
   $('#hear').onclick = () => say(w.fr); $('#slow').onclick = () => say(w.fr, .55); if (rec) $('#real').onclick = () => { stop(); playRecording(rec, () => say(w.fr)); };
   $('#view').querySelectorAll('[data-hear]').forEach(b => b.onclick = () => say(b.dataset.hear)); wireWords($('#view'));

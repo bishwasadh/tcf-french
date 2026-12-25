@@ -11,7 +11,7 @@ import { recordBox } from './recbox.js';
 import { stage } from './path.js';
 import { ding, hush } from './ding.js';
 import { stopPic, mark, fin } from './social.js';
-import { stopPicture } from './art.js';
+import { stopPicture, wordThumb } from './art.js';
 
 const view = () => $('#view'); const key = id => 't-' + id;
 export const themes = () => C.v2.themes?.themes || [];
@@ -31,7 +31,7 @@ function screenList() {
   render('Words by theme', `<section class="lead"><h2>${themesDone() ? `${themesDone()} of ${L.length} themes done` : 'First the words, then the long talk'}</h2><p>In the last speaking task you give your opinion for 4 and a half minutes. It is much easier when you have the words of the theme. One theme takes about 8 minutes.</p></section>
     ${n ? `<a class="btn primary wide startbtn" href="#/theme/${n.id}">${themesDone() ? 'Next' : 'Start'}: ${esc(n.title)}</a>` : ''}
     <ul class="rows list">${L.map(t => { const d = state.zero[key(t.id)]; return `<li data-k="speaking"><a class="zrow" href="#/theme/${t.id}">${stopPic({ kind: 'theme', id: t.id }, mark(d))}<span class="grow">${esc(t.title)}<span class="small muted sub">${d ? (d.talk ? '12 words and your talk' : '12 words. Your talk is next') : `<span lang="fr">${esc(t.fr)}</span>`}</span></span></a></li>`; }).join('')}</ul>
-    <p class="small muted">Written for this app. No French teacher has checked these words and talks yet.</p>`, { back: '#/practice', tab: 'practice' });
+    ${C.v2.opinion ? '<a class="btn wide" href="#/opinion">Give your opinion, step by step</a>' : ''}<p class="small muted">Written for this app. No French teacher has checked these words and talks yet.</p>`, { back: '#/practice', tab: 'practice' });
 }
 
 export function screenTheme(id, part) {
@@ -47,7 +47,7 @@ export function screenTheme(id, part) {
   const keepWords = () => { const z = state.zero[key(t.id)]; state.zero[key(t.id)] = { ...z, date: today(), right, of }; dayRec(); bump('theme'); save(); };
 
   const drawWords = s => {
-    render(t.title, `${top()}<h2 class="zq">${s.title}</h2>${rowsHtml(t[s.g])}<button class="wide startbtn" id="nx">Next</button>`, opt);
+    render(t.title, `${top()}${i ? '' : `<div class="wpic low">${stopPicture({ kind: 'theme', id: t.id }, { foot: true })}</div>`}<h2 class="zq">${s.title}</h2>${rowsHtml(t[s.g])}<button class="wide startbtn" id="nx">Next</button>`, opt);
     halt = wireRows(t[s.g]); $('#nx').onclick = next;
   };
   const drawCheck = ({ w: [fr, mean], g, again }) => {
@@ -59,7 +59,7 @@ export function screenTheme(id, part) {
       const ok = ch[+b.dataset.c] === mean; if (ok && !again) right++; if (!ok && !again) S.splice(i + 2, 0, { t: 'check', w: [fr, mean], g, again: true });      // comes back once
       view().querySelectorAll('[data-c]').forEach((x, k) => { x.disabled = true; if (ch[k] === mean) x.classList.add('right'); else if (x === b) x.classList.add('wrong'); });
       const el = document.createElement('div'); el.className = 'fbar ' + (ok ? 'good' : 'badf'); el.setAttribute('role', 'status');
-      el.innerHTML = `<div class="in"><div class="msg">${ok ? 'Correct' : 'Not quite'}</div><div class="small fbit"><b lang="fr">${esc(fr)}</b> = ${esc(mean)}${pronHtml(fr)}</div><div class="row"><button class="primary" id="next">${ok ? 'Next' : 'Got it, next'}</button></div></div>`;
+      el.innerHTML = `<div class="in"><div class="msg">${ok ? 'Correct' : 'Not quite'}</div><div class="small fbit">${(x => (x ? `<span class="thumb">${x}</span>` : ''))(wordThumb({ fr, en: mean }))}<div><b lang="fr">${esc(fr)}</b> = ${esc(mean)}${pronHtml(fr)}</div></div><div class="row"><button class="primary" id="next">${ok ? 'Next' : 'Got it, next'}</button></div></div>`;
       document.body.appendChild(el); document.body.classList.add('hasbar'); $('#next').onclick = next; $('#next').focus({ preventScroll: true }); ding(ok);
     });
   };
