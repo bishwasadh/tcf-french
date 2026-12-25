@@ -34,6 +34,7 @@ if A.do == 'pack':
             b = finish(a, sr, v, FF); n = hashlib.md5(b).hexdigest()[:10] + '.mp3'; clips[k] = n; open(os.path.join(R, d, n), 'wb').write(b)
     for f in set(os.listdir(os.path.join(R, d))) - set(clips.values()): os.remove(os.path.join(R, d, f))   # only this tool writes here
     its = {x['id']: [clips.get(key(v, l[1])) for v, l in zip(cast(x), x['lines'])] for x in items()}
+    its = {i: c for i, c in its.items() if all(c)}                              # one missing line = the whole talk stays with the device voice, so the voices never change in the middle
     json.dump({'dir': d, 'clips': clips, 'items': its}, open(old, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     bad = [(k, LINES[k], rep.get(k)) for k in LINES if k not in clips]; print(len(clips), 'clips,', len(bad), 'missing'); [print(b) for b in bad]; sys.exit()
 
