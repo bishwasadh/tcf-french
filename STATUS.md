@@ -5,7 +5,7 @@
 ## v5.20.0 (2026-12-25): longer single sounds
 - Lesson 1 (a, é, i, an, on, in) and the ear practice for letters now play sounds that were spoken long, 0.5 to 1.6 seconds, by the woman or the man. Before they were about 0.2 to 0.4 s. Keys `~~é` in `data/v2/voices.json`; `speakSound(t, rate, held)` in `js/speech.js`. The alphabet still uses real people.
 - Made with `tools/voices/held.py` (never stretched), chosen with `check.py`, resonances, pitch and noise; put in the app by `pick_held.py`. 15 sounds for the man, 12 for the woman. No good long take yet for: o and eu (both), ou (both), u (man), i, an, on (woman). They keep the short clip.
-- "tu" has a clip in both voices, "nain" in the man's. Three word clips that held the wrong word are gone (peu, parlez, loup in one voice); the other person says them.
+- "tu" has a clip in both voices, "nain" in the man's. Three word clips that held the wrong word are gone (parlez and loup: the other person says them; peu has no clip now, so the phone's voice says it until a new one is made).
 - Slower takes of the lesson sentences (the man speaks too fast) are being made: `tools/voices/calm.py`, branch `calm-takes`.
 - No French person has listened to these clips yet.
 
