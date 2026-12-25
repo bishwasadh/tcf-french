@@ -1,5 +1,12 @@
 # TCF French — status (Dec 21, 2026)
 
+## v5.8.0 (2026-12-25): clearer lesson sounds
+- Some word clips held the wrong word (the man said "petite" for "aimer"): `make_clips.py` cut slow lists apart and checked the whole list. `tools/voices/check.py` now compares every short clip, sound by sound, with all short words. `redo.py` + `voice-redo.yml` (branch `clear-sounds`, starts when `redo.txt` changes) make new takes, `pack_redo.py` puts the better ones in. 331 clips replaced. Clips that stayed wrong are out; the other person's clip is used then.
+- `finish.py` is the last step for every clip: the woman gets back the 2 to 4 kHz range her reference lacks, both are a little louder and start after a short silence. Run it once per clip only (`voices.json` has `finished`).
+- Letters in lessons, feed and sound pairs are real people (`setHuman` in `js/speech.js`), for the woman and the man setting.
+- Questions by ear use only our own clips (`quizClip`), and say a short word twice, the second time slower (`speakQuiz`). "Slower" is now 0.7 of the normal speed.
+- The recogniser is not a person: nobody French has listened to the clips.
+
 ## v5.7.0 (2026-12-25): simpler tricky-letters drill, vowels say their own sound
 - Drill (`js/tricky.js`): one part per screen and one button, Next. The sound comes back by itself with time to say it. Voice and speed are on every letter screen; nothing to choose on the start page.
 - Vowel chart: a tap says the sound alone; the second button says a word with it. é è ou eu oi an on in are short pieces of the woman's real words (`VOWELS` in `tools/human/build_human.py`), chosen with a single-sound recogniser. Making them longer by repeating the steady part gave wrong sounds, so that was dropped; longer spoken clips are being made.
