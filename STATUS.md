@@ -2,6 +2,22 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.40.0 (2026-12-25): more talks for speaking task 2, and a round like in the exam
+- **Why:** candidates who report their exam topics in 2026 name travel, going out, housing, moving, courses, children and services most often for the second speaking task. The app had ten talks where you ask and it answers; most of these themes were missing.
+- **"Ask and get answers"** has 24 talks now (`r11` to `r24`): a week in the sun, a music festival, a friend's new town, a room to rent, a cooking class, a babysitter, the library, a rented car, a dentist, the train across Canada, adopting a cat, the street party, college, a summer camp. In six of them you talk with somebody you say "tu" to. The list has two groups, A2 and B1; everything is open.
+- **Like in the exam**, for every talk: only the situation, two minutes to note a few words, then a clock with three and a half minutes. No list of things to find out and no ready questions. The last page says what else you could have asked.
+- **Your ways to ask:** the last page counts the question words you used (combien, quand, où, ...) and names two to try next time. Six different questions sound better than "est-ce que" six times.
+- `js/asked.js`: understanding a question (`match`) and counting the ways, without a screen, so tests can use it. `tools/tests/fast/talks.mjs` types all 144 model questions and 84 short ones as a learner would write them, some with mistakes; all find their answer. The search finds talks too.
+- Source `tools/talks-src.txt`. No French teacher has read the new talks yet. They are said by the device voice until own voices are recorded.
+
+## v5.39.0 (2026-12-25): pictures for the words by theme, the long texts and the long recordings
+- **Pictures for the words that had none.** Words by theme: 179 of the 180 words and phrases have a picture now (voyager seul, un loyer élevé, se sentir seul…). So do about 200 words of the long texts, the long recordings and Listening step by step. A word without a clear picture stays without one, because a wrong picture teaches a wrong meaning.
+- New file `js/art-talk.js`: 27 new drawings (sad and bored faces, warning sign, rocket, umbrella, lighthouse, lunch box, dumbbells, traffic jam, blackboard…) and the list "word: picture". To add one, add a line there. It is read before `art-more.js`, so it wins when both name a word.
+- Word lists before a talk, a text or a recording are cards with picture, sound line and meaning, like in the word sets, when at least half of their words have a picture. The right answer after a question shows the picture too.
+- Each theme opens with its picture. The settings show their value at the right side, the four parts of the exam stand level with their pictures, buttons with a French title wrap as one line of text, and there is room between the word counter and the accent keys.
+- Credits name the typeface the app really uses (Figtree).
+- No lesson, page or saved progress was changed.
+
 ## v5.38.0 (2026-12-25): give your opinion, speaking task 3
 - **Why:** the last speaking task is the longest, up to 4 minutes 30 without time to prepare, and people who took the exam say it is the one where they run dry. The app had words, model talks and a clock for it, but nothing that leads from a question to an own talk, and nobody who disagrees with you.
 - **"Give your opinion"** (`js/opinion.js`, `#/opinion`): 12 everyday questions (a pet, getting up early, phones at the table, learning alone, a car, sharing a flat, working while studying, volunteering, the four-day week, social media, money, machines and teachers), about 10 minutes each: the question and four words, two or three small questions, then yes or no, two or three reasons that bring their own example, the other side and an end. All sentences are whole and right from the start. After that: what each kind of sentence is for (its first words tell you), the talk without reading, the whole talk with only its first words, and an examiner who is not convinced, twice.

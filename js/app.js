@@ -49,7 +49,7 @@ import { airHtml, airLine, airOn } from './onair.js';
 import { paperHtml } from './papers.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, TIPS, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.38.0';
+const VERSION = '5.40.0';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -766,7 +766,7 @@ function screenSettings() {
 }
 
 function screenCredits() {
-  render('Credits & licences', `<div class="card small">${C.credits || ''}${V2.creditsV2()}</div>`, { back: '#/settings', tab: 'settings' });
+  render('Credits & licences', `<section class="lead"><h2>Thank you</h2><p>Who and what this app is built with, and the licence of each part.</p></section><div class="card small">${C.credits || ''}${V2.creditsV2()}</div>`, { back: '#/settings', tab: 'settings' });
 }
 
 function applyTheme() {

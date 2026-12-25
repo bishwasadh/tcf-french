@@ -237,7 +237,7 @@ function letterChart({ title, items, game = false, families = false, vowels = fa
 // ---------- Grammar tables ----------
 function screenTables() {
   let playing = null;
-  render('Small grammar tables', `<section class="lead"><p>Tap a line to hear it, or play a whole table and repeat after each line.</p></section>${speedHtml()}${TABLES.map(t => {
+  render('Small grammar tables', `<section class="lead"><h2>The words you need in every sentence</h2><p>Tap a line to hear it, or play a whole table and repeat after each line.</p></section>${speedHtml()}${TABLES.map(t => {
     const own = t.rows.filter(r => !isHuman(r.fr)); const all = own.length === t.rows.length;
     return `<section class="ctable" data-t="${t.id}"><div class="chead"><h3>${esc(t.name)}</h3><button class="cplay" data-play="${t.id}">${icon('play')} Play</button></div>${t.intro ? `<p class="muted">${esc(t.intro)}</p>` : ''}
       <div class="crows">${t.rows.map((r, i) => `<button class="crow" data-r="${i}"><span class="cfr"><b lang="fr">${esc(r.fr)}</b>${say(r)}</span><span class="cen">${esc(r.en)}${r.tip ? `<small>${esc(r.tip)}</small>` : ''}${!isHuman(r.fr) && !all ? '<small class="comp">Computer voice</small>' : ''}</span></button>`).join('')}</div>

@@ -68,7 +68,7 @@ export function screenOpinion(id, part) {
   // 1. The question and four words.
   const intro = () => {
     const R = [t.q, ...t.words];
-    render(title, `${top(0)}<div class="wpic low">${stopPicture({ kind: 'opinion', id: t.id }, { foot: true })}</div><section class="lead"><h2 lang="fr">${esc(t.title)}</h2><p>${esc(t.title_en)}. First the question, then four words for it.</p></section>${rowsHtml(R, { one: true })}
+    render(title, `${top(0)}<div class="wpic low">${stopPicture({ kind: 'opinion', id: t.id }, { foot: true })}</div><section class="lead"><h2 lang="fr">${esc(t.title)}</h2><p>${esc(t.title_en)}. First the question, then four words for it.</p></section>${rowsHtml(R, { pics: true })}
       <div class="navrow">${old || draftOf(t.id) ? '<button id="bk">My talk</button>' : ''}<button class="primary grow" id="nx">Next</button></div>`, PAGE);
     halt = wireRows(R); go('#nx', () => quiz(0)); go('#bk', talk);
   };
