@@ -2,6 +2,14 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.61.0 (2026-12-25): the first listening questions of the exam
+- The exam makers' handbook ("Manuel du candidat", version Q, September 2026) shows that the listening part starts with two kinds of questions whose answers are only heard: a picture with four spoken sentences, and a spoken question with four spoken answers. The app had neither, because all its listening questions have written answers.
+- **`#/firstear`** (`js/firstear.js`): 12 sets of eight. First the sentences with sound and meaning, then four pictures, then the questions, then four of them to answer. You see only A, B, C and D; after the answer all four sentences are written, with sound line and English. **Like in the exam** (`#/firstear/exam`): ten mixed questions, each once, at normal speed, with all answers at the end.
+- All 329 sentences come from the lessons and already have clips, so nothing has to be recorded. `tools/build_firstear.py` checks that, and that one person says the four answers and the other one asks. Source: `tools/firstear-src.txt`.
+- New in `js/speech.js`: `speakRow` (several short things in a row) and `who` in `speak` (which of the two people says it).
+- You find it on "Listening, step by step", on "Listening questions", on the exam page, on the road (four sets) and in the plan of the day, after every second listening step.
+- The exam page has the rules of that handbook in plain words: too many words also counts as "A1 not reached", no sentences copied from the task, no text learned by heart, nobody leaves during the listening part, two people mark your texts.
+
 ## v5.60.0 (2026-12-25): a simple example for each of the 60 writing topics
 - The good examples are B1 to B2, too hard for somebody whose first goal is NCLC 5. Now every topic also has **a simple example**: the same task in short sentences (8 words each on average, 11 in the richer ones), long enough for the exam, with the English under every paragraph when you ask for it. Source: `tools/writing-simple-src.txt`, built by `tools/build_writing.py` into `data/v2/writing-simple.json`, which is read only when a page needs it.
 - It shows on the writing page, after saving a text, and after a text with the clock (`#/timed/w/...`), where no example of the same topic was shown before. The old example is there too, as "A richer example".
