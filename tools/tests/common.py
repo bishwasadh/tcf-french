@@ -12,6 +12,7 @@ def page(b,st=None,dark=False,mock=True,w=390,h=844,ms=20,turn=False):      # tu
     p.on('pageerror',lambda e:p.errs.append(str(e)));p.on('console',lambda m:p.errs.append(m.text) if m.type=='error' and 'upload.wikimedia' not in m.text and 'ERR_' not in m.text and '403' not in m.text else None)
     if not turn:p.add_init_script('delete Document.prototype.startViewTransition')
     if mock:p.add_init_script(MOCK%ms)
+    p.add_init_script("localStorage.setItem('tcf-french-hello','1')")      # past the hello page of a new device
     if st:p.add_init_script("if(!localStorage.getItem('tcf-french-state-v1'))localStorage.setItem('tcf-french-state-v1',%s)"%json.dumps(json.dumps(st)))
     return p
 def to_card(p):

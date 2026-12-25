@@ -10,6 +10,8 @@ import { initTap, playWord, wordExtras, wireExtras, recordingCredit, myWordList 
 import * as V2 from './v2.js';
 import * as DR from './drills.js';
 import * as Z from './zero.js';
+import { leftHalfway } from './zero.js';
+import { screenTalks, talksDone, talkCount } from './talks.js';
 import { screenStories, chapters, chaptersDone, chapterDue, chapterToday } from './stories.js';
 import { screenMiddleList, nextMiddle, middleLessons, middleDone, middleToday } from './middle.js';
 import { screenBuild } from './build.js';
@@ -21,6 +23,7 @@ import { TOOLS, toolOpen, dailyTool, screenAnswer, screenDictation, screenPairs,
 import { screenCharts } from './charts.js';
 import { screenTricky } from './tricky.js';
 import { initMock, screenMock, screenMockStart, screenMockRun, screenMockResult, screenMockReview, screenMockScore, screenTimed } from './mock.js';
+import { screenExam } from './exam.js';
 import { initSearch, screenSearch, screenDictionary, screenWord } from './search.js';
 import { pronHtml, speedHtml, speakPanel, wordByWord, wireWords } from './say.js';
 import { initIcons } from './icons.js';
@@ -30,7 +33,7 @@ import { turnPage } from './motion.js';
 import { stage, fromZero, zeroLessons, zeroDone, nextZero, a1Done, NEED, practicePool } from './path.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.13.1';
+const VERSION = '5.15.1';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -139,7 +142,21 @@ function screenToday() {
     if (cp.status === 'due') plan.unshift({ title: 'Month-3 checkpoint', sub: 'One full mock test this week. If every skill reaches NCLC 5, your goal moves up to NCLC 7', icon: 'target', href: '#/mock', done: false });
     if (st === 2 && !state.placement) plan.unshift({ title: 'Find your starting level', sub: 'A short test, about 15 minutes', icon: 'target', href: '#/placement', done: false });
   }
+  const fresh = st === 0 && !zeroDone() && !leftHalfway(zeroLessons()[0]?.id); let met = false; try { met = !!localStorage.getItem('tcf-french-hello'); } catch { }
+  if (fresh && !met) return screenHello();
   screenHome({ plan, firstTime: st === 0 && !zeroDone(), onKnow: () => { if (!confirm('Skip the beginner course and open the full TCF plan? You can change this any time in Me › Settings.')) return; state.path = 'some'; save(); screenToday(); } });
+}
+// The very first time on a device: three lines, one word to hear, one button. Then the road.
+function screenHello() {
+  const met = () => { try { localStorage.setItem('tcf-french-hello', '1'); } catch { } };
+  render('Bonjour !', `<section class="lead hello"><h2>French from zero, one small step at a time</h2><p>You need nothing to start. A lesson takes about 8 minutes.</p>
+      <ol class="steps"><li><b>Listen</b><span>Clear Canadian voices, as slow as you like</span></li><li><b>Understand</b><span>What it means, in English and with Nepali sounds</span></li><li><b>Say it</b><span>Only when you want to. Nobody is marking you</span></li></ol></section>
+    <button class="wide btn2" id="hiHear">🔊 Hear your first word: <b lang="fr">bonjour</b></button>
+    <a class="btn primary wide startbtn" id="hiGo" href="#/zero/${zeroLessons()[0].id}">Start lesson 1</a>
+    <p class="center small"><a href="#" id="hiRoad">Look around first</a>, or <a href="#/settings" id="hiIn">sign in</a> if you already use the app</p>`, { tab: 'today' });
+  document.body.dataset.page = 'hello';                    // 'today' lays the road over the whole screen, title included
+  $('#hiHear').onclick = () => { stop(); speak('bonjour', { rate: .85 }); }; $('#hiGo').addEventListener('click', met); $('#hiIn').addEventListener('click', met);
+  $('#hiRoad').onclick = e => { e.preventDefault(); met(); stop(); screenToday(); };
 }
 const PLAN_ICON = { middle: 'letters', story: 'book', words: 'cards', listening: 'head', reading: 'book', speaking: 'talk', writing: 'pen', grammar: 'rule', repeat: 'loop', build: 'pieces', scenes: 'talk', prac: 'ear', ear: 'head', shadowing: 'mic', mockLR: 'paper', mockWS: 'paper' };
 // The three steps from zero to the full TCF plan.
@@ -271,10 +288,10 @@ function screenPractice() {
   const group = (t, h) => (h ? `<section class="group"><h3>${t}</h3><ul class="rows">${h}</ul></section>` : '');
   const openOf = k => items[k].filter(x => x.open).map(x => x.html).join('');
   const later = Object.values(items).flat().filter(x => !x.open); const no = id => zeroLessons().findIndex(l => l.id === id) + 1;
-  const test = row('#/quicktest', '🎯', 'Short timed test', lastOf('test') || '12 questions in 15 minutes', 'mock') + row('#/mock', '📝', 'Full mock test', 'Real TCF Canada times, result as NCLC level', 'mock') + row('#/timed', '⏱', 'Timed writing and speaking', 'One task with the clock', 'writing');
+  const test = row('#/quicktest', '🎯', 'Short timed test', lastOf('test') || '12 questions in 15 minutes', 'mock') + row('#/mock', '📝', 'Full mock test', 'Real TCF Canada times, result as NCLC level', 'mock') + row('#/timed', '⏱', 'Timed writing and speaking', 'One task with the clock', 'writing') + row('#/exam', '💡', 'The exam in plain words', 'What happens, what to bring, the score you need', 'extra');
   const charts = row('#/zero', '📍', 'The whole road', 'Every lesson, scene and game, in order', 'grammar') + (st > 0 && middleLessons().length ? row('#/middle', '🏙️', 'Everyday lessons', `${middleDone()} of ${middleLessons().length} done`, 'grammar') : '') + (st > 0 && chapters().length ? row('#/story', '📕', 'Stories', chaptersDone() ? `${chaptersDone()} of ${chapters().length} chapters done` : 'A story in short chapters, to read and hear', 'reading') : '') + row('#/charts', '🔤', 'Charts to tap and hear', 'Alphabet, vowels, small grammar tables', 'reading') + row('#/tricky', '🔁', 'Tricky letters', 'G and J, H, R, U, Q. Two minutes', 'speaking') + row('#/dictionary', '🔎', 'Dictionary', 'French, English and Nepali', 'words') + row('#/words', '🃏', 'Review my words', `${wordQueueSize()} waiting`, 'words');
   const words = row('#/missed', '🔁', 'Words you miss', miss ? `${miss} to practise` : missedOpen().length ? 'Done for today' : 'Words you get wrong come here', 'words') + row('#/wordlist', '🃏', 'All words', `${C.words.length} words`, 'words');
-  const exam = group('Exam skills', row('#/listening', '🎧', 'Listening', `${doneL} of ${C.listening.length} done`, 'listening') + row('#/reading', '📖', 'Reading', `${doneR} of ${C.reading.length} done`, 'reading') + row('#/questions', '🗣️', 'Speaking questions', 'Record your answer, tasks 1, 2 and 3', 'speaking') + row('#/writing', '✍️', 'Writing', 'Tasks 1, 2 and 3 with word counter', 'writing') + row('#/mistakes', '📒', 'Mistake notebook', `${Object.values(state.mistakes).filter(m => !m.fixed).length} to fix`, 'writing'))
+  const exam = group('Exam skills', row('#/listening', '🎧', 'Listening', `${doneL} of ${C.listening.length} done`, 'listening') + row('#/reading', '📖', 'Reading', `${doneR} of ${C.reading.length} done`, 'reading') + row('#/talk', '💬', 'Ask and get answers', talksDone() ? `${talksDone()} of ${talkCount()} talks done` : 'You ask, the app answers. Like speaking task 2', 'speaking') + row('#/questions', '🗣️', 'Speaking questions', 'Record your answer, tasks 1, 2 and 3', 'speaking') + row('#/writing', '✍️', 'Writing', 'Tasks 1, 2 and 3 with word counter', 'writing') + row('#/mistakes', '📒', 'Mistake notebook', `${Object.values(state.mistakes).filter(m => !m.fixed).length} to fix`, 'writing'))
     + group('More practice', row('#/grammar', '📐', 'Grammar lessons', C.v2.grammar ? `${n('grammar')} of ${C.v2.grammar.lessons.length} done` : 'Coming soon', 'grammar') + row('#/drills', '🎯', 'Drills', 'Gender, verbs, numbers, linking words', 'grammar') + row('#/speaking', '💬', 'Speaking phrases', 'Useful sentences for the exam', 'speaking') + row('#/record', '🎙️', 'Weekly recording', 'A longer talk, once a week', 'speaking') + row('#/real', '📻', 'Real French', 'Free radio, TV, podcasts and practice sites', 'extra'));
   // The next step: words you missed, or today's short practice, or the first lesson.
   const t = dailyTool(); const first = !t && nextZero();
@@ -468,9 +485,11 @@ function screenWriting(taskId, promptId) {
     <div class="card"><b>${esc(task.name)}</b> <span class="chip">${task.min}–${task.max} words</span>
       <p style="margin:8px 0 0" lang="fr" class="tapfr">${esc(prompt.fr)}</p><p class="small muted" style="margin:4px 0 0">${esc(prompt.en)}</p>
       <label class="small muted" style="display:block;margin-top:10px">Choose another topic<select id="topic">${task.prompts.map((p, i) => `<option value="${p.id}" ${p === prompt ? 'selected' : ''}>${i + 1}. ${esc(p.en)}</option>`).join('')}</select></label></div>
+    ${V2.planHtml(prompt.id)}
     <textarea id="txt" lang="fr" spellcheck="false" autocapitalize="sentences" placeholder="Écrivez ici…">${esc(draft)}</textarea>
     <div class="counter" id="cnt"></div>
     ${V2.writingHelpHtml(task.id)}
+    ${V2.exampleHtml(prompt.id) ? `<details class="card" style="margin-top:10px"><summary>A good example</summary><p class="small muted">Write your own text first. You learn more that way.</p>${V2.exampleHtml(prompt.id)}</details>` : ''}
     <div class="card" style="margin-top:10px"><b>Self-check</b>${C.writing.checklist[task.id].map((c, i) => `<label class="check"><input type="checkbox" data-c="${i}"> <span>${esc(c)}</span></label>`).join('')}</div>
     <button class="primary wide" id="save">Save this text</button>
     ${state.writings.filter(w => w.task === task.id).length ? `<details style="margin-top:12px"><summary>My saved texts (${state.writings.filter(w => w.task === task.id).length})</summary>${state.writings.filter(w => w.task === task.id).slice(-5).reverse().map(w => `<div class="card small"><div class="muted">${w.date} · ${w.words} words</div><div style="white-space:pre-wrap">${esc(w.text)}</div></div>`).join('')}</details>` : ''}
@@ -492,7 +511,9 @@ function screenWriting(taskId, promptId) {
     state.writings = state.writings.slice(-60);
     bump('writing'); markBlocks(); save();
     localStorage.removeItem(draftKey);
-    toast('Saved ✓'); location.hash = '#/today';
+    if (!V2.exampleHtml(prompt.id)) { toast('Saved ✓'); location.hash = '#/today'; return; }
+    render('Your text is saved', `<section class="lead"><h2>Now compare</h2><p>Read both. Find one thing in the example that you want to use next time.</p></section><b>Your text, ${n} words</b><div class="mtext" lang="fr" style="white-space:pre-wrap">${esc(ta.value)}</div>
+      <b>A good example</b>${V2.exampleHtml(prompt.id)}<div class="ends"><a class="btn wide primary startbtn" href="#/today">Back to the road</a><a class="btn wide" href="#/writing/${task.id}/${prompt.id}">Write it again, better</a></div>`, { back: '#/writing', tab: 'practice' });
   };
 }
 
@@ -580,7 +601,7 @@ function screenProgress() {
     <p class="center small"><a href="#/placement">Retake placement test</a></p>`;
   render('Progress', `<section class="lead"><h2>${run ? `${run} day${run > 1 ? 's' : ''} in a row` : 'Your week'}</h2>
       <div class="week">${week.map(d => { const on = dayCounts(d), some = inDay(d) > 0; return `<div class="${on ? 'on' : some ? 'some' : ''}"><i>${on ? '✓' : some ? '•' : ''}</i><span>${new Date(d + 'T12:00').toLocaleDateString('en-CA', { weekday: 'short' })}</span><span class="vh">${on ? 'done' : some ? 'started' : 'no practice'}</span></div>`; }).join('')}</div>
-      <p class="small muted">A day gets a check when you finish 2 things from your plan. A missed day takes nothing away.</p></section>
+      <p class="small muted">${stage() === 0 ? `A day gets a check when you finish ${DAY} stops.` : 'A day gets a check when you finish 2 things from your plan.'} A missed day takes nothing away.</p></section>
     <div class="tiles4">${fromZero() ? tile(`${zeroDone()}<small> of ${zeroLessons().length}</small>`, 'lessons') : tile(Object.keys(state.grammar).length, 'grammar lessons')}${tile(Object.keys(state.cards).length, 'words in your cards')}${tile(Object.values(state.days).reduce((a, d) => a + (d.counts?.speaking || 0), 0), 'times you spoke')}${tile(state.writings.length, 'texts written')}</div>
     <section class="group"><h3>Your practice scores</h3>${scores ? `<ul class="rows">${scores}</ul>` : '<p class="muted">Your scores show up here after your first short practice.</p>'}</section>
     ${miss ? `<ul class="rows">${row('#/missed', '🔁', 'Words you miss', `${miss} on your list`, 'words')}</ul>` : ''}
@@ -671,8 +692,8 @@ const routes = {
   feed: screenFeed, build: screenBuild, scene: screenScene, ear: screenEar, challenge: screenChallenge, road: screenRoad,
   answer: screenAnswer, dictation: screenDictation, pairs: screenPairs, missed: screenMissed, firsttext: screenFirstText, quicktest: screenQuickTest,
   search: screenSearch, dictionary: screenDictionary, word: screenWord,
-  zero: id => (id ? Z.screenZeroLesson(id) : Z.screenZero()), middle: id => (id ? Z.screenZeroLesson(id) : screenMiddleList()), story: screenStories,
-  charts: screenCharts, tricky: screenTricky, grammar: screenGrammar, lesson: screenLesson, drills: DR.screenDrills, drill: DR.screenDrill,
+  zero: id => (id ? Z.screenZeroLesson(id) : Z.screenZero()), middle: id => (id ? Z.screenZeroLesson(id) : screenMiddleList()), story: screenStories, talk: screenTalks,
+  exam: screenExam, charts: screenCharts, tricky: screenTricky, grammar: screenGrammar, lesson: screenLesson, drills: DR.screenDrills, drill: DR.screenDrill,
   real: V2.screenReal, shadow: V2.screenShadow, repeat: V2.screenRepeat, questions: V2.screenQuestions, record: V2.screenRecord,
 };
 function route() {
@@ -686,10 +707,8 @@ function route() {
 
 async function boot() {
   applyTheme();
-  view.innerHTML = '<p class="center muted" style="margin-top:40px">Loading…</p>';
   try {
     await loadContent();
-    C.credits = await (await fetch('data/credits.html')).text();
   } catch (e) { view.innerHTML = `<div class="card">Could not load the study content. Connect to the internet once, then reopen the app.<br><span class="small muted">${esc(e.message)}</span></div>`; return; }
   countWords(wordQueueSize); addEventListener('hashchange', () => turnPage(route));
   initMock({ recordAnswer }); initTap(); initIcons(); initSearch(); setMainAccent(state.settings.accent); setPace(state.settings.pace); setTeacher(state.settings.teacher);
@@ -705,6 +724,7 @@ async function boot() {
   if (window.speechSynthesis) speechSynthesis.addEventListener?.('voiceschanged', () => { if (location.hash.startsWith('#/settings')) screenSettings(); });
   route();
   initSync();
+  fetch('data/credits.html').then(r => r.text()).then(t => { C.credits = t; if (location.hash === '#/credits') screenCredits(); }).catch(() => { });      // nobody waits for the licences
   if ('serviceWorker' in navigator) { const had = !!navigator.serviceWorker.controller; navigator.serviceWorker.register('sw.js').catch(() => {}); navigator.serviceWorker.addEventListener('controllerchange', () => { if (!had) return; const go = () => { if (!state.activeMock && !document.body.classList.contains('focus')) location.reload(); }; addEventListener('hashchange', () => setTimeout(go)); go(); }); }
 }
 boot();

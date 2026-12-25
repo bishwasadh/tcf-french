@@ -32,6 +32,7 @@
  "v2": {
   "zero": "data/v2/zero.json",
   "middle": "data/v2/middle.json",
+  "talks": "data/v2/talks.json",
   "stories": "data/v2/stories.json",
   "guesses": "data/v2/guesses.json",
   "grammar": "data/v2/grammar.json",
@@ -41,6 +42,7 @@
   "linking": "data/v2/linking.json",
   "repeat": "data/v2/repeat.json",
   "question-bank": "data/v2/question-bank.json",
+  "writing-examples": "data/v2/writing-examples.json",
   "writing-templates": "data/v2/writing-templates.json",
   "links": "data/v2/links.json",
   "shadowing": "data/v2/shadowing.json",

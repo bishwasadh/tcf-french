@@ -1,5 +1,28 @@
 # TCF French — status (Dec 21, 2026)
 
+## v5.15.1 (2026-12-25)
+The hello page lay under the title on a new device: `data-page=today` is only for the road.
+
+## v5.15.0 (2026-12-25): a better first day
+From the research "TCF French app: what to change first" (14 ranked changes): numbers 2, 4 (first step), 5, 9 and 13.
+- Lesson 1 explains before it asks. In the first lesson every guess now waits for its card (`open` in `buildSteps()`, `js/zero.js`); the other lessons still open with a guess.
+- The four letter lessons each end with two real words to use the same day: bonjour, merci, ça va, oui, non, s'il vous plaît, au revoir. Source: lines with `+` in `tools/zero-src.txt` (`phrases` in `zero.json`). They light windows in the city. They are taught again in z01, z09 and z10, and only there do they become word cards.
+- Québec sound of t and d: `quebecHtml()` in `js/say.js` writes "In Québec you often hear puh-TSEE" on the card of a new word, made by a rule from the English line. Not shown when the voice is set to France. The tip is in the lesson with tu (z13), no longer only in lesson 40.
+- `js/exam.js`, `#/exam`, "The exam in plain words": parts, scores needed, price, 20 days between tries, what to bring, results. Facts checked on 2026-12-25, sources at the top of the file. Check them again now and then.
+- A new device starts with a short hello (`screenHello()` in `js/app.js`, remembered in `tcf-french-hello` on the device). It is not shown to someone with progress. The page shows a small sound wave until the app has started, and nothing waits for the licences file any more.
+- Icon buttons with only a loudspeaker have a name for screen readers (`js/icons.js`).
+- New quick tests that need no browser: `tools/tests/fast` (see `tools/tests/README.md`). The Playwright tests were adapted (hello page, order of lesson 1) but not run for this version.
+
+## v5.14.0 (2026-12-25): two-way talks, writing examples
+- "Ask and get answers" (`js/talks.js`, `#/talk`, Library > Exam skills, and a button in Speaking questions, part 2): 10 situations, 6 things to find out in each. The learner speaks, types or uses the keyboard's microphone; the app finds the key words and answers, then asks two questions back. Like task 2 of the speaking exam.
+- Source `tools/talks-src.txt`, built by `tools/build_talks.py`, which also checks that every model question finds its own answer. No marks for French or pronunciation, on purpose. Results are `state.rounds` with `k: 'talk'`.
+- Voices: ids r01 to r10 in `exam_cast.py`; not recorded yet, so the device voice answers.
+- Test: `tools/tests/talks.py`.
+- Writing: 12 new topics (30 in all), and for each one a plan and a good example of the right length. Source `tools/writing-src.txt`, built by `tools/build_writing.py` into `data/v2/writing-examples.json`; the new topics are added to `C.writing` in `js/content.js`. After saving, the learner sees both texts together. No French teacher has checked the examples. Test: `tools/tests/writing.py`.
+
+## v5.13.2 (2026-12-25)
+Vowel chart and lesson n01: the sound of “in” is written “a in bank”, not “an (nose)”, which looked like the other sound an. “Say the word too” is big enough for a thumb.
+
 ## v5.13.1 (2026-12-25): cross-check of the whole app
 - "How to say it" lines: the sound engine (espeak) read about 150 French words as English and `tools/phon.py` dropped the sounds it did not know ("dos" was "ds"). `RIGHT` in `phon.py` now holds the real sounds of these words, `RESPELL` stops wrong z sounds ("minutes à"), and `build_phon.py` and `build_dict.py` stop when a sound is unknown. `tools/check.py` refuses a line without a vowel. Checked against the free ipa-dict list; 553 rarer dictionary words are not in that list.
 - Letter names in lessons: Q is "kü" and U is "ü" (not "koo", "oo"), H is "ahsh", as on the charts.
