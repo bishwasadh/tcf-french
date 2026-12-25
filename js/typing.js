@@ -105,7 +105,7 @@ function screenType(n) {
   const intro = () => {
     const hot = [...X.keys].flatMap(c => (way(c) || []).slice(0, X.keys.length > 1 && way(c).length > 1 ? 1 : 2));
     render(X.name, `<section class="learncard typo"><h2>${esc(X.name)}</h2>${X.keys ? `<div class="kbig" lang="fr">${[...X.keys].map(c => `<span>${esc(c)}</span>`).join('')}</div>` : art(X.clock ? 'stopw' : 'bubble', 'sun', 'big')}<p>${esc(tipOf(X))}</p>${board(undefined, hot)}
-      <p class="small muted phoneonly">Best on a computer. On a phone, tap the keys of the picture, or use your own keyboard and hold down e to get é.</p></section><div class="navrow"><button class="primary wide" id="go">Type them</button></div>`, opt);
+      <p class="small muted phoneonly">Best on a computer. On a phone, tap the keys of the picture, or use your own keyboard and hold down e to get é.</p></section><div class="navrow"><button class="primary grow" id="go">Type them</button></div>`, opt);
     $('#go').onclick = () => { k = 0; item(); };
   };
   // The next key lights up: at once in the first lessons, later only when you stop for a moment.

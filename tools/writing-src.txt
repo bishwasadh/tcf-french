@@ -1,11 +1,13 @@
 # A good example for every writing topic, and new topics. Built by tools/build_writing.py into data/v2/writing-examples.json. Written for this app, about B1 to B2.
 # ## topic id                       an example for a topic of data/writing.json
 # ## topic id | French | English    a new topic (the builder adds it to the app)
+# title: the topic in a few English words
 # plan: step ; step ; step          the plan in simple English
 # text lines follow (one line = one paragraph)
 # look: words from the text | why they are good
 
 ## t1-1
+title: Absent from work
 plan: Say you will be absent and why ; Say what your colleague has to do ; Thank them and sign
 Salut Marc,
 Je t'écris parce que je serai absent demain. Ma fille est malade depuis hier soir et je dois rester à la maison avec elle.
@@ -17,6 +19,7 @@ look: Est-ce que tu pourrais… ? | A polite way to ask for something
 look: Je serai de retour mercredi. | The future, for a promise
 
 ## t1-2
+title: A party for the neighbours
 plan: Invite them and say why ; Give the day, the time and the place ; Say what they can bring ; Ask for an answer
 Chers voisins,
 Nous avons emménagé au numéro 12 le mois dernier et nous aimerions faire votre connaissance. Nous organisons donc une petite fête chez nous ce samedi, à partir de seize heures.
@@ -29,6 +32,7 @@ look: à partir de seize heures | From 4 p.m.
 look: S'il pleut, nous mangerons à l'intérieur. | "If" with the present, then the future
 
 ## t1-3
+title: A meeting with your teacher
 plan: Greet and ask for a meeting ; Give the reason ; Suggest a day ; Thank and sign
 Bonjour Madame Lavoie,
 Je suis dans votre cours du mardi soir. J'aimerais vous rencontrer quelques minutes, si vous avez le temps cette semaine.
@@ -41,6 +45,7 @@ look: J'aimerais vous rencontrer | More polite than "je veux"
 look: Est-ce que l'un de ces moments vous convient ? | Lets the other person choose
 
 ## t1-4
+title: A day with a friend
 plan: Say you are happy ; Give the plan: morning, noon, afternoon, evening ; Give advice ; Sign
 Salut Tomas,
 Je suis tellement content que tu viennes à Montréal ! J'ai déjà préparé un programme pour ta première journée.
@@ -53,6 +58,7 @@ look: Le matin… Ensuite… L'après-midi… Le soir… | Words that put the da
 look: je viendrai te chercher | "I will come and pick you up"
 
 ## t1-5
+title: A problem in the apartment
 plan: Say who you are ; Explain the problem and since when ; Ask for a repair ; Say when you are home
 Bonjour Monsieur Gagnon,
 Je suis la locataire de l'appartement 8. Je vous écris parce que le chauffage ne fonctionne plus dans la chambre depuis dimanche.
@@ -65,6 +71,7 @@ look: ne fonctionne plus … depuis dimanche | "Has not worked since Sunday": pr
 look: Pourriez-vous… ? | Polite, but clear
 
 ## t1-6
+title: Thank you for the gift
 plan: Thank for the gift ; Say how you use it ; Suggest a day to meet ; Sign
 Salut Nadia,
 Merci mille fois pour le livre de recettes ! J'ai été très surprise en ouvrant le paquet. Comment est-ce que tu savais que je voulais apprendre à cuisiner des plats d'ici ?
@@ -77,6 +84,7 @@ look: Merci mille fois pour… | A warm way to say thank you
 look: Ça fait longtemps qu'on ne s'est pas vues. | "We haven't seen each other for a long time"
 
 ## t1-7 | Vous avez perdu un objet dans un autobus. Écrivez au service des objets perdus : décrivez l'objet et dites où et quand vous l'avez perdu. | You lost something on a bus. Write to the lost and found: describe it, say where and when.
+title: Lost on the bus
 plan: Say what you lost ; Say when and where ; Describe it ; Say how to reach you
 Bonjour,
 J'ai oublié mon sac à dos dans l'autobus 24, hier, vers dix-sept heures trente. J'étais assis à l'arrière et je suis descendu à la station Sherbrooke.
@@ -88,6 +96,7 @@ look: J'étais assis… je suis descendu | Two past tenses: how things were, and
 look: Si quelqu'un a trouvé ce sac | "If somebody has found this bag"
 
 ## t1-8 | Vous ne pouvez plus aller à un cours que vous avez payé. Écrivez à l'école pour expliquer la situation et demander une solution. | You can't attend a class you paid for. Write to the school, explain, and ask for a solution.
+title: A class you can't take
 plan: Say which class ; Explain what changed ; Ask for one or two solutions ; Thank
 Madame, Monsieur,
 Je suis inscrite au cours de couture du lundi soir, qui commence le 5 octobre. J'ai payé la session complète la semaine dernière.
@@ -100,6 +109,7 @@ look: mon employeur vient de changer mon horaire | "Has just changed": venir de 
 look: Serait-il possible de… ? | Very polite; good for schools and offices
 
 ## t1-9 | Votre ami veut s'installer au Québec. Écrivez-lui pour lui donner trois conseils. | A friend wants to move to Québec. Write and give three pieces of advice.
+title: Moving to Québec
 plan: Say you are happy ; Advice 1, 2, 3 with a reason each ; Offer help
 Salut Rafael,
 Quelle bonne nouvelle ! Je suis certain que tu vas aimer la vie ici. Voici trois conseils pour bien commencer.
@@ -111,6 +121,7 @@ look: D'abord… Ensuite… Enfin… | Three steps, easy for the reader to follo
 look: apprends, cherche, n'achète pas | Commands to a friend (tu form)
 
 ## t1-10 | Vous avez trouvé un chat dans votre rue. Écrivez un message aux gens du quartier. | You found a cat in your street. Write a message to the neighbourhood.
+title: A cat in the street
 plan: Say what you found, where and when ; Describe it ; Say what you did ; Say how to contact you
 Bonjour à tous,
 J'ai trouvé un chat devant mon immeuble, au coin des rues Fleury et Saint-Denis, mardi soir vers vingt heures. Il était tout mouillé et il avait l'air d'avoir très faim.
@@ -122,7 +133,140 @@ Sofia
 look: il avait l'air d'avoir très faim | "He looked very hungry"
 look: si personne ne m'appelle | "If nobody calls me": personne comes with ne
 
+## t1-11 | Une chambre est libre dans votre appartement. Écrivez une annonce : décrivez le logement et dites quel genre de personne vous cherchez. | A room is free in your apartment. Write an ad: describe the place and say who you are looking for.
+title: A free room
+plan: Say what is free and from when ; Describe the apartment and the area ; Say who you are looking for ; Give the price and how to reach you
+Bonjour à tous,
+Je cherche une personne pour partager mon appartement à partir du 1er mars. La chambre est grande, meublée et très claire. Elle donne sur une cour tranquille.
+L'appartement se trouve au deuxième étage, à cinq minutes à pied du métro. Il y a une épicerie, une laverie et un parc tout près.
+Je travaille le jour et j'étudie le soir. Je cherche donc une personne calme et propre, qui ne fume pas. Les chats sont les bienvenus !
+Le loyer est de 650 $ par mois, chauffage et Internet compris.
+Si vous voulez visiter, écrivez-moi un message. Je suis libre toute la fin de semaine.
+À bientôt,
+Nadia
+look: Elle donne sur une cour tranquille. | "It looks out on a quiet courtyard"
+look: chauffage et Internet compris | "Heating and Internet included"
+
+## t1-12 | Vous déménagez samedi prochain. Écrivez à vos amis pour leur demander de l'aide et expliquez comment la journée va se passer. | You are moving next Saturday. Write to your friends, ask for help, and explain the plan for the day.
+title: Moving day
+plan: Tell the news and ask for help ; Say when and where ; Say what each person will do ; Promise something nice
+Salut les amis,
+Ça y est, j'ai enfin trouvé un appartement ! Je déménage samedi prochain et j'ai besoin de vos bras. Est-ce que vous pourriez venir m'aider ?
+Rendez-vous à neuf heures devant mon ancien immeuble. Mon frère apporte son camion. Ceux qui sont forts porteront les meubles, les autres s'occuperont des boîtes et des plantes. Mettez de vieux vêtements et de bonnes chaussures.
+Normalement, tout devrait être fini vers quinze heures. Ensuite, je vous offre de la pizza dans mon nouveau salon, même si je n'ai pas encore de chaises !
+Dites-moi avant jeudi si vous pouvez venir.
+Merci d'avance, vous êtes les meilleurs !
+Tomas
+look: Est-ce que vous pourriez venir m'aider ? | A friendly way to ask for help
+look: Ceux qui sont forts…, les autres… | "Those who are strong…, the others…"
+
+## t1-13 | Un ami qui habite dans un autre pays veut savoir où vous vivez maintenant. Décrivez-lui votre quartier et dites ce que vous y aimez. | A friend in another country asks where you live now. Describe your area and say what you like there.
+title: Your neighbourhood
+plan: Say where you live now ; Describe the area ; Say what you like and one thing you like less ; Invite your friend
+Salut Karim,
+Tu m'as demandé comment est mon quartier. Alors voilà ! J'habite maintenant à l'est de la ville, dans une rue calme avec de grands arbres.
+Les maisons sont petites et colorées. Au coin de la rue, il y a une boulangerie, et l'odeur du pain me réveille le matin. En face, il y a un parc où les familles pique-niquent l'été. L'hiver, on y fait du patin.
+Ce que je préfère, c'est le marché du samedi, parce que tout le monde se parle. Par contre, l'autobus ne passe pas souvent le soir.
+Viens me voir au printemps : je te montrerai mes endroits préférés !
+Amitiés,
+Lina
+look: Ce que je préfère, c'est… | "What I like best is…"
+look: un parc où les familles pique-niquent | "Où" joins two ideas about a place
+
+## t1-14 | Vous venez de vous inscrire à un centre sportif. Écrivez à une amie : racontez votre première semaine et proposez-lui de venir avec vous. | You just joined a sports centre. Write to a friend: tell about your first week and suggest she comes along.
+title: At the sports centre
+plan: Tell the news ; Describe the place and what you did ; Say how you feel ; Suggest a day
+Coucou Emma,
+Tu ne vas pas me croire : je fais du sport ! Je me suis inscrite au centre sportif du quartier la semaine dernière.
+C'est un endroit agréable, avec une piscine, une salle de musculation et des cours de danse. J'ai déjà essayé la natation et le yoga. Lundi, j'avais mal partout, mais maintenant je dors beaucoup mieux et j'ai plus d'énergie au travail.
+Le jeudi soir, on peut inviter quelqu'un gratuitement. Est-ce que ça te dirait de venir avec moi cette semaine ? On pourrait nager une heure, puis manger une soupe au café d'à côté.
+Apporte seulement un maillot et une serviette.
+Bisous,
+Chloé
+look: Est-ce que ça te dirait de venir avec moi ? | "Would you like to come with me?" For friends only
+look: j'avais mal partout | "I was sore everywhere"
+
+## t1-15 | Une collègue prend sa retraite. Vous préparez une fête surprise. Écrivez à vos collègues pour les inviter et organiser la fête. | A coworker is retiring. You are planning a surprise party. Write to your coworkers to invite them and organise it.
+title: A surprise party
+plan: Say what the party is for ; Say that it is a secret ; Give the day, time and place ; Say who brings what
+Bonjour tout le monde,
+Comme vous le savez, Françoise prend sa retraite à la fin du mois, après trente ans dans notre équipe. Je propose de lui préparer une petite fête surprise. Surtout, ne lui dites rien !
+La fête aura lieu vendredi 28, à seize heures, dans la grande salle du deuxième étage. Paul va lui demander de venir pour une réunion.
+Nous avons besoin d'un gâteau, de boissons et de quelques décorations. Écrivez-moi ce que vous pouvez apporter. Pour le cadeau, chacun peut donner cinq dollars à Sophie avant mercredi.
+J'espère que vous serez nombreux !
+Merci à tous,
+Hassan
+look: Surtout, ne lui dites rien ! | "Above all, don't tell her anything!"
+look: La fête aura lieu vendredi 28 | "The party will take place on Friday the 28th"
+
+## t1-16 | Vous voulez louer un chalet pour trois nuits avec votre famille. Écrivez au propriétaire : présentez-vous et posez vos questions. | You want to rent a cottage for three nights with your family. Write to the owner: introduce yourself and ask your questions.
+title: A cottage for three nights
+plan: Say who you are and what you want ; Ask about the price and the place ; Ask what you must bring ; Thank and sign
+Bonjour Monsieur,
+J'ai vu votre annonce pour le chalet au bord du lac et il nous plaît beaucoup. Nous sommes deux adultes et deux enfants de six et neuf ans. Nous aimerions le louer du 12 au 15 juillet.
+J'ai quelques questions. Est-il encore libre à ces dates ? Combien coûtent les trois nuits en tout ? Est-ce que les enfants peuvent se baigner sans danger ? Y a-t-il une épicerie dans le village ? Enfin, devons-nous apporter des draps et des serviettes ?
+Nous avons aussi un petit chien très calme. J'espère que ce n'est pas un problème.
+Je vous remercie de votre réponse.
+Cordialement,
+Oscar Medina
+look: il nous plaît beaucoup | "We like it a lot"
+look: Est-il encore libre à ces dates ? / Y a-t-il une épicerie | Questions with the verb first: a little more formal
+
+## t1-17 | Vous avez commencé un nouvel emploi il y a deux semaines. Écrivez à un ancien collègue : décrivez votre travail et vos nouveaux collègues. | You started a new job two weeks ago. Write to a former coworker: describe your work and your new coworkers.
+title: Your new job
+plan: Give the news ; Describe the work ; Describe the people ; Say how you feel and suggest a meeting
+Bonjour Diane,
+Comment vas-tu ? Moi, je commence ma troisième semaine à la bibliothèque et je suis vraiment contente.
+Le matin, je range les livres et je réponds au téléphone. L'après-midi, j'aide les gens à utiliser les ordinateurs. C'est moins stressant que notre ancien travail, mais je suis debout toute la journée !
+Mes collègues sont très accueillants. Il y a surtout Marcel, qui travaille ici depuis vingt ans et qui connaît tout. Il m'explique chaque chose avec patience.
+Le seul problème, c'est que je mange seule, parce que nos horaires sont différents. Tu me manques ! On pourrait dîner ensemble la semaine prochaine ?
+Je t'embrasse,
+Rosa
+look: Tu me manques ! | "I miss you!" In French it is built the other way round
+look: depuis vingt ans | "For twenty years" (and still today)
+
+## t1-18 | Votre cousine arrive demain, mais vous travaillez. Expliquez-lui comment aller de la gare à votre appartement et où trouver la clé. | Your cousin arrives tomorrow, but you are at work. Explain how to get from the station to your apartment and where the key is.
+title: The way from the station
+plan: Say why you can't be there ; Explain the way, step by step ; Say where the key is ; Say what she can do before you arrive
+Chère Maya,
+J'ai hâte de te voir ! Malheureusement, je travaille jusqu'à dix-sept heures demain et je ne peux pas aller te chercher à la gare. Mais c'est très simple.
+En sortant de la gare, prends l'autobus 12 et descends à l'arrêt « Hôpital ». Ensuite, tourne à droite et marche jusqu'à la pharmacie. J'habite juste au-dessus, au numéro 48, troisième étage.
+Ma voisine, madame Roy, te donnera la clé. Elle habite au premier étage et elle est là toute la journée.
+Fais comme chez toi : il y a une salade et du fromage dans le frigo.
+Appelle-moi si tu es perdue !
+À demain,
+Inès
+look: En sortant de la gare | "When you leave the station"
+look: Fais comme chez toi | "Make yourself at home"
+
+## t1-19 | Il y a un festival dans votre ville. Écrivez à un ami pour lui proposer d'y aller : décrivez le programme et organisez la journée. | There is a festival in your city. Suggest it to a friend: describe the programme and organise the day.
+title: A festival in the city
+plan: Say what the festival is ; Describe two or three things to do ; Say when, where and how much ; Suggest where to meet
+Salut Victor,
+Sais-tu que le Festival des lumières commence vendredi ? J'y suis allé l'an dernier et c'était magnifique. J'aimerais beaucoup y retourner avec toi.
+Il y aura des concerts gratuits, des spectacles de cirque et une grande glissade de glace. Le soir, tout le centre-ville est éclairé. On pourra aussi goûter des plats de plusieurs pays.
+Je propose samedi, parce qu'il y a un feu d'artifice à vingt et une heures. On peut se retrouver à dix-sept heures devant l'hôtel de ville. Habille-toi chaudement : il va faire moins quinze !
+Es-tu libre ? Si tu préfères dimanche, ça me va aussi.
+À samedi, j'espère !
+Amir
+look: J'aimerais beaucoup y retourner | "Y" stands for the festival
+look: ça me va aussi | "That works for me too"
+
+## t1-20 | Vous voulez vendre votre vélo. Écrivez une annonce : décrivez-le, donnez le prix et expliquez pourquoi vous le vendez. | You want to sell your bicycle. Write an ad: describe it, give the price and say why you are selling it.
+title: A bicycle for sale
+plan: Say what you sell ; Describe it honestly ; Say why you sell it ; Give the price and how to see it
+À vendre : vélo de ville bleu, en très bon état
+Je vends mon vélo parce que je pars vivre dans une autre province. Je l'ai acheté il y a deux ans et je l'ai toujours rangé à l'intérieur.
+Il est léger, confortable et facile à conduire. Il a sept vitesses, un panier à l'avant et deux lumières. Les pneus sont neufs. Il y a seulement une petite marque sur le côté, mais elle ne se voit presque pas.
+Il convient à une personne qui mesure entre 1 m 60 et 1 m 75.
+Je demande 180 $. J'offre aussi le cadenas et la pompe. Vous pouvez venir l'essayer le soir après dix-huit heures.
+Téléphonez-moi ou envoyez-moi un message.
+Yuki
+look: en très bon état | "In very good condition"
+look: Il convient à une personne qui… | "It suits a person who…"
+
 ## t2-1
+title: The first week
 plan: Where and when ; What you liked, with an example ; What was hard, with an example ; What you think now
 Ma première semaine à Sherbrooke
 Il y a exactement sept jours, je suis arrivé à Sherbrooke avec deux valises et beaucoup de questions. Voici comment s'est passée ma première semaine.
@@ -133,6 +277,7 @@ look: Par contre, | "On the other hand": moves from the good to the bad
 look: je ne comprenais presque rien | The imparfait, for how things were
 
 ## t2-2
+title: An event in the area
 plan: What, where, when ; What happened ; What you liked and did not like ; Your advice to readers
 Une fête des voisins réussie
 Samedi dernier, plus de deux cents personnes ont participé à la fête des voisins dans le parc Molson. J'y suis allée avec mes deux enfants.
@@ -143,6 +288,7 @@ look: tout le monde s'est mis à danser | "Everybody started dancing"
 look: il suffit d'une table et d'un bon repas pour… | "All you need is a table and a good meal to…"
 
 ## t2-3
+title: A place to visit
 plan: Where and when you went ; What you saw and did ; One problem ; Do you recommend it, and to whom
 Mon voyage au parc de la Mauricie
 Au mois d'août, j'ai passé trois jours au parc national de la Mauricie avec deux amis. C'est à environ deux heures et demie de Montréal en voiture.
@@ -153,6 +299,7 @@ look: Le premier jour… Le lendemain… Le soir… | Time words that carry the 
 look: à tous ceux qui aiment la nature | "To everyone who loves nature"
 
 ## t2-4
+title: A complaint
 plan: What you bought and when ; What went wrong ; What you already did ; What you ask for ; Polite end
 Objet : cafetière défectueuse
 Madame, Monsieur,
@@ -166,6 +313,7 @@ look: elle n'a fonctionné que deux fois | ne… que = only
 look: Je vous demande donc de… | Says clearly what you want
 
 ## t2-5
+title: How you learn French
 plan: Why and since when ; Your methods ; What is hard ; Your progress ; Advice
 Comment j'apprends le français
 J'ai commencé à apprendre le français il y a huit mois, parce que je veux travailler au Québec. Au début, je connaissais seulement « bonjour » et « merci » !
@@ -176,6 +324,7 @@ look: pendant que je cuisine | "While I cook": two things at the same time
 look: Le plus difficile pour moi, c'est… | A strong way to start an opinion
 
 ## t2-6
+title: Somebody who helped you
 plan: Who the person is ; How you met ; What they did for you ; What you learned from them
 Quand je pense à une personne qui a changé ma vie, je pense tout de suite à madame Fortin, ma première professeure de français.
 Je l'ai rencontrée il y a quatre ans. À cette époque, je venais d'arriver, je n'avais pas d'amis et j'avais honte de mon accent. Je m'asseyais toujours au fond de la classe pour ne pas parler.
@@ -186,6 +335,7 @@ look: Grâce à elle, | "Thanks to her": for a good reason (à cause de is for a
 look: Ce que j'ai appris d'elle, c'est qu'… | A good way to end a portrait
 
 ## t2-7 | Racontez dans un blogue une journée où tout est allé de travers. Dites ce que vous avez appris. | Blog: tell about a day when everything went wrong, and what you learned from it.
+title: A day when all went wrong
 plan: When it was ; What went wrong, step by step ; How it ended ; What you learned
 Une journée à oublier
 Mardi dernier, j'avais un entretien important à neuf heures. J'avais tout préparé la veille : mes vêtements, mon CV et même mon déjeuner.
@@ -196,6 +346,7 @@ look: l'autobus venait de partir | "The bus had just left"
 look: il vaut mieux… que d'inventer… | "It is better to… than to…"
 
 ## t2-8 | Un site cherche des témoignages sur le bénévolat. Racontez une expérience où vous avez aidé des gens. | A website wants stories about volunteering. Tell about a time you helped people.
+title: Helping others
 plan: Where, when and why ; What you did ; One moment you remember ; Your opinion and advice
 Trois heures par semaine qui changent tout
 L'hiver dernier, j'ai commencé à faire du bénévolat dans une banque alimentaire de mon quartier. Au début, je voulais seulement pratiquer mon français.
@@ -206,6 +357,7 @@ look: aide autant ceux qui… que ceux qui… | "Helps … as much as …"
 look: une dizaine | About ten
 
 ## t2-9 | Écrivez un article pour le journal de votre école : comment peut-on rester en forme pendant l'hiver ? | Article for your school paper: how can you stay healthy in winter?
+title: Healthy in winter
 plan: The problem ; Idea 1 with an example ; Idea 2 ; Idea 3 ; End with a smile
 Rester en forme malgré le froid
 En janvier, quand il fait nuit à seize heures trente, on a surtout envie de rester sous une couverture. Pourtant, c'est justement en hiver que notre corps a besoin de bouger.
@@ -217,6 +369,7 @@ look: Premièrement… Deuxièmement… Enfin | Clear order for an article
 look: malgré le froid | "In spite of the cold"
 
 ## t2-10 | Vous avez changé une habitude pour protéger l'environnement. Racontez cette expérience dans un blogue. | You changed a habit to protect the environment. Tell about it in a blog.
+title: A better habit
 plan: Which habit and why ; The first weeks ; The results ; Your opinion and a question to readers
 Un an sans voiture
 Il y a un an, ma voiture est tombée en panne. La réparation coûtait trop cher, alors j'ai décidé d'essayer de vivre sans auto pendant un mois. Je n'en ai jamais racheté une !
@@ -226,7 +379,118 @@ Je sais que ce n'est pas possible pour tout le monde, surtout à la campagne. Ce
 look: J'ai failli abandonner | "I almost gave up"
 look: Je sais que… Cependant, … | Shows you understand the other side first
 
+## t2-11 | Vous avez vu un spectacle qui vous a beaucoup plu. Racontez cette soirée sur votre blogue et donnez envie à vos lecteurs d'y aller. | You saw a show that you loved. Tell about that evening on your blog and make your readers want to go.
+title: A show you loved
+plan: Which show, when, with whom ; What happened on stage ; The moment you liked best ; Why your readers should go
+Une soirée sous le chapiteau
+Samedi dernier, ma sœur m'a offert un billet pour un spectacle de cirque. Je n'aime pas beaucoup les clowns, alors je n'attendais rien de spécial.
+Quelle surprise ! Dès la première minute, la salle est devenue silencieuse. Une femme marchait sur un fil, à dix mètres du sol, en jouant du violon. Puis, huit acrobates ont construit une tour avec leurs corps. Le moment que j'ai préféré, c'est quand toutes les lumières se sont éteintes : on ne voyait plus que des étoiles qui dansaient.
+À la fin, le public s'est levé et a applaudi pendant dix minutes. Moi, j'avais les larmes aux yeux.
+Le spectacle reste en ville jusqu'au 15 mai. Si vous avez envie de rêver un peu, réservez vite. Les places les moins chères coûtent vingt-cinq dollars, et on voit bien de partout.
+look: en jouant du violon | "While playing the violin": two actions at once
+look: on ne voyait plus que des étoiles | "You could see nothing but stars"
+
+## t2-12 | Vous avez quitté une grande ville pour vivre à la campagne. Racontez cette expérience dans un magazine et dites si vous la conseillez. | You left a big city to live in the countryside. Tell about it in a magazine and say if you recommend it.
+title: From the city to the country
+plan: Why you left ; The first months ; What is better and what is harder ; Your advice
+Au revoir le bruit, bonjour les vaches
+Pendant douze ans, j'ai vécu dans un petit appartement au centre-ville. J'aimais les cafés et les cinémas, mais je dormais mal et je passais deux heures par jour dans le métro. L'an dernier, j'ai tout quitté pour une maison dans un village de huit cents habitants.
+Les premiers mois ont été difficiles. Sans voiture, on ne peut rien faire, et l'hiver m'a paru très long. Heureusement, mes voisins m'ont apporté du bois, des œufs et beaucoup de conseils.
+Aujourd'hui, je connais tout le monde. Je cultive des tomates et mes enfants jouent dehors tous les jours. En revanche, le médecin le plus proche est à quarante minutes.
+Je conseille cette vie à ceux qui aiment le calme. Mais avant de déménager, louez une maison pendant un mois d'hiver : vous saurez vite si c'est pour vous !
+look: En revanche | "On the other hand": introduces the opposite
+look: vous saurez vite si c'est pour vous | The future of "savoir"
+
+## t2-13 | Vous avez suivi un cours de cuisine. Racontez cette expérience sur un site de loisirs et donnez votre opinion. | You took a cooking class. Tell about it on a leisure website and give your opinion.
+title: A cooking class
+plan: Which class and why ; How it went ; What you learned ; Your opinion and who it is for
+J'ai enfin appris à cuisiner
+Avant, je mangeais des pâtes cinq soirs par semaine. Mes amis se moquaient de moi. Pour mon anniversaire, ils m'ont donc offert un cours de cuisine québécoise.
+Nous étions huit personnes autour d'une longue table. La cheffe, une femme très drôle, nous a d'abord montré comment couper les légumes sans se blesser. Ensuite, nous avons préparé une tourtière et une tarte au sucre. J'ai mis trop de sel dans la viande, mais personne n'a rien dit ! Pour finir, nous avons tout mangé ensemble.
+J'ai trouvé cette soirée très utile. On apprend des gestes simples et on rencontre des gens sympathiques. Le seul défaut, c'est le prix : quatre-vingts dollars, c'est un peu cher.
+Je recommande ce cours aux débutants. Si vous savez déjà bien cuisiner, choisissez plutôt un cours plus avancé.
+look: Le seul défaut, c'est le prix | A clear way to say one thing against it
+look: comment couper les légumes sans se blesser | "Without hurting yourself"
+
+## t2-14 | Vous étudiez depuis un mois dans une université canadienne. Racontez vos premières semaines dans le journal des étudiants. | You have been studying at a Canadian university for a month. Tell about your first weeks in the student paper.
+title: A month at university
+plan: Your arrival ; What surprised you ; What was hard and who helped ; Your advice to new students
+Un mois déjà !
+Je suis arrivé de Colombie à la fin du mois d'août, avec deux valises et beaucoup de questions. Le premier jour, je me suis perdu trois fois : le campus est plus grand que mon village !
+Ce qui m'a surpris, c'est la relation avec les professeurs. Ici, on peut leur écrire et leur poser des questions pendant le cours. Dans mon pays, c'est beaucoup plus formel. Au début, je n'osais pas parler, parce que mon accent me gênait. Puis une étudiante m'a proposé de travailler avec son groupe, et tout a changé.
+Maintenant, j'étudie à la bibliothèque le soir et je joue au soccer le dimanche. Ma famille me manque, mais je ne suis plus seul.
+Aux nouveaux étudiants, je dirais ceci : participez aux activités de la première semaine. C'est là qu'on se fait des amis.
+look: Ce qui m'a surpris, c'est… | "What surprised me is…"
+look: je n'osais pas parler | "I didn't dare to speak"
+
+## t2-15 | Votre ville a fermé le centre aux voitures pendant une journée. Racontez cette journée dans le journal local et donnez votre opinion. | Your city closed the centre to cars for a day. Tell about that day in the local paper and give your opinion.
+title: A day without cars
+plan: What happened and when ; What you saw ; What people said, for and against ; Your opinion
+Dimanche, la rue était à nous
+Dimanche dernier, de neuf heures à dix-huit heures, aucune voiture n'a circulé au centre-ville. J'y suis allée avec mes deux enfants, sans savoir à quoi m'attendre.
+D'abord, j'ai été frappée par le silence. On entendait les oiseaux et les conversations. Au milieu de la rue Principale, des gens jouaient aux échecs, d'autres faisaient du vélo ou dansaient. Mon fils a dessiné un soleil géant sur la route.
+Tout le monde n'était pas content. Un livreur m'a expliqué qu'il avait dû marcher un kilomètre avec ses paquets. Par contre, le patron d'un café m'a dit qu'il n'avait jamais vendu autant de glaces !
+À mon avis, il faudrait recommencer chaque mois, mais mieux informer les commerçants et ajouter des autobus. Une ville plus calme, c'est possible : nous l'avons vue pendant une journée.
+look: sans savoir à quoi m'attendre | "Without knowing what to expect"
+look: il n'avait jamais vendu autant de glaces | "He had never sold so much ice cream"
+
+## t2-16 | Pour apprendre une langue, vous avez vécu trois semaines dans une famille. Racontez ce séjour sur un forum et donnez votre avis. | To learn a language, you lived with a family for three weeks. Tell about your stay on a forum and give your opinion.
+title: Three weeks with a family
+plan: Where and why ; Daily life with the family ; One difficult or funny moment ; Your opinion and advice
+Trois semaines chez les Gagnon
+Bonjour à tous,
+Vous vous demandez si un séjour dans une famille est utile ? Voici mon expérience. L'été dernier, j'ai vécu trois semaines à Rimouski, chez un couple et leurs trois adolescents.
+Le matin, j'allais à l'école de langue. Le reste du temps, je partageais leur vie : je préparais le souper, je promenais le chien et je jouais aux cartes. Les premiers jours, je ne comprenais presque rien, car ils parlaient très vite. Un soir, j'ai dit que le « poison » était délicieux, au lieu du poisson. Toute la famille a ri, et moi aussi !
+En trois semaines, j'ai fait plus de progrès qu'en un an de cours. Je vous conseille donc cette formule. Avant de partir, dites clairement ce que vous mangez et demandez si vous aurez votre propre chambre.
+look: les premiers jours, je ne comprenais presque rien | "In the first days I understood almost nothing"
+look: j'ai fait plus de progrès qu'en un an de cours | Compares two experiences
+
+## t2-17 | Vous avez partagé un appartement pendant un an. Racontez cette expérience sur un site pour les jeunes et dites ce que vous en pensez. | You shared an apartment for a year. Tell about it on a website for young people and say what you think of it.
+title: Sharing an apartment
+plan: With whom and why ; The good moments ; The problems and how you solved them ; Your opinion
+Un an à trois dans quatre pièces
+Quand je suis arrivée à Québec, les loyers étaient trop chers pour moi. J'ai donc loué une chambre dans un appartement avec Léo, un cuisinier, et Fatou, une étudiante en musique.
+Au début, c'était la fête. Léo nous rapportait des desserts du restaurant et Fatou jouait de la guitare le soir. Mais après deux mois, les disputes ont commencé : personne ne voulait laver la salle de bain. Alors, nous avons fait un tableau avec les tâches de chacun. Depuis ce jour, tout s'est bien passé.
+Pour moi, la colocation est une très bonne école de la vie. On économise de l'argent, on n'est jamais seul et on apprend à parler des problèmes.
+Mon conseil : avant de signer le bail, discutez des règles. Le bruit, les invités, le ménage : tout doit être clair dès le premier jour.
+look: Depuis ce jour, tout s'est bien passé. | "Since that day, everything went well"
+look: les tâches de chacun | "Each person's chores"
+
+## t2-18 | Un magazine cherche des témoignages de gens qui ont changé de métier. Racontez votre histoire et donnez votre opinion sur ce choix. | A magazine wants stories from people who changed careers. Tell your story and say what you think of that choice.
+title: A new career
+plan: Your job before ; Why and how you changed ; Your life now, good and bad ; Your advice
+Du bureau à la boulangerie
+Pendant quinze ans, j'ai été comptable. J'avais un bon salaire, mais je regardais ma montre toute la journée. Un matin, en achetant mon pain, j'ai vu une affiche : « Cherchons apprenti ». Je ne sais pas pourquoi, je suis entré et j'ai laissé mon numéro.
+Ma famille pensait que j'étais fou. J'ai suivi une formation d'un an, le soir, tout en gardant mon emploi. C'était épuisant.
+Aujourd'hui, je me lève à trois heures du matin et je gagne moins qu'avant. Pourtant, je suis plus heureux. Quand un client me dit que mon pain lui rappelle son enfance, j'oublie ma fatigue.
+Je pense qu'il n'est jamais trop tard pour changer. Mais ne quittez pas votre emploi du jour au lendemain : économisez un peu d'argent et essayez d'abord votre nouveau métier pendant quelques semaines.
+look: tout en gardant mon emploi | "While keeping my job"
+look: du jour au lendemain | "Overnight", very suddenly
+
+## t2-19 | Le journal de votre école présente les fêtes du monde. Racontez une fête importante de votre pays et dites pourquoi vous l'aimez. | Your school paper presents festivals of the world. Tell about an important festival in your country and say why you love it.
+title: A festival of your country
+plan: Which festival and when ; What people do ; A memory ; Why it matters to you
+Dashain, la grande fête de mon pays
+Chaque automne, le Népal s'arrête pendant deux semaines. Les écoles ferment, les autobus sont pleins et tout le monde rentre au village : c'est Dashain, notre plus grande fête.
+On nettoie les maisons, on achète des vêtements neufs et on prépare de grands repas. Les enfants jouent sur d'immenses balançoires en bambou et font voler des cerfs-volants. Le jour le plus important, les personnes âgées nous mettent du riz rouge sur le front et nous souhaitent une longue vie.
+Je me souviens d'une année où la pluie avait coupé la route. Mon oncle a marché six heures pour être avec nous. Quand il est arrivé, ma grand-mère a pleuré de joie.
+Voilà pourquoi j'aime cette fête : elle nous rappelle que la famille passe avant tout. Ici, au Canada, je la célèbre avec mes amis, et tous les pays sont invités !
+look: Voilà pourquoi j'aime cette fête | "That is why I love this festival"
+look: la famille passe avant tout | "Family comes before everything"
+
+## t2-20 | Vous avez vécu une semaine sans téléphone intelligent. Racontez cette expérience sur votre blogue et dites ce que vous en avez retenu. | You lived a week without a smartphone. Tell about it on your blog and say what you learned.
+title: A week without a phone
+plan: Why you did it ; The first days ; What changed ; What you keep from it
+Sept jours sans écran dans ma poche
+Tout a commencé par une remarque de ma fille : « Maman, tu regardes plus ton téléphone que moi. » Elle avait raison. Le lendemain, j'ai rangé mon appareil dans un tiroir pour une semaine.
+Le lundi, j'ai mis la main dans ma poche au moins cinquante fois. Sans carte, je me suis perdue en allant chez le dentiste. J'ai dû demander mon chemin à un passant, qui m'a accompagnée jusqu'à la porte !
+À partir du mercredi, je me suis sentie plus calme. J'ai lu un roman entier et nous avons parlé à table. Mes amis, eux, étaient un peu inquiets de mon silence.
+Je ne pourrais pas vivre ainsi toute l'année, car j'ai besoin de mon téléphone au travail. Mais j'ai gardé une nouvelle règle : après vingt heures, il dort dans le tiroir.
+look: en allant chez le dentiste | "On my way to the dentist's"
+look: À partir du mercredi | "From Wednesday on"
+
 ## t3-1
+title: Phones at school
 plan: The topic ; What document 1 thinks ; What document 2 thinks ; Your opinion with two reasons ; Conclusion
 Faut-il permettre le téléphone en classe ? Cette question divise les parents et les professeurs.
 D'un côté, certains voudraient l'interdire complètement. D'après eux, les élèves regardent sans cesse leur écran et n'écoutent plus le professeur. De l'autre côté, d'autres pensent que cet appareil peut aider à apprendre, à condition d'avoir des règles.
@@ -236,6 +500,7 @@ look: D'un côté… De l'autre côté… | Presents two views fairly
 look: à condition d'avoir des règles | "As long as there are rules"
 
 ## t3-2
+title: City or countryside
 plan: The topic ; The city ; The countryside ; Your choice with two reasons ; Conclusion
 Où vit-on le mieux : en ville ou à la campagne ? Les deux documents répondent de façon très différente.
 Selon le premier, la ville est plus pratique, car on y trouve facilement du travail, des médecins et des loisirs. Le second document défend plutôt la campagne : la vie y serait plus tranquille, meilleure pour la santé et moins coûteuse.
@@ -246,6 +511,7 @@ look: ce qui coûte beaucoup moins cher | ce qui = "which", for a whole idea
 look: tout dépend du moment de la vie | A balanced way to conclude
 
 ## t3-3
+title: Buying or renting
 plan: The topic ; Buying ; Renting ; Your opinion with two reasons ; Conclusion
 Acheter ou louer ? C'est une question importante pour beaucoup de familles.
 Le premier document affirme que devenir propriétaire prépare l'avenir, puisque l'argent payé chaque mois reste dans la famille. Au contraire, le deuxième souligne qu'un locataire est plus libre et qu'il a moins de problèmes à régler.
@@ -256,6 +522,7 @@ look: D'une part… D'autre part… | Two reasons for the same opinion
 look: Au contraire, | "On the contrary": the opposite view
 
 ## t3-4
+title: Fewer flights
 plan: The topic ; Fewer flights ; Freedom to travel ; Your opinion with a solution ; Conclusion
 Les voyages en avion sont de plus en plus critiqués. Faut-il les limiter ?
 D'après le premier document, il est nécessaire de voler moins afin de protéger la planète. Le second rappelle toutefois que voyager ouvre l'esprit et que ce plaisir ne devrait pas appartenir seulement aux gens riches.
@@ -266,6 +533,7 @@ look: alors qu'il existe un train | "When there is a train": shows a contradicti
 look: Il serait donc injuste de… | "It would therefore be unfair to…"
 
 ## t3-5
+title: Office or home
 plan: The topic ; The office ; Working from home ; Your opinion with two reasons ; Conclusion
 Depuis quelques années, le télétravail a changé la vie de nombreux employés. Est-ce une bonne chose ?
 Le premier document soutient que la présence au bureau rend les équipes plus fortes. Le deuxième, au contraire, montre que les employés sont plus satisfaits quand ils travaillent chez eux.
@@ -276,6 +544,7 @@ look: Quand je faisais du télétravail, je pouvais… | An example from your ow
 look: ni le bureau ni le télétravail n'est parfait | ni… ni… ne = neither… nor…
 
 ## t3-6
+title: Two languages for children
 plan: The topic ; Two languages early ; One language first ; Your opinion with two reasons ; Conclusion
 À quel âge un enfant devrait-il apprendre une deuxième langue ? Les avis sont partagés.
 Certains pensent qu'il faut commencer dès la maternelle, avec deux langues en même temps. D'autres estiment qu'un enfant doit d'abord bien parler une première langue, sinon il risque de tout mélanger.
@@ -286,6 +555,7 @@ look: Il est vrai que… Dans ce cas, … | Accepts one point of the other side,
 look: apprennent en jouant | "Learn by playing": en + -ant
 
 ## t3-7 | Document 1 : « Les transports en commun devraient être gratuits pour tous. » Document 2 : « Si personne ne paie, le service sera moins bon et moins fréquent. » Présentez les deux points de vue, puis donnez votre opinion. | Free public transit for everyone vs worse service if nobody pays. Both views, then yours.
+title: Free buses and trains
 plan: The topic ; Free for all ; The risk ; Your opinion with two reasons ; Conclusion
 Devrait-on prendre l'autobus et le métro sans payer ? Plusieurs villes se posent la question.
 Les partisans de cette idée veulent que tout le monde puisse se déplacer librement. Leurs adversaires craignent que les autobus soient plus vieux et moins nombreux, puisqu'il y aurait moins d'argent.
@@ -296,6 +566,7 @@ look: ce qui décourage les gens, ce n'est pas…, mais… | Corrects an idea in
 look: En premier lieu… En second lieu… | First, second: a little more formal
 
 ## t3-8 | Document 1 : « Acheter en ligne fait gagner du temps et de l'argent. » Document 2 : « Les petits magasins rendent nos quartiers vivants : il faut les protéger. » Présentez les deux points de vue, puis donnez votre opinion. | Online shopping saves time and money vs small stores keep neighbourhoods alive. Both views, then yours.
+title: Shopping online
 plan: The topic ; Online ; Small stores ; Your opinion with two reasons ; Conclusion
 De plus en plus de gens font leurs achats sur Internet. Est-ce une bonne nouvelle pour nos quartiers ?
 Pour l'auteur du premier document, c'est rapide et souvent moins cher. L'auteur du second s'inquiète plutôt pour les petits commerces, qui donnent de la vie à nos rues.
@@ -306,6 +577,7 @@ look: Je reconnais que… Néanmoins, … | "I admit that… Nevertheless, …"
 look: un vendeur m'a évité d'acheter… | A short true-sounding example
 
 ## t3-9 | Document 1 : « La semaine de quatre jours améliore la santé et la motivation des employés. » Document 2 : « Beaucoup d'entreprises ne peuvent pas fermer un jour de plus. » Présentez les deux points de vue, puis donnez votre opinion. | A four-day week is good for employees vs many companies can't close one more day. Both views, then yours.
+title: The four-day week
 plan: The topic ; Good for employees ; Hard for companies ; Your opinion with two reasons ; Conclusion
 Travailler quatre jours au lieu de cinq : beaucoup de salariés en rêvent. Mais est-ce réaliste ?
 Le premier texte insiste sur les avantages pour les travailleurs, qui seraient en meilleure santé et plus motivés. Le deuxième rappelle que certains services, comme les hôpitaux ou les magasins, doivent rester ouverts.
@@ -316,6 +588,7 @@ look: Quant aux entreprises qui… | "As for the companies that…"
 look: les absences ont diminué | A result makes the example strong
 
 ## t3-10 | Document 1 : « Il faut interdire la publicité destinée aux enfants. » Document 2 : « C'est aux parents d'apprendre à leurs enfants à dire non. » Présentez les deux points de vue, puis donnez votre opinion. | Ban advertising aimed at children vs parents must teach children to say no. Both views, then yours.
+title: Advertising for children
 plan: The topic ; Ban it ; Leave it to the parents ; Your opinion with two reasons ; Conclusion
 Les enfants voient des publicités partout : à la télévision, sur Internet et même dans leurs jeux. Faut-il les protéger davantage ?
 Le premier document propose une solution simple : interdire ce type de publicité. Le second estime que cette responsabilité appartient aux parents.
@@ -324,3 +597,113 @@ Cela dit, la loi ne suffit pas. Les parents doivent aussi expliquer pourquoi on 
 En somme, la loi et la famille ont chacune un rôle à jouer, et l'une ne remplace pas l'autre.
 look: Cela dit, la loi ne suffit pas. | "That said, …": adds a limit to your own opinion
 look: tout ce que l'on voit | "Everything we see"
+
+## t3-11 | Document 1 : « L'uniforme à l'école met tous les enfants à égalité. » Document 2 : « Choisir ses vêtements aide les jeunes à montrer qui ils sont. » Présentez les deux points de vue, puis donnez votre opinion. | School uniforms make children equal vs choosing clothes lets young people show who they are. Both views, then yours.
+title: School uniforms
+plan: The topic ; For the uniform ; Against it ; Your opinion with two reasons ; Conclusion
+Tous les élèves devraient-ils porter les mêmes vêtements ? Les avis sont partagés.
+Selon le premier document, l'uniforme efface les différences entre les familles riches et les familles pauvres. Le second défend l'idée contraire : les adolescents ont besoin de s'habiller comme ils veulent pour affirmer leur personnalité.
+Pour ma part, je suis favorable à l'uniforme, surtout au primaire. Tout d'abord, il évite les moqueries. Quand j'étais petite, une fille de ma classe pleurait souvent parce que ses chaussures étaient vieilles. De plus, il simplifie la vie des parents : le matin, on ne perd pas de temps à choisir une tenue.
+Je comprends toutefois que les plus grands veuillent plus de liberté. On pourrait donc leur laisser choisir, par exemple, la couleur du chandail ou le modèle.
+En somme, un uniforme simple et pas trop cher me semble une bonne solution, à condition que les élèves participent au choix.
+look: Les avis sont partagés. | "Opinions are divided": a good way to open
+look: Je comprends toutefois que… | Shows that you see the other side
+
+## t3-12 | Document 1 : « Une courte sieste au travail rend les employés plus efficaces. » Document 2 : « Un bureau n'est pas une chambre : on est payé pour travailler. » Présentez les deux points de vue, puis donnez votre opinion. | A short nap at work makes employees more efficient vs people are paid to work, not to sleep. Both views, then yours.
+title: A nap at work
+plan: The topic ; For the nap ; Against it ; Your opinion with two reasons ; Conclusion
+Certaines entreprises installent une salle de repos avec des lits. Faut-il encourager cette nouvelle habitude ?
+D'après le premier document, dormir quelques minutes permet de mieux travailler ensuite. Au contraire, l'auteur du second estime que le temps payé par l'employeur doit servir uniquement au travail.
+À mes yeux, une sieste de quinze minutes est une bonne idée. En premier lieu, la fatigue coûte cher : une personne qui dort mal fait plus d'erreurs. Dans l'usine où je travaillais, la plupart des accidents arrivaient en début d'après-midi. En second lieu, les employés prennent déjà des pauses pour fumer ou boire un café. Pourquoi ne pourraient-ils pas fermer les yeux ?
+Évidemment, il faut des règles. La sieste doit être courte, et ceux qui servent les clients doivent se remplacer.
+Pour conclure, je crois qu'un employé reposé est plus aimable et plus efficace. Tout le monde y gagne, le patron aussi.
+look: À mes yeux | "In my eyes": another way to say "in my opinion"
+look: Tout le monde y gagne | "Everybody wins"
+
+## t3-13 | Document 1 : « Les zoos protègent des espèces qui vont disparaître. » Document 2 : « Un animal sauvage n'est pas fait pour vivre dans une cage. » Présentez les deux points de vue, puis donnez votre opinion. | Zoos protect species in danger vs a wild animal isn't made to live in a cage. Both views, then yours.
+title: Zoos
+plan: The topic ; For zoos ; Against zoos ; Your opinion with two reasons ; Conclusion
+Les zoos attirent des millions de visiteurs, mais on les critique de plus en plus.
+Les uns soutiennent qu'ils sauvent des animaux menacés et qu'ils permettent de les étudier. Les autres répondent qu'un lion ou un éléphant souffre quand il vit enfermé, loin de son milieu naturel.
+Je dois avouer que je suis partagé. Enfant, j'ai adoré voir des girafes pour la première fois, et c'est ce jour-là que j'ai commencé à aimer la nature. Cependant, l'an dernier, j'ai vu un ours tourner en rond pendant une heure. Cette image m'a rendu triste.
+Selon moi, il faudrait donc fermer les petits zoos qui cherchent seulement à gagner de l'argent. En revanche, on devrait garder les grands parcs où les animaux ont de l'espace et où des spécialistes travaillent.
+Finalement, la meilleure protection reste celle des forêts et des océans. Un zoo ne remplacera jamais la nature.
+look: Les uns soutiennent… Les autres répondent… | "Some argue that… Others answer that…"
+look: Je dois avouer que je suis partagé. | "I must admit I am torn"
+
+## t3-14 | Document 1 : « Des caméras dans les écoles rassurent les parents et empêchent la violence. » Document 2 : « Les élèves ont le droit de ne pas être surveillés toute la journée. » Présentez les deux points de vue, puis donnez votre opinion. | Cameras in schools reassure parents vs students have a right not to be watched all day. Both views, then yours.
+title: Cameras at school
+plan: The topic ; For cameras ; Against cameras ; Your opinion with two reasons ; Conclusion
+Peut-on installer des caméras dans une école ? La question oppose souvent les parents et les élèves.
+Pour l'auteur du premier document, elles rendent l'école plus sûre et tranquillisent les familles. L'auteur du second rappelle que les jeunes ont droit à une vie privée, même en classe.
+Personnellement, je suis plutôt contre. D'une part, une caméra filme un problème, mais elle ne le règle pas. Dans l'école de mon fils, les disputes ont diminué quand on a engagé deux éducateurs qui parlent avec les élèves. D'autre part, un enfant qui se sent toujours surveillé apprend à se cacher, et non à être responsable.
+Je pourrais accepter une caméra à l'entrée du bâtiment, afin de savoir qui entre et qui sort. Dans les classes et les couloirs, je trouve que c'est trop.
+Bref, la confiance et la présence d'adultes me paraissent plus utiles que les machines.
+look: D'une part… D'autre part… | "On the one hand… On the other hand…", for two reasons
+look: afin de savoir | "In order to know": more formal than "pour"
+
+## t3-15 | Document 1 : « Les musées devraient être gratuits : la culture appartient à tout le monde. » Document 2 : « Ce qui est gratuit n'a pas de valeur, et les musées ont besoin d'argent. » Présentez les deux points de vue, puis donnez votre opinion. | Museums should be free vs museums need money. Both views, then yours.
+title: Free museums
+plan: The topic ; Free museums ; Paid museums ; Your opinion with two reasons ; Conclusion
+Une visite au musée avec deux enfants peut coûter plus de cinquante dollars. Est-ce normal ?
+Le premier document affirme que chacun devrait pouvoir entrer sans payer, puisque l'art appartient à tous. Le second souligne qu'il faut bien entretenir les bâtiments, et que les gens respectent moins ce qui ne coûte rien.
+Je partage en grande partie la première opinion. D'abord, le prix empêche beaucoup de familles de découvrir l'art. Quand je suis arrivée au Canada, j'attendais chaque mois la soirée gratuite, et j'y ai appris énormément de mots ! Ensuite, un visiteur qui n'a pas payé son billet achète plus facilement un café ou un livre.
+Néanmoins, je ne crois pas que tout doive être gratuit. Les touristes et les grandes expositions peuvent rapporter de l'argent.
+Ainsi, je propose la gratuité pour les habitants de la ville et un prix raisonnable pour les autres.
+look: Je partage en grande partie la première opinion. | "I mostly agree with the first opinion"
+look: puisque l'art appartient à tous | "Since": gives a reason everybody knows
+
+## t3-16 | Document 1 : « Les devoirs à la maison aident les enfants à bien retenir la leçon. » Document 2 : « Après l'école, les enfants doivent jouer et se reposer. » Présentez les deux points de vue, puis donnez votre opinion. | Homework helps children remember vs after school children should play and rest. Both views, then yours.
+title: Homework
+plan: The topic ; For homework ; Against homework ; Your opinion with two reasons ; Conclusion
+Dans beaucoup de familles, l'heure des devoirs finit par des larmes. Faut-il les supprimer ?
+Le premier texte explique que répéter à la maison aide la mémoire. Le deuxième rappelle qu'une journée d'école est déjà longue et que le jeu est nécessaire aux enfants.
+En ce qui me concerne, je suis pour des devoirs très courts. Premièrement, ils créent une inégalité : certains parents peuvent aider, d'autres travaillent le soir ou ne parlent pas bien la langue de l'école. C'est mon cas, et ma fille se décourage quand je ne sais pas lui répondre. Deuxièmement, un enfant fatigué n'apprend plus rien.
+Cela dit, dix minutes de lecture chaque soir me semblent une excellente habitude. C'est un moment calme, que l'on peut partager.
+En conclusion, l'école devrait garder les exercices difficiles pour la classe et laisser aux enfants leurs soirées. Ils reviendraient le lendemain plus reposés et plus curieux.
+look: En ce qui me concerne | "As far as I am concerned"
+look: Cela dit | "That said": opens a small exception
+
+## t3-17 | Document 1 : « Les restaurants rapides nous font gagner du temps et ne coûtent pas cher. » Document 2 : « Cuisiner chez soi est meilleur pour la santé et pour la famille. » Présentez les deux points de vue, puis donnez votre opinion. | Fast food saves time and is cheap vs cooking at home is better for health and family. Both views, then yours.
+title: Fast food
+plan: The topic ; For fast food ; For cooking at home ; Your opinion with two reasons ; Conclusion
+Entre un hamburger acheté en deux minutes et une soupe maison, que choisir ?
+Certains apprécient la restauration rapide parce qu'elle est pratique et bon marché. D'autres pensent qu'il vaut mieux préparer ses repas, à la fois pour manger sainement et pour passer du temps ensemble.
+Je me sens plus proche de la seconde opinion. Avant tout, ces repas contiennent beaucoup de sel, de sucre et de gras. J'en ai mangé tous les midis pendant un an, et j'ai pris huit kilos ! En outre, ils ne sont pas si économiques : pour le prix de deux menus, je prépare un plat pour quatre personnes.
+Il est vrai que l'on n'a pas toujours le temps. Le dimanche, je cuisine donc de grandes quantités et je les congèle.
+Un repas rapide de temps en temps ne fait de mal à personne. Mais tous les jours, c'est notre santé qui paie la différence.
+look: bon marché | "Cheap": it never changes its form
+look: Il est vrai que… | "It is true that…": you accept one point of the other side
+
+## t3-18 | Document 1 : « Il faut interdire les voitures au centre-ville : l'air sera plus propre. » Document 2 : « Sans voitures, les magasins du centre perdront leurs clients. » Présentez les deux points de vue, puis donnez votre opinion. | Ban cars downtown for cleaner air vs shops will lose their customers. Both views, then yours.
+title: No cars downtown
+plan: The topic ; For the ban ; Against the ban ; Your opinion with two reasons ; Conclusion
+Plusieurs grandes villes veulent fermer leur centre aux voitures. Cette mesure est loin de plaire à tout le monde.
+Ses défenseurs insistent sur la qualité de l'air. Ses adversaires, eux, ont peur pour les commerçants, car beaucoup de clients viennent de la banlieue en voiture.
+Quant à moi, j'approuve cette idée, mais pas du jour au lendemain. D'une part, il est agréable de marcher sans bruit et sans danger. Dans ma ville, on a fermé une seule rue l'été dernier : les terrasses étaient pleines tous les soirs. D'autre part, les accidents seraient moins nombreux.
+Cependant, on ne peut pas interdire sans rien proposer. Il faudrait d'abord de grands stationnements à l'entrée de la ville et des autobus fréquents. Les personnes handicapées et les livreurs devraient aussi pouvoir passer.
+Si toutes ces conditions sont réunies, je suis convaincue que les magasins y gagneront également.
+look: Quant à moi | "As for me"
+look: Si toutes ces conditions sont réunies | "If all these conditions are met"
+
+## t3-19 | Document 1 : « Mettre sa photo sur un CV est utile : l'employeur voit à qui il parle. » Document 2 : « Une photo sur un CV favorise l'injustice. » Présentez les deux points de vue, puis donnez votre opinion. | A photo on a résumé is useful vs it leads to unfair choices. Both views, then yours.
+title: A photo on your CV
+plan: The topic ; For the photo ; Against the photo ; Your opinion with two reasons ; Conclusion
+Dans certains pays, on met toujours sa photo sur son CV. Au Canada, on ne le fait presque jamais. Qui a raison ?
+Selon la première opinion, une photo rend la candidature plus personnelle et plus facile à retenir. La seconde met en garde contre un danger : l'employeur peut écarter quelqu'un à cause de son âge ou de son apparence.
+Je suis tout à fait d'accord avec la seconde. D'abord, un visage ne dit rien des compétences. J'ai travaillé avec une dame de soixante ans que personne ne voulait engager : c'était la plus rapide de l'équipe. Ensuite, sans photo, on lit vraiment l'expérience et les études.
+Bien entendu, l'employeur verra la personne à l'entretien. Mais à ce moment-là, elle pourra se défendre et montrer ce qu'elle sait faire.
+Pour toutes ces raisons, je pense qu'il faut garder nos CV sans photo. C'est plus juste pour tout le monde.
+look: La seconde met en garde contre un danger | "Warns of a danger"
+look: Pour toutes ces raisons | A strong way to begin the last part
+
+## t3-20 | Document 1 : « Voyager seul rend plus fort et plus libre. » Document 2 : « Un voyage est plus beau quand on le partage. » Présentez les deux points de vue, puis donnez votre opinion. | Travelling alone makes you stronger and freer vs a trip is better when shared. Both views, then yours.
+title: Travelling alone
+plan: The topic ; Alone ; Together ; Your opinion with two reasons ; Conclusion
+De plus en plus de gens partent seuls, un sac sur le dos. Est-ce la meilleure façon de découvrir le monde ?
+D'un côté, on dit que le voyageur seul fait ce qu'il veut et prend confiance en lui. De l'autre, beaucoup trouvent que les souvenirs sont plus forts quand on peut en parler avec quelqu'un.
+J'ai essayé les deux, et je préfère partir seul. Première raison : quand on est seul, on parle aux gens. En Gaspésie, une famille m'a invité à souper simplement parce que je mangeais seul sur un banc. Deuxième raison : on décide de tout, sans discuter pendant une heure du choix d'un restaurant.
+Je reconnais pourtant que c'est parfois difficile. Quand on tombe malade ou que l'on rate son train, on aimerait bien avoir un ami à ses côtés.
+En fin de compte, l'important n'est pas le nombre de personnes, mais la curiosité avec laquelle on voyage.
+look: En fin de compte | "In the end"
+look: la curiosité avec laquelle on voyage | "The curiosity with which we travel"

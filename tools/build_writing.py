@@ -11,6 +11,7 @@ for n, ln in enumerate(open(os.path.join(R, 'tools', 'writing-src.txt'), encodin
         if len(p) == 3: new.append({'id': p[0], 'fr': p[1], 'en': p[2]})
         elif p[0] not in old: bad.append(f'line {n}: unknown topic {p[0]}')
     elif not ln or ln[0] == '#': continue
+    elif ln.startswith('title: '): cur['title'] = ln[7:]
     elif ln.startswith('plan: '): cur['plan'] = [y.strip() for y in ln[6:].split(' ; ')]
     elif ln.startswith('look: '): cur['look'].append([y.strip() for y in ln[6:].split('|')])
     else: cur['text'].append(ln)
@@ -18,6 +19,7 @@ wc = lambda t: len([w for w in re.split(r"[\s]+", t) if re.search(r'\w', w)])   
 for i, x in X.items():
     lo, hi = LIM[i.split('-')[0]]; t = '\n'.join(x['text']); w = wc(t)
     if not lo <= w <= hi: bad.append(f'{i}: {w} words, must be {lo} to {hi}')
+    if not x.get('title') or len(x['title']) > 30: bad.append(f'{i}: needs a short title')
     if not x['plan'] or not x['look']: bad.append(f'{i}: needs a plan and something to look at')
     for f, _ in x['look']:
         for part in re.split(r'…|,? ?/ ?', f):
