@@ -4,13 +4,13 @@ import { setClips, setVoiceSets, setHuman, setExamVoices } from './speech.js';
 export const C = { words: [], packs: [], listening: [], reading: [], mocks: [], placement: null, speaking: null, writing: null, byId: {}, v2: {} };
 
 async function get(path) {
-  const r = await fetch(path.replace(/^data\//, '../data/'));      // the lists in manifest.json start at the app's own folder
+  const r = await fetch(path);
   if (!r.ok) throw new Error('Could not load ' + path);
   return r.json();
 }
 
 export async function loadContent() {
-  const man = await get('../data/manifest.json');
+  const man = await get('data/manifest.json');
   const [words, place, speak, write, ...rest] = await Promise.all([
     get(man.words), get(man.placement), get(man.speaking), get(man.writing),
     ...man.listening.map(get), ...man.reading.map(get), ...man.mocks.map(get),

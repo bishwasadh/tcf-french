@@ -116,7 +116,7 @@ button:disabled{opacity:.45} button.primary:disabled{background:var(--chip);colo
 .zrow .ico{width:48px;height:48px;border-radius:50%;background:var(--chip);color:var(--text);font-size:1.2rem} .zrow.did .ico{background:var(--ok-bg);color:var(--ok)}
 .zrow.off .grow{font-weight:500;color:var(--muted)} .rows .zrow:not(:has(.ico,.thumb,.znum)){min-height:60px}
 .znum{width:36px;height:36px;border:0;background:var(--chip);color:var(--muted);font-size:.95rem;font-weight:600} .znum.ok{background:var(--brand);color:var(--brand-ink)} .znum.nx{background:var(--text);color:var(--bg)}
-.list li{border-bottom:1px solid var(--line)} .rows.list li{border:0}
+.list li{border-bottom:1px solid var(--line)} .rows.list li{border:0;padding:0} .startbtn+.ladlist,.startbtn+.rows{margin-top:22px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px 12px;margin:8px 0 20px;padding:0;list-style:none} .grid2 a{display:block;color:var(--text);text-decoration:none;transition:transform .34s var(--spring)} .grid2 a:active{transform:scale(.96)} .grid2 .cover{display:block;aspect-ratio:4/3;border-radius:12px;overflow:hidden;margin-bottom:8px} .grid2 b{display:block;line-height:1.25} .grid2 small{display:block;font-size:.88rem;line-height:1.3;color:var(--muted);margin-top:2px}
 @media (min-width:640px){.grid2{grid-template-columns:repeat(4,1fr)}}
 .later summary{list-style:none;display:flex;align-items:center;gap:10px;font-size:1.06rem;font-weight:600;padding:14px 0;min-height:52px;border-top:1px solid var(--line)} .later summary::-webkit-details-marker{display:none}
@@ -145,6 +145,8 @@ details.card summary{font-weight:600}
 .line-map{margin:0 0 28px} .line-map h3{display:flex;align-items:baseline;gap:10px;font-size:1.25rem;font-weight:600;margin:24px 0 8px} .line-map h3 i{display:none} .line-map h3 .muted{font-size:.92rem;font-weight:400;margin-left:auto} .line-map ol{list-style:none;margin:0;padding:0}
 .line-map a,.line-map li>div{position:relative;display:flex;align-items:center;gap:14px;min-height:72px;padding:8px 0;color:var(--text);text-decoration:none;line-height:1.28;transition:transform .3s var(--spring)} .line-map a:active{transform:scale(.975)} .line-map li>div{color:var(--muted)} .line-map .grow{font-weight:600;font-size:1.04rem} .line-map .grow b{display:block} .line-map .sub{display:block;font-weight:400;font-size:.92rem;margin-top:2px}
 .line-map .stn{width:12px;height:12px;flex:none;border-radius:50%;background:var(--line)} .line-map li.ok .stn{background:var(--brand)}
+/* The road: a line from stop to stop, in colour as far as you have come */
+.line-map li{position:relative} .line-map li::before{content:"";position:absolute;left:26px;top:0;bottom:0;width:4px;background:var(--line)} .line-map li.ok::before{background:var(--brand)} .line-map li:first-child::before{top:50%;border-radius:2px 2px 0 0} .line-map li:last-child::before{bottom:50%;border-radius:0 0 2px 2px} .line-map li:only-child::before{display:none} .line-map .thumb{background:var(--bg);box-shadow:0 0 0 4px var(--bg)} .line-map .nx .thumb{box-shadow:none}
 .line-map .nx a{margin:4px -12px;padding:10px 12px;border-radius:16px;background:var(--chip)} .kindof{display:inline-flex;align-items:center;gap:6px;white-space:nowrap} .kindof .i{width:18px;height:18px}
 
 /* ---------- Lessons use the whole screen: no tabs, main button under the thumb ---------- */
@@ -154,7 +156,7 @@ body.focus main{min-height:calc(100dvh - 56px - env(safe-area-inset-top) - env(s
 body.focus .navrow,body.focus main>.startbtn:not(#play){margin-top:auto} body.focus main>:is(.navrow,.startbtn:not(#play)):last-child{position:sticky;bottom:0;z-index:2} body.focus .navrow{padding:12px 0;background:var(--bg)} body.focus main>.startbtn~.btn{margin-top:8px}
 body.focus main>.learncard+.navrow,body.focus main>.learncard+.startbtn:not(#play){margin-top:auto}
 .wpic{position:relative;height:min(40dvh,62vw,380px);margin:-16px calc(var(--pad)*-1) 0;overflow:hidden;view-transition-name:hero} .wpic.ltr{height:min(34dvh,56vw,340px)} .wpic.ltr~.zletter{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} .wpic.low{height:min(26dvh,46vw,260px)} .zbar+.learncard .wpic,.zbar+.wpic{margin-top:-8px}
-.learncard{position:relative;background:none;border-radius:0;padding:0 0 8px;margin:0} .wpic+*{position:relative;margin-top:-6px!important}
+.learncard{position:relative;background:none;border-radius:0;padding:0 0 8px;margin:0} .wpic+*{position:relative;margin-top:-6px!important} .wpic+h2.zq{margin-top:4px!important}
 .learncard p{margin:8px 0 0} .learncard .muted{color:var(--muted)} .learncard:not(:has(.wpic)){padding-top:16px} body.focus .learncard:not(:has(.wpic)){margin:auto 0}
 .learncard .zletter{margin-bottom:0} .learncard .zletter span{color:var(--muted);font-weight:500}
 .usetoday{order:-1;color:var(--muted)}
@@ -244,6 +246,7 @@ body.focus main>.learncard+.navrow,body.focus main>.learncard+.startbtn:not(#pla
 .fcard .pron{color:#111b21;opacity:.8} .ffr{font-weight:600;letter-spacing:-.04em} .fbig{font-weight:600} .fpic{display:block;width:min(46vw,24dvh,220px);aspect-ratio:1;margin:0 0 20px -12px} .fpic svg{width:100%;height:100%;overflow:visible} .fk{font-weight:600} .fen{font-weight:500;font-size:1.45rem}
 .fside button{width:56px;height:56px;min-height:0;background:rgba(255,255,255,.62);color:#111b21} .fside [aria-pressed=true]{background:#111b21;color:#fff} .fch button{background:rgba(255,255,255,.72);color:#111b21;border-radius:12px;min-height:56px;font-weight:600} .fch .yes{background:#111b21!important;color:#fff!important} .fsum span{background:rgba(255,255,255,.6);border-radius:8px}
 .fauto{top:auto;bottom:calc(var(--tabh) + 20px + env(safe-area-inset-bottom));right:auto;left:20px;background:rgba(255,255,255,.62);color:#111b21;border-radius:12px} .fhint{bottom:80px;font-weight:500} .fcard .btn{background:#111b21;color:#fff} .fcard .btn:hover{background:#111b21!important}
+.fbox{position:relative} .fq{position:absolute;left:0;top:8%;width:min(38vw,20dvh,180px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.45);font-size:4.4rem;font-weight:600;font-style:normal;letter-spacing:-.04em;transition:opacity .2s,transform .34s var(--ease)} .fbox:has(.on) .fq{opacity:0;transform:scale(1.25)}      /* the picture behind the question mark comes with the answer */
 .hid.fen,.hid.fnote{transform:translateY(8px);transition:opacity .4s,transform .45s var(--ease)} .hid.fpic{transform:scale(.7);transition:opacity .3s,transform .5s var(--spring)} .hid.on{transform:none}
 
 /* ---------- Movement: answers to a tap (page movement starts in js/motion.js) ---------- */

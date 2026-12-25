@@ -8,7 +8,7 @@ import { pronHtml, speedHtml, barSpeed, wordByWord, wireWords } from './say.js';
 import { ding, hush } from './ding.js';
 import { finishHtml } from './road.js';
 import { icon } from './icons.js';
-import { voiceMsg, fin, art } from './social.js';
+import { voiceMsg, fin, stopPic, mark } from './social.js';
 import { layWords } from './motion.js';
 import { stopPicture } from './art.js';
 
@@ -31,8 +31,8 @@ export function todaysLesson() {
 export function screenGrammar() {
   const L = all(); if (!L.length) { render('Grammar', '<div class="card muted">Grammar lessons are coming soon.</div>', { back: '#/practice', tab: 'practice' }); return; }
   const t = L.find(x => !state.grammar[x.id]) || todaysLesson(); const G = state.grammar;
-  const row = x => { const g = G[x.id]; return `<li data-k="grammar"><a class="zrow" href="#/lesson/${esc(x.id)}"><span class="znum ${g ? 'ok' : ''}">${g ? '✓' : L.indexOf(x) + 1}</span><span class="grow">${esc(x.title_en)}${g ? `<span class="small muted sub">${g.right} of ${g.of} right</span>` : ''}</span></a></li>`; };
-  render('Grammar', `<section class="now">${art('blocks', 'leaf')}<p>${G[t.id] ? 'Good to repeat' : 'Next lesson'}</p><h2>${esc(t.title_en)}</h2><a class="btn go" href="#/lesson/${esc(t.id)}">Start, about 6 min</a></section>
+  const row = x => { const g = G[x.id]; return `<li data-k="grammar"><a class="zrow" href="#/lesson/${esc(x.id)}">${stopPic({ kind: 'grammar', id: x.id }, mark(g))}<span class="grow">${L.indexOf(x) + 1}. ${esc(x.title_en)}${g ? `<span class="small muted sub">${g.right} of ${g.of} right</span>` : ''}</span></a></li>`; };
+  render('Grammar', `<section class="now">${stopPic({ kind: 'grammar', id: t.id })}<p>${G[t.id] ? 'Good to repeat' : 'Next lesson'}</p><h2>${esc(t.title_en)}</h2><a class="btn go" href="#/lesson/${esc(t.id)}">Start, about 6 min</a></section>
     ${[...new Set(L.map(x => x.part))].map(p => { const M = L.filter(x => x.part === p); return `<section class="group"><h3>${esc(p)} <span class="small muted">${M.filter(x => G[x.id]).length} of ${M.length}</span></h3><ul class="rows list">${M.map(row).join('')}</ul></section>`; }).join('')}`, { back: '#/practice', tab: 'practice' });
 }
 

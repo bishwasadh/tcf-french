@@ -16,7 +16,7 @@ export function screenScene(id) {
   const all = C.v2.scenes?.scenes || []; const s = all.find(x => x.id === id);
   if (!s) {
     const open = new Set(openScenes()), nx = nextScene();
-    render('Scenes in Canada', `<section class="lead"><h2>Short talks from daily life</h2><p>First you listen, with the English under every line. Then you can play your part.</p>${nx ? `<a class="btn primary wide startbtn" href="#/scene/${nx.id}">${esc(nx.title)}</a>` : ''}</section>
+    render('Scenes in Canada', `<section class="lead"><h2>Short talks from daily life</h2><p>First you listen, with the English under every line. Then you can play your part.</p>${nx ? `<a class="btn primary wide startbtn" href="#/scene/${nx.id}">Start: ${esc(nx.title)}</a>` : ''}</section>
       <ul class="rows">${all.map(x => { const d = state.scenes[x.id], ok = open.has(x); return `<li>${ok ? `<a class="zrow" href="#/scene/${x.id}">` : '<div class="zrow off">'}${stopPic({ kind: 'scene', id: x.id }, mark(d, ok))}<span class="grow">${esc(x.title)}<span class="small muted sub">${ok ? esc(x.where) : `Opens after lesson ${zeroLessons().findIndex(l => l.id === x.after) + 1}`}</span></span>${ok ? '</a>' : '</div>'}</li>`; }).join('')}</ul>`, { back: '#/practice', tab: 'practice' }); return;
   }
   if (!lessonDone(s.after)) { location.hash = '#/scene'; return; }

@@ -23,7 +23,7 @@ export function screenBuild(id) {
   const all = C.v2.blocks?.blocks || []; const b = all.find(x => x.id === id);
   if (!b) {
     const open = new Set(openBlocks()); const nx = nextBlock();
-    render('Build sentences', `<section class="lead"><h2>Small pieces, real sentences</h2><p>You learn one short piece, like <b lang="fr">c'est</b> (it is). Then you put a word after it: <b lang="fr">c'est facile</b>, it's easy.</p>${nx ? `<a class="btn primary wide startbtn" href="#/build/${nx.id}">${esc(nx.title)}</a>` : ''}</section>
+    render('Build sentences', `<section class="lead"><h2>Small pieces, real sentences</h2><p>You learn one short piece, like <b lang="fr">c'est</b> (it is). Then you put a word after it: <b lang="fr">c'est facile</b>, it's easy.</p>${nx ? `<a class="btn primary wide startbtn" href="#/build/${nx.id}">Start: ${esc(nx.title)}</a>` : ''}</section>
       <ul class="rows">${all.map(x => { const d = state.build[x.id]; const ok = open.has(x); const n = zeroLessons().findIndex(l => l.id === x.after) + 1;
         return `<li>${ok ? `<a class="zrow" href="#/build/${x.id}">` : '<div class="zrow off">'}${stopPic({ kind: 'build', id: x.id }, mark(d, ok))}<span class="grow">${esc(x.title)}<span class="small muted sub">${ok ? `<span lang="fr">${esc(put(x.f[0][0], x.p[0][0]))}</span>` : `Opens after lesson ${n}`}</span></span>${ok ? '</a>' : '</div>'}</li>`; }).join('')}</ul>`, { back: '#/practice', tab: 'practice' });
     return;

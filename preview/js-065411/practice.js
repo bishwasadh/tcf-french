@@ -219,7 +219,7 @@ export function screenFirstText(id) {
     render('Your first texts', `<section class="lead"><h2>Write small, real messages</h2><p>You get a task and some sentences to help you. The last ones look like task 1 of the exam.</p></section>
       <ul class="rows">${all.map(x => { const ok = lessonDone(x.after), d = done(x).length; return `<li>${ok ? `<a class="zrow" href="#/firsttext/${x.id}">` : '<div class="zrow off">'}${stopPic({ kind: 'text', id: x.id }, mark(d, ok))}<span class="grow">${esc(x.title)}<span class="small muted sub">${ok ? `About ${x.min} words` : `Opens after lesson ${lessonNo(x.after)}`}</span></span>${ok ? '</a>' : '</div>'}</li>`; }).join('')}</ul>`, opt); return;
   }
-  const dk = 'tcf-preview-draft-first-' + t.id; const o = { ...opt, back: '#/firsttext' }; onLeave(stop);
+  const dk = 'draft-first-' + t.id; const o = { ...opt, back: '#/firsttext' }; onLeave(stop);
   render(t.title, `<section class="lead"><h2>${esc(t.title)}</h2><p>${esc(t.en)}</p><p class="small muted" lang="fr">${esc(t.fr)}</p></section>
     <textarea id="txt" lang="fr" spellcheck="false" autocapitalize="sentences" placeholder="Écrivez ici…" aria-label="Your text">${esc(localStorage.getItem(dk) || '')}</textarea><div class="counter" id="cnt"></div>
     <div class="accents">${[...'éèêàçôîùœ'].map(c => `<button data-ac="${c}">${c}</button>`).join('')}</div>
@@ -240,7 +240,7 @@ export function screenFirstText(id) {
       <section class="group"><h3>Your text</h3><textarea id="mine" lang="fr" spellcheck="false" style="min-height:110px" aria-label="Your text">${esc(text)}</textarea>${writingHelpHtml('first')}</section>
       <section class="group"><h3>One way to write it</h3><div class="card"><p lang="fr" class="tapfr" style="margin-top:0">${esc(t.model)}</p><p class="small muted">${esc(t.modelEn)}</p><button id="hear">🔊 Listen</button>${speedHtml()}</div></section>
       <button class="wide" id="cp">📋 Copy it, to ask Claude for corrections</button><a class="btn primary wide startbtn" href="#/firsttext">Done</a>`, o);
-    wireWritingHelp($('#mine')); $('#hear').onclick = () => { stop(); speak(t.model, { rate: .75 }); };
+    wireWritingHelp($('#mine'), 'first'); $('#hear').onclick = () => { stop(); speak(t.model, { rate: .75 }); };
     $('#cp').onclick = () => copy(`I am a beginner in French. Please correct my text in simple English. Show each mistake, the right form and one short reason.\n\nTask: ${t.en}\n\nMy text:\n${$('#mine').value}`);
   };
 }
