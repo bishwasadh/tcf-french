@@ -63,7 +63,7 @@ import { airHtml, airLine, airOn } from './onair.js';
 import { paperHtml } from './papers.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, TIPS, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.82.0';
+const VERSION = '5.83.0';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -606,7 +606,7 @@ const wireTabs = () => view.querySelectorAll('[data-task]').forEach(b => b.oncli
 function screenTopics(task) {
   const did = new Set(state.writings.map(w => w.prompt)), n = task.prompts.filter(p => did.has(p.id)).length;
   render('All topics', `${taskTabs(task, '/all')}
-    <section class="lead"><h2>${esc(task.name)}</h2><p>${n ? `${n} of ${task.prompts.length} written` : `${task.prompts.length} topics`}, ${task.min} to ${task.max} words each. ${task.id === 't3' ? `They belong to ${byKind(task).length} themes` : `They are only ${byKind(task).length} kinds of text`}, so a few sentences help you with many topics. Every topic has a plan and two good examples, a simple one and a richer one.</p></section>
+    <section class="lead"><h2>${esc(task.name)}</h2><p>${n ? `${n} of ${task.prompts.length} written` : `${task.prompts.length} topics`}, ${task.min} to ${task.max} words each. ${task.id === 't3' ? `They belong to ${byKind(task).length} themes` : `They are only ${byKind(task).length} kinds of text`}, so a few beginnings help you with many topics. Every topic has a plan and two good examples, a simple one and a richer one.</p></section>
     ${byKind(task).map(k => `<section class="group"><h3>${esc(k.name)}</h3>${k.what ? `<p class="small muted">${esc(k.what)}</p>` : ''}${kindSentences(k)}<ul class="rows list">${k.topics.map(p => `<li data-k="writing"><a class="zrow" href="#/writing/${task.id}/${p.id}">${pic(topicThumb(p.id), mark(did.has(p.id)))}<span class="grow">${esc(V2.topicName(p))}<span class="small muted sub">${esc(p.en)}</span></span></a></li>`).join('')}</ul></section>`).join('')}
     <p class="small muted">Written for this app, on the themes that come up most. They are not real exam questions.</p>`, { back: '#/writing/' + task.id, tab: 'practice' });
   wireTabs();

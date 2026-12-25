@@ -2,6 +2,10 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.83.0 (2026-12-25): beginnings that fit every writing topic
+- The 82 writing topics stand in 17 groups now, and each group gives three **beginnings** that the learner finishes ("Je vous écris pour …", "D'après mon expérience, …") instead of whole sentences. Every beginning was held against every topic of its group: inviting one friend and inviting several people are two groups (tu, vous), a complaint has its own, and so have advice and thanks.
+- One English line in a simple example corrected ("Learning a language online").
+
 ## v5.82.0 (2026-12-25): a safety copy of the progress, every day
 - **Safety copies.** Once a day, at the first start and before anything changes, the app puts a copy of the progress into a second box of the browser (IndexedDB), and keeps the last seven days with work in them. Settings, Backup, "Safety copies on this device" lists them; "Bring back" joins the old day with what is there now, so it only adds. Nothing leaves the device.
 - If the progress is gone or cannot be read, the first screen says so and offers the newest copy with one tap. What could not be read is put aside, never overwritten (before, a new empty progress took its place).
