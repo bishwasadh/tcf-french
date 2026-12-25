@@ -41,7 +41,7 @@ export function screenAsk(id) {
     clear(); const { q } = S[i]; const say = slow => { stop(); return speak(q.fr, { rate: slow ? SLOW : .85 }); };
     render(title, `${top(1)}<section class="learncard"><div class="zword" lang="fr">${esc(q.fr)}</div><div class="zen">${esc(q.en)}</div>${pronHtml(q.fr, q.pron)}${quebecHtml(q.fr, q.pron)}
         <div class="row hearrow"><button class="primary" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button></div>${speedHtml()}<div id="sp"></div>
-        ${q.alt.length ? `<p class="small muted">You can also say</p><ul class="rows list">${q.alt.map((a, k) => `<li><button class="zrow plain" data-alt="${k}"><span class="ico">🔊</span><span class="grow"><b lang="fr">${esc(a)}</b></span></button></li>`).join('')}</ul>` : ''}</section>
+        ${q.alt.length ? `<details class="tip alts"><summary>${q.alt.length} other ways to ask it</summary><ul class="rows list">${q.alt.map((a, k) => `<li><button class="zrow plain" data-alt="${k}"><span class="ico">🔊</span><span class="grow"><b lang="fr">${esc(a)}</b></span></button></li>`).join('')}</ul></details>` : ''}</section>
       <div class="navrow"><button id="no">Not yet</button><button class="primary grow" id="yes">I asked it</button></div>`, opt);
     $('#hear').onclick = () => say(); $('#slow').onclick = () => say(true); off = speakPanel($('#sp'), { fr: q.fr, en: q.en, pron: q.pron }); say();
     document.querySelectorAll('#view [data-alt]').forEach(b => b.onclick = () => { stop(); speak(q.alt[+b.dataset.alt], { rate: .8 }); });

@@ -2,7 +2,7 @@
 // An object is drawn around the point 0,0 and fits into 100 x 100. A picture puts objects on a backdrop of 400 x 300.
 // Colours that change between day and night are variables (--a-...) from look.css. The rest stay the same, like a photo.
 const K = { red: '#ef5b3c', deep: '#c23f25', yel: '#ffc93d', gold: '#e8a013', teal: '#0f8289', teald: '#0b5a60', mint: '#8edbe0', pale: '#d8f1f2', navy: '#173b52', leaf: '#54ad6b', leafd: '#2f7f49', pink: '#f6a3b8', rose: '#e0607a', cream: '#fff2d8', wood: '#c58350', woodd: '#8d5632', white: '#fff', ink: '#16262e', grey: '#a9bac2', blue: '#3f8fd8',
-  sky: 'var(--a-sky)', sun: 'var(--a-sun)', hill: 'var(--a-hill)', far: 'var(--a-far)', roof: 'var(--a-roof)', tree: 'var(--a-tree)', snow: 'var(--a-snow)', lit: 'var(--a-lit)', bank: 'var(--bg)' };
+  sky: 'var(--a-sky)', sun: 'var(--a-sun)', hill: 'var(--a-hill)', far: 'var(--a-far)', roof: 'var(--a-roof)', tree: 'var(--a-tree)', snow: 'var(--a-snow)', lit: 'var(--a-lit)' };
 const p = (f, d) => `<path fill="${f}" d="${d}"/>`, c = (f, x, y, r) => `<circle fill="${f}" cx="${x}" cy="${y}" r="${r}"/>`, e = (f, x, y, a, b) => `<ellipse fill="${f}" cx="${x}" cy="${y}" rx="${a}" ry="${b}"/>`;
 const r = (f, x, y, w, h, q = 0) => `<rect fill="${f}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}"/>`, l = (s, w, d) => `<path fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" d="${d}"/>`;
 const at = (x, y, s, b, rot = 0) => `<g transform="translate(${x} ${y})${rot ? ` rotate(${rot})` : ''} scale(${s})">${b}</g>`;
@@ -112,7 +112,8 @@ export const object = (n, o) => (O[n] || O.bubble)(o);
 // ---------- Backdrops, 400 x 300. The ground is about y = 236 ----------
 const flakes = (n, h, f = K.white) => Array.from({ length: n }, (_, i) => { const a = Math.sin(i * 12.9898) * 43758.5453, b = Math.sin(i * 78.233) * 12543.853; return c(f, +((a - Math.floor(a)) * 400).toFixed(0), +((b - Math.floor(b)) * h).toFixed(0), i % 3 ? 2 : 3); }).join('');
 const pine = (x, y, s, f = K.tree) => at(x, y, s, p(f, 'M0-40 15-16H8L20 6H10l14 20h-48L-10 6h-10L-8-16h-7z'));
-const bank = (d = 'M0 262c70-26 130-4 210-12s120-22 190-6v56H0z') => p(K.bank, d);
+// The bank of snow at the foot is its own small picture, so it is there whole however much of the picture fits.
+const bank = '<svg class="bank" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--bg)" d="M0 24C70-2 130 20 210 12s120-22 190-6v36H0z"/></svg>';
 const B = {
   hills: () => r(K.sky, 0, 0, 400, 300) + c(K.sun, 292, 92, 52) + p(K.far, 'M0 170c60-40 110-34 160-12s110 4 240-34v176H0z') + p(K.hill, 'M0 214c64-44 130-40 190-12s130 4 210-26v124H0z') + pine(30, 206, .9) + pine(62, 214, .7) + pine(352, 186, 1.1) + pine(382, 200, .8) + flakes(16, 170, K.snow),
   street: () => r(K.sky, 0, 0, 400, 300) + c(K.sun, 330, 60, 30) + [[0, 90, 66, K.red], [66, 62, 74, K.cream], [140, 104, 60, K.teal], [200, 74, 78, K.yel], [278, 98, 62, K.pink], [340, 70, 60, K.navy]].map(([x, y, w, f]) => r(f, x, y, w, 180) + p(K.snow, `M${x - 2} ${y + 3}q${w / 2}-13 ${w + 4} 0v7h-${w + 4}z`) + [0, 1].map(k => [14, w - 28].map(dx => r(K.lit, x + dx, y + 26 + k * 44, 14, 20, 2)).join('')).join('')).join('') + r(K.hill, 0, 226, 400, 74) + flakes(20, 220, K.snow),
@@ -131,7 +132,7 @@ export const tintOf = s => TINTS[hash(s) % TINTS.length];
 // One picture. spec = [backdrop, [object, x, y, size, options] ...]. foot: the picture ends in a bank of snow in the colour of the page.
 export function picture([bg, ...items], { foot = false, cls = '' } = {}) {
   const [name, opt] = Array.isArray(bg) ? bg : [bg]; const pop = items.map(([n, x, y, s = 1, o]) => at(x, y, s, `<g class="pop">${object(n, o)}</g>`)).join('');
-  return `<svg class="art ${cls}" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${B[name]({ c: TINT[opt] })}${pop}${foot ? bank() : ''}</svg>`;
+  return `<svg class="art ${cls}" viewBox="0 0 400 300" preserveAspectRatio="xMidY${name !== 'flat' && items.some(x => TALL.test(x[0])) ? 'Max' : 'Mid'} slice" aria-hidden="true">${B[name]({ c: TINT[opt] })}${pop}</svg>${foot ? bank : ''}`;
 }
 const TALL = /^(p\d|me|two|men|women|group|family|olds|cook|nurse|teacher|driver|worker|seller|student|studentm|doctor|tired|phoner|eater|ill|headache|dunno|toobig|bigs)$/;      // people are taller than things
 // A small square picture for lists and circles: one object on one colour.
@@ -166,10 +167,11 @@ const GRAM = {}; `g01 un g02 une g03 le g04 des g13 ils g05 je g06 nous g07 j'ai
 const INK = { teal: K.teal, sun: '#8a5a00', red: '#c23f25', leaf: '#1d6b3f', pink: '#a83562', navy: K.teal, blue: '#0f5f95', sand: '#8a5a00' };
 const tileOn = (t, tint) => ['tile', tint, { t, i: INK[tint] }];
 // Pages, for the search and for lists: the same picture as in the Library.
-export const PAGE = { '#/today': ['road', 'leaf'], '#/tests': ['exam', 'sand'], '#/feed': ['swipe', 'red'], '#/practice': ['books', 'teal'], '#/dictionary': ['books', 'red'], '#/zero': ['road', 'leaf'], '#/middle': ['city', 'blue'], '#/talk': ['talk', 'pink'], '#/story': ['book', 'red'], '#/charts': ['aa', 'blue'], '#/charts/alphabet': ['aa', 'blue'], '#/charts/vowels': ['lips', 'sun'], '#/charts/grammar': ['blocks', 'pink'], '#/tricky': ['lips', 'pink'], '#/words': ['cards', 'sun'], '#/wordlist': ['list', 'pink'], '#/missed': ['again', 'teal'], '#/answer': ['head', 'pink'], '#/pairs': ['ear', 'sun'], '#/scene': ['mask', 'teal'], '#/ear': ['head', 'red'], '#/dictation': ['pen', 'sand'], '#/build': ['puzzle', 'red'], '#/firsttext': ['pen', 'pink'], '#/repeat': ['again', 'sun'], '#/challenge': ['stopw', 'sun'], '#/grammar': ['blocks', 'leaf'], '#/drills': ['num', 'blue', { n: '1 2' }], '#/listening': ['head', 'sun'], '#/ladder': ['up', 'leaf'], '#/reading': ['news', 'sand'], '#/questions': ['ask', 'teal'], '#/theme': ['cards', 'pink'], '#/speaking': ['bubble', 'sun'], '#/writing': ['pen', 'blue'], '#/quicktest': ['stopw', 'sun'], '#/mock': ['exam', 'red'], '#/timed': ['clock', 'pink'], '#/ask': ['ask', 'sun'], '#/exam': ['bulb', 'sand'], '#/placement': ['pin', 'blue'], '#/mistakes': ['look', 'pink'], '#/record': ['mic', 'red'], '#/real': ['radio', 'sand'], '#/progress': ['medal', 'sun'], '#/settings': ['key', 'sand'], '#/road': ['road', 'leaf'] };
+export const PAGE = { '#/today': ['road', 'leaf'], '#/tests': ['exam', 'sand'], '#/feed': ['swipe', 'red'], '#/practice': ['books', 'teal'], '#/dictionary': ['books', 'red'], '#/zero': ['road', 'leaf'], '#/middle': ['city', 'blue'], '#/talk': ['talk', 'pink'], '#/story': ['book', 'red'], '#/charts': ['aa', 'blue'], '#/charts/alphabet': ['aa', 'blue'], '#/charts/vowels': ['lips', 'sun'], '#/charts/grammar': ['blocks', 'pink'], '#/tricky': ['lips', 'pink'], '#/words': ['cards', 'sun'], '#/wordlist': ['list', 'pink'], '#/missed': ['again', 'teal'], '#/answer': ['head', 'pink'], '#/pairs': ['ear', 'sun'], '#/scene': ['mask', 'teal'], '#/ear': ['head', 'red'], '#/dictation': ['pen', 'sand'], '#/build': ['puzzle', 'red'], '#/firsttext': ['pen', 'pink'], '#/repeat': ['again', 'sun'], '#/challenge': ['stopw', 'sun'], '#/grammar': ['blocks', 'leaf'], '#/drills': ['num', 'blue', { n: '1 2' }], '#/listening': ['head', 'sun'], '#/ladder': ['up', 'leaf'], '#/long': ['look', 'teal'], '#/reading': ['news', 'sand'], '#/questions': ['ask', 'teal'], '#/theme': ['cards', 'pink'], '#/speaking': ['bubble', 'sun'], '#/writing': ['pen', 'blue'], '#/quicktest': ['stopw', 'sun'], '#/mock': ['exam', 'red'], '#/timed': ['clock', 'pink'], '#/ask': ['ask', 'sun'], '#/exam': ['bulb', 'sand'], '#/placement': ['pin', 'blue'], '#/mistakes': ['look', 'pink'], '#/record': ['mic', 'red'], '#/real': ['radio', 'sand'], '#/progress': ['medal', 'sun'], '#/settings': ['key', 'sand'], '#/road': ['road', 'leaf'] };
 export const pageThumb = h => { const p = PAGE[h]; return p ? thumb(p[0], p[1], p[2]) : ''; };
+const LONG = 'house books snowman train mail veg list driver houses school bike cal pharm clock apple map seller worker key bulb city heart book bubble'.split(' ');
 const nth = (L, id) => { const n = L[(+String(id || '').slice(1) || 0) - 1]; return n ? n.replace(/\d$/, '') : ''; };
-const about = s => (s.kind === 'listen' ? nth(HEAR, s.id) : s.kind === 'ask' ? nth(ASKS, s.id) : s.kind === 'theme' ? THEME[s.id] : s.kind === 'build' ? nth(BUILD, s.id) : s.kind === 'text' ? nth(TEXT, s.id) : (GRAM[s.id] || '')[0] === '@' ? GRAM[s.id].slice(1) : '');
+const about = s => (s.kind === 'listen' ? nth(HEAR, s.id) : s.kind === 'ask' ? nth(ASKS, s.id) : s.kind === 'theme' ? THEME[s.id] : s.kind === 'long' ? LONG[+String(s.id).slice(2) - 1] || 'news' : s.kind === 'build' ? nth(BUILD, s.id) : s.kind === 'text' ? nth(TEXT, s.id) : (GRAM[s.id] || '')[0] === '@' ? GRAM[s.id].slice(1) : '');
 const word1 = s => (s.kind === 'pairs' ? PAIR[s.id] || '' : s.kind === 'grammar' && GRAM[s.id]?.[0] !== '@' ? GRAM[s.id] || '' : '');
 const KIND = { listen: ['up', 'leaf'], ask: ['ask', 'sun'], theme: ['cards', 'pink'], words: ['cards', 'sun'], build: ['puzzle', 'red'], scene: ['mask', 'teal'], text: ['pen', 'pink'], pairs: ['ear', 'sun'], chart: ['aa', 'blue'], tricky: ['lips', 'pink'], grammar: ['blocks', 'leaf'], middle: ['city', 'teal'], story: ['book', 'red'], listening: ['head', 'sun'], reading: ['news', 'sand'], speaking: ['mic', 'pink'], writing: ['pen', 'blue'], mock: ['exam', 'teal'], prac: ['ear', 'leaf'], ear: ['head', 'teal'], shadowing: ['radio', 'sand'], repeat: ['mic', 'pink'], placement: ['pin', 'red'], feed: ['swipe', 'red'] };
 // stop = a stop of the path ({ kind, id }) or a thing from the daily plan ({ kind }).
@@ -183,11 +185,11 @@ const BACK = { listen: ['flat', 'leaf'], ask: ['flat', 'sun'], theme: ['flat', '
 export function stopSpec(s) {
   const L = LES[s.id]; if (L && (s.kind === 'lesson' || s.kind === 'middle')) return L[2];
   if (s.kind === 'scene') return [SPOT[s.id] || 'cafe', ['p1', 112, 220, 1.25], [SCENE[s.id] || 'talk', 214, 120, .9], ['p5', 306, 222, 1.2]];
-  if (s.kind === 'story') return ['park', [STORY[s.id] || 'book', 200, 176, 1.6]];
+  if (s.kind === 'story') return ['park', [STORY[s.id] || 'book', 200, 150, 1.5]];
   const x = about(s); if (x && s.kind === 'ask') return [+s.id.slice(1) % 2 ? 'street' : 'cafe', ['p4', 112, 220, 1.25], [x, 214, 116, .9], ['p7', 306, 222, 1.2]];
   const w = word1(s); if (w) { const t = tintOf(s.kind + s.id); return [['flat', t], ['tile', 200, 146, 1.7, { t: w, i: INK[t] }]]; }
-  if (x) return [['flat', tintOf(s.kind + s.id)], TALL.test(x) ? [x, 200, 206, 1.7] : [x, 200, 152, 1.9]];
-  const k = KIND[s.kind] || ['book']; return [BACK[s.kind] || ['flat', k[1]], [k[0], 200, 152, 1.9]];
+  if (x) return [['flat', tintOf(s.kind + s.id)], TALL.test(x) ? [x, 200, 206, 1.7] : [x, 200, 144, 1.72]];
+  const k = KIND[s.kind] || ['book']; return [BACK[s.kind] || ['flat', k[1]], [k[0], 200, 144, 1.72]];
 }
 const SPOT = { s01: 'street', s02: 'street', s03: 'desk', s04: 'park', s05: 'room', s08: 'street', s09: 'street', s10: 'room', s12: 'room', s13: 'room', s14: 'room', s15: 'room', s16: 'park', s07: 'room' };
 export const stopPicture = (s, o) => picture(stopSpec(s), o);
@@ -216,7 +218,7 @@ export function wordArt(it) {
   return null;
 }
 export function wordPicture(it, stop, o = {}) {
-  const w = wordArt(it); return w ? picture([['flat', w[1]], [w[0], 200, 140, 2, w[2]]], o) : stop ? stopPicture(stop, o) : '';
+  const w = wordArt(it); return w ? picture([['flat', w[1]], TALL.test(w[0]) ? [w[0], 200, 148, 1.9, w[2]] : [w[0], 200, 138, 1.76, w[2]]], o) : stop ? stopPicture(stop, o) : '';
 }
 // A letter or a sound of the first lessons: on wooden-toy tiles, the capital and the small one.
 export function letterPicture(fr, k = 0) {
@@ -224,5 +226,7 @@ export function letterPicture(fr, k = 0) {
   return picture([['flat', t], ...(up ? [['tile', 134, 128, 1.45, { t: fr, f: c[0], i: c[1] }], ['tile', 268, 146, 1.2, { t: fr.toLowerCase(), f: '#fff', i: K.teal }]] : [['tile', 200, 134, one > 2 ? 1.5 : 1.7, { t: fr, f: c[0], i: c[1] }]])], { foot: true });
 }
 export const wordThumb = (it, k = 0) => { const w = wordArt(it); return w ? thumb(w[0], w[1], w[2]) : ''; };
+// The same for a scene or a sentence game: what it is about.
+export const stopObject = s => { const n = s.kind === 'scene' ? SCENE[s.id] : about(s); return n ? `<svg viewBox="0 0 100 100" aria-hidden="true">${TALL.test(n) ? at(50, 56, .8, object(n)) : at(50, 50, .96, object(n))}</svg>` : ''; };
 // The thing alone, without a coloured ground (the Feed has its own).
 export const wordObject = it => { const w = wordArt(it); return w ? `<svg viewBox="0 0 100 100" aria-hidden="true">${TALL.test(w[0]) ? at(50, 56, .8, object(w[0], w[2])) : at(50, 50, .96, object(w[0], w[2]))}</svg>` : ''; };

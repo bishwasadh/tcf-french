@@ -2,6 +2,12 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.26.0 (2026-12-25): sound lines of words next to each other
+- "How to say it" now links words the way people say them: les amis = layz, quand on = kahnt, neuf heures = nuhv, dix heures = deez. Before, the English line never did, and 32 Devanagari lines missed it ("les habitants", "mon ami"). Nothing is linked over a comma, nor before et, ou, onze, huit or haut.
+- "vas-y" and "allons-y" ended in "GREHK" (y read as the name of the letter), "y" in the dictionary too. "dort-il", "court-il", "part-il", "sert-on", "sent-il", "vient-il" have their t.
+- The rule is in `js/say.js` (English) and `tools/phon_join.py` (Devanagari); the two lists must stay the same. Test: `tools/tests/fast/links.mjs`. Not checked by a French teacher.
+- Nine exam word cards have a new example, because the old one showed another meaning (casque, œuvre, arrivée, vide, risque, lieu, court, revenir, consulter). They are in `OWN` in `tools/build_exam_words.py`.
+
 ## v5.25.1 (2026-12-25): small repairs in the feedback
 After trying 5.23.0 on the live page with the real LanguageTool service.
 - "achete" becomes achète or acheté by its place in the sentence (`accented()` in `js/marking.js`), and "Premierement," at the start of a sentence is no longer taken for a name.
