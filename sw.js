@@ -19,20 +19,38 @@ const CORE = ['./', 'index.html', 'styles.css', 'look.css', 'charts.css', 'searc
   'vendor/ts-fsrs.js', 'vendor/firebase.js', 'vendor/ort.wasm.bundle.min.mjs', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
   'data/manifest.json', 'data/credits.html'];
 // 'reload' skips the browser's own HTTP cache and ?v= skips old copies on GitHub's servers, so a new version never stores old files.
-async function keep(c, u) {
-  const r = await fetch(new Request(`${u}?v=${CACHE}`, { cache: 'reload' })); if (!r.ok) throw new Error(`${u}: ${r.status}`);
+const load = u => fetch(new Request(`${u}?v=${CACHE}`, { cache: 'reload' }));
+// data/files.json holds a fingerprint of every file (tools/stamp.py writes it at each release). A file with the same fingerprint as before is taken from the
+// saved copy of the version before, so an update loads only what has changed. No list, or the list of another version: everything is loaded, as before 5.71.
+async function lists() {
+  const L = { now: {}, old: {}, from: null, sure: {} };
+  try {
+    const r = await load('data/files.json'), j = await r.json(); if (`tcf-french-v${j.v}` !== CACHE) return L; L.now = j.f;
+    for (const k of (await caches.keys()).filter(k => k.startsWith('tcf-french-v') && k !== CACHE).reverse()) {
+      const c = await caches.open(k), m = await c.match('data/files.json'); if (m) { L.old = (await m.json()).f; L.from = c; break; }
+    }
+  } catch { }
+  return L;
+}
+const print = async r => [...new Uint8Array(await crypto.subtle.digest('SHA-256', await r.arrayBuffer()))].slice(0, 6).map(x => x.toString(16).padStart(2, '0')).join('');
+async function keep(c, u, L) {
+  const name = u === './' ? 'index.html' : u, h = L.now[name];
+  if (h && L.old[name] === h && u !== 'js/app.js') { const same = await L.from.match(u); if (same) { await c.put(u, same); L.sure[name] = h; return; } }
+  const r = await load(u); if (!r.ok) throw new Error(`${u}: ${r.status}`);
+  if (h) try { if (await print(r.clone()) === h) L.sure[name] = h; } catch { }      // only a file that is really the new one may be used again by the next update
   if (u === 'js/app.js' && !(await r.clone().text()).includes(`VERSION = '${CACHE.replace(/^.*-v/, '')}'`)) throw new Error('The new version is not complete yet');   // stay on the old one, try again next time
   await c.put(u, r);
 }
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
-    const c = await caches.open(CACHE);
-    await Promise.all(CORE.map(u => keep(c, u)));
+    const c = await caches.open(CACHE), L = await lists();
+    await Promise.all(CORE.map(u => keep(c, u, L)));
     const man = await (await c.match('data/manifest.json')).json();
     const files = [man.words, man.placement, man.speaking, man.writing, ...man.listening, ...man.reading, ...man.mocks];
-    await Promise.all(files.map(u => keep(c, u)));
+    await Promise.all(files.map(u => keep(c, u, L)));
     // Version 2 files are optional: cache the ones that exist.
-    await Promise.allSettled([...Object.values(man.v2 || {}), ...Object.values(man.later || {})].map(u => keep(c, u)));
+    await Promise.allSettled([...Object.values(man.v2 || {}), ...Object.values(man.later || {})].map(u => keep(c, u, L)));
+    await c.put('data/files.json', new Response(JSON.stringify({ v: CACHE.replace(/^.*-v/, ''), f: L.sure })));
     self.skipWaiting();
   })());
 });

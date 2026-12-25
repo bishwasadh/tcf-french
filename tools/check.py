@@ -74,6 +74,8 @@ for who, x in load('data/v2/voices.json').items():
 import re
 def text(p): return open(os.path.join(ROOT, p), encoding='utf-8').read()
 sw, v = text('sw.js'), re.search(r"VERSION = '([^']+)'", text('js/app.js')).group(1)
+import stamp
+if stamp.make() != text('data/files.json'): problems.append('data/files.json is old: run python3 tools/stamp.py, the last step before a release')
 if f"CACHE = 'tcf-french-v{v}'" not in sw: problems.append(f'sw.js: CACHE does not match VERSION {v} in js/app.js')
 for f in sorted({f'js/{n}' for n in os.listdir(os.path.join(ROOT, 'js'))} | set(re.findall(r'(?:href|src)="([\w./-]+)"', text('index.html')))):
     if f"'{f}'" not in sw: problems.append(f'sw.js: {f} is missing from CORE')
