@@ -2,6 +2,10 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.96.0 (2026-12-25): low lines are easier to tap
+- "Tip", "Model text", "Model answer", "What does it mean?", the templates for writing and the small links under an explanation were 22 to 35 px high, too low for a finger. The area to tap is 44 px or a little less now; the look is the same, only the templates stand a little further apart.
+- Test: `tools/tests/readable.py` opens about 120 kinds of pages on the smallest iPhone and in evening mode, also with an answer on the screen. It looks for pale text, tiny text, cut words, pages that slide sideways, and buttons that are too small or have no name. Apart from the low lines it found nothing to repair.
+
 ## v5.95.0 (2026-12-25): own voices for word cards and themes
 - About 1,500 new clips, woman and man: the exam word cards, "Words by theme", the words of "Listening, step by step" and the questions and answers of "Talk about yourself". The example sentences of the word cards still use the device voice where no other text has them.
 - About 140 clips were left out: short words of the woman sometimes began with an extra sound ("p-allumer"), because the voice was still finishing its example text. `sounds_check.py` finds this now (`extra()`), the recorder checks it while recording, and short lines are spoken as whole sentences. The words are being made again; until then the other person says them where that clip is good.
