@@ -29,7 +29,7 @@ Two teams of Claude work on this app at the same time: **Project** (the threads 
 | Team | What | Branch | State |
 |---|---|---|---|
 | Project | Sentences that are still too quick or swallow a sound (about 130), spoken once more | `clear-sounds` | Single sounds are live, checked with `tools/voices/clearer.py`. A small run (4 computers) comes next |
-| Project | Own voices: exam words, themes, listening steps, "Talk about yourself" (list B); then the 960 words and the rest in Duet's order | `exam-voices` | List A is live since 5.89.0. List B is recorded, being checked. The 960 words run since 18:50 UTC (6 computers), done in the morning; their example sentences come next |
+| Project | Own voices: the 960 words, then their example sentences, "Give your opinion", the words before the long texts, mock test 5 | `exam-voices` | List B is live since 5.94.0. The 960 words and about 200 lines that were unclear run since 19:30 UTC (6 computers), done in the morning |
 | Project | Own voices for the grammar sentences | `grammar-voices` | Live since 5.55.0: nearly all by the woman, about a third by the man. Left: slower takes of the man's sentences and 26 texts without a clip. Nothing is being recorded now |
 | Project | This page and an hourly check of main | none | Running |
 | Duet | "Listening, step by step" and "Words by theme" (numbers 8 and 12 of the research list) | `ladder-themes` | Live since 5.19.0, small repairs in 5.21.0. Nothing half done |

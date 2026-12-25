@@ -2,6 +2,12 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.94.0 (2026-12-25): own voices for word cards and themes
+- About 1,500 new clips, woman and man: the exam word cards, "Words by theme", the words of "Listening, step by step" and the questions and answers of "Talk about yourself". The example sentences of the word cards still use the device voice where no other text has them.
+- About 140 clips were left out: short words of the woman sometimes began with an extra sound ("p-allumer"), because the voice was still finishing its example text. `sounds_check.py` finds this now (`extra()`), the recorder checks it while recording, and short lines are spoken as whole sentences. The words are being made again; until then the other person says them where that clip is good.
+- `exam-refuse.txt` now holds `key:take`, because the file name of the same take can differ between computers. `exam-collect.txt` needs only the new run.
+- Still to make: the 960 words (running), their example sentences, "Give your opinion", the words before the long texts, mock test 5.
+
 ## v5.93.0 (2026-12-25): every practice question can be skipped too
 - The quiet **"Skip"** of 5.91.0 is now on the practice pages as well: grammar, verbs, repair, join, word sets, themes, sentence building, the drills, sound pairs, typing, listening and reading step by step, first listening, long texts, long recordings, stories, scenes, asking, the first questions of the speaking and writing lessons, the French of the exam screen, and the single listening and reading questions.
 - What you skip gets no mark, goes to no list of mistakes and is not asked again in that round. The last page says how many ("3 skipped"). A single listening or reading question that was skipped does not come back while the page is open and others are left.

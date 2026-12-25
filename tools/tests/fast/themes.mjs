@@ -4,7 +4,7 @@ import fs from 'node:fs';
 const J = f => JSON.parse(fs.readFileSync(ROOT + '/' + f)), T = J('data/v2/themes.json').themes, B = J('data/v2/question-bank.json').topics;
 let bad = 0; const ok = (x, what, more = '') => { if (!x) { bad++; console.log('BAD', what, more); } else if (!what.startsWith('- ')) console.log('ok ', what); };
 // A check by ear shows no word: find it from the clip that played.
-const V = J('data/v2/voices.json'), CLIP = {}; for (const k of ['w', 'm']) for (const [t, f] of Object.entries(V[k].files)) CLIP[f] = t; const plain = s => s.toLowerCase().replace(/[^\p{L}\p{N}']+/gu, ' ').trim();
+const V = J('data/v2/voices.json'), CLIP = {}; for (const k of ['w', 'm']) for (const [t, f] of Object.entries(V[k].files)) CLIP[f.split("/").pop()] = t; const plain = s => s.toLowerCase().replace(/[^\p{L}\p{N}']+/gu, ' ').trim();
 const heard = (p, en) => { const t = CLIP[p.W.__p.at(-1)?.[0].split('/').pop()]; return t && Object.keys(en).find(w => plain(w) === plain(t)); };
 const all = t => Object.fromEntries([...t.need, ...t.good, ...t.but]); const flat = s => s.replace(/[\s\u00a0\u202f]+/g, ' ').trim();
 
