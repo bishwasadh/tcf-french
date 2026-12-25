@@ -93,6 +93,7 @@ function drillLabel(k) {
   if (t === 'g') { const n = (C.v2.gender?.nouns || []).find(n => n.id === id); return n && `gender of "${n.noun}"`; }
   if (t === 'v') { const v = (C.v2.verbs?.verbs || []).find(v => v.id === id); return v && `${v.inf} (${x.replace('_', ' ')})`; }
   if (t === 's') { const p = (C.v2.sounds?.pairs || []).find(p => p.id === id); return p && `hearing ${p.a} vs ${p.b}`; }
+  if (t === 'm') { const g = (C.v2.grammar?.lessons || []).find(g => g.id === id), q = g?.check[x]; return q && `grammar "${q.q}" (${g.title_en})`; }
   if (t === 'l') return `linking word "${id}"`;
   return null;
 }

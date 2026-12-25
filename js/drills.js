@@ -130,7 +130,21 @@ function numbersRound() {
   return Array.from({ length: ROUND }, () => { const q = numberQ(); return { key: null, title: 'Type what you hear', prompt: `<p class="muted">${esc(q.kind)}</p>`, say: q.say, autoplay: true, hint: q.hint, ok: q.ok, reveal: `<b>${esc(q.show)}</b><div class="small muted" lang="fr">${esc(q.say)}</div>` }; });
 }
 
+// Mixed grammar: one question from each of ten lessons that are done, the wrong ones and the oldest lessons first. Nobody says which rule it is, like in real life.
+function mixRound() {
+  const L = C.v2.grammar?.lessons || [], G = state.grammar, done = L.filter(l => G[l.id]), from = done.length >= 5 ? done : [...done, ...L.filter(l => !G[l.id]).slice(0, 5 - done.length)];
+  const age = l => (G[l.id] ? G[l.id].date + (G[l.id].right < G[l.id].of ? '0' : '1') : '9');
+  const all = from.flatMap(l => l.check.map((q, k) => ({ l, q, key: `m:${l.id}:${k}` }))), left = shuffle(all).sort((a, b) => wrongW(b.key) - wrongW(a.key) || (age(a.l) < age(b.l) ? -1 : age(a.l) > age(b.l) ? 1 : 0)), out = [], n = {};
+  for (let most = 1; out.length < ROUND && most < 5; most++) for (const x of left) if (out.length < ROUND && !out.includes(x) && (n[x.l.id] || 0) < most) { out.push(x); n[x.l.id] = (n[x.l.id] || 0) + 1; }
+  return shuffle(out).map(({ l, q, key }) => {
+    const ch = shuffle(q.ch), right = q.ch[q.a], gap = q.q.includes('___');
+    return { key, title: gap ? 'Fill the gap' : 'Choose the right one', who: teacher(), tint: 'leaf', long: true, prompt: `<div class="zword" ${gap ? 'lang="fr"' : ''}>${esc(q.q.replace('___', '_____'))}</div>`, choices: ch, a: ch.indexOf(right), chLang: 'fr',
+      reveal: `<b lang="fr">${esc(right)}</b><div class="small"><a href="#/lesson/${l.id}">Read the rule again: ${esc(l.title_en)}</a></div>` };
+  });
+}
+
 export const DRILLS = {
+  mix: { short: 'Mixed grammar', name: 'Mixed grammar, from the lessons you did', ico: '🧩', make: mixRound, need: 'grammar' },
   gender: { short: 'Gender', name: 'le or la? (gender)', ico: '⚥', make: genderRound, need: 'gender' },
   verbs: { short: 'Verbs', name: 'Verbs · 4 tenses', ico: '🔤', make: verbRound, need: 'verbs' },
   numbers: { short: 'Numbers', name: 'Numbers: prices, times, dates, phones', ico: '🔢', make: numbersRound },
@@ -138,7 +152,7 @@ export const DRILLS = {
   linking: { short: 'Linking words', name: 'Linking words', ico: '🔗', make: linkingRound, need: 'linking' },
 };
 
-const FACE = { gender: ['tile', 'pink', { t: 'le' }], verbs: ['blocks', 'leaf'], numbers: ['num', 'blue', { n: '1 2' }], sounds: ['ear', 'sun'], linking: ['tile', 'teal', { t: 'et' }] };
+const FACE = { mix: ['puzzle', 'red'], gender: ['tile', 'pink', { t: 'le' }], verbs: ['blocks', 'leaf'], numbers: ['num', 'blue', { n: '1 2' }], sounds: ['ear', 'sun'], linking: ['tile', 'teal', { t: 'et' }] };
 export function screenDrills() {
   const st = k => { const d = state.drills[k]; return d ? `${d.ok}/${d.n} right so far` : 'not started'; };
   const html = `<section class="lead"><h2>Quick rounds of ${ROUND}</h2><p>One thing at a time, until you don't have to think. Wrong answers come back more often.</p></section><ul class="rows">` + Object.entries(DRILLS).map(([k, d]) => {
