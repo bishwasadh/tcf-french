@@ -1,0 +1,387 @@
+# Typical mistakes (js/repair.js). Builder: python3 tools/build_repair.py
+# One mistake = a head line, then wrong, right, en, why, ne (what Nepali does, not always), and six sentences.
+# {wrong|right|also right}. A sentence without braces is right as it stands: it shows where the "mistake" is no mistake.
+# The sentences are ours. The choice of mistakes follows what teachers name most: Queen's University, Alliance Française Ottawa, Berlitz (TEF Canada), a study of beginners' sentences.
+
+== English in French words
+
+@ tm01 | cake | g09 | I have thirty years | Avoir et l'âge
+wrong: Je suis 30 ans.
+right: J'ai 30 ans.
+en: I am 30 years old.
+why: In French you have your age. Use avoir: j'ai, tu as, il a, elle a.
+ne: Nepali says it a third way: म तीस वर्षको भएँ.
+- {Je suis|J'ai} 25 ans. = I am 25 years old.
+- Mon frère {est|a} 18 ans. = My brother is 18.
+- Ma fille {est|a} six ans. = My daughter is six.
+- Mon père est né en 1960. = My father was born in 1960.
+- Mes parents {sont|ont} soixante ans. = My parents are sixty.
+- {Je suis|J'ai} vingt-huit ans. = I am twenty-eight.
+
+@ tm02 | bowl | g09 | I have hunger | Avoir faim, avoir froid
+wrong: Je suis faim.
+right: J'ai faim.
+en: I am hungry.
+why: Hunger, thirst, cold, heat, fear and sleep are things you have: avoir faim, soif, froid, chaud, peur, sommeil. Being right too: avoir raison.
+ne: In Nepali they come to you: मलाई भोक लाग्यो. In French you have them.
+- {Je suis|J'ai} soif. = I am thirsty.
+- Ma fille {est|a} faim. = My daughter is hungry.
+- Nous {sommes|avons} froid en hiver. = We are cold in winter.
+- Ma mère est fatiguée ce soir. = My mother is tired tonight.
+- Mon fils {est|a} peur des chiens. = My son is afraid of dogs.
+- {Je suis|J'ai} très froid. = I am very cold.
+
+@ tm03 | laptop | g10 | I am working | Pas de forme en -ing
+wrong: Je suis travaille.
+right: Je travaille.
+en: I am working.
+why: French has no form like "working". The simple present says both: je travaille = I work, I am working.
+ne: म काम गर्छु and म काम गर्दै छु are both je travaille.
+- {Je suis mange|Je mange} une pomme. = I am eating an apple.
+- Elle {est regarde|regarde} la télé. = She is watching TV.
+- Nous {sommes attendons|attendons} le bus. = We are waiting for the bus.
+- Je suis en train de cuisiner. = I am cooking right now.
+- Les enfants {sont jouent|jouent} dehors. = The children are playing outside.
+- {Je suis cherche|Je cherche} un appartement. = I am looking for an apartment.
+
+@ tm04 | bulb | g41 | I want to leave | Deux verbes, l'un après l'autre
+wrong: Je veux à partir.
+right: Je veux partir.
+en: I want to leave.
+why: After vouloir, pouvoir, devoir, aimer and aller the next verb follows at once. Nothing stands for the English "to".
+- Je veux {à apprendre|apprendre} le français. = I want to learn French.
+- J'aime {de lire|lire} le soir. = I like to read in the evening.
+- Nous devons {à payer|payer} le loyer. = We have to pay the rent.
+- J'essaie de parler français. = I try to speak French.
+- Elle peut {à venir|venir} samedi. = She can come on Saturday.
+- Je vais {à acheter|acheter} du pain. = I am going to buy bread.
+
+@ tm05 | busstop | | I wait the bus | Attendre, chercher, écouter, regarder
+wrong: J'attends pour le bus.
+right: J'attends le bus.
+en: I am waiting for the bus.
+why: The small word is already inside the verb: attendre = to wait for, chercher = to look for, écouter = to listen to, regarder = to look at.
+- Je cherche {pour un|un} emploi. = I am looking for a job.
+- Nous attendons {pour le|le} médecin. = We are waiting for the doctor.
+- Elle écoute {à la|la} radio. = She is listening to the radio.
+- Je travaille pour une école. = I work for a school.
+- Il regarde {à la|la} télé. = He is watching TV.
+- Je cherche {pour mes|mes} clés. = I am looking for my keys.
+
+@ tm06 | group | | Visit a place, see people | Visiter ou aller voir
+wrong: Je visite mes amis.
+right: Je vais voir mes amis.
+en: I am visiting my friends.
+why: Visiter is for places: a city, a museum, an apartment. For people say aller voir, or rendre visite à.
+ne: Think of भेट्न जानु: aller voir.
+- Samedi, je {visite|vais voir|rends visite à} ma tante. = On Saturday I am visiting my aunt.
+- Elle {visite|va voir|rend visite à} ses parents en été. = She visits her parents in summer.
+- Dimanche, nous {visitons|allons voir|rendons visite à} nos voisins. = On Sunday we are visiting our neighbours.
+- Demain, je visite un appartement. = Tomorrow I am visiting an apartment.
+- Mon frère {visite|va voir|rend visite à} sa fille à Montréal. = My brother is visiting his daughter in Montréal.
+- Ce soir, je {visite|vais voir|rends visite à} un ami. = Tonight I am visiting a friend.
+
+@ tm07 | week | | On Monday, in the morning | Lundi, le matin, le soir
+wrong: Je travaille sur lundi.
+right: Je travaille lundi.
+en: I work on Monday.
+why: Nothing stands for "on" or "in" here: lundi = this Monday, le lundi = every Monday, le matin = in the morning, le soir = in the evening.
+ne: बिहान and सोमबार stand alone too, just like le matin and lundi.
+- J'ai un rendez-vous {sur mardi|mardi}. = I have an appointment on Tuesday.
+- {Dans le|Le} matin, je bois un café. = In the morning I drink a coffee.
+- Elle a un cours {sur le|le} jeudi. = She has a class on Thursdays.
+- Je pars dans deux jours. = I am leaving in two days.
+- Nous mangeons ensemble {dans le|le} soir. = We eat together in the evening.
+- Le magasin est fermé {sur dimanche|dimanche|le dimanche}. = The store is closed on Sunday.
+
+@ tm08 | cal | | The fifth of May | Le 5 mai
+wrong: Mon examen est mai 5.
+right: Mon examen est le 5 mai.
+en: My exam is on May 5.
+why: First le, then the number, then the month, with no de: le 5 mai. Only the first day is different: le premier mai. Months have no capital letter.
+- Mon rendez-vous est {mai 12|le 12 mai}. = My appointment is on May 12.
+- Je commence {sur le|le} 3 juin. = I start on June 3.
+- Noël est le 25 {de décembre|décembre}. = Christmas is on December 25.
+- Ma sœur est arrivée en juillet. = My sister arrived in July.
+- Le cours finit {juin 20|le 20 juin}. = The course ends on June 20.
+- Son anniversaire est le 8 {de mars|mars}. = His birthday is on March 8.
+
+@ tm09 | heart | | I miss you | Tu me manques
+wrong: Je manque ma famille.
+right: Ma famille me manque.
+en: I miss my family.
+why: French turns it around. The person you miss comes first: ma famille me manque, mes amis me manquent, tu me manques.
+ne: Like मलाई परिवारको याद आउँछ: the feeling comes to you.
+- {Je manque mon pays|Mon pays me manque}. = I miss my country.
+- {Je manque mes parents|Mes parents me manquent}. = I miss my parents.
+- {Je manque ma ville|Ma ville me manque} beaucoup. = I miss my town very much.
+- J'ai manqué le bus ce matin. = I missed the bus this morning.
+- {Je manque toi|Tu me manques}. = I miss you.
+- {Je manque mon frère|Mon frère me manque}. = I miss my brother.
+
+@ tm10 | mask | | Words that look English | Les faux amis
+wrong: J'ai appliqué pour cet emploi.
+right: J'ai postulé à cet emploi.
+en: I applied for this job.
+why: Some French words look English and mean something else. Librairie = bookstore, actuellement = right now, rester = to stay, appliquer = to put on or to use.
+- J'emprunte des livres à la {librairie|bibliothèque}. = I borrow books from the library.
+- J'ai {appliqué pour|postulé à} un nouvel emploi. = I applied for a new job.
+- {Actuellement|En fait}, je ne suis pas d'accord. = Actually, I don't agree.
+- Actuellement, je cherche un emploi. = Right now, I am looking for a job.
+- Le {caractère|personnage} principal du film est drôle. = The main character of the film is funny.
+- Le dimanche, je {reste|me repose}. = On Sundays I rest.
+
+== The small words
+
+@ tm11 | music | g03 | A noun never stands alone | J'aime la musique
+wrong: J'aime musique.
+right: J'aime la musique.
+en: I like music.
+why: A French noun almost always has a small word. What you like or hate: le, la, les. What you eat, drink or buy: du, de la, des. A job after être stands alone.
+ne: Nepali has no word for "the", so this small word is easy to forget. Read your text once only for it.
+- J'aime {café|le café}. = I like coffee.
+- Elle mange {pain|du pain} le matin. = She eats bread in the morning.
+- {Enfants|Les enfants} jouent dans le parc. = The children are playing in the park.
+- Ma sœur est infirmière. = My sister is a nurse.
+- Nous n'aimons pas {hiver|l'hiver}. = We don't like winter.
+- Je bois {thé|du thé} avec mes amis. = I drink tea with my friends.
+
+@ tm12 | tag | g02 | Un or une? | Un problème, une question
+wrong: J'ai une problème.
+right: J'ai un problème.
+en: I have a problem.
+why: The end of the word helps. Mostly une: -tion, -té, -ette, -ure. Mostly un: -age, -ment, -eau, -isme. And a few to know by heart: un problème, un système.
+- C'est {un|une} bonne question. = It's a good question.
+- Il y a {une|un} message pour vous. = There is a message for you.
+- Je cherche {un|une} information. = I am looking for some information.
+- C'est un beau village. = It's a beautiful village.
+- J'ai trouvé {une|un} appartement à Laval. = I found an apartment in Laval.
+- C'est {un|une} grande université. = It's a big university.
+
+@ tm13 | car | g16 | Not any: pas de | Pas de voiture
+wrong: Je n'ai pas une voiture.
+right: Je n'ai pas de voiture.
+en: I don't have a car.
+why: After pas, the words un, une, du, de la and des all become de, or d' before a vowel. Only after être they stay: ce n'est pas un problème.
+- Je n'ai pas {un|de} chien. = I don't have a dog.
+- Il n'y a pas {du|de} lait. = There is no milk.
+- Nous n'avons pas {des enfants|d'enfants}. = We don't have children.
+- Ce n'est pas un problème. = It's not a problem.
+- Elle ne mange pas {de la|de} viande. = She doesn't eat meat.
+- Je n'ai pas {un|de} vélo. = I don't have a bike.
+
+@ tm14 | handshake | g32 | A lot of: beaucoup de | Beaucoup de travail
+wrong: J'ai beaucoup du travail.
+right: J'ai beaucoup de travail.
+en: I have a lot of work.
+why: After beaucoup, peu, trop, assez and combien comes only de, or d' before a vowel. Never du or des.
+- Il y a beaucoup {des|de} gens. = There are a lot of people.
+- Tu bois trop {du|de} café. = You drink too much coffee.
+- Elle a beaucoup {des amis|d'amis}. = She has a lot of friends.
+- La plupart des gens sont gentils. = Most people are kind.
+- Nous avons assez {de l'argent|d'argent}. = We have enough money.
+- J'ai un peu {du|de} temps ce soir. = I have a little time tonight.
+
+@ tm15 | briefcase | g26 | To the, of the: au, du | Au bureau, du bureau
+wrong: Je vais à le bureau.
+right: Je vais au bureau.
+en: I am going to the office.
+why: Two small words melt together: à + le = au, à + les = aux, de + le = du, de + les = des. À la, à l', de la and de l' do not change.
+- Je vais {à le|au} marché. = I am going to the market.
+- Il parle {à les|aux} voisins. = He is talking to the neighbours.
+- C'est la voiture {de le|du} directeur. = It's the director's car.
+- Je vais à la banque. = I am going to the bank.
+- Voici les noms {de les|des} enfants. = Here are the names of the children.
+- Elle travaille {à le|au} restaurant. = She works at the restaurant.
+
+@ tm16 | planet | g28 | In Canada, in Toronto | Au Canada, à Toronto
+wrong: J'habite en Canada.
+right: J'habite au Canada.
+en: I live in Canada.
+why: Au for le Canada, le Québec, le Népal. En for la France, l'Inde, l'Ontario. Aux for les États-Unis. À for every city.
+ne: Nepali has one ending for all of them: क्यानडामा, टोरोन्टोमा. French has four words.
+- Mes parents vivent {à|au} Népal. = My parents live in Nepal.
+- Ma sœur travaille {en|à} Toronto. = My sister works in Toronto.
+- Il étudie {en|au} Canada. = He is studying in Canada.
+- Nous allons en France cet été. = We are going to France this summer.
+- J'habite {dans|en} Ontario. = I live in Ontario.
+- Je cherche un emploi {en|à} Montréal. = I am looking for a job in Montréal.
+
+@ tm17 | school | g63 | Mon amie, not ma amie | Mon amie, mon école
+wrong: Ma amie s'appelle Julie.
+right: Mon amie s'appelle Julie.
+en: My friend's name is Julie.
+why: Before a vowel or a silent h, ma, ta and sa become mon, ton and son. It is easier to say, and the word stays feminine: mon amie, ton adresse, son histoire.
+- C'est {ma|mon} école. = This is my school.
+- Quelle est {ta|ton} adresse ? = What is your address?
+- Elle raconte {sa|son} histoire. = She is telling her story.
+- Ma nouvelle école est grande. = My new school is big.
+- J'aime beaucoup {ta|ton} idée. = I really like your idea.
+- {Ma|Mon} amie habite à Québec. = My friend lives in Québec City.
+
+@ tm18 | two | g64 | Her husband: son mari | Son, sa: regarde la chose
+wrong: Marie parle avec sa mari.
+right: Marie parle avec son mari.
+en: Marie is talking with her husband.
+why: Son and sa do not tell you if it is his or her. They fit the word after them: un mari, so son mari. Une voiture, so sa voiture.
+ne: उसको is his and her too. But son or sa depends on the thing.
+- Paul cherche {son|sa} voiture. = Paul is looking for his car.
+- Julie habite chez {sa|son} père. = Julie lives with her father.
+- Marc travaille avec {son|sa} sœur. = Marc works with his sister.
+- Paul adore sa fille. = Paul loves his daughter.
+- Anna vend {sa|son} vélo. = Anna is selling her bike.
+- Marie appelle {sa|son} frère. = Marie is calling her brother.
+
+@ tm19 | film | g66 | It's a good film: c'est | C'est ou il est
+wrong: Il est un bon film.
+right: C'est un bon film.
+en: It's a good film.
+why: Before un and une: c'est. Before des: ce sont. Before a describing word alone, or a job alone: il est, elle est.
+- {Elle est une|C'est une} bonne amie. = She is a good friend.
+- {Il est une|C'est une} bonne idée. = It's a good idea.
+- {Ils sont des|Ce sont des} amis. = They are friends.
+- Elle est très gentille. = She is very kind.
+- {Elle est une|C'est une} petite ville. = It's a small town.
+- {Il est un|C'est un} bon voisin. = He is a good neighbour.
+
+@ tm20 | clock | g75 | For two years: depuis | J'habite ici depuis deux ans
+wrong: J'habite ici pour deux ans.
+right: J'habite ici depuis deux ans.
+en: I have lived here for two years.
+why: It began before and it still goes on: depuis, with the present. Pour looks forward: je pars pour deux semaines.
+ne: Depuis is देखि: दुई वर्षदेखि.
+- J'apprends le français {pour|depuis} trois mois. = I have been learning French for three months.
+- Elle travaille ici {pour|depuis} 2020. = She has worked here since 2020.
+- Il pleut {pour|depuis} deux jours. = It has been raining for two days.
+- Nous partons pour une semaine. = We are leaving for a week.
+- Je suis au Canada {pour|depuis} six mois. = I have been in Canada for six months.
+- {J'ai habité|J'habite} à Ottawa depuis un an. = I have lived in Ottawa for a year.
+
+== Order and endings
+
+@ tm21 | signs | g14 | Not: ne … pas around the verb | Je ne comprends pas
+wrong: Je ne pas comprends.
+right: Je ne comprends pas.
+en: I don't understand.
+why: Ne stands before the verb, pas after it. In writing you need both. Only before a verb in its basic form do they stay together: ne pas fumer.
+ne: Nepali puts the "no" into the end of the verb: बुझ्दिनँ. French puts one word on each side.
+- Je {ne pas sais|ne sais pas}. = I don't know.
+- Elle {pas travaille|ne travaille pas} le lundi. = She doesn't work on Mondays.
+- Il {ne mange|ne mange pas} de viande. = He doesn't eat meat.
+- Je préfère ne pas conduire. = I prefer not to drive.
+- Nous {ne pas avons|n'avons pas} de voiture. = We don't have a car.
+- Je {ne pas parle|ne parle pas} anglais. = I don't speak English.
+
+@ tm22 | boots | g24 | A red car: une voiture rouge | La couleur vient après
+wrong: J'ai une rouge voiture.
+right: J'ai une voiture rouge.
+en: I have a red car.
+why: Most describing words come after the noun: colours, countries, and long words like intéressant. A few short ones come before: petit, grand, bon, beau, jeune, vieux, nouveau.
+ne: Nepali puts them before, like English: रातो गाडी. So watch the colours.
+- J'ai acheté un {noir manteau|manteau noir}. = I bought a black coat.
+- C'est un {intéressant livre|livre intéressant}. = It's an interesting book.
+- Elle porte des {rouges bottes|bottes rouges}. = She is wearing red boots.
+- C'est une petite maison. = It's a small house.
+- J'ai un {canadien voisin|voisin canadien}. = I have a Canadian neighbour.
+- Je cherche un {facile livre|livre facile}. = I am looking for an easy book.
+
+@ tm23 | women | g21 | She is happy: contente | L'adjectif suit le nom
+wrong: Ma sœur est petit.
+right: Ma sœur est petite.
+en: My sister is small.
+why: The describing word fits the person or the thing: often an e for feminine, an s for more than one. You do not always hear it, but you must write it.
+ne: Nepali does it too: सानो भाइ, सानी बहिनी.
+- Ma mère est {content|contente}. = My mother is happy.
+- Les magasins sont {fermé|fermés}. = The stores are closed.
+- La chambre est trop {petit|petite}. = The bedroom is too small.
+- Mon appartement est petit. = My apartment is small.
+- Mes filles sont {grande|grandes}. = My daughters are tall.
+- La rue est {bruyant|bruyante}. = The street is noisy.
+
+@ tm24 | kids | g11 | The end of the verb | Ils habitent, tu parles
+wrong: Mes parents habite au Népal.
+right: Mes parents habitent au Népal.
+en: My parents live in Nepal.
+why: The end changes with the person, even when you do not hear it: je parle, tu parles, il parle, ils parlent.
+ne: Nepali verbs change too: म बोल्छु, उनीहरू बोल्छन्.
+- Mes voisins {parle|parlent} anglais. = My neighbours speak English.
+- Tu {parle|parles} bien français. = You speak French well.
+- Nous {cherche|cherchons} un appartement. = We are looking for an apartment.
+- Tout le monde parle français ici. = Everybody speaks French here.
+- Ils {travaille|travaillent} le samedi. = They work on Saturdays.
+- Mes amis {aime|aiment} le hockey. = My friends like hockey.
+
+@ tm25 | bag | g33 | Manger or mangé? | -er ou -é
+wrong: Je vais mangé.
+right: Je vais manger.
+en: I am going to eat.
+why: They sound the same. After aller, vouloir, pouvoir, devoir, pour, à and de: -er. After avoir or être: -é. A test: put vendre there. Je vais vendre, so -er. J'ai vendu, so -é.
+- Je vais {travaillé|travailler} demain. = I am going to work tomorrow.
+- J'ai {manger|mangé} au restaurant. = I ate at the restaurant.
+- Elle veut {parlé|parler} au directeur. = She wants to talk to the director.
+- Nous avons acheté une table. = We bought a table.
+- Il est {arriver|arrivé} en retard. = He arrived late.
+- Je dois {payé|payer} le loyer. = I have to pay the rent.
+
+@ tm26 | ear | g25 | A or à, et or est | Les mots qui sonnent pareil
+wrong: Je vais a la pharmacie.
+right: Je vais à la pharmacie.
+en: I am going to the pharmacy.
+why: They sound alike. A = has, à = to or at. Et = and, est = is. Ou = or, où = where. Son = his or her, sont = are.
+- Mon frère {et|est} malade. = My brother is sick.
+- {Ou|Où} est la gare ? = Where is the station?
+- Mes voisins {son|sont} gentils. = My neighbours are kind.
+- Elle a deux enfants. = She has two children.
+- Il travaille {a|à} Montréal. = He works in Montréal.
+- Tu veux du thé {où|ou} du café ? = Do you want tea or coffee?
+
+== The past, if, and longer sentences
+
+@ tm27 | door | g36 | I went: je suis allé | Le passé avec être
+wrong: J'ai allé au parc.
+right: Je suis allé au parc.
+en: I went to the park.
+why: A few verbs of coming and going make their past with être: aller, venir, arriver, partir, rester, entrer, sortir. The end fits the person: a woman writes je suis allée.
+- Elle {a arrivé|est arrivée} à midi. = She arrived at noon.
+- Mon frère {a venu|est venu} samedi. = My brother came on Saturday.
+- Ils {ont partis|sont partis} hier. = They left yesterday.
+- J'ai marché dans la ville. = I walked in the city.
+- Nous {avons resté|sommes restés|sommes restées} à la maison. = We stayed at home.
+- Hier, {j'ai allé|je suis allé|je suis allée} au marché. = Yesterday I went to the market.
+
+@ tm28 | bike | g50 | I used to work | L'habitude au passé
+wrong: Avant, j'ai travaillé tous les samedis.
+right: Avant, je travaillais tous les samedis.
+en: I used to work every Saturday.
+why: One finished thing: j'ai travaillé. A habit, or how things were: je travaillais. Words like avant, tous les jours and chaque été ask for -ais, -ait.
+ne: Like गर्थें (a habit) and गरें (once).
+- Quand j'étais petit, {j'ai joué|je jouais} au foot tous les jours. = When I was little, I used to play soccer every day.
+- Quand je suis arrivé, il {a plu|pleuvait}. = When I arrived, it was raining.
+- Avant, on {a mangé|mangeait} ensemble tous les dimanches. = We used to eat together every Sunday.
+- Hier, j'ai mangé au restaurant. = Yesterday I ate at the restaurant.
+- Chaque été, nous {sommes allés|allions} chez ma grand-mère. = Every summer we used to go to my grandmother's.
+- Avant, {j'ai habité|j'habitais} près de la mer. = I used to live near the sea.
+
+@ tm29 | coins | g86 | If I had time: si j'avais | Si + avais, jamais si + aurais
+wrong: Si j'aurais le temps, je viendrais.
+right: Si j'avais le temps, je viendrais.
+en: If I had time, I would come.
+why: Right after si there is never -rais. Say si j'avais, si j'étais, si je pouvais. The -rais form comes in the other half: je viendrais.
+- Si {j'aurais|j'avais} une voiture, je partirais demain. = If I had a car, I would leave tomorrow.
+- Si {je serais|j'étais} riche, je voyagerais. = If I were rich, I would travel.
+- S'il {ferait|faisait} beau, nous irions au parc. = If the weather were nice, we would go to the park.
+- Si j'ai le temps, je viendrai ce soir. = If I have time, I will come tonight.
+- Si tu {pourrais|pouvais} venir, je serais content. = If you could come, I would be happy.
+- Si {j'aurais|j'avais} le temps, je ferais du sport. = If I had time, I would do sports.
+
+@ tm30 | bank | g87 | You must: il faut que | Il faut que tu fasses
+wrong: Il faut que tu fais attention.
+right: Il faut que tu fasses attention.
+en: You must be careful.
+why: After il faut que and je veux que, the verb takes a special form: que je sois, que tu ailles, qu'il fasse. An easy way out: il faut with a basic verb, il faut partir.
+- Il faut {que je vais|que j'aille} à la banque. = I have to go to the bank.
+- Je veux que tu {viens|viennes} avec moi. = I want you to come with me.
+- Il faut que nous {sommes|soyons} à l'heure. = We have to be on time.
+- Il faut partir maintenant. = We have to leave now.
+- Il faut que je {pars|parte} tôt. = I have to leave early.
+- Je veux que mon fils {fait|fasse} du sport. = I want my son to do sports.

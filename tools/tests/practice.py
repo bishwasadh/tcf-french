@@ -67,7 +67,7 @@ with sync_playwright() as pw:
     go(p,'repeat');p.screenshot(path=S+'p_repeat.png',full_page=True);p.click('#sRec');p.wait_for_timeout(1200);p.click('#sRec');p.wait_for_selector('#sBoth');p.click('#nx');check('repeat counted',list(get(p)['days'].values())[-1]['counts'].get('speaking')==1)
     check('no % score',p.locator('.sim').count()==0)
     go(p,'questions');p.screenshot(path=S+'p_quest.png',full_page=True);p.click('[data-rec]');p.wait_for_timeout(2600);p.click('[data-stop]');p.wait_for_selector('#rb audio');check('answer recorded',True);p.click('#nx');go(p,'questions/'+'x'+'/task3');check('task 3 has a topic list',p.locator('#tp').count()==1);go(p,'record');p.wait_for_timeout(200);check('weekly list has only weekly ones',p.locator('audio').count()==0)
-    go(p,'writing/t1');p.select_option('#topic',index=3);p.wait_for_timeout(150);check('writing topic changes',p.url.endswith('/t1/t1-4'),p.url)
+    go(p,'writing/t1');p.click('#topics');p.wait_for_selector('.rows a[href="#/writing/t1/t1-4"]');p.click('.rows a[href="#/writing/t1/t1-4"]');p.wait_for_timeout(150);check('writing topic changes',p.url.endswith('/t1/t1-4'),p.url)
     go(p,'speaking');check('speaking phrases open',p.locator('#sp').count()==1)
     # 8. short timed test: finish, resume after reload, time runs out
     go(p,'quicktest');p.screenshot(path=S+'p_test0.png');p.click('#go');p.wait_for_selector('#timer');check('question hidden before the sound',not p.locator('[data-c]').first.is_visible());p.click('#play');p.locator('[data-c]').nth(1).click();p.click('#nx');p.click('#play');check('plays once',p.locator('#play').is_disabled());p.screenshot(path=S+'p_test1.png')

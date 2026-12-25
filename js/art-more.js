@@ -50,6 +50,8 @@ export const more = ({ K, p, c, e, r, l, at, T, O }) => {
     lock: () => l(K.grey, 9, 'M-17-6v-14q0-20 17-20t17 20v14') + r(K.gold, -29, -8, 58, 50, 8) + c(K.ink, 0, 12, 6.5) + r(K.ink, -3, 12, 6, 17, 3),
     armchair: () => r(K.red, -32, -36, 64, 56, 16) + r(K.deep, -46, -8, 20, 42, 9) + r(K.deep, 26, -8, 20, 42, 9) + r('#ff9a80', -26, 6, 52, 18, 7) + r(K.woodd, -36, 34, 8, 9) + r(K.woodd, 28, 34, 8, 9),
     fence: () => r(K.wood, -46, -8, 92, 8) + r(K.wood, -46, 18, 92, 8) + [-36, -12, 12, 36].map(x => p(K.white, `M${x - 8} 40v-60l8-12 8 12v60z`)).join(''),
+    rug: () => l(K.yel, 3, 'M-42 22v8M-30 22v8M-18 22v8M-6 22v8M6 22v8M18 22v8M30 22v8M42 22v8M-28-20v-6M-17-20v-6M-6-20v-6M6-20v-6M17-20v-6M28-20v-6') + p(K.red, 'M-31-21h62l15 45h-92z') + p(K.yel, 'M-26-15h52l11 33h-74z') + p(K.red, 'M-22-11h44l8 25h-60z') + p(K.teal, 'M0-9l15 11L0 13-15 2z') + p(K.white, 'M0-4l8 6-8 6-8-6z'),
+    cupboard: () => r(K.woodd, -25, 34, 9, 10, 2) + r(K.woodd, 16, 34, 9, 10, 2) + r(K.wood, -32, -40, 64, 78, 5) + r(K.woodd, -36, -45, 72, 9, 4) + r(S, -26, -30, 24, 62, 3) + r(S, 2, -30, 24, 62, 3) + r(K.wood, -21, -24, 14, 22, 2) + r(K.wood, 7, -24, 14, 22, 2) + r(K.wood, -21, 5, 14, 21, 2) + r(K.wood, 7, 5, 14, 21, 2) + c(K.yel, -5, 2, 2.4) + c(K.yel, 5, 2, 2.4),
     shelf: () => at(-2, -22, .62, r(K.red, -44, -20, 14, 46, 2) + r(K.yel, -28, -14, 12, 40, 2) + r(K.teal, -14, -22, 15, 48, 2) + r(K.blue, 4, -10, 12, 36, 2) + p(K.leaf, 'M34-4q-14-26 0-34 14 8 0 34z') + r(K.wood, 24, 2, 20, 24, 3)) + r(K.woodd, -46, -6, 92, 8, 2) + p(K.woodd, 'M-36 2h8v14zM36 2h-8v14z') + at(0, 28, .4, O.mug()),
     plunger: () => l(K.grey, 11, 'M-30 30L14-14') + p(K.grey, 'M8-30q-2-14 14-16l-6 12 10 8 12-6q-2 18-18 16z') + c(K.ink, -30, 30, 3),
     // clothes
@@ -140,9 +142,10 @@ tap sand|un robinet|couler
 lock teal|une serrure
 bed blue|un drap|se coucher|s'endormir
 armchair blue|un fauteuil
-sofa pink|un tapis
+rug pink|un tapis
 fence leaf|une clôture|une cour
-shelf sun|une étagère|une armoire|ranger
+shelf sun|une étagère|ranger
+cupboard sand|une armoire
 plunger blue|un plombier
 broom sun|balayer
 key sand|un concierge|emménager

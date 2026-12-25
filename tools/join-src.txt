@@ -1,0 +1,340 @@
+# Better sentences (js/join.js). Builder: python3 tools/build_join.py
+# Two parts. "join": two short sentences become one. "same": one idea, said another way (the exam's writing task 3 may not copy the documents).
+# join: @ head, two, one, en, why, ne (not always), then five lines: 1 and 2 = choose the linking word, 3 = put it in order (/ between the pieces), 4 = which one is right (! the wrong one), 5 = write it (|| also right).
+#   - first sentence | second sentence => joined, with *the linking word* = English # two other linking words
+# same: @ head, two (only one sentence), one, en, why, ne, then five lines: 1, 2, 4 and 5 = which one says the same (# two that do not), 3 = put it in order.
+# All sentences are ours.
+
+== join | Join two short sentences
+
+@ jn01 | house | g51 | But: mais | Mais
+two: Le logement est petit. | Il est très clair.
+one: Le logement est petit, *mais* il est très clair.
+en: The apartment is small, but it is very bright.
+why: Mais joins two things that pull in different directions. A comma stands in front of it. The second half needs its own verb.
+- Je suis fatigué. | Je vais au cours. => Je suis fatigué, *mais* je vais au cours. = I am tired, but I am going to class. # parce que | quand
+- Le bus est lent. | Il ne coûte pas cher. => Le bus est lent, *mais* il ne coûte pas cher. = The bus is slow, but it doesn't cost much. # donc | pour
+- J'aime ce quartier. | Il est trop loin. => J'aime ce quartier, / *mais* / il est / trop loin. = I like this neighbourhood, but it is too far.
+- Elle parle bien. | Elle écrit mal. => Elle parle bien, *mais* elle écrit mal. = She speaks well, but she writes badly. ! Elle parle bien, mais écrit elle mal.
+- Il fait froid. | Il y a du soleil. => Il fait froid, *mais* il y a du soleil. = It is cold, but it is sunny.
+
+@ jn02 | ill | g20 | Because: parce que | Parce que
+two: Je reste à la maison. | Je suis malade.
+one: Je reste à la maison *parce que* je suis malade.
+en: I am staying home because I am ill.
+why: The reason comes after parce que. Before a vowel it is parce qu': parce qu'il, parce qu'elle. A reason makes every answer in the exam stronger.
+- Elle est contente. | Elle a trouvé un emploi. => Elle est contente *parce qu'*elle a trouvé un emploi. = She is happy because she found a job. # mais | donc
+- Nous prenons le métro. | Le stationnement est cher. => Nous prenons le métro *parce que* le stationnement est cher. = We take the subway because parking is expensive. # mais | pour
+- J'apprends le français. | Je veux travailler au Québec. => J'apprends le français / *parce que* / je veux / travailler / au Québec. = I am learning French because I want to work in Québec.
+- Il est en retard. | Il a manqué le train. => Il est en retard *parce qu'*il a manqué le train. = He is late because he missed the train. ! Il est en retard parce que il a manqué le train.
+- Je ne sors pas. | Il pleut. => Je ne sors pas *parce qu'*il pleut. = I am not going out because it is raining.
+
+@ jn03 | bus | g51 | So: donc | Donc, alors
+two: Le bus est en retard. | Je vais marcher.
+one: Le bus est en retard, *donc* je vais marcher.
+en: The bus is late, so I am going to walk.
+why: Donc brings the result. It is parce que turned around: first the reason, then what follows from it. Alors does the same and is more everyday.
+- Mon ordinateur est cassé. | J'écris à la main. => Mon ordinateur est cassé, *donc* j'écris à la main. = My computer is broken, so I write by hand. # parce que | mais
+- Le magasin est fermé. | Nous reviendrons demain. => Le magasin est fermé, *donc* nous reviendrons demain. = The store is closed, so we will come back tomorrow. # quand | pour
+- Le loyer a augmenté. | Nous cherchons un autre logement. => Le loyer a augmenté, / *donc* / nous cherchons / un autre / logement. = The rent has gone up, so we are looking for another place.
+- J'ai un examen demain. | Je me couche tôt. => J'ai un examen demain, *donc* je me couche tôt. = I have an exam tomorrow, so I am going to bed early. ! J'ai un examen demain parce que je me couche tôt.
+- Il n'a pas de voiture. | Il prend le bus. => Il n'a pas de voiture, *donc* il prend le bus. = He doesn't have a car, so he takes the bus. || Il n'a pas de voiture, alors il prend le bus.
+
+@ jn04 | teacher | g53 | The person who: qui | Qui
+two: J'ai une voisine. | Elle parle quatre langues.
+one: J'ai une voisine *qui* parle quatre langues.
+en: I have a neighbour who speaks four languages.
+why: Qui takes the place of elle, il, elles or ils. So the second verb follows at once, and elle goes away.
+- Je cherche un cours. | Il commence en janvier. => Je cherche un cours *qui* commence en janvier. = I am looking for a class that starts in January. # que | où
+- Nous avons un ami. | Il travaille à l'hôpital. => Nous avons un ami *qui* travaille à l'hôpital. = We have a friend who works at the hospital. # que | quand
+- C'est un restaurant. | Il ouvre le dimanche. => C'est / un restaurant / *qui* / ouvre / le dimanche. = It is a restaurant that opens on Sundays.
+- Je connais une femme. | Elle a trois enfants. => Je connais une femme *qui* a trois enfants. = I know a woman who has three children. ! Je connais une femme qui elle a trois enfants.
+- J'ai un frère. | Il habite à Ottawa. => J'ai un frère *qui* habite à Ottawa. = I have a brother who lives in Ottawa.
+
+@ jn05 | book | g53 | The thing that I…: que | Que
+two: C'est un livre. | Je lis ce livre le soir.
+one: C'est un livre *que* je lis le soir.
+en: It is a book that I read in the evening.
+why: After que comes a person who does something: que je lis, que nous aimons. Before a vowel it is qu'. The thing is not named a second time.
+- Voici le gâteau. | J'ai fait ce gâteau. => Voici le gâteau *que* j'ai fait. = Here is the cake that I made. # qui | où
+- C'est une chanson. | Mes enfants adorent cette chanson. => C'est une chanson *que* mes enfants adorent. = It is a song that my children love. # qui | quand
+- Le film est drôle. | Nous avons vu ce film. => Le film / *que* / nous avons vu / est drôle. = The film that we saw is funny.
+- La robe est belle. | Elle porte cette robe. => La robe *qu'*elle porte est belle. = The dress that she is wearing is beautiful. ! La robe qui elle porte est belle.
+- C'est un sport. | J'aime ce sport. => C'est un sport *que* j'aime. = It is a sport that I like.
+
+@ jn06 | city | g81 | The place where: où | Où
+two: C'est la ville. | Je suis né dans cette ville.
+one: C'est la ville *où* je suis né.
+en: It is the town where I was born.
+why: Où takes the place of "there" or "in this place". It works for a time too: le jour où je suis arrivé.
+- Je connais un café. | On peut étudier dans ce café. => Je connais un café *où* on peut étudier. = I know a café where you can study. # qui | que
+- C'est l'école. | Ma fille apprend le français dans cette école. => C'est l'école *où* ma fille apprend le français. = It is the school where my daughter learns French. # que | quand
+- Le quartier est calme. | J'habite dans ce quartier. => Le quartier / *où* / j'habite / est calme. = The neighbourhood where I live is quiet.
+- Voici le parc. | Les enfants jouent dans ce parc. => Voici le parc *où* les enfants jouent. = Here is the park where the children play. ! Voici le parc où les enfants jouent dans ce parc.
+- C'est le bureau. | Je travaille dans ce bureau. => C'est le bureau *où* je travaille. = It is the office where I work.
+
+@ jn07 | snowman | g19 | When: quand | Quand
+two: Il neige. | Les enfants jouent dehors.
+one: *Quand* il neige, les enfants jouent dehors.
+en: When it snows, the children play outside.
+why: Quand can open the sentence, then a comma follows. Or it stands in the middle, with no comma: Les enfants jouent dehors quand il neige.
+- Je suis stressé. | J'écoute de la musique. => J'écoute de la musique *quand* je suis stressé. = I listen to music when I am stressed. # donc | mais
+- Le bébé dort. | Je travaille. => Je travaille *quand* le bébé dort. = I work when the baby is asleep. # pour | donc
+- J'étais petit. | J'habitais au bord de la mer. => *Quand* / j'étais petit, / j'habitais / au bord / de la mer. = When I was little, I lived by the sea.
+- Il est arrivé. | Nous mangions. => *Quand* il est arrivé, nous mangions. = When he arrived, we were eating. ! Quand il arrivait, nous avons mangé.
+- J'ai le temps. | Je cuisine. => *Quand* j'ai le temps, je cuisine. = When I have time, I cook. || Je cuisine quand j'ai le temps.
+
+@ jn08 | diploma | g56 | In order to: pour | Pour + un verbe
+two: J'étudie le soir. | Je veux réussir l'examen.
+one: J'étudie le soir *pour* réussir l'examen.
+en: I study in the evening to pass the exam.
+why: The same person does both things? Then pour and the basic form are enough, and "je veux" goes away. English says only "to", French needs pour.
+- Je prends des notes. | Je veux me souvenir de tout. => Je prends des notes *pour* me souvenir de tout. = I take notes to remember everything. # parce que | donc
+- Il économise. | Il veut acheter une maison. => Il économise *pour* acheter une maison. = He is saving to buy a house. # mais | quand
+- Elle fait du sport. | Elle veut rester en forme. => Elle fait / du sport / *pour* / rester / en forme. = She does sports to stay fit.
+- Nous partons tôt. | Nous voulons éviter la circulation. => Nous partons tôt *pour* éviter la circulation. = We leave early to avoid the traffic. ! Nous partons tôt pour évitons la circulation.
+- Je vais au marché. | Je veux acheter des fruits. => Je vais au marché *pour* acheter des fruits. = I am going to the market to buy fruit.
+
+@ jn09 | rain | g55 | If: si | Si
+two: Il fait beau demain. | Nous irons au lac.
+one: *S'*il fait beau demain, nous irons au lac.
+en: If the weather is nice tomorrow, we will go to the lake.
+why: After si comes the present, even for tomorrow. The result can stand in the future. Si becomes s' only before il and ils.
+- Tu veux. | On peut y aller ensemble. => *Si* tu veux, on peut y aller ensemble. = If you like, we can go together. # Mais | Donc
+- J'ai le temps. | Je t'aiderai samedi. => *Si* j'ai le temps, je t'aiderai samedi. = If I have time, I will help you on Saturday. # Pour | Parce que
+- Vous avez une question. | Appelez-moi. => *Si* / vous avez / une question, / appelez-moi. = If you have a question, call me.
+- Le magasin est ouvert. | J'achèterai du pain. => *Si* le magasin est ouvert, j'achèterai du pain. = If the store is open, I will buy bread. ! Si le magasin sera ouvert, j'achèterai du pain.
+- Il pleut. | Nous resterons à la maison. => *S'*il pleut, nous resterons à la maison. = If it rains, we will stay home. || Nous resterons à la maison s'il pleut.
+
+@ jn10 | teeth | g57 | Before and after: avant de, après avoir | Avant de, après avoir
+two: Je mange. | Après, je me brosse les dents.
+one: *Après avoir* mangé, je me brosse les dents.
+en: After eating, I brush my teeth.
+why: Avant de takes the basic form: avant de manger. Après takes avoir and the past form: après avoir mangé. With aller, partir and arriver it is après être: après être arrivé.
+- Je ferme la porte. | Après, je pars. => Je ferme la porte *avant de* partir. = I close the door before leaving. # après | pendant que
+- J'ai lu le texte. | Après, j'ai répondu aux questions. => *Après avoir* lu le texte, j'ai répondu aux questions. = After reading the text, I answered the questions. # Avant de | Pendant que
+- Lisez la question. | Après, écoutez. => Lisez / la question / *avant d'* / écouter. = Read the question before you listen.
+- Elle a fini son travail. | Après, elle est sortie. => *Après avoir* fini son travail, elle est sortie. = After finishing her work, she went out. ! Après finir son travail, elle est sortie.
+- Je réfléchis. | Après, je parle. => Je réfléchis *avant de* parler. = I think before I speak. || Avant de parler, je réfléchis.
+
+@ jn11 | cook | g57 | While: pendant que | Pendant que
+two: Je prépare le repas. | Mon mari met la table.
+one: Je prépare le repas *pendant que* mon mari met la table.
+en: I make the meal while my husband sets the table.
+why: Two people, at the same time: pendant que and a full sentence. With a thing, only pendant: pendant le repas.
+- Les enfants jouent. | Les parents discutent. => Les parents discutent *pendant que* les enfants jouent. = The parents talk while the children play. # parce que | donc
+- Tu dormais. | J'ai fait le ménage. => J'ai fait le ménage *pendant que* tu dormais. = I did the housework while you were sleeping. # pour | avant de
+- Il lit le journal. | Elle prend son café. => Il lit / le journal / *pendant qu'* / elle prend / son café. = He reads the paper while she has her coffee.
+- J'attends. | Ma fille suit son cours. => J'attends *pendant que* ma fille suit son cours. = I wait while my daughter is in her class. ! J'attends pendant ma fille suit son cours.
+- Je travaille. | Mon bébé dort. => Je travaille *pendant que* mon bébé dort. = I work while my baby sleeps.
+
+@ jn12 | station | g20 | The reason first: comme | Comme il pleut…
+two: Il pleut. | Je prends l'autobus.
+one: *Comme* il pleut, je prends l'autobus.
+en: Since it is raining, I am taking the bus.
+why: When the reason comes first, use comme and a comma. Parce que rather stands in the middle. This small change makes a text sound less simple.
+- Il est tard. | Nous rentrons. => *Comme* il est tard, nous rentrons. = Since it is late, we are going home. # Donc | Mais
+- Je n'ai pas de voiture. | Je fais mes courses à pied. => *Comme* je n'ai pas de voiture, je fais mes courses à pied. = Since I don't have a car, I do my shopping on foot. # Pour | Donc
+- Elle est nouvelle ici. | Elle ne connaît personne. => *Comme* / elle est nouvelle ici, / elle ne connaît / personne. = Since she is new here, she doesn't know anybody.
+- Le loyer est cher. | Ils partagent un appartement. => *Comme* le loyer est cher, ils partagent un appartement. = Since the rent is high, they share an apartment. ! Comme le loyer est cher, donc ils partagent un appartement.
+- Je suis malade. | Je ne travaille pas. => *Comme* je suis malade, je ne travaille pas. = Since I am ill, I am not working.
+
+@ jn13 | tuque | g59 | And yet: pourtant | Pourtant, cependant
+two: Il fait très froid. | Il ne porte pas de manteau.
+one: Il fait très froid. *Pourtant*, il ne porte pas de manteau.
+en: It is very cold. Yet he is not wearing a coat.
+why: Pourtant says: this is a surprise. It usually opens a new sentence and takes a comma. In a formal text you can write cependant.
+- J'ai bien étudié. | J'ai raté l'examen. => J'ai bien étudié. *Pourtant*, j'ai raté l'examen. = I studied well. Yet I failed the exam. # Donc | Comme
+- Ce travail est difficile. | Il est mal payé. => Ce travail est difficile. *Pourtant*, il est mal payé. = This work is hard. Yet it is badly paid. # Parce que | Alors
+- Elle habite ici depuis dix ans. | Elle ne connaît pas ses voisins. => Elle habite ici / depuis dix ans. / *Pourtant*, / elle ne connaît pas / ses voisins. = She has lived here for ten years. Yet she doesn't know her neighbours.
+- Le film est long. | On ne s'ennuie pas. => Le film est long. *Pourtant*, on ne s'ennuie pas. = The film is long. Yet you don't get bored. ! Le film est long, pourtant que on ne s'ennuie pas.
+- Il est riche. | Il n'est pas heureux. => Il est riche. *Pourtant*, il n'est pas heureux. = He is rich. Yet he is not happy. || Il est riche. Cependant, il n'est pas heureux. || Il est riche, pourtant il n'est pas heureux.
+
+@ jn14 | houses | g59 | One is, the other is: alors que | Alors que, par contre
+two: Ma sœur adore la ville. | Moi, je préfère la campagne.
+one: Ma sœur adore la ville, *alors que* moi, je préfère la campagne.
+en: My sister loves the city, whereas I prefer the country.
+why: Alors que puts two people or two things side by side. In task 3 you can use it for the two documents. Par contre does the same in a new sentence.
+- Le premier texte est pour les écrans. | Le deuxième est contre. => Le premier texte est pour les écrans, *alors que* le deuxième est contre. = The first text is for screens, whereas the second is against. # parce que | pour que
+- En été, il fait trente degrés. | En hiver, il fait moins vingt. => En été, il fait trente degrés, *alors qu'*en hiver, il fait moins vingt. = In summer it is thirty degrees, whereas in winter it is minus twenty. # donc | quand
+- Mon frère travaille le jour. | Sa femme travaille la nuit. => Mon frère / travaille le jour, / *alors que* / sa femme / travaille la nuit. = My brother works days, whereas his wife works nights.
+- Le train est rapide. | L'autobus est moins cher. => Le train est rapide. *Par contre*, l'autobus est moins cher. = The train is fast. On the other hand, the bus is cheaper. ! Le train est rapide. Par contre que l'autobus est moins cher.
+- J'aime le thé. | Mon mari préfère le café. => J'aime le thé, *alors que* mon mari préfère le café. = I like tea, whereas my husband prefers coffee. || J'aime le thé. Par contre, mon mari préfère le café.
+
+@ jn15 | mountain | g93 | Even if: même si | Même si
+two: C'est difficile. | Je continue.
+one: *Même si* c'est difficile, je continue.
+en: Even if it is hard, I carry on.
+why: Même si takes a normal sentence, with no special verb form. It shows that you see the other side and still hold your opinion. That is what the opinion tasks ask for.
+- Le voyage est long. | Nous allons voir nos parents. => Nous allons voir nos parents *même si* le voyage est long. = We are going to see our parents even though the trip is long. # parce que | donc
+- Il est vieux. | Mon vélo roule bien. => *Même s'*il est vieux, mon vélo roule bien. = Even though it is old, my bike runs well. # Comme | Pour
+- Je suis fatigué. | Je vais à mon cours. => *Même si* / je suis fatigué, / je vais / à mon cours. = Even if I am tired, I go to my class.
+- Les écrans sont utiles. | Il faut les limiter. => *Même si* les écrans sont utiles, il faut les limiter. = Even if screens are useful, we must limit them. ! Même si les écrans soient utiles, il faut les limiter.
+- Il pleut. | Je vais courir. => *Même s'*il pleut, je vais courir. = Even if it rains, I am going for a run. || Je vais courir même s'il pleut.
+
+@ jn16 | sun | g93 | With a thing: grâce à, à cause de, malgré | Grâce à, à cause de, malgré
+two: Il y avait de la neige. | L'école était fermée.
+one: *À cause de* la neige, l'école était fermée.
+en: Because of the snow, the school was closed.
+why: After these three comes a thing, not a sentence. Grâce à for a good cause, à cause de for a bad one, malgré for "in spite of".
+- Mon amie m'a aidé. | J'ai trouvé un logement. => J'ai trouvé un logement *grâce à* mon amie. = I found a place thanks to my friend. # malgré | à cause de
+- Il faisait froid. | Ils ont joué dehors. => Ils ont joué dehors *malgré* le froid. = They played outside in spite of the cold. # grâce au | parce que
+- Il y avait du bruit. | Je n'ai pas dormi. => Je n'ai pas / dormi / *à cause du* / bruit. = I didn't sleep because of the noise.
+- Le cours m'a aidé. | Je parle mieux. => *Grâce au* cours, je parle mieux. = Thanks to the class, I speak better. ! Grâce au cours est bon, je parle mieux.
+- Il pleut. | Nous sortons. => *Malgré* la pluie, nous sortons. = In spite of the rain, we are going out. || Nous sortons malgré la pluie.
+
+@ jn17 | film | g81 | The film I talk about: dont | Dont
+two: C'est un film. | Tout le monde parle de ce film.
+one: C'est un film *dont* tout le monde parle.
+en: It is a film everybody talks about.
+why: Dont takes the place of de and the thing. So use it with verbs that need de: parler de, avoir besoin de, avoir peur de, rêver de.
+- Voici les documents. | Vous avez besoin de ces documents. => Voici les documents *dont* vous avez besoin. = Here are the documents you need. # que | qui
+- C'est un voyage. | Je rêve de ce voyage. => C'est un voyage *dont* je rêve. = It is a trip I dream of. # que | où
+- C'est un sujet. | On parle beaucoup de ce sujet. => C'est / un sujet / *dont* / on parle / beaucoup. = It is a topic people talk about a lot.
+- J'ai une collègue. | Son mari est médecin. => J'ai une collègue *dont* le mari est médecin. = I have a colleague whose husband is a doctor. ! J'ai une collègue dont son mari est médecin.
+- C'est l'outil. | J'ai besoin de cet outil. => C'est l'outil *dont* j'ai besoin. = It is the tool I need.
+
+@ jn18 | worker | g59 | That is why: c'est pourquoi | C'est pourquoi
+two: Je veux travailler avec les enfants. | Je suis ce cours.
+one: Je veux travailler avec les enfants. *C'est pourquoi* je suis ce cours.
+en: I want to work with children. That is why I am taking this course.
+why: C'est pourquoi opens a new sentence and brings the result, like donc, but more careful. It is good in a letter and at the end of an opinion. When you speak: c'est pour ça que.
+- Les loyers montent. | Beaucoup de gens quittent la ville. => Les loyers montent. *C'est pourquoi* beaucoup de gens quittent la ville. = Rents are going up. That is why many people leave the city. # Pourtant | Parce que
+- Le sport est bon pour la santé. | Il faut bouger chaque jour. => Le sport est bon pour la santé. *C'est pourquoi* il faut bouger chaque jour. = Sport is good for your health. That is why you should move every day. # Malgré | Même si
+- La machine est encore en panne. | Je demande un remboursement. => La machine / est encore en panne. / *C'est pourquoi* / je demande / un remboursement. = The machine is broken again. That is why I am asking for a refund.
+- Mon travail est loin. | Je me lève à cinq heures. => Mon travail est loin. *C'est pourquoi* je me lève à cinq heures. = My work is far away. That is why I get up at five. ! Mon travail est loin. C'est pourquoi que je me lève à cinq heures.
+- J'aime les langues. | J'apprends le français. => J'aime les langues. *C'est pourquoi* j'apprends le français. = I like languages. That is why I am learning French. || J'aime les langues. C'est pour ça que j'apprends le français.
+
+@ jn19 | radio | g91 | By doing: en + -ant | En écoutant
+two: J'apprends des mots. | J'écoute la radio.
+one: J'apprends des mots *en écoutant* la radio.
+en: I learn words by listening to the radio.
+why: One person, two things at once, or how you do something: en and the -ant form. Take the nous form and change -ons to -ant: nous lisons, en lisant.
+- Il s'est blessé. | Il jouait au hockey. => Il s'est blessé *en jouant* au hockey. = He hurt himself playing hockey. # pour jouer | avant de jouer
+- On économise. | On cuisine à la maison. => On économise *en cuisinant* à la maison. = You save money by cooking at home. # de cuisiner | cuisinant
+- Elle travaille. | Elle écoute de la musique. => Elle travaille / *en écoutant* / de la musique. = She works while listening to music.
+- J'ai trouvé cet emploi. | J'ai parlé avec un voisin. => J'ai trouvé cet emploi *en parlant* avec un voisin. = I found this job by talking with a neighbour. ! J'ai trouvé cet emploi en parler avec un voisin.
+- Je me détends. | Je lis. => Je me détends *en lisant*. = I relax by reading.
+
+@ jn20 | bike | g59 | Not only, but also | Non seulement…, mais aussi
+two: Le vélo est bon pour la santé. | Il est bon pour la planète.
+one: Le vélo est *non seulement* bon pour la santé, *mais aussi* pour la planète.
+en: Cycling is not only good for your health, but also for the planet.
+why: Two arguments in one strong sentence. Non seulement stands right before the first one, mais aussi before the second. Use it once in an opinion, not more.
+- Ce livre est utile. | Il est drôle. => Ce livre est non seulement utile, *mais aussi* drôle. = This book is not only useful, but also funny. # donc aussi | parce que
+- Ce quartier est calme. | Il est bon marché. => Ce quartier est non seulement calme, *mais aussi* bon marché. = This neighbourhood is not only quiet, but also cheap. # pourtant | alors que
+- Elle parle français. | Elle parle espagnol. => Elle parle / *non seulement* / français, / *mais aussi* / espagnol. = She speaks not only French, but also Spanish.
+- Le télétravail évite les trajets. | Il coûte moins cher. => Le télétravail évite *non seulement* les trajets, *mais aussi* des dépenses. = Working from home saves you not only the commute, but also money. ! Le télétravail non seulement les trajets évite, mais aussi des dépenses.
+- Ce travail est intéressant. | Il est bien payé. => Ce travail est *non seulement* intéressant, *mais aussi* bien payé. = This job is not only interesting, but also well paid.
+
+== same | Say it another way
+
+@ sy01 | bubble | | Another word | Un autre mot
+two: C'est un problème important.
+one: C'est une grande difficulté.
+en: It is a big problem.
+why: The easiest way: change one or two words for others that mean the same. Learn a few pairs: aider and donner un coup de main, content and heureux, commencer and débuter, bon marché and pas cher.
+- Le cours commence à neuf heures. => Le cours débute à neuf heures. = The class starts at nine. # Le cours finit à neuf heures. | Le cours dure neuf heures.
+- Les fruits sont bon marché ici. => Ici, les fruits ne coûtent pas cher. = Fruit is cheap here. # Ici, il n'y a pas de fruits. | Ici, les fruits sont bons.
+- Mes voisins m'ont aidé. => Mes voisins / m'ont donné / un coup / de main. = My neighbours helped me.
+- Il habite près du bureau. => Il vit à côté de son travail. = He lives near his work. # Il travaille à la maison. | Il a un bureau chez lui.
+- Beaucoup de gens utilisent leur téléphone au restaurant. => De nombreuses personnes se servent de leur cellulaire au restaurant. = Many people use their phone at the restaurant. # Le téléphone est interdit au restaurant. | Peu de gens téléphonent au restaurant.
+
+@ sy02 | mirror | g14 | The opposite, with ne … pas | Le contraire avec ne… pas
+two: Ce travail est difficile.
+one: Ce travail n'est pas facile.
+en: This work is hard.
+why: Take the opposite word and put ne … pas around the verb. Two changes, and the meaning stays: difficile = pas facile, loin = pas près, rarement = pas souvent.
+- Le magasin est fermé. => Le magasin n'est pas ouvert. = The store is closed. # Le magasin n'est pas fermé. | Le magasin est encore ouvert.
+- Mon travail est près de chez moi. => Mon travail n'est pas loin de chez moi. = My work is near my home. # Mon travail n'est pas près de chez moi. | Mon travail est trop loin.
+- Il mange rarement au restaurant. => Il ne mange pas / souvent / au restaurant. = He rarely eats at a restaurant.
+- Elle a refusé l'invitation. => Elle n'a pas accepté l'invitation. = She turned down the invitation. # Elle n'a pas refusé l'invitation. | Elle n'a pas reçu l'invitation.
+- J'ai oublié ton anniversaire. => Je ne me suis pas souvenu de ton anniversaire. = I forgot your birthday. # Je n'ai pas oublié ton anniversaire. | Je me suis souvenu de ton anniversaire.
+
+@ sy03 | train | g45 | Turn the comparison around | Plus, moins: dans l'autre sens
+two: Le train est plus cher que l'autobus.
+one: L'autobus est moins cher que le train.
+en: The train is more expensive than the bus.
+why: Change the two places and turn plus into moins. The same fact, but no sentence is copied.
+- La ville est plus bruyante que la campagne. => La campagne est moins bruyante que la ville. = The city is noisier than the country. # La campagne est plus bruyante que la ville. | La ville est moins bruyante que la campagne.
+- Les jeunes lisent moins que leurs parents. => Les parents lisent plus que leurs enfants. = Young people read less than their parents. # Les parents lisent moins que leurs enfants. | Les jeunes lisent autant que leurs parents.
+- Le vélo est moins rapide que l'auto. => L'auto / est plus rapide / que / le vélo. = The bike is slower than the car.
+- Il fait plus froid à Winnipeg qu'à Toronto. => Il fait moins froid à Toronto qu'à Winnipeg. = It is colder in Winnipeg than in Toronto. # Il fait aussi froid à Toronto qu'à Winnipeg. | Il fait moins froid à Winnipeg qu'à Toronto.
+- Acheter une maison coûte plus cher que louer. => Louer revient moins cher que d'acheter une maison. = Buying a house costs more than renting. # Louer coûte autant qu'acheter une maison. | Acheter une maison coûte moins cher que louer.
+
+@ sy04 | tree | g51 | Turn the reason around | Parce que, donc
+two: Je prends le bus parce que je n'ai pas de voiture.
+one: Je n'ai pas de voiture, donc je prends le bus.
+en: I take the bus because I don't have a car.
+why: With parce que the reason comes second, with donc or c'est pourquoi it comes first. Change the order and the linking word together.
+- Les gens déménagent parce que les loyers sont trop chers. => Les loyers sont trop chers, donc les gens déménagent. = People move because rents are too high. # Les gens déménagent, donc les loyers sont trop chers. | Les loyers sont trop chers parce que les gens déménagent.
+- Il fait froid, alors nous restons à la maison. => Nous restons à la maison parce qu'il fait froid. = It is cold, so we are staying home. # Il fait froid parce que nous restons à la maison. | Nous restons à la maison, donc il fait froid.
+- Elle étudie parce qu'elle veut changer de métier. => Elle veut / changer de métier. / C'est pourquoi / elle étudie. = She studies because she wants to change jobs.
+- Le vendredi, tout est fermé, donc il faut acheter le jeudi. => Il faut acheter le jeudi parce que tout est fermé le vendredi. = On Friday everything is closed, so you have to buy on Thursday. # Tout est fermé le vendredi parce qu'il faut acheter le jeudi. | Il faut acheter le vendredi parce que tout est fermé le jeudi.
+- Les enfants dorment mal parce qu'ils regardent trop d'écrans. => Les enfants regardent trop d'écrans. C'est pour cette raison qu'ils dorment mal. = Children sleep badly because they look at screens too much. # Les enfants dorment mal, donc ils regardent trop d'écrans. | Les enfants regardent trop d'écrans parce qu'ils dorment mal.
+
+@ sy05 | recycle | g68 | You must: four ways | Il faut, on doit, il est important de
+two: Il faut protéger la nature.
+one: Nous devons protéger la nature.
+en: We must protect nature.
+why: Il faut, on doit, nous devons, il est important de and il est nécessaire de all take a verb in its basic form. Use a different one each time you say what should happen.
+- On doit limiter le temps d'écran. => Il est nécessaire de limiter le temps d'écran. = We must limit screen time. # Il est interdit de regarder un écran. | On peut regarder un écran sans limite.
+- Il est important de dormir assez. => Il faut dormir suffisamment. = It is important to sleep enough. # Il ne faut pas trop dormir. | Il est possible de dormir assez.
+- Il faut écouter les deux côtés. => Il est important / d'écouter / les deux / côtés. = We must listen to both sides.
+- Les villes doivent construire plus de logements. => Il faut que les villes construisent plus de logements. = Cities must build more housing. # Les villes ont construit trop de logements. | Les villes peuvent vendre des logements.
+- Il ne faut pas jeter la nourriture. => On ne doit pas gaspiller la nourriture. = We must not throw food away. # On n'est pas obligé de manger. | On doit jeter la nourriture.
+
+@ sy06 | signs | | A verb instead of a noun | Un verbe à la place d'un nom
+two: La fermeture de l'école est une mauvaise nouvelle.
+one: L'école ferme, et c'est une mauvaise nouvelle.
+en: The closing of the school is bad news.
+why: Newspapers like nouns: la fermeture, l'augmentation, la construction. In your own text use the verb: fermer, augmenter, construire. It is easier, and it is not copied.
+- Le texte parle de l'augmentation des loyers. => Le texte dit que les loyers augmentent. = The text talks about the rise in rents. # Le texte dit que les loyers baissent. | Le texte demande une augmentation de salaire.
+- L'arrivée du train est prévue à midi. => Le train doit arriver à midi. = The train is due to arrive at noon. # Le train doit partir à midi. | Le train est arrivé avant midi.
+- La construction du pont dure deux ans. => On construit / le pont / en deux ans. = Building the bridge takes two years.
+- La vente d'alcool aux mineurs est interdite. => On n'a pas le droit de vendre de l'alcool aux mineurs. = Selling alcohol to minors is forbidden. # Les mineurs n'ont pas le droit de vendre. | On vend moins d'alcool aux mineurs.
+- La lecture aide au développement des enfants. => Lire aide les enfants à se développer. = Reading helps children develop. # Les enfants aident à lire. | Les enfants qui se développent ne lisent pas.
+
+@ sy07 | bench | g90 | Who does it? on, or the passive | On, ou la forme passive
+two: La ville a construit un nouveau parc.
+one: Un nouveau parc a été construit par la ville.
+en: The city built a new park.
+why: Put the thing first: a été construit, sont vendus, est fermé. Or, when it does not matter who does it, use on.
+- On a fermé la bibliothèque. => La bibliothèque a été fermée. = The library was closed. # La bibliothèque a fermé la porte. | On n'a pas ouvert la bibliothèque hier.
+- Le français est parlé dans beaucoup de pays. => On parle français dans beaucoup de pays. = French is spoken in many countries. # Beaucoup de pays apprennent le français. | On parle beaucoup de langues en France.
+- Mon voisin a trouvé le chat. => Le chat / a été trouvé / par / mon voisin. = My neighbour found the cat.
+- Ces légumes sont vendus au marché. => On vend ces légumes au marché. = These vegetables are sold at the market. # On achète au marché tous les légumes. | Le marché ne vend plus ces légumes.
+- Une loi interdit les téléphones en classe. => Les téléphones sont interdits en classe par une loi. = A law bans phones in class. # Les téléphones interdisent une loi. | Une loi permet les téléphones en classe.
+
+@ sy08 | group | g32 | How many people? | La plupart, peu, certains
+two: Presque tout le monde a un téléphone.
+one: La plupart des gens ont un téléphone.
+en: Almost everybody has a phone.
+why: Numbers and amounts are easy to change: la moitié = 50 %, la majorité = la plupart, peu de = pas beaucoup de, certains = quelques personnes.
+- Une personne sur deux travaille le samedi. => La moitié des gens travaillent le samedi. = One person in two works on Saturdays. # Deux personnes travaillent le samedi. | La plupart des gens travaillent le samedi.
+- Peu d'élèves mangent à la cafétéria. => Il n'y a pas beaucoup d'élèves qui mangent à la cafétéria. = Few students eat in the cafeteria. # La plupart des élèves mangent à la cafétéria. | Il y a peu de cafétérias pour les élèves.
+- La majorité des parents sont d'accord. => La plupart / des parents / sont / d'accord. = The majority of parents agree.
+- Certains préfèrent le télétravail. => Il y a des gens qui aiment mieux travailler de la maison. = Some people prefer working from home. # Tout le monde préfère le télétravail. | Personne n'aime travailler de la maison.
+- Les trois quarts des clients sont satisfaits. => Une grande partie des clients sont contents. = Three quarters of the customers are satisfied. # Trois clients sont contents. | Une petite partie des clients sont contents.
+
+@ sy09 | mic | g60 | Who says it: selon, d'après | Selon le premier document
+two: « Les devoirs fatiguent les enfants », dit une mère.
+one: Selon une mère, les devoirs fatiguent les enfants.
+en: According to a mother, homework tires children.
+why: In task 3 you report what two people think. No quotation marks: selon, d'après, or il pense que, elle explique que. Then change the words of the idea too.
+- « Les examens sont utiles », dit un professeur. => D'après un professeur, les examens servent à quelque chose. = According to a teacher, exams are useful. # Un professeur demande si les examens sont utiles. | Selon un élève, les examens sont utiles.
+- « Je suis contre les zoos », écrit Marc. => Marc écrit qu'il n'est pas d'accord avec les zoos. = Marc writes that he is against zoos. # Marc écrit qu'il aime les zoos. | Marc écrit contre un zoo dans sa ville.
+- « Le café aide à se réveiller », explique un médecin. => Un médecin / explique que / le café / aide / à se réveiller. = A doctor explains that coffee helps you wake up.
+- « Il faut plus d'autobus la nuit », disent les étudiants. => Les étudiants pensent qu'il n'y a pas assez d'autobus la nuit. = The students say there should be more buses at night. # Les étudiants disent qu'il y a trop d'autobus la nuit. | Les étudiants prennent l'autobus la nuit.
+- « Les animaux aident les personnes seules », dit une infirmière. => Selon une infirmière, avoir un animal fait du bien quand on vit seul. = A nurse says that animals help lonely people. # Selon une infirmière, les animaux doivent vivre seuls. | Une infirmière dit que les personnes seules aident les animaux.
+
+@ sy10 | tag | | Shorter: only the main idea | L'idée principale
+two: Dans les villes, où tout coûte de plus en plus cher, beaucoup de familles ne peuvent plus acheter de maison.
+one: Les maisons en ville sont devenues trop chères pour beaucoup de familles.
+en: Houses in the city have become too expensive for many families.
+why: Leave out examples, numbers and "where" and "when". Ask: what does this person want to say? Then say it in ten words of your own.
+- Chaque matin, je perds presque deux heures dans les bouchons, et j'arrive au bureau déjà épuisé. => Le trajet du matin est long et fatigant. = The morning commute is long and tiring. # Le bureau ouvre deux heures plus tôt. | Le travail au bureau est épuisant.
+- Depuis que ma fille a un chien, elle sort trois fois par jour et elle a rencontré tout le quartier. => Un chien aide à bouger et à connaître des gens. = A dog helps you move and meet people. # Il faut trois personnes pour sortir un chien. | Les chiens n'aiment pas le quartier.
+- À la cantine, un repas sur trois finit à la poubelle, parfois sans être touché. => À la cantine, / on jette / beaucoup trop / de nourriture. = In the cafeteria, far too much food is thrown away.
+- Avec les achats en ligne, je compare les prix la nuit, en pyjama, sans faire la file. => Acheter en ligne est pratique. = Shopping online is practical. # Acheter en ligne coûte plus cher. | Les magasins ferment trop tôt la nuit.
+- Mon fils a appris à compter, à lire et même à dessiner avec des jeux sur sa tablette. => Les jeux sur tablette peuvent aider les enfants à apprendre. = Games on a tablet can help children learn. # Les enfants dessinent mieux sans tablette. | Les tablettes sont interdites aux enfants.

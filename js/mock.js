@@ -1,7 +1,8 @@
 // The full mock test: strict clock for each part, results as NCLC levels, a review that plays the missed clips again,
 // and timed practice of one writing or speaking task. Texts and recordings can be checked (js/feedback.js): mistakes, unclear words and a rough level.
 // Times: listening 35 min, reading 60 min (39 questions each), writing 60 min, speaking 2 + 5:30 (2 to prepare) + 4:30 = 12 min.
-import { thumb } from './art.js';
+import { thumb, topicPicture } from './art.js';
+import { airHtml, airLine, airOn } from './onair.js';
 import { host, examiner } from './host.js';
 import { state, save, today, daysBetween, addDays, dayRec, bump } from './store.js';
 import { C } from './content.js';
@@ -9,13 +10,14 @@ import { speak, stop, playLines, preloadLines, unlock } from './speech.js';
 import { nclc, nclcLabel, nextLevel, levelPlace, MAX, LEVELS, mockScore } from './scoring.js';
 import { $, esc, onLeave, toast, copy, render, fmtTime, niceDay, wc, pick } from './ui.js';
 import { stage } from './path.js';
-import { TASK1, monthThreeGoal, keepFlow } from './v2.js';
+import { TASK1, monthThreeGoal, keepFlow, exampleHtml, simpleHtml, wireSimple, rulesFor, answerHtml, wireAnswers } from './v2.js';
 import { owlHtml } from './owl.js';
 import { fanfare } from './ding.js';
 import * as REC from './recorder.js';
 import { writingPanel, answerPanel } from './feedback.js';
 import { speedHtml } from './say.js';
 import { askEn } from './themes.js';
+import { mockFirst, firstItem, firstBody, firstPicture, hear, playFirst } from './firstear.js';
 
 const view = () => $('#view');
 const each = (s, f) => view().querySelectorAll(s).forEach(f);
@@ -28,9 +30,13 @@ const PART = {
   speaking: { name: 'Speaking', pic: ['mic', 'pink'], ico: '🗣️', mins: 12, what: '3 tasks' },
 };
 const ANSWER_SECS = 30;   // time to answer after each recording. 39 recordings + 39 x 30 s stay inside the 35 minutes.
-const secsFor = (mock, it) => mock.answer?.[it?.lvl] || ANSWER_SECS;      // a test with long recordings has its own times: short after an easy one, longer after a hard one
+const FIRST_SECS = 8;     // after a question whose answers are only heard: you can already answer while you listen
+const secsFor = (mock, it) => (it?.first ? FIRST_SECS : mock.answer?.[it?.lvl] || ANSWER_SECS);      // a test with long recordings has its own times: short after an easy one, longer after a hard one
 const secsText = mock => (mock.answer ? `${Math.min(...Object.values(mock.answer))} to ${Math.max(...Object.values(mock.answer))}` : ANSWER_SECS);
 const mockOf = m => C.mocks.find(x => x.id === m?.mockId);
+// A test starts with four questions whose answers are only heard, like the exam (firstear.js); m.first keeps which ones. A test from before 5.62.0 keeps its own four.
+const listenItems = (m, mock) => { const F = (m?.first || []).map(firstItem); return F.length && F.every(Boolean) ? [...F, ...mock.listening.slice(F.length)] : mock.listening; };
+const itemsOf = (m, mock, sec) => (sec === 'listening' ? listenItems(m, mock) : mock[sec]);
 const isDone = (m, k) => (k === 'writing' ? !!m.wDone : k === 'speaking' ? !!m.sDone : m[k] != null);
 const nextPart = m => ORDER.find(k => !isDone(m, k)) || null;
 let recordAnswer = () => { };
@@ -97,7 +103,7 @@ export function screenMock() {
   render('Mock test', `${top}
     <section class="group" style="margin-top:28px"><h3>Practise one task with the clock</h3>${timedRows()}</section>
     ${past.length ? `<section class="group"><h3>Past mocks</h3><ul class="rows list">${past.map(([id, m]) => `<li data-k="mock"><a class="zrow" href="#/mockresult/${id}"><span class="thumb">${thumb('exam', 'red')}</span><span class="grow">${esc(mockOf(m).name)}, ${niceDay(m.date)}<span class="small muted sub">${ORDER.map(k => `${PART[k].name} ${m[k] != null ? nclcLabel(level(m, k)) : 'none'}`).join(', ')}</span></span></a></li>`).join('')}</ul></section>` : ''}`, { back: '#/practice', tab: 'practice' });
-  const begin = (whole, mockId = pickMock().mock.id) => { const id = 'A' + Date.now().toString(36); state.mocks[id] = { mockId, date: today(), at: Date.now() }; if (whole) state.mocks[id].whole = true; save(); return id; };
+  const begin = (whole, mockId = pickMock().mock.id) => { const id = 'A' + Date.now().toString(36); const first = mockFirst(Object.values(state.mocks).flatMap(m => m.first || [])); state.mocks[id] = { mockId, date: today(), at: Date.now(), ...(first.length === 4 ? { first } : {}) }; if (whole) state.mocks[id].whole = true; save(); return id; };
   if ($('#newMock')) $('#newMock').onclick = () => { begin(false); screenMock(); };
   if ($('#whole')) $('#whole').onclick = () => { if (aid) { state.mocks[aid].whole = true; save(); } location.hash = `#/mockstart/${aid || begin(true)}/listening`; };
   each('[data-mock]', b => b.onclick = () => { const m = Object.values(state.mocks).find(x => x.mockId === b.dataset.mock && openNow(x)); if (m) { m.at = Date.now(); save(); } else begin(false, b.dataset.mock); screenMock(); scrollTo(0, 0); });
@@ -105,7 +111,7 @@ export function screenMock() {
 
 // ================= Before a part =================
 const RULES = {
-  listening: ['The recordings start by themselves and play once.', `The question comes after the recording. You then have SECS seconds to answer.`, 'You cannot go back.'],
+  listening: ['The recordings start by themselves and play once.', 'FIRST', `After that, the question comes after the recording. You then have SECS seconds to answer.`, 'You cannot go back.'],
   reading: ['You choose the order. You can go back and change an answer until the time is up.', 'A wrong answer costs nothing, so answer every question.'],
   writing: ['One clock for all three texts. You decide how to share the time.', 'Stay inside the number of words for each text.', 'When the time is up, your texts are handed in as they are.'],
   speaking: ['Task 1 lasts 2 minutes. Task 2 gives you 2 minutes to prepare and 3 min 30 s to talk. Task 3 lasts 4 min 30 s.', 'Each task starts by itself, and your answers are recorded. The recordings stay on this device.', 'With headphones, the examiner is not in your recording.'],
@@ -113,7 +119,7 @@ const RULES = {
 export function screenMockStart(aid, sec) {
   const m = state.mocks[aid], mock = mockOf(m); if (!mock || !PART[sec] || isDone(m, sec)) { location.hash = '#/mock'; return; }
   const p = PART[sec];
-  render(p.name, `<section class="lead"><h2>${p.mins} minutes, ${p.what}</h2><ul class="rules">${RULES[sec].map(x => `<li>${x.replace('SECS', secsText(mock))}</li>`).join('')}<li>The clock does not stop, even if you close the app.</li></ul></section>
+  render(p.name, `<section class="lead"><h2>${p.mins} minutes, ${p.what}</h2><ul class="rules">${RULES[sec].map(x => (x === 'FIRST' ? (m.first ? 'The first four have no written answers. You hear A, B, C and D, and you can answer while you listen.' : '') : x.replace('SECS', secsText(mock)))).filter(Boolean).map(x => `<li>${x}</li>`).join('')}<li>The clock does not stop, even if you close the app.</li></ul></section>
     ${sec === 'listening' ? '<button class="wide" id="snd">🔊 Check the sound first</button><p class="small muted center">Take headphones if you can. On an iPhone, turn silent mode off.</p>' : ''}
     ${sec === 'speaking' ? `<button class="wide" id="cp">📋 Do it with Claude instead</button><p class="small muted center">This copies the three tasks. Paste them in a voice chat and Claude plays the examiner.</p>` : ''}
     <button class="primary wide startbtn" id="go">Start the ${p.mins} minutes</button>`, HUB);
@@ -146,21 +152,21 @@ export function screenMockRun() {
   const A = run(), m = A && state.mocks[A.aid], mock = mockOf(m);
   if (!mock) { state.activeMock = null; save(); location.hash = '#/mock'; return; }
   onLeave(stop); keepAwake();
-  ({ listening: runListening, reading: runReading, writing: runWriting, speaking: runSpeaking })[A.section](mock);
+  ({ listening: runListening, reading: runReading, writing: runWriting, speaking: runSpeaking })[A.section](mock, m);
 }
 function closeQuestions(sec, items) {
   closePart(sec, (A, m) => {
     const ans = items.map((_, k) => A.answers[k] ?? null);
     m[sec] = mockScore(items, ans); m[sec[0] + 'Ans'] = ans;
     // Wrong mock answers go to the mistake notebook; mock answers don't count as practice.
-    items.forEach((it, k) => { if (ans[k] != null && ans[k] !== it.a) { const had = state.done[it.id]; recordAnswer(it, false, 'mock'); if (had) state.done[it.id] = had; else delete state.done[it.id]; } });
+    items.forEach((it, k) => { if (!it.first && ans[k] != null && ans[k] !== it.a) { const had = state.done[it.id]; recordAnswer(it, false, 'mock'); if (had) state.done[it.id] = had; else delete state.done[it.id]; } });
   });
 }
 const endLink = '<p class="center small"><button class="ghost small" id="end">End this part now</button></p>';
 const choices = (it, sel) => `<div class="choices">${it.ch.map((c, k) => `<button class="choice ${k === sel ? 'sel' : ''}" data-ch="${k}" lang="fr">${'ABCD'[k]}. ${esc(c)}</button>`).join('')}</div>`;
 
-function runListening(mock) {
-  const items = mock.listening; let wait = null, over = false;
+function runListening(mock, m) {
+  const items = listenItems(m, mock); let wait = null, over = false;
   const finish = () => { if (over) return; over = true; clearTimeout(wait); T.off(); Q.off(); closeQuestions('listening', items); };
   const adv = () => { const A = run(); if (!A || over) return; stop(); clearTimeout(wait); A.answers[A.idx] = A.pick ?? null; A.pick = null; A.idx++; A.played = false; A.qEnd = 0; save(); draw(); };
   const draw = () => {
@@ -168,19 +174,35 @@ function runListening(mock) {
     const it = items[A.idx], n = A.idx; preloadLines(it); preloadLines(items[n + 1]);
     if (A.played && !A.qEnd) { A.qEnd = Date.now() + secsFor(mock, it) * 1000; save(); }      // the app was closed during the recording
     const h = head(`Question ${n + 1} of 39`);
+    if (it.first) return first(it, n, h);
     if (!A.played) {
-      render('Listening', `${h}<section class="learncard center" id="now"><div class="big" id="st">${live ? 'Get ready' : 'The test is waiting'}</div><p class="muted">The question comes after the recording.</p>${live ? '' : '<button class="primary wide" id="play">▶ Go on</button>'}</section>${endLink}`, NOBACK);
+      render('Listening', `${h}<section id="now">${airHtml(it, { mode: 'once' })}<h2 class="center" id="st">${live ? 'Get ready' : 'The test is waiting'}</h2><p class="muted center">${live ? '' : 'Press the round button to go on. '}The question comes after the recording.</p></section>${endLink}`, NOBACK);
       const go = async () => {
-        const B = run(); if (!B || B.idx !== n || over) return; live = true; B.played = true; save(); if ($('#st')) { $('#st').textContent = 'Listen'; $('#now').classList.add('on'); } if ($('#play')) $('#play').remove();
-        if (await playLines(it, 0, it.lines.length - 1, { rate: 1, real: true }) === false) return;
+        const B = run(); clearTimeout(wait); if (!B || B.idx !== n || B.played || over) return; live = true; B.played = true; save(); if ($('#st')) { $('#st').textContent = 'Listen'; $('#now').classList.add('on'); $('#play').disabled = true; airOn(it, true); }
+        if (await playLines(it, 0, it.lines.length - 1, { rate: 1, real: true, onLine: i => airLine(it, i, 1) }) === false) return;
         const D = run(); if (!D || D.idx !== n || over || !$('#now')) return; D.qEnd = Date.now() + secsFor(mock, it) * 1000; save(); draw();
       };
-      if (live) wait = setTimeout(go, 1800); else $('#play').onclick = () => { unlock(); go(); };
+      $('#play').onclick = () => { unlock(); go(); }; if (live) wait = setTimeout(go, 1800);
     } else {
       render('Listening', `${h}<h2 class="zq" lang="fr">${esc(it.q)}</h2>${choices(it, A.pick)}
         <div class="navrow"><button class="primary grow" id="nx">${A.pick == null ? 'Go on without an answer' : 'Next question'} ${timer('qt')}</button></div>${endLink}`, NOBACK);
       each('[data-ch]', b => b.onclick = () => { live = true; const B = run(); B.pick = +b.dataset.ch; save(); each('[data-ch]', x => x.classList.toggle('sel', x === b)); $('#nx').firstChild.data = 'Next question '; });
       $('#nx').onclick = () => { live = true; adv(); }; Q.now();
+    }
+    $('#end').onclick = () => { if (confirm('End this part? Questions without an answer count as wrong.')) finish(); }; T.now();
+  };
+  // Only heard: the picture or the two people, and four letters. You can pick one while you listen; the short time to answer starts when it is over.
+  const first = (it, n, h) => {
+    const A = run(), x = it.first;
+    render('Listening', `${h}${firstBody(x, A.played, `<h2 class="zq" lang="fr">${x.air ? 'Quelle est la bonne réponse ?' : esc(it.q)}</h2>${live || A.played ? '' : '<p class="muted">The test is waiting. Press the round button to go on.</p>'}`)}<div class="navrow"><button class="primary grow" id="nx" ${A.played ? '' : 'disabled'}><span>${A.pick == null && A.played ? 'Go on without an answer' : 'Next question'}</span> ${A.played ? timer('qt') : ''}</button></div>${endLink}`, NOBACK);
+    each('[data-ch]', b => { b.classList.toggle('sel', +b.dataset.ch === A.pick); b.onclick = () => { const B = run(); if (!B) return; live = true; B.pick = +b.dataset.ch; save(); each('[data-ch]', y => y.classList.toggle('sel', y === b)); $('#nx').firstChild.textContent = 'Next question'; }; });
+    $('#nx').onclick = () => { live = true; adv(); };
+    if (A.played) Q.now(); else {
+      const go = async () => {
+        const B = run(); clearTimeout(wait); if (!B || B.idx !== n || B.played || over) return; live = true; B.played = true; save(); if (await hear(x, { real: true, once: true }) === false) return;
+        const D = run(); if (!D || D.idx !== n || over) return; D.qEnd = Date.now() + secsFor(mock, it) * 1000; save(); draw();
+      };
+      $('#play').onclick = () => { unlock(); go(); }; if (live) wait = setTimeout(go, 1500);
     }
     $('#end').onclick = () => { if (confirm('End this part? Questions without an answer count as wrong.')) finish(); }; T.now();
   };
@@ -313,7 +335,7 @@ export function screenMockResult(aid) {
 
 export function screenMockReview(aid, sec) {
   const m = state.mocks[aid], mock = mockOf(m); if (!mock || m[sec] == null || !['listening', 'reading'].includes(sec)) { location.hash = '#/mock'; return; }
-  const items = mock[sec], ans = m[sec[0] + 'Ans'] || [], L = sec === 'listening', score = m[sec], up = nextLevel(sec, score);
+  const items = itemsOf(m, mock, sec), ans = m[sec[0] + 'Ans'] || [], L = sec === 'listening', score = m[sec], up = nextLevel(sec, score);
   const ok = k => ans[k] === items[k].a, miss = items.map((_, k) => k).filter(k => !ok(k)), nx = nextPart(m);
   const open = new Set(items.map((_, k) => k).filter(ok)), tried = {}, shown = new Set(); let all = !miss.length, playing = -1, chain = false;
   const card = k => {
@@ -324,14 +346,14 @@ export function screenMockReview(aid, sec) {
       : `<div class="text tapfr" lang="fr">${done && ev ? esc(it.text).replace(esc(ev), `<mark class="ev">${esc(ev)}</mark>`) : esc(it.text)}</div>`;
     return `<section class="card rv" data-card="${k}"><div class="spread"><b>Question ${k + 1} ${ok(k) ? '<span class="ok">right</span>' : mine == null ? '<span class="bad">no answer</span>' : '<span class="bad">missed</span>'}</b><span class="chip">${it.lvl}</span></div>
       ${L ? `<div class="row hearrow"><button class="primary" data-play="${k}">${playing === k ? '■ Stop' : '▶ Listen again'}</button><button data-slow="${k}">🐢 Slower</button></div>` : text}
-      <p class="rvq" lang="fr"><b>${esc(it.q)}</b></p><div class="choices">${ch}</div>
+      ${it.first ? firstPicture(it.first) : ''}<p class="rvq" lang="fr"><b>${esc(it.q)}</b></p><div class="choices">${ch}</div>
       ${L ? text : ''}${done ? '' : `<div class="row">${L && !shown.has(k) ? `<button class="small" data-words="${k}">Show the words</button>` : ''}<button class="small" data-open="${k}">Show the answer</button></div>`}</section>`;
   };
   const byLevel = LEVELS.map(l => { const I = items.map((it, k) => [it, k]).filter(([it]) => it.lvl === l); return `<div><b>${I.filter(([, k]) => ok(k)).length}/${I.length}</b><span>${l}</span></div>`; }).join('');
   const redraw = k => { const el = view().querySelector(`[data-card="${k}"]`); if (el) { el.outerHTML = card(k); wire(view().querySelector(`[data-card="${k}"]`)); } };
   const mark = (k, i) => each('[data-ln]', el => el.classList.toggle('now', el.dataset.ln === `${k}.${i}`));
   const label = () => { each('[data-play]', b => { const on = +b.dataset.play === playing; b.textContent = on ? '■ Stop' : '▶ Listen again'; }); const b = $('#chain'); if (b) b.classList.toggle('playing', chain), b.textContent = chain ? '■ Stop' : '▶ Play all the ones I missed'; };
-  const play = async (k, rate = 1, from = 0, to = 99) => { playing = k; label(); const r = await playLines(items[k], from, Math.min(to, items[k].lines.length - 1), { rate, onLine: i => mark(k, i) }); if (r !== false) { playing = -1; label(); } return r; };
+  const play = async (k, rate = 1, from = 0, to = 99) => { playing = k; label(); const z = Math.min(to, items[k].lines.length - 1), o = { rate, onLine: i => mark(k, i) }, r = await (items[k].first ? playFirst(items[k], from, z, o) : playLines(items[k], from, z, o)); if (r !== false) { playing = -1; label(); } return r; };
   const halt = () => { chain = false; stop(); playing = -1; mark(-1, -1); label(); };
   const wire = root => {
     const on = (s, f) => root.querySelectorAll(`[data-${s}]`).forEach(b => b.onclick = () => f(...b.dataset[s].split('.').map(Number)));
@@ -357,6 +379,7 @@ export function screenMockReview(aid, sec) {
 
 // Writing and speaking: look at your own work, check it yourself, and add a mark somebody else gave you.
 const SPEAK_CHECK = [['I talked for most of the 2 minutes', 'I spoke about family, work and free time', 'I used full sentences'], ['I said “vous” all the time (“tu” if the examiner played a friend)', 'I asked at least 8 questions', 'I asked them in different ways (est-ce que, combien, à quelle heure…)'], ['I said clearly what I think', 'I gave at least 2 reasons and an example', 'I used linking words: d\'abord, ensuite, mais, donc', 'I ended with a short conclusion']];
+const AFTER = 'Short and simple on purpose. Take what you like, and say it your own way next time.';
 const checks = L => L.map(c => `<label class="check"><input type="checkbox"> <span>${esc(c)}</span></label>`).join('');
 async function fillRecordings(max = [], onMark = keepFlow) {
   const urls = []; onLeave(() => urls.forEach(u => URL.revokeObjectURL(u))); const boxes = [...view().querySelectorAll('[data-rec]')]; if (!boxes.length) return;
@@ -374,12 +397,13 @@ export function screenMockScore(aid, sec) {
   const W = sec === 'writing', T = mock[sec], nx = nextPart(m), texts = m.wTexts || ['', '', ''];
   render(`${PART[sec].name} result`, `<section class="lead"><h2>${W ? 'Read your texts again' : 'Listen to yourself'}</h2><p>${W ? 'The app can show your mistakes, a corrected version and a rough level.' : 'The app can show which words were unclear, and a rough level for how smoothly you talk.'} For a real mark, ask a teacher or Claude.</p>${W ? '' : speedHtml({ voice: false })}</section>
     ${T.map((t, k) => `<section class="card"><b>Task ${k + 1}</b>${W ? ` <span class="chip">${t.min} to ${t.max} words</span>` : ''}<p style="margin:6px 0" class="tapfr" lang="fr">${esc(t.fr)}</p><p class="small muted">${esc(t.en)}</p>
-      ${W ? `<div class="text tapfr" lang="fr" style="white-space:pre-wrap">${esc(texts[k]) || '<span lang="en" class="muted">You wrote nothing here.</span>'}</div><div class="${wordCls(wc(texts[k]), t)}">${words(wc(texts[k]), t)}</div><div data-w="${k}" style="margin-top:10px"></div>` : `<div data-rec="${esc(m.sRecs?.[k] || '')}"></div>`}
-      <details class="small" style="margin-top:8px"><summary>Check it yourself</summary>${checks(W ? C.writing.checklist[t.task] : SPEAK_CHECK[k])}</details></section>`).join('')}
+      ${W ? `<div class="text tapfr" lang="fr" style="white-space:pre-wrap">${esc(texts[k]) || '<span lang="en" class="muted">You wrote nothing here.</span>'}</div><div class="${wordCls(wc(texts[k]), t)}">${words(wc(texts[k]), t)}</div>${texts[k] ? rulesFor(texts[k], { ...t, id: t.task }, { fr: t.fr }, { counted: true }) : ''}<div data-w="${k}" style="margin-top:10px"></div>` : `<div data-rec="${esc(m.sRecs?.[k] || '')}"></div>`}
+      <details class="small" style="margin-top:8px"><summary>Check it yourself</summary>${checks(W ? C.writing.checklist[t.task] : SPEAK_CHECK[k])}</details>${answerHtml(`m${/\d+$/.exec(mock.id)} ${W ? 'w' : 's'}${k + 1}`, AFTER)}</section>`).join('')}
     ${W ? '<button class="wide" id="cp">📋 Copy my texts for Claude</button>' : ''}
     <section class="card" style="margin-top:12px"><div id="rough"></div><label>Mark out of 20, from a teacher or Claude<input type="number" id="sc" min="0" max="20" step="1" inputmode="numeric" value="${m[sec] ?? ''}"></label>
       <p class="small muted">NCLC 5 needs 6, NCLC 7 needs 10.${W ? '' : ' Claude can only mark your speaking if you do the tasks in a voice chat.'}</p><button class="primary wide" id="sv">Save the mark</button></section>
     <div class="row">${nx ? `<a class="btn grow" href="#/mockstart/${aid}/${nx}">Next part: ${PART[nx].name}</a>` : ''}<a class="btn grow" href="#/mockresult/${aid}">All my levels</a></div>`, HUB);
+  wireAnswers();
   if (W) $('#cp').onclick = () => copy(`Please mark my TCF Canada writing mock out of 20 (TCF criteria) and list my main mistakes in simple English.\n\n` + T.map((t, k) => `TASK ${k + 1} (${t.min}-${t.max} words): ${t.fr}\nMY ANSWER (${wc(texts[k])} words):\n${texts[k]}`).join('\n\n'));
   // The rough levels of the three answers together: a suggestion, which the learner may put in the box.
   const marks = []; let app = null; const suggest = (v, k) => { if (!v) return; marks[k] = v; const L = marks.filter(Boolean), avg = Math.round(L.reduce((a, b) => a + b, 0) / L.length), box = $('#rough'); if (!box) return;
@@ -426,8 +450,8 @@ function timedWriting(id) {
   let p = R ? task.prompts.find(x => x.id === R.prompt) : pick(fresh.length ? fresh : task.prompts);
   const keep = () => localStorage.setItem(TK, JSON.stringify(R));
   const intro = () => {
-    render(task.short, `<section class="lead"><h2>${mins} minutes, ${task.min} to ${task.max} words</h2><p>The exam gives 60 minutes for three texts. ${mins} minutes is a good share for this one.</p></section>
-      <section class="learncard"><p class="spq tapfr" lang="fr">${esc(p.fr)}</p><details class="small"><summary>What does it mean?</summary><p>${esc(p.en)}</p></details></section>
+    render(task.short, `<div class="wpic low">${topicPicture(p.id)}</div><section class="lead"><h2>${mins} minutes, ${task.min} to ${task.max} words</h2><p>The exam gives 60 minutes for three texts. ${mins} minutes is a good share for this one.</p></section>
+      <section class="taskbox"><p class="spq tapfr" lang="fr">${esc(p.fr)}</p><details class="small"><summary>What does it mean?</summary><p>${esc(p.en)}</p></details></section>
       <div class="navrow"><button id="ot">Another topic</button><button class="primary grow" id="go">Start the ${mins} minutes</button></div>`, HUB);
     $('#ot').onclick = () => { const L = task.prompts; p = L[(L.indexOf(p) + 1) % L.length]; intro(); };
     $('#go').onclick = () => { R = { task: id, prompt: p.id, text: '', end: Date.now() + mins * 60000 }; keep(); write(); };
@@ -445,9 +469,10 @@ function timedWriting(id) {
   const after = (text, late) => {
     const n = wc(text), model = (C.v2['writing-templates']?.templates || []).find(t => t.task === id && t.model);
     render(task.short, `<section class="lead"><h2>${late ? 'Time is up' : 'Done in time'}</h2><p class="${wordCls(n, task)}" style="font-size:1rem">${words(n, task)}</p></section>
-      ${n ? `<div class="text tapfr" lang="fr" style="white-space:pre-wrap">${esc(text)}</div>` : ''}<div id="chk" style="margin-top:12px"></div><section class="card" style="margin-top:12px"><b>Check it yourself</b>${checks(C.writing.checklist[id])}</section>
+      ${n ? `<div class="text tapfr" lang="fr" style="white-space:pre-wrap">${esc(text)}</div>${rulesFor(text, task, p, { counted: true })}` : ''}<div id="chk" style="margin-top:12px"></div><section class="card" style="margin-top:12px"><b>Check it yourself</b>${checks(C.writing.checklist[id])}</section>
+      ${exampleHtml(p.id) ? `<details class="card"><summary>A simple example for this topic</summary>${simpleHtml(p.id)}</details><details class="card"><summary>A richer example</summary>${exampleHtml(p.id)}</details>` : ''}
       ${model ? `<details class="card"><summary>See how a text like this can look</summary><p class="tapfr" lang="fr">${esc(model.model)}</p></details>` : ''}
-      ${n ? '<button class="wide" id="cp">📋 Copy it for Claude to correct</button>' : ''}<a class="btn primary wide startbtn" href="#/mock" style="margin-top:10px">Finish</a>`, HUB);
+      ${n ? '<button class="wide" id="cp">📋 Copy it for Claude to correct</button>' : ''}<a class="btn primary wide startbtn" href="#/mock" style="margin-top:10px">Finish</a>`, HUB); wireSimple();
     if (n > 2) writingPanel($('#chk'), { text: () => text, task, onMark: l => { const w = state.writings[state.writings.length - 1]; if (l && w?.text === text && !w.mark) { w.mark = l.mark; w.lvl = l.level.join(' to '); save(); } } });
     if ($('#cp')) $('#cp').onclick = () => copy(`Please correct my TCF Canada writing (task ${id[1]}) in simple English. Show each mistake, the right form and one short reason. Then give a mark out of 20.\n\nTask: ${p.fr}\n\nMy text (${n} words, ${mins} minutes):\n${text}`);
   };
@@ -470,8 +495,8 @@ function timedSpeaking(n, theme) {          // theme: only the questions of this
   const after = () => {
     exam(false); bump('speaking'); dayRec(); save();
     render(`Speaking ${n}`, `<section class="lead"><h2>Listen to yourself</h2><p>Listen once. Then check which words were clear.</p></section><section class="card"><p class="tapfr" lang="fr">${esc(t.fr)}</p><div data-rec="${esc(recId)}"></div>${speedHtml({ voice: false })}</section>
-      <section class="card"><b>Check it yourself</b>${checks(SPEAK_CHECK[n - 1])}</section><div class="navrow"><button id="again">Try again</button><a class="btn primary grow" href="#/mock">Finish</a></div>`, HUB);
-    fillRecordings([phases[phases.length - 1].secs]); $('#again').onclick = intro;
+      <section class="card"><b>Check it yourself</b>${checks(SPEAK_CHECK[n - 1])}</section>${answerHtml(n === 3 ? t.fr : n === 2 ? `role ${ROLE.findIndex(r => r[0] === t.fr) + 1}` : 'm1 s1', AFTER)}<div class="navrow"><button id="again">Try again</button><a class="btn primary grow" href="#/mock">Finish</a></div>`, HUB);
+    fillRecordings([phases[phases.length - 1].secs]); wireAnswers(); $('#again').onclick = intro;
   };
   onLeave(stop); intro();
 }

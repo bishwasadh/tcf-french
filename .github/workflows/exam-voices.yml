@@ -13,7 +13,7 @@ jobs:
     timeout-minutes: 350
     strategy:
       fail-fast: false
-      max-parallel: 4        # 20 free computers in all: a release of the app needs one too
+      max-parallel: 10        # 20 free computers in all: a release of the app needs one too
       matrix:
         part: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
     steps:
@@ -22,6 +22,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
       - run: |
+          which ffmpeg || (sudo apt-get update -q && sudo apt-get install -qy ffmpeg)
           pip install -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
           pip install -q voxcpm soundfile numpy num2words sherpa-onnx
           mkdir -p "$RUNNER_TEMP/asr" && curl -sfL https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-turbo.tar.bz2 | tar xj --strip-components 1 -C "$RUNNER_TEMP/asr"

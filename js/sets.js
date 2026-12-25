@@ -16,6 +16,7 @@ export const initSets = o => { learn = o.learn; };
 export const SIZE = 8;
 const FACE = { co01: ['talk', 'leaf'], co02: ['clock', 'sun'], co03: ['steth', 'teal'], co04: ['heart', 'pink'], co05: ['family', 'sun'], co06: ['armchair', 'blue'], co07: ['soup', 'red'], co08: ['dress', 'sun'], co09: ['forest', 'sand'], co10: ['cow', 'leaf'], co11: ['city', 'sun'], co12: ['plane', 'blue'], co13: ['worker', 'blue'], co14: ['money', 'sand'], co15: ['school', 'sun'], co16: ['laptop', 'pink'], co17: ['guitar', 'teal'], co18: ['vote', 'leaf'], co19: ['planet', 'sand'], co20: ['bubble', 'blue'], co21: ['hand', 'teal'], co22: ['target', 'leaf'], co23: ['look', 'sun'], co24: ['ruler', 'blue'], co25: ['cone', 'sand'], co26: ['news', 'sand'], co27: ['women', 'teal'], co28: ['look', 'pink'], co29: ['list', 'blue'], co30: ['news', 'leaf'], verbs: ['talk', 'teal'], basics: ['wave', 'sun'], daily: ['bags', 'teal'], work: ['worker', 'teal'], housing: ['key', 'teal'], health: ['pharm', 'leaf'], travel: ['bus', 'teal'] };
 const face = id => FACE[id] || ['exam', 'teal'];
+export { face as listFace };
 export const coreLists = () => C.v2['core-words']?.packs || [];
 // The other lists that are open to everybody. Words of a lesson or a theme are learned there.
 const otherLists = () => C.packs.filter(p => !coreLists().some(x => x.id === p.id) && !['zero', 'middle', 'theme'].includes(p.id));

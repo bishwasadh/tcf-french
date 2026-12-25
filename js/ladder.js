@@ -13,10 +13,11 @@ import { lessonDone } from './learn.js';
 import { fromZero, stage } from './path.js';
 import { finishHtml } from './road.js';
 import { icon } from './icons.js';
-import { stopPic, mark as tick, fin } from './social.js';
+import { stopPic, mark as tick, fin, art } from './social.js';
 import { stopPicture } from './art.js';
 import { ding, hush } from './ding.js';
 import { airHtml, airLine, airOn, firstFace } from './onair.js';
+import { firstSets, firstDone } from './firstear.js';
 import { dress } from './host.js';
 
 const view = () => $('#view');
@@ -70,6 +71,8 @@ const STEP = ['Slow', 'Normal', 'Once only'];
 const rungs = at => `<ol class="rungs" aria-label="Step ${at + 1} of 3">${STEP.map((n, k) => `<li class="${k < at ? 'ok' : k === at ? 'on' : ''}">${n}</li>`).join('')}</ol>`;
 
 // ---------- The list ----------
+// The exam starts with questions whose answers are only heard (firstear.js). They have their own page, and its line stands here, among the listening questions and on the exam page.
+export const firstRow = () => (firstSets().length ? `<ul class="rows"><li data-k="listening"><a class="zrow" href="#/firstear">${art('ear', 'pink')}<span class="grow">The first questions of the exam<span class="small muted sub">${firstDone() ? `${firstDone()} of ${firstSets().length} sets done` : 'Pictures and short questions, with answers you only hear'}</span></span></a></li></ul>` : '');
 const LEVEL = { A1: 'First steps', A2: 'Everyday life', B1: 'Longer talks', B2: 'News and opinions' };
 function screenList() {
   const L = climbs(), n = nextClimb() || L.find(c => !state.zero[c.id]);
@@ -77,6 +80,7 @@ function screenList() {
     return `<li data-k="listening"><a class="zrow" href="#/ladder/${c.id}">${stopPic({ kind: 'listen', id: c.id }, tick(d))}<span class="grow">${esc(c.title)}<span class="small muted sub">${d ? `${d.right} of ${d.of} right` : `<span lang="fr">${esc(c.fr)}</span>`}</span></span></a></li>`; };
   render('Listening, step by step', `<div class="unitcover">${stopPicture({ kind: 'listen', id: (n || L[0]).id }, { foot: true })}</div><section class="lead"><h2>${climbsDone() ? `${climbsDone()} of ${L.length} done` : 'Slow, then normal, then once only'}</h2><p>In the exam you hear each recording one time. Here you get there in three steps, about 5 minutes at a time.</p></section>
     ${n ? `<a class="btn primary wide startbtn" href="#/ladder/${n.id}">${climbsDone() ? 'Next' : 'Start'}: ${esc(n.title)}</a>` : ''}
+    ${firstRow()}
     ${Object.keys(LEVEL).map(lv => { const M = L.filter(c => c.lvl === lv); return M.length ? `<section class="group ladlist"><h3>${LEVEL[lv]} <span class="muted">${lv}, ${M.filter(c => state.zero[c.id]).length} of ${M.length}</span></h3><ul class="rows list">${M.map(row).join('')}</ul></section>` : ''; }).join('')}`, { back: '#/practice', tab: 'practice' });
 }
 

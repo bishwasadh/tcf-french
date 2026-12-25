@@ -27,17 +27,22 @@ import { screenTricky } from './tricky.js';
 import { initMock, screenMock, screenMockStart, screenMockRun, screenMockResult, screenMockReview, screenMockScore, screenTimed } from './mock.js';
 import { screenExam, sampleLinks } from './exam.js';
 import { screenAsk, askSets, asked } from './ask.js';
-import { initLadder, screenLadder, climbs, climbsDone, climbToday, nextClimb, whoHtml, SLOW_STEP } from './ladder.js';
+import { initLadder, screenLadder, climbs, climbsDone, climbToday, nextClimb, whoHtml, firstRow, SLOW_STEP } from './ladder.js';
 import { screenTheme, themes, themesDone, nextTheme, themeToday } from './themes.js';
 import { initKeys, keysHelp } from './keys.js';
+import { firstToday, nextFirst, firstDone, screenFirstear } from './firstear.js';
+import { screenExamFr, nextFr, frToday, frDone } from './examfr.js';
+import { screenJoin, joins, joinsDone, nextJoin, joinToday } from './join.js';
+import { screenRepair, repairs, repairsDone, nextRepair, repairToday } from './repair.js';
 import { initReadsteps, screenReadsteps, readsteps, readstepsDone, nextReadstep, readstepToday } from './readsteps.js';
 import { initLong, screenLong, longTexts, longDone, nextLong, longToday } from './long.js';
-import { initSets, screenSets, setsDone, allSets, nextSet } from './sets.js';
+import { initSets, screenSets, setsDone, allSets, nextSet, listFace } from './sets.js';
 import { screenWrite, guides, guidesDone, nextGuide, guideToday, guideRows } from './write.js';
 import { initRecordings, screenRecordings, recordings, recordingsDone, nextRecording, recordingToday } from './recordings.js';
 import { screenAbout, abouts, aboutsDone, nextAbout, aboutToday } from './about.js';
 import { screenOpinion, opinions, opinionsDone, nextOpinion, opinionToday } from './opinion.js';
-import { screenVerbs, verbs, verbsStarted } from './verbs.js';
+import { screenVerbs, verbs, verbsStarted, nextVerb, verbToday, verbTitle } from './verbs.js';
+import { screenTyping, initTyping, typingDone, LESSONS as TYPING } from './typing.js';
 import { initSearch, screenSearch, screenDictionary, screenWord } from './search.js';
 import { pronHtml, neHtml, speedHtml, showPace, speakPanel, wordByWord, wireWords } from './say.js';
 import { initIcons } from './icons.js';
@@ -46,14 +51,14 @@ import { screenHome, screenUnit, countWords, stopsOn, cityHtml, lights, DAY } fr
 import { ding } from './ding.js';
 import { turnPage, streakUp, swapLook } from './motion.js';
 import { picture, deckPicture, stopPicture, wordCard, wordArt, topicThumb, object, TINT } from './art.js';
-import { art, nums, wordWall, wireWall, stopPic, pic, lazyArt, wordBar, fillBar } from './social.js';
+import { art, nums, wordWall, wireWall, stopPic, pic, lazyArt, wordBar, fillBar, mark } from './social.js';
 import { host } from './host.js';
 import { stage, fromZero, zeroLessons, zeroDone, nextZero, a1Done, NEED, practicePool } from './path.js';
 import { airHtml, airLine, airOn } from './onair.js';
 import { paperHtml } from './papers.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, TIPS, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.53.0';
+const VERSION = '5.73.0';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -85,10 +90,13 @@ function planFor(day = today()) {
   };
   // After the beginner course: one everyday lesson a day (middle.js) until all of them are done.
   const mid = () => { const m = nextMiddle(); if (fromZero() && (m || middleToday())) add('middle', '🏙️', m && !middleToday() ? 'Lesson: ' + m.title : 'Everyday lesson', 15, m && !middleToday() ? '#/middle/' + m.id : '#/middle', null, '', middleToday()); const s = fromZero() && !chapterToday() && chapterDue(); if (s || (fromZero() && chapterToday())) add('story', '📕', s ? 'Story: ' + s.title : 'Story', 8, s ? '#/story/' + s.id : '#/story', null, '', chapterToday()); };
-  // Listening starts with one step-by-step set a day (ladder.js), as long as there are new ones; its three questions count.
-  const listenNow = name => { const n = !climbToday() && nextClimb(); const r = !n && stage() === 2 && !recordingToday() && nextRecording(); return n ? ['Step by step: ' + n.title, 10, '#/ladder/' + n.id] : r ? ['Long recording: ' + r.title_en, 12, '#/recordings/' + r.id] : [name, 15, '#/listening']; };      // then the long recordings (recordings.js)
+  // Listening starts with one step-by-step set a day (ladder.js), as long as there are new ones; its three questions count. Every third day it is a set of the first questions of the exam (firstear.js).
+  const listenNow = name => { const f = !climbToday() && !firstToday() && firstDone() * 2 < climbsDone() && nextFirst(); if (f) return ['First questions: ' + f.title, 8, '#/firstear/' + f.id]; const n = !climbToday() && !firstToday() && nextClimb(); const r = !n && stage() === 2 && !recordingToday() && nextRecording(); return n ? ['Step by step: ' + n.title, 10, '#/ladder/' + n.id] : r ? ['Long recording: ' + r.title_en, 12, '#/recordings/' + r.id] : [name, 15, '#/listening']; };      // then the long recordings (recordings.js)
+  const examFr = () => !readstepToday() && !frToday() && frDone() * 3 < readstepsDone() && nextFr();      // after every third way of reading: what the instructions of the exam say (examfr.js)
   const cards = () => add('words', '🃏', 'Word cards', Math.min(25, Math.max(5, Math.round(wordsLeft * .5))), '#/words', null, '', wordsLeft === 0);      // about half a minute for each card
   const talkNow = lvl => { const t = !talkToday() && nextTalk(lvl); if (t || talkToday()) add('talk', '💬', t ? 'Ask and get answers: ' + t.title : 'Ask and get answers', 8, t ? '#/talk/' + t.id : '#/talk', null, '', talkToday()); };      // speaking task 2, one talk a day (talks.js)
+  const verbNow = () => { const n = !verbToday() && nextVerb(); if (verbs().length && (n || verbToday())) add('verb', '📐', n ? `Verb: ${verbTitle(n)}` : 'Verbs', 4, n ? `#/verb/${n.v.id}/${n.t}` : '#/verbs', null, '', verbToday()); };      // one verb in one time a day (verbs.js)
+  const repairNow = () => { const n = !repairToday() && nextRepair(); if (repairs().length) add('repair', '✏️', n ? `Typical mistake: ${n.title}` : 'Typical mistakes', 5, n ? `#/repair/${n.id}` : repairToday() ? '#/repair' : '#/repair/mix', null, '', repairToday()); };      // one typical mistake a day, the ones from your own texts first, then mixed rounds (repair.js)
   if (st < 2) {
     // Beginner steps (see path.js). Same plan every day, no tests, no catch-up pressure.
     if (st === 0) {
@@ -100,8 +108,9 @@ function planFor(day = today()) {
       mid();
       cards();
       add('listening', '🎧', ...listenNow('Listening (easy)'), 4, 'questions');
-      { const r = !readstepToday() && nextReadstep(); add('reading', '📖', r ? 'Step by step: ' + r.title : 'Reading (easy)', 8, r ? '#/reads/' + r.id : '#/reading', 3, 'questions'); }      // one way of reading a day (readsteps.js), as long as there are new ones; its four questions count
+      { const x = examFr(), r = !x && !readstepToday() && !frToday() && nextReadstep(); add('reading', '📖', x ? 'Exam French: ' + x.title : r ? 'Step by step: ' + r.title : 'Reading (easy)', 8, x ? '#/examfr/' + x.id : r ? '#/reads/' + r.id : '#/reading', 3, 'questions'); }      // one way of reading a day (readsteps.js), as long as there are new ones; its four questions count
       if (C.v2.grammar) { const L = todaysLesson(); add('grammar', '📐', `Grammar: ${L.title_en || L.title}`, 10, '#/lesson/today', null, '', !!Object.values(state.grammar).find(g => g.date === day)); }
+      verbNow(); repairNow();
       if (C.v2.repeat) add('repeat', '🗣️', 'Repeat after me', 5, '#/repeat/A1', 5, 'sentences');
       const rb = blocks.find(b => b.id === 'repeat'); if (rb) rb.have = c.speaking || 0;
       { const a = !aboutToday() && nextAbout(); if (a || aboutToday()) add('about', '🗣️', a ? 'About you: ' + a.title_en : 'About you', 10, a ? '#/about/' + a.id : '#/about', null, '', aboutToday()); }      // the first two minutes of the speaking exam, one topic a day
@@ -124,7 +133,7 @@ function planFor(day = today()) {
     mid();
     cards();
     add('listening', '🎧', ...listenNow('Listening'), 6, 'questions');
-    { const t = dow % 2 && !longToday() && nextLong(), r = !t && !readstepToday() && nextReadstep(); add('reading', '📖', t ? 'Long text: ' + t.title_en : r ? 'Step by step: ' + r.title : 'Reading', t ? 15 : 10, t ? '#/long/' + t.id : r ? '#/reads/' + r.id : '#/reading', 4, 'questions'); }      // Monday, Wednesday, Friday: one text as long as in the exam (long.js); its three questions count. The other days: how to read, step by step
+    { const t = dow % 2 && !longToday() && nextLong(), x = !t && examFr(), r = !t && !x && !readstepToday() && !frToday() && nextReadstep(); add('reading', '📖', t ? 'Long text: ' + t.title_en : x ? 'Exam French: ' + x.title : r ? 'Step by step: ' + r.title : 'Reading', t ? 15 : 10, t ? '#/long/' + t.id : x ? '#/examfr/' + x.id : r ? '#/reads/' + r.id : '#/reading', 4, 'questions'); }      // Monday, Wednesday, Friday: one text as long as in the exam (long.js); its three questions count. The other days: how to read, step by step
     { const t = nextTheme(); if (weekday && (t || themeToday())) add('theme', '🗣️', t && !themeToday() ? 'Words by theme: ' + t.title : 'Words by theme', 8, t && !themeToday() ? '#/theme/' + t.id : '#/theme', null, '', themeToday()); }      // one theme a day, all 15 in three weeks
     { const a = !aboutToday() && nextAbout(), o = !a && !aboutToday() && !opinionToday() && nextOpinion(); add('speaking', '🗣️', a ? 'About you: ' + a.title_en : o ? 'Your opinion: ' + o.title_en : 'Speaking phrases', o ? 15 : 10, a ? '#/about/' + a.id : o ? '#/opinion/' + o.id : '#/speaking', 8, a || o ? 'sentences' : 'phrases'); }      // the 12 topics of speaking task 1 first (about.js), then the 24 questions of task 3 (opinion.js), then the phrases
     talkNow();
@@ -132,6 +141,7 @@ function planFor(day = today()) {
   }
   // Version 2 blocks (only when their content exists)
   if (weekday && C.v2.grammar) { const L = todaysLesson(); add('grammar', '📐', `Grammar: ${L.title_en || L.title}`, 10, '#/lesson/today', null, '', !!Object.values(state.grammar).find(g => g.date === day)); }
+  if (weekday) { verbNow(); repairNow(); { const n = !joinToday() && nextJoin(); if (joins().length) add('join', '🔗', n ? `Better sentences: ${n.title}` : 'Better sentences', 6, n ? '#/join/' + n.id : joinToday() ? '#/join' : '#/join/mix', null, '', joinToday()); } }      // one lesson a day on joining sentences or saying them another way (join.js)
   if (weekday && C.v2.shadowing) add('shadowing', '🗣️', 'Shadowing a real clip', 15, '#/shadow', null, '', (state.shadow[day]?.mins || 0) >= 15);
   // Weakest skill gets +10 min (nothing else is cut)
   const weak = V2.weakestSkill();
@@ -264,7 +274,7 @@ function screenWords(only) {
       <div class="card flash center">
         ${wordCard(w, shown, queue[i + 1])}
         <div><button class="ghost" id="hear">🔊 Listen</button></div>${speedHtml()}
-        ${shown ? `<div class="zen">${esc(w.en)}${neHtml(w.fr)}</div>
+        ${shown ? `<div class="zen">${esc(w.en)}${neHtml(w.fr, false, w.ne)}</div>
           ${pronHtml(w.fr, w.pron)}
           ${w.note ? `<div class="muted small">${esc(w.note)}</div>` : ''}
           ${recordingCredit(w)}
@@ -300,16 +310,28 @@ function screenWords(only) {
   draw();
 }
 
-function screenWordList() {
-  const packs = [...(Object.keys(state.myWords).length ? [{ id: 'mine', name: 'My words (saved by tapping)' }] : []), ...C.packs];
-  const html = `<section class="lead"><h2>Every word in one place</h2><p>Tap any French word in the app to see its meaning and save it here.</p></section>${speedHtml({ stick: true })}` + packs.map(p => {
-    const ws = allWords().filter(w => w.pack === p.id);
-    const n = ws.filter(w => state.cards[w.id]).length;
-    return `<div class="card"><h2>${esc(p.name)} <span class="chip">${n}/${ws.length}</span></h2>${n < ws.length ? `<a class="btn wide" href="#/words/${esc(p.id)}">Learn these as cards</a>${ws.some(w => w.course || w.mine) ? '' : `<a class="btn wide" href="#/sets/${esc(p.id)}">Learn them eight at a time</a>`}` : ''}<details><summary>Show the ${ws.length} words</summary><ul class="list">${ws.map(w => `<li><div class="spread">${wordArt(w) ? `<span class="thumb wt" data-art="${esc(w.fr)}" data-en="${esc(w.en)}"></span>` : ''}<span class="grow"><b lang="fr">${esc(w.fr)}</b> — ${esc(w.en)}${neHtml(w.fr)}</span><span>${w.mine ? `<button class="ghost" data-del="${esc(w.id)}" aria-label="Remove">🗑</button>` : ''}<button class="ghost" data-word="${esc(w.id)}" aria-label="Listen">🔊</button></span></div>${w.qc ? `<div class="small muted">🍁 ${esc(w.qc)}</div>` : ''}${w.mine && w.ex ? `<div class="small muted" lang="fr">${esc(w.ex)}</div>` : ''}</li>`).join('')}</ul></details></div>`;
-  }).join('');
-  render('All words', html, { back: '#/practice', tab: 'practice' }); onLeave(lazyArt(view));
-  view.querySelectorAll('[data-word]').forEach(b => b.onclick = () => playWord(allWords().find(w => w.id === b.dataset.word), state.settings.rate));
-  view.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { if (!confirm('Remove this word from My words?')) return; delete state.myWords[b.dataset.del]; delete state.cards[b.dataset.del]; save(); screenWordList(); });
+// All words (#/wordlist): one line for each list, and behind it a picture book. Tap a picture: you hear the word and see what it means.
+const LISTFACE = { mine: ['cards', 'sand'], zero: ['aa', 'teal'], middle: ['city', 'blue'], theme: ['mic', 'pink'], verbs: ['talk', 'leaf'], basics: ['hello', 'sun'], daily: ['cart', 'red'], work: ['briefcase', 'blue'], housing: ['house', 'teal'], health: ['steth', 'pink'], travel: ['plane', 'sun'] };
+const wordPacks = () => [...(Object.keys(state.myWords).length ? [{ id: 'mine', name: 'My words (saved by tapping)' }] : []), ...C.packs];
+function screenWordList(id, how) {
+  const all = allWords(), of = p => all.filter(w => w.pack === p.id), known = L => L.filter(w => state.cards[w.id]).length, packs = wordPacks(), P = packs.find(p => p.id === id);
+  if (P) return screenWordBook(P, of(P), how);
+  const line = p => { const L = of(p), n = known(L); return L.length ? `<li><a class="zrow" href="#/wordlist/${esc(p.id)}">${art(...(LISTFACE[p.id] || listFace(p.id)), mark(n === L.length))}<span class="grow">${esc(p.name)}<span class="small muted sub">${L.length === 1 ? '1 word' : `${L.length} words`}${n ? `, ${n} in your cards` : ''}</span></span></a></li>` : ''; };
+  const G = [['From your lessons', p => /^(mine|zero|middle|theme)$/.test(p.id)], ['Everyday life', p => /^(verbs|basics|daily|work|housing|health|travel)$/.test(p.id)], ['Words for NCLC 5', p => /^co\d/.test(p.id)], ['More words from exam questions', p => !/^(mine|zero|middle|theme|verbs|basics|daily|work|housing|health|travel|co\d+)$/.test(p.id)]];
+  render('All words', `<section class="lead"><h2>Every word in one place</h2><p>${all.length.toLocaleString('en-CA')} words, ${all.filter(w => wordArt(w)).length.toLocaleString('en-CA')} of them with a picture. Tap any French word in the app to see its meaning and save it here.</p></section>
+    ${G.map(([t, f]) => { const h = packs.filter(f).map(line).join(''); return h ? `<section class="group"><h3>${t}</h3><ul class="rows list">${h}</ul></section>` : ''; }).join('')}`, { back: '#/practice', tab: 'practice' });
+}
+function screenWordBook(P, L, how) {
+  const n = L.filter(w => state.cards[w.id]).length, list = how === 'list', drawn = L.filter(w => wordArt(w)).length, href = '#/wordlist/' + P.id, head = w => w.fr.split(' — ')[0];
+  const more = w => `${w.qc ? `<div class="small muted">🍁 ${esc(w.qc)}</div>` : ''}${w.mine && w.ex ? `<div class="small muted" lang="fr">${esc(w.ex)}</div>` : ''}`;
+  // The words with a picture first: they are the book. The others follow as coloured tiles.
+  const book = () => `<div class="wgrid book" lang="fr">${[...L].sort((a, b) => !wordArt(a) - !wordArt(b)).map(w => `<button data-word="${esc(w.id)}">${wordArt(w) ? `<span class="wt" data-art="${esc(w.fr)}" data-en="${esc(w.en)}"></span><span class="w">${esc(head(w))}<span class="m" lang="en">${esc(w.en)}${neHtml(w.fr, false, w.ne)}</span></span>` : `<span class="noart"><span>${esc(head(w))}<span class="m" lang="en">${esc(w.en)}${neHtml(w.fr, false, w.ne)}</span></span></span>`}</button>`).join('')}</div>`;
+  const rows = () => `<ul class="list wlist">${L.map(w => `<li><div class="spread">${wordArt(w) ? `<span class="thumb wt" data-art="${esc(w.fr)}" data-en="${esc(w.en)}"></span>` : ''}<span class="grow"><b lang="fr">${esc(w.fr)}</b> — ${esc(w.en)}${neHtml(w.fr, false, w.ne)}</span><span>${w.mine ? `<button class="ghost" data-del="${esc(w.id)}" aria-label="Remove">🗑</button>` : ''}<button class="ghost" data-word="${esc(w.id)}" aria-label="Listen">🔊</button></span></div>${more(w)}</li>`).join('')}</ul>`;
+  render(P.name.replace(/ \(.*/, ''), `<section class="lead plain"><h2>${esc(P.name)}</h2><p>${L.length === 1 ? '1 word' : `${L.length} words`}, ${n} in your cards. ${list ? '' : 'Tap a word to hear it and see what it means.'}</p></section>
+    <div class="row wbuttons">${n < L.length && !L.some(w => w.course || w.mine) ? `<a class="btn primary" href="#/sets/${esc(P.id)}">Learn eight at a time</a>` : ''}<a class="btn" href="#/words/${esc(P.id)}">${n < L.length ? 'Learn as cards' : 'Practise the cards'}</a></div>
+    <nav class="tabs2" aria-label="How the words are shown"><a class="${list ? '' : 'on'}" ${list ? '' : 'aria-current="true"'} href="${href}">Pictures</a><a class="${list ? 'on' : ''}" ${list ? 'aria-current="true"' : ''} href="${href}/list">List</a></nav>${speedHtml({ stick: true })}${list || !drawn && P.id === 'mine' ? rows() : book()}`, { back: '#/wordlist', tab: 'practice' }); onLeave(lazyArt(view));
+  view.querySelectorAll('[data-word]').forEach(b => b.onclick = () => { if (!list) { view.querySelectorAll('.book .open').forEach(x => x !== b && x.classList.remove('open')); b.classList.toggle('open'); } playWord(L.find(w => w.id === b.dataset.word), state.settings.rate); });
+  view.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { if (!confirm('Remove this word from My words?')) return; delete state.myWords[b.dataset.del]; delete state.cards[b.dataset.del]; save(); if (Object.keys(state.myWords).length) screenWordList('mine', how); else location.hash = '#/wordlist'; });
 }
 
 // ---------------- Library and Tests ----------------
@@ -348,7 +370,7 @@ function lists() {
     grammar: row('#/grammar', ['blocks', 'leaf'], 'Grammar lessons', C.v2.grammar ? `${n('grammar')} of ${C.v2.grammar.lessons.length} done` : 'Coming soon', 'grammar') + (verbs().length ? row('#/verbs', ['blocks', 'sun'], 'Verbs', verbsStarted() ? `${verbsStarted()} of ${verbs().length} started` : `${verbs().length} verbs, seven times each`, 'grammar') : '') + row('#/drills', ['num', 'blue', '', { n: '1 2' }], 'Drills', 'Gender, verbs, numbers, linking words', 'grammar'),
     listen: row('#/listening', ['head', 'sun'], 'Listening questions', `${doneL} of ${C.listening.length} done`, 'listening') + row('#/recordings', ['radio', 'blue'], 'Long recordings', recordingsDone() ? `${recordingsDone()} of ${recordings().length} done` : 'As long as in the exam: 40 to 80 seconds', 'listening'),
     read: row('#/reads', ['target', 'leaf'], 'Reading, step by step', readstepsDone() ? `${readstepsDone()} of ${readsteps().length} done` : 'How to find the answer without knowing every word', 'reading') + row('#/reading', ['news', 'sand'], 'Reading questions', `${doneR} of ${C.reading.length} done`, 'reading') + row('#/long', ['look', 'teal'], 'Long texts', longDone() ? `${longDone()} of ${longTexts().length} read` : 'As long as in the exam, with the proof for each answer', 'reading'),
-    write: row('#/writing', ['pen', 'blue'], 'Exam writing', `The three tasks. ${guidesDone()} of ${guides().length} written step by step`, 'writing') + row('#/mistakes', ['look', 'pink'], 'Mistake notebook', `${openMistakes()} to fix`, 'writing'),
+    write: row('#/writing', ['pen', 'blue'], 'Exam writing', `The three tasks. ${guidesDone()} of ${guides().length} written step by step`, 'writing') + row('#/typing', ['keys', 'teal'], 'Type like in the exam', typingDone() ? `${typingDone()} of ${TYPING.length} lessons done` : 'The French Canadian keyboard, and how fast you are', 'writing') + row('#/repair', ['trap', 'red'], 'Typical mistakes', repairsDone() ? `${repairsDone()} of ${repairs().length} done` : 'Find them and repair them, before the exam does', 'writing') + row('#/join', ['blocks', 'blue'], 'Better sentences', joinsDone() ? `${joinsDone()} of ${joins().length} done` : 'Join two short ones, or say one another way', 'writing') + row('#/mistakes', ['look', 'pink'], 'Mistake notebook', `${openMistakes()} to fix`, 'writing'),
     speak: ['about', 'talk', 'opinion', 'questions', 'theme', 'speaking', 'record'].map(x => SP[x]).join(''),
     real: row('#/real', ['radio', 'sand'], 'Real French', 'Free radio, TV, podcasts and practice sites', 'extra'),
   };
@@ -368,7 +390,7 @@ function screenPractice() {
     ${shelf('words', ['cards', 'teal'], 'My words', `${C.words.length} words, ${miss ? `${miss} to practise` : `${wordQueueSize()} waiting`}`, R.words)}
     ${shelf('grammar', ['blocks', 'leaf'], 'Grammar', `${C.v2.grammar?.lessons.length || 0} lessons, and drills`, R.grammar)}
     ${shelf('listen', ['head', 'sun'], 'Listen and read', `${climbs().length + readsteps().length + N('scenes') + longTexts().length + recordings().length} lessons, ${C.listening.length + C.reading.length} questions`, G.listen + R.listen + R.read + R.real)}
-    ${shelf('write', ['pen', 'blue'], 'Write', `${N('blocks')} sentence lessons, ${texts.length + guides().length + C.writing.tasks.reduce((a, t) => a + t.prompts.length, 0)} texts`, G.write + R.write)}
+    ${shelf('write', ['pen', 'blue'], 'Write', `${N('blocks') + repairs().length + joins().length + TYPING.length} lessons, ${texts.length + guides().length + C.writing.tasks.reduce((a, t) => a + t.prompts.length, 0)} texts`, G.write + R.write)}
     ${shelf('speak', ['mic', 'pink'], 'Speak', `${abouts().length + askSets().length + opinions().length + themes().length + talkCount()} lessons, for all three speaking tasks`, G.speak)}
     ${shelf('test', ['exam', 'sand'], 'Test yourself', `${C.mocks.length} full mock tests, short tests`, G.test)}</div>`, { tab: 'today' });
   document.querySelectorAll('.shelf').forEach(d => d.addEventListener('toggle', () => {
@@ -426,7 +448,7 @@ function practiceItem(item, { title, back, onNext, note = '' }) {
   let hear = isL && HEAR.some(h => h[0] === state.settings.hear) ? state.settings.hear : 'normal', heard = false; const once = () => isL && hear === 'once' && !answered;
   const speedOf = () => (hear === 'slow' ? SLOW_STEP : 1) * (hasExamVoices(item) ? 1 : .9);
   const tip = tipCard(item.tag), firstOnes = isL && Object.keys(state.done).filter(id => C.byId[id]?.skill === 'listening').length < 3;
-  const lvlChip = `<span class="chip">${item.lvl}</span>${isL && !hasExamVoices(item) ? `<span class="chip">${{ qc: 'Quebec voice', fr: 'France voice', mix: 'Mixed voices' }[item.acc] || ''}</span>` : isL ? '' : `<span class="chip">${esc(item.kind || '')}${KIND_EN[item.kind] ? ` (${KIND_EN[item.kind]})` : ''}</span>`}<span class="chip">${esc((TIPS[item.tag] || [TAGS[item.tag] || ''])[0])}</span>`;
+  const lvlChip = `<span class="chip">${item.lvl}</span>${isL && !hasExamVoices(item) ? `<span class="chip">${{ qc: 'Quebec voice', fr: 'France voice', mix: 'Mixed voices' }[item.acc] || ''}</span>` : isL ? '' : `<span class="chip">${esc(item.kind || '')}${KIND_EN[item.kind] && KIND_EN[item.kind] !== item.kind ? ` (${KIND_EN[item.kind]})` : ''}</span>`}<span class="chip">${esc((TIPS[item.tag] || [TAGS[item.tag] || ''])[0])}</span>`;
   const E = (s, cls) => showEn ? enHtml(s, cls) : '';
   const draw = () => {
     const evSet = new Set(item.ev || []);
@@ -508,7 +530,7 @@ function screenPool(skill, lvl) {
     const { item, recycled } = nextItem(pool);
     const note = recycled ? `<div class="note">You've done every ${skill} question in this batch. These are repeats (wrong ones first) until the next content batch is added.</div>` : '';
     const c = dayRec().counts[skill] || 0;
-    practiceItem(item, { title: `${skill === 'listening' ? 'Listening' : 'Reading'}, ${c} today`, back: '#/practice', onNext: go, note: tabs + note });
+    practiceItem(item, { title: `${skill === 'listening' ? 'Listening' : 'Reading'}, ${c} today`, back: '#/practice', onNext: go, note: tabs + note + (skill === 'listening' && !c && (!lvl || lvl === 'A1') ? firstRow() : '') });
   };
   go();
 }
@@ -572,31 +594,42 @@ function screenSpeaking(taskId) {
 }
 
 // ---------------- Writing ----------------
+const taskTabs = (task, end = '') => `<div class="tabs2">${C.writing.tasks.map(t => `<button class="${t.id === task.id ? 'on' : ''}" data-task="${t.id + end}">${esc(t.short)}</button>`).join('')}</div>`;
+const wireTabs = () => view.querySelectorAll('[data-task]').forEach(b => b.onclick = () => { location.hash = '#/writing/' + b.dataset.task; });
+// All topics of one task. The green mark means that a text for it is saved.
+function screenTopics(task) {
+  const did = new Set(state.writings.map(w => w.prompt)), n = task.prompts.filter(p => did.has(p.id)).length;
+  render('All topics', `${taskTabs(task, '/all')}
+    <section class="lead"><h2>${esc(task.name)}</h2><p>${n ? `${n} of ${task.prompts.length} written` : `${task.prompts.length} topics`}, ${task.min} to ${task.max} words each. Every topic has a plan and two good examples, a simple one and a richer one.</p></section>
+    <ul class="rows list">${task.prompts.map(p => `<li data-k="writing"><a class="zrow" href="#/writing/${task.id}/${p.id}">${pic(topicThumb(p.id), mark(did.has(p.id)))}<span class="grow">${esc(V2.topicName(p))}<span class="small muted sub">${esc(p.en)}</span></span></a></li>`).join('')}</ul>
+    <p class="small muted">Written for this app, on the themes that come up most. They are not real exam questions.</p>`, { back: '#/writing/' + task.id, tab: 'practice' });
+  wireTabs();
+}
 function screenWriting(taskId, promptId) {
-  const tasks = C.writing.tasks;
-  const task = tasks.find(t => t.id === taskId) || tasks[0];
-  const k = (daysBetween(state.createdAt, today()) + 0) % task.prompts.length;
-  const prompt = task.prompts.find(p => p.id === promptId) || task.prompts[Math.abs(k)];
+  const task = C.writing.tasks.find(t => t.id === taskId) || C.writing.tasks[0];
+  if (promptId === 'all') return screenTopics(task);
+  const did = new Set(state.writings.map(w => w.prompt)), fresh = task.prompts.filter(p => !did.has(p.id)), pool = fresh.length ? fresh : task.prompts;      // another topic every day, first the ones you never wrote
+  const prompt = task.prompts.find(p => p.id === promptId) || pool[Math.abs(daysBetween(state.createdAt, today())) % pool.length];
   const draftKey = 'draft-' + task.id + '-' + prompt.id;
   const draft = localStorage.getItem(draftKey) || '';
   render('Writing', `
-    <div class="tabs2">${tasks.map(t => `<button class="${t.id === task.id ? 'on' : ''}" data-task="${t.id}">${esc(t.short)}</button>`).join('')}</div>
+    ${taskTabs(task)}
     ${nextGuide(task.id) ? `<ul class="rows list" style="margin-bottom:14px"><li data-k="writing"><a class="zrow" href="#/write/${nextGuide(task.id).id}">${stopPic({ kind: 'write', id: nextGuide(task.id).id })}<span class="grow">New to this task? Write one step by step<span class="small muted sub">Six phrases, a plan, then one small part at a time</span></span></a></li></ul>` : ''}
     <div class="card"><div class="taskhead">${pic(topicThumb(prompt.id))}<span class="grow"><b>${esc(task.name)}</b><span class="small muted sub">${task.min} to ${task.max} words</span></span></div>
       <p style="margin:12px 0 0" lang="fr" class="tapfr">${esc(prompt.fr)}</p><p class="small muted" style="margin:4px 0 0">${esc(prompt.en)}</p>
-      <label class="small muted" style="display:block;margin-top:10px">Choose another topic<select id="topic">${task.prompts.map((p, i) => `<option value="${p.id}" ${p === prompt ? 'selected' : ''}>${i + 1}. ${esc(p.en)}</option>`).join('')}</select></label></div>
+      <a class="btn wide" id="topics" style="margin-top:14px" href="#/writing/${task.id}/all">Choose another topic, ${task.prompts.length} in all</a></div>
     ${V2.planHtml(prompt.id)}
     <textarea id="txt" lang="fr" spellcheck="false" autocapitalize="sentences" placeholder="Écrivez ici…">${esc(draft)}</textarea>
     ${wordBar(task.min, task.max)}<div class="counter" id="cnt"></div>
     ${V2.writingHelpHtml(task.id)}
-    ${V2.exampleHtml(prompt.id) ? `<details class="card" style="margin-top:10px"><summary>A good example</summary><p class="small muted">Write your own text first. You learn more that way.</p>${V2.exampleHtml(prompt.id)}</details>` : ''}
+    ${V2.exampleHtml(prompt.id) ? `<details class="card" style="margin-top:10px"><summary>A simple example</summary><p class="small muted">Short sentences, enough for a first goal. Write your own text first: you learn more that way.</p>${V2.simpleHtml(prompt.id)}</details>
+    <details class="card" style="margin-top:10px"><summary>A richer example</summary><p class="small muted">The same topic with longer sentences, for later.</p>${V2.exampleHtml(prompt.id)}</details>` : ''}
     <div class="card" style="margin-top:10px"><b>Self-check</b>${C.writing.checklist[task.id].map((c, i) => `<label class="check"><input type="checkbox" data-c="${i}"> <span>${esc(c)}</span></label>`).join('')}</div>
     <button class="primary wide" id="save">Save this text</button>
     ${guideRows(task.id)}
     ${state.writings.filter(w => w.task === task.id).length ? `<details style="margin-top:12px"><summary>My saved texts (${state.writings.filter(w => w.task === task.id).length})</summary>${state.writings.filter(w => w.task === task.id).slice(-5).reverse().map(w => `<div class="card small"><div class="muted">${niceDay(w.date)}, ${w.words} words${w.lvl ? `, rough level ${esc(w.lvl)}` : ''}</div><div style="white-space:pre-wrap">${esc(w.text)}</div></div>`).join('')}</details>` : ''}
   `, { back: '#/practice', tab: 'practice' });
-  view.querySelectorAll('[data-task]').forEach(b => b.onclick = () => { location.hash = '#/writing/' + b.dataset.task; });
-  $('#topic').onchange = e => { location.hash = `#/writing/${task.id}/${e.target.value}`; };
+  wireTabs(); V2.wireSimple();
   const ta = $('#txt'), cnt = $('#cnt');
   const upd = () => {
     const n = wc(ta.value);
@@ -605,7 +638,7 @@ function screenWriting(taskId, promptId) {
     localStorage.setItem(draftKey, ta.value);
   };
   ta.oninput = upd; upd();
-  V2.wireWritingHelp(ta, task.id);
+  V2.wireWritingHelp(ta, task.id, prompt);
   $('#save').onclick = () => {
     const n = wc(ta.value); if (n < 10) { toast('Write a bit more first.'); return; }
     state.writings.push({ id: Date.now().toString(36), date: today(), task: task.id, prompt: prompt.id, text: ta.value, words: n, ...V2.draftMark() });
@@ -613,8 +646,8 @@ function screenWriting(taskId, promptId) {
     bump('writing'); markBlocks(); save();
     localStorage.removeItem(draftKey);
     if (!V2.exampleHtml(prompt.id)) { toast('Saved ✓'); location.hash = '#/today'; return; }
-    render('Your text is saved', `<section class="lead"><h2>Now compare</h2><p>${V2.draftMark().lvl ? `Rough level of your text: <b>${esc(V2.draftMark().lvl)}</b>. ` : ''}Read both. Find one thing in the example that you want to use next time.</p></section><b>Your text, ${n} words</b><div class="mtext" lang="fr" style="white-space:pre-wrap">${esc(ta.value)}</div>
-      <b>A good example</b>${V2.exampleHtml(prompt.id)}<div class="ends"><a class="btn wide primary startbtn" href="#/today">Back to your path</a><a class="btn wide" href="#/writing/${task.id}/${prompt.id}">Write it again, better</a></div>`, { back: '#/writing', tab: 'practice' });
+    render('Your text is saved', `<section class="lead"><h2>Now compare</h2><p>${V2.draftMark().lvl ? `Rough level of your text: <b>${esc(V2.draftMark().lvl)}</b>. ` : ''}Read the example too. Find one thing in it that you want to use next time.</p></section><b>Your text, ${n} words</b><div class="mtext" lang="fr" style="white-space:pre-wrap">${esc(ta.value)}</div>${V2.rulesFor(ta.value, task, prompt)}
+      <b>A simple example</b>${V2.simpleHtml(prompt.id)}<details class="card" style="margin:14px 0"><summary>A richer example, for later</summary>${V2.exampleHtml(prompt.id)}</details><div class="ends"><a class="btn wide primary startbtn" href="#/today">Back to your path</a><a class="btn wide" href="#/writing/${task.id}/${prompt.id}">Write it again, better</a></div>`, { back: '#/writing', tab: 'practice' }); V2.wireSimple();
   };
 }
 
@@ -728,7 +761,7 @@ const monthThreeGoal = V2.monthThreeGoal;
 // ---------------- Settings ----------------
 const openMistakes = () => Object.values(state.mistakes).filter(m => !m.fixed).length;
 function screenSettings() {
-  const st = { off: 'Connecting…', 'signed-out': 'Signed out', 'signed-in': 'Signed in', syncing: 'Syncing…', synced: 'Synced ✓', offline: 'Offline, saved when you are back online', error: 'Sync error' }[sync.status] || sync.status;
+  const st = { off: 'Connecting', 'signed-out': 'Signed out', 'signed-in': 'Signed in', syncing: 'Syncing…', synced: 'Synced ✓', offline: 'Offline, saved when you are back online', error: 'Sync error' }[sync.status] || sync.status;
   const doneNow = zeroDone(), run = streak();
   render('Profile', `<section class="prof">${art(state.settings.teacher === 'm' ? 'p7' : 'p2', 'sun')}<div><h2>${doneNow ? `${doneNow} lesson${doneNow > 1 ? 's' : ''} done` : 'Welcome'}</h2><p>${sync.user ? `${esc(sync.user.email)}, ${esc(st).toLowerCase()}` : 'Saved on this device'}</p></div></section>
     ${nums([[run, run === 1 ? 'day in a row' : 'days in a row', '#/progress'], [Object.keys(state.cards).length, 'words', '#/wordlist'], [lights().on, 'lights in your city', '#/progress']])}
@@ -816,7 +849,7 @@ const routes = {
   answer: screenAnswer, dictation: screenDictation, pairs: screenPairs, missed: screenMissed, firsttext: screenFirstText, quicktest: screenQuickTest,
   search: screenSearch, dictionary: screenDictionary, word: screenWord,
   zero: id => (id ? Z.screenZeroLesson(id) : Z.screenZero()), middle: id => (id ? Z.screenZeroLesson(id) : screenMiddleList()), story: screenStories, talk: screenTalks,
-  exam: screenExam, ask: screenAsk, ladder: screenLadder, reads: screenReadsteps, theme: screenTheme, long: screenLong, write: screenWrite, about: screenAbout, opinion: screenOpinion, recordings: screenRecordings, sets: screenSets, verbs: () => screenVerbs(), verb: screenVerbs, charts: screenCharts, tricky: screenTricky, grammar: screenGrammar, lesson: screenLesson, drills: DR.screenDrills, drill: DR.screenDrill,
+  exam: screenExam, examfr: screenExamFr, repair: screenRepair, join: screenJoin, ask: screenAsk, ladder: screenLadder, firstear: screenFirstear, reads: screenReadsteps, theme: screenTheme, long: screenLong, write: screenWrite, about: screenAbout, opinion: screenOpinion, recordings: screenRecordings, sets: screenSets, verbs: () => screenVerbs(), verb: screenVerbs, typing: screenTyping, charts: screenCharts, tricky: screenTricky, grammar: screenGrammar, lesson: screenLesson, drills: DR.screenDrills, drill: DR.screenDrill,
   real: V2.screenReal, shadow: V2.screenShadow, repeat: V2.screenRepeat, questions: V2.screenQuestions, record: V2.screenRecord,
 };
 function route() {
@@ -834,7 +867,7 @@ async function boot() {
     await loadContent();
   } catch (e) { view.innerHTML = `<div class="card">Could not load the study content. Connect to the internet once, then reopen the app.<br><span class="small muted">${esc(e.message)}</span></div>`; return; }
   countWords(wordQueueSize, wordQueue); addEventListener('hashchange', () => turnPage(route));
-  initMock({ recordAnswer }); initLadder({ recordAnswer }); initReadsteps({ recordAnswer }); initLong({ recordAnswer }); initRecordings({ recordAnswer }); initSets({ learn: learnSet }); initTap(); initIcons(); initSearch(); initKeys(); setMainAccent(state.settings.accent); setPace(state.settings.pace); setTeacher(state.settings.teacher);
+  initMock({ recordAnswer }); initLadder({ recordAnswer }); initReadsteps({ recordAnswer }); initLong({ recordAnswer }); initRecordings({ recordAnswer }); initSets({ learn: learnSet }); initTap(); initIcons(); initSearch(); initTyping(); initKeys(); setMainAccent(state.settings.accent); setPace(state.settings.pace); setTeacher(state.settings.teacher);
   document.addEventListener('click', e => {
     const b = e.target.closest?.('[data-teacher]'); if (!b) return;
     state.settings.teacher = b.dataset.teacher; setTeacher(b.dataset.teacher); save(); stop();

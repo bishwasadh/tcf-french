@@ -67,6 +67,13 @@ d = load('writing-examples.json')
 if d:
     count('writing examples', list(d['examples']), 30); have = {p['id'] for t in json.load(open(os.path.join(ROOT, 'data/writing.json'), encoding='utf-8'))['tasks'] for p in t['prompts']} | {x['id'] for x in d['topics']}
     if have != set(d['examples']): problems.append(f'writing examples: {have ^ set(d["examples"])}')
+d = load('writing-simple.json')
+if d:
+    count('simple writing examples', list(d['texts']), 60)
+d = load('answers.json')
+if d:
+    A = [a for t in d['topics'].values() for a in t]; count('possible answers', A, 75)
+    if any(len(a) != 5 for a in A): problems.append('answers: five lines each')
 d = load('long.json')
 if d:
     count('long texts', d['texts'], 24); ids(d['texts'], 'long')
@@ -87,6 +94,28 @@ if d:
         if len(x['ask']) != 3 or len(x['lines']) != 7 or len(x['more']) != 2 or not x['want']: problems.append(f'about {x["id"]}: questions or sentences are missing')
         for l in x['lines']:
             if any(f'{{{k + 1}}}' not in l[t] for t in ('fr', 'en') for k in range(len(l['s']))) or not all(3 <= len(s) <= 6 and all(len(o) == 2 and all(o) for o in s) for s in l['s']): problems.append(f'about {x["id"]}: {l["goal"]}: gaps or choices are wrong')
+d = load('examfr.json')
+if d:
+    count('the French of the exam', d['lessons'], 4); ids(d['lessons'], 'examfr')
+    for x in d['lessons']:
+        if [(len(p['rows']), len(p['ask'])) for p in x['parts']] != [(10, 4)] * 2 or any(len(r) != 3 or not all(r) for p in x['parts'] for r in p['rows']) or any(len(set(q['ch'])) != 3 or not q['why'] or ('fr' in q) == ('note' in q) for p in x['parts'] for q in p['ask']): problems.append(f'examfr {x["id"]}: a line or a question is not complete')
+d = load('repair.json')
+if d:
+    I = [x for g in d['groups'] for x in g['items']]; count('typical mistakes', I, 30); ids(I, 'repair')
+    for x in I:
+        if ['w' in s for s in x['s']] != [True, True, True, False, True, True] or not all(x.get(k) for k in ('title', 'wrong', 'right', 'en', 'why')) or any(s.get('w') == s.get('r', 0) for s in x['s']): problems.append(f'repair {x["id"]}: a sentence is not complete')
+d = load('join.json')
+if d:
+    I = [x for p in d['parts'] for x in p['items']]; count('better sentences', I, 30); ids(I, 'join')
+    for x in I:
+        if [q['t'] for q in x['q']] not in (['gap', 'gap', 'order', 'pick', 'write'], ['same', 'same', 'order', 'same', 'same']) or not all(x.get(k) for k in ('title', 'two', 'one', 'en', 'why')): problems.append(f'join {x["id"]}: a question is not complete')
+d = load('firstear.json')
+if d:
+    count('the first listening questions', d['sets'], 12); ids(d['sets'], 'firstear')
+    for x in d['sets']:
+        for k, q in enumerate(x['q']):
+            if len(q['s']) != 4 or len(set(q['s'])) != 4 or not q['why'] or q['who'] not in ('w', 'm', 'wm') or ('pic' in q) != (k < 4) or ('ask' in q) != (k > 3) or any(not d['en'].get(s) for s in q['s'] + ([q['ask']] if 'ask' in q else [])): problems.append(f'firstear {x["id"]}: question {k + 1}: a sentence, its English or its picture is missing')
+        if len(x['q']) != 8: problems.append(f'firstear {x["id"]}: not eight questions')
 d = load('readsteps.json')
 if d:
     count('reading, step by step', d['steps'], 15); ids(d['steps'], 'readsteps')

@@ -3,7 +3,7 @@
 import { ding } from './ding.js';
 import { state, save, today, addDays, daysBetween, dayRec, bump } from './store.js';
 import { C } from './content.js';
-import { speak, stop, isStandalone, isIOS, safariUrl } from './speech.js';
+import { speak, speakRow, stop, isStandalone, isIOS, safariUrl } from './speech.js';
 import { nclc, nclcLabel, TARGET } from './scoring.js';
 import { $, esc, render, toast, copy, onLeave, fmtTime, niceDay, pick, shuffle, block } from './ui.js';
 import * as REC from './recorder.js';
@@ -15,6 +15,9 @@ import { askEn, hasTheme } from './themes.js';
 import { host, examiner } from './host.js';
 import { art } from './social.js';
 import { writingPanel, answerPanel, newDraft, draftMark } from './feedback.js';
+import { rulesHtml, takenOver } from './ownwords.js';
+import { typicalHtml } from './repair.js';
+import { joinTip } from './join.js';
 export { draftMark };
 
 const SKILLS = ['listening', 'reading', 'writing', 'speaking'];
@@ -199,8 +202,32 @@ export function screenRepeat(lvl) {
 // A rough level from a checked answer goes into the practice results (see latest()).
 export const keepFlow = f => { if (f.mark) { saveRound('speak', f.mark, 20, { rate: f.rate }); save(); } };
 // Questions like the ones in the exam. Task 1 comes with English, because it is the first one a beginner can do.
-export const TASK1 = [['Présentez-vous.', 'Introduce yourself.'], ['Parlez-moi de votre famille.', 'Tell me about your family.'], ['Que faites-vous dans la vie ?', 'What do you do for a living?'], ['Où habitez-vous ? Aimez-vous votre quartier ?', 'Where do you live? Do you like your neighbourhood?'],
-  ['Qu\'est-ce que vous aimez faire la fin de semaine ?', 'What do you like to do on the weekend?'], ['Pourquoi apprenez-vous le français ?', 'Why are you learning French?'], ['Racontez une journée normale.', 'Describe a normal day.'], ['Quels sont vos projets au Canada ?', 'What are your plans in Canada?']];
+// The third part is the topic of "Talk about yourself" (about.js) where the learner builds an own answer to the question.
+export const TASK1 = [['Présentez-vous.', 'Introduce yourself.', 'ab01'], ['Parlez-moi de votre famille.', 'Tell me about your family.', 'ab02'], ['Que faites-vous dans la vie ?', 'What do you do for a living?', 'ab03'], ['Où habitez-vous ? Aimez-vous votre quartier ?', 'Where do you live? Do you like your neighbourhood?', 'ab08'],
+  ['Qu\'est-ce que vous aimez faire la fin de semaine ?', 'What do you like to do on the weekend?', 'ab07'], ['Pourquoi apprenez-vous le français ?', 'Why are you learning French?', 'ab06'], ['Racontez une journée normale.', 'Describe a normal day.', 'ab05'], ['Quels sont vos projets au Canada ?', 'What are your plans in Canada?', 'ab12']];
+// Possible answers (data/v2/answers.json, read when somebody opens one). q = a question of speaking task 3 (opinion, two reasons, the other side, the end),
+// or a task of the tests: "m1 w1" (mock test 1, writing task 1), "m1 s2", "role 3" (role-play with the clock).
+let answers = null;
+const PARTS = ['Your opinion', 'A first reason', 'A second reason', 'The other side', 'The end'], TEST = /^(m\d [ws]\d|role \d)$/;
+const answerAt = q => { if (TEST.test(q)) return [q]; for (const t of C.v2['question-bank']?.topics || []) { const k = t.task3.indexOf(q); if (k >= 0) return [t.id, k]; } return null; };
+export const answerHtml = (q, tip = 'Try it yourself first. Then read this one, and take what you like.') => (answerAt(q) ? `<details class="card oneway" data-q="${esc(q)}"><summary>One possible answer</summary><p class="small muted">${tip}</p><div class="noen"></div></details>` : '');
+export const wireAnswers = () => view().querySelectorAll('.oneway').forEach(D => {
+  const box = D.lastElementChild, q = D.dataset.q, [t, k] = answerAt(q); let on = false;
+  D.ontoggle = async () => {
+    if (!D.open || box.children.length) return;
+    try { answers ||= await (await fetch('data/v2/answers.json')).json(); } catch { }
+    const L = k === undefined ? answers?.tests?.[t] : answers?.topics?.[t]?.[k]; if (!L) { box.innerHTML = '<p class="note">It could not be loaded. Close it and open it again when you are online.</p>'; D.addEventListener('toggle', () => { box.innerHTML = ''; }, { once: true }); return; }
+    box.innerHTML = `<div class="mtext">${L.map(([fr, en], i) => `${k === undefined ? '' : `<p class="small muted">${PARTS[i]}</p>`}<p class="tapfr" lang="fr">${esc(fr)}</p>${fr === en ? '' : `<p class="small muted en">${esc(en)}</p>`}`).join('')}</div><div class="row hearrow">${/ w\d$/.test(t) ? '' : '<button data-all>🔊 Listen</button>'}<button data-en aria-pressed="false">Show English</button></div>`;
+    const all = box.querySelector('[data-all]'), en = box.querySelector('[data-en]'), P = box.querySelectorAll('.tapfr');
+    en.onclick = () => { const off = box.classList.toggle('noen'); en.textContent = off ? 'Show English' : 'Hide English'; en.setAttribute('aria-pressed', !off); };
+    if (all) all.onclick = async () => {
+      if (on) { stop(); return; }
+      on = true; all.textContent = '■ Stop'; await speakRow(L.map(([fr], i) => ({ fr, k: i, gap: 350 })), { rate: rate(), onItem: i => P.forEach((p, n) => p.classList.toggle('now', n === i)) });
+      on = false; P.forEach(p => p.classList.remove('now')); if (all.isConnected) all.textContent = '🔊 Listen';
+    };
+  };
+});
+
 export function screenQuestions(topicId, task) {
   const T = C.v2['question-bank']?.topics || [];
   if (!T.length) { render('Speaking questions', speakTabs('questions') + `<div class="card muted">Questions are coming soon.</div>`, { back: '#/practice', tab: 'practice' }); wireTabs(); return; }
@@ -210,16 +237,16 @@ export function screenQuestions(topicId, task) {
   const limit = { task1: 120, task2: 210, task3: 270 }[task];
   const INFO = { task1: ['Talk about yourself. Short sentences are fine.', '2 minutes (TCF task 1)'], task2: ['Role-play: ask the examiner questions like this one, with vous (with tu if they play a friend).', '3 min 30 s to talk (TCF task 2, after 2 min to prepare)'], task3: ['Give your opinion, your reasons and an example.', '4 min 30 s (TCF task 3)'] }[task];
   const draw = () => {
-    const [q, en] = order[i % order.length]; if (off) off();
+    const [q, en, ab] = order[i % order.length]; if (off) off();
     render('Speaking questions', `${speakTabs('questions')}
       <div class="tabs2"><button class="${task === 'task1' ? 'on' : ''}" data-task="task1">1. About you</button><button class="${task === 'task2' ? 'on' : ''}" data-task="task2">2. Ask</button><button class="${task === 'task3' ? 'on' : ''}" data-task="task3">3. Opinion</button></div>
       ${task === 'task1' ? '' : `<label class="small muted">Topic<select id="tp">${T.map(t => `<option value="${esc(t.id)}" ${t.id === topic.id ? 'selected' : ''}>${esc(t.topic)}, ${esc(t.en)}</option>`).join('')}</select></label>`}
       ${host(`<div class="zword tapfr" lang="fr">${esc(q)}</div>${en ? `<p>${esc(en)}</p>` : ''}`, { who: examiner(), tint: { task1: 'teal', task2: 'sun', task3: 'pink' }[task], long: q.length > 38 })}
       <section class="learncard"><p class="muted">${INFO[0]}</p>
         <div class="row hearrow"><button id="hear">🔊 Listen</button><button id="tm">${end ? '■ Stop the timer' : '▶ Start the timer'}</button></div>${speedHtml()}
-        <p class="small muted"><span class="timer" id="clock">${fmtTime(end ? (end - Date.now()) / 1000 : limit)}</span> ${INFO[1]}</p><span class="tline" id="tl" style="--d:${limit}s"><i></i></span><div id="rb"></div></section>${task === 'task1' && C.v2.about ? '<a class="btn wide" href="#/about">Build your own answers, step by step</a>' : ''}${task === 'task2' && C.v2.talks ? '<a class="btn wide" href="#/talk">Practise with answers: you ask, the app replies</a>' : ''}${task === 'task3' && C.v2.opinion ? '<a class="btn wide" href="#/opinion">Build a whole talk, step by step</a>' : ''}${task === 'task3' && hasTheme(topic.id) ? `<a class="btn wide" href="#/theme/${esc(topic.id)}">${state.zero['t-' + topic.id] ? 'The words of this theme' : 'First learn 12 words for this theme'}</a>` : ''}
+        <p class="small muted"><span class="timer" id="clock">${fmtTime(end ? (end - Date.now()) / 1000 : limit)}</span> ${INFO[1]}</p><span class="tline" id="tl" style="--d:${limit}s"><i></i></span><div id="rb"></div></section>${task === 'task3' ? answerHtml(q) : ''}${task === 'task1' && C.v2.about ? `<a class="btn wide" href="#/about/${ab}">${state.zero[ab] ? 'Read your own answer again' : 'Build your own answer, step by step'}</a>` : ''}${task === 'task2' && C.v2.talks ? '<a class="btn wide" href="#/talk">Practise with answers: you ask, the app replies</a>' : ''}${task === 'task3' && C.v2.opinion ? '<a class="btn wide" href="#/opinion">Build a whole talk, step by step</a>' : ''}${task === 'task3' && hasTheme(topic.id) ? `<a class="btn wide" href="#/theme/${esc(topic.id)}">${state.zero['t-' + topic.id] ? 'The words of this theme' : 'First learn 12 words for this theme'}</a>` : ''}
       <div class="navrow"><button id="cp" aria-label="Copy for a Claude voice call">📋 For Claude</button><button class="primary grow" id="nx">Next question</button></div>`, { back: '#/practice', tab: 'practice' });
-    wireTabs(); off = recordBox($('#rb'), { kind: 'ask', prompt: q, max: limit, onSaved: () => { dayRec(); bump('speaking'); save(); }, onMark: keepFlow });
+    wireTabs(); off = recordBox($('#rb'), { kind: 'ask', prompt: q, max: limit, onSaved: () => { dayRec(); bump('speaking'); save(); }, onMark: keepFlow }); wireAnswers();
     $('#hear').onclick = () => { stop(); speak(q, { rate: rate() }); };
     if ($('#tp')) $('#tp').onchange = e => { location.hash = `#/questions/${e.target.value}/${task}`; };
     view().querySelectorAll('[data-task]').forEach(b => b.onclick = () => { location.hash = `#/questions/${topic.id}/${b.dataset.task}`; });
@@ -253,7 +280,7 @@ export async function screenRecord() {
     const weeksApart = first && last ? Math.round(daysBetween(first.date, last.date) / 7) : 0;
     render('Weekly recording', `${speakTabs('record')}
       ${host(`<b class="small">This week</b><div class="zword tapfr" lang="fr">${esc(p.q)}</div>`, { who: examiner(), tint: 'red', long: p.q.length > 38 })}
-      <p class="muted">Speak for 2 to 4 minutes, like TCF task 3. Record once a week and hear yourself improve.</p>
+      <p class="muted">Speak for 2 to 4 minutes, like TCF task 3. Record once a week and hear yourself improve.</p>${answerHtml(p.q)}
       <div class="card center">${!REC.canRecord ? `<div class="note">Recording isn't available in this browser.${isIOS && isStandalone ? ` <a href="${esc(safariUrl())}">Open in Safari</a> and try there.` : ''}</div>` :
         recorder ? `<button class="recbtn live" id="stopr"><span class="dot"></span><b id="clock">0:00</b>Stop and save</button>` :
         `<button class="recbtn" id="rec"><span class="dot"></span>Record ${mine.length ? 'again' : 'this week'}</button>`}
@@ -263,7 +290,7 @@ export async function screenRecord() {
         <div class="small muted">Latest: ${niceDay(last.date)}, ${fmtTime(last.secs)}</div><audio controls preload="none" src="${url(last)}"></audio></div>` : ''}
       ${recs.length ? `<div class="card"><b>All recordings (${recs.length})</b><ul class="list">${recs.slice().reverse().map(r => `<li><div class="spread small"><span>${niceDay(r.date)}, ${fmtTime(r.secs)}</span><button class="ghost" data-del="${esc(r.id)}" aria-label="Delete">🗑</button></div><div class="small muted" lang="fr">${esc(r.prompt)}</div><audio controls preload="none" src="${url(r)}"></audio></li>`).join('')}</ul></div>` : ''}
       <p class="small muted">🔒 Recordings stay on this device only. They are not synced to your other devices and are not in backups.</p>`, { back: '#/practice', tab: 'practice' });
-    wireTabs();
+    wireTabs(); wireAnswers();
     const rb = $('#rec'); if (rb) rb.onclick = async () => {
       err = '';
       try { recorder = await REC.start(); t0 = Date.now(); draw(); tick = setInterval(() => { const c = $('#clock'); if (c) c.textContent = fmtTime((Date.now() - t0) / 1000); }, 500); }
@@ -285,11 +312,23 @@ export async function screenRecord() {
 // ================= Writing help (C7) =================
 // A plan and a good example for every topic (data/v2/writing-examples.json).
 const example = id => C.v2['writing-examples']?.examples?.[id];
+export const topicName = p => example(p.id)?.title || p.en;
 export const planHtml = id => { const x = example(id); return x ? `<details class="card" style="margin-top:10px"><summary>A plan for this topic</summary><ol class="small">${x.plan.map(s => `<li>${esc(s)}</li>`).join('')}</ol></details>` : ''; };
 export const exampleHtml = id => { const x = example(id); return x ? `<div class="mtext" lang="fr">${x.text.split('\n').map(p => `<p class="tapfr">${esc(p)}</p>`).join('')}</div><b>Worth copying</b><ul class="small looks">${x.look.map(([f, e]) => `<li><b lang="fr">${esc(f)}</b><br>${esc(e)}</li>`).join('')}</ul>` : ''; };
+// The same topic in short sentences, with the English under each paragraph (data/v2/writing-simple.json, read when a page needs it).
+let simple = null;
+export const examplesOf = id => [example(id)?.text, simple?.[id]?.fr.join('\n')].filter(Boolean);
+export const simpleHtml = id => `<div class="noen" data-simple="${id}"></div>`;
+export async function wireSimple() {
+  const box = $('[data-simple]'); if (!box) return;
+  try { simple ||= (await (await fetch('data/v2/writing-simple.json')).json()).texts; } catch { }
+  const x = simple?.[box.dataset.simple]; if (!x) { (box.closest('details') || box).remove(); return; }
+  box.innerHTML = `<div class="mtext">${x.fr.map((p, i) => `<p class="tapfr" lang="fr">${esc(p)}</p>${x.en[i] === p ? '' : `<p class="small muted en">${esc(x.en[i])}</p>`}`).join('')}</div><button class="ghost" aria-pressed="false">Show English</button>`;
+  const b = box.querySelector('button'); b.onclick = () => { const off = box.classList.toggle('noen'); b.textContent = off ? 'Show English' : 'Hide English'; b.setAttribute('aria-pressed', !off); };
+}
 export function writingHelpHtml(taskId) {
   const T = (C.v2['writing-templates']?.templates || []).filter(t => t.task === taskId);
-  return `<div class="note" id="tuvous" hidden></div>
+  return `<div class="note" id="tuvous" hidden></div><div class="note" id="owncopy" hidden></div>
     <div id="ltOut" style="margin-top:10px"></div>
     ${T.length ? `<div class="card" style="margin-top:10px"><b>Templates & useful phrases</b>${T.map(t => `<details style="margin-top:8px"><summary>${esc(t.title)}</summary>
       <ol class="small">${t.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
@@ -304,12 +343,16 @@ export function tuVous(text) {
   const vous = count(/(?<![\p{L}])(?:vous|votre|vos|vôtre)(?![\p{L}])/gu);
   return { tu, vous, mixed: tu > 0 && vous > 0 };
 }
-export function wireWritingHelp(ta, taskId) {
+// The exam's rules about a finished text (ownwords.js), then the typical mistakes in it (repair.js), then a word on joining short sentences (join.js). p = the topic, or { fr } with the text of the task.
+export const rulesFor = (text, task, p, more = {}) => rulesHtml(text, task, { task: p?.fr || '', examples: p?.id ? examplesOf(p.id) : [], usesBoth: task.id !== 't3' && tuVous(text).mixed, ...more }) + typicalHtml(text) + joinTip(text);
+export function wireWritingHelp(ta, taskId, p = null) {
   newDraft();
   const flag = () => {
     const r = tuVous(ta.value), el = $('#tuvous'); if (!el) return;
     el.hidden = !r.mixed;
     el.textContent = r.mixed ? `⚠️ You mix tu (${r.tu}×) and vous (${r.vous}×). Pick one for this text (vous is fine if you write to several people).` : '';
+    const c = p && takenOver(ta.value, { task: p.fr, examples: examplesOf(p.id) }), o = $('#owncopy'); if (!o) return;
+    o.hidden = !c; o.innerHTML = c ? `<span lang="fr">« ${esc(c.part)} »</span> stands like this in the ${c.from}. Copied sentences do not count in the exam, so say it another way.` : '';
   };
   ta.addEventListener('input', flag); flag();
   view().querySelectorAll('[data-ins]').forEach(b => b.onclick = () => {

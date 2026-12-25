@@ -7,7 +7,7 @@ import { C } from './content.js';
 import { speak, stop, hasClip, norm } from './speech.js';
 import { $, esc, render, onLeave, shuffle, pick, toast } from './ui.js';
 import { pronHtml, speedHtml, barSpeed } from './say.js';
-import { TIMES, ENDS, SUBJ, core, spell, shown, withSubj, english } from './verbforms.js';
+import { TIMES, ENDS, SUBJ, core, spell, twoWays, shown, withSubj, english } from './verbforms.js';
 import { wordThumb, wordPicture, wordArt, picture, thumb } from './art.js';
 import { mark, fin, pic } from './social.js';
 import { ding, hush } from './ding.js';
@@ -22,6 +22,9 @@ const plain = t => TIMES.find(x => x[0] === t);
 const WAIT = { present: 0, passe_compose: 2.5, futur_proche: 3.5, imparfait: 4.5, conditionnel: 5.5, futur: 7, subjonctif: 9 };
 export const nextVerb = () => verbs().flatMap((v, i) => TIMES.map(([t]) => ({ v, t, at: groups().findIndex(g => g.id === v.g) + WAIT[t] + i / 1e3 }))).filter(x => !verbTime(x.v.id, x.t)).sort((a, b) => a.at - b.at)[0] || null;
 
+export const verbToday = () => Object.entries(state.zero).some(([k, z]) => k.startsWith('vb-') && z.date === today());
+export const verbTitle = n => `${n.v.inf}, ${plain(n.t)[1]}`;
+
 // The sentences, and the sound of the forms that no other page uses, are read when they are needed.
 let lines = null;
 const load = async () => { if (lines) return lines; const d = await (await fetch('data/v2/verb-lines.json')).json(); if (C.v2.phon) for (const [w, x] of Object.entries(d.w)) C.v2.phon.w[w] ||= x; return (lines = d.lines); };
@@ -33,7 +36,7 @@ const about = v => `${esc(v.en)} <span lang="ne">${state.settings.mean === 'en' 
 function screenList() {
   const V = verbs(), n = nextVerb(), some = verbsStarted();
   render('Verbs', `<section class="lead"><h2>${some ? `${some} of ${V.length} verbs started` : `${V.length} verbs carry most of what you say`}</h2><p>One verb, one time, two minutes. First you see the six forms and how they sound, then you try them.</p></section>
-    ${n ? `<a class="btn primary wide startbtn" href="#/verb/${n.v.id}/${n.t}">${some ? 'Next' : 'Start'}: <span lang="fr">${esc(n.v.inf)}</span>, ${plain(n.t)[1]}</a>` : ''}
+    ${n ? `<a class="btn primary wide startbtn" href="#/verb/${n.v.id}/${n.t}"><span>${some ? 'Next' : 'Start'}: <span lang="fr">${esc(n.v.inf)}</span>, ${plain(n.t)[1]}</span></a>` : ''}
     ${groups().map(g => { const M = V.filter(v => v.g === g.id); return `<section class="group"><h3>${esc(g.name)} <span class="muted">${M.length}</span></h3><p class="small muted vtip">${esc(g.tip)}</p><ul class="rows list">${M.map(v => { const d = timesDone(v.id);
       return `<li><a class="zrow" href="#/verb/${v.id}">${pic(face(v), mark(d === TIMES.length))}<span class="grow"><span lang="fr">${esc(v.inf)}</span><span class="small muted sub">${about(v)}${d ? ` <b class="vdone">${d} of ${TIMES.length}</b>` : ''}</span></span></a></li>`; }).join('')}</ul></section>`; }).join('')}
     <ul class="rows list"><li><a class="zrow" href="#/drill/verbs">${pic(thumb('again', 'leaf'))}<span class="grow">Mixed verbs<span class="small muted sub">Type ten forms, 3 minutes</span></span></a></li></ul>`, { back: '#/practice', tab: 'practice' });
@@ -85,7 +88,7 @@ function screenVerb(v, t) {
     <h2 class="zq">${name} <span class="muted small" lang="fr">${fr}</span></h2><p class="muted">${WHEN[t]}</p>
     <ul class="vtab">${ROWS.map((w, p) => `<li><button data-p="${p}"><span class="vwho" lang="fr">${esc(subj(v, t, p))}</span><span class="vform" lang="fr">${formHtml(v, t, p)}</span>${pronHtml(spell(v, t, p)[0])}</button></li>`).join('')}</ul>
     ${speedHtml({ replay: '.vtab button' })}${same(v, t)}
-    <div class="note vhow">${how(v, t)} <a href="#/lesson/${rule}">Read the rule</a></div>
+    <div class="note vhow">${how(v, t)}${twoWays(v, t) ? ` You also see ${b(said(v, t, 0).replace('aie', 'aye'))}. Both are right.` : ''} <a href="#/lesson/${rule}">Read the rule</a></div>
     <div class="wex"><button class="ghost" id="ex" aria-label="Listen to the sentence">🔊</button><div><span lang="fr" class="tapfr">${esc(S[0])}<mark class="ev">${esc(S[1])}</mark>${esc(S[2])}</span><div class="muted small">${esc(S[3])}</div></div></div>
     <div class="navrow"><a class="btn primary grow startbtn" href="#/verb/${v.id}/${t}/go">Practise ${esc(name === 'After que' ? 'it' : `“${name}”`)}</a></div>`, { back: '#/verbs', tab: 'practice' });
   onLeave(stop); document.querySelectorAll('#view [data-p]').forEach(x => x.onclick = () => { stop(); speak(said(v, t, +x.dataset.p), { rate: .8 }); }); $('#ex').onclick = () => { stop(); speak(sentence(S), { rate: .85 }); };
@@ -155,7 +158,7 @@ function screenGo(v, t) {
     if (right < Q.length) W[w] = Math.min(3, (W[w] || 0) + 1); else if (W[w] && !--W[w]) delete W[w];
     state.zero[k] = { date: today(), right, of: Q.length, n: (old?.n || 0) + 1 }; dayRec(); save(); const n = nextVerb();
     render('Verb practised', `${fin({ stop: { kind: 'words' }, right, of: Q.length, title: right === Q.length ? 'All right!' : `${right} of ${Q.length} right`, text: right > 5 ? 'The drill Mixed verbs brings this one back now and then.' : 'Look at the six forms once more, then try again. The second time is much easier.' })}
-      <div class="ends">${n ? `<a class="btn wide primary startbtn" href="#/verb/${n.v.id}/${n.t}">Next: <span lang="fr">${esc(n.v.inf)}</span>, ${plain(n.t)[1]}</a>` : ''}<a class="btn wide" href="#/verb/${v.id}/${t}">See the six forms again</a><a class="btn wide" href="#/today">Back to your path</a></div>`, opt);
+      <div class="ends">${n ? `<a class="btn wide primary startbtn" href="#/verb/${n.v.id}/${n.t}"><span>Next: <span lang="fr">${esc(n.v.inf)}</span>, ${plain(n.t)[1]}</span></a>` : ''}<a class="btn wide" href="#/verb/${v.id}/${t}">See the six forms again</a><a class="btn wide" href="#/today">Back to your path</a></div>`, opt);
   };
   draw();
 }

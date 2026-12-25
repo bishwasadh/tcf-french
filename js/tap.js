@@ -90,9 +90,22 @@ export function initTap() {
   addEventListener('hashchange', () => { close(); try { cur?.pause(); } catch { } });
 }
 
-// "My words" as word-card objects for the FSRS queue.
+// A saved word stands without its small word ("chien"). The card of the same thing ("un chien") lends it the picture (g, see wordArt) and the Nepali meaning, when both mean the same in English.
+let twins = null, had = 0;
+const inEnglish = s => (s.toLowerCase().match(/[a-z]{2,}/g) || []).filter(w => !/^(to|the|an|of|for|in|on|at)$/.test(w));
+function twin(fr, en) {
+  if (had !== C.words.length) {
+    had = C.words.length; twins = {};
+    for (const w of C.words) { const a = /^(?:(?:(un|le|du)|(une|la)|les|des)\s+|l')(\S+)$/.exec(w.fr.replace(/’/g, "'").replace(/\s*\(.*$/, '')); if (a) (twins[a[3]] ||= []).push({ fr: w.fr, en: inEnglish(w.en), g: a[1] ? 'm' : a[2] ? 'f' : 'mf' }); }
+  }
+  const E = inEnglish(en); return (twins[fr] || []).find(t => t.en.some(w => E.includes(w)));
+}
+// "My words" as word-card objects for the FSRS queue. A word saved in the dictionary has its Nepali behind the English one ("dog · कुकुर").
 export function myWordList() {
-  return Object.values(state.myWords).map(m => ({ id: m.id, pack: 'mine', fr: m.fr, en: m.en || '(add a meaning)', ex: m.ex, exEn: '', pron: '', qc: '', mine: true }));
+  return Object.values(state.myWords).map(m => {
+    const [en, ne] = (m.en || '(add a meaning)').split(/ · (?=[\u0900-\u097F])/), t = twin(m.fr, en);
+    return { id: m.id, pack: 'mine', fr: m.fr, en, ne: ne || C.v2.nepali?.w?.[t?.fr] || '', ...(t ? { g: t.g } : {}), ex: m.ex, exEn: '', pron: '', qc: '', mine: true };
+  });
 }
 
 // What the voice should read: no "(f.)", no "…", and "blanc / blanche" becomes "blanc, blanche".
