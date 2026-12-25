@@ -4,6 +4,7 @@
 import { more, MORE_WORDS } from './art-more.js';
 import { forTalk, TALK_WORDS } from './art-talk.js';
 import { forCards, CARD_WORDS } from './art-cards.js';
+import { makeSets, wordThings, wordPlace } from './art-sets.js';
 const K = { red: '#ef5b3c', deep: '#c23f25', yel: '#ffc93d', gold: '#e8a013', teal: '#0f8289', teald: '#0b5a60', mint: '#8edbe0', pale: '#d8f1f2', navy: '#173b52', leaf: '#54ad6b', leafd: '#2f7f49', pink: '#f6a3b8', rose: '#e0607a', cream: '#fff2d8', wood: '#c58350', woodd: '#8d5632', white: '#fff', ink: '#16262e', grey: '#a9bac2', blue: '#3f8fd8',
   sky: 'var(--a-sky)', sun: 'var(--a-sun)', hill: 'var(--a-hill)', far: 'var(--a-far)', roof: 'var(--a-roof)', tree: 'var(--a-tree)', snow: 'var(--a-snow)', lit: 'var(--a-lit)' };
 const p = (f, d) => `<path fill="${f}" d="${d}"/>`, c = (f, x, y, r) => `<circle fill="${f}" cx="${x}" cy="${y}" r="${r}"/>`, e = (f, x, y, a, b) => `<ellipse fill="${f}" cx="${x}" cy="${y}" rx="${a}" ry="${b}"/>`;
@@ -26,7 +27,7 @@ const kid = o => at(0, 14, .74, who(o));
 
 // ---------- Objects ----------
 const cloud = (f, x = 0, y = 0) => p(f, `M${x - 34} ${y + 16}c-16 0-18-22-2-24 0-18 24-24 32-10 12-8 28 0 26 14 14 2 12 20-2 20z`);
-const tile = (f, ink, s, size = 58) => r(f, -44, -44, 88, 88, 16) + T(ink, 0, size * .35, size, s, 700, 'lang="fr"');
+const tile = (f, ink, s, size = 58) => r(f, -44, -44, 88, 90, 16) + p('rgba(17,27,33,.16)', 'M-44 24v6q0 16 16 16h56q16 0 16-16v-6q0 16-16 16h-56q-16 0-16-16z') + T(ink, 0, size * .35, size, s, 700, 'lang="fr"');
 const hands = (h, m) => { const a = (h % 12 + m / 60) * 30 - 90, b = m * 6 - 90, q = (d, n) => `${(Math.cos(d * Math.PI / 180) * n).toFixed(1)} ${(Math.sin(d * Math.PI / 180) * n).toFixed(1)}`; return l(K.ink, 6, `M0 0L${q(a, 20)}`) + l(K.ink, 4, `M0 0L${q(b, 30)}`) + c(K.red, 0, 0, 4.5); };
 const arrow = d => at(0, 0, 1, r(K.white, -44, -44, 88, 88, 16) + p(K.teal, 'M0-32 28-2H11v32h-22V-2h-17z'), d);
 const box = p(K.wood, 'M-26-4h52v40h-52z') + p(K.woodd, 'M-26-4h52v9h-52z');
@@ -143,6 +144,9 @@ for (const [n, f] of Object.entries(forTalk({ K, p, c, e, r, l, at, T, O, who })
 for (const [n, f] of Object.entries(forCards({ K, p, c, e, r, l, at, T, O, who }))) O[n] ||= f;      // the everyday words, the word cards, the words of the exam
 export const object = (n, o) => (O[n] || O.bubble)(o);
 
+for (const [n, f] of Object.entries(wordThings({ K, p, c, e, r, l, at, T }))) O[n] ||= f;      // things with a word on them
+const SETS = makeSets({ K, p, c, e, r, l, at, T });      // where things stand: walls, floors, light
+
 // ---------- Backdrops, 400 x 300. The ground is about y = 236 ----------
 const flakes = (n, h, f = K.white) => Array.from({ length: n }, (_, i) => { const a = Math.sin(i * 12.9898) * 43758.5453, b = Math.sin(i * 78.233) * 12543.853; return c(f, +((a - Math.floor(a)) * 400).toFixed(0), +((b - Math.floor(b)) * h).toFixed(0), i % 3 ? 2 : 3); }).join('');
 const pine = (x, y, s, f = K.tree) => at(x, y, s, p(f, 'M0-40 15-16H8L20 6H10l14 20h-48L-10 6h-10L-8-16h-7z'));
@@ -157,7 +161,7 @@ const B = {
   park: () => r(K.sky, 0, 0, 400, 300) + c(K.sun, 82, 72, 36) + p('#9fd8a6', 'M0 176q100-46 200-12t200-14v150H0z') + p(K.leaf, 'M0 220q120-34 230-6t170-10v96H0z') + [[336, 150, 40], [372, 172, 28], [28, 178, 26]].map(([x, y, q]) => r(K.woodd, x - 5, y, 10, 60) + c(K.leafd, x, y, q)).join(''),
   night: () => r('#123f52', 0, 0, 400, 300) + flakes(26, 150, '#fff0b8') + at(312, 74, 1, O.moon()) + p('#0d3040', 'M0 206q90-50 190-18t210-24v136H0z') + p(K.white, 'M0 236q110-34 210-10t190-12v86H0z') + at(82, 190, .9, O.house()),
   desk: () => r('#ffd7c7', 0, 0, 400, 300) + r(K.white, 40, 34, 120, 84, 5) + l(K.grey, 5, 'M58 58h70M58 76h84M58 94h48') + r(K.teal, 270, 118, 96, 9, 3) + r(K.red, 282, 76, 13, 42, 2) + r(K.yel, 297, 84, 12, 34, 2) + r(K.navy, 311, 72, 15, 46, 2) + r(K.leaf, 328, 82, 12, 36, 2) + r(K.wood, 0, 228, 400, 14) + r(K.woodd, 0, 242, 400, 58),
-  flat: (o = {}) => { const [a, b, d] = o.c || TINT.teal; return r(a, -300, -20, 1000, 370) + c(b, 60, 40, 92) + c(b, 366, 214, 70) + c(d, 400, 0, 104) + c(d, 0, 300, 70); },
+  flat: (o = {}) => SETS.big(o.c || TINT.teal, o.k || 0, o.n, o.cold),
 };
 export const TINT = { teal: ['#8edbe0', '#a9e6e9', '#5cc0c8'], sun: ['#ffd665', '#ffe08a', '#f6b92e'], red: ['#ff9376', '#ffa98f', '#ef6d4b'], leaf: ['#9ad8a4', '#b2e3b9', '#6cc07c'], pink: ['#f9b9c9', '#fccbd7', '#ee92aa'], navy: ['#1d4c66', '#265c79', '#123a50'], blue: ['#8fc4f2', '#aad3f7', '#5fa6e3'], sand: ['#f6dfb6', '#fbeacb', '#e9c582'] };
 const TINTS = Object.keys(TINT); export const hash = s => { let h = 7; for (const x of s) h = (h * 31 + x.codePointAt(0)) >>> 0; return h; };
@@ -165,15 +169,17 @@ export const tintOf = s => TINTS[hash(s) % TINTS.length];
 
 // One picture. spec = [backdrop, [object, x, y, size, options] ...]. foot: the picture ends in a bank of snow in the colour of the page.
 export function picture([bg, ...items], { foot = false, cls = '' } = {}) {
-  const [name, opt] = Array.isArray(bg) ? bg : [bg]; const pop = items.map(([n, x, y, s = 1, o]) => at(x, y, s, `<g class="pop">${object(n, o)}</g>`)).join('');
+  const [name, opt] = Array.isArray(bg) ? bg : [bg], hangs = items.some(x => !TALL.test(x[0]) && x[2] + 45 * (x[3] || 1) < 197); const pop = items.map(([n, x, y, s = 1, o]) => (name === 'flat' && !TALL.test(n) ? SETS.shade(x, y, s, hangs) : '') + at(x, y, s, `<g class="pop">${object(n, o)}</g>`)).join('');
   const low = name !== 'flat' && items.some(x => TALL.test(x[0])), up = foot && name === 'flat' ? 18 : 0;      // over a bank of snow, things stand a little higher
-  return `<svg class="art ${cls}${name === 'flat' ? ' airy' : ''}" viewBox="0 ${up} 400 300" preserveAspectRatio="xMidY${low ? 'Max' : 'Mid'} slice" aria-hidden="true">${B[name]({ c: TINT[opt] })}${pop}</svg>${foot ? bank : ''}`;
+  return `<svg class="art ${cls}${name === 'flat' ? ' airy' : ''}" viewBox="0 ${up} 400 300" preserveAspectRatio="xMidY${low ? 'Max' : 'Mid'} slice" aria-hidden="true">${B[name]({ c: TINT[opt], k: hash(opt + items.map(x => x[0] + (x[4]?.t || '')).join('')), n: items[0]?.[0], cold: /teal|blue|navy/.test(opt) })}${pop}</svg>${foot ? bank : ''}`;
 }
 const TALL = /^(p\d|me|sad|bored|two|men|women|group|family|olds|cook|nurse|teacher|driver|worker|seller|student|studentm|doctor|tired|phoner|eater|ill|headache|dunno|toobig|bigs|boss|bald|thief|throat)$/;      // people are taller than things
 // A face for the listening pictures. The open mouth is drawn on top and only shows while this person speaks.
 export const talker = n => `<svg class="art mini" viewBox="0 0 100 100" aria-hidden="true">${at(50, 63, .64, object(n) + `<g class="mouth">${p('#7d2418', 'M-8-22h16q-1 11-8 11t-8-11z') + p(K.white, 'M-6-22h12v3H-6z')}</g>`)}</svg>`;
+// A thing alone that stands on whatever is under it (the radio in the listening picture).
+export const standing = n => `<svg class="art mini" viewBox="0 0 100 100" aria-hidden="true">${at(50, 62, .84, object(n))}</svg>`;
 // A small square picture for lists and circles: one object on one colour.
-export const thumb = (n, tint = 'teal', o) => `<svg class="art mini" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="${TINT[tint][0]}" d="M0 0h100v100H0z"/><circle fill="${TINT[tint][1]}" cx="22" cy="20" r="34"/>${TALL.test(n) ? at(50, 63, .64, object(n, o)) : at(50, 51, .76, object(n, o))}</svg>`;
+export const thumb = (n, tint = 'teal', o) => `<svg class="art mini" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SETS.small(TINT[tint], hash(n + tint + (o?.t || '')), TALL.test(n))}${TALL.test(n) ? at(50, 63, .64, object(n, o)) : '<ellipse cx="50" cy="86" rx="29" ry="4" fill-opacity=".15"/>' + at(50, 50, .76, object(n, o))}</svg>`;
 
 // ---------- Which picture belongs to what ----------
 // Lessons: [object and colour for the small picture, the big picture]
@@ -265,7 +271,7 @@ export function stopSpec(s) {
   if (s.kind === 'story') return ['park', [STORY[s.id] || 'book', 200, 150, 1.5]];
   const x = about(s); if (x && s.kind === 'ask') return [+s.id.slice(1) % 2 ? 'street' : 'cafe', ['p4', 112, 220, 1.25], [x, 210, TALL.test(x) ? 212 : 164, .72], ['p7', 306, 222, 1.2]];
   if (x && s.kind === 'about') return ['cafe', ['p2', 112, 220, 1.25], [x, 210, TALL.test(x) ? 212 : 164, .72], ['p6', 306, 222, 1.2]];
-  const w = word1(s); if (w) { const t = tintOf(s.kind + s.id); return [['flat', t], ['tile', 200, 152, 1.45, { t: w, i: INK[t] }]]; }
+  const w = word1(s); if (w) { const t = tintOf(s.kind + s.id), [a, b] = wordPlace(w, +String(s.id).replace(/\D/g, '') || hash(w)); return b ? [['flat', t], [a, 118, 206, 1.5], [b, 270, 118, 1.4, { t: w }]] : [['flat', t], [a, 200, a === 'wflags' ? 128 : a === 'tile' ? 150 : 140, a === 'wflags' ? 2.7 : a === 'tile' ? 1.45 : 1.72, { t: w, i: INK[t] }]]; }
   if (x) return [['flat', tintOf(s.kind + s.id)], TALL.test(x) ? [x, 200, 206, 1.7] : [x, 200, 148, 1.58]];
   const k = KIND[s.kind] || ['book']; return [BACK[s.kind] || ['flat', k[1]], [k[0], 200, 148, 1.6]];
 }

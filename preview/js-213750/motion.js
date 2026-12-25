@@ -177,7 +177,19 @@ export function streakUp(el) {
 // Home comes alive once when you open the app: the circles land one by one, the things in the picture stand up. After that only the picture does.
 function enterHome(v, first) {
   standUp(v.querySelector('.pic'), first ? 260 : 80);
-  if (first) { [...v.querySelectorAll('.stry')].slice(0, 6).forEach((s, i) => go(s, from(0, 0, .7), 564, 60 + i * 55, LIVELY)); [...v.querySelectorAll('.txt,.act')].forEach((s, i) => go(s, from(0, 14), 420, 260 + i * 60)); }
+  if (first) { [...v.querySelectorAll('.stry')].slice(0, 6).forEach((s, i) => go(s, from(0, 0, .7), 564, 60 + i * 55, LIVELY)); [...(v.querySelector('.post')?.querySelectorAll('.txt,.act') || [])].forEach((s, i) => go(s, from(0, 14), 420, 260 + i * 60));
+    const R = v.querySelector('.reel'), n = R?.children.length || 0; if (n > 1) [...R.children].slice(0, 2).forEach(c => go(c, [{ transform: 'none' }, { transform: 'translateX(-30px)', offset: .42 }, { transform: 'none' }], 900, 1500, MOVE)); }      // once: the next card looks in from the side
+}
+// Things side by side that you swipe, like the pictures in a post. The dots follow, and a picture moves a little slower than its card, so it looks deep.
+export function swipes(box, dots) {
+  if (!box || !dots) return; const D = [...dots.children], cards = [...box.children]; let on = 0, asked = 0;
+  const see = () => { asked = 0; const w = box.clientWidth; if (!w) return; const at = box.scrollLeft / w, i = Math.max(0, Math.min(D.length - 1, Math.round(at)));
+    if (!calm()) cards.forEach((c, k) => { if (Math.abs(k - at) < 1.2) c.style.setProperty('--dx', (Math.max(-1, Math.min(1, k - at)) * -34).toFixed(1) + 'px'); });
+    if (i !== on) { D[on].classList.remove('on'); D[on = i].classList.add('on'); standUp(cards[i].querySelector('.pic')); } };
+  box.addEventListener('scroll', () => { asked ||= requestAnimationFrame(see); }, { passive: true });
+  const to = i => box.scrollTo({ left: i * box.clientWidth, behavior: calm() ? 'auto' : 'smooth' });
+  D.forEach((d, i) => { d.onclick = () => to(i); });
+  box.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d && e.target === box) { e.preventDefault(); to(Math.max(0, Math.min(D.length - 1, on + d))); } });
 }
 // A list or a page: the first rows rise a little, one after another. Bars grow, numbers count, on their own page only.
 function enterPage(v) {
