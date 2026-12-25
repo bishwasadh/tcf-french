@@ -2,6 +2,12 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.64.0 (2026-12-25): "Build sentences" repaired, and the exam's writing rules after each text
+- **"Build sentences" was covered by one green piece** on every phone since 5.29.0: the class `fx` meant "first piece" and, in the new look, "layer over the whole screen". The piece has a name of its own now. The small face in the guesses of the first lessons was a dot for the same kind of reason, and a guess no longer jumps up when you answer. `tools/tests/fast/classes.mjs` watches such names from now on.
+- After each text the app shows "The exam's rules" (`js/ownwords.js`): is the length right, are eight or more words in a row taken from the task (or nine from the example), are tu and vous mixed, is there a greeting and a goodbye in task 1, both sides and an opinion in task 3. The exam makers' handbook says that such things can put the whole writing part below A1. It stands on the writing page after saving, in "Write step by step", in the timed task and in the mock test. While you write, a note only appears for copied words. Everything happens on the device; nothing is marked with points.
+- None of the 120 examples breaks a rule (`tools/tests/fast/ownwords.mjs`). One simple example (t3-9) had ten words from its task and was changed: "Pour certains magasins, c'est trop difficile de fermer le vendredi." It is only read, so no clip is lost.
+- The words on a green answer turn white at once.
+
 ## v5.63.0 (2026-12-25): the French of the exam
 - In the exam every instruction is in French, and nothing in the app taught that French. "The French of the exam" (`#/examfr`, lessons `#/examfr/xf1` to `xf4`) has four short lessons: on the screen and in the room, what the question asks, the writing tasks, what the examiner says. Each one shows ten lines with sound, English and Nepali, asks four questions about them, and does that twice. The questions show an instruction in French and ask what you have to do.
 - The French is ours, written after the kinds of instructions in the exam makers' handbook of September 2026; nothing is copied from their tests. Source `tools/examfr-src.txt`, builder `tools/build_examfr.py`.

@@ -261,7 +261,7 @@ h2.zq{font-size:1.3rem;line-height:1.3;margin:6px 0 12px;text-wrap:balance}
 .tiles{display:flex;flex-wrap:wrap;gap:8px} .tiles button{background:var(--card);font-size:1.1rem} .tiles button:disabled{opacity:.25}
 .pieces{display:flex;align-items:center;gap:8px;margin-bottom:18px} .pieces i{font-style:normal;font-size:1.4rem;color:var(--muted)}
 .piece{flex-direction:column;gap:0;flex:1;padding:10px 8px;border:0;background:var(--chip);line-height:1.25} .piece b{font-size:1.1rem} .piece span{font-weight:400;font-size:.88rem;color:var(--muted)}
-.piece.fx{background:var(--brand);color:var(--brand-ink)} .piece.fx span{color:inherit;opacity:.85}
+.piece.fixpiece{background:var(--brand);color:var(--brand-ink)} .piece.fixpiece span{color:inherit;opacity:.85}
 .chat{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
 .bub{flex-direction:column;align-items:flex-start;text-align:left;gap:2px;max-width:88%;align-self:flex-start;border:0;border-radius:16px 16px 16px 4px;padding:10px 14px;font-weight:400;line-height:1.35}
 .bub.me{align-self:flex-end;border-radius:16px 16px 4px 16px;background:color-mix(in srgb,var(--brand) 14%,var(--card))}

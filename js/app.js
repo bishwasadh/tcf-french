@@ -56,7 +56,7 @@ import { airHtml, airLine, airOn } from './onair.js';
 import { paperHtml } from './papers.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, TIPS, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.63.0';
+const VERSION = '5.64.0';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -635,7 +635,7 @@ function screenWriting(taskId, promptId) {
     localStorage.setItem(draftKey, ta.value);
   };
   ta.oninput = upd; upd();
-  V2.wireWritingHelp(ta, task.id);
+  V2.wireWritingHelp(ta, task.id, prompt);
   $('#save').onclick = () => {
     const n = wc(ta.value); if (n < 10) { toast('Write a bit more first.'); return; }
     state.writings.push({ id: Date.now().toString(36), date: today(), task: task.id, prompt: prompt.id, text: ta.value, words: n, ...V2.draftMark() });
@@ -643,7 +643,7 @@ function screenWriting(taskId, promptId) {
     bump('writing'); markBlocks(); save();
     localStorage.removeItem(draftKey);
     if (!V2.exampleHtml(prompt.id)) { toast('Saved ✓'); location.hash = '#/today'; return; }
-    render('Your text is saved', `<section class="lead"><h2>Now compare</h2><p>${V2.draftMark().lvl ? `Rough level of your text: <b>${esc(V2.draftMark().lvl)}</b>. ` : ''}Read the example too. Find one thing in it that you want to use next time.</p></section><b>Your text, ${n} words</b><div class="mtext" lang="fr" style="white-space:pre-wrap">${esc(ta.value)}</div>
+    render('Your text is saved', `<section class="lead"><h2>Now compare</h2><p>${V2.draftMark().lvl ? `Rough level of your text: <b>${esc(V2.draftMark().lvl)}</b>. ` : ''}Read the example too. Find one thing in it that you want to use next time.</p></section><b>Your text, ${n} words</b><div class="mtext" lang="fr" style="white-space:pre-wrap">${esc(ta.value)}</div>${V2.rulesFor(ta.value, task, prompt)}
       <b>A simple example</b>${V2.simpleHtml(prompt.id)}<details class="card" style="margin:14px 0"><summary>A richer example, for later</summary>${V2.exampleHtml(prompt.id)}</details><div class="ends"><a class="btn wide primary startbtn" href="#/today">Back to your path</a><a class="btn wide" href="#/writing/${task.id}/${prompt.id}">Write it again, better</a></div>`, { back: '#/writing', tab: 'practice' }); V2.wireSimple();
   };
 }

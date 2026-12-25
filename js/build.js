@@ -51,7 +51,7 @@ export function screenBuild(id) {
     const full = put(s.f[0], s.p[0]), en = put(s.f[1], s.p[1]);
     if (s.t === 'see') {
       const [a, z] = sides(s.f); const z2 = sameEnd(z);
-      render(b.title, `${top()}<section class="learncard"><div class="pieces"><button class="piece fx"><b lang="fr">${esc(a)}${z2 ? ` … ${esc(z2)}` : ''}</b><span>${esc(frameEn(s.f))}</span></button><i>+</i><button class="piece"><b lang="fr">${esc(s.p[0])}</b><span>${esc(s.p[1])}</span></button></div>
+      render(b.title, `${top()}<section class="learncard"><div class="pieces"><button class="piece fixpiece"><b lang="fr">${esc(a)}${z2 ? ` … ${esc(z2)}` : ''}</b><span>${esc(frameEn(s.f))}</span></button><i>+</i><button class="piece"><b lang="fr">${esc(s.p[0])}</b><span>${esc(s.p[1])}</span></button></div>
         <div class="zword" lang="fr">${esc(full)}</div><div class="zen">${esc(en)}</div>${pronHtml(full)}
         <div class="row hearrow"><button class="primary" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button></div>${speedHtml()}</section>
         <button class="primary wide startbtn" id="nx">Next</button>`, opt);

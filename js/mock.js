@@ -10,7 +10,7 @@ import { speak, stop, playLines, preloadLines, unlock } from './speech.js';
 import { nclc, nclcLabel, nextLevel, levelPlace, MAX, LEVELS, mockScore } from './scoring.js';
 import { $, esc, onLeave, toast, copy, render, fmtTime, niceDay, wc, pick } from './ui.js';
 import { stage } from './path.js';
-import { TASK1, monthThreeGoal, keepFlow, exampleHtml, simpleHtml, wireSimple } from './v2.js';
+import { TASK1, monthThreeGoal, keepFlow, exampleHtml, simpleHtml, wireSimple, rulesFor } from './v2.js';
 import { owlHtml } from './owl.js';
 import { fanfare } from './ding.js';
 import * as REC from './recorder.js';
@@ -396,7 +396,7 @@ export function screenMockScore(aid, sec) {
   const W = sec === 'writing', T = mock[sec], nx = nextPart(m), texts = m.wTexts || ['', '', ''];
   render(`${PART[sec].name} result`, `<section class="lead"><h2>${W ? 'Read your texts again' : 'Listen to yourself'}</h2><p>${W ? 'The app can show your mistakes, a corrected version and a rough level.' : 'The app can show which words were unclear, and a rough level for how smoothly you talk.'} For a real mark, ask a teacher or Claude.</p>${W ? '' : speedHtml({ voice: false })}</section>
     ${T.map((t, k) => `<section class="card"><b>Task ${k + 1}</b>${W ? ` <span class="chip">${t.min} to ${t.max} words</span>` : ''}<p style="margin:6px 0" class="tapfr" lang="fr">${esc(t.fr)}</p><p class="small muted">${esc(t.en)}</p>
-      ${W ? `<div class="text tapfr" lang="fr" style="white-space:pre-wrap">${esc(texts[k]) || '<span lang="en" class="muted">You wrote nothing here.</span>'}</div><div class="${wordCls(wc(texts[k]), t)}">${words(wc(texts[k]), t)}</div><div data-w="${k}" style="margin-top:10px"></div>` : `<div data-rec="${esc(m.sRecs?.[k] || '')}"></div>`}
+      ${W ? `<div class="text tapfr" lang="fr" style="white-space:pre-wrap">${esc(texts[k]) || '<span lang="en" class="muted">You wrote nothing here.</span>'}</div><div class="${wordCls(wc(texts[k]), t)}">${words(wc(texts[k]), t)}</div>${texts[k] ? rulesFor(texts[k], { ...t, id: t.task }, { fr: t.fr }, { counted: true }) : ''}<div data-w="${k}" style="margin-top:10px"></div>` : `<div data-rec="${esc(m.sRecs?.[k] || '')}"></div>`}
       <details class="small" style="margin-top:8px"><summary>Check it yourself</summary>${checks(W ? C.writing.checklist[t.task] : SPEAK_CHECK[k])}</details></section>`).join('')}
     ${W ? '<button class="wide" id="cp">📋 Copy my texts for Claude</button>' : ''}
     <section class="card" style="margin-top:12px"><div id="rough"></div><label>Mark out of 20, from a teacher or Claude<input type="number" id="sc" min="0" max="20" step="1" inputmode="numeric" value="${m[sec] ?? ''}"></label>
@@ -467,7 +467,7 @@ function timedWriting(id) {
   const after = (text, late) => {
     const n = wc(text), model = (C.v2['writing-templates']?.templates || []).find(t => t.task === id && t.model);
     render(task.short, `<section class="lead"><h2>${late ? 'Time is up' : 'Done in time'}</h2><p class="${wordCls(n, task)}" style="font-size:1rem">${words(n, task)}</p></section>
-      ${n ? `<div class="text tapfr" lang="fr" style="white-space:pre-wrap">${esc(text)}</div>` : ''}<div id="chk" style="margin-top:12px"></div><section class="card" style="margin-top:12px"><b>Check it yourself</b>${checks(C.writing.checklist[id])}</section>
+      ${n ? `<div class="text tapfr" lang="fr" style="white-space:pre-wrap">${esc(text)}</div>${rulesFor(text, task, p, { counted: true })}` : ''}<div id="chk" style="margin-top:12px"></div><section class="card" style="margin-top:12px"><b>Check it yourself</b>${checks(C.writing.checklist[id])}</section>
       ${exampleHtml(p.id) ? `<details class="card"><summary>A simple example for this topic</summary>${simpleHtml(p.id)}</details><details class="card"><summary>A richer example</summary>${exampleHtml(p.id)}</details>` : ''}
       ${model ? `<details class="card"><summary>See how a text like this can look</summary><p class="tapfr" lang="fr">${esc(model.model)}</p></details>` : ''}
       ${n ? '<button class="wide" id="cp">📋 Copy it for Claude to correct</button>' : ''}<a class="btn primary wide startbtn" href="#/mock" style="margin-top:10px">Finish</a>`, HUB); wireSimple();

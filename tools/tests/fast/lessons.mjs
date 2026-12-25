@@ -9,7 +9,7 @@ export async function walk(p, l, base = '#/zero/') {
   for (let g = 0; g < 3000; g++) {
     if ($('.fin')) break;
     const nx = $('#next'); if (nx) { nx.click(); continue; }
-    if ($('[data-g]')) { n('guess'); order += 'G'; $$('[data-g]')[0].click(); if (!$('.fbar') || !$('.choice.right')) bad.push('guess stuck'); const w = ($('.fbar .fbit b')?.textContent || '').replace(/\s+/g, ' '); if (!met.has(w)) bad.push('asked before it was taught: ' + w); continue; }
+    if ($('[data-g]')) { n('guess'); order += 'G'; if (!$('.guess .gface svg') || $('.guess .says')) bad.push('guess without its face'); $$('[data-g]')[0].click(); if (!$('.fbar') || !$('.choice.right')) bad.push('guess stuck'); const w = ($('.fbar .fbit b')?.textContent || '').replace(/\s+/g, ' '); if (!met.has(w)) bad.push('asked before it was taught: ' + w); continue; }
     if ($('.onetip')) { n('tip'); order += 'P'; $('#nx').click(); continue; }
     if ($('#sk')) { n('try'); order += 'T'; (st.try > 1 ? $('#sk') : $('#nx')).click(); continue; }
     if ($('.learncard')) { n('learn'); const w = $('.zword') ? $('.zword').textContent : $('.zletter').firstChild.textContent; met.add(w.trim().replace(/\s+/g, ' ')); order += $('.usetoday') ? 'S' : 'L'; if (!$('.pron')?.textContent.trim()) bad.push('no sound line: ' + $('.zword,.zletter')?.textContent); $('#nx').click(); continue; }

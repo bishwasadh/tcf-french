@@ -16,6 +16,8 @@
 .fb-more{display:inline-block;padding:10px 0 2px;font-size:.95rem}
 .fb-good{list-style:none;padding:0;margin:0 0 12px} .fb-good li{position:relative;padding:3px 0 3px 26px;line-height:1.45}
 .fb-good li::before{content:"";position:absolute;left:3px;top:.62em;width:12px;height:6px;border:solid var(--ok);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+.exrules{margin:16px 0;padding:14px 16px;border-radius:16px;background:var(--chip);text-align:left} .exrules ul{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:10px} .exrules li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;line-height:1.45}
+.exrules .i{width:24px;height:24px;margin:0;padding:4px;border-radius:50%;background:var(--muted);color:var(--bg)} .exrules .ok .i{background:var(--ok)} .exrules .no .i{background:var(--bad)} .exrules q{font-weight:600}
 .fb-tiny{margin:0 0 14px} .fb-tiny summary{padding:8px 0}
 .fb-level,.fb-next,.fb-get{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:16px 0}
 .fb-level p,.fb-next p,.fb-get p{margin:6px 0 0;line-height:1.5} .fb-get button{margin-top:12px}
