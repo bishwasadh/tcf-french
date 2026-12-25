@@ -29,6 +29,10 @@ const hands = (h, m) => { const a = (h % 12 + m / 60) * 30 - 90, b = m * 6 - 90,
 const arrow = d => at(0, 0, 1, r(K.white, -44, -44, 88, 88, 16) + p(K.teal, 'M0-32 28-2H11v32h-22V-2h-17z'), d);
 const box = p(K.wood, 'M-26-4h52v40h-52z') + p(K.woodd, 'M-26-4h52v9h-52z');
 const O = {
+  swim: () => c('#d69a6c', 12, -14, 12) + p(K.red, 'M0-16c0-10 6-15 13-15 8 0 13 6 12 14z') + l('#d69a6c', 9, 'M-34 4-12-14 6 4') + l(K.white, 6, 'M-44 14q11-10 22 0t22 0 22 0 22 0') + l(K.blue, 6, 'M-44 30q11-10 22 0t22 0 22 0 22 0'),
+  music: () => l(K.navy, 7, 'M-16 22v-50l38-10v48') + e(K.navy, -25, 24, 12, 9) + e(K.navy, 13, 12, 12, 9) + l(K.red, 8, 'M-16-20 22-30'),
+  teeth: () => p(K.white, 'M-28-28c8-12 20-6 28-6s20-6 28 6c8 13 2 27-4 37-4 9-3 27-12 27-7 0-5-21-12-21s-5 21-12 21c-9 0-8-18-12-27-6-10-12-24-4-37z') + l(K.mint, 5, 'M-14-20q-6 5-4 14'),
+  palette: () => p(K.wood, 'M0-38c26 0 44 16 44 38 0 14-10 18-20 16-10-3-14 4-10 12 4 9-4 14-14 14-26 0-44-18-44-40s18-40 44-40z') + c(K.red, -20, -10, 7) + c(K.yel, -4, -23, 7) + c(K.blue, 16, -18, 7) + c(K.leaf, -22, 12, 7),
   sun: () => c(K.yel, 0, 0, 27) + l(K.yel, 7, 'M0-46v6M0 40v6M-46 0h6M40 0h6M-32-32l4 4M28 28l4 4M-32 32l4-4M28-28l4-4'),
   hello: () => c(K.yel, 0, 0, 40) + c(K.ink, -13, -8, 4.5) + c(K.ink, 13, -8, 4.5) + p('#7d2418', 'M-18 8h36q-3 20-18 20t-18-20z'),
   moon: () => p('#fff0b8', 'M12-42a42 42 0 1 0 30 58A36 36 0 0 1 12-42z') + p(K.white, 'M28-34l3 7 7 3-7 3-3 7-3-7-7-3 7-3zM40-6l2 5 5 2-5 2-2 5-2-5-5-2 5-2z'),
@@ -125,18 +129,21 @@ const B = {
   park: () => r(K.sky, 0, 0, 400, 300) + c(K.sun, 82, 72, 36) + p('#9fd8a6', 'M0 176q100-46 200-12t200-14v150H0z') + p(K.leaf, 'M0 220q120-34 230-6t170-10v96H0z') + [[336, 150, 40], [372, 172, 28], [28, 178, 26]].map(([x, y, q]) => r(K.woodd, x - 5, y, 10, 60) + c(K.leafd, x, y, q)).join(''),
   night: () => r('#123f52', 0, 0, 400, 300) + flakes(26, 150, '#fff0b8') + at(312, 74, 1, O.moon()) + p('#0d3040', 'M0 206q90-50 190-18t210-24v136H0z') + p(K.white, 'M0 236q110-34 210-10t190-12v86H0z') + at(82, 190, .9, O.house()),
   desk: () => r('#ffd7c7', 0, 0, 400, 300) + r(K.white, 40, 34, 120, 84, 5) + l(K.grey, 5, 'M58 58h70M58 76h84M58 94h48') + r(K.teal, 270, 118, 96, 9, 3) + r(K.red, 282, 76, 13, 42, 2) + r(K.yel, 297, 84, 12, 34, 2) + r(K.navy, 311, 72, 15, 46, 2) + r(K.leaf, 328, 82, 12, 36, 2) + r(K.wood, 0, 228, 400, 14) + r(K.woodd, 0, 242, 400, 58),
-  flat: (o = {}) => { const [a, b, d] = o.c || TINT.teal; return r(a, 0, 0, 400, 300) + c(b, 60, 40, 92) + c(b, 366, 214, 70) + p(d, 'M400 0v104A104 104 0 0 1 296 0z') + p(d, 'M0 300v-70a70 70 0 0 1 70 70z'); },
+  flat: (o = {}) => { const [a, b, d] = o.c || TINT.teal; return r(a, 0, 0, 400, 330) + c(b, 60, 40, 92) + c(b, 366, 214, 70) + p(d, 'M400 0v104A104 104 0 0 1 296 0z') + p(d, 'M0 330V230a70 70 0 0 1 70 70v30z'); },
 };
 export const TINT = { teal: ['#8edbe0', '#a9e6e9', '#5cc0c8'], sun: ['#ffd665', '#ffe08a', '#f6b92e'], red: ['#ff9376', '#ffa98f', '#ef6d4b'], leaf: ['#9ad8a4', '#b2e3b9', '#6cc07c'], pink: ['#f9b9c9', '#fccbd7', '#ee92aa'], navy: ['#1d4c66', '#265c79', '#123a50'], blue: ['#8fc4f2', '#aad3f7', '#5fa6e3'], sand: ['#f6dfb6', '#fbeacb', '#e9c582'] };
-const TINTS = Object.keys(TINT); const hash = s => { let h = 7; for (const x of s) h = (h * 31 + x.codePointAt(0)) >>> 0; return h; };
+const TINTS = Object.keys(TINT); export const hash = s => { let h = 7; for (const x of s) h = (h * 31 + x.codePointAt(0)) >>> 0; return h; };
 export const tintOf = s => TINTS[hash(s) % TINTS.length];
 
 // One picture. spec = [backdrop, [object, x, y, size, options] ...]. foot: the picture ends in a bank of snow in the colour of the page.
 export function picture([bg, ...items], { foot = false, cls = '' } = {}) {
   const [name, opt] = Array.isArray(bg) ? bg : [bg]; const pop = items.map(([n, x, y, s = 1, o]) => at(x, y, s, `<g class="pop">${object(n, o)}</g>`)).join('');
-  return `<svg class="art ${cls}" viewBox="0 0 400 300" preserveAspectRatio="xMidY${name !== 'flat' && items.some(x => TALL.test(x[0])) ? 'Max' : 'Mid'} slice" aria-hidden="true">${B[name]({ c: TINT[opt] })}${pop}</svg>${foot ? bank : ''}`;
+  const low = name !== 'flat' && items.some(x => TALL.test(x[0])), up = foot && name === 'flat' ? 18 : 0;      // over a bank of snow, things stand a little higher
+  return `<svg class="art ${cls}" viewBox="0 ${up} 400 300" preserveAspectRatio="xMidY${low ? 'Max' : 'Mid'} slice" aria-hidden="true">${B[name]({ c: TINT[opt] })}${pop}</svg>${foot ? bank : ''}`;
 }
 const TALL = /^(p\d|me|two|men|women|group|family|olds|cook|nurse|teacher|driver|worker|seller|student|studentm|doctor|tired|phoner|eater|ill|headache|dunno|toobig|bigs)$/;      // people are taller than things
+// A face for the listening pictures. The open mouth is drawn on top and only shows while this person speaks.
+export const talker = n => `<svg class="art mini" viewBox="0 0 100 100" aria-hidden="true">${at(50, 63, .64, object(n) + `<g class="mouth">${p('#7d2418', 'M-8-22h16q-1 11-8 11t-8-11z') + p(K.white, 'M-6-22h12v3H-6z')}</g>`)}</svg>`;
 // A small square picture for lists and circles: one object on one colour.
 export const thumb = (n, tint = 'teal', o) => `<svg class="art mini" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="${TINT[tint][0]}" d="M0 0h100v100H0z"/><circle fill="${TINT[tint][1]}" cx="22" cy="20" r="34"/>${TALL.test(n) ? at(50, 63, .64, object(n, o)) : at(50, 51, .76, object(n, o))}</svg>`;
 

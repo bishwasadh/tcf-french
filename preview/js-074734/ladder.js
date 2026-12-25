@@ -15,6 +15,8 @@ import { icon } from './icons.js';
 import { stopPic, mark as tick, fin } from './social.js';
 import { stopPicture } from './art.js';
 import { ding, hush } from './ding.js';
+import { airHtml, airLine, airOn, firstFace } from './onair.js';
+import { dress } from './host.js';
 
 const view = () => $('#view');
 export const SLOW_STEP = .75;                          // the usual speed of the slow step; the slider makes it slower or faster
@@ -55,6 +57,12 @@ const mark = k => view().querySelectorAll('[data-l]').forEach(b => b.classList.t
 // The questions say A and B for the people who talk. A always speaks first.
 export const whoHtml = it => { const t = [it.q, ...it.ch].join(' '), W = ['A', 'B'].filter(x => it.lines.some(l => l[0] === x) && new RegExp(`(^|[^\\p{L}])${x}(?![\\p{L}-])`, 'u').test(t)); return W.length ? `<p class="small muted">${W.map(x => `${x} is the ${x === 'A' ? 'first' : 'second'} person you hear.`).join(' ')}</p>` : ''; };
 const play = (it, o = {}) => { stop(); return playLines(it, 0, it.lines.length - 1, { rate: 1, ...o }); };
+// The same with the two people on the screen: they talk while it plays, and pressing again stops it.
+let turn = 0, on = false;
+async function onAir(it, o = {}) {
+  const me = ++turn; on = true; airOn(it, true);
+  const ok = await play(it, { ...o, onLine: i => { if (me === turn && (i >= 0 || on)) airLine(it, i, o.rate); } }); if (me === turn) { on = false; airOn(it, false); } return ok;
+}
 
 const STEP = ['Slow', 'Normal', 'Once only'];
 const rungs = at => `<ol class="rungs" aria-label="Step ${at + 1} of 3">${STEP.map((n, k) => `<li class="${k < at ? 'ok' : k === at ? 'on' : ''}">${n}</li>`).join('')}</ol>`;
@@ -109,27 +117,27 @@ export function screenLadder(id) {
     const E = s => (english && s ? enHtml(s) : '');
     const paint = () => {
       render(c.title, `${top()}${rungs(k)}<p class="muted">${once && heard ? 'That was it, one time. Now the question.' : TEXT[k]}</p>${k === 0 ? `<p class="gne">${icon('bulb')}<span>${esc(c.tip)}</span></p>` : ''}
-        ${once ? (heard ? '' : `<div class="row hearrow oncerow"><button class="primary onceplay" id="play">▶ Play, once only</button></div>`) : `<button class="primary wide startbtn" id="play">🔊 ${k ? 'Play' : 'Play slowly'}</button>${speedHtml({ voice: false, replay: '#play' })}`}
+        ${once ? (heard ? '' : airHtml(it, { mode: 'once' })) : `${airHtml(it, { mode: 'one', label: k ? 'Play' : 'Play slowly', playing: on })}${speedHtml({ voice: false, replay: '#play' })}`}
         ${heard ? `<h2 class="zq ladq" lang="fr">${esc(it.q)}${E(en?.q)}</h2>${whoHtml(it)}<div class="choices">${it.ch.map((x, j) => `<button class="choice" data-c="${j}"><span lang="fr">${esc(x)}</span>${E(en?.ch?.[j])}</button>`).join('')}</div>${en?.q && enMode() !== 'none' ? `<p class="center"><button class="enbtn" id="en">${english ? 'Hide' : 'Show'} English</button></p>` : ''}` : ''}`, opt);
-      const p = $('#play'); if (p) p.onclick = once ? playOnce : () => play(it, { rate: k ? 1 : SLOW_STEP });
+      const p = $('#play'); if (p) p.onclick = once ? playOnce : () => { if (on) { turn++; on = false; stop(); airOn(it, false); } else onAir(it, { rate: k ? 1 : SLOW_STEP }); };
       if ($('#en')) $('#en').onclick = () => { english = !english; paint(); };
       view().querySelectorAll('[data-c]').forEach(b => b.onclick = () => pick(+b.dataset.c));
     };
     const playOnce = async () => {
-      const b = $('#play'); b.disabled = true; b.innerHTML = '🔊 Listen…'; const ok = await play(it, { real: true });
-      if (gone || !b.isConnected) return; if (ok === false) { b.disabled = false; b.innerHTML = '▶ Play, once only'; return; } heard = true; paint();      // stopped by a phone call or another sound: it may start again
+      const b = $('#play'); b.disabled = true; const ok = await onAir(it, { real: true });
+      if (gone || !b.isConnected) return; if (ok === false) { b.disabled = false; return; } heard = true; paint();      // stopped by a phone call or another sound: it may start again
     };
     const pick = j => {
-      if (done) return; done = true; stop(); const ok = j === it.a; res[k] = ok; ding(ok); answered(it, ok); bump('listening'); save();
+      if (done) return; done = true; turn++; on = false; stop(); airOn(it, false); const ok = j === it.a; res[k] = ok; ding(ok); answered(it, ok); bump('listening'); save();
       view().querySelectorAll('[data-c]').forEach((x, n) => { x.disabled = true; if (n === it.a) x.classList.add('right'); else if (n === j) x.classList.add('wrong'); }); if ($('#en')) $('#en').remove(); if ($('#play') && once) $('#play').remove();
       bar(ok, ok ? 'Correct' : `The answer: <span lang="fr">${esc(it.ch[it.a])}</span>`, esc(it.why[it.a]));
     };
-    paint(); if (!once) play(it, { rate: k ? 1 : SLOW_STEP });
+    on = false; paint(); if (!once) onAir(it, { rate: k ? 1 : SLOW_STEP });
   };
   const READ = ['Same recording, normal speed', 'What they said', 'Now hear it again'];
   const drawRead = ({ it, k }) => {
     render(c.title, `${top()}${rungs(k)}<h2 class="zq">${READ[k]}</h2><p class="muted">Follow the words while you listen. Tap a line to hear it slowly.</p>${speedHtml({ voice: false, stick: true, replay: '#play' })}${chat(it)}
-      <div class="navrow"><button id="play">🔊 Play</button><button class="primary grow" id="nx">Next</button></div>`, opt);
+      <div class="navrow"><button id="play">🔊 Play</button><button class="primary grow" id="nx">Next</button></div>`, opt); dress(view(), firstFace(it));
     const all = () => play(it, { onLine: mark }); $('#play').onclick = all; $('#nx').onclick = next; if (k === 0) all();
     view().querySelectorAll('[data-l]').forEach(b => b.onclick = () => { stop(); playLines(it, +b.dataset.l, +b.dataset.l, { rate: SLOW_STEP, onLine: mark }); });
   };

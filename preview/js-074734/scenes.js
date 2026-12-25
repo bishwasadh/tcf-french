@@ -9,6 +9,7 @@ import { pronHtml, wordByWord, wireWords, speakPanel, speedHtml } from './say.js
 import { nextScene } from './learn.js';
 import { stopPic, mark, fin } from './social.js';
 import { stopPicture } from './art.js';
+import { dress, examiner, host } from './host.js';
 
 const view = () => $('#view'); const opt = { back: '#/scene', tab: 'practice' };
 export function screenScene(id) {
@@ -23,7 +24,7 @@ export function screenScene(id) {
   const listenStep = () => {
     render(s.title, `<div class="wpic low">${stopPicture({ kind: 'scene', id: s.id }, { foot: true })}</div><section class="lead"><p>${esc(s.where)}</p><div class="row"><button class="primary grow" id="play">▶ Play the talk</button><button id="en">${en ? 'Hide' : 'Show'} English</button></div></section>${speedHtml({ stick: true })}
       <div class="chat">${s.lines.map((l, k) => `<button class="bub ${l.who === 'S' ? 'me' : ''}" data-l="${k}"><b lang="fr">${esc(l.fr)}</b>${en ? `<span>${esc(l.en)}</span>` : ''}${pronHtml(l.fr, l.pron)}</button>`).join('')}</div>
-      <p class="small muted">Your lines are on the right. Tap a line to hear it again.</p><button class="primary wide startbtn" id="nx">I listened, next</button>`, opt);
+      <p class="small muted">Your lines are on the right. Tap a line to hear it again.</p><button class="primary wide startbtn" id="nx">I listened, next</button>`, opt); dress(view(), examiner());
     const mark = k => view().querySelectorAll('.bub').forEach((b, j) => b.classList.toggle('now', j === k));
     $('#en').onclick = () => { run++; stop(); en = !en; listenStep(); };
     $('#play').onclick = async () => { const me = ++run; stop(); for (let k = 0; k < s.lines.length; k++) { if (me !== run) return; mark(k); view().querySelectorAll('.bub')[k]?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); await speak(s.lines[k].fr, { rate: rate() }); await new Promise(r => setTimeout(r, 450)); } if (me === run) mark(-1); };
@@ -43,7 +44,7 @@ export function screenScene(id) {
     if (off) { off(); off = null; }
     const l = s.lines[k]; if (!l) return done(right, true);
     const mine = l.who === 'S';
-    render(s.title, `<p class="muted">${mine ? 'Your turn. Say this line, or just listen.' : 'They say:'}</p><section class="learncard"><div class="zword" lang="fr">${esc(l.fr)}</div><div class="zen">${esc(l.en)}</div>${pronHtml(l.fr, l.pron)}
+    render(s.title, `${host(`<div class="zword" lang="fr">${esc(l.fr)}</div>`, { who: mine ? 'p1' : examiner(), tint: mine ? 'teal' : 'sun', long: l.fr.length > 38, mine })}<section class="learncard"><p class="muted">${mine ? 'Your turn. Say this line, or just listen.' : 'They say this to you.'}</p><div class="zen">${esc(l.en)}</div>${pronHtml(l.fr, l.pron)}
       <div class="row hearrow"><button class="${mine ? '' : 'primary'}" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button></div>${speedHtml()}${mine ? '<div id="sp"></div>' : ''}${wordByWord(l.fr)}</section>
       <div class="navrow"><button id="sk">Finish here</button><button class="primary grow" id="nx">Next line</button></div>`, opt);
     $('#hear').onclick = () => speak(l.fr, { rate: rate() }); $('#slow').onclick = () => speak(l.fr, { rate: .6 }); wireWords(view());

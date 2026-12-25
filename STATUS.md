@@ -2,6 +2,29 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.32.0 (2026-12-25): the words for NCLC 5
+- **Why:** counted in our own practice exams (questions, five mock tests, long texts: 57,600 words), all lessons and cards together taught 83 of 100 words. Everyday ones were missing: mais, si, chez, la mer, triste, danser, un cheval. Studies about reading in a second language say that about 95 of 100 are needed to follow a text without help. With these 960 words it is 92.5 of 100; most of the rest are names of people and towns, and other forms of known words.
+- **"Learn new words"** (`js/sets.js`, `#/sets`, Library > My words): 30 lists of 32 words, by theme, the last five from the exam texts. One set = eight words, about five minutes: four words with picture, sound, meaning and a sentence, four questions, four more, then the eight words in their sentences. What went wrong comes back at the end. After that they are ordinary word cards. The older lists that are open to everybody (key verbs, work, housing, exam words 1 to 4 ...) can be learned the same way.
+- The page also says how many of 100 words in the practice exams you have learned. It is counted from the word cards, it is not a score.
+- Two answers that could both be right never stand together: `alike()` compares the English meanings. The English under a sentence with a gap decides which word fits.
+- Source `tools/core-src.txt`, then `tools/build_core.py`. It refuses a word that is a card already, a sentence without the word, and a word without a meaning in the tap dictionary. No French teacher has read them yet.
+- **Pictures:** `js/art-more.js`, 133 more objects for words (animals, food, things at home, clothes, city, work), drawn like the ones in `js/art.js`. 424 of the 960 words have one. `MORE_WORDS` says which word gets which.
+- Dictionary: 340 more words with a meaning, among them many basic ones (cheval, robe, nuage, poubelle).
+- "All words": the lists are closed at first and open with "Show the 32 words", because there are more than 2,200 now.
+- Repaired: "Elle souffre beaucoup du dos" and "On parle beaucoup du prix" were marked as wrong in the writing check. They are right.
+- Tests: `tools/tests/fast/sets.mjs` plays one set of each list.
+
+## v5.31.0 (2026-12-25): listening with people, reading texts that look real
+- **Listening questions show who speaks** (`js/onair.js`, also in "Listening, step by step"): a woman and a man with the letters A and B, or a radio for an announcement. Whoever speaks moves their mouth and their circle opens up, and each sentence has its own bar that fills while it plays. One round button plays and stops; back, again and on are still there. The mock tests stay plain and still, like the exam.
+- Who is the woman and who is the man comes from `js/cast.js`, made by `python3 tools/build_cast.py` out of `tools/voices/exam_cast.py`. Project: please run it again if you change who speaks (`--check` compares).
+- **Reading texts look like what they are** (`js/papers.js`): an email, a text message, a note on the fridge, a menu, a poster, a road sign, a timetable, a label, a newspaper page and so on, 19 kinds, with a small picture that fits the subject. Every word stays the same and can still be tapped. A new kind of text only needs a line in `KIND`.
+- Practice pages are shorter: the recording or the text comes first, the tip stands under the answers, and the kind of question has a short name ("Details" instead of "Missed a detail").
+- Choosing an answer no longer jumps to the top of the page, and pressing "again" while a sentence plays no longer shows the wrong button.
+- The line about computer keys under a word card was cut in half; big letters on a picture no longer sink into the snow on small phones.
+- Test: `tools/tests/fast/practice.mjs` compares all 224 reading texts with the data word by word, checks the people of all 336 recordings, and plays, stops and answers.
+- The four numbers on Progress have colour and a picture.
+- For the test copy: `phones-*.html?go=/today,/feed&sizes=375x667` shows pages side by side in phone sizes, `kinds-*.html` every kind of text.
+
 ## v5.30.0 (2026-12-25): write it step by step
 - "Write step by step" (`js/write.js`, `#/write`, on the Writing page): 12 guided texts, four for each writing task of the exam. The task with a list of what the reader must find, six phrases, five short questions with the reason, the plan in the right order, then your own text one small part at a time: what to write, the start of a sentence to tap, and how the example says it. At the end the whole text, the number of words, "Check my text" and the whole example. "Write now" skips the phrases; nothing is closed.
 - What you write waits on the phone until it is saved (`draft-wr01`...). Finished texts are in `state.writings` like all others, progress is in `state.zero` under the id of the text.

@@ -1,7 +1,7 @@
 // The search button: finds pages, lessons and words from one box, and the dictionary (French, English, Nepali).
 // #/search = everything, #/dictionary = words only, #/word/<french> = one word. Works offline.
 // The word list (data/v2/dict.json, made by tools/build_dict.py) is loaded the first time it is needed, so the app still opens fast.
-import { pageThumb, stopThumb } from './art.js';
+import { pageThumb, stopThumb, wordArt, wordThumb } from './art.js';
 import { state, save, today } from './store.js';
 import { C } from './content.js';
 import { speak, stop } from './speech.js';
@@ -50,6 +50,7 @@ const PAGES = [
   ['Words by theme', 'vocabulary themes speaking task 3 opinion long talk words travel family work housing health food sport technology environment school shopping canada culture बोल्ने शब्द परीक्षा', '#/theme', '🃏', 'speaking'],
   ['Speaking phrases', 'exam useful sentences opinion', '#/speaking', '💬', 'speaking'],
   ['Writing', 'exam tcf task text correction लेख्ने परीक्षा', '#/writing', '✍️', 'writing'],
+  ['Write step by step', 'exam tcf writing task 1 2 3 guided plan phrases how to start message article two opinions documents example examiners लेख्ने परीक्षा', '#/write', '✍️', 'writing'],
   ['Short timed test', 'exam quick test 15 minutes परीक्षा', '#/quicktest', '🎯', 'mock'],
   ['Full mock test', 'exam tcf canada score nclc clb परीक्षा', '#/mock', '📝', 'mock'],
   ['Timed writing and speaking', 'exam tcf task clock timer practice लेख्ने बोल्ने परीक्षा', '#/timed', '⏱', 'writing'],
@@ -80,6 +81,7 @@ function appItems() {
   (C.v2.ladder?.climbs || []).forEach(c => add(c.title, c.fr + ' ' + c.words.map(w => w.join(' ')).join(' '), '#/ladder/' + c.id, '🎧', 'listening', 'Listening, step by step', c.after));
   (C.v2.themes?.themes || []).forEach(t => add('Words: ' + t.title, t.fr + ' ' + [...t.need, ...t.good, ...t.but].map(w => w.join(' ')).join(' '), '#/theme/' + t.id, '🃏', 'speaking', 'Words by theme'));
   (C.v2.long?.texts || []).forEach(t => add(t.title_en, `${t.title} ${t.theme} ` + t.words.map(w => w.join(' ')).join(' '), '#/long/' + t.id, '📝', 'reading', `Long text, ${t.lvl}`));
+  (C.v2.write?.guides || []).forEach(g => add('Write: ' + g.title_en, g.title + ' ' + g.words.map(w => w.join(' ')).join(' '), '#/write/' + g.id, '✍️', 'writing', `Step by step, writing task ${g.task[1]}`));
   (C.v2.ask?.sets || []).forEach(s => add(s.title, s.q.map(q => `${q.fr} ${q.en} ${q.sit}`).join(' '), '#/ask/' + s.id, '🎤', 'speaking', 'Ask out loud', s.after));
   (C.v2['question-bank']?.topics || []).forEach(t => add(t.en, t.topic, `#/questions/${t.id}/task2`, '🗣️', 'speaking', 'Speaking questions'));
   (C.v2['first-texts']?.texts || []).forEach(t => add(t.title, t.en, '#/firsttext/' + t.id, '📝', 'writing', 'Your first texts', t.after));
@@ -200,12 +202,19 @@ function box(only) {
   if (wanted || (!typed && matchMedia('(pointer:fine)').matches)) inp.focus({ preventScroll: true });
   loadDict().then(draw).catch(() => { if (out.isConnected) out.innerHTML = '<div class="note">The dictionary could not be opened. Connect to the internet once and try again.</div>'; });
 }
+// Nine words with a picture, other ones every day. A tap opens the word.
+function wall() {
+  if (!D) return ''; const seen = new Set(), day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
+  const L = zeroLessons().filter(l => l.kind !== 'letter').flatMap(l => l.items).filter(wordArt).map(i => ({ i, w: dictRow(sayText(i.fr).toLowerCase().replace(ART, '')) })).filter(x => x.w && !seen.has(x.w.fr) && seen.add(x.w.fr));
+  const n = Math.min(9, L.length - L.length % 3), at = day * n % Math.max(1, L.length);
+  return n ? `<section class="group"><h3>Nine words for today</h3><div class="wgrid" lang="fr">${Array.from({ length: n }, (_, k) => L[(at + k) % L.length]).map(x => `<a href="#/word/${encodeURIComponent(x.w.fr)}">${wordThumb(x.i)}<span class="w">${esc(x.w.fr)}</span></a>`).join('')}</div></section>` : '';
+}
 function empty(only) {
   const r = recent(); const chip = t => `<button data-try="${esc(t)}"${isNe(t) ? ' lang="ne"' : ''}>${esc(t)}</button>`;
   return `${r.length ? `<section class="group"><h3>Last searches</h3><div class="chips">${r.map(chip).join('')}</div><button class="ghost small" id="clr">Clear the list</button></section>` : ''}
     <section class="group"><h3>Try one</h3><div class="chips">${(only ? ['bonjour', 'water', 'पानी', 'pani', 'dépanneur'] : ['bonjour', 'water', 'पानी', 'numbers', 'grammar', 'settings']).map(chip).join('')}</div></section>
     <p class="muted">Type in French, English or Nepali. You can leave out the accents, and you can write Nepali with English letters.</p>
-    ${only ? '' : `<section class="group"><h3>Go to</h3><ul class="rows list">${appItems().filter(x => ['#/dictionary', '#/zero', '#/grammar', '#/mock', '#/progress'].includes(x.href)).map(appRow).join('')}</ul></section>`}`;
+    ${only ? wall() : `<section class="group"><h3>Go to</h3><ul class="rows list">${appItems().filter(x => ['#/dictionary', '#/zero', '#/grammar', '#/mock', '#/progress'].includes(x.href)).map(appRow).join('')}</ul></section>`}`;
 }
 
 // ---------- One word ----------
