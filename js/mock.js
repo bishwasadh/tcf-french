@@ -7,7 +7,9 @@ import { speak, stop, playLines, preloadLines, unlock } from './speech.js';
 import { nclc, nclcLabel, nextLevel, levelPlace, MAX, LEVELS, mockScore } from './scoring.js';
 import { $, esc, onLeave, toast, copy, render, fmtTime, wc, pick } from './ui.js';
 import { stage } from './path.js';
-import { TASK1 } from './v2.js';
+import { TASK1, monthThreeGoal } from './v2.js';
+import { owlHtml } from './owl.js';
+import { fanfare } from './ding.js';
 import * as REC from './recorder.js';
 
 const view = () => $('#view');
@@ -291,7 +293,8 @@ function fillGauges() {
 export function screenMockResult(aid) {
   const m = state.mocks[aid]; if (!mockOf(m)) { location.hash = '#/mock'; return; }
   const got = ORDER.filter(k => m[k] != null).sort((a, b) => level(m, a) - level(m, b)), low = got[0];
-  render('My levels', `<section class="lead"><h2>${low ? `Your lowest level is ${nc(level(m, low))}, in ${PART[low].name.toLowerCase()}` : 'No level yet'}</h2>
+  const won = got.length === 4 && level(m, low) >= (monthThreeGoal() ? 7 : 5); if (won) fanfare();      // all four skills at the goal: the owl is happy
+  render('My levels', `<section class="lead">${won ? owlHtml() : ''}<h2>${low ? `Your lowest level is ${nc(level(m, low))}, in ${PART[low].name.toLowerCase()}` : 'No level yet'}</h2>
     <p>${low ? 'Immigration looks at each skill by itself, so the lowest one is the one to work on.' : 'Add a mark for writing or speaking, or do the listening and reading parts.'}${got.length < 4 ? ` ${4 - got.length} of 4 skills have no level yet.` : ''}</p></section>
     ${got.length ? `<div class="gauges">${ORDER.filter(k => m[k] != null).map(k => gauge(k, m[k], true)).join('')}</div>` : ''}${partRows(aid, m)}<p class="small muted">These levels are an estimate. The real exam does not say how many points each question gives.</p><a class="btn wide" href="#/mock">Back to the mock test</a>`, HUB); fillGauges();
 }

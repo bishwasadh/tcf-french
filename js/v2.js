@@ -322,6 +322,10 @@ export async function screenRecord() {
 }
 
 // ================= Writing help (C7) =================
+// A plan and a good example for every topic (data/v2/writing-examples.json).
+const example = id => C.v2['writing-examples']?.examples?.[id];
+export const planHtml = id => { const x = example(id); return x ? `<details class="card" style="margin-top:10px"><summary>A plan for this topic</summary><ol class="small">${x.plan.map(s => `<li>${esc(s)}</li>`).join('')}</ol></details>` : ''; };
+export const exampleHtml = id => { const x = example(id); return x ? `<div class="mtext" lang="fr">${x.text.split('\n').map(p => `<p class="tapfr">${esc(p)}</p>`).join('')}</div><b>Worth copying</b><ul class="small looks">${x.look.map(([f, e]) => `<li><b lang="fr">${esc(f)}</b><br>${esc(e)}</li>`).join('')}</ul>` : ''; };
 export function writingHelpHtml(taskId) {
   const T = (C.v2['writing-templates']?.templates || []).filter(t => t.task === taskId);
   return `<div class="note" id="tuvous" hidden></div>

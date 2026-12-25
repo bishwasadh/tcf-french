@@ -1,10 +1,21 @@
 # TCF French — status (Dec 21, 2026)
 
-## v5.12.0 (2026-12-25): two-way talks
+## v5.13.0 (2026-12-25): two-way talks, writing examples
 - "Ask and get answers" (`js/talks.js`, `#/talk`, Library > Exam skills, and a button in Speaking questions, part 2): 10 situations, 6 things to find out in each. The learner speaks, types or uses the keyboard's microphone; the app finds the key words and answers, then asks two questions back. Like task 2 of the speaking exam.
 - Source `tools/talks-src.txt`, built by `tools/build_talks.py`, which also checks that every model question finds its own answer. No marks for French or pronunciation, on purpose. Results are `state.rounds` with `k: 'talk'`.
 - Voices: ids r01 to r10 in `exam_cast.py`; not recorded yet, so the device voice answers.
 - Test: `tools/tests/talks.py`.
+- Writing: 12 new topics (30 in all), and for each one a plan and a good example of the right length. Source `tools/writing-src.txt`, built by `tools/build_writing.py` into `data/v2/writing-examples.json`; the new topics are added to `C.writing` in `js/content.js`. After saving, the learner sees both texts together. No French teacher has checked the examples. Test: `tools/tests/writing.py`.
+
+## v5.12.0 (2026-12-25): the app moves
+Asked for by the owner with a video about animation tools (GSAP, Lenis, React Bits). None of them is used: the browser does the same without a download, and stays smooth on a phone.
+- The road can be dragged (`ride()` in `js/road.js`): `pos` is the stop in front of you, with decimals. `place()` puts stops, trees and labels along the curve. A finished stop starts a ride to the next one, and sparks fly to the new windows. The round arrow brings you back to your stop.
+- `js/motion.js`: `turnPage()` slides between screens with view transitions (iPhone 18 and newer; older ones slide only the new screen). `diveInto()` opens a stop from its button. Also: lessons arrive piece by piece, new words rise letter by letter, right answers throw sparks, "5 in a row". The chime climbs with each right answer in a row.
+- `js/wave.js`: the wave behind the listen button follows the players by itself. It shows that sound is playing; it does not measure it.
+- `js/owl.js`: `owlHtml()`, a snowy owl for a passed test only: short test from 70%, mock test when all four skills reach the goal.
+- Vibration works on Android only. Safari on iPhone has no way for it.
+- Phones set to "reduce motion" get no movement: always ask `calm()`.
+- Tests: `tools/tests/road.py`. The other tests switch the page changes off, because they start one frame later (`turn=True` in `page()` switches them on).
 
 ## v5.11.0 (2026-12-25): own voices in the exam listening, and a story
 - 441 of 500 listening questions (practice, mock tests, starting test) play our own clips, one voice for each person: `data/voice/exam`, `data/v2/exam-voices.json`. The other 59 have a line that did not pass the check yet; they stay with the device voice as a whole, so a voice never changes in the middle of a talk. New takes: `tools/voices/exam-only.txt` + `exam-run.txt` on branch `exam-voices`, then `exam-collect.txt`.

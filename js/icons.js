@@ -40,7 +40,7 @@ const P = {
 export const icon = (n, cls = '') => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[n] || P.done}</svg>`;
 const MAP = { '⏱': 'slow', '🏙': 'scene', '🔊': 'sound', '🐢': 'slow', '🎤': 'mic', '🎙': 'mic', '🔤': 'letters', '🃏': 'cards', '🎧': 'head', '📖': 'book', '📐': 'rule', '🗣': 'talk', '✍': 'pen', '📝': 'paper', '📒': 'note',
   '🔁': 'loop', '🎯': 'target', '💬': 'talk', '📻': 'radio', '🔥': 'flame', '🍁': 'leaf', '📋': 'copy', '🗑': 'bin', '📍': 'pin', '💡': 'bulb', '🎉': 'done', '▶': 'play', '■': 'stop', '⏮': 'back1', '⏭': 'fwd1',
-  '⭐': 'star', '⬇': 'down', '⬆': 'up', '🔒': 'lock', '🔎': 'search', '⚠': 'warn', '🔢': 'hash', '🔗': 'link', '⚥': 'split', '👂': 'ear', '👤': 'person', '✕': 'cross' };
+  '⭐': 'star', '📕': 'book', '⬇': 'down', '⬆': 'up', '🔒': 'lock', '🔎': 'search', '⚠': 'warn', '🔢': 'hash', '🔗': 'link', '⚥': 'split', '👂': 'ear', '👤': 'person', '✕': 'cross' };
 const RE = new RegExp('(' + Object.keys(MAP).join('|') + ')\\ufe0f?\\ufe0e?', 'u');
 function swap(node) {
   if (!node.parentNode) return;      // already replaced by a newer text

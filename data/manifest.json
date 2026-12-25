@@ -42,6 +42,7 @@
   "linking": "data/v2/linking.json",
   "repeat": "data/v2/repeat.json",
   "question-bank": "data/v2/question-bank.json",
+  "writing-examples": "data/v2/writing-examples.json",
   "writing-templates": "data/v2/writing-templates.json",
   "links": "data/v2/links.json",
   "shadowing": "data/v2/shadowing.json",
