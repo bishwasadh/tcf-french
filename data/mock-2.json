@@ -118,7 +118,7 @@
    ],
    "q": "Quel temps fait-il ?",
    "ch": [
-    "Il fait très chaud.",
+    "Il fait très chaud et humide.",
     "Il pleut et il fait froid.",
     "Il fait soleil.",
     "Il neige."
@@ -358,7 +358,7 @@
    ],
    "q": "Qu'est-ce qui a déplu à B ?",
    "ch": [
-    "La qualité des pâtes",
+    "La qualité des pâtes et de la sauce",
     "La taille de la salle et l'attente",
     "La lenteur du service",
     "Le prix des plats"
@@ -433,8 +433,8 @@
    "q": "Pourquoi B veut-elle changer l'heure de la réunion ?",
    "ch": [
     "L'équipe n'est pas prête.",
-    "Elle a déjà quelque chose à neuf heures.",
-    "Elle n'a pas reçu le courriel.",
+    "Elle n'est pas libre à neuf heures.",
+    "Elle n'a pas reçu le courriel de son collègue.",
     "Elle est malade."
    ],
    "a": 1,
@@ -469,7 +469,7 @@
    ],
    "q": "Qu'est-ce qu'un dépanneur au Québec ?",
    "ch": [
-    "Un petit magasin de quartier",
+    "Un petit magasin",
     "Un bureau de poste",
     "Un centre sportif",
     "Un garage automobile"
@@ -533,8 +533,8 @@
    "ch": [
     "En payant vingt dollars",
     "Seulement le matin",
-    "En se présentant sans rendez-vous le mercredi",
-    "En prenant rendez-vous en ligne"
+    "En se présentant le mercredi",
+    "En prenant rendez-vous en ligne ou par téléphone"
    ],
    "a": 2,
    "ev": [
@@ -601,10 +601,10 @@
    ],
    "q": "Quel est le but de cette annonce ?",
    "ch": [
-    "Interdire l'usage des escaliers",
+    "Interdire l'usage des escaliers jeudi",
     "Annoncer la fermeture de l'immeuble",
-    "Signaler une panne imprévue",
-    "Prévenir d'un entretien planifié de l'ascenseur"
+    "Signaler une panne qui dure depuis lundi",
+    "Prévenir d'un entretien prévu"
    ],
    "a": 3,
    "ev": [
@@ -667,8 +667,8 @@
    ],
    "q": "Que pense B de cette campagne ?",
    "ch": [
-    "Elle coûte trop cher.",
-    "Elle est insuffisante sans équipement adapté.",
+    "Elle coûte trop cher à la ville.",
+    "Elle ne suffira pas sans bacs.",
     "Elle va tout régler rapidement.",
     "Les affiches sont mal faites."
    ],
@@ -702,8 +702,8 @@
    "ch": [
     "Pour organiser des concerts",
     "Pour réduire le personnel",
-    "Pour faire des travaux le matin",
-    "Pour aider les étudiants et les travailleurs"
+    "Pour faire des travaux le matin sans gêner le public",
+    "Pour ceux qui sont occupés le jour"
    ],
    "a": 3,
    "ev": [
@@ -828,10 +828,10 @@
    ],
    "q": "Quel est l'avantage de cet éclairage ?",
    "ch": [
-    "Il remplace les feux de circulation.",
-    "Il économise de l'énergie sans nuire à la sécurité.",
+    "Il remplace les feux de circulation la nuit.",
+    "Il économise de l'énergie sans danger.",
     "Il coûte moins cher à installer.",
-    "Il supprime toute lumière la nuit."
+    "Il supprime toute lumière dans les rues après minuit."
    ],
    "a": 1,
    "ev": [
@@ -862,10 +862,10 @@
    ],
    "q": "Quelle est l'attitude de B ?",
    "ch": [
-    "Il est partagé entre l'argent et sa vie personnelle.",
-    "Il a déjà déménagé.",
-    "Il trouve le salaire trop bas.",
-    "Il est certain de refuser."
+    "Il n'arrive pas à se décider.",
+    "Il a déjà déménagé avec toute sa famille.",
+    "Il trouve le salaire trop bas pour Toronto.",
+    "Il est certain de refuser l'offre."
    ],
    "a": 0,
    "ev": [
@@ -895,9 +895,9 @@
    ],
    "q": "Que demandent en plus les associations ?",
    "ch": [
-    "De meilleurs salaires pour le personnel actuel",
-    "Moins d'enfants par groupe",
-    "Plus de vacances",
+    "De meilleurs salaires",
+    "Moins d'enfants dans chaque groupe",
+    "Plus de vacances pour tous",
     "La fermeture des garderies privées"
    ],
    "a": 0,
@@ -994,9 +994,9 @@
    ],
    "q": "Que montrent les chercheurs ?",
    "ch": [
-    "La majorité ne s'intéresse pas à la politique.",
+    "La majorité ne s'intéresse pas du tout à la politique.",
     "Les réseaux sociaux encouragent le calme.",
-    "Les algorithmes rendent les extrêmes plus visibles qu'ils ne le sont.",
+    "Les avis extrêmes sont surtout plus visibles.",
     "Tout le monde a des opinions extrêmes."
    ],
    "a": 2,
@@ -1192,10 +1192,10 @@
    ],
    "q": "Quelle limite de la transparence l'auteur souligne-t-il ?",
    "ch": [
-    "Trop d'informations brutes peuvent décourager plutôt qu'éclairer.",
-    "Elle révèle trop de secrets personnels.",
+    "Trop de données peuvent décourager les gens.",
+    "Elle révèle trop de secrets personnels sur les élus.",
     "Les citoyens refusent de lire.",
-    "Elle coûte trop cher aux gouvernements."
+    "Elle coûte beaucoup trop cher aux gouvernements."
    ],
    "a": 0,
    "ev": [
@@ -1226,9 +1226,9 @@
    "q": "Pourquoi B rejette-t-il la notion de génération littéraire ?",
    "ch": [
     "Les jeunes écrivains ne lisent plus.",
-    "Les écrivains préfèrent rester anonymes.",
-    "Les critiques sont tous incompétents.",
-    "La date de naissance ne crée pas une parenté artistique."
+    "Les écrivains préfèrent rester anonymes toute leur vie.",
+    "Les critiques sont tous incompétents ou trop pressés.",
+    "L'âge ne rapproche pas les écrivains."
    ],
    "a": 3,
    "ev": [
@@ -1291,10 +1291,10 @@
    ],
    "q": "Que dénonce B ?",
    "ch": [
-    "Les programmes trop difficiles",
+    "Les programmes trop difficiles pour la plupart des élèves",
     "Toutes les formes d'examens",
-    "Le manque de moyens dans les écoles",
-    "Le fait de négliger ce qui ne peut pas être chiffré"
+    "Le manque de moyens et de professeurs dans les écoles",
+    "Le fait d'oublier ce qui ne se mesure pas"
    ],
    "a": 3,
    "ev": [
@@ -1538,8 +1538,8 @@
    "q": "Où seront placées les nouvelles stations ?",
    "ch": [
     "Uniquement au centre-ville",
-    "Près des aéroports",
-    "Principalement dans les quartiers extérieurs",
+    "Près des gares et des aéroports",
+    "Surtout loin du centre",
     "Dans les parcs nationaux"
    ],
    "a": 2,
@@ -1603,10 +1603,10 @@
    "text": "J'ai testé la nouvelle application de covoiturage régional. L'inscription est simple et les trajets sont faciles à trouver. En revanche, le paiement échoue parfois et le service d'aide répond lentement.",
    "q": "Quel défaut l'utilisateur a-t-il remarqué ?",
    "ch": [
-    "L'inscription est compliquée.",
+    "L'inscription est longue et compliquée.",
     "L'application est payante.",
-    "Le paiement peut bloquer et l'aide est lente.",
-    "Il y a peu de trajets."
+    "Le paiement ne marche pas toujours.",
+    "Il y a peu de trajets proposés dans la région."
    ],
    "a": 2,
    "ev": "le paiement échoue parfois et le service d'aide répond lentement",
@@ -1757,10 +1757,10 @@
    "text": "Pour fluidifier la circulation, certains élus proposent d'élargir l'autoroute. L'expérience montre pourtant que plus on ajoute de voies, plus on encourage les gens à prendre la voiture, recréant ainsi les mêmes bouchons quelques années plus tard. Investir dans le transport collectif serait plus durable.",
    "q": "Quelle est la thèse de l'éditorial ?",
    "ch": [
-    "Il faut élargir les autoroutes rapidement.",
+    "Il faut élargir les autoroutes rapidement, avant d'autres projets.",
     "Il faut interdire les voitures en ville.",
     "Le transport collectif coûte trop cher.",
-    "Ajouter des voies ne règle pas les embouteillages à long terme."
+    "Plus de voies ne veut pas dire moins de bouchons."
    ],
    "a": 3,
    "ev": "plus on ajoute de voies, plus on encourage les gens à prendre la voiture, recréant ainsi les mêmes bouchons",
@@ -1801,10 +1801,10 @@
    "text": "Bonjour monsieur Gagnon,\nVotre dossier de demande de bourse est complet, à l'exception de votre relevé de notes officiel. Sans ce document avant le 15 novembre, le comité ne pourra pas évaluer votre candidature.\nCordialement,\nLe secrétariat",
    "q": "Que risque M. Gagnon s'il n'envoie pas son relevé de notes ?",
    "ch": [
-    "De perdre son emploi",
-    "De devoir passer un examen",
-    "Que sa demande ne soit pas examinée",
-    "De payer une amende"
+    "La perte de son emploi à l'université",
+    "L'obligation de passer un examen",
+    "Un refus d'étudier sa demande",
+    "Une amende à payer avant le 15 novembre"
    ],
    "a": 2,
    "ev": "le comité ne pourra pas évaluer votre candidature",
@@ -1823,9 +1823,9 @@
    "text": "De nombreuses villes adoptent le concept de « ville du quart d'heure » : permettre à chaque habitant d'accéder à pied ou à vélo, en moins de quinze minutes, aux services essentiels comme l'épicerie, l'école ou la clinique. L'idée est de réduire la dépendance à l'automobile.",
    "q": "Que signifie « ville du quart d'heure » ici ?",
    "ch": [
-    "Un projet de train rapide",
-    "Un aménagement où les services sont accessibles en 15 minutes sans voiture",
-    "Une ville réservée aux piétons la nuit",
+    "Un projet de train rapide entre les quartiers",
+    "Une ville où tout est proche sans voiture",
+    "Une ville réservée aux piétons la nuit et la fin de semaine",
     "Une ville où les magasins ferment à 15 h"
    ],
    "a": 1,
@@ -1845,8 +1845,8 @@
    "text": "On présente souvent le bénévolat comme un geste purement désintéressé. Pourtant, les personnes qui s'engagent régulièrement y gagnent aussi beaucoup : sentiment d'utilité, nouvelles amitiés, apprentissage. Reconnaître ces bénéfices ne diminue en rien la valeur de leur aide.",
    "q": "Que veut montrer l'auteur ?",
    "ch": [
-    "Le bénévolat profite à la fois aux autres et au bénévole.",
-    "Il faudrait payer tous les bénévoles.",
+    "Aider les autres fait aussi du bien à soi.",
+    "Il faudrait payer tous les bénévoles qui s'engagent régulièrement.",
     "Le bénévolat est en déclin.",
     "Les bénévoles agissent par pur égoïsme."
    ],
@@ -1889,10 +1889,10 @@
    "text": "Les bibliothèques sonores et les livres audio connaissent une forte croissance. Contrairement à une idée répandue, ils n'attirent pas uniquement les personnes ayant une déficience visuelle : de nombreux navetteurs les écoutent dans les transports, et certains parents les utilisent le soir pour leurs enfants.",
    "q": "Qui utilise les livres audio selon le texte ?",
    "ch": [
-    "Personne dans les transports",
+    "Presque personne dans les transports",
     "Uniquement les étudiants",
     "Seulement les personnes âgées",
-    "Un public varié, dont des voyageurs et des familles"
+    "Un public très varié"
    ],
    "a": 3,
    "ev": "de nombreux navetteurs les écoutent dans les transports, et certains parents les utilisent le soir pour leurs enfants",
@@ -1933,10 +1933,10 @@
    "text": "La rénovation énergétique des bâtiments anciens progresse lentement. Les propriétaires invoquent le coût élevé des travaux, même si les économies de chauffage compensent souvent la dépense après quelques années. Beaucoup hésitent faute d'accompagnement clair pour s'y retrouver dans les subventions.",
    "q": "Pourquoi les propriétaires hésitent-ils malgré les économies ?",
    "ch": [
-    "Les travaux n'économisent pas d'énergie.",
+    "Les travaux n'économisent presque pas d'énergie dans l'ancien.",
     "Les matériaux sont introuvables.",
     "Les locataires refusent les travaux.",
-    "Le coût initial et la complexité des aides les freinent."
+    "Les travaux sont chers et les aides peu claires."
    ],
    "a": 3,
    "ev": "Beaucoup hésitent faute d'accompagnement clair pour s'y retrouver dans les subventions.",
@@ -1977,9 +1977,9 @@
    "text": "L'automatisation des caisses en magasin était présentée comme un gain de liberté pour le client : plus d'attente, plus d'autonomie. En pratique, le consommateur effectue désormais gratuitement un travail autrefois rémunéré, tout en assumant la responsabilité d'éventuelles erreurs de lecture.",
    "q": "Quel regard critique porte l'auteur sur les caisses automatiques ?",
    "ch": [
-    "Elles réduisent les prix en magasin.",
-    "Elles transfèrent au client un travail non payé et ses risques.",
-    "Les employés les préfèrent.",
+    "Elles réduisent les prix dans la plupart des magasins.",
+    "Elles font travailler le client gratuitement.",
+    "Les employés les préfèrent aux caisses traditionnelles.",
     "Elles sont trop rapides."
    ],
    "a": 1,
@@ -2000,9 +2000,9 @@
    "q": "Quelle limite le critique relève-t-il ?",
    "ch": [
     "Le musée est mal éclairé.",
-    "Les photos sont floues.",
+    "Les photos des chantiers sont souvent floues.",
     "Il y a trop peu de photographies.",
-    "L'aspect humain du travail est absent des images."
+    "On n'y voit jamais les ouvriers."
    ],
    "a": 3,
    "ev": "aucun ouvrier n'y figure, comme si ces immenses coques s'étaient assemblées toutes seules",
@@ -2021,8 +2021,8 @@
    "text": "Certains quartiers populaires, autrefois délaissés, deviennent prisés pour leur authenticité et leurs loyers modérés. Mais l'arrivée de nouveaux résidents plus aisés entraîne rapidement une hausse des prix qui finit par chasser ceux-là mêmes qui faisaient le charme du lieu.",
    "q": "Quel paradoxe décrit ce passage ?",
    "ch": [
-    "Les nouveaux résidents partent aussitôt.",
-    "L'attrait d'un quartier populaire finit par en exclure les habitants d'origine.",
+    "Les nouveaux résidents plus aisés repartent presque aussitôt.",
+    "Les anciens habitants finissent par devoir partir.",
     "Les loyers baissent quand un quartier devient populaire.",
     "Les quartiers riches deviennent pauvres."
    ],
@@ -2065,9 +2065,9 @@
    "text": "Face à l'allongement de la durée des produits, certaines marques pratiquent l'« obsolescence logicielle » : l'appareil fonctionne encore parfaitement sur le plan matériel, mais le fabricant cesse de fournir les mises à jour de sécurité, rendant son usage risqué ou incompatible avec les applications récentes.",
    "q": "Qu'est-ce que l'« obsolescence logicielle » selon le texte ?",
    "ch": [
-    "Une erreur de fabrication",
-    "Une panne de batterie",
-    "L'arrêt des mises à jour qui rend un appareil fonctionnel inutilisable",
+    "Une erreur de fabrication découverte après la vente",
+    "Une panne de batterie qui coûte trop cher à réparer",
+    "L'arrêt des mises à jour d'un appareil",
     "La vente de téléphones d'occasion"
    ],
    "a": 2,
@@ -2109,10 +2109,10 @@
    "text": "Il parlait de ses projets avec la précision d'un architecte, traçant dans l'air des plans impeccables. Pourtant, ceux qui le connaissaient savaient que ses chantiers s'arrêtaient toujours à la première pelletée de terre : il aimait l'élan du début, jamais la patience de l'achèvement.",
    "q": "Que révèle ce portrait ?",
    "ch": [
-    "Il manque d'imagination.",
-    "L'homme est un architecte célèbre.",
+    "Il manque d'imagination pour créer.",
+    "C'est un architecte célèbre dans sa ville.",
     "Il construit des maisons très solides.",
-    "Il excelle à rêver ses projets mais peine à les mener au bout."
+    "Il termine rarement ses projets."
    ],
    "a": 3,
    "ev": "il aimait l'élan du début, jamais la patience de l'achèvement",
@@ -2131,7 +2131,7 @@
    "text": "On demande volontiers à l'école de préparer les jeunes au marché du travail. L'intention est louable, mais elle suppose un monde stable où les métiers d'aujourd'hui existeront encore dans vingt ans. Former à des tâches précises risque de fabriquer des compétences déjà périmées le jour de l'embauche.",
    "q": "Quelle réserve l'auteur exprime-t-il ?",
    "ch": [
-    "Une formation trop ciblée vieillit vite dans un monde changeant.",
+    "Une formation trop précise vieillit vite.",
     "Les jeunes refusent d'apprendre.",
     "Les entreprises devraient diriger les écoles.",
     "L'école ne devrait enseigner aucun métier."
@@ -2153,10 +2153,10 @@
    "text": "Chaque époque croit inventer ses propres crises. La lecture de l'histoire ne fournit pas de recettes prêtes à l'emploi, mais elle guérit d'une illusion coûteuse : celle de croire que notre présent est absolument sans précédent.",
    "q": "Selon l'auteur, à quoi sert surtout l'histoire ?",
    "ch": [
-    "À prédire l'avenir avec exactitude",
-    "À relativiser le sentiment que notre époque est unique",
+    "À prédire l'avenir avec une grande exactitude",
+    "À voir que notre époque n'est pas unique",
     "À oublier les difficultés présentes",
-    "À copier les solutions du passé"
+    "À copier telles quelles les solutions du passé"
    ],
    "a": 1,
    "ev": "elle guérit d'une illusion coûteuse : celle de croire que notre présent est absolument sans précédent",

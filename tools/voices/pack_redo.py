@@ -1,5 +1,6 @@
 """Puts the better takes from redo.py into the app and gives every clip the last step (finish.py). Run once per batch of takes.
-  python pack_redo.py TAKES [--all]      TAKES = the folder from the branch clear-sounds-takes; --all = also finish the clips that stay (once only)
+  python pack_redo.py TAKES [--all] [--weak weak.json]      TAKES = the folder from the branch clear-sounds-takes; --all = also finish the clips that stay (once only)
+weak.json = takes that are cut off, too short or distorted, {"w|qui": [reasons]}: they are used only when the clip in the app says the wrong word
 A clip that is still wrong and has no good new take is taken out: the app then uses the other person's clip."""
 import glob, hashlib, json, os, sys
 from concurrent.futures import ThreadPoolExecutor
@@ -9,6 +10,7 @@ from finish import finish
 from check import load, R
 T, ALL = sys.argv[1], '--all' in sys.argv; VF = os.path.join(R, 'data/v2/voices.json'); V = json.load(open(VF, encoding='utf-8'))
 if ALL and V.get('finished'): sys.exit('the clips are finished already')
+WEAK = json.load(open(sys.argv[sys.argv.index('--weak') + 1], encoding='utf-8')) if '--weak' in sys.argv else {}
 rep = {v: {} for v in 'wm'}
 for f in glob.glob(os.path.join(T, 'redo-*.json')): rep[os.path.basename(f).split('-')[1]].update(json.load(open(f, encoding='utf-8')))
 for v in 'wm':
@@ -17,7 +19,7 @@ for v in 'wm':
         n, o = r.get('new'), r.get('old'); fine = lambda x: x and x['fit'] > -9 and (x['right'] or x['margin'] > -1.5)
         if k[0] == '~':
             if n and n['right']: jobs[k] = 'new'
-        elif n and fine(n) and (not o or n['t'] > o['t'] + .5): jobs[k] = 'new'
+        elif n and fine(n) and (not o or n['t'] > o['t'] + .5) and (v + '|' + k not in WEAK or (o and not fine(o) and all(w.startswith('sound') for w in WEAK[v + '|' + k]))): jobs[k] = 'new'
         elif o and not fine(o): out.append(k)
     if ALL:
         for k in F: jobs.setdefault(k, 'old')

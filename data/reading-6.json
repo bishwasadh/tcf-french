@@ -97,8 +97,8 @@
    "text": "Salut maman, je rentre tard ce soir parce que j'ai un examen de mathématiques demain. Je révise à la bibliothèque avec Marc.\nLéa",
    "q": "Pourquoi Léa rentre-t-elle tard ?",
    "ch": [
-    "Elle révise pour un examen de mathématiques.",
-    "Elle mange au restaurant.",
+    "Elle révise pour un examen.",
+    "Elle mange au restaurant avec Marc.",
     "Elle travaille au magasin.",
     "Elle va au cinéma."
    ],
@@ -251,9 +251,9 @@
    "text": "Bonjour,\nJ'ai perdu mes lunettes noires dans votre autobus ligne 80 ce matin vers 8 h 45. Si quelqu'un les a trouvées, pouvez-vous me contacter par courriel ?\nMerci beaucoup,\nD. Gagnon",
    "q": "Pourquoi D. Gagnon écrit-il ?",
    "ch": [
-    "Pour demander un horaire",
+    "Pour demander l'horaire de la ligne 80",
     "Pour se plaindre du chauffeur",
-    "Pour retrouver ses lunettes perdues dans l'autobus",
+    "Pour retrouver un objet perdu",
     "Pour acheter une carte mensuelle"
    ],
    "a": 2,
@@ -317,10 +317,10 @@
    "text": "Plusieurs municipalités proposent un « prêt de tondeuses » gratuit entre voisins via les centres communautaires : au lieu que chaque maison achète un appareil utilisé trente minutes par semaine, quatre familles se partagent la même machine.",
    "q": "Quel est l'avantage de ce système ?",
    "ch": [
-    "Les appareils fonctionnent sans entretien.",
+    "Les appareils fonctionnent sans entretien pendant plusieurs années.",
     "Chaque famille reçoit une tondeuse neuve.",
-    "Les centres communautaires tondent les pelouses.",
-    "On évite d'acheter plusieurs machines peu utilisées en les partageant."
+    "Les centres communautaires tondent les pelouses des familles.",
+    "On évite d'acheter des machines peu utilisées."
    ],
    "a": 3,
    "ev": "au lieu que chaque maison achète un appareil utilisé trente minutes par semaine, quatre familles se partagent la même machine",
@@ -383,10 +383,10 @@
    "text": "J'ai longtemps cru que je n'aimais pas lire. En réalité, je choisissais toujours des romans épais recommandés par d'autres au lieu d'essayer des récits courts ou des essais sur des sujets qui m'intéressent vraiment.",
    "q": "Qu'a compris cette personne ?",
    "ch": [
-    "Elle aimait lire dès qu'elle choisissait des sujets et formats adaptés à ses goûts.",
-    "Elle préfère écouter la radio.",
+    "Elle aime lire ce qu'elle choisit elle-même.",
+    "Elle préfère écouter la radio plutôt que d'ouvrir un livre.",
     "Les romans épais sont mauvais.",
-    "Elle n'aime aucun livre."
+    "Elle n'aime aucun livre, même parmi les plus courts."
    ],
    "a": 0,
    "ev": "au lieu d'essayer des récits courts ou des essais sur des sujets qui m'intéressent vraiment",
@@ -405,9 +405,9 @@
    "text": "À Gatineau, une entreprise récupère le marc de café des restaurants locaux pour cultiver des pleurotes dans des sous-sols urbains. Les champignons sont ensuite vendus aux mêmes cuisines quelques semaines plus tard.",
    "q": "Comment fonctionne ce circuit local ?",
    "ch": [
-    "Le marc de café sert à faire pousser des champignons revendus aux restaurants.",
+    "Un déchet des cafés sert à cultiver des champignons.",
     "On jette le marc de café en forêt.",
-    "Les champignons viennent de l'étranger.",
+    "Les champignons viennent de l'étranger et sont vendus aux restaurants.",
     "Les restaurants cultivent eux-mêmes des légumes."
    ],
    "a": 0,
@@ -427,10 +427,10 @@
    "text": "Madame, Monsieur,\nJe vous écris au sujet de ma demande de carte de stationnement résidentiel déposée il y a trois semaines. Mon dossier est complet, mais je n'ai encore reçu aucune réponse. Pourriez-vous m'indiquer où en est le traitement ?\nCordialement,\nL. Bouchard",
    "q": "Pourquoi L. Bouchard écrit-il ?",
    "ch": [
-    "Pour résilier sa carte",
+    "Pour résilier sa carte de stationnement",
     "Pour changer d'adresse",
-    "Pour contester une amende",
-    "Pour connaître l'avancement de sa demande de vignette"
+    "Pour contester une amende de stationnement",
+    "Pour savoir où en est sa demande"
    ],
    "a": 3,
    "ev": "Pourriez-vous m'indiquer où en est le traitement ?",
@@ -472,9 +472,9 @@
    "q": "Que veut éviter Samir ?",
    "ch": [
     "Faire du vélo en été",
-    "Payer trop cher un vélo neuf ou peu fiable",
-    "Travailler à Montréal",
-    "Acheter un cadenas"
+    "Acheter un mauvais vélo",
+    "Travailler loin du centre de Montréal",
+    "Acheter un cadenas trop cher"
    ],
    "a": 1,
    "ev": "je cherche un vélo d'occasion fiable",
@@ -515,9 +515,9 @@
    "text": "De plus en plus de pharmacies installent des bornes pour récupérer les médicaments périmés ou inutilisés, afin d'éviter qu'ils ne soient jetés dans les toilettes ou les poubelles ordinaires.",
    "q": "Quel est l'objectif de ces bornes ?",
    "ch": [
-    "Donner des échantillons gratuits",
-    "Revendre les vieux médicaments",
-    "Éliminer de façon sûre les médicaments inutilisés sans polluer l'eau",
+    "Donner des échantillons gratuits aux clients de la pharmacie",
+    "Revendre les vieux médicaments moins cher dans d'autres pays",
+    "Se débarrasser des médicaments sans polluer",
     "Vérifier les ordonnances"
    ],
    "a": 2,
@@ -537,10 +537,10 @@
    "text": "On présente souvent les grandes surfaces en périphérie comme synonymes d'économies. Mais si l'on ajoute le coût réel de la voiture indispensable pour s'y rendre et le temps passé dans les embouteillages, l'avantage financier devient beaucoup moins évident qu'il n'y paraît.",
    "q": "Quelle idée défend l'auteur ?",
    "ch": [
-    "Personne ne compare plus les prix.",
+    "Personne ne compare plus les prix avant de faire ses courses.",
     "Il faut supprimer toutes les routes.",
-    "Les petits commerces sont toujours gratuits.",
-    "Le coût caché du transport réduit l'économie apparente des magasins en périphérie."
+    "Les petits commerces du centre sont toujours gratuits.",
+    "Le trajet réduit les économies annoncées."
    ],
    "a": 3,
    "ev": "si l'on ajoute le coût réel de la voiture indispensable pour s'y rendre",
@@ -559,9 +559,9 @@
    "text": "Une recherche sur l'aménagement des bureaux révèle que les grands espaces ouverts augmentent en réalité le port d'écouteurs et les échanges par messagerie écrite, réduisant paradoxalement les conversations spontanées en personne.",
    "q": "Que montre cette recherche sur les bureaux ouverts ?",
    "ch": [
-    "Ils poussent les employés à s'isoler avec des écouteurs et à écrire plutôt qu'à parler.",
+    "Les employés s'y parlent moins en personne.",
     "Ils suppriment tout bruit.",
-    "Ils améliorent toujours la concentration.",
+    "Ils améliorent toujours la concentration des équipes.",
     "Ils multiplient les discussions en face à face."
    ],
    "a": 0,
@@ -581,10 +581,10 @@
    "text": "La ville annonce fièrement un « plan zéro papier » pour ses formulaires. C'est louable, mais pourquoi faut-il encore imprimer, signer à la main et numériser trois justificatifs pour demander une simple carte de loisirs ?",
    "q": "Que souligne ce lecteur ?",
    "ch": [
-    "Le papier coûte trop cher.",
-    "Il préfère remplir des formulaires papier.",
+    "Le papier coûte trop cher à la ville et aux habitants.",
+    "Il préfère remplir des formulaires papier, plus simples à comprendre.",
     "Les cartes de loisirs sont inutiles.",
-    "Le discours sans papier cache des démarches encore lourdes et absurdes."
+    "Les démarches restent lourdes malgré le discours."
    ],
    "a": 3,
    "ev": "pourquoi faut-il encore imprimer, signer à la main et numériser trois justificatifs",
@@ -603,9 +603,9 @@
    "text": "Plusieurs universités testent des examens « à livre ouvert » axés sur l'analyse de situations nouvelles plutôt que sur la mémorisation. Les étudiants constatent qu'ils préparent ces épreuves tout aussi sérieusement, mais avec moins d'anxiété stérile.",
    "q": "Quel effet observent les étudiants avec ce format d'examen ?",
    "ch": [
-    "Les notes deviennent toutes identiques.",
-    "Ils ne révisent plus du tout.",
-    "Ils travaillent sérieusement tout en ressentant moins de stress inutile.",
+    "Les notes deviennent toutes identiques, sans différence entre eux.",
+    "Ils ne révisent plus du tout, puisqu'ils ont leurs livres.",
+    "Ils travaillent autant, avec moins de stress.",
     "Les livres sont interdits pendant les cours."
    ],
    "a": 2,

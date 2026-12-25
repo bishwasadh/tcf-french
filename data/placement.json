@@ -277,10 +277,10 @@
    ],
    "q": "Quel est le but principal de cette mesure ?",
    "ch": [
-    "Économiser de l'argent",
-    "Moderniser les cartes",
-    "Réduire la circulation",
-    "Aider les personnes âgées à sortir davantage"
+    "Faire économiser de l'argent à la Ville",
+    "Moderniser les cartes de transport",
+    "Réduire la circulation au centre-ville",
+    "Aider les aînés à sortir"
    ],
    "a": 3,
    "ev": [
@@ -326,8 +326,8 @@
    "q": "Où est Léa ?",
    "ch": [
     "Au travail",
-    "À l'école",
-    "Au magasin du coin",
+    "À l'école de Paul",
+    "Au magasin",
     "À la maison"
    ],
    "a": 2,
@@ -347,10 +347,10 @@
    "text": "À louer : 3 ½, rue Bélanger.\nChauffé, éclairé. Près du métro.\n950 $/mois. Libre le 1er juillet.\nPas d'animaux.",
    "q": "Qu'est-ce qui est inclus dans le loyer ?",
    "ch": [
-    "Les meubles",
+    "Les meubles et la vaisselle",
     "Les animaux",
     "Le chauffage et l'électricité",
-    "Le stationnement"
+    "Une place de stationnement extérieure"
    ],
    "a": 2,
    "ev": "Chauffé, éclairé.",
@@ -391,10 +391,10 @@
    "text": "Avis aux résidents\nDes travaux auront lieu dans le stationnement souterrain du 3 au 7 juin. Pendant cette période, merci de garer votre véhicule dans la rue. Les voitures restées dans le stationnement pourront être remorquées à vos frais.",
    "q": "Que risquent les résidents qui laissent leur voiture dans le stationnement ?",
    "ch": [
-    "Une amende de la Ville",
-    "Que leur voiture soit abîmée",
-    "Que leur voiture soit déplacée et qu'ils paient",
-    "Rien"
+    "De recevoir une amende de la Ville",
+    "De retrouver leur voiture abîmée par les travaux",
+    "De payer pour son déplacement",
+    "De perdre leur place pour toute l'année"
    ],
    "a": 2,
    "ev": "Les voitures restées dans le stationnement pourront être remorquées à vos frais.",
@@ -436,9 +436,9 @@
    "q": "Quelle réserve l'auteur exprime-t-il ?",
    "ch": [
     "L'absentéisme augmente.",
-    "Les salariés n'aiment pas ce modèle.",
-    "La productivité baisse.",
-    "Ce modèle ne convient peut-être pas à tous les secteurs."
+    "Les salariés n'aiment pas du tout ce modèle.",
+    "La productivité baisse dès les premiers mois.",
+    "Il ne convient peut-être pas partout."
    ],
    "a": 3,
    "ev": "Reste à savoir si le modèle peut s'appliquer aux secteurs où la présence continue est indispensable, comme la santé.",

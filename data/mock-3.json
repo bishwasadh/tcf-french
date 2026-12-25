@@ -322,10 +322,10 @@
    ],
    "q": "Comment se sent B ?",
    "ch": [
-    "Pressé et inquiet de rater son bus",
-    "Ennuyé",
-    "Fatigué de dormir",
-    "Détendu"
+    "Pressé et inquiet",
+    "Ennuyé par sa longue journée",
+    "Fatigué d'avoir mal dormi",
+    "Très détendu et de bonne humeur"
    ],
    "a": 0,
    "ev": [
@@ -454,10 +454,10 @@
    ],
    "q": "Que fait B ?",
    "ch": [
-    "Il enlève la neige avec une pelle.",
+    "Il enlève la neige.",
     "Il lave la voiture.",
-    "Il tond le gazon.",
-    "Il répare la porte."
+    "Il tond le gazon derrière la maison.",
+    "Il répare la porte d'entrée."
    ],
    "a": 0,
    "ev": [
@@ -555,10 +555,10 @@
    ],
    "q": "Que dit B ?",
    "ch": [
-    "Il a fermé toutes les fenêtres.",
+    "Il a bien fermé toutes les fenêtres avant de partir.",
     "Il va rentrer fermer la porte.",
     "Il pleut déjà beaucoup.",
-    "Il a oublié, mais il ne pleuvra pas tout de suite."
+    "Il a oublié, mais ce n'est pas grave."
    ],
    "a": 3,
    "ev": [
@@ -654,10 +654,10 @@
    ],
    "q": "Quel problème soulève B ?",
    "ch": [
-    "Les téléphones tombent en panne.",
+    "Les téléphones tombent en panne quand il fait trop froid.",
     "Il n'y a plus assez de places.",
     "L'application est trop chère.",
-    "Ce système exclut les personnes peu à l'aise avec le numérique."
+    "Tout le monde n'est pas à l'aise avec une application."
    ],
    "a": 3,
    "ev": [
@@ -720,9 +720,9 @@
    ],
    "q": "Quel effet positif B observe-t-il ?",
    "ch": [
-    "Les examens sont plus courts.",
-    "Les parents travaillent moins.",
-    "Les élèves participent plus sans peur de l'erreur.",
+    "Les examens sont plus courts et moins nombreux.",
+    "Les parents travaillent moins à la maison.",
+    "Les élèves ont moins peur de l'erreur.",
     "Les professeurs ont moins de cours."
    ],
    "a": 2,
@@ -754,8 +754,8 @@
    "q": "Que regrette B ?",
    "ch": [
     "D'avoir attendu deux ans",
-    "De ne pas avoir lu les petits caractères avant de signer",
-    "D'avoir payé trop peu",
+    "D'avoir signé trop vite",
+    "D'avoir payé trop peu au début",
     "D'avoir choisi un mauvais téléphone"
    ],
    "a": 1,
@@ -815,8 +815,8 @@
    ],
    "q": "Que proposent les bibliothèques pendant les examens ?",
    "ch": [
-    "Des repas gratuits",
-    "Des horaires prolongés, des salles calmes et des ateliers anti-stress",
+    "Des repas gratuits le soir",
+    "Du calme et des ateliers",
     "Des cours particuliers payants",
     "Des prêts d'ordinateurs portables uniquement"
    ],
@@ -850,9 +850,9 @@
    "q": "Pourquoi B hésite-t-il ?",
    "ch": [
     "Il veut quitter l'entreprise.",
-    "Le salaire est insuffisant.",
+    "Le salaire est insuffisant pour ce poste.",
     "Il ne s'entend pas avec l'équipe.",
-    "Il craint de perdre le côté technique qu'il apprécie."
+    "Il aime mieux son travail actuel."
    ],
    "a": 3,
    "ev": [
@@ -883,9 +883,9 @@
    "q": "Quel est l'avantage principal des coopératives selon le texte ?",
    "ch": [
     "Elles appartiennent aux banques.",
-    "Elles maintiennent des loyers stables grâce à la gestion collective.",
-    "Elles sont construites plus vite.",
-    "Elles sont réservées aux touristes."
+    "Leurs loyers restent stables longtemps.",
+    "Elles sont construites plus vite que les autres immeubles.",
+    "Elles sont réservées aux touristes pendant l'été."
    ],
    "a": 1,
    "ev": [
@@ -915,10 +915,10 @@
    ],
    "q": "Comment le boulanger explique-t-il son choix limité ?",
    "ch": [
-    "Les clients n'aiment pas le choix.",
-    "Le four est trop petit.",
+    "Les clients n'aiment pas avoir trop de choix.",
+    "Le four est trop petit pour faire plus de pains.",
     "Il manque de personnel.",
-    "Sa méthode artisanale longue privilégie la qualité."
+    "Il préfère la qualité à la quantité."
    ],
    "a": 3,
    "ev": [
@@ -981,8 +981,8 @@
    ],
    "q": "Que nuance l'intervenant ?",
    "ch": [
-    "Le déclin des centres commerciaux vient aussi de leur manque d'évolution.",
-    "Le commerce en ligne n'existe pas.",
+    "Ces lieux n'ont pas assez changé.",
+    "Le commerce en ligne n'existe presque pas ici.",
     "Les prix en magasin sont trop élevés.",
     "Les consommateurs n'achètent plus rien."
    ],
@@ -1016,8 +1016,8 @@
    "ch": [
     "Les accents régionaux ont totalement disparu.",
     "Il faut interdire les emprunts.",
-    "Les parlers régionaux se transforment plutôt qu'ils ne disparaissent.",
-    "La langue des jeunes s'appauvrit."
+    "Les accents changent, mais ils restent.",
+    "La langue des jeunes s'appauvrit d'année en année."
    ],
    "a": 2,
    "ev": [
@@ -1047,10 +1047,10 @@
    ],
    "q": "Que sous-entend B ?",
    "ch": [
-    "Le personnel a refusé de répondre.",
+    "Le personnel a refusé de répondre au sondage.",
     "La consultation a été exemplaire.",
-    "La consultation était purement symbolique et trop courte.",
-    "Les nouveaux horaires sont excellents."
+    "La consultation n'était pas sérieuse.",
+    "Les nouveaux horaires sont excellents pour tous."
    ],
    "a": 2,
    "ev": [
@@ -1113,10 +1113,10 @@
    ],
    "q": "Quelle est la situation de B ?",
    "ch": [
-    "Son dossier est réglé.",
-    "Le site web contient la solution.",
+    "Son dossier est enfin réglé, après deux longs mois.",
+    "Le site web contient la solution à son problème.",
     "Le ministère a été impoli.",
-    "Il tourne en rond sans obtenir de vraie réponse."
+    "Il n'a toujours pas de vraie réponse."
    ],
    "a": 3,
    "ev": [
@@ -1212,9 +1212,9 @@
    ],
    "q": "Que regrette B ?",
    "ch": [
-    "Que les téléphones coûtent cher",
-    "Que les écrans occupent les moments de pause nécessaires à la pensée",
-    "Que les files d'attente soient trop longues",
+    "Que les téléphones coûtent plus cher qu'avant",
+    "Que les écrans prennent tout notre temps vide",
+    "Que les files d'attente soient toujours trop longues",
     "Que les autobus soient en retard"
    ],
    "a": 1,
@@ -1245,8 +1245,8 @@
    ],
    "q": "Que critique ce commentaire ?",
    "ch": [
-    "Une architecture centrée sur l'image au détriment du confort d'usage",
-    "L'usage du verre en général",
+    "Une architecture pensée pour l'image plutôt que pour l'usage",
+    "L'usage du verre dans tous les bâtiments, même les plus anciens",
     "Le manque d'argent pour construire",
     "Les bâtiments anciens"
    ],
@@ -1279,8 +1279,8 @@
    ],
    "q": "Quelle nuance apporte B ?",
    "ch": [
-    "Le bien-être immédiat peut cacher une perte d'apprentissage informel.",
-    "Les jeunes recrues refusent le télétravail.",
+    "Les jeunes risquent d'apprendre moins.",
+    "Les jeunes recrues refusent souvent le télétravail.",
     "Le travail hybride est un échec total.",
     "Les bureaux sont trop petits."
    ],
@@ -1503,9 +1503,9 @@
    "text": "Salut Sam, j'ai un imprévu au travail et je dois rester jusqu'à 19 h. On peut reporter notre partie de tennis à jeudi soir ? Désolé !\nKarim",
    "q": "Pourquoi Karim écrit-il ?",
    "ch": [
-    "Pour déplacer leur partie de tennis",
-    "Pour vendre une raquette",
-    "Pour annuler définitivement",
+    "Pour déplacer leur partie",
+    "Pour vendre sa raquette de tennis",
+    "Pour annuler définitivement leur partie",
     "Pour inviter Sam au travail"
    ],
    "a": 0,
@@ -1525,10 +1525,10 @@
    "text": "Les jardins sur les toits gagnent en popularité\nPlusieurs écoles et centres communautaires de Montréal cultivent désormais des légumes sur leurs toits plats. Les récoltes sont distribuées aux familles du quartier ou utilisées dans les cuisines collectives.",
    "q": "À quoi servent les légumes cultivés sur les toits ?",
    "ch": [
-    "Ils servent uniquement à décorer.",
-    "Ils sont donnés aux familles ou cuisinés localement.",
-    "Ils sont vendus à l'étranger.",
-    "Ils sont jetés à l'automne."
+    "Ils servent uniquement à décorer les toits.",
+    "Ils nourrissent des gens du quartier.",
+    "Ils sont vendus à l'étranger pour financer les écoles.",
+    "Ils sont jetés à l'automne, faute de cuisines."
    ],
    "a": 1,
    "ev": "distribuées aux familles du quartier ou utilisées dans les cuisines collectives",
@@ -1547,9 +1547,9 @@
    "text": "Bonjour à toute l'équipe,\nPour préparer la fête d'été de l'entreprise, merci d'indiquer vos préférences alimentaires dans le formulaire avant mercredi midi. Les conjoints et les enfants sont les bienvenus.\nNathalie, ressources humaines",
    "q": "Que doivent faire les employés avant mercredi midi ?",
    "ch": [
-    "Remplir le formulaire avec leurs choix alimentaires",
+    "Dire ce qu'ils peuvent manger",
     "Confirmer leur horaire d'été",
-    "Apporter un dessert",
+    "Apporter un dessert pour toute l'équipe",
     "Acheter des billets"
    ],
    "a": 0,
@@ -1591,9 +1591,9 @@
    "text": "Le nouveau parc riverain offre une vue magnifique et de beaux sentiers pour marcher. En revanche, il n'y a presque aucun banc à l'ombre et le stationnement est minuscule les fins de semaine.",
    "q": "Quels points faibles l'auteur relève-t-il ?",
    "ch": [
-    "La vue et les sentiers",
+    "La vue sur la rivière et les sentiers pour marcher",
     "Les prix d'entrée",
-    "Le manque d'ombre aux bancs et le petit stationnement",
+    "Le manque d'ombre et de stationnement",
     "Le bruit des bateaux"
    ],
    "a": 2,
@@ -1635,10 +1635,10 @@
    "text": "Monsieur,\nMalgré mes deux courriels, je n'ai toujours pas reçu le remboursement de 85 $ promis il y a un mois pour le colis jamais livré. Sans réponse d'ici cinq jours ouvrables, je contacterai l'Office de la protection du consommateur.",
    "q": "Que fera le client s'il n'obtient pas de réponse ?",
    "ch": [
-    "Il s'adressera à un organisme de protection des consommateurs.",
-    "Il se déplacera au magasin.",
+    "Il s'adressera à un organisme officiel.",
+    "Il se déplacera au magasin avec ses deux courriels.",
     "Il abandonnera sa demande.",
-    "Il commandera un autre colis."
+    "Il commandera un autre colis chez le même vendeur."
    ],
    "a": 0,
    "ev": "je contacterai l'Office de la protection du consommateur",
@@ -1657,10 +1657,10 @@
    "text": "De plus en plus de municipalités installent des boîtes à livres dans les parcs : chacun peut y déposer un roman déjà lu et en emprunter un autre gratuitement, sans carte ni inscription.",
    "q": "Comment fonctionnent ces boîtes à livres ?",
    "ch": [
-    "Il faut payer 2 $ par livre.",
-    "On peut prendre et déposer des livres librement et gratuitement.",
+    "Il faut payer 2 $ pour chaque livre emprunté.",
+    "On prend et on dépose des livres gratuitement.",
     "C'est réservé aux enfants.",
-    "Il faut avoir une carte de bibliothèque."
+    "Il faut présenter sa carte de bibliothèque avant d'emprunter."
    ],
    "a": 1,
    "ev": "chacun peut y déposer un roman déjà lu et en emprunter un autre gratuitement, sans carte ni inscription",
@@ -1679,9 +1679,9 @@
    "text": "Règles de sécurité en randonnée\n— Vérifiez la météo avant de partir.\n— Emportez au moins un litre d'eau par personne.\n— Restez sur les sentiers balisés.\n— Prévenez un proche de votre itinéraire et de votre heure de retour prévue.",
    "q": "Que faut-il faire avant de partir en randonnée ?",
    "ch": [
-    "Allumer un feu",
+    "Allumer un feu près du sentier pour se réchauffer",
     "Acheter une tente",
-    "Vérifier la météo et informer quelqu'un de son trajet",
+    "Regarder la météo et prévenir un proche",
     "Marcher hors des sentiers"
    ],
    "a": 2,
@@ -1745,10 +1745,10 @@
    "text": "Pour réduire les déchets plastiques, certains commerces ont remplacé les sacs gratuits par des sacs réutilisables vendus quelques dollars. Mais beaucoup de clients oublient leurs sacs à la maison et en achètent de nouveaux chaque semaine, ce qui finit par consommer encore plus de ressources.",
    "q": "Quelle critique formule l'éditorial ?",
    "ch": [
-    "Les clients préfèrent le plastique.",
-    "L'accumulation de sacs « réutilisables » achetés par oubli crée un nouvel effet pervers.",
-    "Les commerces gagnent trop d'argent.",
-    "Les sacs réutilisables sont trop petits."
+    "Les clients préfèrent le plastique, qu'ils jugent plus solide et plus propre.",
+    "Les sacs réutilisables finissent par s'accumuler.",
+    "Les commerces gagnent trop d'argent en vendant ces sacs.",
+    "Les sacs sont trop petits pour les achats de la semaine."
    ],
    "a": 1,
    "ev": "beaucoup de clients oublient leurs sacs à la maison et en achètent de nouveaux chaque semaine",
@@ -1767,7 +1767,7 @@
    "text": "Une étude sur le sommeil montre que la lumière bleue des écrans le soir retarde l'endormissement, mais ce n'est pas le seul facteur : le contenu stimulant — actualités anxiogènes, vidéos courtes — maintient le cerveau en alerte bien après avoir posé le téléphone.",
    "q": "Selon l'étude, qu'est-ce qui nuit aussi au sommeil ?",
    "ch": [
-    "La lecture d'un roman papier",
+    "La lecture d'un roman papier juste avant de dormir",
     "Le silence dans la chambre",
     "Le contenu stimulant consulté le soir",
     "La couleur du téléphone"
@@ -1790,9 +1790,9 @@
    "q": "Quand Mme Tremblay doit-elle recontacter la billetterie ?",
    "ch": [
     "Immédiatement",
-    "Avant dix jours",
-    "Tous les lundis",
-    "Seulement si elle n'a rien reçu après le 25 novembre"
+    "Avant dix jours, même si elle a déjà reçu son argent",
+    "Tous les lundis, jusqu'à la fin du traitement de sa demande",
+    "Si elle n'a rien reçu après le 25 novembre"
    ],
    "a": 3,
    "ev": "Si le montant n'apparaît pas sur votre relevé d'ici le 25 novembre, merci de nous recontacter.",
@@ -1811,9 +1811,9 @@
    "text": "De plus en plus d'entreprises adoptent le « droit à la déconnexion » : une politique interne qui garantit aux employés qu'ils n'ont pas à répondre aux messages professionnels en dehors de leurs heures de travail, sauf urgence exceptionnelle.",
    "q": "Qu'est-ce que le « droit à la déconnexion » ?",
    "ch": [
-    "Le droit de travailler à domicile",
-    "Le droit de ne pas répondre au travail hors des heures prévues",
-    "Le droit de couper Internet au bureau",
+    "Le droit de travailler à domicile quand on le souhaite",
+    "Le droit d'ignorer les messages hors de ses heures",
+    "Le droit de couper Internet au bureau pendant une réunion",
     "Une pause de deux heures à midi"
    ],
    "a": 1,
@@ -1833,9 +1833,9 @@
    "text": "On accuse souvent les jeunes adultes de changer trop fréquemment d'emploi par manque de loyauté. Mais lorsque les postes offrent peu de perspectives d'évolution et des contrats temporaires à répétition, partir devient parfois la seule façon d'avancer.",
    "q": "Comment l'auteur explique-t-il ces changements d'emploi ?",
    "ch": [
-    "Par de trop longs trajets",
-    "Par le manque d'avancement et la précarité des postes",
-    "Par un manque de sérieux des jeunes",
+    "Par des trajets devenus trop longs entre la maison et le travail",
+    "Par des postes précaires et sans avancement",
+    "Par un manque de sérieux et de loyauté des jeunes",
     "Par l'envie de voyager"
    ],
    "a": 1,
@@ -1855,9 +1855,9 @@
    "text": "Pour réussir une entrevue en visioconférence, testez votre microphone cinq minutes avant, placez la caméra à hauteur des yeux et choisissez un endroit calme avec une lumière venant de face plutôt que de derrière vous.",
    "q": "Quel conseil concerne l'éclairage ?",
    "ch": [
-    "Utiliser une lumière colorée",
-    "Avoir la lumière devant soi plutôt que dans le dos",
-    "Éteindre toutes les lumières",
+    "Utiliser une lumière colorée et très forte",
+    "Avoir la lumière devant soi",
+    "Éteindre toutes les lumières de la pièce",
     "S'asseoir dos à une fenêtre"
    ],
    "a": 1,
@@ -1921,9 +1921,9 @@
    "text": "La livraison ultra-rapide en moins de deux heures séduit par son côté pratique. Mais les chercheurs rappellent qu'elle multiplie les petits trajets en camionnette à moitié vide, augmentant à la fois la circulation en ville et les émissions polluantes.",
    "q": "Quel inconvénient de la livraison ultra-rapide est souligné ?",
    "ch": [
-    "Elle augmente le trafic et la pollution avec des véhicules peu remplis.",
-    "Elle coûte trop cher aux clients.",
-    "Elle réduit le nombre d'emplois.",
+    "Elle augmente la circulation et la pollution.",
+    "Elle coûte trop cher aux clients qui commandent souvent.",
+    "Elle réduit le nombre d'emplois dans les magasins du centre.",
     "Les colis arrivent souvent abîmés."
    ],
    "a": 0,
@@ -1965,9 +1965,9 @@
    "text": "Les algorithmes de recommandation promettent de nous faire découvrir de nouveaux goûts. En pratique, ils nous proposent surtout ce qui ressemble déjà à nos choix passés, enfermant progressivement chacun dans une bulle confortable mais répétitive.",
    "q": "Quel paradoxe des algorithmes ce texte met-il en évidence ?",
    "ch": [
-    "Ils ignorent nos goûts passés.",
-    "Ils promettent la découverte mais renforcent nos habitudes.",
-    "Ils choisissent des contenus trop difficiles.",
+    "Ils ignorent totalement nos goûts et nos choix passés.",
+    "Ils renforcent nos habitudes au lieu de les élargir.",
+    "Ils choisissent des contenus trop difficiles pour la plupart des gens.",
     "Ils sont trop lents pour fonctionner."
    ],
    "a": 1,
@@ -1988,8 +1988,8 @@
    "q": "Quel reproche le critique fait-il au film ?",
    "ch": [
     "Sa construction trop complexe nuit à l'émotion.",
-    "La fin est trop rapide.",
-    "Il est trop prévisible.",
+    "La fin est trop rapide et laisse trop de questions ouvertes.",
+    "Il est trop prévisible et rempli de clichés du genre.",
     "Les acteurs sont peu convaincants."
    ],
    "a": 0,
@@ -2009,9 +2009,9 @@
    "text": "Rendre une rue piétonne suscite presque toujours l'inquiétude initiale des commerçants, qui craignent de perdre la clientèle motorisée. Pourtant, dans de nombreuses villes, le bilan après deux ans montre une hausse de la fréquentation à pied, à condition que le réaménagement s'accompagne d'espaces verts et de transports accessibles.",
    "q": "À quelle condition la piétonnisation réussit-elle selon le texte ?",
    "ch": [
-    "Si tous les magasins deviennent des restaurants",
-    "Si elle est combinée à des aménagements agréables et à de bons transports",
-    "Si les voitures restent autorisées le soir",
+    "Si tous les magasins deviennent des restaurants ou des cafés",
+    "Si la rue devient agréable et bien desservie",
+    "Si les voitures restent autorisées le soir et la fin de semaine",
     "Si les loyers commerciaux doublent"
    ],
    "a": 1,
@@ -2031,10 +2031,10 @@
    "text": "L'entreprise a fièrement annoncé la création d'un « comité du bien-être au travail », chargé d'organiser des séances de yoga le vendredi, tout en refusant de combler trois postes vacants depuis six mois dans une équipe déjà épuisée.",
    "q": "Que dénonce cette chronique ?",
    "ch": [
-    "Le coût élevé des cours de yoga",
-    "La fermeture de l'entreprise",
-    "Une mesure cosmétique qui évite le vrai problème de la surcharge",
-    "Le manque d'intérêt des employés pour le sport"
+    "Le coût trop élevé des cours de yoga offerts le vendredi",
+    "La fermeture prochaine de l'entreprise après six mois difficiles",
+    "Une mesure de façade qui évite le vrai problème",
+    "Le manque d'intérêt des employés pour le sport au travail"
    ],
    "a": 2,
    "ev": "tout en refusant de combler trois postes vacants depuis six mois dans une équipe déjà épuisée",
@@ -2097,10 +2097,10 @@
    "text": "Dans ce village de bord de fleuve, les maisons semblaient toutes tournées vers l'eau, comme si la route derrière elles n'était qu'un détail récent auquel personne ne croyait tout à fait.",
    "q": "Que suggère cette description ?",
    "ch": [
-    "Le village vient d'être construit.",
+    "Le village vient d'être construit le long d'une nouvelle route.",
     "Personne n'a de voiture dans le village.",
-    "La route est très dangereuse.",
-    "Les habitants restent profondément attachés à l'histoire maritime du lieu."
+    "La route est très dangereuse pour les habitants du village.",
+    "Les habitants restent très attachés au fleuve."
    ],
    "a": 3,
    "ev": "les maisons semblaient toutes tournées vers l'eau, comme si la route derrière elles n'était qu'un détail récent",
@@ -2120,9 +2120,9 @@
    "q": "Que critique l'auteur ?",
    "ch": [
     "Le manque de bibliothèques publiques",
-    "Le prix trop élevé des billets",
-    "La baisse de la lecture",
-    "Des critères purement quantitatifs pour évaluer la culture"
+    "Le prix trop élevé des billets de spectacle",
+    "La baisse de la lecture chez les jeunes",
+    "Des critères purement chiffrés"
    ],
    "a": 3,
    "ev": "on obtient un chiffre exact, mais qui ne dit rien de l'essentiel",

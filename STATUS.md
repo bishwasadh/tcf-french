@@ -1,5 +1,12 @@
 # TCF French — status (Dec 21, 2026)
 
+## v5.6.1 (2026-12-25)
+Tests closer to the real exam.
+- Answers: 348 of the 888 exam-type questions have new wording, so the right answer is no longer usually the longest one. `tools/check.py` now stops a batch where the length of the answers gives them away. Edit questions in `tools/*.py` and `tools/en-src`, then rebuild, never in `data/` only.
+- Mock listening, the short timed test and the placement test show the question and answers after the recording, like the computer exam. Normal practice still shows them first.
+- Ready for own clips in exam listening (`data/v2/exam-voices.json`, empty for now): one voice for each person, made by `tools/voices/exam_cast.py`, `exam_clips.py` and the workflow `exam-voices.yml` on branch `exam-voices`. Until then the device voice reads the lines.
+- Tests: `tools/tests/exam.py`. No French teacher has checked the new answers.
+
 ## v5.6.0 (2026-12-25)
 Daily drill "Tricky letters" (`js/tricky.js`, `#/tricky`): G and J, H, R, U, Q in small parts, then joined, then repeated. Runs by itself in about 2 minutes, real people at 0.7 speed. On the road once a day after lesson z04 (`ahead()` in `js/road.js`), and in Library. Parts of sounds (zh, ay, sh) are cut from the letter recordings (`PIECES` in `tools/human/build_human.py`). Letters marked as hard get more turns next time.
 

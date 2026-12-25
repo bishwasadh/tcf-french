@@ -53,6 +53,7 @@
   "first-texts": "data/v2/first-texts.json",
   "quebec": "data/v2/quebec.json",
   "voices": "data/v2/voices.json",
+  "exam-voices": "data/v2/exam-voices.json",
   "human": "data/v2/human.json"
  },
  "later": {

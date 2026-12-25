@@ -1,0 +1,63 @@
+"""Makes and checks the exam listening clips: every line in exam-lines.json, in the voice that exam_cast.py chose.
+  python exam_clips.py make WORK --shard 1/18 --minutes 300 --asr DIR    VoxCPM2 says each line, Whisper checks it, the best take is kept
+  python exam_clips.py pack WORK                                       writes data/voice/exam/*.mp3 and data/v2/exam-voices.json (needs finish.py)
+Runs on GitHub's free computers: .github/workflows/exam-voices.yml. Same model and speakers as make_clips.py."""
+import argparse, difflib, glob, json, os, re, sys, time, unicodedata
+import numpy as np, soundfile as sf
+H = os.path.dirname(os.path.abspath(__file__)); R = os.path.dirname(os.path.dirname(H)); sys.path.insert(0, H)
+ap = argparse.ArgumentParser(); ap.add_argument('do'); ap.add_argument('work'); ap.add_argument('--shard', default='1/1'); ap.add_argument('--minutes', type=float, default=1e9); ap.add_argument('--takes', type=int, default=6); ap.add_argument('--first', type=int, default=1)
+ap.add_argument('--asr', default=''); ap.add_argument('--only', default='', help='a file with keys to make again'); A = ap.parse_args()
+LINES = json.load(open(os.path.join(H, 'exam-lines.json'), encoding='utf-8')); os.makedirs(A.work, exist_ok=True)
+
+if A.do == 'pack':
+    from finish import finish
+    from exam_cast import items, cast, key
+    import hashlib, imageio_ffmpeg; FF = imageio_ffmpeg.get_ffmpeg_exe(); d = 'data/voice/exam/'; os.makedirs(os.path.join(R, d), exist_ok=True)
+    old = os.path.join(R, 'data/v2/exam-voices.json'); have = json.load(open(old, encoding='utf-8'))['clips'] if os.path.exists(old) else {}
+    rep = {}; [rep.update(json.load(open(f, encoding='utf-8'))) for f in glob.glob(os.path.join(A.work, 'exam-report-*.json'))]
+    clips = {k: n for k, n in have.items() if k in LINES}
+    for k, (v, t) in LINES.items():
+        if rep.get(k, {}).get('ok'):
+            a, sr = sf.read(os.path.join(A.work, k + '.wav')); b = finish(a, sr, v, FF); n = hashlib.md5(b).hexdigest()[:10] + '.mp3'; clips[k] = n; open(os.path.join(R, d, n), 'wb').write(b)
+    for f in set(os.listdir(os.path.join(R, d))) - set(clips.values()): os.remove(os.path.join(R, d, f))   # only this tool writes here
+    its = {x['id']: [clips.get(key(v, l[1])) for v, l in zip(cast(x), x['lines'])] for x in items()}
+    json.dump({'dir': d, 'clips': clips, 'items': its}, open(old, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    bad = [(k, LINES[k], rep.get(k)) for k in LINES if k not in clips]; print(len(clips), 'clips,', len(bad), 'missing'); [print(b) for b in bad]; sys.exit()
+
+import torch, sherpa_onnx
+from num2words import num2words
+from voxcpm import VoxCPM
+n, of = map(int, A.shard.split('/')); KEYS = sorted(LINES)
+if A.only: KEYS = [k for k in KEYS if k in set(open(A.only).read().split())]
+KEYS = KEYS[n - 1::of]; REP = os.path.join(A.work, f'exam-report-{n}.json'); rep = {}
+vox = VoxCPM.from_pretrained('openbmb/VoxCPM2', load_denoiser=False, optimize=False); SR = vox.tts_model.sample_rate; q = os.path.join(A.asr, 'turbo-')
+rec = sherpa_onnx.OfflineRecognizer.from_whisper(encoder=q + 'encoder.int8.onnx', decoder=q + 'decoder.int8.onnx', tokens=q + 'tokens.txt', language='fr', num_threads=torch.get_num_threads())
+def hear(a):
+    x = np.interp(np.arange(0, len(a), SR / 16000), np.arange(len(a)), a).astype(np.float32); x = np.concatenate([np.zeros(4800, np.float32), x / (np.abs(x).max() + 1e-6) * .7, np.zeros(8000, np.float32)])
+    s = rec.create_stream(); s.accept_waveform(16000, x); rec.decode_stream(s); return s.result.text.strip()
+def norm(s):
+    s = s.lower().replace('’', "'").replace('œ', 'oe'); s = re.sub(r'(\d+)\s*h\s*(\d+)', r'\1 heures \2', s); s = re.sub(r'(\d+)\s*h\b', r'\1 heures', s); s = re.sub(r'(\d)[ \u202f\xa0](\d{3})\b', r'\1\2', s).replace('%', ' pour cent ').replace('$', ' dollars ')
+    s = re.sub(r'\b1er\b', 'premier', s); s = re.sub(r'(\d+),(\d+)', r'\1 virgule \2', s); s = re.sub(r'\d+', lambda m: ' ' + num2words(int(m[0]), lang='fr') + ' ', s)
+    s = ''.join(c for c in unicodedata.normalize('NFD', s) if not unicodedata.combining(c)); return re.findall(r'[a-z]+', s)
+def same(h, t):
+    "How much of the line was heard: letters without spaces, and the worst missing word counts too."
+    a, b = norm(h), norm(t); r = difflib.SequenceMatcher(None, ''.join(a), ''.join(b), autojunk=False).ratio(); m = difflib.SequenceMatcher(None, a, b, autojunk=False)
+    lost = max([sum(map(len, b[j1:j2])) - sum(map(len, a[i1:i2])) for tag, i1, i2, j1, j2 in m.get_opcodes() if tag != 'equal'] + [0]); return r, lost
+def trim(a):
+    f = SR // 100; e = 20 * np.log10(np.sqrt((a[:len(a) // f * f].reshape(-1, f) ** 2).mean(1) + 1e-12)); on = np.where(e > e.max() - 40)[0]
+    gap = int(np.diff(on).max()) / 100 if len(on) > 1 else 9; tail = (len(e) - 1 - on[-1]) / 100
+    a = a[max(0, (on[0] - 4) * f):(on[-1] + 10) * f].copy(); k = SR // 200; a[:k] *= np.linspace(0, 1, k); a[-6 * k:] *= np.linspace(1, 0, 6 * k); return a, gap, tail
+def say(v, t, seed):
+    torch.manual_seed(seed); r = os.path.join(H, 'ref', v)
+    return np.asarray(vox.generate(text=t, prompt_wav_path=r + '.wav', prompt_text=open(r + '.txt', encoding='utf-8').read(), reference_wav_path=r + '.wav', cfg_value=2.0, inference_timesteps=10), dtype=np.float64)
+t0 = time.time()
+for take in range(A.first, A.first + A.takes):
+    for k in KEYS:
+        if rep.get(k, {}).get('ok') and (take > A.first + 1 or rep[k]['s'] >= .985): continue     # a second take when the first was only good
+        if time.time() - t0 > A.minutes * 60: sys.exit(print('time is up'))
+        v, t = LINES[k]; raw = say(v, t.replace('« ', '').replace(' »', '').replace('«', '').replace('»', ''), take * 1000 + 7); a, gap, tail = trim(raw); h = hear(a); s, lost = same(h, t); sec = len(a) / SR
+        rate = len(re.sub(r'[^\w]', '', t)) / sec                                            # letters a second: natural speech is about 9 to 18
+        ok = s >= .93 and lost <= 3 and gap <= 1.0 and (7 <= rate <= 19 or len(t) < 25 and 4 <= rate <= 20); r = {'ok': bool(ok), 's': round(s, 3), 'lost': lost, 'gap': gap, 'tail': tail, 'rate': round(rate, 1), 'sec': round(sec, 2), 'heard': h, 'take': take}
+        if k not in rep or (r['ok'], r['s'] - max(0, gap - .6) * .1) > (rep[k]['ok'], rep[k]['s'] - max(0, rep[k]['gap'] - .6) * .1): rep[k] = r; sf.write(os.path.join(A.work, k + '.wav'), a, SR)
+        json.dump(rep, open(REP, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+    print('take', take, 'passed', sum(r['ok'] for r in rep.values()), 'of', len(KEYS), round((time.time() - t0) / 60), 'min', flush=True)

@@ -1,0 +1,33 @@
+# Makes the exam listening clips. Runs only when tools/voices/exam-run.txt changes on the exam-voices branch: "<minutes> <takes> <first take>".
+# The raw clips are kept 10 days as artifacts; nothing goes live by itself.
+name: exam voices
+on:
+  push:
+    branches: [exam-voices]
+    paths: [tools/voices/exam-run.txt]
+permissions:
+  contents: read
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: |
+          pip install -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q voxcpm soundfile numpy num2words sherpa-onnx
+          mkdir -p "$RUNNER_TEMP/asr" && curl -sfL https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-turbo.tar.bz2 | tar xj --strip-components 1 -C "$RUNNER_TEMP/asr"
+      - run: |
+          read -r MINUTES TAKES FIRST < tools/voices/exam-run.txt; ONLY=""; [ -f tools/voices/exam-only.txt ] && ONLY="--only tools/voices/exam-only.txt"
+          python -W ignore tools/voices/exam_clips.py make work --shard ${{ matrix.part }}/18 --minutes "$MINUTES" --takes "$TAKES" --first "$FIRST" $ONLY --asr "$RUNNER_TEMP/asr" 2>&1 | grep -vE 'it/s|%\|'
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'exam-${{ matrix.part }}', path: work, retention-days: 10 }

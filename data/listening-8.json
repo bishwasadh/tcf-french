@@ -312,9 +312,9 @@
    "q": "Combien d'entreprises participent ?",
    "ch": [
     "Plus de 40",
-    "17",
-    "9",
-    "2"
+    "Exactement 17",
+    "Seulement 9",
+    "À peine 2"
    ],
    "a": 0,
    "ev": [
@@ -344,10 +344,10 @@
    ],
    "q": "Que fait A ?",
    "ch": [
-    "Il veut retourner des bottes.",
-    "Il se plaint de la livraison.",
+    "Il veut retourner des bottes trop petites.",
+    "Il se plaint d'une livraison arrivée en retard.",
     "Il commande une pizza.",
-    "Il appelle pour vérifier la disponibilité d'une taille."
+    "Il demande si une taille est disponible."
    ],
    "a": 3,
    "ev": [
@@ -378,8 +378,8 @@
    "q": "Où mettent-ils les boîtes ?",
    "ch": [
     "Sur le balcon",
-    "Dans l'ascenseur",
-    "Dans le coffre de la voiture",
+    "Dans l'ascenseur de l'immeuble",
+    "Dans la voiture",
     "Dans la cuisine"
    ],
    "a": 2,
@@ -411,10 +411,10 @@
    ],
    "q": "Qu'a changé B le mois dernier ?",
    "ch": [
-    "Il boit plus de café.",
+    "Il boit beaucoup plus de café.",
     "Il a arrêté de boire du thé.",
-    "Il achète du thé vert.",
-    "Il a arrêté de mettre du sucre dans son thé."
+    "Il achète seulement du thé vert.",
+    "Il ne sucre plus son thé."
    ],
    "a": 3,
    "ev": [
@@ -506,8 +506,8 @@
    ],
    "q": "Qu'est-ce qui a gêné B pendant le cours ?",
    "ch": [
-    "Le moniteur était sévère.",
-    "L'eau de la piscine était trop froide.",
+    "Le moniteur était sévère avec les débutants.",
+    "L'eau était trop froide.",
     "Le cours était trop long.",
     "Il y avait trop de monde."
    ],
@@ -539,10 +539,10 @@
    ],
    "q": "Où se trouve le bureau de poste ?",
    "ch": [
-    "Dans la gare",
-    "Au bout du parc",
-    "En face de la banque, après avoir traversé la rue",
-    "À gauche en sortant"
+    "Dans la gare, au premier étage",
+    "Au bout du parc, près du lac",
+    "En face de la banque",
+    "Juste à gauche en sortant"
    ],
    "a": 2,
    "ev": [
@@ -606,10 +606,10 @@
    ],
    "q": "Que sont des « mitaines » au Québec ?",
    "ch": [
-    "Des bottes de pluie",
-    "Des moufles (gants où les doigts sont ensemble)",
-    "Des lunettes de soleil",
-    "Des chaussettes épaisses"
+    "Des bottes de pluie en caoutchouc",
+    "Des moufles bien chaudes",
+    "Des lunettes de soleil d'hiver",
+    "Des chaussettes épaisses en laine"
    ],
    "a": 1,
    "ev": [
@@ -640,10 +640,10 @@
    ],
    "q": "Que va faire B dimanche ?",
    "ch": [
-    "Aller au bureau",
-    "Visiter un musée",
-    "Cueillir des pommes à la campagne",
-    "Faire du ménage"
+    "Aller au bureau avec des collègues",
+    "Visiter un musée en famille",
+    "Cueillir des pommes",
+    "Faire le ménage de l'appartement"
    ],
    "a": 2,
    "ev": [
@@ -934,10 +934,10 @@
    ],
    "q": "Pourquoi B ne renouvelle-t-il pas son abonnement ?",
    "ch": [
-    "Il y va trop rarement pour que le coût en vaille la peine.",
-    "La salle va fermer.",
+    "Il y va trop peu pour ce prix-là.",
+    "La salle va fermer ses portes à la fin du mois.",
     "Les appareils sont cassés.",
-    "Il n'aime pas faire d'exercice."
+    "Il n'aime pas du tout faire de l'exercice."
    ],
    "a": 0,
    "ev": [
@@ -964,8 +964,8 @@
    "q": "Que faut-il apporter à l'examen ?",
    "ch": [
     "La convocation et une pièce d'identité valide",
-    "Un dictionnaire papier",
-    "Un téléphone éteint",
+    "Un dictionnaire papier et deux feuilles blanches",
+    "Un téléphone éteint, rangé dans un sac fermé",
     "Seulement un stylo rouge"
    ],
    "a": 0,
@@ -996,8 +996,8 @@
    ],
    "q": "Qu'apprend-on ?",
    "ch": [
-    "Le livreur vient tout juste de déposer le colis.",
-    "Le colis a été volé.",
+    "Le colis vient d'arriver.",
+    "Le colis a été volé devant la porte.",
     "Le colis n'est pas encore parti.",
     "B doit aller au bureau de poste."
    ],
@@ -1026,9 +1026,9 @@
    "q": "Pourquoi les amendes sont-elles supprimées pour les livres jeunesse ?",
    "ch": [
     "Pour fermer les caisses",
-    "Pour vendre plus de livres",
-    "Parce que personne n'emprunte de livres",
-    "Pour encourager toutes les familles à continuer d'emprunter"
+    "Pour vendre plus de livres aux familles",
+    "Parce que personne n'emprunte ces livres",
+    "Pour aider les familles à emprunter"
    ],
    "a": 3,
    "ev": [
@@ -1091,10 +1091,10 @@
    ],
    "q": "Comment réagit B face à la réponse du propriétaire ?",
    "ch": [
-    "Il quitte l'appartement demain.",
+    "Il est si fâché qu'il quitte l'appartement dès demain.",
     "Il est ravi d'attendre dix jours.",
-    "Il est contrarié car le problème est urgent et demande une solution provisoire.",
-    "Il répare toute la plomberie lui-même."
+    "Il est contrarié et se débrouille en attendant.",
+    "Il répare lui-même toute la plomberie de la cuisine."
    ],
    "a": 2,
    "ev": [
@@ -1187,9 +1187,9 @@
    "q": "Quel effet inattendu produisent parfois les « congés illimités » ?",
    "ch": [
     "L'entreprise fait faillite.",
-    "Les salariés prennent en fait moins de jours de repos par crainte du jugement.",
-    "Les employés partent six mois par an.",
-    "Les salaires augmentent automatiquement."
+    "Les salariés prennent moins de repos, par crainte du jugement.",
+    "Les employés partent six mois par an et les projets prennent du retard.",
+    "Les salaires augmentent automatiquement pour ceux qui restent au bureau."
    ],
    "a": 1,
    "ev": [
@@ -1220,9 +1220,9 @@
    "q": "Quel bénéfice social observe B ?",
    "ch": [
     "Les loyers ont disparu.",
-    "Les voitures roulent plus vite.",
-    "Les liens d'entraide entre voisins se sont renforcés.",
-    "Les commerces ont tous fermé."
+    "Les voitures roulent plus vite dans les ruelles.",
+    "Les voisins s'entraident plus.",
+    "Les commerces ont presque tous fermé."
    ],
    "a": 2,
    "ev": [
@@ -1252,9 +1252,9 @@
    ],
    "q": "Que critique B ?",
    "ch": [
-    "De beaux discours généraux masquent les informations pratiques dont on a vraiment besoin.",
-    "Les valeurs sont mauvaises.",
-    "Il n'y a pas d'images.",
+    "De beaux discours cachent les informations utiles.",
+    "Les valeurs présentées sont mauvaises pour les employés.",
+    "Il n'y a pas assez d'images pour comprendre les consignes.",
     "Le guide est trop court."
    ],
    "a": 0,
@@ -1281,10 +1281,10 @@
    ],
    "q": "Quels deux effets négatifs de cet éclairage sont cités ?",
    "ch": [
-    "Il nuit au sommeil des habitants et désoriente les oiseaux migrateurs.",
+    "Il gêne le sommeil et les oiseaux.",
     "Il coûte cher et abîme les fenêtres.",
     "Il empêche les plantes de pousser.",
-    "Il attire les voitures et chauffe les rues."
+    "Il attire les voitures et chauffe les rues la nuit."
    ],
    "a": 0,
    "ev": [
@@ -1343,10 +1343,10 @@
    ],
    "q": "Pourquoi B est-il sceptique ?",
    "ch": [
-    "La plateforme est payante.",
-    "La complexité technique décourage la majorité des habitants de participer.",
+    "Elle est payante.",
+    "Elle est trop compliquée pour la plupart des gens.",
     "Les citoyens ne s'intéressent pas à leur quartier.",
-    "Il n'y a aucun projet proposé."
+    "Il n'y a encore aucun projet proposé sur cette plateforme."
    ],
    "a": 1,
    "ev": [

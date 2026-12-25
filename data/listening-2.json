@@ -51,7 +51,7 @@
    ],
    "q": "Où habite la grand-mère ?",
    "ch": [
-    "À Québec",
+    "À Québec, près du fleuve",
     "À Toronto",
     "À Trois-Rivières",
     "À Ottawa"
@@ -514,9 +514,9 @@
    ],
    "q": "Quel est le problème de B ?",
    "ch": [
-    "Son dîner est tombé.",
+    "Son dîner est tombé par terre dans la cuisine.",
     "Il a oublié son repas à la maison.",
-    "La cafétéria est fermée.",
+    "La cafétéria est fermée aujourd'hui.",
     "Il n'a pas faim."
    ],
    "a": 1,
@@ -792,10 +792,10 @@
    ],
    "q": "Pourquoi B hésite-t-il ou risque-t-il un problème ?",
    "ch": [
-    "Le salaire est trop bas.",
-    "Il ne peut pas commencer aussi vite que demandé.",
+    "Le salaire est trop bas pour ce genre de poste.",
+    "Il ne peut pas commencer dès lundi.",
     "Le bureau est trop loin.",
-    "Il a raté l'entrevue."
+    "Il a raté l'entrevue, car les questions étaient difficiles."
    ],
    "a": 1,
    "ev": [
@@ -859,7 +859,7 @@
    ],
    "q": "Pendant combien de mois environ le marché est-il ouvert ?",
    "ch": [
-    "Toute l'année",
+    "Toute l'année, sauf l'hiver",
     "Six mois",
     "Deux mois",
     "Quatre mois et demi"
@@ -892,10 +892,10 @@
    ],
    "q": "Pourquoi B a-t-il changé de moyen de transport ?",
    "ch": [
-    "Il a acheté une voiture neuve.",
+    "Il a acheté une voiture neuve le mois dernier.",
     "Le train a été supprimé.",
-    "Le covoiturage coûte moins cher et l'ambiance est bonne.",
-    "Le train était trop lent."
+    "C'est moins cher et plus agréable.",
+    "Le train était trop lent et souvent en retard."
    ],
    "a": 2,
    "ev": [
@@ -925,10 +925,10 @@
    ],
    "q": "Où vont-ils samedi ?",
    "ch": [
-    "Dans un restaurant italien",
+    "Dans un restaurant italien du quartier",
     "Dans un musée d'histoire",
-    "Dans une ferme qui produit du sirop d'érable",
-    "Dans une patinoire intérieure"
+    "Dans une ferme à sirop d'érable",
+    "Dans une patinoire intérieure, avec la classe"
    ],
    "a": 2,
    "ev": [
@@ -1027,8 +1027,8 @@
    "ch": [
     "Il fait du jogging.",
     "Il cherche son chien.",
-    "Il est en retard au cinéma.",
-    "Il essaie de rattraper son autobus après avoir oublié son portefeuille."
+    "Il est en retard au cinéma avec des amis.",
+    "Il a peur de manquer son autobus."
    ],
    "a": 3,
    "ev": [
@@ -1253,9 +1253,9 @@
    ],
    "q": "Quel est le conseil principal de l'invité ?",
    "ch": [
-    "Bien choisir ses vêtements et ses bottes dès le départ",
-    "Rester à l'intérieur tout l'hiver",
-    "Éviter de marcher dans la neige",
+    "Bien choisir ses vêtements d'hiver",
+    "Rester à l'intérieur tout l'hiver pour économiser",
+    "Éviter de marcher dans la neige sans être accompagné",
     "Acheter le manteau le moins cher"
    ],
    "a": 0,

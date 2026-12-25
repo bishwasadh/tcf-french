@@ -32,9 +32,9 @@
    "q": "Où est Lucas ?",
    "ch": [
     "Devant la pharmacie",
-    "Dans le métro",
-    "Au travail",
-    "À la maison"
+    "Dans le métro, près de chez Nadia",
+    "Au travail, en pause",
+    "À la maison, chez Nadia"
    ],
    "a": 0,
    "ev": "je suis devant la pharmacie",
@@ -229,10 +229,10 @@
    "text": "Lait d'avoine bio\nBien agiter avant de verser. Après ouverture, conserver au réfrigérateur et consommer dans les 7 jours.",
    "q": "Que signifie « bien agiter avant de verser » ?",
    "ch": [
-    "Mettre au congélateur",
-    "Ajouter de l'eau",
+    "Mettre le lait au congélateur",
+    "Ajouter un peu d'eau",
     "Faire chauffer le lait",
-    "Secouer la bouteille avant de servir"
+    "Secouer la bouteille"
    ],
    "a": 3,
    "ev": "Bien agiter avant de verser.",
@@ -252,8 +252,8 @@
    "q": "Que demande A. Moreau ?",
    "ch": [
     "Un remboursement immédiat",
-    "L'adresse du théâtre",
-    "De déplacer sa réservation à la semaine suivante",
+    "L'adresse exacte du théâtre",
+    "Un changement de date",
     "Deux billets supplémentaires"
    ],
    "a": 2,
@@ -295,10 +295,10 @@
    "text": "Salut Karim, je suis déjà arrivé à la gare routière. Le guichet est fermé, alors j'ai acheté nos deux billets sur la machine. Retrouve-moi près de la porte B !\nLéo",
    "q": "Comment Léo a-t-il acheté les billets ?",
    "ch": [
-    "Sur une machine automatique",
-    "Par téléphone",
-    "Dans l'autobus",
-    "Au guichet"
+    "Sur une machine",
+    "Par téléphone, la veille au soir",
+    "Dans l'autobus, auprès du chauffeur",
+    "Au guichet de la gare"
    ],
    "a": 0,
    "ev": "j'ai acheté nos deux billets sur la machine",
@@ -317,10 +317,10 @@
    "text": "Dans plusieurs quartiers, des bénévoles proposent des « brigades de réparation de moustiquaires » au printemps : pour quelques dollars, ils remplacent les grilles abîmées des fenêtres afin d'éviter de jeter tout le cadre en aluminium.",
    "q": "Quel est le but écologique de cette initiative ?",
    "ch": [
-    "Installer la climatisation",
+    "Installer la climatisation dans les maisons les plus chaudes",
     "Supprimer les moustiquaires",
-    "Vendre des fenêtres neuves",
-    "Réparer seulement la grille abîmée au lieu de jeter tout le cadre"
+    "Vendre des fenêtres neuves, mieux isolées pour l'hiver",
+    "Garder le cadre et changer seulement la grille"
    ],
    "a": 3,
    "ev": "remplacent les grilles abîmées des fenêtres afin d'éviter de jeter tout le cadre en aluminium",
@@ -339,8 +339,8 @@
    "text": "Chers membres,\nLa salle de musculation sera fermée jeudi matin de 7 h à 11 h pour l'installation de nouveaux appareils. Les vestiaires, la piscine et la piste de course restent ouverts normalement.\nL'équipe du centre sportif",
    "q": "Qu'est-ce qui est fermé jeudi matin ?",
    "ch": [
-    "La piscine et la piste",
-    "Uniquement la salle de musculation jusqu'à 11 h",
+    "La piscine et la piste de course à pied",
+    "Uniquement la salle de musculation",
     "Les vestiaires",
     "Tout le centre sportif"
    ],
@@ -449,8 +449,8 @@
    "text": "Bonjour,\nJ'ai commandé un manteau sur votre site il y a dix jours (commande #8841). Le suivi indique qu'il est bloqué au dépôt depuis cinq jours sans nouvelle date de livraison. Pouvez-vous vérifier auprès du transporteur ou annuler l'envoi ?\nMerci,\nR. Gagnon",
    "q": "Que demande R. Gagnon ?",
    "ch": [
-    "Un changement de taille",
-    "De vérifier pourquoi le colis est bloqué ou d'annuler l'envoi",
+    "Un changement de taille pour son nouveau manteau",
+    "De vérifier où est le colis ou d'annuler",
     "Une facture en papier",
     "Un code promotionnel"
    ],
@@ -515,10 +515,10 @@
    "text": "De plus en plus de cinémas indépendants organisent des projections suivies d'une discussion de trente minutes avec des réalisateurs ou des spécialistes locaux, transformant la sortie en moment d'échange.",
    "q": "Qu'ajoutent ces cinémas après le film ?",
    "ch": [
-    "Une deuxième projection muette",
-    "Une discussion d'une demi-heure avec un invité",
+    "Une deuxième projection, muette",
+    "Une discussion avec un invité",
     "Un repas complet",
-    "Un concert gratuit"
+    "Un concert gratuit de musiciens locaux"
    ],
    "a": 1,
    "ev": "suivies d'une discussion de trente minutes",
@@ -537,8 +537,8 @@
    "text": "On présente souvent la multiplication des applications de suivi personnel (sommeil, pas, calories) comme un progrès vers la santé. Pourtant, transformer chaque geste ordinaire en score quotidien finit parfois par créer une anxiété nouvelle plutôt que du bien-être.",
    "q": "Quelle réserve exprime l'auteur ?",
    "ch": [
-    "Mesurer en permanence chaque habitude peut générer du stress au lieu d'aider.",
-    "Ces applications sont techniquement fausses.",
+    "Tout mesurer peut créer du stress.",
+    "Ces applications donnent des chiffres qui sont techniquement faux.",
     "Le sommeil n'a aucune importance.",
     "Personne n'utilise son téléphone pour marcher."
    ],
@@ -559,10 +559,10 @@
    "text": "Une étude sur les transports montre que la fiabilité des horaires — savoir avec certitude que le bus passera bien à l'heure prévue — pèse davantage dans la satisfaction des usagers que la rapidité pure du trajet.",
    "q": "Qu'est-ce qui compte le plus pour les voyageurs selon l'étude ?",
    "ch": [
-    "Pouvoir compter sur des horaires fiables et ponctuels",
-    "Voyager debout",
-    "Avoir des bus gratuits",
-    "Avoir du Wi-Fi à bord"
+    "Avoir des horaires fiables",
+    "Voyager debout plutôt qu'assis",
+    "Avoir des bus gratuits toute l'année",
+    "Avoir une connexion Wi-Fi à bord"
    ],
    "a": 0,
    "ev": "la fiabilité des horaires — savoir avec certitude que le bus passera bien à l'heure prévue — pèse davantage",
@@ -581,9 +581,9 @@
    "text": "On nous demande de trier scrupuleusement chaque pot de yaourt et chaque carton. Soit. Mais comment expliquer que les produits vendus dans le même supermarché soient emballés dans trois couches de plastique impossible à recycler ?",
    "q": "Que critique ce lecteur ?",
    "ch": [
-    "Le fait de faire reposer l'effort sur le consommateur sans réduire le suremballage à la source",
-    "Le prix du yaourt",
-    "Le tri sélectif à la maison",
+    "De demander l'effort au seul consommateur",
+    "Le prix du yaourt, qui augmente chaque mois au supermarché",
+    "Le tri sélectif à la maison, trop compliqué pour les familles",
     "La fermeture des centres de tri"
    ],
    "a": 0,
@@ -603,9 +603,9 @@
    "text": "Plusieurs municipalités remplacent l'éclairage public continu toute la nuit dans les rues calmes par des lampadaires équipés de détecteurs de passage, réduisant ainsi la consommation électrique sans compromettre la sécurité des piétons.",
    "q": "Comment fonctionnent ces nouveaux lampadaires ?",
    "ch": [
-    "Ils s'allument ou s'intensifient lorsqu'un passant ou un véhicule approche.",
+    "Ils s'allument quand quelqu'un passe.",
     "Ils fonctionnent uniquement en été.",
-    "Ils éclairent seulement les parcs.",
+    "Ils éclairent seulement les parcs du centre-ville.",
     "Ils restent éteints toute la nuit sans exception."
    ],
    "a": 0,

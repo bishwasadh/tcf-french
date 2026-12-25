@@ -70,9 +70,11 @@ with sync_playwright() as pw:
     go(p,'writing/t1');p.select_option('#topic',index=3);p.wait_for_timeout(150);check('writing topic changes',p.url.endswith('/t1/t1-4'),p.url)
     go(p,'speaking');check('speaking phrases open',p.locator('#sp').count()==1)
     # 8. short timed test: finish, resume after reload, time runs out
-    go(p,'quicktest');p.screenshot(path=S+'p_test0.png');p.click('#go');p.wait_for_selector('#timer');p.locator('[data-c]').nth(1).click();p.click('#nx');p.click('#play');check('plays once',p.locator('#play').is_disabled());p.screenshot(path=S+'p_test1.png')
+    go(p,'quicktest');p.screenshot(path=S+'p_test0.png');p.click('#go');p.wait_for_selector('#timer');check('question hidden before the sound',not p.locator('[data-c]').first.is_visible());p.click('#play');p.locator('[data-c]').nth(1).click();p.click('#nx');p.click('#play');check('plays once',p.locator('#play').is_disabled());p.screenshot(path=S+'p_test1.png')
     p.reload();p.wait_for_selector('#timer');check('test goes on after a reload',p.locator('#title').inner_text()=='Question 2 of 12' and p.locator('#play').is_disabled())
-    for _ in range(11):p.locator('[data-c]').nth(0).click();p.click('#nx')
+    for _ in range(11):
+        if p.locator('#play').count() and p.locator('#play').is_enabled():p.click('#play')
+        p.locator('[data-c]').nth(0).click();p.click('#nx')
     check('test result',p.locator('text=Look at the answers').count()==1);p.screenshot(path=S+'p_test2.png')
     go(p,'quicktest');p.click('#go');p.evaluate("()=>{const r=JSON.parse(localStorage['quicktest-run']);r.end=Date.now()+1500;localStorage['quicktest-run']=JSON.stringify(r)}");p.reload();p.wait_for_selector('text=Look at the answers',timeout=6000);check('time runs out',True)
     check('two tests saved',len([x for x in get(p)['rounds'].values() if x['k']=='test'])==2)

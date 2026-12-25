@@ -288,10 +288,10 @@
    ],
    "q": "Pourquoi B n'a-t-il pas pris de parapluie ?",
    "ch": [
-    "Il aime la pluie.",
-    "Il l'a perdu.",
-    "Il vient en voiture.",
-    "La météo annonçait du soleil."
+    "Il aime marcher sous la pluie.",
+    "Il l'a perdu la semaine dernière.",
+    "Il vient toujours en voiture.",
+    "On annonçait du soleil."
    ],
    "a": 3,
    "ev": [
@@ -321,10 +321,10 @@
    ],
    "q": "Pourquoi B est-il fatigué ?",
    "ch": [
-    "Le bruit de son voisin l'a empêché de dormir.",
-    "Il est revenu de voyage.",
+    "Le bruit l'a empêché de dormir.",
+    "Il est revenu de voyage pendant la nuit.",
     "Il a fait trop de sport.",
-    "Il a travaillé toute la nuit."
+    "Il a travaillé jusqu'à deux heures du matin."
    ],
    "a": 0,
    "ev": [
@@ -450,9 +450,9 @@
    "q": "Qu'est-ce qu'un « dépanneur » au Québec ?",
    "ch": [
     "Un garage automobile",
-    "Une petite épicerie de quartier",
-    "Un bureau de poste",
-    "Un magasin de meubles"
+    "Une petite épicerie",
+    "Un petit bureau de poste",
+    "Un grand magasin de meubles"
    ],
    "a": 1,
    "ev": [
@@ -483,10 +483,10 @@
    ],
    "q": "Que trouve B difficile dans son emploi ?",
    "ch": [
-    "Le trajet en métro",
+    "Le trajet en métro, long et toujours bondé",
     "La fatigue physique et le manque de pauses",
     "Le salaire trop bas",
-    "L'ambiance avec les collègues"
+    "L'ambiance avec ses collègues du magasin"
    ],
    "a": 1,
    "ev": [
@@ -512,8 +512,8 @@
    ],
    "q": "Comment les visiteurs peuvent-ils éviter d'attendre à l'accueil ?",
    "ch": [
-    "En réservant un créneau en ligne à l'avance",
-    "En payant un supplément",
+    "En réservant à l'avance en ligne",
+    "En payant un petit supplément à l'accueil",
     "En arrivant très tôt le matin",
     "En venant uniquement le mardi"
    ],
@@ -545,10 +545,10 @@
    ],
    "q": "Que fait B en ce moment ?",
    "ch": [
-    "Il appelle le client.",
-    "Il part en pause.",
-    "Il relit les chiffres avant d'envoyer le courriel.",
-    "Il a déjà envoyé le message."
+    "Il appelle le client pour s'excuser.",
+    "Il part en pause avec le client.",
+    "Il relit les chiffres.",
+    "Il a déjà envoyé le message au client."
    ],
    "a": 2,
    "ev": [
@@ -612,10 +612,10 @@
    ],
    "q": "Pourquoi B préfère-t-il le covoiturage ?",
    "ch": [
-    "Il part seul.",
-    "Il n'aime pas conduire.",
-    "C'est économique et cela le dépose devant son bureau.",
-    "Le train est en grève."
+    "Il préfère partir seul le matin.",
+    "Il n'aime pas conduire en hiver.",
+    "C'est économique et pratique.",
+    "Le train est en grève depuis lundi."
    ],
    "a": 2,
    "ev": [
@@ -645,9 +645,9 @@
    ],
    "q": "Que reproche B à cet article ?",
    "ch": [
-    "Il met en avant de belles images sans donner les détails pratiques essentiels.",
+    "Il montre de belles images sans détails pratiques.",
     "Il est trop court.",
-    "Il parle uniquement des anciens bâtiments.",
+    "Il parle uniquement des anciens bâtiments sportifs de la ville.",
     "Il critique trop le projet."
    ],
    "a": 0,
@@ -711,8 +711,8 @@
    ],
    "q": "Quelle est la raison principale de ce service en soirée ?",
    "ch": [
-    "Éviter aux travailleurs de perdre une demi-journée de travail",
-    "Attirer des touristes",
+    "Leur éviter de manquer le travail",
+    "Attirer des touristes de passage en ville",
     "Remplacer toutes les visites en personne",
     "Réduire le nombre de médecins"
    ],
@@ -744,9 +744,9 @@
    ],
    "q": "Pourquoi B attend-il demain ?",
    "ch": [
-    "Il veut vérifier le contrat calmement sans céder à la pression.",
-    "Il attend un appel de son employeur.",
-    "Il n'a pas l'argent aujourd'hui.",
+    "Il veut relire le contrat calmement.",
+    "Il attend un appel de son futur employeur.",
+    "Il n'a pas l'argent du premier mois aujourd'hui.",
     "Il préfère un autre quartier."
    ],
    "a": 0,
@@ -868,10 +868,10 @@
    ],
    "q": "Quel bienfait principal est observé chez les adolescents ?",
    "ch": [
-    "Ils gagnent en autonomie et en confiance en apprenant à cuisiner simplement.",
+    "Ils prennent confiance en eux.",
     "Ils passent moins de temps à l'école.",
     "Ils mangent plus de desserts.",
-    "Ils deviennent tous chefs cuisiniers."
+    "Ils deviennent presque tous chefs cuisiniers."
    ],
    "a": 0,
    "ev": [
@@ -934,10 +934,10 @@
    ],
    "q": "Comment l'avis des commerçants a-t-il évolué ?",
    "ch": [
-    "Ils ont tous déménagé.",
+    "Ils ont tous déménagé dans une autre rue.",
     "Ils demandent la fermeture de la piste.",
-    "Ils sont encore plus inquiets qu'avant.",
-    "Leurs craintes initiales ont laissé place à un constat positif."
+    "Ils sont encore plus inquiets qu'au début du projet.",
+    "Leurs craintes se sont calmées."
    ],
    "a": 3,
    "ev": [
@@ -967,9 +967,9 @@
    ],
    "q": "Quelle réserve exprime l'intervenant ?",
    "ch": [
-    "Les employeurs interdisent le télétravail.",
-    "Les logements sont trop grands.",
-    "L'absence de séparation physique complique la coupure avec le travail.",
+    "Les employeurs interdisent le télétravail plus de deux jours.",
+    "Les logements sont trop grands pour y travailler confortablement.",
+    "On se coupe plus difficilement du travail.",
     "Le télétravail coûte trop cher en électricité."
    ],
    "a": 2,
@@ -1000,10 +1000,10 @@
    ],
    "q": "Quel argument justifie le choix de la municipalité ?",
    "ch": [
-    "Les entrepôts étaient gratuits.",
+    "Les entrepôts étaient gratuits et déjà en très bon état.",
     "Personne ne voulait de bureaux.",
-    "Le terrain en périphérie était interdit.",
-    "Rénover au centre soutient la vie locale et évite l'étalement automobile."
+    "Le terrain en périphérie était interdit à la construction.",
+    "Rénover au centre fait vivre le quartier."
    ],
    "a": 3,
    "ev": [
@@ -1033,10 +1033,10 @@
    ],
    "q": "Que critique B ?",
    "ch": [
-    "La lenteur du logiciel",
-    "L'illusion d'objectivité d'un outil qui ignore le travail collaboratif non mesurable",
-    "Le manque d'ordinateurs dans le service",
-    "L'informatique en général"
+    "La lenteur du logiciel choisi par la direction",
+    "L'idée qu'un algorithme soit vraiment objectif",
+    "Le manque d'ordinateurs dans plusieurs services de l'entreprise",
+    "L'informatique en général, qu'il juge inutile"
    ],
    "a": 1,
    "ev": [
@@ -1095,8 +1095,8 @@
    ],
    "q": "Quelle a été l'expérience de B ?",
    "ch": [
-    "On l'a renvoyé d'un bureau à l'autre sans résoudre son problème.",
-    "Il a refusé de remplir le formulaire.",
+    "On l'a renvoyé d'un bureau à l'autre.",
+    "Il a refusé de remplir le formulaire qu'on lui demandait.",
     "Sa demande a été approuvée tout de suite.",
     "Les agents ont été agressifs."
    ],
@@ -1161,10 +1161,10 @@
    ],
    "q": "Quel danger décrit l'auteur ?",
    "ch": [
-    "Les ordinateurs font des erreurs de calcul.",
-    "Optimiser les chiffres peut détourner une institution de sa véritable mission.",
+    "Les ordinateurs font des erreurs de calcul que personne ne remarque.",
+    "On améliore les chiffres en oubliant la vraie mission.",
     "Les tableaux de bord sont difficiles à lire.",
-    "Le public refuse les statistiques."
+    "Le public refuse que l'on utilise des statistiques."
    ],
    "a": 1,
    "ev": [
@@ -1196,8 +1196,8 @@
    "q": "Que valorise B ?",
    "ch": [
     "La suppression des marchés publics",
-    "Une part de souplesse permettant aux citoyens d'inventer des usages",
-    "La construction uniquement de grands boulevards",
+    "Une ville assez souple pour que ses habitants l'inventent",
+    "La construction de grands boulevards et de quartiers bien ordonnés",
     "L'absence totale de règles urbaines"
    ],
    "a": 1,
@@ -1228,9 +1228,9 @@
    ],
    "q": "Quelle idée centrale exprime ce passage ?",
    "ch": [
-    "Il faut lire plus vite chaque matin.",
-    "Les synthèses sont toujours fausses.",
-    "L'accumulation rapide d'informations ne remplace pas la réflexion en profondeur.",
+    "Il faut lire plus vite chaque matin pour ne rien manquer.",
+    "Les synthèses sont toujours fausses ou écrites sans vérification.",
+    "S'informer beaucoup ne veut pas dire comprendre.",
     "Il faut supprimer tous les journaux."
    ],
    "a": 2,
@@ -1261,10 +1261,10 @@
    ],
    "q": "Quelle nuance apporte B ?",
    "ch": [
-    "La transparence est toujours nuisible.",
-    "Une visibilité permanente étouffe l'expérimentation et les idées naissantes.",
+    "La transparence est toujours nuisible, même à petite dose.",
+    "Être toujours visible empêche d'oser des idées nouvelles.",
     "Il faut interdire les brouillons.",
-    "Les équipes travaillent mieux en secret absolu."
+    "Les équipes travaillent mieux quand chacun garde ses idées secrètes."
    ],
    "a": 1,
    "ev": [
@@ -1376,9 +1376,9 @@
    "q": "Pourquoi la librairie écrit-elle à Mme Roy ?",
    "ch": [
     "Pour lui dire que son livre est prêt",
-    "Pour changer son adresse",
-    "Pour demander un paiement",
-    "Pour annuler sa commande"
+    "Pour changer son adresse de livraison à domicile",
+    "Pour lui demander de payer sa commande avant 19 h",
+    "Pour lui dire que sa commande est annulée"
    ],
    "a": 0,
    "ev": "Votre livre « Les oiseaux du Canada » est arrivé",
@@ -1529,10 +1529,10 @@
    "text": "Bonjour à tous,\nPour remercier l'équipe après ce mois très chargé, un dîner sera offert jeudi à midi dans la salle de pause. Merci d'indiquer vos allergies alimentaires avant mardi soir.\nLa direction",
    "q": "Que doivent faire les employés avant mardi soir ?",
    "ch": [
-    "Signaler leurs allergies alimentaires",
+    "Signaler leurs allergies",
     "Nettoyer la salle de pause",
-    "Réserver un restaurant",
-    "Apporter un plat"
+    "Réserver une table au restaurant",
+    "Apporter un plat ou un dessert"
    ],
    "a": 0,
    "ev": "indiquer vos allergies alimentaires avant mardi soir",
@@ -1573,9 +1573,9 @@
    "text": "Quand j'ai commencé à travailler de la maison, je gardais mon ordinateur sur la table de la cuisine. Je travaillais encore à 22 h. Installer un petit bureau dans l'entrée que je ferme le soir a tout changé.",
    "q": "Qu'est-ce qui a aidé cette personne ?",
    "ch": [
-    "Changer de travail",
+    "Changer de travail pour rentrer plus tôt à la maison",
     "Travailler plus tard le soir",
-    "Séparer physiquement son espace de travail de sa vie quotidienne",
+    "Avoir un endroit réservé au travail",
     "Acheter un ordinateur plus grand"
    ],
    "a": 2,
@@ -1596,9 +1596,9 @@
    "q": "Quel est l'objectif de ce café-réparation ?",
    "ch": [
     "Former des électriciens professionnels",
-    "Réparer des objets du quotidien avec des bénévoles pour éviter de jeter",
+    "Éviter de jeter des objets",
     "Vendre des appareils neufs",
-    "Collecter des dons d'argent"
+    "Collecter des dons d'argent pour la ville"
    ],
    "a": 1,
    "ev": "aident gratuitement les habitants à réparer grille-pain, lampes ou vêtements déchirés au lieu de les jeter",
@@ -1661,10 +1661,10 @@
    "text": "Bonjour ! Je cherche un endroit calme à Montréal pour étudier le soir après 19 h, autre que ma chambre. Les cafés sont souvent bruyants et les bibliothèques municipales ferment tôt. Des idées ?\n— Karim",
    "q": "Quel problème rencontre Karim ?",
    "ch": [
-    "Il n'aime pas lire.",
-    "Les cafés sont trop chers.",
-    "Il ne trouve pas de lieu silencieux ouvert tard le soir.",
-    "Il n'a pas d'ordinateur."
+    "Il n'aime pas lire dans sa chambre.",
+    "Les cafés sont trop chers pour un étudiant.",
+    "Tout est bruyant ou fermé le soir.",
+    "Il n'a pas d'ordinateur pour travailler."
    ],
    "a": 2,
    "ev": "Les cafés sont souvent bruyants et les bibliothèques municipales ferment tôt.",
@@ -1705,10 +1705,10 @@
    "text": "On réclame souvent plus de routes pour fluidifier la circulation. Pourtant, les études d'urbanisme montrent depuis des décennies que l'élargissement d'une autoroute attire rapidement de nouveaux conducteurs, recréant les mêmes bouchons quelques années plus tard.",
    "q": "Quelle thèse défend l'auteur ?",
    "ch": [
-    "Les conducteurs préfèrent rouler la nuit.",
+    "Les conducteurs préfèrent rouler la nuit pour éviter les autres.",
     "Il faut élargir toutes les autoroutes.",
     "Les études d'urbanisme sont inutiles.",
-    "Ajouter des voies routières ne résout pas durablement les embouteillages."
+    "Plus de routes ne règle pas les bouchons."
    ],
    "a": 3,
    "ev": "l'élargissement d'une autoroute attire rapidement de nouveaux conducteurs, recréant les mêmes bouchons",
@@ -1750,8 +1750,8 @@
    "q": "Que dénonce ce lecteur ?",
    "ch": [
     "Le coût des panneaux solaires",
-    "Le manque d'accueil des employés",
-    "L'incohérence entre un geste écologique visible et un gaspillage quotidien",
+    "Le manque d'accueil des employés envers les clients",
+    "Un beau geste gâché par un gaspillage",
     "La fermeture de l'aréna"
    ],
    "a": 2,
@@ -1771,10 +1771,10 @@
    "text": "Plusieurs bibliothèques universitaires proposent désormais des « bibliothèques humaines » : pendant trente minutes, des étudiants peuvent dialoguer en tête-à-tête avec des personnes aux parcours variés afin de dépasser certains préjugés.",
    "q": "Quel est le principe d'une « bibliothèque humaine » ?",
    "ch": [
-    "Mettre en relation des lecteurs et des témoins pour échanger et réduire les préjugés",
-    "Prêter des livres audio uniquement",
+    "Discuter avec quelqu'un pour changer de regard",
+    "Prêter uniquement des livres audio aux étudiants étrangers",
     "Organiser des examens oraux",
-    "Remplacer les professeurs par des étudiants"
+    "Remplacer les professeurs par des étudiants plus avancés"
    ],
    "a": 0,
    "ev": "dialoguer en tête-à-tête avec des personnes aux parcours variés afin de dépasser certains préjugés",
@@ -1793,10 +1793,10 @@
    "text": "Chaque fois qu'un nouveau bâtiment public est inauguré, on félicite la rapidité du chantier. On parle beaucoup moins du budget d'entretien sur vingt ans, pourtant décisif pour éviter que l'édifice ne se dégrade prématurément.",
    "q": "Que regrette l'auteur ?",
    "ch": [
-    "Que les chantiers soient trop rapides",
-    "Qu'on néglige le coût d'entretien à long terme au profit de l'inauguration",
+    "Que les chantiers soient trop rapides et mal surveillés",
+    "Qu'on oublie le prix de l'entretien",
     "Qu'il y ait trop de bâtiments publics",
-    "Que les architectes soient mal payés"
+    "Que les architectes soient mal payés pour leur travail"
    ],
    "a": 1,
    "ev": "On parle beaucoup moins du budget d'entretien sur vingt ans",
@@ -1815,10 +1815,10 @@
    "text": "Dans certaines entreprises, le « droit à la déconnexion » ne figure plus seulement dans une charte interne : les serveurs bloquent automatiquement l'envoi de courriels professionnels entre 19 h et 7 h, sauf urgence technique signalée.",
    "q": "Comment ces entreprises appliquent-elles le droit à la déconnexion ?",
    "ch": [
-    "En supprimant les courriels le vendredi",
-    "En réduisant les salaires",
-    "En interdisant le télétravail",
-    "En bloquant techniquement l'envoi de courriels la nuit sauf urgence"
+    "En supprimant tous les courriels reçus le vendredi",
+    "En réduisant les salaires des employés",
+    "En interdisant le télétravail après 19 h",
+    "En bloquant les courriels la nuit"
    ],
    "a": 3,
    "ev": "les serveurs bloquent automatiquement l'envoi de courriels professionnels entre 19 h et 7 h",
@@ -1837,9 +1837,9 @@
    "text": "Lorsque j'ai lancé mon atelier de réparation de vélos, j'ai refusé de faire de la publicité payante. Pendant six mois, je n'ai eu que trois clients par semaine, puis le bouche-à-oreille a pris le relais et mon carnet est désormais plein.",
    "q": "Que montre ce témoignage ?",
    "ch": [
-    "La publicité payante est toujours indispensable.",
-    "La réputation et le bouche-à-oreille prennent du temps mais peuvent suffire.",
-    "Il faut fermer après six mois.",
+    "La publicité payante est toujours indispensable pour réussir.",
+    "Le bouche-à-oreille finit par suffire.",
+    "Il faut fermer son atelier si rien ne marche après six mois.",
     "Les gens n'utilisent plus de vélos."
    ],
    "a": 1,
@@ -1860,9 +1860,9 @@
    "q": "Quelle conclusion tire l'article ?",
    "ch": [
     "Les cours de langue sont inutiles.",
-    "Combiner apprentissage linguistique et réseau local facilite l'accès à l'emploi.",
-    "Les résidents locaux refusent d'aider.",
-    "Il vaut mieux apprendre seul en ligne."
+    "Langue et contacts locaux aident à trouver un emploi.",
+    "Les résidents locaux refusent d'aider les nouveaux arrivants.",
+    "Il vaut mieux apprendre seul en ligne et chercher du travail ensuite."
    ],
    "a": 1,
    "ev": "associent cours de langue et parrainage par des résidents locaux affichent un taux d'intégration professionnelle nettement supérieur",
@@ -1903,10 +1903,10 @@
    "text": "Lorsqu'une ville supprime des places de stationnement pour élargir les trottoirs, les premiers mois suscitent toujours de vives critiques. Mais deux ans plus tard, presque aucun commerçant ne souhaite revenir en arrière.",
    "q": "Que suggère l'auteur ?",
    "ch": [
-    "L'opposition initiale s'estompe une fois les bénéfices constatés sur place.",
-    "Les trottoirs larges nuisent toujours aux commerces.",
+    "On accepte ces changements avec le temps.",
+    "Les trottoirs larges nuisent toujours aux commerces du centre.",
     "Il faut supprimer tous les trottoirs.",
-    "Les habitants n'aiment pas marcher."
+    "Les habitants n'aiment pas marcher, même en ville."
    ],
    "a": 0,
    "ev": "deux ans plus tard, presque aucun commerçant ne souhaite revenir en arrière",
@@ -1925,8 +1925,8 @@
    "text": "La spécialisation extrême permet sans doute d'atteindre une grande efficacité technique, mais elle expose aussi les organisations à un aveuglement collectif : lorsque chaque expert ne connaît plus que sa propre parcelle, plus personne ne repère les failles qui se forment entre les services.",
    "q": "Quel risque analyse l'auteur ?",
    "ch": [
-    "La lenteur des ordinateurs",
-    "La perte d'une vision d'ensemble qui laisse passer les problèmes transversaux",
+    "La lenteur des ordinateurs dans certains services",
+    "Personne ne voit plus l'ensemble.",
     "Le manque d'experts techniques",
     "Le coût des formations"
    ],
@@ -1947,10 +1947,10 @@
    "text": "Les chercheurs observent que la restauration d'une rivière urbaine — en retirant le béton des berges pour recréer des zones inondables naturelles — coûte souvent moins cher à long terme que le renforcement répété des digues artificielles.",
    "q": "Quel avantage économique est souligné ?",
    "ch": [
-    "Les digues produisent de l'électricité.",
-    "Le béton coûte zéro dollar.",
+    "Les digues produisent assez d'électricité pour tout le quartier.",
+    "Le béton des berges ne coûte presque rien à remplacer.",
     "Les rivières disparaissent l'été.",
-    "Redonner une place naturelle à la rivière revient moins cher que d'entretenir sans fin des digues."
+    "Une rivière naturelle coûte moins cher que des digues."
    ],
    "a": 3,
    "ev": "coûte souvent moins cher à long terme que le renforcement répété des digues artificielles",
@@ -1969,10 +1969,10 @@
    "text": "On présente volontiers la vitesse de réponse comme la marque d'un bon service professionnel. Pourtant, dans les dossiers complexes, une réponse envoyée en dix minutes qui oblige à quatre échanges supplémentaires fait perdre plus de temps qu'une analyse réfléchie livrée le lendemain.",
    "q": "Que critique l'auteur ?",
    "ch": [
-    "Le travail le lendemain",
-    "Les courriels trop longs",
-    "La valorisation de l'immédiateté au détriment de la qualité et de la clarté",
-    "Les dossiers simples"
+    "Le travail remis au lendemain",
+    "Les courriels trop longs et difficiles à lire",
+    "L'importance donnée à la vitesse",
+    "Les dossiers trop simples pour les professionnels"
    ],
    "a": 2,
    "ev": "une réponse envoyée en dix minutes qui oblige à quatre échanges supplémentaires",
@@ -1992,9 +1992,9 @@
    "q": "Quel facteur a permis le développement du covoiturage longue distance ?",
    "ch": [
     "La gratuité des autoroutes",
-    "L'interdiction des trains",
-    "La baisse du prix de l'essence",
-    "Des mécanismes créant de la confiance entre inconnus"
+    "L'interdiction des trains de nuit",
+    "La baisse du prix de l'essence dans tout le pays",
+    "Des outils qui créent la confiance"
    ],
    "a": 3,
    "ev": "l'absence de confiance structurée : un système d'avis vérifiés et de paiement encadré",
@@ -2013,8 +2013,8 @@
    "text": "Dire d'un projet qu'il est « innovant » dispense parfois d'expliquer à quel besoin réel il répond. L'adjectif fonctionne alors comme un paravent qui décourage les questions simples sur son utilité quotidienne.",
    "q": "Que dénonce ce passage ?",
    "ch": [
-    "Les questions des utilisateurs",
-    "L'usage d'un mot à la mode pour masquer l'absence d'utilité concrète",
+    "Les questions trop nombreuses des utilisateurs sur les projets",
+    "Un mot à la mode qui remplace les explications",
     "Le manque de financement",
     "Toutes les innovations technologiques"
    ],
@@ -2035,10 +2035,10 @@
    "text": "Selon une étude sur l'apprentissage des adultes, l'espacement des séances courtes — vingt minutes quatre fois par semaine — produit une rétention nettement supérieure à une séance unique de deux heures le dimanche, même si la durée hebdomadaire est moindre.",
    "q": "Que recommande implicitement cette étude ?",
    "ch": [
-    "Étudier uniquement le dimanche",
-    "Ne pas réviser en semaine",
-    "Privilégier des séances courtes et régulières plutôt qu'un long bloc hebdomadaire",
-    "Étudier deux heures sans pause"
+    "Étudier uniquement le dimanche, au calme",
+    "Ne jamais réviser pendant la semaine",
+    "Étudier souvent, mais peu à la fois",
+    "Étudier deux heures de suite sans faire de pause"
    ],
    "a": 2,
    "ev": "l'espacement des séances courtes — vingt minutes quatre fois par semaine — produit une rétention nettement supérieure",
@@ -2057,9 +2057,9 @@
    "text": "Le paradoxe de la surabondance de choix est désormais bien documenté : plus l'éventail des options s'élargit, plus la décision s'accompagne du regret latent de ce qu'on a écarté, comme si chaque choix réussi portait l'ombre de dix renoncements.",
    "q": "Quel phénomène psychologique décrit l'auteur ?",
    "ch": [
-    "L'indifférence face aux produits",
+    "L'indifférence face aux produits vendus en magasin",
     "La joie de comparer les prix",
-    "L'anxiété et le regret accrus lorsqu'on dispose de trop d'options",
+    "Le regret que cause un trop grand choix",
     "L'oubli rapide des décisions"
    ],
    "a": 2,
@@ -2079,10 +2079,10 @@
    "text": "Dans cette gare provinciale, l'horloge du hall retardait de quatre minutes depuis des années ; personne ne songeait à la régler, comme si ce léger décalage offrait aux voyageurs une grâce secrète contre la tyrannie des départs.",
    "q": "Que symbolise cette horloge déréglée ?",
    "ch": [
-    "Une douce résistance symbolique à la rigueur mécanique du temps",
-    "La négligence totale des employés",
-    "Le désir de fermer la gare",
-    "Une panne électrique récente"
+    "Une douce liberté face au temps",
+    "La négligence totale des employés de la gare",
+    "Le désir de fermer la gare pour toujours",
+    "Une panne électrique très récente dans la gare"
    ],
    "a": 0,
    "ev": "offrait aux voyageurs une grâce secrète contre la tyrannie des départs",
@@ -2101,10 +2101,10 @@
    "text": "Toute langue vivante négocie sans cesse entre deux forces contraires : le besoin de précision, qui exige des règles stables, et le besoin d'expressivité, qui pousse à les tordre pour dire l'inédit.",
    "q": "Quelle idée résume ce passage ?",
    "ch": [
-    "Les langues devraient interdire les nouveautés.",
-    "Une langue évolue par la tension féconde entre stabilité des normes et créativité.",
+    "Les langues devraient interdire les mots nouveaux et inutiles.",
+    "Une langue vit entre la règle et l'invention.",
     "L'expressivité détruit la communication.",
-    "Les règles de grammaire sont inutiles."
+    "Les règles de grammaire sont inutiles dans une langue vivante."
    ],
    "a": 1,
    "ev": "négocie sans cesse entre deux forces contraires : le besoin de précision, qui exige des règles stables, et le besoin d'expressivité",
@@ -2123,10 +2123,10 @@
    "text": "À force de présenter la neutralité comme une simple absence d'émotion, on oublie qu'elle sert parfois de masque confortable à l'indifférence, voire au refus de reconnaître une situation manifestement déséquilibrée.",
    "q": "Quelle critique formule l'auteur ?",
    "ch": [
-    "Les émotions empêchent toujours de réfléchir.",
+    "Les émotions empêchent toujours de réfléchir correctement.",
     "Personne n'est jamais impartial.",
-    "Il faut toujours se mettre en colère.",
-    "La posture de neutralité peut dissimuler une forme d'indifférence ou d'inaction."
+    "Il faut toujours se mettre en colère contre les injustices.",
+    "Être neutre peut cacher de l'indifférence."
    ],
    "a": 3,
    "ev": "elle sert parfois de masque confortable à l'indifférence",

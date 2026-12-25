@@ -49,6 +49,23 @@ w = load(man['words']); wid = collections.Counter(x['id'] for x in w['words'])
 problems += [f'duplicate word id {i}' for i, n in wid.items() if n > 1]
 problems += [f'word {x["id"]}: missing field' for x in w['words'] if not all(x.get(k) for k in ['fr', 'en', 'pron', 'qc', 'ex', 'exEn', 'pack'])]
 
+# The length of an answer must not give it away: always picking the longest (or 2nd, 3rd, shortest) must stay below NCLC 4, about 330 points.
+PTS = {'A1': 3, 'A2': 9, 'B1': 15, 'B2': 21, 'C1': 26, 'C2': 33}
+def by_length(items, pts):
+    out = [0] * 4
+    for it in items:
+        n = [len(c) for c in it['ch']]; mine = n[it['a']]; first = sum(x > mine for x in n); same = n.count(mine)
+        for k in range(first, first + same): out[k] += pts(it) / same
+    return out
+for f in man['mocks']:
+    m = load(f)
+    for sec in ['listening', 'reading']:
+        s = by_length(m[sec], lambda it: PTS[it['lvl']])
+        if max(s) > 300: problems.append(f'{f} {sec}: answers can be guessed by length: {[round(x) for x in s]}')
+for sec in ['listening', 'reading']:
+    its = [it for f in man[sec] for it in load(f)['items']]; s = by_length(its, lambda it: 100 / len(its))
+    if max(s) > 33: problems.append(f'{sec} practice: answers can be guessed by length: {[round(x) for x in s]} %')
+
 # The app opens from its saved copy: both version numbers must change together, and every file the page asks for must be saved.
 import re
 def text(p): return open(os.path.join(ROOT, p), encoding='utf-8').read()

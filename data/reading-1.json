@@ -75,7 +75,7 @@
    "text": "CAFÉ CHEZ LILI — Menu du midi : 14,95 $\nSoupe du jour\nSandwich au poulet ou salade César\nCafé ou thé",
    "q": "Qu'est-ce qui est compris dans le menu du midi ?",
    "ch": [
-    "Un dessert et un café",
+    "Un dessert et un café, sans plat principal",
     "Une soupe, un plat et une boisson",
     "Seulement un sandwich",
     "Deux plats principaux"
@@ -141,9 +141,9 @@
    "text": "Objet : Fête de quartier\nBonjour à tous,\nLa fête de quartier aura lieu le samedi 14 juin au parc Lafontaine, de 11 h à 16 h. Apportez un plat à partager ! Il y aura des jeux pour les enfants et de la musique.\nLe comité des résidents",
    "q": "Que doivent apporter les participants ?",
    "ch": [
-    "De la nourriture à partager",
+    "Un plat à partager",
     "De la musique",
-    "Des jeux",
+    "Des jeux pour les enfants",
     "De l'argent"
    ],
    "a": 0,
@@ -163,9 +163,9 @@
    "text": "Le restaurant Le Bon Goût cherche serveur ou serveuse.\nTemps partiel, soirs et fins de semaine.\nExpérience non nécessaire. Formation offerte.\nEnvoyez votre CV à emplois@bongout.ca",
    "q": "Quelle phrase est vraie ?",
    "ch": [
-    "Le restaurant forme les nouveaux employés.",
+    "On y forme les nouveaux employés.",
     "Il faut de l'expérience.",
-    "Il faut se présenter en personne.",
+    "Il faut se présenter en personne au restaurant.",
     "Le poste est à temps plein."
    ],
    "a": 0,
@@ -339,10 +339,10 @@
    "text": "Le vélo d'hiver gagne du terrain\nDe plus en plus de Montréalais utilisent leur vélo toute l'année, même en janvier. La ville déneige maintenant plusieurs pistes cyclables en priorité. Selon les cyclistes, le plus difficile n'est pas le froid, mais la glace et le manque de stationnements pour vélos.",
    "q": "Selon les cyclistes, quelle est la principale difficulté ?",
    "ch": [
-    "Le prix des vélos",
-    "La glace et le manque de stationnements",
-    "Les voitures",
-    "Le froid"
+    "Le prix des vélos d'hiver",
+    "La glace sur les pistes",
+    "Les voitures qui roulent trop vite",
+    "Le froid du mois de janvier"
    ],
    "a": 1,
    "ev": "le plus difficile n'est pas le froid, mais la glace et le manque de stationnements pour vélos",
@@ -384,8 +384,8 @@
    "q": "Quand faut-il sortir ses vieux meubles ?",
    "ch": [
     "N'importe quel jour",
-    "Le mardi matin",
-    "Le dimanche soir avant la collecte",
+    "Le mardi matin, avant 7 h",
+    "Le dimanche soir",
     "Le premier lundi, à 19 h"
    ],
    "a": 2,
@@ -449,9 +449,9 @@
    "text": "Les épiceries zéro déchet se multiplient\nDans ces commerces, les clients apportent leurs propres contenants pour acheter du riz, des pâtes ou de l'huile au poids. Les prix sont parfois plus élevés qu'au supermarché, mais les clients disent apprécier de n'acheter que la quantité dont ils ont besoin.",
    "q": "Qu'apprécient les clients ?",
    "ch": [
-    "La livraison",
+    "La livraison gratuite à la maison le soir",
     "Les prix bas",
-    "Pouvoir acheter la quantité exacte voulue",
+    "N'acheter que la quantité voulue",
     "Les emballages"
    ],
    "a": 2,
@@ -559,8 +559,8 @@
    "text": "La pénurie de main-d'œuvre pousse de nombreuses entreprises à revoir leurs pratiques. Certaines offrent désormais des horaires flexibles ou la possibilité de télétravailler, des avantages autrefois réservés aux cadres. D'autres misent sur la formation en entreprise pour recruter des candidats sans expérience.",
    "q": "Selon le texte, comment certaines entreprises recrutent-elles ?",
    "ch": [
-    "En réduisant les horaires",
-    "En formant elles-mêmes des personnes sans expérience",
+    "En réduisant les horaires de travail",
+    "En formant des débutants",
     "En augmentant tous les salaires",
     "En recrutant uniquement des cadres"
    ],
@@ -581,9 +581,9 @@
    "text": "Votre article sur les nouvelles pistes cyclables présentait uniquement le point de vue des cyclistes. Or, les commerçants de la rue Principale ont perdu une grande partie de leurs places de stationnement, et plusieurs constatent déjà une baisse de clientèle. Un journalisme équilibré aurait dû leur donner la parole.",
    "q": "Que reproche le lecteur au journal ?",
    "ch": [
-    "De ne pas avoir présenté l'avis des commerçants",
+    "D'oublier l'avis des commerçants",
     "D'avoir publié des chiffres faux",
-    "D'avoir oublié les piétons",
+    "D'avoir oublié les piétons de la rue Principale",
     "D'être contre les pistes cyclables"
    ],
    "a": 0,
@@ -604,9 +604,9 @@
    "q": "Quel argument est avancé contre les devoirs ?",
    "ch": [
     "Ils développent l'autonomie.",
-    "Les parents n'aiment pas aider.",
+    "Les parents n'aiment pas aider leurs enfants.",
     "Ils prennent trop de temps.",
-    "Ils augmentent les inégalités entre élèves."
+    "Ils augmentent les inégalités."
    ],
    "a": 3,
    "ev": "estimant que les devoirs creusent les inégalités entre les élèves qui ont de l'aide à la maison et ceux qui n'en ont pas",

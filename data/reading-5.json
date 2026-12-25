@@ -207,10 +207,10 @@
    "text": "Chère Nadia,\nNous passons la semaine à Gaspé. Aujourd'hui, nous avons vu des baleines depuis le bateau ! Demain, nous marchons dans le parc Forillon.\nÀ bientôt,\nThomas",
    "q": "Qu'ont-ils fait aujourd'hui ?",
    "ch": [
-    "Ils ont visité un musée.",
-    "Ils sont rentrés chez eux.",
-    "Ils ont observé des baleines en bateau.",
-    "Ils ont marché dans le parc."
+    "Ils ont visité un musée à Gaspé.",
+    "Ils sont rentrés à Montréal.",
+    "Ils ont vu des baleines.",
+    "Ils ont marché dans le parc Forillon."
    ],
    "a": 2,
    "ev": "nous avons vu des baleines depuis le bateau",
@@ -253,8 +253,8 @@
    "ch": [
     "Pour lui réclamer un livre en retard",
     "Pour fermer son compte",
-    "Pour lui proposer un emploi",
-    "Pour l'inviter à renouveler sa carte gratuitement"
+    "Pour lui proposer un emploi à l'accueil",
+    "Pour qu'elle renouvelle sa carte"
    ],
    "a": 3,
    "ev": "Pour la renouveler gratuitement",
@@ -295,7 +295,7 @@
    "text": "Salut Karim, j'ai raté le bus de 8 h 15. Je prends celui de 8 h 35 et je serai au bureau vers 9 h 05. Désolé !\nLucas",
    "q": "À quelle heure Lucas pense-t-il arriver au bureau ?",
    "ch": [
-    "Vers 9 h 05",
+    "À 9 h 05",
     "À 8 h 15",
     "À 8 h 35",
     "À 9 h 30"
@@ -339,9 +339,9 @@
    "text": "Bonjour,\nEn raison d'une fuite d'eau au 4e étage, l'ascenseur nord est hors service aujourd'hui. Les techniciens travaillent sur place. Merci d'utiliser l'ascenseur sud ou les escaliers.\nLa gestion de l'immeuble",
    "q": "Que doivent faire les résidents aujourd'hui ?",
    "ch": [
-    "Quitter l'immeuble",
+    "Quitter l'immeuble avant l'arrivée des techniciens",
     "Ne pas utiliser l'eau",
-    "Utiliser l'ascenseur sud ou les escaliers",
+    "Prendre l'ascenseur sud ou l'escalier",
     "Réparer la fuite eux-mêmes"
    ],
    "a": 2,
@@ -427,9 +427,9 @@
    "text": "De plus en plus de cinémas de quartier proposent des séances « bébés bienvenus » en matinée : le son est légèrement baissé et la salle reste faiblement éclairée pour permettre aux parents de sortir voir un film sereinement.",
    "q": "Quelle adaptation est prévue lors de ces séances ?",
    "ch": [
-    "Les poussettes sont interdites.",
+    "Les poussettes sont interdites, pour garder les allées libres.",
     "Les billets coûtent le double.",
-    "Le volume est réduit et une lumière douce reste allumée.",
+    "Le son est plus bas et la salle moins sombre.",
     "Les films sont muets."
    ],
    "a": 2,
@@ -493,10 +493,10 @@
    "text": "Bonjour à tous ! Je cherche un endroit calme à Québec pour pratiquer mon français à l'oral avec des habitants, par exemple un café de conversation gratuit le soir. Connaissez-vous des groupes ?\n— Elena",
    "q": "Que recherche Elena ?",
    "ch": [
-    "Un cours de grammaire payant",
+    "Un cours de grammaire payant, le soir à Québec",
     "Un livre de vocabulaire",
-    "Un groupe gratuit pour pratiquer le français parlé le soir",
-    "Un professeur particulier à domicile"
+    "Un groupe gratuit pour parler français",
+    "Un professeur particulier à domicile, deux fois par semaine"
    ],
    "a": 2,
    "ev": "un café de conversation gratuit le soir",
@@ -515,7 +515,7 @@
    "text": "Dans plusieurs écoles primaires, la cour d'asphalte gris a été remplacée par des arbres, du gazon et des jeux en bois. Les enseignants notent que les conflits pendant la récréation ont diminué de moitié.",
    "q": "Quel effet inattendu ou positif a eu la transformation de la cour ?",
    "ch": [
-    "Le climat entre élèves s'est apaisé pendant les pauses.",
+    "Les élèves se disputent moins.",
     "Les élèves travaillent moins en classe.",
     "Les parents viennent moins souvent.",
     "Les récréations sont plus courtes."
@@ -538,9 +538,9 @@
    "q": "Quelle critique formule l'auteur ?",
    "ch": [
     "Les camions roulent trop vite.",
-    "L'obsession de la livraison express a un coût humain et écologique évitable.",
-    "Les livraisons sont encore trop lentes.",
-    "Il faut interdire le commerce en ligne."
+    "La livraison express a un coût humain et écologique.",
+    "Les livraisons sont encore trop lentes pour des achats urgents.",
+    "Il faut interdire le commerce en ligne, qui vide les magasins."
    ],
    "a": 1,
    "ev": "repose fréquemment sur des trajets de camions à moitié vides et une pression constante sur les livreurs",
@@ -559,10 +559,10 @@
    "text": "Une étude sur le télétravail montre que les nouveaux employés embauchés à distance mettent deux fois plus de temps à comprendre les habitudes informelles de l'entreprise que ceux qui passent leurs premières semaines au bureau.",
    "q": "Que révèle cette étude ?",
    "ch": [
-    "Les bureaux coûtent trop cher.",
+    "Les bureaux coûtent trop cher aux petites entreprises.",
     "Les réunions vidéo sont plus courtes.",
-    "L'intégration culturelle est plus lente lorsque les débuts se font entièrement à distance.",
-    "Les nouveaux employés refusent le télétravail."
+    "Les débuts à distance ralentissent l'intégration.",
+    "Les nouveaux employés refusent le télétravail pendant les premières semaines."
    ],
    "a": 2,
    "ev": "mettent deux fois plus de temps à comprendre les habitudes informelles",
@@ -582,9 +582,9 @@
    "q": "Que reproche ce lecteur à la municipalité ?",
    "ch": [
     "De distribuer des dépliants trop courts",
-    "De ne pas écrire en français",
+    "De ne pas écrire ses dépliants en français",
     "De fermer les parcs",
-    "De faire de la sensibilisation sans installer l'équipement de base sur le terrain"
+    "De conseiller sans fournir les bacs"
    ],
    "a": 3,
    "ev": "alors que les bacs de recyclage manquent toujours cruellement dans les parcs publics",

@@ -134,7 +134,15 @@ export async function speak(text, { accent = 'main', rate = 0.9 } = {}) {
   });
 }
 
-// Plays a script line by line. Speaker A/B/C get different accents for an accent mix.
+// Exam listening: every line has its own clip, with one voice for each person (data/v2/exam-voices.json).
+let exam = {};
+export const setExamVoices = v => { exam = v?.items ? v : {}; };
+const examUrl = (item, i) => { const f = exam.items?.[item.id]?.[i]; return f ? exam.dir + f : null; };
+export const hasExamVoices = item => !!exam.items?.[item.id]?.some(Boolean);
+// Fetch the clips of a question early, so it plays without waiting. The service worker keeps them.
+export function preloadLines(item) { if (item?.lines) item.lines.forEach((_, i) => { const u = examUrl(item, i); if (u) fetch(u).catch(() => { }); }); }
+
+// Plays a script line by line. Without a clip, the device's voice reads the line: speaker A/B/C get different accents for an accent mix.
 export function accentFor(item, speaker) {
   const a = item.acc || 'fr';
   if (a === 'mix') return speaker === 'A' ? 'qc' : 'fr';
@@ -143,13 +151,15 @@ export function accentFor(item, speaker) {
 export async function playLines(item, from, to, { rate, onLine } = {}) {
   const my = ++token;
   if (synth) synth.cancel();
+  if (endPlay) { player.pause(); endPlay(false); }
   for (let i = from; i <= to && i < item.lines.length; i++) {
     if (my !== token) return false;
     onLine && onLine(i);
     const [sp, text] = item.lines[i];
-    await speak(text, { accent: accentFor(item, sp), rate });
+    const own = examUrl(item, i);
+    if (!own || await playUrl(own, rate || 1) === null) { if (my !== token) return false; await speak(text, { accent: accentFor(item, sp), rate }); }
     if (my !== token) return false;
-    await new Promise(r => setTimeout(r, 250));
+    await new Promise(r => setTimeout(r, 350));
   }
   onLine && onLine(-1);
   return my === token;

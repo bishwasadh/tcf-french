@@ -1,0 +1,3990 @@
+{
+"45cd6712cffe": [
+"m",
+"Bonjour ! Une table pour combien de personnes ?"
+],
+"d3bbf49f183b": [
+"w",
+"Pour quatre, s'il vous plaît."
+],
+"cd8153c0ba72": [
+"m",
+"Qu'est-ce que vous prenez ?"
+],
+"61fc5f5552de": [
+"w",
+"Un thé, s'il vous plaît, avec du lait."
+],
+"a35d8f8877b7": [
+"w",
+"Quelle heure est-il ?"
+],
+"4d8e464496b0": [
+"m",
+"Il est huit heures et quart."
+],
+"3ccd6ed65d60": [
+"m",
+"Vous allez où ?"
+],
+"21aac4150633": [
+"w",
+"Je vais à la pharmacie. J'ai besoin de médicaments."
+],
+"3deee3f050f7": [
+"w",
+"Il fait quel temps aujourd'hui ?"
+],
+"c3e193ee0af4": [
+"m",
+"Il pleut. Prends ton parapluie !"
+],
+"8f7a7668641c": [
+"m",
+"Mon numéro de téléphone, c'est le cinq, un, quatre… cinq, cinq, cinq… zéro, un, sept, deux."
+],
+"af78673e8bc0": [
+"m",
+"Vous avez des frères et sœurs ?"
+],
+"93c8bbe5676b": [
+"w",
+"Oui, j'ai une sœur. Elle s'appelle Nadia."
+],
+"88a02ddf8b50": [
+"m",
+"C'est quand, votre anniversaire ?"
+],
+"0b273e511cd4": [
+"w",
+"Le douze mai."
+],
+"d3495d382f1c": [
+"w",
+"Bonjour, je m'appelle Sophie. Je suis infirmière à Laval."
+],
+"34ecb4245944": [
+"m",
+"Ça fait combien ?"
+],
+"0016814b06e9": [
+"w",
+"Quinze dollars, s'il vous plaît."
+],
+"9ade8304bfe4": [
+"w",
+"Bonjour, je voudrais prendre rendez-vous avec le docteur Gagnon."
+],
+"570cd503848d": [
+"m",
+"Il est disponible mardi à quatorze heures ou jeudi à neuf heures."
+],
+"bee63698c298": [
+"w",
+"Jeudi, c'est parfait."
+],
+"410b1811f55f": [
+"w",
+"Bienvenue au cinéma Lumière."
+],
+"43905d1ecd4b": [
+"w",
+"La séance de vingt heures trente est complète."
+],
+"dd7eecafda4c": [
+"w",
+"Il reste des places pour la séance de vingt-deux heures."
+],
+"3abb7d175902": [
+"m",
+"Tu viens au parc avec nous samedi ?"
+],
+"236717ab4182": [
+"w",
+"Samedi, je ne peux pas, je travaille. Mais dimanche, je suis libre."
+],
+"64f6ccaece82": [
+"m",
+"Je m'en vais au dépanneur. Tu veux quelque chose ?"
+],
+"7ec80e8b1d92": [
+"w",
+"Oui, un litre de lait, s'il te plaît."
+],
+"09b310cffec3": [
+"m",
+"Mesdames et messieurs, le magasin fermera ses portes dans quinze minutes."
+],
+"306ae78ede4c": [
+"m",
+"Merci de vous diriger vers les caisses."
+],
+"e3b32b8ebc43": [
+"w",
+"Excusez-moi, l'arrêt d'autobus cinquante et un, c'est où ?"
+],
+"bd52f51d87f6": [
+"m",
+"Continuez tout droit, puis tournez à gauche au feu. C'est devant la banque."
+],
+"9a9dff72bc13": [
+"m",
+"Le loyer, c'est combien ?"
+],
+"94faa05d4893": [
+"w",
+"Mille cent dollars par mois, chauffage compris."
+],
+"0b139bd48052": [
+"w",
+"Qu'est-ce que tu as fait hier soir ?"
+],
+"5051dca508b3": [
+"m",
+"Je suis resté à la maison. J'ai regardé un film et je me suis couché tôt."
+],
+"3a306ef6a987": [
+"w",
+"Comment était ta première journée au nouveau travail ?"
+],
+"d34e989942ed": [
+"m",
+"Les collègues sont super gentils, mais j'ai tellement de choses à apprendre !"
+],
+"007a5372311c": [
+"w",
+"Le train numéro quatre cent douze, à destination d'Ottawa, partira du quai numéro six."
+],
+"606f936cf64b": [
+"m",
+"Clinique sans rendez-vous, bonjour."
+],
+"3f380da02ca1": [
+"w",
+"Bonjour, vous êtes ouverts jusqu'à quelle heure ?"
+],
+"9ed2190499ae": [
+"m",
+"Jusqu'à vingt heures en semaine, et jusqu'à midi le samedi. Le dimanche, c'est fermé."
+],
+"a7a670cbb1be": [
+"m",
+"Allô ? Je vous appelle pour l'annonce de la bicyclette. Elle est encore disponible ?"
+],
+"214d8fcdd445": [
+"w",
+"Oui, toujours. Vous pouvez venir la voir ce soir."
+],
+"eb1c2e1ee3e6": [
+"w",
+"Je suis désolée, je suis en retard. Il y avait beaucoup de circulation."
+],
+"3e656fc8783b": [
+"m",
+"Ce n'est pas grave, on vient de commencer."
+],
+"359981944419": [
+"w",
+"Le cours de français commence quand ?"
+],
+"be9187a81009": [
+"m",
+"Le lundi neuf septembre, et il dure dix semaines."
+],
+"0e5d30821353": [
+"m",
+"Bonjour, j'ai acheté ce manteau la semaine passée, mais la fermeture éclair est déjà brisée."
+],
+"07f08351d87f": [
+"w",
+"Avez-vous votre reçu ?"
+],
+"cbf5465402c7": [
+"m",
+"Oui, le voici."
+],
+"e3607670d59f": [
+"w",
+"Parfait. Je peux vous l'échanger ou vous rembourser, comme vous voulez."
+],
+"f7662daba9d8": [
+"w",
+"Tu as aimé le restaurant hier ?"
+],
+"7dd5fd90bff4": [
+"m",
+"Bof… La cuisine était bonne, mais on a attendu une heure, et le serveur n'était pas très aimable."
+],
+"4dd21a98eb1d": [
+"w",
+"Tu y retournerais ?"
+],
+"3ca9433fae67": [
+"m",
+"Franchement, non."
+],
+"ea4fec822cb1": [
+"m",
+"Bonjour, vous êtes bien au service à la clientèle d'Hydro-Ville."
+],
+"f8cc0ad76b16": [
+"m",
+"Pour signaler une panne, faites le un."
+],
+"53de6e43cfd0": [
+"m",
+"Pour une question sur votre facture, faites le deux."
+],
+"64b124e0a51e": [
+"m",
+"Pour parler à un agent, restez en ligne."
+],
+"a31b890f3d83": [
+"m",
+"Allô Marie, c'est Kevin."
+],
+"3853a37fb6ab": [
+"m",
+"Je voulais te dire que la réunion de demain est déplacée."
+],
+"844fa9f14ab5": [
+"m",
+"Elle n'aura pas lieu à dix heures, mais à quatorze heures, dans la salle trois."
+],
+"174b84542257": [
+"m",
+"Rappelle-moi si tu ne peux pas venir."
+],
+"09031c26729d": [
+"m",
+"Combien d'habitants y a-t-il dans votre ville ?"
+],
+"74a2770c619e": [
+"w",
+"Environ quatre-vingt-dix mille. C'est une petite ville, mais elle grandit vite."
+],
+"865c5dd809ac": [
+"w",
+"Pis, ta fin de semaine ?"
+],
+"f0b0d9c33589": [
+"m",
+"Super ! On est allés au chalet avec des amis. On a fait de la raquette et on a mangé une bonne fondue."
+],
+"740d0a899e47": [
+"m",
+"Chers voyageurs, en raison d'une tempête de neige, tous les vols vers Halifax sont annulés jusqu'à demain matin."
+],
+"a5eccdd7027e": [
+"m",
+"Les passagers concernés sont invités à se présenter au comptoir de leur compagnie aérienne."
+],
+"b2bd4c3041a7": [
+"w",
+"Je pense acheter une voiture électrique."
+],
+"117d60ff9560": [
+"m",
+"Bonne idée, mais as-tu pensé aux bornes de recharge ? Dans notre quartier, il n'y en a presque pas."
+],
+"293f5b53a385": [
+"w",
+"C'est vrai… je vais y réfléchir."
+],
+"7cae80698b16": [
+"m",
+"Bonjour, je vous appelle au sujet du logement. Est-ce que les animaux sont acceptés ?"
+],
+"4d297b5f3671": [
+"w",
+"Les chats, oui, mais pas les chiens. Désolé."
+],
+"1b1766bef291": [
+"m",
+"Ah, dommage, j'ai un petit chien."
+],
+"ccc99ebfc1c7": [
+"w",
+"Pour vous inscrire à la bibliothèque, il suffit de présenter une pièce d'identité et une preuve d'adresse, comme une facture récente."
+],
+"8dc5d4e1c983": [
+"w",
+"L'inscription est gratuite pour les résidents."
+],
+"de1ab1bea0bc": [
+"w",
+"T'as vu le match hier ?"
+],
+"c9c98b9df7b3": [
+"m",
+"Ben non, j'ai pas eu le temps, j'étais crevé."
+],
+"91b585505aa3": [
+"w",
+"T'as manqué quelque chose, c'était incroyable !"
+],
+"22c284fb762a": [
+"w",
+"À quelle date tu déménages ?"
+],
+"7c4ba341839f": [
+"m",
+"Le premier juillet, comme tout le monde ! Le camion arrive à sept heures du matin."
+],
+"584e3449b13d": [
+"w",
+"On entend souvent que les Canadiens lisent moins qu'avant."
+],
+"33c146cb3bdd": [
+"w",
+"Or, les chiffres des bibliothèques racontent une autre histoire : les emprunts de livres numériques ont doublé en cinq ans."
+],
+"e617b5ee2765": [
+"w",
+"Ce n'est donc pas la lecture qui recule, mais peut-être le livre papier."
+],
+"7dae45a40361": [
+"m",
+"Bonjour à tous et bienvenue à l'émission."
+],
+"7986678ee531": [
+"m",
+"Aujourd'hui, on parle d'un phénomène qui touche de plus en plus de familles : les grands-parents qui s'occupent de leurs petits-enfants à temps plein pendant que les parents travaillent."
+],
+"36836b038d09": [
+"m",
+"Est-ce une chance ou un fardeau ? On en discute avec nos invités."
+],
+"372c42fa5c77": [
+"w",
+"Alors, tu as accepté l'offre de Montréal ?"
+],
+"3d4f54b5c9c3": [
+"m",
+"Le salaire est intéressant, c'est sûr. Mais déménager avec les enfants en plein milieu de l'année scolaire… je ne sais pas."
+],
+"10a167e1b903": [
+"w",
+"Donc, c'est non ?"
+],
+"50c87f8505ff": [
+"m",
+"Disons que j'ai demandé s'ils pouvaient attendre jusqu'en juin."
+],
+"c422400ee504": [
+"w",
+"Selon une enquête publiée cette semaine, sept travailleurs sur dix aimeraient pouvoir choisir leurs horaires."
+],
+"fea13418ad92": [
+"w",
+"Pourtant, moins d'un tiers des entreprises le permettent."
+],
+"5424f756d973": [
+"w",
+"Les petites entreprises seraient, curieusement, les plus flexibles."
+],
+"8be06b74354c": [
+"w",
+"Le nouveau gérant veut qu'on arrive quinze minutes avant le début de notre quart."
+],
+"791fb53aaa31": [
+"m",
+"Et ces quinze minutes-là, elles sont payées ?"
+],
+"25243ec1e64f": [
+"w",
+"Ben… il n'en a pas parlé."
+],
+"5f57f88864cf": [
+"m",
+"Ah, je vois."
+],
+"0ec8572b7f71": [
+"w",
+"Le prix moyen d'un logement de deux chambres a augmenté de douze pour cent cette année, pour atteindre mille sept cent cinquante dollars par mois."
+],
+"20a65cf9b6c9": [
+"w",
+"Il y a cinq ans, le même logement coûtait environ mille deux cents dollars."
+],
+"70ed75ceb850": [
+"m",
+"Vous voulez combien de pommes ?"
+],
+"537aed48aed0": [
+"w",
+"Six, s'il vous plaît."
+],
+"b724ee2f4d6b": [
+"w",
+"Où habite ta grand-mère ?"
+],
+"7dc6c67ef76f": [
+"m",
+"Elle habite à Trois-Rivières, près du fleuve."
+],
+"2f39b79997ed": [
+"m",
+"Qu'est-ce que tu bois le matin ?"
+],
+"540966df82b6": [
+"w",
+"Toujours un grand verre d'eau et un café."
+],
+"0afa1fadc2ac": [
+"m",
+"Le film commence à quelle heure ?"
+],
+"e80faa7abba7": [
+"w",
+"À dix-neuf heures trente."
+],
+"2d3ce24f5c4e": [
+"w",
+"Tu vas au travail comment ?"
+],
+"1e12967d6c96": [
+"m",
+"À pied, j'habite tout près du bureau."
+],
+"3b756f54f299": [
+"w",
+"Quel jour sommes-nous aujourd'hui ?"
+],
+"7aea692a4ba3": [
+"m",
+"Nous sommes mercredi vingt-trois octobre."
+],
+"4b2c9ea2d10c": [
+"w",
+"Tu as un animal chez toi ?"
+],
+"bf5b886929c7": [
+"m",
+"Oui, j'ai deux chats noirs."
+],
+"2f91fc0aec85": [
+"w",
+"Excusez-moi, où est la boulangerie ?"
+],
+"a0e72951b88b": [
+"m",
+"Juste en face de la poste."
+],
+"dc9091ddf876": [
+"w",
+"Bonjour, je voudrais réserver une table pour ce soir à dix-neuf heures."
+],
+"9253198a5551": [
+"m",
+"Pour combien de personnes ?"
+],
+"82506347fe30": [
+"w",
+"Nous serons cinq, dont un enfant."
+],
+"628dfbd1ef9d": [
+"w",
+"La pharmacie Beaulieu est ouverte tous les jours de neuf heures à vingt et une heures, sauf le dimanche où elle ferme à dix-huit heures."
+],
+"cb7d82c69db5": [
+"m",
+"Tu pars en vacances bientôt ?"
+],
+"0ee6c287f234": [
+"w",
+"Oui, lundi prochain ! Je vais voir mon cousin à Vancouver pendant une semaine."
+],
+"63d49431ec38": [
+"w",
+"Il fait vraiment froid ce matin !"
+],
+"b1ba7d0e8871": [
+"m",
+"Oui, mets ta tuque et tes gants avant de sortir."
+],
+"91ccdf714632": [
+"w",
+"Mesdames et messieurs, le train à destination de Montréal est prêt pour l'embarquement sur le quai numéro quatre."
+],
+"62c32c8ebf09": [
+"w",
+"Veuillez préparer votre billet."
+],
+"a6059cfd37d4": [
+"m",
+"Allô Julie, tu fais quoi samedi après-midi ?"
+],
+"d9674f30b7cd": [
+"w",
+"Je dois faire l'épicerie et nettoyer l'appartement. Mais samedi soir, je suis libre !"
+],
+"b5f35575c053": [
+"m",
+"Ce chandail bleu coûte combien ?"
+],
+"554fc3a10cc6": [
+"w",
+"Quarante-cinq dollars, mais aujourd'hui il y a un rabais de dix dollars."
+],
+"959b1c8cbb1d": [
+"w",
+"Tu as pris ton dîner ?"
+],
+"d97c0c7fa2b9": [
+"m",
+"Non, je suis parti trop vite ce matin et j'ai oublié ma boîte à lunch sur la table de la cuisine."
+],
+"5aaaaaaf9e6e": [
+"w",
+"Alors, ton nouvel appartement ?"
+],
+"cfc71472bde5": [
+"m",
+"Il est grand et lumineux, mais au quatrième étage sans ascenseur… monter les sacs d'épicerie, c'est du sport !"
+],
+"b51c12978b6c": [
+"w",
+"Pour joindre le service des rendez-vous, composez le poste deux cent dix."
+],
+"67938cfea1cf": [
+"w",
+"Pour le laboratoire, faites le poste deux cent trente."
+],
+"07180e8045b5": [
+"w",
+"Pour l'accueil, restez en ligne."
+],
+"da515d361e52": [
+"m",
+"Bonjour, j'ai trouvé un portefeuille devant la porte du métro."
+],
+"cafb5220285c": [
+"w",
+"Merci beaucoup ! Donnez-le-moi, je vais vérifier s'il y a une pièce d'identité à l'intérieur."
+],
+"d447d2513fae": [
+"m",
+"On va au cinéma ce soir ?"
+],
+"751f31c3a627": [
+"w",
+"J'aimerais bien, mais je dois garder ma petite sœur jusqu'à vingt et une heures."
+],
+"309db6799285": [
+"w",
+"Vous restez combien de jours à Québec ?"
+],
+"5c8d6a80d84f": [
+"m",
+"Quatre nuits, du mardi au samedi."
+],
+"005d15b70c27": [
+"w",
+"On prend une poutine ou des sushis pour souper ?"
+],
+"65b09171fc7e": [
+"m",
+"Des sushis, j'en ai mangé hier. Allons-y pour la poutine !"
+],
+"62aa4f0fcf0e": [
+"m",
+"Bonjour, je voudrais renouveler ma carte de bibliothèque."
+],
+"15f3c32285fa": [
+"w",
+"Pas de problème. Avez-vous une preuve de résidence récente, comme une facture d'électricité ou un bail ?"
+],
+"e2f41ec293a3": [
+"m",
+"J'ai mon bail sur mon téléphone."
+],
+"f1b80671f806": [
+"w",
+"Parfait, ça fonctionne très bien."
+],
+"11de0f5345b0": [
+"w",
+"Comment s'est passée ton entrevue pour le poste d'adjoint ?"
+],
+"48227dd1f619": [
+"m",
+"Les questions étaient difficiles, mais j'ai su répondre à tout. Par contre, ils cherchent quelqu'un qui commence dès lundi, et j'ai encore deux semaines de préavis ici."
+],
+"7572c87cc698": [
+"m",
+"Avis aux usagers : en raison d'une fuite d'eau, le gymnase municipal sera fermé aujourd'hui et demain."
+],
+"83590bc3be54": [
+"m",
+"Les cours de natation sont maintenus dans la piscine voisine."
+],
+"e181d45ee7b0": [
+"w",
+"Le marché public d'été ouvre ses portes chaque samedi de huit heures trente à quatorze heures, du quinze mai au trente septembre."
+],
+"dd351827ac66": [
+"w",
+"Plus de quarante producteurs locaux y participent."
+],
+"17a31f9478ef": [
+"w",
+"Tu prends toujours le train pour aller à Ottawa ?"
+],
+"6e3a42ae3ecb": [
+"m",
+"Non, depuis le mois dernier, je fais du covoiturage avec deux collègues. C'est moins cher et on s'entend vraiment bien."
+],
+"94ea66674733": [
+"m",
+"Tu viens à la cabane à sucre avec la classe samedi ?"
+],
+"1fe8f8e1a36c": [
+"w",
+"Oh oui ! J'ai tellement hâte de goûter à la tire d'érable sur la neige !"
+],
+"1ea7138a27ec": [
+"w",
+"Tu as fini de peindre le salon ?"
+],
+"a66ea2199d4f": [
+"m",
+"Presque ! Mais je suis à court de peinture blanche et le magasin ferme dans dix minutes. Je finirai demain."
+],
+"b9f0aa918e57": [
+"w",
+"Pour éviter le gaspillage alimentaire, l'épicerie du quartier lance des paniers surprise à prix réduit chaque soir à partir de dix-neuf heures."
+],
+"06cf77d031c1": [
+"w",
+"Ces paniers contiennent des fruits, des légumes et du pain du jour encore très frais."
+],
+"fb9488cd29dd": [
+"w",
+"Voyons donc, pourquoi tu cours comme ça ?"
+],
+"2cdf5d11fa0b": [
+"m",
+"Mon autobus passe dans deux minutes pis j'ai oublié mon portefeuille en haut !"
+],
+"98878ecbc48d": [
+"w",
+"Bonjour, j'ai reçu une lettre me demandant de confirmer mon adresse pour ma carte d'assurance maladie."
+],
+"27013540085c": [
+"m",
+"Oui, c'est une vérification de routine. Vous pouvez le faire en ligne en deux minutes ou par téléphone."
+],
+"e3cb7ceae0a5": [
+"w",
+"Tu as choisi quel cours du soir finalement ?"
+],
+"b95a7f82704c": [
+"m",
+"J'hésitais entre la photographie et la menuiserie, mais le cours de menuiserie était complet. Je me suis donc inscrit en photo."
+],
+"3c25f506797c": [
+"w",
+"Est-ce que ton nouveau colocataire fait sa part du ménage ?"
+],
+"2ce31761dad2": [
+"m",
+"Disons que si je ne sors pas les poubelles, elles restent là jusqu'à ce qu'elles débordent."
+],
+"5f936e2689ec": [
+"m",
+"La conférence sur le climat accueillera environ trois cent cinquante participants venus de douze universités différentes."
+],
+"b2d21d55862c": [
+"w",
+"Excusez-moi, est-ce que ce stationnement est payant le soir ?"
+],
+"d17bd4f2a383": [
+"m",
+"Il est payant jusqu'à dix-huit heures du lundi au vendredi. Après dix-huit heures et toute la fin de semaine, c'est gratuit."
+],
+"a1e27ad71e76": [
+"w",
+"La ville vient d'inaugurer une nouvelle promenade au bord de la rivière."
+],
+"c454fdcb7ffd": [
+"w",
+"Si les habitants saluent la beauté du lieu, plusieurs regrettent qu'aucune fontaine d'eau potable ni toilette publique n'ait été installée sur les trois kilomètres du parcours."
+],
+"d1aab4ee7338": [
+"w",
+"Votre organisme aide les nouveaux arrivants à préparer l'hiver québécois. Quel est le conseil numéro un ?"
+],
+"24fb90963bc7": [
+"m",
+"Ne pas acheter un manteau trop mince en pensant faire des économies. Il vaut mieux investir dans des couches superposables et de bonnes bottes imperméables."
+],
+"0716d29fb676": [
+"w",
+"Tu as lu le nouveau règlement sur le télétravail ?"
+],
+"b70963bc04c2": [
+"m",
+"Oui : on a droit à deux jours à la maison, à condition d'être joignable en cinq minutes, d'avoir l'accord écrit du chef et de revenir au bureau si une réunion imprévue tombe."
+],
+"76563ed8343c": [
+"w",
+"De plus en plus de municipalités remplacent les pelouses traditionnelles des parcs par des plantes indigènes."
+],
+"a7fcd3336de2": [
+"w",
+"Ces espèces locales demandent beaucoup moins d'arrosage, résistent mieux à la sécheresse et nourrissent les abeilles et les papillons."
+],
+"11e234d1ece0": [
+"w",
+"Selon le rapport annuel du transport collectif, l'achalandage a progressé de dix-huit pour cent par rapport à l'an dernier, retrouvant ainsi quatre-vingt-douze pour cent de son niveau d'avant deux mille vingt."
+],
+"e32e276e4148": [
+"m",
+"Alors, cette pièce de théâtre ?"
+],
+"e9d2ccc00f5e": [
+"w",
+"Les acteurs étaient remarquables, les décors splendides… mais à l'entracte, je ne comprenais toujours pas où l'histoire voulait en venir."
+],
+"fdf0132f506e": [
+"w",
+"Le cours de musique commence à quelle heure ?"
+],
+"cbd1b680fa56": [
+"m",
+"À dix-sept heures quarante-cinq."
+],
+"f19a1eded66e": [
+"m",
+"Tu achètes quoi à la boulangerie ?"
+],
+"5f0dfaa38631": [
+"w",
+"Une baguette et deux croissants aux amandes."
+],
+"e4de617252d2": [
+"w",
+"Quel moyen de transport préfères-tu ?"
+],
+"9c75063e4324": [
+"m",
+"Le vélo, c'est rapide et agréable."
+],
+"6483615e6c3b": [
+"w",
+"Votre appartement est à quel étage ?"
+],
+"03ca5a0b85c8": [
+"m",
+"Au troisième étage, appartement douze."
+],
+"97787161346a": [
+"w",
+"Où allez-vous cet été ?"
+],
+"6e1d70cc1f60": [
+"m",
+"Nous allons à la mer avec les enfants."
+],
+"14385f8f2d1f": [
+"m",
+"Ça coûte combien, ce cahier ?"
+],
+"c846a0a4aa22": [
+"w",
+"Trois dollars cinquante."
+],
+"f7d52a2b3f18": [
+"m",
+"Ton père travaille dans quoi ?"
+],
+"cf63fadfafcc": [
+"w",
+"Il est chauffeur d'autobus à Québec."
+],
+"9749f58d0a98": [
+"w",
+"Tu as faim ?"
+],
+"5caa9c20cacd": [
+"m",
+"Non, mais j'ai très soif. Je veux de l'eau."
+],
+"aacd4e414528": [
+"m",
+"Bonjour, je voudrais prendre un rendez-vous pour faire changer mes pneus d'hiver."
+],
+"578a22f157ba": [
+"w",
+"Nous avons de la place mercredi à huit heures trente ou jeudi à quinze heures."
+],
+"7abd9cdae09f": [
+"m",
+"Mercredi matin, s'il vous plaît."
+],
+"99956a1076b3": [
+"m",
+"Le marché de Noël est ouvert du dix au vingt-quatre décembre, de onze heures à vingt heures."
+],
+"47cc21d14acd": [
+"m",
+"Excusez-moi, je cherche le rayon des fruits et légumes."
+],
+"14a79416fc13": [
+"w",
+"C'est tout au fond du magasin, à droite de la boulangerie."
+],
+"2255b9853862": [
+"w",
+"Tu as apporté ton parapluie ?"
+],
+"e9b5f91f7f7a": [
+"m",
+"Non, j'ai mis mon imperméable à la place, c'est plus pratique quand il vente."
+],
+"dd585d8716f7": [
+"w",
+"Tu viens au concert samedi soir ?"
+],
+"acb458cc95f2": [
+"m",
+"Je ne peux pas, c'est l'anniversaire de mon père et toute la famille soupe ensemble."
+],
+"ff3e527c28c9": [
+"w",
+"Le billet pour l'exposition coûte combien ?"
+],
+"6fd6533dbeb3": [
+"m",
+"Vingt-deux dollars pour les adultes, et c'est gratuit pour les moins de douze ans."
+],
+"83a35eab80a4": [
+"m",
+"Attention, l'autobus numéro quatre-vingts en direction du centre-ville aura dix minutes de retard en raison d'un accident sur le boulevard."
+],
+"11165f58c1b9": [
+"w",
+"Tu as déjà fini de lire le roman que je t'ai prêté ?"
+],
+"808b0d7239d8": [
+"m",
+"Oui, je l'ai lu en deux soirs ! Je n'arrivais pas à m'arrêter."
+],
+"641fdcdd6f27": [
+"m",
+"Bonjour, je voudrais envoyer ce colis à Toronto."
+],
+"f61bd4845288": [
+"w",
+"En tarif régulier, il arrive dans quatre jours. En express, demain matin."
+],
+"e324e0a63714": [
+"m",
+"Chers clients, un téléphone noir a été trouvé près des caisses."
+],
+"b29ac8e81bad": [
+"m",
+"Son propriétaire peut venir le réclamer au bureau d'information."
+],
+"e123606e0bb2": [
+"m",
+"On fait une petite marche après le souper ?"
+],
+"a0b42b0f6b20": [
+"w",
+"Bonne idée, j'ai besoin de prendre l'air, il faisait chaud dans le bureau toute la journée."
+],
+"30875117bca9": [
+"w",
+"Tu pars à quelle heure pour l'aéroport ?"
+],
+"0223abf3fe9c": [
+"m",
+"À cinq heures du matin ! Mon vol décolle à huit heures et demie."
+],
+"775cdfc1cf7e": [
+"w",
+"Vous avez loué cette maison pour combien de temps ?"
+],
+"8648dfb15a32": [
+"m",
+"Pour deux semaines, du premier au quinze juillet."
+],
+"8232cfede4dd": [
+"w",
+"Allô, est-ce que le docteur Bélanger travaille le samedi ?"
+],
+"1d97c0b5b357": [
+"m",
+"Non, il consulte du lundi au jeudi seulement. Le vendredi et la fin de semaine, la clinique est fermée."
+],
+"1d66440ac477": [
+"m",
+"Bonjour, je veux m'inscrire au cours de cuisine du mardi soir."
+],
+"79f079e1f89d": [
+"w",
+"Malheureusement, le groupe du mardi est complet. Il reste deux places le jeudi à la même heure."
+],
+"b1e8a9c67740": [
+"m",
+"Jeudi, je travaille… Est-ce qu'il y a une liste d'attente pour mardi ?"
+],
+"8ebf049effb4": [
+"w",
+"Oui, je vous ajoute tout de suite."
+],
+"844b4aff445d": [
+"m",
+"Tu es allé voir la nouvelle exposition au musée ?"
+],
+"82b3b69e5dff": [
+"w",
+"Oui, les tableaux sont magnifiques. Par contre, les salles étaient tellement bondées qu'on ne pouvait presque pas s'approcher des œuvres."
+],
+"1b54a237bb35": [
+"m",
+"Avis aux voyageurs : en raison de travaux sur les voies, le train de dix-huit heures quinze pour Ottawa partira du quai neuf au lieu du quai trois."
+],
+"5d6055e210a1": [
+"m",
+"Le programme de subvention couvre soixante pour cent du coût d'installation d'une thermopompe, jusqu'à un maximum de deux mille cinq cents dollars."
+],
+"44b5a828077f": [
+"w",
+"Tu as trouvé un appartement finalement ?"
+],
+"7a08203a043b": [
+"m",
+"Oui ! Il est un peu plus petit que l'ancien, mais il est à cinq minutes à pied de mon travail et le quartier est très calme."
+],
+"1b458e0d74a6": [
+"m",
+"Qu'est-ce que tu fais pendant les vacances de la construction ?"
+],
+"8b277ef86695": [
+"w",
+"On part une semaine en camping dans le Bas-Saint-Laurent avec les enfants."
+],
+"af573baac764": [
+"m",
+"Tu as envoyé ta candidature pour le poste à la ville ?"
+],
+"34efcb0d8617": [
+"w",
+"J'allais le faire hier soir, mais le site demandait trois lettres de recommandation et je n'en avais qu'une. La date limite était à minuit."
+],
+"b7ccaacffbff": [
+"m",
+"La médiathèque propose désormais le prêt de liseuses électroniques pour une durée de trois semaines, avec déjà cinquante romans francophones chargés dessus."
+],
+"08354bd41150": [
+"w",
+"Voyons, t'es déjà revenu de l'épicerie ?"
+],
+"ecf91c1ec0b4": [
+"m",
+"Ben oui, y avait personne aux caisses, j'ai passé en deux minutes !"
+],
+"1c52ab2bead0": [
+"m",
+"Suite à la tempête de verglas de cette nuit, plusieurs feux de circulation sont en panne au centre-ville."
+],
+"a12ae79ed4c2": [
+"m",
+"Les automobilistes sont priés de traiter chaque intersection comme un arrêt obligatoire."
+],
+"62e246f1f5e2": [
+"w",
+"Tu prends des cours d'espagnol en ligne ?"
+],
+"fa431d72ba0d": [
+"m",
+"Oui, deux fois par semaine avec une professeure en petits groupes de quatre élèves. J'aime bien, on parle beaucoup."
+],
+"b7e5931a894e": [
+"m",
+"Ton frère a aimé son nouvel emploi de serveur ?"
+],
+"bf1282069a2b": [
+"w",
+"Il n'est resté que trois jours. Travailler jusqu'à deux heures du matin et ne jamais savoir son horaire d'avance, ce n'était pas pour lui."
+],
+"ffa5b007c011": [
+"w",
+"L'enquête annuelle porte sur mille deux cents ménages répartis dans six régions du pays."
+],
+"0011d56ec752": [
+"w",
+"Bonjour, est-ce que la patinoire extérieure est ouverte aujourd'hui ?"
+],
+"7e175cfad140": [
+"m",
+"Oui, la glace est belle ! Elle est ouverte jusqu'à vingt-deux heures, mais les vestiaires ferment à vingt et une heures trente."
+],
+"c6b65859ba7f": [
+"m",
+"Plusieurs villes installent des radars sonores pour verbaliser les véhicules trop bruyants la nuit."
+],
+"5cfebfaefded": [
+"m",
+"Si les riverains applaudissent l'initiative, certains juristes s'interrogent sur la fiabilité de la mesure lorsque plusieurs véhicules passent en même temps."
+],
+"252a439c3f9c": [
+"m",
+"Votre étude porte sur le bruit dans les bureaux à aire ouverte. Faut-il revenir aux bureaux fermés ?"
+],
+"fcb115e30611": [
+"w",
+"Pas forcément, mais il faut au minimum créer des zones calmes pour la concentration et des salles isolées pour les appels, sinon la fatigue mentale explose."
+],
+"2fb255c8b2e1": [
+"w",
+"Alors, cette nouvelle politique de « zéro papier » au bureau ?"
+],
+"1caa05a6f1f2": [
+"m",
+"En théorie, tout est numérique. En pratique, comme le logiciel plante deux fois par semaine, tout le monde imprime ses dossiers en secret pour ne pas être bloqué."
+],
+"907bb4601e4f": [
+"w",
+"De plus en plus de musées proposent des visites « sensorielles » destinées aux personnes malvoyantes : on peut y toucher des reproductions d'œuvres et écouter des descriptions sonores détaillées."
+],
+"d0de3f72cdf3": [
+"w",
+"Selon les données de la ville, la collecte des matières compostables a augmenté de trente-quatre pour cent en deux ans, permettant d'éviter que douze mille tonnes de déchets ne finissent au site d'enfouissement."
+],
+"eeaf72b81b76": [
+"w",
+"Tu as lu le compte rendu de la réunion d'hier ?"
+],
+"40862a33391b": [
+"m",
+"Oui, trois pages très bien écrites… qui résument surtout ce sur quoi tout le monde était déjà d'accord et passent sous silence le vrai désaccord sur le budget."
+],
+"c01e7927ff4c": [
+"m",
+"Vous voulez combien de billets ?"
+],
+"e27afa226444": [
+"w",
+"Neuf, s'il vous plaît."
+],
+"64067a9ab143": [
+"m",
+"Où est ton bureau ?"
+],
+"88ed480b6d49": [
+"w",
+"Il est au deuxième étage, à côté de l'ascenseur."
+],
+"11db89547aeb": [
+"w",
+"Tu fais quoi le samedi matin ?"
+],
+"8db675aac3f4": [
+"m",
+"Je vais au marché acheter des fruits frais."
+],
+"99eac8a9f4a5": [
+"m",
+"Le magasin ouvre à quelle heure ?"
+],
+"72e15ab0a38c": [
+"w",
+"À neuf heures quinze."
+],
+"1b2876bf2e4a": [
+"w",
+"Tu voyages avec qui ?"
+],
+"f50375410712": [
+"m",
+"Avec ma sœur et mon cousin."
+],
+"2799c70522ae": [
+"w",
+"Quel âge a ton fils ?"
+],
+"8d737fd6ffe2": [
+"m",
+"Il a sept ans."
+],
+"76d12c95e472": [
+"m",
+"Quelle est ta couleur préférée ?"
+],
+"0ebd1823ddb7": [
+"w",
+"Le vert, comme les arbres."
+],
+"39033e117169": [
+"w",
+"Il fait chaud dans cette pièce !"
+],
+"800e6930806d": [
+"m",
+"Oui, je vais ouvrir la fenêtre."
+],
+"f2af832efd3b": [
+"m",
+"Bonjour, je voudrais prendre un rendez-vous chez le dentiste."
+],
+"335aa56c0ccb": [
+"w",
+"Le docteur Roy a une place lundi à neuf heures ou mercredi à seize heures."
+],
+"c44df4aa58f8": [
+"m",
+"Lundi matin, ça me va très bien."
+],
+"af8108466163": [
+"m",
+"Le salon du livre aura lieu du quatorze au dix-huit novembre, de dix heures à vingt heures."
+],
+"ebc090931f75": [
+"m",
+"Excusez-moi, où puis-je acheter un billet d'autobus ?"
+],
+"f8008b372465": [
+"w",
+"Au comptoir d'accueil juste là-bas, ou directement à la machine bleue."
+],
+"c77cf024a4bf": [
+"m",
+"Oui, j'ai mangé un sandwich au poulet à midi et demi."
+],
+"8b27545a51c9": [
+"w",
+"Tu viens courir avec moi demain matin ?"
+],
+"f66bd5bd320d": [
+"m",
+"Désolé, je me suis blessé au genou hier en jouant au soccer. Je dois me reposer une semaine."
+],
+"5552651de00b": [
+"m",
+"Le cours de yoga coûte combien par mois ?"
+],
+"e661f9f6346d": [
+"w",
+"Soixante-dix dollars pour un accès illimité, ou quinze dollars la séance."
+],
+"4dc3081daa5d": [
+"m",
+"En raison du marathon de la ville, la rue Sainte-Catherine sera fermée aux voitures ce dimanche de six heures à quatorze heures."
+],
+"d419ca8692c7": [
+"w",
+"Tu es prêt pour ton examen de conduite demain ?"
+],
+"4d73f7e074c3": [
+"m",
+"J'ai révisé tout le code et j'ai pratiqué pendant vingt heures… mais j'ai quand même le trac !"
+],
+"484ac38854af": [
+"w",
+"Bonjour, je cherche un dictionnaire français-anglais."
+],
+"e28782e4b790": [
+"m",
+"Ils sont au deuxième étage, dans la section des langues, tout près des fenêtres."
+],
+"a8f1e9729869": [
+"m",
+"Mesdames et messieurs, le spectacle reprendra dans cinq minutes."
+],
+"14c1cba3ee10": [
+"m",
+"Merci de regagner vos places et d'éteindre vos téléphones."
+],
+"162c8cef788f": [
+"w",
+"On prend une pause ?"
+],
+"2db73e1c4e60": [
+"m",
+"Oui, je vais me chercher un breuvage frais à la machine."
+],
+"283ad18d4e67": [
+"w",
+"Tu pars à Québec en train ou en autobus ?"
+],
+"d4506218a8ea": [
+"m",
+"En autobus, parce que la gare routière est à deux pas de chez moi et le billet est moins cher."
+],
+"bd6c532cd3ce": [
+"w",
+"Combien de temps restez-vous à Gatineau ?"
+],
+"2b32eec85aea": [
+"m",
+"Trois jours seulement, de vendredi à dimanche."
+],
+"dfce4456f7cf": [
+"w",
+"Allô, c'est pour le service des passeports ?"
+],
+"408b1d170f08": [
+"m",
+"Non, ici c'est le service des permis de conduire. Pour les passeports, il faut appeler au numéro du gouvernement fédéral."
+],
+"f534fe84bf84": [
+"m",
+"Bonjour, je veux retourner cette chemise que j'ai achetée en ligne."
+],
+"ac4909bb16c1": [
+"w",
+"Pas de souci. Avez-vous le numéro de commande ?"
+],
+"ae373d260f0f": [
+"m",
+"Oui, c'est dans mon courriel. Est-ce que je peux avoir un remboursement sur ma carte ?"
+],
+"c205f55686a5": [
+"w",
+"Oui, cela prend trois à cinq jours ouvrables."
+],
+"b3a7e25895d5": [
+"w",
+"Tu as essayé le nouveau café du coin ?"
+],
+"3088b1604d60": [
+"m",
+"Oui, le décor est superbe et la musique est douce. Mais neuf dollars pour un petit latte et un biscuit sec, c'est exagéré."
+],
+"3fabe07fde7c": [
+"w",
+"Avis aux résidents : la collecte des déchets verts commencera une semaine plus tôt cette année, dès le lundi six avril."
+],
+"a4d95ce944dc": [
+"w",
+"Veuillez utiliser uniquement des sacs en papier."
+],
+"1698fd7119bc": [
+"w",
+"Le nouveau centre aquatique compte trois bassins, peut accueillir jusqu'à huit cents nageurs en même temps et a coûté dix-huit millions de dollars."
+],
+"f9f8318c5ec7": [
+"w",
+"Tu continues ton cours de piano ?"
+],
+"fe509b39a837": [
+"m",
+"Oui, j'ai changé de professeur le mois dernier. Le nouveau me laisse choisir des morceaux modernes, donc je pratique beaucoup plus volontiers."
+],
+"1af33cb79d51": [
+"w",
+"Tu viens souper chez moi vendredi ? Je prépare un pâté chinois maison."
+],
+"57e5764144a8": [
+"m",
+"Oh oui, avec du maïs en crème et de la bonne purée, j'adore ça !"
+],
+"9c44ba715070": [
+"m",
+"Tu as réussi à réserver le chalet pour juillet ?"
+],
+"7aaf764599a7": [
+"w",
+"Trop tard ! Tout était déjà pris dès janvier pour les semaines de vacances scolaires. On devra partir en septembre."
+],
+"6eea5bcc491b": [
+"w",
+"La ville lance un service de prêt de vélos électriques pour les travailleurs : chaque personne peut en tester un gratuitement pendant deux semaines afin de voir si cela convient à son trajet."
+],
+"33980c933d43": [
+"m",
+"T'as-tu vu l'heure ? On va manquer le début du film !"
+],
+"b91dff065709": [
+"w",
+"Enweille, mets tes bottes, le taxi attend déjà en bas !"
+],
+"4a682525f222": [
+"m",
+"En raison des travaux sur le pont Jacques-Cartier cette fin de semaine, deux voies sur trois seront fermées en direction sud."
+],
+"e4fc50fbf0d3": [
+"m",
+"Il est fortement conseillé d'utiliser le métro ou le train."
+],
+"d39c2dc78207": [
+"w",
+"Tu as choisi quelle assurance pour ton logement ?"
+],
+"a4e0d2e23aaa": [
+"m",
+"J'ai pris celle qui couvre aussi les dégâts d'eau et le vol de vélo dans le garage, même si elle coûte cinq dollars de plus par mois."
+],
+"5eaffe74f962": [
+"w",
+"Comment va ton nouveau collègue ?"
+],
+"36039e48e121": [
+"m",
+"Il est très compétent, c'est sûr. Mais quand il parle en réunion, personne d'autre ne réussit à placer un mot pendant quarante minutes."
+],
+"d4e1a30e355a": [
+"w",
+"Le nouveau programme de covoiturage compte déjà quatre mille cinq cents utilisateurs inscrits dans quinze entreprises partenaires."
+],
+"2fa34e6672c8": [
+"w",
+"Excusez-moi, est-ce que cette carte-cadeau a une date d'expiration ?"
+],
+"90df5acc59e7": [
+"m",
+"Non, au Québec les cartes-cadeaux prépayées n'expirent pas, mais il faut présenter la carte physique ou le code en caisse."
+],
+"787d54a6b195": [
+"m",
+"De plus en plus d'entreprises suppriment les titres hiérarchiques traditionnels pour créer des équipes dites « horizontales »."
+],
+"3443324d490f": [
+"m",
+"Si l'idée séduit les jeunes recrues, certains employés constatent que sans responsable clair, il devient parfois plus difficile de savoir qui tranche en cas de désaccord."
+],
+"95710e4da572": [
+"m",
+"Votre ville teste la semaine de quatre jours pour certains services municipaux. Pourquoi ?"
+],
+"51e25fc69f35": [
+"w",
+"Pour attirer du personnel qualifié sans pouvoir concurrencer les salaires du secteur privé. Jusqu'ici, les candidatures ont doublé et le service aux citoyens est resté intact."
+],
+"87a61954bb09": [
+"m",
+"Tu as assisté à la présentation sur l'environnement hier ?"
+],
+"d46f745beb99": [
+"w",
+"Oui… Disons que l'entreprise a passé quarante-cinq minutes à montrer ses nouveaux emballages verts et deux minutes à mentionner que sa production totale avait doublé."
+],
+"e6c8ffc952c4": [
+"m",
+"Les chercheurs qui étudient la marche en ville montrent que la présence d'arbres, de vitrines variées et de bancs réguliers incite les habitants à marcher deux fois plus longtemps que sur une avenue rectiligne bordée de murs aveugles."
+],
+"bc4df5821cce": [
+"m",
+"Selon l'observatoire du logement, seulement un virgule huit pour cent des logements locatifs sont vacants cette année, alors qu'un marché considéré comme équilibré se situe autour de trois pour cent."
+],
+"edebe33fcccd": [
+"w",
+"Comment s'est passée la réorganisation de votre service ?"
+],
+"a4aba62f1337": [
+"m",
+"On nous avait promis « moins de réunions et plus d'autonomie ». Résultat : on passe désormais trois heures par semaine à remplir des tableaux pour prouver notre autonomie."
+],
+"a1d054d2aa51": [
+"m",
+"Combien coûte ce cahier bleu ?"
+],
+"9532c872f57f": [
+"w",
+"Il coûte quatre dollars."
+],
+"c0af4c703122": [
+"m",
+"Où habite ton frère maintenant ?"
+],
+"19a8f79a0b89": [
+"w",
+"À Sherbrooke, près de l'université."
+],
+"4c812a7edae9": [
+"m",
+"Tu prends quoi comme dessert ?"
+],
+"a848aa61c8f3": [
+"w",
+"Une tarte aux pommes, s'il vous plaît."
+],
+"964db60f1d19": [
+"m",
+"Le cours de français finit à quelle heure ?"
+],
+"4fba39aabd72": [
+"w",
+"À vingt heures quinze."
+],
+"31e422b31850": [
+"w",
+"Toujours un grand verre d'eau et du thé vert."
+],
+"64fbac8a0ba6": [
+"m",
+"Il y a combien de chaises dans la salle ?"
+],
+"a68ea7065663": [
+"w",
+"Douze chaises autour de la table."
+],
+"12947904e1ae": [
+"m",
+"Quel temps fait-il dehors ?"
+],
+"1da8e4badf6a": [
+"w",
+"Il pleut et il y a du vent."
+],
+"a003926c3453": [
+"m",
+"Tu vas où avec ton sac à dos ?"
+],
+"d0161da355ef": [
+"w",
+"À la bibliothèque pour étudier."
+],
+"008ff0151233": [
+"m",
+"Allô Sophie, on se retrouve devant le métro Jean-Talon à midi ?"
+],
+"c84fb19ba9c3": [
+"w",
+"D'accord, mais plutôt à midi et quart, je finis mon appel à midi."
+],
+"0a72d73d99e5": [
+"m",
+"La pharmacie de garde est ouverte ce dimanche de neuf heures à dix-neuf heures, sans interruption."
+],
+"7602e5267806": [
+"w",
+"Pardon monsieur, pour aller au parc Lafontaine, je prends quelle direction ?"
+],
+"603c9d336e2a": [
+"m",
+"Continuez tout droit sur cette rue pendant deux cents mètres, c'est juste à votre gauche."
+],
+"aa1d3fc0f017": [
+"w",
+"Tu as besoin d'un sac pour tes légumes ?"
+],
+"380a205c8374": [
+"m",
+"Non merci, j'ai apporté mon sac réutilisable dans ma poche."
+],
+"72e39b91c614": [
+"w",
+"Tu viens souper chez moi jeudi ?"
+],
+"d0efe104b694": [
+"m",
+"Avec plaisir ! Je peux apporter une salade ou un dessert ?"
+],
+"bbf44aa686fd": [
+"w",
+"Apporte plutôt du pain frais, j'ai déjà préparé le reste."
+],
+"866146a5b801": [
+"m",
+"Combien coûte l'inscription au club de course ?"
+],
+"b8baa5d2c735": [
+"w",
+"Quarante-cinq dollars pour toute la saison d'été."
+],
+"99f695a9cb45": [
+"w",
+"Attention aux voyageurs : en raison d'une course cycliste, le pont sera fermé aux voitures samedi matin jusqu'à onze heures."
+],
+"f168c95cab35": [
+"w",
+"Tu as aimé ton nouveau cours de cuisine ?"
+],
+"250f2064716a": [
+"m",
+"Oui, le chef explique très bien, mais on était vingt-cinq dans une toute petite salle, on pouvait à peine bouger."
+],
+"6eddec2fa668": [
+"m",
+"Excusez-moi, je cherche des timbres pour envoyer une lettre en France."
+],
+"65f9e2c5a5d0": [
+"w",
+"Il faut aller au comptoir postal au fond du dépanneur, à gauche de la caisse."
+],
+"0fb0c909c75c": [
+"w",
+"Chers clients, notre magasin fermera dans quinze minutes."
+],
+"f81dd5064ccd": [
+"w",
+"Veuillez vous diriger vers les caisses situées près de la sortie principale."
+],
+"e36e72e78363": [
+"w",
+"Tu veux qu'on prenne un café sur la terrasse ?"
+],
+"570df5165a6e": [
+"m",
+"Bonne idée, il fait tellement beau cet après-midi !"
+],
+"164367837ec0": [
+"w",
+"Tu pars déjà en vacances ?"
+],
+"e848cf0c271f": [
+"m",
+"Oui, je prends l'autobus pour Rimouski demain matin à six heures et demie. J'y reste cinq jours chez ma tante."
+],
+"fcfaa8dd9013": [
+"w",
+"Vous avez travaillé combien d'années dans cette école ?"
+],
+"4431c231a16a": [
+"m",
+"Huit ans, de deux mille dix-huit à aujourd'hui."
+],
+"4c8454a1d1b1": [
+"w",
+"Allô, j'ai oublié mon portefeuille dans votre taxi il y a vingt minutes."
+],
+"9d1c0acd29f1": [
+"m",
+"Pas de problème, donnez-moi votre nom et la couleur du portefeuille, je vérifie sur la banquette arrière."
+],
+"8000cec67367": [
+"m",
+"Bonjour, je veux ouvrir un compte bancaire étudiant."
+],
+"3cefdf899704": [
+"w",
+"Parfait. Apportez votre passeport, votre preuve d'inscription à l'université et une facture ou un bail pour votre adresse."
+],
+"850c4c3d044a": [
+"w",
+"Tu as finalement acheté la table sur Internet ?"
+],
+"483fd08fc0ac": [
+"m",
+"Non, sur les photos elle semblait neuve, mais quand je suis allé la voir, un pied bougeait et le vendeur refusait de baisser le prix."
+],
+"9bc5782e42d3": [
+"m",
+"Dès lundi prochain, la ligne d'autobus quarante-cinq circulera toutes les dix minutes aux heures de pointe au lieu de toutes les vingt minutes."
+],
+"5c3d9fbd9b40": [
+"m",
+"Les arrêts restent inchangés."
+],
+"ac16f7aa4c95": [
+"w",
+"Le nouveau programme d'aide à l'achat d'un vélo cargo offre un remboursement pouvant atteindre cinq cents dollars pour les résidents inscrits avant le trente septembre."
+],
+"c686d68c8e93": [
+"w",
+"Comment prépares-tu ton entretien d'embauche de demain ?"
+],
+"0c52e1c03834": [
+"m",
+"J'ai relu l'offre d'emploi et préparé trois exemples précis de projets que j'ai menés l'an dernier."
+],
+"c89660a202fa": [
+"w",
+"Tu viens faire l'épicerie avec moi après le travail ?"
+],
+"b7ef1fd2d872": [
+"m",
+"Oui, je veux juste passer au guichet automatique retirer un peu d'argent comptant avant."
+],
+"d8634d425a92": [
+"w",
+"Tu as réussi à dormir avec la chaleur qu'il fait cette semaine ?"
+],
+"8563eea5801b": [
+"m",
+"Difficilement ! Mon appartement est au dernier étage sous le toit et il n'y a pas de climatisation."
+],
+"c5d74056d217": [
+"m",
+"La clinique dentaire rappelle aux patients que toute annulation doit être signalée vingt-quatre heures à l'avance pour éviter des frais administratifs de trente dollars."
+],
+"304ae8f5259e": [
+"w",
+"T'as-tu déjà réservé les billets pour le spectacle de samedi ?"
+],
+"8537ad956a07": [
+"m",
+"Ben oui, je les ai pris hier soir ! J'ai même reçu la confirmation par courriel tout de suite."
+],
+"904933c49b6f": [
+"w",
+"Pendant les travaux de réfection du trottoir, les commerces de la rue Notre-Dame restent tous ouverts."
+],
+"54baca75b398": [
+"w",
+"Une passerelle en bois permet d'accéder facilement à chaque boutique."
+],
+"babc6f8334a3": [
+"w",
+"Tu préfères travailler le matin ou l'après-midi à la librairie ?"
+],
+"9a228368ad1d": [
+"m",
+"Le matin, sans hésiter : c'est calme, on range les nouveaux livres et on prépare les commandes avant l'arrivée du public."
+],
+"d43cff714612": [
+"m",
+"Alors, ton déménagement à Québec ?"
+],
+"8f6fbf3fdf41": [
+"w",
+"Tout s'est bien passé, sauf que le camion est arrivé avec deux heures de retard à cause du verglas sur l'autoroute."
+],
+"fef63b5aaa3e": [
+"m",
+"L'enquête municipale a recueilli mille deux cents réponses en ligne, dont soixante-quinze pour cent demandent davantage d'éclairage dans les parcs le soir."
+],
+"9d6ef1ff124c": [
+"w",
+"Excusez-moi, est-ce que je peux emprunter ce dictionnaire pour deux semaines ?"
+],
+"4f16e1b3eedf": [
+"m",
+"Les ouvrages de référence marqués d'une pastille rouge doivent être consultés sur place uniquement."
+],
+"936c1e689df0": [
+"w",
+"De nombreuses municipalités installent des bancs publics équipés d'accoudoirs centraux pour « moderniser » le mobilier urbain."
+],
+"e8fb6c002808": [
+"w",
+"Plusieurs associations soulignent toutefois que ces accoudoirs empêchent toute personne fatiguée de s'allonger et rendent l'espace moins accueillant pour les personnes vulnérables."
+],
+"42ffe1bf2c0d": [
+"w",
+"Pourquoi votre coopérative d'alimentation exige-t-elle deux heures de bénévolat par mois de ses membres ?"
+],
+"c3fd583fc2e7": [
+"m",
+"Cela réduit nos frais de fonctionnement et permet à chacun de comprendre d'où viennent les produits. Les membres se sentent copropriétaires, pas seulement clients."
+],
+"b9cce81dbc9b": [
+"m",
+"Tu as lu le rapport sur la qualité de l'air dans les bureaux ?"
+],
+"c05f4c8d2fe1": [
+"w",
+"Oui, l'entreprise se félicite d'avoir installé des plantes vertes partout, alors que le vrai problème vient du système de ventilation qui n'a pas été nettoyé depuis huit ans."
+],
+"285f86e0fcf8": [
+"w",
+"Une étude canadienne montre que les quartiers dotés de petites épiceries accessibles à pied affichent une fréquentation nettement plus élevée des personnes âgées, qui conservent ainsi une autonomie quotidienne plus longtemps."
+],
+"a829e7a1916f": [
+"m",
+"Le programme de covoiturage interurbain prévoit de réduire les émissions de gaz à effet de serre de dix-huit pour cent d'ici deux mille trente sur cet axe routier."
+],
+"452e26cb2df5": [
+"w",
+"Comment s'est passée la réunion de quartier sur le nouveau parc ?"
+],
+"f32263dff2ee": [
+"m",
+"Très animée ! Tout le monde voulait plus d'arbres et de calme, mais dès qu'on a parlé de retirer six places de stationnement, la moitié de la salle a protesté."
+],
+"1b487f9a42a1": [
+"w",
+"Vous voulez combien de billets de métro ?"
+],
+"8a668a7e0c60": [
+"m",
+"Dix, s'il vous plaît."
+],
+"1aac17dc9a5b": [
+"m",
+"Où est ton sac ?"
+],
+"eb2899a3acef": [
+"w",
+"Sur la table de la cuisine."
+],
+"8574e920172c": [
+"w",
+"Tu aimes quel sport ?"
+],
+"eee590c81201": [
+"m",
+"J'aime beaucoup nager à la piscine."
+],
+"f588dcb5a411": [
+"m",
+"Le train pour Montréal part à quelle heure ?"
+],
+"c590f6f46c97": [
+"w",
+"À quatorze heures quarante."
+],
+"c93a47aa7cdb": [
+"w",
+"Tu habites avec qui ?"
+],
+"e769e1a0c309": [
+"m",
+"Avec mon frère et notre chat."
+],
+"c34b58ddc936": [
+"m",
+"Quel jour sommes-nous aujourd'hui ?"
+],
+"533a6fbaae0d": [
+"w",
+"Le vingt-trois mars."
+],
+"17972f5e9de1": [
+"w",
+"Tu prends ton manteau ?"
+],
+"8040d5ef887b": [
+"m",
+"Oui, il fait froid ce matin."
+],
+"b64fb0d5db56": [
+"w",
+"Où achetez-vous vos légumes ?"
+],
+"0bde40a37391": [
+"m",
+"Au marché, près de la gare."
+],
+"b8cba32e6812": [
+"m",
+"Bonjour, je cherche une chambre d'hôtel pour deux nuits, vendredi et samedi."
+],
+"0e399de68e00": [
+"w",
+"Nous avons une chambre calme au troisième étage avec petit-déjeuner inclus."
+],
+"1244a08b00e5": [
+"m",
+"Le centre communautaire organise un marché de quartier tous les samedis de huit heures à treize heures, du mois de mai au mois d'octobre."
+],
+"6af660dc09ac": [
+"w",
+"Excusez-moi, ma carte de transport ne passe pas à la borne."
+],
+"f5a480c1ce3e": [
+"m",
+"Montrez-la-moi… Ah, elle est expirée depuis hier. Vous pouvez la recharger au guichet là-bas."
+],
+"a597e9b19999": [
+"w",
+"Tu as fini de magasiner pour ton nouveau manteau ?"
+],
+"943e133213d7": [
+"m",
+"Oui, j'en ai trouvé un très chaud en solde sur la rue Sainte-Catherine !"
+],
+"12dfd29e9b0a": [
+"w",
+"Tu prends encore du café à seize heures ?"
+],
+"71a058cb5854": [
+"m",
+"Non, sinon je n'arrive pas à dormir avant minuit. Je préfère une tisane à la menthe."
+],
+"82a8daff9e98": [
+"m",
+"Le stationnement coûte combien pour la journée ?"
+],
+"c3b121720d18": [
+"w",
+"Dix-huit dollars en semaine, et douze dollars la fin de semaine."
+],
+"a487e25f6cad": [
+"w",
+"En raison d'un tournage de film, le stationnement sera interdit sur la rue Saint-Paul demain de six heures à vingt heures."
+],
+"0044a15287a7": [
+"w",
+"Alors, ton nouvel appartement à Ottawa ?"
+],
+"929d658cbb23": [
+"m",
+"Il est très lumineux et proche du travail, mais comme il n'y a pas d'ascenseur au quatrième étage, monter les courses est sportif !"
+],
+"17cd872cc378": [
+"m",
+"Bonjour, je voudrais envoyer ce colis à Toronto par courrier rapide."
+],
+"871ff60dfb36": [
+"w",
+"D'accord. Avec le service express, il arrivera mercredi matin avant midi."
+],
+"d06b5d8e85d0": [
+"w",
+"Mesdames et messieurs, le train à destination de Québec partira voie quatre dans dix minutes."
+],
+"b03f6ab4cb8b": [
+"w",
+"Les voyageurs sont priés de se présenter sur le quai."
+],
+"de96d310e6ae": [
+"m",
+"Tu veux que je te prête une tuque pour marcher ? Il fait moins quinze !"
+],
+"258eec8e410a": [
+"w",
+"Oui merci, j'ai oublié mon bonnet à la maison."
+],
+"6c633a82c009": [
+"w",
+"Tu fais quoi dimanche après-midi ?"
+],
+"3dfba7eaed16": [
+"m",
+"Je vais aider mon cousin à peindre son salon, puis on commande une pizza."
+],
+"2e6925cd5cf9": [
+"w",
+"Il reste combien de places pour l'atelier de samedi ?"
+],
+"80e223b6112c": [
+"m",
+"Seulement trois places sur les quinze prévues."
+],
+"54e5d544b058": [
+"w",
+"Allô, c'est pour confirmer mon rendez-vous de demain chez le coiffeur."
+],
+"de95a88a70dd": [
+"m",
+"Oui, madame Tremblay, vous êtes bien inscrite à quatorze heures avec Marc."
+],
+"ec8fea167e9a": [
+"w",
+"Tu as réussi à joindre le service des impôts ?"
+],
+"afd217e17cbf": [
+"m",
+"Oui, après quarante minutes d'attente ! Heureusement, l'agent était très patient et il a réglé mon dossier en cinq minutes."
+],
+"edd18fe8a8a3": [
+"w",
+"Vous ne prenez pas votre voiture pour aller au centre-ville ce soir ?"
+],
+"5aeab35af82e": [
+"m",
+"Jamais les soirs de match ! Entre les rues bloquées et les stationnements à trente dollars, le métro est deux fois plus simple."
+],
+"7a7a8240c0e7": [
+"w",
+"Avis aux usagers : la bibliothèque propose désormais un service de prêt de tablettes numériques pour les personnes qui suivent des ateliers informatiques sur place."
+],
+"90234a145f14": [
+"w",
+"Il suffit de présenter sa carte de membre."
+],
+"8a2943c9eed1": [
+"w",
+"La ville a planté deux mille quatre cents arbres dans les rues l'an dernier et prévoit d'en ajouter trois mille cette année, surtout dans les quartiers les moins ombragés."
+],
+"9d55d61e5de8": [
+"m",
+"Tu as déjà testé le nouveau système de vélos en libre-service ?"
+],
+"0d6ceaf8ba68": [
+"w",
+"Oui, c'est pratique pour les trajets courts, mais il manque souvent des bornes libres près de la gare le matin pour déposer le vélo."
+],
+"40983e72ec59": [
+"w",
+"On commande quelque chose pour le dîner ?"
+],
+"f88b350c1a2d": [
+"m",
+"Non, j'ai apporté mon lunch dans un plat en verre, je vais juste le réchauffer au micro-ondes."
+],
+"6a34df1707e4": [
+"m",
+"Alors, ton nouvel appartement au bord de la rivière ?"
+],
+"ca669b5f7317": [
+"w",
+"La vue est superbe en été, c'est vrai. Mais l'hiver, le vent qui traverse les vieilles fenêtres fait monter la facture d'électricité."
+],
+"7c2e6c29db64": [
+"m",
+"Les inscriptions aux camps de jour municipaux débuteront le quinze mars à neuf heures en ligne."
+],
+"18aa06054f4c": [
+"m",
+"Les familles résidentes bénéficient d'une priorité de quarante-huit heures avant l'ouverture aux non-résidents."
+],
+"3434a6852675": [
+"w",
+"T'as-tu pensé à sortir le bac de recyclage ? Le camion passe tôt demain !"
+],
+"04b6106f1656": [
+"m",
+"Oui, je l'ai mis au bord du trottoir juste avant de rentrer."
+],
+"a544bcdbd131": [
+"w",
+"Pour encourager les déplacements à pied, plusieurs écoles créent des « rues scolaires » : la circulation automobile est bloquée devant l'entrée pendant vingt minutes matin et soir."
+],
+"a02c5940fabd": [
+"w",
+"Tu continues le bénévolat au refuge animalier ?"
+],
+"9d42e19cea25": [
+"m",
+"Oui, j'y vais tous les samedis matin pour promener les chiens et nettoyer les enclos. Ça me vide la tête après ma semaine de bureau."
+],
+"23b219c85e34": [
+"w",
+"Tu as fini ton rapport pour lundi ?"
+],
+"d401c059a33c": [
+"m",
+"Presque, mais mon ordinateur a redémarré tout seul avant que j'enregistre les deux dernières pages… Je dois tout retaper."
+],
+"51f169f385a2": [
+"m",
+"Le nouveau traversier électrique peut transporter jusqu'à trois cents passagers et consomme soixante pour cent d'énergie en moins que l'ancien modèle."
+],
+"367a97ab9526": [
+"w",
+"Bonjour, je voudrais échanger ce chandail, c'était un cadeau et il est trop grand."
+],
+"a886bfce979c": [
+"m",
+"Avez-vous le reçu-cadeau ? Sans reçu, nous pouvons seulement vous offrir un échange au prix le plus bas des trente derniers jours."
+],
+"11880151107a": [
+"m",
+"De nombreuses entreprises affichent fièrement des « semaines de bien-être » avec cours de yoga à midi."
+],
+"8a62e0e468d9": [
+"m",
+"Pourtant, les syndicats rappellent que le bien-être au travail dépend d'abord d'une charge réaliste et d'horaires prévisibles plutôt que d'activités ponctuelles."
+],
+"facdd3978332": [
+"w",
+"Votre ville a transformé un ancien terrain industriel en marais filtrant plutôt qu'en parc gazonné classique. Pourquoi ?"
+],
+"b8baccb1dbee": [
+"m",
+"Parce qu'en plus d'offrir un sentier agréable aux citoyens, ce marais absorbe les fortes pluies d'orage et évite d'inonder les sous-sols du quartier."
+],
+"e5f965dc8d3e": [
+"m",
+"Tu as assisté à la conférence sur l'intelligence artificielle à l'école ?"
+],
+"ed32342420ce": [
+"w",
+"Oui, le conférencier a passé une heure à promettre des miracles techniques, sans jamais répondre aux questions des enseignants sur le temps de préparation supplémentaire."
+],
+"31fc388b6e7a": [
+"m",
+"Une enquête montre que les consommateurs qui réparent leurs appareils électroménagers renoncent surtout à cause du prix des pièces détachées, souvent proche de celui d'un appareil neuf."
+],
+"28574e143daf": [
+"m",
+"Selon l'observatoire régional, les inscriptions aux cours de français pour adultes ont progressé de vingt-quatre pour cent en deux ans, principalement dans les cours du soir."
+],
+"6668af3f32d1": [
+"m",
+"Comment s'est passée la mise en place du nouveau portail en ligne pour les citoyens ?"
+],
+"aacfbc5e9a0b": [
+"w",
+"On a fermé le guichet téléphonique en pensant que tout le monde utiliserait le site web. Résultat : l'accueil physique est saturé par les personnes qui n'ont pas d'ordinateur ou qui bloquent sur un formulaire."
+],
+"87641d72516d": [
+"m",
+"Vous prenez combien de bouteilles d'eau ?"
+],
+"e11c7f57301a": [
+"w",
+"Trois, s'il vous plaît."
+],
+"81f5262f4607": [
+"w",
+"Où est ta sœur ce matin ?"
+],
+"eb129c73948e": [
+"m",
+"Elle est au bureau de poste pour envoyer un colis."
+],
+"c7ae78fbc99c": [
+"w",
+"Tu fais quoi dimanche ?"
+],
+"7cafc8ac7def": [
+"m",
+"Je fais du vélo le long du canal."
+],
+"e0715f72d6c1": [
+"w",
+"La boulangerie ferme à quelle heure ?"
+],
+"83ee87d52b78": [
+"m",
+"À dix-huit heures trente."
+],
+"c15e096daf24": [
+"w",
+"Qu'est-ce que tu manges à midi ?"
+],
+"906f2bfbcee1": [
+"m",
+"Une soupe chaude et un petit sandwich."
+],
+"ba38ca754168": [
+"m",
+"Ton appartement est à quel étage ?"
+],
+"1ab885dfc73c": [
+"w",
+"Au cinquième étage."
+],
+"d13e25453c44": [
+"w",
+"Comment vas-tu au travail ?"
+],
+"bd365ec6e319": [
+"m",
+"À pied, j'habite à dix minutes."
+],
+"c1fbbf7db4a9": [
+"w",
+"Il fait beau aujourd'hui !"
+],
+"ee38810d5db5": [
+"m",
+"Oui, il y a un grand soleil et pas un nuage."
+],
+"3463fc772fef": [
+"w",
+"Allô Paul, on se voit toujours demain à dix heures ?"
+],
+"488a9b84c36f": [
+"m",
+"Oui, mais j'ai un appel à neuf heures et demie, donc disons dix heures et quart devant le café."
+],
+"1a8e06a5c27c": [
+"m",
+"La patinoire extérieure est ouverte tous les jours de dix heures à vingt et une heures. La location de patins coûte huit dollars."
+],
+"5a8eb31971ff": [
+"m",
+"Excusez-moi, est-ce que je peux payer par carte ici ?"
+],
+"d4d91b87f297": [
+"w",
+"Désolé, notre terminal est en panne aujourd'hui, nous acceptons seulement l'argent comptant."
+],
+"acd524b054e5": [
+"m",
+"Tu as déjà préparé ton souper pour ce soir ?"
+],
+"6d1855aea00d": [
+"w",
+"Pas encore, je vais faire des pâtes avec une sauce aux tomates et du basilic."
+],
+"a0a449a37709": [
+"w",
+"Tu viens au concert avec nous vendredi soir ?"
+],
+"db410e9cd87f": [
+"m",
+"Je ne peux pas, je garde mes deux neveux pendant que ma sœur travaille."
+],
+"bb724a3506e9": [
+"w",
+"Combien coûte l'abonnement mensuel au transport en commun ?"
+],
+"5dd3c137e16c": [
+"m",
+"Cent dollars pour le tarif normal, ou soixante dollars pour les étudiants."
+],
+"da7a30022bf7": [
+"m",
+"En raison des vents forts, les traversées en bateau vers l'île sont suspendues jusqu'à quinze heures cet après-midi."
+],
+"97292282a95c": [
+"w",
+"Comment s'est passée ta visite de l'appartement hier ?"
+],
+"e6203b74c742": [
+"m",
+"L'immeuble est joli et le loyer est correct, mais le salon n'a aucune fenêtre… c'était vraiment sombre."
+],
+"460879b5bcc4": [
+"m",
+"Bonjour, j'aimerais renouveler ma carte de bibliothèque."
+],
+"d886ec1ca825": [
+"w",
+"Bien sûr. Avez-vous une facture récente avec votre adresse actuelle ?"
+],
+"35493e60e1aa": [
+"m",
+"Attention s'il vous plaît : le musée fermera ses portes dans vingt minutes."
+],
+"ab8da84276df": [
+"m",
+"Les expositions rouvriront demain matin à neuf heures trente."
+],
+"2dbbc9b5044e": [
+"m",
+"Tu veux un breuvage chaud après cette marche dans la neige ?"
+],
+"13002f52e8f3": [
+"w",
+"Oh oui, un chocolat chaud, merci !"
+],
+"ca93073b5055": [
+"w",
+"Tu pars comment à Toronto vendredi ?"
+],
+"aab3ed11bcab": [
+"m",
+"En train le matin tôt. C'est plus cher que l'autobus, mais je peux lire et marcher un peu pendant le trajet."
+],
+"f09635be7a71": [
+"w",
+"Vous restez combien de semaines à Montréal ?"
+],
+"b923535511ee": [
+"m",
+"Six semaines pour mon stage, puis je rentre début août."
+],
+"851210313979": [
+"w",
+"Allô, j'ai laissé mon parapluie rouge dans la salle d'attente ce matin."
+],
+"b91d6d496e56": [
+"m",
+"Un instant, je regarde… Oui, nous l'avons mis de côté à l'accueil !"
+],
+"07f8ed6600de": [
+"w",
+"Tu as réussi à prendre rendez-vous pour ton renouvellement de permis ?"
+],
+"8ddfd8f5c182": [
+"m",
+"Oui, mais il fallait apporter l'ancien permis, deux pièces d'identité et la confirmation imprimée du rendez-vous."
+],
+"39c757314ca1": [
+"w",
+"Tu as aimé le nouveau restaurant du quartier ?"
+],
+"3830c9cd09b7": [
+"m",
+"Les plats étaient délicieux, vraiment. Mais les tables sont tellement serrées qu'on entend toute la conversation des voisins."
+],
+"95ef00dc579f": [
+"w",
+"La municipalité lance une application simple pour signaler un nid-de-poule, un lampadaire cassé ou un arbre tombé en prenant une photo géolocalisée."
+],
+"fcb8375ea715": [
+"w",
+"Le programme d'aide à l'isolation des logements anciens finance jusqu'à quarante pour cent des travaux, dans la limite de trois mille cinq cents dollars par foyer."
+],
+"6dea0549b5bb": [
+"w",
+"Comment t'organises-tu pour réviser ton examen de français ?"
+],
+"a6219831eac4": [
+"m",
+"Je fais vingt minutes de vocabulaire le matin dans le métro, et j'écoute un balado pendant ma marche du soir."
+],
+"804c1714afa3": [
+"w",
+"Tu veux qu'on prenne un café ou qu'on jase un peu dehors ?"
+],
+"232c37ce0182": [
+"m",
+"On peut jaser sur le banc au soleil, j'ai besoin d'air frais."
+],
+"b5c28d3cfe89": [
+"m",
+"Alors, ton nouvel horaire de quatre jours par semaine ?"
+],
+"b93a586594d8": [
+"w",
+"J'adore avoir mon vendredi libre ! Le seul hic, c'est que mes journées de dix heures me laissent zéro énergie le soir en semaine."
+],
+"35532761a12a": [
+"m",
+"Les vélos sont acceptés dans les rames de métro en dehors des heures de pointe, soit entre dix heures et quinze heures, puis après dix-neuf heures."
+],
+"3bf869e1e9ac": [
+"w",
+"T'as-tu déjà reçu une réponse pour le logement sur le Plateau ?"
+],
+"40abc89c4f2e": [
+"m",
+"Pas encore, le propriétaire rencontre trois autres candidats ce soir et il appelle demain matin."
+],
+"eef305ca584c": [
+"w",
+"Pour éviter le gaspillage, les boulangeries partenaires proposent des paniers surprises à moitié prix trente minutes avant la fermeture."
+],
+"6c20fefad8a5": [
+"w",
+"Tu vas garder ton ancien téléphone encore longtemps ?"
+],
+"957e6b6ac2b3": [
+"m",
+"Tant que la batterie tient une journée ! J'ai juste fait changer l'écran fissuré au lieu d'acheter un modèle neuf à mille dollars."
+],
+"3d22f559ffcb": [
+"m",
+"Tu as réussi à traverser le pont ce matin ?"
+],
+"97d5a5014a80": [
+"w",
+"Oui, mais il m'a fallu cinquante minutes au lieu de quinze parce qu'une voie était fermée pour enlever la glace."
+],
+"90941748fbe7": [
+"w",
+"La nouvelle ligne de train léger desservira dix-huit stations sur vingt-deux kilomètres, avec un départ prévu toutes les six minutes aux heures de pointe."
+],
+"658f7bae9ab5": [
+"w",
+"Bonjour, est-ce que cette clinique prend de nouveaux patients sans médecin de famille ?"
+],
+"d9ca2b4296c3": [
+"m",
+"Pour le moment, nous inscrivons uniquement les habitants du quartier sur notre liste d'attente en ligne."
+],
+"40a27fd42012": [
+"w",
+"On promet régulièrement que chaque nouvel outil numérique fera « gagner du temps » aux équipes."
+],
+"a4dd2dff74a6": [
+"w",
+"Or, lorsque chaque service adopte une plateforme différente sans coordination, les employés passent autant de temps à copier des informations d'un système à l'autre qu'à accomplir leur vrai travail."
+],
+"1defbdee66d2": [
+"w",
+"Pourquoi votre ville a-t-elle planté des haies d'arbustes le long des rues au lieu de simples bandes de gazon ?"
+],
+"97147c08b0d2": [
+"m",
+"Le gazon exige des tontes constantes et sèche vite en juillet. Les arbustes locaux retiennent mieux l'eau de pluie, abritent les oiseaux et demandent beaucoup moins d'entretien."
+],
+"dcfed3421e0e": [
+"m",
+"Tu as lu le communiqué de l'entreprise sur la « flexibilité des horaires » ?"
+],
+"ee1c2027ec40": [
+"w",
+"Oui… Ils parlent beaucoup de liberté, mais en petits caractères on découvre qu'il faut rester joignable de huit heures à vingt heures en échange."
+],
+"077e24cd4b81": [
+"m",
+"Une étude menée dans trois villes montre que le simple fait d'afficher le temps de marche réel entre deux stations de métro incite de nombreux voyageurs à marcher plutôt qu'à attendre une correspondance."
+],
+"b087bcd6a68b": [
+"m",
+"Selon le bilan annuel, soixante-trois pour cent des ménages du quartier utilisent désormais le bac brun pour composter leurs restes alimentaires, contre quarante-cinq pour cent il y a trois ans."
+],
+"1520b678a1fa": [
+"w",
+"Alors, la nouvelle politique de « réunions de quinze minutes » dans votre département ?"
+],
+"bd757c9398d1": [
+"m",
+"Sur le papier, c'est génial. En réalité, comme on n'a pas le temps de trancher les sujets complexes, on ajoute trois autres réunions dans la semaine pour finir la discussion."
+],
+"b8860be89605": [
+"m",
+"Vous avez combien de valises ?"
+],
+"1fbd5e5a17a0": [
+"w",
+"Deux grandes valises et un petit sac."
+],
+"603ac44b0e59": [
+"m",
+"Où vas-tu après le travail ?"
+],
+"c7073ca8a5b0": [
+"w",
+"Je vais chez le dentiste à dix-sept heures."
+],
+"691cd3ca6868": [
+"w",
+"Tu aimes lire quoi le soir ?"
+],
+"7540c4ae33e6": [
+"m",
+"Des romans policiers, c'est passionnant."
+],
+"c744e62e570f": [
+"w",
+"L'épicerie ouvre à quelle heure demain ?"
+],
+"db55cef75308": [
+"m",
+"À huit heures trente."
+],
+"537cb8303744": [
+"w",
+"Avec qui pars-tu en vacances ?"
+],
+"7599746b8645": [
+"m",
+"Avec mes parents et ma petite sœur."
+],
+"df70ac33e065": [
+"m",
+"Votre cours de danse dure combien de minutes ?"
+],
+"d329445492e2": [
+"w",
+"Quarante-cinq minutes."
+],
+"35c6d1909738": [
+"m",
+"Qu'est-ce que tu cherches dans ton sac ?"
+],
+"874f7e615054": [
+"w",
+"Mes clés de maison, je ne les trouve pas !"
+],
+"f9702f1f3a3e": [
+"w",
+"Il fait bon dans le jardin !"
+],
+"f90cb6c7520d": [
+"m",
+"Oui, on peut déjeuner dehors sur l'herbe."
+],
+"0cae738f37f4": [
+"w",
+"Bonjour, j'ai réservé une salle de réunion pour jeudi matin au nom de Martin."
+],
+"3ab83a4c86bb": [
+"m",
+"Oui, vous avez la salle B au deuxième étage, de neuf heures à midi."
+],
+"06ced138d954": [
+"m",
+"Le salon de l'emploi aura lieu jeudi et vendredi, de neuf heures à dix-sept heures. Plus de quarante entreprises locales seront présentes."
+],
+"651e47e8e0bd": [
+"m",
+"Allô, c'est pour savoir si vous avez encore des bottes d'hiver taille quarante-deux en magasin."
+],
+"d98b136ce29e": [
+"w",
+"Un instant, je vérifie en réserve… Oui, il nous en reste une paire noire."
+],
+"4f72800f3e3b": [
+"w",
+"Tu as besoin d'aide pour transporter tes boîtes dans le coffre ?"
+],
+"88c7aa5d0fc5": [
+"m",
+"Oui merci, elles sont pleines de livres et c'est vraiment lourd !"
+],
+"1e00300d05cc": [
+"w",
+"Tu prends encore du sucre dans ton thé ?"
+],
+"4705e25fc1bf": [
+"m",
+"Non, j'ai arrêté le mois dernier. Au début c'était bizarre, mais maintenant je préfère le goût naturel."
+],
+"4c55833f2dba": [
+"m",
+"Le billet de musée coûte combien pour une famille ?"
+],
+"32aadeb00eac": [
+"w",
+"Trente-six dollars pour deux adultes et deux enfants, au lieu de quarante-quatre dollars séparément."
+],
+"d0eefa3bf852": [
+"w",
+"En raison d'une fuite d'eau, l'avenue du Parc est bloquée entre la rue Laurier et la rue Bernard. Les autobus sont déviés par la rue voisine."
+],
+"e602ac772ba5": [
+"w",
+"Alors, ton premier cours de natation ?"
+],
+"4d8e350f8b3a": [
+"m",
+"Le moniteur est super patient, mais l'eau du bassin était glacée ! J'ai grelotté pendant quarante-cinq minutes."
+],
+"43ac51be97e7": [
+"m",
+"Excusez-moi, je dois envoyer ce document urgent avant midi. Où est le bureau de poste le plus proche ?"
+],
+"3bdf06238ee8": [
+"w",
+"Sortez à droite, traversez la rue et c'est juste en face de la banque."
+],
+"56b23056e3c3": [
+"w",
+"Chers passagers, notre train va bientôt arriver en gare d'Ottawa."
+],
+"db2f3df1d6b8": [
+"w",
+"Vérifiez que vous n'oubliez aucun bagage dans les filets au-dessus de vos sièges."
+],
+"d8a2fe466c51": [
+"m",
+"Tu as mis tes mitaines ? Il fait moins vingt ce matin !"
+],
+"fc3699ffa8f6": [
+"w",
+"Oui, elles sont bien plus chaudes que mes gants fins."
+],
+"8fb94392d424": [
+"m",
+"Qu'est-ce que tu prévois pour la fin de semaine ?"
+],
+"8a7425151094": [
+"w",
+"Samedi je fais du ménage et dimanche je vais cueillir des pommes avec des amis à la campagne."
+],
+"be3347cb5f1c": [
+"w",
+"Tu as combien de jours de vacances cet été ?"
+],
+"3e3977944d76": [
+"m",
+"Quinze jours en juillet et cinq jours en septembre."
+],
+"7de3023a7317": [
+"m",
+"Allô, j'appelle pour déplacer mon rendez-vous de vendredi à dix heures."
+],
+"686fd37a320b": [
+"w",
+"Pas de problème. Nous avons une place libre mardi prochain à quatorze heures trente, ça vous convient ?"
+],
+"cb6e5e5cb0c2": [
+"m",
+"Oui, parfait !"
+],
+"f42f706b8b94": [
+"m",
+"Tu as finalement trouvé un logement pour septembre ?"
+],
+"f8835d5f4099": [
+"w",
+"Oui, un trois et demi lumineux près du métro Verdun. Le chauffage est inclus, mais l'électricité reste à ma charge."
+],
+"289998946bb4": [
+"w",
+"Tu as lu les avis en ligne avant de choisir ce réparateur ?"
+],
+"e0e208ca33b5": [
+"m",
+"Oui, et j'aurais dû me méfier : les dix commentaires cinq étoiles étaient écrits exactement dans le même style, presque mot pour mot."
+],
+"2ca21bf8a3a9": [
+"m",
+"Pour soutenir les commerces locaux durant l'hiver, la ville offre deux heures de stationnement gratuit dans les rues commerçantes chaque samedi de décembre."
+],
+"abaa99e1b173": [
+"w",
+"Le nouveau programme de covoiturage scolaire rassemble déjà huit cents familles réparties dans douze écoles primaires de la région."
+],
+"e4a3802f4060": [
+"w",
+"Comment fais-tu pour ne rien oublier quand tu voyages ?"
+],
+"12d0be7a6ddd": [
+"m",
+"J'ai une liste enregistrée sur mon téléphone que je réutilise chaque fois, au lieu de tout réécrire la veille du départ."
+],
+"aae164687eb9": [
+"w",
+"On prend une petite pause ? Je vais chercher deux cafés."
+],
+"31eddcde86f1": [
+"m",
+"Bonne idée, j'en ai plein mon casque de ce dossier depuis ce matin !"
+],
+"4806fd4c76fe": [
+"w",
+"Tu vas renouveler ton abonnement à la salle de sport ?"
+],
+"f6eeec65e23b": [
+"m",
+"Franchement non. J'y suis allé quatre fois en six mois… À ce prix-là, marcher dehors et faire des exercices chez moi revient bien moins cher."
+],
+"8e881b716d70": [
+"w",
+"Les candidats à l'examen doivent se présenter trente minutes avant le début de l'épreuve avec leur convocation et une pièce d'identité valide. Aucun téléphone n'est toléré dans la salle."
+],
+"e98ff590f8a9": [
+"w",
+"T'as-tu vu si le colis est arrivé devant la porte ?"
+],
+"94f278c5291b": [
+"m",
+"Attends deux secondes, je regarde par la fenêtre… Ah oui, le livreur vient juste de le déposer !"
+],
+"560885dc5117": [
+"w",
+"Dès ce mois-ci, les bibliothèques municipales suppriment les amendes de retard pour les livres jeunesse afin que toutes les familles continuent d'emprunter sans crainte."
+],
+"2e6ce9299df7": [
+"w",
+"Tu préfères habiter en banlieue ou en ville ?"
+],
+"3171e7ab5081": [
+"m",
+"En ville, même si mon appartement est plus petit. Pouvoir faire mes courses et aller chez le médecin à pied change tout au quotidien."
+],
+"de0c699f01e0": [
+"w",
+"Tu as réussi à joindre le propriétaire pour la fuite sous l'évier ?"
+],
+"7465bd036b92": [
+"m",
+"Oui, mais il m'a répondu qu'il était en voyage et qu'il verrait ça « à son retour dans dix jours »… en attendant, j'ai mis une bassine !"
+],
+"874d058830af": [
+"m",
+"Le festival du film documentaire présentera quarante-cinq œuvres venues de dix-huit pays, avec vingt séances gratuites en plein air."
+],
+"a0893f13c227": [
+"w",
+"Excusez-moi, est-ce que ce billet d'autobus est valable aussi pour le métro ?"
+],
+"53c25cba4f75": [
+"m",
+"Oui, pendant cent vingt minutes à partir de la première validation, dans le même sens ou en correspondance."
+],
+"2e4ae46f1449": [
+"m",
+"Plusieurs entreprises vantent leur politique de « congés illimités » comme un avantage exceptionnel."
+],
+"01684fa960c0": [
+"m",
+"Toutefois, des études montrent que sans un minimum clairement encouragé, les employés osent souvent prendre moins de vacances que dans un système classique, par peur d'être mal vus."
+],
+"b007931134f2": [
+"w",
+"Votre municipalité a créé des ruelles vertes avec des bacs à fleurs et des tables communes. Quel bilan après trois ans ?"
+],
+"759da559c090": [
+"m",
+"Au-delà de la fraîcheur l'été, les voisins se connaissent enfin par leur prénom. Quand une personne âgée a besoin d'aide pour pelleter, quelqu'un s'en occupe naturellement."
+],
+"e4050fbc0704": [
+"m",
+"Tu as lu le nouveau guide d'accueil de l'entreprise ?"
+],
+"bb25c886d99c": [
+"w",
+"Oui, cinquante pages de grandes valeurs inspirantes, mais il faut chercher à la page quarante-huit pour savoir comment déclarer ses heures supplémentaires ou poser un congé maladie."
+],
+"e3868c7cf364": [
+"w",
+"Les chercheurs constatent que l'éclairage nocturne trop intense des enseignes commerciales perturbe non seulement le sommeil des riverains, mais désoriente aussi les oiseaux migrateurs au printemps et à l'automne."
+],
+"f830897aa089": [
+"m",
+"D'après le rapport sur l'éducation, quatre-vingt-deux pour cent des diplômés de ce programme technique trouvent un emploi dans leur domaine dans les six mois suivant la fin de leurs études."
+],
+"884bd6379ac2": [
+"w",
+"Alors, la nouvelle plateforme citoyenne pour voter sur les projets du quartier ?"
+],
+"045a5e21d7d1": [
+"m",
+"L'idée est belle, mais il faut créer un compte en dix étapes, valider deux codes et lire des fiches techniques de quinze pages. Seuls les retraités les plus patients vont jusqu'au bout."
+],
+"f14a33866473": [
+"m",
+"Vous avez quel âge ?"
+],
+"819436381cfb": [
+"w",
+"J'ai trente-quatre ans."
+],
+"705095d023f7": [
+"w",
+"Où sont les toilettes, s'il vous plaît ?"
+],
+"79e03842b556": [
+"m",
+"Au fond, à droite."
+],
+"1bf1f3f9cb11": [
+"m",
+"Qu'est-ce que vous aimez faire le week-end ?"
+],
+"90a3faf29e8a": [
+"w",
+"J'aime nager à la piscine."
+],
+"386970b4b3a1": [
+"w",
+"L'autobus passe à quelle heure ?"
+],
+"a6237ab8a593": [
+"m",
+"À six heures vingt."
+],
+"8ab74459b552": [
+"m",
+"Bonjour, je cherche un pantalon noir, taille moyenne."
+],
+"0c9e6a05ef5c": [
+"w",
+"Désolée, en noir, il ne reste que de petites tailles. En bleu, j'ai votre taille."
+],
+"a1eab8c287b8": [
+"w",
+"Bonjour, vous êtes bien chez le dentiste Roy."
+],
+"d29fc2c33172": [
+"w",
+"Nos bureaux sont fermés pour les vacances jusqu'au quatre janvier."
+],
+"2ee672e0a690": [
+"w",
+"En cas d'urgence, composez le huit, un, un."
+],
+"c6cc53e5146c": [
+"m",
+"Le billet pour Québec coûte combien ?"
+],
+"566fd7e9f61e": [
+"w",
+"L'aller simple, quarante-deux dollars. L'aller-retour, soixante-quinze."
+],
+"5f5ecc2f1212": [
+"w",
+"Tu fais quoi ce soir ?"
+],
+"8b4e2a52ca75": [
+"m",
+"Je vais chez ma sœur. C'est son anniversaire et on lui prépare une surprise."
+],
+"e2d7095716b7": [
+"m",
+"Bonjour, j'appelle parce que mon chauffage ne fonctionne plus."
+],
+"8b2fae0811f0": [
+"w",
+"D'accord, je vous envoie quelqu'un demain matin, entre huit heures et midi."
+],
+"faccc399bd3d": [
+"m",
+"Encore des pâtes ? On en a mangé hier et avant-hier !"
+],
+"329e8e441224": [
+"w",
+"Désolé, c'est tout ce qui reste dans le frigo."
+],
+"cf6f27ef448a": [
+"m",
+"Bonjour, je voudrais m'inscrire au cours de natation pour adultes."
+],
+"df99656a13d4": [
+"w",
+"Il y a deux groupes : le mardi soir pour les débutants, et le jeudi soir pour les nageurs avancés."
+],
+"df5daaef768f": [
+"m",
+"Je ne sais pas nager du tout."
+],
+"3c7f357f1180": [
+"w",
+"Alors, ce sera le mardi."
+],
+"3c1a09e149cb": [
+"m",
+"Votre attention, s'il vous plaît."
+],
+"85141ef96838": [
+"m",
+"Un enfant de cinq ans, prénommé Lucas, attend ses parents au comptoir d'information, au rez-de-chaussée, près de l'entrée principale."
+],
+"193c72539469": [
+"w",
+"Tu vas à Toronto en train ou en avion ?"
+],
+"2569513328d3": [
+"m",
+"En train. C'est plus long, mais je peux travailler pendant le trajet, et la gare est au centre-ville."
+],
+"b6bad20dc02a": [
+"w",
+"Le Festival d'été commence le jeudi dix juillet et se termine le dimanche vingt juillet."
+],
+"e0883a20635f": [
+"w",
+"Le passeport pour tous les spectacles coûte cent quinze dollars s'il est acheté avant le premier juin."
+],
+"095f53c82954": [
+"w",
+"Ton nouveau colocataire, ça va ?"
+],
+"385d6bd25745": [
+"m",
+"Il est gentil… mais il ne fait jamais la vaisselle et il met de la musique à minuit."
+],
+"518aae971540": [
+"w",
+"Tu lui en as parlé ?"
+],
+"2f9787d5d52b": [
+"m",
+"Pas encore. Je n'aime pas les conflits."
+],
+"80451a2a29f9": [
+"w",
+"Il faut que je magasine un cadeau pour ma mère."
+],
+"757f2261d696": [
+"m",
+"Va au centre d'achats, il y a des soldes cette semaine."
+],
+"5609da332582": [
+"w",
+"Le médecin t'a dit quoi ?"
+],
+"60ced5ffd5db": [
+"m",
+"Rien de grave. Je dois me reposer quelques jours et boire beaucoup d'eau. Je reprends le travail lundi."
+],
+"48ae766990e6": [
+"w",
+"Bonjour, ici Nathalie, de l'agence Voyages Soleil."
+],
+"e6b192cc044a": [
+"w",
+"Je vous appelle pour confirmer votre départ pour Cuba le quinze mars."
+],
+"c9852209388c": [
+"w",
+"Il manque seulement une copie de votre passeport."
+],
+"b3096c94bd29": [
+"w",
+"Pourriez-vous nous l'envoyer par courriel cette semaine ?"
+],
+"a7866663ba78": [
+"w",
+"Coudonc, t'es où ? Ça fait vingt minutes que je t'attends !"
+],
+"c2d9eab68045": [
+"m",
+"Excuse-moi, je suis pogné dans le trafic sur le pont."
+],
+"e61f579faf99": [
+"w",
+"Le gouvernement a annoncé hier une aide de cinq cents dollars pour l'achat d'un vélo électrique."
+],
+"719e828377c7": [
+"w",
+"Une bonne nouvelle, selon les cyclistes."
+],
+"8194cdee1ed0": [
+"w",
+"Mais certains experts rappellent qu'une subvention ne sert pas à grand-chose si les pistes cyclables restent rares et dangereuses."
+],
+"bc73e8615f83": [
+"m",
+"Docteure, est-ce qu'on manque vraiment de médecins de famille au Québec ?"
+],
+"a8812e2f48cc": [
+"w",
+"Oui, c'est réel. Mais une partie de la solution, c'est de mieux utiliser les autres professionnels : les infirmières praticiennes et les pharmaciens peuvent prendre en charge beaucoup de cas simples."
+],
+"e77fc054693c": [
+"w",
+"Votre entreprise a adopté la semaine de quatre jours il y a un an. Quel bilan ?"
+],
+"14749a087742": [
+"m",
+"Globalement positif. Les absences ont diminué de moitié. Le seul vrai problème, c'est le service à la clientèle le vendredi : on a dû organiser une rotation."
+],
+"6e3ea6a5186a": [
+"w",
+"Tu as lu le rapport de Julien ?"
+],
+"1b779ca6a0fc": [
+"m",
+"Oui. Disons qu'il a beaucoup de pages."
+],
+"127f652a0c28": [
+"w",
+"Mais le contenu ?"
+],
+"49c871c2132b": [
+"m",
+"Justement, c'est la question que je me pose."
+],
+"8777ce8b7832": [
+"w",
+"Depuis le début de l'hiver, les refuges pour personnes en situation d'itinérance débordent."
+],
+"20398b86a953": [
+"w",
+"Les organismes demandent l'ouverture de haltes-chaleur supplémentaires et lancent un appel aux bénévoles."
+],
+"9dbd05ea05cd": [
+"w",
+"Le musée prolonge son exposition sur les Premières Nations jusqu'au trente septembre, en raison de son succès."
+],
+"3c13af3a2cb2": [
+"w",
+"Plus de cent mille personnes l'ont déjà visitée."
+],
+"f3c1c08b14c5": [
+"w",
+"L'entrée sera gratuite le premier dimanche de chaque mois."
+],
+"989668fbb5f5": [
+"w",
+"Le projet de tour de trente étages, vous êtes pour ou contre ?"
+],
+"89be48efe7b0": [
+"m",
+"Je ne suis pas contre la densité, au contraire. Mais construire ça à côté d'une école primaire, sans parler de la circulation… Le projet mérite au minimum d'être revu."
+],
+"021b0d756d10": [
+"m",
+"Rappel aux locataires : selon le règlement de l'immeuble, le propriétaire doit vous avertir au moins vingt-quatre heures à l'avance avant d'entrer dans votre logement, sauf en cas d'urgence."
+],
+"5588f41b32d2": [
+"w",
+"Alors, cette conférence ?"
+],
+"8ffe3d461eef": [
+"m",
+"L'orateur était brillant, vraiment. Dommage qu'il ait parlé quarante minutes de plus que prévu : la moitié de la salle était partie à la fin."
+],
+"0bbce40aa3a3": [
+"m",
+"Dans notre région, le taux de chômage est passé de six virgule deux pour cent en janvier à cinq virgule huit pour cent en juin."
+],
+"c5b4aeee56c1": [
+"m",
+"Une baisse modeste, mais la plus forte des trois dernières années."
+],
+"88fb54299bd9": [
+"m",
+"On présente souvent l'intelligence artificielle comme une menace pour l'emploi."
+],
+"0bcfbe284af9": [
+"m",
+"Le constat mérite d'être nuancé : si certaines tâches disparaissent, d'autres apparaissent, souvent plus qualifiées."
+],
+"d50d8cacd942": [
+"m",
+"Le véritable enjeu n'est donc pas tant le nombre d'emplois que la capacité des travailleurs à se former à temps."
+],
+"7860c752df11": [
+"m",
+"Votre dernier roman se passe dans un petit village de la Gaspésie. Pourquoi ce choix ?"
+],
+"41fa1ce83a14": [
+"w",
+"Je voulais montrer que les grandes questions — l'exil, la mémoire, la transmission — ne sont pas réservées aux grandes villes. Au fond, un village, c'est le monde en miniature."
+],
+"c9d1e8fdd722": [
+"w",
+"Le ministre affirme que la réforme sera neutre pour les contribuables."
+],
+"4d326dadc67a": [
+"m",
+"Neutre, oui… à condition de ne pas compter les nouveaux frais d'inscription, ni la hausse des tarifs de stationnement. Mais à part ça, effectivement, rien ne change."
+],
+"d0921af5efb9": [
+"w",
+"Contrairement à une idée reçue, la majorité des nouveaux arrivants qui s'installent en région ne le font pas pour le coût du logement, mais pour un emploi déjà obtenu."
+],
+"7e4564ebc368": [
+"w",
+"Le logement abordable vient en deuxième position, suivi de la qualité de vie."
+],
+"a12a28df4a40": [
+"w",
+"Le comité a finalement retenu ta proposition ?"
+],
+"ff1f546ad0d3": [
+"m",
+"Ils l'ont trouvée « intéressante » et ont décidé de « la garder en réserve pour une étape ultérieure »."
+],
+"9f6717f434cf": [
+"w",
+"Ah. Je connais la formule."
+],
+"879e7032da67": [
+"w",
+"La ville a choisi de transformer l'ancienne usine en bibliothèque plutôt que de la démolir."
+],
+"fe33a6a6f93d": [
+"w",
+"Le projet coûtera plus cher à court terme, mais il préserve un élément du patrimoine industriel et évite des tonnes de déchets de construction."
+],
+"0ffc38ac0463": [
+"m",
+"Il serait commode de croire que la nostalgie n'est qu'un regret du passé."
+],
+"14e81b076244": [
+"m",
+"Elle est souvent autre chose : la nostalgie d'un avenir qui n'a pas eu lieu, de ce que nous imaginions devenir."
+],
+"629ed5c78992": [
+"m",
+"C'est pourquoi elle touche aussi des gens dont l'enfance n'a rien eu d'heureux."
+],
+"5b698ec5e1ac": [
+"w",
+"Vous dites que le débat sur la langue est mal posé. Pourquoi ?"
+],
+"61dc5b9fe10e": [
+"m",
+"Parce qu'on oppose sans cesse protection et ouverture, comme s'il fallait choisir. Or une langue qui ne s'ouvre pas s'étiole, et une langue qui ne se protège pas se dilue. L'enjeu, c'est l'équilibre, pas le camp."
+],
+"3600df8dd470": [
+"m",
+"Le paradoxe de la productivité est connu : malgré des outils numériques toujours plus puissants, la productivité stagne dans plusieurs pays."
+],
+"359ae48e48e8": [
+"m",
+"Certains y voient un simple délai d'adaptation."
+],
+"4071f50db33f": [
+"m",
+"D'autres, plus sceptiques, estiment que ces outils multiplient surtout les sollicitations et fragmentent l'attention."
+],
+"0e645e752dc9": [
+"w",
+"Que retenez-vous de votre carrière de traductrice ?"
+],
+"55fbbe6efdb5": [
+"m",
+"Qu'on ne traduit jamais des mots, mais des silences. Ce que le texte ne dit pas, ce qu'il suppose chez son lecteur… C'est là que tout se joue, et c'est là qu'on se trompe le plus."
+],
+"7652ac02c337": [
+"m",
+"Quel est votre numéro de téléphone ?"
+],
+"e3b3333f681c": [
+"w",
+"C'est le cinq, un, quatre, cinq, cinq, cinq, zéro, un, quarante-deux."
+],
+"87d00a085dd2": [
+"w",
+"Tu prends quoi au déjeuner ?"
+],
+"9dc650c60d4b": [
+"m",
+"Un café noir et une tartine au beurre."
+],
+"5b0c9c25663a": [
+"m",
+"Où travaille votre frère ?"
+],
+"e740f52b8e09": [
+"w",
+"Il est infirmier dans un hôpital à Ottawa."
+],
+"fe547dcb3c26": [
+"m",
+"Il fait beau aujourd'hui ?"
+],
+"4d5c5b162fa3": [
+"w",
+"Non, il pleut beaucoup et il fait froid."
+],
+"07a6a31657f3": [
+"m",
+"Bonjour, je voudrais prendre rendez-vous avec le docteur Tremblay."
+],
+"fbbb19f8bf59": [
+"w",
+"Nous avons une place jeudi à dix heures trente ou vendredi à quatorze heures."
+],
+"a172535302c0": [
+"m",
+"Jeudi matin, c'est parfait."
+],
+"cd7004929bf0": [
+"m",
+"Bienvenue à la bibliothèque municipale."
+],
+"644522b536c2": [
+"m",
+"Nous sommes ouverts du mardi au samedi, de neuf heures à dix-huit heures."
+],
+"417ca5a5b20a": [
+"m",
+"La bibliothèque est fermée le dimanche et le lundi."
+],
+"13aeaa4eaae0": [
+"w",
+"Excusez-moi, le métro pour aller au centre-ville, c'est par où ?"
+],
+"39bbebff57f1": [
+"m",
+"Prenez l'escalier à gauche, puis suivez les panneaux bleus direction Berri."
+],
+"086398dd4e80": [
+"w",
+"Tu viens souper chez moi cette fin de semaine ?"
+],
+"a6dbc9981f1b": [
+"m",
+"Oui, avec plaisir ! Samedi soir, ça te va ?"
+],
+"dc1bc2d7427a": [
+"m",
+"Bonjour, j'ai réservé une chambre au nom de Martin pour deux nuits."
+],
+"3ac0adb274b6": [
+"w",
+"Oui, monsieur Martin. Voici votre clé. Le petit-déjeuner est servi de sept heures à dix heures au premier étage."
+],
+"37667bf01f9c": [
+"w",
+"Tu as déjà fini tes valises ?"
+],
+"10169d5deb1b": [
+"m",
+"Pas encore ! Je ne trouve plus mon passeport et notre vol part dans trois heures."
+],
+"b7a5e2af5242": [
+"m",
+"Tu as aimé le nouveau restaurant italien ?"
+],
+"b46db6e40fed": [
+"w",
+"Les pâtes étaient délicieuses et le service rapide. Par contre, la salle était vraiment petite et on attendait longtemps pour une table."
+],
+"f13acf89f451": [
+"w",
+"Attention aux usagers du réseau de transport."
+],
+"9b820f8b6844": [
+"w",
+"En raison de travaux sur le boulevard Saint-Laurent, l'autobus cinquante-cinq est dévié jusqu'au dix-huit octobre."
+],
+"e91e91723f20": [
+"w",
+"Veuillez utiliser l'arrêt temporaire sur la rue Clark."
+],
+"e4c34f4f53b1": [
+"m",
+"Salut Nadia, tu as reçu mon courriel pour la réunion de demain ?"
+],
+"6557bed79975": [
+"w",
+"Oui, mais j'ai un conflit d'horaire à neuf heures. Est-ce qu'on pourrait la déplacer à onze heures ?"
+],
+"0af64d52edbb": [
+"m",
+"D'accord, je préviens l'équipe."
+],
+"601638f9fddd": [
+"m",
+"On fait quoi samedi ?"
+],
+"9171d527629f": [
+"w",
+"Si on allait au dépanneur acheter de la glace, puis marcher au parc ?"
+],
+"f0fba72aac32": [
+"m",
+"Bonne idée, il annonce beau toute la journée."
+],
+"876bade0bb98": [
+"w",
+"Alors, ton nouvel emploi à la banque ?"
+],
+"ea90c3c22118": [
+"m",
+"L'équipe est très sympa et j'apprends beaucoup. Le seul hic, c'est que je passe deux heures par jour dans les transports."
+],
+"795fcc03454e": [
+"m",
+"Pour votre santé, la clinique communautaire offre des séances gratuites de vaccination contre la grippe chaque mercredi d'octobre, sans rendez-vous, de treize heures à dix-neuf heures."
+],
+"00badd972b34": [
+"w",
+"Excuse-moi, j'ai complètement oublié d'apporter ton livre !"
+],
+"63fe54d0ad63": [
+"m",
+"C'est pas grave, tu me le redonneras la semaine prochaine au bureau."
+],
+"fa4b7ccf3d74": [
+"w",
+"Avis aux résidents de l'immeuble."
+],
+"0a60ecb2ec35": [
+"w",
+"L'ascenseur sera hors service jeudi matin, entre neuf heures et midi, pour l'entretien annuel."
+],
+"ad6382309a4b": [
+"w",
+"Merci d'utiliser les escaliers durant cette période."
+],
+"dbc28514d869": [
+"w",
+"Tu cherches toujours un appartement à Sherbrooke ?"
+],
+"7c0e367e1498": [
+"m",
+"Oui, je veux un quatre et demi près de l'université, mais les loyers ont beaucoup augmenté cette année."
+],
+"465dc9b5b28c": [
+"w",
+"Tu as vu la nouvelle campagne de la ville pour encourager le compostage ?"
+],
+"cb9bb4d5d01d": [
+"m",
+"Oui, les affiches sont jolies. Mais tant qu'il n'y aura pas de bacs bruns dans tous les immeubles à logements, les gens ne suivront pas."
+],
+"8e98f4d205af": [
+"m",
+"À compter du premier mai, la bibliothèque prolongera ses heures d'ouverture jusqu'à vingt et une heures le mardi et le jeudi."
+],
+"9b22cd9192a7": [
+"m",
+"Cette mesure répond à une demande des étudiants et des travailleurs qui ne peuvent pas s'y rendre en journée."
+],
+"d027ad973bc8": [
+"w",
+"Votre quartier a lancé un jardin communautaire il y a deux ans. Ça fonctionne bien ?"
+],
+"803b98584db6": [
+"m",
+"Au-delà de nos attentes ! Non seulement on récolte des légumes frais, mais des voisins qui ne se parlaient jamais s'entraident maintenant chaque semaine."
+],
+"8b8e10d87393": [
+"w",
+"Alors, cette formation en gestion de projet ?"
+],
+"bc409103000d": [
+"m",
+"Le formateur connaissait son sujet sur le bout des doigts. Dommage qu'il ait lu ses diapositives mot pour mot pendant trois heures."
+],
+"08de0af189df": [
+"m",
+"Selon l'enquête publiée ce matin, quarante-deux pour cent des répondants utilisent le vélo au moins une fois par semaine en été, contre seulement neuf pour cent en hiver."
+],
+"7594c6d83854": [
+"m",
+"Plusieurs municipalités testent actuellement l'éclairage public intelligent : les lampadaires réduisent leur intensité tard la nuit et s'allument pleinement lorsqu'un piéton ou un véhicule approche."
+],
+"ea7281e61c7e": [
+"m",
+"L'objectif est de réduire la facture d'électricité tout en préservant la sécurité."
+],
+"0f7c4e103d90": [
+"w",
+"Tu comptes accepter l'offre de l'entreprise à Toronto ?"
+],
+"df0ebd63d90e": [
+"m",
+"Le salaire est très intéressant, c'est vrai. Mais quitter ma famille et recommencer à zéro dans une autre province, ça me fait hésiter."
+],
+"a600e08de8b2": [
+"m",
+"Face à la pénurie de main-d'œuvre dans les garderies, le ministère propose d'accélérer la reconnaissance des diplômes obtenus à l'étranger."
+],
+"b19df4ccb640": [
+"m",
+"Les associations du secteur saluent l'idée, mais réclament aussi une hausse des salaires pour retenir le personnel déjà en place."
+],
+"077f7d94560b": [
+"m",
+"Pourquoi votre librairie refuse-t-elle de vendre en ligne ?"
+],
+"af9d0aff5185": [
+"w",
+"Parce que notre force, c'est le conseil personnalisé. Un client entre pour un polar et repart souvent avec un roman historique qu'il n'aurait jamais cherché sur un écran."
+],
+"cb7d7aae1324": [
+"w",
+"La réunion sur le nouveau logiciel a été utile ?"
+],
+"12ad96efd608": [
+"m",
+"Utile… si l'on aime passer quatre-vingt-dix minutes à écouter des promesses sans voir une seule démonstration concrète."
+],
+"34ffd1bfb142": [
+"w",
+"On accuse souvent les réseaux sociaux de polariser les débats publics."
+],
+"de48b9334402": [
+"w",
+"Des chercheurs nuancent ce constat : les algorithmes amplifient surtout les voix les plus bruyantes, donnant l'illusion d'une société coupée en deux alors que la majorité reste modérée."
+],
+"fdfd4cb93b7c": [
+"m",
+"Votre documentaire porte sur les petits cinémas indépendants en région. Sont-ils condamnés à disparaître ?"
+],
+"2a84156b8554": [
+"w",
+"Pas du tout. Ceux qui survivent sont ceux qui ont compris qu'ils ne vendent plus seulement un film, mais une soirée : débats avec des réalisateurs, rencontres, programmation locale."
+],
+"8965c4ba767d": [
+"w",
+"Le rapport annuel de la société de transport est très optimiste : « amélioration constante de la ponctualité »."
+],
+"fbabd559a6f5": [
+"m",
+"Oui, à condition d'oublier qu'ils ont changé la définition d'un retard : un train qui arrive avec cinq minutes d'écart n'est plus compté comme en retard."
+],
+"6c5459a70558": [
+"w",
+"L'architecture dite « hostile » — bancs divisés par des accoudoirs, rebords inclinés — vise officiellement à décourager certains comportements."
+],
+"373275e7f709": [
+"w",
+"Mais les urbanistes soulignent qu'elle rend aussi la ville inconfortable pour les personnes âgées, les femmes enceintes et les familles qui cherchent simplement à s'asseoir."
+],
+"4ed69dff69e2": [
+"m",
+"Tu as réussi à joindre le service à la clientèle pour ton erreur de facturation ?"
+],
+"28c477263ada": [
+"w",
+"Disons que j'ai passé quarante minutes à écouter une musique d'attente très apaisante, suivie d'une promesse de « rappel sous peu » dont j'attends toujours la suite."
+],
+"e7ca386b89f1": [
+"m",
+"Longtemps, on a opposé préservation des forêts et industrie du bois."
+],
+"14899f09d920": [
+"m",
+"Aujourd'hui, plusieurs communautés autochtones montrent qu'une gestion forestière planifiée sur plusieurs générations permet à la fois de créer des emplois durables et de protéger la biodiversité."
+],
+"a3bb7a89e77f": [
+"m",
+"On vante aujourd'hui la « transparence » comme le remède universel à la méfiance."
+],
+"7923929beefc": [
+"m",
+"Or, tout montrer ne garantit nullement de tout faire comprendre : noyé sous des milliers de pages de données brutes, le citoyen n'est pas mieux informé, il est simplement découragé."
+],
+"da29e35430f2": [
+"w",
+"Pourquoi refusez-vous de classer les écrivains par « génération » ?"
+],
+"7bf82c6aba08": [
+"m",
+"Parce que c'est une commodité de critique pressé. Deux auteurs nés la même année peuvent n'avoir en commun que leur carte d'assurance maladie, alors qu'un romancier d'aujourd'hui dialogue parfois plus intimement avec un poète du siècle dernier."
+],
+"d5a6a1ccb0b7": [
+"w",
+"La vitesse de l'information crée une illusion de maîtrise : nous savons à la seconde près ce qui se passe à l'autre bout du monde."
+],
+"6c84d2c43a1b": [
+"w",
+"Mais savoir vite n'est pas comprendre mieux ; l'événement immédiat chasse l'analyse, qui demande précisément ce que l'actualité refuse : du recul."
+],
+"dcdc339c2faa": [
+"w",
+"Votre essai critique l'obsession du « progrès mesurable » à l'école. Vous êtes contre l'évaluation ?"
+],
+"1c9812afef25": [
+"m",
+"Nullement. Je conteste l'idée que ce qui ne se chiffre pas ne compte pas. En voulant tout réduire à des indicateurs, on finit par n'enseigner que ce qui se mesure facilement."
+],
+"538055e82876": [
+"w",
+"Vous voulez combien de croissants ?"
+],
+"040647c4d2bb": [
+"m",
+"Huit, s'il vous plaît."
+],
+"7285d7ea740a": [
+"m",
+"Où est ton manteau ?"
+],
+"9d9375f8844c": [
+"w",
+"Il est sur la chaise, près de la porte."
+],
+"4c24f8a73d2e": [
+"m",
+"Tu aimes faire quoi en hiver ?"
+],
+"1b81caf304f4": [
+"w",
+"J'adore patiner sur le lac gelé."
+],
+"a2770257ef22": [
+"w",
+"Le train arrive à quelle heure ?"
+],
+"7a73b43d5605": [
+"m",
+"À onze heures dix."
+],
+"e19cc849c0c1": [
+"w",
+"Allô Marc, tu viens souper vendredi ?"
+],
+"8dabb3600b1a": [
+"m",
+"Vendredi je travaille tard. Est-ce que dimanche midi te convient ?"
+],
+"6d1c213889ea": [
+"w",
+"Oui, parfait !"
+],
+"c7ab51283875": [
+"m",
+"Le musée des beaux-arts est ouvert du mercredi au dimanche, de dix heures à dix-sept heures."
+],
+"00505a0b041a": [
+"m",
+"L'entrée coûte douze dollars pour les étudiants et dix-huit dollars pour les adultes."
+],
+"60924e85a14d": [
+"w",
+"Excusez-moi, je cherche une pharmacie ouverte dans le quartier."
+],
+"bbe990f628d9": [
+"m",
+"Tournez à droite au coin, il y en a une juste à côté du supermarché."
+],
+"38524928a2f4": [
+"w",
+"On prend le métro ou mon char pour aller à Laval ?"
+],
+"37259f8c0865": [
+"m",
+"Prenons le métro, il n'y a pas de stationnement là-bas."
+],
+"7116b959fe26": [
+"m",
+"Bonjour, j'ai commandé un gâteau au chocolat pour l'anniversaire de ma fille."
+],
+"89d9fe33ab27": [
+"w",
+"Oui, au nom de Tremblay ? Il est prêt. Vous voulez des bougies avec ?"
+],
+"3a7e719e993f": [
+"w",
+"Tu as l'air pressé !"
+],
+"628b3c9d7f2e": [
+"m",
+"Oui, mon autobus passe dans trois minutes et j'ai encore deux rues à marcher."
+],
+"d50743d43b86": [
+"m",
+"Tu as visité le nouvel appartement sur la rue Saint-Denis ?"
+],
+"bd2ed31b8e3b": [
+"w",
+"Oui, la cuisine est grande et rénovée. Malheureusement, il donne sur une rue très bruyante et il n'y a pas de balcon."
+],
+"ebacea2e7d62": [
+"w",
+"En raison d'une panne électrique, le centre sportif fermera exceptionnellement à seize heures trente aujourd'hui."
+],
+"8e1b6ce79ac2": [
+"w",
+"La réouverture normale aura lieu demain matin à six heures trente."
+],
+"604480aa8a8b": [
+"m",
+"Bonjour, j'appelle pour changer la date de mon vol vers Québec."
+],
+"ca4f08d76d73": [
+"w",
+"D'accord, donnez-moi votre numéro de réservation. Il y aura toutefois des frais de modification de cinquante dollars."
+],
+"fdf34348cce0": [
+"m",
+"Tu as fini de pelleter l'entrée ?"
+],
+"26d3c6ae9222": [
+"w",
+"Presque ! Il est tombé vingt centimètres de neige cette nuit, j'en ai plein les bras."
+],
+"fdfa1ba77eaf": [
+"w",
+"Alors, ton stage dans l'agence de communication ?"
+],
+"e5c1cd5f343d": [
+"m",
+"J'apprends beaucoup de choses techniques, mais mon responsable n'a jamais le temps de relire mon travail ni de répondre à mes questions."
+],
+"d884eed8eb20": [
+"m",
+"La bibliothèque municipale organise un club de lecture en français chaque premier jeudi du mois, de dix-huit heures à dix-neuf heures trente."
+],
+"9d390f22a88c": [
+"m",
+"L'activité est gratuite, mais il faut s'inscrire à l'avance."
+],
+"17e0498809af": [
+"w",
+"T'as-tu pensé à fermer les fenêtres avant de partir ?"
+],
+"e81a79d4cf2f": [
+"m",
+"Oups, non ! Mais inquiète-toi pas, il annonce pas de pluie avant ce soir."
+],
+"deba9dba0d4d": [
+"m",
+"Chers usagers, la ligne verte du métro est actuellement interrompue entre les stations Berri et Lionel-Groulx à cause d'un problème technique."
+],
+"d3e8fe4851b0": [
+"m",
+"Des autobus navettes circulent entre ces deux stations."
+],
+"b88b4ea3fc47": [
+"w",
+"Tu pars déjà ? Il est à peine vingt heures."
+],
+"45c038cc4a9d": [
+"m",
+"Oui, je commence à sept heures demain matin à l'usine, et j'ai quarante minutes de route."
+],
+"3136b96f9d56": [
+"w",
+"Tu as vu que la ville a remplacé les parcomètres par une application mobile ?"
+],
+"fc42dfdb2298": [
+"m",
+"Oui, c'est pratique pour ceux qui ont un téléphone récent, mais ma mère de soixante-quinze ans ne sait même pas comment payer son stationnement maintenant."
+],
+"b1f0f26ab9cd": [
+"w",
+"Une nouvelle clinique de santé mentale sans rendez-vous ouvre ses portes à Sherbrooke."
+],
+"9e5353e5ca3a": [
+"w",
+"Elle accueillera les jeunes de quatorze à vingt-cinq ans, du lundi au vendredi, avec ou sans carte d'assurance maladie."
+],
+"bc5310e86b48": [
+"w",
+"Votre école a supprimé les notes chiffrées jusqu'en sixième année. Quel bilan ?"
+],
+"ba595191c42f": [
+"m",
+"Au début, les parents étaient inquiets. Mais après un an, on voit que les élèves osent davantage poser des questions sans craindre de « perdre des points »."
+],
+"7cbb10849b77": [
+"m",
+"Tu as lu le contrat de téléphone avant de signer ?"
+],
+"1888c1245128": [
+"w",
+"En diagonale. Le vendeur m'a assuré que le prix ne bougerait pas pendant deux ans… mais j'ai vu ensuite en tout petit qu'il y avait des frais d'administration mensuels."
+],
+"7fb9936a5c1f": [
+"w",
+"Selon l'étude, soixante-huit pour cent des travailleurs canadiens préfèrent un mode hybride, contre vingt-deux pour cent qui souhaitent travailler uniquement au bureau et dix pour cent entièrement à distance."
+],
+"6ce4f363c44c": [
+"w",
+"Les bibliothèques universitaires restent ouvertes jusqu'à minuit pendant la période des examens."
+],
+"80141455fcf7": [
+"w",
+"Elles proposent aussi des salles silencieuses sans téléphone et des ateliers courts pour gérer le stress."
+],
+"e2c8d8d4b994": [
+"w",
+"Tu vas accepter la promotion au poste de chef d'équipe ?"
+],
+"8f7668b0c838": [
+"m",
+"C'est flatteur qu'on me le propose, vraiment. Mais cela veut dire passer mes journées en réunion au lieu de faire le travail technique que j'aime."
+],
+"2d267bffa79b": [
+"m",
+"Face à la hausse des loyers, plusieurs municipalités encouragent la construction de logements coopératifs."
+],
+"76913d6f9530": [
+"m",
+"Dans ce modèle, les résidents gèrent ensemble l'immeuble, ce qui permet de garder des prix stables à long terme."
+],
+"1e082519c01b": [
+"w",
+"Pourquoi votre boulangerie ne fait-elle que trois sortes de pain par jour ?"
+],
+"bab45cd9a419": [
+"m",
+"Parce que nous travaillons avec des farines locales et du levain naturel qui demande vingt-quatre heures de fermentation. Moins de variétés, mais une qualité constante."
+],
+"5d20239f9e75": [
+"w",
+"Alors, le nouveau système de prise de rendez-vous en ligne de la clinique ?"
+],
+"b10577a961bc": [
+"m",
+"Très moderne ! Tu cliques, tu attends une confirmation par courriel qui n'arrive jamais, et tu finis par appeler comme avant."
+],
+"b40fde670c60": [
+"m",
+"On attribue souvent la baisse de fréquentation des centres commerciaux uniquement au commerce en ligne."
+],
+"ef80327b03ba": [
+"m",
+"C'est oublier que beaucoup de ces lieux sont restés identiques depuis trente ans, sans espaces conviviaux ni vie de quartier, alors que les consommateurs cherchent désormais une expérience autant qu'un achat."
+],
+"75a43de358d1": [
+"w",
+"Votre balado porte sur les accents régionaux au Québec. Sont-ils en train de disparaître ?"
+],
+"f14a48c7547c": [
+"m",
+"Ils évoluent plutôt. Les jeunes mélangent des expressions locales avec un vocabulaire très international. Ce n'est pas un appauvrissement, c'est une langue vivante qui se transforme."
+],
+"d428619a88bb": [
+"m",
+"La direction affirme avoir « largement consulté le personnel » avant de réorganiser les horaires."
+],
+"e6fb9e5ee57c": [
+"w",
+"Certes, un sondage de trois questions a été envoyé le vendredi soir, avec une date limite fixée au lundi matin."
+],
+"ae88d300434e": [
+"m",
+"Les projets de réintroduction d'espèces animales dans les parcs nationaux exigent bien plus que de simples lâchers."
+],
+"637685ace9e2": [
+"m",
+"Il faut d'abord restaurer l'habitat, assurer la présence de proies et obtenir l'adhésion des communautés voisines sur plusieurs années."
+],
+"73d2bcf253ae": [
+"w",
+"Tu as réussi à obtenir une réponse claire du ministère sur ton dossier ?"
+],
+"6e0a2b0b75a1": [
+"m",
+"J'ai reçu une lettre de deux pages très polie qui me remercie de ma patience et m'invite à consulter le site web… où j'avais justement pris l'information il y a trois mois."
+],
+"1c6b87768da8": [
+"m",
+"On oppose fréquemment l'efficacité économique à la transition écologique."
+],
+"576e186ea125": [
+"m",
+"Pourtant, les entreprises qui réduisent leur consommation d'énergie et leurs déchets diminuent aussi leurs coûts d'exploitation et se protègent contre les hausses futures des matières premières."
+],
+"a8187d01ad41": [
+"m",
+"On loue volontiers la « simplicité » d'un discours politique ou économique."
+],
+"2b336a8e3202": [
+"m",
+"Mais la simplicité n'est pas toujours clarté : lorsqu'on réduit un problème complexe à deux slogans opposés, on ne le rend pas plus lisible, on le rend simplement faux."
+],
+"299bc0475b2a": [
+"w",
+"Pourquoi dites-vous que l'ennui est devenu un luxe ?"
+],
+"344ecd938cc4": [
+"m",
+"Parce que nos moindres instants d'attente — dans l'autobus, dans une file — sont aussitôt comblés par un écran. Or, c'est précisément dans ces interstices vides que l'esprit vagabonde et assemble des idées inattendues."
+],
+"d31ec283cb9d": [
+"w",
+"L'architecture contemporaine privilégie souvent le spectaculaire : façades de verre, formes audacieuses conçues pour être photographiées."
+],
+"6ab378c1edfc": [
+"w",
+"On en oublie parfois que la qualité d'un bâtiment se mesure d'abord à l'usage quotidien, à la lumière naturelle et au confort de ceux qui l'habitent."
+],
+"73558bd4c16a": [
+"w",
+"Votre étude montre que le travail hybride augmente la satisfaction, mais vous restez prudent. Pourquoi ?"
+],
+"6e93a0e49852": [
+"m",
+"Parce qu'un gain de bien-être à court terme peut masquer une érosion silencieuse : les jeunes recrues apprennent moins par observation informelle lorsque le bureau est à moitié vide."
+],
+"4287b6552967": [
+"m",
+"Vous prenez combien de pommes ?"
+],
+"3be07928e31a": [
+"m",
+"Où travaille ta mère ?"
+],
+"f9c0f97a68d4": [
+"w",
+"Elle travaille dans une école primaire."
+],
+"9b159b88cd79": [
+"w",
+"Qu'est-ce que tu fais après le dîner ?"
+],
+"b315ebb2504a": [
+"m",
+"Je promène mon chien au parc."
+],
+"4f4dd61b2875": [
+"m",
+"La pharmacie ferme à quelle heure ce soir ?"
+],
+"27ee511d63c3": [
+"w",
+"À vingt et une heures."
+],
+"e6c0169e730a": [
+"m",
+"Bonjour, je voudrais réserver une table pour quatre personnes ce soir."
+],
+"e7c8c7922183": [
+"w",
+"À quelle heure ?"
+],
+"e3d93c612d26": [
+"m",
+"Vers vingt heures, près de la fenêtre si possible."
+],
+"472163cbb7d7": [
+"m",
+"Tu veux qu'on se voie en fin de semaine ?"
+],
+"55dbf7203692": [
+"w",
+"Oui ! Samedi après-midi, on pourrait aller prendre un café sur la rue Saint-Jean."
+],
+"f4d2db5f0629": [
+"w",
+"La piscine municipale est ouverte tous les jours, sauf le lundi."
+],
+"c5ffe782c5b0": [
+"w",
+"L'entrée coûte cinq dollars pour les enfants et neuf dollars pour les adultes."
+],
+"c6fe5151ee35": [
+"m",
+"Excusez-moi, est-ce que cet autobus va jusqu'à la gare centrale ?"
+],
+"c34989ce3e35": [
+"w",
+"Non, il tourne avant. Prenez plutôt le numéro vingt-quatre en face."
+],
+"2b4ab8dd9064": [
+"m",
+"Non, j'ai regardé la météo ce matin et il annonçait du soleil toute la journée."
+],
+"d77111bad9b3": [
+"w",
+"Tu as l'air fatigué aujourd'hui !"
+],
+"09ecdac757d8": [
+"m",
+"Oui, mon voisin a joué de la guitare jusqu'à deux heures du matin."
+],
+"6145d8ba9ebd": [
+"w",
+"Bonjour, je viens chercher un colis au nom de Bouchard."
+],
+"da903837a5c4": [
+"m",
+"Avez-vous une pièce d'identité avec photo ? Sans cela, je ne peux pas vous le remettre."
+],
+"acd5e9306ca0": [
+"m",
+"Le nouveau sentier pédestre mesure douze kilomètres de long et compte quatre aires de pique-nique avec tables et fontaines d'eau."
+],
+"2b835dd8ee30": [
+"m",
+"Allô, j'appelle parce que mon chauffage ne fonctionne plus depuis ce matin."
+],
+"d1e37f9a3112": [
+"w",
+"D'accord, je note votre adresse. Un technicien passera entre treize heures et seize heures."
+],
+"6f257ec1d1c5": [
+"w",
+"On va au dépanneur avant de rentrer ?"
+],
+"752b79fa0ded": [
+"m",
+"Oui, il nous manque du lait et du pain pour demain matin."
+],
+"f07f9127df2c": [
+"m",
+"Alors, ton nouvel emploi dans le magasin de sport ?"
+],
+"ef53199a022e": [
+"w",
+"Les collègues sont très gentils, mais rester debout huit heures par jour sans vraie pause, c'est épuisant."
+],
+"24c96b9902ff": [
+"m",
+"Pour éviter les files d'attente à l'accueil, les visiteurs peuvent désormais réserver leur créneau horaire en ligne quarante-huit heures à l'avance."
+],
+"23d7c35a6135": [
+"m",
+"T'as-tu déjà envoyé le courriel au client ?"
+],
+"23e325850184": [
+"w",
+"Pas encore, je vérifie juste les chiffres une dernière fois et je l'envoie dans deux minutes."
+],
+"74af8657466c": [
+"w",
+"La bibliothèque du quartier fermera ses portes du dix au vingt-quatre août pour remplacer tout le système de climatisation."
+],
+"a0f790466555": [
+"w",
+"Une boîte de retour restera accessible devant l'entrée."
+],
+"696ff69e6bf4": [
+"w",
+"Tu prends le train pour aller à Ottawa ?"
+],
+"5faae9bcba3c": [
+"m",
+"Non, je fais du covoiturage avec deux collègues. On partage l'essence et on arrive directement devant le bureau."
+],
+"d9b424d5225f": [
+"w",
+"Tu as lu l'article sur le nouveau centre sportif ?"
+],
+"3350a78b4565": [
+"m",
+"Oui, on nous montre des images magnifiques de bassins olympiques, mais aucune ligne ne précise quand les travaux commenceront ni quel sera le tarif pour les résidents."
+],
+"c7e3129fe1af": [
+"m",
+"La ville de Gatineau lance un programme de subvention pour aider les propriétaires à remplacer leur pelouse avant par des plantes indigènes résistantes à la sécheresse."
+],
+"c1adc153c4e8": [
+"m",
+"L'objectif est de réduire l'arrosage estival et de soutenir les insectes pollinisateurs."
+],
+"8eb4a06ea801": [
+"w",
+"Pourquoi votre clinique propose-t-elle des consultations vidéo le soir ?"
+],
+"6e7fa9fbba45": [
+"m",
+"Beaucoup de patients travaillent de jour et hésitent à poser une demi-journée de congé pour un simple renouvellement d'ordonnance."
+],
+"e214311e71f4": [
+"w",
+"Tu vas signer ce bail tout de suite ?"
+],
+"67e0d3d93889": [
+"m",
+"Je préfère attendre demain et relire toutes les annexes. Le propriétaire m'a dit que trois autres personnes le veulent, mais je n'aime pas décider sous pression."
+],
+"b77c84b27c1d": [
+"m",
+"Selon l'enquête annuelle sur la mobilité, cinquante-quatre pour cent des répondants utilisent les transports collectifs au moins trois fois par semaine, contre trente-six pour cent il y a cinq ans."
+],
+"f9adbf9a2845": [
+"w",
+"Les musées nationaux expérimentent des soirées mensuelles gratuites réservées aux jeunes adultes, avec musique douce et médiateurs disponibles dans les salles pour répondre aux questions sans discours académique."
+],
+"a3399dd57edb": [
+"w",
+"Votre équipe a adopté le nouveau logiciel de gestion il y a un mois. Bilan ?"
+],
+"f6e8e89b6c00": [
+"m",
+"Sur le papier, il fait gagner du temps. En pratique, chacun passe vingt minutes par jour à chercher dans quel dossier ses collègues ont rangé les fichiers."
+],
+"f7e24d15c694": [
+"m",
+"Plusieurs écoles secondaires du Québec intègrent désormais des ateliers de cuisine de base au programme."
+],
+"bddd1b45a4ae": [
+"m",
+"Les enseignants constatent que savoir préparer des repas simples et économiques donne rapidement confiance aux adolescents."
+],
+"dee160cd6263": [
+"w",
+"Pourquoi votre librairie organise-t-elle des rencontres sans téléphone portable ?"
+],
+"f163be246866": [
+"m",
+"Nous voulons offrir un lieu où les lecteurs peuvent échanger pendant une heure sans être interrompus par des notifications incessantes."
+],
+"e616989b2670": [
+"w",
+"Alors, la nouvelle piste cyclable protégée sur votre rue ?"
+],
+"55d9383cf238": [
+"m",
+"Au début, plusieurs commerçants craignaient de perdre des clients en voiture. Six mois plus tard, ils remarquent surtout que les cyclistes et les piétons s'arrêtent beaucoup plus facilement devant leurs vitrines."
+],
+"c5eee8158af2": [
+"m",
+"On présente souvent le télétravail intégral comme une libération totale vis-à-vis des contraintes géographiques."
+],
+"ebb96a6bc0f2": [
+"m",
+"Pourtant, lorsque le domicile devient à la fois bureau, salle de réunion et lieu de repos, la frontière entre vie professionnelle et vie privée s'efface au point de rendre la déconnexion difficile."
+],
+"e01931d069a2": [
+"w",
+"Votre municipalité a choisi de rénover d'anciens entrepôts plutôt que de construire des bureaux neufs en périphérie. Pourquoi ?"
+],
+"f56478e927de": [
+"m",
+"Construire loin du centre oblige chacun à prendre sa voiture et vide les rues commerçantes existantes. Réhabiliter le bâti ancien coûte parfois un peu plus cher au départ, mais renforce la vitalité du quartier."
+],
+"eb8eec46616c": [
+"w",
+"La direction affirme que le nouveau système d'évaluation est « entièrement objectif » puisqu'il repose sur un algorithme."
+],
+"8cc338d16692": [
+"m",
+"Certes, mais cet algorithme a été programmé à partir de critères choisis par des humains, qui privilégient uniquement ce qui se compte facilement au détriment de l'entraide entre collègues."
+],
+"ea90cf1f862f": [
+"m",
+"Les projets de verdissement urbain échouent parfois lorsqu'on se contente de planter de jeunes arbres sans prévoir l'arrosage des trois premiers étés ni la protection des racines contre le sel de déneigement."
+],
+"9567b0c46f8a": [
+"m",
+"Tu as finalement obtenu un rendez-vous avec le service d'urbanisme ?"
+],
+"d1850a78436f": [
+"w",
+"Disons que j'ai parlé à trois agents très aimables, qui m'ont chacun expliqué avec beaucoup de tact pourquoi ma demande relevait précisément du bureau voisin."
+],
+"314ef9c27a07": [
+"m",
+"On accuse volontiers les jeunes générations de manquer de patience professionnelle."
+],
+"aebb312a2d2c": [
+"m",
+"Mais lorsqu'on examine les contrats précaires et les stages non rémunérés qui se succèdent avant un premier poste stable, on comprend que leur prudence ressemble moins à de l'impatience qu'à une adaptation lucide."
+],
+"77c902e73cc5": [
+"m",
+"À force de vouloir tout transformer en indicateur chiffré, certaines institutions finissent par confondre l'outil de mesure avec la mission elle-même."
+],
+"f9e10ce65fc4": [
+"m",
+"Dès lors, l'effort se déplace vers ce qui améliore le tableau de bord, même si le service réel rendu au public s'en trouve appauvri."
+],
+"7396167a8f05": [
+"m",
+"Vous dites que la ville idéale ne se planifie pas entièrement sur plan. N'est-ce pas risqué ?"
+],
+"7f4791694b57": [
+"w",
+"L'ordre absolu rassure les urbanistes, mais une ville vivante a besoin d'espaces un peu indéfinis, que les habitants s'approprient spontanément — un mur pour une fresque, une placette pour un marché improvisé."
+],
+"12e2604f4dbc": [
+"w",
+"On confond souvent l'abondance d'informations avec la compréhension d'un sujet."
+],
+"b3c24dce506c": [
+"w",
+"Recevoir vingt synthèses par jour donne l'illusion de maîtriser l'actualité, alors qu'il manque précisément le temps lent de la mise en perspective et du doute."
+],
+"0786b6662e44": [
+"m",
+"Votre essai critique la « transparence totale » dans les équipes. Ne favorise-t-elle pas la confiance ?"
+],
+"093456e87485": [
+"w",
+"À dose raisonnable, oui. Mais lorsque chaque brouillon et chaque hésitation deviennent immédiatement visibles de tous, personne n'ose plus formuler d'idée fragile avant qu'elle ne soit polie."
+],
+"9771bca834c5": [
+"m",
+"Bonjour, c'est combien, le café ?"
+],
+"b0a94ed3376a": [
+"w",
+"Deux dollars cinquante."
+],
+"bc78641f630a": [
+"m",
+"Vous habitez où ?"
+],
+"1fdca9ef9212": [
+"w",
+"J'habite à Montréal, près du parc."
+],
+"747cba073e42": [
+"w",
+"Le magasin ferme à quelle heure le samedi ?"
+],
+"6600a0502111": [
+"m",
+"Le samedi, on ferme à dix-sept heures. Le dimanche, à midi."
+],
+"e962e1740d06": [
+"m",
+"Attention, s'il vous plaît."
+],
+"c66c77054792": [
+"m",
+"Le train pour Québec partira avec trente minutes de retard."
+],
+"a0b1f23d4284": [
+"m",
+"Nous nous excusons pour ce désagrément."
+],
+"a767188fe36c": [
+"m",
+"Allô Julie, c'est Marc."
+],
+"9898fdf26eb7": [
+"m",
+"Je suis désolé, je ne peux pas venir au souper ce soir."
+],
+"50b4f751b14a": [
+"m",
+"Ma fille est malade et je dois rester avec elle."
+],
+"07cc1e251e3d": [
+"m",
+"On peut remettre ça à samedi ?"
+],
+"c5e695a398ef": [
+"w",
+"Alors, ce nouvel appartement ?"
+],
+"a04a672f9012": [
+"m",
+"Il est grand et pas cher… mais il est loin de tout. Je passe une heure dans l'autobus chaque matin."
+],
+"f07566d6c891": [
+"w",
+"Ah, c'est long !"
+],
+"e189a0496110": [
+"m",
+"Oui. Je pense déjà à déménager."
+],
+"648a2fdb2284": [
+"w",
+"Beaucoup de gens pensent que le télétravail rend les employés moins productifs."
+],
+"373e5187627c": [
+"w",
+"Pourtant, plusieurs études récentes montrent le contraire : à la maison, on est moins souvent interrompu."
+],
+"7495ca58fb96": [
+"w",
+"Le vrai défi, c'est plutôt l'isolement."
+],
+"c9c990cbb439": [
+"w",
+"À partir du premier mars, la Ville offrira le transport en commun gratuit aux personnes de soixante-cinq ans et plus."
+],
+"39ea87850166": [
+"w",
+"Pour en profiter, il suffira de faire mettre à jour sa carte à un point de service."
+],
+"ac5d44eba13b": [
+"w",
+"La mesure vise à briser l'isolement des aînés."
+]
+}

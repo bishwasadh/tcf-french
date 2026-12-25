@@ -150,10 +150,10 @@
    ],
    "q": "Avec qui B voyage-t-il ?",
    "ch": [
-    "Avec des collègues",
-    "Tout seul",
+    "Avec des collègues de travail",
+    "Tout seul, comme chaque année",
     "Avec sa sœur et son cousin",
-    "Avec ses parents"
+    "Avec ses parents et son frère"
    ],
    "a": 2,
    "ev": [
@@ -349,10 +349,10 @@
    ],
    "q": "Que cherche A ?",
    "ch": [
-    "Un endroit pour acheter un billet d'autobus",
+    "Un billet d'autobus",
     "Un magasin de chaussures",
-    "Un arrêt de taxi",
-    "La sortie du métro"
+    "Un arrêt de taxi près d'ici",
+    "La sortie du métro la plus proche"
    ],
    "a": 0,
    "ev": [
@@ -511,10 +511,10 @@
    ],
    "q": "Comment se sent B ?",
    "ch": [
-    "Nerveux malgré sa préparation",
-    "Sûr à cent pour cent",
-    "Fâché",
-    "Indifférent"
+    "Nerveux malgré tout",
+    "Sûr de lui à cent pour cent",
+    "Fâché contre son professeur",
+    "Indifférent au résultat"
    ],
    "a": 0,
    "ev": [
@@ -643,10 +643,10 @@
    ],
    "q": "Pourquoi B choisit-il l'autobus ?",
    "ch": [
-    "Il est plus rapide que le train.",
-    "Il voyage avec son chien.",
+    "Il est plus rapide que le train le vendredi soir.",
+    "Il voyage avec son chien, interdit dans le train.",
     "Le train est annulé.",
-    "La gare est proche et le billet coûte moins cher."
+    "La gare est proche et c'est moins cher."
    ],
    "a": 3,
    "ev": [
@@ -750,9 +750,9 @@
    ],
    "q": "Combien de temps prend le remboursement ?",
    "ch": [
-    "Un mois",
-    "Deux semaines",
-    "Le jour même",
+    "Un mois, à partir du retour",
+    "De 10 à 15 jours ouvrables",
+    "Le jour même, à la caisse",
     "De 3 à 5 jours ouvrables"
    ],
    "a": 3,
@@ -783,9 +783,9 @@
    ],
    "q": "Que pense B de ce café ?",
    "ch": [
-    "La musique est trop forte.",
-    "Il veut y retourner tous les jours.",
-    "Le cadre est joli, mais c'est beaucoup trop cher pour la qualité.",
+    "La musique est trop forte pour discuter avec ses amis.",
+    "Il est si bon qu'il veut y retourner tous les jours.",
+    "Il est joli, mais beaucoup trop cher.",
     "Les prix sont très raisonnables."
    ],
    "a": 2,
@@ -878,9 +878,9 @@
    ],
    "q": "Pourquoi B pratique-t-il davantage ?",
    "ch": [
-    "Son nouveau professeur le laisse jouer des morceaux modernes.",
-    "Il a acheté un piano neuf.",
-    "Il a plus de vacances.",
+    "Il aime mieux les morceaux qu'il joue.",
+    "Il a acheté un piano neuf pour jouer à la maison.",
+    "Il a plus de vacances depuis le mois dernier.",
     "Les cours sont gratuits maintenant."
    ],
    "a": 0,
@@ -911,10 +911,10 @@
    ],
    "q": "Qu'est-ce qu'un pâté chinois ?",
    "ch": [
-    "Un plat traditionnel québécois (viande, maïs, purée)",
-    "Une salade froide",
-    "Un dessert aux pommes",
-    "Une soupe asiatique épicée"
+    "Un plat de viande et de maïs",
+    "Une salade froide de légumes d'été",
+    "Un dessert aux pommes et à l'érable",
+    "Une soupe asiatique très épicée"
    ],
    "a": 0,
    "ev": [
@@ -977,7 +977,7 @@
     "Remplacer tous les autobus",
     "Vendre des vélos usagés",
     "Organiser une course cycliste",
-    "Permettre aux travailleurs d'essayer le vélo électrique pour leurs trajets"
+    "Faire essayer ces vélos"
    ],
    "a": 3,
    "ev": [
@@ -1008,9 +1008,9 @@
    "q": "Que demande B à A ?",
    "ch": [
     "D'annuler le taxi",
-    "De se dépêcher de mettre ses bottes",
+    "De vite mettre ses bottes",
     "De regarder l'heure",
-    "D'appeler le cinéma"
+    "D'appeler le cinéma avant de partir"
    ],
    "a": 1,
    "ev": [
@@ -1168,9 +1168,9 @@
    ],
    "q": "Que faut-il pour utiliser la carte-cadeau ?",
    "ch": [
-    "L'utiliser avant un an",
+    "L'utiliser avant un an, puis la renouveler",
     "Payer un frais d'activation",
-    "Présenter la carte ou le code à la caisse",
+    "Montrer la carte ou son code",
     "Avoir le reçu original"
    ],
    "a": 2,
@@ -1268,8 +1268,8 @@
    "q": "Que critique B ?",
    "ch": [
     "La couleur des emballages",
-    "Le manque d'images dans les diapositives",
-    "Une communication qui met en avant un petit geste pour cacher l'impact global",
+    "Le manque d'images dans les diapositives de la présentation",
+    "Un petit geste mis en avant pour cacher le reste",
     "La durée trop courte de la présentation"
    ],
    "a": 2,
@@ -1296,9 +1296,9 @@
    ],
    "q": "Qu'est-ce qui encourage les gens à marcher plus longtemps en ville ?",
    "ch": [
-    "Des rues très larges sans commerces",
+    "Des rues très larges et rapides, sans aucun commerce",
     "Des trottoirs en ligne droite sans arrêt",
-    "Un environnement varié avec des arbres, des vitrines et des bancs",
+    "Des rues variées, avec des arbres et des bancs",
     "L'absence totale de feux de circulation"
    ],
    "a": 2,

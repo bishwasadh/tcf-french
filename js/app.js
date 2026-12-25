@@ -1,7 +1,7 @@
 import { state, save, today, addDays, daysBetween, dayRec, bump, onSave, exportBackup, importBackup,
   sync, initSync, onSync, signIn, signOutUser, resetPassword, pullRemote } from './store.js';
 import { C, loadContent, TAGS } from './content.js';
-import { speak, stop, playLines, hasVoice, voiceStatus, VOICE_HELP, setMainAccent, setPace, setTeacher, hasTeachers } from './speech.js';
+import { speak, stop, playLines, hasVoice, voiceStatus, VOICE_HELP, setMainAccent, setPace, setTeacher, hasTeachers, hasExamVoices, preloadLines } from './speech.js';
 import { POINTS, nclc, nclcLabel, TARGET, MAX, mockScore, estimateFromLevels } from './scoring.js';
 import { fsrs, generatorParameters, createEmptyCard, Rating } from '../vendor/ts-fsrs.js';
 import { $, esc, onLeave, runCleanup, toast, copy, render, fmtTime, wc, fr, block } from './ui.js';
@@ -26,7 +26,7 @@ import { ding } from './ding.js';
 import { stage, fromZero, zeroLessons, zeroDone, nextZero, a1Done, NEED, practicePool } from './path.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.6.0';
+const VERSION = '5.6.1';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -307,7 +307,7 @@ function practiceItem(item, { title, back, onNext, note = '' }) {
   const mode = enMode(); const en = item.en || null;
   let showEn = mode === 'lots', showWhy = mode === 'lots';
   const tip = tipCard(item.tag);
-  const lvlChip = `<span class="chip">${item.lvl}</span>${isL ? `<span class="chip">${{ qc: 'Quebec voice', fr: 'France voice', mix: 'Mixed voices' }[item.acc] || ''}</span>` : `<span class="chip">${esc(item.kind || '')}${KIND_EN[item.kind] ? ` (${KIND_EN[item.kind]})` : ''}</span>`}<span class="chip">${esc(TAGS[item.tag] || '')}</span>`;
+  const lvlChip = `<span class="chip">${item.lvl}</span>${isL && !hasExamVoices(item) ? `<span class="chip">${{ qc: 'Quebec voice', fr: 'France voice', mix: 'Mixed voices' }[item.acc] || ''}</span>` : isL ? '' : `<span class="chip">${esc(item.kind || '')}${KIND_EN[item.kind] ? ` (${KIND_EN[item.kind]})` : ''}</span>`}<span class="chip">${esc(TAGS[item.tag] || '')}</span>`;
   const E = (s, cls) => showEn ? enHtml(s, cls) : '';
   const draw = () => {
     const evSet = new Set(item.ev || []);
@@ -505,11 +505,11 @@ function screenPlacement() {
       render(`Placement · ${i + 1}/${items.length}`, `
         <div class="row" style="margin-bottom:6px"><span class="chip">${it.skill === 'listening' ? '🎧 Listening' : '📖 Reading'}</span></div>
         ${it.skill === 'reading' ? `<div class="text">${esc(it.text)}</div>` : `<button class="primary wide" id="play">${played ? '🔁 Play again' : '▶ Play'}</button>`}
-        <div class="card" style="margin-top:10px"><b>${esc(it.q)}</b><div class="choices">${it.ch.map((c, k) => `<button class="choice ${k === picked ? 'sel' : ''}" data-ch="${k}">${'ABCD'[k]}. ${esc(c)}</button>`).join('')}</div>
-        <button class="primary wide" id="nx" ${picked == null ? 'disabled' : ''}>Next ›</button></div>`, { back: '#/today' });
-      const pl = $('#play'); if (pl) pl.onclick = async () => { played = true; pl.textContent = '…'; const me = i; await playLines(it, 0, it.lines.length - 1, { rate: 0.9 }); if (me === i) draw(); };
+        ${it.skill === 'listening' && !played ? `<p class="center muted">${AFTER}</p>` : `<div class="card" style="margin-top:10px"><b>${esc(it.q)}</b><div class="choices">${it.ch.map((c, k) => `<button class="choice ${k === picked ? 'sel' : ''}" data-ch="${k}">${'ABCD'[k]}. ${esc(c)}</button>`).join('')}</div>
+        <button class="primary wide" id="nx" ${picked == null ? 'disabled' : ''}>Next ›</button></div>`}`, { back: '#/today' });
+      const pl = $('#play'); if (pl) pl.onclick = async () => { pl.textContent = '🔊 Playing…'; pl.disabled = true; const me = i; await playLines(it, 0, it.lines.length - 1, { rate: 0.9 }); if (me === i && pl.isConnected) { played = true; draw(); } };
       view.querySelectorAll('[data-ch]').forEach(b => b.onclick = () => { picked = Number(b.dataset.ch); draw(); });
-      $('#nx').onclick = () => { stop(); res.push({ skill: it.skill, lvl: it.lvl, ok: picked === it.a }); step(); };
+      const nx = $('#nx'); if (nx) nx.onclick = () => { stop(); res.push({ skill: it.skill, lvl: it.lvl, ok: picked === it.a }); step(); };
     };
     draw();
   };
@@ -539,6 +539,7 @@ function screenPlacement() {
 }
 
 // ---------------- Mock tests ----------------
+const AFTER = 'The question comes after the recording, like in the computer exam.';
 const SECTIONS = {
   listening: { name: 'Listening', mins: 35 },
   reading: { name: 'Reading', mins: 60 },
@@ -616,16 +617,18 @@ function screenMockRun() {
     };
     const draw = () => {
       if (A.idx >= items.length) return finish();
-      const it = items[A.idx]; let picked = A.answers[A.idx] ?? null;
+      const it = items[A.idx]; let picked = A.answers[A.idx] ?? null; const wait = sec === 'listening' && !A.played;
+      preloadLines(it); preloadLines(items[A.idx + 1]);
       render(`${SECTIONS[sec].name} · ${A.idx + 1}/39`, `
         <div class="spread" style="margin-bottom:8px"><span class="chip">${it.lvl} · ${POINTS[it.lvl]} pts</span>${timerHtml()}</div>
         ${sec === 'reading' ? `${it.title ? `<h3 style="margin:4px 0">${esc(it.title)}</h3>` : ''}<div class="text">${esc(it.text)}</div>` : `<button class="primary wide" id="play" ${A.played ? 'disabled' : ''}>${A.played ? 'Played (once only)' : '▶ Play — once only'}</button>`}
-        <div class="card" style="margin-top:10px"><b>${esc(it.q)}</b><div class="choices">${it.ch.map((c, k) => `<button class="choice ${k === picked ? 'sel' : ''}" data-ch="${k}">${'ABCD'[k]}. ${esc(c)}</button>`).join('')}</div>
-        <button class="primary wide" id="nx" ${picked == null ? 'disabled' : ''}>Confirm and go to next ›</button>
+        <div id="after" ${wait ? '' : 'hidden'}><p class="center muted">${AFTER}</p></div>
+        <div class="card" style="margin-top:10px"><div id="ask" ${wait ? 'hidden' : ''}><b>${esc(it.q)}</b><div class="choices">${it.ch.map((c, k) => `<button class="choice ${k === picked ? 'sel' : ''}" data-ch="${k}">${'ABCD'[k]}. ${esc(c)}</button>`).join('')}</div>
+        <button class="primary wide" id="nx" ${picked == null ? 'disabled' : ''}>Confirm and go to next ›</button></div>
         <button class="ghost wide small" id="skip">Skip (counts as wrong)</button></div>
         <button class="ghost wide small muted" id="end">End this section now</button>`, { back: null });
       const pl = $('#play');
-      if (pl) pl.onclick = async () => { A.played = true; save(); pl.disabled = true; pl.textContent = '🔊 Playing…'; const me = A.idx; await playLines(it, 0, it.lines.length - 1, { rate: 1 }); if (me === A.idx && $('#play')) $('#play').textContent = 'Played (once only)'; };
+      if (pl) pl.onclick = async () => { A.played = true; save(); pl.disabled = true; pl.textContent = '🔊 Playing…'; const me = A.idx; await playLines(it, 0, it.lines.length - 1, { rate: 1 }); if (me === A.idx && pl.isConnected) { pl.textContent = 'Played (once only)'; $('#after').hidden = true; $('#ask').hidden = false; } };
       view.querySelectorAll('[data-ch]').forEach(b => b.onclick = () => { picked = Number(b.dataset.ch); view.querySelectorAll('[data-ch]').forEach(x => x.classList.toggle('sel', Number(x.dataset.ch) === picked)); $('#nx').disabled = false; });
       const adv = val => { stop(); A.answers[A.idx] = val; A.idx++; A.played = false; save(); draw(); };
       $('#nx').onclick = () => adv(picked);
