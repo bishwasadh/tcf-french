@@ -1,0 +1,51 @@
+// What the learner already knows. Feed, sentence building, scenes, listening lessons and the daily minute all draw from here,
+// so nothing shows up before it was taught.
+import { state, today } from './store.js';
+import { C } from './content.js';
+import { zeroLessons, fromZero } from './path.js';
+
+export const lessonDone = id => !fromZero() || !!state.zero[id];
+export const wordLessons = () => zeroLessons().filter(l => l.kind !== 'letter');
+export const openBlocks = () => (C.v2.blocks?.blocks || []).filter(b => lessonDone(b.after));
+export const openScenes = () => (C.v2.scenes?.scenes || []).filter(s => lessonDone(s.after));
+export const nextBlock = () => openBlocks().find(b => !state.build[b.id]);
+export const nextScene = () => openScenes().find(s => !state.scenes[s.id]);
+export const nextEar = () => wordLessons().filter(l => lessonDone(l.id)).find(l => !state.ear[l.id]);
+export const put = (tpl, x) => tpl.replace('{}', x);
+
+// ---------- Words you miss ----------
+// A wrong answer anywhere puts the word here. It leaves after two right answers on two different days.
+// If the word is also a word card, that card is shown again right away.
+const cardOf = fr => C.words.find(w => w.fr === fr);
+export function markMissed(it) {
+  if (!it?.fr || !it.en) return;
+  const old = state.missed[it.fr];
+  state.missed[it.fr] = { fr: it.fr, en: it.en, pron: it.pron || '', say: it.say || '', n: (old?.n || 0) + 1, ok: 0, okDay: '', done: false, date: today(), at: Date.now() };
+  const c = cardOf(it.fr) && state.cards[cardOf(it.fr).id];
+  if (c && new Date(c.due) > new Date()) c.due = new Date().toISOString();
+}
+export function markKnown(fr) {
+  const m = state.missed[fr]; if (!m || m.done || m.okDay === today()) return;
+  m.ok++; m.okDay = today(); m.done = m.ok >= 2; m.at = Date.now();
+}
+export const missedOpen = () => Object.values(state.missed).filter(m => !m.done).sort((a, b) => b.n - a.n);
+export const missedNow = () => missedOpen().filter(m => m.okDay !== today());
+
+// ---------- Results of short practice rounds (Progress page) ----------
+export function saveRound(k, r, of, more = {}) {
+  state.rounds[k + '-' + Date.now().toString(36)] = { k, date: today(), at: Date.now(), r, of, ...more };
+  const old = Object.entries(state.rounds).sort((a, b) => b[1].at - a[1].at).slice(300);
+  for (const [id] of old) delete state.rounds[id];
+}
+export const roundsOf = k => Object.values(state.rounds).filter(x => x.k === k).sort((a, b) => a.at - b.at);
+
+// ---------- Everything the learner has met: course words, sentences they built, scenes they finished ----------
+export function knownItems() {
+  const seen = new Set(); const out = [];
+  const add = it => { const key = it.fr.toLowerCase().replace(/[\s?!.…]+$/, ''); if (seen.has(key)) return; seen.add(key); out.push({ ...it, n: it.fr.replace(/\(.*?\)/g, '').replace(/\s*[?!.…]+/g, ' ').trim().split(/\s+/).length }); };
+  wordLessons().filter(l => lessonDone(l.id)).forEach(l => l.items.forEach(it => add({ ...it, lesson: l.id })));
+  (C.v2.middle?.lessons || []).filter(l => state.zero[l.id]).forEach(l => l.items.forEach(it => add({ ...it, lesson: l.id })));
+  openBlocks().filter(b => !fromZero() || state.build[b.id]).forEach(b => b.f.forEach(f => b.p.forEach(p => add({ fr: put(f[0], p[0]), en: put(f[1], p[1]), ask: f[1], piece: p[1], pieces: b.p.map(x => x[1]) }))));
+  openScenes().filter(s => !fromZero() || state.scenes[s.id]).forEach(s => s.lines.forEach(l => add({ fr: l.fr, en: l.en, pron: l.pron })));
+  return out;
+}
