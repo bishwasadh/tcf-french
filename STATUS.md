@@ -2,6 +2,12 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.54.0 (2026-12-25): own voices for the grammar lessons
+- Most of the 727 grammar words and sentences now play our own clips instead of the device voice: nearly all by the woman, about a third by the man. When the chosen person has no clip, the other one says it (that was already so).
+- Of the man's new clips most were left out on purpose: he spoke too fast for a beginner (over 17.5 letters a second). They can be recorded again with `tools/voices/calm.py`, like his other sentences.
+- Checked by two recognisers and by speed, not by a person. About 30 texts have no good clip yet; the device voice says them.
+- Second read of the grammar lessons: six small repairs in the questions and explanations, and the sound line of "Calgary".
+
 ## v5.53.0 (2026-12-25): the verbs you need most
 - **Verbs** (`#/verbs`, on the Grammar page, in the Library and in the search): 65 verbs in 10 groups, each in seven times (Now, Past, Used to, Going to, Will, Would, After que). A page shows one time: the six forms with their sound, the changing part in colour, which forms sound the same, how the time is made, and one sentence. Then eight short questions, first to choose, then to type. Before this the drill "Verbs" asked for typed forms that no page showed, and only of 20 verbs.
 - `js/verbs.js` (pages and questions), `js/verbforms.js` (all forms from the stems), source `tools/verbs-src.txt` with 455 sentences, tool `python3 tools/build_verbs.py`. `data/v2/verbs.json` is small and loaded at the start; the sentences and 889 new sound lines are in `verb-lines.json`, which is read when a verb is opened. Progress is in `state.zero` under `vb-<verb>-<time>`.
