@@ -1,5 +1,14 @@
 # TCF French — status (Dec 21, 2026)
 
+## v5.24.0 (2026-12-25): long texts
+- "Long texts" (`js/long.js`, `#/long`, Library > Listen and read): 24 reading texts as long as the ones in the exam, 8 at B1 (about 180 words), 8 at B2 (250), 5 at C1 (340) and 3 at C2 (350). Until now the longest text in the app had 59 words, while the exam gives 60 minutes for 39 questions. Six words first, then the question, then the text, then four answers. After the choice every answer says why it is right or wrong, and the proof is marked in the text. The reasons name the trap ("Word trap", "Too strong", "True, but not the question", "Wrong person"), and the list page explains them.
+- All texts and questions were written for this app. People and studies in them are invented. No French teacher has read them yet. Source `tools/long-src.txt`, then `tools/build_long.py` (checks the proofs, the number of words, and that the length of an answer gives nothing away).
+- Saved in `state.zero` under the id of the text (`lr01`...), with the time for the first question. The 72 questions are in `C.byId` (`js/content.js`), so a wrong answer goes to the mistake notebook and can be asked again there. They are not in the 224 reading questions.
+- Plan: after the beginner and first exam steps, the reading of Monday, Wednesday and Friday is one long text, as long as there are new ones.
+- 534 more words with a meaning for the tap dictionary (`tools/glossary-src.txt`, last part): every word of the long texts except names.
+- "Ask out loud" fills the whole screen now, so its buttons are always in reach and an update never restarts a set; the other ways to ask are folded. The short timed test no longer says that you can't go back in the exam: in reading you can.
+- Test: `tools/tests/fast/long.mjs`.
+
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
 ## v5.22.0 (2026-12-25)
