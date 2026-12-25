@@ -14,10 +14,11 @@ for n, ln in enumerate(open(os.path.join(R, 'tools', 'talks-src.txt'), encoding=
     elif k in ('open', 'end') and len(p) == 2: x[k] = p
     else: bad.append(f'line {n}: cannot read "{ln[:60]}"')
 norm = lambda s: ' ' + ' '.join(re.findall(r'[a-z0-9]+', ''.join(c for c in unicodedata.normalize('NFD', s.lower().replace('œ', 'oe')) if not unicodedata.combining(c)))) + ' '
+COUNTS = re.compile(r' combien (?:de|d) (?!argent |dollars? |frais |l |la )'); MONEY = {'prix', 'coute', 'tarif', 'loyer', 'salaire'}      # "combien de ..." counts something: never a price
 def match(x, said, open_):
-    s = norm(said); best = (0, None)
+    s = norm(said); best = (0, None); counts = COUNTS.search(s)
     for k, g in enumerate(x['goals']):
-        v = sum(max(len(y) for y in a) for a in g['keys'] if all(' ' + y in s for y in a)) + (.5 if k in open_ else 0)
+        v = sum(max(len(y) for y in a) for a in g['keys'] if all(' ' + y in s for y in a) and not (counts and any('combien' in y for y in a) and any(b[0] in MONEY for b in g['keys']))) + (.5 if k in open_ else 0)
         if v >= 1 and v > best[0]: best = (v, k)
     return best[1]
 for x in T:

@@ -1,0 +1,184 @@
+// "Talk about yourself" (speaking task 1): the questions the examiner asks about you, and your own answers.
+// Written for this app. No French teacher has checked it yet. After a change run: python3 tools/build_about.py
+// # id | French title | English title | what the examiner wants to know | comes after this lesson (empty = later, in the daily plan)
+// ? a question the examiner may ask | English            (three: the same thing in other words)
+// - what to say | French with {choices} | English with {} (or {1} {2})   choices: {French=English|...}; without = the English is the same
+// + the same, for a longer answer (a reason, a plan, a "but")
+// > a question that can follow | English | a possible answer | English
+// The place of a line is saved with the learner's answer: add new lines only at the end of a topic, never between.
+
+# ab01 | Qui êtes-vous ? | Who you are | who you are | z18
+? Pouvez-vous vous présenter ? | Can you introduce yourself?
+? Parlez-moi un peu de vous. | Tell me a little about yourself.
+? Comment vous appelez-vous, et d'où venez-vous ? | What is your name, and where are you from?
+- Say your name | Bonjour, je m'appelle {Sam|Maya|Alex|Nina}. | Hello, my name is {}.
+- Say your age | J'ai {vingt-cinq=twenty-five|trente=thirty|trente-cinq=thirty-five|quarante=forty} ans. | I am {} years old.
+- Say where you come from | Je viens {du Népal=Nepal|d'Inde=India|des Philippines=the Philippines|du Mexique=Mexico|d'Algérie=Algeria|de Chine=China}. | I come from {}.
+- Say where you live now | Maintenant, j'habite à {Toronto|Montréal|Ottawa|Moncton}. | Now I live in {}.
+- Say your languages | Je parle {anglais=English|népalais=Nepali|hindi=Hindi|espagnol=Spanish|arabe=Arabic} et un peu français. | I speak {} and a little French.
+- Say one thing you like | J'aime {la musique=music|le sport=sport|la cuisine=cooking|les voyages=travelling}, et j'aime rencontrer des gens. | I like {}, and I like meeting people.
++ Say how long you have been here | J'habite au Canada depuis {un an=one year|deux ans=two years|trois ans=three years|cinq ans=five years}, et je me sens bien ici. | I have lived in Canada for {}, and I feel good here.
+> Qu'est-ce que vous aimez au Canada ? | What do you like in Canada? | J'aime la nature, et les gens sont gentils. | I like nature, and people are kind.
+> Pouvez-vous épeler votre prénom ? | Can you spell your first name? | Oui, bien sûr : S, A, M. | Yes, of course: S, A, M.
+
+# ab02 | La famille | Your family | about your family | z20
+? Parlez-moi de votre famille. | Tell me about your family.
+? Avez-vous des frères et sœurs ? | Do you have brothers and sisters?
+? Est-ce que vous vivez avec votre famille ? | Do you live with your family?
+- Say how many you are | Dans ma famille, nous sommes {trois=three|quatre=four|cinq=five|six=six}. | There are {} of us in my family.
+- Brothers and sisters | J'ai {un frère=a brother|une sœur=a sister|un frère et une sœur=a brother and a sister|deux frères=two brothers|deux sœurs=two sisters}. | I have {}.
+- Say where your parents live | Mes parents habitent {avec moi=with me|près de chez moi=near me|au Népal=in Nepal|en Inde=in India|aux Philippines=in the Philippines|au Mexique=in Mexico}. | My parents live {}.
+- Say what someone does | {Mon père=My father|Ma mère=My mother|Mon frère=My brother|Ma sœur=My sister} travaille dans {un magasin=a shop|un hôpital=a hospital|une école=a school|un bureau=an office|un restaurant=a restaurant}. | {1} works in {2}.
+- Say how often you talk | On se parle au téléphone {tous les jours=every day|chaque semaine=every week|le dimanche=on Sundays}. | We talk on the phone {}.
+- Say why it matters | Ma famille est importante pour moi, parce qu'elle {m'aide beaucoup=helps me a lot|me donne du courage=gives me courage|me comprend=understands me}. | My family is important to me, because it {}.
++ Say what you would like | Ma famille me manque, alors j'aimerais {l'inviter au Canada=invite them to Canada|lui rendre visite cet été=visit them this summer|l'appeler plus souvent=call them more often}. | I miss my family, so I would like to {}.
+> Que faites-vous ensemble ? | What do you do together? | On mange ensemble, et on parle beaucoup. | We eat together, and we talk a lot.
+> Qui cuisine chez vous ? | Who cooks at your home? | C'est ma mère, mais j'aide souvent. | My mother does, but I often help.
+
+# ab03 | Le travail et les études | Work and studies | what you do for a living | z25
+? Qu'est-ce que vous faites dans la vie ? | What do you do for a living?
+? Parlez-moi de votre travail. | Tell me about your work.
+? Est-ce que vous travaillez ou est-ce que vous étudiez ? | Do you work or do you study?
+- Say where you work | Je travaille {dans un restaurant=in a restaurant|dans un magasin=in a shop|dans un bureau=in an office|dans une garderie=in a daycare|dans un hôpital=in a hospital|à la maison=at home}. | I work {}.
+- Say what you study | J'étudie {l'informatique=computer science|la gestion=management|l'éducation à l'enfance=early childhood education|le français=French} {le soir=in the evening|à temps plein=full time|à temps partiel=part time|en ligne=online}. | I study {1} {2}.
+- Say your hours | Je commence à {sept heures=seven|huit heures=eight|neuf heures=nine|dix heures=ten} et je finis à {quinze heures=three p.m.|seize heures=four p.m.|dix-sept heures=five p.m.|dix-huit heures=six p.m.}. | I start at {1} and I finish at {2}.
+- Say what you do there | Au travail, {je sers les clients=I serve customers|je réponds au téléphone=I answer the phone|je prépare les commandes=I prepare the orders|je m'occupe des enfants=I look after the children|j'utilise un ordinateur=I use a computer}. | At work, {}.
+- Say why you like it | J'aime mon travail parce que {j'apprends beaucoup=I learn a lot|mes collègues sont gentils=my co-workers are kind|je rencontre des gens=I meet people|les horaires sont bons=the hours are good}. | I like my work because {}.
+- Say what is hard | Le plus difficile, c'est {le stress=the stress|la fatigue=being tired|les horaires=the hours|le bruit=the noise}. | The hardest part is {}.
++ Say what comes later | Plus tard, je voudrais {travailler en français=work in French|changer de métier=change jobs|avoir mon entreprise=have my own business|diriger une équipe=lead a team}. | Later, I would like to {}.
+> Depuis quand travaillez-vous là ? | Since when have you worked there? | J'y travaille depuis un an. | I have worked there for a year.
+> Comment est votre patron ? | What is your boss like? | Il est sérieux, mais il est juste. | He is serious, but he is fair.
+
+# ab04 | Manger et cuisiner | Food and cooking | what you like to eat | z27
+? Qu'est-ce que vous aimez manger ? | What do you like to eat?
+? Est-ce que vous cuisinez à la maison ? | Do you cook at home?
+? Parlez-moi d'un plat de votre pays. | Tell me about a dish from your country.
+- Say your favourite dish | Mon plat préféré, c'est {le riz au curry=rice with curry|les pâtes=pasta|la soupe=soup|le poulet=chicken|la pizza=pizza}. | My favourite dish is {}.
+- Say what is in it | Dans ce plat, il y a {du riz=rice|des légumes=vegetables|de la viande=meat|du fromage=cheese} et {des épices=spices|des tomates=tomatoes|des oignons=onions|de l'ail=garlic}. | In this dish, there is {1} and {2}.
+- Say how often you cook | Je cuisine {presque tous les jours=almost every day|la fin de semaine=on the weekend|une fois par semaine=once a week|rarement=rarely}. | I cook {}.
+- Say who taught you | J'ai appris à cuisiner avec {ma mère=my mother|mon père=my father|un ami=a friend|des vidéos=videos}. | I learned to cook with {}.
+- At the restaurant | Au restaurant, je prends souvent {du poisson=fish|un hamburger=a hamburger|une salade=a salad|un plat végétarien=a vegetarian dish}. | At a restaurant, I often have {}.
+- Something from here | Ici, j'ai goûté {la poutine=poutine|le sirop d'érable=maple syrup|la tarte au sucre=sugar pie}, et {j'ai adoré=I loved it|c'était bon=it was good|c'était trop sucré=it was too sweet}. | Here I tried {1}, and {2}.
++ Give your opinion | Pour moi, cuisiner à la maison, c'est mieux, parce que {c'est moins cher=it is cheaper|c'est bon pour la santé=it is good for your health|on mange ensemble=we eat together}. | For me, cooking at home is better, because {}.
+> Où achetez-vous votre nourriture ? | Where do you buy your food? | Je vais au supermarché, le samedi matin. | I go to the supermarket, on Saturday morning.
+> Quel plat voulez-vous apprendre à faire ? | Which dish do you want to learn to make? | J'aimerais apprendre à faire du pain. | I would like to learn to make bread.
+
+# ab05 | Une journée normale | A normal day | what your day is like | z31
+? Racontez-moi une journée normale. | Tell me about a normal day.
+? Que faites-vous le matin ? | What do you do in the morning?
+? À quelle heure est-ce que vous vous levez ? | What time do you get up?
+- Say when you get up | Je me lève à {six heures=six o'clock|six heures et demie=half past six|sept heures=seven o'clock|huit heures=eight o'clock}. | I get up at {}.
+- What comes first | D'abord, je {bois un café=drink a coffee|prends une douche=take a shower|fais du sport=do some sport|prépare le déjeuner=make breakfast}. | First, I {}.
+- How you go to work | Ensuite, je pars {en autobus=by bus|en métro=by subway|en voiture=by car|à pied=on foot|à vélo=by bike}. | Then I leave {}.
+- What you eat at noon | À midi, je mange {une salade=a salad|un sandwich=a sandwich|une soupe=a soup|avec mes collègues=with my co-workers}. | At noon, I eat {}.
+- What you do in the evening | Le soir, je {prépare le souper=make dinner|regarde une série=watch a series|fais mes devoirs=do my homework|téléphone à ma famille=call my family}. | In the evening, I {}.
+- Say when you go to bed | Je me couche vers {vingt-deux heures=ten p.m.|vingt-trois heures=eleven p.m.|minuit=midnight}. | I go to bed around {}.
++ Say what you do for your French | Avant de dormir, j'étudie le français pendant {quinze minutes=fifteen minutes|une demi-heure=half an hour|une heure=an hour}, parce que c'est important pour mon avenir. | Before I sleep, I study French for {}, because it is important for my future.
+> Et la fin de semaine ? | And on the weekend? | La fin de semaine, je dors plus et je vois mes amis. | On the weekend, I sleep more and I see my friends.
+> Quel est votre moment préféré ? | What is your favourite time of day? | C'est le soir, parce que je me repose. | It is the evening, because I rest.
+
+# ab06 | Le français | Learning French | why and how you learn French | z33
+? Pourquoi apprenez-vous le français ? | Why are you learning French?
+? Comment est-ce que vous apprenez le français ? | How do you learn French?
+? Est-ce que le français est difficile pour vous ? | Is French difficult for you?
+- Say how long | J'apprends le français depuis {deux mois=two months|six mois=six months|un an=a year|deux ans=two years}. | I have been learning French for {}.
+- Say why | J'apprends le français pour {travailler au Canada=work in Canada|parler avec les gens=talk with people|passer un examen=take an exam|étudier au Québec=study in Quebec}. | I am learning French to {}.
+- Say how much you study | J'étudie {trente minutes=thirty minutes|une heure=one hour|deux heures=two hours} par jour, avec {une application=an app|un professeur=a teacher|des vidéos=videos|un livre=a book}. | I study {1} a day, with {2}.
+- Say what is easy | Pour moi, le plus facile, c'est {la lecture=reading|le vocabulaire=vocabulary|l'alphabet=the alphabet|l'écriture=writing}. | For me, the easiest part is {}.
+- Say what is hard | Le plus difficile, c'est {la prononciation=pronunciation|la grammaire=grammar|de parler=speaking|de comprendre les gens=understanding people}. | The hardest part is {}.
+- Say how you get better | Pour progresser, {j'écoute la radio=I listen to the radio|je regarde des films=I watch films|je répète à voix haute=I repeat out loud|je note les nouveaux mots=I write down the new words}. | To get better, {}.
++ Say what you can do now | Je vois mes progrès : maintenant, je peux {commander au restaurant=order in a restaurant|lire un message=read a message|comprendre une annonce=understand an announcement}. | I can see my progress: now I can {}.
+> Avec qui parlez-vous français ? | Who do you speak French with? | Je parle un peu avec une collègue. | I speak a little with a co-worker.
+> Quelle langue parlez-vous à la maison ? | What language do you speak at home? | À la maison, je parle ma langue, et parfois anglais. | At home, I speak my own language, and sometimes English.
+
+# ab07 | Le temps libre | Your free time | what you do in your free time | z34
+? Que faites-vous pendant votre temps libre ? | What do you do in your free time?
+? Quels sont vos loisirs ? | What are your hobbies?
+? Qu'est-ce que vous aimez faire le samedi ? | What do you like to do on Saturdays?
+- Say what you like to do | Pendant mon temps libre, j'aime {cuisiner=cooking|lire=reading|jouer au soccer=playing soccer|écouter de la musique=listening to music|regarder des films=watching films|jouer à des jeux vidéo=playing video games}. | In my free time, I like {}.
+- Say how often | Je fais ça {deux fois par semaine=twice a week|tous les jours=every day|la fin de semaine=on the weekend|le soir=in the evening}. | I do that {}.
+- Say who with | D'habitude, je fais ça avec {mes amis=my friends|ma famille=my family|mes enfants=my children|mes voisins=my neighbours}. | I usually do that with {}.
+- Say why you like it | J'aime ça parce que {ça me détend=it relaxes me|c'est amusant=it is fun|ça me fait du bien=it does me good|ça ne coûte pas cher=it does not cost much}. | I like it because {}.
+- In winter | L'hiver, {je reste à la maison=I stay home|je fais du patin=I go skating|je vais au cinéma=I go to the cinema|je marche dans la neige=I walk in the snow}. | In winter, {}.
+- In summer | L'été, je préfère {aller au parc=going to the park|nager=swimming|faire du vélo=cycling|voyager=travelling}. | In summer, I prefer {}.
++ Something new | J'aimerais aussi essayer {le ski=skiing|la photo=photography|la guitare=the guitar|la danse=dancing}, mais {je n'ai pas le temps=I don't have time|c'est un peu cher=it is a bit expensive|j'ai peur de tomber=I am afraid of falling}. | I would also like to try {1}, but {2}.
+> Quel genre de musique aimez-vous ? | What kind of music do you like? | J'aime le rock, et aussi la musique de mon pays. | I like rock, and also the music of my country.
+> Vous préférez sortir ou rester à la maison ? | Do you prefer going out or staying home? | Je préfère rester à la maison, surtout quand il fait froid. | I prefer staying home, especially when it is cold.
+
+# ab08 | Ma ville et mon quartier | Where you live | where you live | z35
+? Où habitez-vous ? | Where do you live?
+? Parlez-moi de votre ville. | Tell me about your city.
+? Comment est votre quartier ? | What is your neighbourhood like?
+- Say your city | J'habite à {Toronto|Ottawa|Montréal|Moncton|Calgary}, {en Ontario=in Ontario|au Québec=in Quebec|au Nouveau-Brunswick=in New Brunswick|en Alberta=in Alberta|au Manitoba=in Manitoba}. | I live in {1}, {2}.
+- Say what your home is | J'habite dans {un appartement=an apartment|une maison=a house|un condo=a condo|une chambre=a room} avec {ma famille=my family|des amis=friends|ma femme=my wife|mon mari=my husband|mon chat=my cat}. | I live in {1} with {2}.
+- Describe the area | Mon quartier est {calme=quiet|animé=lively|très vert=very green|près du centre-ville=near downtown}. | My neighbourhood is {}.
+- Say what is near | Près de chez moi, il y a {un parc=a park|une épicerie=a grocery store|une école=a school|une station de métro=a subway station|un centre commercial=a shopping centre}. | Near my home, there is {}.
+- Say why you like it | J'aime mon quartier parce que {tout est proche=everything is close|les gens sont gentils=people are kind|c'est tranquille=it is peaceful|c'est moins cher=it is cheaper}. | I like my neighbourhood because {}.
+- Say one bad thing | Par contre, {le loyer est cher=the rent is high|il y a beaucoup de bruit=there is a lot of noise|mon travail est loin=my work is far|il y a trop de voitures=there are too many cars}. | On the other hand, {}.
++ Say what you would like | Plus tard, j'aimerais {acheter une maison=buy a house|vivre près de l'eau=live near the water|déménager au Québec=move to Quebec|habiter plus près du travail=live closer to work}. | Later, I would like to {}.
+> Comment allez-vous au centre-ville ? | How do you get downtown? | Je prends l'autobus. Ça prend vingt minutes. | I take the bus. It takes twenty minutes.
+> Qu'est-ce que vous n'aimez pas dans votre ville ? | What don't you like in your city? | Je n'aime pas la circulation, le matin. | I don't like the traffic in the morning.
+
+# ab09 | La vie au Canada | Life in Canada | what life in Canada is like for you | z39
+? Pourquoi avez-vous choisi le Canada ? | Why did you choose Canada?
+? Depuis combien de temps habitez-vous au Canada ? | How long have you lived in Canada?
+? Est-ce que la vie au Canada vous plaît ? | Do you like life in Canada?
+- Say how long | J'habite au Canada depuis {un an=one year|deux ans=two years|trois ans=three years|cinq ans=five years}. | I have lived in Canada for {}.
+- Say why you came | J'ai choisi le Canada pour {le travail=work|les études=studies|ma famille=my family|la qualité de vie=the quality of life}. | I chose Canada for {}.
+- Say how it was at first | Au début, {c'était difficile=it was difficult|tout était nouveau=everything was new|j'avais toujours froid=I was always cold|je ne connaissais personne=I didn't know anyone}. | At first, {}.
+- Say how it is now | Maintenant, {j'ai des amis=I have friends|je me sens chez moi=I feel at home|j'ai un bon travail=I have a good job|je connais bien ma ville=I know my city well}. | Now {}.
+- Say what you like | Ce que j'aime ici, c'est {la nature=nature|la sécurité=the safety|le respect=the respect|les quatre saisons=the four seasons}. | What I like here is {}.
+- Say what you like less | Par contre, je n'aime pas {l'hiver=the winter|la neige=the snow|le prix des loyers=the price of rent|les longs trajets=the long commutes}. | On the other hand, I don't like {}.
++ Look ahead | Dans cinq ans, j'aimerais {avoir ma maison=have my own house|parler très bien français=speak French very well|avoir mon entreprise=have my own business|connaître tout le pays=know the whole country}. | In five years, I would like to {}.
+> Qu'est-ce qui est différent dans votre pays ? | What is different in your country? | Il fait plus chaud, et on mange plus tard le soir. | It is warmer, and people eat later in the evening.
+> Quelle ville voulez-vous visiter ? | Which city do you want to visit? | Je veux visiter Québec, parce que c'est une vieille ville. | I want to visit Quebec City, because it is an old city.
+
+# ab10 | La fin de semaine dernière | Your last weekend | what you did last weekend |
+? Qu'est-ce que vous avez fait en fin de semaine ? | What did you do on the weekend?
+? Racontez-moi votre dernière fin de semaine. | Tell me about your last weekend.
+? Avez-vous passé une bonne fin de semaine ? | Did you have a good weekend?
+- Saturday morning | Samedi matin, j'ai {fait le ménage=cleaned the house|dormi tard=slept late|travaillé=worked|fait des achats=done some shopping}. | On Saturday morning, I {}.
+- The afternoon | L'après-midi, j'ai {vu un ami=saw a friend|joué au soccer=played soccer|regardé un film=watched a film|téléphoné à ma famille=called my family}. | In the afternoon, I {}.
+- The evening | Le soir, on a mangé {à la maison=at home|au restaurant=at a restaurant|chez des amis=at friends' place}. | In the evening, we ate {}.
+- Sunday and the weather | Dimanche, il a {plu=rained|neigé=snowed|fait beau=was nice out}, alors j'ai {lu à la maison=read at home|marché dehors=walked outside|cuisiné=cooked}. | On Sunday, it {1}, so I {2}.
+- Your French | Après, j'ai étudié le français pendant {trente minutes=thirty minutes|une heure=an hour|deux heures=two hours}. | After that, I studied French for {}.
+- Say how it was | C'était {une bonne fin de semaine=a good weekend|reposant=restful|trop court=too short|fatigant=tiring}. | It was {}.
++ The next one | La fin de semaine prochaine, je voudrais {me reposer=rest|sortir avec des amis=go out with friends|aller au cinéma=go to the cinema}, parce que j'ai beaucoup travaillé. | Next weekend, I would like to {}, because I have worked a lot.
+> Avec qui étiez-vous ? | Who were you with? | J'étais avec deux amis. | I was with two friends.
+> Qu'est-ce que vous avez mangé ? | What did you eat? | On a mangé des pâtes, et c'était très bon. | We ate pasta, and it was very good.
+
+# ab11 | Un voyage | A trip | about a trip you made |
+? Parlez-moi d'un voyage. | Tell me about a trip.
+? Est-ce que vous aimez voyager ? | Do you like to travel?
+? Où avez-vous passé vos dernières vacances ? | Where did you spend your last holidays?
+- Say where you went | L'année dernière, j'ai visité {Québec=Quebec City|Montréal|Vancouver|les chutes du Niagara=Niagara Falls|mon pays=my country}. | Last year, I visited {}.
+- Say how you travelled | J'ai voyagé {en train=by train|en avion=by plane|en voiture=by car|en autobus=by bus} avec {ma famille=my family|un ami=a friend|des collègues=co-workers}. | I travelled {1} with {2}.
+- Say how long | J'ai passé {trois jours=three days|une semaine=a week|deux semaines=two weeks|une fin de semaine=a weekend} là-bas. | I spent {} there.
+- Say what you saw | J'ai vu {de belles rues=beautiful streets|des montagnes=mountains|la mer=the sea|un musée=a museum}, et j'ai pris beaucoup de photos. | I saw {}, and I took a lot of photos.
+- Say how it was | Il faisait {beau=nice|froid=cold|très chaud=very hot|gris=grey}, mais c'était {magnifique=beautiful|intéressant=interesting|amusant=fun}. | The weather was {1}, but it was {2}.
+- The best part | Ce que j'ai préféré, c'était {la nourriture=the food|la plage=the beach|la vieille ville=the old town|les soirées en famille=the evenings with the family}. | What I liked best was {}.
++ Say if you would go back | J'aimerais y retourner, parce que {je n'ai pas tout vu=I didn't see everything|les gens étaient gentils=the people were kind|c'est un endroit calme=it is a quiet place}. | I would like to go back, because {}.
+> Où voulez-vous aller la prochaine fois ? | Where do you want to go next time? | Je voudrais voir les montagnes, dans l'Ouest. | I would like to see the mountains, out West.
+> Vous préférez voyager seul ou en groupe ? | Do you prefer travelling alone or in a group? | En groupe, parce que c'est plus amusant. | In a group, because it is more fun.
+
+# ab12 | Mes projets | Your plans | what your plans are |
+? Quels sont vos projets ? | What are your plans?
+? Qu'est-ce que vous voulez faire plus tard ? | What do you want to do later?
+? Où est-ce que vous vous voyez dans cinq ans ? | Where do you see yourself in five years?
+- This year | Cette année, je vais {passer le TCF=take the TCF|finir mes études=finish my studies|chercher un travail=look for a job|apprendre à conduire=learn to drive}. | This year, I am going to {}.
+- What you must do | Pour ça, je dois {étudier chaque jour=study every day|économiser de l'argent=save money|parler plus=speak more|préparer mon CV=prepare my resume}. | For that, I have to {}.
+- What comes after | Ensuite, j'aimerais {travailler en français=work in French|changer d'appartement=move to another apartment|voyager=travel|commencer une formation=start a training course}. | Then I would like to {}.
+- In five years | Dans cinq ans, je serai {dans ma maison=in my own house|à Québec=in Quebec City|avec ma famille=with my family|responsable d'une équipe=in charge of a team}. | In five years, I will be {}.
+- Your dream | Mon rêve, c'est {d'ouvrir un petit commerce=to open a small business|d'aider les autres=to help others|de voyager partout=to travel everywhere|d'avoir une maison=to have a house}. | My dream is {}.
+- What helps you | Ce n'est pas facile, mais {ma famille m'aide=my family helps me|j'ai de la patience=I have patience|je fais des progrès=I am making progress|j'aime apprendre=I like learning}. | It is not easy, but {}.
++ With "if" | Si je réussis l'examen, je pourrai {trouver un meilleur travail=find a better job|étudier à l'université=study at university|habiter au Québec=live in Quebec}. | If I pass the exam, I will be able to {}.
+> Et si vous ne réussissez pas ? | And if you don't succeed? | Je vais continuer à étudier, et je vais essayer encore. | I will go on studying, and I will try again.
+> Pourquoi est-ce que c'est important pour vous ? | Why is it important to you? | Parce que je veux une vie plus stable. | Because I want a more stable life.
+
+# help
+Pouvez-vous répéter, s'il vous plaît ? | Can you repeat, please?
+Pouvez-vous parler plus lentement ? | Can you speak more slowly?
+Je n'ai pas compris la question. | I did not understand the question.
+Qu'est-ce que ça veut dire ? | What does that mean?
+Un instant, je réfléchis. | One moment, I am thinking.
+Je ne connais pas ce mot, mais c'est comme… | I don't know this word, but it is like…

@@ -1,0 +1,291 @@
+# Reading, step by step: 15 lessons, one way of reading in each. Built by tools/build_readsteps.py into data/v2/readsteps.json. Screens: js/readsteps.js.
+# One lesson = the trick and a few words, one short text of our own where the trick is shown, then four of the app's own reading questions (data/reading-*.json):
+# two where the learner first taps the line that holds the answer, one alone, one with the clock.
+# ## id | title | the title in French | level | after which course lesson it stands on the road (only A1)
+# tip: what to do, in simple words
+# word: French | English                      4 to 6 words
+# kind: a kind from js/papers.js              text: / en: the example, " / " is a new line
+# q: question | English                       ev: the words in the text that prove it
+# look: how to find it                        ch: *right | English ; wrong | English ; wrong | English
+# why: why this one is right
+# find: two ids    alone: one id    clock: ids, the learner gets the first one they have not met yet
+# mix: levels, instead of all of that: new questions at exam speed. Never change an id after a release.
+
+## rd01 | Opening hours | Les heures d'ouverture | A1 | z25
+tip: Find the day first. Then read the hours on the same line. The h means *heures*, so 17 h is 5 p.m.
+word: le magasin ouvre | the store opens
+word: le magasin ferme | the store closes
+word: fermé | closed
+word: tous les jours | every day
+word: la fin de semaine | the weekend
+kind: horaire
+text: Pharmacie du Lac / Lundi au vendredi : 9 h – 20 h / Samedi : 9 h – 17 h / Dimanche : fermé
+en: Lake Pharmacy / Monday to Friday: 9 a.m. to 8 p.m. / Saturday: 9 a.m. to 5 p.m. / Sunday: closed
+q: À quelle heure ferme la pharmacie le samedi ? | What time does the pharmacy close on Saturday?
+ev: Samedi : 9 h – 17 h
+look: The question says *samedi*. Go to the line that starts with *Samedi*, and leave the others.
+ch: *À 17 h | At 5 p.m. ; À 20 h | At 8 p.m. ; À 9 h | At 9 a.m.
+why: The second time on the line is when it closes. 20 h is for Monday to Friday.
+find: R1-001 R2-009
+alone: R3-009
+clock: R4-009 R7-009 R6-009
+
+## rd02 | How much is it? | C'est combien ? | A1 | z27
+tip: There are often several numbers in one text. Look for the $ sign. Then check what that price is for.
+word: le prix | the price
+word: gratuit | free (you pay nothing)
+word: inclus | included
+word: par mois | per month
+word: un enfant | a child
+kind: affiche
+text: VISITE DU VIEUX-PORT / Tous les samedis à 14 h / Adultes : 12 $ / Enfants : gratuit
+en: TOUR OF THE OLD PORT / Every Saturday at 2 p.m. / Adults: $12 / Children: free
+q: Combien paie un enfant ? | How much does a child pay?
+ev: Enfants : gratuit
+look: The question is about a child. So look for *Enfants*, not for the first price you see.
+ch: *Rien | Nothing ; 12 $ | $12 ; 14 $ | $14
+why: *Gratuit* means you pay nothing. 12 $ is for adults, and 14 h is a time, not a price.
+find: R4-004 R7-001
+alone: R3-003
+clock: R2-003 R5-004 R2-013
+
+## rd03 | Sign, ad or message? | Panneau, annonce ou message ? | A1 | z29
+tip: Look at the shape before you read. Big words and no name: a sign or an ad. *Bonjour* at the start and a name at the end: somebody writes to somebody.
+word: ouvert | open
+word: à vendre | for sale
+word: à louer | for rent
+word: perdu | lost
+word: défense de fumer | no smoking
+kind: annonce
+text: À LOUER / Appartement de deux chambres, près du métro / 1 200 $ par mois, chauffage inclus
+en: FOR RENT / Two-bedroom apartment, near the metro / $1,200 a month, heating included
+q: Que propose cette annonce ? | What does this ad offer?
+ev: À LOUER
+look: The biggest words tell you what the text is for. Here they are *À LOUER*.
+ch: *Un logement | A place to live ; Un emploi | A job ; Un cours | A class
+why: *À louer* means for rent, and an *appartement* is a place to live.
+find: R1-005 R8-001
+alone: R1-003
+clock: R2-001 R3-001 R5-001
+
+## rd04 | Short messages | Les petits messages | A1 | z31
+tip: The name at the end is the person who writes. *Je*, *j'ai* and *mon* are about that person.
+word: je suis chez… | I am at …'s place
+word: devant la porte | in front of the door
+word: j'arrive | I'm on my way
+word: j'ai oublié | I forgot
+word: en retard | late
+word: à ce soir | see you tonight
+kind: texto
+text: Salut Omar, / Je suis chez le dentiste. J'arrive au café dans une demi-heure. / Lina
+en: Hi Omar, / I'm at the dentist's. I'll be at the café in half an hour. / Lina
+q: Où est Lina maintenant ? | Where is Lina now?
+ev: Je suis chez le dentiste.
+look: *Maintenant* means now. So look for *je suis*, “I am”.
+ch: *Chez le dentiste | At the dentist's ; Au café | At the café ; Chez Omar | At Omar's place
+why: Lina is at the dentist's now. The café comes later: *dans une demi-heure*.
+find: R3-005 R1-006
+alone: R2-005
+clock: R7-002 R5-002 R3-002
+
+## rd05 | Allowed or not? | Permis ou interdit ? | A2
+tip: *Interdit* and *défense de* say no. *Obligatoire* and *il faut* say you have to. *Merci de…* asks you politely to do something.
+word: c'est interdit | it is forbidden
+word: c'est obligatoire | it is required
+word: c'est permis | it is allowed
+word: il faut payer | you have to pay
+word: merci de fermer la porte | please close the door
+kind: avis
+text: Salle d'attente / Il est interdit de manger ici. / Merci d'éteindre votre téléphone. / Les bouteilles d'eau sont permises.
+en: Waiting room / Eating is forbidden here. / Please turn off your phone. / Water bottles are allowed.
+q: Que peut-on faire dans cette salle ? | What may you do in this room?
+ev: Les bouteilles d'eau sont permises.
+look: *Peut-on* asks what is allowed. So look for *permis*, not for *interdit*.
+ch: *Boire de l'eau | Drink water ; Manger un sandwich | Eat a sandwich ; Téléphoner | Make a phone call
+why: Water is allowed. Eating is forbidden, and the phone has to be off.
+find: R3-008 R2-008
+alone: R2-011
+clock: R5-011 R2-017 R5-017
+
+## rd06 | Why do they write? | Pourquoi écrit-on ? | A2
+tip: The reason mostly comes right after *bonjour*. Look for the verb: *annuler*, *confirmer*, *demander*, *signaler*.
+word: annuler | to cancel
+word: confirmer | to confirm
+word: demander | to ask for
+word: signaler un problème | to report a problem
+word: j'aimerais | I would like
+word: malheureusement | unfortunately
+kind: courriel
+text: Objet : Cours de samedi / Bonjour Madame Roy, / Ma fille est malade. Malheureusement, elle ne peut pas venir au cours de samedi. / Merci de votre compréhension, / Karim Benali
+en: Subject: Saturday's class / Hello Ms. Roy, / My daughter is ill. Unfortunately, she can't come to Saturday's class. / Thank you for your understanding, / Karim Benali
+q: Quel est le but de ce courriel ? | What is the aim of this email?
+ev: elle ne peut pas venir au cours de samedi
+look: *Malheureusement* brings bad news. Read what comes right after it.
+ch: *Annoncer une absence | To say that somebody will be away ; Inscrire un enfant à un cours | To sign a child up for a class ; Demander le prix du cours | To ask what the class costs
+why: The daughter can't come. That is an absence. She is in the class already, so nobody signs her up.
+find: R3-012 R2-012
+alone: R4-012
+clock: R6-012 R5-012 R8-012
+
+## rd07 | Numbers and a little maths | Des chiffres et un petit calcul | A2
+tip: Sometimes the number in the answer is not in the text. You have to work it out: how long, how many days, what one lesson costs.
+word: une séance | one session, one lesson
+word: ça dure deux heures | it lasts two hours
+word: une demi-heure | half an hour
+word: en tout | in total
+word: dix minutes avant | ten minutes before
+kind: affiche
+text: COURS DE CHANT / 10 séances, le lundi de 18 h à 19 h 30 / Prix : 150 $ en tout
+en: SINGING CLASS / 10 sessions, Mondays from 6 to 7:30 p.m. / Price: $150 in total
+q: Combien coûte une séance ? | How much does one session cost?
+ev: Prix : 150 $ en tout
+look: *Une séance* is one session. 150 $ is for everything: *en tout*. So look for how many sessions there are, too: 10.
+ch: *15 $ | $15 ; 150 $ | $150 ; 10 $ | $10
+why: 150 divided by 10 is 15. The 150 $ is in the text, but it pays for all ten.
+find: R3-013 R4-008
+alone: R1-013
+clock: R6-013 R8-009 R8-006
+
+## rd08 | The same idea in other words | La même idée, d'autres mots | A2
+tip: The right answer seldom copies the text. It says the same thing with other words. So look for the meaning, not for the same word.
+word: se tromper | to make a mistake
+word: faire une erreur | to make a mistake (another way to say it)
+word: un logement | a place to live
+word: un appartement | an apartment (one kind of place to live)
+word: annuler une visite | to cancel a visit
+word: ne pas venir | not to come (nearly the same idea)
+kind: message
+text: Bonjour Nadia, / Je ne trouve plus mes clés. Elles sont peut-être sur ton bureau. / Tu peux regarder ? / Omar
+en: Hello Nadia, / I can't find my keys anymore. Maybe they are on your desk. / Can you look? / Omar
+q: Quel est le problème d'Omar ? | What is Omar's problem?
+ev: Je ne trouve plus mes clés.
+look: *Un problème* is something that went wrong. *Je ne trouve plus* means “I can't find anymore”.
+ch: *Il a perdu ses clés. | He lost his keys. ; Son bureau est cassé. | His desk is broken. ; Il est en retard. | He is late.
+why: *Ne plus trouver* and *perdre* are the same idea. The word *bureau* is in the text too, but nothing is broken.
+find: R3-014 R7-012
+alone: R1-008
+clock: R3-011 R1-019 R2-023
+
+## rd09 | Small words that turn it around | Les petits mots qui changent tout | A2
+tip: When you see *mais*, *sauf*, *seulement*, *sans* or *au lieu de*, slow down. The important part comes right after it.
+word: mais | but
+word: sauf le lundi | except on Mondays
+word: seulement | only
+word: sans | without
+word: au lieu de | instead of
+word: il n'y a plus de pain | there is no bread left
+kind: avis
+text: Autobus 24 / L'autobus passe toutes les dix minutes, sauf le dimanche. / Le dimanche, il passe une fois par heure.
+en: Bus 24 / The bus comes every ten minutes, except on Sundays. / On Sundays it comes once an hour.
+q: Quel jour y a-t-il moins d'autobus ? | On which day are there fewer buses?
+ev: sauf le dimanche
+look: Every ten minutes is often. *Sauf* tells you which day is different.
+ch: *Le dimanche | Sunday ; Le samedi | Saturday ; Tous les jours | Every day
+why: *Sauf* means except. Every ten minutes on the other days, but only once an hour on Sunday.
+find: R2-006 R6-008
+alone: R5-006
+clock: R7-016 R8-016 R3-016
+
+## rd10 | The trap: a word from the text | Le piège : un mot du texte | A2
+tip: Wrong answers like to borrow a word from the text. Ask yourself: does the text really say this about that person, that day, that thing?
+word: hier | yesterday
+word: aujourd'hui | today
+word: demain | tomorrow
+word: d'abord | first
+word: ensuite | then, after that
+word: un piège | a trap
+kind: carte postale
+text: Chère Anna, / Hier, nous avons visité le musée. Aujourd'hui, il pleut et nous restons à l'hôtel. Demain, nous allons à la plage ! / Bisous, / Mia
+en: Dear Anna, / Yesterday we visited the museum. Today it is raining and we are staying at the hotel. Tomorrow we are going to the beach! / Kisses, / Mia
+q: Que fait Mia aujourd'hui ? | What is Mia doing today?
+ev: Aujourd'hui, il pleut et nous restons à l'hôtel.
+look: The question says *aujourd'hui*. Three days are in the text, and only one of them is today.
+ch: *Elle reste à l'hôtel. | She is staying at the hotel. ; Elle visite le musée. | She is visiting the museum. ; Elle va à la plage. | She is going to the beach.
+why: All three things are in the text. But the museum was yesterday, and the beach is tomorrow.
+find: R1-010 R2-010
+alone: R4-010
+clock: R5-010 R3-010 R8-010
+
+## rd11 | Because, so, thanks to | Parce que, donc, grâce à | B1
+tip: A question with *pourquoi* asks for the reason. Look for *car*, *parce que*, *à cause de*, *grâce à*, or *pour* with a verb.
+word: parce que | because
+word: car | because (mostly in writing)
+word: à cause de la neige | because of the snow
+word: grâce à vous | thanks to you
+word: donc | so
+word: pour éviter | in order to avoid
+kind: article
+text: Le marché change de place / Le marché du samedi quitte la rue Principale à cause des travaux. Il s'installe donc dans le parc, près de l'école.
+en: The market is moving / The Saturday market is leaving Main Street because of construction work. So it is setting up in the park, near the school.
+q: Pourquoi le marché change-t-il de place ? | Why is the market moving?
+ev: à cause des travaux
+look: *Pourquoi* asks for the reason. *À cause de* stands right in front of it.
+ch: *Il y a des travaux dans la rue. | There is construction work in the street. ; Le parc est fermé. | The park is closed. ; L'école est trop petite. | The school is too small.
+why: *À cause des travaux* is the reason. The park is what comes out of it: *donc*.
+find: R4-006 R1-009
+alone: R4-017
+clock: R5-018 R2-015 R3-024
+
+## rd12 | A word you don't know | Un mot inconnu | B1
+tip: Look inside the word: *réparation* has *réparer* in it. Then read the words around it. Often they explain it.
+word: réparer | to repair
+word: une réparation | a repair
+word: s'inscrire | to sign up
+word: une inscription | a sign-up
+word: un jardin | a garden
+word: un jardinier | a gardener
+kind: article
+text: Une friperie ouvre en ville / Dans cette friperie, on achète des vêtements déjà portés. Ils coûtent beaucoup moins cher que les neufs. Les étudiants l'adorent.
+en: A “friperie” opens in town / In this friperie, people buy clothes that somebody wore before. They cost much less than new ones. Students love it.
+q: Que vend une friperie ? | What does a “friperie” sell?
+ev: on achète des vêtements déjà portés
+look: You may not know *friperie*. That is fine: the next sentence says what people buy there.
+ch: *Des vêtements d'occasion | Second-hand clothes ; Des vêtements neufs | New clothes ; Des frites | French fries
+why: *Déjà portés* means worn before. *Les neufs* are the ones that cost more, so they are sold somewhere else.
+find: R1-021 R4-015
+alone: R3-015
+clock: R2-024 R2-020 R6-024
+
+## rd13 | The main idea | L'idée principale | B1
+tip: The title and the first sentence give the subject. Then ask: what is left when I take away the examples and the numbers?
+word: de plus en plus | more and more
+word: plusieurs | several
+word: par exemple | for example
+word: le but | the aim, the goal
+word: selon les experts | according to the experts
+word: ainsi | in this way
+kind: article
+text: Des légumes sur le toit / À Montréal, plusieurs écoles ont un jardin sur le toit. Les élèves y plantent des tomates, des carottes et des herbes. Ils apprennent ainsi d'où vient leur nourriture.
+en: Vegetables on the roof / In Montréal, several schools have a garden on the roof. The students plant tomatoes, carrots and herbs there. In this way they learn where their food comes from.
+q: Quelle est l'idée principale ? | What is the main idea?
+ev: Ils apprennent ainsi d'où vient leur nourriture.
+look: Tomatoes and carrots are examples. The last sentence says what it is all good for.
+ch: *Des élèves apprennent en jardinant. | Students learn by gardening. ; Les tomates poussent mieux sur un toit. | Tomatoes grow better on a roof. ; Les écoles vendent des légumes. | The schools sell vegetables.
+why: That is what stays without the examples. Nothing in the text says that they grow better there, or that anybody sells them.
+find: R2-018 R4-018
+alone: R4-024
+clock: R3-018 R7-018 R6-018
+
+## rd14 | What does the writer think? | Que pense l'auteur ? | B2
+tip: Writers often start with what other people say: *On dit souvent que…* Their own opinion comes after *mais*, *pourtant* or *cependant*.
+word: on dit souvent que… | people often say that…
+word: pourtant | and yet
+word: cependant | however
+word: malgré la pluie | in spite of the rain
+word: ça ne sert à rien | it's no use
+word: il vaut mieux attendre | it is better to wait
+kind: opinion
+text: On dit souvent que le téléphone empêche de dormir. Pourtant, le mien m'aide : j'écoute une histoire et je m'endors vite. Le vrai problème, c'est l'heure à laquelle on l'éteint.
+en: People often say that phones keep us from sleeping. And yet mine helps me: I listen to a story and fall asleep quickly. The real problem is the time at which we turn it off.
+q: Que pense l'auteur du téléphone ? | What does the writer think about the phone?
+ev: Pourtant, le mien m'aide
+look: *On dit souvent* is what other people think. After *pourtant* the writer speaks.
+ch: *Le téléphone n'est pas le vrai problème. | The phone is not the real problem. ; Le téléphone empêche toujours de dormir. | The phone always keeps us from sleeping. ; Il faut vendre son téléphone. | We should sell our phones.
+why: The second answer is what people say, not what the writer thinks. And it says always: that is too strong.
+find: R1-025 R2-025
+alone: R3-025
+clock: R4-025 R1-027 R8-025
+
+## rd15 | All together, at exam speed | Tout ensemble, à la vitesse de l'examen | B2
+tip: The exam has 39 texts in 60 minutes, and they go from easy to hard. That is a minute and a half for each one. Be quick with the first ones, and keep that time for the last ones.
+mix: A1 A2 A2 B1 B2

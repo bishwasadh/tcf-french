@@ -11,7 +11,7 @@ import { zeroLessons, stage } from './path.js';
 import { ding, hush, fanfare } from './ding.js';
 import { owlHtml } from './owl.js';
 import { writingHelpHtml, wireWritingHelp } from './v2.js';
-import { stopPic, mark, voiceMsg, fin, art } from './social.js';
+import { stopPic, mark, voiceMsg, fin, art, wordBar, fillBar } from './social.js';
 import { wordPicture, wordThumb } from './art.js';
 
 const view = () => $('#view'); const opt = { back: '#/practice', tab: 'practice' };
@@ -215,11 +215,11 @@ export function screenFirstText(id) {
   }
   const dk = 'draft-first-' + t.id; const o = { ...opt, back: '#/firsttext' }; onLeave(stop);
   render(t.title, `<section class="lead"><h2>${esc(t.title)}</h2><p>${esc(t.en)}</p><p class="small muted" lang="fr">${esc(t.fr)}</p></section>
-    <textarea id="txt" lang="fr" spellcheck="false" autocapitalize="sentences" placeholder="Écrivez ici…" aria-label="Your text">${esc(localStorage.getItem(dk) || '')}</textarea><div class="counter" id="cnt"></div>
+    <textarea id="txt" lang="fr" spellcheck="false" autocapitalize="sentences" placeholder="Écrivez ici…" aria-label="Your text">${esc(localStorage.getItem(dk) || '')}</textarea>${wordBar(t.min, Math.round(t.min * 2.5))}<div class="counter" id="cnt"></div>
     <div class="accents">${[...'éèêàçôîùœ'].map(c => `<button data-ac="${c}">${c}</button>`).join('')}</div>
     <section class="group"><h3>Tap a sentence to use it</h3>${speedHtml()}<ul class="rows">${t.use.map(([f, e]) => `<li><div class="zrow"><button class="ghost" data-h="${esc(f)}" aria-label="Listen">🔊</button><button class="zrow plain" data-ins="${esc(f)}"><span class="grow"><b lang="fr">${esc(f)}</b><span class="small muted sub">${esc(e)}</span></span></button></div></li>`).join('')}</ul></section>
     <button class="primary wide startbtn" id="save">I am done, compare with an example</button>`, o);
-  const ta = $('#txt'); const upd = () => { const n = wc(ta.value); $('#cnt').textContent = `${n} words, aim for about ${t.min}`; $('#cnt').className = 'counter ' + (n >= t.min ? 'okc' : ''); localStorage.setItem(dk, ta.value); };
+  const ta = $('#txt'); const upd = () => { const n = wc(ta.value); fillBar(n); $('#cnt').textContent = `${n} words, aim for about ${t.min}`; $('#cnt').className = 'counter ' + (n >= t.min ? 'okc' : ''); localStorage.setItem(dk, ta.value); };
   const ins = x => { const p = ta.selectionStart; const gap = p && !/\s$/.test(ta.value.slice(0, p)) && x.length > 1 ? ' ' : ''; ta.setRangeText(gap + x, p, ta.selectionEnd, 'end'); upd(); };
   ta.oninput = upd; upd();
   view().querySelectorAll('[data-ac]').forEach(b => b.onclick = () => { ins(b.dataset.ac); ta.focus(); });

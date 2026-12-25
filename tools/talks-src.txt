@@ -125,3 +125,173 @@ goal: When you can start | commenc/quand/debut | Quand est-ce que je peux commen
 ask: Pourquoi est-ce que vous voulez faire du bénévolat ? | Why do you want to volunteer?
 ask: Quels jours est-ce que vous êtes libre ? | Which days are you free?
 end: Merci beaucoup ! On a vraiment besoin de vous. À samedi ! | Thank you very much! We really need you. See you on Saturday!
+
+# r11 to r24: the situations that people who took the exam in 2026 report most often (travel, going out, housing, moving, courses, children, animals, a friend who tells something).
+
+## r11 | Une semaine au soleil | B1 | W | You want to leave the cold for one week. Ask at the travel agency. | the travel agent
+open: Agence Soleil, bonjour ! Où est-ce que vous rêvez d'aller ? | Agence Soleil, hello! Where do you dream of going?
+goal: Which places they recommend | endroit/destination/quel pays/conseill/ou aller/propose/recommand | Quelle destination est-ce que vous me conseillez ? | Which destination do you recommend? | En février, je vous conseille le Mexique. La mer est chaude et il pleut rarement. | In February, I recommend Mexico. The sea is warm and it rarely rains.
+goal: The price for one week | prix/combien+cout/coute/combien/cher/tarif/budget | Combien coûte une semaine ? | How much is one week? | Il faut compter mille quatre cents dollars par personne. | You should count on fourteen hundred dollars per person.
+goal: What is included | inclus/compris/repas/comprend/manger/nourriture | Est-ce que les repas sont compris ? | Are meals included? | Oui, le vol, l'hôtel et tous les repas sont compris. | Yes, the flight, the hotel and all meals are included.
+goal: How long the flight is | duree/dure/combien+temps/heures+vol/heures+avion/direct/escale/long | Combien de temps dure le vol ? | How long is the flight? | Le vol dure cinq heures, et il est direct. | The flight takes five hours, and it is direct.
+goal: If you need a visa or a passport | passeport/visa/papier/document | De quels documents est-ce que j'ai besoin ? | Which documents do I need? | Vous avez besoin d'un passeport valide. Le visa, ça dépend de votre pays. | You need a valid passport. The visa depends on your country.
+goal: If you can cancel | annul/rembours/changer+date/malade/assurance | Est-ce que je peux annuler si je suis malade ? | Can I cancel if I am ill? | Oui, si vous prenez l'assurance. Elle coûte soixante dollars. | Yes, if you take the insurance. It costs sixty dollars.
+ask: Vous partez seul ou avec quelqu'un ? | Are you going alone or with someone?
+ask: Vous préférez un hôtel calme ou un hôtel avec des activités ? | Do you prefer a quiet hotel or a hotel with activities?
+end: Parfait. Je vous envoie deux offres par courriel cet après-midi. | Perfect. I will send you two offers by email this afternoon.
+
+## r12 | Le festival de musique | B1 | M | Your friend went to a music festival last weekend. You would like to go next year. | your friend
+open: Salut ! Quelle fin de semaine ! Je reviens du festival, c'était génial. | Hi! What a weekend! I'm back from the festival, it was great.
+goal: Where it was | ou/endroit/lieu/ville/place | Où est-ce que ça se passe ? | Where does it take place? | C'est dans un grand parc, au bord du fleuve, à Québec. | It's in a big park, by the river, in Quebec City.
+goal: What kind of music there is | genre/sorte/style/quelle musique/quoi comme musique/groupe/chanteu/artiste | Quel genre de musique est-ce qu'il y a ? | What kind of music is there? | Il y a de tout : du rock, du jazz et beaucoup de chansons en français. | There's everything: rock, jazz and a lot of songs in French.
+goal: The price of a ticket | billet/prix/combien+cout/coute/cher/combien/gratuit/payer | Combien coûte un billet ? | How much is a ticket? | Quatre-vingt-dix dollars pour trois jours. Pour les enfants, c'est gratuit. | Ninety dollars for three days. For children, it's free.
+goal: Where your friend slept | dorm/hotel/camping/logement/loge/nuit | Où est-ce que tu as dormi ? | Where did you sleep? | J'ai fait du camping avec des amis. Il y a un terrain juste à côté. | I camped with friends. There's a campsite right next to it.
+goal: Who your friend went with | avec qui/qui/seul/accompagn | Avec qui est-ce que tu y es allé ? | Who did you go with? | Avec mon frère et deux collègues. Nous avons dansé toute la nuit ! | With my brother and two colleagues. We danced all night!
+goal: When you have to book for next year | reserv/quand/date/mois/annee prochaine/acheter | Quand est-ce qu'il faut réserver ? | When do you have to book? | Il faut acheter les billets en mars, parce qu'ils partent très vite. | You have to buy the tickets in March, because they go very fast.
+ask: Et toi, qu'est-ce que tu écoutes comme musique ? | And you, what music do you listen to?
+ask: Tu voudrais venir avec nous l'été prochain ? | Would you like to come with us next summer?
+end: Super ! Je t'écris quand les billets sont en vente. | Great! I'll write to you when the tickets are on sale.
+
+## r13 | La nouvelle ville | B1 | W | Your friend moved to Sherbrooke two months ago. You are thinking of moving there too. | your friend
+open: Allô ! Je suis contente de te parler. Alors, tu penses venir vivre ici ? | Hello! I'm happy to talk to you. So, are you thinking of coming to live here?
+goal: Why your friend moved | pourquoi/raison | Pourquoi est-ce que tu as déménagé ? | Why did you move? | J'ai trouvé un bon emploi à l'hôpital, et je voulais une ville plus calme. | I found a good job at the hospital, and I wanted a quieter town.
+goal: How much an apartment costs | loyer/combien+appartement/cher/prix/coute/logement/combien | Est-ce que les loyers sont chers ? | Are rents expensive? | Moins chers qu'à Montréal. Je paie neuf cents dollars pour deux chambres. | Less expensive than in Montréal. I pay nine hundred dollars for two bedrooms.
+goal: How the people are | gens/voisin/monde/accueil/sympa/gentil | Comment sont les gens ? | What are the people like? | Ils sont très gentils. Ma voisine m'a apporté un gâteau le premier jour. | They are very kind. My neighbour brought me a cake on the first day.
+goal: If you need a car | voiture/auto/transport/autobus/deplac/char | Est-ce qu'on a besoin d'une voiture ? | Do you need a car? | Pour le travail, non, je prends l'autobus. Mais pour sortir de la ville, oui. | For work, no, I take the bus. But to get out of town, yes.
+goal: What you can do in your free time | temps libre/sortir/loisir/activite/fin de semaine/faire+la bas/s amuse/faire | Qu'est-ce qu'on peut faire en fin de semaine ? | What can you do on weekends? | Il y a des montagnes tout près. On fait du ski l'hiver et du vélo l'été. | There are mountains very close. You ski in winter and cycle in summer.
+goal: If it is easy to find work | travail/emploi/job/embauch/offre | Est-ce que c'est facile de trouver du travail ? | Is it easy to find work? | Dans la santé et les services, oui. On cherche des gens partout. | In health care and services, yes. They're looking for people everywhere.
+ask: Et toi, tu voudrais venir quand ? | And you, when would you like to come?
+ask: Tu veux passer une fin de semaine chez moi pour voir la ville ? | Do you want to spend a weekend at my place to see the town?
+end: Bonne idée ! Regarde les horaires du train et appelle-moi. | Good idea! Look at the train times and call me.
+
+## r14 | La chambre à louer | A2 | M | You are looking for a room. A man is looking for someone to share his apartment. Ask him about it. | the man who lives in the apartment
+open: Bonjour ! Oui, la chambre est encore libre. Tu veux des informations ? | Hello! Yes, the room is still free. Do you want some information?
+goal: The rent | loyer/prix/combien+mois/coute/cher/combien+chambre | C'est combien par mois ? | How much is it a month? | C'est cinq cent cinquante dollars, avec Internet et le chauffage. | It's five hundred and fifty dollars, with internet and heating.
+goal: How many people live there | combien+personne/qui habite/combien+habit/colocataire/vis seul/vivez/nombre | Combien de personnes habitent ici ? | How many people live here? | Nous sommes deux : mon cousin et moi. Avec toi, ça fait trois. | There are two of us: my cousin and me. With you, that makes three.
+goal: If there is furniture | meuble/lit/bureau/armoire/vide/table | Est-ce que la chambre est meublée ? | Is the room furnished? | Il y a un lit et un bureau. Il manque seulement une lampe. | There's a bed and a desk. Only a lamp is missing.
+goal: Where the apartment is | ou+situe/ou est/adresse/quartier/metro/loin/pres | Où est l'appartement, exactement ? | Where is the apartment, exactly? | Il est rue Saint-Denis, à deux minutes du métro. | It's on Saint-Denis Street, two minutes from the metro.
+goal: The rules of the apartment | regle/fumer/animal/animaux/bruit/menage/interdit/invite/droit | Quelles sont les règles de la maison ? | What are the rules of the house? | On ne fume pas, et chacun fait le ménage une fois par mois. | We don't smoke, and everyone does the cleaning once a month.
+goal: When you can move in | quand/demenag/emmenag/date/libre+partir/entrer/venir | Quand est-ce que je peux emménager ? | When can I move in? | Dès le premier du mois. La chambre est vide depuis hier. | From the first of the month. The room has been empty since yesterday.
+ask: Tu fais quoi dans la vie ? | What do you do for a living?
+ask: Tu te couches tôt ou tard ? | Do you go to bed early or late?
+end: Ça me va ! Viens voir la chambre ce soir, si tu veux. | That's fine with me! Come and see the room this evening, if you like.
+
+## r15 | Le cours de cuisine | A2 | W | You want to learn to cook with a group. Call the community centre. | the person at the community centre
+open: Centre communautaire, bonjour ! Vous appelez pour les cours de cuisine ? | Community centre, hello! Are you calling about the cooking classes?
+goal: Which day the class is | jour/quand/heure/horaire/soir/semaine/date | Le cours est quel jour ? | Which day is the class? | C'est le mercredi soir, de dix-huit heures à vingt heures trente. | It's on Wednesday evenings, from 6 to 8:30 p.m.
+goal: What you learn to make | appren/plat/prepar/recette/cuisine/menu | Quels plats est-ce qu'on apprend à préparer ? | Which dishes do we learn to make? | Des soupes, du pain et des plats du Québec, comme le pâté chinois. | Soups, bread and dishes from Québec, like shepherd's pie.
+goal: The price | prix/coute/combien/cher/tarif/payer/gratuit | Combien coûte le cours ? | How much is the class? | C'est quatre-vingts dollars pour six semaines. | It's eighty dollars for six weeks.
+goal: If you must bring something | apport/besoin/tablier/ingredient/materiel/acheter | Est-ce que je dois apporter quelque chose ? | Do I have to bring something? | Apportez un tablier et une boîte. Les ingrédients sont compris. | Bring an apron and a container. The ingredients are included.
+goal: How many people there are | combien+personne/groupe/nombre/place/combien+eleve/participant | Combien de personnes est-ce qu'il y a dans le groupe ? | How many people are in the group? | Dix personnes au maximum. Il reste deux places. | Ten people at most. There are two places left.
+goal: How to register | inscri/reserv/formulaire/site/enregistr | Comment est-ce que je peux m'inscrire ? | How can I register? | Vous pouvez vous inscrire au téléphone, tout de suite, ou sur notre site. | You can register by phone, right now, or on our website.
+ask: Est-ce que vous avez des allergies ? | Do you have any allergies?
+ask: Qu'est-ce que vous cuisinez à la maison ? | What do you cook at home?
+end: C'est noté. À mercredi, et venez avec de l'appétit ! | It's noted. See you on Wednesday, and come hungry!
+
+## r16 | La gardienne | B1 | W | You need somebody to look after your daughter two evenings a week. Ask the young woman who answered your ad. | the babysitter
+open: Bonjour ! J'ai vu votre annonce. Je garde des enfants depuis longtemps. | Hello! I saw your ad. I have been looking after children for a long time.
+goal: Her experience | experience/deja garde/depuis+garde/combien+annee/longtemps/deja travaill | Quelle expérience est-ce que vous avez ? | What experience do you have? | J'ai gardé deux enfants pendant trois ans, dans la même famille. | I looked after two children for three years, in the same family.
+goal: When she is free | disponible/libre/quand/soir/jour/horaire/heure | Quels soirs est-ce que vous êtes libre ? | Which evenings are you free? | Je suis libre le mardi, le jeudi et toute la fin de semaine. | I'm free on Tuesday, Thursday and the whole weekend.
+goal: How much she asks | combien/tarif/prix/demandez/payer/salaire/coute/heure+dollar | Combien est-ce que vous demandez de l'heure ? | How much do you ask per hour? | Je demande dix-huit dollars de l'heure. | I ask for eighteen dollars an hour.
+goal: What she does with the children | activite/faites+avec/joue/jeu/occup/devoir | Qu'est-ce que vous faites avec les enfants ? | What do you do with the children? | Nous dessinons, nous lisons, et je les aide à faire leurs devoirs. | We draw, we read, and I help them with their homework.
+goal: What she would do in an emergency | urgence/probleme/malade/accident/premiers soins/blesse | Que faites-vous en cas d'urgence ? | What do you do in an emergency? | J'ai suivi un cours de premiers soins. J'appelle le 911, puis les parents. | I took a first aid course. I call 911, then the parents.
+goal: If you can call a family she worked for | reference/ancien/appeler/famille/contact/numero/parler+parent | Est-ce que je peux appeler la famille chez qui vous avez travaillé ? | Can I call the family you worked for? | Bien sûr. Je vous donne le numéro de la mère. | Of course. I'll give you the mother's number.
+ask: Quel âge a votre fille ? | How old is your daughter?
+ask: Est-ce qu'elle a peur des nouvelles personnes ? | Is she afraid of new people?
+end: Je peux venir la rencontrer samedi, si ça vous va. À bientôt ! | I can come and meet her on Saturday, if that suits you. See you soon!
+
+## r17 | La carte de bibliothèque | A2 | W | You go to the public library for the first time. Ask what you can do there. | the librarian
+open: Bonjour ! C'est votre première visite à la bibliothèque ? | Hello! Is this your first visit to the library?
+goal: How to get a card | carte/inscri/abonn/membre | Comment est-ce que je peux avoir une carte ? | How can I get a card? | C'est gratuit. Il faut une pièce d'identité et une preuve d'adresse. | It's free. You need an ID and a proof of address.
+goal: How many books you can take | combien+livre/combien/nombre/prendre/emprunt | Combien de livres est-ce que je peux prendre ? | How many books can I take? | Vous pouvez prendre vingt livres à la fois. | You can take twenty books at a time.
+goal: How long you can keep them | combien de temps/temps/longtemps/duree/garder/semaine/rendre/retour | Combien de temps est-ce que je peux les garder ? | How long can I keep them? | Pendant trois semaines. Après, vous pouvez les garder encore trois semaines. | For three weeks. After that, you can keep them for three more weeks.
+goal: If there are things to learn French | apprendre/francais/facile/conversation/langue/debutant | Est-ce qu'il y a des livres pour apprendre le français ? | Are there books to learn French? | Oui, au deuxième étage. Il y a aussi un groupe de conversation le lundi. | Yes, on the second floor. There's also a conversation group on Mondays.
+goal: If you can use a computer | ordinateur/internet/wifi/imprim/connect | Est-ce que je peux utiliser un ordinateur ? | Can I use a computer? | Oui, une heure par jour, avec votre carte. | Yes, one hour a day, with your card.
+goal: The opening hours | heure/ouvert/horaire/ferme/dimanche | Quelles sont les heures d'ouverture ? | What are the opening hours? | De dix heures à vingt et une heures, et jusqu'à dix-sept heures la fin de semaine. | From 10 a.m. to 9 p.m., and until 5 p.m. on weekends.
+ask: Quels livres est-ce que vous aimez ? | What books do you like?
+ask: Vous venez avec des enfants ? | Are you coming with children?
+end: Voilà votre carte. Bonne lecture ! | Here is your card. Enjoy your reading!
+
+## r18 | Une voiture pour trois jours | B1 | M | You want to rent a car for a long weekend. Ask at the rental office. | the man at the rental office
+open: Bonjour ! Vous avez besoin d'une voiture pour quand ? | Hello! When do you need a car?
+goal: The price per day | prix/combien/coute/tarif/cher/jour+dollar | Quel est le prix par jour ? | What is the price per day? | Une petite voiture coûte cinquante-cinq dollars par jour. | A small car costs fifty-five dollars a day.
+goal: If the insurance is included | assurance/accident/protection | Est-ce que l'assurance est comprise ? | Is insurance included? | L'assurance de base, oui. Pour tout couvrir, ajoutez vingt dollars. | Basic insurance, yes. To cover everything, add twenty dollars.
+goal: Which licence you need | permis/age/document/papier/carte de credit | Est-ce que mon permis étranger est accepté ? | Is my foreign licence accepted? | Oui, pendant vos six premiers mois ici. Il faut aussi une carte de crédit. | Yes, during your first six months here. You also need a credit card.
+goal: If there is a limit of kilometres | kilometr/limite/distance/loin/illimite | Est-ce qu'il y a une limite de kilomètres ? | Is there a kilometre limit? | Deux cents kilomètres par jour sont compris. Après, c'est vingt sous le kilomètre. | Two hundred kilometres a day are included. After that, it's twenty cents a kilometre.
+goal: Where you give the car back | rendre/rend/rapport/retour/remettre/ramen/autre ville | Où est-ce que je dois rendre la voiture ? | Where do I have to return the car? | Ici, avant dix-huit heures, avec le plein d'essence. | Here, before 6 p.m., with a full tank.
+goal: If there are winter tires and a child seat | pneu/hiver/siege/enfant/bebe/neige | Est-ce qu'il y a un siège pour enfant ? | Is there a child seat? | Oui, le siège coûte huit dollars par jour. Et toutes nos voitures ont des pneus d'hiver. | Yes, the seat costs eight dollars a day. And all our cars have winter tires.
+ask: Vous allez conduire seul, ou à deux ? | Will you drive alone, or will there be two of you?
+ask: Est-ce que vous avez déjà conduit dans la neige ? | Have you driven in snow before?
+end: Très bien, je réserve la voiture bleue. Bonne route ! | Very good, I'm booking the blue car. Have a safe trip!
+
+## r19 | Un nouveau dentiste | A2 | W | You have never been to a dentist here. Call the clinic and ask. | the secretary of the dental clinic
+open: Clinique dentaire du Parc, bonjour ! Comment puis-je vous aider ? | Parc dental clinic, hello! How can I help you?
+goal: If they take new patients | nouveau/nouvelle/patient/acceptez/prenez/premiere fois | Est-ce que vous acceptez de nouveaux patients ? | Do you take new patients? | Oui, nous prenons de nouveaux patients en ce moment. | Yes, we're taking new patients at the moment.
+goal: When you can have an appointment | rendez/quand/date/libre/disponible/semaine | Quand est-ce que je peux avoir un rendez-vous ? | When can I have an appointment? | La première place libre est jeudi prochain, à neuf heures. | The first free slot is next Thursday, at nine o'clock.
+goal: The price of a cleaning | prix/combien/coute/tarif/nettoyage/cher | Combien coûte un nettoyage ? | How much is a cleaning? | Un nettoyage avec un examen coûte cent soixante dollars. | A cleaning with an exam costs a hundred and sixty dollars.
+goal: If they work with your insurance | assurance/rembours/payer/directement/carte | Est-ce que vous travaillez avec les assurances ? | Do you work with insurance companies? | Oui, nous envoyons la facture à l'assurance. Vous payez seulement le reste. | Yes, we send the bill to the insurance. You only pay the rest.
+goal: If someone speaks English or your language | langue/anglais/parle/nepali/espagnol/traduc | Est-ce que quelqu'un parle anglais ? | Does someone speak English? | La dentiste parle français et anglais, et elle parle lentement. | The dentist speaks French and English, and she speaks slowly.
+goal: Where the clinic is | ou/adresse/situe/metro/station/trouve | Où est la clinique ? | Where is the clinic? | Au 12, rue du Parc, à côté de la pharmacie. | At 12 du Parc Street, next to the pharmacy.
+ask: Est-ce que vous avez mal en ce moment ? | Are you in pain at the moment?
+ask: Quel est votre numéro de téléphone ? | What is your phone number?
+end: C'est noté. À jeudi ! Arrivez dix minutes plus tôt, s'il vous plaît. | It's noted. See you on Thursday! Please arrive ten minutes early.
+
+## r20 | Le voyage en train | B1 | M | Your colleague crossed Canada by train last summer. You would like to do the same. | your colleague
+open: Tu as vu mes photos ? J'ai traversé le Canada en train cet été ! | Did you see my photos? I crossed Canada by train this summer!
+goal: How long it took | combien+temps/dure/longtemps/combien+jour/nombre+jour | Combien de temps est-ce que ça a duré ? | How long did it take? | Quatre jours et quatre nuits, de Toronto à Vancouver. | Four days and four nights, from Toronto to Vancouver.
+goal: The price of the ticket | prix/coute/billet/cher/pay/combien+dollar | Combien est-ce que tu as payé ? | How much did you pay? | Environ mille deux cents dollars avec un lit. Assis, c'est beaucoup moins cher. | About twelve hundred dollars with a bed. Seated, it's much cheaper.
+goal: How the nights were | dorm/nuit/lit/couchette/sommeil/chambre | Est-ce que tu as bien dormi ? | Did you sleep well? | La première nuit, non. Après, j'ai aimé le bruit du train. | The first night, no. After that, I liked the sound of the train.
+goal: What you eat on the train | mang/repas/nourriture/restaurant/cuisine | Qu'est-ce qu'on mange dans le train ? | What do you eat on the train? | Il y a un restaurant. Les repas sont compris quand on a un lit. | There's a restaurant. Meals are included when you have a bed.
+goal: The most beautiful place | beau/belle/prefere/paysage/endroit/plus aime/mieux | Quel est le plus bel endroit ? | What is the most beautiful place? | Les Rocheuses, le matin, avec la neige en haut des montagnes. | The Rockies, in the morning, with snow on top of the mountains.
+goal: What advice your colleague has | conseil/recommand/apport/savoir/attention/refaire/refer | Qu'est-ce que tu me conseilles ? | What do you advise me? | Emporte un bon livre et des vêtements chauds, et parle avec les gens. | Take a good book and warm clothes, and talk with people.
+ask: Tu voudrais partir avec qui ? | Who would you like to go with?
+ask: Tu as déjà fait un long voyage en train ? | Have you ever taken a long train trip?
+end: Si tu veux, je te prête mon guide demain. | If you like, I'll lend you my guidebook tomorrow.
+
+## r21 | Adopter un chat | B1 | W | You would like to adopt a cat. Ask at the animal shelter. | the woman at the shelter
+open: Bienvenue au refuge ! Vous cherchez un chien ou un chat ? | Welcome to the shelter! Are you looking for a dog or a cat?
+goal: How old the cat is | age/vieux/annee/mois/jeune | Quel âge a ce chat ? | How old is this cat? | Il a deux ans. Il s'appelle Biscuit. | He's two years old. His name is Biscuit.
+goal: What the cat is like | caractere/gentil/comment est/calme/timide/personnalite/mechant | Quel est son caractère ? | What is his character? | Il est calme et un peu timide. Il aime dormir près des gens. | He's calm and a little shy. He likes to sleep close to people.
+goal: If the cat is in good health | sante/malade/vaccin/veterinaire/sterilis | Est-ce qu'il est en bonne santé ? | Is he in good health? | Oui, il a tous ses vaccins, et le vétérinaire l'a vu la semaine dernière. | Yes, he has all his vaccines, and the vet saw him last week.
+goal: What you have to buy | acheter/besoin/materiel/nourriture/mange/litiere | Qu'est-ce que je dois acheter pour lui ? | What do I have to buy for him? | Une litière, deux bols et de la nourriture. Il faut compter cinquante dollars par mois. | A litter box, two bowls and food. Count on fifty dollars a month.
+goal: The price of the adoption | prix/coute/combien/frais/cher/payer | Combien coûte l'adoption ? | How much is the adoption? | L'adoption coûte cent vingt dollars, avec les vaccins. | The adoption costs a hundred and twenty dollars, with the vaccines.
+goal: If the cat is fine with children | enfant/bebe/famille/chien/autre+animal/autres+animaux | Est-ce qu'il aime les enfants ? | Does he like children? | Avec des enfants calmes, oui. Mais il a peur des chiens. | With quiet children, yes. But he's afraid of dogs.
+ask: Est-ce que vous avez déjà eu un animal ? | Have you ever had a pet?
+ask: Vous habitez dans une maison ou un appartement ? | Do you live in a house or an apartment?
+end: Biscuit vous aime déjà ! Remplissez ce formulaire et revenez demain. | Biscuit likes you already! Fill in this form and come back tomorrow.
+
+## r22 | La fête des voisins | B1 | M | Your neighbour is organizing a party in your street. You want to come and help. | your neighbour
+open: Salut ! Tu as reçu mon invitation pour la fête des voisins ? | Hi! Did you get my invitation for the street party?
+goal: The day and the time | quand/jour/heure/date/commence | C'est quel jour et à quelle heure ? | Which day and what time is it? | C'est le samedi vingt juin, à partir de seize heures. | It's Saturday, June twentieth, from 4 p.m.
+goal: Where it takes place | ou/endroit/lieu/place/rue | Où est-ce que ça se passe ? | Where does it take place? | Dans la rue, devant le parc. La ville ferme la rue aux voitures. | In the street, in front of the park. The city closes the street to cars.
+goal: What you can bring | apport/amener/plat/nourriture/boisson/manger/cuisin | Qu'est-ce que je peux apporter ? | What can I bring? | Un plat de ton pays, ce serait parfait ! Il y aura déjà des boissons. | A dish from your country would be perfect! There will already be drinks.
+goal: How you can help | aider/aide/coup de main/besoin/install/prepar | Comment est-ce que je peux t'aider ? | How can I help you? | Viens une heure avant pour installer les tables, s'il te plaît. | Come one hour before to set up the tables, please.
+goal: What there is for the children | enfant/jeu/jouer/activite/petit | Qu'est-ce qu'il y a pour les enfants ? | What is there for the children? | Il y aura des jeux et un concours de dessin. | There will be games and a drawing contest.
+goal: What happens if it rains | pleut/pluie/meteo/mauvais temps/temps | Et s'il pleut, qu'est-ce qu'on fait ? | And if it rains, what do we do? | S'il pleut, on fait la fête le lendemain. | If it rains, we'll have the party the next day.
+ask: Tu viens avec combien de personnes ? | How many people are you coming with?
+ask: Est-ce que tu joues d'un instrument de musique ? | Do you play a musical instrument?
+end: Génial, merci pour ton aide ! À samedi. | Great, thanks for your help! See you on Saturday.
+
+## r23 | Les études au collège | B1 | W | Your friend studies at a college in Ottawa. You would like to go back to school too. | your friend
+open: Coucou ! Tu veux reprendre tes études ? C'est une super nouvelle ! | Hi there! You want to go back to school? That's great news!
+goal: What your friend studies | etudie/programme/domaine/matiere/quoi comme etude/cours+suis | Qu'est-ce que tu étudies ? | What are you studying? | J'étudie l'informatique. C'est un programme de deux ans. | I'm studying computer science. It's a two-year programme.
+goal: How much it costs | coute/prix/combien/cher/frais/payer/bourse | Combien coûte une année ? | How much is one year? | Environ quatre mille dollars. Moi, j'ai aussi reçu une bourse. | About four thousand dollars. I also got a grant.
+goal: What level of French you need | niveau/francais/test/langue/anglais | Quel niveau de français est-ce qu'il faut ? | What level of French do you need? | Il faut un niveau intermédiaire. Il y a un test avant l'inscription. | You need an intermediate level. There's a test before registration.
+goal: How many hours of class there are | heure/horaire/semaine/combien+cours/emploi du temps | Combien d'heures de cours est-ce que tu as ? | How many hours of class do you have? | J'ai vingt heures par semaine, et beaucoup de travail à la maison. | I have twenty hours a week, and a lot of work at home.
+goal: If you can work at the same time | travaill/emploi/job/meme temps/argent | Est-ce que tu travailles en même temps ? | Do you work at the same time? | Oui, le samedi, dans une librairie. Plus, ce serait trop. | Yes, on Saturdays, in a bookshop. More would be too much.
+goal: When you have to register | inscri/date/quand/avant/limite/demande | Quand est-ce qu'il faut s'inscrire ? | When do you have to register? | Il faut envoyer ta demande avant le premier février. | You have to send your application before February first.
+ask: Et toi, qu'est-ce que tu voudrais étudier ? | And you, what would you like to study?
+ask: Tu préfères des cours le jour ou le soir ? | Do you prefer classes in the daytime or in the evening?
+end: Viens à la journée portes ouvertes, je te montre tout ! | Come to the open house, I'll show you everything!
+
+## r24 | Le camp d'été | B1 | M | Your son is eight. You are looking for something for him in July. Ask about the summer camp. | the man who runs the camp
+open: Camp des Érables, bonjour ! C'est pour inscrire un enfant ? | Camp des Érables, hello! Is it to register a child?
+goal: What the children do all day | activite/font/faire/programme/journee/jeu | Quelles sont les activités ? | What are the activities? | Le matin, il y a du sport et de la natation. L'après-midi, on fait du théâtre ou du dessin. | In the morning, there's sport and swimming. In the afternoon, we do theatre or drawing.
+goal: The hours | heure/horaire/commence/finit/matin/soir | Quels sont les horaires ? | What are the hours? | De neuf heures à seize heures. On peut garder les enfants jusqu'à dix-huit heures. | From 9 a.m. to 4 p.m. We can look after the children until 6 p.m.
+goal: The price for a week | prix/combien/coute/tarif/cher/payer/semaine | Combien coûte une semaine ? | How much is one week? | C'est cent soixante-dix dollars par semaine. Le deuxième enfant paie la moitié. | It's a hundred and seventy dollars a week. The second child pays half.
+goal: If lunch is included | repas/diner/manger/lunch/midi/nourriture/allergi | Est-ce que le repas du midi est compris ? | Is lunch included? | Non, il faut apporter un repas froid, sans noix. | No, you have to bring a cold meal, without nuts.
+goal: How many children there are in a group | combien+enfant/groupe/moniteur/nombre/surveill/securite | Combien d'enfants est-ce qu'il y a par groupe ? | How many children are there per group? | Douze enfants, avec deux moniteurs. | Twelve children, with two counsellors.
+goal: What to put in the bag | sac/apport/vetement/maillot/creme/besoin/mettre | Qu'est-ce qu'il faut mettre dans son sac ? | What do I need to put in his bag? | Un maillot de bain, une serviette, un chapeau et de la crème solaire. | A swimsuit, a towel, a hat and sunscreen.
+ask: Est-ce que votre fils sait nager ? | Can your son swim?
+ask: Est-ce qu'il parle français ? | Does he speak French?
+end: Très bien, je vous envoie le formulaire. Bonne journée ! | Very good, I'll send you the form. Have a good day!

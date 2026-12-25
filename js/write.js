@@ -11,7 +11,7 @@ import { enMode } from './help.js';
 import { ding, hush } from './ding.js';
 import { writingPanel, newDraft, draftMark } from './feedback.js';
 import { tuVous } from './v2.js';
-import { stopPic, mark, fin } from './social.js';
+import { stopPic, mark, fin, wordBar, fillBar } from './social.js';
 import { stopPicture } from './art.js';
 
 export const guides = () => C.v2.write?.guides || [];
@@ -30,7 +30,7 @@ export function guideRows(task) {
 function screenList() {
   const L = guides(), nx = nextGuide(), some = guidesDone();
   render('Write step by step', `<section class="lead"><h2>${some ? `${some} of ${L.length} written` : 'Three tasks, one small part at a time'}</h2><p>The exam asks for three texts in 60 minutes. Here you learn the phrases and the plan first, then you write your own text sentence by sentence.</p></section>
-    ${nx ? `<a class="btn primary wide startbtn" href="#/write/${nx.id}">${some ? 'Next' : 'Start'}: <span lang="fr">${esc(nx.title)}</span></a>` : ''}
+    ${nx ? `<a class="btn primary wide startbtn" href="#/write/${nx.id}"><span>${some ? 'Next' : 'Start'}: <span lang="fr">${esc(nx.title)}</span></span></a>` : ''}
     <details class="tip"><summary>What the examiners look for</summary><p><b>Everything the task asks for.</b> If it says when, where and why, all three must be there.</p><p><b>The number of words.</b> A text that is too short, too long, missing or about something else can put the whole writing part below A1. So count, and never leave a task empty.</p><p><b>Joined ideas.</b> First, then, but, because, that is why.</p><p><b>Your own words.</b> In task 3 you may not copy the two documents.</p><p class="small muted">From the description of the test by the Université de Sherbrooke, a test centre.</p></details>
     <details class="tip"><summary>How to share the 60 minutes</summary><p>About 10 minutes for task 1, 20 for task 2 and 25 for task 3. Keep 5 minutes to read everything again: verbs, accents, le or la.</p></details>
     ${Object.entries(TASK).map(([t, [a, b]]) => { const M = L.filter(g => g.task === t), z = C.writing.tasks.find(x => x.id === t); return `<section class="group"><h3>${a}. ${b} <span class="muted">${z.min} to ${z.max} words</span></h3><ul class="rows list">${M.map(row).join('')}</ul></section>`; }).join('')}
@@ -57,7 +57,7 @@ export function screenWrite(id) {
   // 1. The task, and what the reader must find.
   const intro = () => {
     const has = mine.some(x => x?.trim());
-    render(TASK[g.task][0], `${top(0)}<div class="wpic low">${stopPicture({ kind: 'write', id: g.id }, { foot: true })}</div><section class="lead"><p class="small muted">${TASK[g.task][1]}, ${task.min} to ${task.max} words</p><h2 lang="fr">${esc(g.title)}</h2></section><section class="learncard">${taskHtml()}</section>
+    render(TASK[g.task][0], `${top(0)}<div class="wpic low">${stopPicture({ kind: 'write', id: g.id }, { foot: true })}</div><section class="lead"><p class="small muted">${TASK[g.task][1]}, ${task.min} to ${task.max} words</p><h2 lang="fr">${esc(g.title)}</h2></section><section class="taskbox">${taskHtml()}</section>
       <h3>The reader must find</h3><ul class="need">${g.need.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
       <div class="navrow"><button id="skip">${has ? 'Go on with my text' : 'Write now'}</button><button class="primary grow" id="nx">Learn six phrases</button></div>`, opt);
     $('#nx').onclick = words; $('#skip').onclick = () => { const k = P.findIndex((_, i) => !mine[i]?.trim()); part(has ? (k < 0 ? P.length : k) : 0); };
@@ -99,10 +99,10 @@ export function screenWrite(id) {
     render(`Part ${k + 1} of ${P.length}`, `${top(3 + Q.length + k)}<section class="lead"><h2>${esc(p.l)}</h2><p>${esc(p.do)}</p></section>
       ${g.docs.length && k < 3 ? `<details class="tip" ${k ? 'open' : ''}><summary>Read the two documents again</summary>${docs()}</details>` : ''}
       <div class="startchips" role="group" aria-label="Start with">${p.start.map((s, i) => `<button data-s="${i}" lang="fr">${esc(s)}</button>`).join('')}</div>
-      <textarea id="txt" lang="fr" spellcheck="false" autocapitalize="sentences" style="min-height:120px" placeholder="Écrivez ici…" aria-label="Your text for this part">${esc(mine[k] || '')}</textarea><div class="counter" id="cnt"></div>
+      <textarea id="txt" lang="fr" spellcheck="false" autocapitalize="sentences" style="min-height:120px" placeholder="Écrivez ici…" aria-label="Your text for this part">${esc(mine[k] || '')}</textarea>${wordBar(task.min, task.max)}<div class="counter" id="cnt"></div>
       <details class="tip" id="ex"><summary>How the example says it</summary><p class="tapfr" lang="fr" style="white-space:pre-wrap">${esc(p.fr)}</p></details>
       <div class="navrow"><button id="bk">Back</button><button class="primary grow" id="nx">${k + 1 < P.length ? 'Next part' : 'Put it together'}</button></div>`, opt);
-    const ta = $('#txt'), upd = () => { mine[k] = ta.value; keep(); $('#cnt').textContent = `${sofar()} words so far, ${task.min} to ${task.max} in the end`; };
+    const ta = $('#txt'), upd = () => { mine[k] = ta.value; keep(); fillBar(sofar()); $('#cnt').textContent = `${sofar()} words so far, ${task.min} to ${task.max} in the end`; };
     ta.oninput = upd; upd();
     document.querySelectorAll('#view [data-s]').forEach(b => b.onclick = () => { const s = startOf(p.start[+b.dataset.s]), a = ta.selectionStart ?? ta.value.length, z = ta.selectionEnd ?? a, pre = ta.value.slice(0, a); const gap = pre && !/\s$/.test(pre) && !/^,/.test(s) ? ' ' : ''; ta.value = pre + gap + s + ta.value.slice(z); const at = a + gap.length + s.length; ta.focus(); ta.setSelectionRange(at, at); upd(); });
     $('#bk').onclick = () => (k ? part(k - 1) : intro());
@@ -112,11 +112,11 @@ export function screenWrite(id) {
   const whole = () => {
     const text = mine.map(x => (x || '').trim()).filter(Boolean).join('\n'); newDraft();
     render('Your text', `${top(all - 1)}<section class="lead"><h2>Read it once more</h2><p>Is everything there? ${g.need.map(x => esc(x)).join(', ')}.</p></section>
-      <textarea id="txt" class="tall" lang="fr" spellcheck="false" autocapitalize="sentences" aria-label="Your whole text">${esc(text)}</textarea><div class="counter" id="cnt"></div><div class="note" id="tv" hidden></div>
+      <textarea id="txt" class="tall" lang="fr" spellcheck="false" autocapitalize="sentences" aria-label="Your whole text">${esc(text)}</textarea>${wordBar(task.min, task.max)}<div class="counter" id="cnt"></div><div class="note" id="tv" hidden></div>
       <div id="chk" style="margin-top:12px"></div>
       <details class="tip"><summary>The whole example, ${g.n} words</summary>${P.map(p => `<p class="small muted" style="margin:10px 0 0">${esc(p.l)}</p><p class="tapfr" lang="fr" style="white-space:pre-wrap;margin:0">${esc(p.fr)}</p>`).join('')}</details>
       <div class="navrow"><button id="bk">Back</button><button class="primary grow" id="save">Save my text</button></div>`, opt);
-    const ta = $('#txt'), upd = () => { const n = wc(ta.value), r = tuVous(ta.value); $('#cnt').textContent = `${n} words, ${n < task.min ? `${task.min - n} more needed` : n > task.max ? `${n - task.max} too many` : 'good length'}`; $('#cnt').className = 'counter ' + (n < task.min ? 'low' : n > task.max ? 'high' : 'okc'); $('#tv').hidden = !r.mixed || g.task === 't3'; $('#tv').textContent = 'You use both tu and vous. Choose one for the whole text.'; };
+    const ta = $('#txt'), upd = () => { const n = wc(ta.value), r = tuVous(ta.value); fillBar(n); $('#cnt').textContent = `${n} words, ${n < task.min ? `${task.min - n} more needed` : n > task.max ? `${n - task.max} too many` : 'good length'}`; $('#cnt').className = 'counter ' + (n < task.min ? 'low' : n > task.max ? 'high' : 'okc'); $('#tv').hidden = !r.mixed || g.task === 't3'; $('#tv').textContent = 'You use both tu and vous. Choose one for the whole text.'; };
     let changed = false; ta.oninput = () => { changed = true; upd(); }; upd();
     writingPanel($('#chk'), { text: () => ta.value, put: x => { ta.value = x; changed = true; upd(); }, task });
     $('#bk').onclick = () => { if (changed && !confirm('Go back to the parts? What you changed here is lost.')) return; part(P.length - 1); };
@@ -131,7 +131,7 @@ export function screenWrite(id) {
     const nx = nextGuide(g.task) || nextGuide(), lvl = draftMark().lvl;
     render('Text saved', `${fin({ stop: { kind: 'write', id: g.id }, right: Math.min(n, task.min), of: task.min, title: `${n} words in French`, text: `${n < task.min ? `The exam wants at least ${task.min} for this task. Next time, add one more detail to each part.` : n > task.max ? `The exam wants ${task.max} at most for this task. Cut what the reader does not need.` : 'The right length for this task.'}${lvl ? ` Rough level: <b>${esc(lvl)}</b>.` : ''}` })}
       <h3>Your text</h3><div class="mtext" lang="fr" style="white-space:pre-wrap">${esc(text)}</div><h3>The example</h3><div class="mtext" lang="fr">${P.map(p => `<p class="tapfr" style="white-space:pre-wrap">${esc(p.fr)}</p>`).join('')}</div><p class="small muted">Find one thing in the example that you want to use next time.</p>
-      <div class="ends"><a class="btn wide primary startbtn" href="#/today">Back to your path</a>${nx ? `<a class="btn wide" href="#/write/${nx.id}">Next: <span lang="fr">${esc(nx.title)}</span></a>` : ''}<a class="btn wide" href="#/timed/w/${g.task}">Now with the clock</a></div>`, opt);
+      <div class="ends"><a class="btn wide primary startbtn" href="#/today">Back to your path</a>${nx ? `<a class="btn wide" href="#/write/${nx.id}"><span>Next: <span lang="fr">${esc(nx.title)}</span></span></a>` : ''}<a class="btn wide" href="#/timed/w/${g.task}">Now with the clock</a></div>`, opt);
   };
   intro();
 }

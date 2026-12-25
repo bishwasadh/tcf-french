@@ -1,6 +1,8 @@
 // All pictures of the app, drawn here with a few shapes: no image files, nothing to download, sharp at every size.
 // An object is drawn around the point 0,0 and fits into 100 x 100. A picture puts objects on a backdrop of 400 x 300.
 // Colours that change between day and night are variables (--a-...) from look.css. The rest stay the same, like a photo.
+import { more, MORE_WORDS } from './art-more.js';
+import { forTalk, TALK_WORDS } from './art-talk.js';
 const K = { red: '#ef5b3c', deep: '#c23f25', yel: '#ffc93d', gold: '#e8a013', teal: '#0f8289', teald: '#0b5a60', mint: '#8edbe0', pale: '#d8f1f2', navy: '#173b52', leaf: '#54ad6b', leafd: '#2f7f49', pink: '#f6a3b8', rose: '#e0607a', cream: '#fff2d8', wood: '#c58350', woodd: '#8d5632', white: '#fff', ink: '#16262e', grey: '#a9bac2', blue: '#3f8fd8',
   sky: 'var(--a-sky)', sun: 'var(--a-sun)', hill: 'var(--a-hill)', far: 'var(--a-far)', roof: 'var(--a-roof)', tree: 'var(--a-tree)', snow: 'var(--a-snow)', lit: 'var(--a-lit)' };
 const p = (f, d) => `<path fill="${f}" d="${d}"/>`, c = (f, x, y, r) => `<circle fill="${f}" cx="${x}" cy="${y}" r="${r}"/>`, e = (f, x, y, a, b) => `<ellipse fill="${f}" cx="${x}" cy="${y}" rx="${a}" ry="${b}"/>`;
@@ -60,7 +62,7 @@ const O = {
   bike: () => l(K.ink, 5, 'M-44 18a18 18 0 1 0 36 0 18 18 0 1 0-36 0M8 18a18 18 0 1 0 36 0 18 18 0 1 0-36 0') + l(K.red, 6, 'M-26 18l14-32H16l10 32M-12-14L2 18h-28M2 18l14-32M16-14l-4-12h12') + l(K.ink, 6, 'M-18-22h14'),
   clock: (o = {}) => c(o.m24 ? K.navy : K.red, 0, 0, 44) + c(K.white, 0, 0, 36) + Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6; return c(K.grey, +(Math.sin(a) * 30).toFixed(1), +(Math.cos(a) * 30).toFixed(1), i % 3 ? 1.6 : 2.8); }).join('') + hands(o.h ?? 10, o.m ?? 10),
   cal: (o = {}) => r(K.white, -40, -36, 80, 78, 10) + p(K.red, 'M-40-12v-14q0-10 10-10h60q10 0 10 10v14z') + l(K.ink, 6, 'M-20-44v14M20-44v14') + T(K.ink, 0, o.t ? 25 : 28, o.t?.length > 4 ? 19 : o.t?.length > 3 ? 23 : o.t ? 28 : 38, o.t || '7', 700, 'lang="fr"'),
-  num: (o = {}) => { const s = String(o.n); return at(0, 0, 1, r(K.white, -46, -40, 92, 80, 18) + T(K.teal, 0, s.length > 3 ? 14 : 21, [0, 60, 58, 46, 36][s.length] || 30, s)); },
+  num: (o = {}) => { const s = String(o.n ?? '1 2 3'); return at(0, 0, 1, r(K.white, -46, -40, 92, 80, 18) + T(K.teal, 0, s.length > 3 ? 14 : 21, [0, 60, 58, 46, 36][s.length] || 30, s)); },
   bread: () => at(0, 0, 1, p(K.gold, 'M-44 10c-4-14 6-24 20-26C-10-26 16-32 34-26c14 4 16 20 6 28-14 12-34 14-50 18-16 4-30 2-34-10z') + l('#fbd98d', 6, 'M-24-6l8 12M-6-14l8 14M14-20l8 14'), -8),
   cheese: () => p(K.yel, 'M-44 6 30-30q14 8 14 36z') + p(K.gold, 'M-44 6h88v26h-88z') + c('#fff0b8', -14, 20, 6) + c('#fff0b8', 16, 18, 4) + c(K.gold, 18, -8, 5), meat: () => p('#b23a3a', 'M-36 10c-10-26 10-44 38-40s42 24 28 44-54 24-66-4z') + p('#e88a7d', 'M-24 6c-6-16 8-28 26-26s28 16 20 28-38 16-46-2z') + c(K.cream, 6, -6, 8),
   hen: () => p(K.gold, 'M-34-4c0-22 20-34 38-28 16 4 24 22 16 38-6 14-24 20-36 14-10-4-18-12-18-24z') + l(K.cream, 9, 'M18 16l16 16') + c(K.cream, 38, 30, 6) + c(K.cream, 32, 38, 6) + l('#fbd98d', 5, 'M-20-8q4-12 16-14'),
@@ -111,6 +113,32 @@ const O = {
   me: () => who({ s: 1, hat: K.red, t: K.teal }) + p(SK[1], 'M-6 24l22-10 4 8-20 12z'), two: () => at(-22, 6, .82, O.p1()) + at(24, 10, .82, O.p2()), men: () => at(-22, 6, .82, O.p7()) + at(24, 10, .82, O.p3()), women: () => at(-22, 6, .82, O.p2()) + at(24, 10, .82, O.p8()), group: () => at(-32, 6, .62, O.p4()) + at(32, 6, .62, O.p3()) + at(0, 14, .78, O.p8()), family: () => at(-24, -2, .74, O.p7()) + at(24, 0, .74, O.p2()) + at(0, 24, .54, who({ s: 2, st: 'curly', t: K.red })), kids: () => at(-22, 10, .72, who({ s: 0, h: '#8a4a22', st: 'long', t: K.pink })) + at(22, 10, .72, who({ s: 3, t: K.yel })), olds: () => at(-22, 6, .82, O.p6()) + at(24, 8, .82, O.p5()),
   boy: () => kid({ s: 2, t: K.yel }), girl: () => kid({ s: 1, st: 'long', t: K.pink }), cook: () => who({ s: 1, chef: 1, t: K.white }) + l(K.grey, 4, 'M0 16v36'), nurse: () => who({ s: 2, st: 'bun', cross: 1, t: K.mint }), teacher: () => who({ s: 0, g: 1, h: '#5d2f18', t: K.leafd }), driver: () => who({ s: 3, t: K.navy }) + p(K.navy, 'M-28-46c0-18 12-24 28-24s28 6 28 24z') + p(K.ink, 'M-30-48h60v7h-60z'), worker: () => who({ s: 1, t: '#f28a2e' }) + p(K.yel, 'M-30-44c0-22 14-30 30-30s30 8 30 30z') + r(K.gold, -34, -48, 68, 7, 3), seller: () => who({ s: 2, t: K.red }) + r(K.white, 14, 24, 24, 11, 2), student: () => who({ s: 2, st: 'long', t: K.blue }) + at(0, -58, .52, O.cap()), studentm: () => who({ s: 0, h: '#8a4a22', t: K.leaf }) + at(0, -60, .52, O.cap()), doctor: () => who({ s: 3, g: 1, t: K.white }) + l(K.navy, 5, 'M-14 10v14q0 10 14 10t14-10V10'), tired: () => who({ s: 1, sad: 1, t: K.navy }) + T(K.white, 40, -48, 30, 'z') + T(K.white, 52, -68, 20, 'z'), phoner: () => who({ s: 1, st: 'long', t: K.red, talk: 1 }) + at(27, -26, .34, O.phone(), 14), eater: () => at(0, -6, .92, who({ s: 2, talk: 1, t: K.yel })) + at(0, 40, .5, O.soup()),
 };
+for (const [n, f] of Object.entries(more({ K, p, c, e, r, l, at, T, O }))) O[n] ||= f;      // about 120 more, for the words for NCLC 5
+Object.assign(O, {
+  suitcase: () => l(K.ink, 6, 'M-13-24v-14h26v14') + r(K.red, -37, -26, 74, 60, 9) + r('#d14a2c', -25, -26, 7, 60, 0) + r('#d14a2c', 18, -26, 7, 60, 0) + r(K.yel, -8, -6, 16, 12, 3) + c(K.ink, -22, 38, 5) + c(K.ink, 22, 38, 5),
+  banana: () => p(K.yel, 'M-34-26q-6 56 44 58 24 0 32-16 2-6-4-6-42 6-56-40-6-8-16 4z') + p(K.gold, 'M-34-26q-6 56 44 58 24 0 32-16-30 16-54-4-18-16-22-38z') + p(K.woodd, 'M-34-24l-4-14 11-3 7 12zM36 12l9-3 2 8-9 4z'),
+  orange: () => c('#f28a2e', 0, 8, 34) + c('#f7a552', -11, -3, 9) + l(K.woodd, 5, 'M0-26v-9') + p(K.leaf, 'M2-30q12-16 30-10-8 18-30 10z'),
+  strawberry: () => p(K.red, 'M0 44q-35-22-35-48 0-20 35-20t35 20q0 26-35 48z') + [[-16, -4], [0, 2], [16, -4], [-10, 14], [10, 14], [0, 27]].map(([x, y]) => e(K.yel, x, y, 2.2, 3.4)).join('') + p(K.leaf, 'M-28-28l19 2 9-14 9 14 19-2-13 15-15-5-15 5z'),
+  hat: () => e(K.navy, 0, 24, 47, 11) + p(K.navy, 'M-27 24q-3-50 9-52 18 9 36 0 12 2 9 52z') + p(K.red, 'M-28 10q28 10 56 0l1 12q-29 11-58 0z'),
+  basket: () => at(-14, -14, .44, O.apple()) + at(14, -16, .46, O.bread()) + p(K.wood, 'M-40-6h80l-9 44h-62z') + l(K.woodd, 4, 'M-37 8h74M-34 23h68M-14-6l3 44M14-6l-3 44') + l(K.woodd, 6, 'M-34-6q2-34 34-34t34 34'),
+  cart: () => l(K.ink, 5, 'M-46-30h13l15 48h50') + p(K.teal, 'M-29-20h70l-9 30h-52z') + l(K.white, 3, 'M-23-10h60M-20 0h54M-6-20l3 30M14-20l-2 30') + c(K.ink, -12, 32, 6) + c(K.ink, 26, 32, 6),
+  eraser: () => at(0, 0, 1, r(K.rose, -36, -17, 40, 34, 7) + r(K.blue, -8, -17, 44, 34, 5) + r(K.white, 6, -5, 20, 10, 2), -18),
+  // the words of the alphabet page
+  cherry: () => l(K.leafd, 5, 'M-17 12Q-12-20 12-36M18 14Q22-14 12-36') + p(K.leaf, 'M12-37q14-14 30-6-10 16-30 6z') + c(K.red, -17, 24, 17) + c(K.red, 19, 27, 17) + c('#ff9376', -22, 18, 4) + c('#ff9376', 14, 21, 4),
+  melon: () => p('#7fb85c', 'M-46-14a46 46 0 0 0 92 0z') + p('#d8e6a0', 'M-39-14a39 39 0 0 0 78 0z') + p('#f7a552', 'M-34-14a34 34 0 0 0 68 0z') + [[-14, -4], [0, -2], [14, -4], [-7, 6], [7, 6]].map(([x, y]) => e(K.cream, x, y, 2.4, 4)).join(''),
+  giraffe: () => p(K.gold, 'M0-14h22l4 62h-28z') + [[8, 2, 5], [17, 16, 5.5], [6, 26, 5], [17, 39, 5]].map(a => c(K.wood, ...a)).join('') + l(K.wood, 4, 'M4-38v-9M14-38v-9') + c(K.woodd, 4, -48, 4) + c(K.woodd, 14, -48, 4) + e(K.gold, 27, -32, 9, 5) + p(K.gold, 'M-36-20q0-11 13-13L2-40q20 0 20 18 0 14-17 14h-26q-15 0-15-12z') + e(K.cream, -27, -19, 9, 9) + c(K.woodd, -30, -21, 2) + c(K.ink, -1, -28, 3.4),
+  kangaroo: () => e(K.wood, -11, -38, 6, 14) + e(K.wood, 11, -38, 6, 14) + e(K.rose, -11, -37, 2.8, 9) + e(K.rose, 11, -37, 2.8, 9) + p(K.wood, 'M-15-10h30q18 26 13 52h-56q-5-26 13-52z') + e(K.wood, 0, -19, 17, 14) + e(K.cream, 0, -13, 9, 6.5) + e(K.ink, 0, -16, 4, 2.8) + c(K.ink, -8, -22, 2.8) + c(K.ink, 8, -22, 2.8) + c(K.woodd, 0, 11, 8.5) + e(K.woodd, -6, 2, 3, 6) + e(K.woodd, 6, 2, 3, 6) + c(K.ink, -3, 10, 1.5) + c(K.ink, 3, 10, 1.5) + p(K.cream, 'M-16 16h32v8q0 15-16 15t-16-15z') + e(K.woodd, -17, 43, 13, 5) + e(K.woodd, 17, 43, 13, 5),
+  moto: () => l(K.grey, 6, 'M18-14l12 36M-6 10l-22 12') + c(K.ink, -28, 22, 17) + c(K.ink, 30, 22, 17) + c(K.grey, -28, 22, 8) + c(K.grey, 30, 22, 8) + p(K.red, 'M-32 4q4-10 16-10h12l8-12h16l8 18-14 14h-30z') + p(K.ink, 'M-36-6q2-7 12-7h22l-5 9h-28z') + l(K.ink, 5, 'M19-16l-6-15h-11') + c(K.yel, 27, -13, 5),
+  wall: () => r('#d0694a', -43, -32, 86, 68, 3) + l(K.cream, 4, 'M-43-15h86M-43 2h86M-43 19h86M-14-32v17M18-32v17M-28-15v17M4-15v17M32-15v17M-14 2v17M18 2v17M-28 19v17M4 19v17M32 19v17'),
+  kiwi: () => c('#8a5a2c', 0, 2, 38) + c('#9bcb4a', 0, 2, 33) + e('#f3f6d0', 0, 2, 9, 11) + Array.from({ length: 14 }, (_, k) => at(17 * Math.cos(k * Math.PI / 7), 2 + 18 * Math.sin(k * Math.PI / 7), 1, e(K.ink, 0, 0, 1.8, 3.2), k * 180 / 7 + 90)).join(''),
+  zebra: () => p(K.white, 'M-22-26l-8-18 17 7zM22-26l8-18-17 7z') + r(K.ink, -6, -47, 12, 22, 5) + p(K.white, 'M-24-26q24-14 48 0 4 26-7 44v14h-34V18q-11-18-7-44z') + l(K.ink, 5, 'M-23-14l13 5M23-14l-13 5M-22 0l12 4M22 0l-12 4M-18 13l9 2M18 13l-9 2M-5-28l5 10 5-10') + c(K.ink, -12, -4, 0) + e(K.ink, 0, 32, 19, 13) + c(K.grey, -7, 31, 2.6) + c(K.grey, 7, 31, 2.6) + c(K.white, -14, -5, 5) + c(K.white, 14, -5, 5) + c(K.ink, -14, -5, 3.2) + c(K.ink, 14, -5, 3.2),
+  feather: () => p(K.blue, 'M32-44Q-36-32-28 26q8 6 15-3Q38 4 32-44z') + l(K.white, 3, 'M26-36Q-2-6-32 44') + l(K.pale, 3, 'M2-8l-16-6M-10 6l-14-3M4-9l14 4M-8 6l13 6M14-21l-13-7'),
+  cake: () => e(K.white, 0, 36, 46, 9) + r('#f3c987', -34, 2, 68, 32, 4) + r(K.cream, -34, 16, 68, 6, 0) + p(K.pink, 'M-34 8V0q0-10 10-10h48q10 0 10 10v8q-5 9-11 0-6 9-12 0-5 9-11 0-6 9-12 0-5 9-11 0-6 9-11 0z') + [[-18, K.blue], [0, K.yel], [18, K.teal]].map(([x, f]) => r(f, x - 3, -28, 6, 19, 1) + p(K.gold, `M${x}-43q7 8 0 13-7-5 0-13z`)).join(''),
+  building: () => r(K.woodd, -31, -44, 62, 8, 2) + r(K.red, -28, -38, 56, 82, 2) + [-28, -10, 8].map(y => [-19, -4, 11].map(x => r(K.cream, x, y, 9, 11, 1.5)).join('')).join('') + r(K.ink, -8, 27, 16, 17, 2) + e(K.leaf, -34, 40, 9, 7) + e(K.leaf, 34, 40, 9, 7),
+  butter: () => e(K.white, 0, 26, 47, 10) + p('#fff0ae', 'M-32-4l12-12h48l-10 12z') + r(K.yel, -32, -4, 50, 27, 2) + p(K.gold, 'M18-4l10-12v27l-10 12z'),
+  shower: () => l(K.grey, 6, 'M-32 42v-66q0-16 16-16h20') + p(K.grey, 'M-12-28q0-14 18-14t18 14z') + l(K.blue, 4.5, 'M-8-18v11M6-18v11M20-18v11M-14 2v11M0 2v11M14 2v11M28 2v11M-6 22v11M8 22v11M22 22v11'),
+});
+for (const [n, f] of Object.entries(forTalk({ K, p, c, e, r, l, at, T, O, who }))) O[n] ||= f;      // words by theme, long texts, long recordings
 export const object = (n, o) => (O[n] || O.bubble)(o);
 
 // ---------- Backdrops, 400 x 300. The ground is about y = 236 ----------
@@ -127,7 +155,7 @@ const B = {
   park: () => r(K.sky, 0, 0, 400, 300) + c(K.sun, 82, 72, 36) + p('#9fd8a6', 'M0 176q100-46 200-12t200-14v150H0z') + p(K.leaf, 'M0 220q120-34 230-6t170-10v96H0z') + [[336, 150, 40], [372, 172, 28], [28, 178, 26]].map(([x, y, q]) => r(K.woodd, x - 5, y, 10, 60) + c(K.leafd, x, y, q)).join(''),
   night: () => r('#123f52', 0, 0, 400, 300) + flakes(26, 150, '#fff0b8') + at(312, 74, 1, O.moon()) + p('#0d3040', 'M0 206q90-50 190-18t210-24v136H0z') + p(K.white, 'M0 236q110-34 210-10t190-12v86H0z') + at(82, 190, .9, O.house()),
   desk: () => r('#ffd7c7', 0, 0, 400, 300) + r(K.white, 40, 34, 120, 84, 5) + l(K.grey, 5, 'M58 58h70M58 76h84M58 94h48') + r(K.teal, 270, 118, 96, 9, 3) + r(K.red, 282, 76, 13, 42, 2) + r(K.yel, 297, 84, 12, 34, 2) + r(K.navy, 311, 72, 15, 46, 2) + r(K.leaf, 328, 82, 12, 36, 2) + r(K.wood, 0, 228, 400, 14) + r(K.woodd, 0, 242, 400, 58),
-  flat: (o = {}) => { const [a, b, d] = o.c || TINT.teal; return r(a, 0, 0, 400, 330) + c(b, 60, 40, 92) + c(b, 366, 214, 70) + p(d, 'M400 0v104A104 104 0 0 1 296 0z') + p(d, 'M0 330V230a70 70 0 0 1 70 70v30z'); },
+  flat: (o = {}) => { const [a, b, d] = o.c || TINT.teal; return r(a, -300, -20, 1000, 370) + c(b, 60, 40, 92) + c(b, 366, 214, 70) + c(d, 400, 0, 104) + c(d, 0, 300, 70); },
 };
 export const TINT = { teal: ['#8edbe0', '#a9e6e9', '#5cc0c8'], sun: ['#ffd665', '#ffe08a', '#f6b92e'], red: ['#ff9376', '#ffa98f', '#ef6d4b'], leaf: ['#9ad8a4', '#b2e3b9', '#6cc07c'], pink: ['#f9b9c9', '#fccbd7', '#ee92aa'], navy: ['#1d4c66', '#265c79', '#123a50'], blue: ['#8fc4f2', '#aad3f7', '#5fa6e3'], sand: ['#f6dfb6', '#fbeacb', '#e9c582'] };
 const TINTS = Object.keys(TINT); export const hash = s => { let h = 7; for (const x of s) h = (h * 31 + x.codePointAt(0)) >>> 0; return h; };
@@ -137,9 +165,9 @@ export const tintOf = s => TINTS[hash(s) % TINTS.length];
 export function picture([bg, ...items], { foot = false, cls = '' } = {}) {
   const [name, opt] = Array.isArray(bg) ? bg : [bg]; const pop = items.map(([n, x, y, s = 1, o]) => at(x, y, s, `<g class="pop">${object(n, o)}</g>`)).join('');
   const low = name !== 'flat' && items.some(x => TALL.test(x[0])), up = foot && name === 'flat' ? 18 : 0;      // over a bank of snow, things stand a little higher
-  return `<svg class="art ${cls}" viewBox="0 ${up} 400 300" preserveAspectRatio="xMidY${low ? 'Max' : 'Mid'} slice" aria-hidden="true">${B[name]({ c: TINT[opt] })}${pop}</svg>${foot ? bank : ''}`;
+  return `<svg class="art ${cls}${name === 'flat' ? ' airy' : ''}" viewBox="0 ${up} 400 300" preserveAspectRatio="xMidY${low ? 'Max' : 'Mid'} slice" aria-hidden="true">${B[name]({ c: TINT[opt] })}${pop}</svg>${foot ? bank : ''}`;
 }
-const TALL = /^(p\d|me|two|men|women|group|family|olds|cook|nurse|teacher|driver|worker|seller|student|studentm|doctor|tired|phoner|eater|ill|headache|dunno|toobig|bigs)$/;      // people are taller than things
+const TALL = /^(p\d|me|sad|bored|two|men|women|group|family|olds|cook|nurse|teacher|driver|worker|seller|student|studentm|doctor|tired|phoner|eater|ill|headache|dunno|toobig|bigs)$/;      // people are taller than things
 // A face for the listening pictures. The open mouth is drawn on top and only shows while this person speaks.
 export const talker = n => `<svg class="art mini" viewBox="0 0 100 100" aria-hidden="true">${at(50, 63, .64, object(n) + `<g class="mouth">${p('#7d2418', 'M-8-22h16q-1 11-8 11t-8-11z') + p(K.white, 'M-6-22h12v3H-6z')}</g>`)}</svg>`;
 // A small square picture for lists and circles: one object on one colour.
@@ -159,11 +187,13 @@ const LES = {
   m01: ['clock', 'teal', ['street', ['shop', 200, 178, 1.7]]], m02: ['train', 'blue', ['metro', ['p2', 118, 236, 1.2], ['p6', 290, 238, 1.2]]], m03: ['men', 'sun', ['park', ['men', 200, 200, 2]]], m04: ['veg', 'leaf', ['street', ['veg', 116, 200, 1.2], ['seller', 280, 226, 1.3]]], m05: ['soup', 'red', ['cafe', ['soup', 206, 184, 1.2], ['p3', 98, 214, 1.2], ['p4', 318, 214, 1.2]]], m06: ['parcel', 'sand', ['desk', ['parcel', 120, 182, 1.1], ['p5', 290, 214, 1.25]]], m07: ['key', 'teal', ['room', ['key', 200, 150, 1.6], ['p7', 86, 226, 1.1]]], m08: ['bath', 'blue', ['room', ['bath', 206, 194, 1.6]]], m09: ['pot', 'red', ['cafe', ['pot', 214, 178, 1.2], ['cook', 100, 210, 1.2]]], m10: ['school', 'sun', ['park', ['school', 216, 170, 1.8], ['boy', 76, 238, 1]]], m11: ['party', 'pink', ['room', ['family', 170, 204, 1.7], ['party', 322, 178, .9]]], m12: ['snowman', 'blue', ['hills', ['snowman', 160, 190, 1.5], ['girl', 286, 232, 1.2]]],
   m13: ['pharm', 'leaf', ['street', ['pharm', 200, 176, 1.7]]], m14: ['doctor', 'teal', ['room', ['doctor', 200, 208, 1.6]]], m15: ['bank', 'sand', ['street', ['bank', 200, 178, 1.8]]], m16: ['list', 'blue', ['desk', ['list', 126, 170, 1.2], ['pen', 280, 180, 1.1]]], m17: ['look', 'sun', ['desk', ['p4', 124, 214, 1.25], ['look', 276, 160, 1.1]]], m18: ['talk', 'red', ['desk', ['p3', 112, 214, 1.25], ['p2', 294, 214, 1.25]]], m19: ['worker', 'teal', ['street', ['worker', 200, 214, 1.6]]], m20: ['mail', 'pink', ['desk', ['mail', 126, 176, 1.1], ['phoner', 284, 214, 1.25]]], m21: ['book', 'leaf', ['park', ['book', 200, 200, 1.6]]], m22: ['news', 'sand', ['cafe', ['news', 206, 176, 1.2], ['p6', 92, 214, 1.2]]], m23: ['phone', 'blue', ['room', ['phone', 280, 166, 1.3], ['p1', 128, 218, 1.3]]], m24: ['leafs', 'leaf', ['park', ['tree', 208, 164, 1.6], ['bike', 98, 222, 1]]], m25: ['bubble', 'red', [['flat', 'red'], ['p8', 122, 218, 1.4], ['bubble', 276, 124, 1.2]]],
 };
+// the colour behind the small picture of a scene (s..) and a talk (r..): next to each other they differ, and the picture stands out
+const GROUND = { r01: 'blue', r02: 'sun', r03: 'teal', r04: 'pink', r05: 'pink', r06: 'teal', r07: 'leaf', r08: 'blue', r09: 'red', r10: 'pink', r11: 'blue', r12: 'sun', r13: 'pink', r14: 'leaf', r15: 'sun', r16: 'teal', r17: 'blue', r18: 'leaf', r19: 'red', r20: 'sun', r21: 'blue', r22: 'teal', r23: 'leaf', r24: 'sun', s01: 'sun', s02: 'pink', s03: 'leaf', s04: 'blue', s05: 'teal', s06: 'leaf', s07: 'red', s08: 'sun', s09: 'blue', s10: 'pink', s11: 'red', s12: 'teal', s13: 'leaf', s14: 'pink', s15: 'sun', s16: 'blue' };
 const SCENE = { s01: 'houses', s02: 'dunno', s03: 'handshake', s04: 'boy', s05: 'phoner', s06: 'mug', s07: 'bread', s08: 'map', s09: 'bus', s10: 'key', s11: 'cook', s12: 'coldc', s13: 'pills', s14: 'nurse', s15: 'coat', s16: 'leaf' };
-const TALK = { r01: 'key', r02: 'shoes', r03: 'book', r04: 'bike', r05: 'mountain', r06: 'worker', r07: 'kids', r08: 'party', r09: 'phone', r10: 'bag' }, STORY = { s01: 'book', s02: 'door', s03: 'bread', s04: 'mail', s05: 'hospital', s06: 'handshake', s07: 'mountain', s08: 'veg', s09: 'news', s10: 'train', s11: 'gift', s12: 'books' };
+const TALK = { r01: 'key', r02: 'shoes', r03: 'book', r04: 'bike', r05: 'mountain', r06: 'worker', r07: 'kids', r08: 'party', r09: 'phone', r10: 'bag', r11: 'plane', r12: 'guitar', r13: 'city', r14: 'bed', r15: 'pot', r16: 'kids', r17: 'books', r18: 'car', r19: 'teeth', r20: 'train', r21: 'cat', r22: 'party', r23: 'school', r24: 'swim' }, STORY = { s01: 'book', s02: 'door', s03: 'bread', s04: 'mail', s05: 'hospital', s06: 'handshake', s07: 'mountain', s08: 'veg', s09: 'news', s10: 'train', s11: 'gift', s12: 'books' };
 // Listening step by step, Ask out loud, Words by theme: what each one is about.
 const HEAR = 'eggs family worker cal clock mug bill map cal2 bus sun tree cal1 shop station door phoner clock tag key bag2 mail party train gift road desk house list heart radio phone city snowman chart mask talk exam'.split(' '), ASKS = 'help p6 map wave desk clock shop pin school houses steth exam'.split(' ');
-const THEME = { travel: 'train', family: 'family', work: 'worker', housing: 'key', health: 'steth', food: 'veg', sport: 'bike', technology: 'phone', environment: 'tree', school: 'school', 'city-country': 'city', shopping: 'bags', holidays: 'party', canada: 'leaf', culture: 'mask' };
+const THEME = { travel: 'train', family: 'family', work: 'worker', housing: 'key', health: 'steth', food: 'veg', sport: 'bike', technology: 'phone', environment: 'greentree', school: 'school', 'city-country': 'city', shopping: 'bags', holidays: 'party', canada: 'leaf', culture: 'mask' };
 const BUILD = 'bulb map bag house yes clock mug toobig pin heart dunno ask road bike sun headache coat list bubble'.split(' '), TEXT = 'wave bubble family mug cal ill mail'.split(' ');
 const PAIR = { first: 'a', e: 'é', u: 'u', eu: 'eu', anon: 'an', anin: 'in', onin: 'on', end: '...t', rl: 'r' };
 // Grammar: the small word the lesson is about on a tile, or (with @) a thing.
@@ -174,7 +204,7 @@ const GRAM = {}; `g01 un g02 une g03 le g04 des g13 ils g05 je g06 nous g07 j'ai
 const INK = { teal: K.teal, sun: '#8a5a00', red: '#c23f25', leaf: '#1d6b3f', pink: '#a83562', navy: K.teal, blue: '#0f5f95', sand: '#8a5a00' };
 const tileOn = (t, tint) => ['tile', tint, { t, i: INK[tint] }];
 // Pages, for the search and for lists: the same picture as in the Library.
-export const PAGE = { '#/today': ['road', 'leaf'], '#/tests': ['exam', 'sand'], '#/feed': ['swipe', 'red'], '#/practice': ['books', 'teal'], '#/dictionary': ['books', 'red'], '#/zero': ['road', 'leaf'], '#/middle': ['city', 'blue'], '#/talk': ['talk', 'pink'], '#/story': ['book', 'red'], '#/charts': ['aa', 'blue'], '#/charts/alphabet': ['aa', 'blue'], '#/charts/vowels': ['lips', 'sun'], '#/charts/grammar': ['blocks', 'pink'], '#/tricky': ['lips', 'pink'], '#/words': ['cards', 'sun'], '#/wordlist': ['list', 'pink'], '#/missed': ['again', 'teal'], '#/answer': ['head', 'pink'], '#/pairs': ['ear', 'sun'], '#/scene': ['mask', 'teal'], '#/ear': ['head', 'red'], '#/dictation': ['pen', 'sand'], '#/build': ['puzzle', 'red'], '#/firsttext': ['pen', 'pink'], '#/repeat': ['again', 'sun'], '#/challenge': ['stopw', 'sun'], '#/grammar': ['blocks', 'leaf'], '#/drills': ['num', 'blue', { n: '1 2' }], '#/listening': ['head', 'sun'], '#/ladder': ['up', 'leaf'], '#/long': ['look', 'teal'], '#/reading': ['news', 'sand'], '#/questions': ['ask', 'teal'], '#/theme': ['cards', 'pink'], '#/speaking': ['bubble', 'sun'], '#/writing': ['pen', 'blue'], '#/write': ['list', 'pink'], '#/quicktest': ['stopw', 'sun'], '#/mock': ['exam', 'red'], '#/timed': ['clock', 'pink'], '#/ask': ['ask', 'sun'], '#/exam': ['bulb', 'sand'], '#/placement': ['pin', 'blue'], '#/mistakes': ['look', 'pink'], '#/record': ['mic', 'red'], '#/real': ['radio', 'sand'], '#/progress': ['medal', 'sun'], '#/settings': ['key', 'sand'], '#/road': ['road', 'leaf'] };
+export const PAGE = { '#/today': ['road', 'leaf'], '#/tests': ['exam', 'sand'], '#/feed': ['swipe', 'red'], '#/practice': ['books', 'teal'], '#/dictionary': ['books', 'red'], '#/zero': ['road', 'leaf'], '#/middle': ['city', 'blue'], '#/talk': ['talk', 'pink'], '#/about': ['wave', 'teal'], '#/recordings': ['radio', 'blue'], '#/opinion': ['bulb', 'blue'], '#/opinion/help': ['help', 'red'], '#/about/interview': ['talk', 'teal'], '#/story': ['book', 'red'], '#/charts': ['aa', 'blue'], '#/charts/alphabet': ['aa', 'blue'], '#/charts/vowels': ['lips', 'sun'], '#/charts/grammar': ['blocks', 'pink'], '#/tricky': ['lips', 'pink'], '#/words': ['cards', 'sun'], '#/wordlist': ['list', 'pink'], '#/missed': ['again', 'teal'], '#/answer': ['head', 'pink'], '#/pairs': ['ear', 'sun'], '#/scene': ['mask', 'teal'], '#/ear': ['bus', 'red'], '#/dictation': ['pen', 'sand'], '#/build': ['puzzle', 'red'], '#/firsttext': ['pen', 'pink'], '#/repeat': ['again', 'sun'], '#/challenge': ['stopw', 'sun'], '#/grammar': ['blocks', 'leaf'], '#/drills': ['num', 'blue', { n: '1 2' }], '#/listening': ['head', 'sun'], '#/ladder': ['up', 'leaf'], '#/reads': ['target', 'leaf'], '#/long': ['look', 'teal'], '#/reading': ['news', 'sand'], '#/questions': ['ask', 'teal'], '#/theme': ['cards', 'leaf'], '#/speaking': ['bubble', 'sun'], '#/writing': ['pen', 'blue'], '#/write': ['list', 'pink'], '#/quicktest': ['stopw', 'sun'], '#/mock': ['exam', 'red'], '#/timed': ['clock', 'pink'], '#/ask': ['ask', 'sun'], '#/exam': ['bulb', 'sand'], '#/placement': ['pin', 'blue'], '#/mistakes': ['look', 'pink'], '#/record': ['mic', 'red'], '#/real': ['radio', 'sand'], '#/progress': ['medal', 'sun'], '#/settings': ['key', 'sand'], '#/road': ['road', 'leaf'] };
 // The picture over a list page. ui.js puts it there by itself when a page starts with <section class="lead">.
 const COVER = {
   '#/mock': ['desk', ['exam', 140, 146, 1.42], ['stopw', 268, 154, 1.1]], '#/timed': ['desk', ['timer', 138, 148, 1.3], ['pen', 268, 150, 1.15]], '#/quicktest': ['desk', ['stopw', 200, 144, 1.4], ['pen', 312, 168, .8]],
@@ -182,31 +212,46 @@ const COVER = {
   '#/charts': [['flat', 'blue'], ['aa', 136, 146, 1.3], ['lips', 274, 150, 1.05]], '#/pairs': [['flat', 'sun'], ['ear', 138, 146, 1.25], ['lips', 270, 150, 1.05]], '#/theme': [['flat', 'pink'], ['cards', 138, 146, 1.3], ['bubble', 272, 146, 1.1]],
   '#/ear': [['flat', 'teal'], ['head', 138, 146, 1.3], ['mug', 270, 152, 1]], '#/ask': ['street', ['p4', 116, 236, 1.05], ['ask', 200, 178, .66], ['p7', 292, 238, 1]], '#/scene': ['cafe', ['p1', 116, 236, 1.05], ['talk', 204, 176, .66], ['p5', 292, 238, 1]],
   '#/talk': ['room', ['p8', 116, 236, 1.05], ['talk', 204, 176, .66], ['p3', 292, 238, 1]], '#/road': ['park', ['road', 200, 156, 1.3]],
+  '#/recordings': ['room', ['radio', 138, 178, 1.15], ['p3', 288, 236, 1.05]], '#/opinion': ['cafe', ['p4', 116, 236, 1.05], ['bulb', 204, 172, .66], ['p5', 292, 238, 1]], '#/about': ['cafe', ['p2', 116, 236, 1.05], ['talk', 204, 176, .66], ['p6', 292, 238, 1]], '#/mistakes': ['desk', ['list', 136, 146, 1.3], ['look', 272, 152, 1.15]], '#/placement': ['hills', ['p1', 122, 234, 1.05], ['pin', 258, 196, .92]], '#/drills': [['flat', 'blue'], ['num', 136, 148, 1.15, { n: '1 2' }], ['blocks', 270, 150, 1.1]],
+  '#/shadow': [['flat', 'leaf'], ['radio', 138, 152, 1.25], ['bubble', 274, 146, 1.1]], '#/charts/grammar': [['flat', 'pink'], ['blocks', 138, 148, 1.3], ['head', 272, 150, 1.05]], '#/credits': [['flat', 'pink'], ['heart', 138, 148, 1.2], ['handshake', 272, 150, 1.05]],
+  '#/sets': [['flat', 'leaf'], ['cards', 136, 146, 1.25], ['target', 270, 148, 1.1]], '#/real': ['room', ['tv', 142, 152, 1.25], ['radio', 286, 160, 1]], '#/wordlist': [['flat', 'sun'], ['cards', 136, 146, 1.25], ['list', 270, 150, 1.1]],
 };
 export const pageCover = h => (COVER[h] ? picture(COVER[h], { foot: true }) : '');
 export const pageThumb = h => { const p = PAGE[h]; return p ? thumb(p[0], p[1], p[2]) : ''; };
 const LONG = 'house books snowman train mail veg list driver houses school bike cal pharm clock apple map seller worker key bulb city heart book bubble'.split(' ');
 const WRITE = 'veg cal cat bag leaf hotel car talk house phone coat city'.split(' ');
+const ABOUT = 'hello family worker soup clock book bike houses leaf film train mountain'.split(' ');
+const OPIN = 'cat clock phone book car key student hand cal bubble coins teacher talk group worker road mail kids gamepad tv suitcase meat olds diploma'.split(' ');
+const READS = 'clock coins tag phoner signs mail calc mask turn trap puzzle key bulb pen stopw'.split(' ');
+const RECS = 'teeth parcel snowman party mug table bed veg desk coins houses car bread plug school music tree studentm dove books'.split(' ');
 const nth = (L, id) => { const n = L[(+String(id || '').slice(1) || 0) - 1]; return n ? n.replace(/\d$/, '') : ''; };
-const about = s => (s.kind === 'listen' ? nth(HEAR, s.id) : s.kind === 'ask' ? nth(ASKS, s.id) : s.kind === 'theme' ? THEME[s.id] : s.kind === 'long' ? LONG[+String(s.id).slice(2) - 1] || 'news' : s.kind === 'write' ? WRITE[+String(s.id).slice(2) - 1] || 'pen' : s.kind === 'build' ? nth(BUILD, s.id) : s.kind === 'text' ? nth(TEXT, s.id) : (GRAM[s.id] || '')[0] === '@' ? GRAM[s.id].slice(1) : '');
+const about = s => (s.kind === 'listen' ? nth(HEAR, s.id) : s.kind === 'ask' ? nth(ASKS, s.id) : s.kind === 'theme' ? THEME[s.id] : s.kind === 'long' ? LONG[+String(s.id).slice(2) - 1] || 'news' : s.kind === 'write' ? WRITE[+String(s.id).slice(2) - 1] || 'pen' : s.kind === 'recording' ? RECS[+String(s.id).slice(2) - 1] || 'radio' : s.kind === 'reads' ? READS[+String(s.id).slice(2) - 1] || 'news' : s.kind === 'opinion' ? OPIN[+String(s.id).slice(2) - 1] || 'bulb' : s.kind === 'about' ? ABOUT[+String(s.id).slice(2) - 1] || 'talk' : s.kind === 'build' ? nth(BUILD, s.id) : s.kind === 'text' ? nth(TEXT, s.id) : (GRAM[s.id] || '')[0] === '@' ? GRAM[s.id].slice(1) : '');
+// The person you talk to in a two-way talk. The face fits the recorded voice (data/v2/talks.json, who).
+const TALKER = { r01: 'p8', r02: 'p7', r03: 'p5', r04: 'p1', r05: 'p2', r06: 'p6', r07: 'p8', r08: 'p3', r09: 'p4', r10: 'p7', r11: 'p2', r12: 'p1', r13: 'p5', r14: 'p3', r15: 'p4', r16: 'p2', r17: 'p5', r18: 'p6', r19: 'p8', r20: 'p7', r21: 'p4', r22: 'p6', r23: 'p2', r24: 'p1' }, PLACE = { r01: 'room', r02: 'street', r03: 'desk', r04: 'park', r05: 'hills', r06: 'desk', r07: 'park', r08: 'cafe', r09: 'street', r10: 'cafe', r11: 'desk', r12: 'park', r13: 'room', r14: 'room', r15: 'cafe', r16: 'room', r17: 'desk', r18: 'street', r19: 'desk', r20: 'cafe', r21: 'room', r22: 'street', r23: 'cafe', r24: 'park' };
+// Every topic for writing has its picture (data/writing.json, data/v2/writing-examples.json).
+const TOPIC = { 't1-1': 'ill', 't1-2': 'party', 't1-3': 'teacher', 't1-4': 'map', 't1-5': 'house', 't1-6': 'gift', 't1-7': 'bus', 't1-8': 'cal', 't1-9': 'bags', 't1-10': 'cat', 't2-1': 'city', 't2-2': 'music', 't2-3': 'mountain', 't2-4': 'phoner', 't2-5': 'book', 't2-6': 'handshake', 't2-7': 'rain', 't2-8': 'hand', 't2-9': 'tuque', 't2-10': 'tree', 't3-1': 'phone', 't3-2': 'houses', 't3-3': 'key', 't3-4': 'hotel', 't3-5': 'desk', 't3-6': 'kids', 't3-7': 'train', 't3-8': 'shop', 't3-9': 'worker', 't3-10': 'tv' };
+export const topicThumb = id => thumb(TOPIC[id] || 'pen', tintOf('w' + id));
+export const talkFace = id => TALKER[id] || 'p2';
 const word1 = s => (s.kind === 'pairs' ? PAIR[s.id] || '' : s.kind === 'grammar' && GRAM[s.id]?.[0] !== '@' ? GRAM[s.id] || '' : '');
-const KIND = { listen: ['up', 'leaf'], ask: ['ask', 'sun'], theme: ['cards', 'pink'], words: ['cards', 'sun'], build: ['puzzle', 'red'], scene: ['mask', 'teal'], text: ['pen', 'pink'], pairs: ['ear', 'sun'], chart: ['aa', 'blue'], tricky: ['lips', 'pink'], grammar: ['blocks', 'leaf'], middle: ['city', 'teal'], story: ['book', 'red'], listening: ['head', 'sun'], reading: ['news', 'sand'], speaking: ['mic', 'pink'], writing: ['pen', 'blue'], mock: ['exam', 'teal'], prac: ['ear', 'leaf'], ear: ['head', 'teal'], shadowing: ['radio', 'sand'], repeat: ['mic', 'pink'], placement: ['pin', 'red'], feed: ['swipe', 'red'] };
+const KIND = { about: ['wave', 'teal'], opinion: ['bulb', 'blue'], recording: ['radio', 'blue'], listen: ['up', 'leaf'], mix: ['puzzle', 'red'], reads: ['target', 'leaf'], ask: ['ask', 'sun'], theme: ['cards', 'leaf'], words: ['cards', 'sun'], build: ['puzzle', 'red'], scene: ['mask', 'teal'], text: ['pen', 'pink'], pairs: ['ear', 'sun'], chart: ['aa', 'blue'], tricky: ['lips', 'pink'], grammar: ['blocks', 'leaf'], middle: ['city', 'teal'], story: ['book', 'red'], listening: ['head', 'sun'], reading: ['news', 'sand'], speaking: ['mic', 'pink'], writing: ['pen', 'blue'], mock: ['exam', 'teal'], prac: ['ear', 'leaf'], ear: ['head', 'teal'], shadowing: ['radio', 'sand'], repeat: ['mic', 'pink'], placement: ['pin', 'red'], feed: ['swipe', 'red'] };
 // stop = a stop of the path ({ kind, id }) or a thing from the daily plan ({ kind }).
 export function stopThumb(s) {
   const L = LES[s.id]; if (L && (s.kind === 'lesson' || s.kind === 'middle')) return thumb(L[0], L[1], L[3]);
-  if (s.kind === 'scene' && SCENE[s.id]) return thumb(SCENE[s.id], 'teal'); if (s.kind === 'story' && STORY[s.id]) return thumb(STORY[s.id], ['red', 'blue', 'sun', 'teal', 'pink', 'leaf'][(+s.id.slice(1) - 1) % 6]); if (s.kind === 'talk') return thumb(TALK[s.id] || 'talk', 'pink');
+  if (s.kind === 'scene' && SCENE[s.id]) return thumb(SCENE[s.id], GROUND[s.id] || 'teal'); if (s.kind === 'story' && STORY[s.id]) return thumb(STORY[s.id], ['red', 'blue', 'sun', 'teal', 'pink', 'leaf'][(+s.id.slice(1) - 1) % 6]); if (s.kind === 'talk') return thumb(TALK[s.id] || 'talk', GROUND[s.id] || 'pink');
   const x = about(s), t = tintOf(s.kind + s.id), w = word1(s); if (x) return thumb(x, t); if (w) return thumb(...tileOn(w, t));
   const k = KIND[s.kind] || ['book', 'teal']; return thumb(k[0], k[1]);
 }
-const BACK = { listen: ['flat', 'leaf'], ask: ['flat', 'sun'], theme: ['flat', 'pink'], scene: 'cafe', story: 'park', build: ['flat', 'red'], text: 'desk', pairs: ['flat', 'sun'], chart: ['flat', 'blue'], tricky: ['flat', 'pink'], grammar: ['flat', 'leaf'], words: ['flat', 'sun'], mock: 'desk', listening: 'metro', reading: 'desk', speaking: 'cafe', writing: 'desk' };
+const BACK = { about: 'cafe', opinion: 'cafe', listen: ['flat', 'leaf'], ask: ['flat', 'sun'], theme: ['flat', 'pink'], scene: 'cafe', story: 'park', build: ['flat', 'red'], text: 'desk', pairs: ['flat', 'sun'], chart: ['flat', 'blue'], tricky: ['flat', 'pink'], grammar: ['flat', 'leaf'], words: ['flat', 'sun'], mock: 'desk', listening: 'metro', reading: 'desk', speaking: 'cafe', writing: 'desk' };
 export function stopSpec(s) {
   const L = LES[s.id]; if (L && (s.kind === 'lesson' || s.kind === 'middle')) return L[2];
-  if (s.kind === 'scene') return [SPOT[s.id] || 'cafe', ['p1', 112, 220, 1.25], [SCENE[s.id] || 'talk', 214, 120, .9], ['p5', 306, 222, 1.2]];
+  if (s.kind === 'scene') return [SPOT[s.id] || 'cafe', ['p1', 112, 220, 1.25], [SCENE[s.id] || 'talk', 210, TALL.test(SCENE[s.id]) ? 212 : 164, .72], ['p5', 306, 222, 1.2]];
+  if (s.kind === 'talk') { const x = s.id === 'r06' ? 'parcel' : TALK[s.id] || 'talk'; return [PLACE[s.id] || 'cafe', [talkFace(s.id), 124, 230, 1.25], TALL.test(x) ? [x, 284, 222, 1.3] : [x, 284, 180, 1.15]]; }
   if (s.kind === 'story') return ['park', [STORY[s.id] || 'book', 200, 150, 1.5]];
-  const x = about(s); if (x && s.kind === 'ask') return [+s.id.slice(1) % 2 ? 'street' : 'cafe', ['p4', 112, 220, 1.25], [x, 214, 116, .9], ['p7', 306, 222, 1.2]];
-  const w = word1(s); if (w) { const t = tintOf(s.kind + s.id); return [['flat', t], ['tile', 200, 146, 1.7, { t: w, i: INK[t] }]]; }
-  if (x) return [['flat', tintOf(s.kind + s.id)], TALL.test(x) ? [x, 200, 206, 1.7] : [x, 200, 144, 1.72]];
-  const k = KIND[s.kind] || ['book']; return [BACK[s.kind] || ['flat', k[1]], [k[0], 200, 144, 1.72]];
+  const x = about(s); if (x && s.kind === 'ask') return [+s.id.slice(1) % 2 ? 'street' : 'cafe', ['p4', 112, 220, 1.25], [x, 210, TALL.test(x) ? 212 : 164, .72], ['p7', 306, 222, 1.2]];
+  if (x && s.kind === 'about') return ['cafe', ['p2', 112, 220, 1.25], [x, 210, TALL.test(x) ? 212 : 164, .72], ['p6', 306, 222, 1.2]];
+  const w = word1(s); if (w) { const t = tintOf(s.kind + s.id); return [['flat', t], ['tile', 200, 152, 1.45, { t: w, i: INK[t] }]]; }
+  if (x) return [['flat', tintOf(s.kind + s.id)], TALL.test(x) ? [x, 200, 206, 1.7] : [x, 200, 148, 1.58]];
+  const k = KIND[s.kind] || ['book']; return [BACK[s.kind] || ['flat', k[1]], [k[0], 200, 148, 1.6]];
 }
 const SPOT = { s01: 'street', s02: 'street', s03: 'desk', s04: 'park', s05: 'room', s08: 'street', s09: 'street', s10: 'room', s12: 'room', s13: 'room', s14: 'room', s15: 'room', s16: 'park', s07: 'room' };
 export const stopPicture = (s, o) => picture(stopSpec(s), o);
@@ -228,19 +273,147 @@ add(['headache', 'sand'], 'j\'ai mal à la tête|la tête'); add(['belly', 'sand
 for (const [w, f, t] of [['blanc / blanche', '#fff', 'teal'], ['noir / noire', '#1b1f22', 'sand'], ['rouge', K.red, 'sand'], ['bleu / bleue', K.blue, 'sand'], ['bleu', K.blue, 'sand'], ['vert / verte', K.leaf, 'sand'], ['jaune', K.yel, 'teal']]) M[w] = ['blob', t, { f }];
 'lundi mardi mercredi jeudi vendredi samedi dimanche'.split(' ').forEach((d, i) => { M[d] = ['cal', TINTS[i % 5], { t: d.slice(0, 3).toUpperCase() }]; }); 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split(' ').forEach((m, i) => { M[m] = ['cal', ['blue', 'blue', 'leaf', 'leaf', 'pink', 'sun', 'sun', 'sun', 'red', 'red', 'sand', 'blue'][i], { t: MON[i] }]; }); add(['cal', 'pink', { t: '1 MAI' }], 'le premier mai|je suis né en mai'); add(['cal', 'teal'], 'quand ?|quel jour ?|un rendez-vous|aujourd\'hui');
 for (const [w, h, m] of [['quelle heure est-il ?', 10, 10], ['il est une heure', 1, 0], ['il est huit heures', 8, 0], ['huit heures et demie', 8, 30], ['neuf heures et quart', 9, 15], ['midi', 12, 0], ['quinze heures', 15, 0], ['dix-neuf heures trente', 19, 30]]) M[w] = ['clock', h > 12 ? 'navy' : 'sun', { h, m }];
-// it = { fr, en }: the picture of its meaning, or null. A number shows its digits, a letter shows itself.
+M.quatre = ['num', 'sun', { n: '4' }];
+for (const line of (TALK_WORDS + '\n' + MORE_WORDS).split('\n')) { const [k, ...W] = line.split('|'), [o, t] = k.split(' '); W.forEach(w => { M[w] ||= [o, t]; }); }
+// Nouns alone, for the dictionary and "le or la?": 'object tint|noun|noun'. Only things that a picture shows without doubt.
+const NOUN = {}; for (const line of `desk sun|emploi
+money sand|salaire|paie|caution
+two pink|collègue|voisin
+cal leaf|horaire|réservation
+folder sun|dossier
+bulb teal|projet
+chart blue|rapport|budget
+group sand|équipe|réunion
+building teal|immeuble
+factory sand|entreprise
+talk teal|entretien|entrevue
+list sand|tâche|contrat|ordonnance
+mug sun|pause
+exam teal|examen|test|évaluation
+worker blue|profession
+houses teal|appartement
+city sun|quartier
+parcel leaf|déménagement
+bath blue|salle de bains|baignoire
+shower sand|douche
+plug sun|prise
+bill teal|facture|ticket
+pin teal|adresse|destination
+key leaf|location
+chair sun|chaise|siège
+sofa sun|meuble
+tooth blue|dentiste
+pharm teal|pharmacien|pharmacie
+ill pink|rhume|fièvre|toux
+headache sand|mal de tête
+leg sand|genou|jambe
+pills teal|médicament|comprimé
+moon navy|sommeil
+bed blue|repos
+steth pink|clinique
+hospital blue|urgence
+heart pink|santé
+tired navy|fatigue
+doctor teal|consultation
+plane blue|voyage|aéroport|avion
+road leaf|trajet|route
+train teal|train|métro
+bus teal|bus|autobus
+bike leaf|vélo
+car sun|taxi|garage
+passport sand|passeport
+suitcase teal|valise|bagage|bagages
+clock red|retard
+map leaf|plan
+station teal|station
+signs leaf|direction
+sea sun|plage|mer
+mountain sand|excursion
+cheese teal|fromage
+butter blue|beurre
+rice red|riz
+salt blue|sel
+teacup leaf|thé
+glass sand|jus|boisson
+hen teal|poulet
+fish sand|poisson
+eggs teal|œuf|oeuf
+apple sun|fruit|pomme
+veg sand|légume|légumes|marché|salade
+plate red|repas|déjeuner|dîner|assiette
+soup teal|soupe
+banana blue|banane
+orange teal|orange
+strawberry leaf|fraise
+flour teal|farine
+meat sand|viande
+shop teal|magasin|boutique
+tag sun|prix|vente
+basket teal|panier
+cart sun|chariot
+bags teal|achat|achats
+money leaf|comptant|argent
+shirt red|vêtement|vêtements
+hat sun|chapeau
+gift teal|cadeau
+card sun|carte bancaire
+percent leaf|réduction|rabais
+seller teal|vendeur
+p4 red|vendeuse
+p8 sun|professeure
+coat teal|veste|manteau
+palette sand|couleur
+teacher sun|cours|leçon|professeur
+student sand|élève
+book teal|cahier|lecture
+pencil sun|devoir|crayon
+medal blue|résultat
+books pink|dictionnaire
+laptop sun|ordinateur
+tv sun|écran
+school blue|classe
+mail sun|lettre
+eraser sun|gomme
+greentree sun|arbre
+ball teal|balle|ballon
+cherry teal|cerise
+flag sand|drapeau
+melon teal|melon
+flower sun|fleur
+giraffe teal|girafe
+plant sand|jardin
+kangaroo teal|kangourou
+moto sun|moto
+wall teal|mur
+kiwi sun|kiwi
+zebra leaf|zèbre
+feather sand|plume
+cake teal|gâteau
+fire navy|feu`.split('\n')) { const [k, ...W] = line.split('|'); W.forEach(w => { NOUN[w] ||= k.split(' '); }); }
+// "la voiture" and "voiture" find the picture of "une voiture". le livre and la livre stay apart: g = m or f.
+const noun = (w, g) => (g !== 'f' && (M['un ' + w] || M['le ' + w] || M['du ' + w])) || (g !== 'm' && (M['une ' + w] || M['la ' + w] || M['de la ' + w])) || M["l'" + w] || M['des ' + w] || M['les ' + w] || NOUN[w] || M[w] || null;
+const TWO = { 'pêche': /peach/i, carte: /menu|card/i };      // the same word with another meaning: no picture
+// it = { fr, en, g? }: the picture of its meaning, or null. g (m, f or mf) = fr is a noun alone, without its small word. A number shows its digits, a letter shows itself.
 export function wordArt(it) {
-  const fr = (it.fr || '').replace(/’/g, "'").trim(); if (M[fr]) return M[fr];
+  const fr = (it.fr || '').replace(/’/g, "'").trim(), two = TWO[fr.replace(/^(la|une) /, '')]; if (two?.test(it.en || '')) return null; if (M[fr]) return M[fr];
   const n = /^(\d{1,4})\b(?!\s*(p\.m|a\.m))/.exec(it.en || ''); if (n && !/dollar|heure|ans/.test(fr)) return ['num', tintOf(fr), { n: n[1] }];
-  return null;
+  const a = /^(?:(?:(un|le|du)|(une|la|de la)|des|les)\s+|l'|de l')(\S.*)$/.exec(fr); if (a) return noun(a[3], a[1] ? 'm' : a[2] ? 'f' : '');
+  return it.g ? noun(fr, it.g) : null;
 }
 export function wordPicture(it, stop, o = {}) {
-  const w = wordArt(it); return w ? picture([['flat', w[1]], TALL.test(w[0]) ? [w[0], 200, 158, 1.72, w[2]] : [w[0], 200, 138, 1.76, w[2]]], o) : stop ? stopPicture(stop, o) : '';
+  const w = wordArt(it); return w ? picture([['flat', w[1]], TALL.test(w[0]) ? [w[0], 200, 171, 1.64, w[2]] : [w[0], 200, 146, 1.6, w[2]]], o) : stop ? stopPicture(stop, o) : '';
+}
+// The words that wait for a review, as a hand of three cards with their pictures. '' when fewer than three of them have one.
+export function deckPicture(its, { foot = false } = {}) {
+  const A = [], late = []; for (const it of its) { const w = wordArt(it); if (!w || TALL.test(w[0]) || /^(yes|no|blob|tile)$/.test(w[0]) || [...A, ...late].some(a => a[0] === w[0])) continue; (/^(num|cal|clock|wave|again|up|left|right|arrow\w+)$/.test(w[0]) ? late : A).push(w); if (A.length === 3) break; }
+  const [a, b, d] = [...A, ...late]; if (!d) return '';
+  const card = (w, x, y, turn, s) => at(x, y, s, `<g class="pop">${r('#fff', -46, -58, 92, 116, 13) + r(TINT[w[1]][0], -38, -50, 76, 78, 8) + at(0, -11, .7, object(w[0], w[2])) + r('#ccd8dc', -24, 38, 48, 7, 3.5)}</g>`, turn);
+  return `<svg class="art" viewBox="0 ${foot ? 18 : 0} 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${B.flat({ c: TINT.leaf })}${card(b, 106, 158, -13, 1.12)}${card(d, 294, 158, 13, 1.12)}${card(a, 200, 146, 0, 1.4)}</svg>${foot ? bank : ''}`;
 }
 // A letter or a sound of the first lessons: on wooden-toy tiles, the capital and the small one.
 export function letterPicture(fr, k = 0) {
   const C = [['#fff', K.teal], [K.yel, K.ink], [K.teal, '#fff'], [K.ink, '#fff']], t = TINTS[k % 5], c = C[t === 'sun' ? 2 : k % 4], up = fr === fr.toUpperCase() && fr !== fr.toLowerCase(), one = [...fr].length;
-  return picture([['flat', t], ...(up ? [['tile', 134, 128, 1.45, { t: fr, f: c[0], i: c[1] }], ['tile', 268, 146, 1.2, { t: fr.toLowerCase(), f: '#fff', i: K.teal }]] : [['tile', 200, 134, one > 2 ? 1.5 : 1.7, { t: fr, f: c[0], i: c[1] }]])], { foot: true });
+  return picture([['flat', t], ...(up ? [['tile', 134, 128, 1.45, { t: fr, f: c[0], i: c[1] }], ['tile', 268, 146, 1.2, { t: fr.toLowerCase(), f: '#fff', i: K.teal }]] : [['tile', 200, 142, one > 2 ? 1.45 : 1.6, { t: fr, f: c[0], i: c[1] }]])], { foot: true });
 }
 // The front of a word card: the word alone on the colour that its picture stands on. next = the card under it in the pile.
 export function wordCard(it, open, next) {

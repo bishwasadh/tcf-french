@@ -2,11 +2,12 @@
 // and timed practice of one writing or speaking task. Texts and recordings can be checked (js/feedback.js): mistakes, unclear words and a rough level.
 // Times: listening 35 min, reading 60 min (39 questions each), writing 60 min, speaking 2 + 5:30 (2 to prepare) + 4:30 = 12 min.
 import { thumb } from './art.js';
-import { state, save, today, daysBetween, dayRec, bump } from './store.js';
+import { host, examiner } from './host.js';
+import { state, save, today, daysBetween, addDays, dayRec, bump } from './store.js';
 import { C } from './content.js';
 import { speak, stop, playLines, preloadLines, unlock } from './speech.js';
 import { nclc, nclcLabel, nextLevel, levelPlace, MAX, LEVELS, mockScore } from './scoring.js';
-import { $, esc, onLeave, toast, copy, render, fmtTime, wc, pick } from './ui.js';
+import { $, esc, onLeave, toast, copy, render, fmtTime, niceDay, wc, pick } from './ui.js';
 import { stage } from './path.js';
 import { TASK1, monthThreeGoal, keepFlow } from './v2.js';
 import { owlHtml } from './owl.js';
@@ -84,7 +85,7 @@ export function screenMock() {
   let top;
   if (aid) {
     const m = state.mocks[aid];
-    top = `<section class="lead"><h2>${esc(mockOf(m).name)}</h2><p>Finish the parts within a week of ${m.date}. Each part has its own clock.</p>${mockOf(m).note ? `<p class="small muted">${esc(mockOf(m).note)}</p>` : ''}</section>${partRows(aid, m)}
+    top = `<section class="lead"><h2>${esc(mockOf(m).name)}</h2><p>Finish all four parts by ${niceDay(addDays(m.date, 6))}. Each part has its own clock.</p>${mockOf(m).note ? `<p class="small muted">${esc(mockOf(m).note)}</p>` : ''}</section>${partRows(aid, m)}
       ${ORDER.some(k => isDone(m, k)) ? `<a class="btn wide" href="#/mockresult/${aid}">See my levels so far</a>` : '<button class="wide btn2" id="whole" style="margin-top:10px">The whole test in one go, 2 h 47 min</button>'}${testList(m.mockId)}`;
   } else {
     const { mock, repeat } = pickMock();
@@ -95,7 +96,7 @@ export function screenMock() {
   }
   render('Mock test', `${top}
     <section class="group" style="margin-top:28px"><h3>Practise one task with the clock</h3>${timedRows()}</section>
-    ${past.length ? `<section class="group"><h3>Past mocks</h3><ul class="rows list">${past.map(([id, m]) => `<li data-k="mock"><a class="zrow" href="#/mockresult/${id}"><span class="thumb">${thumb('exam', 'red')}</span><span class="grow">${esc(mockOf(m).name)}, ${m.date}<span class="small muted sub">${ORDER.map(k => `${PART[k].name} ${m[k] != null ? nclcLabel(level(m, k)) : 'none'}`).join(', ')}</span></span></a></li>`).join('')}</ul></section>` : ''}`, { back: '#/practice', tab: 'practice' });
+    ${past.length ? `<section class="group"><h3>Past mocks</h3><ul class="rows list">${past.map(([id, m]) => `<li data-k="mock"><a class="zrow" href="#/mockresult/${id}"><span class="thumb">${thumb('exam', 'red')}</span><span class="grow">${esc(mockOf(m).name)}, ${niceDay(m.date)}<span class="small muted sub">${ORDER.map(k => `${PART[k].name} ${m[k] != null ? nclcLabel(level(m, k)) : 'none'}`).join(', ')}</span></span></a></li>`).join('')}</ul></section>` : ''}`, { back: '#/practice', tab: 'practice' });
   const begin = (whole, mockId = pickMock().mock.id) => { const id = 'A' + Date.now().toString(36); state.mocks[id] = { mockId, date: today(), at: Date.now() }; if (whole) state.mocks[id].whole = true; save(); return id; };
   if ($('#newMock')) $('#newMock').onclick = () => { begin(false); screenMock(); };
   if ($('#whole')) $('#whole').onclick = () => { if (aid) { state.mocks[aid].whole = true; save(); } location.hash = `#/mockstart/${aid || begin(true)}/listening`; };
@@ -355,7 +356,7 @@ export function screenMockReview(aid, sec) {
 }
 
 // Writing and speaking: look at your own work, check it yourself, and add a mark somebody else gave you.
-const SPEAK_CHECK = [['I talked for most of the 2 minutes', 'I spoke about family, work and free time', 'I used full sentences'], ['I used “vous” all the time', 'I asked at least 8 questions', 'I asked them in different ways (est-ce que, combien, à quelle heure…)'], ['I said clearly what I think', 'I gave at least 2 reasons and an example', 'I used linking words: d\'abord, ensuite, mais, donc', 'I ended with a short conclusion']];
+const SPEAK_CHECK = [['I talked for most of the 2 minutes', 'I spoke about family, work and free time', 'I used full sentences'], ['I said “vous” all the time (“tu” if the examiner played a friend)', 'I asked at least 8 questions', 'I asked them in different ways (est-ce que, combien, à quelle heure…)'], ['I said clearly what I think', 'I gave at least 2 reasons and an example', 'I used linking words: d\'abord, ensuite, mais, donc', 'I ended with a short conclusion']];
 const checks = L => L.map(c => `<label class="check"><input type="checkbox"> <span>${esc(c)}</span></label>`).join('');
 async function fillRecordings(max = [], onMark = keepFlow) {
   const urls = []; onLeave(() => urls.forEach(u => URL.revokeObjectURL(u))); const boxes = [...view().querySelectorAll('[data-rec]')]; if (!boxes.length) return;
@@ -459,7 +460,7 @@ function timedSpeaking(n, theme) {          // theme: only the questions of this
   let t = pick(bank), p = null, recId = '';
   const intro = () => {
     render(`Speaking ${n}`, `<section class="lead"><h2>${SPK[n][0]}</h2><p>${SPK[n][1]}. Your answer is recorded and stays on this device.</p></section>
-      <section class="learncard"><p class="spq tapfr" lang="fr">${esc(t.fr)}</p><details class="small"><summary>What does it mean?</summary><p>${esc(t.en)}</p></details><div class="row hearrow"><button id="hear">🔊 Hear it</button></div>${speedHtml()}</section>
+      ${host(`<p class="spq tapfr" lang="fr">${esc(t.fr)}</p>`, { who: examiner(), tint: 'teal' })}<section class="learncard"><details class="small"><summary>What does it mean?</summary><p>${esc(t.en)}</p></details><div class="row hearrow"><button id="hear">🔊 Hear it</button></div>${speedHtml()}</section>
       <div class="navrow">${bank.length > 1 ? '<button id="ot">Another one</button>' : ''}<button class="primary grow" id="go">Start the clock</button></div>`, HUB);
     $('#hear').onclick = () => { stop(); speak(t.fr, { rate: .9 }); }; if ($('#ot')) $('#ot').onclick = () => { stop(); let x; do x = pick(bank); while (x === t); t = x; intro(); };
     const at = location.hash;
