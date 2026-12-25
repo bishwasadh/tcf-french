@@ -2,6 +2,11 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.60.0 (2026-12-25): a simple example for each of the 60 writing topics
+- The good examples are B1 to B2, too hard for somebody whose first goal is NCLC 5. Now every topic also has **a simple example**: the same task in short sentences (8 words each on average, 11 in the richer ones), long enough for the exam, with the English under every paragraph when you ask for it. Source: `tools/writing-simple-src.txt`, built by `tools/build_writing.py` into `data/v2/writing-simple.json`, which is read only when a page needs it.
+- It shows on the writing page, after saving a text, and after a text with the clock (`#/timed/w/...`), where no example of the same topic was shown before. The old example is there too, as "A richer example".
+- No French teacher has read these texts.
+
 ## v5.59.0 (2026-12-25): 60 writing topics, each with a plan and a good example
 - 30 more topics for the writing part, 20 for each task now, on the themes that came up most in 2026 (housing, invitations, courses, festivals, city life, school, food, travel). Topics and texts are our own (`tools/writing-src.txt`, built by `tools/build_writing.py`, which checks the number of words). No French teacher has read them.
 - `#/writing/t1/all` (t2, t3) is new: all topics of a task with a picture and a short name (`title:` in the source). A green mark shows the ones with a saved text. "Choose another topic" on the writing page opens it; before it was a long drop-down.
