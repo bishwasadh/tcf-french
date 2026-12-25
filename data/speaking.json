@@ -91,7 +91,7 @@
    "id": "t2",
    "short": "Task 2",
    "name": "Task 2 · Ask questions (role-play)",
-   "info": "5 min 30 s, including 2 minutes of preparation. You get a situation and ask the examiner questions. Always use 'vous'. Mix the 3 ways of asking.",
+   "info": "5 min 30 s, including 2 minutes of preparation. You get a situation and ask the examiner questions. Say 'vous', but 'tu' if the examiner plays a friend. Mix the 3 ways of asking.",
    "model": {
     "fr": "Bonjour, j'aimerais avoir des renseignements sur le cours de cuisine. Quels sont les horaires ? Est-ce que le cours est pour les débutants ? Combien coûte l'inscription ? Faut-il apporter du matériel ? Merci beaucoup, bonne journée !",
     "en": "Hello, I'd like some information about the cooking class. What's the schedule? Is the class for beginners? How much is registration? Do I need to bring equipment? Thank you very much, have a good day!"

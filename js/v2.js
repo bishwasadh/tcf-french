@@ -5,7 +5,7 @@ import { state, save, today, addDays, daysBetween, dayRec, bump } from './store.
 import { C } from './content.js';
 import { speak, stop, isStandalone, isIOS, safariUrl } from './speech.js';
 import { nclc, nclcLabel, TARGET } from './scoring.js';
-import { $, esc, render, toast, copy, onLeave, fmtTime, pick, shuffle, block } from './ui.js';
+import { $, esc, render, toast, copy, onLeave, fmtTime, niceDay, pick, shuffle, block } from './ui.js';
 import * as REC from './recorder.js';
 import { recordBox } from './recbox.js';
 import { pronHtml, wordByWord, wireWords, speakPanel, speedHtml } from './say.js';
@@ -28,7 +28,7 @@ export function latest(skill) {
   // Newer than the last mock: the rough levels of the last texts or spoken answers that the app checked (js/feedback.js).
   const since = ms.length ? ms[0][skill + 'Date'] || ms[0].date : '', mine = (skill === 'writing' ? state.writings.filter(w => w.mark && w.date > since).map(w => w.mark) : skill === 'speaking' ? roundsOf('speak').filter(r => r.date > since).map(r => r.r) : []).slice(-3);
   if (mine.length > 1) return { score: Math.round(mine.reduce((a, b) => a + b, 0) / mine.length), src: skill === 'writing' ? `rough, from the last ${mine.length} texts the app checked` : `rough, from how smoothly you talked in ${mine.length} answers` };
-  if (ms.length) return { score: ms[0][skill], src: `mock, ${ms[0][skill + 'Date'] || ms[0].date}${ms[0][skill + 'By'] === 'app' ? ', rough level from the app' : ''}` };
+  if (ms.length) return { score: ms[0][skill], src: `mock test, ${niceDay(ms[0][skill + 'Date'] || ms[0].date)}${ms[0][skill + 'By'] === 'app' ? ', rough level from the app' : ''}` };
   if (state.placement) return { score: state.placement[skill], src: 'placement estimate' };
   return null;
 }
@@ -93,6 +93,7 @@ function drillLabel(k) {
   if (t === 'g') { const n = (C.v2.gender?.nouns || []).find(n => n.id === id); return n && `gender of "${n.noun}"`; }
   if (t === 'v') { const v = (C.v2.verbs?.verbs || []).find(v => v.id === id); return v && `${v.inf} (${x.replace('_', ' ')})`; }
   if (t === 's') { const p = (C.v2.sounds?.pairs || []).find(p => p.id === id); return p && `hearing ${p.a} vs ${p.b}`; }
+  if (t === 'm') { const g = (C.v2.grammar?.lessons || []).find(g => g.id === id), q = g?.check[x]; return q && `grammar "${q.q}" (${g.title_en})`; }
   if (t === 'l') return `linking word "${id}"`;
   return null;
 }
@@ -135,13 +136,11 @@ export function screenShadow() {
   const persist = () => localStorage.setItem(key, JSON.stringify(run));
   const draw = () => {
     const done = state.shadow[today()];
-    render('Shadowing', `<div class="card"><div class="row"><span class="chip">${esc(it.source)}</span><span class="chip">${{ fr: '🇫🇷 France', qc: '🍁 Quebec', af: '🌍 Africa' }[it.accent] || esc(it.accent)}</span><span class="chip">clip ${esc(it.minutes)} min</span></div>
-        <h3 style="margin:8px 0">${esc(it.title)}</h3>
-        <a class="btn primary wide" href="${esc(it.url)}" target="_blank" rel="noopener">Open the episode ↗</a>
-        <p class="small muted">Opens on the broadcaster's site (needs internet). Use its transcript there. Come back here to tick the steps.</p></div>
-      <div class="card center"><div class="big" id="clock">${fmtTime(secs())}</div><div class="small muted">aim for 20–30 min</div>
-        <div class="row" style="justify-content:center;margin-top:8px"><button id="tm" class="${run.at ? '' : 'primary'}">${run.at ? '⏸ Pause' : secs() ? '▶ Continue' : '▶ Start timer'}</button></div></div>
-      <div class="card"><b>Steps</b>${STEPS.map((s, i) => `<label class="check"><input type="checkbox" data-st="${i}" ${run.steps[i] ? 'checked' : ''}> <span>${esc(s)}</span></label>`).join('')}</div>
+    render('Shadowing', `<section class="lead"><h2>${esc(it.title)}</h2><p>${esc(it.source)}, ${{ fr: 'France', qc: 'Quebec', af: 'Africa' }[it.accent] || esc(it.accent)}. The clip is ${esc(it.minutes)} minutes long.</p>
+        <a class="btn primary wide" href="${esc(it.url)}" target="_blank" rel="noopener">Open the episode ↗</a></section>
+      <p class="small muted">It opens on the broadcaster's site and needs internet. Use the text there, then come back here to tick the steps.</p>
+      <div class="shclock ${run.at ? 'on' : ''}"><span><b id="clock">${fmtTime(secs())}</b><small>Aim for 20 to 30 minutes</small></span><button id="tm" class="${run.at ? '' : 'primary'}">${run.at ? '⏸ Pause' : secs() ? '▶ Continue' : '▶ Start timer'}</button><i id="shbar" style="transform:scaleX(${Math.min(1, secs() / target).toFixed(3)})"></i></div>
+      <section class="group"><h3>Steps</h3>${STEPS.map((s, i) => `<label class="check"><input type="checkbox" data-st="${i}" ${run.steps[i] ? 'checked' : ''}> <span>${esc(s)}</span></label>`).join('')}</section>
       ${done ? `<div class="goodnote">Done for today: ${done.mins} min ✓</div>` : `<button class="primary wide" id="fin">Finish shadowing</button>`}`, { back: '#/real', tab: 'practice' });
     $('#tm').onclick = () => { if (run.at) { run.secs = secs(); run.at = null; } else run.at = Date.now(); persist(); draw(); };
     view().querySelectorAll('[data-st]').forEach(c => c.onchange = () => { run.steps[c.dataset.st] = c.checked; persist(); });
@@ -153,7 +152,7 @@ export function screenShadow() {
       if (mins >= 15) dayRec().blocks.shadowing = true;
       bump('shadowing'); save(); toast('Saved ✓'); draw();
     };
-    clearInterval(tick); tick = setInterval(() => { const c = $('#clock'); if (c) c.textContent = fmtTime(secs()); if (secs() >= target && run.at && !run.beeped) { run.beeped = true; persist(); toast('20 minutes done. Keep going to 30 if you can.'); } }, 1000);
+    clearInterval(tick); tick = setInterval(() => { const c = $('#clock'); if (c) { c.textContent = fmtTime(secs()); $('#shbar').style.transform = `scaleX(${Math.min(1, secs() / target).toFixed(3)})`; } if (secs() >= target && run.at && !run.beeped) { run.beeped = true; persist(); toast('20 minutes done. Keep going to 30 if you can.'); } }, 1000);
   };
   onLeave(() => { clearInterval(tick); });
   draw();
@@ -209,16 +208,16 @@ export function screenQuestions(topicId, task) {
   task = ['task1', 'task2', 'task3'].includes(task) ? task : 'task1';
   const order = task === 'task1' ? TASK1 : shuffle(topic[task]).map(q => [q, askEn(q)]); let i = 0, tick, end = 0, off = null;
   const limit = { task1: 120, task2: 210, task3: 270 }[task];
-  const INFO = { task1: ['Talk about yourself. Short sentences are fine.', '2 minutes (TCF task 1)'], task2: ['Role-play: ask the examiner questions like this one, with vous.', '3 min 30 s to talk (TCF task 2, after 2 min to prepare)'], task3: ['Give your opinion, your reasons and an example.', '4 min 30 s (TCF task 3)'] }[task];
+  const INFO = { task1: ['Talk about yourself. Short sentences are fine.', '2 minutes (TCF task 1)'], task2: ['Role-play: ask the examiner questions like this one, with vous (with tu if they play a friend).', '3 min 30 s to talk (TCF task 2, after 2 min to prepare)'], task3: ['Give your opinion, your reasons and an example.', '4 min 30 s (TCF task 3)'] }[task];
   const draw = () => {
     const [q, en] = order[i % order.length]; if (off) off();
     render('Speaking questions', `${speakTabs('questions')}
       <div class="tabs2"><button class="${task === 'task1' ? 'on' : ''}" data-task="task1">1. About you</button><button class="${task === 'task2' ? 'on' : ''}" data-task="task2">2. Ask</button><button class="${task === 'task3' ? 'on' : ''}" data-task="task3">3. Opinion</button></div>
-      ${task === 'task1' ? '' : `<label class="small muted">Topic<select id="tp">${T.map(t => `<option value="${esc(t.id)}" ${t.id === topic.id ? 'selected' : ''}>${esc(t.topic)} · ${esc(t.en)}</option>`).join('')}</select></label>`}
+      ${task === 'task1' ? '' : `<label class="small muted">Topic<select id="tp">${T.map(t => `<option value="${esc(t.id)}" ${t.id === topic.id ? 'selected' : ''}>${esc(t.topic)}, ${esc(t.en)}</option>`).join('')}</select></label>`}
       ${host(`<div class="zword tapfr" lang="fr">${esc(q)}</div>${en ? `<p>${esc(en)}</p>` : ''}`, { who: examiner(), tint: { task1: 'teal', task2: 'sun', task3: 'pink' }[task], long: q.length > 38 })}
       <section class="learncard"><p class="muted">${INFO[0]}</p>
         <div class="row hearrow"><button id="hear">🔊 Listen</button><button id="tm">${end ? '■ Stop the timer' : '▶ Start the timer'}</button></div>${speedHtml()}
-        <p class="small muted"><span class="timer" id="clock">${fmtTime(end ? (end - Date.now()) / 1000 : limit)}</span> ${INFO[1]}</p><span class="tline" id="tl" style="--d:${limit}s"><i></i></span><div id="rb"></div></section>${task === 'task1' && C.v2.about ? '<a class="btn wide" href="#/about">Build your own answers, step by step</a>' : ''}${task === 'task2' && C.v2.talks ? '<a class="btn wide" href="#/talk">Practise with answers: you ask, the app replies</a>' : ''}${task === 'task3' && hasTheme(topic.id) ? `<a class="btn wide" href="#/theme/${esc(topic.id)}">${state.zero['t-' + topic.id] ? 'The words of this theme' : 'First learn 12 words for this theme'}</a>` : ''}
+        <p class="small muted"><span class="timer" id="clock">${fmtTime(end ? (end - Date.now()) / 1000 : limit)}</span> ${INFO[1]}</p><span class="tline" id="tl" style="--d:${limit}s"><i></i></span><div id="rb"></div></section>${task === 'task1' && C.v2.about ? '<a class="btn wide" href="#/about">Build your own answers, step by step</a>' : ''}${task === 'task2' && C.v2.talks ? '<a class="btn wide" href="#/talk">Practise with answers: you ask, the app replies</a>' : ''}${task === 'task3' && C.v2.opinion ? '<a class="btn wide" href="#/opinion">Build a whole talk, step by step</a>' : ''}${task === 'task3' && hasTheme(topic.id) ? `<a class="btn wide" href="#/theme/${esc(topic.id)}">${state.zero['t-' + topic.id] ? 'The words of this theme' : 'First learn 12 words for this theme'}</a>` : ''}
       <div class="navrow"><button id="cp" aria-label="Copy for a Claude voice call">📋 For Claude</button><button class="primary grow" id="nx">Next question</button></div>`, { back: '#/practice', tab: 'practice' });
     wireTabs(); off = recordBox($('#rb'), { kind: 'ask', prompt: q, max: limit, onSaved: () => { dayRec(); bump('speaking'); save(); }, onMark: keepFlow });
     $('#hear').onclick = () => { stop(); speak(q, { rate: rate() }); };
@@ -260,9 +259,9 @@ export async function screenRecord() {
         `<button class="recbtn" id="rec"><span class="dot"></span>Record ${mine.length ? 'again' : 'this week'}</button>`}
         ${err ? `<div class="note">${esc(err)}${isIOS && isStandalone ? ` <a href="${esc(safariUrl())}">Open in Safari</a> to use the mic there.` : ''}</div>` : ''}</div>
       ${recs.length ? speedHtml({ voice: false }) : ''}${recs.length >= 2 ? `<div class="card"><b>Then and now</b>${weeksApart >= 8 ? ' <span class="chip">month 1 vs month 3</span>' : ` <span class="small muted">(after 3 months this compares month 1 with month 3)</span>`}
-        <div class="small muted" style="margin-top:6px">First · ${esc(first.date)} · ${fmtTime(first.secs)}</div><audio controls preload="none" src="${url(first)}"></audio>
-        <div class="small muted">Latest · ${esc(last.date)} · ${fmtTime(last.secs)}</div><audio controls preload="none" src="${url(last)}"></audio></div>` : ''}
-      ${recs.length ? `<div class="card"><b>All recordings (${recs.length})</b><ul class="list">${recs.slice().reverse().map(r => `<li><div class="spread small"><span>${esc(r.date)} · ${fmtTime(r.secs)}</span><button class="ghost" data-del="${esc(r.id)}" aria-label="Delete">🗑</button></div><div class="small muted" lang="fr">${esc(r.prompt)}</div><audio controls preload="none" src="${url(r)}"></audio></li>`).join('')}</ul></div>` : ''}
+        <div class="small muted" style="margin-top:6px">First: ${niceDay(first.date)}, ${fmtTime(first.secs)}</div><audio controls preload="none" src="${url(first)}"></audio>
+        <div class="small muted">Latest: ${niceDay(last.date)}, ${fmtTime(last.secs)}</div><audio controls preload="none" src="${url(last)}"></audio></div>` : ''}
+      ${recs.length ? `<div class="card"><b>All recordings (${recs.length})</b><ul class="list">${recs.slice().reverse().map(r => `<li><div class="spread small"><span>${niceDay(r.date)}, ${fmtTime(r.secs)}</span><button class="ghost" data-del="${esc(r.id)}" aria-label="Delete">🗑</button></div><div class="small muted" lang="fr">${esc(r.prompt)}</div><audio controls preload="none" src="${url(r)}"></audio></li>`).join('')}</ul></div>` : ''}
       <p class="small muted">🔒 Recordings stay on this device only. They are not synced to your other devices and are not in backups.</p>`, { back: '#/practice', tab: 'practice' });
     wireTabs();
     const rb = $('#rec'); if (rb) rb.onclick = async () => {
@@ -337,7 +336,7 @@ export function creditsV2() {
   }
   if (C.v2.human) parts.push(`<h3>Real people in the charts</h3><p>${esc(C.v2.human.credit)} <a href="data/voice/human/README.txt" target="_blank" rel="noopener">Sources and licence</a></p>`);
   if (C.v2.voices) parts.push(`<h3>The woman and the man</h3><p>${esc(C.v2.voices.credit)}</p>`);
-  parts.push(`<h3>Backup voice</h3><p>Recordings for devices without a French voice were made with the Piper voice <b>fr_FR-siwis-medium</b> (CC BY 4.0), trained on the <a href="https://datashare.is.ed.ac.uk/handle/10283/2353" target="_blank" rel="noopener">SIWIS French speech database</a>, University of Edinburgh.</p><h3>Letters and icons</h3><p>Typeface: Atkinson Hyperlegible Next, Braille Institute (SIL Open Font License 1.1). Icons were drawn for this app.</p><h3>How to say it</h3><p>The Nepali spelling of French sounds is made by rules (espeak-ng) and is a guide, not an exact match. The recording is always the best model.</p>`);
+  parts.push(`<h3>Backup voice</h3><p>Recordings for devices without a French voice were made with the Piper voice <b>fr_FR-siwis-medium</b> (CC BY 4.0), trained on the <a href="https://datashare.is.ed.ac.uk/handle/10283/2353" target="_blank" rel="noopener">SIWIS French speech database</a>, University of Edinburgh.</p><h3>Letters and icons</h3><p>Typeface: Figtree by Erik Kennedy (SIL Open Font License 1.1). The pictures, the people and the icons were drawn for this app.</p><h3>How to say it</h3><p>The Nepali spelling of French sounds is made by rules (espeak-ng) and is a guide, not an exact match. The recording is always the best model.</p>`);
   if (C.v2.glossary) parts.push(`<h3>Tap-a-word meanings</h3><p>${esc(C.v2.glossary.source || 'Written for this app')}.</p>`);
   parts.push(`<h3>Dictionary</h3><p>The Nepali meanings were written by AI for this app. No person has checked them yet. The rarer words, and le or la for many words, come from <b>Wiktionary</b> (en.wiktionary.org, CC BY-SA 4.0), read with wiktextract; that part of the word list keeps the same licence. How to say each word was worked out by a program.</p>`);
   if (C.v2.links || C.v2.shadowing) parts.push(`<h3>Real French and shadowing</h3><p>Links only. The episodes and pages belong to their publishers (RFI, Radio-Canada and others) and open on their own sites. Nothing from them is stored in this app.</p>`);

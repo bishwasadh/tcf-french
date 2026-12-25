@@ -4,7 +4,7 @@
 // Finished topics are kept in state.zero under the topic's id (ab01 ...) with the learner's own choices (say), so they sync. What is not finished waits in localStorage.
 import { state, save, today, dayRec, bump } from './store.js';
 import { C } from './content.js';
-import { speak, stop, quizClip } from './speech.js';
+import { stop, quizClip } from './speech.js';
 import { $, esc, render, onLeave, shuffle, toast, fmtTime } from './ui.js';
 import { pronHtml, speedHtml } from './say.js';
 import { rowsHtml, wireRows } from './ladder.js';
@@ -12,18 +12,18 @@ import { recordBox } from './recbox.js';
 import { saveRound } from './learn.js';
 import { stage } from './path.js';
 import { ding, hush } from './ding.js';
-import { stopPic, mark, voiceMsg, fin, art } from './social.js';
+import { stopPic, mark, fin, art } from './social.js';
 import { stopPicture } from './art.js';
 import { icon } from './icons.js';
 import { host, examiner } from './host.js';
+import { sayIt as say, LISTEN, withoutReading, examinerAsks, possible, mineHtml } from './aloud.js';
 
 export const abouts = () => C.v2.about?.topics || [];
 export const aboutsDone = () => abouts().filter(t => state.zero[t.id]).length;
 export const nextAbout = () => abouts().find(t => !state.zero[t.id]) || null;
 export const aboutToday = () => abouts().some(t => state.zero[t.id]?.date === today());
 const helps = () => C.v2.about?.help || [];
-const LIST = { back: '#/about', tab: 'practice' }, say = (fr, rate = .8) => { stop(); return speak(fr.replace(/…/g, '').replace(/\s+([?!:])/g, ' $1').trim(), { rate }); };
-const LISTEN = '<div class="row hearrow"><button class="primary" id="hear">🔊 Listen again</button><button id="slow">🐢 Slower</button></div>';
+const LIST = { back: '#/about', tab: 'practice' };
 const all = s => document.querySelectorAll('#view ' + s);
 
 // ---------- The learner's own sentences ----------
@@ -93,7 +93,7 @@ export function screenAbout(id) {
   const quiz = k => {
     if (k >= Q.length) return build(0);
     const [of, [fr, en]] = Q[k], ear = quizClip(fr), ch = shuffle([of.want, ...shuffle([...new Set([t.want, ...other.map(x => x.want)])].filter(w => w !== of.want)).slice(0, 2)]);
-    render(title, `${top(1 + k)}<h2 class="zq">What does the examiner want to know?</h2>${ear ? '' : `<div class="zword" lang="fr">${esc(fr)}</div>`}${ear ? voiceMsg() : '<div class="row hearrow"><button class="primary" id="hear">🔊 Listen</button></div>'}${speedHtml()}<div class="choices">${ch.map((c, i) => `<button class="choice" data-c="${i}"><span>${esc(c[0].toUpperCase() + c.slice(1))}</span></button>`).join('')}</div>`, LIST);
+    render(title, `${top(1 + k)}<h2 class="zq">What does the examiner want to know?</h2>${host(ear ? '<p>Listen to my question.</p>' : `<div class="zword" lang="fr">${esc(fr)}</div>`, { who: examiner(), tint: 'teal', long: fr.length > 38 })}${LISTEN}${speedHtml()}<div class="choices">${ch.map((c, i) => `<button class="choice" data-c="${i}"><span>${esc(c[0].toUpperCase() + c.slice(1))}</span></button>`).join('')}</div>`, LIST);
     $('#hear').onclick = () => say(fr); if ($('#slow')) $('#slow').onclick = () => say(fr, .6); say(fr);
     all('[data-c]').forEach(b => b.onclick = () => {
       const ok = ch[+b.dataset.c] === of.want; asked++; if (ok) right++; all('[data-c]').forEach((x, i) => { x.disabled = true; if (ch[i] === of.want) x.classList.add('right'); else if (x === b) x.classList.add('wrong'); });
@@ -136,28 +136,13 @@ export function screenAbout(id) {
       <div class="navrow"><button class="primary grow" id="nx">Say it without reading</button></div>`, LIST);
     halt = wireRows(rows); all('[data-e]').forEach(b => b.onclick = () => { clear(); const i = +b.dataset.e; if (own[i]) delete own[i].off; build(i, true); }); nav(() => heart());
   };
-  // 5. Without reading: the English and the first word, then look. What was not there yet comes back once.
-  const heart = () => {
-    const S = mineOf(t, own).map(m => ({ m })); let k = 0, knew = 0; const of = S.length;
-    const one = () => {
-      const s = S[k]; if (!s) { right += knew; asked += of; return exam(0); } const { m } = s, start = m.fr.split(' ').slice(0, m.fr.split(' ').length > 6 ? 2 : 1).join(' ').replace(/,$/, '');
-      render('Without reading', `${top(4 + N)}<p class="small muted">${s.again ? 'Once more' : `${k + 1} of ${of}`}</p><h2 class="zq">Say it in French</h2><div class="zen">${esc(m.en)}</div><p class="hintstart" lang="fr">${esc(start)} …</p><div class="navrow"><button class="primary grow" id="show">Show me</button></div>`, LIST);
-      $('#show').onclick = () => {
-        render('Without reading', `${top(4 + N)}<p class="small muted">${s.again ? 'Once more' : `${k + 1} of ${of}`}</p><h2 class="zq">Did you say something like this?</h2><button class="mysay" id="hear"><span class="play" aria-hidden="true">${icon('sound')}</span><span><b lang="fr">${esc(m.fr)}</b>${pronHtml(m.fr, '', m.own)}<span class="mean">${esc(m.en)}</span></span></button>${speedHtml()}<div class="navrow"><button id="no">Not yet</button><button class="primary grow" id="yes">Yes, I said it</button></div>`, LIST);
-        $('#hear').onclick = () => say(m.fr); say(m.fr); $('#yes').onclick = () => { if (!s.again) knew++; stop(); k++; one(); }; $('#no').onclick = () => { if (!s.again) S.push({ m, again: true }); stop(); k++; one(); };
-      };
-    };
-    one();
-  };
+  // 5. Without reading: the English and the first word, then look.
+  const heart = () => withoutReading(mineOf(t, own), { bar: top(4 + N), page: LIST, done: (knew, of) => { right += knew; asked += of; exam(0); } });
   // 6. The examiner asks: the big question, then two more that often follow.
   const exam = k => {
-    clear(); const M = mineOf(t, own), first = k === 0, [fr, en, a, aEn] = first ? [...shuffle(t.ask)[0], '', ''] : t.more[k - 1];
-    render('The examiner asks', `${top(5 + N)}${host(`<b class="small">Question ${k + 1} of ${1 + t.more.length}</b><p>${first ? 'Listen, then answer with your sentences.' : 'One more. Answer in your own words.'}</p>`, { who: examiner(), tint: 'teal' })}${LISTEN}${speedHtml()}
-      <details class="tip" id="q"><summary>Read the question</summary><p lang="fr" class="tapfr"><b>${esc(fr)}</b></p><p class="small muted">${esc(en)}</p></details>
-      <details class="tip"><summary>${first ? 'Look at my answer' : 'A possible answer'}</summary>${first ? M.map(m => `<p lang="fr" class="tapfr" style="margin:0 0 6px">${esc(m.fr)}</p>`).join('') : `<p lang="fr" class="tapfr"><b>${esc(a)}</b></p>${pronHtml(a)}<p class="small muted">${esc(aEn)}</p><button class="small" id="ha">🔊 Hear it</button>`}</details>
-      <div id="rb"></div><div class="navrow"><button class="primary grow" id="nx">I answered</button></div>`, LIST);
-    $('#hear').onclick = () => say(fr, .9); $('#slow').onclick = () => say(fr, .65); say(fr, .9); if ($('#ha')) $('#ha').onclick = () => say(a);
-    off = recordBox($('#rb'), { kind: 'ask', prompt: fr, max: 120 }); nav(() => (k < t.more.length ? exam(k + 1) : end()));
+    clear(); const first = k === 0, q = first ? shuffle(t.ask)[0] : t.more[k - 1];
+    off = examinerAsks(q, { bar: top(5 + N), page: LIST, head: `Question ${k + 1} of ${1 + t.more.length}`, text: first ? 'Listen, then answer with your sentences.' : 'One more. Answer in your own words.', answer: first ? { title: 'Look at my answer', html: mineHtml(mineOf(t, own)) } : possible(q[2], q[3]) });
+    nav(() => (k < t.more.length ? exam(k + 1) : end()));
   };
   const end = () => {
     const n = mineOf(t, own).length, was = state.zero[t.id]; state.zero[t.id] = { date: today(), right, of: asked, n, say: own, times: (was?.times || 0) + 1 }; bump('speaking', n + t.more.length); dayRec(); save(); try { localStorage.removeItem(KEY(t.id)); } catch { }

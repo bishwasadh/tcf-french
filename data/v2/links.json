@@ -3,7 +3,7 @@
   {
    "id": "rfi-jeff",
    "section": "listening",
-   "name": "RFI – Journal en français facile",
+   "name": "RFI, Journal en français facile",
    "url": "https://francaisfacile.rfi.fr/fr/podcasts/journal-en-fran%C3%A7ais-facile/",
    "what": "World news in slow, clear French every day (10 min), with the full transcript.",
    "free": true,
@@ -23,7 +23,7 @@
   {
    "id": "ohdio",
    "section": "listening",
-   "name": "OHdio – Radio-Canada",
+   "name": "OHdio, by Radio-Canada",
    "url": "https://ici.radio-canada.ca/ohdio",
    "what": "Quebec and Canadian radio and podcasts, live and on demand.",
    "free": true,
@@ -73,7 +73,7 @@
   {
    "id": "fei-tcf",
    "section": "tests",
-   "name": "TCF Canada – France Éducation international",
+   "name": "TCF Canada, by France Éducation international",
    "url": "https://www.france-education-international.fr/test/tcf-canada",
    "what": "Official TCF Canada page: test parts, sample tasks, how to register.",
    "free": true,
@@ -83,7 +83,7 @@
   {
    "id": "fei-samples",
    "section": "tests",
-   "name": "Official sample tests – France Éducation international",
+   "name": "Official sample tests, by France Éducation international",
    "url": "https://www.france-education-international.fr/en/test/exemples-epreuves-tcf",
    "what": "Examples of all four parts, from the people who make the exam.",
    "free": true,
@@ -93,7 +93,7 @@
   {
    "id": "tv5-tcf",
    "section": "tests",
-   "name": "TV5MONDE – practice for the TCF",
+   "name": "TV5MONDE, practice for the TCF",
    "url": "https://apprendre.tv5monde.com/fr/tcf",
    "what": "Practice made together with the exam team: 40 questions without a clock, or 80 with one. Not made for TCF Canada only.",
    "free": true,
@@ -103,7 +103,7 @@
   {
    "id": "ircc-tests",
    "section": "tests",
-   "name": "IRCC – Language test results",
+   "name": "IRCC, language test results",
    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/language-test.html",
    "what": "Government of Canada page on accepted tests and NCLC/CLB levels.",
    "free": true,

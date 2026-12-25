@@ -166,8 +166,9 @@ export async function speak(text, { accent = 'main', rate = 0.9, real = false } 
 // Exam listening: every line has its own clip, with one voice for each person (data/v2/exam-voices.json).
 let exam = {};
 export const setExamVoices = v => { exam = v?.items ? v : {}; };
-const examUrl = (item, i) => { const f = exam.items?.[item.id]?.[i]; return f ? exam.dir + f : null; };
-export const hasExamVoices = item => !!exam.items?.[item.id]?.some(Boolean);
+const clipsOf = item => exam.items?.[item.rec || item.id];      // rec: several questions about one long recording (recordings.js)
+const examUrl = (item, i) => { const f = clipsOf(item)?.[i]; return f ? exam.dir + f : null; };
+export const hasExamVoices = item => !!clipsOf(item)?.some(Boolean);
 // Fetch the clips of a question early, so it plays without waiting. The service worker keeps them.
 export function preloadLines(item) { if (item?.lines) item.lines.forEach((_, i) => { const u = examUrl(item, i); if (u) fetch(u).catch(() => { }); }); }
 

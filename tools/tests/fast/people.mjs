@@ -19,7 +19,7 @@ await p.go('#/speaking'); const first = flat($('.says .zword').textContent); p.c
 ok(flat($('.says .zword').textContent) !== first, 'Got it brings the next phrase'); ok($$('.host').length === 1 && p.text().includes('Introduce yourself'), 'the task is explained under it');
 await p.go('#/questions'); p.click('#tm'); await p.wait(20); ok($('#tl').classList.contains('run') && /Stop/.test($('#tm').textContent), 'the line runs with the timer'); p.click('#tm'); ok(!$('#tl').classList.contains('run'), 'and stops with it');
 
-// 2. All ten talks from the first line to the end, with the ready questions
+// 2. All talks from the first line to the end, with the ready questions
 for (const t of J('data/v2/talks.json').talks) {
   await p.go('#/talk/' + t.id); const b = [];
   if (!$('.wpic svg') || $$('.finds li').length !== 6) b.push('start page');

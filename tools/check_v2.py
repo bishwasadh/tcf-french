@@ -87,6 +87,27 @@ if d:
         if len(x['ask']) != 3 or len(x['lines']) != 7 or len(x['more']) != 2 or not x['want']: problems.append(f'about {x["id"]}: questions or sentences are missing')
         for l in x['lines']:
             if any(f'{{{k + 1}}}' not in l[t] for t in ('fr', 'en') for k in range(len(l['s']))) or not all(3 <= len(s) <= 6 and all(len(o) == 2 and all(o) for o in s) for s in l['s']): problems.append(f'about {x["id"]}: {l["goal"]}: gaps or choices are wrong')
+d = load('readsteps.json')
+if d:
+    count('reading, step by step', d['steps'], 15); ids(d['steps'], 'readsteps')
+    for x in d['steps']:
+        if 'mix' in x: continue
+        if not x['tip'] or not 4 <= len(x['words']) <= 6 or x['ex']['ev'] not in x['ex']['text'] or len(x['ex']['ch']) != 3 or len(x['find']) != 2 or len(x['clock']) != 3: problems.append(f'readsteps {x["id"]}: a part of the lesson is missing')
+d = load('opinion.json')
+if d:
+    count('give your opinion', d['topics'], 24); ids(d['topics'], 'opinion')
+    for x in d['topics']:
+        if len(x['q']) != 2 or len(x['words']) != 4 or not x['about'] or [s['k'] for s in x['sides']] != ['yes', 'no']: problems.append(f'opinion {x["id"]}: question, words or sides are missing')
+        for s in x['sides']:
+            if any(len(s[k]) != 2 for k in ('say', 'pos', 'but', 'end')) or [len(r) for r in s['r']] != [4, 4, 4] or [len(a) for a in s['ask']] != [4, 4]: problems.append(f'opinion {x["id"]} {s["k"]}: a part of the talk is missing')
+    if len(d['more']) != 5 or len(d['help']) != 8: problems.append('opinion: questions for every topic, or the sentences that help')
+d = load('recordings.json')
+if d:
+    count('long recordings', d['items'], 20); ids(d['items'], 'recordings')
+    for x in d['items']:
+        if len(x['lines']) != len(x['en']) or len(x['words']) != 6 or len(x['q']) != 3: problems.append(f'recordings {x["id"]}: lines, words or questions are missing')
+        for q in x['q']:
+            if not q['ev'] or not all(0 <= e < len(x['lines']) for e in q['ev']) or len(set(q['ch'])) != 4 or not (len(q['ch']) == len(q['en']) == len(q['why']) == 4) or not 0 <= q['a'] < 4: problems.append(f'recordings {q["id"]}: proof, answers or reasons are wrong')
 d = load('core-words.json')
 if d:
     count('words for NCLC 5', d['words'], 960); ids(d['words'], 'core')

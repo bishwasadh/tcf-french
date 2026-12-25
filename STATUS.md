@@ -2,6 +2,114 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.48.0 (2026-12-25): "tu" or "vous" in speaking task 2
+- **The app said "always say vous". That is wrong when the examiner plays a friend.** Now every one of the 24 talks says which one to use before it starts, the exam round asks the learner to decide it first, and the last page says if they mixed the two ("You said tu in ... To the owner of the apartment, say vous."). `manner`, `saysTu`, `saysVous` in js/asked.js; the Québec question word in "C'est-tu loin ?" does not count as *tu*. Seven talks are with somebody who says *tu* (r04, r12, r13, r14, r20, r22, r23); `talks.mjs` checks that nobody in a talk mixes them.
+- The same advice is corrected in the phrases for task 2, on the first page of the timed task, in the list after a mock test and on the page "The exam in plain words".
+- **Second reading of all French texts**, by eye (writing tasks and examples, scenes, speaking phrases, linking words, Québec words) and by script (32,800 lines: the right article for 6,800 nouns, verb endings, elision, plurals, and numbers, days, months and opposites against the English). One written sentence was not natural and is changed (writing example t2-8: "Je me suis fait des amis"). It has no recording. This does not replace a teacher.
+- No lesson, page or saved progress was changed.
+
+## v5.47.1 (2026-12-25): small look repairs: the answer bar, the calculator
+- **Listening and reading questions:** one sign in the answer bar. The text had its own cross or check next to the round one that look.css draws. New rule, tested in `pictures.mjs`: no ✓ or ✗ in the words of an answer bar.
+- **Reading, step by step, lesson 7:** the sum on the calculator fits its screen (same test).
+- The speed slider of the Feed lines up with "Hands-free" on a tablet too.
+
+## v5.47.0 (2026-12-25): keys on a computer, and repairs at computer size
+- **Keys on a computer** (`js/keys.js`, test `keys.mjs`): 1 to 4 (or A to D) picks an answer, Enter checks or goes on, P plays the sound, the left arrow goes back one step, / opens the search. Each answer shows its number, but only where there is a mouse. Profile lists the keys. While you type, on the word cards and in the Feed (both have their own keys) and with Ctrl nothing happens; in a mock test the numbers choose and nothing else works. **A new question page gets the keys by itself** when its answers are `.choices > .choice` and its main button is `.navrow .primary`, `.fbar .primary` or `.startbtn`.
+- **Looked at every kind of page at 1440 x 900.** Repaired: the speed slider of the Feed stood behind the menu; the progress line of a lesson was wider than the lesson; wide, low pictures cut the drawing (`.airy` in js/art.js: the plain backdrop is now bigger than its frame, so the whole drawing fits); thin lines at the lower corners of pictures; the yellow box of the letter chart had no round corners; the button on the yellow "Next lesson" card touched its heading.
+- Dates are written as "December 22", not "2026-12-22" (`niceDay` in js/ui.js), and an open mock test says until which day it stays open.
+- **Ask and get answers:** "Il y a combien d'enfants ?" got the price as its answer. "Combien de ..." now never counts for a price, a rent or a pay, in all 24 talks (`COUNTS` in js/asked.js and in tools/build_talks.py); "C'est combien ?" still does.
+- Two sentences were wrong and are repaired: "Je marche même si c'est loin." (it said "même si il") and "on ne peut pas poser de questions à un livre" (it said "des"). Neither had a recorded clip yet.
+- No lesson, page or saved progress was changed.
+
+## v5.46.0 (2026-12-25): faster start, mixed grammar, grammar lessons read again
+- The same as "faster start" under 5.45.0 below. Two releases had taken the number 5.45.0 within three minutes, so this one was published again with its own number; otherwise phones that already had 5.45.0 would have kept the old files.
+
+## v5.45.1 (2026-12-25): small spacing repairs
+- A little more room above "Listening and reading" on the Tests page, and less of a gap above "Words that help" in the step by step lessons. Only look.css.
+
+## v5.45.0 (2026-12-25): faster start, mixed grammar, grammar lessons read again
+- **Faster start.** The app used to load its program first and only then the lessons (65 files). `index.html` now asks for both at the same time (`tcfEarly`; `js/content.js` picks the files up and still loads them itself if that fails), and names every file of the program, 32 were missing. The service worker looks for the exact address first. **A new js file needs a `modulepreload` line in `index.html`**; `tools/tests/fast/load.mjs` says so.
+- **Mixed grammar** (`#/drill/mix`, on top of the grammar page and in Drills): ten questions from ten lessons that are done, without saying which rule it is. What went wrong comes back first, then the oldest lessons. After each answer there is a link to the rule.
+- **All 96 grammar lessons were read a second time** (by Claude, not by a teacher). The French sentences are right, none was changed, so recorded clips stay valid. Changed explanations: `g28` said "Provinces follow the same rule: en Ontario" without the rule for vowels; `g29` asked for *du* and *des* without teaching them; `g42` now has *je l'aime*; `g44` asked for *il en revient* without teaching it; `g45`. Changed questions: `g30` ("une bouteille d'eau" instead of "il parle d'école") and `g58`, which gave its answer away.
+- Reading, step by step: French words in the explanations are bold, the English of an answer stands under it (also in Listening, step by step) and can be read on the right answer, more room between the lines you tap.
+
+## v5.45.0 (2026-12-25): the three speaking tasks in exam order, more colour in the lists
+- **The three speaking tasks in the order of the exam.** On the Tests page, under Speaking: "Talk about yourself" (task 1), "Ask and get answers" (task 2), "Give your opinion" (task 3), then the questions, words by theme, phrases and the weekly recording. The first and the third were only in the Library before. The Library shows the same order with everything in it (`SP` in `lists()`, js/app.js).
+- **More colour in two lists.** The 24 talks and the 16 scenes each had one colour for all their small pictures. Now neighbours differ (`GROUND` in js/art.js: add a line there for a new talk or scene).
+- "Timed writing and speaking" shows a pen and a microphone, so it no longer looks like the short timed test.
+- The names of the official websites read like plain sentences (data/v2/links.json and its source).
+- No lesson, page or saved progress was changed.
+
+## v5.44.0 (2026-12-25): Reading, step by step
+- **Why:** the app had 224 short reading questions, 24 long texts and mock tests, but nothing that shows *how* to read when most words are still new. Listening has its three steps since 5.19.0; now reading has them too.
+- **"Reading, step by step"** (`js/readsteps.js`, `#/reads`): 15 lessons of about 6 minutes, each with one way to look. Opening hours, prices, what kind of text it is, short messages, allowed or not, why somebody writes, numbers with a little maths, the same idea in other words, small words that turn it around, the trap (a word from the text in a wrong answer), reasons, unknown words, the main idea, the writer's opinion, and all together at exam speed.
+- A lesson: the trick and a few words; one short text where the app shows the place and then the answer; two questions where **you tap the line that holds the answer** before the four answers come; one on your own; one with a clock at the speed of the exam (30 seconds for the easy texts, two minutes for the hard ones). Nothing stops when the time is over. The place that proves the answer is marked in the text after every question.
+- The last lesson takes five texts that no other lesson uses, from easy to hard, new ones each time.
+- The questions are the app's own (`data/reading-*.json`), so an answer also counts in Reading questions and a wrong one goes to the mistake notebook. Saved in `state.zero` (`rd01` ...). Never change an id.
+- Where: Library > Listen and read, the first line for reading; four stops on the road; the daily plan offers one a day in place of "Reading" (long texts keep their days); the search. Everything is open.
+- New pictures: `signs`, `calc`, `turn`, `trap`. A little room between the notes and the tip on the page that prepares a talk.
+- Source `tools/readsteps-src.txt`, then `tools/build_readsteps.py`. Only the few words of each lesson are heard; the texts are for reading. No French teacher has read the 14 example texts yet. Test: `tools/tests/fast/reads.mjs`.
+
+## v5.43.0 (2026-12-25): your own waiting words on the review card, plainer wording
+- **The review card shows your own words.** "Words to review" on the first screen and "Review my words" in the Library show a hand of three cards with pictures of words that really wait today (`deckPicture` in `js/art.js`). The words themselves are not on the cards, so nothing is given away.
+- Plainer wording: "Mistake 2 of 5", "3 of 20, new", "120 words, aim for 120 to 150. 5 too many", "Writing and speaking" in the placement test. The grammar words in plain English are a list now, one line each.
+- The number beside a heading ("60 to 120 words") starts at the left when it moves to the next line.
+- No lesson, page or saved progress was changed.
+
+## v5.42.0 (2026-12-25): the new texts read a second time
+- "Talk about yourself", "Give your opinion" (all 24), the 20 long recordings, the 960 words and the 14 new talks were read again (by Claude, not by a teacher). Five sentences changed: "la pêche sur glace", "l'égalité entre hommes et femmes est un droit", "ne porte pas de jugement trop vite", "on ne manque aucun cours" (it said that there is no lack of classes), "les employeurs nous font plus confiance". One note under "une hausse" is clearer.
+
+## v5.41.0 (2026-12-25): twice as many questions for speaking task 3
+- **Why:** two lists of topics that candidates reported in 2026 show what comes up in the last speaking task: first the internet and phones, then work, then immigration and language, then studies, media, city life and travel.
+- **"Give your opinion"** has 24 questions now. The new ones (`op13` to `op24`): speaking the language of the country, making friends in a new country, liking your job, changing jobs, work messages in the evening, a phone at ten, video games, television, tourists, eating less meat, living with grandparents, many years of study. Both sides, three reasons and an examiner who asks back, like before. The list has two groups (`* title` in the source).
+- "How to say it" now also works for jusqu'à, lorsqu'il, puisqu'on and the like.
+- New picture: `gamepad`.
+- Source `tools/opinion-src.txt`. No French teacher has read it yet.
+
+## v5.40.0 (2026-12-25): more talks for speaking task 2, and a round like in the exam
+- **Why:** candidates who report their exam topics in 2026 name travel, going out, housing, moving, courses, children and services most often for the second speaking task. The app had ten talks where you ask and it answers; most of these themes were missing.
+- **"Ask and get answers"** has 24 talks now (`r11` to `r24`): a week in the sun, a music festival, a friend's new town, a room to rent, a cooking class, a babysitter, the library, a rented car, a dentist, the train across Canada, adopting a cat, the street party, college, a summer camp. In six of them you talk with somebody you say "tu" to. The list has two groups, A2 and B1; everything is open.
+- **Like in the exam**, for every talk: only the situation, two minutes to note a few words, then a clock with three and a half minutes. No list of things to find out and no ready questions. The last page says what else you could have asked.
+- **Your ways to ask:** the last page counts the question words you used (combien, quand, où, ...) and names two to try next time. Six different questions sound better than "est-ce que" six times.
+- `js/asked.js`: understanding a question (`match`) and counting the ways, without a screen, so tests can use it. `tools/tests/fast/talks.mjs` types all 144 model questions and 84 short ones as a learner would write them, some with mistakes; all find their answer. The search finds talks too.
+- Source `tools/talks-src.txt`. No French teacher has read the new talks yet. They are said by the device voice until own voices are recorded.
+
+## v5.39.0 (2026-12-25): pictures for the words by theme, the long texts and the long recordings
+- **Pictures for the words that had none.** Words by theme: 179 of the 180 words and phrases have a picture now (voyager seul, un loyer élevé, se sentir seul…). So do about 200 words of the long texts, the long recordings and Listening step by step. A word without a clear picture stays without one, because a wrong picture teaches a wrong meaning.
+- New file `js/art-talk.js`: 27 new drawings (sad and bored faces, warning sign, rocket, umbrella, lighthouse, lunch box, dumbbells, traffic jam, blackboard…) and the list "word: picture". To add one, add a line there. It is read before `art-more.js`, so it wins when both name a word.
+- Word lists before a talk, a text or a recording are cards with picture, sound line and meaning, like in the word sets, when at least half of their words have a picture. The right answer after a question shows the picture too.
+- Each theme opens with its picture. The settings show their value at the right side, the four parts of the exam stand level with their pictures, buttons with a French title wrap as one line of text, and there is room between the word counter and the accent keys.
+- Credits name the typeface the app really uses (Figtree).
+- No lesson, page or saved progress was changed.
+
+## v5.38.0 (2026-12-25): give your opinion, speaking task 3
+- **Why:** the last speaking task is the longest, up to 4 minutes 30 without time to prepare, and people who took the exam say it is the one where they run dry. The app had words, model talks and a clock for it, but nothing that leads from a question to an own talk, and nobody who disagrees with you.
+- **"Give your opinion"** (`js/opinion.js`, `#/opinion`): 12 everyday questions (a pet, getting up early, phones at the table, learning alone, a car, sharing a flat, working while studying, volunteering, the four-day week, social media, money, machines and teachers), about 10 minutes each: the question and four words, two or three small questions, then yes or no, two or three reasons that bring their own example, the other side and an end. All sentences are whole and right from the start. After that: what each kind of sentence is for (its first words tell you), the talk without reading, the whole talk with only its first words, and an examiner who is not convinced, twice.
+- **Both sides** of every question can be done. **Like in the exam** (`#/opinion/debate`): one of the finished talks, then four more questions, one clock to 4:30, one recording. **When you need time** (`#/opinion/help`): eight sentences that give you a few seconds or say no politely.
+- Where: Library > Speak, next to "Talk about yourself" (task 1) and "Ask out loud" (task 2); Speaking questions (task 3), Words by theme, the search. In the exam stage the daily plan offers one a day after the 12 topics about yourself. Nothing is closed.
+- Saved in `state.zero` (`op01` ...): `side`, `r` (the chosen reasons, by place), `both`. **Never change the order of the reasons in the source.** An unfinished talk waits in localStorage (`draft-op01`).
+- `js/aloud.js` holds the steps that this and "Talk about yourself" share: sentences without reading, the examiner who asks by ear.
+- The picture on top of "Long recordings" is no longer cut off.
+- Source `tools/opinion-src.txt`, then `tools/build_opinion.py`. No French teacher has read it yet. Test: `tools/tests/fast/opinion.mjs` (all 12 questions, both sides).
+
+## v5.37.0 (2026-12-25): quick rounds, word pages and settings in the new look, 130 more words with a picture
+- **Quick rounds** (le or la, verbs, numbers, hard sounds, linking words) look like the rest of the app now: a picture or a person who asks, a line that fills with each question, big buttons, and a last page with a ring for the score. The sound button of verbs and gaps is called "Hear the answer", because it says it.
+- **Pictures of words:** 205 of the 252 nouns of "le or la?" have a picture (76 before), 28 of them newly drawn: suitcase, basket, giraffe, wall, cake and others. The same pictures show on the dictionary's word pages, on word cards and on the alphabet page. `wordArt` finds "la voiture" and "voiture" through "une voiture"; `le livre` and `la livre` stay apart; `TWO` holds words with a second meaning (pêche).
+- **Word pages** show the picture of the word and the pictures of its lessons.
+- **Shadowing, One minute a day, Tricky letters:** picture on top, a round record button, steps to tick, a line that grows with the minutes.
+- **Profile:** settings are short lines in three groups (Learning, Look, Sound). Nothing was taken out. Tick boxes have the app's own look.
+- New test: `tools/tests/fast/rounds.mjs` goes through all five rounds to the last page. It found a crash that was only in the new last page, before release.
+
+## v5.36.0 (2026-12-25): listening as long as in the exam
+- **Why:** the 336 practice recordings have 24 words on average and 49 at most, about 20 seconds. In the exam the last ones run for more than a minute. Someone who trains only with short ones is surprised on the day. Until now only Mock test 5 had long ones.
+- **"Long recordings"** (`js/recordings.js`, `#/recordings`): 20 recordings, 8 at B1 (about 40 seconds), 8 at B2 (about one minute), 4 at C1 (about 75 seconds): voicemails, announcements, calls, interviews, radio columns, a lecture. All written for this app.
+- **Step by step:** six words, then the same recording three times with one question each: the main idea (as often as you like), a detail (once more), then one time only with the question after it. Or **like in the exam**: it plays once, then three questions come. After an answer every choice says why, and the sentences that prove it can be tapped and heard again. At the end the whole text, French and English.
+- A wrong answer goes to the mistake notebook as an ordinary listening question (`rec` in `js/content.js` says which recording it belongs to; `clipsOf` in `js/speech.js` finds its voice clips by that).
+- In the exam stage the daily plan offers one after the "step by step" sets are done. Library > Listen and read, the search, and the B1 and B2 listening questions lead there. Nothing is closed.
+- `man: 1` on a recording = the first person is a man (`js/onair.js`).
+- "Talk about yourself": the examiner says the question in a speech bubble instead of three lines of very big letters.
+- Source `tools/hear-src.txt`, then `tools/build_hear.py`. It checks the length for each level and that the longest answer is not the right one more often than by chance. No French teacher has read them yet. Test: `tools/tests/fast/recordings.mjs`.
+
 ## v5.35.0 (2026-12-25): talk about yourself, speaking task 1
 - **Why:** the speaking exam starts with about two minutes of questions about the learner, without time to prepare. The questions are easy to guess, so the answers can be ready. The app had one model text and 15 phrases for it, and nothing that led from a first sentence to an own answer.
 - **"Talk about yourself"** (`js/about.js`, `#/about`): 12 topics (who you are, family, work and studies, food, a normal day, learning French, free time, where you live, life in Canada, last weekend, a trip, plans). One topic, about 10 minutes: three ways the examiner may ask, two questions by ear ("What does the examiner want to know?"), six sentences and one longer one where the learner taps what is true, the whole answer to hear and change, the same sentences without reading, then the examiner asks, with two questions that often follow.

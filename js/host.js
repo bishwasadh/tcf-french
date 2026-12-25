@@ -8,9 +8,9 @@ export const teacher = () => (man() ? 'p7' : 'p2');         // the voice the lea
 export const examiner = () => (man() ? 'p6' : 'p5');
 export const face = n => `<span class="pface">${talker(n)}</span>`;
 let seen = '';      // the face and the bubble come in once for each new line, not again when the screen is drawn again
-// says = html, already safe · mine = it is your line, so you stand on the right
-export function host(says, { who = teacher(), tint = 'teal', name = '', long = false, mine = false } = {}) {
-  const fresh = seen !== who + says; seen = who + says;
+// says = html, already safe · still = the same line with something filled in, so it stays where it is · mine = it is your line, so you stand on the right
+export function host(says, { who = teacher(), tint = 'teal', name = '', long = false, mine = false, still = false } = {}) {
+  const fresh = !still && seen !== who + says; seen = who + says;
   return `<div class="host ${mine ? 'mine' : ''} ${fresh ? 'fresh' : ''}" style="--c:${TINT[tint][0]};--c2:${TINT[tint][1]}"><span class="hwho">${face(who)}${name ? `<b>${name}</b>` : ''}</span><div class="says ${long ? 'long' : ''}">${says}</div></div>`;
 }
 
