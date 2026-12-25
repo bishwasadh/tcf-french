@@ -13,6 +13,7 @@ import { markMissed } from './learn.js';
 import { screenWholeRoad, finishHtml, lights } from './road.js';
 import { stopPicture, letterPicture, wordPicture, wordArt, wordThumb } from './art.js';
 import { voiceMsg, fin, wordWall, art } from './social.js';
+import { askScene, sayBubble, splitAsk } from './host.js';
 import { layWords, hop } from './motion.js';
 import { sameOrder } from './order.js';
 import { ding, hush } from './ding.js';
@@ -149,12 +150,15 @@ export function screenZeroLesson(id) {
   };
   const drawQ = (q, ok) => {
     const done = picked != null; const it = q.it, letter = abc(it || {});
-    const hear = q.hear ? `${voiceMsg()}${speedHtml()}` : '';
+    // Who asks, and what stands in the speech bubble. A question about a talk or a text has that above it instead (middle.js).
+    const cut = !q.hear && !q.show && splitAsk(q.q), task = cut ? cut.task : q.q, own = !q.hear && !q.show && !cut;
+    const scene = q.ctx ? '' : askScene(q.hear ? sayBubble() : q.show ? `<div class="${letter ? 'zletter' : 'zword'}" lang="fr">${esc(q.show)}</div>` : own ? `<h2 class="zq">${esc(q.q)}</h2>` : `<div class="zword">${esc(cut.about)}</div>`, { voice: !!q.hear, key: (it?.fr || '') + q.q, mood: done ? (ok ? 'joy' : 'sad') : '' });
+    const hear = q.hear && q.ctx ? voiceMsg() + speedHtml() : q.hear && !done ? speedHtml() : '';
     let body;
     if (q.type === 'type') body = `<input type="text" id="ty" lang="fr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Type what you hear" value="${esc(done ? picked : '')}" ${done ? 'disabled' : ''}><div class="accents">${[...'éèêàçôîùœ'].map(c => `<button data-ac="${c}" ${done ? 'disabled' : ''}>${c}</button>`).join('')}</div>${done ? '' : '<div class="navrow"><button id="pv" aria-label="Back to the step before">‹</button><button id="dk">I don\'t know</button><button class="primary grow" id="ck">Check</button></div>' + SKIP}`;
     else if (q.type === 'tiles') body = `<div class="answerline" id="al" lang="fr">${done ? esc(picked) : ''}</div><div class="tiles" lang="fr">${done ? '' : q.ch.map((w, k) => `<button data-t="${k}">${esc(w)}</button>`).join('')}</div>${done ? '' : '<div class="navrow"><button id="pv" aria-label="Back to the step before">‹</button><button id="cl">Clear</button><button class="primary grow" id="ck" disabled>Check</button></div>' + SKIP}${speedHtml()}`;
     else body = `<div class="choices">${q.ch.map((c, k) => `<button class="choice ${done ? (c === q.right ? 'right' : c === picked ? 'wrong' : '') : ''}" data-i="${k}" ${q.fr ? 'lang="fr"' : ''} ${done ? 'disabled' : ''}>${esc(c)}</button>`).join('')}</div>${done ? '' : PASS()}`;
-    render(l.title, `${top()}${q.ctx ? aboveQ(l, q) : ''}<h2 class="zq">${esc(q.q)}</h2>${hear}${q.show ? `<div class="${letter ? 'zletter' : 'zword'}" lang="fr">${esc(q.show)}</div>` : ''}${body}`, opt);
+    render(l.title, `${top()}${q.ctx ? aboveQ(l, q) : scene}${!q.ctx && own ? '' : `<h2 class="zq" data-q="${esc(q.q)}">${esc(q.ctx ? q.q : task)}</h2>`}${hear}${body}`, opt);
     if (q.ctx) wireAbove(l, q); if (!done) wireSkip(q);
     if (q.hear) { wireHear(it); if (!done) { if (letter) say(it); else { stop(); let open = true; view().addEventListener('click', () => { open = false; }, { once: true, capture: true }); speakQuiz(it.say || sayText(it.fr), Math.min(state.settings.rate, .85), () => open && picked == null && S[i]?.q === q && !!$('#hear')); } } }
     if (!done && q.type === 'type') {

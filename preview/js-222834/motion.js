@@ -54,6 +54,8 @@ const signature = v => ['h2', '.say', '.zword', '.zletter', '.big', '.askline'].
 const barWidth = v => parseFloat(v.querySelector('.zbar i')?.style.width) || 0;
 export function animateRender(v, { back }) {
   const now = { hash: location.hash || '#/today', back, sig: signature(v), bar: barWidth(v), card: v.querySelector('.flash'), open: !!v.querySelector('.flash~.rate,.flash .zen,[data-r]'), pic: v.querySelector('.wpic')?.innerHTML }, was = last; last = now;
+  // A question asked by somebody (.asks): how high the picture was before the answer, so that it can make room for the bar without a jump.
+  now.from = was?.hash === now.hash ? was.band : 0; if (v.querySelector('.asks')) requestAnimationFrame(() => { const a = v.querySelector('.asks'); if (a && last === now && !document.body.classList.contains('hasbar')) now.band = a.offsetHeight; });
   document.querySelectorAll('.fx.ghost').forEach(x => x.remove()); if (!v.animate) return;
   const same = was?.hash === now.hash; if (same && was.sig === now.sig && was.open === now.open) return fillBar(v, was, now);
   if (calm() || exam()) { if (was && !turning) v.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 140, easing: 'ease-out' }); return; }
@@ -70,6 +72,11 @@ export function animateRender(v, { back }) {
   if (v.querySelector('.home')) return enterHome(v, !was);
   if (was && document.documentElement.dataset.turn === 'back' && turning) return;
   enterPage(v);
+}
+// The answer bar comes up: the picture above gets lower at the same speed, and the answers slide up with it.
+export function makeRoom(a) {
+  const from = last?.from, to = a.offsetHeight; if (!from || Math.abs(from - to) < 6 || calm() || !a.animate) return;
+  a.animate([{ minHeight: from + 'px', maxHeight: from + 'px' }, { minHeight: to + 'px', maxHeight: to + 'px' }], { duration: 340, easing: OUT });
 }
 // The piece of the lesson bar you just finished fills from left to right, with a short shine.
 function fillBar(v, was, now) { const i = v.querySelector('.zbar i'); if (!i || !was || was.bar === now.bar || calm()) return; go(i, [{ width: was.bar + '%' }, { width: now.bar + '%' }], 460, 0, MOVE); }
