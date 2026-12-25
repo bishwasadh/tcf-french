@@ -15,15 +15,23 @@ DICT = {}
 def words(t): return re.findall(r"[^\W\d_]+(?:-[^\W\d_]+)*['’]?", re.sub(r'\(.*?\)', '', t.replace('…', ' ')).lower())
 def load():
     ph = json.load(open(F, encoding='utf-8')); ph['w'].update({k: v for k, v in MORE.items() if k not in ph['w']}); DICT.update({r[0]: [r[4], r[5]] for r in json.load(open(os.path.join(R, 'data/v2/dict.json'), encoding='utf-8'))['rows']}); return ph
+SPECIAL = re.compile(r"\btous (?=les|ces|mes|tes|ses|nos|vos|leurs)|\ben plus\b|\b(?:six|dix) (?=[bcdfgjklmnpqrstvwxz])")
+def beside(w, was, rest):
+    "Words that sound different next to some other words. The same rule is in js/say.js. rest = the text from this word on."
+    if w == 'tous' and re.match(r'tous (les|ces|mes|tes|ses|nos|vos|leurs)\b', rest): return 'तु'
+    if w == 'plus' and was == 'en': return 'प्ल्युस्'
+    if w in ('six', 'dix') and re.match(r'(six|dix) [bcdfgjklmnpqrstvwxz]', rest): return 'सि' if w == 'six' else 'दि'
+    return ''
 def ne(t, ph, missing):
-    out, pre, link = [], '', ''
+    out, pre, link = [], '', ''; low, at, was = t.lower(), 0, ''
     for w in words(t):
+        at = max(low.find(w, at), at); before, was = was, w; other = beside(w, before, low[at:])
         if w[-1] in "'’":
             k = w[:-1]
             if k in CON: pre = CON[k][0]; continue
             w = k + 'e' if k + 'e' in ph['w'] else k
         if w not in ph['w'] and w in DICT: ph['w'][w] = DICT[w]
-        s = ph['w'].get(w, ['', ''])[1]
+        s = other or ph['w'].get(w, ['', ''])[1]
         if not s: missing.add(w); continue
         vowel = s[0] in SIGN and not w.startswith(('y', 'oui', 'onz', 'huit', 'h'))
         if pre: s = glue(pre, s)
@@ -33,7 +41,8 @@ def ne(t, ph, missing):
 def add(texts):
     ph = load(); missing, new = set(), 0
     for t in texts:
-        if t in ph['t'] and ph['t'][t]: continue
+        old = ph['t'].get(t)
+        if old and not SPECIAL.search(t.lower()): continue
         gap = set(); v = ne(t, ph, gap); missing |= gap
-        if v and not gap: ph['t'][t] = v; new += 1
+        if v and v != old and not gap: ph['t'][t] = v; new += 1
     json.dump(ph, open(F, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':')); return new, sorted(missing)
