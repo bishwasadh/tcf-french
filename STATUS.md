@@ -1,5 +1,13 @@
 # TCF French — status (Dec 21, 2026)
 
+## v5.17.0 (2026-12-25): ask out loud, and the official samples
+- "Ask out loud" (`js/ask.js`, `#/ask`, Library > Speak): number 3 of the research list. A real situation in English, the learner asks one question out loud, compares with the model (own recording if wanted, two other good ways), hears the answer and says what it means. 12 sets of 3, each a stop on the road after the lesson that teaches its words (z10 to z40). "Not yet" brings the question back once. First step towards speaking task 2; after it comes "Ask and get answers".
+- Source `tools/ask-src.txt`, then `tools/build_ask.py` (makes `data/v2/ask.json` and adds Devanagari lines to `phon.json`, put together from known pieces, until `build_phon.py` runs again). No French teacher has checked it. Results: `state.rounds` with `k: 'ask'`, so nothing new in the saved progress.
+- Voices: the sentences are in the list of `tools/voices/make_clips.py`. Until that runs again, sentences without a clip use the device voice.
+- Links to the exam makers' own samples on the exam page, in Real French and under the listening practice (`sampleLinks()` in `js/exam.js`). Links only: the recordings belong to France Éducation international, nothing is copied. Claude could not open the two pages (a check against automatic visitors, and a closed site), so please tap them once.
+- The exam page now says that a few centres use paper (Université de Sherbrooke) and what kinds of recordings there are.
+- Tests: `tools/tests/fast/ask.mjs`, `kept.mjs`.
+
 ## v5.16.1 (2026-12-25): a short Library, small repairs
 - Library: one line for each part (`shelf()` in `screenPractice`, `js/app.js`). A tap opens it, one at a time; the open one is kept in sessionStorage `tcf-french-shelf`. New pages go in one of the lists in `R`. The page went from about 4,000 px to about 900 px for a finished learner.
 - The answer bar in full-screen lessons sits at the bottom edge on iPhones (`body.focus .fbar`).
@@ -26,7 +34,7 @@ From the research "TCF French app: what to change first" (14 ranked changes): nu
 - `js/exam.js`, `#/exam`, "The exam in plain words": parts, scores needed, price, 20 days between tries, what to bring, results. Facts checked on 2026-12-25, sources at the top of the file. Check them again now and then.
 - A new device starts with a short hello (`screenHello()` in `js/app.js`, remembered in `tcf-french-hello` on the device). It is not shown to someone with progress. The page shows a small sound wave until the app has started, and nothing waits for the licences file any more.
 - Icon buttons with only a loudspeaker have a name for screen readers (`js/icons.js`).
-- New quick tests that need no browser: `tools/tests/fast` (see `tools/tests/README.md`). The Playwright tests were adapted (hello page, order of lesson 1) but not run for this version.
+- New quick tests that need no browser: `tools/tests/fast` (see `tools/tests/README.md`). Before each release also `kept.mjs origin/main`: it compares the lists of lessons, words, questions, clips and pages with the version before (owner: "don't lose any contents"). The Playwright tests were adapted (hello page, order of lesson 1) and then run on v5.15.1 with a stand-in for Chrome (jsdom, no layout): mock test, saved progress, merging two devices, all lessons, practice, exam, grammar, talks, writing, tricky, sounds pass. Not run there: dragging the road, offline, mouse over a chart, "right answer is above the bar".
 
 ## v5.14.0 (2026-12-25): two-way talks, writing examples
 - "Ask and get answers" (`js/talks.js`, `#/talk`, Library > Exam skills, and a button in Speaking questions, part 2): 10 situations, 6 things to find out in each. The learner speaks, types or uses the keyboard's microphone; the app finds the key words and answers, then asks two questions back. Like task 2 of the speaking exam.
