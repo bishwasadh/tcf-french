@@ -9,7 +9,7 @@ let bad = 0; const ok = (x, what) => { if (!x) bad++; console.log(x ? 'ok ' : 'B
 const css = fs.readdirSync(ROOT).filter(f => f.endsWith('.css')).map(f => [f, fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')]);
 const js = fs.readdirSync(ROOT + '/js').filter(f => f.endsWith('.js')).map(f => [f.slice(0, -3), fs.readFileSync(path.join(ROOT, 'js', f), 'utf8')]).concat([['index', fs.readFileSync(ROOT + '/index.html', 'utf8')]]);
 // Who may use which: class -> files. Put a new use here only after a look at the rule in the styles.
-const OWNER = { ava: ['host'], bank: ['art'], fakebox: ['search'], fauto: ['feed'], feed: ['feed', 'ui'], fhint: ['feed'], fq: ['feed'], fside: ['feed'], fx: ['motion'], gtxt: ['mock'], ownkeys: ['typing'], sheet: ['tap'], sheetbye: ['motion'], snow: ['art', 'road'], tabs: ['app', 'index', 'ui'], turn: ['charts'], fbar: '*', wash: ['motion'], wave: ['wave', 'art'], vh: '*' };
+const OWNER = { ava: ['host'], ofall: ['road'], bank: ['art'], fakebox: ['search'], fauto: ['feed'], feed: ['feed', 'ui'], fhint: ['feed'], fq: ['feed'], fside: ['feed'], fx: ['motion'], gtxt: ['mock'], ownkeys: ['typing'], sheet: ['tap'], sheetbye: ['motion'], snow: ['art', 'road'], tabs: ['app', 'index', 'ui'], turn: ['charts'], fbar: '*', wash: ['motion'], wave: ['wave', 'art'], vh: '*' };
 const lifts = {};
 for (const [f, t] of css) for (const m of t.replace(/:(?:not|is|has|where)\([^()]*\)/g, '(x)').matchAll(/([^{}]+)\{([^{}]*)\}/g)) if (/(^|;)\s*position:\s*(fixed|absolute)/.test(m[2])) for (const s of m[1].split(',')) { const c = /^\s*(?:[a-z]+)?\.([a-zA-Z][\w-]*)\s*$/.exec(s); if (c) lifts[c[1]] = `${f}: ${m[2].slice(0, 70)}`; }
 const uses = {};

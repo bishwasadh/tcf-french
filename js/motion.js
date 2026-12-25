@@ -177,12 +177,24 @@ export function streakUp(el) {
 // Home comes alive once when you open the app: the circles land one by one, the things in the picture stand up. After that only the picture does.
 function enterHome(v, first) {
   standUp(v.querySelector('.pic'), first ? 260 : 80);
-  if (first) { [...v.querySelectorAll('.stry')].slice(0, 6).forEach((s, i) => go(s, from(0, 0, .7), 564, 60 + i * 55, LIVELY)); [...v.querySelectorAll('.txt,.act')].forEach((s, i) => go(s, from(0, 14), 420, 260 + i * 60)); }
+  if (first) { [...v.querySelectorAll('.stry')].slice(0, 6).forEach((s, i) => go(s, from(0, 0, .7), 564, 60 + i * 55, LIVELY)); [...(v.querySelector('.post')?.querySelectorAll('.txt,.act') || [])].forEach((s, i) => go(s, from(0, 14), 420, 260 + i * 60));
+    const R = v.querySelector('.reel'), n = R?.children.length || 0; if (n > 1) [...R.children].slice(0, 2).forEach(c => go(c, [{ transform: 'none' }, { transform: 'translateX(-30px)', offset: .42 }, { transform: 'none' }], 900, 1500, MOVE)); }      // once: the next card looks in from the side
+}
+// Things side by side that you swipe, like the pictures in a post. The dots follow, and a picture moves a little slower than its card, so it looks deep.
+export function swipes(box, dots) {
+  if (!box || !dots) return; const D = [...dots.children], cards = [...box.children]; let on = 0, asked = 0;
+  const see = () => { asked = 0; const w = box.clientWidth; if (!w) return; const at = box.scrollLeft / w, i = Math.max(0, Math.min(D.length - 1, Math.round(at)));
+    if (!calm()) cards.forEach((c, k) => { if (Math.abs(k - at) < 1.2) c.style.setProperty('--dx', (Math.max(-1, Math.min(1, k - at)) * -20).toFixed(1) + 'px'); });
+    if (i !== on) { D[on].classList.remove('on'); D[on = i].classList.add('on'); standUp(cards[i].querySelector('.pic')); } };
+  box.addEventListener('scroll', () => { asked ||= requestAnimationFrame(see); }, { passive: true });
+  const to = i => box.scrollTo({ left: i * box.clientWidth, behavior: calm() ? 'auto' : 'smooth' });
+  D.forEach((d, i) => { d.onclick = () => to(i); });
+  box.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d && e.target === box) { e.preventDefault(); to(Math.max(0, Math.min(D.length - 1, on + d))); } });
 }
 // A list or a page: the first rows rise a little, one after another. Bars grow, numbers count, on their own page only.
 function enterPage(v) {
   [...v.querySelectorAll('.rows>li,.grid2>li,.line-map li,.wgrid>*')].filter(x => seen(x)).slice(0, 9).forEach((li, i) => go(li, from(0, 12), 320, 40 + i * 28));
-  standUp(v.querySelector('.unitcover,.hellopic,.citybox,.now .thumb,.wpic'), 180); growBars(v); if (document.body.dataset.page === 'progress') v.querySelectorAll('.nums b,.tile b').forEach((b, i) => countUp(b, 650, 120 + i * 50));
+  standUp(v.querySelector('.unitcover,.hellopic,.citybox,.now .thumb,.wpic'), 180); growBars(v); [...v.querySelectorAll('.cols i')].forEach((b, i) => { if (seen(b, 300)) { b.style.transformOrigin = '50% 100%'; go(b, [{ transform: 'scaleY(0)' }, { transform: 'none' }], 620, 200 + i * 34, SOFT); } }); if (document.body.dataset.page === 'progress') v.querySelectorAll('.nums b,.tile b').forEach((b, i) => countUp(b, 650, 120 + i * 50));
 }
 const widths = new Map();                                  // a bar grows from where you last saw it
 function growBars(v) { v.querySelectorAll('.meter i,.bar i').forEach((b, i) => { const k = location.hash + i, w = parseFloat(b.style.width) || 0, old = widths.get(k) ?? 0; widths.set(k, w); if (w && old !== w && seen(b, 200)) { b.style.transformOrigin = '0 50%'; go(b, [{ transform: `scaleX(${old / w})` }, { transform: 'none' }], 800, 160 + i * 60); } }); }
@@ -205,5 +217,7 @@ export function dropSheet(el) {
   if (!el) return; if (!el.animate || calm()) return el.remove(); el.className = 'fx sheetbye'; el.inert = true; el.querySelectorAll('[id]').forEach(x => x.removeAttribute('id'));
   el.animate([{ transform: 'translate(-50%,0)', opacity: 1 }, { transform: 'translate(-50%,48px)', opacity: 0 }], { duration: 180, easing: 'cubic-bezier(.4,0,1,.6)', fill: 'forwards' }).onfinish = () => el.remove(); setTimeout(() => el.remove(), 400);
 }
+// Lines that appear after a tap rise a little, one after another.
+export const rise = L => [...L].slice(0, 9).forEach((li, i) => go(li, from(0, 12), 320, i * 26));
 // Saved: the button gives one small jump.
 export const hop = el => go(el, [{ transform: 'scale(.9)' }, { transform: 'none' }], 564, 0, LIVELY);

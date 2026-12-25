@@ -24,4 +24,7 @@ ok((deck.match(/class="pop"/g) || []).length === 3 && !/undefined|NaN/.test(deck
 const [, size, sum] = object('calc').match(/font-size="([\d.]+)"[^>]*>([^<]+)</); ok(sum.length * size * .62 < 42, `the sum ${sum} is too wide for the calculator`);
 const { readdirSync, readFileSync } = await import('node:fs'), dir = new URL('../../../js/', import.meta.url);
 for (const f of readdirSync(dir)) if (f.endsWith('.js')) ok(!/class="msg">[^`]{0,40}[✓✗]/.test(readFileSync(new URL(f, dir), 'utf8')), `${f}: a second sign in the answer bar`);
+// The places behind things (js/art-sets.js): a grammar word stands on a thing it fits on, neighbours differ, and nothing is drawn with a broken number.
+{ const { stopPicture, picture, TINT } = await import('../../../js/art.js'); const G = json('grammar').lessons.map(l => stopPicture({ kind: 'grammar', id: l.id }, { foot: true })), looks = new Set(Object.keys(TINT).flatMap(t => ['mug', 'book', 'bus', 'key', 'leaf', 'lamp', 'phone'].map(o => picture([['flat', t], [o, 200, 150, 1.6]]).split('<ellipse')[0])));
+  ok(!G.some(x => /undefined|NaN|Infinity/.test(x)), 'a picture of a grammar lesson has a broken number'); ok(looks.size >= 30, `only ${looks.size} different places`); ok(new Set(G).size > 60, `only ${new Set(G).size} different grammar pictures`); }
 console.log(`${n} checks, ${have} of ${all} theme words have a picture: ${bad ? bad + ' BAD' : 'PASS'}`); process.exit(bad ? 1 : 0);
