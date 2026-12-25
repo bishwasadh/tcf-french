@@ -33,7 +33,7 @@ const about = v => `${esc(v.en)} <span lang="ne">${state.settings.mean === 'en' 
 function screenList() {
   const V = verbs(), n = nextVerb(), some = verbsStarted();
   render('Verbs', `<section class="lead"><h2>${some ? `${some} of ${V.length} verbs started` : `${V.length} verbs carry most of what you say`}</h2><p>One verb, one time, two minutes. First you see the six forms and how they sound, then you try them.</p></section>
-    ${n ? `<a class="btn primary wide startbtn" href="#/verb/${n.v.id}/${n.t}">${some ? 'Next' : 'Start'}: <span lang="fr">${esc(n.v.inf)}</span>, ${plain(n.t)[1]}</a>` : ''}
+    ${n ? `<a class="btn primary wide startbtn" href="#/verb/${n.v.id}/${n.t}"><span>${some ? 'Next' : 'Start'}: <span lang="fr">${esc(n.v.inf)}</span>, ${plain(n.t)[1]}</span></a>` : ''}
     ${groups().map(g => { const M = V.filter(v => v.g === g.id); return `<section class="group"><h3>${esc(g.name)} <span class="muted">${M.length}</span></h3><p class="small muted vtip">${esc(g.tip)}</p><ul class="rows list">${M.map(v => { const d = timesDone(v.id);
       return `<li><a class="zrow" href="#/verb/${v.id}">${pic(face(v), mark(d === TIMES.length))}<span class="grow"><span lang="fr">${esc(v.inf)}</span><span class="small muted sub">${about(v)}${d ? ` <b class="vdone">${d} of ${TIMES.length}</b>` : ''}</span></span></a></li>`; }).join('')}</ul></section>`; }).join('')}
     <ul class="rows list"><li><a class="zrow" href="#/drill/verbs">${pic(thumb('again', 'leaf'))}<span class="grow">Mixed verbs<span class="small muted sub">Type ten forms, 3 minutes</span></span></a></li></ul>`, { back: '#/practice', tab: 'practice' });
@@ -155,7 +155,7 @@ function screenGo(v, t) {
     if (right < Q.length) W[w] = Math.min(3, (W[w] || 0) + 1); else if (W[w] && !--W[w]) delete W[w];
     state.zero[k] = { date: today(), right, of: Q.length, n: (old?.n || 0) + 1 }; dayRec(); save(); const n = nextVerb();
     render('Verb practised', `${fin({ stop: { kind: 'words' }, right, of: Q.length, title: right === Q.length ? 'All right!' : `${right} of ${Q.length} right`, text: right > 5 ? 'The drill Mixed verbs brings this one back now and then.' : 'Look at the six forms once more, then try again. The second time is much easier.' })}
-      <div class="ends">${n ? `<a class="btn wide primary startbtn" href="#/verb/${n.v.id}/${n.t}">Next: <span lang="fr">${esc(n.v.inf)}</span>, ${plain(n.t)[1]}</a>` : ''}<a class="btn wide" href="#/verb/${v.id}/${t}">See the six forms again</a><a class="btn wide" href="#/today">Back to your path</a></div>`, opt);
+      <div class="ends">${n ? `<a class="btn wide primary startbtn" href="#/verb/${n.v.id}/${n.t}"><span>Next: <span lang="fr">${esc(n.v.inf)}</span>, ${plain(n.t)[1]}</span></a>` : ''}<a class="btn wide" href="#/verb/${v.id}/${t}">See the six forms again</a><a class="btn wide" href="#/today">Back to your path</a></div>`, opt);
   };
   draw();
 }
