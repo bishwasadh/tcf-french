@@ -2,6 +2,13 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.99.0 (2026-12-25): the single sounds, checked sound by sound
+- New check, `heard()` in `tools/voices/clearer.py`: it writes down the single sounds of a clip without guessing the word. With it every single sound was checked again. It found clips that other checks had passed: the man's short "ou" was o, his "o" was empty, the woman's "hein" ended in m, both long "ku" were ki and ke. All of them are replaced or out.
+- New long sounds: woman ou, i, u, o, on, è, oi, ache, erre; man o, on, hein, è, gé, ji, erre. Every `~~` clip now gives the right sound in this check. Lesson 1: the woman's "an" is said by the man until she has a clear one.
+- Words that had no clip or a poor one: peu, eau (both), es, est, œufs (woman), tu (man).
+- 33 of the slower sentences swallowed a sound (Duet found the first six, thank you): their old, quicker clip is back. They are spoken again next.
+- Checked by computer only. No French person has listened.
+
 ## v5.75.0 (2026-12-25): the role-plays understand more of your questions
 - **I asked 463 good questions in the 24 role-plays in other words than ours, and 47 were not understood** ("Vous avez du yoga ?", "C'est loin d'ici ?", "Je dois apporter un lunch ?", "Il est comment ?"). All of them are understood now. The list is a test: `tools/tests/fast/asked.txt`.
 - **Typical mistakes in your text:** the checker's last 22 right sentences that were marked ("Je regarde à la télé tous les matchs", "Écris-moi si tu serais libre") are left alone now. 1,284 right sentences pass.

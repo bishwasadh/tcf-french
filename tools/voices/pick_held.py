@@ -5,7 +5,7 @@ import numpy as np, soundfile as sf
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from finish import finish
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); VF = os.path.join(R, 'data/v2/voices.json')
-WORDS = {'eau', 'est', 'nain', 'tu', 'œufs', 'es'}
+WORDS = {'eau', 'est', 'nain', 'tu', 'œufs', 'es', 'peu'}
 def one(a, sr, dip=.07):
     "Only the longest part without a pause, with a soft end."
     f = sr // 100; e = 20 * np.log10(np.sqrt((a[:len(a) // f * f].reshape(-1, f) ** 2).mean(1)) + 1e-9); on = np.where(e > e.max() - 24)[0]
