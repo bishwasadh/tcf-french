@@ -1,5 +1,8 @@
 # TCF French — status (Dec 21, 2026)
 
+## v5.15.1 (2026-12-25)
+The hello page lay under the title on a new device: `data-page=today` is only for the road.
+
 ## v5.15.0 (2026-12-25): a better first day
 From the research "TCF French app: what to change first" (14 ranked changes): numbers 2, 4 (first step), 5, 9 and 13.
 - Lesson 1 explains before it asks. In the first lesson every guess now waits for its card (`open` in `buildSteps()`, `js/zero.js`); the other lessons still open with a guess.

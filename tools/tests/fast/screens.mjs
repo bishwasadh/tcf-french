@@ -16,6 +16,7 @@ for (const s in S) {
     const e0 = p.errs.length; await p.go('#/' + r); await p.wait(10); const t = p.text(), b = [];
     if (p.errs.length > e0) b.push(p.errs.slice(e0)[0]);
     if (t.length < 15) b.push('empty');
+    if (p.W.document.body.dataset.page === 'today' && !p.$('.roadhome')) b.push('a page without the road uses the layout of the road');
     const odd = /.{0,40}(undefined|NaN|\[object|null (min|of)).{0,30}/.exec(t); if (odd) b.push('text: ' + odd[0]);
     for (const a of p.$$('a[href^="#/"]')) { const n = a.getAttribute('href').slice(2).split('/')[0]; if (!known.has(n)) b.push('dead link ' + a.getAttribute('href')); }
     for (const x of p.$$('button,a')) if (!x.textContent.trim() && !x.getAttribute('aria-label')) b.push('no name: ' + x.outerHTML.slice(0, 80));

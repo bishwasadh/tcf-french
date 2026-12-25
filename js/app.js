@@ -33,7 +33,7 @@ import { turnPage } from './motion.js';
 import { stage, fromZero, zeroLessons, zeroDone, nextZero, a1Done, NEED, practicePool } from './path.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.15.0';
+const VERSION = '5.15.1';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -154,6 +154,7 @@ function screenHello() {
     <button class="wide btn2" id="hiHear">🔊 Hear your first word: <b lang="fr">bonjour</b></button>
     <a class="btn primary wide startbtn" id="hiGo" href="#/zero/${zeroLessons()[0].id}">Start lesson 1</a>
     <p class="center small"><a href="#" id="hiRoad">Look around first</a>, or <a href="#/settings" id="hiIn">sign in</a> if you already use the app</p>`, { tab: 'today' });
+  document.body.dataset.page = 'hello';                    // 'today' lays the road over the whole screen, title included
   $('#hiHear').onclick = () => { stop(); speak('bonjour', { rate: .85 }); }; $('#hiGo').addEventListener('click', met); $('#hiIn').addEventListener('click', met);
   $('#hiRoad').onclick = e => { e.preventDefault(); met(); stop(); screenToday(); };
 }
