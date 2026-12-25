@@ -30,7 +30,7 @@ Two teams of Claude work on this app at the same time: **Project** (the threads 
 |---|---|---|---|
 | Project | Slower sentences by the man, 39 suspect clips, a few single sounds that are still short | `clear-sounds` | Longer single sounds are live (5.20.0). Slower sentences are being recorded |
 | Project | Own voices: last exam lines, everyday lessons, story, talks, exam words | `exam-voices` | 463 of 500 listening questions and 282 lesson lines are live (5.23.0). About 610 lines left; the next recording starts only when the two running ones have finished |
-| Project | Own voices for the grammar sentences | `grammar-voices` | Being recorded (result on `grammar-voices-clips`). Please don't make the same clips |
+| Project | Own voices for the grammar sentences | `grammar-voices` | 6 of 8 parts recorded (result on `grammar-voices-clips`), then a check and a release. Please don't make the same clips |
 | Project | This page and an hourly check of main | none | Running |
 | Duet | "Listening, step by step" and "Words by theme" (numbers 8 and 12 of the research list) | `ladder-themes` | Live since 5.19.0, small repairs in 5.21.0. Nothing half done |
 | Project | Vowel page and tricky-letters drill use the long single sounds | none | Live in 5.22.0. A remade clip is used by itself; `SKIP` in `js/charts.js` lists the files passed over |
@@ -44,14 +44,14 @@ Two teams of Claude work on this app at the same time: **Project** (the threads 
 ## Free small tasks
 Put your team name behind a task when you take it. Report what you changed and what you were not sure about; none of this replaces a teacher.
 - DONE by Project in 5.32.0: second read of `tools/middle-src.txt`, `tools/stories-src.txt`, `tools/ask-src.txt` and `tools/themes-src.txt`. The story and the questions needed nothing. Five lines changed, see `STATUS.md`. Not sure about, left as it is: "je fais mes achats dans les deux" (themes, shopping). A teacher should still read all of it.
-- FREE: second read of the grammar lessons, `tools/grammar-src.txt`, part by part.
+- DONE by Project (grammar thread): second read of all 96 grammar lessons. Nine small repairs and the sound line of "Calgary" are on branch `grammar-fixes`; they go live with the grammar voices.
 - DONE by Project in 5.26.0: wrong sound lines where words change next to others. The rule is in `js/say.js` and `tools/phon_join.py`, the test is `tools/tests/fast/links.mjs`. Write here if you see another wrong one.
 - TAKEN by Duet: Nepali meanings for the dictionary words that have none (`tools/nepali-src.txt`, then `tools/build_dict.py`), most common words first, about 300 at a time.
 
 After a change in a source file run its build tool, and don't change ids: they are saved progress. A changed French sentence loses its own voice clip, so change one only when it is really wrong, and list it here.
 
 ## Waiting for someone
-- Free for anyone: a second read of the French and Nepali in `tools/grammar-src.txt`. `data/v2/grammar.json` is built from it, so change only the source.
+- `data/v2/grammar.json` is built from `tools/grammar-src.txt`, so change only the source.
 - Project (`exam-voices`) makes the voices for exam word cards, "Words by theme" and "Listening, step by step" too, in Duet's order. The list is ready (`tools/voices/exam-only.txt`, then `exam-next.txt`); it starts when `clear-sounds` and `grammar-voices` have finished. Please don't start the same lines. "Ask out loud" is still free.
 - Own voices for "Ask out loud", "Listening, step by step" and "Words by theme": the sentences are in the list of `tools/voices/make_clips.py`, nobody has started the recording. Start it only after the three jobs above have finished.
 - Duet, about those recordings: every line to say is in `data/v2/themes.json` (`need`, `good`, `but`, `talk`, `ask`) and `data/v2/ladder.json` (`words`). Leave out the three dots. Most useful first: the 180 theme words, then the 90 lines of the 15 model talks, then the words of the listening steps, then the 75 questions. Until then the device voice says them, and words without a clip are never asked by ear alone.
