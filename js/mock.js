@@ -1,5 +1,5 @@
 // The full mock test: strict clock for each part, results as NCLC levels, a review that plays the missed clips again,
-// and timed practice of one writing or speaking task. The app never grades writing or speaking.
+// and timed practice of one writing or speaking task. Texts and recordings can be checked (js/feedback.js): mistakes, unclear words and a rough level.
 // Times: listening 35 min, reading 60 min (39 questions each), writing 60 min, speaking 2 + 5:30 (2 to prepare) + 4:30 = 12 min.
 import { state, save, today, daysBetween, dayRec, bump } from './store.js';
 import { C } from './content.js';
@@ -7,10 +7,11 @@ import { speak, stop, playLines, preloadLines, unlock } from './speech.js';
 import { nclc, nclcLabel, nextLevel, levelPlace, MAX, LEVELS, mockScore } from './scoring.js';
 import { $, esc, onLeave, toast, copy, render, fmtTime, wc, pick } from './ui.js';
 import { stage } from './path.js';
-import { TASK1, monthThreeGoal } from './v2.js';
+import { TASK1, monthThreeGoal, keepFlow } from './v2.js';
 import { owlHtml } from './owl.js';
 import { fanfare } from './ding.js';
 import * as REC from './recorder.js';
+import { writingPanel, answerPanel } from './feedback.js';
 import { speedHtml } from './say.js';
 import { askEn } from './themes.js';
 
@@ -348,32 +349,37 @@ export function screenMockReview(aid, sec) {
 // Writing and speaking: look at your own work, check it yourself, and add a mark somebody else gave you.
 const SPEAK_CHECK = [['I talked for most of the 2 minutes', 'I spoke about family, work and free time', 'I used full sentences'], ['I used “vous” all the time', 'I asked at least 8 questions', 'I asked them in different ways (est-ce que, combien, à quelle heure…)'], ['I said clearly what I think', 'I gave at least 2 reasons and an example', 'I used linking words: d\'abord, ensuite, mais, donc', 'I ended with a short conclusion']];
 const checks = L => L.map(c => `<label class="check"><input type="checkbox"> <span>${esc(c)}</span></label>`).join('');
-async function fillRecordings() {
+async function fillRecordings(max = [], onMark = keepFlow) {
   const urls = []; onLeave(() => urls.forEach(u => URL.revokeObjectURL(u))); const boxes = [...view().querySelectorAll('[data-rec]')]; if (!boxes.length) return;
   let R = []; try { R = await REC.allRecs(); } catch { }
-  for (const b of boxes) {
+  for (const [k, b] of boxes.entries()) {
     if (!b.isConnected) return; const r = R.find(x => x.id === b.dataset.rec);
     if (!r) { b.innerHTML = `<p class="small muted">${b.dataset.rec ? 'This recording is not on this device.' : 'Nothing was recorded.'}</p>`; continue; }
-    const u = URL.createObjectURL(r.blob); urls.push(u); b.innerHTML = `<p class="small muted" style="margin:0 0 6px">Your answer, ${fmtTime(r.secs)}</p><audio controls src="${u}"></audio><button class="small" data-del>Delete it</button>`;
+    const u = URL.createObjectURL(r.blob); urls.push(u); b.innerHTML = `<p class="small muted" style="margin:0 0 6px">Your answer, ${fmtTime(r.secs)}</p><audio controls src="${u}"></audio><button class="small" data-del>Delete it</button><div data-chk style="margin-top:12px"></div>`;
+    answerPanel(b.querySelector('[data-chk]'), { blob: r.blob, max: max[k] || 0, onMark: f => onMark(f, k) });
     b.querySelector('[data-del]').onclick = async () => { if (!confirm('Delete this recording? It cannot be undone.')) return; await REC.delRec(r.id); b.innerHTML = '<p class="small muted">Deleted.</p>'; };
   }
 }
 export function screenMockScore(aid, sec) {
   const m = state.mocks[aid], mock = mockOf(m); if (!mock || !['writing', 'speaking'].includes(sec) || !isDone(m, sec)) { location.hash = '#/mock'; return; }
   const W = sec === 'writing', T = mock[sec], nx = nextPart(m), texts = m.wTexts || ['', '', ''];
-  render(`${PART[sec].name} result`, `<section class="lead"><h2>${W ? 'Read your texts again' : 'Listen to yourself'}</h2><p>The app does not grade ${W ? 'writing' : 'speaking'}. Check your work with the lists, then ask a teacher or Claude for a mark.</p>${W ? '' : speedHtml({ voice: false })}</section>
+  render(`${PART[sec].name} result`, `<section class="lead"><h2>${W ? 'Read your texts again' : 'Listen to yourself'}</h2><p>${W ? 'The app can show your mistakes, a corrected version and a rough level.' : 'The app can show which words were unclear, and a rough level for how smoothly you talk.'} For a real mark, ask a teacher or Claude.</p>${W ? '' : speedHtml({ voice: false })}</section>
     ${T.map((t, k) => `<section class="card"><b>Task ${k + 1}</b>${W ? ` <span class="chip">${t.min} to ${t.max} words</span>` : ''}<p style="margin:6px 0" class="tapfr" lang="fr">${esc(t.fr)}</p><p class="small muted">${esc(t.en)}</p>
-      ${W ? `<div class="text tapfr" lang="fr" style="white-space:pre-wrap">${esc(texts[k]) || '<span lang="en" class="muted">You wrote nothing here.</span>'}</div><div class="${wordCls(wc(texts[k]), t)}">${words(wc(texts[k]), t)}</div>` : `<div data-rec="${esc(m.sRecs?.[k] || '')}"></div>`}
+      ${W ? `<div class="text tapfr" lang="fr" style="white-space:pre-wrap">${esc(texts[k]) || '<span lang="en" class="muted">You wrote nothing here.</span>'}</div><div class="${wordCls(wc(texts[k]), t)}">${words(wc(texts[k]), t)}</div><div data-w="${k}" style="margin-top:10px"></div>` : `<div data-rec="${esc(m.sRecs?.[k] || '')}"></div>`}
       <details class="small" style="margin-top:8px"><summary>Check it yourself</summary>${checks(W ? C.writing.checklist[t.task] : SPEAK_CHECK[k])}</details></section>`).join('')}
     ${W ? '<button class="wide" id="cp">📋 Copy my texts for Claude</button>' : ''}
-    <section class="card" style="margin-top:12px"><label>Mark out of 20, from a teacher or Claude<input type="number" id="sc" min="0" max="20" step="1" inputmode="numeric" value="${m[sec] ?? ''}"></label>
+    <section class="card" style="margin-top:12px"><div id="rough"></div><label>Mark out of 20, from a teacher or Claude<input type="number" id="sc" min="0" max="20" step="1" inputmode="numeric" value="${m[sec] ?? ''}"></label>
       <p class="small muted">NCLC 5 needs 6, NCLC 7 needs 10.${W ? '' : ' Claude can only mark your speaking if you do the tasks in a voice chat.'}</p><button class="primary wide" id="sv">Save the mark</button></section>
     <div class="row">${nx ? `<a class="btn grow" href="#/mockstart/${aid}/${nx}">Next part: ${PART[nx].name}</a>` : ''}<a class="btn grow" href="#/mockresult/${aid}">All my levels</a></div>`, HUB);
   if (W) $('#cp').onclick = () => copy(`Please mark my TCF Canada writing mock out of 20 (TCF criteria) and list my main mistakes in simple English.\n\n` + T.map((t, k) => `TASK ${k + 1} (${t.min}-${t.max} words): ${t.fr}\nMY ANSWER (${wc(texts[k])} words):\n${texts[k]}`).join('\n\n'));
-  else fillRecordings();
+  // The rough levels of the three answers together: a suggestion, which the learner may put in the box.
+  const marks = []; let app = null; const suggest = (v, k) => { if (!v) return; marks[k] = v; const L = marks.filter(Boolean), avg = Math.round(L.reduce((a, b) => a + b, 0) / L.length), box = $('#rough'); if (!box) return;
+    box.innerHTML = `<div class="fb-next" style="margin-top:0"><b>Rough mark from the app: ${avg} of 20, ${nc(nclc(sec, avg))}</b><p>From ${L.length} of 3 ${W ? 'texts' : 'answers. It only knows how smoothly you talk, so it never gives more than 9'}. A teacher's mark is better.</p><button class="small" style="margin-top:8px">Put ${avg} in the box</button></div>`; box.querySelector('button').onclick = () => { $('#sc').value = avg; app = avg; }; };
+  if (W) each('[data-w]', b => { const k = +b.dataset.w; if (wc(texts[k]) > 2) writingPanel(b, { text: () => texts[k], task: { id: T[k].task, min: T[k].min, max: T[k].max }, onMark: l => suggest(l?.mark, k) }); });
+  else fillRecordings([120, 210, 270], (f, k) => { keepFlow(f); suggest(f.mark, k); });
   $('#sv').onclick = () => {
     const v = Number($('#sc').value); if ($('#sc').value === '' || isNaN(v) || v < 0 || v > 20) { toast('Enter a number from 0 to 20.'); return; }
-    m[sec] = Math.round(v); if (m.wDone && m.sDone) dayRec().blocks.mockWS = true;
+    m[sec] = Math.round(v); m[sec + 'By'] = app === m[sec] ? 'app' : ''; if (m.wDone && m.sDone) dayRec().blocks.mockWS = true;
     save(); toast(`Saved: ${nc(nclc(sec, m[sec]))}`); location.hash = `#/mockresult/${aid}`;
   };
 }
@@ -402,7 +408,7 @@ export function screenTimed(kind, id, theme) {
   onLeave(() => exam(false));
   if (kind === 'w' && WRITE_MIN[id]) return timedWriting(id);
   if (kind === 's' && SPK[id]) return timedSpeaking(+id, theme);
-  render('Practise with the clock', `<section class="lead"><h2>One task, real time</h2><p>Pick one. The clock starts when you say so. The app does not grade you: it helps you compare and check.</p></section>${timedRows()}`, { back: '#/practice', tab: 'practice' });
+  render('Practise with the clock', `<section class="lead"><h2>One task, real time</h2><p>Pick one. The clock starts when you say so. After it you can check your answer: mistakes, unclear words and a rough level.</p></section>${timedRows()}`, { back: '#/practice', tab: 'practice' });
 }
 function timedWriting(id) {
   const task = C.writing.tasks.find(t => t.id === id), mins = WRITE_MIN[id]; let R = null; try { R = JSON.parse(localStorage.getItem(TK)); } catch { }
@@ -430,9 +436,10 @@ function timedWriting(id) {
   const after = (text, late) => {
     const n = wc(text), model = (C.v2['writing-templates']?.templates || []).find(t => t.task === id && t.model);
     render(task.short, `<section class="lead"><h2>${late ? 'Time is up' : 'Done in time'}</h2><p class="${wordCls(n, task)}" style="font-size:1rem">${words(n, task)}</p></section>
-      ${n ? `<div class="text tapfr" lang="fr" style="white-space:pre-wrap">${esc(text)}</div>` : ''}<section class="card" style="margin-top:12px"><b>Check it yourself</b>${checks(C.writing.checklist[id])}</section>
+      ${n ? `<div class="text tapfr" lang="fr" style="white-space:pre-wrap">${esc(text)}</div>` : ''}<div id="chk" style="margin-top:12px"></div><section class="card" style="margin-top:12px"><b>Check it yourself</b>${checks(C.writing.checklist[id])}</section>
       ${model ? `<details class="card"><summary>See how a text like this can look</summary><p class="tapfr" lang="fr">${esc(model.model)}</p></details>` : ''}
       ${n ? '<button class="wide" id="cp">📋 Copy it for Claude to correct</button>' : ''}<a class="btn primary wide startbtn" href="#/mock" style="margin-top:10px">Finish</a>`, HUB);
+    if (n > 2) writingPanel($('#chk'), { text: () => text, task, onMark: l => { const w = state.writings[state.writings.length - 1]; if (l && w?.text === text && !w.mark) { w.mark = l.mark; w.lvl = l.level.join(' to '); save(); } } });
     if ($('#cp')) $('#cp').onclick = () => copy(`Please correct my TCF Canada writing (task ${id[1]}) in simple English. Show each mistake, the right form and one short reason. Then give a mark out of 20.\n\nTask: ${p.fr}\n\nMy text (${n} words, ${mins} minutes):\n${text}`);
   };
   if (R) write(); else intro();
@@ -453,9 +460,9 @@ function timedSpeaking(n, theme) {          // theme: only the questions of this
   };
   const after = () => {
     exam(false); bump('speaking'); dayRec(); save();
-    render(`Speaking ${n}`, `<section class="lead"><h2>Listen to yourself</h2><p>The app does not grade speaking. Listen once, then check the list.</p></section><section class="card"><p class="tapfr" lang="fr">${esc(t.fr)}</p><div data-rec="${esc(recId)}"></div>${speedHtml({ voice: false })}</section>
+    render(`Speaking ${n}`, `<section class="lead"><h2>Listen to yourself</h2><p>Listen once. Then check which words were clear.</p></section><section class="card"><p class="tapfr" lang="fr">${esc(t.fr)}</p><div data-rec="${esc(recId)}"></div>${speedHtml({ voice: false })}</section>
       <section class="card"><b>Check it yourself</b>${checks(SPEAK_CHECK[n - 1])}</section><div class="navrow"><button id="again">Try again</button><a class="btn primary grow" href="#/mock">Finish</a></div>`, HUB);
-    fillRecordings(); $('#again').onclick = intro;
+    fillRecordings([phases[phases.length - 1].secs]); $('#again').onclick = intro;
   };
   onLeave(stop); intro();
 }
