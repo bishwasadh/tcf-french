@@ -422,7 +422,7 @@ function screenTests() {
   };
   const [one, two] = st === 0 ? ['exam', 'quick'] : st === 2 && !state.placement ? ['level', 'mock'] : ['mock', 'quick'], rest = ['quick', 'mock', 'timed', 'level', 'exam'], go = (k, c) => `<a class="btn ${c}" href="${T[k][0]}">${T[k][4]}</a>`;
   try { part ||= sessionStorage.getItem('tcf-preview-part') || ''; } catch { } if (!P[part]) part = 'listening';
-  render('Tests', `<article class="post first"><a class="pic" href="${T[one][0]}" aria-label="${T[one][4]}">${picture(['desk', ['exam', 140, 146, 1.42], ['stopw', 268, 154, 1.1]], { foot: true })}</a><div class="txt"><h2>The TCF Canada, from start to end</h2><p>Four parts, 2 hours and 47 minutes of work.</p></div>
+  render('Tests', `<article class="post first"><a class="pic" href="${T[one][0]}" aria-label="${T[one][4]}">${picture(['desk', ['exam', 140, 146, 1.42], ['stopw', 268, 154, 1.1]], { foot: true })}</a><div class="txt"><h2>The TCF Canada exam</h2><p>Four parts, 2 hours and 47 minutes in all.</p></div>
       ${examLine()}<div class="act two">${go(one, 'primary')}${go(two, '')}</div></article>
     <section class="group"><h3>Take a test</h3>${st === 0 ? '<p class="small muted">Made for after the beginner course. You can look around now.</p>' : ''}<ul class="grid2 strip">${rest.map(k => cover(T[k][0], T[k][1], T[k][2], T[k][3])).join('')}</ul></section>
     <section class="group" id="parts"><h3>Practise one part</h3><div class="tabs2" role="group" aria-label="Which part">${EXAM.map(([k, n]) => `<button data-part="${k}" class="${k === part ? 'on' : ''}" aria-pressed="${k === part}">${n}</button>`).join('')}</div>${EXAM.map(([k]) => `<ul class="rows" data-panel="${k}" ${k === part ? '' : 'hidden'}>${P[k]}</ul>`).join('')}</section>`, { tab: 'tests' });
@@ -755,8 +755,8 @@ function screenProgress() {
       <div class="week">${week.map(d => { const on = dayCounts(d), some = inDay(d) > 0; return `<div class="${on ? 'on' : some ? 'some' : ''}"><i>${on ? '✓' : some ? '•' : ''}</i><span>${new Date(d + 'T12:00').toLocaleDateString('en-CA', { weekday: 'short' })}</span><span class="vh">${on ? 'done' : some ? 'started' : 'no practice'}</span></div>`; }).join('')}</div>
       <p class="small muted">${stage() === 0 ? `A day gets a check when you finish ${DAY} stops.` : 'A day gets a check when you finish 2 things from your plan.'} A missed day takes nothing away.</p></section>
     <div class="tiles4">${fromZero() ? tile(`${zeroDone()}<small> of ${zeroLessons().length}</small>`, 'lessons', 'books', 'teal') : tile(Object.keys(state.grammar).length, 'grammar lessons', 'puzzle', 'teal')}${tile(Object.keys(state.cards).length, 'words in your cards', 'cards', 'sun')}${tile(Object.values(state.days).reduce((a, d) => a + (d.counts?.speaking || 0), 0), 'times you spoke', 'mic', 'pink')}${tile(state.writings.length, 'texts written', 'pen', 'blue')}</div>
-    ${wall.length ? `<section class="group"><h3>Your newest words</h3>${wordWall(wall)}<a class="btn wide" href="#/wordlist">All words</a></section>` : ''}
     ${hoursCard()}
+    ${wall.length ? `<section class="group"><h3 class="spread">Your newest words<a class="more" href="#/wordlist">All words</a></h3><div class="wrow">${wordWall(wall)}</div></section>` : ''}
     <section class="group"><h3>Your practice scores</h3>${scores ? `<ul class="rows">${scores}</ul>` : '<p class="muted">Your scores show up here after your first short practice.</p>'}</section>
     ${miss ? `<ul class="rows">${row('#/missed', ['again', 'teal'], 'Words you miss', `${miss} on your list`, 'words')}</ul>` : ''}
     ${canRow()}
