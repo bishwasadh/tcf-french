@@ -32,6 +32,7 @@ import { screenTheme, themes, themesDone, nextTheme, themeToday } from './themes
 import { initKeys, keysHelp } from './keys.js';
 import { firstToday, nextFirst, firstDone, firstSets, screenFirstear } from './firstear.js';
 import { screenExamFr, nextFr, frToday, frDone } from './examfr.js';
+import { screenAlmost, nextAlmost } from './almost.js';
 import { screenJoin, joins, joinsDone, nextJoin, joinToday } from './join.js';
 import { screenCanDo, canRow } from './cando.js';
 import { screenMyTexts, textsLine } from './mytexts.js';
@@ -63,7 +64,7 @@ import { airHtml, airLine, airOn } from './onair.js';
 import { paperHtml } from './papers.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, TIPS, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.99.0';
+const VERSION = '5.101.0';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -116,7 +117,7 @@ function planFor(day = today()) {
       mid();
       cards();
       add('listening', '🎧', ...listenNow('Listening (easy)'), 4, 'questions');
-      { const x = examFr(), r = !x && !readstepToday() && !frToday() && nextReadstep(); add('reading', '📖', x ? 'Exam French: ' + x.title : r ? 'Reading: ' + r.title : 'Reading (easy)', 8, x ? '#/examfr/' + x.id : r ? '#/reads/' + r.id : '#/reading', 3, 'questions'); }      // one way of reading a day (readsteps.js), as long as there are new ones; its four questions count
+      { const x = examFr(), a = !x && dow % 2 && nextAlmost(), r = !x && !a && !readstepToday() && !frToday() && nextReadstep(); add('reading', '📖', x ? 'Exam French: ' + x.title : a ? 'Almost English: ' + a.title : r ? 'Reading: ' + r.title : 'Reading (easy)', 8, x ? '#/examfr/' + x.id : a ? '#/almost/' + a.id : r ? '#/reads/' + r.id : '#/reading', 3, 'questions'); }      // one way of reading a day (readsteps.js), as long as there are new ones; its four questions count
       if (C.v2.grammar) { const L = todaysLesson(); add('grammar', '📐', `Grammar: ${L.title_en || L.title}`, 10, '#/lesson/today', null, '', !!Object.values(state.grammar).find(g => g.date === day)); }
       verbNow(); repairNow();
       if (C.v2.repeat) add('repeat', '🗣️', 'Repeat after me', 5, '#/repeat/A1', 5, 'sentences');
@@ -142,7 +143,7 @@ function planFor(day = today()) {
     mid();
     cards();
     add('listening', '🎧', ...listenNow('Listening'), 6, 'questions');
-    { const t = dow % 2 && !longToday() && nextLong(), x = !t && examFr(), r = !t && !x && !readstepToday() && !frToday() && nextReadstep(); add('reading', '📖', t ? 'Long text: ' + t.title_en : x ? 'Exam French: ' + x.title : r ? 'Reading: ' + r.title : 'Reading', t ? 15 : 10, t ? '#/long/' + t.id : x ? '#/examfr/' + x.id : r ? '#/reads/' + r.id : '#/reading', 4, 'questions'); }      // Monday, Wednesday, Friday: one text as long as in the exam (long.js); its three questions count. The other days: how to read, step by step
+    { const t = dow % 2 && !longToday() && nextLong(), x = !t && examFr(), a = !t && !x && (dow === 2 || dow === 6) && nextAlmost(), r = !t && !x && !a && !readstepToday() && !frToday() && nextReadstep(); add('reading', '📖', t ? 'Long text: ' + t.title_en : x ? 'Exam French: ' + x.title : a ? 'Almost English: ' + a.title : r ? 'Reading: ' + r.title : 'Reading', t ? 15 : 10, t ? '#/long/' + t.id : x ? '#/examfr/' + x.id : a ? '#/almost/' + a.id : r ? '#/reads/' + r.id : '#/reading', 4, 'questions'); }      // Monday, Wednesday, Friday: one text as long as in the exam (long.js); its three questions count. The other days: how to read, step by step
     { const t = nextTheme(); if (study && (t || themeToday())) add('theme', '🗣️', t && !themeToday() ? 'Words by theme: ' + t.title : 'Words by theme', 8, t && !themeToday() ? '#/theme/' + t.id : '#/theme', null, '', themeToday()); }      // one theme a day, all 15 in three weeks
     { const a = !aboutToday() && nextAbout(), o = !a && !aboutToday() && !opinionToday() && nextOpinion(); add('speaking', '🗣️', a ? 'About you: ' + a.title_en : o ? 'Your opinion: ' + o.title_en : 'Speaking phrases', o ? 15 : 10, a ? '#/about/' + a.id : o ? '#/opinion/' + o.id : '#/speaking', 8, a || o ? 'sentences' : 'phrases'); }      // the 12 topics of speaking task 1 first (about.js), then the 24 questions of task 3 (opinion.js), then the phrases
     talkNow();
@@ -886,7 +887,7 @@ const routes = {
   answer: screenAnswer, dictation: screenDictation, pairs: screenPairs, missed: screenMissed, firsttext: screenFirstText, quicktest: screenQuickTest,
   search: screenSearch, dictionary: screenDictionary, word: screenWord,
   zero: id => (id ? Z.screenZeroLesson(id) : Z.screenZero()), middle: id => (id ? Z.screenZeroLesson(id) : screenMiddleList()), story: screenStories, talk: screenTalks,
-  exam: screenExam, examfr: screenExamFr, repair: screenRepair, join: screenJoin, writeback: screenWriteback, mytexts: screenMyTexts, cando: screenCanDo, ask: screenAsk, ladder: screenLadder, firstear: screenFirstear, reads: screenReadsteps, theme: screenTheme, long: screenLong, write: screenWrite, about: screenAbout, opinion: screenOpinion, recordings: screenRecordings, sets: screenSets, verbs: () => screenVerbs(), verb: screenVerbs, typing: screenTyping, charts: screenCharts, tricky: screenTricky, grammar: screenGrammar, lesson: screenLesson, drills: DR.screenDrills, drill: DR.screenDrill,
+  exam: screenExam, examfr: screenExamFr, almost: screenAlmost, repair: screenRepair, join: screenJoin, writeback: screenWriteback, mytexts: screenMyTexts, cando: screenCanDo, ask: screenAsk, ladder: screenLadder, firstear: screenFirstear, reads: screenReadsteps, theme: screenTheme, long: screenLong, write: screenWrite, about: screenAbout, opinion: screenOpinion, recordings: screenRecordings, sets: screenSets, verbs: () => screenVerbs(), verb: screenVerbs, typing: screenTyping, charts: screenCharts, tricky: screenTricky, grammar: screenGrammar, lesson: screenLesson, drills: DR.screenDrills, drill: DR.screenDrill,
   real: V2.screenReal, shadow: V2.screenShadow, repeat: V2.screenRepeat, questions: V2.screenQuestions, record: V2.screenRecord,
 };
 // The main pages: here nothing is half done, so progress from another device may come in.

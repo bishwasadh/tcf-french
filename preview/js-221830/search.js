@@ -50,6 +50,7 @@ const PAGES = [
   ['Listening practice', 'exam tcf questions audio सुन्ने परीक्षा', '#/listening', '🎧', 'listening'],
   ['Listening, step by step', 'slow normal once only ladder exam tcf audio easy listening practice sunne सुन्ने परीक्षा', '#/ladder', '🎧', 'listening'],
   ['The French of the exam', 'instructions consignes screen buttons suivant valider question words examiner writing task what do they ask understand exam tcf nirdeshan निर्देशन परीक्षा', '#/examfr', '📝', 'reading'],
+  ['Words you almost know', 'cognates english words look alike same similar guess meaning unknown word ending tion ment vocabulary false friends faux amis अङ्ग्रेजी शब्द', '#/almost', '🔑', 'reading'],
   ['Better sentences', 'join sentences linking words connectors connecteurs mots de liaison longer complex rephrase paraphrase own words reformuler task 3 synonyms copy writing jodne जोड्ने वाक्य लेख्ने परीक्षा', '#/join', '🔗', 'writing'],
   ['What NCLC 5 means', 'level levels clb nclc 5 7 b1 b2 can do goal what do i need to know tick list checklist स्तर लक्ष्य परीक्षा', '#/cando', '🎯', 'mock'],
   ['My texts', 'my saved writing old texts all history mero lekh मेरो लेख', '#/mytexts', '✉️', 'writing'],
@@ -100,6 +101,7 @@ function appItems() {
   (C.v2.scenes?.scenes || []).forEach(s => add(s.title, s.where + ' ' + s.lines.map(l => `${l.fr} ${l.en}`).join(' '), '#/scene/' + s.id, '💬', 'listening', 'Scene', s.after));
   (C.v2.ladder?.climbs || []).forEach(c => add(c.title, c.fr + ' ' + c.words.map(w => w.join(' ')).join(' '), '#/ladder/' + c.id, '🎧', 'listening', 'Listening, step by step', c.after));
   (C.v2.examfr?.lessons || []).forEach(l => add(l.title, `${l.fr} ${l.tip} ` + l.parts.flatMap(p => p.rows.map(r => r.join(' '))).join(' '), '#/examfr/' + l.id, '📝', 'reading', 'The French of the exam'));
+  (C.v2.almost?.lessons || []).forEach(l => add(l.title, `${l.en} ${l.fr} ${l.tip} ` + l.words.map(w => w.join(' ')).join(' ') + ' ' + l.ask.map(q => q.k === 'n' ? q.q.replace(/[[\]]/g, '') + ' ' + q.ch[0] : q.ch[0]).join(' '), '#/almost/' + l.id, '🔑', 'reading', 'Words you almost know', l.after));
   (C.v2.join?.parts || []).flatMap(p => p.items).forEach(x => add(x.title, `${x.fr} ${x.two.join(' ')} ${x.one.replace(/\*/g, '')} ${x.en} ${x.why}`, '#/join/' + x.id, '🔗', 'writing', 'Better sentences'));
   (C.v2.repair?.groups || []).flatMap(g => g.items).forEach(x => add(x.title, `${x.fr} ${x.wrong} ${x.right} ${x.en} ${x.why}`, '#/repair/' + x.id, '✏️', 'writing', 'Typical mistakes'));
   (C.v2.firstear?.sets || []).forEach(s => add(s.title, s.q.map(q => `${q.ask || ''} ${q.s[0]} ${C.v2.firstear.en[q.s[0]] || ''}`).join(' '), '#/firstear/' + s.id, '🎧', 'listening', 'The first listening questions', s.after));
