@@ -82,14 +82,12 @@ export function put(key, value) {
   return ok;
 }
 
-let syncTimer = null;
 // true = everything is stored on this device
 export function save() {
   state.updatedAt = Date.now();
   const ok = put(KEY, JSON.stringify(state));
   listeners.forEach(fn => fn());
-  clearTimeout(syncTimer);
-  syncTimer = setTimeout(() => pushRemote().catch(() => {}), 2500);
+  changed();
   return ok;
 }
 // A text the learner has finished. All of them are kept. Call save() after it, and remove the draft only when save() says true.
@@ -211,11 +209,17 @@ export async function initSync() {
   try {
     const { m, auth } = await fb();
     m.onAuthStateChanged(auth, async user => {
+      if (user?.uid !== sync.user?.uid) { takeNew(true); known = ''; }
       sync.user = user ? { email: user.email, uid: user.uid } : null;
       setStatus(user ? 'signed-in' : 'signed-out');
-      if (user) await pullRemote();
+      if (user) await syncNow();
     });
-    addEventListener('online', () => pushRemote().catch(() => {}));
+    // By itself, without a button: when you come back to the app, when the internet is back, when you leave it with something new, and now and then while it is open.
+    const back = () => { if (document.visibilityState !== 'hidden' && (dirty || Date.now() - lastRun > 5000)) syncNow(); }, leave = () => { if (dirty) syncNow(); };
+    document.addEventListener('visibilitychange', () => (document.visibilityState === 'hidden' ? leave() : back()));
+    addEventListener('focus', back); addEventListener('pageshow', e => { if (e.persisted) back(); }); addEventListener('pagehide', leave);
+    addEventListener('online', () => syncNow()); addEventListener('offline', () => { if (sync.user) setStatus('offline'); });
+    setInterval(() => { if (document.visibilityState !== 'hidden') back(); }, 300000);
   } catch (e) { console.warn(e); setStatus('error'); }
 }
 
@@ -227,20 +231,49 @@ export async function signIn(email, pass, create) {
 export async function signOutUser() { const { m, auth } = await fb(); await m.signOut(auth); }
 export async function resetPassword(email) { const { m, auth } = await fb(); await m.sendPasswordResetEmail(auth, email); }
 
-export async function pullRemote() {
-  if (!sync.user) return;
-  const { m, db } = await fb();
-  setStatus('syncing');
-  try {
-    const snap = await m.getDoc(m.doc(db, 'users', sync.user.uid));
-    if (snap.exists()) {
-      const remote = JSON.parse(snap.data().state);
-      state = oneSpeed(merge(state, remote));
-      put(KEY, JSON.stringify(state));
-      listeners.forEach(fn => fn());
-    }
-    await pushRemote(true);
-  } catch (e) { console.warn(e); setStatus(navigator.onLine ? 'error' : 'offline'); }
+// ---------- Two devices, one progress ----------
+// One sync always does the same three things: read what the account has, join it with what is here (merge() drops nothing), and write only when the account
+// lacks something. So a device with old progress can never write it over newer progress.
+// What came from another device goes into the page only at a quiet moment (setCalm in js/app.js): never into a lesson, a test or a text that is open.
+let dirty = false, timer = null, running = null, again = false, lastRun = 0, tries = 0;
+let known = '';                                            // the text of the account that this device has already joined
+let waiting = null;                                        // progress of another device that still has to go into this one
+let calm = () => true, taken = () => { }, fresh = () => { };
+export const setCalm = (isCalm, onTaken, onFresh) => { calm = isCalm; taken = onTaken; fresh = onFresh; };
+const PAUSE = 2500, APART = 15000;                         // after a change, and between two syncs while you work
+function syncIn(ms) { clearTimeout(timer); timer = setTimeout(() => syncNow(), ms); }
+function changed() { dirty = true; if (sync.user) syncIn(Math.max(PAUSE, APART - (Date.now() - lastRun))); }
+// Puts waiting progress into this device. True when there was some.
+export function takeNew(now = false) {
+  if (!waiting || !(now || calm())) return false;
+  state = oneSpeed(merge(state, waiting)); waiting = null; put(KEY, JSON.stringify(state)); listeners.forEach(fn => fn()); fresh(); return true;
+}
+// The same work? The order of the keys, the time and a running test don't count.
+const NOT = new Set(['updatedAt', 'activeMock']);
+function same(a, b, top = true) {
+  if (a === b) return true; if (!a || !b || typeof a !== 'object' || typeof b !== 'object' || Array.isArray(a) !== Array.isArray(b)) return (a ?? null) === (b ?? null);
+  for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) if (!(top && NOT.has(k)) && !same(a[k], b[k], false)) return false;
+  return true;
+}
+const inTime = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('no answer')), ms))]);      // a phone that slept may never get one
+async function once() {
+  const { m, db } = await fb(), ref = m.doc(db, 'users', sync.user.uid), snap = await m.getDoc(ref), text = snap.exists() ? snap.data().state : '';
+  if (text && text !== known) { const s = JSON.parse(text); waiting = waiting ? merge(s, waiting) : s; }      // unreadable: stop here, never write over it
+  const at = state.updatedAt, { json, left } = forCloud(waiting ? merge(state, waiting) : state); sync.onlyHere = left;
+  if (!text || !same(JSON.parse(json), JSON.parse(text))) { await m.setDoc(ref, { state: json, updatedAt: Math.max(at || 0, waiting?.updatedAt || 0) }); known = json; } else known = text;
+  if (state.updatedAt === at) dirty = false;
+}
+export function syncNow() {
+  if (!sync.user) return Promise.resolve();
+  if (!navigator.onLine) { setStatus('offline'); return Promise.resolve(); }
+  if (running) { again = true; return running; }
+  clearTimeout(timer); setStatus('syncing');
+  return running = (async () => {
+    try { do { again = false; lastRun = Date.now(); await inTime(once(), 25000); } while (again && dirty); tries = 0; sync.lastSync = new Date(); setStatus('synced'); }
+    catch (e) { console.warn(e); setStatus(navigator.onLine ? 'error' : 'offline'); if (navigator.onLine && tries < 5) syncIn(20000 * 2 ** tries++); }
+    finally { running = null; again = false; if (dirty && sync.status === 'synced') syncIn(APART); }
+    if (takeNew()) taken();
+  })();
 }
 
 // The account takes one document of 1 MB at most. When everything is bigger than that, the oldest texts stay on this device only (merge() keeps the texts of both sides,
@@ -251,15 +284,4 @@ export function forCloud(s, max = CLOUD) {
   let left = 0; for (const w of s.writings) { if (over <= 0) break; over -= bytes(JSON.stringify(w)) + 1; left++; }
   const c = { ...s, writings: s.writings.slice(left) }; if (over > 0) c.rounds = Object.fromEntries(Object.entries(s.rounds).sort((a, b) => b[1].at - a[1].at).slice(0, 300));
   return { json: JSON.stringify(c), left };
-}
-export async function pushRemote(force) {
-  if (!sync.user || !navigator.onLine) { if (sync.user) setStatus('offline'); return; }
-  const { m, db } = await fb();
-  setStatus('syncing');
-  try {
-    const { json, left } = forCloud(state); sync.onlyHere = left;
-    await m.setDoc(m.doc(db, 'users', sync.user.uid), { state: json, updatedAt: state.updatedAt });
-    sync.lastSync = new Date();
-    setStatus('synced');
-  } catch (e) { console.warn(e); setStatus('error'); }
 }

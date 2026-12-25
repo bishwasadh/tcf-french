@@ -1,5 +1,5 @@
 {
-"v": "5.88.0",
+"v": "5.89.0",
 "f": {
 "charts.css": "95f01ebe8706",
 "data/credits.html": "ea8422b45634",
@@ -90,7 +90,7 @@
 "index.html": "fbb108f805eb",
 "js/about.js": "eccab87eecb7",
 "js/aloud.js": "3d3a1532b0b2",
-"js/app.js": "110d81819236",
+"js/app.js": "07c6a383deb5",
 "js/art-cards.js": "7668bd4279e5",
 "js/art-more.js": "145253117731",
 "js/art-talk.js": "7b677a9e9b05",
@@ -152,7 +152,7 @@
 "js/social.js": "8427a54c66c1",
 "js/sounds-like.js": "9d3ec2c0360f",
 "js/speech.js": "5e61b9d08dfb",
-"js/store.js": "c79fc15ffba0",
+"js/store.js": "32f0b492f338",
 "js/stories.js": "aed88944b2db",
 "js/talks.js": "d8fb09d75e7f",
 "js/tap.js": "f33c0fea4af1",
