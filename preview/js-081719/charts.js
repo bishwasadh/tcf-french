@@ -126,7 +126,7 @@ function marked(w) {   // colours the part that has the sound; the article in fr
   const at = w.fr.lastIndexOf(' ') + 1; const i = w.fr.indexOf(w.part, at); if (i < 0) return esc(w.fr);
   return `${esc(w.fr.slice(0, i))}<mark>${esc(w.part)}</mark>${esc(w.fr.slice(i + w.part.length))}`;
 }
-const wordBtn = (w, n) => `<button class="cword" data-word="${n}">${(t => (t ? `<span class="thumb">${t}</span>` : ''))(wordThumb({ fr: w.fr, en: w.en }))}<span><b lang="fr">${marked(w)}</b> <span class="cmean">${esc(w.en)}</span>${say(w)}</span>${icon('sound')}</button>`;
+const wordBtn = (w, n) => `<button class="cword" data-word="${n}">${(t => (t ? `<span class="thumb">${t}<i>${icon('sound')}</i></span>` : icon('sound')))(wordThumb({ fr: w.fr, en: w.en }))}<span><b lang="fr">${marked(w)}</b> <span class="cmean">${esc(w.en)}</span>${say(w)}</span></button>`;
 const PREF = 'tcf-preview-charts'; const pref = (() => { try { return JSON.parse(localStorage.getItem(PREF)) || {}; } catch { return {}; } })();
 const setPref = (k, v) => { pref[k] = v; try { localStorage.setItem(PREF, JSON.stringify(pref)); } catch { } };
 

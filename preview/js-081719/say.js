@@ -9,10 +9,11 @@ import { canHear, hearReady } from './hear.js';
 import { lookup, sayText } from './tap.js';
 
 const phon = w => C.v2.phon?.w?.[w] || null;
-const nep = fr => C.v2.phon?.t?.[fr] || phon(fr.toLowerCase())?.[1] || '';
+const nep = (fr, own) => C.v2.phon?.t?.[fr] || phon(fr.toLowerCase())?.[1] || nepBy(fr, own);
 // pron = the hand-written English style, if there is one. Settings: both (default) / en / ne.
-export function pronHtml(fr, pron) {
-  const m = state.settings.pron || 'both'; const en = pron || phon(String(fr).toLowerCase())?.[0] || byWord(String(fr)); const ne = nep(fr);
+// own = the learner wrote a part of it: a word the app does not know, like a name, stays as it is.
+export function pronHtml(fr, pron, own = false) {
+  const m = state.settings.pron || 'both'; const en = pron || phon(String(fr).toLowerCase())?.[0] || byWord(String(fr), own); const ne = nep(String(fr), own);
   return `<div class="pron">${m !== 'ne' || !ne ? (en ? `<span>${esc(en)}</span>` : '') : ''}${m !== 'en' && ne ? `<span lang="ne">${esc(ne)}</span>` : ''}</div>`;
 }
 // In Québec, t and d change before the sounds "ee" and "ü": tu = tsü, midi = mee-DZEE. Shown on the card of a new word, unless the voice is set to France.
@@ -61,10 +62,20 @@ const APART = /^(?:(?:nous|vous|ils|elles|un|on) (?:à|au|aux|en)|(?:ils|elles) 
 const linked = (w, next) => /^[aeiouyhàâéèêëîïôûœ]/.test(next) && !ALONE.test(next) && !APART.test(`${w} ${next}`);
 const beside = (w, was, next) => (w === 'tous' && /^(les|ces|mes|tes|ses|nos|vos|leurs)$/.test(next) ? 'too' : w === 'plus' && was === 'en' ? 'plüs' : /^(dix-)?neuf$/.test(w) && /^(heures|ans)$/.test(next) ? (w === 'neuf' ? 'nuhv' : 'deez-NUHV')
   : (w === 'six' || w === 'dix') && linked(w, next) ? (w === 'six' ? 'seez' : 'deez') : (w === 'six' || w === 'dix') && /^[bcdfgjklmnpqrstvwxz]/.test(next) ? (w === 'six' ? 'see' : 'dee') : '');
-const byWord = fr => {
-  const raw = fr.toLowerCase().split(/\s+/).filter(w => /\p{L}/u.test(w)); const p = tokens(fr.toLowerCase()).map((w, i, T) => { const next = raw[i].endsWith(w) ? T[i + 1] || '' : ''; const x = beside(w, T[i - 1], next) || wordEn(w); return x && (x.includes('-') ? x : x.toLowerCase()) + (LINK[w] && !(w === 'plus' && T[i - 1] === 'en') && linked(w, next) ? LINK[w] : ''); });
+const tie = w => LINK[w] || LINK[w.replace(/^(?:j|n|d|l|qu|s|m|t|c)['’]/, '')];     // c'est un, d'un ami, j'en ai
+const byWord = (fr, own) => {
+  const raw = fr.toLowerCase().split(/\s+/).filter(w => /\p{L}/u.test(w)); const p = tokens(fr.toLowerCase()).map((w, i, T) => { const next = raw[i].endsWith(w) ? T[i + 1] || '' : ''; const x = beside(w, T[i - 1], next) || wordEn(w) || (own ? w : null); return x && (x.includes('-') ? x : x.toLowerCase()) + (tie(w) && !(w === 'plus' && T[i - 1] === 'en') && linked(w, next) ? tie(w) : ''); });
   return p.length && p.every(Boolean) ? p.join(' ') : '';
 };
+// The same in Devanagari, for a sentence that has no line of its own. Like tools/phon_join.py.
+const SIGN = { 'अ': '', 'आ': 'ा', 'इ': 'ि', 'ई': 'ी', 'उ': 'ु', 'ऊ': 'ू', 'ए': 'े', 'ऐ': 'ै', 'ओ': 'ो', 'औ': 'ौ' }, HALF = '्', FIRST = { j: 'झ़', n: 'न', d: 'द', l: 'ल', qu: 'क', s: 'स', m: 'म', t: 'त', c: 'स' }, TIE = { z: 'ज़' + HALF, n: 'न' + HALF, t: 'त' + HALF };
+const BESIDE = { too: 'तु', 'plüs': 'प्ल्युस्', nuhv: 'नभ्', 'deez-NUHV': 'दिज़्नभ्', seez: 'सिज़्', deez: 'दिज़्', see: 'सि', dee: 'दि' };
+const wordNe = w => { const m = /^(j|n|d|l|qu|s|m|t|c)['’](.+)$/.exec(w), x = m && phon(m[2])?.[1]; return phon(w)?.[1] || (x ? FIRST[m[1]] + (x[0] in SIGN ? SIGN[x[0]] + x.slice(1) : HALF + x) : ''); };
+function nepBy(fr, own) {
+  const raw = fr.toLowerCase().split(/\s+/).filter(w => /\p{L}/u.test(w)), T = tokens(fr.toLowerCase()); if (T.length < 2) return '';
+  const p = T.map((w, i) => { const next = raw[i].endsWith(w) ? T[i + 1] || '' : '', x = BESIDE[beside(w, T[i - 1], next)] || wordNe(w) || (own ? w : ''); return x && x + (tie(w) && !(w === 'plus' && T[i - 1] === 'en') && linked(w, next) ? TIE[tie(w)] : ''); });
+  return p.every(Boolean) ? p.join(' ') : '';
+}
 export function wordByWord(fr) {
   const t = tokens(fr); if (t.length < 2) return '';
   return `<details class="wbw"><summary>Word by word</summary><div>${t.map(w => { const L = lookup(w); return `<button data-w="${esc(w)}"><b lang="fr">${esc(w)}</b><span>${esc((L.en || '').split(/[,(;]/)[0].trim() || '–')}</span></button>`; }).join('')}</div></details>`;

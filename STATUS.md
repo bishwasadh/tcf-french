@@ -10,6 +10,16 @@
 - **Profile:** settings are short lines in three groups (Learning, Look, Sound). Nothing was taken out. Tick boxes have the app's own look.
 - New test: `tools/tests/fast/rounds.mjs` goes through all five rounds to the last page. It found a crash that was only in the new last page, before release.
 
+## v5.36.0 (2026-12-25): listening as long as in the exam
+- **Why:** the 336 practice recordings have 24 words on average and 49 at most, about 20 seconds. In the exam the last ones run for more than a minute. Someone who trains only with short ones is surprised on the day. Until now only Mock test 5 had long ones.
+- **"Long recordings"** (`js/recordings.js`, `#/recordings`): 20 recordings, 8 at B1 (about 40 seconds), 8 at B2 (about one minute), 4 at C1 (about 75 seconds): voicemails, announcements, calls, interviews, radio columns, a lecture. All written for this app.
+- **Step by step:** six words, then the same recording three times with one question each: the main idea (as often as you like), a detail (once more), then one time only with the question after it. Or **like in the exam**: it plays once, then three questions come. After an answer every choice says why, and the sentences that prove it can be tapped and heard again. At the end the whole text, French and English.
+- A wrong answer goes to the mistake notebook as an ordinary listening question (`rec` in `js/content.js` says which recording it belongs to; `clipsOf` in `js/speech.js` finds its voice clips by that).
+- In the exam stage the daily plan offers one after the "step by step" sets are done. Library > Listen and read, the search, and the B1 and B2 listening questions lead there. Nothing is closed.
+- `man: 1` on a recording = the first person is a man (`js/onair.js`).
+- "Talk about yourself": the examiner says the question in a speech bubble instead of three lines of very big letters.
+- Source `tools/hear-src.txt`, then `tools/build_hear.py`. It checks the length for each level and that the longest answer is not the right one more often than by chance. No French teacher has read them yet. Test: `tools/tests/fast/recordings.mjs`.
+
 ## v5.35.0 (2026-12-25): talk about yourself, speaking task 1
 - **Why:** the speaking exam starts with about two minutes of questions about the learner, without time to prepare. The questions are easy to guess, so the answers can be ready. The app had one model text and 15 phrases for it, and nothing that led from a first sentence to an own answer.
 - **"Talk about yourself"** (`js/about.js`, `#/about`): 12 topics (who you are, family, work and studies, food, a normal day, learning French, free time, where you live, life in Canada, last weekend, a trip, plans). One topic, about 10 minutes: three ways the examiner may ask, two questions by ear ("What does the examiner want to know?"), six sentences and one longer one where the learner taps what is true, the whole answer to hear and change, the same sentences without reading, then the examiner asks, with two questions that often follow.

@@ -1,6 +1,6 @@
 // Drills: le/la gender, verbs × 4 tenses, numbers (generated here), hard sounds (minimal pairs), linking words.
 import { thumb, picture, wordArt, wordPicture, tintOf } from './art.js';
-import { art, finTop, voiceMsg } from './social.js';
+import { finTop, voiceMsg } from './social.js';
 import { host, teacher } from './host.js';
 import { ding } from './ding.js';
 import { state, save, today, bump } from './store.js';
@@ -155,7 +155,7 @@ export function screenDrill(kind, opt) {
   const rate = () => state.settings.rate;
   const draw = () => {
     if (i >= qs.length) {
-      render(D.short, `<section class="fin">${finTop({ picture: art(...FACE[kind]), right, of: qs.length, title: right === qs.length ? 'All right!' : `${right} of ${qs.length} right`, text: right === qs.length ? 'Parfait !' : right >= qs.length * .7 ? 'Bien joué ! The ones you missed come back more often.' : 'The ones you missed come back more often, so it gets easier.' })}</section>
+      render(D.short, `<section class="fin">${finTop({ picture: `<span class="thumb">${thumb(...FACE[kind])}</span>`, right, of: qs.length, title: right === qs.length ? 'All right!' : `${right} of ${qs.length} right`, text: right === qs.length ? 'Parfait !' : right >= qs.length * .7 ? 'Bien joué ! The ones you missed come back more often.' : 'The ones you missed come back more often, so it gets easier.' })}</section>
         <div class="navrow"><a class="btn grow" href="#/drills">All drills</a><button class="primary grow" id="again">Another round</button></div>`, { back: '#/drills', tab: 'practice' });
       $('#again').onclick = () => { qs = D.make(opt); i = 0; right = 0; draw(); };
       return;

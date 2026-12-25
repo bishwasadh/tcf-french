@@ -87,6 +87,13 @@ if d:
         if len(x['ask']) != 3 or len(x['lines']) != 7 or len(x['more']) != 2 or not x['want']: problems.append(f'about {x["id"]}: questions or sentences are missing')
         for l in x['lines']:
             if any(f'{{{k + 1}}}' not in l[t] for t in ('fr', 'en') for k in range(len(l['s']))) or not all(3 <= len(s) <= 6 and all(len(o) == 2 and all(o) for o in s) for s in l['s']): problems.append(f'about {x["id"]}: {l["goal"]}: gaps or choices are wrong')
+d = load('recordings.json')
+if d:
+    count('long recordings', d['items'], 20); ids(d['items'], 'recordings')
+    for x in d['items']:
+        if len(x['lines']) != len(x['en']) or len(x['words']) != 6 or len(x['q']) != 3: problems.append(f'recordings {x["id"]}: lines, words or questions are missing')
+        for q in x['q']:
+            if not q['ev'] or not all(0 <= e < len(x['lines']) for e in q['ev']) or len(set(q['ch'])) != 4 or not (len(q['ch']) == len(q['en']) == len(q['why']) == 4) or not 0 <= q['a'] < 4: problems.append(f'recordings {q["id"]}: proof, answers or reasons are wrong')
 d = load('core-words.json')
 if d:
     count('words for NCLC 5', d['words'], 960); ids(d['words'], 'core')

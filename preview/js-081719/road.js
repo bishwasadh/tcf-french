@@ -16,7 +16,7 @@ import { trickyDone } from './tricky.js';
 import { middleLessons, middleParts } from './middle.js';
 
 export const DAY = 3;                                     // stops that make a full day
-const KIND = { lesson: ['letters', 'Lesson, about 8 min'], words: ['cards', 'Your words, about 5 min'], build: ['pieces', 'Build sentences, 6 min'], scene: ['talk', 'A real scene, 6 min'], text: ['pen', 'Your own text, 5 min'], pairs: ['ear', 'Hear the difference, 3 min'], chart: ['sound', 'Hear a letter, tap it, 4 min'], tricky: ['loop', 'Daily drill, about 2 min'], listen: ['head', 'Listen in three steps, 5 min'], grammar: ['rule', 'Grammar, 6 min'], ask: ['mic', 'Ask out loud, 4 min'] };
+const KIND = { lesson: ['letters', 'Lesson, about 8 min'], words: ['cards', 'Your words, about 5 min'], build: ['pieces', 'Build sentences, 6 min'], scene: ['talk', 'A real scene, 6 min'], text: ['pen', 'Your own text, 5 min'], about: ['person', 'Your own answer, 10 min'], pairs: ['ear', 'Hear the difference, 3 min'], chart: ['sound', 'Hear a letter, tap it, 4 min'], tricky: ['loop', 'Daily drill, about 2 min'], listen: ['head', 'Listen in three steps, 5 min'], grammar: ['rule', 'Grammar, 6 min'], ask: ['mic', 'Ask out loud, 4 min'] };
 const UNIT = l => l.unit.replace(/^\d+\. /, '');
 
 // ---------- The order ----------
@@ -32,6 +32,7 @@ export function allStops() {
     for (const c of C.v2.ladder?.climbs || []) if (c.after === l.id) add('listen', c.id, c.title, '#/ladder/' + c.id, state.zero[c.id]?.date, l);
     for (const s of C.v2.scenes?.scenes || []) if (s.after === l.id) add('scene', s.id, s.title, '#/scene/' + s.id, state.scenes[s.id]?.date, l);
     for (const a of C.v2.ask?.sets || []) if (a.after === l.id) add('ask', a.id, a.title, '#/ask/' + a.id, roundsOf('ask').filter(r => r.id === a.id).pop()?.date, l);
+    for (const a of C.v2.about?.topics || []) if (a.after === l.id) add('about', a.id, a.title_en, '#/about/' + a.id, state.zero[a.id]?.date, l);
     for (const t of C.v2['first-texts']?.texts || []) if (t.after === l.id) add('text', t.id, t.title, '#/firsttext/' + t.id, texts[t.id], l);
   }
   return out;
