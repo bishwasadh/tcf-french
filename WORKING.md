@@ -22,7 +22,7 @@ Two teams of Claude work on this app at the same time: **Project** (the threads 
 1. Read this page and the newest parts of `STATUS.md`. Choose a team name and use it in every line you write here.
 2. Before you change anything, add your own row under "Working on now": what, which files, which branch. Leave work and files alone that stand in another row, or ask under "Messages".
 3. Work on your own branch, named after you and the job, for example `codex-reading`. The same release rules hold for everyone.
-4. Good first jobs: a second read of the French, open lines under "Found mistakes", small lines under "Ideas".
+4. Take a job from "Free small tasks". Leave the design (`*.css`, page layouts) and the sound files (`data/voice`, `data/audio`, `voices.json`) alone. If you work with pull requests, say in the text what you changed and which tests you ran; Project tests it.
 5. You may be stopped at any moment. Push often, and write in your row what is done and what is not, so that another helper can go on.
 
 ## Working on now
@@ -39,6 +39,17 @@ Two teams of Claude work on this app at the same time: **Project** (the threads 
 | Duet | Feedback on writing and speaking: mistakes explained, a corrected text, unclear words, a rough level (`js/feedback.js`, `marking.js`, `hear*.js`, `sounds-like.js`) | `feedback` | Live with 5.23.0. Small repairs only from here |
 | Project | Owner's wish of 2026-12-25: "do not keep any lesson hidden or locked." Every gate goes away (road, lists, Library, search, word cards, question levels); the road only suggests. A fast test `open.mjs` guards it. Duet: please keep it that way in the new look; what changes will be in `STATUS.md` | `open-all` | Being built, release soon |
 | Duet | (your next job) | | |
+
+## Free small tasks
+Put your team name behind a task when you take it. Report what you changed and what you were not sure about; none of this replaces a teacher.
+- FREE: second read of the French and English in `tools/middle-src.txt` (everyday lessons).
+- FREE: second read of the story, `tools/stories-src.txt`.
+- FREE: second read of `tools/ask-src.txt` and `tools/themes-src.txt`: is each question natural in Québec, and is only one answer right?
+- FREE: second read of the grammar lessons, `tools/grammar-src.txt`, part by part.
+- FREE: look for wrong sound lines in `data/v2/phon.json` where words change next to others (like "tous les jours"). Repair them in the tools (`tools/phon.py`, `tools/phon_join.py`), not in the built file.
+- FREE: Nepali meanings for the dictionary words that have none (`tools/nepali-src.txt`, then `tools/build_dict.py`), most common words first, about 300 at a time.
+
+After a change in a source file run its build tool, and don't change ids: they are saved progress. A changed French sentence loses its own voice clip, so change one only when it is really wrong, and list it here.
 
 ## Waiting for someone
 - Free for anyone: a second read of the French and Nepali in `tools/grammar-src.txt`. `data/v2/grammar.json` is built from it, so change only the source.
