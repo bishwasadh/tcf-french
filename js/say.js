@@ -4,6 +4,8 @@ import { C } from './content.js';
 import { speak, stop, hasTeachers, listen, srAvailable, isStandalone, isIOS, safariUrl, similarity, norm, setPace, atPace, isSounding, inRow, respeak, lastHeard } from './speech.js';
 import { $, esc } from './ui.js';
 import * as REC from './recorder.js';
+import { sentencePanel } from './feedback.js';
+import { canHear, hearReady } from './hear.js';
 import { lookup, sayText } from './tap.js';
 
 const phon = w => C.v2.phon?.w?.[w] || null;
@@ -67,24 +69,28 @@ export function understood(heard, it) {
   return heard.some(h => similarity(h, t) >= .8 || soundOf(h) === soundOf(t) || (it.en && norm(h) === norm(it.en.split('(')[0])));
 }
 
-// The panel: record yourself, play yourself next to the model, or see what the phone hears. No score.
+// The panel: record yourself, play yourself next to the model, and see which words were clear (js/feedback.js). No score.
+// Without the speech checker on the device, the browser's own recognition can say what it hears, where the browser has one.
 export function speakPanel(box, it, { slow = .8 } = {}) {
-  let rec = null, url = null, busy = '', msg = '', timer; const model = () => speak(it.say || sayText(it.fr), { rate: slow });
+  let rec = null, url = null, blob = null, own = false, busy = '', msg = '', timer; const model = () => speak(it.say || sayText(it.fr), { rate: slow });
   const me = () => new Promise(r => { const a = atPace(new Audio(url)); a.onended = r; a.onerror = r; a.play().catch(r); });
   const micNote = isIOS && isStandalone ? ` <a href="${esc(safariUrl())}">Open in Safari</a> to use the microphone.` : '';
+  box.innerHTML = '<div></div><div></div>'; const [ctl, chk] = box.children, can = canHear && !it.say && /\p{L}{2}/u.test(it.fr);
+  const check = () => sentencePanel(chk, { blob, target: sayText(it.fr) });
   const draw = () => {
     if (!box.isConnected) return;
-    box.innerHTML = `<div class="sayit">${REC.canRecord ? `<button id="sRec" class="${rec ? 'live' : ''}">${rec ? '■ Stop' : `🎤 ${url ? 'Record again' : 'Record me'}`}</button>` : ''}
-      ${srAvailable && !it.say ? `<button id="sHear" ${rec || busy ? 'disabled' : ''}>${busy === 'hear' ? 'Listening…' : '👂 What does it hear?'}</button>` : ''}
-      ${url && !rec ? `<button id="sMe">▶ Me</button><button id="sBoth">▶ Me, then the model</button>` : ''}</div>
+    ctl.innerHTML = `<div class="sayit">${REC.canRecord ? `<button id="sRec" class="${rec ? 'live' : ''}">${rec ? '■ Stop' : `🎤 ${url ? 'Record again' : 'Record me'}`}</button>` : ''}
+      ${srAvailable && !it.say && !own ? `<button id="sHear" ${rec || busy ? 'disabled' : ''}>${busy === 'hear' ? 'Listening…' : '👂 What does it hear?'}</button>` : ''}
+      ${url && !rec ? `<button id="sMe">▶ Me</button><button id="sBoth">▶ Me, then the model</button>${can && !own ? '<button id="sWhich">👂 Which words were clear?</button>' : ''}` : ''}</div>
       ${msg ? `<div class="saymsg" role="status">${msg}</div>` : ''}${!REC.canRecord && !srAvailable ? `<p class="small muted">This browser can't use the microphone here.${micNote} You can still say it out loud.</p>` : ''}`;
     const on = (id, f) => { const b = box.querySelector(id); if (b) b.onclick = f; };
     on('#sRec', async () => {
-      if (rec) { clearTimeout(timer); const r = await rec.stop(); rec = null; if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(r.blob); msg = ''; draw(); await me(); await model(); return; }
-      stop(); msg = '';
+      if (rec) { clearTimeout(timer); const r = await rec.stop(); rec = null; if (url) URL.revokeObjectURL(url); blob = r.blob; url = URL.createObjectURL(blob); msg = ''; draw(); if (can && own) check(); await me(); await model(); return; }
+      stop(); msg = ''; chk.innerHTML = '';
       try { rec = await REC.start(); timer = setTimeout(() => box.querySelector('#sRec')?.click(), 7000); } catch (e) { msg = (e.name === 'NotAllowedError' ? 'The microphone is blocked for this site.' : 'The microphone did not start.') + micNote; rec = null; }
       draw();
     });
+    on('#sWhich', async () => { stop(); own = true; draw(); await check(); own = await hearReady(); draw(); });
     on('#sMe', () => { stop(); me(); });
     on('#sBoth', async () => { stop(); await me(); await model(); });
     on('#sHear', async () => {
@@ -94,6 +100,6 @@ export function speakPanel(box, it, { slow = .8 } = {}) {
       busy = ''; draw();
     });
   };
-  draw();
+  draw(); if (can) hearReady().then(r => { if (r) { own = true; if (!rec && !busy) draw(); } });
   return () => { clearTimeout(timer); if (rec) rec.stop().catch(() => { }); if (url) URL.revokeObjectURL(url); };
 }
