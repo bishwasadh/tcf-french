@@ -2,6 +2,17 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.30.0 (2026-12-25): write it step by step
+- "Write step by step" (`js/write.js`, `#/write`, on the Writing page): 12 guided texts, four for each writing task of the exam. The task with a list of what the reader must find, six phrases, five short questions with the reason, the plan in the right order, then your own text one small part at a time: what to write, the start of a sentence to tap, and how the example says it. At the end the whole text, the number of words, "Check my text" and the whole example. "Write now" skips the phrases; nothing is closed.
+- What you write waits on the phone until it is saved (`draft-wr01`...). Finished texts are in `state.writings` like all others, progress is in `state.zero` under the id of the text.
+- Source `tools/write-src.txt`, then `tools/build_write.py`: it checks that every example keeps to the number of words of its task, and that the length of an answer gives nothing away. People and places in the texts are invented. No French teacher has read them yet.
+- In the plan for the exam months the writing of the day is the next guided text, as long as there are new ones.
+- New fact on two pages: one text that is too short, too long, missing or about something else can put the whole writing part below A1 (description of the test by the Université de Sherbrooke, a test centre).
+- Sound lines for 1,194 words of the dictionary that had none (`tools/phon_rules.py`, French spelling rules; the same as the old tool for 95 of 100 words it was tried on), so every word of "Long texts" has one now. 54 more words with a meaning.
+- Repaired: "2 big mistakes" over a list of three. The number now counts what the list shows. Test: `tools/tests/fast/feedback.mjs`.
+- Repaired: the new letters (Figtree) were not in the offline list of 5.29.0, so without internet the app fell back to other letters.
+- Tests: `tools/tests/fast/write.mjs` writes all 12 texts from the first page to the last.
+
 ## v5.29.0 (2026-12-25): the new look, Social
 The owner picked it from four designs, then asked for more pictures and colour, and "very premium looking animations, all of them with the code, for everything".
 - **Nothing was taken out.** Every page keeps its address, every saved key its name. `kept.mjs`, `open.mjs` and `screens.mjs` (83 addresses, 6 states) compare with the version before.

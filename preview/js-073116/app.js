@@ -39,9 +39,11 @@ import { turnPage, streakUp, swapLook } from './motion.js';
 import { picture, stopPicture, wordCard } from './art.js';
 import { art, nums, wordWall, wireWall } from './social.js';
 import { stage, fromZero, zeroLessons, zeroDone, nextZero, a1Done, NEED, practicePool } from './path.js';
+import { airHtml, airLine, airOn } from './onair.js';
+import { paperHtml } from './papers.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.28.0';
+const VERSION = '5.29.0';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -248,7 +250,7 @@ function screenWords(only) {
           ${w.ex ? `<div style="text-align:left;margin-top:6px"><button class="ghost" data-say="${esc(w.ex)}">🔊</button> <i lang="fr" class="tapfr">${esc(w.ex)}</i><div class="muted small">${esc(w.exEn)}</div></div>` : ''}
           <div style="text-align:left">${wordExtras(w)}</div>` : ''}
       </div>
-      ${shown ? rates : `<button class="primary wide" id="show">Show answer</button>`}<p class="small muted center keys" style="margin:8px 0 0">On a computer: Space = show · 1 2 3 4 = rate · P = play</p>
+      ${shown ? rates : `<button class="primary wide" id="show">Show answer</button>`}<p class="small muted center keys">On a computer: Space = show · 1 2 3 4 = rate · P = play</p>
       <p class="small muted center" style="margin-top:12px">${totalKnown} words learned so far · <a href="#/wordlist">browse</a></p>`, { back: '#/practice', tab: 'practice' });
     view.querySelectorAll('[data-say]').forEach(b => b.onclick = () => speak(b.dataset.say, { rate: state.settings.rate }));
     wireExtras(view, state.settings.rate, w);
@@ -387,7 +389,7 @@ function practiceItem(item, { title, back, onNext, note = '' }) {
   // How the recording is heard: slow, normal, or once only (then the question comes after it, like in the exam). The choice is kept.
   let hear = isL && HEAR.some(h => h[0] === state.settings.hear) ? state.settings.hear : 'normal', heard = false; const once = () => isL && hear === 'once' && !answered;
   const speedOf = () => (hear === 'slow' ? SLOW_STEP : 1) * (hasExamVoices(item) ? 1 : .9);
-  const tip = tipCard(item.tag);
+  const tip = tipCard(item.tag), firstOnes = isL && Object.keys(state.done).filter(id => C.byId[id]?.skill === 'listening').length < 3;
   const lvlChip = `<span class="chip">${item.lvl}</span>${isL && !hasExamVoices(item) ? `<span class="chip">${{ qc: 'Quebec voice', fr: 'France voice', mix: 'Mixed voices' }[item.acc] || ''}</span>` : isL ? '' : `<span class="chip">${esc(item.kind || '')}${KIND_EN[item.kind] ? ` (${KIND_EN[item.kind]})` : ''}</span>`}<span class="chip">${esc(TAGS[item.tag] || '')}</span>`;
   const E = (s, cls) => showEn ? enHtml(s, cls) : '';
   const draw = () => {
@@ -397,22 +399,16 @@ function practiceItem(item, { title, back, onNext, note = '' }) {
     if (!isL) {
       let t = esc(item.text);
       if (answered && item.ev) t = t.replace(esc(item.ev), `<mark class="ev">${esc(item.ev)}</mark>`);
-      text = `<div class="text tapfr" lang="fr">${t}</div>${showEn && en?.text ? `<div class="text-en en" lang="en">${esc(en.text)}</div>` : ''}`;
+      text = `${paperHtml(item, t)}${showEn && en?.text ? `<div class="text-en en" lang="en">${esc(en.text)}</div>` : ''}`;
     }
     const enBtn = en && mode !== 'none' ? `<button class="enbtn ${showEn ? 'on' : ''}" id="enT">${showEn ? 'Hide English' : 'Show English'}</button>` : '';
     render(title, `
-      ${note}${tip}
-      <div class="skillhead" data-k="${item.skill}"><span class="dot"></span><b>${isL ? 'Listening' : 'Reading'}</b><span class="grow"></span>${enBtn}</div>
-      <div class="row" style="margin-bottom:6px">${lvlChip}</div>
+      ${note}
+      <div class="qtop"><span class="chips">${title.startsWith(isL ? 'Listening' : 'Reading') ? '' : `<span class="chip">${isL ? 'Listening' : 'Reading'}</span>`}${lvlChip}</span>${enBtn}</div>
       ${item.title ? `<h3 style="margin:4px 0">${esc(item.title)}</h3>` : ''}
       ${text}
+      ${once() ? `${airHtml(item, { mode: 'once', playing, heard })}${heard ? '' : `<p class="center muted">${AFTER}</p>`}` : isL ? `${airHtml(item, { playing, cur })}${speedHtml({ voice: false, replay: '#again' })}${firstOnes ? '<p class="small muted">Press the big button to listen. The small ones go back one sentence, say it again, or go on. Slower is easier.</p>' : ''}` : ''}
       ${isL && !answered ? `<div class="tabs2" role="group" aria-label="How you hear it">${HEAR.map(([k, n]) => `<button class="${k === hear ? 'on' : ''}" data-hear="${k}" aria-pressed="${k === hear}">${n}</button>`).join('')}</div>` : ''}
-      ${once() ? `<button class="primary wide startbtn onceplay" id="play" ${heard || playing ? 'disabled' : ''}>${heard ? 'Played once' : playing ? 'Listen…' : '▶ Play, once only'}</button>${heard ? '' : `<p class="center muted">${AFTER}</p>`}` : isL ? `<div class="player">
-        <button id="play" class="primary" data-item="${item.id}">${playing ? '■ Stop' : '▶ Play'}</button>
-        <button id="prev" title="Back one sentence" aria-label="Back one sentence">⏮</button>
-        <button id="again" title="Replay this sentence" aria-label="Replay this sentence">🔁</button>
-        <button id="nextL" title="Forward one sentence" aria-label="Forward one sentence">⏭</button>
-      </div>${speedHtml({ voice: false, replay: '#again' })}<div class="small muted">Press ▶ to listen. ⏮ ⏭ jump one sentence, 🔁 replays it. Slower is easier.</div>` : ''}
       <div class="card" style="margin-top:10px" ${once() && !heard ? 'hidden' : ''}><b lang="fr" class="tapfr">${esc(item.q)}</b>${E(en?.q)}${isL ? whoHtml(item) : ''}
       <div class="small muted" style="margin-top:4px">Pick one answer, then press Check.</div>
       <div class="choices">${item.ch.map((c, i) => {
@@ -422,7 +418,7 @@ function practiceItem(item, { title, back, onNext, note = '' }) {
         return `<button class="choice ${cls}" data-ch="${i}" ${answered ? 'disabled' : ''}><span>${'ABCD'[i]}. ${esc(c)}${E(en?.ch?.[i])}</span></button>${answered && showWhy ? `<div class="why">${i === item.a ? '<b>✓ Right:</b> ' : ''}${esc(item.why[i])}</div>` : ''}`;
       }).join('')}</div>
       ${answered ? '' : `<button class="primary wide" id="check" ${picked == null ? 'disabled' : ''}>Check answer</button>`}
-      </div>
+      </div>${tip.replace('class="tip"', 'class="tip after"')}
       ${isL && !once() ? `<div class="transcript ${answered ? '' : 'blur'}" id="tr"><div class="lines tapfr" lang="fr">${lines}</div><div class="cover">Tap to show the words (transcript)</div></div>` : ''}
       ${!isL && !item.long && ['B1', 'B2', 'C1', 'C2'].includes(item.lvl) && longTexts().length ? '<p class="small muted center">Texts get much longer in the exam. Try the <a href="#/long">long texts</a></p>' : ''}
       ${isL && !once() && sampleLinks()[0] ? `<p class="small muted center">Want the exam makers' own recordings? <a href="${esc(sampleLinks()[0].url)}" target="_blank" rel="noopener">Official samples</a> (needs internet)</p>` : ''}
@@ -437,22 +433,26 @@ function practiceItem(item, { title, back, onNext, note = '' }) {
     }
     wire();
   };
+  let turn = 0;
   const playFrom = async (from, to) => {
-    playing = true; draw();
-    await playLines(item, from, to ?? item.lines.length - 1, { rate: speedOf(), onLine: i => { if (i >= 0) cur = i; highlight(); } });
-    playing = false; const p = $('#play'); if (p && view.contains(p) && p.dataset.item === item.id) p.textContent = '▶ Play';
+    const me = ++turn, rate = speedOf(); playing = true; airOn(item, true);
+    const ok = await playLines(item, from, to ?? item.lines.length - 1, { rate, onLine: i => { if (me !== turn) return; if (i >= 0) { cur = i; airLine(item, i, rate); } highlight(); } });
+    if (me !== turn) return;      // another sentence was started meanwhile
+    playing = false; if (ok !== false && to == null) airLine(item, -1); airOn(item, false);
   };
   const highlight = () => view.querySelectorAll('.line').forEach(el => el.classList.toggle('now', Number(el.dataset.line) === cur));
+  // The page is drawn again, but the answers stay where they are under the finger.
+  const inPlace = fn => { const top = () => view.querySelector('.choices')?.getBoundingClientRect().top || 0, was = top(); fn(); const d = top() - was, right = view.querySelector('.choice.right'); window.scrollTo(0, (window.scrollY || 0) + d); const bar = $('.fbar'), r = right?.getBoundingClientRect(); if (bar && r && (r.bottom > innerHeight - bar.offsetHeight - 12 || r.top < 64)) right.scrollIntoView({ block: 'center' }); };
   const wire = () => {
-    view.querySelectorAll('[data-ch]').forEach(b => b.onclick = () => { picked = Number(b.dataset.ch); draw(); });
-    const ck = $('#check'); if (ck) ck.onclick = () => { answered = true; stop(); ding(picked === item.a); playing = false; recordAnswer(item, picked === item.a); bump(item.skill); markBlocks(); save(); draw(); };
+    view.querySelectorAll('[data-ch]').forEach(b => b.onclick = () => { if (answered) return; picked = Number(b.dataset.ch); view.querySelectorAll('[data-ch]').forEach(x => x.classList.toggle('sel', x === b)); $('#check').disabled = false; });
+    const ck = $('#check'); if (ck) ck.onclick = () => { if (picked == null || answered) return; answered = true; turn++; stop(); ding(picked === item.a); playing = false; recordAnswer(item, picked === item.a); bump(item.skill); markBlocks(); save(); inPlace(draw); };
     const nx = $('#next'); if (nx) nx.onclick = () => { stop(); onNext(); };
     const wy = $('#why'); if (wy) wy.onclick = () => { showWhy = true; draw(); view.querySelector('.choice.right')?.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
-    const et = $('#enT'); if (et) et.onclick = () => { showEn = !showEn; draw(); };
+    const et = $('#enT'); if (et) et.onclick = () => { showEn = !showEn; inPlace(draw); };
     if (!isL) return;
-    view.querySelectorAll('[data-hear]').forEach(b => b.onclick = () => { stop(); playing = false; cur = -1; hear = state.settings.hear = b.dataset.hear; save(); draw(); });
-    if (once()) { $('#play').onclick = async () => { playing = true; draw(); const ok = await playLines(item, 0, item.lines.length - 1, { rate: 1, real: true }); if (!$('#play.onceplay') || answered || !once()) return; playing = false; if (ok !== false) heard = true; draw(); }; return; }
-    $('#play').onclick = () => { if (playing) { stop(); playing = false; draw(); } else playFrom(cur < 0 || cur >= item.lines.length - 1 ? 0 : cur); };
+    view.querySelectorAll('[data-hear]').forEach(b => b.onclick = () => { stop(); playing = false; cur = -1; hear = state.settings.hear = b.dataset.hear; turn++; save(); draw(); });
+    if (once()) { $('#play').onclick = async () => { const me = ++turn; playing = true; $('#play').disabled = true; airOn(item, true); const ok = await playLines(item, 0, item.lines.length - 1, { rate: 1, real: true, onLine: i => { if (me === turn) airLine(item, i); } }); if (me !== turn || !view.querySelector('.air.once') || answered || !once()) return; playing = false; if (ok !== false) heard = true; draw(); }; return; }
+    $('#play').onclick = () => { if (playing) { turn++; stop(); playing = false; airOn(item, false); } else playFrom(cur < 0 || cur >= item.lines.length - 1 ? 0 : cur); };
     $('#prev').onclick = () => playFrom(Math.max(0, cur - 1), Math.max(0, cur - 1));
     $('#again').onclick = () => playFrom(Math.max(0, cur), Math.max(0, cur));
     $('#nextL').onclick = () => { const n = Math.min(item.lines.length - 1, cur + 1); playFrom(n, n); };

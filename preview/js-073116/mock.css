@@ -1,0 +1,27 @@
+/* The mock test and timed practice (js/mock.js). Colours come from look.css. */
+.examhead{position:sticky;top:calc(56px + env(safe-area-inset-top));z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 calc(var(--pad)*-1) 14px;padding:8px var(--pad);background:var(--bg);box-shadow:0 1px var(--line);color:var(--muted)}
+.examhead .timer{font-family:var(--head);font-size:1.7rem;line-height:1;color:var(--text)} .examhead .timer.low{color:var(--bad)}
+#nx .timer{margin-left:8px;opacity:.8;color:inherit}
+.rules{margin:0;padding-left:20px;display:grid;gap:10px;font-size:1.1rem;line-height:1.4}
+#now{transition:background var(--mid)} #now.on{background:var(--night);color:var(--night-ink)} #now.on .muted{color:var(--night-soft)}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px;margin-top:10px} .qgrid button{min-height:44px;padding:0;border:0;box-shadow:inset 0 0 0 1px var(--line);background:none;color:var(--text)}
+.qgrid .has{background:var(--chip);box-shadow:none;font-weight:600} .qgrid .on{box-shadow:inset 0 0 0 2px var(--brand)}
+.accents{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding-bottom:4px} .accents button{flex:none;min-width:44px;min-height:44px;padding:0 10px;font-size:1.15rem}
+textarea.tall{min-height:34dvh}
+.spq{font-size:1.3rem;line-height:1.4;font-weight:600;margin:0 0 10px}
+.reclive{color:var(--bad)!important;font-weight:600} .reclive::before{content:"";display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:50%;background:currentColor}
+.lv{flex:none;white-space:nowrap;font-family:var(--head)} .lv.todo{color:var(--brand)}
+.bylevel{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:26px 0 14px;text-align:center} .bylevel b{display:block;font-family:var(--head);font-size:1.15rem} .bylevel span{color:var(--muted);font-size:.9rem}
+.rvq{margin:14px 0 8px;font-size:1.1rem} .rv{scroll-margin-top:70px} .rv .lines{margin-top:12px} .rv .line{padding:4px 6px} .rv .row{margin-top:10px}
+.mineTag{margin-left:auto;padding-left:10px;opacity:.85}
+.row>.btn.grow,.row>button.grow{flex:1 1 140px;text-align:center}
+.timer:has(.ring){display:inline-flex;align-items:center;gap:8px} .ring{width:38px;height:38px;transform:rotate(-90deg);flex:none} #qt .ring{width:24px;height:24px}
+.ring circle{fill:none;stroke:color-mix(in srgb,currentColor 22%,transparent);stroke-width:5} .ring .go{stroke:var(--brand);stroke-dasharray:100;stroke-linecap:butt;transition:stroke-dashoffset .5s linear} #nx .ring .go,.timer.low .ring .go{stroke:currentColor}
+.gauge{position:relative;margin:4px auto 6px;max-width:320px;text-align:center} .gauge svg{display:block;width:100%;overflow:visible} .gauge path{fill:none;stroke-width:14}
+.gauge .bg{stroke:var(--chip)} .gauge .fill{stroke:var(--k,var(--brand));stroke-dasharray:100 200} .gauge .cut{stroke:var(--bg);stroke-width:3} .gauge text{fill:var(--muted);font-size:10px;text-anchor:middle;dominant-baseline:middle}
+.gauge[data-k=listening]{--k:var(--c-listening)} .gauge[data-k=reading]{--k:var(--c-reading)} .gauge[data-k=writing]{--k:var(--c-writing)} .gauge[data-k=speaking]{--k:var(--c-speaking)}
+.gtxt{position:absolute;left:0;right:0;top:34%;line-height:1} .gtxt span{display:block;color:var(--muted);font-size:1rem} .gtxt b{font-family:var(--head);font-size:4rem} .gauge.under .gtxt b{font-size:2.3rem;line-height:1.7}
+.gauge figcaption{margin-top:8px;font-variant-numeric:tabular-nums;font-size:1.05rem}
+.gauges{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0 0 22px} .gauge.mini{width:100%} .mini .gtxt{top:28%} .mini .gtxt span{font-size:.8rem} .mini .gtxt b{font-size:2rem} .gauge.mini.under .gtxt b{font-size:1.25rem} .mini figcaption{font-size:.95rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.ring .go{transition:none}}
+.gauge.mini text{font-size:17px} .gauges .gauge:only-child{grid-column:1/-1;max-width:200px}

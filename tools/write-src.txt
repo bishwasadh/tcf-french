@@ -1,0 +1,348 @@
+// "Write it step by step": 12 guided texts for the three writing tasks of the TCF Canada. tools/build_write.py makes data/v2/write.json.
+// # id | task | French title | English title
+// p: the task in French      e: the task in English      need: what the reader must find in the text (;)
+// d: a document of task 3 (French = English)      w: six phrases (French = English ; ...)
+// q: question | right answer | wrong | wrong | reason
+// + label | what to write now | how it can start / how it can start      The lines under it are this part of the example. Empty line = new part.
+// Everything is written for this app. Names are invented.
+
+# wr01 | t1 | Inviter une amie | Invite a friend
+p: Votre amie Sara vient de s'installer dans votre ville. Écrivez-lui un message pour l'inviter à passer la journée de samedi avec vous. Dites où et quand vous vous retrouvez, ce que vous allez faire et ce qu'elle doit apporter.
+e: Your friend Sara has just moved to your city. Write to invite her to spend Saturday with you. Say where and when you meet, what you will do and what she should bring.
+need: the invitation ; where and when you meet ; what you will do ; what she should bring
+w: Ça te dirait de… ? = Would you like to… ? ; On se retrouve à… = We meet at… ; On va commencer par… = We will start with… ; Ensuite, on ira… = Then we will go… ; N'oublie pas de… = Don't forget to… ; Dis-moi si… = Tell me if…
+q: You write to a friend. Which sentence fits? | Ça te dirait de venir samedi ? | Pourriez-vous me confirmer votre présence ? | Auriez-vous un moment samedi ? | With a friend you say tu, and you keep tu in the whole text.
+q: The task asks where and when. Which sentence answers both? | On se retrouve à dix heures devant le métro. | On se voit samedi, quelque part dans le centre-ville. | Samedi, ça va être une belle journée. | The reader must find the hour and the place. A point that is missing costs marks.
+q: Dis-moi si tu ___ venir. | peux | peut | pouvez | Tu peux, il peut, vous pouvez.
++ Hello | Say hello and one friendly sentence. | Salut Sara, / Coucou Sara,
+Salut Sara,
+J'espère que tu es bien installée dans ton nouvel appartement !
+
++ The invitation | Say why you write, and which day. | Ça te dirait de… ? / Je t'écris pour t'inviter à…
+Ça te dirait de passer la journée de samedi avec moi ? Je voudrais te montrer mon quartier.
+
++ Place and time | Say where and when you meet. | On se retrouve à… / On pourrait se retrouver devant…
+On se retrouve à dix heures devant la station de métro Laurier.
+
++ The plan | Say what you will do: first, then. | On va commencer par… / Ensuite, on ira…
+On va commencer par le marché, où il y a de très bons fruits. Ensuite, on ira marcher au bord du canal et on mangera dans un petit café.
+
++ What to bring | Tell her what she needs, and why. | N'oublie pas de… / Apporte aussi…
+N'oublie pas de mettre de bonnes chaussures et un manteau chaud, parce qu'il va faire froid.
+
++ The end | Ask for an answer. Then your name. | Dis-moi si… / À samedi !
+Dis-moi avant vendredi si tu peux venir. À bientôt !
+Mina
+
+# wr02 | t1 | Reporter un rendez-vous | Move an appointment
+p: Vous avez rendez-vous chez le dentiste jeudi, mais vous ne pouvez pas y aller. Écrivez un message à la clinique : expliquez votre problème, excusez-vous et proposez un autre moment.
+e: You have an appointment at the dentist on Thursday, but you can't go. Write a message to the clinic: explain your problem, say sorry and suggest another time.
+need: which appointment ; why you can't come ; that you are sorry ; another time
+w: J'ai rendez-vous le… = I have an appointment on… ; Malheureusement, je ne pourrai pas venir. = Unfortunately, I will not be able to come. ; Je suis désolé de… = I am sorry to… ; Serait-il possible de… ? = Would it be possible to… ? ; Je suis libre le mardi. = I am free on Tuesdays. ; Je vous remercie de votre aide. = Thank you for your help.
+q: You write to a clinic. Which request fits? | Serait-il possible de changer l'heure ? | Change mon rendez-vous, s'il te plaît. | Tu peux me donner une autre heure ? | People you don't know: vous. "Serait-il possible de…" is polite and always works.
+q: Which reason is short and clear? | Je dois remplacer une collègue malade. | C'est un peu compliqué pour moi en ce moment. | J'ai eu un problème. | Say what the reason is. "A problem" tells the reader nothing.
+q: Je suis libre le mardi. What does it mean? | I am free every Tuesday. | I am free this Tuesday only. | I was free last Tuesday. | Le + a day means every week. This Tuesday only is "mardi", without le.
++ Hello | You don't know who will read it. | Bonjour, / Madame, Monsieur,
+Bonjour,
+
++ Which appointment | Give your name, the day and the hour. | Je m'appelle… / J'ai rendez-vous le…
+Je m'appelle Karim Haddad et j'ai rendez-vous avec la docteure Roy jeudi, à quinze heures.
+
++ The problem | Say that you can't come, why, and that you are sorry. | Malheureusement, je ne pourrai pas venir, car… / Je suis désolé de…
+Malheureusement, je ne pourrai pas venir, car je dois remplacer une collègue malade au travail. Je suis désolé de vous prévenir si tard.
+
++ Another time | Ask politely, and give two choices. | Serait-il possible de… ? / Je suis libre…
+Serait-il possible de déplacer mon rendez-vous à la semaine prochaine ? Je suis libre le mardi, toute la journée, et le vendredi, après treize heures.
+
++ One more detail | Ask one useful question, or say how to answer you. | Pouvez-vous aussi me dire si… ? / Vous pouvez me répondre par…
+Pouvez-vous aussi me dire si je dois payer quelque chose pour ce changement ? Vous pouvez me répondre par courriel ou m'appeler le soir.
+
++ The end | Say thank you, then your full name. | Je vous remercie de votre aide. / Cordialement,
+Je vous remercie de votre aide.
+Cordialement,
+Karim Haddad
+
+# wr03 | t1 | Demander un service à une voisine | Ask a neighbour for help
+p: Vous partez une semaine en voyage. Écrivez un message à votre voisine pour lui demander de s'occuper de votre chat et de vos plantes. Expliquez ce qu'elle doit faire et dites comment vous joindre.
+e: You are going away for a week. Write to your neighbour to ask her to look after your cat and your plants. Explain what she has to do and say how to reach you.
+need: when you are away ; what you ask her ; what she has to do ; how to reach you
+w: Je pars du… au… = I am away from… to… ; Est-ce que vous pourriez… ? = Could you… ? ; Il suffit de… = You only need to… ; une fois par jour = once a day ; En cas de problème, … = If there is a problem, … ; Je vous rapporterai… = I will bring you back…
+q: Which sentence asks politely? | Est-ce que vous pourriez arroser les plantes ? | Vous arrosez les plantes mercredi et vendredi, merci. | Il faut arroser les plantes. | "Vous pourriez" is softer than an order. You are asking for a favour.
+q: The cat eats every morning. Which words fit? | une fois par jour | un jour par fois | dans un jour | Une fois par jour, deux fois par semaine: number + fois + par.
+q: Je pars ___ 10 ___ 17 mars. | du … au | de … à | le … le | From a date to a date: du 10 au 17 mars.
++ Hello | Use her name, with vous in mind. | Bonjour Madame… , / Chère voisine,
+Bonjour Madame Tremblay,
+
++ The situation | Say when you are away, and why. | Je pars du… au… / La semaine prochaine, je…
+Je pars en voyage du 10 au 17 mars pour voir ma famille à Calgary.
+
++ The favour | Ask politely, and say that it does not take long. | Est-ce que vous pourriez… ? / J'aurais un petit service à vous demander.
+Est-ce que vous pourriez vous occuper de mon chat et de mes plantes pendant mon absence ? Cela prend environ dix minutes par jour.
+
++ What to do | Explain it so that she has no questions. | Pour le chat, il suffit de… / Il faut…
+Pour le chat, il suffit de remplir son bol le matin et de changer l'eau une fois par jour. Les plantes sont près de la fenêtre : il faut les arroser seulement le mercredi.
+
++ How to reach you | The key, the phone, a problem. | En cas de problème, … / Je vous laisserai la clé…
+Je vous laisserai la clé dans votre boîte aux lettres. En cas de problème, vous pouvez m'appeler : mon numéro est sur la porte du frigo.
+
++ The end | Say thank you in a warm way. Then your name. | Un grand merci ! / Je vous rapporterai…
+Un grand merci ! Je vous rapporterai une petite surprise.
+Lucie
+
+# wr04 | t1 | Un sac perdu | A lost bag
+p: Vous avez oublié un sac dans l'autobus. Écrivez un message au service des objets trouvés : dites quand et où vous l'avez perdu, décrivez le sac et ce qu'il contient, et demandez ce que vous devez faire.
+e: You left a bag on the bus. Write to the lost and found office: say when and where you lost it, describe the bag and what is in it, and ask what you should do.
+need: when and where ; what the bag looks like ; what is in it ; your question
+w: J'ai oublié mon sac dans… = I left my bag in… ; C'est un sac en tissu. = It is a bag made of cloth. ; À l'intérieur, il y a… = Inside, there is… ; surtout = above all ; Que dois-je faire ? = What should I do? ; Vous pouvez me joindre au… = You can reach me at…
+q: Which description helps to find the bag? | un petit sac à dos bleu avec une poche rouge | un sac normal, ni trop grand ni trop petit, très pratique | mon sac préféré | Size, colour, one special detail. The reader has never seen it.
+q: J'ai ___ mon sac dans l'autobus. | oublié | oublier | oubliais | J'ai + past form: j'ai oublié. It sounds like oublier, so check it when you read your text again.
+q: un sac ___ tissu | en | à | dans | What it is made of: en tissu, en bois, en cuir.
++ Hello | You write to an office. | Bonjour, / Madame, Monsieur,
+Bonjour,
+
++ What happened | Day, hour, bus, stop. | Lundi soir, vers… , j'ai oublié… / Je suis descendu à…
+Lundi soir, vers dix-huit heures, j'ai oublié mon sac dans l'autobus 24. Je suis descendue à l'arrêt de la rue Principale et l'autobus est reparti tout de suite.
+
++ The bag | Size, colour, one special detail. | C'est un… en… / Il est…
+C'est un petit sac à dos en tissu bleu, avec une poche rouge devant.
+
++ What is in it | Say what is inside, and why it matters. | À l'intérieur, il y a… / … sont importantes, car…
+À l'intérieur, il y a un livre de français, des gants et surtout les lunettes de mon fils. Elles sont importantes, car il ne voit pas bien sans elles.
+
++ Your question | Ask what you should do, and how they can reach you. | Avez-vous trouvé… ? / Que dois-je faire pour… ?
+Avez-vous trouvé ce sac ? Que dois-je faire pour le récupérer ? Vous pouvez me joindre par téléphone, même le soir.
+
++ The end | Say thank you before the answer. Then your name. | Merci d'avance pour votre aide.
+Merci d'avance pour votre aide.
+Ana Costa
+
+# wr05 | t2 | Une journée à la cabane à sucre | A day at the sugar shack
+p: Vous avez passé une journée dans une cabane à sucre avec des amis. Sur votre blogue, racontez cette journée à vos lecteurs. Décrivez l'endroit, dites ce que vous avez aimé ou non, et dites si vous conseillez cette sortie.
+e: You spent a day at a sugar shack with friends. On your blog, tell your readers about it. Describe the place, say what you liked or did not like, and say whether you recommend it.
+need: what the place was like ; what you did ; what you liked or not, and why ; your advice
+w: La fin de semaine dernière, … = Last weekend, … ; Il y avait… = There was, there were… ; D'abord, nous avons… = First, we… ; Ce qui m'a plu, c'est… = What I liked was… ; Par contre, … = On the other hand, … ; Je vous conseille de… = I advise you to…
+q: You describe the place. Il y ___ beaucoup de neige. | avait | a eu | aura | How things were: imparfait. What you did, one thing after the other: passé composé.
+q: Which one tells two things in order? | D'abord, nous avons marché. Ensuite, nous avons mangé. | D'abord, nous marchons. Ensuite, nous avons mangé. | Nous avons mangé. D'abord, nous avons marché. | Keep the same past for both, and put them in the order of the day.
+q: Which opinion has a reason? | J'ai aimé l'ambiance, parce que tout le monde chantait. | C'était bien, vraiment très bien, une journée que je n'oublierai pas. | Il y avait beaucoup de monde dans la salle, et dehors aussi. | An opinion without a reason is only half an answer.
++ Title and start | A short title. Then when, where, with whom. | La fin de semaine dernière, je suis allé… / Pour la première fois, …
+Une journée au pays du sirop
+La fin de semaine dernière, je suis allée pour la première fois dans une cabane à sucre, avec trois collègues.
+
++ The place | Let the reader see it: how was it? | C'était… / Il y avait…
+C'était une grande maison en bois au milieu de la forêt. Il y avait encore beaucoup de neige, et ça sentait le sucre chaud.
+
++ What you did | Two or three things, in order. | D'abord, nous avons… / Ensuite, nous avons…
+D'abord, nous avons marché dans la forêt et un guide nous a montré comment on récolte l'eau d'érable. Ensuite, nous avons mangé de la soupe, du jambon et des crêpes.
+
++ What you liked | One thing, with the reason. | Ce qui m'a plu, c'est… / J'ai adoré…, parce que…
+Ce qui m'a plu, c'est l'ambiance : tout le monde chantait, et les grands-parents dansaient avec les enfants.
+
++ What you did not like | One thing, with the reason. | Par contre, … / Je n'ai pas aimé…
+Par contre, nous avons attendu une heure avant de manger, parce qu'il y avait trop de monde.
+
++ Your advice | Speak to your readers. Finish with a smile. | Je vous conseille de… / Allez-y !
+Je vous conseille de réserver tôt et d'y aller un jour de semaine. Vous passerez un très bon moment !
+
+# wr06 | t2 | Un hôtel décevant | A disappointing hotel
+p: Vous avez passé deux nuits dans un hôtel et votre séjour s'est mal passé. Sur un site de voyages, racontez ce qui s'est passé, dites comment l'hôtel a réagi et donnez un conseil aux autres voyageurs.
+e: You spent two nights in a hotel and your stay went badly. On a travel site, tell what happened, say how the hotel reacted and give other travellers some advice.
+need: what went wrong ; what you did ; how the hotel reacted ; your advice
+w: J'avais réservé… = I had booked… ; Dès notre arrivée, … = As soon as we arrived, … ; J'ai demandé à… = I asked to… ; On m'a répondu que… = I was told that… ; Heureusement, … = Luckily, … ; Avant de réserver, vérifiez… = Before you book, check…
+q: This happened before the rest of the story. | J'avais réservé une chambre calme. | Je réserve une chambre calme. | Je vais réserver une chambre calme. | J'avais + past form = "I had booked". It puts one thing before the others.
+q: You tell what the hotel said. | On m'a répondu que l'hôtel était complet. | On m'a répondu l'hôtel complet. | On m'a répondu si l'hôtel est complet. | Répondre que + imparfait, when the whole story is in the past.
+q: Which ending helps other travellers? | Demandez une chambre du côté du lac. | Je ne suis vraiment pas content de cet hôtel. | C'est la vie, on ne peut rien y faire du tout. | The task asks for advice. Tell the reader what to do.
++ Start | When, where, with whom, and why. | J'avais réservé… / En juillet, j'ai passé…
+J'avais réservé deux nuits à l'hôtel du Lac, en juillet, pour me reposer avec ma femme.
+
++ The first problem | Say what was wrong. | Dès notre arrivée, … / La chambre…
+Dès notre arrivée, nous avons eu une mauvaise surprise : la chambre donnait sur un chantier, et le bruit commençait à six heures du matin.
+
++ What you did | What did you ask? What did they say? | J'ai demandé à… / On m'a répondu que…
+J'ai demandé à changer de chambre. On m'a répondu que l'hôtel était complet et qu'il fallait attendre le lendemain.
+
++ A second problem | One more thing, in one sentence. | En plus, …
+En plus, la douche ne fonctionnait pas.
+
++ How the hotel reacted | Did they help you in the end? | Heureusement, … / Finalement, …
+Heureusement, la directrice est venue nous voir le deuxième jour. Elle s'est excusée et nous a donné une chambre plus calme.
+
++ Opinion and advice | What do you think? What should others do? | À mon avis, … / Avant de réserver, vérifiez…
+À mon avis, le personnel est gentil, mais l'hôtel devrait parler des travaux à ses clients. Avant de réserver, vérifiez donc s'il y a un chantier, et demandez une chambre du côté du lac. Vous dormirez mieux que nous !
+
+# wr07 | t2 | Convaincre ses collègues | Convince your colleagues
+p: Votre entreprise veut réduire le nombre de voitures dans le stationnement. Dans le journal des employés, racontez votre expérience du covoiturage et essayez de convaincre vos collègues de faire comme vous.
+e: Your company wants fewer cars in the parking lot. In the staff newsletter, tell about your experience of carpooling and try to convince your colleagues to do the same.
+need: your experience ; two advantages ; an answer to a worry ; an invitation to try
+w: Depuis trois mois, je… = For three months now, I have… ; Au début, j'hésitais. = At first, I was not sure. ; grâce à… = thanks to… ; Bien sûr, … = Of course, … ; Et si vous essayiez ? = Why don't you try it? ; Il suffit de… = You only need to…
+q: You started three months ago, and you still do it. | Depuis trois mois, je partage ma voiture. | Il y a trois mois, je partage ma voiture. | Pendant trois mois, je partagerai ma voiture. | Depuis + present = it began in the past and goes on.
+q: A cause that brings something good: | grâce au covoiturage | à cause du covoiturage | malgré le covoiturage | Grâce à for good things, à cause de for bad ones.
+q: Which sentence answers a worry of your readers? | Il faut s'organiser, mais une règle simple suffit. | Le covoiturage n'a aucun défaut, croyez-moi, absolument aucun. | Vous avez tort d'hésiter, tout le monde devrait le faire. | People believe you more when you name the problem, then the solution.
++ Speak to them | Say hello, then ask them a question. | Chers collègues, / Combien de temps… ?
+Chers collègues,
+Combien de temps passez-vous seuls dans votre voiture, chaque matin ?
+
++ Your experience | Since when, and with whom? | Depuis trois mois, je… / J'ai commencé à…
+Depuis trois mois, je partage la mienne avec deux personnes du service des ventes.
+
++ At first | Say what worried you. | Au début, j'hésitais. / J'avais peur de…
+Au début, j'hésitais. J'avais peur d'arriver en retard et de ne plus être libre le soir.
+
++ Two advantages | Money, time, mood: give two. | Grâce au covoiturage, … / En plus, …
+Aujourd'hui, je ne voudrais plus revenir en arrière. Grâce au covoiturage, je dépense deux fois moins pour l'essence. En plus, le trajet est plus agréable : on parle, on rit et on arrive de bonne humeur.
+
++ A worry, and the answer | Name one problem and how you solved it. | Bien sûr, … / Nous avons choisi une règle simple : …
+Bien sûr, il faut s'organiser. Nous avons choisi une règle simple : la personne qui doit rester tard prévient les autres avant midi.
+
++ Invite them | Tell them how to start. Then your name. | Et si vous essayiez ? / Il suffit de…
+Et si vous essayiez pendant une semaine ? Il suffit d'écrire votre nom et votre quartier sur la liste, à l'accueil.
+Thomas, service des achats
+
+# wr08 | t2 | Apprendre une langue à l'âge adulte | Learning a language as an adult
+p: Un site pour les nouveaux arrivants cherche des témoignages. Racontez comment vous avez appris une nouvelle langue, dites ce qui a été difficile et donnez des conseils aux lecteurs.
+e: A site for newcomers is looking for personal stories. Tell how you learned a new language, say what was difficult and give the readers some advice.
+need: when and where it began ; what was difficult ; what helped you ; your advice
+w: Quand je suis arrivée, … = When I arrived, … ; Le plus difficile, c'était de… = The hardest thing was to… ; Petit à petit, … = Little by little, … ; Ce qui m'a aidée, c'est de… = What helped me was to… ; Je suis fière de… = I am proud of… (a woman says it) ; N'ayez pas peur de… = Don't be afraid to…
+q: You arrived in Canada in 2024. It is 2026 now. | Je suis arrivée il y a deux ans. | Je suis arrivée depuis deux ans. | Je suis arrivée dans deux ans. | Il y a = ago. Depuis = since then, and still now. Dans = from now.
+q: Every time, you answered in English. | Je répondais toujours en anglais. | J'ai répondu une fois en anglais. | Je répondrai en anglais. | A habit in the past: imparfait.
+q: Which advice is right French? | N'ayez pas peur de parler. | N'avez pas peur de parler. | Ne peur pas de parler. | Avoir peur, as advice: ayez. It is one of the few special forms.
++ The start | Where, when, and what you could say. | Quand je suis arrivée à… / Il y a deux ans, …
+Quand je suis arrivée à Moncton, il y a deux ans, je savais seulement dire « bonjour » et « merci ».
+
++ What was difficult | One thing, with an example. | Le plus difficile, c'était de… / J'avais honte de…
+Le plus difficile, c'était de parler. J'avais honte de mon accent et je répondais toujours en anglais.
+
++ The day it changed | Tell one small scene. | Un jour, … / Depuis ce jour, …
+Un jour, la caissière de mon épicerie m'a dit : « Prenez votre temps. » Depuis ce jour, je fais toutes mes courses en français.
+
++ What helped you | What did you do every day? | Ce qui m'a aidée, c'est de… / Petit à petit, …
+Ce qui m'a aidée, c'est de pratiquer un peu chaque jour : dix minutes de radio le matin, une phrase nouvelle le soir. Petit à petit, j'ai compris mes voisins, puis les nouvelles.
+
++ Today | Say what you can do now. | Aujourd'hui, je… / Je suis fière de…
+Aujourd'hui, je travaille dans une garderie et je suis fière de lire des histoires aux enfants.
+
++ Your advice | Two or three short pieces of advice. | Mon conseil est simple : … / N'ayez pas peur de…
+Mon conseil est simple : n'ayez pas peur de faire des erreurs. Trouvez une personne patiente et parlez. Les mots viendront.
+
+# wr09 | t3 | Travailler à la maison | Working from home
+p: Le travail à la maison, une bonne idée ? Présentez les deux opinions avec vos propres mots (40 à 60 mots), puis donnez votre avis (80 à 120 mots).
+e: Working from home, a good idea? Present both opinions in your own words (40 to 60 words), then give your opinion (80 to 120 words).
+d: Travailler chez soi, c'est gagner du temps. Je n'ai plus de trajet, je dors une heure de plus et je mange mieux le midi. Je suis aussi plus concentré, parce que personne ne m'interrompt. = Working at home saves time. I have no commute, I sleep an hour longer and I eat better at noon. I also concentrate better, because nobody interrupts me.
+d: À la maison, on finit par travailler tout le temps. On ne voit plus ses collègues, on se sent seul et on apprend moins. Un courriel ne remplace pas une vraie conversation autour d'un café. = At home, you end up working all the time. You no longer see your colleagues, you feel lonely and you learn less. An e-mail does not replace a real talk over coffee.
+need: the first opinion, in your own words ; the second opinion, in your own words ; what you think ; two reasons and an example
+w: Les avis sont partagés. = Opinions are divided. ; Selon le premier document, … = According to the first document, … ; En revanche, le second souligne que… = The second one, on the other hand, points out that… ; Pour ma part, je pense que… = As for me, I think that… ; Prenons l'exemple de… = Let us take the example of… ; En conclusion, … = In conclusion, …
+q: The document says: Je n'ai plus de trajet. Say it in your own words. | On ne perd plus de temps dans les transports. | On n'a plus de trajet. | On change de travail pour être plus près de chez soi. | The same idea, other words. Copying the document is the most common mistake in this task.
+q: Which sentence belongs in the first part, about the documents? | Le second document souligne qu'on peut se sentir seul. | À mon avis, c'est faux. | Je suis tout à fait d'accord. | The first part is neutral: only what the two people think. Your opinion comes after.
+q: Which sentence shows clearly what you think? | Pour ma part, je préfère faire les deux. | Il y a du pour et du contre. | C'est un sujet important. | The person who marks your text must know your opinion after one sentence.
++ The topic | One sentence: what are they talking about? | Faut-il… ? / Les avis sont partagés.
+Faut-il travailler à la maison ? Les avis sont partagés.
+
++ The first opinion | One sentence, in your own words. | Selon le premier document, …
+Selon le premier document, on y gagne du temps et du calme : sans déplacement, la journée est moins fatigante.
+
++ The second opinion | One sentence, in your own words. | En revanche, le second souligne que…
+En revanche, le second souligne qu'on risque de s'isoler et de ne plus savoir s'arrêter.
+
++ Your opinion | Say it in one clear sentence. | Pour ma part, je pense que… / À mon avis, …
+Pour ma part, je pense que la meilleure solution est de faire les deux.
+
++ Reason 1, with an example | A person, a place, something that happened. | D'abord, … / Prenons l'exemple de…
+D'abord, le calme de la maison aide beaucoup pour les longues tâches. Prenons l'exemple de ma sœur, qui est traductrice : chez elle, elle termine en trois heures un texte qui lui prenait une journée au bureau.
+
++ Reason 2 | Another side of the question. | Ensuite, … / De plus, …
+Ensuite, certaines choses s'apprennent mieux ensemble. Dans mon premier emploi, j'ai presque tout appris en écoutant mes collègues.
+
++ The end | One sentence that closes the text. | En conclusion, … / … me semble un bon équilibre
+En conclusion, deux ou trois jours par semaine à la maison me semblent un bon équilibre, à condition de fermer l'ordinateur le soir.
+
+# wr10 | t3 | Les téléphones à l'école | Phones at school
+p: Faut-il interdire les téléphones à l'école ? Présentez les deux opinions avec vos propres mots (40 à 60 mots), puis donnez votre avis (80 à 120 mots).
+e: Should phones be banned at school? Present both opinions in your own words (40 to 60 words), then give your opinion (80 to 120 words).
+d: Dans notre école, les téléphones restent à l'entrée. Depuis, les élèves se parlent à la récréation et écoutent mieux en classe. Ils ont même recommencé à jouer dehors. = In our school, the phones stay at the entrance. Since then, the students talk to each other at recess and listen better in class. They have even started to play outside again.
+d: Interdire ne sert à rien. Les jeunes doivent apprendre à se servir d'un téléphone intelligemment, et l'école est là pour ça. En cas d'urgence, les parents veulent aussi pouvoir joindre leur enfant. = Banning is useless. Young people must learn to use a phone wisely, and that is what school is for. In an emergency, parents also want to be able to reach their child.
+need: the first opinion, in your own words ; the second opinion, in your own words ; what you think ; two reasons and an example
+w: Cette question revient souvent. = This question comes up often. ; Le premier auteur affirme que… = The first author says that… ; L'autre pense au contraire que… = The other thinks the opposite: that… ; Je suis plutôt d'accord avec… = I rather agree with… ; par exemple = for example ; C'est pourquoi… = That is why…
+q: The document says: Les parents veulent pouvoir joindre leur enfant. Your own words: | Les familles ont besoin de contacter leurs enfants. | Les parents veulent joindre leur enfant. | Les parents téléphonent trop souvent à l'école. | Change the words, keep the idea: parents, familles; joindre, contacter.
+q: Le premier est pour. Le second, ___, est contre. | au contraire | par exemple | c'est pourquoi | Au contraire shows that the second one thinks the opposite.
+q: Which one supports a reason with an example? | Dans la classe de mon neveu, les élèves écoutent mieux depuis cette règle. | Tout le monde le sait. | Les téléphones sont mauvais pour les jeunes, il suffit de regarder autour de soi. | One real case, even a small one, is worth more than a big sentence.
++ The topic | One sentence: what is the question? | Faut-il… ? / Cette question revient souvent.
+Faut-il interdire les téléphones à l'école ? Cette question revient souvent.
+
++ The first opinion | One sentence, in your own words. | Le premier auteur affirme que…
+Le premier auteur affirme que les enfants sont plus attentifs et passent plus de temps ensemble sans leur appareil.
+
++ The second opinion | One sentence, in your own words. | L'autre pense au contraire que…
+L'autre pense au contraire qu'il faut leur apprendre à bien l'utiliser, et que les familles ont besoin de les contacter.
+
++ Your opinion | Which side are you on? | Je suis plutôt d'accord avec…
+Je suis plutôt d'accord avec le premier, du moins pour les plus jeunes.
+
++ Reason 1, with an example | A class, a child, something you saw. | D'abord, … / …, par exemple, …
+D'abord, un téléphone attire l'attention, même dans une poche. Dans la classe de mon neveu, par exemple, les élèves regardaient leur écran sans arrêt ; depuis la nouvelle règle, ils participent davantage.
+
++ Reason 2 | Another reason. | Ensuite, … / De plus, …
+Ensuite, la récréation sert à se faire des amis. Si chacun regarde des vidéos dans son coin, personne ne joue.
+
++ The end | Accept one point of the other side, then close. | Bien sûr, … , mais… / C'est pourquoi…
+Bien sûr, il faut aussi apprendre à se servir de ces outils, mais on peut le faire pendant un cours, avec un professeur. C'est pourquoi je propose de laisser les téléphones à l'entrée.
+
+# wr11 | t3 | Acheter des vêtements d'occasion | Buying second-hand clothes
+p: Acheter des vêtements d'occasion, est-ce une bonne chose ? Présentez les deux opinions avec vos propres mots (40 à 60 mots), puis donnez votre avis (80 à 120 mots).
+e: Is buying second-hand clothes a good thing? Present both opinions in your own words (40 to 60 words), then give your opinion (80 to 120 words).
+d: Je n'achète plus rien de neuf. Dans les friperies, je trouve des vêtements solides pour quelques dollars, et je ne jette presque plus rien. C'est bon pour mon budget et pour la planète. = I no longer buy anything new. In thrift stores I find solid clothes for a few dollars, and I hardly throw anything away any more. It is good for my budget and for the planet.
+d: Les gens qui ont de l'argent vident les friperies, et les prix montent. Ceux qui en ont vraiment besoin ne trouvent plus rien. Et quand on achète dix chandails parce qu'ils ne coûtent rien, on ne protège rien du tout. = People with money empty the thrift stores, and prices go up. Those who really need them find nothing. And when you buy ten sweaters because they cost nothing, you protect nothing at all.
+need: the first opinion, in your own words ; the second opinion, in your own words ; what you think ; two reasons and an example
+w: De plus en plus de gens… = More and more people… ; Le premier auteur y voit… = The first author sees in it… ; Le second met en garde contre… = The second one warns against… ; Je partage l'avis de… = I share the opinion of… ; Cependant, … = However, … ; L'essentiel, c'est de… = The main thing is to…
+q: The document says: Je ne jette presque plus rien. Your own words: | On produit moins de déchets. | On ne jette presque plus rien. | On jette tout ce qui est vieux. | Jeter moins = produire moins de déchets. The same idea, new words.
+q: You agree, but there is a problem. Which word starts the sentence? | Cependant, … | De plus, … | Par exemple, … | Cependant and mais turn the idea around. De plus adds to it.
+q: J'ai acheté mon manteau il y a cinq ans. Where does this go? | in the part with your opinion | in the part about the documents | nowhere: never talk about yourself | Your own life gives good examples. It belongs in the second part.
++ The topic | One sentence, then the question. | De plus en plus de gens… / Est-ce une bonne chose ?
+De plus en plus de gens achètent des vêtements d'occasion. Est-ce une bonne chose ?
+
++ The first opinion | One sentence, in your own words. | Le premier auteur y voit…
+Le premier auteur y voit deux avantages : on dépense moins et on produit moins de déchets.
+
++ The second opinion | One sentence, in your own words. | Le second met en garde contre…
+Le second met en garde contre la hausse des prix, qui touche les plus pauvres, et contre les achats inutiles.
+
++ Your opinion | Agree, with one condition. | Je partage l'avis de… , mais…
+Je partage l'avis du premier auteur, mais avec une condition.
+
++ Reason 1, with an example | Something you bought or saw. | D'abord, … / J'ai acheté…
+D'abord, beaucoup de vêtements neufs ne durent pas. Un manteau déjà porté, mais bien fait, tient souvent plus longtemps. J'ai acheté le mien il y a cinq ans pour vingt dollars, et il me sert encore chaque hiver.
+
++ Your condition | Say what must not happen. | Cependant, … / Avant de payer, …
+Cependant, il faut en avoir besoin. Avant de payer, je me pose toujours la même question : est-ce que je le mettrai au moins trente fois ?
+
++ The end | Close with the main thing. | L'essentiel, c'est donc de…
+L'essentiel, c'est donc d'acheter moins, neuf ou non. Et quand on a un bon salaire, on peut aussi donner ses vêtements au lieu de les vendre.
+
+# wr12 | t3 | Vivre en ville ou à la campagne | City or countryside
+p: Où vaut-il mieux vivre, en ville ou à la campagne ? Présentez les deux opinions avec vos propres mots (40 à 60 mots), puis donnez votre avis (80 à 120 mots).
+e: Where is it better to live, in the city or in the country? Present both opinions in your own words (40 to 60 words), then give your opinion (80 to 120 words).
+d: En ville, tout est à côté : le travail, les médecins, les spectacles. Je n'ai pas de voiture et mes enfants vont à l'école à pied. Je ne pourrais pas vivre ailleurs. = In the city, everything is close by: work, doctors, shows. I have no car and my children walk to school. I could not live anywhere else.
+d: Nous avons quitté la ville il y a trois ans. Pour le prix d'un petit appartement, nous avons une maison et un jardin. Le soir, on entend les oiseaux, et on connaît tous ses voisins. = We left the city three years ago. For the price of a small apartment, we have a house and a garden. In the evening you hear the birds, and you know all your neighbours.
+need: the first opinion, in your own words ; the second opinion, in your own words ; what you think ; two reasons and an example
+w: Où vaut-il mieux… ? = Where is it better to… ? ; D'un côté, … de l'autre, … = On one side, … on the other, … ; Si je devais choisir, je… = If I had to choose, I would… ; d'autant plus que… = all the more because… ; Il est vrai que… = It is true that… ; Tout dépend de… = It all depends on…
+q: Si je ___ choisir, je resterais en ville. | devais | devrais | dois | Si + imparfait, then the conditional: si je devais, je resterais. Never "si je devrais".
+q: The document says: Tout est à côté. Your own words: | Les services sont proches. | Tout est à côté. | Les services sont chers. | À côté = proche. "Tout" becomes "les services".
+q: Which sentence shows that you see the other side too? | Il est vrai que mon appartement est petit. | La campagne est ennuyeuse, surtout le soir et en hiver. | J'ai raison, c'est évident. | Accept one point of the other side. Your own opinion sounds stronger after it.
++ The topic | The question, and that the answers differ. | Où vaut-il mieux… ? / Les deux documents…
+Où vaut-il mieux vivre quand on a une famille ? Les deux documents répondent différemment.
+
++ The first opinion | One sentence, in your own words. | D'un côté, …
+D'un côté, un parent apprécie la ville, car les services sont proches et on n'a pas besoin de voiture.
+
++ The second opinion | One sentence, in your own words. | De l'autre, …
+De l'autre, un couple explique qu'à la campagne, on a plus d'espace pour le même prix, du calme et de bons voisins.
+
++ Your opinion | What would you choose? | Si je devais choisir, je…
+Si je devais choisir, je resterais en ville, du moins pour le moment.
+
++ Reason 1, with an example | Your own life is a good example. | D'abord, … / Je n'ai pas encore…
+D'abord, je viens d'arriver au Canada et je n'ai pas encore de permis de conduire. À la campagne, j'aurais besoin des autres pour faire mes courses ou pour aller chez le médecin.
+
++ Reason 2 | Another reason. | Ensuite, … / …, d'autant plus que…
+Ensuite, c'est en ville que je trouve du travail et des cours de français. C'est important, d'autant plus que je prépare un examen.
+
++ The end | Accept one point, then close. | Il est vrai que… / Tout dépend donc de…
+Il est vrai que mon appartement est petit. Tout dépend donc du moment de la vie : dans dix ans, je ferai peut-être le choix contraire.
