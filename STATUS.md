@@ -2,6 +2,17 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.79.0 (2026-12-25): every text stays, and texts to write back
+- **The app kept only your newest 60 texts and showed the last five of each task.** Now every text stays, and "My texts" (Library, and under your saved texts) shows all of them by month, each with its typical mistakes, a button to copy it and the way back to its topic. A browser gives an app about 5 MB; the progress needs less than 1, so a few thousand texts fit. If something does not fit, a line on every page says so, nothing is deleted, and the draft stays. (Texts beyond 60 that an older version already dropped cannot come back.)
+- Restoring a backup no longer drops the texts written on this device, and a backup also holds what you have only begun. Two devices keep the texts of both. The account takes 1 MB: above that the oldest texts stay on the device, and Settings says how many.
+- The results of short practice were cut at 300, which would have taken the green marks from talks and question sets. Now 2,000 stay, and of the older ones the last of each set.
+- **The home screen of the exam plan could not open any more after your first finished role-play** (since 5.51.0). Repaired. A new test looks for this kind of fault, a name used but not imported, in the whole app.
+- **Type what you hear:** "bon journée" counted as heard right for "bonne journée". Now both sound lines must agree, the English one and the Devanagari one. That separates about 40 pairs (don and donne, son and sonne, patron and patronne), and also de and deux, je and jeu, que and queue, and in Canada pâte and patte, fête and faite. 1,500 pairs that count as the same were compared with a French dictionary of sounds.
+- **New: "Write it back"** (`#/writeback`), 60 short texts. You read four to eight sentences with their English, then only the English stays and you write the French. The example is shown beside yours, with the words that differ marked. Nothing is called wrong, because there are other right ways; only sure mistakes are named. Sentences that were far off come once more. On Tuesday and Thursday it stands in the plan in the place of "Better sentences", so the day gets no longer.
+- One question in "Better sentences" ticked off the text of the day. It no longer does.
+- "Les magasins ferment" is written with the sound of the verb now.
+- Tests: `mytexts.mjs`, `writeback.mjs`, `names.mjs`, and more pairs in `fair.mjs`.
+
 ## v5.78.0 (2026-12-25): the longer sound wins
 Vowel chart and tricky-letters drill: the list of clips passed over (`SKIP` in `js/charts.js`) follows the new single sounds of 5.77.0. The woman's ou, i and u and the man's o, J and é are the long clips; seven of the woman's clips are no longer than the real person, so the real person says those.
 
