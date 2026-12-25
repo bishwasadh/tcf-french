@@ -2,6 +2,13 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.51.0 (2026-12-25): a new word is shown before it is asked, and a day that fits your time
+- **Word cards teach first.** After the beginner course a card with a word that was never met asked for its meaning at once. Now a new word is shown with its picture, sound, meaning and example ("Got it"), and asked three cards later: four new words, then their questions, then the next four. Words from a lesson that was done are asked at once, as before. Nothing is saved before the first answer (`first`, `seen` in `screenWords`, js/app.js).
+- **The plan of the day fits the time.** On a weekday the full plan listed about three hours, for a learner with two. The minutes were from the first version of the app and too high for the new sets (a listening set was "35 min" and takes 10). Now they are real, and `fitDay` (js/dayplan.js, new) keeps what fits; the rest stands under "If you have more time" and counts like any other. What was not done for the longest time comes first, so every part of the exam comes back within a few days, also with one hour a day. Profile > Learning has "Time for French each day": 30 minutes to 3 hours, 2 hours if nothing is chosen (`state.settings.dayMin`). The weekly mock tests are never left out.
+- **Ask and get answers** (speaking task 2) is in the plan now, one talk a day; it was the only exam task that never came up.
+- Dictionary: 850 more of the rarer words have Nepali and a right English meaning (4,150 of 6,900).
+- Test `dayplan.mjs`. The beginner course, the lessons and saved progress were not changed.
+
 ## v5.50.0 (2026-12-25): better meanings in the dictionary, three small repairs
 - **Dictionary.** Of the 6,900 rarer words, which come from Wiktionary, the 3,300 most common now have a Nepali meaning (they had none), and about 1,480 a new English one, because Wiktionary often names a rare meaning first: *gendarme* was "firebug", *fiancée* "a large yellow underwing", *usure* "usury", *abonné* "plagued". Very rude words say so. Source `tools/rare-src.txt`, tool `tools/dict_rare.py` (no sound engine needed), test `dictionary.mjs`. The page of a word says whether its meaning is from Wiktionary or written by AI. No person has checked them yet. No word was taken out.
 - **Ask and get answers:** "rendez-vous" no longer counts as saying *vous*; at the end of a talk the page stays at the goodbye instead of jumping to the top.
