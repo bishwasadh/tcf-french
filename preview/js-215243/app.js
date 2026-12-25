@@ -30,7 +30,7 @@ import { screenAsk, askSets, asked } from './ask.js';
 import { initLadder, screenLadder, climbs, climbsDone, climbToday, nextClimb, whoHtml, firstRow, SLOW_STEP } from './ladder.js';
 import { screenTheme, themes, themesDone, nextTheme, themeToday } from './themes.js';
 import { initKeys, keysHelp } from './keys.js';
-import { firstToday, nextFirst, firstDone, screenFirstear } from './firstear.js';
+import { firstToday, nextFirst, firstDone, firstSets, screenFirstear } from './firstear.js';
 import { screenExamFr, nextFr, frToday, frDone } from './examfr.js';
 import { screenJoin, joins, joinsDone, nextJoin, joinToday } from './join.js';
 import { screenCanDo, canRow } from './cando.js';
@@ -52,7 +52,7 @@ import { initIcons } from './icons.js';
 import { hearSettings } from './feedback.js';
 import { screenHome, screenUnit, countWords, stopsOn, cityHtml, lights, DAY } from './road.js';
 import { ding } from './ding.js';
-import { turnPage, streakUp, swapLook } from './motion.js';
+import { turnPage, streakUp, swapLook, rise } from './motion.js';
 import { picture, deckPicture, stopPicture, wordCard, wordArt, topicThumb, object, TINT } from './art.js';
 import { byKind, kindHtml, kindSentences, checksOf, fitOf } from './topickinds.js';
 import { initCopies, offerCopy, copiesBox } from './copies.js';
@@ -364,11 +364,14 @@ function lists() {
     record: row('#/record', ['mic', 'red'], 'Weekly recording', 'A longer talk, once a week', 'speaking'),
   };
   const G = {
-    listen: tool('answer') + row('#/ladder', ['up', 'leaf'], 'Listening, step by step', climbsDone() ? `${climbsDone()} of ${climbs().length} done` : 'Slow, normal, then once only', 'listening') + tool('pairs') + row('#/scene', ['mask', 'teal'], 'Scenes in Canada', `${n('scenes')} of ${S.length} done`, 'listening') + row('#/ear', ['bus', 'red'], 'Listen without looking', 'For walking, cooking or the bus', 'listening'),
+    steps: row('#/ladder', ['up', 'leaf'], 'Listening, step by step', climbsDone() ? `${climbsDone()} of ${climbs().length} done` : 'Slow, normal, then once only', 'listening'),
+    first: firstSets().length ? row('#/firstear', ['ear', 'pink'], 'The first questions of the exam', firstDone() ? `${firstDone()} of ${firstSets().length} sets done` : 'Pictures, and answers you only hear', 'listening') : '',
+    listen: tool('answer') + '@steps' + tool('pairs') + row('#/scene', ['mask', 'teal'], 'Scenes in Canada', `${n('scenes')} of ${S.length} done`, 'listening') + row('#/ear', ['bus', 'red'], 'Listen without looking', 'For walking, cooking or the bus', 'listening'),
     write: tool('dictation') + row('#/build', ['puzzle', 'red'], 'Build sentences', `${n('build')} of ${B.length} done`, 'grammar') + tool('firsttext'),
     speak: Object.values(SP).join(''),
     test: row('#/exam', ['bulb', 'sand'], 'The exam in plain words', 'What happens, what to bring, the score you need', 'extra') + row('#/quicktest', ['stopw', 'sun'], 'Short timed test', lastOf('test') || '12 questions in 15 minutes', 'mock') + row('#/mock', ['exam', 'sand'], 'Full mock test', 'Real TCF Canada times, result as NCLC level', 'mock') + row('#/timed', ['timer', 'pink'], 'Timed writing and speaking', 'One task with the clock', 'mock') + row('#/placement', ['pin', 'teal'], 'Find your starting level', 'About 15 minutes', 'mock'),
   };
+  G.listen = G.listen.replace('@steps', G.steps);
   const R = {
     road: row('#/zero', ['road', 'leaf'], 'The whole path', `${zeroDone()} of ${zeroLessons().length} beginner lessons done`, 'grammar') + (middleLessons().length ? row('#/middle', ['city', 'blue'], 'Everyday lessons', `${middleDone()} of ${middleLessons().length} done`, 'grammar') : ''),
     story: chapters().length ? row('#/story', ['book', 'red'], 'Stories', chaptersDone() ? `${chaptersDone()} of ${chapters().length} chapters done` : 'A story in short chapters, to read and hear', 'reading') : '',
@@ -403,23 +406,30 @@ function screenPractice() {
     try { if (d.open) sessionStorage.setItem('tcf-preview-shelf', d.dataset.shelf); else if (sessionStorage.getItem('tcf-preview-shelf') === d.dataset.shelf) sessionStorage.removeItem('tcf-preview-shelf'); } catch { }
   }));
 }
-// Tests: everything about the exam in one place. In the beginner course it starts with what the exam is, later with the full mock test.
+// Tests: the exam as one line, then the tests, then one part at a time to practise. Everything is on the page; the four buttons only choose which part you see.
+const EXAM = [['listening', 'Listening', 35], ['reading', 'Reading', 60], ['writing', 'Writing', 60], ['speaking', 'Speaking', 12]];
+// The four parts of the exam as one line, each as long as it takes. Under it: the minutes, and your level when there is one.
+const examLine = () => `<div class="xline"><div aria-hidden="true">${EXAM.map(([k, , m]) => `<i style="flex:${m};background:var(--c-${k})"></i>`).join('')}</div><ul>${EXAM.map(([k, n, m]) => { const l = latest(k); return `<li style="--k:var(--c-${k})"><b>${n}</b>${m} min${l ? `<a href="#/progress">NCLC ${nclcLabel(nclc(k, l.score))}</a>` : ''}</li>`; }).join('')}</ul></div>`;
+let part = '';      // the part that is open on the page
 function screenTests() {
-  const { st, R, group, lastOf } = lists(); const done = Object.keys(state.mocks).length;
+  const { st, G, R, lastOf } = lists(), done = Object.keys(state.mocks).length, P = { listening: G.steps + G.first + R.listen, reading: R.read, writing: R.write, speaking: R.speak };
   const T = {
-    exam: ['#/exam', ['desk', ['bulb', 200, 128, 1.7]], 'The exam in plain words', 'What happens, what to bring, the score you need', 'Read it'],
-    mock: ['#/mock', ['desk', ['exam', 176, 140, 1.7], ['stopw', 304, 106, .9]], 'Full mock test', 'All four parts with the real TCF Canada times. Your result comes as an NCLC level', 'Open the mock tests'],
-    quick: ['#/quicktest', [['flat', 'sun'], ['stopw', 200, 152, 1.9]], 'Short timed test', lastOf('test') || '12 questions, 15 minutes'],
-    timed: ['#/timed', [['flat', 'pink'], ['pen', 142, 146, 1.4], ['mic', 268, 156, 1.35]], 'Timed writing and speaking', 'One task with the clock'],
-    level: ['#/placement', [['flat', 'teal'], ['pin', 200, 152, 1.9]], 'Find your starting level', 'About 15 minutes'],
+    exam: ['#/exam', [['flat', 'sand'], ['bulb', 200, 146, 1.7]], 'The exam in plain words', 'What happens, what to bring', 'How the exam works'],
+    quick: ['#/quicktest', [['flat', 'sun'], ['stopw', 200, 148, 1.8]], 'Short timed test', lastOf('test') || '12 questions, 15 minutes', 'Try 12 questions'],
+    mock: ['#/mock', ['desk', ['exam', 176, 140, 1.7], ['stopw', 304, 106, .9]], 'Full mock test', done ? `${done} done so far` : 'All four parts, real times', 'Full mock test'],
+    timed: ['#/timed', [['flat', 'pink'], ['pen', 142, 146, 1.4], ['mic', 268, 150, 1.35]], 'Timed writing and speaking', 'One task with the clock'],
+    level: ['#/placement', [['flat', 'teal'], ['pin', 200, 148, 1.8]], 'Find your starting level', 'About 15 minutes', 'Find my level'],
   };
-  const top = st === 0 ? 'exam' : st === 2 && !state.placement ? 'level' : 'mock', [href, spec, name, sub, go] = T[top], rest = ['quick', 'mock', 'timed', 'exam', 'level'].filter(k => k !== top);
-  const L = ['listening', 'reading', 'writing', 'speaking'].map(k => [k, latest(k)]);
-  render('Tests', `<article class="post first"><a class="pic" href="${href}" aria-label="${name}">${picture(spec, { foot: true })}</a><div class="txt"><h2>${name}</h2><p>${top === 'mock' && done ? `${done} done so far. ` : ''}${sub}.</p></div><div class="act"><a class="btn primary" href="${href}">${go || 'Start'}</a></div></article>
-    ${L.some(x => x[1]) ? `<section class="group"><h3>Your levels now</h3>${nums(L.map(([k, l]) => [l ? nclcLabel(nclc(k, l.score)) : '–', k[0].toUpperCase() + k.slice(1), '#/progress']))}</section>` : ''}
-    <ul class="grid2">${rest.map(k => cover(T[k][0], T[k][1], T[k][2], T[k][3].replace(/\. Your.*/, ''))).join('')}</ul>
-    ${st === 0 ? '<p class="note">The tests are made for after the beginner course. You can look around now, and your path brings you here when you are ready.</p>' : ''}
-    ${group('Listening and reading', R.listen + R.read)}${group('Writing', R.write)}${group('Speaking', R.speak)}`, { tab: 'tests' });
+  const [one, two] = st === 0 ? ['exam', 'quick'] : st === 2 && !state.placement ? ['level', 'mock'] : ['mock', 'quick'], rest = ['quick', 'mock', 'timed', 'level', 'exam'], go = (k, c) => `<a class="btn ${c}" href="${T[k][0]}">${T[k][4]}</a>`;
+  try { part ||= sessionStorage.getItem('tcf-preview-part') || ''; } catch { } if (!P[part]) part = 'listening';
+  render('Tests', `<article class="post first"><a class="pic" href="${T[one][0]}" aria-label="${T[one][4]}">${picture(['desk', ['exam', 140, 146, 1.42], ['stopw', 268, 154, 1.1]], { foot: true })}</a><div class="txt"><h2>The TCF Canada exam</h2><p>Four parts, 2 hours and 47 minutes in all.</p></div>
+      ${examLine()}<div class="act two">${go(one, 'primary')}${go(two, '')}</div></article>
+    <section class="group"><h3>Take a test</h3>${st === 0 ? '<p class="small muted">Made for after the beginner course. You can look around now.</p>' : ''}<ul class="grid2 strip">${rest.map(k => cover(T[k][0], T[k][1], T[k][2], T[k][3])).join('')}</ul></section>
+    <section class="group" id="parts"><h3>Practise one part</h3><div class="tabs2" role="group" aria-label="Which part">${EXAM.map(([k, n]) => `<button data-part="${k}" class="${k === part ? 'on' : ''}" aria-pressed="${k === part}">${n}</button>`).join('')}</div>${EXAM.map(([k]) => `<ul class="rows" data-panel="${k}" ${k === part ? '' : 'hidden'}>${P[k]}</ul>`).join('')}</section>`, { tab: 'tests' });
+  view.querySelectorAll('[data-part]').forEach(b => b.onclick = () => {
+    part = b.dataset.part; try { sessionStorage.setItem('tcf-preview-part', part); } catch { }
+    view.querySelectorAll('[data-part]').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); view.querySelectorAll('[data-panel]').forEach(p => { p.hidden = p.dataset.panel !== part; if (!p.hidden) rise(p.children); });
+  });
 }
 
 function nextItem(pool) {
@@ -745,8 +755,8 @@ function screenProgress() {
       <div class="week">${week.map(d => { const on = dayCounts(d), some = inDay(d) > 0; return `<div class="${on ? 'on' : some ? 'some' : ''}"><i>${on ? '✓' : some ? '•' : ''}</i><span>${new Date(d + 'T12:00').toLocaleDateString('en-CA', { weekday: 'short' })}</span><span class="vh">${on ? 'done' : some ? 'started' : 'no practice'}</span></div>`; }).join('')}</div>
       <p class="small muted">${stage() === 0 ? `A day gets a check when you finish ${DAY} stops.` : 'A day gets a check when you finish 2 things from your plan.'} A missed day takes nothing away.</p></section>
     <div class="tiles4">${fromZero() ? tile(`${zeroDone()}<small> of ${zeroLessons().length}</small>`, 'lessons', 'books', 'teal') : tile(Object.keys(state.grammar).length, 'grammar lessons', 'puzzle', 'teal')}${tile(Object.keys(state.cards).length, 'words in your cards', 'cards', 'sun')}${tile(Object.values(state.days).reduce((a, d) => a + (d.counts?.speaking || 0), 0), 'times you spoke', 'mic', 'pink')}${tile(state.writings.length, 'texts written', 'pen', 'blue')}</div>
-    ${wall.length ? `<section class="group"><h3>Your newest words</h3>${wordWall(wall)}<a class="btn wide" href="#/wordlist">All words</a></section>` : ''}
     ${hoursCard()}
+    ${wall.length ? `<section class="group"><h3 class="spread">Your newest words<a class="more" href="#/wordlist">All words</a></h3><div class="wrow">${wordWall(wall)}</div></section>` : ''}
     <section class="group"><h3>Your practice scores</h3>${scores ? `<ul class="rows">${scores}</ul>` : '<p class="muted">Your scores show up here after your first short practice.</p>'}</section>
     ${miss ? `<ul class="rows">${row('#/missed', ['again', 'teal'], 'Words you miss', `${miss} on your list`, 'words')}</ul>` : ''}
     ${canRow()}

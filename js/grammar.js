@@ -29,15 +29,18 @@ const WORDS = `<details class="tip"><summary>Grammar words in plain English</sum
   <li><b>conditionnel</b>: what you would do (je mangerais)</li>
   <li><b>subjonctif</b>: the form after il faut que</li></ul></details>`;
 
+// What the beginner course already taught (grammar lesson -> lesson of the course). In the plan these come last, as a review, so that the first weeks after the course bring something new. The list keeps its order.
+const TAUGHT = { g01: 'z15', g02: 'z15', g03: 'z16', g13: 'z13', g05: 'z14', g06: 'z14', g07: 'z17', g08: 'z17', g09: 'z17', g12: 'z18', g14: 'z32', g15: 'z32', g17: 'z33', g18: 'z33', g19: 'z33', g38: 'z34', g40: 'z27' };
+const nextNew = L => { const open = L.filter(x => !state.grammar[x.id]); return open.find(x => !state.zero[TAUGHT[x.id]]) || open[0]; };
 // The first lesson not done yet, in the order of the list; when all are done, the weakest and oldest one.
 export function todaysLesson() {
   const L = all(); if (!L.length) return null; const g = state.grammar;
-  return L.find(x => g[x.id]?.date === today()) || L.find(x => !g[x.id]) || L.slice().sort((a, b) => g[a.id].right / g[a.id].of - g[b.id].right / g[b.id].of || (g[a.id].date < g[b.id].date ? -1 : 1))[0];
+  return L.find(x => g[x.id]?.date === today()) || nextNew(L) || L.slice().sort((a, b) => g[a.id].right / g[a.id].of - g[b.id].right / g[b.id].of || (g[a.id].date < g[b.id].date ? -1 : 1))[0];
 }
 
 export function screenGrammar() {
   const L = all(); if (!L.length) { render('Grammar', '<div class="card muted">Grammar lessons are coming soon.</div>', { back: '#/practice', tab: 'practice' }); return; }
-  const t = L.find(x => !state.grammar[x.id]) || todaysLesson(); const G = state.grammar;
+  const t = nextNew(L) || todaysLesson(); const G = state.grammar;
   const row = x => { const g = G[x.id]; return `<li data-k="grammar"><a class="zrow" href="#/lesson/${esc(x.id)}">${stopPic({ kind: 'grammar', id: x.id }, mark(g))}<span class="grow">${L.indexOf(x) + 1}. ${esc(x.title_en)}${g ? `<span class="small muted sub">${g.right} of ${g.of} right</span>` : ''}</span></a></li>`; };
   render('Grammar', `<section class="now">${stopPic({ kind: 'grammar', id: t.id })}<p>${G[t.id] ? 'Good to repeat' : 'Next lesson'}</p><h2>${esc(t.title_en)}</h2><a class="btn go" href="#/lesson/${esc(t.id)}">Start, about 6 min</a></section>
     <ul class="rows list"><li data-k="grammar"><a class="zrow" href="#/drill/mix">${stopPic({ kind: 'mix' }, '')}<span class="grow">Mixed questions<span class="small muted sub">Ten from the lessons you did, 3 minutes</span></span></a></li><li data-k="grammar"><a class="zrow" href="#/verbs">${art('blocks', 'sun')}<span class="grow">Verbs<span class="small muted sub">All forms of the 65 you need most, one at a time</span></span></a></li></ul>

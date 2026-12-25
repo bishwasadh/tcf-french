@@ -194,7 +194,7 @@ export function swipes(box, dots) {
 // A list or a page: the first rows rise a little, one after another. Bars grow, numbers count, on their own page only.
 function enterPage(v) {
   [...v.querySelectorAll('.rows>li,.grid2>li,.line-map li,.wgrid>*')].filter(x => seen(x)).slice(0, 9).forEach((li, i) => go(li, from(0, 12), 320, 40 + i * 28));
-  standUp(v.querySelector('.unitcover,.hellopic,.citybox,.now .thumb,.wpic'), 180); growBars(v); if (document.body.dataset.page === 'progress') v.querySelectorAll('.nums b,.tile b').forEach((b, i) => countUp(b, 650, 120 + i * 50));
+  standUp(v.querySelector('.unitcover,.hellopic,.citybox,.now .thumb,.wpic'), 180); growBars(v); [...v.querySelectorAll('.cols i')].forEach((b, i) => { if (seen(b, 300)) { b.style.transformOrigin = '50% 100%'; go(b, [{ transform: 'scaleY(0)' }, { transform: 'none' }], 620, 200 + i * 34, SOFT); } }); if (document.body.dataset.page === 'progress') v.querySelectorAll('.nums b,.tile b').forEach((b, i) => countUp(b, 650, 120 + i * 50));
 }
 const widths = new Map();                                  // a bar grows from where you last saw it
 function growBars(v) { v.querySelectorAll('.meter i,.bar i').forEach((b, i) => { const k = location.hash + i, w = parseFloat(b.style.width) || 0, old = widths.get(k) ?? 0; widths.set(k, w); if (w && old !== w && seen(b, 200)) { b.style.transformOrigin = '0 50%'; go(b, [{ transform: `scaleX(${old / w})` }, { transform: 'none' }], 800, 160 + i * 60); } }); }
@@ -217,5 +217,7 @@ export function dropSheet(el) {
   if (!el) return; if (!el.animate || calm()) return el.remove(); el.className = 'fx sheetbye'; el.inert = true; el.querySelectorAll('[id]').forEach(x => x.removeAttribute('id'));
   el.animate([{ transform: 'translate(-50%,0)', opacity: 1 }, { transform: 'translate(-50%,48px)', opacity: 0 }], { duration: 180, easing: 'cubic-bezier(.4,0,1,.6)', fill: 'forwards' }).onfinish = () => el.remove(); setTimeout(() => el.remove(), 400);
 }
+// Lines that appear after a tap rise a little, one after another.
+export const rise = L => [...L].slice(0, 9).forEach((li, i) => go(li, from(0, 12), 320, i * 26));
 // Saved: the button gives one small jump.
 export const hop = el => go(el, [{ transform: 'scale(.9)' }, { transform: 'none' }], 564, 0, LIVELY);
