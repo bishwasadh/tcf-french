@@ -20,7 +20,7 @@ with sync_playwright() as pw:
     Z=[i['say'] for l in json.load(open(ROOT+'/data/v2/zero.json'))['lessons'] if l.get('kind')=='letter' for i in l['items']]
     r=p.evaluate("""async Z=>{const s=await import('./js/speech.js');const bad=[],n=__said.length;for(const v of ['w','m']){s.setTeacher(v);for(const t of new Set(Z)){const k=__p.length;s.speakSound(t);await new Promise(r=>setTimeout(r,15));const u=__p.at(-1)?.[0]||'';s.stop();if(__p.length===k||!u.startsWith(v+'/')&&!(v==='w'&&t==='an'))bad.push(v+' '+t+' '+u)}}return [bad,__said.length-n]}""",Z)
     ok('every letter and sound has a clip of the chosen person',r==[[],0],r)   # the woman has no clear 'an' yet: the man says it
-    p.reload();p.goto(U+'#/settings');p.wait_for_selector('#teach');ok('choice is kept',p.input_value('#teach')=='m');p.screenshot(path=S+'settings.png',full_page=True)
+    p.reload();p.goto(U+'#/settings');p.click('[data-pane=sound] > summary');p.wait_for_selector('#teach');ok('choice is kept',p.input_value('#teach')=='m');p.screenshot(path=S+'settings.png',full_page=True)
     p.select_option('#teach','device');r=p.evaluate("async()=>{const s=await import('./js/speech.js');const n=__p.length,m=__said.length;await s.speak('ami');return [__p.length-n,__said.length-m]}");ok('device choice',r==[0,1],r);ok('no page errors',not p.errs,p.errs)
     c=b.new_context();p=c.new_page();p.goto(U);p.evaluate("navigator.serviceWorker.ready.then(()=>1)");p.wait_for_timeout(1500);p.reload();u=V['w']['dir']+V['w']['files']['ami']
     p.evaluate("u=>fetch(u).then(r=>r.arrayBuffer()).then(b=>b.byteLength)",u);c.set_offline(True)

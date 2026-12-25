@@ -2,6 +2,10 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.85.0 (2026-12-25): a short Profile page, and a checklist that fits the topic
+- **Profile is a short list now**: account, learning, sound, light or dark, speech checker, backup, keys. Each line says how it is set ("The woman speaks, speed 0.8×") and opens in place. Nothing was taken out. A device that can't use the speech checker shows no empty box any more. Test: `panes.mjs`.
+- **The self-check under a writing topic fits the topic**: "Bonjour Madame" and "Cordialement" for a landlord, "Salut" and "À bientôt" for a friend, no greeting for an ad, and whether it has to be tu or vous, with the reason. Checked against both examples of all 26 short messages (`write.mjs`). The ready phrases that fit stand first.
+
 ## v5.84.0 (2026-12-25): the tips of the lessons can be heard
 - 57 tips of the beginner and everyday lessons name French words that could only be read ("The last consonant is usually silent: Paris"). Now these words stand under the tip with their meaning and their sound lines, and a tap says them, 91 in all, with the speed slider. Only words that both voices have recorded already.
 

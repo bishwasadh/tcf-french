@@ -37,3 +37,25 @@ export function kindHtml(id) {
   const k = kindOf(id); if (!k) return '';
   return `<details class="card" style="margin-top:10px"><summary>Three beginnings that help</summary><p class="small muted"><b>${esc(k.name)}.</b> ${esc(k.what)} Finish them with your own ideas.</p>${lines(k, true)}</details>`;
 }
+// The self-check of one topic. A letter to a landlord ends in another way than one to a friend, and an ad has no greeting at all.
+const WHO = [
+  ['1 4 6 9 13 14 17 18 19', 'Greeting and goodbye: "Salut …" and "À bientôt"', 'Said "tu" the whole way, because you know this person well'],
+  ['2 10 12 15 22 25', 'Greeting and goodbye: "Bonjour à tous" and "À bientôt"', 'Said "vous" the whole way, because you write to several people'],
+  ['3 5 7 8 16 23 24 26', 'Greeting and goodbye: "Bonjour Madame" and "Cordialement"', 'Said "vous" the whole way, because this person is not a friend'],
+  ['11 20 21', 'The first line says what it is, the last one how to reach you', 'Said "vous" the whole way, because anybody can read it'],
+];
+const SAID = {
+  'Complain politely': 'Greeting, what is wrong, what I ask for, and "Cordialement"',
+  'An experience that changed you': 'How it was before, what changed, and how I am today',
+  'Present something you like': 'What it is, what I like about it, and what the reader should do',
+  'Share a good habit': 'What I do, why it works, and how the reader can start',
+};
+export function checksOf(id, base) {
+  const [task, n] = id.split('-'), out = [...base];
+  if (task === 't1') { const w = WHO.find(w => w[0].split(' ').includes(n)); if (w) { out[0] = w[1]; out[2] = w[2]; } }
+  if (task === 't2' && SAID[kindOf(id)?.name]) out[1] = SAID[kindOf(id).name];
+  return out;
+}
+// Which of the ready phrases fit this kind of text best: they stand first. Only where they fit every topic of the kind.
+const FIT = { 'Invite one friend': 'Inviter à une rencontre', 'Ask for a booking, a meeting or information': 'Demander des renseignements', 'Tell what happened': 'Raconter une activité', 'Complain politely': 'Signaler un problème' };
+export const fitOf = id => FIT[kindOf(id)?.name];

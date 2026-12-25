@@ -54,7 +54,7 @@ import { screenHome, screenUnit, countWords, stopsOn, cityHtml, lights, DAY } fr
 import { ding } from './ding.js';
 import { turnPage, streakUp, swapLook } from './motion.js';
 import { picture, deckPicture, stopPicture, wordCard, wordArt, topicThumb, object, TINT } from './art.js';
-import { byKind, kindHtml, kindSentences } from './topickinds.js';
+import { byKind, kindHtml, kindSentences, checksOf, fitOf } from './topickinds.js';
 import { initCopies, offerCopy, copiesBox } from './copies.js';
 import { art, nums, wordWall, wireWall, stopPic, pic, lazyArt, wordBar, fillBar, mark } from './social.js';
 import { host } from './host.js';
@@ -63,7 +63,7 @@ import { airHtml, airLine, airOn } from './onair.js';
 import { paperHtml } from './papers.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, TIPS, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.84.0';
+const VERSION = '5.85.0';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -627,10 +627,10 @@ function screenWriting(taskId, promptId) {
     ${V2.planHtml(prompt.id)}${kindHtml(prompt.id)}
     ${accentBar('txt', true)}<textarea id="txt" lang="fr" autocorrect="off" spellcheck="false" autocapitalize="sentences" placeholder="Écrivez ici…">${esc(draft)}</textarea>
     ${wordBar(task.min, task.max)}<div class="counter" id="cnt"></div>
-    ${V2.writingHelpHtml(task.id)}
+    ${V2.writingHelpHtml(task.id, fitOf(prompt.id))}
     ${V2.exampleHtml(prompt.id) ? `<details class="card" style="margin-top:10px"><summary>A simple example</summary><p class="small muted">Short sentences, enough for a first goal. Write your own text first: you learn more that way.</p>${V2.simpleHtml(prompt.id)}</details>
     <details class="card" style="margin-top:10px"><summary>A richer example</summary><p class="small muted">The same topic with longer sentences, for later.</p>${V2.exampleHtml(prompt.id)}</details>` : ''}
-    <div class="card" style="margin-top:10px"><b>Self-check</b>${C.writing.checklist[task.id].map((c, i) => `<label class="check"><input type="checkbox" data-c="${i}"> <span>${esc(c)}</span></label>`).join('')}</div>
+    <div class="card" style="margin-top:10px"><b>Self-check</b>${checksOf(prompt.id, C.writing.checklist[task.id]).map((c, i) => `<label class="check"><input type="checkbox" data-c="${i}"> <span>${esc(c)}</span></label>`).join('')}</div>
     <button class="primary wide" id="save">Save this text</button>
     ${guideRows(task.id)}
     ${state.writings.filter(w => w.task === task.id).length ? `<details style="margin-top:12px"><summary>My saved texts (${state.writings.filter(w => w.task === task.id).length})</summary>${state.writings.filter(w => w.task === task.id).slice(-5).reverse().map(w => `<div class="card small"><div class="muted">${niceDay(w.date)}, ${w.words} words${w.lvl ? `, rough level ${esc(w.lvl)}` : ''}</div><div style="white-space:pre-wrap">${esc(w.text)}</div></div>`).join('')}<a class="btn wide" id="alltexts" href="#/mytexts">See all my texts, ${state.writings.length} in all</a></details>` : ''}
@@ -765,23 +765,34 @@ const monthThreeGoal = V2.monthThreeGoal;
 
 // ---------------- Settings ----------------
 const openMistakes = () => Object.values(state.mistakes).filter(m => !m.fixed).length;
+// The Profile page is a short list. Each line says how it is set now and opens in place; which ones are open stays while you use the page.
+const panes = new Set();
+const PANE = {
+  account: () => sync.user ? 'Signed in, your progress is saved online' : sync.enabled ? 'Sign in to have your progress on every device' : 'Your progress is saved on this device',
+  learn: () => `${LENGTHS.find(l => l[0] === (state.settings.dayMin || USUAL))?.[1]} a day, ${state.settings.newPerDay} new words`,
+  sound: () => `${hasTeachers() && state.settings.teacher !== 'device' ? state.settings.teacher === 'm' ? 'The man speaks' : 'The woman speaks' : 'This device speaks'}, speed ${state.settings.pace || 1}×`,
+  look: () => ({ light: 'Light', dark: 'Dark' })[state.settings.theme] || 'Same as this device',
+  hear: () => 'Shows which of your words were clear',
+  backup: () => 'Keep a copy, or bring one back',
+  keys: () => 'Answer without the mouse',
+};
+const pane = (id, face, name, h, more = '') => `<details class="shelf pane ${more}" data-pane="${id}" ${panes.has(id) ? 'open' : ''}><summary>${art(...face)}<span class="grow">${name}<span class="sub">${esc(PANE[id]())}</span></span></summary><div class="pbody">${h}</div></details>`;
 function screenSettings() {
+  if (sync.status === 'signed-out' && !panes.size) panes.add('account');
   const st = { off: 'Connecting', 'signed-out': 'Signed out', 'signed-in': 'Signed in', syncing: 'Syncing…', synced: 'Synced ✓', offline: 'Offline, saved when you are back online', error: 'Sync error' }[sync.status] || sync.status;
   const doneNow = zeroDone(), run = streak();
   render('Profile', `<section class="prof">${art(state.settings.teacher === 'm' ? 'p7' : 'p2', 'sun')}<div><h2>${doneNow ? `${doneNow} lesson${doneNow > 1 ? 's' : ''} done` : 'Welcome'}</h2><p>${sync.user ? `${esc(sync.user.email)}, ${esc(st).toLowerCase()}` : 'Saved on this device'}</p></div></section>
     ${nums([[run, run === 1 ? 'day in a row' : 'days in a row', '#/progress'], [Object.keys(state.cards).length, 'words', '#/wordlist'], [lights().on, 'lights in your city', '#/progress']])}
     <ul class="rows">${row('#/progress', ['medal', 'sun'], 'My progress', 'Scores, streak and goal', 'mock')}${row('#/road', ['road', 'leaf'], 'From zero to the exam', 'How long it takes, and what helped others', 'extra')}${openMistakes() ? row('#/mistakes', ['look', 'pink'], 'Mistakes to fix', `${openMistakes()} waiting`, 'writing') : ''}<li><button class="zrow plain" id="forClaude">${art('list', 'blue')}<span class="grow">Copy today for Claude<span class="small muted sub">Your mistakes and topic, ready to paste</span></span></button></li></ul>
-    <div class="card"><h2>Account & sync</h2>
+    <div class="shelves">${pane('account', ['mail', 'teal'], 'Account and sync', `
       ${!sync.enabled ? `<p class="small muted">Sync isn't set up yet (Firebase config missing). Your progress is saved on this device. Use Backup below.</p>` :
       sync.user ? `<p>${esc(sync.user.email)}<br><span class="small muted">${esc(st)}</span></p>${sync.onlyHere ? `<p class="small muted">Your account is full. Your ${sync.onlyHere} oldest texts are only on this device, so download a backup now and then.</p>` : ''}<div class="row"><button id="syncNow">Sync now</button><button id="out">Sign out</button></div>` :
       `<p class="small muted">${esc(st)}. Sign in to sync progress between iPhone, PC and laptop.</p>
        <input type="email" id="em" placeholder="Email" autocomplete="username" style="margin-bottom:8px">
        <input type="password" id="pw" placeholder="Password (6+ characters)" autocomplete="current-password" style="margin-bottom:8px">
        <div class="row"><button class="primary grow" id="in">Sign in</button><button class="grow" id="up">Create account</button></div>
-       <p class="small"><a href="#" id="forgot">Forgot password?</a></p>`}
-    </div>
-    <div class="card"><h2>Backup</h2><div class="row"><button class="grow" id="bk" aria-label="Download backup">⬇︎ Download</button><label class="btn grow">⬆︎ Restore<input type="file" id="rs" accept="application/json,.json" hidden></label></div><div id="copies"></div></div>
-    <div class="card"><h2>Learning</h2>
+       <p class="small"><a href="#" id="forgot">Forgot password?</a></p>`}`)}
+    ${pane('learn', ['book', 'leaf'], 'Learning', `
       <label class="pref"><span>My starting point</span><select id="pathSel"><option value="zero">I start from zero</option><option value="some">I know some French</option></select></label>
       <p class="small muted">If you know some French, you get the full exam plan at once.</p>
       <label class="pref"><span>English help</span><select id="enh"><option value="auto">Auto (now: ${EN_LABEL[enMode()]})</option><option value="lots">Lots: English under every line</option><option value="some">Some: tap "Show English"</option><option value="none">None: French only</option></select></label>
@@ -790,19 +801,20 @@ function screenSettings() {
       <p class="small muted">After the beginner course, the plan of each day fits this time.</p>
       <label class="pref"><span>New words per day</span><select id="npd">${[5, 8, 10, 12, 15, 20].map(r => `<option value="${r}">${r}</option>`).join('')}</select></label>
       <label class="pref"><span>Write how it sounds in</span><select id="pron"><option value="both">English and नेपाली</option><option value="ne">नेपाली only</option><option value="en">English only</option></select></label>
-      <label class="pref"><span>Meanings of words in</span><select id="mean"><option value="both">English and नेपाली</option><option value="en">English only</option></select></label></div>
-    <div class="card"><h2>Look</h2>
-      <label class="pref"><span>Theme</span><select id="theme"><option value="auto">Same as this device</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div>
-    <div class="card"><h2>Sound</h2>
+      <label class="pref"><span>Meanings of words in</span><select id="mean"><option value="both">English and नेपाली</option><option value="en">English only</option></select></label>`)}
+    ${pane('sound', ['radio', 'sun'], 'Sound and voices', `
       <p class="prefh">Sound speed, for the whole app</p>${speedHtml({ open: true })}<p class="small muted">The same slider is on every screen with sound. Only the tests play at exam speed.</p>
       ${hasTeachers() ? `<label class="pref"><span>Who speaks</span><select id="teach"><option value="w">Woman (Canada)</option><option value="m">Man (Canada)</option><option value="device">This device's own voice</option></select></label>
       <p class="small muted">The woman and the man are computer voices. In exam listening both speak, one voice for each person.</p>` : ''}
       <label class="pref"><span>Main voice</span><select id="acc"><option value="qc">Canada (Quebec)</option><option value="fr">France</option></select></label>
       <p class="small muted">If your device has no Quebec voice, you hear the French one. On this device: Quebec ${hasVoice('qc') ? '✓' : '✗ (download a French (Canada) voice)'}, France ${hasVoice('fr') ? '✓' : '✗'}</p>
       <label class="pref"><span>Sounds for right and wrong answers</span><select id="dings"><option value="on">On</option><option value="off">Off</option></select></label>
-      <button class="wide" id="testv" style="margin-top:14px">🔊 Test voices</button></div>
-    <div class="card"><h2>Speech checker</h2><div id="hearBox"></div></div>
-    ${keysHelp()}
+      <button class="wide" id="testv" style="margin-top:14px">🔊 Test voices</button>`)}
+    ${pane('look', ['moon', 'blue'], 'Light or dark', `
+      <label class="pref"><span>Theme</span><select id="theme"><option value="auto">Same as this device</option><option value="light">Light</option><option value="dark">Dark</option></select></label>`)}
+    ${pane('hear', ['mic', 'pink'], 'Speech checker', '<div id="hearBox"></div>')}
+    ${pane('backup', ['suitcase', 'sand'], 'Backup', `<div class="row"><button class="grow" id="bk" aria-label="Download backup">⬇︎ Download</button><label class="btn grow">⬆︎ Restore<input type="file" id="rs" accept="application/json,.json" hidden></label></div><div id="copies"></div>`)}
+    ${pane('keys', ['keys', 'teal'], 'Keys on a computer', keysHelp(), 'kbds')}</div>
     <div class="card"><ul class="rows"><li><a class="zrow" href="#/real">${art('radio', 'leaf')}<span class="grow">Real French and useful links</span></a></li><li><a class="zrow" href="#/credits">${art('heart', 'pink')}<span class="grow">Credits and licences</span></a></li></ul>
       <button class="wide" id="upd" style="margin-top:8px">Check for update</button><p class="small muted">TCF French v${VERSION}. ${C.listening.length} listening, ${C.reading.length} reading practice questions, ${C.mocks.length} mock test${C.mocks.length === 1 ? '' : 's'}, ${C.words.length} words.</p></div>`, { tab: 'settings' });
   $('#pathSel').value = state.path === 'some' ? 'some' : 'zero'; $('#pathSel').onchange = e => { state.path = e.target.value; save(); toast('Your plan was updated ✓'); };
@@ -813,7 +825,11 @@ function screenSettings() {
   $('#acc').value = state.settings.accent || 'qc'; $('#acc').onchange = e => { state.settings.accent = e.target.value; setMainAccent(e.target.value); save(); screenSettings(); };
   if ($('#teach')) { $('#teach').value = state.settings.teacher || 'w'; $('#teach').onchange = e => { state.settings.teacher = e.target.value; setTeacher(e.target.value); save(); screenSettings(); }; }
   $('#dings').value = state.settings.dings === false ? 'off' : 'on'; $('#dings').onchange = e => { state.settings.dings = e.target.value === 'on'; save(); ding(true); };
-  hearSettings($('#hearBox'));
+  hearSettings($('#hearBox')).then(() => { const b = $('#hearBox'); if (b && !b.innerHTML) b.closest('.pane').remove(); });      // a device that can't do it shows no empty line
+  view.querySelectorAll(".pane").forEach(d => {
+    d.addEventListener('toggle', () => (d.open ? panes.add(d.dataset.pane) : panes.delete(d.dataset.pane)));
+    d.addEventListener('change', () => setTimeout(() => { const x = d.querySelector('.sub'); if (x) x.textContent = PANE[d.dataset.pane](); }));
+  });
   $('#forClaude').onclick = () => copy(V2.forClaudeText());
   $('#theme').onchange = e => { state.settings.theme = e.target.value; swapLook(applyTheme); save(); };
   $('#npd').onchange = e => { state.settings.newPerDay = Number(e.target.value); save(); };
