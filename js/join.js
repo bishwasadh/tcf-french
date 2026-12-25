@@ -65,7 +65,7 @@ function run(title, Q, opt, end) {
       ${q.t === 'gap' ? `<h2 class="zq gapq" lang="fr">${esc(q.one).replace(/\*.+?\*/, '<span class="blank">&nbsp;</span>')}</h2>` : ''}${en}
       ${ch ? `<div class="choices">${ch.map((c, k) => `<button class="choice" data-c="${k}" lang="fr"><span>${esc(c)}</span></button>`).join('')}</div>`
         : T ? `<div class="answerline" id="al" lang="fr"></div><div class="tiles" lang="fr">${T.map((w, k) => `<button data-t="${k}">${esc(w)}</button>`).join('')}</div><div class="navrow"><button id="cl">Clear</button><button class="primary grow" id="ck" disabled>Check</button></div>`
-          : `<textarea id="ans" lang="fr" rows="2" autocomplete="off" autocapitalize="sentences" spellcheck="false" aria-label="Your sentence"></textarea><div class="accents">${[...'éèêàçôîùœ'].map(c => `<button data-ac="${c}">${c}</button>`).join('')}</div><button class="primary wide" id="check" style="margin-top:10px">Check</button>`}`, opt);
+          : `<textarea id="ans" lang="fr" rows="2" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" aria-label="Your sentence"></textarea><div class="accents">${[...'éèêàçôîùœ'].map(c => `<button data-ac="${c}">${c}</button>`).join('')}</div><button class="primary wide" id="check" style="margin-top:10px">Check</button>`}`, opt);
     const answer = (ok, note = '') => {
       done = true; if (ok) right++; else miss.push(x); ding(ok); bump('writing'); save();
       answerBar(ok, ok ? 'Right' : 'Not quite', `<span class="fixed" lang="fr">${bold(q.one)}</span>${note ? `<span class="sub">${note}</span>` : ''}${ok ? '' : `<span class="sub">${esc(x.why)}</span>`}`, next);

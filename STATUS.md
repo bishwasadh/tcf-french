@@ -2,6 +2,12 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.74.0 (2026-12-25): writing French on a phone, and more than one right order
+- **An iPhone with an English keyboard "corrected" French words while you typed.** Autocorrect was off in the mock tests and in two practices only. Now it is off in every field where French is written.
+- **French letters above every text.** é è ê à ç ô î ù œ (and « » in long texts) are one tap away on the writing pages, in the step-by-step texts and in the verb practice, as they were in the mock tests. The letter goes in at the cursor and the keyboard stays open.
+- **Words put in order:** "demain je ne travaille pas" now counts as right, as "je ne travaille pas demain" does. A time, "ici" or "s'il vous plaît" may stand at the start, at the end or between two parts. The bar then says "Right. The usual order:". Everything else keeps one order (607 sentences tested).
+- Tests: `fields.mjs`, `order.mjs`.
+
 ## v5.73.0 (2026-12-25): small updates, and your own answers for task 1
 - **An update loads only the files that have changed.** Until now every update loaded all 168 files again, about 3 MB. `tools/stamp.py` writes `data/files.json` with a fingerprint of each file, and `sw.js` takes a file with the same fingerprint from the copy it already has. `js/app.js` is always loaded. If the list is missing or belongs to another version, everything is loaded as before. A file that the server sends in an old copy is not trusted: the next update loads it again. Test: `tools/tests/fast/update.mjs` runs the real `sw.js` with a pretend network. The first update after this one still loads everything, the next ones are small.
 - Speaking questions, part 1 (About you): the button under each question leads to its own topic of "Talk about yourself", and when you have built that answer it says "Read your own answer again".

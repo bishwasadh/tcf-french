@@ -5,7 +5,7 @@
 import { state, save, today, dayRec, bump } from './store.js';
 import { C } from './content.js';
 import { speak, stop, hasClip, norm } from './speech.js';
-import { $, esc, render, onLeave, shuffle, pick, toast } from './ui.js';
+import { $, esc, render, onLeave, shuffle, pick, toast, accentBar } from './ui.js';
 import { pronHtml, speedHtml, barSpeed } from './say.js';
 import { TIMES, ENDS, SUBJ, core, spell, twoWays, shown, withSubj, english } from './verbforms.js';
 import { wordThumb, wordPicture, wordArt, picture, thumb } from './art.js';
@@ -138,7 +138,7 @@ function screenGo(v, t) {
     render(`${v.inf}, ${name}`, `<div class="zbar" role="progressbar" aria-label="Question ${i + 1} of ${Q.length}" aria-valuenow="${i + 1}" aria-valuemax="${Q.length}"><i style="width:${Math.round((i + (done ? 1 : .2)) / Q.length * 100)}%"></i></div>
       <p class="small muted">${q.small}</p><h2 class="zq ${q.long ? 'gapq' : 'vask'}">${big}</h2>${q.sub ? `<p class="muted">${esc(q.sub)}</p>` : ''}
       <div class="row" ${done || q.hear ? '' : 'hidden'}><button class="ghost" id="hear">🔊 Listen</button></div>
-      ${q.type ? `<input type="text" id="ans" lang="fr" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer" value="${esc(typed)}" ${done ? 'disabled' : ''}>${done ? '' : '<button class="primary wide" id="check" style="margin-top:10px">Check</button>'}`
+      ${q.type ? `<input type="text" id="ans" lang="fr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your answer" value="${esc(typed)}" ${done ? 'disabled' : ''}>${done ? '' : accentBar('ans') + '<button class="primary wide" id="check" style="margin-top:10px">Check</button>'}`
         : `<div class="choices">${q.ch.map((c, k) => `<button class="choice ${done ? (c === q.right ? 'right' : k === picked ? 'wrong' : '') : ''}" data-i="${k}" ${q.fr ? 'lang="fr"' : ''} ${done ? 'disabled' : ''}><span>${esc(c)}</span></button>`).join('')}</div>`}`, opt);
     const say = () => { stop(); speak(q.say, { rate: .85 }); }; $('#hear').onclick = say; if (done) return;
     const answer = (ok, k, text = '', note = '') => {
