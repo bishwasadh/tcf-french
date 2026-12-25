@@ -8,7 +8,7 @@ H=json.load(open(ROOT+'/data/v2/human.json')); LL=json.load(open(ROOT+'/data/v2/
 for f in 'wm':
     for t,n in H[f]['files'].items(): os.path.getsize(f"{ROOT}/{H[f]['dir']}{n}")>2000 or bad.append(n)
 with sync_playwright() as pw:
-    b=pw.chromium.launch(executable_path=os.environ.get('CHROME') or None)
+    b=pw.chromium.launch(executable_path=os.environ.get('CHROME') or '/usr/bin/google-chrome')
     p=page(b,state(4),w=430,h=932); p.add_init_script(FAKE); p.goto(U+'#/charts/alphabet'); p.wait_for_selector('.ctile'); p.wait_for_timeout(500)
     p.screenshot(path=S+'charts-alphabet.png'); ok('26 tiles',p.locator('.ctile').count()==26)
     for who in 'wm':

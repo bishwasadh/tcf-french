@@ -9,9 +9,10 @@ import { icon } from './icons.js';
 import { zeroLessons, fromZero, stage } from './path.js';
 import { lessonDone, roundsOf } from './learn.js';
 import { leftHalfway } from './zero.js';
+import { trickyDone } from './tricky.js';
 
 export const DAY = 3;                                     // stops that make a full day
-const KIND = { lesson: ['letters', 'Lesson, about 8 min'], words: ['cards', 'Your words, about 5 min'], build: ['pieces', 'Build sentences, 6 min'], scene: ['talk', 'A real scene, 6 min'], text: ['pen', 'Your own text, 5 min'], pairs: ['ear', 'Hear the difference, 3 min'], chart: ['sound', 'Hear a letter, tap it, 4 min'] };
+const KIND = { lesson: ['letters', 'Lesson, about 8 min'], words: ['cards', 'Your words, about 5 min'], build: ['pieces', 'Build sentences, 6 min'], scene: ['talk', 'A real scene, 6 min'], text: ['pen', 'Your own text, 5 min'], pairs: ['ear', 'Hear the difference, 3 min'], chart: ['sound', 'Hear a letter, tap it, 4 min'], tricky: ['loop', 'Daily drill, about 2 min'] };
 const UNIT = l => l.unit.replace(/^\d+\. /, '');
 
 // ---------- The order ----------
@@ -35,15 +36,16 @@ export function nextStop(all = allStops()) {
 }
 let waiting = () => 0;                                   // how many word cards wait today (app.js knows)
 export const countWords = fn => { waiting = fn; };
-// What to do now, and what follows. First something new, then the word review, then on along the road.
+// What to do now, and what follows. First something new, then the daily things (words, the letter drill), then on along the road.
 function ahead(all) {
   const s = nextStop(all), rest = all.slice(all.indexOf(s) + 1).filter(x => !x.done); if (!s) return { cur: null, next: [], at: null };
-  const w = { kind: 'words', title: 'Words to review', sub: `${waiting()} waiting`, href: '#/words' };
-  if (wordsDone(waiting())) return { cur: s, next: rest, at: s };
-  return stopsToday(all) ? { cur: w, next: [s, ...rest], at: s } : { cur: s, next: [w, ...rest], at: s };
+  const daily = [];
+  if (!wordsDone(waiting())) daily.push({ kind: 'words', title: 'Words to review', sub: `${waiting()} waiting`, href: '#/words' });
+  if (lessonDone('z04') && C.v2.human && !trickyDone()) daily.push({ kind: 'tricky', title: 'Tricky letters', href: '#/tricky' });
+  return daily.length && stopsToday(all) ? { cur: daily[0], next: [...daily.slice(1), s, ...rest], at: s } : { cur: s, next: [...daily, ...rest], at: s };
 }
 const wordsDone = left => !left || (dayRec().counts.words || 0) >= 10;
-export const stopsToday = (all = allStops()) => all.filter(s => s.date === today()).length + ((dayRec().counts.words || 0) >= 10 ? 1 : 0);
+export const stopsToday = (all = allStops()) => all.filter(s => s.date === today()).length + ((dayRec().counts.words || 0) >= 10 ? 1 : 0) + (trickyDone() ? 1 : 0);
 
 // ---------- Lights: one for every word ----------
 export function lights() {

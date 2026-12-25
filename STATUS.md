@@ -1,5 +1,8 @@
 # TCF French — status (Dec 21, 2026)
 
+## v5.6.0 (2026-12-25)
+Daily drill "Tricky letters" (`js/tricky.js`, `#/tricky`): G and J, H, R, U, Q in small parts, then joined, then repeated. Runs by itself in about 2 minutes, real people at 0.7 speed. On the road once a day after lesson z04 (`ahead()` in `js/road.js`), and in Library. Parts of sounds (zh, ay, sh) are cut from the letter recordings (`PIECES` in `tools/human/build_human.py`). Letters marked as hard get more turns next time.
+
 ## v5.5.0 (2026-12-24)
 One road through the whole app. The home screen is a road (`js/road.js`): the next stop in front, the following stops up the hill, a city with one window per course word.
 - `allStops()` holds the order: lessons, sentence blocks, scenes, first texts, the first sound pairs and the alphabet game, each after the lesson that opens it. `ahead()` decides what is now: first something new, then the word review, then on along the road. Three stops make a day.

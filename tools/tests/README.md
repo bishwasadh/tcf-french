@@ -5,4 +5,5 @@ Browser tests (Playwright + Chrome). From the repo root:
 4. `python3 offline_novoice_mic.py` and `python3 sounds.py` and `python3 two_voices.py` (woman / man choice; good result: PASS)
 5. `python3 charts.py` (alphabet, vowels and grammar charts; good result: PASS)
 5. `python3 search.py` (search and dictionary; good result: PASS)
+7. `python3 tricky.py` (daily letter drill in real time, about 3 minutes; good result: PASS)
 Pictures go to /tmp/tcf-shots. "device voice used: 0" in sounds.py means single sounds play from our own clips.
