@@ -1,5 +1,10 @@
 # TCF French — status (Dec 21, 2026)
 
+## v5.13.2 (2026-12-25): a short Library, small repairs
+- Library: one line for each part (`shelf()` in `screenPractice`, `js/app.js`). A tap opens it, one at a time; the open one is kept in sessionStorage `tcf-french-shelf`. New pages go in one of the lists in `R`. The page went from about 4,000 px to about 900 px for a finished learner.
+- The answer bar in full-screen lessons sits at the bottom edge on iPhones (`body.focus .fbar`).
+- Road: shorter plan labels (", extra time"), no still stars behind the words at the top.
+
 ## v5.13.1 (2026-12-25): cross-check of the whole app
 - "How to say it" lines: the sound engine (espeak) read about 150 French words as English and `tools/phon.py` dropped the sounds it did not know ("dos" was "ds"). `RIGHT` in `phon.py` now holds the real sounds of these words, `RESPELL` stops wrong z sounds ("minutes à"), and `build_phon.py` and `build_dict.py` stop when a sound is unknown. `tools/check.py` refuses a line without a vowel. Checked against the free ipa-dict list; 553 rarer dictionary words are not in that list.
 - Letter names in lessons: Q is "kü" and U is "ü" (not "koo", "oo"), H is "ahsh", as on the charts.
