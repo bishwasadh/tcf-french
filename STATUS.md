@@ -2,6 +2,12 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.92.0 (2026-12-25): four small repairs for people with two devices
+- **A new device no longer resets speed, voice and look.** When a lesson was done there before signing in, its untouched standard settings won on every device. Now each setting is joined by itself (`joinSettings` in `js/store.js`): the one somebody chose last wins (`state.setAt`), and a chosen one always wins over a standard one that nobody touched.
+- **A word taken out of "My words" goes away on every device.** It leaves a note (`state.gone`), so another device can't bring it back. Saved again later, it stays. When it is not clear which came first, the word stays. A device with an older version can write the word back into the account; the newer one takes it out again until that device has its update.
+- The list of safety copies shows the date and the number of lessons on two lines, and the arrow beside "Safety copies" points down while the list is closed.
+- Tests: `sync.mjs` has both cases with made-up devices; `node tools/tests/fast/sync.mjs FOLDER` adds a device with a real older version. The real account was not touched.
+
 ## v5.91.0 (2026-12-25): every question of a lesson can be skipped
 - The owner: "do not lock anything. I should be able to go forward or back." The steps of the course had it since 5.87.0, but inside a lesson a question still wanted an answer. Now every question of the beginner and everyday lessons has a quiet **"Skip"**: choosing, typing, putting words in order, and working out a word from its pieces.
 - What you skip is not marked, does not come back and goes to no list of mistakes. The last page says how many there were ("5 skipped"), also when the lesson was left halfway.

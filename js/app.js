@@ -1,7 +1,7 @@
 import { todaysLesson, screenGrammar, screenLesson } from './grammar.js';
 import { hoursCard, startClock } from './hours.js';
 import { state, save, today, addDays, daysBetween, dayRec, bump, onSave, exportBackup, importBackup, put, keepText, onFull, storageFull,
-  sync, initSync, onSync, signIn, signOutUser, resetPassword, syncNow, takeNew, setCalm } from './store.js';
+  sync, initSync, onSync, signIn, signOutUser, resetPassword, syncNow, takeNew, setCalm, dropWord } from './store.js';
 import { C, loadContent, TAGS } from './content.js';
 import { speak, stop, playLines, hasVoice, voiceStatus, VOICE_HELP, setMainAccent, setPace, setTeacher, hasTeachers, hasExamVoices } from './speech.js';
 import { nclc, nclcLabel, TARGET, MAX, estimateFromLevels } from './scoring.js';
@@ -63,7 +63,7 @@ import { airHtml, airLine, airOn } from './onair.js';
 import { paperHtml } from './papers.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, TIPS, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.91.0';
+const VERSION = '5.92.0';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -337,7 +337,7 @@ function screenWordBook(P, L, how) {
     <div class="row wbuttons">${n < L.length && !L.some(w => w.course || w.mine) ? `<a class="btn primary" href="#/sets/${esc(P.id)}">Learn eight at a time</a>` : ''}<a class="btn" href="#/words/${esc(P.id)}">${n < L.length ? 'Learn as cards' : 'Practise the cards'}</a></div>
     <nav class="tabs2" aria-label="How the words are shown"><a class="${list ? '' : 'on'}" ${list ? '' : 'aria-current="true"'} href="${href}">Pictures</a><a class="${list ? 'on' : ''}" ${list ? 'aria-current="true"' : ''} href="${href}/list">List</a></nav>${speedHtml({ stick: true })}${list || !drawn && P.id === 'mine' ? rows() : book()}`, { back: '#/wordlist', tab: 'practice' }); onLeave(lazyArt(view));
   view.querySelectorAll('[data-word]').forEach(b => b.onclick = () => { if (!list) { view.querySelectorAll('.book .open').forEach(x => x !== b && x.classList.remove('open')); b.classList.toggle('open'); } playWord(L.find(w => w.id === b.dataset.word), state.settings.rate); });
-  view.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { if (!confirm('Remove this word from My words?')) return; delete state.myWords[b.dataset.del]; delete state.cards[b.dataset.del]; save(); if (Object.keys(state.myWords).length) screenWordList('mine', how); else location.hash = '#/wordlist'; });
+  view.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { if (!confirm('Remove this word from My words?')) return; dropWord(b.dataset.del); save(); if (Object.keys(state.myWords).length) screenWordList('mine', how); else location.hash = '#/wordlist'; });
 }
 
 // ---------------- Library and Tests ----------------

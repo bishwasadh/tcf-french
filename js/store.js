@@ -29,7 +29,7 @@ function blank() {
     phrases: {},              // phraseId -> {ok, date}
     writings: [],             // every text the learner saved, never cut: {id, date, task, prompt, text, words, mark, lvl}
     // Version 2
-    myWords: {},              // id -> {id, fr, lemma, en, ex, date}  (tap-a-word "Save")
+    myWords: {},              // id -> {id, fr, lemma, en, ex, date, at}  (tap-a-word "Save": keepWord() and dropWord())
     grammar: {},              // lessonId -> {date, right, of}
     drills: {},               // kind -> {n, ok, date}; drills.wrong: {itemKey: n}
     shadow: {},               // day -> {id, mins}
@@ -46,6 +46,7 @@ function blank() {
     rounds: {},               // round id -> {k, date, at, r, of}  (results of short practice)
     skips: {},                // step of the course the learner went past without finishing it -> day (it stays open and is not done)
     stage2At: null,           // day the full TCF plan opened
+    // Only there when needed, for two devices (merge): setAt: setting -> when it was chosen · gone: id of a word of myWords that was taken out -> {at, day, ex}
   };
 }
 
@@ -67,6 +68,28 @@ function load() {
   return blank();
 }
 
+// ---------- Which settings were chosen, and when ----------
+// save() sees by itself that a setting has changed since the last time and notes the moment. So a setting somebody chose wins over a standard value nobody touched.
+let seen = { ...state.settings };
+function noteSettings() {
+  const now = state.settings; for (const k of new Set([...Object.keys(now), ...Object.keys(seen)])) if (now[k] !== seen[k]) { const at = state.setAt ||= {}; at[k] = Math.max(Date.now(), (at[k] || 0) + 1); }
+  seen = { ...now };
+}
+
+// ---------- My words: saved, and taken out again ----------
+// A word that is taken out leaves a note (gone), or another device that still has it would bring it back. A word saved later than its note stays.
+export function keepWord(w) { state.myWords[w.id] = { ...w, date: today(), at: Math.max(Date.now(), (state.gone?.[w.id]?.at || 0) + 1) }; }
+export function dropWord(id) {
+  const w = state.myWords[id]; if (!w) return; const day = today();
+  (state.gone ||= {})[id] = { at: Math.max(Date.now(), w.at || 0), day: (w.date || '') > day ? w.date : day, ...(w.at ? {} : { ex: w.ex || '' }) };
+  delete state.myWords[id]; delete state.cards[id];
+}
+// Was this word taken out after it was saved? Words from before 5.92 know only the day they were saved. On that same day it must be the very same one; when in doubt it stays.
+const isGone = (w, g) => !!g && (w.at ? w.at <= g.at : (w.date || '') < g.day || (w.date === g.day && (w.ex || '') === g.ex));
+const joinGone = (a, b) => { const G = { ...a }; for (const [id, g] of Object.entries(b || {})) if (!(G[id]?.at >= g.at)) G[id] = g; return G; };
+// The learner brings back a copy or opens a backup on purpose: the words in it that were taken out on this device are wanted again.
+export function wanted(s) { for (const [id, w] of Object.entries(s.myWords || {})) if (state.gone?.[id] && !state.myWords[id]) w.at = Math.max(Date.now(), state.gone[id].at + 1); return s; }
+
 const listeners = new Set();
 export function onSave(fn) { listeners.add(fn); }
 
@@ -84,7 +107,7 @@ export function put(key, value) {
 
 // true = everything is stored on this device
 export function save() {
-  state.updatedAt = Date.now();
+  noteSettings(); state.updatedAt = Date.now();
   const ok = put(KEY, JSON.stringify(state));
   listeners.forEach(fn => fn());
   changed();
@@ -106,7 +129,7 @@ export function addSeconds(n) {
   } catch (e) { console.warn(e); }
 }
 export function replaceState(s) {
-  state = oneSpeed(Object.assign(blank(), s));
+  state = oneSpeed(Object.assign(blank(), s)); seen = { ...state.settings };
   save();
 }
 
@@ -132,15 +155,33 @@ export async function importBackup(file) {
   const { drafts, ...s } = JSON.parse(await file.text()) || {};
   if (s.v !== 1) throw new Error('This is not a TCF French backup file.');
   s.writings = joinTexts(s.writings, state.writings);      // the progress is the one of the backup, but no text gets lost
+  if (state.gone) { wanted(s); s.gone = joinGone(s.gone, state.gone); }
   for (const [k, v] of Object.entries(drafts || {})) if (k.startsWith('draft-') && typeof v === 'string' && !localStorage.getItem(k)) put(k, v);
   replaceState(s); if (full) throw new Error('The backup is open, but it could not be stored on this device.');
 }
 
 // ---------- Merge (so two devices never wipe each other's work) ----------
 function later(a, b, field) { return (a?.[field] || '') >= (b?.[field] || '') ? a : b; }
+// Each setting by itself: the one chosen last wins. Where nobody knows when (chosen before 5.92), a chosen value wins over the standard one, and between two chosen ones the newer device.
+const FIRST = blank().settings, untouched = (k, v) => v == null || v === FIRST[k];
+function joinSettings(out, other) {
+  const x = out.settings ||= {}, y = oneSpeed({ settings: { ...other.settings } }).settings, X = out.setAt || {}, Y = other.setAt || {}, at = { ...X };
+  for (const k of new Set([...Object.keys(x), ...Object.keys(y)])) {
+    const tx = X[k] || 0, ty = Y[k] || 0; if (ty > tx || (!tx && !ty && untouched(k, x[k]) && !untouched(k, y[k]))) x[k] = y[k]; if (ty > tx) at[k] = ty;
+  }
+  if (Object.keys(at).length) out.setAt = at;
+}
+function joinWords(out, other) {
+  const G = joinGone(out.gone, other.gone), W = {}, when = w => [w.date || '', w.at || 0];
+  for (const id of new Set([...Object.keys(out.myWords), ...Object.keys(other.myWords || {})])) {
+    const [p, q] = [out.myWords[id], other.myWords?.[id]].filter(w => w && !isGone(w, G[id])); if (!p) continue;
+    const [d, t] = when(p), [e, u] = q ? when(q) : when(p); W[id] = e > d || (e === d && u > t) ? q : p;
+  }
+  out.myWords = W; if (!Object.keys(G).length) return; out.gone = G; for (const id of Object.keys(G)) if (!W[id]) delete out.cards[id];
+}
 export function merge(a, b) {
   const aNewer = (a.updatedAt || 0) >= (b.updatedAt || 0);
-  const out = structuredClone(aNewer ? a : b);
+  const out = oneSpeed(structuredClone(aNewer ? a : b));
   const other = aNewer ? b : a;
   for (const k of ['cards', 'newIntro', 'done', 'mistakes', 'days', 'mocks', 'phrases', 'myWords', 'grammar', 'drills', 'shadow', 'repeat', 'zero', 'scenes', 'ear', 'build', 'feed', 'missed', 'rounds', 'skips']) out[k] ||= {};
   out.writings ||= [];
@@ -169,7 +210,8 @@ export function merge(a, b) {
   for (const [k, v] of Object.entries(other.phrases || {})) out.phrases[k] = out.phrases[k] ? later(out.phrases[k], v, 'date') : v;
   if (!out.placement && other.placement) out.placement = other.placement;
   // Version 2: keep whichever record is newer; never drop one that only the other device has.
-  for (const k of ['myWords', 'grammar', 'shadow', 'repeat', 'zero', 'scenes', 'ear', 'build', 'feed', 'skips']) for (const [id, v] of Object.entries(other[k] || {})) out[k][id] = out[k][id] ? later(out[k][id], v, 'date') : v;
+  joinSettings(out, other); joinWords(out, other);
+  for (const k of ['grammar', 'shadow', 'repeat', 'zero', 'scenes', 'ear', 'build', 'feed', 'skips']) for (const [id, v] of Object.entries(other[k] || {})) out[k][id] = out[k][id] ? later(out[k][id], v, 'date') : v;
   for (const k of ['missed', 'rounds']) for (const [id, v] of Object.entries(other[k] || {})) if (!out[k][id] || (v.at || 0) > (out[k][id].at || 0)) out[k][id] = v;
   for (const [id, v] of Object.entries(other.drills || {})) {
     const m = out.drills[id];
@@ -246,7 +288,7 @@ function changed() { dirty = true; if (sync.user) syncIn(Math.max(PAUSE, APART -
 // Puts waiting progress into this device. True when there was some.
 export function takeNew(now = false) {
   if (!waiting || !(now || calm())) return false;
-  state = oneSpeed(merge(state, waiting)); waiting = null; put(KEY, JSON.stringify(state)); listeners.forEach(fn => fn()); fresh(); return true;
+  state = merge(state, waiting); seen = { ...state.settings }; waiting = null; put(KEY, JSON.stringify(state)); listeners.forEach(fn => fn()); fresh(); return true;
 }
 // The same work? The order of the keys, the time and a running test don't count.
 const NOT = new Set(['updatedAt', 'activeMock']);

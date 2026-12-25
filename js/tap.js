@@ -1,7 +1,7 @@
 // Tap any French word (inside elements marked lang="fr" class="tapfr") to see its English meaning
 // from data/v2/glossary.json, hear it, and Save it to "My words" (reviewed with FSRS like the word cards).
 // Also: real recordings (Lingua Libre) and Tatoeba sentences on word cards.
-import { state, save, today } from './store.js';
+import { state, save, keepWord } from './store.js';
 import { C } from './content.js';
 import { speak, stop, voiceStatus, atPace, heard } from './speech.js';
 import { esc, toast } from './ui.js';
@@ -71,7 +71,7 @@ function show(word, sentence) {
   sheet.querySelector('[data-say]').onclick = () => speak(word, { rate: state.settings.rate });
   sheet.querySelector('[data-save]').onclick = () => { hop(sheet.querySelector('[data-save]'));
     const en = L.en || sheet.querySelector('#tapEn')?.value.trim() || '';
-    state.myWords[id] = { id, fr: L.lemma || L.form, form: word, en, ex: sentence || '', date: today() };
+    keepWord({ id, fr: L.lemma || L.form, form: word, en, ex: sentence || '' });
     save(); toast('Saved to My words ✓'); close();
   };
 }
