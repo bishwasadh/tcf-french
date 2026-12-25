@@ -9,11 +9,12 @@ Browser tests (Playwright + Chrome). From the repo root:
 6. `python3 hours.py` (exam word cards and the study clock; good result: PASS)
 6. `WAV=<a French sentence.wav> SAYS="<its words>" python3 feedback.py` (writing check and speech check, with a pretend microphone; `LT=http://localhost:8099` uses a LanguageTool on this computer; good result: PASS)
 7. `python3 speed.py` (the sound speed slider on every screen, about a minute; good result: PASS)
+8. `python3 stuck_real.py` (broken versions in a real browser and the way out, about a minute, needs no server; good result: PASS)
 8. `python3 update_real.py` (an update from this version to a next one in a real browser, needs no server; good result: PASS)
 8. `python3 tricky.py` (daily letter drill in real time, about 3 minutes; good result: PASS)
 Pictures go to /tmp/tcf-shots. "device voice used: 0" in sounds.py means single sounds play from our own clips.
 
-Without a browser (about a minute, no layout and no real sound): `mkdir ../testkit && cd ../testkit && npm i jsdom esbuild`, then from the repo
+Without a browser (about a minute, no layout and no real sound): `mkdir ../testkit && cd ../testkit && npm i jsdom esbuild fake-indexeddb`, then from the repo
 `node tools/tests/fast/first.mjs`, `lessons.mjs` (every lesson to its end), `marking.mjs` (which corrections the writing check chooses, and the rough level), `screens.mjs` (every address in six states: errors, empty pages, dead links, buttons without a name), `ladder.mjs` (Listening, step by step: every set, its three speeds, once only), `links.mjs` (how to say words next to each other: les amis, neuf heures), `themes.mjs` (Words by theme: every theme to the end of the talk, cards, links).
 `open.mjs` opens everything with no progress at all: nothing may be locked, grey or hidden (the owner's rule).
 Good result: PASS. `KIT=<folder>` if the testkit is somewhere else.
