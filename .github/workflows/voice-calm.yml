@@ -14,14 +14,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: p
-        run: if [ "$(head -n 1 tools/voices/calm.txt)" = pilot ]; then echo 'parts=[1]' >> $GITHUB_OUTPUT; else echo 'parts=[1,2,3,4,5,6,7,8,9]' >> $GITHUB_OUTPUT; fi
+        run: if [ "$(head -n 1 tools/voices/calm.txt)" = pilot ]; then echo 'parts=[1]' >> $GITHUB_OUTPUT; else echo 'parts=[1,2,3,4]' >> $GITHUB_OUTPUT; fi
   make:
     needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 350
     strategy:
       fail-fast: false
-      max-parallel: 10      # 20 free computers in all, shared with other work
+      max-parallel: 4      # 20 free computers in all, shared with other work
       matrix:
         voice: [w, m]
         part: ${{ fromJSON(needs.plan.outputs.parts) }}
@@ -35,7 +35,7 @@ jobs:
           pip install -q voxcpm soundfile numpy scipy huggingface_hub piper-tts num2words sherpa-onnx
           mkdir -p "$RUNNER_TEMP/asr" && curl -sfL https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-turbo.tar.bz2 | tar xj --strip-components 1 -C "$RUNNER_TEMP/asr"
           which ffmpeg || (sudo apt-get update -q && sudo apt-get install -qy ffmpeg)
-      - run: python -W ignore tools/voices/calm.py work --asr "$RUNNER_TEMP/asr" --voice ${{ matrix.voice }} --shard ${{ matrix.part }}/9 $(tail -n 1 tools/voices/calm.txt) 2>&1 | grep --line-buffered -vE 'it/s|%\|'
+      - run: python -W ignore tools/voices/calm.py work --asr "$RUNNER_TEMP/asr" --voice ${{ matrix.voice }} --shard ${{ matrix.part }}/4 $(tail -n 1 tools/voices/calm.txt) 2>&1 | grep --line-buffered -vE 'it/s|%\|'
         shell: bash
       - uses: actions/upload-artifact@v4
         if: always()
