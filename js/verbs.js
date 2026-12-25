@@ -22,6 +22,9 @@ const plain = t => TIMES.find(x => x[0] === t);
 const WAIT = { present: 0, passe_compose: 2.5, futur_proche: 3.5, imparfait: 4.5, conditionnel: 5.5, futur: 7, subjonctif: 9 };
 export const nextVerb = () => verbs().flatMap((v, i) => TIMES.map(([t]) => ({ v, t, at: groups().findIndex(g => g.id === v.g) + WAIT[t] + i / 1e3 }))).filter(x => !verbTime(x.v.id, x.t)).sort((a, b) => a.at - b.at)[0] || null;
 
+export const verbToday = () => Object.entries(state.zero).some(([k, z]) => k.startsWith('vb-') && z.date === today());
+export const verbTitle = n => `${n.v.inf}, ${plain(n.t)[1]}`;
+
 // The sentences, and the sound of the forms that no other page uses, are read when they are needed.
 let lines = null;
 const load = async () => { if (lines) return lines; const d = await (await fetch('data/v2/verb-lines.json')).json(); if (C.v2.phon) for (const [w, x] of Object.entries(d.w)) C.v2.phon.w[w] ||= x; return (lines = d.lines); };
