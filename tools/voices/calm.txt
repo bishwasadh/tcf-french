@@ -1,0 +1,2 @@
+pilot
+--minutes 100 --pilot 8 --takes 5 --ways slow75,slow85,ask,askfr,slow65
