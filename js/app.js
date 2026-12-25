@@ -37,7 +37,7 @@ import { screenWrite, guides, guidesDone, nextGuide, guideToday, guideRows } fro
 import { initRecordings, screenRecordings, recordings, recordingsDone, nextRecording, recordingToday } from './recordings.js';
 import { screenAbout, abouts, aboutsDone, nextAbout, aboutToday } from './about.js';
 import { screenOpinion, opinions, opinionsDone, nextOpinion, opinionToday } from './opinion.js';
-import { screenVerbs, verbs, verbsStarted } from './verbs.js';
+import { screenVerbs, verbs, verbsStarted, nextVerb, verbToday, verbTitle } from './verbs.js';
 import { screenTyping, initTyping, typingDone, LESSONS as TYPING } from './typing.js';
 import { initSearch, screenSearch, screenDictionary, screenWord } from './search.js';
 import { pronHtml, neHtml, speedHtml, showPace, speakPanel, wordByWord, wireWords } from './say.js';
@@ -54,7 +54,7 @@ import { airHtml, airLine, airOn } from './onair.js';
 import { paperHtml } from './papers.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, TIPS, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.57.0';
+const VERSION = '5.58.0';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -90,6 +90,7 @@ function planFor(day = today()) {
   const listenNow = name => { const n = !climbToday() && nextClimb(); const r = !n && stage() === 2 && !recordingToday() && nextRecording(); return n ? ['Step by step: ' + n.title, 10, '#/ladder/' + n.id] : r ? ['Long recording: ' + r.title_en, 12, '#/recordings/' + r.id] : [name, 15, '#/listening']; };      // then the long recordings (recordings.js)
   const cards = () => add('words', '🃏', 'Word cards', Math.min(25, Math.max(5, Math.round(wordsLeft * .5))), '#/words', null, '', wordsLeft === 0);      // about half a minute for each card
   const talkNow = lvl => { const t = !talkToday() && nextTalk(lvl); if (t || talkToday()) add('talk', '💬', t ? 'Ask and get answers: ' + t.title : 'Ask and get answers', 8, t ? '#/talk/' + t.id : '#/talk', null, '', talkToday()); };      // speaking task 2, one talk a day (talks.js)
+  const verbNow = () => { const n = !verbToday() && nextVerb(); if (verbs().length && (n || verbToday())) add('verb', '📐', n ? `Verb: ${verbTitle(n)}` : 'Verbs', 4, n ? `#/verb/${n.v.id}/${n.t}` : '#/verbs', null, '', verbToday()); };      // one verb in one time a day (verbs.js)
   if (st < 2) {
     // Beginner steps (see path.js). Same plan every day, no tests, no catch-up pressure.
     if (st === 0) {
@@ -103,6 +104,7 @@ function planFor(day = today()) {
       add('listening', '🎧', ...listenNow('Listening (easy)'), 4, 'questions');
       { const r = !readstepToday() && nextReadstep(); add('reading', '📖', r ? 'Step by step: ' + r.title : 'Reading (easy)', 8, r ? '#/reads/' + r.id : '#/reading', 3, 'questions'); }      // one way of reading a day (readsteps.js), as long as there are new ones; its four questions count
       if (C.v2.grammar) { const L = todaysLesson(); add('grammar', '📐', `Grammar: ${L.title_en || L.title}`, 10, '#/lesson/today', null, '', !!Object.values(state.grammar).find(g => g.date === day)); }
+      verbNow();
       if (C.v2.repeat) add('repeat', '🗣️', 'Repeat after me', 5, '#/repeat/A1', 5, 'sentences');
       const rb = blocks.find(b => b.id === 'repeat'); if (rb) rb.have = c.speaking || 0;
       { const a = !aboutToday() && nextAbout(); if (a || aboutToday()) add('about', '🗣️', a ? 'About you: ' + a.title_en : 'About you', 10, a ? '#/about/' + a.id : '#/about', null, '', aboutToday()); }      // the first two minutes of the speaking exam, one topic a day
@@ -133,6 +135,7 @@ function planFor(day = today()) {
   }
   // Version 2 blocks (only when their content exists)
   if (weekday && C.v2.grammar) { const L = todaysLesson(); add('grammar', '📐', `Grammar: ${L.title_en || L.title}`, 10, '#/lesson/today', null, '', !!Object.values(state.grammar).find(g => g.date === day)); }
+  if (weekday) verbNow();
   if (weekday && C.v2.shadowing) add('shadowing', '🗣️', 'Shadowing a real clip', 15, '#/shadow', null, '', (state.shadow[day]?.mins || 0) >= 15);
   // Weakest skill gets +10 min (nothing else is cut)
   const weak = V2.weakestSkill();
@@ -319,7 +322,7 @@ function screenWordBook(P, L, how) {
   const book = () => `<div class="wgrid book" lang="fr">${[...L].sort((a, b) => !wordArt(a) - !wordArt(b)).map(w => `<button data-word="${esc(w.id)}">${wordArt(w) ? `<span class="wt" data-art="${esc(w.fr)}" data-en="${esc(w.en)}"></span><span class="w">${esc(head(w))}<span class="m" lang="en">${esc(w.en)}${neHtml(w.fr)}</span></span>` : `<span class="noart"><span>${esc(head(w))}<span class="m" lang="en">${esc(w.en)}${neHtml(w.fr)}</span></span></span>`}</button>`).join('')}</div>`;
   const rows = () => `<ul class="list wlist">${L.map(w => `<li><div class="spread">${wordArt(w) ? `<span class="thumb wt" data-art="${esc(w.fr)}" data-en="${esc(w.en)}"></span>` : ''}<span class="grow"><b lang="fr">${esc(w.fr)}</b> — ${esc(w.en)}${neHtml(w.fr)}</span><span>${w.mine ? `<button class="ghost" data-del="${esc(w.id)}" aria-label="Remove">🗑</button>` : ''}<button class="ghost" data-word="${esc(w.id)}" aria-label="Listen">🔊</button></span></div>${more(w)}</li>`).join('')}</ul>`;
   render(P.name.replace(/ \(.*/, ''), `<section class="lead plain"><h2>${esc(P.name)}</h2><p>${L.length === 1 ? '1 word' : `${L.length} words`}, ${n} in your cards. ${list ? '' : 'Tap a word to hear it and see what it means.'}</p></section>
-    <div class="row wbuttons">${n < L.length && !L.some(w => w.course || w.mine) ? `<a class="btn primary" href="#/sets/${esc(P.id)}">Learn them eight at a time</a>` : ''}<a class="btn" href="#/words/${esc(P.id)}">${n < L.length ? 'Learn these as cards' : 'Practise the cards'}</a></div>
+    <div class="row wbuttons">${n < L.length && !L.some(w => w.course || w.mine) ? `<a class="btn primary" href="#/sets/${esc(P.id)}">Learn eight at a time</a>` : ''}<a class="btn" href="#/words/${esc(P.id)}">${n < L.length ? 'Learn as cards' : 'Practise the cards'}</a></div>
     <nav class="tabs2" aria-label="How the words are shown"><a class="${list ? '' : 'on'}" ${list ? '' : 'aria-current="true"'} href="${href}">Pictures</a><a class="${list ? 'on' : ''}" ${list ? 'aria-current="true"' : ''} href="${href}/list">List</a></nav>${speedHtml({ stick: true })}${list || !drawn && P.id === 'mine' ? rows() : book()}`, { back: '#/wordlist', tab: 'practice' }); onLeave(lazyArt(view));
   view.querySelectorAll('[data-word]').forEach(b => b.onclick = () => { if (!list) { view.querySelectorAll('.book .open').forEach(x => x !== b && x.classList.remove('open')); b.classList.toggle('open'); } playWord(L.find(w => w.id === b.dataset.word), state.settings.rate); });
   view.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { if (!confirm('Remove this word from My words?')) return; delete state.myWords[b.dataset.del]; delete state.cards[b.dataset.del]; save(); if (Object.keys(state.myWords).length) screenWordList('mine', how); else location.hash = '#/wordlist'; });

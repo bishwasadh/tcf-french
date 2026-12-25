@@ -4,7 +4,7 @@ const { fitDay, inHours, LENGTHS } = await import(path.join(ROOT, 'js/dayplan.js
 let bad = 0; const ok = (c, m, x = '') => { if (!c) { bad++; console.log('BAD', m, x); } else console.log('ok ', m); };
 
 // 1. Fourteen days in a row, for every length of a day
-const ALL = [['middle', 15], ['story', 8], ['words', 10], ['listening', 12], ['reading', 12], ['theme', 8], ['speaking', 12], ['talk', 8], ['writing', 15], ['grammar', 10], ['shadowing', 15]];
+const ALL = [['middle', 15], ['story', 8], ['words', 10], ['listening', 12], ['reading', 12], ['theme', 8], ['speaking', 12], ['talk', 8], ['writing', 15], ['grammar', 10], ['verb', 4], ['shadowing', 15]];
 for (const [limit] of LENGTHS) {
   const last = {}, count = {}; let most = 0, least = 999, order = true;
   for (let d = 1; d <= 14; d++) {
@@ -20,7 +20,7 @@ ok(fitDay([{ id: 'words', min: 10 }, { id: 'mockLR', min: 95 }, { id: 'speaking'
 const full = more => state(41, { stage2At: day(-30), placement: { date: day(-30), listening: 200, reading: 200, writing: 4, speaking: 4 }, settings: { theme: 'auto', rate: .9, newPerDay: 10, ...more } });
 let p = await boot({ st: full({}) }); await p.go('#/today'); const dow = new Date(p.W.Date.now()).getDay(), mins = () => [...p.$$('.home .group')].map(g => g.querySelector('ul')?.textContent || '').join(' ');
 if (dow > 0 && dow < 6) {
-  ok(/Today about \d/.test(p.text()) && p.$('a[href^="#/talk/r"]'), 'the plan says how long it takes and brings speaking task 2', p.text().slice(0, 300)); p.close();
+  ok(/Today about \d/.test(p.text()) && p.$('a[href^="#/talk/r"]'), 'the plan says how long it takes and brings speaking task 2', p.text().slice(0, 300)); ok(p.$('a[href="#/verb/etre/present"]'), 'and one verb a day'); p.close();
   p = await boot({ st: full({ dayMin: 60 }) }); await p.go('#/today'); const n = p.$$('#moreTime a').length, all = p.text(); ok(n >= 3 && /If you have more time/.test(all) && /Your day is set to 1 hour\. Change it/.test(all), 'one hour: the rest waits below', n + ' ' + all.slice(-200));
   const total = +/0 of (\d+) done today/.exec(all)[1]; ok(total >= 3 && total <= 6, 'one hour has a few things', total); p.close();
   p = await boot({ st: full({ dayMin: 180 }) }); await p.go('#/today'); ok(!p.$('#moreTime'), 'three hours: everything is today'); p.close();
