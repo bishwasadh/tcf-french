@@ -99,6 +99,11 @@ if d:
     count('the French of the exam', d['lessons'], 4); ids(d['lessons'], 'examfr')
     for x in d['lessons']:
         if [(len(p['rows']), len(p['ask'])) for p in x['parts']] != [(10, 4)] * 2 or any(len(r) != 3 or not all(r) for p in x['parts'] for r in p['rows']) or any(len(set(q['ch'])) != 3 or not q['why'] or ('fr' in q) == ('note' in q) for p in x['parts'] for q in p['ask']): problems.append(f'examfr {x["id"]}: a line or a question is not complete')
+d = load('almost.json')
+if d:
+    count('words you almost know', d['lessons'], 10); ids(d['lessons'], 'almost')
+    for x in d['lessons']:
+        if len(x['words']) != 8 or any(len(w) != 3 or not all(w) for w in x['words']) or any(len(set(q['ch'])) != 3 or not q['why'] for q in x['ask']): problems.append(f'almost {x["id"]}: a word or a question is not complete')
 d = load('repair.json')
 if d:
     I = [x for g in d['groups'] for x in g['items']]; count('typical mistakes', I, 30); ids(I, 'repair')

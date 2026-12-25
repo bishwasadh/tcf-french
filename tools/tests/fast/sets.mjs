@@ -38,7 +38,7 @@ for (const [x, n] of pick) {
 const S = p.store(), days = w => (new Date(S.cards[w.id].due) - new Date()) / 864e5, D = K.words.filter(w => w.pack === 'co02').slice(8, 16).map(days);
 ok(D.filter(d => d < .1).length === 2 && D.filter(d => d > 1.5 && d < 3).length === 6, 'a missed word waits at once, the others come back in two days: ' + D.map(d => d.toFixed(1)));
 ok(Object.values(S.missed).filter(m => !m.done).length === 2, 'missed words are in the words you miss'); ok(Object.values(S.newIntro)[0] === pick.length * 8, 'they count as the new words of today');
-await p.go('#/sets'); ok($$('.zrow').length === K.packs.length + 11 && /Start: /.test(p.text()), 'the list: ' + $$('.zrow').length + ' lists');
+await p.go('#/sets'); ok($$('.zrow').length === K.packs.length + 12 && /Start: /.test(p.text()), 'the list: ' + $$('.zrow').length + ' lists');
 const c1 = +/(\d+) of 100/.exec(p.text())[1]; ok(c1 > 0 && c1 < 95, `words you know in the exams: ${c1} of 100`);
 await p.go('#/sets/exam1/1'); ok($$('.mword').length === 4, 'the exam words of before can be learned in sets too');
 await p.go('#/sets/verbs/1'); ok($$('.mword').length === 4 && $('.crow b').textContent === 'être', 'and the key verbs');

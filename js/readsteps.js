@@ -18,6 +18,7 @@ import { stopPic, mark as tick, fin } from './social.js';
 import { stopPicture } from './art.js';
 import { ding, hush } from './ding.js';
 import { frRow } from './examfr.js';
+import { almostRow } from './almost.js';
 
 const view = () => $('#view');
 let answered = () => { };                              // app.js: marks the question as done, or puts it in the mistake notebook
@@ -55,7 +56,7 @@ function screenList() {
     return `<li data-k="reading"><a class="zrow" href="#/reads/${s.id}">${stopPic({ kind: 'reads', id: s.id }, tick(d))}<span class="grow">${esc(s.title)}<span class="small muted sub">${d ? `${d.right} of ${d.of} right` : `<span lang="fr">${esc(s.fr)}</span>`}</span></span></a></li>`; };
   render('Reading, step by step', `<div class="unitcover">${stopPicture({ kind: 'reads', id: (n || L[0]).id }, { foot: true })}</div><section class="lead"><h2>${some ? `${some} of ${L.length} done` : 'One trick at a time'}</h2><p>You don't need every word to find the answer. Each lesson shows you one way to look, then you try it on four short texts. About 6 minutes.</p></section>
     ${n ? `<a class="btn primary wide startbtn" href="#/reads/${n.id}">${some ? 'Next' : 'Start'}: ${esc(n.title)}</a>` : ''}
-    ${frRow()}
+    ${almostRow()}${frRow()}
     ${Object.keys(LEVEL).map(lv => { const M = L.filter(s => s.lvl === lv); return M.length ? `<section class="group ladlist"><h3>${LEVEL[lv]} <span class="muted">${lv}, ${M.filter(s => state.zero[s.id]).length} of ${M.length}</span></h3><ul class="rows list">${M.map(row).join('')}</ul></section>` : ''; }).join('')}`, { back: '#/practice', tab: 'practice' });
 }
 

@@ -19,7 +19,7 @@ import { inHours, USUAL } from './dayplan.js';
 export const DAY = 3;                                     // stops that keep the row of days
 // Stops for today. With everything around it (hearing it again, words to review) a stop takes about ten minutes, so the time chosen in Profile decides: half an hour is 3 stops, two hours are 12.
 export const goal = () => Math.max(DAY, Math.round((state.settings.dayMin || USUAL) / 10));
-const KIND = { lesson: ['letters', 'Lesson, about 8 min'], words: ['cards', 'Your words, about 5 min'], build: ['pieces', 'Build sentences, 6 min'], scene: ['talk', 'A real scene, 6 min'], text: ['pen', 'Your own text, 5 min'], about: ['person', 'Your own answer, 10 min'], pairs: ['ear', 'Hear the difference, 3 min'], chart: ['sound', 'Hear a letter, tap it, 4 min'], tricky: ['loop', 'Daily drill, about 2 min'], listen: ['head', 'Listen in three steps, 5 min'], firstear: ['ear', 'First exam questions, 8 min'], reads: ['target', 'Read like in the exam, 6 min'], grammar: ['rule', 'Grammar, 6 min'], ask: ['mic', 'Ask out loud, 4 min'] };
+const KIND = { lesson: ['letters', 'Lesson, about 8 min'], words: ['cards', 'Your words, about 5 min'], build: ['pieces', 'Build sentences, 6 min'], scene: ['talk', 'A real scene, 6 min'], text: ['pen', 'Your own text, 5 min'], about: ['person', 'Your own answer, 10 min'], pairs: ['ear', 'Hear the difference, 3 min'], chart: ['sound', 'Hear a letter, tap it, 4 min'], tricky: ['loop', 'Daily drill, about 2 min'], listen: ['head', 'Listen in three steps, 5 min'], firstear: ['ear', 'First exam questions, 8 min'], reads: ['target', 'Read like in the exam, 6 min'], grammar: ['rule', 'Grammar, 6 min'], ask: ['mic', 'Ask out loud, 4 min'], almost: ['key', 'Words that look like English, 5 min'] };
 const UNIT = l => l.unit.replace(/^\d+\. /, '');
 
 // ---------- The order ----------
@@ -31,6 +31,7 @@ export function allStops() {
     if (l.id === 'n01') add('pairs', 'first', 'Which sound was it?', '#/pairs/first', roundsOf('pairs').filter(r => r.g === 'first').pop()?.date, l);
     if (l.id === 'z04' && C.v2.human) add('chart', 'alphabet', 'Find the letter', '#/charts/alphabet', roundsOf('chart').pop()?.date, l);
     for (const b of C.v2.blocks?.blocks || []) if (b.after === l.id) add('build', b.id, b.title, '#/build/' + b.id, state.build[b.id]?.date, l);
+    for (const a of C.v2.almost?.lessons || []) if (a.after === l.id) add('almost', a.id, a.title, '#/almost/' + a.id, state.zero[a.id]?.date, l);
     for (const g of C.v2.grammar?.lessons || []) if (g.after === l.id) add('grammar', g.id, g.title_en, '#/lesson/' + g.id, state.grammar[g.id]?.date, l);
     for (const c of C.v2.ladder?.climbs || []) if (c.after === l.id) add('listen', c.id, c.title, '#/ladder/' + c.id, state.zero[c.id]?.date, l);
     for (const f of C.v2.firstear?.sets || []) if (f.after === l.id) add('firstear', f.id, f.title, '#/firstear/' + f.id, state.zero[f.id]?.date, l);

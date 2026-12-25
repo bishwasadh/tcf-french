@@ -25,6 +25,6 @@ if __name__ == '__main__':
         if len(w) > 1 and ok.fullmatch(w):
             s = signs(w)
             if s: D[w] = s
-    D |= {'plus': 'ply', 'tous': 'tu', 'os': 'os', 'y': 'i', 'à': 'a', 'a': 'a', 'ô': 'o', 'eu': 'y', 'eue': 'y', 'eus': 'y', 'eut': 'y'}
+    D |= {'plus': 'ply', 'tous': 'tu', 'os': 'os', 'y': 'i', 'à': 'a', 'a': 'a', 'ô': 'o', 'eu': 'y', 'eue': 'y', 'eus': 'y', 'eut': 'y', 'batteries': 'batri', 'porc': 'por', 'porcs': 'por'}
     json.dump({'about': 'Made by tools/build_heard.py. Sounds from espeak-ng; word list partly from wordfreq (CC BY-SA 4.0).', 'w': ' '.join(f'{k} {v}' for k, v in sorted(D.items()))}, open(R + 'heard.json', 'w'), ensure_ascii=False, separators=(',', ':'))
     print(len(D), os.path.getsize(R + 'heard.json'))
