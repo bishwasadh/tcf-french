@@ -6,7 +6,7 @@ def ok(n,c,x=''): print('ok  ' if c else 'FAIL',n,x); c or bad.append(n)
 last=lambda p:p.evaluate('__p.at(-1)')
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--autoplay-policy=no-user-gesture-required'])
-    p=page(b);p.add_init_script(SPY);p.goto(U+'#/zero/n01');p.wait_for_selector('#nx');p.click('#nx');p.wait_for_timeout(4000)
+    p=page(b);p.add_init_script(SPY);p.goto(U+'#/zero/n01');to_card(p);p.wait_for_timeout(4000)
     ok('woman first, sound a twice',p.evaluate('__p')==[['w/'+V['w']['files']['~a'],1.0]]*2,p.evaluate('__p'))
     p.click('.voice summary');p.click('[data-teacher=m]');p.wait_for_timeout(300);ok('man plays after tap',last(p)[0]=='m/'+V['m']['files']['~a'],last(p))
     ok('man button marked',p.get_attribute('[data-teacher=m]','aria-pressed')=='true' and p.get_attribute('[data-teacher=w]','aria-pressed')=='false')

@@ -8,6 +8,7 @@ import { sayText } from './tap.js';
 import { pronHtml, speedHtml } from './say.js';
 import { lessonDone, knownItems, markMissed, markKnown, missedOpen, missedNow, saveRound, roundsOf } from './learn.js';
 import { zeroLessons, stage } from './path.js';
+import { ding, hush } from './ding.js';
 import { writingHelpHtml, wireWritingHelp } from './v2.js';
 
 const view = () => $('#view'); const opt = { back: '#/practice', tab: 'practice' };
@@ -37,8 +38,9 @@ function round({ kind, title, back, steps, draw, again, more }) {
   let i = 0, right = 0; const of = steps.length; const o = { ...opt, back };
   const top = () => `<div class="zbar" role="progressbar" aria-label="Progress" aria-valuenow="${Math.min(i + 1, steps.length)}" aria-valuemax="${steps.length}"><i style="width:${Math.round((i + 1) / steps.length * 100)}%"></i></div>`;
   const show = html => render(title, top() + html, o);
-  const next = () => { stop(); i++; if (i < steps.length) draw(steps[i], api); else finish(); };
-  const result = (ok, { msg = '', body = '' }) => {
+  const next = () => { hush(); stop(); i++; if (i < steps.length) draw(steps[i], api); else finish(); };
+  const result = (ok, { msg = '', body = '', then }) => {
+    ding(ok, then);
     const s = steps[i]; if (ok && !s.again) right++; if (!ok && !s.again) steps.push({ ...s, again: true });
     const bar = document.createElement('div'); bar.className = 'fbar ' + (ok ? 'good' : 'badf'); bar.setAttribute('role', 'status');
     bar.innerHTML = `<div class="in"><div class="msg">${msg || (ok ? 'Correct' : 'Not quite')}</div><div class="fbit">${body}</div><div class="row"><button class="primary" id="next">${ok ? 'Next' : 'Got it, next'}</button></div></div>`;
@@ -48,13 +50,13 @@ function round({ kind, title, back, steps, draw, again, more }) {
   const finish = () => {
     const old = roundsOf(kind).filter(x => x.g === more?.g).pop(); saveRound(kind, right, of, more); dayRec(); bump('prac'); save(); const m = missedNow().length;
     render(title, `<section class="lead center"><div class="bigicon">🎉</div><h2>${right} of ${of} right</h2><p>${right === of ? 'All of them. Well done!' : right >= of * .6 ? 'Good work.' : 'These were hard ones. They get easier each time you hear them.'}${old ? ` Last time: ${old.r} of ${old.of}.` : ''}</p></section>
-      <button class="primary wide startbtn" id="again">Another round</button>${m ? `<a class="btn wide" style="margin-top:8px" href="#/missed">Practise the words you missed (${m})</a>` : ''}<a class="btn wide" style="margin-top:8px" href="#/today">Back to today</a>`, o);
+      <button class="primary wide startbtn" id="again">Another round</button>${m ? `<a class="btn wide" style="margin-top:8px" href="#/missed">Practise the words you missed (${m})</a>` : ''}<a class="btn wide" style="margin-top:8px" href="#/today">Back to the road</a>`, o);
     $('#again').onclick = again;
   };
   const api = { show, next, result };
   onLeave(stop); draw(steps[0], api);
 }
-const locked = (title, text, after) => render(title, `<section class="lead"><h2>Opens after lesson ${lessonNo(after)}</h2><p>${text}</p><a class="btn primary wide startbtn" href="#/today">Go to today's lesson</a></section>`, opt);
+const locked = (title, text, after) => render(title, `<section class="lead"><h2>Opens after lesson ${lessonNo(after)}</h2><p>${text}</p><a class="btn primary wide startbtn" href="#/today">Back to the road</a></section>`, opt);
 const hearRow = '<div class="row hearrow"><button class="primary" id="hear">🔊 Listen again</button><button id="slow">🐢 Slower</button></div>';
 const wireHear = play => { $('#hear').onclick = () => play(false); $('#slow').onclick = () => play(true); };
 const lineHtml = it => `<b lang="fr">${esc(it.fr)}</b> = ${esc(it.en)}${pronHtml(it.fr, it.pron)}`;
@@ -80,7 +82,7 @@ export function screenAnswer() {
       view().querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
         const ok = s.ch[+b.dataset.c] === s.right;
         view().querySelectorAll('[data-c]').forEach((x, k) => { x.disabled = true; if (s.ch[k] === s.right) x.classList.add('right'); else if (x === b) x.classList.add('wrong'); });
-        if (!ok) markMissed(s.it); r.result(ok, { body: lineHtml(s.it) }); if (!ok) say(s.it, true);
+        if (!ok) markMissed(s.it); r.result(ok, { body: lineHtml(s.it), then: ok ? null : () => say(s.it, true) });
       });
     } });
 }
@@ -121,9 +123,8 @@ export function screenDictation(mode) {
         const spelled = ok && flat(v) !== flat(right);
         view().querySelectorAll('button,input').forEach(x => { if (!['hear', 'slow'].includes(x.id)) x.disabled = true; });
         if (!ok) markMissed(s.it);
-        r.result(ok, { msg: ok ? (spelled ? 'Right. Look at how it is written' : 'Correct') : 'Almost. It is written:',
+        r.result(ok, { then: ok ? null : () => say(s.it, true), msg: ok ? (spelled ? 'Right. Look at how it is written' : 'Correct') : 'Almost. It is written:',
           body: `<div class="dict" lang="fr">${toWords(right).map((w, k) => (ok || got.has(k) ? esc(w) : `<mark>${esc(w)}</mark>`)).join(' ')}</div><div>${esc(s.it.en)}</div>${pronHtml(s.it.fr, s.it.pron)}` });
-        if (!ok) say(s.it, true);
       };
       $('#ck').onclick = go; ty.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); go(); } };
     } });

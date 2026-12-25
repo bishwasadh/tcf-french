@@ -8,7 +8,7 @@ H=json.load(open(ROOT+'/data/v2/human.json')); LL=json.load(open(ROOT+'/data/v2/
 for f in 'wm':
     for t,n in H[f]['files'].items(): os.path.getsize(f"{ROOT}/{H[f]['dir']}{n}")>2000 or bad.append(n)
 with sync_playwright() as pw:
-    b=pw.chromium.launch(executable_path=os.environ.get('CHROME') or None)
+    b=pw.chromium.launch(executable_path=os.environ.get('CHROME') or '/usr/bin/google-chrome')
     p=page(b,state(4),w=430,h=932); p.add_init_script(FAKE); p.goto(U+'#/charts/alphabet'); p.wait_for_selector('.ctile'); p.wait_for_timeout(500)
     p.screenshot(path=S+'charts-alphabet.png'); ok('26 tiles',p.locator('.ctile').count()==26)
     for who in 'wm':
@@ -34,7 +34,7 @@ with sync_playwright() as pw:
     for i in range(8):
         t=p.evaluate('__play.at(-1)')[0].upper()
         if first: 
-            w='A' if t!='A' else 'B'; p.click(f'[data-l={w}]'); p.wait_for_timeout(100); p.screenshot(path=S+'charts-wrong.png'); p.wait_for_timeout(700); t=p.evaluate('__play.at(-1)')[0].upper(); first=False
+            w='A' if t!='A' else 'B'; p.click(f'[data-l={w}]'); p.wait_for_timeout(100); p.screenshot(path=S+'charts-wrong.png'); p.wait_for_timeout(1500); t=p.evaluate('__play.at(-1)')[0].upper(); first=False
         p.click(f'[data-l={t}]'); p.wait_for_function('i=>{const s=document.querySelector("#stage").innerText;return s.includes(`${i+2} of 8`)||s.includes("first try")}',arg=i)
     ok('game result','7 of 8' in p.inner_text('#stage'),p.inner_text('#stage')[:40]); p.screenshot(path=S+'charts-game.png')
     p.goto(U+'#/charts/vowels'); p.wait_for_timeout(500); p.locator('.ctile').nth(8).click(); p.wait_for_timeout(400); p.screenshot(path=S+'charts-vowels.png',full_page=True); ok('17 vowels',p.locator('.ctile').count()==17)

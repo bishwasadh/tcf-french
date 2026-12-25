@@ -14,7 +14,7 @@ with sync_playwright() as pw:
     for _ in range(2):p.click('.choice');p.click('#nx')
     while not p.locator('#sRec').count():p.click('#nx')
     p.click('#sRec');p.wait_for_timeout(1300);p.click('#sRec');p.wait_for_selector('#sBoth');p.wait_for_timeout(300);p.screenshot(path=S+'d2.png');print('panel ok',p.errs)
-    p.click('#sBoth') ; q=page(b,state(6),ms=5);q.goto(U+'#/zero/z09');q.wait_for_selector('#nx');q.click('#nx')
+    p.click('#sBoth') ; q=page(b,state(6),ms=5);q.goto(U+'#/zero/z09');to_card(q)
     q.goto(U+'#/road');q.wait_for_timeout(300);q.screenshot(path=S+'d3.png',full_page=True)
     q=page(b,state(20),ms=5);q.goto(U+'#/feed');q.wait_for_timeout(300)
     for i in range(1,40):

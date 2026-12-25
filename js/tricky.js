@@ -4,6 +4,7 @@
 import { state, save, today, dayRec, bump } from './store.js';
 import { $, esc, render, onLeave, shuffle } from './ui.js';
 import { icon } from './icons.js';
+import { ding } from './ding.js';
 import { saveRound, roundsOf } from './learn.js';
 import { LETTERS, sound, halt, wait, keepClips } from './charts.js';
 
@@ -87,15 +88,15 @@ export function screenTricky() {
     $('#card').innerHTML = `<h2>Which one do you hear?</h2><div class="row hearrow"><button class="primary" id="hear">${icon('sound')} Listen again</button></div>`; $('#hear').onclick = play;
     $('#nav').hidden = true; $('#ask').innerHTML = `<div class="dpick">${shuffle(q).map(k => `<button class="pairbtn" data-k="${k}"><b lang="fr">${k}</b></button>`).join('')}</div>`; play();
     document.querySelectorAll('.dpick [data-k]').forEach(b => b.onclick = async () => {
-      const ok = b.dataset.k === want; if (ok) right++; document.querySelectorAll('.dpick [data-k]').forEach(x => { x.disabled = true; if (x.dataset.k === want) x.classList.add('right'); }); if (!ok) b.classList.add('wrong');
-      $('#card h2').textContent = ok ? 'Yes' : `It was ${want}: “${byKey[want].en}”`; if (!ok) { halt(); await sound(byKey[want].snd, speed()); } await wait(ok ? 750 : 900); if (live(me)) question(d, list);
+      const ok = b.dataset.k === want; if (ok) right++; halt(); ding(ok); document.querySelectorAll('.dpick [data-k]').forEach(x => { x.disabled = true; if (x.dataset.k === want) x.classList.add('right'); }); if (!ok) b.classList.add('wrong');
+      $('#card h2').textContent = ok ? 'Yes' : `It was ${want}: “${byKey[want].en}”`; if (!ok) { await wait(520); if (!live(me)) return; await sound(byKey[want].snd, speed()); } await wait(ok ? 750 : 900); if (live(me)) question(d, list);
     });
   };
   const next = () => { halted(); at++; if (at < DRILL.length) letter(); else finish(); };
   const finish = () => {
     saveRound('tricky', right, asked, { hard: [] }); const mine = roundsOf('tricky').pop(); dayRec(); bump('tricky'); save();
     render('Tricky letters', `<section class="lead center"><div class="bigicon">🎉</div><h2>Done for today</h2>${asked ? `<p>You heard the right letter ${right} of ${asked} times.</p>` : ''}<p>Which ones still feel hard to say? Tap them, and you get more turns with them next time.</p>
-      <div class="dhard">${DRILL.map(d => `<button data-h="${d.id}" aria-pressed="false">${d.name}</button>`).join('')}</div></section><a class="btn primary wide startbtn" href="#/today">Back to today</a><button class="wide btn2" id="more">Do it once more</button>`, opt);
+      <div class="dhard">${DRILL.map(d => `<button data-h="${d.id}" aria-pressed="false">${d.name}</button>`).join('')}</div></section><a class="btn primary wide startbtn" href="#/today">Back to the road</a><button class="wide btn2" id="more">Do it once more</button>`, opt);
     document.querySelectorAll('[data-h]').forEach(b => b.onclick = () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); mine.hard = on ? [...mine.hard, b.dataset.h] : mine.hard.filter(x => x !== b.dataset.h); mine.at = Date.now(); hard.clear(); mine.hard.forEach(x => hard.add(x)); save(); });
     $('#more').onclick = () => { at = 0; right = asked = 0; letter(); };
   };

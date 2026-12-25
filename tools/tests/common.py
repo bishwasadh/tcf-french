@@ -13,3 +13,12 @@ def page(b,st=None,dark=False,mock=True,w=390,h=844,ms=20):
     if mock:p.add_init_script(MOCK%ms)
     if st:p.add_init_script("if(!localStorage.getItem('tcf-french-state-v1'))localStorage.setItem('tcf-french-state-v1',%s)"%json.dumps(json.dumps(st)))
     return p
+def to_card(p):
+    """From the start of a lesson, past its guesses and tips, to the first card to learn. Sounds before that card are forgotten."""
+    for _ in range(12):
+        p.wait_for_selector('[data-g],.onetip,.learncard')
+        if p.locator('.learncard').count():return
+        p.evaluate("()=>{if(window.__p)__p.length=0}")
+        if p.locator('[data-g]').count():p.locator('[data-g]').first.click();p.click('#next')
+        else:p.click('#nx')
+    raise AssertionError('no card to learn')

@@ -1,5 +1,16 @@
 # TCF French — status (Dec 21, 2026)
 
+## v5.6.0 (2026-12-25)
+Daily drill "Tricky letters" (`js/tricky.js`, `#/tricky`): G and J, H, R, U, Q in small parts, then joined, then repeated. Runs by itself in about 2 minutes, real people at 0.7 speed. On the road once a day after lesson z04 (`ahead()` in `js/road.js`), and in Library. Parts of sounds (zh, ay, sh) are cut from the letter recordings (`PIECES` in `tools/human/build_human.py`). Letters marked as hard get more turns next time.
+
+## v5.5.0 (2026-12-24)
+One road through the whole app. The home screen is a road (`js/road.js`): the next stop in front, the following stops up the hill, a city with one window per course word.
+- `allStops()` holds the order: lessons, sentence blocks, scenes, first texts, the first sound pairs and the alphabet game, each after the lesson that opens it. `ahead()` decides what is now: first something new, then the word review, then on along the road. Three stops make a day.
+- Lessons open with a small guess from pieces (bon + soir), then tips one per screen. Guesses are never scored. Source `tools/guess-src.txt`, made by `tools/build_guess.py` into `data/v2/guesses.json`.
+- `js/ding.js`: a chime for right, a low sound for wrong, then the word. Switch in Settings. Silent in the mock tests.
+- Tabs: Path, Feed, Library (was Practice), Me (was More). Addresses did not change.
+- Lesson ids and saved progress did not change. `js/art.js` is gone; the road draws the city.
+
 ## v5.4.0 (2026-12-24)
 Charts (`js/charts.js`, `charts.css`, address `#/charts`): alphabet, vowels, small grammar tables. Tap, mouse over, or Play all with time to repeat; "Find it" game. Sound: real people (`data/v2/human.json`, `data/voice/human`, GPL, see its README.txt), made by `tools/human/build_human.py`. être, avoir and l'eau use the computer voice and say so. The pronouns are Lingua Libre links and need internet. No real recording of these sounds alone: é, è, ê, ou, eau, ai, eu, oi, an, on, in. Speakers are not confirmed as Canadian.
 

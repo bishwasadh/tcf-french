@@ -2,8 +2,10 @@ from common import *
 import re
 Z=json.load(open(ROOT+'/data/v2/zero.json'))['lessons'];B=json.load(open(ROOT+'/data/v2/blocks.json'))['blocks'];SC=json.load(open(ROOT+'/data/v2/scenes.json'))['scenes']
 JS_LESSON="""async([id,wrongFirst])=>{location.hash='#/zero/'+id;await new Promise(r=>setTimeout(r,30));const Z=(await (await fetch('data/v2/zero.json')).json()).lessons;const l=Z.find(x=>x.id===id);const st={learn:0,q:0,type:0,tiles:0,try:0,order:''};const cl=s=>s.replace(/\\u00a0/g,' ');let seen=new Set(),bad=[];
-let wrong=wrongFirst;const $=s=>document.querySelector(s);$('#nx').click();
+let wrong=wrongFirst;const $=s=>document.querySelector(s);if($('#again'))$('#again').click();
 for(let g=0;g<3000;g++){if($('.bigicon'))break;const nxt=$('#next');if(nxt){nxt.click();continue}
+ if($('[data-g]')){st.guess=(st.guess||0)+1;st.order+='G';const c=[...document.querySelectorAll('[data-g]')];if(c.length!==3)bad.push('guess '+c.length);c[0].click();if(!$('.fbar')||!$('.choice.right'))bad.push('guess stuck');continue}
+ if($('.onetip')){st.order+='P';$('#nx').click();continue}
  if($('#sk')){st.try++;st.order+='T';if(st.try>1)$('#sk').click();else $('#nx').click();continue}
  if($('.learncard')){st.learn++;st.order+='L';seen.add(cl($('.zword,.zletter').childNodes[0].data).trim());if(!$('.pron').textContent.trim())bad.push('nopron '+$('.zword,.zletter').textContent);$('#nx').click();continue}
  st.q++;st.order+='Q';const q=$('.zq').textContent;
@@ -16,15 +18,15 @@ for(let g=0;g<3000;g++){if($('.bigicon'))break;const nxt=$('#next');if(nxt){nxt.
 if(!$('.bigicon'))bad.push('never ended');return {st,bad}}"""
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path='/usr/bin/google-chrome')
-    p=page(b,{'v':1,'settings':{'theme':'auto','rate':.9,'newPerDay':10,'teacher':'device'}},ms=1);p.goto(U);p.wait_for_selector('.now')
+    p=page(b,{'v':1,'settings':{'theme':'auto','rate':.9,'newPerDay':10,'teacher':'device'}},ms=1);p.goto(U);p.wait_for_selector('.stop')
     tot={}
     for l in Z:
         r=p.evaluate(JS_LESSON,[l['id'],True])
         if r['bad']:print(l['id'],r['bad'][:4])
         o=r['st']['order']
         if l['id'] in('n01','z01','z27','z40'):print(l['id'],o)
-        if o[0]!='L' or ('T' in o and o.index('T')<o.rindex('L')):print('order?',l['id'],o)
-        for k in('learn','q','type','tiles','try'):tot[k]=tot.get(k,0)+r['st'][k]
+        if not re.match('GP+',o) or ('T' in o and o.index('T')<o.rindex('L')):print('order?',l['id'],o)
+        for k in('guess','learn','q','type','tiles','try'):tot[k]=tot.get(k,0)+r['st'].get(k,0)
     print(tot,p.errs,'done',p.evaluate("Object.keys(JSON.parse(localStorage['tcf-french-state-v1']).zero).length"))
     # blocks
     for x in B:
@@ -55,7 +57,7 @@ with sync_playwright() as pw:
     ids=[l['id'] for l in Z]
     for name,st in [('new',state(0)),('oldz01',state(['z01','z02'])),('s1',state(41)),('full',{'v':1,'path':'some'}),('s2',state(41,stage2At='2026-12-20',placement={'date':'2026-12-20','listening':200,'reading':200,'writing':4,'speaking':4}))]:
       for w in(360,1280):
-        q=page(b,st,w=w,ms=1);q.goto(U);q.wait_for_selector('.now')
+        q=page(b,st,w=w,ms=1);q.goto(U);q.wait_for_selector('.stop')
         for r in R:
             q.goto(U+'#/'+r);q.wait_for_timeout(70)
             o=q.evaluate("[document.documentElement.scrollWidth-innerWidth,document.querySelector('#view').textContent.trim().length, (document.body.innerText.match(/[\\u{1F300}-\\u{1FAFF}\\u{2300}-\\u{23FF}\\u{26A0}]/gu)||[]).join('')]")

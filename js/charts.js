@@ -2,12 +2,14 @@
 // each one: the one you hear grows, the others step back. The recordings are real people (data/v2/human.json); the few
 // lines that only have a computer voice say so on the screen.
 // Hints: "zh" is the s in measure, "ü" is ee with round lips. Nepali: झ़ = zh, ज़ = z.
-import { state } from './store.js';
+import { state, save } from './store.js';
 import { C } from './content.js';
 import { speak, stop } from './speech.js';
 import { $, esc, render, onLeave, shuffle, toast } from './ui.js';
 import { icon } from './icons.js';
 import { speedHtml } from './say.js';
+import { ding } from './ding.js';
+import { saveRound } from './learn.js';
 
 // key, English hint, Nepali hint, the name in human.json, [word, the part that has the sound, meaning, English, Nepali], tip, second word
 const W = (fr, part, en, say, ne) => ({ fr, part, en, say, ne });
@@ -209,13 +211,13 @@ function letterChart({ title, items, game = false, families = false, alwaysWord 
   const guess = async (x, b) => {
     if (find.lock) return; const f = find, want = f.list[f.i]; halt();
     if (x === want) {
-      f.lock = true; if (!f.tried) f.right++; f.tried = false; b.classList.add('right'); cur = x; stage(); await sound(x.snd); await wait(700); if (find !== f || !$('#grid')) return;
+      f.lock = true; if (!f.tried) f.right++; f.tried = false; b.classList.add('right'); cur = x; stage(); ding(true); await wait(420); if (find !== f) return; await sound(x.snd); await wait(700); if (find !== f || !$('#grid')) return;
       b.classList.remove('right'); f.i++; if (f.i < f.list.length) return ask();
-      const n = f.right, of = f.list.length; find = null; drawGrid(); buttons();
-      stage(`<p class="cdone">${n} of ${of} on the first try.</p><p class="ctip">${n === of ? 'You know these.' : 'The ones you mix up get easier each round.'}</p><button class="primary" id="again">Play again</button>`); $('#again').onclick = startFind;
+      const n = f.right, of = f.list.length; find = null; saveRound('chart', n, of, { g: 'alphabet' }); save(); drawGrid(); buttons();
+      stage(`<p class="cdone">${n} of ${of} on the first try.</p><p class="ctip">${n === of ? 'You know these.' : 'The ones you mix up get easier each round.'}</p><button class="primary" id="again">Play again</button><a class="btn" href="#/today">Back to the road</a>`); $('#again').onclick = startFind;
     } else {
       f.tried = true; f.lock = true; b.classList.add('wrong'); $('#stage .cside').innerHTML = `<p class="cdone">That one is ${esc(x.k)}, “${esc(x.en)}”.</p><p class="ctip">Hear the difference, then try again.</p>`;
-      const me = token; await sound(x.snd); await wait(450); b.classList.remove('wrong'); if (find !== f || me !== token || !$('#grid')) { f.lock = false; return; } ask('Now this one again. Which is it?');
+      const me = token; ding(false); await wait(520); if (find !== f || me !== token) return; await sound(x.snd); await wait(450); b.classList.remove('wrong'); if (find !== f || me !== token || !$('#grid')) { f.lock = false; return; } ask('Now this one again. Which is it?');
     }
   };
   const endFind = () => { halt(); find = null; drawGrid(); buttons(); stage(); };
