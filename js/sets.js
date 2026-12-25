@@ -95,10 +95,10 @@ export function screenSets(id, num) {
     const go = k => {
       if (k >= Q.length) return then(); const { w, kind } = Q[k], gap = kind === 'gap', key = gap ? asGap : x => first(x.en), like = P => (gap ? P.filter(x => x.pos === w.pos) : P), O = shuffle([w, ...others(w, like(L), [like(all), like(C.words.filter(x => x.gap || !w.gap)), all], key)]); let pick = null;
       const draw = () => {
-        const done = pick !== null, g = gap ? w.ex.indexOf(gapOf(w)) : 0;
+        const done = pick !== null, g = gap ? w.ex.indexOf(gapOf(w)) : 0, listen = `<div class="row"><button class="ghost" id="hear" ${gap && !done ? 'hidden' : ''}>🔊 Listen</button></div>`;
         render(title, `${top()}${back ? '<p class="small muted">Once more</p>' : ''}${gap ? `<p class="small muted">Which word is missing?</p><h2 class="zq gapq" lang="fr">${esc(w.ex.slice(0, g))}<span class="blank ${done ? 'full' : ''}">${done ? esc(gapOf(w)) : '&nbsp;'}</span>${esc(w.ex.slice(g + gapOf(w).length))}</h2><p class="muted">${esc(w.exEn)}</p>` : `<p class="small muted">What does it mean?</p><h2 class="zq" lang="fr">${esc(head(w))}</h2>`}
-          <div class="row"><button class="ghost" id="hear" ${gap && !done ? 'hidden' : ''}>🔊 Listen</button></div>${gap ? '' : speedHtml()}
-          <div class="choices">${O.map((x, i) => `<button class="choice ${done ? (x === w ? 'right' : x === pick ? 'wrong' : '') : ''}" data-i="${i}" ${gap ? 'lang="fr"' : ''} ${done ? 'disabled' : ''}><span>${esc(key(x))}</span></button>`).join('')}</div>${done ? '' : SKIP}`, opt); onSkip(() => { hush(); stop(); if (!back) { of++; at++; skipped++; } go(k + 1); });
+          ${gap ? '' : listen + speedHtml()}
+          <div class="choices">${O.map((x, i) => `<button class="choice ${done ? (x === w ? 'right' : x === pick ? 'wrong' : '') : ''}" data-i="${i}" ${gap ? 'lang="fr"' : ''} ${done ? 'disabled' : ''}><span>${esc(key(x))}</span></button>`).join('')}</div>${gap ? listen : ''}${done ? '' : SKIP}`, opt); onSkip(() => { hush(); stop(); if (!back) { of++; at++; skipped++; } go(k + 1); });
         const say = () => speak(gap ? w.ex : head(w), { rate: .85 }); $('#hear').onclick = say;
         if (!done) { if (!gap) say(); document.querySelectorAll('#view [data-i]').forEach(b => b.onclick = () => { stop(); pick = O[+b.dataset.i]; const ok = pick === w; if (!back) { of++; at++; if (ok) right++; } if (ok) { if (back) wrong.delete(w); } else wrong.add(w); draw(); ding(ok); if (gap) setTimeout(() => $('#hear')?.isConnected && document.querySelector('.fbar') && say(), 350); fbar(ok, w, () => go(k + 1)); }); }
       };
