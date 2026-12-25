@@ -3,6 +3,7 @@
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
 ## v5.46.0 (2026-12-25): faster start, mixed grammar, grammar lessons read again
+- The same as "faster start" under 5.45.0 below. Two releases had taken the number 5.45.0 within three minutes, so this one was published again with its own number; otherwise phones that already had 5.45.0 would have kept the old files.
 
 ## v5.45.1 (2026-12-25): small spacing repairs
 - A little more room above "Listening and reading" on the Tests page, and less of a gap above "Words that help" in the step by step lessons. Only look.css.

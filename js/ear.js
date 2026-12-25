@@ -2,7 +2,7 @@
 import { state, save, today, dayRec, bump } from './store.js';
 import { C } from './content.js';
 import { speak, speakEn, stop } from './speech.js';
-import { $, esc, render, onLeave, shuffle, fmtTime, toast } from './ui.js';
+import { $, esc, render, onLeave, shuffle, fmtTime, niceDay, toast } from './ui.js';
 import { sayText } from './tap.js';
 import { pronHtml, speedHtml } from './say.js';
 import * as REC from './recorder.js';
@@ -88,7 +88,7 @@ export async function screenChallenge() {
       ${!REC.canRecord ? '<div class="note">This browser cannot record here. You can still say it out loud.</div>' : rec ? '<button class="recbtn live" id="st"><span class="dot"></span><b id="ck">0:00</b>Stop and save</button><span class="tline run" style="--d:60s"><i></i></span>' : `<button class="recbtn" id="go"><span class="dot"></span>${last?.date === today() ? 'Record again' : 'Start talking'}</button>`}
       ${msg ? `<div class="note">${esc(msg)}</div>` : ''}
       <section class="group"><h3>Sentences you can use</h3><ul class="rows">${c.help.map(([f, e]) => `<li><button class="zrow plain" data-say="${esc(f.replace('…', ''))}"><span class="znum">🔊</span><span class="grow"><b lang="fr">${esc(f)}</b><span class="small muted sub">${esc(e)}</span></span></button></li>`).join('')}</ul>${speedHtml()}</section>
-      ${last ? `<section class="group"><h3>Your recordings</h3><p class="small muted">Latest, ${esc(last.date)}, ${fmtTime(last.secs)}</p><audio controls preload="none" src="${url(last)}"></audio>${first !== last ? `<p class="small muted">Your first one, ${esc(first.date)}, ${fmtTime(first.secs)}</p><audio controls preload="none" src="${url(first)}"></audio>` : ''}<button class="small" id="dl">Delete the latest</button><p class="small muted">Recordings stay on this device only.</p></section>` : ''}`, opt);
+      ${last ? `<section class="group"><h3>Your recordings</h3><p class="small muted">Latest, ${niceDay(last.date)}, ${fmtTime(last.secs)}</p><audio controls preload="none" src="${url(last)}"></audio>${first !== last ? `<p class="small muted">Your first one, ${niceDay(first.date)}, ${fmtTime(first.secs)}</p><audio controls preload="none" src="${url(first)}"></audio>` : ''}<button class="small" id="dl">Delete the latest</button><p class="small muted">Recordings stay on this device only.</p></section>` : ''}`, opt);
     view().querySelectorAll('[data-say]').forEach(b => b.onclick = () => speak(b.dataset.say, { rate: .75 }));
     if ($('#go')) $('#go').onclick = async () => { msg = ''; stop(); try { rec = await REC.start(); t0 = Date.now(); draw(); tick = setInterval(() => { const s = (Date.now() - t0) / 1000; const k = $('#ck'); if (k) k.textContent = fmtTime(s); if (s >= 60) $('#st')?.click(); }, 500); } catch (e) { rec = null; msg = e.name === 'NotAllowedError' ? 'The microphone is blocked for this site. Allow it in your browser settings.' : 'The microphone did not start.'; draw(); } };
     if ($('#st')) $('#st').onclick = async () => { clearInterval(tick); const x = rec; rec = null; const r = await x.stop(); if (r.secs < 2) { toast('Too short, not saved.'); draw(); return; }
