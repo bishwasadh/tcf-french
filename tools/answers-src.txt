@@ -465,3 +465,312 @@ On goûte la cuisine, on écoute la musique, et on parle avec les habitants. | Y
 Dans un festival acadien, j'ai appris une danse et beaucoup de choses sur l'histoire du pays. | At an Acadian festival, I learned a dance and a lot of things about the country's history.
 Mais un festival, c'est la fête, et la vie de tous les jours est différente. | But a festival is a party, and everyday life is different.
 Il faut donc y retourner un autre jour, quand tout est calme. | So you have to go back on another day, when everything is quiet.
+
+// ---- Possible answers for the mock tests: m1 w1 = mock test 1, writing task 1; s2 = speaking task 2. role 1 to 8 = the role-plays of the timed test (ROLE in js/mock.js).
+# m1 w1
+Salut Karim, | Hi Karim,
+Ça y est, j'ai déménagé ! J'habite maintenant dans un petit appartement, au deuxième étage, près du parc. | That's it, I have moved! I now live in a small apartment on the second floor, near the park.
+Il n'est pas grand, mais il est clair et très calme. La cuisine est neuve, et j'ai un balcon. Le métro est à cinq minutes à pied. | It isn't big, but it is bright and very quiet. The kitchen is new, and I have a balcony. The metro is five minutes away on foot.
+J'aimerais beaucoup te le montrer. Es-tu libre samedi soir, vers dix-huit heures ? Je vais préparer un bon souper, et on pourra regarder un film après. | I would really like to show it to you. Are you free on Saturday evening, around six? I'm going to make a good supper, and we can watch a film afterwards.
+Dis-moi si ça te va. | Tell me if that works for you.
+À bientôt, | See you soon,
+Daniel | Daniel
+# m1 w2
+Un samedi pour notre parc | A Saturday for our park
+Samedi dernier, une trentaine de voisins ont nettoyé le parc des Érables, et j'étais avec eux. | Last Saturday, about thirty neighbours cleaned up Maple Park, and I was with them.
+On a commencé à neuf heures. La ville nous a donné des gants et des sacs, et chaque groupe a choisi un coin du parc. Avec mes deux enfants, j'ai ramassé des bouteilles, des papiers et même un vieux parapluie ! | We started at nine. The city gave us gloves and bags, and each group chose a corner of the park. With my two children, I picked up bottles, papers and even an old umbrella!
+À midi, le parc était propre. Ensuite, on a mangé ensemble sur l'herbe, et j'ai parlé avec des gens que je croisais tous les jours sans les connaître. | At noon, the park was clean. Then we ate together on the grass, and I talked with people I used to pass every day without knowing them.
+J'ai adoré cette journée. C'est fatigant, mais on est fier du résultat. En plus, les enfants ont compris pourquoi il ne faut rien jeter par terre. | I loved that day. It is tiring, but you are proud of the result. What is more, the children understood why you must not throw anything on the ground.
+Le prochain nettoyage est en mai. Venez nombreux ! | The next clean-up is in May. Everybody is welcome!
+# m1 w3
+Aujourd'hui, beaucoup de gens travaillent à la maison, et les avis sont partagés. | Today, many people work from home, and opinions are divided.
+Selon le premier document, le télétravail aide les employés à trouver un équilibre entre le bureau et la famille. Le deuxième document dit le contraire : les personnes qui restent chez elles sont plus seules, et l'équipe devient moins forte. | According to the first document, working from home helps employees find a balance between the office and the family. The second document says the opposite: people who stay at home are lonelier, and the team gets weaker.
+À mon avis, les deux ont raison. D'abord, sans trajet, on gagne une ou deux heures par jour. Moi, par exemple, je peux aller chercher mes enfants à l'école. | In my opinion, both are right. First, without the trip, you gain one or two hours a day. I, for example, can pick up my children at school.
+Par contre, on parle moins avec ses collègues, et un nouveau n'ose pas poser de questions. | On the other hand, you talk less with your colleagues, and a new person doesn't dare to ask questions.
+C'est pourquoi je préfère une solution au milieu : deux jours à la maison et trois jours au bureau. Comme ça, on garde le contact, et on a aussi du temps pour sa famille. Chaque équipe peut choisir ses jours. | That is why I prefer a solution in the middle: two days at home and three days at the office. That way you keep in touch, and you also have time for your family. Each team can choose its days.
+# m1 s1
+Bonjour ! Je m'appelle Amir, j'ai trente-deux ans et je viens du Maroc. | Hello! My name is Amir, I am thirty-two and I come from Morocco.
+J'habite à Halifax depuis trois ans, avec ma femme et notre fille de quatre ans. | I have lived in Halifax for three years, with my wife and our four-year-old daughter.
+Je travaille dans une boulangerie. Je commence tôt le matin, mais j'aime mon équipe. | I work in a bakery. I start early in the morning, but I like my team.
+Dans mes temps libres, je cuisine, je marche au bord de la mer et je joue au soccer avec des amis. | In my free time, I cook, I walk by the sea and I play soccer with friends.
+J'apprends le français depuis un an, parce que j'aimerais travailler dans les deux langues. | I have been learning French for a year, because I would like to work in both languages.
+L'an prochain, je voudrais visiter le Québec avec ma famille. | Next year, I would like to visit Québec with my family.
+# m1 s2
+Bonjour, je voudrais m'inscrire à un cours de cuisine. Est-ce qu'il reste des places ? | Hello, I would like to sign up for a cooking class. Are there any places left?
+Le cours commence quand, et à quelle heure ? | When does the class start, and at what time?
+Combien de temps dure chaque leçon ? | How long is each lesson?
+Est-ce que le cours est pour les débutants ? Je ne cuisine pas très bien ! | Is the class for beginners? I don't cook very well!
+Nous sommes combien dans le groupe ? | How many of us are there in the group?
+Quels plats est-ce qu'on va préparer ? | What dishes are we going to make?
+Est-ce que je dois apporter quelque chose, un couteau ou un tablier, par exemple ? | Do I have to bring something, a knife or an apron, for example?
+Combien coûte le cours ? Est-ce que les aliments sont compris ? | How much is the class? Is the food included?
+Je suis allergique aux noix. Est-ce que c'est un problème ? | I am allergic to nuts. Is that a problem?
+Et comment est-ce que je peux payer ? Très bien, je m'inscris. Merci beaucoup ! | And how can I pay? Very good, I'll sign up. Thank you very much!
+# m1 s3
+C'est une bonne question. Pour moi, en ce moment, il vaut mieux vivre en ville. | That's a good question. For me, at the moment, it is better to live in the city.
+D'abord, il y a plus de travail et de transports. Par exemple, je vais au travail en autobus, et je n'ai pas besoin d'auto. | First, there are more jobs and more public transport. For example, I go to work by bus, and I don't need a car.
+Ensuite, tout est près de chez moi : la garderie, la clinique et la bibliothèque. | Then, everything is near my home: the daycare, the clinic and the library.
+Bien sûr, la campagne a de bons côtés. C'est calme, l'air est pur, et les maisons coûtent moins cher. | Of course, the country has its good sides. It is quiet, the air is clean, and houses cost less.
+Mais sans voiture, la vie y est difficile, surtout en hiver. | But without a car, life there is difficult, especially in winter.
+Donc, je reste en ville pour le moment, et plus tard, j'aimerais une petite maison près d'un lac. | So I'm staying in the city for now, and later I would like a small house near a lake.
+# m2 w1
+Bonjour, | Hello,
+J'ai un rendez-vous avec la docteure Morin jeudi 12 mars à dix heures. Malheureusement, je dois l'annuler, parce que mon fils est malade et je dois rester avec lui à la maison. | I have an appointment with Doctor Morin on Thursday, March 12 at ten. Unfortunately, I have to cancel it, because my son is sick and I have to stay at home with him.
+Est-ce que je pourrais venir la semaine suivante ? Je suis libre le mardi toute la journée, et le vendredi après quinze heures. | Could I come the following week? I am free on Tuesday all day, and on Friday after three p.m.
+C'est pour un contrôle, donc ce n'est pas urgent. Vous pouvez me répondre par courriel ou me laisser un message au téléphone. | It is for a check-up, so it isn't urgent. You can answer me by email or leave me a message on the phone.
+Je suis désolée pour ce changement. Merci de votre aide. | I am sorry about this change. Thank you for your help.
+Cordialement, | Kind regards,
+Nina Roy | Nina Roy
+# m2 w2
+Une bibliothèque où on a envie de rester | A library where you feel like staying
+La nouvelle bibliothèque de la rue Principale a ouvert ses portes lundi dernier. Je l'ai visitée hier avec ma fille, et voici mon impression. | The new library on Main Street opened its doors last Monday. I visited it yesterday with my daughter, and here is my impression.
+Le bâtiment est grand et plein de lumière. Au premier étage, on trouve les livres et les ordinateurs. Au deuxième, il y a une salle calme pour étudier et un petit café. Ma fille a adoré le coin des enfants, avec ses coussins de toutes les couleurs. | The building is big and full of light. On the first floor you find the books and the computers. On the second, there is a quiet room for studying and a small café. My daughter loved the children's corner, with its cushions in every colour.
+J'ai surtout aimé l'accueil. Une employée nous a montré les lieux, et j'ai reçu ma carte en cinq minutes. C'est gratuit pour tous les habitants. | Above all, I liked the welcome. An employee showed us around, and I got my card in five minutes. It is free for all residents.
+Il y a un seul problème : le stationnement est trop petit. Prenez donc l'autobus, et allez-y vite ! | There is only one problem: the parking lot is too small. So take the bus, and go soon!
+# m2 w3
+Les autobus et le métro devraient-ils être gratuits ? La question divise les gens. | Should buses and the metro be free? The question divides people.
+Le premier document est pour. Il explique que, sans billet à payer, plus de personnes laissent leur auto à la maison, et l'air de la ville est meilleur. Le deuxième document est contre : quelqu'un doit payer, et si la ville manque d'argent, le service sera moins bon. | The first document is in favour. It explains that, with no ticket to pay for, more people leave their car at home, and the city's air is better. The second document is against: somebody has to pay, and if the city is short of money, the service will be worse.
+Pour ma part, je ne suis pas pour un transport gratuit pour tout le monde. Je prends l'autobus tous les jours, et mon plus gros problème n'est pas le prix, mais l'attente. Quand il passe toutes les quarante minutes, même un autobus gratuit ne m'aide pas. | For my part, I am not in favour of free transit for everybody. I take the bus every day, and my biggest problem isn't the price but the wait. When it comes every forty minutes, even a free bus doesn't help me.
+Je propose donc autre chose : des billets gratuits pour les élèves et les aînés, et plus d'autobus pour tous. Les gens laisseront leur auto à la maison si l'autobus est rapide et arrive à l'heure. | So I suggest something else: free tickets for students and seniors, and more buses for everybody. People will leave their car at home if the bus is fast and comes on time.
+# m2 s1
+J'habite dans un appartement de deux chambres, au troisième étage, avec mon mari et notre fils. | I live in a two-bedroom apartment on the third floor, with my husband and our son.
+Notre quartier est calme et bien situé : il y a une école, une épicerie et un grand parc à côté. | Our neighbourhood is quiet and well located: there is a school, a grocery store and a big park nearby.
+J'aime surtout le parc. En été, on y mange le soir, et en hiver, on y patine. | I like the park most of all. In summer we eat there in the evening, and in winter we skate there.
+Les voisins sont gentils aussi. La dame d'en bas garde parfois mon fils. | The neighbours are kind too. The lady downstairs sometimes looks after my son.
+Par contre, la cuisine est trop petite, et on entend beaucoup les voitures le matin. | On the other hand, the kitchen is too small, and you hear the cars a lot in the morning.
+Si je pouvais changer une chose, j'aimerais avoir un balcon pour mes plantes. | If I could change one thing, I would like to have a balcony for my plants.
+# m2 s2
+Bonjour, je voudrais louer des patins pour la fin de semaine. Est-ce que c'est possible ? | Hello, I would like to rent skates for the weekend. Is that possible?
+Combien ça coûte pour deux jours ? | How much is it for two days?
+Est-ce qu'il y a un prix pour les familles ? Nous sommes quatre. | Is there a family price? There are four of us.
+Avez-vous la pointure trente-huit pour femme, et aussi des patins pour enfants ? | Do you have women's size thirty-eight, and also skates for children?
+Est-ce que je dois laisser une caution ? | Do I have to leave a deposit?
+À quelle heure ouvrez-vous samedi matin ? | What time do you open on Saturday morning?
+Quand est-ce qu'il faut rapporter les patins ? | When do we have to bring the skates back?
+Est-ce que les casques sont compris dans le prix ? | Are the helmets included in the price?
+Et s'il pleut, est-ce que je peux annuler ? | And if it rains, can I cancel?
+Parfait. Pouvez-vous réserver quatre paires à mon nom ? Merci, bonne journée ! | Perfect. Can you set aside four pairs in my name? Thank you, have a nice day!
+# m2 s3
+Oui, je pense que c'est très important, et je vais vous dire pourquoi. | Yes, I think it is very important, and I will tell you why.
+D'abord, au travail, les langues ouvrent des portes. Au Canada, une personne qui parle français et anglais trouve plus facilement un emploi. | First, at work, languages open doors. In Canada, a person who speaks French and English finds a job more easily.
+Ensuite, une langue nous aide à comprendre les gens. Quand je dis quelques mots dans la langue de ma voisine, elle sourit tout de suite. | Then, a language helps us understand people. When I say a few words in my neighbour's language, she smiles right away.
+C'est vrai qu'aujourd'hui, un téléphone peut tout traduire, et apprendre une langue demande des années. | It is true that today a phone can translate everything, and learning a language takes years.
+Mais une machine ne remplace pas une vraie conversation. | But a machine does not replace a real conversation.
+Pour ces raisons, je crois que chaque enfant devrait apprendre au moins deux langues à l'école. | For these reasons, I believe that every child should learn at least two languages at school.
+# m3 w1
+Bonjour, | Hello,
+Hier soir, j'ai mangé dans votre restaurant avec ma famille, vers dix-neuf heures. Nous étions à la table près de la fenêtre. En partant, j'ai oublié mon sac. | Last night I ate at your restaurant with my family, around seven p.m. We were at the table near the window. When we left, I forgot my bag.
+C'est un petit sac noir en cuir, avec une poche sur le côté. Dedans, il y a mes lunettes, un livre et les clés de ma maison. | It is a small black leather bag, with a pocket on the side. Inside there are my glasses, a book and the keys to my house.
+L'avez-vous trouvé ? Si oui, est-ce que je peux venir le chercher demain matin ? À quelle heure ouvrez-vous ? | Have you found it? If so, can I come and get it tomorrow morning? What time do you open?
+Vous pouvez me répondre à ce courriel. Merci beaucoup de votre aide. | You can answer me at this email. Thank you very much for your help.
+Marc Pham | Marc Pham
+# m3 w2
+Le vélo en libre-service, une bonne surprise | Public bikes, a nice surprise
+Depuis un mois, notre ville propose des vélos à louer. Je les ai essayés pendant une semaine, et je veux partager mon expérience avec vous. | For a month now, our city has been offering bikes to rent. I tried them for a week, and I want to share my experience with you.
+C'est très simple. On télécharge l'application, on choisit un vélo près de chez soi, et on le laisse à une autre station. Je suis allé au travail en quinze minutes, et l'autobus en prend trente. Le premier essai est gratuit, et l'abonnement coûte vingt dollars par mois. | It is very simple. You download the app, you choose a bike near your home, and you leave it at another station. I went to work in fifteen minutes, and the bus takes thirty. The first try is free, and the subscription costs twenty dollars a month.
+Voici quelques conseils. D'abord, vérifiez les freins avant de partir. Ensuite, portez un casque, parce qu'il n'est pas fourni. Enfin, évitez huit heures du matin : il ne reste plus de vélos au centre-ville ! | Here are a few tips. First, check the brakes before you leave. Then, wear a helmet, because it isn't provided. Finally, avoid eight in the morning: there are no bikes left downtown!
+Bref, je vous recommande ce service, surtout au printemps. | In short, I recommend this service, especially in spring.
+# m3 w3
+Faut-il travailler quatre jours par semaine au lieu de cinq ? Les avis sont partagés. | Should we work four days a week instead of five? Opinions are divided.
+D'un côté, le premier document montre que les employés sont en meilleure santé et qu'ils ont plus envie de travailler. De l'autre, le deuxième document parle des clients : si un bureau est fermé le vendredi, qui va leur répondre ? | On one side, the first document shows that employees are in better health and feel more like working. On the other, the second document talks about the customers: if an office is closed on Fridays, who will answer them?
+Je pense que c'est une bonne idée. Premièrement, une personne reposée fait moins d'erreurs. Deuxièmement, on peut aller chez le médecin ou s'occuper des enfants sans manquer le travail. | I think it is a good idea. First, a rested person makes fewer mistakes. Second, you can go to the doctor or look after the children without missing work.
+Pour les clients, il existe une solution simple : la moitié de l'équipe est libre le lundi, et l'autre moitié le vendredi. Ainsi, le magasin reste ouvert. | For the customers, there is a simple solution: half of the team is off on Monday, and the other half on Friday. That way the store stays open.
+Bien sûr, le salaire ne doit pas baisser, sinon personne ne va accepter. Je crois qu'on pourrait essayer pendant six mois, puis demander l'avis de tout le monde. | Of course, the pay must not go down, otherwise nobody will accept. I believe that we could try it for six months, then ask everybody's opinion.
+# m3 s1
+J'aime beaucoup la photo. J'en fais depuis cinq ans. | I like photography a lot. I have been doing it for five years.
+J'ai commencé avec un vieil appareil de mon père. | I started with an old camera of my father's.
+Je sors presque tous les dimanches matin, souvent avec un ami du travail. | I go out almost every Sunday morning, often with a friend from work.
+On prend l'autobus, on va au bord du lac ou dans un parc, et on photographie les oiseaux et les gens. | We take the bus, we go to the lake or to a park, and we photograph birds and people.
+Ça me plaît parce que je regarde mieux autour de moi, et j'oublie le stress de la semaine. | I like it because I look at things around me more carefully, and I forget the stress of the week.
+L'hiver, j'ai froid aux mains, mais la neige est magnifique ! | In winter my hands are cold, but the snow is beautiful!
+# m3 s2
+Bonjour, j'appelle pour un cours de natation. C'est pour ma fille, elle a six ans. | Hello, I'm calling about swimming lessons. It's for my daughter, she is six.
+Quels niveaux proposez-vous pour son âge ? Elle ne sait pas encore nager. | What levels do you offer for her age? She can't swim yet.
+Quels jours ont lieu les cours, et à quelle heure ? | On what days are the lessons, and at what time?
+Combien d'enfants y a-t-il dans un groupe ? | How many children are there in a group?
+Est-ce que je peux rester au bord de la piscine pendant la leçon ? | Can I stay at the side of the pool during the lesson?
+Combien coûtent dix leçons ? | How much are ten lessons?
+Est-ce qu'il y a un rabais pour les familles ? | Is there a discount for families?
+Qu'est-ce qu'elle doit apporter ? Est-ce que le bonnet est obligatoire ? | What does she have to bring? Is a swimming cap required?
+Et si elle est malade, est-ce qu'on peut reprendre la leçon un autre jour ? | And if she is sick, can we take the lesson on another day?
+Comment est-ce que je peux l'inscrire ? D'accord, je vais le faire en ligne. Merci, au revoir ! | How can I sign her up? All right, I'll do it online. Thank you, goodbye!
+# m3 s3
+Oui, je suis plutôt d'accord : les petits commerces souffrent beaucoup. | Yes, I rather agree: small shops are suffering a lot.
+Dans ma rue, par exemple, la librairie et le magasin de souliers ont fermé l'an dernier. | On my street, for example, the bookstore and the shoe store closed last year.
+En ligne, on trouve tout, c'est rapide, et c'est souvent moins cher. Je le fais aussi, je l'avoue. | Online you find everything, it is fast, and it is often cheaper. I do it too, I admit.
+Mais dans un vrai magasin, on peut essayer, poser des questions et parler avec quelqu'un. | But in a real store you can try things on, ask questions and talk with somebody.
+En plus, ces commerces donnent du travail aux gens du quartier, et la rue est vivante. | What is more, these shops give work to people in the neighbourhood, and the street is lively.
+À mon avis, il faut faire les deux : acheter en ligne ce qu'on ne trouve pas ici, et le reste au coin de la rue. | In my opinion, we should do both: buy online what we can't find here, and the rest around the corner.
+# m4 w1
+Bonjour, | Hello,
+Je devais vous apporter ma voiture demain matin, à huit heures, pour changer les pneus. Je suis désolé, mais je ne pourrai pas venir : mon patron a besoin de moi toute la journée. | I was supposed to bring you my car tomorrow morning at eight to change the tires. I am sorry, but I won't be able to come: my boss needs me all day.
+Serait-il possible de reporter le rendez-vous ? Je suis libre mercredi après seize heures, ou samedi toute la matinée. Si vous n'avez pas de place cette semaine, la semaine prochaine me convient aussi. | Would it be possible to postpone the appointment? I am free on Wednesday after four p.m., or on Saturday all morning. If you have no spot this week, next week suits me too.
+C'est pour une petite Honda grise, au nom de Thomas Gagnon. | It is for a small grey Honda, in the name of Thomas Gagnon.
+Merci de me confirmer la nouvelle date par courriel. | Please confirm the new date by email.
+Bonne journée, | Have a nice day,
+Thomas Gagnon | Thomas Gagnon
+# m4 w2
+Salut Amir, | Hi Amir,
+Quelle bonne nouvelle ! Je suis très content que tu veuilles t'installer ici. Voici comment on vit dans mon quartier. | What good news! I am very happy that you want to settle here. Here is what life is like in my neighbourhood.
+Pour les transports, pas de problème : l'autobus passe toutes les dix minutes, et le métro est à côté. Tu n'as pas besoin d'auto. Pour l'épicerie, je te conseille le marché de la rue Roy, parce que c'est frais et moins cher. Le samedi, il y a beaucoup de monde et une belle ambiance. Les gens se parlent, les cafés sont pleins, et on entend de la musique. | For getting around, no problem: the bus comes every ten minutes, and the metro is nearby. You don't need a car. For groceries, I recommend the market on Roy Street, because it is fresh and cheaper. On Saturdays there are a lot of people and a nice atmosphere. People talk to each other, the cafés are full, and you hear music.
+Deux conseils : cherche ton logement tout de suite, parce que les loyers montent en été, et achète un bon manteau avant novembre ! | Two tips: look for your place right away, because rents go up in summer, and buy a good coat before November!
+Tu peux dormir chez moi la première semaine. | You can sleep at my place the first week.
+À bientôt, | See you soon,
+Paul | Paul
+# m4 w3
+Dans plusieurs villes, on parle de rendre le transport gratuit. Est-ce une bonne idée ? | In several cities, people are talking about making transit free. Is it a good idea?
+La première personne pense que oui, car beaucoup de gens laisseraient leur auto à la maison. La deuxième n'est pas d'accord : pour elle, les villes n'ont pas assez d'argent, et on risque d'attendre l'autobus plus longtemps. | The first person thinks so, because many people would leave their car at home. The second doesn't agree: for that person, cities don't have enough money, and we might wait longer for the bus.
+Moi, je suis d'accord avec la première idée, mais il faut avancer lentement. Dans ma famille, on dépense plus de trois cents dollars par mois pour les billets. C'est presque une semaine d'épicerie ! | I agree with the first idea, but we have to go slowly. In my family, we spend more than three hundred dollars a month on tickets. That is almost a week of groceries!
+En plus, moins d'autos, c'est moins de bruit et moins d'accidents, et les enfants peuvent aller à l'école à pied. | What is more, fewer cars means less noise and fewer accidents, and the children can walk to school.
+Bien sûr, tout cela coûte cher. La ville pourrait donc commencer par la fin de semaine et regarder le résultat pendant un an. Si ça marche, elle peut continuer. | Of course, all this is expensive. So the city could start with the weekend and look at the result for a year. If it works, it can go on.
+# m4 s1
+J'habite dans une petite maison que nous louons, dans un quartier calme, à l'est de la ville. | I live in a small house that we rent, in a quiet area in the east of the city.
+Ce que j'apprécie le plus, c'est la cour. Mes enfants y jouent, et je fais pousser des tomates. | What I like most is the yard. My children play there, and I grow tomatoes.
+J'aime aussi la rue, parce que tout le monde se dit bonjour. | I also like the street, because everybody says hello.
+Par contre, il n'y a pas de magasin près de chez nous, et l'autobus ne passe pas le soir. | On the other hand, there is no store near us, and the bus doesn't run in the evening.
+Si je pouvais améliorer quelque chose, je voudrais une épicerie au coin de la rue. | If I could improve something, I would like a grocery store on the corner.
+Et dans la maison, il faudrait changer les fenêtres, parce qu'on a froid en janvier ! | And in the house, the windows should be changed, because we are cold in January!
+# m4 s2
+Bonjour, je déménage le premier juillet, et j'aimerais avoir un devis. | Hello, I am moving on July first, and I would like to have an estimate.
+Est-ce que vous êtes libres ce jour-là ? | Are you available that day?
+Quel est votre tarif à l'heure ? | What is your hourly rate?
+Combien de personnes viennent ? | How many people come?
+C'est un appartement de trois pièces, au deuxième étage, sans ascenseur. Est-ce que c'est plus cher ? | It is a three-room apartment on the second floor, with no elevator. Is that more expensive?
+Le nouveau logement est à vingt kilomètres. Est-ce qu'il faut payer la distance ? | The new place is twenty kilometres away. Do we have to pay for the distance?
+Est-ce que vous fournissez les cartons, ou est-ce que je dois les acheter ? | Do you provide the boxes, or do I have to buy them?
+Et si un meuble est abîmé, est-ce que l'assurance paie ? | And if a piece of furniture is damaged, does the insurance pay?
+À quelle heure pouvez-vous arriver ? | What time can you arrive?
+Pouvez-vous m'envoyer tout ça par courriel ? Merci, je vous rappelle demain. | Can you send me all that by email? Thank you, I'll call you back tomorrow.
+# m4 s3
+Je pense que oui, il faut limiter les écrans à l'école, mais il ne faut pas les interdire. | I think so, we have to limit screens at school, but we shouldn't ban them.
+D'abord, les enfants en regardent déjà beaucoup à la maison. Mon neveu, par exemple, passe trois heures par jour devant sa tablette. | First, children already look at them a lot at home. My nephew, for example, spends three hours a day in front of his tablet.
+Ensuite, on retient mieux quand on écrit à la main, et on parle plus avec les autres. | Then, you remember better when you write by hand, and you talk more with the others.
+Bien sûr, un ordinateur est utile pour faire une recherche ou pour aider un élève qui a des difficultés. | Of course, a computer is useful for doing research or for helping a student who has difficulties.
+Les jeunes doivent aussi apprendre à s'en servir, parce qu'ils en auront besoin au travail. | Young people also have to learn to use one, because they will need it at work.
+Une heure par jour, avec un but clair, ça me semble donc un bon équilibre. | So one hour a day, with a clear goal, seems to me a good balance.
+# m5 w1
+Bonjour Madame Tremblay, | Hello Mrs. Tremblay,
+Je m'appelle Sofia et j'habite au troisième étage. Bienvenue dans notre immeuble ! | My name is Sofia and I live on the third floor. Welcome to our building!
+Samedi prochain, on organise un repas entre voisins, et j'aimerais vous inviter. On se retrouve dans la cour, derrière l'immeuble, à dix-sept heures. S'il pleut, on ira dans la salle du premier étage. | Next Saturday we are having a meal with the neighbours, and I would like to invite you. We are meeting in the yard behind the building at five p.m. If it rains, we will go to the room on the first floor.
+Monsieur Diallo prépare des grillades, et il y aura de la musique et des jeux pour les enfants. | Mr. Diallo is making grilled meat, and there will be music and games for the children.
+Chacun apporte un petit plat. Est-ce que vous pourriez faire un dessert ou une salade ? | Everybody brings a small dish. Could you make a dessert or a salad?
+J'espère vous voir samedi. Bonne journée ! | I hope to see you on Saturday. Have a nice day!
+Sofia | Sofia
+# m5 w2
+Une journée que je n'oublierai pas | A day I won't forget
+Dimanche dernier, j'ai fait du bénévolat à la banque alimentaire de ma ville pour la première fois. | Last Sunday, I volunteered at my city's food bank for the first time.
+Je suis arrivée à huit heures, un peu stressée. Une dame très gentille, Lucie, m'a tout expliqué. Le matin, j'ai trié des fruits et des légumes. L'après-midi, j'ai rempli des sacs et je les ai donnés aux familles. | I arrived at eight, a little stressed. A very kind lady, Lucie, explained everything to me. In the morning, I sorted fruit and vegetables. In the afternoon, I filled bags and gave them to the families.
+J'ai rencontré des étudiants, des retraités et un homme qui recevait de l'aide l'an dernier. Aujourd'hui, c'est lui qui aide les autres. Son histoire m'a beaucoup touchée. | I met students, retired people and a man who was receiving help last year. Today, he is the one who helps others. His story touched me a lot.
+Le soir, j'avais mal au dos, mais j'étais heureuse. | In the evening, my back hurt, but I was happy.
+Je vous conseille cette expérience, parce qu'on se sent utile et qu'on parle avec des gens très différents. Quatre heures par mois, c'est déjà beaucoup. | I recommend this experience, because you feel useful and you talk with very different people. Four hours a month is already a lot.
+# m5 w3
+Peut-on venir au travail avec son chien ? Les employés ne sont pas tous d'accord. | Can you come to work with your dog? Not all employees agree.
+Dans le premier document, l'auteur trouve que les animaux rendent le bureau plus agréable : les gens discutent, et ceux qui vivent seuls sont plus tranquilles. Dans le deuxième, une autre personne pense aux employés qui ont peur ou qui tombent malades, et elle trouve qu'un chien fait trop de bruit. | In the first document, the author finds that animals make the office more pleasant: people chat, and those who live alone have more peace of mind. In the second, another person thinks of the employees who are afraid or who get sick, and finds that a dog makes too much noise.
+Personnellement, j'adore les chiens, mais je suis plutôt contre. D'abord, je pense aux collègues allergiques, qui ne peuvent pas choisir. Ensuite, un chien a besoin de bouger, et un bureau n'est pas un bon endroit pour lui. Dans mon ancien travail, le chien du patron dormait sous la table, et on n'osait pas entrer dans la salle ! | Personally, I love dogs, but I am rather against. First, I think of allergic colleagues, who cannot choose. Then, a dog needs to move, and an office is not a good place for it. In my old job, the boss's dog slept under the table, and we didn't dare to go into the room!
+On pourrait quand même organiser une journée avec les animaux, une fois par mois, si toute l'équipe est d'accord. Ainsi, chacun peut travailler à la maison ce jour-là s'il le préfère. | We could still have a day with the animals once a month, if the whole team agrees. That way everyone can work from home on that day if they prefer.
+# m5 s1
+Je vis dans une petite ville du Nouveau-Brunswick, avec ma sœur et son chat. | I live in a small town in New Brunswick, with my sister and her cat.
+Une journée ordinaire commence à six heures et demie. Je bois un café, et je prends l'autobus pour aller au travail. | An ordinary day starts at six thirty. I drink a coffee, and I take the bus to go to work.
+Je travaille dans un magasin de meubles jusqu'à seize heures. C'est fatigant, mais mes collègues me font rire. | I work in a furniture store until four p.m. It is tiring, but my colleagues make me laugh.
+Le soir, on prépare le souper ensemble, et j'étudie le français pendant une heure. | In the evening, we make supper together, and I study French for an hour.
+Quand j'ai du temps libre, je vais nager ou je téléphone à mes parents. | When I have free time, I go swimming or I phone my parents.
+La fin de semaine, j'aime découvrir un nouveau quartier avec des amis. | On weekends, I like discovering a new neighbourhood with friends.
+# m5 s2
+Bonjour, je viens d'arriver dans le quartier, et j'aimerais faire du sport. Qu'est-ce que vous me conseillez ? | Hello, I have just arrived in the neighbourhood, and I would like to do some sport. What do you recommend?
+Je travaille le jour. Quels cours avez-vous le soir ? | I work during the day. What classes do you have in the evening?
+À quelle heure est-ce que ça finit ? | What time does it finish?
+Est-ce que c'est difficile ? Je n'ai pas fait de sport depuis longtemps. | Is it difficult? I haven't done any sport for a long time.
+Combien coûte l'abonnement par mois ? | How much is the subscription per month?
+Est-ce que je peux essayer une fois avant de payer ? | Can I try once before I pay?
+Est-ce que vous prêtez le matériel ? | Do you lend the equipment?
+Y a-t-il des douches et des casiers ? | Are there showers and lockers?
+Qu'est-ce qu'il faut pour s'inscrire ? | What do you need to sign up?
+Très bien, je vais essayer le cours de mardi. Est-ce que je dois réserver ? Merci pour votre aide ! | Very good, I'm going to try Tuesday's class. Do I have to book? Thank you for your help!
+# m5 s3
+Je comprends cette idée, mais je ne suis pas d'accord. | I understand this idea, but I don't agree.
+D'abord, quand on déménage, on apprend beaucoup. Moi, j'ai changé de pays, et je suis devenu plus courageux. | First, when you move, you learn a lot. I changed countries, and I became braver.
+Ensuite, on ne peut pas toujours choisir : le travail ou les études sont parfois dans une autre ville. | Then, you can't always choose: work or studies are sometimes in another city.
+Il est vrai que rester au même endroit a des avantages. On garde ses amis d'enfance, et on connaît tout le monde. | It is true that staying in the same place has advantages. You keep your childhood friends, and you know everybody.
+Mon oncle, par exemple, vit dans la même maison depuis soixante ans, et il est très heureux. | My uncle, for example, has lived in the same house for sixty years, and he is very happy.
+Pour finir, je dirais qu'il faut partir une fois, au moins un an. Après, on peut revenir et mieux aimer son village. | To finish, I would say that you should leave once, for at least a year. Afterwards, you can come back and love your village more.
+# role 1
+Bonjour, j'ai vu votre annonce. Est-ce que l'appartement est encore libre ? | Hello, I saw your ad. Is the apartment still available?
+Combien coûte le loyer, et est-ce que le chauffage est compris ? | How much is the rent, and is the heating included?
+Combien de chambres y a-t-il ? | How many bedrooms are there?
+À quel étage est-ce ? Y a-t-il un ascenseur ? | What floor is it on? Is there an elevator?
+Le quartier est-il calme le soir ? | Is the neighbourhood quiet in the evening?
+Est-ce qu'il y a une épicerie et un arrêt d'autobus près d'ici ? | Is there a grocery store and a bus stop near here?
+J'ai un petit chat. Est-ce que les animaux sont acceptés ? | I have a small cat. Are pets allowed?
+À partir de quelle date est-il libre ? | From what date is it available?
+Quand est-ce que je peux le visiter ? Parfait, à demain ! | When can I visit it? Perfect, see you tomorrow!
+# role 2
+Bonjour Madame, je cherche une garderie pour mon fils. Est-ce qu'il vous reste une place ? | Hello, I am looking for a daycare for my son. Do you have a place left?
+À quelle heure ouvrez-vous le matin ? | What time do you open in the morning?
+Et jusqu'à quelle heure est-ce que je peux venir le chercher ? | And until what time can I pick him up?
+Combien coûte une journée ? | How much is a day?
+Est-ce que le dîner et les collations sont compris ? | Are lunch and snacks included?
+Combien d'enfants y a-t-il dans le groupe ? | How many children are there in the group?
+Quelles activités faites-vous avec eux ? | What activities do you do with them?
+Est-ce qu'ils sortent tous les jours, même en hiver ? | Do they go outside every day, even in winter?
+Quels papiers faut-il pour l'inscription ? Merci, je vous rappelle demain. | What papers do you need for the registration? Thank you, I'll call you back tomorrow.
+# role 3
+Bonjour, bienvenue dans l'équipe ! Est-ce que votre première journée se passe bien ? | Hello, welcome to the team! Is your first day going well?
+D'où venez-vous ? | Where do you come from?
+Est-ce que vous habitez loin du bureau ? | Do you live far from the office?
+Avez-vous des enfants ? Quel âge ont-ils ? | Do you have children? How old are they?
+Où travailliez-vous avant ? | Where did you work before?
+Pourquoi avez-vous choisi ce travail ? | Why did you choose this job?
+Qu'est-ce que vous aimez faire la fin de semaine ? | What do you like to do on weekends?
+Est-ce que vous faites du sport ? | Do you do any sport?
+Quels sont vos projets pour l'été ? On va manger ensemble à midi ? | What are your plans for the summer? Shall we have lunch together at noon?
+# role 4
+Bonjour, je voudrais passer une fin de semaine à Québec avec ma famille. Qu'est-ce qu'il faut voir ? | Hello, I would like to spend a weekend in Québec City with my family. What should we see?
+Quel est le meilleur moyen de venir de Montréal, le train ou l'autobus ? | What is the best way to come from Montréal, the train or the bus?
+Combien de temps dure le voyage ? | How long is the trip?
+Pouvez-vous me conseiller un hôtel pas trop cher au centre-ville ? | Can you recommend a hotel downtown that isn't too expensive?
+Est-ce que le déjeuner est compris ? | Is breakfast included?
+Est-ce qu'il y a des visites guidées en anglais ou en français facile ? | Are there guided tours in English or in easy French?
+Qu'est-ce qu'on peut faire avec les enfants s'il pleut ? | What can we do with the children if it rains?
+Quel temps fait-il en octobre ? | What is the weather like in October?
+Avez-vous une carte de la ville ? Merci beaucoup ! | Do you have a map of the city? Thank you very much!
+# role 5
+Bonjour, je vous appelle pour l'auto que vous vendez. Est-ce qu'elle est encore à vendre ? | Hello, I'm calling about the car you are selling. Is it still for sale?
+Elle est de quelle année ? | What year is it?
+Combien de kilomètres a-t-elle ? | How many kilometres does it have?
+Est-ce qu'elle a déjà eu un accident ? | Has it ever been in an accident?
+Pourquoi est-ce que vous la vendez ? | Why are you selling it?
+Est-ce que les pneus d'hiver sont compris ? | Are the winter tires included?
+Combien d'essence est-ce qu'elle consomme ? | How much gas does it use?
+Quel est votre dernier prix ? | What is your lowest price?
+Est-ce que je peux l'essayer samedi matin ? À quelle adresse ? Merci, à samedi ! | Can I try it on Saturday morning? At what address? Thank you, see you Saturday!
+# role 6
+Bonjour, j'aimerais faire du bénévolat. De quoi avez-vous besoin en ce moment ? | Hello, I would like to volunteer. What do you need at the moment?
+Qu'est-ce que je ferais exactement ? | What exactly would I do?
+Combien d'heures par semaine faut-il donner ? | How many hours a week do you have to give?
+Est-ce que c'est possible le samedi ? Je travaille pendant la semaine. | Is it possible on Saturdays? I work during the week.
+Est-ce que quelqu'un m'expliquera le travail au début ? | Will somebody explain the work to me at the start?
+Combien de personnes y a-t-il dans l'équipe ? | How many people are there on the team?
+Mon français n'est pas parfait. Est-ce que c'est un problème ? | My French isn't perfect. Is that a problem?
+Est-ce que vous donnez une lettre après quelques mois ? | Do you give a letter after a few months?
+Quand est-ce que je peux commencer ? Merci, à bientôt ! | When can I start? Thank you, see you soon!
+# role 7
+Bonjour, je voudrais des renseignements sur l'abonnement. Combien ça coûte par mois ? | Hello, I would like some information about the membership. How much is it per month?
+Est-ce qu'il y a un prix pour les étudiants ? | Is there a student price?
+À quelle heure ouvrez-vous, et est-ce que c'est ouvert le dimanche ? | What time do you open, and is it open on Sundays?
+Est-ce que la piscine est comprise dans le prix ? | Is the pool included in the price?
+Quels cours proposez-vous pour les débutants ? | What classes do you offer for beginners?
+Est-ce que quelqu'un peut me montrer les appareils ? | Can somebody show me the machines?
+Quand y a-t-il le moins de monde ? | When are there the fewest people?
+Est-ce que je peux arrêter quand je veux ? | Can I stop when I want?
+Est-ce que je peux visiter le centre maintenant ? Merci ! | Can I visit the centre now? Thank you!
+# role 8
+Salut ! Merci pour l'invitation. C'est quel jour exactement ? | Hi! Thanks for the invitation. What day is it exactly?
+Ça commence à quelle heure ? | What time does it start?
+C'est pour ton anniversaire ? | Is it for your birthday?
+Tu as invité combien de personnes ? | How many people did you invite?
+Est-ce que je connais quelqu'un ? | Do I know anybody?
+Est-ce que je peux venir avec ma sœur ? | Can I come with my sister?
+Qu'est-ce qu'on va manger ? Je peux apporter un dessert, si tu veux. | What are we going to eat? I can bring a dessert if you want.
+Qu'est-ce qui te ferait plaisir comme cadeau ? | What would you like as a present?
+Comment est-ce que je dois m'habiller ? | How should I dress?
+Et comment est-ce que je viens chez toi en autobus ? Super, à samedi ! | And how do I get to your place by bus? Great, see you Saturday!

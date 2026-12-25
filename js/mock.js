@@ -10,7 +10,7 @@ import { speak, stop, playLines, preloadLines, unlock } from './speech.js';
 import { nclc, nclcLabel, nextLevel, levelPlace, MAX, LEVELS, mockScore } from './scoring.js';
 import { $, esc, onLeave, toast, copy, render, fmtTime, niceDay, wc, pick } from './ui.js';
 import { stage } from './path.js';
-import { TASK1, monthThreeGoal, keepFlow, exampleHtml, simpleHtml, wireSimple, rulesFor } from './v2.js';
+import { TASK1, monthThreeGoal, keepFlow, exampleHtml, simpleHtml, wireSimple, rulesFor, answerHtml, wireAnswers } from './v2.js';
 import { owlHtml } from './owl.js';
 import { fanfare } from './ding.js';
 import * as REC from './recorder.js';
@@ -379,6 +379,7 @@ export function screenMockReview(aid, sec) {
 
 // Writing and speaking: look at your own work, check it yourself, and add a mark somebody else gave you.
 const SPEAK_CHECK = [['I talked for most of the 2 minutes', 'I spoke about family, work and free time', 'I used full sentences'], ['I said “vous” all the time (“tu” if the examiner played a friend)', 'I asked at least 8 questions', 'I asked them in different ways (est-ce que, combien, à quelle heure…)'], ['I said clearly what I think', 'I gave at least 2 reasons and an example', 'I used linking words: d\'abord, ensuite, mais, donc', 'I ended with a short conclusion']];
+const AFTER = 'Short and simple on purpose. Take what you like, and say it your own way next time.';
 const checks = L => L.map(c => `<label class="check"><input type="checkbox"> <span>${esc(c)}</span></label>`).join('');
 async function fillRecordings(max = [], onMark = keepFlow) {
   const urls = []; onLeave(() => urls.forEach(u => URL.revokeObjectURL(u))); const boxes = [...view().querySelectorAll('[data-rec]')]; if (!boxes.length) return;
@@ -397,11 +398,12 @@ export function screenMockScore(aid, sec) {
   render(`${PART[sec].name} result`, `<section class="lead"><h2>${W ? 'Read your texts again' : 'Listen to yourself'}</h2><p>${W ? 'The app can show your mistakes, a corrected version and a rough level.' : 'The app can show which words were unclear, and a rough level for how smoothly you talk.'} For a real mark, ask a teacher or Claude.</p>${W ? '' : speedHtml({ voice: false })}</section>
     ${T.map((t, k) => `<section class="card"><b>Task ${k + 1}</b>${W ? ` <span class="chip">${t.min} to ${t.max} words</span>` : ''}<p style="margin:6px 0" class="tapfr" lang="fr">${esc(t.fr)}</p><p class="small muted">${esc(t.en)}</p>
       ${W ? `<div class="text tapfr" lang="fr" style="white-space:pre-wrap">${esc(texts[k]) || '<span lang="en" class="muted">You wrote nothing here.</span>'}</div><div class="${wordCls(wc(texts[k]), t)}">${words(wc(texts[k]), t)}</div>${texts[k] ? rulesFor(texts[k], { ...t, id: t.task }, { fr: t.fr }, { counted: true }) : ''}<div data-w="${k}" style="margin-top:10px"></div>` : `<div data-rec="${esc(m.sRecs?.[k] || '')}"></div>`}
-      <details class="small" style="margin-top:8px"><summary>Check it yourself</summary>${checks(W ? C.writing.checklist[t.task] : SPEAK_CHECK[k])}</details></section>`).join('')}
+      <details class="small" style="margin-top:8px"><summary>Check it yourself</summary>${checks(W ? C.writing.checklist[t.task] : SPEAK_CHECK[k])}</details>${answerHtml(`m${/\d+$/.exec(mock.id)} ${W ? 'w' : 's'}${k + 1}`, AFTER)}</section>`).join('')}
     ${W ? '<button class="wide" id="cp">📋 Copy my texts for Claude</button>' : ''}
     <section class="card" style="margin-top:12px"><div id="rough"></div><label>Mark out of 20, from a teacher or Claude<input type="number" id="sc" min="0" max="20" step="1" inputmode="numeric" value="${m[sec] ?? ''}"></label>
       <p class="small muted">NCLC 5 needs 6, NCLC 7 needs 10.${W ? '' : ' Claude can only mark your speaking if you do the tasks in a voice chat.'}</p><button class="primary wide" id="sv">Save the mark</button></section>
     <div class="row">${nx ? `<a class="btn grow" href="#/mockstart/${aid}/${nx}">Next part: ${PART[nx].name}</a>` : ''}<a class="btn grow" href="#/mockresult/${aid}">All my levels</a></div>`, HUB);
+  wireAnswers();
   if (W) $('#cp').onclick = () => copy(`Please mark my TCF Canada writing mock out of 20 (TCF criteria) and list my main mistakes in simple English.\n\n` + T.map((t, k) => `TASK ${k + 1} (${t.min}-${t.max} words): ${t.fr}\nMY ANSWER (${wc(texts[k])} words):\n${texts[k]}`).join('\n\n'));
   // The rough levels of the three answers together: a suggestion, which the learner may put in the box.
   const marks = []; let app = null; const suggest = (v, k) => { if (!v) return; marks[k] = v; const L = marks.filter(Boolean), avg = Math.round(L.reduce((a, b) => a + b, 0) / L.length), box = $('#rough'); if (!box) return;
@@ -493,8 +495,8 @@ function timedSpeaking(n, theme) {          // theme: only the questions of this
   const after = () => {
     exam(false); bump('speaking'); dayRec(); save();
     render(`Speaking ${n}`, `<section class="lead"><h2>Listen to yourself</h2><p>Listen once. Then check which words were clear.</p></section><section class="card"><p class="tapfr" lang="fr">${esc(t.fr)}</p><div data-rec="${esc(recId)}"></div>${speedHtml({ voice: false })}</section>
-      <section class="card"><b>Check it yourself</b>${checks(SPEAK_CHECK[n - 1])}</section><div class="navrow"><button id="again">Try again</button><a class="btn primary grow" href="#/mock">Finish</a></div>`, HUB);
-    fillRecordings([phases[phases.length - 1].secs]); $('#again').onclick = intro;
+      <section class="card"><b>Check it yourself</b>${checks(SPEAK_CHECK[n - 1])}</section>${answerHtml(n === 3 ? t.fr : n === 2 ? `role ${ROLE.findIndex(r => r[0] === t.fr) + 1}` : 'm1 s1', AFTER)}<div class="navrow"><button id="again">Try again</button><a class="btn primary grow" href="#/mock">Finish</a></div>`, HUB);
+    fillRecordings([phases[phases.length - 1].secs]); wireAnswers(); $('#again').onclick = intro;
   };
   onLeave(stop); intro();
 }
