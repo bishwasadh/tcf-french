@@ -13,42 +13,81 @@
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <link rel="icon" href="../icons/icon-192.png">
 <link rel="preload" as="font" type="font/woff2" href="fonts/figtree-latin-wght-normal.woff2" crossorigin>
-<link rel="stylesheet" href="js-090209/styles.css">
-<link rel="stylesheet" href="js-090209/look.css">
-<link rel="stylesheet" href="js-090209/charts.css">
-<link rel="stylesheet" href="js-090209/search.css">
-<link rel="stylesheet" href="js-090209/mock.css">
-<link rel="stylesheet" href="js-090209/feedback.css">
-<link rel="modulepreload" href="js-090209/store.js">
-<link rel="modulepreload" href="js-090209/content.js">
-<link rel="modulepreload" href="js-090209/speech.js">
-<link rel="modulepreload" href="js-090209/scoring.js">
-<link rel="modulepreload" href="js-090209/ui.js">
-<link rel="modulepreload" href="js-090209/motion.js">
-<link rel="modulepreload" href="js-090209/road.js">
-<link rel="modulepreload" href="js-090209/art.js">
-<link rel="modulepreload" href="js-090209/social.js">
-<link rel="modulepreload" href="js-090209/ding.js">
-<link rel="modulepreload" href="js-090209/wave.js">
-<link rel="modulepreload" href="js-090209/tap.js">
-<link rel="modulepreload" href="js-090209/v2.js">
-<link rel="modulepreload" href="js-090209/drills.js">
-<link rel="modulepreload" href="js-090209/recorder.js">
-<link rel="modulepreload" href="js-090209/help.js">
-<link rel="modulepreload" href="js-090209/path.js">
-<link rel="modulepreload" href="js-090209/zero.js">
-<link rel="modulepreload" href="js-090209/icons.js">
-<link rel="modulepreload" href="js-090209/say.js">
-<link rel="modulepreload" href="js-090209/learn.js">
-<link rel="modulepreload" href="js-090209/build.js">
-<link rel="modulepreload" href="js-090209/scenes.js">
-<link rel="modulepreload" href="js-090209/ear.js">
-<link rel="modulepreload" href="js-090209/feed.js">
-<link rel="modulepreload" href="js-090209/practice.js">
-<link rel="modulepreload" href="js-090209/recbox.js">
-<link rel="modulepreload" href="js-090209/search.js">
-<link rel="modulepreload" href="js-090209/charts.js">
+<script>
+// The lessons start to load now, side by side with the program (js/content.js picks them up). If this fails, js/content.js loads them itself.
+(function () {
+  var M = window.tcfEarly = {}, get = function (u) { return M[u] = M[u] || fetch(u, { priority: 'low' }).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }, quiet = function () { };
+  get('data/manifest.json').then(function (m) { [m.words, m.placement, m.speaking, m.writing].concat(m.listening, m.reading, m.mocks, Object.keys(m.v2 || {}).map(function (k) { return m.v2[k]; })).forEach(function (u) { get(u).catch(quiet); }); }).catch(quiet);
+})();
+</script>
+<link rel="stylesheet" href="js-091609/styles.css">
+<link rel="stylesheet" href="js-091609/look.css">
+<link rel="stylesheet" href="js-091609/charts.css">
+<link rel="stylesheet" href="js-091609/search.css">
+<link rel="stylesheet" href="js-091609/mock.css">
+<link rel="stylesheet" href="js-091609/feedback.css">
+<link rel="modulepreload" href="js-091609/store.js">
+<link rel="modulepreload" href="js-091609/content.js">
+<link rel="modulepreload" href="js-091609/speech.js">
+<link rel="modulepreload" href="js-091609/scoring.js">
+<link rel="modulepreload" href="js-091609/ui.js">
+<link rel="modulepreload" href="js-091609/motion.js">
+<link rel="modulepreload" href="js-091609/road.js">
+<link rel="modulepreload" href="js-091609/art.js">
+<link rel="modulepreload" href="js-091609/social.js">
+<link rel="modulepreload" href="js-091609/ding.js">
+<link rel="modulepreload" href="js-091609/wave.js">
+<link rel="modulepreload" href="js-091609/tap.js">
+<link rel="modulepreload" href="js-091609/v2.js">
+<link rel="modulepreload" href="js-091609/drills.js">
+<link rel="modulepreload" href="js-091609/recorder.js">
+<link rel="modulepreload" href="js-091609/help.js">
+<link rel="modulepreload" href="js-091609/path.js">
+<link rel="modulepreload" href="js-091609/zero.js">
+<link rel="modulepreload" href="js-091609/icons.js">
+<link rel="modulepreload" href="js-091609/say.js">
+<link rel="modulepreload" href="js-091609/learn.js">
+<link rel="modulepreload" href="js-091609/build.js">
+<link rel="modulepreload" href="js-091609/scenes.js">
+<link rel="modulepreload" href="js-091609/ear.js">
+<link rel="modulepreload" href="js-091609/feed.js">
+<link rel="modulepreload" href="js-091609/practice.js">
+<link rel="modulepreload" href="js-091609/recbox.js">
+<link rel="modulepreload" href="js-091609/search.js">
+<link rel="modulepreload" href="js-091609/charts.js">
 <link rel="modulepreload" href="../vendor/ts-fsrs.js">
+<link rel="modulepreload" href="js-091609/grammar.js">
+<link rel="modulepreload" href="firebase-config.js">
+<link rel="modulepreload" href="js-091609/art-more.js">
+<link rel="modulepreload" href="js-091609/art-talk.js">
+<link rel="modulepreload" href="js-091609/feedback.js">
+<link rel="modulepreload" href="js-091609/marking.js">
+<link rel="modulepreload" href="js-091609/sounds-like.js">
+<link rel="modulepreload" href="js-091609/hear.js">
+<link rel="modulepreload" href="js-091609/middle.js">
+<link rel="modulepreload" href="js-091609/host.js">
+<link rel="modulepreload" href="js-091609/tricky.js">
+<link rel="modulepreload" href="js-091609/hours.js">
+<link rel="modulepreload" href="js-091609/themes.js">
+<link rel="modulepreload" href="js-091609/ladder.js">
+<link rel="modulepreload" href="js-091609/onair.js">
+<link rel="modulepreload" href="js-091609/cast.js">
+<link rel="modulepreload" href="js-091609/talks.js">
+<link rel="modulepreload" href="js-091609/asked.js">
+<link rel="modulepreload" href="js-091609/stories.js">
+<link rel="modulepreload" href="js-091609/owl.js">
+<link rel="modulepreload" href="js-091609/mock.js">
+<link rel="modulepreload" href="js-091609/exam.js">
+<link rel="modulepreload" href="js-091609/ask.js">
+<link rel="modulepreload" href="js-091609/readsteps.js">
+<link rel="modulepreload" href="js-091609/papers.js">
+<link rel="modulepreload" href="js-091609/long.js">
+<link rel="modulepreload" href="js-091609/sets.js">
+<link rel="modulepreload" href="js-091609/write.js">
+<link rel="modulepreload" href="js-091609/recordings.js">
+<link rel="modulepreload" href="js-091609/about.js">
+<link rel="modulepreload" href="js-091609/aloud.js">
+<link rel="modulepreload" href="js-091609/opinion.js">
 </head>
 <body>
 <header class="top">
@@ -66,7 +105,7 @@
   <a href="#/settings" data-tab="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle pathLength="1" cx="12" cy="8" r="3.800"/><path pathLength="1" d="M4.500 20.500c.8-4 3.900-6 7.500-6s6.700 2 7.500 6"/></svg>Profile</a>
 </nav>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="seed.js?v=js-090209"></script>
-<script type="module" src="js-090209/app.js"></script>
+<script src="seed.js?v=js-091609"></script>
+<script type="module" src="js-091609/app.js"></script>
 </body>
 </html>
