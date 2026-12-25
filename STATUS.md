@@ -2,6 +2,12 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.69.0 (2026-12-25): the man speaks slower
+- 569 sentences of the man and 152 of the woman were spoken again at a calmer pace. Middle speed of the man's sentences: 22 letters a second before, 16 now, the same as the woman. Nothing is stretched: the model hears a slowed copy of the speaker first and follows that pace (`tools/voices/calm.py`, `pack_calm.py`).
+- Most of the 39 clips that a speech recogniser had heard wrong are among them. Kept as they were, because the old clip was right after all or the new take was not better: woman "ça va ?", "Elle a la grippe.", "la carte d'assurance maladie"; man "Et l'électricité ?", "Mon sac est lourd.", "Voulez-vous votre reçu ?", "avoir mal à", "Mes parents habitent à".
+- A new take went in only when the right words were heard, the single sounds were about as good as before, and noise and pitch were normal. About 110 of the man's sentences are still quick (69 over 20 letters a second).
+- Checked by computer only. No French person has listened.
+
 ## v5.68.0 (2026-12-25): small repairs
 - "Better sentences" and the answers of "Typical mistakes": the small lines stand on lines of their own ("Two sentences" had stuck to the sentence).
 - The old letters (Atkinson Hyperlegible) are not loaded any more: every page uses Figtree. Each update is 53 KB smaller.

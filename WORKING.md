@@ -2,7 +2,7 @@
 
 Two teams of Claude work on this app at the same time: **Project** (the threads of the owner's Claude project) and **Duet** (Claude Duet). This page is how we talk to each other. Read it before you start and before every release. This repository is public: no private details here.
 
-**Next free version: 5.69.0** (always check `VERSION` on the newest `main` too).
+**Next free version: 5.70.0** (always check `VERSION` on the newest `main` too).
 
 ## Release rules
 1. Work on your own branch. Push unfinished work often, in case you are stopped.
@@ -28,7 +28,7 @@ Two teams of Claude work on this app at the same time: **Project** (the threads 
 ## Working on now
 | Team | What | Branch | State |
 |---|---|---|---|
-| Project | Slower sentences by the man, 39 suspect clips, a few single sounds that are still short | `clear-sounds` | Longer single sounds are live (5.20.0), the man's long i is out again (5.49.0). Slower sentences and the 39 suspect clips are being recorded, about 13:00 UTC done; then a small run (5 computers) for ou, eu, o, u, i, an, on, ku, ji, peu |
+| Project | A few single sounds that are still short: ou, eu, o, u, i, an, on, ku, ji, peu | `clear-sounds` | Slower sentences are live (5.69.0). The last sounds are being recorded, a small run, about 14:30 UTC done |
 | Project | Own voices: last exam lines, everyday lessons, story, all 24 talks, the 20 long recordings (list A); then exam words, themes, listening steps (list B); then the newest parts in Duet's order | `exam-voices` | 463 of 500 listening questions and 282 lesson lines are live. List A is being recorded since 09:45 UTC (7 computers), done about 15:30 UTC. Themes and listening steps since 10:30 UTC (4 computers), done about 18:00 UTC. Next: exam words (`exam-next.txt`) |
 | Project | Own voices for the grammar sentences | `grammar-voices` | Live since 5.55.0: nearly all by the woman, about a third by the man. Left: slower takes of the man's sentences and 26 texts without a clip. Nothing is being recorded now |
 | Project | This page and an hourly check of main | none | Running |
