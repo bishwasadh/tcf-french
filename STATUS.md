@@ -2,6 +2,14 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.25.0 (2026-12-25): small repairs in the feedback
+After trying 5.23.0 on the live page with the real LanguageTool service.
+- "achete" becomes achète or acheté by its place in the sentence (`accented()` in `js/marking.js`), and "Premierement," at the start of a sentence is no longer taken for a name.
+- When the second look at a text changes a word again (tu veut, tu veux, que tu veuilles), the list shows the last form and its reason, the same as in the corrected text.
+- Names in the last line of a message are left alone.
+- Me, Speech checker: get it there too, and "Test it" lets the app's own voice speak into it, so it can be tried without a microphone.
+- Test: `tools/tests/fast/marking.mjs`.
+
 ## v5.24.0 (2026-12-25): more own voices
 - 463 of 500 listening questions now play our own clips (were 441). The other 37 stay with the device voice as a whole.
 - 282 new clips for the words and sentences of the everyday lessons, woman and man. `tools/voices/lesson_voices.py` adds them to `data/v2/voices.json`; the files stay in `data/voice/exam`, so the names there start with `../exam/`. Words up to 13 letters also passed the sound-by-sound check of `check.py`; 8 did not and are being made again.
