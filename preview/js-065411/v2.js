@@ -9,9 +9,11 @@ import { $, esc, render, toast, copy, onLeave, fmtTime, pick, shuffle, block } f
 import * as REC from './recorder.js';
 import { recordBox } from './recbox.js';
 import { pronHtml, wordByWord, wireWords, speakPanel, speedHtml } from './say.js';
-import { knownItems } from './learn.js';
+import { knownItems, saveRound, roundsOf } from './learn.js';
 import { planStart, stage } from './path.js';
 import { askEn, hasTheme } from './themes.js';
+import { writingPanel, answerPanel, newDraft, draftMark } from './feedback.js';
+export { draftMark };
 
 const SKILLS = ['listening', 'reading', 'writing', 'speaking'];
 const view = () => $('#view');
@@ -21,7 +23,10 @@ const wireSay = (root = view()) => root.querySelectorAll('[data-say]').forEach(b
 // ================= Plan helpers (C8) =================
 export function latest(skill) {
   const ms = Object.values(state.mocks).filter(m => m[skill] != null).sort((a, b) => ((a[skill + 'Date'] || a.date) < (b[skill + 'Date'] || b.date) ? 1 : -1));
-  if (ms.length) return { score: ms[0][skill], src: `mock, ${ms[0][skill + 'Date'] || ms[0].date}` };
+  // Newer than the last mock: the rough levels of the last texts or spoken answers that the app checked (js/feedback.js).
+  const since = ms.length ? ms[0][skill + 'Date'] || ms[0].date : '', mine = (skill === 'writing' ? state.writings.filter(w => w.mark && w.date > since).map(w => w.mark) : skill === 'speaking' ? roundsOf('speak').filter(r => r.date > since).map(r => r.r) : []).slice(-3);
+  if (mine.length > 1) return { score: Math.round(mine.reduce((a, b) => a + b, 0) / mine.length), src: skill === 'writing' ? `rough, from the last ${mine.length} texts the app checked` : `rough, from how smoothly you talked in ${mine.length} answers` };
+  if (ms.length) return { score: ms[0][skill], src: `mock, ${ms[0][skill + 'Date'] || ms[0].date}${ms[0][skill + 'By'] === 'app' ? ', rough level from the app' : ''}` };
   if (state.placement) return { score: state.placement[skill], src: 'placement estimate' };
   return null;
 }
@@ -119,7 +124,7 @@ const STEPS = ['Listen once without the text. What is it about?', 'Listen again 
 export function screenShadow() {
   const it = shadowItem();
   if (!it) { render('Shadowing', `<div class="card muted">Shadowing clips are coming soon.</div>`, { back: '#/real' }); return; }
-  const key = 'tcf-preview-shadow-run-' + today();
+  const key = 'shadow-run-' + today();
   const run = JSON.parse(localStorage.getItem(key) || 'null') || { id: it.id, secs: 0, steps: [], at: null };
   const target = 20 * 60;
   let tick;
@@ -177,7 +182,7 @@ export function screenRepeat(lvl) {
       <h2 class="zq">Listen, then say it the same way</h2>
       <section class="learncard"><div class="zword tapfr" lang="fr">${esc(s.fr)}</div><div class="zen">${esc(s.en)}</div>${pronHtml(s.fr, s.pron)}
         <div class="row hearrow"><button class="primary" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button></div>${speedHtml()}<div id="sp"></div>${wordByWord(s.fr)}</section>
-      <p class="small muted">After you record, you hear yourself first and then the model. Nobody is marking you.</p>
+      <p class="small muted">After you record, you hear yourself first and then the model. No marks here: “Which words were clear?” only shows you what to say again.</p>
       <div class="navrow"><button id="sk">Skip</button><button class="primary grow" id="nx">I said it, next</button></div>${said ? `<p class="center small muted">${said} said today in this round</p>` : ''}`, opt);
     wireTabs(); wireWords(view()); off = speakPanel($('#sp'), s);
     const say = r => { stop(); return speak(s.fr, { rate: r }); };
@@ -190,6 +195,8 @@ export function screenRepeat(lvl) {
   draw();
 }
 
+// A rough level from a checked answer goes into the practice results (see latest()).
+export const keepFlow = f => { if (f.mark) { saveRound('speak', f.mark, 20, { rate: f.rate }); save(); } };
 // Questions like the ones in the exam. Task 1 comes with English, because it is the first one a beginner can do.
 export const TASK1 = [['Présentez-vous.', 'Introduce yourself.'], ['Parlez-moi de votre famille.', 'Tell me about your family.'], ['Que faites-vous dans la vie ?', 'What do you do for a living?'], ['Où habitez-vous ? Aimez-vous votre quartier ?', 'Where do you live? Do you like your neighbourhood?'],
   ['Qu\'est-ce que vous aimez faire la fin de semaine ?', 'What do you like to do on the weekend?'], ['Pourquoi apprenez-vous le français ?', 'Why are you learning French?'], ['Racontez une journée normale.', 'Describe a normal day.'], ['Quels sont vos projets au Canada ?', 'What are your plans in Canada?']];
@@ -210,7 +217,7 @@ export function screenQuestions(topicId, task) {
         <div class="row hearrow"><button id="hear">🔊 Listen</button><button id="tm">${end ? '■ Stop the timer' : '▶ Start the timer'}</button></div>${speedHtml()}
         <p class="small muted"><span class="timer" id="clock">${fmtTime(end ? (end - Date.now()) / 1000 : limit)}</span> ${INFO[1]}</p><div id="rb"></div></section>${task === 'task2' && C.v2.talks ? '<a class="btn wide" href="#/talk">Practise with answers: you ask, the app replies</a>' : ''}${task === 'task3' && hasTheme(topic.id) ? `<a class="btn wide" href="#/theme/${esc(topic.id)}">${state.zero['t-' + topic.id] ? 'The words of this theme' : 'First learn 12 words for this theme'}</a>` : ''}
       <div class="navrow"><button id="cp" aria-label="Copy for a Claude voice call">📋 For Claude</button><button class="primary grow" id="nx">Next question</button></div>`, { back: '#/practice', tab: 'practice' });
-    wireTabs(); off = recordBox($('#rb'), { kind: 'ask', prompt: q, max: limit, onSaved: () => { dayRec(); bump('speaking'); save(); } });
+    wireTabs(); off = recordBox($('#rb'), { kind: 'ask', prompt: q, max: limit, onSaved: () => { dayRec(); bump('speaking'); save(); }, onMark: keepFlow });
     $('#hear').onclick = () => { stop(); speak(q, { rate: rate() }); };
     if ($('#tp')) $('#tp').onchange = e => { location.hash = `#/questions/${e.target.value}/${task}`; };
     view().querySelectorAll('[data-task]').forEach(b => b.onclick = () => { location.hash = `#/questions/${topic.id}/${b.dataset.task}`; });
@@ -280,8 +287,7 @@ export const exampleHtml = id => { const x = example(id); return x ? `<div class
 export function writingHelpHtml(taskId) {
   const T = (C.v2['writing-templates']?.templates || []).filter(t => t.task === taskId);
   return `<div class="note" id="tuvous" hidden></div>
-    <button class="wide" id="lt" style="margin-top:8px">🔎 Check my writing (LanguageTool, needs internet)</button>
-    <div id="ltOut"></div>
+    <div id="ltOut" style="margin-top:10px"></div>
     ${T.length ? `<div class="card" style="margin-top:10px"><b>Templates & useful phrases</b>${T.map(t => `<details style="margin-top:8px"><summary>${esc(t.title)}</summary>
       <ol class="small">${t.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
       <ul class="list">${t.phrases.map(([f, e]) => `<li class="spread"><span><span lang="fr" class="tapfr">${esc(f)}</span><div class="small muted">${esc(e)}</div></span><button class="ghost" data-ins="${esc(f)}" aria-label="Insert">＋</button></li>`).join('')}</ul>
@@ -295,8 +301,8 @@ export function tuVous(text) {
   const vous = count(/(?<![\p{L}])(?:vous|votre|vos|vôtre)(?![\p{L}])/gu);
   return { tu, vous, mixed: tu > 0 && vous > 0 };
 }
-const ltTimes = [];
-export function wireWritingHelp(ta) {
+export function wireWritingHelp(ta, taskId) {
+  newDraft();
   const flag = () => {
     const r = tuVous(ta.value), el = $('#tuvous'); if (!el) return;
     el.hidden = !r.mixed;
@@ -309,32 +315,7 @@ export function wireWritingHelp(ta) {
     ta.value = pre + sp + add + ' ' + ta.value.slice(e); ta.focus(); const p = s + sp.length + add.length + 1; ta.setSelectionRange(p, p);
     ta.dispatchEvent(new Event('input'));
   });
-  $('#lt').onclick = async () => {
-    const out = $('#ltOut'); const text = ta.value;
-    if (text.trim().length < 10) { toast('Write a bit more first.'); return; }
-    if (!navigator.onLine) { out.innerHTML = `<div class="note">You're offline. The check needs internet.</div>`; return; }
-    const now = Date.now(); while (ltTimes.length && now - ltTimes[0] > 60000) ltTimes.shift();
-    if (ltTimes.length >= 20) { out.innerHTML = `<div class="note">Too many checks in one minute. Wait a little and try again.</div>`; return; }
-    ltTimes.push(now);
-    $('#lt').disabled = true; out.innerHTML = `<p class="small muted">Checking…</p>`;
-    try {
-      const r = await fetch('https://api.languagetool.org/v2/check', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ text, language: 'fr' }) });
-      if (!r.ok) throw new Error(r.status === 429 ? 'The free checker is busy. Try again in a minute.' : 'Checker error ' + r.status);
-      const d = await r.json(); const M = d.matches || [];
-      out.innerHTML = !M.length ? `<div class="goodnote">No problems found. (A machine check can miss things: still use the self-check list.)</div>`
-        : `<div class="card"><b>${M.length} thing${M.length > 1 ? 's' : ''} to look at</b><ul class="list">${M.map((m, i) => {
-          const c = m.context; const before = c.text.slice(0, c.offset), bad = c.text.slice(c.offset, c.offset + c.length), after = c.text.slice(c.offset + c.length);
-          return `<li class="small"><div lang="fr">…${esc(before)}<mark class="ltbad">${esc(bad)}</mark>${esc(after)}…</div><div>${esc(m.message)}</div>${m.replacements?.length ? `<div class="row" style="margin-top:4px">${m.replacements.slice(0, 3).map(x => `<button class="small" data-fix="${i}" data-val="${esc(x.value)}" lang="fr">${esc(x.value || '(remove)')}</button>`).join('')}</div>` : ''}</li>`;
-        }).join('')}</ul><p class="small muted">Checked by LanguageTool (languagetool.org, free public service). Your text is sent to it only when you tap Check.</p></div>`;
-      out.querySelectorAll('[data-fix]').forEach(b => b.onclick = () => {
-        const m = M[b.dataset.fix];
-        if (ta.value !== text) { toast('The text changed since the check. Check again first.'); return; }
-        ta.value = text.slice(0, m.offset) + b.dataset.val + text.slice(m.offset + m.length);
-        ta.dispatchEvent(new Event('input')); $('#lt').click();
-      });
-    } catch (e) { out.innerHTML = `<div class="note">${esc(e.message === 'Failed to fetch' ? 'Could not reach the checker. Check your internet.' : e.message)}</div>`; }
-    finally { const b = $('#lt'); if (b) b.disabled = false; }
-  };
+  writingPanel($('#ltOut'), { text: () => ta.value, put: x => { ta.value = x; ta.dispatchEvent(new Event('input')); }, task: C.writing.tasks.find(t => t.id === taskId) || {} });
 }
 
 // ================= Credits for Version 2 content (C1) =================
@@ -350,13 +331,14 @@ export function creditsV2() {
     const au = [...new Set(TB.filter(s => s.audio).map(s => s.audio.author))].sort();
     parts.push(`<h3>Example sentences</h3><p><b>Tatoeba</b> (tatoeba.org): ${TB.length} sentence pairs, text CC BY 2.0 FR. Each card links to the sentence page, which names its contributors.${au.length ? ` Audio by ${au.map(esc).join(', ')} (licence shown on each card).` : ''}</p>`);
   }
-  if (C.v2.human) parts.push(`<h3>Real people in the charts</h3><p>${esc(C.v2.human.credit)} <a href="../data/voice/human/README.txt" target="_blank" rel="noopener">Sources and licence</a></p>`);
+  if (C.v2.human) parts.push(`<h3>Real people in the charts</h3><p>${esc(C.v2.human.credit)} <a href="data/voice/human/README.txt" target="_blank" rel="noopener">Sources and licence</a></p>`);
   if (C.v2.voices) parts.push(`<h3>The woman and the man</h3><p>${esc(C.v2.voices.credit)}</p>`);
   parts.push(`<h3>Backup voice</h3><p>Recordings for devices without a French voice were made with the Piper voice <b>fr_FR-siwis-medium</b> (CC BY 4.0), trained on the <a href="https://datashare.is.ed.ac.uk/handle/10283/2353" target="_blank" rel="noopener">SIWIS French speech database</a>, University of Edinburgh.</p><h3>Letters and icons</h3><p>Typeface: Atkinson Hyperlegible Next, Braille Institute (SIL Open Font License 1.1). Icons were drawn for this app.</p><h3>How to say it</h3><p>The Nepali spelling of French sounds is made by rules (espeak-ng) and is a guide, not an exact match. The recording is always the best model.</p>`);
   if (C.v2.glossary) parts.push(`<h3>Tap-a-word meanings</h3><p>${esc(C.v2.glossary.source || 'Written for this app')}.</p>`);
   parts.push(`<h3>Dictionary</h3><p>The Nepali meanings were written by AI for this app. No person has checked them yet. The rarer words, and le or la for many words, come from <b>Wiktionary</b> (en.wiktionary.org, CC BY-SA 4.0), read with wiktextract; that part of the word list keeps the same licence. How to say each word was worked out by a program.</p>`);
   if (C.v2.links || C.v2.shadowing) parts.push(`<h3>Real French and shadowing</h3><p>Links only. The episodes and pages belong to their publishers (RFI, Radio-Canada and others) and open on their own sites. Nothing from them is stored in this app.</p>`);
-  parts.push(`<h3>Writing check</h3><p><b>LanguageTool</b> public API (languagetool.org). Used only when you tap “Check my writing”; your text is sent to LanguageTool for that check.</p>`);
+  parts.push(`<h3>Writing check</h3><p><b>LanguageTool</b> public API (languagetool.org). Used only when you tap a check button; your text is sent to LanguageTool for that check. The rough level uses numbers published in “TCFLE-8: a Corpus of Learner Written Productions for French as a Foreign Language” (Wilkens, Pintard, Alfter, Folny, François, EMNLP 2023).</p>`);
+  parts.push(`<h3>Speech check</h3><p>Runs on your device. Model: <b>Kroko ASR</b>, French community model by Banafo (huggingface.co/Banafo/Kroko-ASR, CC BY-SA), packed by k2-fsa for sherpa-onnx. Engine: ONNX Runtime Web by Microsoft (MIT). How words sound: espeak-ng; part of the word list: wordfreq by Robyn Speer (CC BY-SA 4.0). The numbers for smooth talking are from Tavakoli, Nakatsuhara and Hunter, “Aspects of Fluency Across Assessed Levels of Speaking Proficiency” (2020).</p>`);
   const own = ['grammar', 'verbs', 'gender', 'sounds', 'linking', 'repeat', 'question-bank', 'writing-templates'].filter(k => C.v2[k]);
   if (own.length) parts.push(`<h3>Version 2 study content</h3><p>Grammar lessons, verb tables, gender and sound lists, linking words, repeat sentences, speaking questions and writing templates are original, written for this app.</p>`);
   return parts.join('');

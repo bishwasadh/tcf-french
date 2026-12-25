@@ -24,6 +24,7 @@ const PAGES = [
   ['Everyday lessons', 'middle lessons after the beginner course a2 b1 daily life work home shopping doctor apartment job quebec conversation reading', '#/middle', '🏙️', 'grammar'],
   ['Ask and get answers', 'talk conversation dialogue speaking task 2 two way role play question answer kurakani कुराकानी', '#/talk', '💬', 'speaking'],
   ['Stories', 'story read listen book chapters carnet rouge histoire lire katha कथा', '#/story', '📕', 'reading'],
+  ['Long texts', 'reading long article essay opinion exam b1 b2 c1 c2 proof traps comprehension ecrite lire texte padhnu पढ्नु', '#/long', '📝', 'reading'],
   ['Charts', 'tap hear table picture alphabet vowels grammar तालिका चार्ट', '#/charts', '🔤', 'grammar'],
   ['Alphabet chart', 'letters abc a to z names spell pronunciation real person varnamala वर्णमाला अक्षर उच्चारण', '#/charts/alphabet', '🔤', 'grammar'],
   ['Vowel chart', 'vowels sounds a é è e i o u ou eau oi an on in un nose swar स्वर उच्चारण', '#/charts/vowels', '🔊', 'listening'],
@@ -79,6 +80,7 @@ function appItems() {
   (C.v2.scenes?.scenes || []).forEach(s => add(s.title, s.where + ' ' + s.lines.map(l => `${l.fr} ${l.en}`).join(' '), '#/scene/' + s.id, '💬', 'listening', 'Scene', s.after));
   (C.v2.ladder?.climbs || []).forEach(c => add(c.title, c.fr + ' ' + c.words.map(w => w.join(' ')).join(' '), '#/ladder/' + c.id, '🎧', 'listening', 'Listening, step by step', c.after));
   (C.v2.themes?.themes || []).forEach(t => add('Words: ' + t.title, t.fr + ' ' + [...t.need, ...t.good, ...t.but].map(w => w.join(' ')).join(' '), '#/theme/' + t.id, '🃏', 'speaking', 'Words by theme'));
+  (C.v2.long?.texts || []).forEach(t => add(t.title_en, `${t.title} ${t.theme} ` + t.words.map(w => w.join(' ')).join(' '), '#/long/' + t.id, '📝', 'reading', `Long text, ${t.lvl}`));
   (C.v2.ask?.sets || []).forEach(s => add(s.title, s.q.map(q => `${q.fr} ${q.en} ${q.sit}`).join(' '), '#/ask/' + s.id, '🎤', 'speaking', 'Ask out loud', s.after));
   (C.v2['question-bank']?.topics || []).forEach(t => add(t.en, t.topic, `#/questions/${t.id}/task2`, '🗣️', 'speaking', 'Speaking questions'));
   (C.v2['first-texts']?.texts || []).forEach(t => add(t.title, t.en, '#/firsttext/' + t.id, '📝', 'writing', 'Your first texts', t.after));

@@ -16,8 +16,8 @@ export const delRec = id => tx('readwrite', s => s.delete(id));
 export async function allRecs() { const r = await tx('readonly', s => s.getAll()); return (r || []).sort((a, b) => (a.date < b.date ? -1 : 1)); }
 
 export const canRecord = !!(navigator.mediaDevices?.getUserMedia && window.MediaRecorder);
-function mime() {
-  for (const m of ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg']) if (MediaRecorder.isTypeSupported?.(m)) return m;
+function mime() {                                                     // AAC first: iPhones cannot open Opus inside mp4 again to check it
+  for (const m of ['audio/mp4;codecs=mp4a.40.2', 'audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg']) if (MediaRecorder.isTypeSupported?.(m)) return m;
   return '';
 }
 export const openMic = () => navigator.mediaDevices.getUserMedia({ audio: true });

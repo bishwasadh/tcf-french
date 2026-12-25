@@ -2,6 +2,23 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.25.1 (2026-12-25): small repairs in the feedback
+After trying 5.23.0 on the live page with the real LanguageTool service.
+- "achete" becomes achète or acheté by its place in the sentence (`accented()` in `js/marking.js`), and "Premierement," at the start of a sentence is no longer taken for a name.
+- When the second look at a text changes a word again (tu veut, tu veux, que tu veuilles), the list shows the last form and its reason, the same as in the corrected text.
+- Names in the last line of a message are left alone.
+- Me, Speech checker: get it there too, and "Test it" lets the app's own voice speak into it, so it can be tried without a microphone.
+- Test: `tools/tests/fast/marking.mjs`.
+
+## v5.25.0 (2026-12-25): long texts
+- "Long texts" (`js/long.js`, `#/long`, Library > Listen and read): 24 reading texts as long as the ones in the exam, 8 at B1 (about 180 words), 8 at B2 (250), 5 at C1 (340) and 3 at C2 (350). Until now the longest text in the app had 59 words, while the exam gives 60 minutes for 39 questions. Six words first, then the question, then the text, then four answers. After the choice every answer says why it is right or wrong, and the proof is marked in the text. The reasons name the trap ("Word trap", "Too strong", "True, but not the question", "Wrong person"), and the list page explains them.
+- All texts and questions were written for this app. People and studies in them are invented. No French teacher has read them yet. Source `tools/long-src.txt`, then `tools/build_long.py` (checks the proofs, the number of words, and that the length of an answer gives nothing away).
+- Saved in `state.zero` under the id of the text (`lr01`...), with the time for the first question. The 72 questions are in `C.byId` (`js/content.js`), so a wrong answer goes to the mistake notebook and can be asked again there. They are not in the 224 reading questions.
+- Plan: after the beginner and first exam steps, the reading of Monday, Wednesday and Friday is one long text, as long as there are new ones.
+- 534 more words with a meaning for the tap dictionary (`tools/glossary-src.txt`, last part): every word of the long texts except names.
+- "Ask out loud" fills the whole screen now, so its buttons are always in reach and an update never restarts a set; the other ways to ask are folded. The short timed test no longer says that you can't go back in the exam: in reading you can.
+- Test: `tools/tests/fast/long.mjs`.
+
 ## v5.24.0 (2026-12-25): more own voices
 - 463 of 500 listening questions now play our own clips (were 441). The other 37 stay with the device voice as a whole.
 - 282 new clips for the words and sentences of the everyday lessons, woman and man. `tools/voices/lesson_voices.py` adds them to `data/v2/voices.json`; the files stay in `data/voice/exam`, so the names there start with `../exam/`. Words up to 13 letters also passed the sound-by-sound check of `check.py`; 8 did not and are being made again.

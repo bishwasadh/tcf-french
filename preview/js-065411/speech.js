@@ -117,7 +117,7 @@ async function twice(t, rate, me, held) {
   }
   const f = clips['~' + t];
   if (!f) { for (let k = 0; k < 2; k++) { await speak(t, { rate: rate * .75 }); if (me !== token) return false; if (!k) await new Promise(r => setTimeout(r, 600)); if (me !== token) return false; } return true; }
-  const a = clip = atPace(watch(new Audio('../data/audio/' + f)), rate / .85);
+  const a = clip = atPace(watch(new Audio('data/audio/' + f)), rate / .85);
   for (let k = 0; k < 2; k++) {
     const ok = await new Promise(r => { a.onended = () => r(true); a.onerror = () => r(null); a.play().catch(() => r(null)); });
     if (me !== token) return false; if (ok === null) return k ? false : speak(t, { rate });
@@ -143,7 +143,7 @@ export async function speak(text, { accent = 'main', rate = 0.9, real = false } 
   }
   if (clips[text] && voiceStatus() !== 'ok') return new Promise(res => {
     try { clip?.pause(); } catch { }
-    clip = atPace(watch(new Audio('../data/audio/' + clips[text])), rate / .85, real);
+    clip = atPace(watch(new Audio('data/audio/' + clips[text])), rate / .85, real);
     clip.onended = () => res(true); clip.onpause = () => res(false); clip.onerror = () => res(false); clip.play().catch(() => res(false));
   });
   return new Promise(resolve => {

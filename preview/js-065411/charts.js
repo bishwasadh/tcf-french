@@ -2,6 +2,7 @@
 // each one: the one you hear grows, the others step back. The recordings are real people (data/v2/human.json); the few
 // lines that only have a computer voice say so on the screen.
 // Hints: "zh" is the s in measure, "ü" is ee with round lips. Nepali: झ़ = zh, ज़ = z.
+import { pageThumb } from './art.js';
 import { state, save } from './store.js';
 import { C } from './content.js';
 import { speak, stop, atPace, heard } from './speech.js';
@@ -115,7 +116,7 @@ export async function sound(t, slow = 1, held = false) {
 }
 export const wait = ms => new Promise(r => setTimeout(r, ms));
 // Saves the clips of this page on the phone, so they also play without a connection.
-export function keepClips(list) { if (navigator.onLine !== false) for (const u of new Set(list.flatMap(t => [urlOf(t), longOf(t)]))) if (u?.startsWith('../data/')) fetch(u).catch(() => { }); }
+export function keepClips(list) { if (navigator.onLine !== false) for (const u of new Set(list.flatMap(t => [urlOf(t), longOf(t)]))) if (u?.startsWith('data/')) fetch(u).catch(() => { }); }
 
 // ---------- Small pieces ----------
 const mode = () => state.settings.pron || 'both';
@@ -136,7 +137,7 @@ export function screenCharts(id) {
   if (id === 'vowels') return letterChart({ title: 'The vowels', items: VOWELS, vowels: true, cls: 'four' });
   if (id === 'grammar') return screenTables();
   render('Charts', `<section class="lead"><h2>See it, tap it, say it</h2><p>Tap anything to hear it. Or press Play and repeat after each one.</p></section>
-    <ul class="rows list">${CHARTS.map(([a, i, n, s, k]) => `<li data-k="${k}"><a class="zrow" href="#/charts/${a}"><span class="ico">${icon(i)}</span><span class="grow">${n}<span class="small muted sub">${s}</span></span></a></li>`).join('')}<li data-k="writing"><a class="zrow" href="#/tricky"><span class="ico">${icon('loop')}</span><span class="grow">Tricky letters<span class="small muted sub">G and J, H, R, U, Q. Two minutes a day</span></span></a></li></ul>`, { back: '#/practice', tab: 'practice' });
+    <ul class="rows list">${CHARTS.map(([a, i, n, s, k]) => `<li data-k="${k}"><a class="zrow" href="#/charts/${a}"><span class="thumb">${pageThumb(`#/charts/${a}`)}</span><span class="grow">${n}<span class="small muted sub">${s}</span></span></a></li>`).join('')}<li data-k="writing"><a class="zrow" href="#/tricky"><span class="thumb">${pageThumb('#/tricky')}</span><span class="grow">Tricky letters<span class="small muted sub">G and J, H, R, U, Q. Two minutes a day</span></span></a></li></ul>`, { back: '#/practice', tab: 'practice' });
 }
 
 // ---------- Alphabet and vowels ----------

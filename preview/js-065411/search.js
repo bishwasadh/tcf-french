@@ -1,6 +1,7 @@
 // The search button: finds pages, lessons and words from one box, and the dictionary (French, English, Nepali).
 // #/search = everything, #/dictionary = words only, #/word/<french> = one word. Works offline.
 // The word list (data/v2/dict.json, made by tools/build_dict.py) is loaded the first time it is needed, so the app still opens fast.
+import { pageThumb, stopThumb } from './art.js';
 import { state, save, today } from './store.js';
 import { C } from './content.js';
 import { speak, stop } from './speech.js';
@@ -102,7 +103,7 @@ function roman(s) {
 // ---------- The dictionary ----------
 let D = null, loading = null;
 export function loadDict() {
-  return loading ||= fetch('../data/v2/dict.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => {
+  return loading ||= fetch('data/v2/dict.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => {
     const parts = s => s.replace(/\([^)]*\)/g, ' ').split(/[,/]/).map(x => x.trim()).filter(Boolean);
     D = j.rows.map(([fr, en, ne, type, pe, pn, src], i) => ({ i, fr, en, ne, type, pe, pn, src, qc: /Quebec/.test(en), f: norm(fr), e: parts(en).map(x => norm(x).replace(/^(?:to|the|an?) /, '')), n: parts(ne).map(nep), r: parts(ne).map(roman) }));
     return D;
@@ -154,7 +155,7 @@ let typed = '', cameFrom = '#/today', scrollY0 = 0, inside = false;
 const TYPES = { m: 'masculine, le', f: 'feminine, la', mf: 'le or la', v: 'verb', adj: 'describing word', adv: 'adverb', prep: 'small linking word', conj: 'linking word', intj: 'exclamation', pron: 'pronoun' };
 const wordRow = ({ w, why }) => `<li class="wrow"><a href="#/word/${encodeURIComponent(w.fr)}"><span class="wfr" lang="fr">${esc(w.fr)}</span>${w.qc ? '<span class="qc">Quebec</span>' : ''}<span class="wen">${esc(w.en)}</span>${w.ne ? `<span class="wne" lang="ne">${esc(w.ne)}</span>` : ''}${why ? `<span class="small muted">${esc(why)}</span>` : ''}</a><button class="ghost" data-hear="${esc(w.fr)}" aria-label="Listen to ${esc(w.fr)}">🔊</button></li>`;
 const appRow = x => { const shut = x.after && !lessonDone(x.after);
-  const inner = `<span class="ico">${shut ? '🔒' : x.ico}</span><span class="grow">${esc(x.name)}${x.sub || shut ? `<span class="small muted sub">${esc(x.sub)}${shut ? `, opens after lesson ${no(x.after)}` : ''}</span>` : ''}</span>`;
+  const p = pageThumb(x.href?.replace(/\/$/, '') || ''), pic = p || (x.stop ? stopThumb(x.stop) : ''); const inner = `${pic ? `<span class="thumb ${shut ? 'off' : ''}">${pic}</span>` : `<span class="ico">${shut ? '🔒' : x.ico}</span>`}<span class="grow">${esc(x.name)}${x.sub || shut ? `<span class="small muted sub">${esc(x.sub)}${shut ? `, opens after lesson ${no(x.after)}` : ''}</span>` : ''}</span>`;
   return `<li data-k="${x.k}">${shut ? `<div class="zrow off">${inner}</div>` : `<a class="zrow" href="${x.href}">${inner}</a>`}</li>`; };
 const say = (t, r) => { stop(); const clean = sayText(t); return speak(clean, { rate: r || Math.min(state.settings.rate, .85) }); };
 
