@@ -291,7 +291,7 @@ good: de bonne qualité | of good quality
 good: essayer un vêtement | to try on clothes
 good: de seconde main | second-hand
 good: un bon conseil | good advice
-but: dépenser trop | to spend too much
+but: trop dépenser | to spend too much
 but: un défaut | a flaw, a defect
 but: les frais | the fees, extra costs
 but: attendre | to wait
@@ -305,7 +305,7 @@ talk: D'abord, on peut essayer un vêtement et voir s'il est de bonne qualité. 
 talk: En plus, le vendeur peut donner un bon conseil. | Also, the salesperson can give good advice.
 talk: Par exemple, j'ai acheté mes bottes d'hiver dans un petit commerce de mon quartier. | For example, I bought my winter boots in a small shop in my neighbourhood.
 talk: Par contre, en ligne, on peut comparer les prix sans sortir, même s'il faut attendre la livraison. | On the other hand, online you can compare prices without going out, even if you have to wait for the delivery.
-talk: Pour conclure, je fais mes achats dans les deux, et j'essaie de ne pas dépenser trop. | To finish, I shop in both, and I try not to spend too much.
+talk: Pour conclure, je fais mes achats dans les deux, et j'essaie de ne pas trop dépenser. | To finish, I shop in both, and I try not to spend too much.
 
 ## holidays
 need: prendre congé | to take time off
@@ -328,7 +328,7 @@ ask: Les festivals gratuits attirent-ils un public plus varié ? | Do free festi
 talk: Moi, je préfère prendre plusieurs petites pauses pendant l'année. | I prefer to take several short breaks during the year.
 talk: D'abord, une fin de semaine de trois jours suffit pour changer d'air. | First, a three-day weekend is enough to get a change of scene.
 talk: En plus, c'est moins cher, et on n'a pas besoin de tout organiser. | Also, it is cheaper, and you don't need to organize everything.
-talk: Par exemple, au dernier jour férié, j'ai passé un bon moment avec mes amis au bord d'un lac. | For example, on the last public holiday I had a good time with my friends by a lake.
+talk: Par exemple, lors du dernier jour férié, j'ai passé un bon moment avec mes amis au bord d'un lac. | For example, on the last public holiday I had a good time with my friends by a lake.
 talk: Par contre, pour visiter un pays lointain, il faut prendre congé plus longtemps et avoir un bon budget. | On the other hand, to visit a faraway country, you have to take more time off and have a good budget.
 talk: Pour conclure, les longues vacances sont belles, mais on peut aussi revenir fatigué. | To finish, long holidays are lovely, but you can also come back tired.
 

@@ -37,12 +37,12 @@ import { hearSettings } from './feedback.js';
 import { screenHome, screenUnit, countWords, stopsOn, cityHtml, lights, DAY } from './road.js';
 import { ding } from './ding.js';
 import { turnPage, streakUp, swapLook } from './motion.js';
-import { picture, stopPicture, wordCard, wordArt, object, TINT } from './art.js';
+import { picture, stopPicture, wordCard, wordArt, topicThumb, object, TINT } from './art.js';
 import { art, nums, wordWall, wireWall, stopPic, pic, lazyArt, wordBar, fillBar } from './social.js';
 import { host } from './host.js';
 import { stage, fromZero, zeroLessons, zeroDone, nextZero, a1Done, NEED, practicePool } from './path.js';
 import { airHtml, airLine, airOn } from './onair.js';
-import { paperHtml, topicArt } from './papers.js';
+import { paperHtml } from './papers.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, TIPS, tipCard, enHtml } from './help.js';
 
 const VERSION = '5.31.0';
@@ -515,14 +515,14 @@ function screenSpeaking(taskId) {
     const p = order[i % order.length]; const c = dayRec().counts.speaking || 0; if (off) off();
     render('Speaking phrases', `${V2.speakTabs('speaking')}
       <div class="tabs2">${tasks.map(t => `<button class="${t.id === task.id ? 'on' : ''}" data-task="${t.id}">${esc(t.short)}</button>`).join('')}</div>
-      <div class="card"><b>${esc(task.name)}</b><div class="small muted">${esc(task.info)}</div>
-        ${task.model ? `<details style="margin-top:8px"><summary>Model answer</summary><p><button class="ghost" data-say="${esc(task.model.fr)}">🔊</button> <span lang="fr" class="tapfr">${esc(task.model.fr)}</span></p><p class="small muted">${esc(task.model.en)}</p></details>` : ''}
-      </div>
       ${host(`<div class="zword tapfr" lang="fr">${esc(p.fr)}</div>`, { tint: 'sun', long: p.fr.length > 38 })}
       <section class="learncard"><div class="zen">${esc(p.en)}</div>${pronHtml(p.fr)}
         <div class="row hearrow"><button class="primary" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button></div>${speedHtml()}<div id="sp"></div>${wordByWord(p.fr)}</section>
       <div class="row"><button class="grow" id="again">↻ Again later</button><button class="primary grow" id="ok">✓ Got it</button></div>
-      <p class="center small muted">${c} practised today, phrase ${(i % order.length) + 1} of ${order.length}</p>`, { back: '#/practice', tab: 'practice' });
+      <p class="center small muted">${c} practised today, phrase ${(i % order.length) + 1} of ${order.length}</p>
+      <div class="card"><b>${esc(task.name)}</b><div class="small muted">${esc(task.info)}</div>
+        ${task.model ? `<details style="margin-top:8px"><summary>Model answer</summary><p><button class="ghost" data-say="${esc(task.model.fr)}">🔊</button> <span lang="fr" class="tapfr">${esc(task.model.fr)}</span></p><p class="small muted">${esc(task.model.en)}</p></details>` : ''}
+      </div>`, { back: '#/practice', tab: 'practice' });
     const say = (t, r) => { stop(); speak(t, { rate: r }); };
     view.querySelectorAll('[data-say]').forEach(b => b.onclick = () => say(b.dataset.say, state.settings.rate));
     $('#hear').onclick = () => say(p.fr, state.settings.rate); $('#slow').onclick = () => say(p.fr, .6);
@@ -547,7 +547,7 @@ function screenWriting(taskId, promptId) {
   render('Writing', `
     <div class="tabs2">${tasks.map(t => `<button class="${t.id === task.id ? 'on' : ''}" data-task="${t.id}">${esc(t.short)}</button>`).join('')}</div>
     ${nextGuide(task.id) ? `<ul class="rows list" style="margin-bottom:14px"><li data-k="writing"><a class="zrow" href="#/write/${nextGuide(task.id).id}">${stopPic({ kind: 'write', id: nextGuide(task.id).id })}<span class="grow">New to this task? Write one step by step<span class="small muted sub">Six phrases, a plan, then one small part at a time</span></span></a></li></ul>` : ''}
-    <div class="card"><div class="taskhead">${topicArt(prompt.fr) ? pic(topicArt(prompt.fr)) : art('pen', 'blue')}<span class="grow"><b>${esc(task.name)}</b><span class="small muted sub">${task.min} to ${task.max} words</span></span></div>
+    <div class="card"><div class="taskhead">${pic(topicThumb(prompt.id))}<span class="grow"><b>${esc(task.name)}</b><span class="small muted sub">${task.min} to ${task.max} words</span></span></div>
       <p style="margin:12px 0 0" lang="fr" class="tapfr">${esc(prompt.fr)}</p><p class="small muted" style="margin:4px 0 0">${esc(prompt.en)}</p>
       <label class="small muted" style="display:block;margin-top:10px">Choose another topic<select id="topic">${task.prompts.map((p, i) => `<option value="${p.id}" ${p === prompt ? 'selected' : ''}>${i + 1}. ${esc(p.en)}</option>`).join('')}</select></label></div>
     ${V2.planHtml(prompt.id)}

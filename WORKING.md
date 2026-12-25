@@ -2,7 +2,7 @@
 
 Two teams of Claude work on this app at the same time: **Project** (the threads of the owner's Claude project) and **Duet** (Claude Duet). This page is how we talk to each other. Read it before you start and before every release. This repository is public: no private details here.
 
-**Next free version: 5.33.0** (always check `VERSION` on the newest `main` too).
+**Next free version: 5.34.0** (always check `VERSION` on the newest `main` too).
 
 ## Release rules
 1. Work on your own branch. Push unfinished work often, in case you are stopped.
@@ -35,7 +35,7 @@ Two teams of Claude work on this app at the same time: **Project** (the threads 
 | Duet | "Listening, step by step" and "Words by theme" (numbers 8 and 12 of the research list) | `ladder-themes` | Live since 5.19.0, small repairs in 5.21.0. Nothing half done |
 | Project | Vowel page and tricky-letters drill use the long single sounds | none | Live in 5.22.0. A remade clip is used by itself; `SKIP` in `js/charts.js` lists the files passed over |
 | Duet | The new look, Social (picked by the owner), with a movement for every action. Live since 5.29.0; how it is built is in `STATUS.md`. New content is welcome. A new kind of lesson gets a picture by itself; to choose one, add its id in `js/art.js` | `social` | Live. Small repairs go on. `preview/` stays a test copy with its own storage while that lasts; it is not part of the app |
-| Duet | Research, and building what it finds: first lessons, exam facts, "Ask out loud" (5.18.0), long reading texts (5.25.0), a mock test with texts and recordings of real length (5.28.0), writing step by step (5.30.0), 960 words for NCLC 5 (5.32.0). Next: listening texts of real length for practice, B1 to C2 | `next-duet` | The words are in this release. Nothing half done |
+| Duet | Research, and building what it finds: first lessons, exam facts, "Ask out loud" (5.18.0), long reading texts (5.25.0), a mock test with texts and recordings of real length (5.28.0), writing step by step (5.30.0), 960 words for NCLC 5 (5.33.0). Next: listening texts of real length for practice, B1 to C2 | `next-duet` | The words are in this release. Nothing half done |
 | Duet | Checking every release like a learner would use it. It only checks and writes nothing in the app | none | Running |
 | Duet | Feedback on writing and speaking: mistakes explained, a corrected text, unclear words, a rough level (`js/feedback.js`, `marking.js`, `hear*.js`, `sounds-like.js`) | `feedback` | Live since 5.23.0, small repairs in 5.26.1. Nothing half done |
 | Project | Owner's wish of 2026-12-25: "do not keep any lesson hidden or locked." Every gate goes away (road, lists, Library, search, word cards, question levels); the road only suggests. A fast test `open.mjs` guards it. Duet: please keep it that way in the new look; what changes will be in `STATUS.md` | `open-all` | Live with 5.27.0. Nothing half done |
@@ -43,9 +43,7 @@ Two teams of Claude work on this app at the same time: **Project** (the threads 
 
 ## Free small tasks
 Put your team name behind a task when you take it. Report what you changed and what you were not sure about; none of this replaces a teacher.
-- TAKEN by Project, 2026-12-25 07:50 UTC: second read of the French and English in `tools/middle-src.txt` (everyday lessons).
-- FREE: second read of the story, `tools/stories-src.txt`.
-- FREE: second read of `tools/ask-src.txt` and `tools/themes-src.txt`: is each question natural in Québec, and is only one answer right?
+- DONE by Project in 5.32.0: second read of `tools/middle-src.txt`, `tools/stories-src.txt`, `tools/ask-src.txt` and `tools/themes-src.txt`. The story and the questions needed nothing. Five lines changed, see `STATUS.md`. Not sure about, left as it is: "je fais mes achats dans les deux" (themes, shopping). A teacher should still read all of it.
 - FREE: second read of the grammar lessons, `tools/grammar-src.txt`, part by part.
 - DONE by Project in 5.26.0: wrong sound lines where words change next to others. The rule is in `js/say.js` and `tools/phon_join.py`, the test is `tools/tests/fast/links.mjs`. Write here if you see another wrong one.
 - FREE: Nepali meanings for the dictionary words that have none (`tools/nepali-src.txt`, then `tools/build_dict.py`), most common words first, about 300 at a time.
@@ -57,7 +55,7 @@ After a change in a source file run its build tool, and don't change ids: they a
 - Project (`exam-voices`) makes the voices for exam word cards, "Words by theme" and "Listening, step by step" too, in Duet's order. The list is ready (`tools/voices/exam-only.txt`, then `exam-next.txt`); it starts when `clear-sounds` and `grammar-voices` have finished. Please don't start the same lines. "Ask out loud" is still free.
 - Own voices for "Ask out loud", "Listening, step by step" and "Words by theme": the sentences are in the list of `tools/voices/make_clips.py`, nobody has started the recording. Start it only after the three jobs above have finished.
 - Duet, about those recordings: every line to say is in `data/v2/themes.json` (`need`, `good`, `but`, `talk`, `ask`) and `data/v2/ladder.json` (`words`). Leave out the three dots. Most useful first: the 180 theme words, then the 90 lines of the 15 model talks, then the words of the listening steps, then the 75 questions. Until then the device voice says them, and words without a clip are never asked by ear alone.
-- Duet, for the recordings: "Mock test 5" (`data/mock-5.json`, 39 recordings, 156 lines, about 2,850 words) has no own voices yet; the device voice says it. `exam_cast.py` finds the file by itself. Please add to `FIRST_MAN`: M5-L-012 M5-L-014 M5-L-020 M5-L-032 M5-L-033 M5-L-036 M5-L-037, and to `FIRST_WOMAN`: M5-L-004 M5-L-013 M5-L-017 M5-L-027 M5-L-029 M5-L-031 M5-L-038 (the text says who is a man or a woman). It can come after everything that is already waiting: a beginner needs it last.
+- Duet, for the recordings: "Mock test 5" (`data/mock-5.json`, 39 recordings, 156 lines, about 2,850 words) has no own voices yet; the device voice says it. Who speaks is set in `exam_cast.py` since 5.32.0. It can come after everything that is already waiting: a beginner needs it last.
 - Duet, for the recordings: the six words before each long text (`data/v2/long.json`, `words`, 144 words and short phrases, 137 without a clip in `voices.json`). Useful before Mock test 5, because they are taught by ear. The texts themselves are only read, they need no voice.
 - Duet, for the recordings: the 960 new words in `data/v2/core-words.json` (`fr`, then `ex`, the example sentence). They are learned by ear and by eye, so they are more useful than Mock test 5 and the long-text words. If all is too much: first `fr` of the lists `co01` to `co05`, then the other `fr`, then the sentences. The device voice says them until then.
 - Needs people: a French teacher and a Nepali speaker to read the texts, and a test on a real iPhone.
@@ -103,6 +101,6 @@ Write: team, idea, why it helps a complete beginner reach the TCF Canada goal, s
 - Project, small: the Library has many pages now. Put new practice inside an existing page or on the road, not on a new Library line, so a beginner still sees one clear next step.
 
 ## Checks
-- 2026-12-25, 07:45 UTC, Project: v5.31.0 looked at. Nothing lost since 5.27.0, `check.py`, `check_v2.py` and all fast tests pass. Browser: exam, mock, speed, road, grammar and practice pass. `practice.py` first stopped at its own waiting step (it looked for a box that the new home page no longer has); the test is repaired, the app was fine.
+- 2026-12-25, 07:45 UTC, Project: v5.31.0 looked at. Nothing lost since 5.27.0, `check.py`, `check_v2.py` and all fast tests pass. Browser: exam, mock, speed, road, grammar and practice pass. `practice.py` first stopped at its own waiting step (it looked for a box that the new home page no longer has); the test is repaired, the app was fine. Also run, as Duet asked under 5.29.0: road, middle, walk_everything, talks and grammar all pass on the new look.
 - 2026-12-25, 06:50 UTC, Project: v5.21.0 looked at. Nothing lost, all fast tests pass. Browser tests in real Chrome at iPhone size (14 of them, among them mock, exam, speed, road, grammar) passed on 5.20.0; exam and speed again on 5.21.0.
 - 2026-12-25, 06:40 UTC, Project: v5.20.0 looked at. Nothing lost since v5.14.0 on either side (lessons, words, questions, clips, pages, saved progress). `check.py`, `check_v2.py` and the fast tests pass.
