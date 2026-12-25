@@ -1,0 +1,2524 @@
+{
+ "id": "mock-5",
+ "name": "Mock test 5, full length",
+ "note": "The recordings and the texts are longer here than in tests 1 to 4, as in the exam.",
+ "answer": {
+  "A1": 15,
+  "A2": 18,
+  "B1": 21,
+  "B2": 24,
+  "C1": 26,
+  "C2": 26
+ },
+ "listening": [
+  {
+   "id": "M5-L-001",
+   "lvl": "A1",
+   "acc": "fr",
+   "tag": "detail",
+   "lines": [
+    [
+     "A",
+     "Bonjour, je voudrais deux billets pour Toronto, s'il vous plaît."
+    ],
+    [
+     "B",
+     "Oui. Le train part dans dix minutes."
+    ]
+   ],
+   "q": "Où sont ces personnes ?",
+   "ch": [
+    "À la gare",
+    "À la boulangerie",
+    "À la plage",
+    "À l'école"
+   ],
+   "a": 0,
+   "ev": [
+    0,
+    1
+   ],
+   "why": [
+    "'Deux billets' and 'le train part': a station.",
+    "'Billets' are tickets, not bread.",
+    "Nobody talks about a beach.",
+    "Nobody talks about school."
+   ]
+  },
+  {
+   "id": "M5-L-002",
+   "lvl": "A1",
+   "acc": "qc",
+   "tag": "number",
+   "lines": [
+    [
+     "A",
+     "Tu as des frères et des sœurs ?"
+    ],
+    [
+     "B",
+     "Oui, une sœur. Elle s'appelle Léa et elle a douze ans."
+    ]
+   ],
+   "q": "Quel âge a la sœur de B ?",
+   "ch": [
+    "20 ans",
+    "12 ans",
+    "10 ans",
+    "2 ans"
+   ],
+   "a": 1,
+   "ev": [
+    1
+   ],
+   "why": [
+    "20 is 'vingt'.",
+    "'Douze ans' = 12.",
+    "10 is 'dix'.",
+    "2 is 'deux'."
+   ]
+  },
+  {
+   "id": "M5-L-003",
+   "lvl": "A1",
+   "acc": "mix",
+   "tag": "detail",
+   "lines": [
+    [
+     "A",
+     "Il fait très froid ce matin !"
+    ],
+    [
+     "B",
+     "Oui. Mets ton manteau et tes gants avant de sortir."
+    ]
+   ],
+   "q": "Que dit B ?",
+   "ch": [
+    "De prendre un parapluie",
+    "De rester à la maison",
+    "De fermer la fenêtre",
+    "De mettre des vêtements chauds"
+   ],
+   "a": 3,
+   "ev": [
+    1
+   ],
+   "why": [
+    "It is cold, there is no rain.",
+    "B says 'avant de sortir', so A goes out.",
+    "No window here.",
+    "'Ton manteau et tes gants' are warm clothes."
+   ]
+  },
+  {
+   "id": "M5-L-004",
+   "lvl": "A1",
+   "acc": "qc",
+   "tag": "gist",
+   "lines": [
+    [
+     "N",
+     "Bonjour, vous êtes bien chez Julie. Je ne suis pas là. Laissez un message après le son. Merci !"
+    ]
+   ],
+   "q": "Qu'est-ce que c'est ?",
+   "ch": [
+    "Un message de répondeur",
+    "Une publicité à la radio",
+    "Une annonce à la gare",
+    "Une leçon de français"
+   ],
+   "a": 0,
+   "ev": [
+    0
+   ],
+   "why": [
+    "'Laissez un message après le son' is what a voicemail says.",
+    "Nothing is sold.",
+    "Nobody talks about trains.",
+    "Nobody teaches."
+   ]
+  },
+  {
+   "id": "M5-L-005",
+   "lvl": "A2",
+   "acc": "fr",
+   "tag": "detail",
+   "lines": [
+    [
+     "A",
+     "Excusez-moi, je cherche la pharmacie."
+    ],
+    [
+     "B",
+     "Continuez tout droit jusqu'au feu, puis tournez à droite. C'est à côté de la banque, en face du parc."
+    ],
+    [
+     "A",
+     "Merci, c'est loin ?"
+    ],
+    [
+     "B",
+     "Non, cinq minutes à pied."
+    ]
+   ],
+   "q": "Où est la pharmacie ?",
+   "ch": [
+    "À côté de la banque",
+    "À cinq minutes en autobus",
+    "Dans le parc",
+    "À gauche du feu"
+   ],
+   "a": 0,
+   "ev": [
+    1
+   ],
+   "why": [
+    "'C'est à côté de la banque'.",
+    "Five minutes 'à pied', on foot.",
+    "It is 'en face du parc', opposite it.",
+    "You turn right, 'à droite'."
+   ]
+  },
+  {
+   "id": "M5-L-006",
+   "lvl": "A2",
+   "acc": "qc",
+   "tag": "gist",
+   "lines": [
+    [
+     "N",
+     "Bonjour Marc, c'est le garage. Votre voiture est prête. Nous avons changé les pneus et une lumière. Ça fait trois cent vingt dollars. Vous pouvez venir jusqu'à dix-huit heures. À tantôt !"
+    ]
+   ],
+   "q": "Pourquoi le garage appelle-t-il Marc ?",
+   "ch": [
+    "Pour changer l'heure du rendez-vous",
+    "Pour lui vendre une nouvelle voiture",
+    "Pour lui demander de choisir ses pneus",
+    "Pour lui dire de venir chercher sa voiture"
+   ],
+   "a": 3,
+   "ev": [
+    0
+   ],
+   "why": [
+    "18 h is when they close.",
+    "They repaired his car, they do not sell one.",
+    "The tires are already changed.",
+    "'Votre voiture est prête. Vous pouvez venir.'"
+   ]
+  },
+  {
+   "id": "M5-L-007",
+   "lvl": "A2",
+   "acc": "mix",
+   "tag": "detail",
+   "lines": [
+    [
+     "A",
+     "Vous avez ce chandail en bleu ?"
+    ],
+    [
+     "B",
+     "En bleu, il me reste seulement la taille petite. En vert, j'ai toutes les tailles."
+    ],
+    [
+     "A",
+     "Le vert me va bien. Je vais prendre un moyen."
+    ]
+   ],
+   "q": "Qu'est-ce que A achète ?",
+   "ch": [
+    "Un chandail vert, taille moyenne",
+    "Un petit chandail bleu",
+    "Un petit chandail vert",
+    "Un chandail bleu, taille moyenne"
+   ],
+   "a": 0,
+   "ev": [
+    2
+   ],
+   "why": [
+    "'Le vert me va bien. Je vais prendre un moyen.'",
+    "Blue is there only in small, and A says no to it.",
+    "A wants 'un moyen'.",
+    "There is no medium in blue."
+   ]
+  },
+  {
+   "id": "M5-L-008",
+   "lvl": "A2",
+   "acc": "fr",
+   "tag": "number",
+   "lines": [
+    [
+     "N",
+     "Votre attention, s'il vous plaît. Le train de quatorze heures quinze pour Québec a trente minutes de retard. Vous pouvez attendre au café, dans le hall. Le train partira du quai numéro trois."
+    ]
+   ],
+   "q": "À quelle heure partira le train ?",
+   "ch": [
+    "14 h 30",
+    "14 h 15",
+    "15 h 15",
+    "14 h 45"
+   ],
+   "a": 3,
+   "ev": [
+    0
+   ],
+   "why": [
+    "30 is the number of minutes late.",
+    "That was the normal time.",
+    "That would be one hour late.",
+    "14 h 15 plus 30 minutes = 14 h 45."
+   ]
+  },
+  {
+   "id": "M5-L-009",
+   "lvl": "A2",
+   "acc": "qc",
+   "tag": "detail",
+   "lines": [
+    [
+     "A",
+     "On va au cinéma samedi soir ?"
+    ],
+    [
+     "B",
+     "Samedi, je garde les enfants de ma sœur. Dimanche après-midi, ça te va ?"
+    ],
+    [
+     "A",
+     "Parfait ! Il y a un film à trois heures. Après, on pourrait manger ensemble."
+    ]
+   ],
+   "q": "Quand vont-ils au cinéma ?",
+   "ch": [
+    "Dimanche après-midi",
+    "Samedi soir",
+    "Samedi après-midi",
+    "Dimanche soir"
+   ],
+   "a": 0,
+   "ev": [
+    1,
+    2
+   ],
+   "why": [
+    "'Dimanche après-midi' and the film is at three.",
+    "B looks after children on Saturday.",
+    "B looks after children on Saturday.",
+    "In the evening they eat, after the film."
+   ]
+  },
+  {
+   "id": "M5-L-010",
+   "lvl": "A2",
+   "acc": "mix",
+   "tag": "inference",
+   "lines": [
+    [
+     "A",
+     "Alors, ton nouvel appartement ?"
+    ],
+    [
+     "B",
+     "Il est plus petit que l'autre, et le loyer est un peu plus cher. Mais je suis à cinq minutes de mon travail, à pied. Alors, je suis vraiment content."
+    ]
+   ],
+   "q": "Pourquoi B est-il content ?",
+   "ch": [
+    "Il habite près de son travail.",
+    "Il a un nouveau travail.",
+    "Il a plus de place.",
+    "Il paie moins cher."
+   ],
+   "a": 0,
+   "ev": [
+    1
+   ],
+   "why": [
+    "'À cinq minutes de mon travail, à pied.'",
+    "The flat is new, not the job.",
+    "Opposite: 'plus petit'.",
+    "Opposite: 'un peu plus cher'."
+   ]
+  },
+  {
+   "id": "M5-L-011",
+   "lvl": "B1",
+   "acc": "fr",
+   "tag": "gist",
+   "lines": [
+    [
+     "N",
+     "Bonjour, madame Nguyen, ici la clinique dentaire du Parc. Je vous appelle au sujet de votre rendez-vous de jeudi, à dix heures."
+    ],
+    [
+     "N",
+     "Malheureusement, la dentiste doit s'absenter ce matin-là. Elle peut vous recevoir jeudi à seize heures, ou vendredi à la même heure que prévu, donc à dix heures."
+    ],
+    [
+     "N",
+     "Pouvez-vous nous rappeler avant demain midi ? Sinon, nous donnerons ces places à d'autres patients."
+    ]
+   ],
+   "q": "Que doit faire madame Nguyen ?",
+   "ch": [
+    "Rappeler pour choisir une autre heure",
+    "Chercher une autre dentiste dans le quartier",
+    "Attendre l'appel de vendredi",
+    "Venir jeudi à dix heures, comme prévu"
+   ],
+   "a": 0,
+   "ev": [
+    1,
+    2
+   ],
+   "why": [
+    "Two new times are offered, and she must call back before noon tomorrow.",
+    "The same dentist can see her at another time.",
+    "She has to call them, not wait.",
+    "That is the time that does not work any more."
+   ]
+  },
+  {
+   "id": "M5-L-012",
+   "lvl": "B1",
+   "acc": "qc",
+   "tag": "detail",
+   "lines": [
+    [
+     "A",
+     "Bonjour, j'appelle pour l'annonce de cuisinier. Est-ce que le poste est encore libre ?"
+    ],
+    [
+     "B",
+     "Oui, mais nous cherchons quelqu'un pour les soirs et les fins de semaine. Ça vous convient ?"
+    ],
+    [
+     "A",
+     "Les fins de semaine, sans problème. Le soir, je peux travailler jusqu'à vingt-deux heures seulement, à cause du dernier autobus."
+    ],
+    [
+     "B",
+     "On peut s'arranger : la cuisine ferme à vingt et une heures trente. Venez demain, vers quinze heures, avec votre CV."
+    ]
+   ],
+   "q": "Quelle difficulté A mentionne-t-il ?",
+   "ch": [
+    "Il n'a jamais travaillé dans une cuisine.",
+    "Il n'a pas encore écrit son CV.",
+    "Il doit prendre le dernier autobus.",
+    "Il ne peut pas travailler le samedi."
+   ],
+   "a": 2,
+   "ev": [
+    2
+   ],
+   "why": [
+    "Nobody says that.",
+    "B asks for the CV, A does not say it is missing.",
+    "'Jusqu'à vingt-deux heures seulement, à cause du dernier autobus.'",
+    "Opposite: 'les fins de semaine, sans problème'."
+   ]
+  },
+  {
+   "id": "M5-L-013",
+   "lvl": "B1",
+   "acc": "qc",
+   "tag": "inference",
+   "lines": [
+    [
+     "N",
+     "Il est sept heures trente. Si vous partez en voiture ce matin, soyez patients. Un camion est tombé en panne sur le pont Champlain, en direction de Montréal, et une voie est fermée."
+    ],
+    [
+     "N",
+     "Comptez vingt minutes de plus. Le pont Victoria n'est pas une bonne solution, parce qu'il est déjà bloqué."
+    ],
+    [
+     "N",
+     "Aujourd'hui, le plus rapide, c'est encore le métro. La situation devrait revenir à la normale vers neuf heures."
+    ]
+   ],
+   "q": "Que conseille l'animatrice ?",
+   "ch": [
+    "De prendre le métro",
+    "De rester chez soi jusqu'au soir",
+    "De passer par le pont Victoria",
+    "De partir vingt minutes plus tard"
+   ],
+   "a": 0,
+   "ev": [
+    2
+   ],
+   "why": [
+    "'Le plus rapide, c'est encore le métro.'",
+    "It should be normal again at about nine.",
+    "'Pas une bonne solution', it is blocked too.",
+    "The trip takes 20 minutes more."
+   ]
+  },
+  {
+   "id": "M5-L-014",
+   "lvl": "B1",
+   "acc": "mix",
+   "tag": "detail",
+   "lines": [
+    [
+     "A",
+     "Tu as l'air fatiguée. Ton cours du soir, ça se passe bien ?"
+    ],
+    [
+     "B",
+     "Le cours, oui. La professeure est excellente et j'apprends vite. Ce qui me fatigue, c'est le trajet : une heure et demie d'autobus, deux fois par semaine."
+    ],
+    [
+     "A",
+     "Tu ne peux pas suivre le même cours en ligne ?"
+    ],
+    [
+     "B",
+     "J'y ai pensé, mais chez moi, avec les enfants, je n'arrive pas à me concentrer. J'ai plutôt demandé à une étudiante de mon quartier si on pouvait faire la route ensemble, dans sa voiture."
+    ]
+   ],
+   "q": "Quelle solution B a-t-elle choisie ?",
+   "ch": [
+    "Arrêter le cours quelque temps",
+    "Trouver une école plus près",
+    "Voyager avec une autre étudiante",
+    "Suivre le cours en ligne"
+   ],
+   "a": 2,
+   "ev": [
+    3
+   ],
+   "why": [
+    "The course is going well.",
+    "Nobody talks about another school.",
+    "'Faire la route ensemble, dans sa voiture.'",
+    "At home, with the children, she cannot concentrate."
+   ]
+  },
+  {
+   "id": "M5-L-015",
+   "lvl": "B1",
+   "acc": "fr",
+   "tag": "detail",
+   "lines": [
+    [
+     "N",
+     "Chers visiteurs, le musée fermera ses portes dans trente minutes. La salle des dinosaures, au deuxième étage, est déjà fermée. Vous pouvez encore visiter l'exposition de photos, au rez-de-chaussée."
+    ],
+    [
+     "N",
+     "Nous vous rappelons que votre billet est valable deux jours. Gardez-le : vous pourrez revenir demain sans payer."
+    ],
+    [
+     "N",
+     "La boutique reste ouverte jusqu'à dix-huit heures. Merci de votre visite."
+    ]
+   ],
+   "q": "Que pourra faire demain un visiteur d'aujourd'hui ?",
+   "ch": [
+    "Acheter un billet moins cher",
+    "Entrer une demi-heure plus tôt",
+    "Revenir avec le même billet",
+    "Visiter seulement la boutique"
+   ],
+   "a": 2,
+   "ev": [
+    1
+   ],
+   "why": [
+    "He will not pay at all.",
+    "30 minutes is the time left today.",
+    "'Votre billet est valable deux jours.'",
+    "The shop is about today, until 18 h."
+   ]
+  },
+  {
+   "id": "M5-L-016",
+   "lvl": "B1",
+   "acc": "qc",
+   "tag": "inference",
+   "lines": [
+    [
+     "A",
+     "Vous vendez vos légumes au marché depuis quinze ans. Qu'est-ce qui a changé ?"
+    ],
+    [
+     "B",
+     "Les clients posent beaucoup plus de questions. Avant, ils demandaient le prix. Maintenant, ils veulent savoir comment je cultive, et même comment cuisiner un légume qu'ils ne connaissent pas."
+    ],
+    [
+     "A",
+     "Et ça ne vous dérange pas ?"
+    ],
+    [
+     "B",
+     "Au contraire ! Je prépare maintenant de petites fiches avec des recettes. Depuis, je vends deux fois plus de choux-raves."
+    ]
+   ],
+   "q": "Qu'est-ce qui aide B à vendre plus ?",
+   "ch": [
+    "Des prix plus bas qu'avant",
+    "Un deuxième marché en ville",
+    "Un choix de légumes très connus",
+    "Les recettes données aux clients"
+   ],
+   "a": 3,
+   "ev": [
+    3
+   ],
+   "why": [
+    "Prices are what clients asked about before.",
+    "Nobody talks about a second market.",
+    "He sells one they do not know.",
+    "'De petites fiches avec des recettes. Depuis, je vends deux fois plus.'"
+   ]
+  },
+  {
+   "id": "M5-L-017",
+   "lvl": "B1",
+   "acc": "mix",
+   "tag": "gist",
+   "lines": [
+    [
+     "A",
+     "Service à la clientèle, bonjour."
+    ],
+    [
+     "B",
+     "Bonjour. J'ai reçu hier une cafetière que j'ai commandée chez vous. Elle est très belle, mais elle est rouge, et j'en voulais une noire."
+    ],
+    [
+     "A",
+     "Je suis désolée. Nous n'aurons plus de cafetière noire avant trois semaines. Je peux vous rembourser, ou bien vous gardez la rouge, avec un rabais de vingt pour cent."
+    ],
+    [
+     "B",
+     "Trois semaines sans café ? Non, non. Dans ce cas, je vais m'habituer au rouge."
+    ]
+   ],
+   "q": "Que décide B ?",
+   "ch": [
+    "De garder la rouge et de payer moins",
+    "De commander dans un autre magasin",
+    "D'attendre la cafetière noire",
+    "De se faire rembourser"
+   ],
+   "a": 0,
+   "ev": [
+    2,
+    3
+   ],
+   "why": [
+    "'Je vais m'habituer au rouge', with 20 % off.",
+    "Nobody talks about another shop.",
+    "'Trois semaines sans café ? Non, non.'",
+    "That was the other offer."
+   ]
+  },
+  {
+   "id": "M5-L-018",
+   "lvl": "B1",
+   "acc": "qc",
+   "tag": "inference",
+   "lines": [
+    [
+     "N",
+     "À Trois-Rivières, des élèves du secondaire apprennent à faire un budget grâce à un jeu inventé par leur professeur de mathématiques."
+    ],
+    [
+     "N",
+     "Chaque équipe reçoit un salaire imaginaire, un logement et des surprises : une panne de voiture, une fête, une dent cassée. À la fin du mois, il faut qu'il reste de l'argent."
+    ],
+    [
+     "N",
+     "La plupart des équipes n'y arrivent pas la première fois. C'est voulu, dit le professeur : on se souvient mieux d'une erreur que d'un conseil."
+    ]
+   ],
+   "q": "Pourquoi le professeur laisse-t-il les élèves se tromper ?",
+   "ch": [
+    "Parce qu'il veut leur donner une mauvaise note",
+    "Parce que le jeu n'est pas encore terminé",
+    "Parce qu'ils n'écoutent jamais ses conseils",
+    "Parce qu'ils apprennent mieux ainsi"
+   ],
+   "a": 3,
+   "ev": [
+    2
+   ],
+   "why": [
+    "Nobody talks about marks.",
+    "The game works, the difficulty is 'voulu', on purpose.",
+    "He compares advice and mistakes, he does not complain.",
+    "'On se souvient mieux d'une erreur que d'un conseil.'"
+   ]
+  },
+  {
+   "id": "M5-L-019",
+   "lvl": "B1",
+   "acc": "fr",
+   "tag": "detail",
+   "lines": [
+    [
+     "A",
+     "Alors, ces vacances en Gaspésie, c'était comment ?"
+    ],
+    [
+     "B",
+     "Magnifique, mais pas reposant ! On avait prévu de faire le tour en cinq jours. C'est beaucoup trop court. On passait notre temps dans la voiture, à regarder la mer par la fenêtre."
+    ],
+    [
+     "A",
+     "Vous auriez dû rester plus longtemps."
+    ],
+    [
+     "B",
+     "Ou en voir moins ! L'été prochain, on choisit un seul village et on ne bouge plus."
+    ]
+   ],
+   "q": "Que fera B l'été prochain ?",
+   "ch": [
+    "Rester au même endroit",
+    "Voyager en train",
+    "Refaire le tour en dix jours",
+    "Aller dans une autre région"
+   ],
+   "a": 0,
+   "ev": [
+    3
+   ],
+   "why": [
+    "'On choisit un seul village et on ne bouge plus.'",
+    "Nobody talks about the train.",
+    "A says 'plus longtemps', B answers 'ou en voir moins'.",
+    "B wants to see fewer places, not another region."
+   ]
+  },
+  {
+   "id": "M5-L-020",
+   "lvl": "B2",
+   "acc": "qc",
+   "tag": "gist",
+   "lines": [
+    [
+     "A",
+     "Vous avez supprimé un quart des arrêts d'autobus sur la ligne douze. Les gens doivent être furieux."
+    ],
+    [
+     "B",
+     "Certains l'étaient, surtout les personnes âgées. C'est pour elles que nous avons ajouté des bancs et gardé tous les arrêts devant les cliniques."
+    ],
+    [
+     "B",
+     "Mais regardez les chiffres : l'autobus mettait cinquante minutes à traverser la ville, il en met trente-huit. Les gens marchent deux minutes de plus et ils arrivent dix minutes plus tôt."
+    ],
+    [
+     "A",
+     "Et le nombre de passagers ?"
+    ],
+    [
+     "B",
+     "Il a augmenté de quinze pour cent. Ce que les gens détestent, ce n'est pas marcher. C'est ne pas savoir quand ils vont arriver."
+    ]
+   ],
+   "q": "Comment B justifie-t-elle cette décision ?",
+   "ch": [
+    "Les trajets sont plus rapides.",
+    "La ville n'avait plus les moyens de payer tous ces arrêts.",
+    "Presque personne ne prenait plus la ligne douze.",
+    "Certains arrêts étaient dangereux pour les personnes âgées."
+   ],
+   "a": 0,
+   "ev": [
+    2
+   ],
+   "why": [
+    "38 minutes instead of 50, for two minutes of walking.",
+    "Nobody talks about money.",
+    "The number of passengers went up.",
+    "For older people they added benches. Danger is not mentioned."
+   ]
+  },
+  {
+   "id": "M5-L-021",
+   "lvl": "B2",
+   "acc": "fr",
+   "tag": "inference",
+   "lines": [
+    [
+     "N",
+     "Il y a deux ans, une grande ville ontarienne a supprimé les amendes de retard dans ses bibliothèques. Le bilan vient d'être publié."
+    ],
+    [
+     "N",
+     "Beaucoup craignaient que les livres ne reviennent plus. C'est l'inverse qui s'est produit : quatre mille livres que l'on croyait perdus ont été rapportés dès le premier mois, certains après dix ans."
+    ],
+    [
+     "N",
+     "Selon la direction, les amendes ne faisaient pas revenir les livres plus vite. Elles faisaient fuir les familles qui devaient quelques dollars et qui n'osaient plus se présenter."
+    ],
+    [
+     "N",
+     "Le nombre d'abonnés a grimpé de douze pour cent, surtout dans les quartiers les plus pauvres."
+    ]
+   ],
+   "q": "Quel était le véritable effet des amendes ?",
+   "ch": [
+    "Elles éloignaient une partie des lecteurs.",
+    "Elles accéléraient le retour des livres.",
+    "Elles permettaient d'acheter de nouveaux livres.",
+    "Elles protégeaient les livres les plus rares."
+   ],
+   "a": 0,
+   "ev": [
+    2
+   ],
+   "why": [
+    "'Elles faisaient fuir les familles qui devaient quelques dollars.'",
+    "Opposite: 'ne faisaient pas revenir les livres plus vite'.",
+    "Nobody says what the money was for.",
+    "Rare books are not mentioned."
+   ]
+  },
+  {
+   "id": "M5-L-022",
+   "lvl": "B2",
+   "acc": "mix",
+   "tag": "inference",
+   "lines": [
+    [
+     "A",
+     "Alors, le nouveau bureau sans murs, tu t'y habitues ?"
+    ],
+    [
+     "B",
+     "On nous avait promis qu'on se parlerait davantage. Résultat : tout le monde porte un casque, et ma voisine, qui est à un mètre de moi, m'envoie des courriels."
+    ],
+    [
+     "A",
+     "Tu devrais en parler à la direction."
+    ],
+    [
+     "B",
+     "Je l'ai fait. Ils ont ajouté deux petites salles fermées. Depuis, on se parle enfin, parce qu'on fait la queue devant la porte !"
+    ]
+   ],
+   "q": "Que pense B du bureau sans murs ?",
+   "ch": [
+    "Il a tout de suite rapproché les collègues.",
+    "Il est agréable depuis qu'on porte un casque.",
+    "Il a l'effet contraire de celui qu'on annonçait.",
+    "Il coûte plus cher que l'ancien."
+   ],
+   "a": 2,
+   "ev": [
+    1
+   ],
+   "why": [
+    "His neighbour writes e-mails instead of talking.",
+    "The headphones show the problem.",
+    "They promised more talk, and people talk less.",
+    "Money is not mentioned."
+   ]
+  },
+  {
+   "id": "M5-L-023",
+   "lvl": "B2",
+   "acc": "qc",
+   "tag": "detail",
+   "lines": [
+    [
+     "N",
+     "Et maintenant, l'économie. Les ventes de maisons ont reculé de neuf pour cent cet automne dans la région, mais les prix, eux, n'ont presque pas bougé."
+    ],
+    [
+     "N",
+     "Comment l'expliquer ? D'après une courtière de Gatineau, les propriétaires qui ne sont pas pressés aiment mieux retirer leur maison du marché que baisser leur prix."
+    ],
+    [
+     "N",
+     "Les acheteurs, de leur côté, attendent une baisse qui ne vient pas. « Tout le monde regarde tout le monde », résume-t-elle."
+    ],
+    [
+     "N",
+     "Elle ne prévoit pas de changement avant le printemps, quand les familles chercheront à déménager avant la rentrée."
+    ]
+   ],
+   "q": "Pourquoi les prix ne baissent-ils pas ?",
+   "ch": [
+    "Parce que les vendeurs peuvent attendre",
+    "Parce que les acheteurs sont de plus en plus nombreux",
+    "Parce qu'on construit moins de maisons",
+    "Parce que les familles déménagent surtout en automne"
+   ],
+   "a": 0,
+   "ev": [
+    1
+   ],
+   "why": [
+    "'Les propriétaires qui ne sont pas pressés' take the house off the market.",
+    "Sales went down by 9 %, and buyers wait.",
+    "Building is not mentioned.",
+    "They will move in spring."
+   ]
+  },
+  {
+   "id": "M5-L-024",
+   "lvl": "B2",
+   "acc": "fr",
+   "tag": "inference",
+   "lines": [
+    [
+     "A",
+     "Vous donnez des cours de natation à des adultes qui ont peur de l'eau. Par quoi commencez-vous ?"
+    ],
+    [
+     "B",
+     "Par ne pas nager ! Pendant les deux premières séances, on reste assis au bord, les pieds dans l'eau, et on parle."
+    ],
+    [
+     "B",
+     "Les gens croient que leur problème est physique. En réalité, ils ont presque tous un souvenir précis : un cousin qui les a poussés, une vague, un professeur trop pressé."
+    ],
+    [
+     "A",
+     "Et ensuite ?"
+    ],
+    [
+     "B",
+     "Ensuite, je leur demande de m'apprendre quelque chose qu'ils savent bien faire. Quand on a repris confiance, mettre la tête sous l'eau devient beaucoup moins impressionnant."
+    ]
+   ],
+   "q": "Selon B, d'où vient la peur de l'eau ?",
+   "ch": [
+    "D'une maladie de l'enfance",
+    "D'un manque de force dans les bras et les jambes",
+    "De cours commencés trop tard dans la vie",
+    "D'une mauvaise expérience"
+   ],
+   "a": 3,
+   "ev": [
+    2
+   ],
+   "why": [
+    "Illness is not mentioned.",
+    "That is what people believe: 'leur problème est physique'.",
+    "Age is not given as a cause.",
+    "'Un souvenir précis : un cousin qui les a poussés, une vague.'"
+   ]
+  },
+  {
+   "id": "M5-L-025",
+   "lvl": "B2",
+   "acc": "mix",
+   "tag": "detail",
+   "lines": [
+    [
+     "A",
+     "Votre supermarché retire la moitié de ses caisses automatiques. C'est un retour en arrière ?"
+    ],
+    [
+     "B",
+     "Non, c'est un calcul. On pensait économiser des salaires. Mais il fallait un employé pour aider les clients, un autre pour surveiller, et les vols ont doublé."
+    ],
+    [
+     "A",
+     "Et les clients, qu'en pensent-ils ?"
+    ],
+    [
+     "B",
+     "Ils sont partagés. Ceux qui achètent trois articles adorent la machine. Ceux qui ont un chariot plein et deux enfants la détestent."
+    ],
+    [
+     "B",
+     "On garde donc des machines pour les petits paniers, et on rend les caissières aux autres."
+    ]
+   ],
+   "q": "Pourquoi le supermarché retire-t-il des machines ?",
+   "ch": [
+    "Elles prenaient trop de place dans le magasin.",
+    "Elles ne faisaient pas économiser d'argent.",
+    "Tous les clients refusaient de les utiliser.",
+    "Elles tombaient souvent en panne."
+   ],
+   "a": 1,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Space is not mentioned.",
+    "Two employees to help and to watch, and twice as many thefts.",
+    "Clients are 'partagés': some love them.",
+    "Breakdowns are not mentioned."
+   ]
+  },
+  {
+   "id": "M5-L-026",
+   "lvl": "B2",
+   "acc": "fr",
+   "tag": "gist",
+   "lines": [
+    [
+     "N",
+     "On installe des ruches sur les toits pour sauver les abeilles. L'intention est bonne, mais une chercheuse de Guelph nous met en garde."
+    ],
+    [
+     "N",
+     "L'abeille qui fait le miel n'est pas en danger : elle est élevée, comme une vache ou une poule. Celles qui disparaissent, ce sont les abeilles sauvages, qui vivent souvent seules et ne donnent pas de miel."
+    ],
+    [
+     "N",
+     "Or, quand on ajoute vingt ruches dans un quartier, on ajoute près d'un million de concurrentes pour les mêmes fleurs."
+    ],
+    [
+     "N",
+     "Son conseil ? Plutôt qu'une ruche, plantez des fleurs et laissez un coin de terre nue, car beaucoup d'espèces sauvages font leur nid dans le sol."
+    ]
+   ],
+   "q": "Que recommande la chercheuse ?",
+   "ch": [
+    "D'élever des abeilles sauvages pour leur miel",
+    "De couvrir la terre nue des jardins",
+    "De semer des fleurs plutôt que d'installer des ruches",
+    "De mettre des ruches sur tous les toits de la ville"
+   ],
+   "a": 2,
+   "ev": [
+    3
+   ],
+   "why": [
+    "Wild bees make no honey.",
+    "Opposite: leave some bare ground.",
+    "'Plutôt qu'une ruche, plantez des fleurs.'",
+    "More hives means more competition for the same flowers."
+   ]
+  },
+  {
+   "id": "M5-L-027",
+   "lvl": "B2",
+   "acc": "qc",
+   "tag": "inference",
+   "lines": [
+    [
+     "A",
+     "Ta mère vient s'installer chez vous ?"
+    ],
+    [
+     "B",
+     "Oui, au sous-sol, en mars. Tout le monde me demande si je suis sûr de moi."
+    ],
+    [
+     "A",
+     "Et tu l'es ?"
+    ],
+    [
+     "B",
+     "Ce n'est pas elle qui m'inquiète, c'est nous. Elle a vécu seule pendant vingt ans, elle est parfaitement organisée. Nous, on mange à n'importe quelle heure et on perd nos clés deux fois par semaine."
+    ],
+    [
+     "A",
+     "Elle va vous éduquer !"
+    ],
+    [
+     "B",
+     "C'est exactement ce que craint ma fille. Moi, je me dis qu'un peu d'ordre ne nous ferait pas de mal."
+    ]
+   ],
+   "q": "Qu'est-ce qui inquiète B ?",
+   "ch": [
+    "La santé de sa mère",
+    "Le caractère difficile de sa mère",
+    "Le désordre de sa propre famille",
+    "Le manque de place au sous-sol"
+   ],
+   "a": 2,
+   "ev": [
+    3
+   ],
+   "why": [
+    "Her health is not mentioned.",
+    "'Ce n'est pas elle qui m'inquiète.'",
+    "'C'est nous': meals at any hour and lost keys.",
+    "The basement is where she will live, not a problem."
+   ]
+  },
+  {
+   "id": "M5-L-028",
+   "lvl": "B2",
+   "acc": "fr",
+   "tag": "detail",
+   "lines": [
+    [
+     "N",
+     "Dans un village du Nunavik, une serre fonctionne toute l'année, dans deux conteneurs. On y fait pousser des laitues, des fraises et des herbes."
+    ],
+    [
+     "N",
+     "Au départ, les responsables voulaient surtout faire baisser les prix à l'épicerie. De ce côté-là, la différence reste faible, car l'électricité coûte cher."
+    ],
+    [
+     "N",
+     "Le vrai succès est ailleurs : douze jeunes y ont trouvé un premier emploi, et l'école a créé un cours autour de la serre."
+    ],
+    [
+     "N",
+     "« On est venus pour les légumes, dit la gérante, on est restés pour les jeunes. »"
+    ]
+   ],
+   "q": "Quel est le principal résultat du projet ?",
+   "ch": [
+    "Il a fait baisser le prix des légumes.",
+    "Il fournit de l'électricité à tout le village.",
+    "Il permet de vendre des fraises dans le Sud.",
+    "Il profite surtout aux jeunes."
+   ],
+   "a": 3,
+   "ev": [
+    2,
+    3
+   ],
+   "why": [
+    "That was the aim, but 'la différence reste faible'.",
+    "Electricity is expensive, the project uses it.",
+    "Nobody sells to the South.",
+    "A first job for twelve of them and a course at school."
+   ]
+  },
+  {
+   "id": "M5-L-029",
+   "lvl": "B2",
+   "acc": "mix",
+   "tag": "inference",
+   "lines": [
+    [
+     "N",
+     "Ma chronique de ce matin porte sur les listes. Listes de courses, listes de tâches, listes de résolutions."
+    ],
+    [
+     "N",
+     "J'en faisais tellement que j'y inscrivais des choses déjà faites, rien que pour le plaisir de les rayer. Ma journée entrait dans un carré de papier, et moi, j'étais toujours en retard sur mon carré."
+    ],
+    [
+     "N",
+     "En janvier, j'ai essayé autre chose. Le soir, j'écris ce que j'ai fait, pas ce qu'il me reste à faire. C'est fou ce qu'on accomplit sans l'avoir prévu."
+    ],
+    [
+     "N",
+     "Je ne suis pas devenue plus efficace. Je suis seulement de meilleure humeur, et mes collègues m'en remercient."
+    ]
+   ],
+   "q": "Qu'est-ce que la nouvelle méthode a changé ?",
+   "ch": [
+    "Elle a arrêté d'écrire le soir.",
+    "Elle se sent mieux.",
+    "Elle n'oublie plus rien au magasin.",
+    "Elle finit enfin toutes ses tâches à temps."
+   ],
+   "a": 1,
+   "ev": [
+    3
+   ],
+   "why": [
+    "She writes in the evening now.",
+    "'Je suis seulement de meilleure humeur.'",
+    "Shopping lists are only an example.",
+    "Opposite: 'je ne suis pas devenue plus efficace'."
+   ]
+  },
+  {
+   "id": "M5-L-030",
+   "lvl": "C1",
+   "acc": "qc",
+   "tag": "gist",
+   "lines": [
+    [
+     "A",
+     "Votre livre raconte l'histoire du déneigement à Montréal. Drôle de sujet, non ?"
+    ],
+    [
+     "B",
+     "C'est ce que mon éditeur m'a dit ! Pourtant, la façon dont une ville traite la neige montre à qui elle appartient."
+    ],
+    [
+     "B",
+     "Jusqu'au début du vingtième siècle, on tassait la neige pour que les traîneaux glissent. L'hiver, la rue devenait plus lente, plus douce, presque un terrain de jeu."
+    ],
+    [
+     "B",
+     "Quand l'automobile arrive, la neige change de statut : elle devient un déchet qu'il faut enlever. On dégage la chaussée, et où met-on la neige ? Sur les trottoirs."
+    ],
+    [
+     "A",
+     "Donc, chez les piétons."
+    ],
+    [
+     "B",
+     "Exactement. Et cent ans plus tard, quand une ville décide de déneiger les trottoirs en premier, on parle d'innovation. C'est surtout une vieille question à laquelle on répond enfin autrement."
+    ]
+   ],
+   "q": "Que montre, selon B, l'histoire du déneigement ?",
+   "ch": [
+    "Que les traîneaux allaient plus vite que les premières voitures",
+    "Quels usagers de la rue passent avant les autres",
+    "Que les villes ont toujours manqué d'argent en hiver",
+    "Que les hivers étaient beaucoup plus doux autrefois"
+   ],
+   "a": 1,
+   "ev": [
+    1,
+    3
+   ],
+   "why": [
+    "The street was slower with sleighs.",
+    "'À qui elle appartient': first the sleighs, then the cars, and the snow goes to those on foot.",
+    "Money is not mentioned.",
+    "The street was 'plus douce', gentler. That is not the weather."
+   ]
+  },
+  {
+   "id": "M5-L-031",
+   "lvl": "C1",
+   "acc": "fr",
+   "tag": "gist",
+   "lines": [
+    [
+     "N",
+     "On nous conseille sans cesse de sortir de notre zone de confort. Permettez-moi de défendre, pour une fois, le confort."
+    ],
+    [
+     "N",
+     "J'ai entraîné des gymnastes pendant vingt ans. Les plus audacieuses n'étaient pas celles que l'on poussait sans arrêt ; c'étaient celles qui savaient exactement où se trouvait le tapis."
+    ],
+    [
+     "N",
+     "Un enfant s'éloigne de ses parents dans un parc parce qu'il peut se retourner et les voir. Retirez les parents : il ne devient pas courageux, il s'assoit et il pleure."
+    ],
+    [
+     "N",
+     "On confond le risque et l'insécurité. Le premier nous fait grandir, à condition que la seconde ne nous occupe pas tout entiers."
+    ],
+    [
+     "N",
+     "Alors, avant de demander à vos équipes d'oser, demandez-vous qui, chez vous, tient le tapis."
+    ]
+   ],
+   "q": "Quelle idée l'oratrice défend-elle ?",
+   "ch": [
+    "Il faut pousser sans arrêt ceux qui hésitent.",
+    "Les enfants doivent apprendre seuls à être courageux.",
+    "Le confort empêche les équipes de progresser.",
+    "On ose davantage quand on se sent en sécurité."
+   ],
+   "a": 3,
+   "ev": [
+    1,
+    2
+   ],
+   "why": [
+    "Opposite: the boldest were not the ones who were pushed.",
+    "Without the parents the child sits down and cries.",
+    "That is the usual advice, and she argues against it.",
+    "The mat and the parents make people brave."
+   ]
+  },
+  {
+   "id": "M5-L-032",
+   "lvl": "C1",
+   "acc": "mix",
+   "tag": "inference",
+   "lines": [
+    [
+     "A",
+     "Vous êtes médiatrice depuis douze ans. Quel est le conflit le plus fréquent entre voisins ?"
+    ],
+    [
+     "B",
+     "Officiellement, le bruit. On vient me voir pour une perceuse, un chien, un piano."
+    ],
+    [
+     "B",
+     "Mais quand je demande depuis quand cela dérange, on me répond presque toujours par une autre histoire : une fête où l'on n'a pas été invité, un bonjour resté sans réponse."
+    ],
+    [
+     "A",
+     "Le bruit serait donc un prétexte ?"
+    ],
+    [
+     "B",
+     "Je ne dirais pas cela, il est bien réel. Disons qu'on supporte très bien le piano de quelqu'un qu'on aime. Quand la relation se dégrade, l'oreille devient plus fine."
+    ],
+    [
+     "A",
+     "Et votre rôle, alors ?"
+    ],
+    [
+     "B",
+     "Pas de faire baisser le son. Plutôt de faire en sorte que les gens se saluent de nouveau. Le volume baisse tout seul."
+    ]
+   ],
+   "q": "Comment B explique-t-elle ces conflits ?",
+   "ch": [
+    "Les voisins inventent des bruits qui n'existent pas.",
+    "Plus personne ne supporte la musique des autres.",
+    "Le bruit gêne surtout quand on ne s'entend plus.",
+    "Les immeubles récents sont mal isolés."
+   ],
+   "a": 2,
+   "ev": [
+    4
+   ],
+   "why": [
+    "'Il est bien réel.'",
+    "We accept 'le piano de quelqu'un qu'on aime'.",
+    "'Quand la relation se dégrade, l'oreille devient plus fine.' 'S'entendre' here = get along.",
+    "Buildings are not mentioned."
+   ]
+  },
+  {
+   "id": "M5-L-033",
+   "lvl": "C1",
+   "acc": "fr",
+   "tag": "inference",
+   "lines": [
+    [
+     "A",
+     "Faut-il encore enseigner l'écriture attachée ?"
+    ],
+    [
+     "B",
+     "Si l'on pense à l'utilité immédiate, non : les élèves écriront surtout au clavier."
+    ],
+    [
+     "B",
+     "Mais plusieurs recherches suggèrent que former les lettres à la main aide à les reconnaître, et donc à lire. C'est un argument sérieux."
+    ],
+    [
+     "A",
+     "Vous êtes donc pour."
+    ],
+    [
+     "B",
+     "Attendez. Ces recherches comparent la main et le clavier, pas l'écriture attachée et les lettres détachées. Sur ce point précis, les résultats sont maigres."
+    ],
+    [
+     "B",
+     "On défend souvent l'écriture attachée au nom de la science, alors qu'on y tient pour d'autres raisons : lire les lettres de sa grand-mère, avoir une belle signature. Ce sont de bonnes raisons. Simplement, ce ne sont pas les mêmes."
+    ]
+   ],
+   "q": "Quelle nuance B apporte-t-elle ?",
+   "ch": [
+    "Le clavier aide les enfants à mieux reconnaître les lettres.",
+    "La science parle de la main, pas de l'écriture attachée.",
+    "Les raisons familiales sont moins bonnes que les autres.",
+    "L'école devrait abandonner toute écriture à la main."
+   ],
+   "a": 1,
+   "ev": [
+    4
+   ],
+   "why": [
+    "It is writing by hand that helps.",
+    "'Ces recherches comparent la main et le clavier.' On joined letters 'les résultats sont maigres'.",
+    "'Ce sont de bonnes raisons', only different ones.",
+    "She calls the argument for the hand 'sérieux'."
+   ]
+  },
+  {
+   "id": "M5-L-034",
+   "lvl": "C1",
+   "acc": "qc",
+   "tag": "detail",
+   "lines": [
+    [
+     "N",
+     "Dans les années soixante-dix, les collines autour de Sudbury, en Ontario, étaient presque nues. La fumée des usines de nickel avait brûlé les plantes et rendu le sol acide."
+    ],
+    [
+     "N",
+     "On attendait des spécialistes qu'ils trouvent un arbre capable de résister. Ils ont fait l'inverse : ils ont soigné la terre, en y répandant de la chaux, souvent à la main, avec des étudiants et des travailleurs sans emploi."
+    ],
+    [
+     "N",
+     "L'herbe est revenue, puis les bouleaux, sans qu'on les plante. Depuis, des millions d'arbres ont été mis en terre."
+    ],
+    [
+     "N",
+     "La ville reçoit aujourd'hui des visiteurs venus du monde entier. On leur répète que la technique est simple. Ce qui l'est moins, c'est de financer pendant plus de quarante ans un projet dont les premiers responsables ne verront jamais l'ombre."
+    ]
+   ],
+   "q": "Selon le reportage, qu'est-ce qui est difficile à imiter ?",
+   "ch": [
+    "Un engagement qui dure des dizaines d'années",
+    "La découverte d'un arbre très résistant",
+    "La technique employée pour soigner le sol",
+    "L'aide apportée par des visiteurs étrangers"
+   ],
+   "a": 0,
+   "ev": [
+    3
+   ],
+   "why": [
+    "Paying for more than forty years for shade that the first people will never see.",
+    "They did the opposite and treated the soil.",
+    "'La technique est simple.'",
+    "Visitors come to look, not to help."
+   ]
+  },
+  {
+   "id": "M5-L-035",
+   "lvl": "C1",
+   "acc": "mix",
+   "tag": "inference",
+   "lines": [
+    [
+     "A",
+     "Et ta formation en gestion du stress ?"
+    ],
+    [
+     "B",
+     "Remarquable. Elle commençait à huit heures, à l'autre bout de la ville, un lundi. J'ai couru pour arriver, et on m'a aussitôt demandé de respirer lentement."
+    ],
+    [
+     "A",
+     "Tu as appris quelque chose, au moins ?"
+    ],
+    [
+     "B",
+     "Que je devais dire non plus souvent. J'ai levé la main pour demander si je pouvais commencer par refuser l'exercice suivant. L'animatrice n'a pas ri."
+    ],
+    [
+     "A",
+     "Tu exagères."
+    ],
+    [
+     "B",
+     "À peine. Le lendemain, j'avais quatre-vingts courriels en retard, dont un de la direction, qui voulait savoir si la formation m'avait été utile. J'ai répondu que oui, énormément. Il était vingt-trois heures."
+    ]
+   ],
+   "q": "Quelle est l'attitude de B envers cette formation ?",
+   "ch": [
+    "Il s'en moque, car elle a ajouté à son stress.",
+    "Il en veut à l'animatrice, qui est arrivée en retard.",
+    "Il regrette de n'avoir pas pu y assister.",
+    "Il en est ravi et la conseille à tous ses collègues."
+   ],
+   "a": 0,
+   "ev": [
+    1,
+    5
+   ],
+   "why": [
+    "He ran to get there, had 80 late e-mails and answered at 11 p.m.",
+    "He is the one who had to run.",
+    "He was there.",
+    "'Remarquable' and 'énormément' are ironic."
+   ]
+  },
+  {
+   "id": "M5-L-036",
+   "lvl": "C2",
+   "acc": "fr",
+   "tag": "gist",
+   "lines": [
+    [
+     "N",
+     "Nous conservons tout. Nos messages, nos photos, nos itinéraires : jamais une génération n'aura laissé autant de traces. On en conclut un peu vite que jamais une génération n'aura été aussi bien connue."
+    ],
+    [
+     "N",
+     "Demandez pourtant à un archiviste ce qu'il redoute. Ce n'est pas le vide, c'est le tas. Une lettre de mille huit cent quarante a survécu parce que quelqu'un, à chaque déménagement, a jugé qu'elle valait la place qu'elle prenait."
+    ],
+    [
+     "N",
+     "Cette chaîne de petits jugements, nous l'avons remplacée par du stockage. Or, garder n'est pas transmettre."
+    ],
+    [
+     "N",
+     "Je crains donc que nos descendants ne nous ignorent, non pas faute de documents, mais faute d'un signe, dans la masse, qui leur dise : ceci, nous y tenions."
+    ],
+    [
+     "N",
+     "Le plus beau service à leur rendre serait peut-être d'apprendre à jeter."
+    ]
+   ],
+   "q": "Quelle est la thèse du conférencier ?",
+   "ch": [
+    "Les archives n'ont plus assez de place pour nos lettres.",
+    "Sans tri, nos traces ne diront rien de nous.",
+    "Nous laissons derrière nous trop peu de documents.",
+    "Il faudrait numériser toutes les lettres anciennes."
+   ],
+   "a": 1,
+   "ev": [
+    2,
+    3
+   ],
+   "why": [
+    "The fear is the pile, not the room for it.",
+    "'Garder n'est pas transmettre': a sign of what mattered is missing.",
+    "Never 'autant de traces'.",
+    "He does not ask for more storage."
+   ]
+  },
+  {
+   "id": "M5-L-037",
+   "lvl": "C2",
+   "acc": "mix",
+   "tag": "inference",
+   "lines": [
+    [
+     "A",
+     "On dit de votre roman qu'il est « nécessaire ». Le compliment vous touche ?"
+    ],
+    [
+     "B",
+     "Il m'effraie. Un médicament est nécessaire, une digue est nécessaire. On les utilise, on ne les aime pas."
+    ],
+    [
+     "A",
+     "On veut dire que le sujet est important."
+    ],
+    [
+     "B",
+     "Justement : le sujet. Quand on loue un livre pour son sujet, on avoue poliment qu'on n'a rien à dire de ses phrases."
+    ],
+    [
+     "B",
+     "Et puis, ce mot dispense de lire. Un livre nécessaire, on l'achète, on l'offre, on approuve qu'il existe. J'aimerais mieux qu'on me dise : je l'ai fini à trois heures du matin et j'ai raté mon train."
+    ],
+    [
+     "A",
+     "Vous préférez donc être inutile ?"
+    ],
+    [
+     "B",
+     "Je préfère être irrésistible. C'est beaucoup plus difficile, et infiniment moins respectable."
+    ]
+   ],
+   "q": "Pourquoi B se méfie-t-elle du mot « nécessaire » ?",
+   "ch": [
+    "Il convient seulement aux livres de médecine.",
+    "Il laisse croire que le sujet est sans importance.",
+    "Il salue le thème et oublie le plaisir de lire.",
+    "Il annonce que le livre se vendra mal."
+   ],
+   "a": 2,
+   "ev": [
+    3,
+    4
+   ],
+   "why": [
+    "Medicine is only a comparison.",
+    "Opposite: it says the subject matters.",
+    "People praise 'le sujet' and have nothing to say about 'ses phrases'.",
+    "People do buy it: 'on l'achète, on l'offre'."
+   ]
+  },
+  {
+   "id": "M5-L-038",
+   "lvl": "C2",
+   "acc": "fr",
+   "tag": "inference",
+   "lines": [
+    [
+     "N",
+     "« Je ne fais que poser la question. » La phrase a l'innocence d'une main tendue. Elle place celui qui la prononce du côté des curieux, et celui qui s'en irrite du côté des dogmatiques."
+    ],
+    [
+     "N",
+     "Or une question n'est pas un espace vide. Demander « pourquoi nous cache-t-on cela ? », c'est avoir déjà répondu deux fois : il y a quelque chose, et on le cache."
+    ],
+    [
+     "N",
+     "Je ne plaide pas pour qu'on interroge moins. Je propose un petit test, emprunté à ma fille de cinq ans."
+    ],
+    [
+     "N",
+     "Quand elle demande pourquoi le ciel est bleu, elle ne sait pas ce qu'on va lui dire, et elle attend."
+    ],
+    [
+     "N",
+     "À quoi reconnaît-on une vraie question ? À ceci : celui qui la pose accepte d'avance que la réponse le déçoive."
+    ]
+   ],
+   "q": "Selon la chroniqueuse, qu'est-ce qu'une vraie question ?",
+   "ch": [
+    "Une question qui révèle ce qu'on nous cache",
+    "Une question à laquelle personne ne sait répondre",
+    "Une question dont on est prêt à entendre la réponse",
+    "Une question que seuls les enfants osent poser"
+   ],
+   "a": 2,
+   "ev": [
+    4
+   ],
+   "why": [
+    "Such a question 'a déjà répondu deux fois'.",
+    "Her daughter gets an answer.",
+    "'Accepte d'avance que la réponse le déçoive.'",
+    "Her daughter is an example, adults can do it too."
+   ]
+  },
+  {
+   "id": "M5-L-039",
+   "lvl": "C2",
+   "acc": "qc",
+   "tag": "inference",
+   "lines": [
+    [
+     "A",
+     "Vous partez après trente ans à la tête de l'orchestre. De quoi êtes-vous le plus fier ?"
+    ],
+    [
+     "B",
+     "D'un soir où je n'ai servi à rien. Nous jouions une symphonie que nous connaissions par cœur, et ma baguette s'est cassée au deuxième mouvement."
+    ],
+    [
+     "B",
+     "J'ai continué de la main, puis j'ai compris que personne ne me regardait. Ils s'écoutaient. J'ai baissé les bras, discrètement, pendant quarante mesures."
+    ],
+    [
+     "A",
+     "Vous avez dû vous sentir de trop !"
+    ],
+    [
+     "B",
+     "Pendant dix mesures, oui, horriblement. Ensuite, j'ai pensé que c'était cela, le métier : travailler trente ans à ce que l'on puisse se passer de vous, et avoir la chance d'être là le jour où cela arrive."
+    ],
+    [
+     "A",
+     "La critique n'en a rien dit ?"
+    ],
+    [
+     "B",
+     "Si. Elle a écrit que, ce soir-là, ma direction était d'une rare autorité."
+    ]
+   ],
+   "q": "Qu'est-ce que B a compris ce soir-là ?",
+   "ch": [
+    "Que la critique suivait très bien ses concerts",
+    "Qu'il avait réussi, puisqu'on jouait sans lui",
+    "Que les musiciens ne le respectaient plus",
+    "Qu'il était temps pour lui de prendre sa retraite"
+   ],
+   "a": 1,
+   "ev": [
+    4
+   ],
+   "why": [
+    "The critic praised his conducting when he did nothing: a joke.",
+    "'Travailler trente ans à ce que l'on puisse se passer de vous.'",
+    "They listened to each other. It is not a lack of respect.",
+    "He leaves now, the evening was earlier."
+   ]
+  }
+ ],
+ "reading": [
+  {
+   "id": "M5-R-001",
+   "lvl": "A1",
+   "kind": "panneau",
+   "tag": "detail",
+   "text": "PISCINE DU PARC\nOuverte du mercredi au dimanche, de 10 h à 18 h\nEnfants : 3 $   Adultes : 6 $\nBonnet de bain obligatoire\nDouches à gauche, après l'entrée",
+   "q": "Que faut-il porter à la piscine ?",
+   "ch": [
+    "Des lunettes",
+    "Un manteau",
+    "Un bonnet de bain",
+    "Des sandales"
+   ],
+   "a": 2,
+   "ev": "Bonnet de bain obligatoire",
+   "why": [
+    "Goggles are not on the sign.",
+    "A coat is not on the sign.",
+    "'Obligatoire' = you must.",
+    "Sandals are not on the sign."
+   ]
+  },
+  {
+   "id": "M5-R-002",
+   "lvl": "A1",
+   "kind": "message",
+   "tag": "detail",
+   "text": "Salut Nadia,\nJe suis chez le médecin avec Lucas. Il a mal à l'oreille. Nous rentrons vers 17 h. Peux-tu acheter du lait et du pain ? Merci !\nMaman",
+   "q": "Que doit faire Nadia ?",
+   "ch": [
+    "Aller chez le médecin",
+    "Préparer le souper",
+    "Téléphoner à Lucas",
+    "Faire des courses"
+   ],
+   "a": 3,
+   "ev": "Peux-tu acheter du lait et du pain ?",
+   "why": [
+    "Her mother is there with Lucas.",
+    "The message does not ask for a meal.",
+    "Lucas is with his mother.",
+    "Milk and bread: 'faire des courses' = go shopping for food."
+   ]
+  },
+  {
+   "id": "M5-R-003",
+   "lvl": "A1",
+   "kind": "annonce",
+   "tag": "detail",
+   "text": "À VENDRE\nTable en bois et quatre chaises\nTrès bon état\n80 $\nÀ prendre chez moi, le soir, après 18 h\nAppelez Martin",
+   "q": "Que doit faire la personne qui achète la table ?",
+   "ch": [
+    "Acheter les chaises ailleurs",
+    "Payer 18 $",
+    "Venir le matin",
+    "Aller chez Martin"
+   ],
+   "a": 3,
+   "ev": "À prendre chez moi",
+   "why": [
+    "The four chairs come with the table.",
+    "It costs 80 $. 18 h is the time.",
+    "'Le soir', in the evening.",
+    "'À prendre chez moi' = come and get it at my place."
+   ]
+  },
+  {
+   "id": "M5-R-004",
+   "lvl": "A1",
+   "kind": "courriel",
+   "tag": "detail",
+   "text": "Bonjour à tous,\nMardi, le cours de français n'est pas dans la salle 12. Il est dans la salle 4, au premier étage. L'heure ne change pas : 9 h 30.\nÀ mardi !\nMme Roy",
+   "q": "Qu'est-ce qui est différent, mardi ?",
+   "ch": [
+    "Le jour",
+    "La professeure",
+    "La salle",
+    "L'heure"
+   ],
+   "a": 2,
+   "ev": "Il est dans la salle 4",
+   "why": [
+    "The course is on Tuesday.",
+    "Mme Roy writes and says 'à mardi'.",
+    "Room 4, not room 12.",
+    "'L'heure ne change pas.'"
+   ]
+  },
+  {
+   "id": "M5-R-005",
+   "lvl": "A2",
+   "kind": "avis",
+   "tag": "inference",
+   "text": "AVIS AUX LOCATAIRES\nLe jeudi 12 mars, il n'y aura pas d'eau chaude entre 8 h et 14 h. Un plombier va changer le chauffe-eau, au sous-sol. L'eau froide fonctionnera normalement. Merci de ne pas utiliser la laveuse pendant cette période. Après 14 h, si vous avez un problème, appelez le concierge.",
+   "q": "Que peut-on faire le 12 mars, à 10 h ?",
+   "ch": [
+    "Parler au plombier au téléphone",
+    "Boire l'eau du robinet",
+    "Prendre une douche chaude",
+    "Faire une lessive"
+   ],
+   "a": 1,
+   "ev": "L'eau froide fonctionnera normalement.",
+   "why": [
+    "You call the caretaker, after 14 h.",
+    "There is cold water, so you can drink from the tap.",
+    "No hot water until 14 h.",
+    "Please do not use 'la laveuse', the washing machine."
+   ]
+  },
+  {
+   "id": "M5-R-006",
+   "lvl": "A2",
+   "kind": "courriel",
+   "tag": "detail",
+   "text": "Bonjour Samir,\nMerci pour ton message. La chambre est encore libre. Elle est petite, mais il y a un grand lit, un bureau et une fenêtre sur le jardin. Nous sommes deux dans l'appartement et nous ne fumons pas. Tu peux venir la voir samedi matin. Dimanche, nous travaillons tous les deux.\nÀ bientôt,\nClara",
+   "q": "Que sait-on de la chambre ?",
+   "ch": [
+    "Elle donne sur le jardin.",
+    "Elle est déjà louée.",
+    "Elle est très grande.",
+    "Elle n'a pas de meubles."
+   ],
+   "a": 0,
+   "ev": "une fenêtre sur le jardin",
+   "why": [
+    "The window is 'sur le jardin'.",
+    "'Encore libre' = still free.",
+    "'Elle est petite.' Only the bed is big.",
+    "There is a bed and a desk."
+   ]
+  },
+  {
+   "id": "M5-R-007",
+   "lvl": "A2",
+   "kind": "consignes",
+   "tag": "detail",
+   "text": "DU BASILIC À LA MAISON\nPosez le pot près d'une fenêtre, mais pas au-dessus d'un radiateur. Arrosez un peu chaque matin, jamais le soir. Quand la plante a six feuilles, coupez le haut : elle deviendra plus large. En été, vous pouvez la mettre sur le balcon. Rentrez-la quand les nuits sont fraîches.",
+   "q": "Pourquoi faut-il couper le haut de la plante ?",
+   "ch": [
+    "Pour la mettre sur le balcon",
+    "Parce que les nuits sont froides",
+    "Pour qu'elle demande moins d'eau",
+    "Pour qu'elle devienne plus large"
+   ],
+   "a": 3,
+   "ev": "coupez le haut : elle deviendra plus large",
+   "why": [
+    "The balcony is for summer.",
+    "Then you bring it inside, you do not cut it.",
+    "Water is a little every morning.",
+    "'Elle deviendra plus large.'"
+   ]
+  },
+  {
+   "id": "M5-R-008",
+   "lvl": "A2",
+   "kind": "affiche",
+   "tag": "number",
+   "text": "NAVETTE DU MARCHÉ\nNavette gratuite entre le métro et le marché, le samedi et le dimanche.\nPremier départ : 9 h. Dernier retour : 16 h 30.\nLa navette passe toutes les vingt minutes. Les poussettes sont acceptées, les vélos non.\nEn cas de neige, il n'y a pas de navette : prenez l'autobus 55 (3,75 $).",
+   "q": "Quand faut-il payer pour aller au marché ?",
+   "ch": [
+    "Le dimanche",
+    "Avant midi",
+    "Avec une poussette",
+    "Quand il neige"
+   ],
+   "a": 3,
+   "ev": "En cas de neige, il n'y a pas de navette : prenez l'autobus 55 (3,75 $).",
+   "why": [
+    "The shuttle is free on both days.",
+    "The first free one is at 9 h.",
+    "'Les poussettes sont acceptées', free like everyone.",
+    "Then there is only the bus, and it costs 3,75 $."
+   ]
+  },
+  {
+   "id": "M5-R-009",
+   "lvl": "A2",
+   "kind": "lettre",
+   "tag": "inference",
+   "text": "Chers parents,\nNous sommes arrivés à Tadoussac hier soir, après six heures de route. Ce matin, nous avons pris le bateau, mais il y avait trop de brouillard et nous n'avons vu aucune baleine. Les enfants étaient tristes. Demain, nous allons essayer encore une fois. L'hôtel est confortable et on mange très bien.\nBises,\nJulie",
+   "q": "Pourquoi les enfants étaient-ils tristes ?",
+   "ch": [
+    "Ils n'aimaient pas l'hôtel.",
+    "Ils n'ont pas vu de baleines.",
+    "Le bateau n'est pas parti.",
+    "Le voyage en voiture était trop long."
+   ],
+   "a": 1,
+   "ev": "nous n'avons vu aucune baleine",
+   "why": [
+    "'L'hôtel est confortable.'",
+    "Fog, and not one whale.",
+    "They were on the boat.",
+    "Six hours is a fact, not the reason."
+   ]
+  },
+  {
+   "id": "M5-R-010",
+   "lvl": "A2",
+   "kind": "annonce",
+   "tag": "detail",
+   "text": "TROUVÉ\nUn jeune chat gris, avec une patte blanche, attend devant notre porte, rue des Pins, depuis lundi. Il est gentil et il aime les gens, mais il n'a pas de collier. Nous le gardons jusqu'à vendredi. Après, nous devrons le donner au refuge, parce que notre fille est allergique. C'est votre chat ? Apportez une photo.",
+   "q": "Que se passera-t-il si personne ne vient ?",
+   "ch": [
+    "Le chat aura un nouveau collier.",
+    "Le chat ira au refuge.",
+    "La fille gardera le chat.",
+    "Le chat retournera dans la rue."
+   ],
+   "a": 1,
+   "ev": "Après, nous devrons le donner au refuge",
+   "why": [
+    "He has none, and nobody says they will buy one.",
+    "After Friday they have to give him to the shelter.",
+    "She is allergic.",
+    "They give him to the shelter, not back to the street."
+   ]
+  },
+  {
+   "id": "M5-R-011",
+   "lvl": "B1",
+   "kind": "courriel",
+   "tag": "detail",
+   "text": "Objet : entraînements d'automne\n\nBonjour à toutes et à tous,\n\nLa saison d'automne commence le 8 septembre. Comme l'an dernier, les entraînements auront lieu le mardi et le jeudi. Par contre, nous ne pourrons plus utiliser le terrain de l'école, car la ville y installe de nouveaux éclairages. Jusqu'à la fin d'octobre, nous jouerons donc au parc Laurier, où le terrain est plus petit. Pour cette raison, le groupe sera divisé en deux : les débutants à 18 h, les autres à 19 h 15.\n\nSi cet horaire vous pose un problème, écrivez-moi avant vendredi et nous chercherons une solution. Apportez une lampe pour le retour : le chemin du parc est sombre.\n\nKarima, responsable du club",
+   "q": "Pourquoi y aura-t-il deux groupes ?",
+   "ch": [
+    "Parce que plusieurs joueurs arrivent en retard",
+    "Parce que le nouveau terrain est moins grand",
+    "Parce qu'il fait noir plus tôt en automne",
+    "Parce que les débutants jouent un autre jour"
+   ],
+   "a": 1,
+   "ev": "où le terrain est plus petit. Pour cette raison, le groupe sera divisé en deux",
+   "why": [
+    "Nobody talks about being late.",
+    "'Plus petit. Pour cette raison…'",
+    "The lamp is for the dark path. It is not the reason for two groups.",
+    "Same days, another hour."
+   ]
+  },
+  {
+   "id": "M5-R-012",
+   "lvl": "B1",
+   "kind": "témoignage",
+   "tag": "inference",
+   "text": "J'AI APPRIS À CONDUIRE À 42 ANS\n\nDans mon pays, je n'avais jamais eu besoin de voiture. En arrivant à Sherbrooke, j'ai pensé que ce serait pareil. Puis j'ai trouvé un emploi à vingt kilomètres de chez moi, avec un seul autobus par jour. J'ai pris mes premières leçons en novembre, sous la neige ! Mon moniteur disait que c'était une chance : si on sait freiner sur la glace, le reste paraît simple. J'ai raté l'examen deux fois, à cause du stationnement. La troisième fois, l'examinatrice m'a serré la main.\n\nAujourd'hui, je conduis tous les jours. Pourtant, ce qui me fait le plus plaisir, ce n'est pas d'aller au travail. C'est d'emmener ma mère où elle veut, le dimanche.\n\nFarida",
+   "q": "Pourquoi Farida a-t-elle appris à conduire ?",
+   "ch": [
+    "Pour emmener sa mère chez le médecin",
+    "Pour pouvoir se rendre à son travail",
+    "Parce que la ville n'avait plus d'autobus",
+    "Parce qu'elle voulait devenir monitrice"
+   ],
+   "a": 1,
+   "ev": "j'ai trouvé un emploi à vingt kilomètres de chez moi, avec un seul autobus par jour",
+   "why": [
+    "Driving her mother on Sundays is what she likes most today. It is not why she started.",
+    "The job is 20 km away, with one bus a day.",
+    "There is one bus a day.",
+    "The instructor is another person."
+   ]
+  },
+  {
+   "id": "M5-R-013",
+   "lvl": "B1",
+   "kind": "article",
+   "tag": "detail",
+   "text": "DES MANTEAUX À LOUER\n\nÀ Winnipeg, une boutique pas comme les autres loue des manteaux, des bottes et des tuques. L'idée vient de deux étudiantes qui avaient vu des familles arriver en janvier avec des vestes d'été. « Un bon manteau coûte cher, et les enfants grandissent vite », expliquent-elles. Pour vingt dollars par personne, on garde les vêtements jusqu'en avril, puis on les rapporte. Ils sont lavés, réparés et prêtés à d'autres l'hiver suivant.\n\nLa boutique n'accepte plus les dons de vêtements : elle manque déjà de place. Elle cherche plutôt des bénévoles qui savent coudre, car il suffit d'une fermeture éclair brisée pour qu'un manteau ne serve plus à rien.",
+   "q": "De quoi la boutique a-t-elle besoin ?",
+   "ch": [
+    "D'étudiantes pour s'occuper de la caisse",
+    "D'argent pour laver les vêtements au printemps",
+    "De personnes capables de réparer les vêtements",
+    "De manteaux et de bottes pour les enfants"
+   ],
+   "a": 2,
+   "ev": "Elle cherche plutôt des bénévoles qui savent coudre",
+   "why": [
+    "Two students had the idea, that is all.",
+    "Each person pays 20 $. Nobody asks for money.",
+    "'Coudre' = to sew, to repair a broken zip.",
+    "She does not take clothes any more, there is no room."
+   ]
+  },
+  {
+   "id": "M5-R-014",
+   "lvl": "B1",
+   "kind": "règlement",
+   "tag": "detail",
+   "text": "JARDIN COMMUNAUTAIRE DES ÉRABLES\n\nChaque jardinier reçoit un carré de terre pour la saison, de mai à octobre. Il doit le nettoyer avant le 31 octobre, sinon il ne pourra pas s'inscrire l'année suivante.\n\nOn peut arroser avant 9 h et après 18 h. Les produits chimiques sont interdits. Les chiens doivent rester de l'autre côté de la clôture.\n\nSi vous partez plus de deux semaines en été, demandez à un voisin de s'occuper de votre carré et prévenez le comité. Un carré abandonné pendant un mois est donné à la personne suivante sur la liste d'attente.\n\nChaque jardinier donne aussi trois heures de son temps pour l'entretien des allées.",
+   "q": "Dans quel cas ne peut-on pas s'inscrire l'année suivante ?",
+   "ch": [
+    "Si on vient avec un chien",
+    "Si on part trois semaines en vacances",
+    "Si on ne nettoie pas son carré à temps",
+    "Si on arrose son carré à midi"
+   ],
+   "a": 2,
+   "ev": "Il doit le nettoyer avant le 31 octobre, sinon il ne pourra pas s'inscrire l'année suivante.",
+   "why": [
+    "The dog stays outside the fence, nothing more.",
+    "You ask a neighbour and tell the committee.",
+    "'Avant le 31 octobre, sinon…'",
+    "It is not allowed at noon, but the text says nothing about next year."
+   ]
+  },
+  {
+   "id": "M5-R-015",
+   "lvl": "B1",
+   "kind": "critique",
+   "tag": "gist",
+   "text": "CHEZ ODILE, RUE DU PORT\n\nNous avions réservé pour 19 h, mais nous avons attendu quarante minutes, debout, près de la porte. Le serveur s'est excusé : deux cuisiniers étaient malades. J'étais prêt à partir. Heureusement, nous sommes restés ! La soupe aux pois était parfaite et le poisson, très frais, avait ce goût de fumée que ma mère cherche partout depuis qu'elle a quitté la Gaspésie. Les portions sont petites, mais les prix aussi.\n\nUn conseil : évitez le vendredi et le samedi, quand la salle est si bruyante qu'on s'entend à peine. De notre côté, nous avons déjà réservé pour un mardi midi.",
+   "q": "Que pense l'auteur de ce restaurant ?",
+   "ch": [
+    "Le service est si lent qu'il n'y retournera pas.",
+    "Les prix sont trop élevés pour de si petites portions.",
+    "On y mange assez bien pour revenir, mais un jour plus calme.",
+    "Le poisson est moins bon qu'en Gaspésie."
+   ],
+   "a": 2,
+   "ev": "nous avons déjà réservé pour un mardi midi",
+   "why": [
+    "He was ready to leave, but he stayed and is coming back.",
+    "Small portions, 'mais les prix aussi': cheap.",
+    "He has already booked again, for a quiet Tuesday.",
+    "It has the taste his mother looks for everywhere."
+   ]
+  },
+  {
+   "id": "M5-R-016",
+   "lvl": "B1",
+   "kind": "lettre",
+   "tag": "gist",
+   "text": "Madame, Monsieur,\n\nLe 3 mars, j'ai demandé le transfert de ma ligne internet à ma nouvelle adresse. Votre technicien est venu le 6, comme prévu, et tout fonctionne bien.\n\nCependant, ma facture de mars comporte deux abonnements : un pour mon ancien logement et un pour le nouveau. J'ai appelé votre service deux fois. On m'a promis de corriger l'erreur, mais la facture d'avril est identique.\n\nJe vous prie donc de me rembourser les deux montants payés en trop, soit 118 $, et de me confirmer par écrit que l'ancien abonnement est fermé. Vous trouverez ci-joint une copie des deux factures.\n\nJe vous remercie de votre attention.\n\nPaul Lavoie",
+   "q": "Quel est le problème de Paul Lavoie ?",
+   "ch": [
+    "Le technicien n'est jamais venu chez lui.",
+    "Sa nouvelle connexion ne fonctionne pas.",
+    "L'entreprise lui a remboursé un mauvais montant.",
+    "Il paie encore pour son ancienne adresse."
+   ],
+   "a": 3,
+   "ev": "ma facture de mars comporte deux abonnements : un pour mon ancien logement et un pour le nouveau",
+   "why": [
+    "He came on the 6th, 'comme prévu'.",
+    "'Tout fonctionne bien.'",
+    "They have paid nothing back yet, he asks for it.",
+    "Two subscriptions, one for the old home."
+   ]
+  },
+  {
+   "id": "M5-R-017",
+   "lvl": "B1",
+   "kind": "article",
+   "tag": "inference",
+   "text": "UNE ÉCOLE DE MUSIQUE SUR LA ROUTE\n\nDepuis l'automne, un vieil autobus scolaire s'arrête chaque semaine dans six villages du Témiscamingue. À l'intérieur, il n'y a plus de bancs, mais deux pianos, une batterie et des guitares. Le professeur, Luc Gauthier, enseignait autrefois en ville. « Des parents faisaient une heure de route pour trente minutes de cours, dit-il. Beaucoup abandonnaient en hiver. » Maintenant, c'est lui qui roule. Les élèves paient le même prix qu'en ville ; les villages paient l'essence.\n\nAu début, il pensait n'avoir que des enfants. Il a vite remarqué que les grands-parents restaient sur le trottoir pour écouter. Un groupe d'adultes répète maintenant le jeudi soir.",
+   "q": "Qu'est-ce qui a surpris Luc Gauthier ?",
+   "ch": [
+    "La taille de l'autobus scolaire",
+    "Le prix de l'essence dans la région",
+    "Le grand nombre d'abandons en hiver",
+    "L'intérêt des adultes pour la musique"
+   ],
+   "a": 3,
+   "ev": "Au début, il pensait n'avoir que des enfants.",
+   "why": [
+    "The size is not mentioned.",
+    "The villages pay for it, he does not comment.",
+    "He knew that from his work in the city.",
+    "He expected only children, and now adults practise on Thursdays."
+   ]
+  },
+  {
+   "id": "M5-R-018",
+   "lvl": "B1",
+   "kind": "consignes",
+   "tag": "detail",
+   "text": "CONSIGNES AU PERSONNEL EN CAS DE TEMPÊTE\n\nLa décision de fermer les bureaux est prise avant 6 h 30. Elle est publiée sur le site et envoyée par texto. N'appelez pas la réception : la ligne doit rester libre pour les clients.\n\nSi les bureaux sont ouverts mais que votre route est dangereuse, restez chez vous et écrivez à votre responsable avant 8 h. Vous pourrez travailler à distance ou reprendre vos heures plus tard.\n\nSi la tempête commence pendant la journée, personne ne doit partir sans prévenir : nous devons savoir qui est encore dans le bâtiment.\n\nLes employés qui travaillent toujours à distance ne sont pas touchés par une fermeture.",
+   "q": "Que faire si le bureau est ouvert, mais que la route est dangereuse ?",
+   "ch": [
+    "Téléphoner à la réception avant 6 h 30",
+    "Prévenir son responsable et rester à la maison",
+    "Venir plus tard, sans avertir personne",
+    "Attendre un texto de la direction"
+   ],
+   "a": 1,
+   "ev": "restez chez vous et écrivez à votre responsable avant 8 h",
+   "why": [
+    "'N'appelez pas la réception.'",
+    "'Restez chez vous et écrivez à votre responsable.'",
+    "You must write before 8 h.",
+    "The text message is for a closed office."
+   ]
+  },
+  {
+   "id": "M5-R-019",
+   "lvl": "B1",
+   "kind": "forum",
+   "tag": "gist",
+   "text": "VIVRE SANS TÉLÉPHONE INTELLIGENT, VOUS AVEZ ESSAYÉ ?\n\nLéo : J'ai revendu le mien il y a six mois et j'ai acheté un modèle tout simple. Je lis davantage et je dors mieux. Le seul ennui, c'est ma banque, qui m'oblige à passer par son application.\n\nMyriam : J'ai essayé pendant un mois. Mes amis organisent tout dans un groupe de messages, alors je ratais les soirées. J'ai repris mon ancien appareil, mais je le laisse dans la cuisine la nuit. C'est un bon compromis.\n\nHugo : Pour ma part, je n'en vois pas l'intérêt. Ce n'est pas l'appareil qui pose problème, c'est ce qu'on en fait. J'ai supprimé trois applications, et cela m'a suffi.",
+   "q": "Sur quoi Myriam et Hugo sont-ils d'accord ?",
+   "ch": [
+    "Un téléphone simple aide à mieux dormir.",
+    "Les banques demandent trop d'applications.",
+    "On peut garder son téléphone et s'en servir moins.",
+    "Les amis comprennent toujours ce choix."
+   ],
+   "a": 2,
+   "ev": "Ce n'est pas l'appareil qui pose problème, c'est ce qu'on en fait.",
+   "why": [
+    "Léo says that.",
+    "The bank is Léo's problem.",
+    "Myriam leaves hers in the kitchen at night, Hugo removed three apps.",
+    "Myriam missed evenings with her friends."
+   ]
+  },
+  {
+   "id": "M5-R-020",
+   "lvl": "B2",
+   "kind": "article",
+   "tag": "inference",
+   "text": "UN RESTAURANT SANS POURBOIRE\n\nIl y a deux ans, la propriétaire d'un petit restaurant de Halifax a supprimé les pourboires. Elle a augmenté ses prix de dix-huit pour cent et partagé cette somme entre tous les employés, y compris ceux de la cuisine. « Un plongeur travaille aussi fort qu'un serveur, mais personne ne lui laisse un billet sur la table », explique-t-elle.\n\nLes premières semaines ont été difficiles. Deux serveurs, qui gagnaient davantage avec l'ancien système, sont partis. Des clients, en lisant la carte, faisaient demi-tour sans voir la note qui expliquait le changement. Aujourd'hui, la salle est de nouveau pleine et la propriétaire n'a plus de mal à trouver des cuisiniers, alors que ses concurrents en cherchent sans cesse.\n\nElle refuse pourtant de présenter son cas comme un modèle. « Mes clients habitent le quartier et ils me connaissent. Dans une rue touristique, où l'on compare les menus en marchant, je ne suis pas sûre que j'aurais tenu trois mois. »",
+   "q": "Pourquoi la propriétaire ne conseille-t-elle pas son système à tout le monde ?",
+   "ch": [
+    "Parce qu'elle doit une partie de son succès à des clients fidèles",
+    "Parce que ses prix restent trop élevés pour le quartier",
+    "Parce que les serveurs finissent toujours par partir",
+    "Parce que les cuisiniers y perdent de l'argent"
+   ],
+   "a": 0,
+   "ev": "Mes clients habitent le quartier et ils me connaissent.",
+   "why": [
+    "People who know her understood. In a tourist street she would not have lasted three months.",
+    "The room is full again.",
+    "Two left at the beginning.",
+    "The money is shared with the kitchen, and cooks are easy to find."
+   ]
+  },
+  {
+   "id": "M5-R-021",
+   "lvl": "B2",
+   "kind": "article",
+   "tag": "gist",
+   "text": "QUAND LA VILLE ÉTEINT\n\nDepuis janvier, la municipalité de Saint-Aubin éteint la moitié de ses lampadaires entre minuit et cinq heures. L'objectif annoncé était de réduire la facture d'électricité. Le résultat est modeste : les nouvelles ampoules consommaient déjà très peu.\n\nEn revanche, l'effet sur les habitants a surpris tout le monde. Une enquête menée par le collège local montre que les résidents des rues sombres disent mieux dormir et se plaignent moins du bruit. Quant à la sécurité, principale crainte exprimée lors des réunions publiques, ni les vols ni les accidents n'ont augmenté.\n\nLe maire se garde cependant de crier victoire. « Un hiver ne suffit pas pour conclure », rappelle-t-il. Plusieurs personnes âgées avouent d'ailleurs ne plus rentrer à pied de leurs soirées de cartes. La ville leur propose une lampe de poche gratuite, une réponse que beaucoup jugent un peu légère.",
+   "q": "Quel est le bilan de cette mesure ?",
+   "ch": [
+    "Elle a des effets qu'on n'attendait pas.",
+    "Elle a rendu les rues plus dangereuses la nuit.",
+    "Elle a permis de faire de grosses économies.",
+    "Elle a convaincu tous les habitants de la ville."
+   ],
+   "a": 0,
+   "ev": "En revanche, l'effet sur les habitants a surpris tout le monde.",
+   "why": [
+    "People sleep better, which was not the aim.",
+    "'Ni les vols ni les accidents n'ont augmenté.'",
+    "'Le résultat est modeste.'",
+    "Some older people do not walk home any more."
+   ]
+  },
+  {
+   "id": "M5-R-022",
+   "lvl": "B2",
+   "kind": "courrier des lecteurs",
+   "tag": "inference",
+   "text": "Votre article du 4 juin salue la décision de remplacer le feu d'artifice par un spectacle de drones. J'y étais. C'était joli, silencieux et, pour tout dire, vite oublié.\n\nJe comprends les arguments : les animaux souffrent du bruit, la fumée pollue, et les pompiers ont mieux à faire. Je ne réclame pas le retour des explosions. Ce qui m'attriste, c'est qu'on ait gardé le spectacle et supprimé la fête. Autrefois, on arrivait à dix-sept heures avec des couvertures et des sandwichs, on gardait une place pour les voisins, on attendait ensemble. Cette année, chacun a filmé vingt minutes d'images parfaites, puis est rentré chez soi.\n\nQu'on me permette donc une suggestion : consacrez la moitié du budget des drones à des tables, à un orchestre et à de la soupe. Le ciel peut rester noir ; c'est sur l'herbe que la fête se passe.\n\nJ. Pelletier",
+   "q": "Que regrette l'auteur de cette lettre ?",
+   "ch": [
+    "Le bruit et les couleurs des anciens feux d'artifice",
+    "Le temps que les gens passaient ensemble",
+    "Le prix beaucoup trop élevé des spectacles",
+    "La pollution causée par les fêtes d'été"
+   ],
+   "a": 1,
+   "ev": "on gardait une place pour les voisins, on attendait ensemble",
+   "why": [
+    "'Je ne réclame pas le retour des explosions.'",
+    "Waiting together, with blankets and sandwiches.",
+    "The budget should be used in another way, not cut.",
+    "That is an argument of the other side."
+   ]
+  },
+  {
+   "id": "M5-R-023",
+   "lvl": "B2",
+   "kind": "article",
+   "tag": "gist",
+   "text": "DIX MILLE PAS, ET APRÈS ?\n\nDix mille pas par jour : le chiffre s'affiche sur les montres et les téléphones comme une loi de la médecine. Son origine est pourtant commerciale. Il vient du nom d'un compteur de pas vendu au Japon dans les années 1960.\n\nFaut-il pour autant l'oublier ? Pas tout à fait. Les chercheurs s'accordent sur un point : plus on bouge, mieux on se porte. Mais les gains les plus importants se font au début. Quelqu'un qui passe de deux mille à quatre mille pas améliore davantage sa santé qu'un sportif qui passe de dix à douze mille.\n\nLe danger d'un objectif élevé, c'est le découragement : à dix-neuf heures, celui qui en est à trois mille se dit que la journée est perdue et reste sur le canapé. « Je demande à mes patients d'oublier le total et de descendre de l'autobus un arrêt plus tôt », raconte une médecin de famille. Rien de spectaculaire. Justement : c'est ce qui ne se remarque pas que l'on continue à faire.",
+   "q": "Selon le texte, quel est le défaut de cet objectif ?",
+   "ch": [
+    "Il a été fixé par des médecins trop prudents.",
+    "Il est trop facile à atteindre pour les sportifs.",
+    "Il fait oublier que bouger est bon pour la santé.",
+    "Il peut décourager ceux qui en sont loin."
+   ],
+   "a": 3,
+   "ev": "Le danger d'un objectif élevé, c'est le découragement",
+   "why": [
+    "It comes from a product name, not from doctors.",
+    "Athletes are only a comparison.",
+    "The text agrees that moving is good.",
+    "At 3,000 steps in the evening you give up and stay on the couch."
+   ]
+  },
+  {
+   "id": "M5-R-024",
+   "lvl": "B2",
+   "kind": "portrait",
+   "tag": "inference",
+   "text": "ENTRE DEUX LANGUES\n\nDepuis onze ans, Amina Diallo est interprète dans un hôpital d'Ottawa. On imagine souvent qu'elle remplace des mots par d'autres mots. « Si c'était cela, un téléphone suffirait », dit-elle en souriant. Son travail commence avant la consultation, dans la salle d'attente, où elle devine les inquiétudes que le patient n'osera pas dire au médecin.\n\nElle n'a pourtant pas le droit de parler à sa place. Sa règle est stricte : traduire tout, même les maladresses, et ne jamais donner son avis. Un jour, une femme a répondu « oui, oui » à toutes les questions. Amina a traduit les « oui », puis a signalé au médecin que, dans la région de cette patiente, on dit oui par politesse. Le médecin a tout repris avec des dessins.\n\n« Je n'ai rien ajouté, j'ai seulement expliqué le mot », précise-t-elle. Entre fidélité et indiscrétion, la limite est mince ; elle la cherche encore chaque jour.",
+   "q": "Que montre l'histoire de la patiente ?",
+   "ch": [
+    "Que des dessins peuvent remplacer les interprètes",
+    "Qu'un mot bien traduit peut tout de même être mal compris",
+    "Que l'interprète décide parfois à la place du médecin",
+    "Que la patiente refusait de répondre aux questions"
+   ],
+   "a": 1,
+   "ev": "on dit oui par politesse",
+   "why": [
+    "The drawings came after her explanation.",
+    "'Oui' was the right word, but here it did not mean yes.",
+    "'Je n'ai rien ajouté.' She may not give her opinion.",
+    "She did answer: 'oui, oui'."
+   ]
+  },
+  {
+   "id": "M5-R-025",
+   "lvl": "B2",
+   "kind": "article",
+   "tag": "detail",
+   "text": "UNE ÉPICERIE À CENT QUARANTE\n\nQuand le propriétaire de l'épicerie de Val-aux-Pins a pris sa retraite, aucun acheteur ne s'est présenté. Cent quarante habitants ont alors mis deux cents dollars chacun et sont devenus propriétaires du magasin.\n\nTrois ans plus tard, les comptes sont équilibrés, mais de justesse. Les prix restent plus hauts qu'au supermarché, à quarante minutes de route, et beaucoup de membres continuent d'y faire leurs grosses courses. « On ne peut pas leur en vouloir », admet la gérante. Ce qui a sauvé le commerce, ce sont les services ajoutés peu à peu : un comptoir postal, un café, la préparation de repas pour les aînés, la vente des légumes des fermes voisines. Ces activités rapportent aujourd'hui plus que les rayons d'alimentation.\n\nLa coopérative reçoit souvent des élus d'autres villages qui veulent l'imiter. La gérante leur répète la même chose : « L'argent n'est pas le plus difficile à trouver. Le plus difficile, c'est que les gens poussent la porte chaque semaine. »",
+   "q": "D'où vient surtout l'argent du magasin ?",
+   "ch": [
+    "Des parts achetées par les habitants",
+    "Des grosses courses de ses membres",
+    "De l'aide des autres villages",
+    "Des services ajoutés à l'épicerie"
+   ],
+   "a": 3,
+   "ev": "Ces activités rapportent aujourd'hui plus que les rayons d'alimentation.",
+   "why": [
+    "That paid for the shop at the start.",
+    "They do those at the supermarket.",
+    "Other villages come to learn, not to pay.",
+    "Post, café, meals and local vegetables bring in more than food."
+   ]
+  },
+  {
+   "id": "M5-R-026",
+   "lvl": "B2",
+   "kind": "critique",
+   "tag": "inference",
+   "text": "« DERNIER AUTOBUS », PREMIER FILM\n\nL'histoire tient en une phrase : une conductrice fait son trajet de nuit pour la dernière fois avant la retraite. Pendant une heure et demie, on ne quitte presque pas le véhicule. Le pari était risqué, et le début fait craindre le pire : les passagers se succèdent comme dans une galerie de portraits, chacun avec sa petite phrase bien écrite.\n\nPuis le scénario se tait, et le film trouve son rythme. Une vitre embuée, une main qui cherche la barre, deux inconnus qui s'endorment épaule contre épaule : la cinéaste n'a plus besoin de nous expliquer ce qu'il faut ressentir. Denise Leduc, que l'on connaissait surtout pour ses rôles comiques, est remarquable de retenue.\n\nOn regrettera une musique trop présente dans la dernière scène, comme si l'on doutait soudain du spectateur. Défaut de jeunesse, sans doute, pour une œuvre qui, la plupart du temps, lui fait confiance.",
+   "q": "Quand le film est-il le plus réussi, selon le critique ?",
+   "ch": [
+    "Quand il montre sans expliquer",
+    "Quand la musique accompagne l'émotion",
+    "Quand les passagers racontent leur vie",
+    "Quand l'actrice retrouve son humour"
+   ],
+   "a": 0,
+   "ev": "la cinéaste n'a plus besoin de nous expliquer ce qu'il faut ressentir",
+   "why": [
+    "'Le scénario se tait, et le film trouve son rythme.'",
+    "The music is 'trop présente'.",
+    "Those well-written lines made him fear the worst.",
+    "He praises her for holding back, not for being funny."
+   ]
+  },
+  {
+   "id": "M5-R-027",
+   "lvl": "B2",
+   "kind": "article",
+   "tag": "detail",
+   "text": "LA TASSE QUI NE REVENAIT PAS\n\nDepuis un an, douze cafés de Moncton prêtent à leurs clients une tasse réutilisable contre un dépôt de deux dollars. On la rapporte dans n'importe lequel des douze cafés et on récupère son argent. Sur le papier, tout le monde y gagne. Dans les faits, une tasse sur trois ne revenait jamais.\n\nLes organisateurs ont d'abord cru que le dépôt était trop bas et l'ont porté à cinq dollars. Résultat : moins de tasses perdues, mais aussi deux fois moins d'emprunts. En interrogeant les clients, ils ont enfin compris. Les gens ne gardaient pas les tasses par négligence ; ils comptaient les rendre « demain », car le café était sur le chemin du travail, jamais sur celui du retour.\n\nDes boîtes ont donc été installées aux arrêts d'autobus. Le dépôt est revenu à deux dollars, et neuf tasses sur dix retrouvent maintenant leur place. La leçon dépasse le café : avant de punir un comportement, il vaut mieux regarder le trajet des gens.",
+   "q": "Qu'est-ce qui a réglé le problème ?",
+   "ch": [
+    "Des boîtes de retour mieux placées",
+    "Un dépôt plus élevé, qui fait réfléchir les clients",
+    "Une amende pour les clients négligents",
+    "Des tasses que l'on peut garder chez soi"
+   ],
+   "a": 0,
+   "ev": "Des boîtes ont donc été installées aux arrêts d'autobus.",
+   "why": [
+    "At the bus stops, on the way home.",
+    "With 5 $ people borrowed half as many cups.",
+    "'Avant de punir': nobody was punished.",
+    "The aim is that the cups come back."
+   ]
+  },
+  {
+   "id": "M5-R-028",
+   "lvl": "B2",
+   "kind": "article",
+   "tag": "inference",
+   "text": "LE MONDE À L'ENVERS\n\nUne fois par mois, dans une compagnie d'assurances de Québec, les rôles s'inversent : des employés de moins de trente ans deviennent les conseillers de leurs directeurs. Le programme devait à l'origine aider les cadres à mieux utiliser les nouveaux outils numériques. Cette partie-là a été réglée en quelques séances.\n\nLes rencontres ont pourtant continué, car les conversations avaient pris un autre chemin. Un directeur a ainsi découvert que les nouveaux venus n'osaient pas poser de questions en réunion, de peur de paraître incompétents. Une jeune analyste a compris, de son côté, pourquoi certaines décisions qu'elle jugeait absurdes prenaient des mois.\n\nTout n'est pas parfait : quelques cadres envoient régulièrement un courriel d'excuse une heure avant le rendez-vous. Et les jeunes avouent qu'il est délicat de critiquer celui qui signera leur évaluation. Aussi l'entreprise a-t-elle fixé une règle simple : on ne conseille jamais son propre supérieur.",
+   "q": "Quel est aujourd'hui l'intérêt principal de ces rencontres ?",
+   "ch": [
+    "Les jeunes obtiennent de meilleures évaluations.",
+    "Les réunions de l'entreprise durent moins longtemps.",
+    "Chacun comprend mieux ce que l'autre vit au travail.",
+    "Les cadres apprennent à se servir de l'ordinateur."
+   ],
+   "a": 2,
+   "ev": "Les rencontres ont pourtant continué, car les conversations avaient pris un autre chemin.",
+   "why": [
+    "They never advise the boss who signs it.",
+    "Nobody says that meetings are shorter.",
+    "The director learns about newcomers, the analyst about slow decisions.",
+    "That was the first aim, done 'en quelques séances'."
+   ]
+  },
+  {
+   "id": "M5-R-029",
+   "lvl": "B2",
+   "kind": "reportage",
+   "tag": "inference",
+   "text": "LE BARRAGE ET LES PHOTOS\n\nConstruit en 1923 pour faire tourner un moulin à papier, le barrage de la rivière aux Loutres ne servait plus à rien depuis quarante ans. Sa démolition, l'été dernier, a pourtant divisé la population. Les uns rappelaient que le saumon ne pouvait plus remonter le courant et que l'entretien coûtait une fortune. Les autres tenaient au petit lac que le barrage avait formé : ils y avaient appris à nager, à patiner, à ramer.\n\nLa biologiste chargée du projet raconte qu'elle est arrivée avec des tableaux et qu'elle est repartie avec des photos de famille. « J'avais raison sur les poissons, mais ce n'était pas la question qu'on me posait. » Les travaux ont été retardés d'un an, le temps d'aménager une plage et une patinoire un peu plus bas.\n\nLe premier saumon a été filmé en octobre. La vidéo a été vue quarante mille fois, et parmi les commentaires les plus enthousiastes figurent ceux d'anciens opposants.",
+   "q": "Qu'est-ce que la biologiste a compris ?",
+   "ch": [
+    "Que les opposants connaissaient mal la rivière",
+    "Que les gens tenaient d'abord à leurs souvenirs",
+    "Que l'entretien du barrage coûtait moins cher que prévu",
+    "Que les saumons mettraient des années à revenir"
+   ],
+   "a": 1,
+   "ev": "J'avais raison sur les poissons, mais ce n'était pas la question qu'on me posait.",
+   "why": [
+    "They knew it very well.",
+    "She left 'avec des photos de famille': they had learned to swim and skate there.",
+    "It cost 'une fortune'.",
+    "The first one came in October, a few months later."
+   ]
+  },
+  {
+   "id": "M5-R-030",
+   "lvl": "C1",
+   "kind": "chronique",
+   "tag": "inference",
+   "text": "LA FILE D'ATTENTE\n\nOn a presque réussi à supprimer l'attente. Le taxi indique les minutes, le colis se suit à la trace, et la file du bureau de poste a été remplacée par un numéro sur un écran. Personne ne s'en plaindra : attendre debout, sans savoir jusqu'à quand, n'a jamais élevé l'âme de quiconque.\n\nMais on aurait tort de croire que nous attendons moins. Nous attendons autrement, seuls et informés. L'ancienne file avait un défaut, l'ignorance, qui produisait un effet secondaire précieux : il fallait bien parler à quelqu'un. « Vous êtes là depuis longtemps ? » La question la plus banale du monde ouvrait une conversation où l'on apprenait, en dix minutes, le nom d'un bon plombier et l'état du genou de madame Tremblay. L'écran a rendu cette question inutile, et donc impolie.\n\nJe ne propose pas de rétablir les files. Je remarque seulement que les concepteurs de ces services mesurent avec soin le temps qu'ils nous font gagner, et jamais ce à quoi ce temps servait malgré nous. Il faudrait, dans leurs tableaux, une colonne pour les choses qui n'arrivent que lorsqu'on n'a rien de mieux à faire.",
+   "q": "Que reproche l'auteur aux concepteurs de ces services ?",
+   "ch": [
+    "D'avoir rendu les files d'attente plus longues",
+    "De vouloir revenir aux méthodes d'autrefois",
+    "De mentir sur le temps qu'ils font gagner aux clients",
+    "D'ignorer ce que l'attente apportait sans qu'on le veuille"
+   ],
+   "a": 3,
+   "ev": "jamais ce à quoi ce temps servait malgré nous",
+   "why": [
+    "The queues are gone.",
+    "Nobody wants the old queues back, not even the author.",
+    "They measure it 'avec soin'.",
+    "Waiting made people talk, and nobody counts that."
+   ]
+  },
+  {
+   "id": "M5-R-031",
+   "lvl": "C1",
+   "kind": "article",
+   "tag": "inference",
+   "text": "POURQUOI LES BONNES IDÉES VOYAGENT MAL\n\nUn programme d'aide à la lecture obtient des résultats remarquables dans une école de quartier. Le ministère s'enthousiasme, l'étend à tout le pays, et trois ans plus tard les évaluations tombent : l'effet a disparu. On explique d'ordinaire ce scénario, très fréquent, par un manque de moyens ou de formation.\n\nLa sociologue Irène Castel, qui a suivi quarante projets de ce genre, avance une hypothèse plus dérangeante. Dans l'école d'origine, écrit-elle, les enseignants n'avaient pas appliqué un programme : ils l'avaient fabriqué, corrigé, abandonné le mardi et repris le jeudi. Ce qui marchait, c'était moins la méthode que le fait de la chercher ensemble. En la transmettant aux autres sous la forme d'un guide en huit étapes, on leur a livré la solution en gardant pour soi le problème.\n\nFaut-il renoncer à diffuser ce qui réussit ? Irène Castel s'en défend. Elle suggère plutôt de transmettre les erreurs avec les recettes, et de laisser à chaque équipe une part de la méthode à inventer. La proposition a peu de chances de séduire les administrations, qui aiment les guides précisément parce qu'ils dispensent de faire confiance.",
+   "q": "Selon Irène Castel, pourquoi ces programmes échouent-ils ailleurs ?",
+   "ch": [
+    "Parce que les premiers résultats avaient été mal mesurés",
+    "Parce que les guides contiennent trop d'erreurs",
+    "Parce que les nouvelles équipes n'ont pas été formées",
+    "Parce qu'on en a retiré le plus utile : la recherche en commun"
+   ],
+   "a": 3,
+   "ev": "Ce qui marchait, c'était moins la méthode que le fait de la chercher ensemble.",
+   "why": [
+    "The results were 'remarquables', she does not doubt them.",
+    "She wants the mistakes to be shared, too.",
+    "That is the usual explanation, and hers is another one.",
+    "The others got a guide, not the work of finding the method."
+   ]
+  },
+  {
+   "id": "M5-R-032",
+   "lvl": "C1",
+   "kind": "extrait littéraire",
+   "tag": "inference",
+   "text": "Mon oncle Armand ne parlait de la guerre qu'en épluchant des pommes de terre. Il fallait être assis en face de lui, un couteau à la main, et surtout ne rien demander. Les mots venaient avec les pelures. Il disait le froid, une paire de bottes échangée contre du pain, un certain Lucien qui chantait faux. Puis il comptait les pommes de terre, en déclarait une de trop ou une de moins, et c'était fini. À table, si un invité l'interrogeait, il répondait qu'il avait surtout beaucoup marché.\n\nJ'ai mis des années à comprendre qu'il ne cachait rien. Il avait simplement trouvé la seule occupation qui lui permette de regarder ailleurs pendant qu'il se souvenait.\n\nAprès sa mort, ma cousine a voulu enregistrer ce que chacun de nous avait retenu. Nous avions tous des morceaux différents ; personne n'avait la fin de l'histoire de Lucien. Nous nous sommes disputés un peu, chacun reprochant aux autres de ne pas avoir posé la question. Alors ma tante, qui n'avait rien dit, a sorti un sac de pommes de terre, des couteaux, et s'est assise.",
+   "q": "Que signifie le geste de la tante, à la fin ?",
+   "ch": [
+    "Elle refuse qu'on parle encore du passé.",
+    "Elle reproche à la famille d'avoir oublié Armand.",
+    "Elle veut arrêter la dispute en servant un bon repas.",
+    "Elle va raconter à son tour ce qu'elle sait."
+   ],
+   "a": 3,
+   "ev": "a sorti un sac de pommes de terre, des couteaux, et s'est assise",
+   "why": [
+    "Opposite: she prepares the only way to talk about it.",
+    "She says nothing against anyone.",
+    "The potatoes are not for a meal here, they are Armand's way to speak.",
+    "In this family the words come 'avec les pelures': she will talk."
+   ]
+  },
+  {
+   "id": "M5-R-033",
+   "lvl": "C1",
+   "kind": "opinion",
+   "tag": "inference",
+   "text": "CINQ ÉTOILES POUR TOUT LE MONDE\n\nQuatre étoiles et demie sur cinq : la note est flatteuse, et elle ne veut plus rien dire. Sur la plupart des plateformes, la moyenne des avis s'est tellement rapprochée du maximum que quatre étoiles passent désormais pour un avertissement. Les clients ne sont pas devenus plus indulgents ; ils savent ce que la note coûte. Attribuer trois étoiles à un chauffeur correct, c'est peut-être lui faire perdre son travail. Alors on met cinq étoiles à tout le monde, par décence, et le système, conçu pour distinguer, ne distingue plus que les catastrophes.\n\nLes plateformes s'en accommodent fort bien. Une moyenne élevée rassure l'acheteur, et la menace d'une mauvaise note suffit à discipliner le vendeur sans qu'il soit besoin d'un chef. Nous croyons évaluer un service ; nous exerçons une surveillance dont d'autres fixent les règles.\n\nQuelques coopératives essaient autre chose. Le client n'y donne pas de note, il répond à une question précise : « Qu'est-ce qui aurait rendu ce trajet meilleur ? » Les réponses sont moins nombreuses, plus longues, et personne n'est renvoyé à cause d'elles. On y perd un chiffre ; on y gagne une phrase.",
+   "q": "D'après l'auteur, pourquoi les clients donnent-ils cinq étoiles ?",
+   "ch": [
+    "Pour ne pas nuire à celui qui travaille",
+    "Parce que les services se sont beaucoup améliorés",
+    "Parce que les plateformes les y obligent",
+    "Pour obtenir de meilleurs prix la fois suivante"
+   ],
+   "a": 0,
+   "ev": "Attribuer trois étoiles à un chauffeur correct, c'est peut-être lui faire perdre son travail.",
+   "why": [
+    "'Par décence': three stars may cost him his job.",
+    "The author does not say that they are better.",
+    "Nobody forces them, 'ils savent ce que la note coûte'.",
+    "Prices are not mentioned."
+   ]
+  },
+  {
+   "id": "M5-R-034",
+   "lvl": "C1",
+   "kind": "essai",
+   "tag": "inference",
+   "text": "UN BANC QUI DIT NON\n\nIl faut s'asseoir sur un banc public pour comprendre ce qu'une ville pense de nous. Celui de la place de la Gare est en métal, légèrement incliné, divisé en trois par des accoudoirs. On y tient dix minutes. La municipalité parle d'un mobilier « moderne et convivial ». Elle ne ment pas tout à fait : le banc est moderne. Quant à sa véritable fonction, chacun la devine ; les accoudoirs n'ont pas été placés là pour nos bras, mais contre ceux qui voudraient s'allonger.\n\nCe qui me frappe n'est pas tant la dureté du procédé que sa discrétion. Une pancarte « Interdit de dormir » susciterait un débat, des lettres, peut-être un procès. L'accoudoir, lui, ne dit rien ; il règle la question avant qu'on la pose. Et comme il gêne aussi la femme enceinte, le livreur épuisé et le vieil homme qui attend sa fille, il finit par chasser tout le monde au nom de quelques-uns.\n\nOn m'objectera que les commerçants se plaignaient. Sans doute. Mais une ville qui rend ses bancs inconfortables n'a pas résolu un problème : elle l'a déplacé de trois rues, et elle a perdu une place.",
+   "q": "Qu'est-ce qui choque le plus l'auteur ?",
+   "ch": [
+    "Que des personnes dorment sur la place",
+    "Que l'on exclue des gens sans le dire",
+    "Que le banc soit laid et coûteux",
+    "Que l'on n'ait pas écouté les commerçants"
+   ],
+   "a": 1,
+   "ev": "Ce qui me frappe n'est pas tant la dureté du procédé que sa discrétion.",
+   "why": [
+    "The author defends them.",
+    "'L'accoudoir ne dit rien': no sign, so no debate.",
+    "Neither beauty nor price is discussed.",
+    "The shops complained, and the city listened to them."
+   ]
+  },
+  {
+   "id": "M5-R-035",
+   "lvl": "C1",
+   "kind": "reportage",
+   "tag": "detail",
+   "text": "FAUT-IL CACHER LES RÉPARATIONS ?\n\nDevant la fresque de l'ancienne chapelle, les visiteurs s'approchent, plissent les yeux et se plaignent : par endroits, la couleur s'arrête et laisse place à de fines rayures grises. Travail inachevé ? Au contraire. La restauratrice, Hélène Marchetti, aurait pu repeindre les parties manquantes de façon à tromper n'importe qui. Elle s'y est refusée. Dans son métier, explique-t-elle, la tentation n'est pas de mal faire, mais de faire trop bien. Une retouche invisible donne au public une image entière et lui retire une information : ceci a été perdu. Les rayures, elles, disparaissent à quatre mètres et se révèlent à un mètre ; le regard choisit sa distance.\n\nTous ne partagent pas ce scrupule. Le prêtre, qui a longtemps défendu la chapelle contre la démolition, aurait préféré retrouver les visages de son enfance, « même faux ». Hélène Marchetti ne le lui reproche pas. Elle lui a montré une photographie de 1931 où les mêmes visages avaient déjà été repeints, et plutôt mal. « Vous n'avez jamais vu les vrais », lui a-t-elle dit doucement. Il est revenu le lendemain, et il a regardé les rayures longtemps.",
+   "q": "Pourquoi la restauratrice a-t-elle laissé des rayures visibles ?",
+   "ch": [
+    "Pour imiter la fresque telle qu'elle était en 1931",
+    "Pour ne pas cacher ce qui a disparu",
+    "Parce qu'elle n'a pas eu le temps de finir",
+    "Parce que le prêtre le lui avait demandé"
+   ],
+   "a": 1,
+   "ev": "lui retire une information : ceci a été perdu",
+   "why": [
+    "In 1931 the faces were already repainted.",
+    "An invisible repair would hide that something was lost.",
+    "'Travail inachevé ? Au contraire.'",
+    "He wanted the faces back, 'même faux'."
+   ]
+  },
+  {
+   "id": "M5-R-036",
+   "lvl": "C2",
+   "kind": "essai",
+   "tag": "inference",
+   "text": "Méfions-nous de ceux qui nous annoncent que c'est simple. Non qu'ils mentent : la chose l'est devenue pour eux, au terme d'années dont ils ont perdu le souvenir. Le mot « simple » désigne rarement une propriété de l'objet ; il décrit, à l'insu de celui qui l'emploie, la distance parcourue. Aussi blesse-t-il à coup sûr celui qui se trouve encore au départ, et qui conclut de sa difficulté, non pas que le chemin est long, mais qu'il marche mal.\n\nOn croit d'ordinaire que l'obscurité est le péché des savants. Elle a du moins cette politesse d'avertir : devant une phrase impénétrable, chacun comprend qu'il y a là une porte, et qu'elle est fermée. La fausse simplicité, elle, peint la porte de la couleur du mur.\n\nFaut-il alors réhabiliter le jargon ? Ce serait soigner un mal par un autre. Je plaiderais plutôt pour un adverbe, « maintenant ». « C'est simple, maintenant » : la formule rend au savoir son histoire, à l'expert ses tâtonnements, et au débutant le droit d'en avoir. Un maître que j'ai beaucoup aimé faisait mieux encore. Chaque automne, avant sa première leçon, il s'inscrivait à un cours dont il ignorait tout, et prenait soin d'y être le dernier.",
+   "q": "Que reproche l'auteur au mot « simple » ?",
+   "ch": [
+    "De cacher que l'expert connaît mal son sujet",
+    "De faire oublier le temps qu'il a fallu pour comprendre",
+    "D'être plus difficile à comprendre que le jargon",
+    "De plaire seulement à ceux qui débutent"
+   ],
+   "a": 1,
+   "ev": "il décrit, à l'insu de celui qui l'emploie, la distance parcourue",
+   "why": [
+    "They know it well, 'au terme d'années'.",
+    "Experts forget the years it took them, and beginners think they are slow.",
+    "Jargon at least warns you: the door is closed.",
+    "Opposite: it hurts beginners."
+   ]
+  },
+  {
+   "id": "M5-R-037",
+   "lvl": "C2",
+   "kind": "extrait littéraire",
+   "tag": "inference",
+   "text": "On inaugura la statue un dimanche, sous une pluie fine que le maire qualifia de bénédiction. Personne, à Saint-Rémi-des-Bois, ne savait au juste ce qu'avait accompli Théodule Garneau. Le socle portait « Au grand homme, la ville reconnaissante », ce qui avait paru suffisant au comité, lequel avait siégé deux ans.\n\nL'institutrice, consultée trop tard, avait bien trouvé un Garneau dans les registres : il avait vendu du foin, gagné un procès contre son frère et légué au village un terrain marécageux, celui-là même où l'on se tenait, les souliers dans l'eau. Elle en fit part au maire, qui la remercia vivement et la pria de n'en rien dire avant le banquet.\n\nIl y eut une fanfare, un poème et un trou de mémoire. Puis un vieillard du premier rang, que l'émotion gagnait, se leva et raconta comment Garneau, en 1918, avait porté de la soupe de maison en maison pendant l'épidémie. On pleura. L'institutrice, qui avait les dates en tête, calcula que Garneau était mort en 1911. Elle regarda la foule, le vieillard, le visage de bronze où la pluie coulait fort à propos ; elle referma son carnet.\n\nDepuis, chaque automne, les enfants de l'école portent de la soupe aux malades. On dit que c'est une tradition.",
+   "q": "Pourquoi l'institutrice referme-t-elle son carnet ?",
+   "ch": [
+    "Elle est trop émue pour continuer à écrire.",
+    "Elle préfère laisser vivre cette belle histoire.",
+    "Elle se rend compte que ses dates étaient fausses.",
+    "Le maire vient de lui ordonner de se taire."
+   ],
+   "a": 1,
+   "ev": "elle referma son carnet",
+   "why": [
+    "The others cry. She looks at them and decides.",
+    "The story is false, but it moves people, and later the children bring soup to the sick.",
+    "She is sure: he died in 1911.",
+    "He asked her earlier, and only until the banquet."
+   ]
+  },
+  {
+   "id": "M5-R-038",
+   "lvl": "C2",
+   "kind": "chronique",
+   "tag": "inference",
+   "text": "Il existe désormais une grammaire de l'excuse publique, et elle a ceci de remarquable que le coupable n'y figure jamais comme sujet. « Des erreurs ont été commises » : par qui ? La voix passive garde le secret. « Nous sommes désolés si certains ont pu se sentir blessés » : tout est dans ce « si », qui transforme la faute en hypothèse, et le blessé en témoin douteux de sa propre blessure.\n\nOn pourrait n'y voir qu'une prudence d'avocat. Je crois le phénomène plus profond. L'excuse d'autrefois était un risque : on se remettait entre les mains de l'autre, qui pouvait refuser. Celle d'aujourd'hui est un produit fini ; on la publie à dix-huit heures, elle clôt le dossier, et l'offensé qui persiste passe pour rancunier. Autrement dit, on ne demande plus pardon, on annonce qu'on l'a obtenu.\n\nIl serait cependant trop commode de n'accuser que les puissants. Que faisons-nous d'une excuse véritable, maladroite, sans service de communication ? Nous en examinons le ton, la date, les motifs ; nous la notons. À force d'exiger des excuses irréprochables, nous avons découragé les seules qui vaillent, celles qu'on ne sait pas encore très bien formuler.",
+   "q": "Quelle part de responsabilité l'auteur attribue-t-il au public ?",
+   "ch": [
+    "Il décourage les excuses sincères à force de les juger.",
+    "Il ne lit pas les excuses que l'on publie le soir.",
+    "Il voudrait que des avocats écrivent toutes les excuses.",
+    "Il pardonne beaucoup trop vite aux personnes puissantes."
+   ],
+   "a": 0,
+   "ev": "À force d'exiger des excuses irréprochables, nous avons découragé les seules qui vaillent",
+   "why": [
+    "'Nous la notons': the public marks even honest, clumsy excuses.",
+    "18 h is when they are published, a detail.",
+    "Lawyers explain the careful style of the powerful.",
+    "The offended person who does not forgive 'passe pour rancunier'. That is another idea."
+   ]
+  },
+  {
+   "id": "M5-R-039",
+   "lvl": "C2",
+   "kind": "essai",
+   "tag": "gist",
+   "text": "On répète volontiers que traduire, c'est trahir. La formule est élégante, et elle arrange tout le monde : le lecteur, qui peut attribuer son ennui au traducteur ; l'auteur, dont le génie reste intact puisque nul n'y a accès ; le traducteur lui-même, à qui elle confère un petit air de conspirateur.\n\nElle suppose pourtant ce qu'il faudrait prouver, à savoir qu'il existe quelque part un texte pur, que la langue d'origine livrerait sans reste à ses lecteurs natifs. Or relisez à cinquante ans le roman de vos vingt ans : pas une virgule n'a bougé, et c'est un autre livre. Qui a trahi ? Tout lecteur traduit, à commencer par celui qui croit n'en avoir pas besoin. La seule différence est que le traducteur, lui, laisse des traces, qu'on peut relever, comparer, contester. Il est le plus honnête des lecteurs, parce qu'il est le seul à signer ses contresens.\n\nJe ne dis pas que toutes les traductions se valent ; il en est de paresseuses, il en est de sourdes. Mais qu'on cesse de les mesurer à un original que personne n'a jamais lu tel quel. Une bonne traduction ne remplace pas l'œuvre : elle prouve qu'elle n'était pas finie.",
+   "q": "Quelle idée l'auteur combat-il ?",
+   "ch": [
+    "L'idée qu'un texte aurait un seul sens, pur et intact",
+    "L'idée que certaines traductions sont mauvaises",
+    "L'idée que les traducteurs devraient signer leur travail",
+    "L'idée qu'on relit toujours un livre d'une autre façon"
+   ],
+   "a": 0,
+   "ev": "il existe quelque part un texte pur, que la langue d'origine livrerait sans reste à ses lecteurs natifs",
+   "why": [
+    "Even readers of the original read a different book at 20 and at 50.",
+    "He agrees: 'il en est de paresseuses'.",
+    "He says that they do, and that it is honest.",
+    "That is his own argument."
+   ]
+  }
+ ],
+ "writing": [
+  {
+   "task": "t1",
+   "min": 60,
+   "max": 120,
+   "fr": "Samedi prochain, vous organisez un repas entre voisins. Écrivez un message à une personne qui vient d'arriver dans l'immeuble pour l'inviter. Dites où et à quelle heure vous vous retrouvez, décrivez ce qui est prévu et expliquez ce qu'elle peut apporter.",
+   "en": "Next Saturday you are organizing a meal with the neighbours. Write a message to someone who has just moved into the building to invite them. Say where and at what time you meet, describe what is planned and explain what they can bring."
+  },
+  {
+   "task": "t2",
+   "min": 120,
+   "max": 150,
+   "fr": "Vous avez participé à une journée de bénévolat dans votre ville. Sur votre blogue, racontez cette journée à vos lecteurs : ce que vous avez fait, les personnes que vous avez rencontrées et ce que vous en avez pensé. Dites si vous leur conseillez cette expérience, et pourquoi.",
+   "en": "You took part in a day of volunteering in your city. On your blog, tell your readers about it: what you did, who you met and what you thought of it. Say whether you recommend it to them, and why."
+  },
+  {
+   "task": "t3",
+   "min": 120,
+   "max": 180,
+   "fr": "Les animaux au bureau, pour ou contre ?\n\nDocument 1 : Depuis que nous acceptons les chiens au bureau, l'ambiance a changé. Les collègues se parlent davantage, on sort marcher à midi et les réunions sont moins tendues. Pour les employés qui vivent seuls, ne plus laisser leur animal à la maison dix heures par jour est aussi un vrai soulagement.\n\nDocument 2 : On oublie ceux qui n'ont rien demandé. J'ai des collègues allergiques, d'autres ont peur des chiens et n'osent pas le dire. Un animal aboie, se promène, a besoin d'attention. Le bureau est un lieu de travail : chacun doit pouvoir s'y concentrer.\n\nPrésentez les deux points de vue avec vos propres mots (40 à 60 mots), puis donnez votre opinion (80 à 120 mots).",
+   "en": "Pets at the office, for or against? Document 1: since dogs are allowed, colleagues talk more, walk at noon and meetings are calmer. It also helps people who live alone. Document 2: some colleagues are allergic or afraid and do not dare to say so. A dog needs attention, and an office is a place to concentrate. Present both points of view in your own words (40 to 60 words), then give your opinion (80 to 120 words)."
+  }
+ ],
+ "speaking": [
+  {
+   "time": "2 min · no preparation",
+   "fr": "Parlez-moi de vous : où vivez-vous, avec qui, et comment se passe une journée ordinaire ? Que faites-vous quand vous avez du temps libre ?",
+   "en": "Tell me about yourself: where do you live, with whom, and what is an ordinary day like? What do you do when you have free time?"
+  },
+  {
+   "time": "5 min 30 s · 2 min preparation",
+   "fr": "Vous venez d'arriver dans un quartier et vous voulez faire du sport. Je travaille au centre communautaire. Vous me posez des questions pour choisir une activité (horaires, prix, niveau, matériel, inscription…).",
+   "en": "Role-play: you have just moved to a neighbourhood and want to do some sport. I work at the community centre. Ask me questions to choose an activity (times, price, level, equipment, registration…)."
+  },
+  {
+   "time": "4 min 30 s · no preparation",
+   "fr": "Certaines personnes pensent qu'il vaut mieux habiter toute sa vie au même endroit. Qu'en pensez-vous ? Pourquoi ?",
+   "en": "Some people think it is better to live in the same place all your life. What do you think? Why?"
+  }
+ ]
+}
