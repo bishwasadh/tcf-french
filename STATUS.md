@@ -1,11 +1,17 @@
 # TCF French — status (Dec 21, 2026)
 
-## v5.10.1 (2026-12-25): cross-check of the whole app
+## v5.11.1 (2026-12-25): cross-check of the whole app
 - "How to say it" lines: the sound engine (espeak) read about 150 French words as English and `tools/phon.py` dropped the sounds it did not know ("dos" was "ds"). `RIGHT` in `phon.py` now holds the real sounds of these words, `RESPELL` stops wrong z sounds ("minutes à"), and `build_phon.py` and `build_dict.py` stop when a sound is unknown. `tools/check.py` refuses a line without a vowel. Checked against the free ipa-dict list; 553 rarer dictionary words are not in that list.
 - Letter names in lessons: Q is "kü" and U is "ü" (not "koo", "oo"), H is "ahsh", as on the charts.
 - The flame and the week on Progress now count a full day on the road (3 stops), also for past days. Before, the road said "complete" and the flame did not.
 - Reading and listening practice: after an answer the page moves so that the bar does not hide the right answer; the marked proof is readable in the evening look.
 - Inner pages light the Library tab.
+
+## v5.11.0 (2026-12-25): own voices in the exam listening, and a story
+- 441 of 500 listening questions (practice, mock tests, starting test) play our own clips, one voice for each person: `data/voice/exam`, `data/v2/exam-voices.json`. The other 59 have a line that did not pass the check yet; they stay with the device voice as a whole, so a voice never changes in the middle of a talk. New takes: `tools/voices/exam-only.txt` + `exam-run.txt` on branch `exam-voices`, then `exam-collect.txt`.
+- Lines are slowed down by level when the voice rushed (A1 14.5 letters a second, up to 17.5 for B2 and above). Each line was checked by a speech recogniser, not by a person.
+- "Le carnet rouge", a story in 12 short chapters (A2 to B1): `tools/stories-src.txt`, `tools/build_stories.py`, `js/stories.js`, address `#/story`. Progress in `state.zero` under s01 to s12. In the plan a chapter follows every two everyday lessons; in the Library all are open.
+- Tests: `tools/tests/exam.py`, `tools/tests/middle.py`.
 
 ## v5.10.0 (2026-12-25): the mock test feels like the real one
 All of it is in `js/mock.js` and `mock.css` (moved out of `js/app.js`). Owner asked for: strict clocks, result as NCLC, review that plays missed clips, timed writing and speaking, and three moving parts (score counts up, gauge fills, timer ring shrinks).
