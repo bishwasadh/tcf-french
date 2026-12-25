@@ -1,5 +1,6 @@
 // Version 2 screens and helpers: grammar, Real French + shadowing, repeat-after-me, question bank,
 // weekly recording, writing help (templates, tu/vous, LanguageTool), plan helpers, Copy for Claude, credits.
+import { ding } from './ding.js';
 import { state, save, today, addDays, daysBetween, dayRec, bump } from './store.js';
 import { C } from './content.js';
 import { speak, stop, isStandalone, isIOS, safariUrl } from './speech.js';
@@ -125,12 +126,12 @@ export function screenLesson(id) {
         const cls = checked ? (k === q.a ? 'right' : k === picks[i] ? 'wrong' : '') : k === picks[i] ? 'sel' : '';
         return `<button class="choice ${cls}" data-q="${i}" data-ch="${k}" lang="fr" ${checked ? 'disabled' : ''}>${esc(c)}</button>`;
       }).join('')}</div></div>`).join('')}
-      ${checked ? `<div class="${right === x.check.length ? 'goodnote' : 'note'}">${right}/${x.check.length} right.${right < x.check.length ? ' This lesson comes back later.' : ' Bien joué ! (Well done!)'}</div><a class="btn primary wide" href="#/today">Back to today</a><a class="btn wide" href="#/grammar" style="margin-top:8px">All lessons</a>`
+      ${checked ? `<div class="${right === x.check.length ? 'goodnote' : 'note'}">${right}/${x.check.length} right.${right < x.check.length ? ' This lesson comes back later.' : ' Bien joué ! (Well done!)'}</div><a class="btn primary wide" href="#/today">Back to the road</a><a class="btn wide" href="#/grammar" style="margin-top:8px">All lessons</a>`
         : `<button class="primary wide" id="ck" ${picks.includes(null) ? 'disabled' : ''}>Check answers</button>`}</div>`, { back: '#/grammar', tab: 'practice' });
     wireSay();
     view().querySelectorAll('[data-q]').forEach(b => b.onclick = () => { picks[b.dataset.q] = Number(b.dataset.ch); draw(); });
     const ck = $('#ck'); if (ck) ck.onclick = () => {
-      checked = true;
+      checked = true; ding(x.check.every((q, i) => picks[i] === q.a));
       state.grammar[x.id] = { date: today(), right: x.check.filter((q, i) => picks[i] === q.a).length, of: x.check.length };
       dayRec().blocks.grammar = true; bump('grammar'); save(); draw();
     };
@@ -212,7 +213,7 @@ export function screenRepeat(lvl) {
   const S = C.v2.repeat?.sentences || []; const opt = { back: '#/practice', tab: 'practice' };
   const mine = knownItems().filter(x => !/[,/(…]/.test(x.fr)).map(x => ({ id: 'k:' + x.fr, lvl: MINE, fr: x.fr, en: x.en, pron: x.pron, n: x.n }));
   const beginner = stage() === 0; const lvls = [...(mine.length ? [MINE] : []), ...(beginner ? [] : [...new Set(S.map(s => s.lvl))])];
-  if (!lvls.length) { render('Repeat after me', `<section class="lead"><h2>Not yet</h2><p>This opens when you finish “Your first French words”. You hear and understand a word first. Saying it comes after.</p><a class="btn primary wide startbtn" href="#/today">Go to today's lesson</a></section>`, opt); return; }
+  if (!lvls.length) { render('Repeat after me', `<section class="lead"><h2>Not yet</h2><p>This opens when you finish “Your first French words”. You hear and understand a word first. Saying it comes after.</p><a class="btn primary wide startbtn" href="#/today">Back to the road</a></section>`, opt); return; }
   const saved = state.settings.repeatLvl;
   lvl = lvls.includes(lvl) ? lvl : lvls.includes(saved) ? saved : lvls[0];
   const date = s => state.repeat[s.id]?.date || '';

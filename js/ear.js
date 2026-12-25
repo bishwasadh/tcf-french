@@ -44,7 +44,7 @@ export function screenEar(id) {
   const btn = () => { const b = $('#ePlay'); if (b) b.innerHTML = on ? '<svg class="i" viewBox="0 0 24 24"><path d="M8.5 5.5v13M15.5 5.5v13" stroke-width="3"/></svg> Pause' : '▶ Play'; };
   const done = () => {
     halt(); if (l.id !== 'mix') state.ear[l.id] = { date: today(), n: (state.ear[l.id]?.n || 0) + 1 }; dayRec(); bump('ear'); save(); const nx = nextEar();
-    render(l.title, `<section class="lead center"><div class="bigicon">🎧</div><h2>Finished</h2><p>You heard ${l.items.length} words, several times each.</p></section>${nx ? `<a class="btn primary wide startbtn" href="#/ear/${nx.id}">Next: ${esc(nx.title)}</a>` : ''}<a class="btn wide" style="margin-top:8px" href="#/today">Back to today</a>`, { back: '#/ear', tab: 'practice' });
+    render(l.title, `<section class="lead center"><div class="bigicon">🎧</div><h2>Finished</h2><p>You heard ${l.items.length} words, several times each.</p></section>${nx ? `<a class="btn primary wide startbtn" href="#/ear/${nx.id}">Next: ${esc(nx.title)}</a>` : ''}<a class="btn wide" style="margin-top:8px" href="#/today">Back to the road</a>`, { back: '#/ear', tab: 'practice' });
   };
   render(l.title, `<div class="zbar"><i id="eBar" style="width:0"></i></div><section class="earcard"><p id="eSt" class="muted"></p><div class="zword" id="eFr" lang="fr">${esc(l.title)}</div><div class="zen" id="eEn">${l.items.length} words, about ${Math.max(3, Math.round(Q.length * 9 / 60))} minutes</div><div id="ePr"></div></section>
     <div class="earbtns"><button id="eBack" aria-label="Back one">⏮</button><button class="primary" id="ePlay">▶ Play</button><button id="eFwd" aria-label="Skip">⏭</button></div>${speedHtml()}
@@ -77,7 +77,7 @@ export function todaysChallenge() {
 }
 export async function screenChallenge() {
   const c = todaysChallenge(); const opt = { back: '#/practice', tab: 'practice' };
-  if (!c || !challengeOpen()) { render('One minute a day', '<section class="lead"><h2>Not yet</h2><p>This opens after the lesson “My name is, I live in”. First you listen and understand. Speaking comes after that.</p><a class="btn wide" href="#/today">Back to today</a></section>', opt); return; }
+  if (!c || !challengeOpen()) { render('One minute a day', '<section class="lead"><h2>Not yet</h2><p>This opens after the lesson “My name is, I live in”. First you listen and understand. Speaking comes after that.</p><a class="btn wide" href="#/today">Back to the road</a></section>', opt); return; }
   let rec = null, t0, tick, recs = [], msg = ''; const urls = []; const url = r => { const u = URL.createObjectURL(r.blob); urls.push(u); return u; };
   onLeave(() => { clearInterval(tick); if (rec) rec.stop().catch(() => { }); urls.forEach(u => URL.revokeObjectURL(u)); stop(); });
   const load = async () => { try { recs = (await REC.allRecs()).filter(r => r.kind === 'day'); } catch { recs = []; } };

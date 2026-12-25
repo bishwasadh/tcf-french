@@ -1,4 +1,6 @@
 // Everyday scenes in Canada. Listen with the English → two quick questions → play your part (speaking is optional).
+import { finishHtml } from './road.js';
+import { ding } from './ding.js';
 import { state, save, today, dayRec, bump } from './store.js';
 import { C } from './content.js';
 import { speak, stop } from './speech.js';
@@ -33,7 +35,7 @@ export function screenScene(id) {
     const ch = shuffle(q.ch);
     render(s.title, `<h2 class="zq">${esc(q.q)}</h2><div class="choices">${ch.map((c, j) => `<button class="choice" data-c="${j}">${esc(c)}</button>`).join('')}</div>`, opt);
     view().querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
-      const ok = ch[+b.dataset.c] === q.ch[0]; view().querySelectorAll('[data-c]').forEach((x, j) => { x.disabled = true; if (ch[j] === q.ch[0]) x.classList.add('right'); else if (x === b) x.classList.add('wrong'); });
+      const ok = ch[+b.dataset.c] === q.ch[0]; ding(ok); view().querySelectorAll('[data-c]').forEach((x, j) => { x.disabled = true; if (ch[j] === q.ch[0]) x.classList.add('right'); else if (x === b) x.classList.add('wrong'); });
       view().insertAdjacentHTML('beforeend', `<button class="primary wide startbtn" id="nx">${ok ? 'Correct, next' : 'Next'}</button>`); $('#nx').onclick = () => quiz(k + 1, right + (ok ? 1 : 0));
     });
   };
@@ -51,8 +53,7 @@ export function screenScene(id) {
   const done = (right, role) => {
     stop(); if (off) { off(); off = null; }
     state.scenes[s.id] = { date: today(), right, of: s.quiz.length, role: role || !!state.scenes[s.id]?.role }; dayRec(); bump('scenes'); if (role) bump('speaking'); save();
-    const nx = nextScene();
-    render(s.title, `<section class="lead center"><div class="bigicon">🎉</div><h2>Scene finished</h2><p>${right} of ${s.quiz.length} questions right.</p></section>${nx ? `<a class="btn primary wide startbtn" href="#/scene/${nx.id}">Next: ${esc(nx.title)}</a>` : ''}<a class="btn wide" style="margin-top:8px" href="#/today">Back to today</a>`, opt);
+    render(s.title, `<section class="lead center"><div class="bigicon">🎉</div><h2>Scene finished</h2><p>${right} of ${s.quiz.length} questions right.</p></section>${finishHtml()}`, opt);
   };
   listenStep();
 }

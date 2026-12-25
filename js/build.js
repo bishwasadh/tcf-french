@@ -1,4 +1,6 @@
 // Sentence building: small pieces you can say (c'est + facile = c'est facile), then swap one piece at a time.
+import { finishHtml } from './road.js';
+import { ding, hush } from './ding.js';
 import { state, save, today, dayRec, bump } from './store.js';
 import { C } from './content.js';
 import { speak, stop } from './speech.js';
@@ -35,15 +37,14 @@ export function screenBuild(id) {
   const of = S.filter(s => s.t === 'do').length; let i = 0, right = 0;
   onLeave(stop);
   const top = () => `<div class="zbar"><i style="width:${Math.round((i + 1) / S.length * 100)}%"></i></div>`;
-  const next = () => { stop(); i++; draw(); };
+  const next = () => { hush(); stop(); i++; draw(); };
   const draw = () => {
     const s = S[i];
     if (!s) {
       state.build[b.id] = { date: today(), right, of }; dayRec(); bump('build'); save();
-      const nx = nextBlock();
       render(b.title, `<section class="lead center"><div class="bigicon">🎉</div><h2>You can now say ${b.f.length * b.p.length} sentences</h2><p>${right} of ${of} right on the first try.</p></section>
         <ul class="rows">${b.f.map(f => `<li class="zrow"><span class="grow"><b lang="fr">${esc(f[0].replace('{}', '…'))}</b><span class="small muted sub">${esc(f[1].replace('{}', '…'))}</span></span></li>`).join('')}</ul>
-        ${nx ? `<a class="btn primary wide startbtn" href="#/build/${nx.id}">Next: ${esc(nx.title)}</a>` : ''}<a class="btn wide" style="margin-top:8px" href="#/today">Back to today</a>`, opt); return;
+        ${finishHtml()}`, opt); return;
     }
     if (s.t === 'why') { render(b.title, `<section class="lead"><h2>${esc(b.title)}</h2><p>${esc(b.why)}</p></section><button class="primary wide startbtn" id="nx">Start</button>`, opt); $('#nx').onclick = next; return; }
     const full = put(s.f[0], s.p[0]), en = put(s.f[1], s.p[1]);
@@ -72,7 +73,7 @@ export function screenBuild(id) {
       view().querySelectorAll('.tiles button,.navrow button').forEach(x => { x.disabled = true; });
       const bar = document.createElement('div'); bar.className = 'fbar ' + (ok ? 'good' : 'badf'); bar.setAttribute('role', 'status');
       bar.innerHTML = `<div class="in"><div class="msg">${ok ? 'Correct' : 'Almost. It is:'}</div><div class="fbit"><b lang="fr">${esc(full)}</b> = ${esc(en)}${pronHtml(full)}</div><div class="row"><button class="primary" id="next">${ok ? 'Next' : 'Got it, next'}</button></div></div>`;
-      document.body.appendChild(bar); document.body.classList.add('hasbar'); $('#next').onclick = next; $('#next').focus({ preventScroll: true }); speak(full, { rate: rate() });
+      document.body.appendChild(bar); document.body.classList.add('hasbar'); $('#next').onclick = next; $('#next').focus({ preventScroll: true }); ding(ok, () => speak(full, { rate: rate() }));
     };
   };
   draw();

@@ -13,10 +13,11 @@ import { zeroLessons } from './path.js';
 // ---------- What can be found ----------
 // name, extra words people may type (English, French, Nepali), address, icon, colour. New page in the app? Add a line.
 const PAGES = [
-  ['Today', 'home plan start daily aaja आज', '#/today', '📍', 'extra'],
+  ['Path', 'home today road plan start daily next lesson aaja आज', '#/today', '📍', 'extra'],
   ['Feed', 'scroll videos quebec words', '#/feed', '📻', 'extra'],
+  ['Library', 'practice extra look up', '#/practice', '📖', 'extra'],
   ['Dictionary', 'word meaning translate nepali french english sabdakosh शब्दकोश', '#/dictionary', '📖', 'words'],
-  ['Beginner course', 'lessons alphabet letters sounds zero start sikai पाठ वर्णमाला', '#/zero', '🔤', 'grammar'],
+  ['The whole road', 'beginner course lessons alphabet letters sounds zero start sikai पाठ वर्णमाला', '#/zero', '🔤', 'grammar'],
   ['Charts', 'tap hear table picture alphabet vowels grammar तालिका चार्ट', '#/charts', '🔤', 'grammar'],
   ['Alphabet chart', 'letters abc a to z names spell pronunciation real person varnamala वर्णमाला अक्षर उच्चारण', '#/charts/alphabet', '🔤', 'grammar'],
   ['Vowel chart', 'vowels sounds a é è e i o u ou eau oi an on in un nose swar स्वर उच्चारण', '#/charts/vowels', '🔊', 'listening'],
@@ -49,7 +50,8 @@ const PAGES = [
   ['Shadowing', 'speak along clip repeat', '#/shadow', '🗣️', 'speaking'],
   ['Progress', 'score level chart streak results nclc प्रगति', '#/progress', '⭐', 'extra'],
   ['From zero to the exam', 'how long road plan months', '#/road', '📍', 'extra'],
-  ['Settings', 'voice woman man speed theme light dark english help account sync backup sign in reset update version', '#/settings', '💡', 'extra'],
+  ['Me', 'more account progress settings', '#/settings', '💡', 'extra'],
+  ['Settings', 'voice right wrong sounds ding woman man speed theme light dark english help account sync backup sign in reset update version', '#/settings', '💡', 'extra'],
   ['Credits', 'licence sources voices', '#/credits', '📋', 'extra'],
 ];
 const no = id => zeroLessons().findIndex(l => l.id === id) + 1;

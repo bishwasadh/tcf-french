@@ -1,4 +1,5 @@
 // Drills: le/la gender, verbs × 4 tenses, numbers (generated here), hard sounds (minimal pairs), linking words.
+import { ding } from './ding.js';
 import { state, save, today, bump } from './store.js';
 import { C } from './content.js';
 import { speak, stop, norm } from './speech.js';
@@ -171,7 +172,7 @@ export function screenDrill(kind, opt) {
     const h = $('#hear'); if (h) h.onclick = () => speak(q.say, { rate: rate() });
     const sl = $('#slow'); if (sl) sl.onclick = () => speak(q.say, { rate: 0.65 });
     const finish = ok => {
-      answered = true; good = ok; if (ok) right++;
+      answered = true; good = ok; ding(ok); if (ok) right++;
       const d = state.drills[kind] ||= { n: 0, ok: 0 }; d.n++; if (ok) d.ok++; d.date = today();
       if (q.key) { const w = state.drills.wrong ||= {}; if (ok) { if (w[q.key]) w[q.key]--; if (!w[q.key]) delete w[q.key]; } else w[q.key] = (w[q.key] || 0) + 1; }
       bump('drills'); save(); draw();

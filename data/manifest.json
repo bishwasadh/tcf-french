@@ -31,6 +31,7 @@
  ],
  "v2": {
   "zero": "data/v2/zero.json",
+  "guesses": "data/v2/guesses.json",
   "grammar": "data/v2/grammar.json",
   "verbs": "data/v2/verbs.json",
   "gender": "data/v2/gender.json",

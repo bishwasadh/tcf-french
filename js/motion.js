@@ -8,7 +8,7 @@ const slide = (x, y = 0) => [{ opacity: 0, transform: `translate(${x}px,${y}px)`
 let last = null;          // what was on the screen before: { hash, back, sig, bar }
 // Two screens with the same address and the same signature are one screen being redrawn (an answer marked, a switch
 // flipped). Those must stay still.
-const signature = v => ['h2', '.zword', '.zletter', '.big', '.askline'].map(s => v.querySelector(s)?.textContent || '').join('|');
+const signature = v => ['h2', '.say', '.zword', '.zletter', '.big', '.askline'].map(s => v.querySelector(s)?.textContent || '').join('|');
 const barWidth = v => parseFloat(v.querySelector('.zbar i')?.style.width) || 0;
 
 export function animateRender(v, { back }) {
@@ -37,9 +37,9 @@ function stops(v) {
     go(li.querySelector('.ico'), [{ transform: 'rotate(-16deg) scale(.7)' }, { transform: 'rotate(9deg) scale(1.1)', offset: .6 }, { transform: 'none' }], 620, 260 + i * 65);
     li.querySelectorAll('.talk span').forEach((b, k) => go(b, [{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'scale(1.05)', offset: .7 }, { opacity: 1, transform: 'none' }], 420, 520 + i * 65 + k * 480));
   });
+  v.querySelectorAll('.stop').forEach(s => { const i = +s.style.getPropertyValue('--i'); go(s.querySelector('.dot'), [{ transform: 'scale(0)' }, { transform: 'scale(1.14)', offset: .7 }, { transform: 'none' }], 480, 80 + i * 90); go(s.querySelector('.lab'), [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], 360, 200 + i * 90); });
   const c = v.querySelector('.count'), n = Number(c?.textContent), t0 = performance.now();
   if (n) { const step = t => { const k = Math.min(1, Math.max(0, (t - t0 - 200) / 800)); c.textContent = Math.round(n * (1 - (1 - k) ** 3)); if (k < 1 && c.isConnected) requestAnimationFrame(step); }; requestAnimationFrame(step); }
-  train(v);
 }
 // A handful of paper bits when something is finished.
 function confetti(v) {
@@ -52,7 +52,6 @@ function confetti(v) {
   }
   document.body.append(box); setTimeout(() => box.remove(), 2700);
 }
-const train = v => go(v.querySelector('.train'), [{ transform: 'translateX(-420px)' }, { transform: 'none' }], 1700, 100);
 // The soft shape behind the open tab glides to the new tab.
 export function moveTab() {
   const bar = document.querySelector('.tabs'), on = bar.querySelector('a.on'); let p = bar.querySelector('.pill');
