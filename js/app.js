@@ -42,7 +42,7 @@ import { art, nums, wordWall, wireWall, stopPic } from './social.js';
 import { stage, fromZero, zeroLessons, zeroDone, nextZero, a1Done, NEED, practicePool } from './path.js';
 import { airHtml, airLine, airOn } from './onair.js';
 import { paperHtml } from './papers.js';
-import { enMode, EN_LABEL, SKILL_OF, KIND_EN, tipCard, enHtml } from './help.js';
+import { enMode, EN_LABEL, SKILL_OF, KIND_EN, TIPS, tipCard, enHtml } from './help.js';
 
 const VERSION = '5.30.0';
 const view = $('#view');
@@ -391,7 +391,7 @@ function practiceItem(item, { title, back, onNext, note = '' }) {
   let hear = isL && HEAR.some(h => h[0] === state.settings.hear) ? state.settings.hear : 'normal', heard = false; const once = () => isL && hear === 'once' && !answered;
   const speedOf = () => (hear === 'slow' ? SLOW_STEP : 1) * (hasExamVoices(item) ? 1 : .9);
   const tip = tipCard(item.tag), firstOnes = isL && Object.keys(state.done).filter(id => C.byId[id]?.skill === 'listening').length < 3;
-  const lvlChip = `<span class="chip">${item.lvl}</span>${isL && !hasExamVoices(item) ? `<span class="chip">${{ qc: 'Quebec voice', fr: 'France voice', mix: 'Mixed voices' }[item.acc] || ''}</span>` : isL ? '' : `<span class="chip">${esc(item.kind || '')}${KIND_EN[item.kind] ? ` (${KIND_EN[item.kind]})` : ''}</span>`}<span class="chip">${esc(TAGS[item.tag] || '')}</span>`;
+  const lvlChip = `<span class="chip">${item.lvl}</span>${isL && !hasExamVoices(item) ? `<span class="chip">${{ qc: 'Quebec voice', fr: 'France voice', mix: 'Mixed voices' }[item.acc] || ''}</span>` : isL ? '' : `<span class="chip">${esc(item.kind || '')}${KIND_EN[item.kind] ? ` (${KIND_EN[item.kind]})` : ''}</span>`}<span class="chip">${esc((TIPS[item.tag] || [TAGS[item.tag] || ''])[0])}</span>`;
   const E = (s, cls) => showEn ? enHtml(s, cls) : '';
   const draw = () => {
     const evSet = new Set(item.ev || []);
