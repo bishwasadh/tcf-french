@@ -236,13 +236,13 @@ ne: उसको is his and her too. But son or sa depends on the thing.
 wrong: Il est un bon film.
 right: C'est un bon film.
 en: It's a good film.
-why: Before un, une, le, la, mon and ma: c'est, or ce sont for several. Before a describing word alone, or a job alone: il est, elle est.
-- {Elle est ma|C'est ma} sœur. = She is my sister.
+why: Before un and une: c'est. Before des: ce sont. Before a describing word alone, or a job alone: il est, elle est.
+- {Elle est une|C'est une} bonne amie. = She is a good friend.
 - {Il est une|C'est une} bonne idée. = It's a good idea.
-- {Ils sont mes|Ce sont mes} amis. = They are my friends.
+- {Ils sont des|Ce sont des} amis. = They are friends.
 - Elle est très gentille. = She is very kind.
 - {Elle est une|C'est une} petite ville. = It's a small town.
-- {Il est mon|C'est mon} voisin. = He is my neighbour.
+- {Il est un|C'est un} bon voisin. = He is a good neighbour.
 
 @ tm20 | clock | g75 | For two years: depuis | J'habite ici depuis deux ans
 wrong: J'habite ici pour deux ans.

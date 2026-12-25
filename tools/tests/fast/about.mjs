@@ -83,7 +83,7 @@ q.$$('[data-e]')[1].click(); q.$$('[data-own]')[0].click();
 const inp = q.$('#own'); inp.value = 'work'; inp.dispatchEvent(new q.W.Event('input'));
 ok(q.$$('[data-h]').length > 0 && /travail/.test(q.$('#hits').textContent), 'an English word finds French words: ' + flat(q.$('#hits').textContent).slice(0, 80));
 q.$$('[data-h]')[0].click(); ok(q.$$('[data-own]')[0].getAttribute('aria-pressed') === 'true', 'and a tap takes it');
-await q.go('#/questions'); ok(q.$('#view a[href="#/about"]'), 'speaking questions, task 1, lead there');
+await q.go('#/questions'); ok(q.$('#view a[href^="#/about/ab"]'), 'speaking questions, task 1, lead there');
 await q.go('#/practice'); ok(q.$('#view a[href="#/about"]'), 'the Library leads there');
 await q.go('#/search'); q.$('#sq').value = 'normal day'; q.$('#sq').dispatchEvent(new q.W.Event('input', { bubbles: true }));
 ok(await q.until('#view a[href="#/about/ab05"]', 4000).catch(() => null), 'the search finds one');

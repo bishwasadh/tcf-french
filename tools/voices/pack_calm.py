@@ -9,6 +9,7 @@ R = os.path.dirname(os.path.dirname(H)); VF = os.path.join(R, 'data/v2/voices.js
 ap = argparse.ArgumentParser(); ap.add_argument('takes'); ap.add_argument('--skip'); ap.add_argument('--try', dest='dry', action='store_true'); A = ap.parse_args()
 V = json.load(open(VF, encoding='utf-8')); SKIP = set(json.load(open(A.skip, encoding='utf-8'))) if A.skip else set(); MAX = {'w': 18.5, 'm': 17.5}
 def good(v, o, n):
+    if n.get('wrong', 0) >= o.get('wrong', 0) + 2: return False                              # sounds swallowed
     clock = any(c.isdigit() for c in n['heard']) and n['s'] >= max(.7, o['s'] - .001)      # "8h15": the right words, written another way
     if n['s'] < .95 and not clock or n['rate'] < 8 or n['gap'] > .8: return False
     if n['rate'] > MAX[v] and not (n['rate'] <= 20 and n['rate'] < o['rate'] - 2.5): return False          # still quick, but clearly slower than before

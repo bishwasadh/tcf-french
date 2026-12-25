@@ -2,6 +2,29 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.75.0 (2026-12-25): the role-plays understand more of your questions
+- **I asked 463 good questions in the 24 role-plays in other words than ours, and 47 were not understood** ("Vous avez du yoga ?", "C'est loin d'ici ?", "Je dois apporter un lunch ?", "Il est comment ?"). All of them are understood now. The list is a test: `tools/tests/fast/asked.txt`.
+- **Typical mistakes in your text:** the checker's last 22 right sentences that were marked ("Je regarde à la télé tous les matchs", "Écris-moi si tu serais libre") are left alone now. 1,284 right sentences pass.
+- New sure rules: "je aime" (j'aime), "parce que il" (parce qu'il), "si il" (s'il), "je veux travaille" (travailler), "je viens de Népal" (du Népal), "est a la maison" (à), "quelqu'un ont" (a), "je parle plus bien" (mieux). On the checker's list of 80 real mistakes 72 are found, before it was 61.
+
+## v5.74.0 (2026-12-25): writing French on a phone, and more than one right order
+- **An iPhone with an English keyboard "corrected" French words while you typed.** Autocorrect was off in the mock tests and in two practices only. Now it is off in every field where French is written.
+- **French letters above every text.** é è ê à ç ô î ù œ (and « » in long texts) are one tap away on the writing pages, in the step-by-step texts and in the verb practice, as they were in the mock tests. The letter goes in at the cursor and the keyboard stays open.
+- **Words put in order:** "demain je ne travaille pas" now counts as right, as "je ne travaille pas demain" does. A time, "ici" or "s'il vous plaît" may stand at the start, at the end or between two parts. The bar then says "Right. The usual order:". Everything else keeps one order (607 sentences tested).
+- Tests: `fields.mjs`, `order.mjs`.
+
+## v5.73.0 (2026-12-25): small updates, and your own answers for task 1
+- **An update loads only the files that have changed.** Until now every update loaded all 168 files again, about 3 MB. `tools/stamp.py` writes `data/files.json` with a fingerprint of each file, and `sw.js` takes a file with the same fingerprint from the copy it already has. `js/app.js` is always loaded. If the list is missing or belongs to another version, everything is loaded as before. A file that the server sends in an old copy is not trusted: the next update loads it again. Test: `tools/tests/fast/update.mjs` runs the real `sw.js` with a pretend network. The first update after this one still loads everything, the next ones are small.
+- Speaking questions, part 1 (About you): the button under each question leads to its own topic of "Talk about yourself", and when you have built that answer it says "Read your own answer again".
+- "One minute of talking": when the question of the day is one of the 75 opinion questions, "One possible answer" waits under it.
+
+## v5.72.0 (2026-12-25): the check of your own texts marks no right French any more
+- "Typical mistakes in your text" looked for patterns that are wrong in most cases, and marked some right sentences too. A list of 273 hard right sentences from the checker had 63 marks. Now it has 2, and those two are real mistakes.
+- What changed: where a rule can't be sure, it marks nothing. For example "a" after a verb becomes "à" only when a place, a time or an act follows and no "où, qui, que" stands before; "pour trois mois" is left alone, because it can be a plan; "il est mon voisin" and "un délicieux repas" are left alone; "un" and "pas un" have fewer nouns; "elle est fort sympathique", "il a parti son commerce" (Québec) and "j'en ai assez du bruit" are right.
+- Still found and repaired: 163 of the 180 wrong sentences of the lessons (before: 167). 7,146 French texts of the app: none is marked.
+- The lesson "It's a good film: c'est" teaches un, une and des only: three of its sentences are new.
+- New test list: `tools/tests/fast/right-french.txt` (525 sentences). A sentence that is marked by mistake goes in there first, then the rule is repaired.
+
 ## v5.71.0 (2026-12-25): the man speaks slower
 - 569 sentences of the man and 152 of the woman were spoken again at a calmer pace. Middle speed of the man's sentences: 22 letters a second before, 16 now, the same as the woman. Nothing is stretched: the model hears a slowed copy of the speaker first and follows that pace (`tools/voices/calm.py`, `pack_calm.py`).
 - Most of the 39 clips that a speech recogniser had heard wrong are among them. Kept as they were, because the old clip was right after all or the new take was not better: woman "ça va ?", "Elle a la grippe.", "la carte d'assurance maladie"; man "Et l'électricité ?", "Mon sac est lourd.", "Voulez-vous votre reçu ?", "avoir mal à", "Mes parents habitent à".

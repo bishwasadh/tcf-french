@@ -25,6 +25,8 @@ const SAID = {
   r24: [['ils font quoi toute la journée ?', 0], ['ça commence à quelle heure ?', 1], ['c est combien ?', 2], ['ils mangent à midi au camp ?', 3], ['combien d\'enfants dans le groupe ?', 4], ['il a besoin d\'un maillot ?', 5]],
 };
 let n = 0; const wrong = [];
+// 460 more, in other words than ours (asked.txt): each must be understood, whether everything is still open or only this
+{ let k = 0; const off = []; for (const l of fs.readFileSync(ROOT + '/tools/tests/fast/asked.txt', 'utf8').split('\n')) { const m = /^(r\d+) (\d): (.*)/.exec(l); if (!m) continue; const t = T.find(x => x.id === m[1]), at = m[2] - 1; for (const q of m[3].split(' | ')) { k++; if (match(t, q, new Set([0, 1, 2, 3, 4, 5])) !== at || match(t, q, new Set([at])) !== at) off.push(`${m[1]} ${q}`); } } ok(k > 440 && !off.length, `${k} questions in other words are understood`, off.slice(0, 5)); }
 for (const [id, L] of Object.entries(SAID)) { const t = T.find(x => x.id === id), all = new Set([0, 1, 2, 3, 4, 5]); for (const [s, k] of L) { n++; const m = match(t, s, all); if (m !== k) wrong.push(`${id} "${s}" gives ${m < 0 ? 'nothing' : t.goals[m].want}`); } }
 // "Combien de ..." counts something. It must never bring the price, in any talk, and "combien" alone still must
 const MONEY = /^(prix|coute|tarif|loyer|salaire)$/, all = new Set([0, 1, 2, 3, 4, 5]), dear = [];

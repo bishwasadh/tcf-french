@@ -44,6 +44,14 @@ export function answerBar(ok, msg, body, next) {
   document.body.appendChild(el); document.body.classList.add('hasbar'); const b = el.querySelector('#next'); b.onclick = next; b.focus({ preventScroll: true });
 }
 // A date for people: "December 22", with the year only when it is not this one.
+// The French letters, for keyboards that don't show them. They go into the field with this id, at the cursor, and the keyboard stays open.
+const LETTERS = ['é', 'è', 'ê', 'à', 'ç', 'ô', 'î', 'ù', 'œ'], MARKS = ['â', 'û', '« ', ' »'];
+export const accentBar = (id, long = false) => `<div class="accents" role="group" aria-label="French letters">${[...LETTERS, ...(long ? MARKS : [])].map(c => `<button type="button" data-into="${id}" data-l="${c}" lang="fr">${c.trim()}</button>`).join('')}</div>`;
+document.addEventListener('pointerdown', e => { if (e.target.closest?.('[data-into]')) e.preventDefault(); });
+document.addEventListener('click', e => {
+  const b = e.target.closest?.('[data-into]'), f = b && document.getElementById(b.dataset.into); if (!f || f.disabled) return;
+  f.setRangeText(b.dataset.l, f.selectionStart, f.selectionEnd, 'end'); f.focus({ preventScroll: true }); f.dispatchEvent(new Event('input', { bubbles: true }));
+});
 export const niceDay = d => { const [y, m, n] = String(d || '').split('-').map(Number); return n ? new Date(y, m - 1, n).toLocaleDateString('en-CA', { month: 'long', day: 'numeric', ...(y === new Date().getFullYear() ? {} : { year: 'numeric' }) }) : String(d || ''); };
 export const fmtTime = s => { s = Math.max(0, Math.round(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 export const wc = t => (t.trim().match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu) || []).length;

@@ -81,7 +81,7 @@ function run(title, Q, opt, end) {
       <p class="small muted">${q.small}</p>
       ${q.kind === 'tap' ? `<div class="tapline" lang="fr">${q.W.map((w, k) => `<button data-w="${k}">${esc(w.t)}</button>`).join(' ')}</div><p class="muted">${esc(s.en)}</p>`
         : `${q.big ? `<h2 class="zq gapq" lang="fr">${esc(q.big)}</h2><p class="muted">${esc(s.en)}</p>` : `<h2 class="zq gapq">${esc(s.en)}</h2>`}
-      ${q.kind === 'type' ? `<input type="text" id="ans" lang="fr" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Write the right sentence"><div class="accents">${[...'éèêàçôîùœ'].map(c => `<button data-ac="${c}">${c}</button>`).join('')}</div><button class="primary wide" id="check" style="margin-top:10px">Check</button>`
+      ${q.kind === 'type' ? `<input type="text" id="ans" lang="fr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Write the right sentence"><div class="accents">${[...'éèêàçôîùœ'].map(c => `<button data-ac="${c}">${c}</button>`).join('')}</div><button class="primary wide" id="check" style="margin-top:10px">Check</button>`
         : `<div class="choices">${q.ch.map((c, k) => `<button class="choice" data-c="${k}" ${q.fr ? 'lang="fr"' : ''}><span>${esc(c)}</span></button>`).join('')}</div>`}`}`, opt);
     const answer = (ok, note = '') => {
       done = true; if (ok) right++; else miss.push(x); ding(ok); bump('drills'); save();

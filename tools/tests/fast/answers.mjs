@@ -31,10 +31,12 @@ ok($('.oneway [data-all]').textContent.includes('Stop') && $$('.oneway .now').le
 await p.until(() => W.__said.length >= 5, 8000, 'five lines');
 ok(W.__said.slice(0, 5).map(x => flat(x[1])).join('|') === lines(p, '.oneway .tapfr'), 'all five lines, in order');
 await p.until(() => $('.oneway [data-all]').textContent.includes('Listen'), 4000, 'the end'); ok(!$('.oneway .now'), 'and at the end nothing is marked');
-await p.go('#/questions/travel/task1'); ok(!$('.oneway'), 'not for task 1');
+await p.go('#/questions/travel/task1'); ok(!$('.oneway') && $('#view a[href="#/about/ab01"]'), 'task 1: no answer to read, but the way to your own one');
 await p.go('#/questions/travel/task2'); ok(!$('.oneway'), 'not for task 2');
 const w = await boot({ st: state(41, { createdAt: new Date(Date.now() - 15 * 864e5).toISOString().slice(0, 10) }), local: { 'tcf-french-hello': '1' } });
 await w.go('#/record'); await w.until('.oneway', 3000, 'the answer under the question of the week'); ok(true, 'the question of the week has an answer too');
+const ch = await boot({ st: state(41, { stage2At: '2026-12-01', placement: { date: '2026-12-01', listening: 200, reading: 200, writing: 4, speaking: 4 } }), local: { 'tcf-french-hello': '1' } });
+await ch.go('#/challenge'); await ch.wait(60); ok(ch.$$('.oneway').length === 1 && !ch.errs.length, 'one minute a day: an answer too, when the question is one of the 75'); ch.close();
 ok(!w.errs.length && !p.errs.length, 'no errors ' + [...w.errs, ...p.errs].join(' ')); w.close(); p.close();
 // The tests: after a mock test every writing and speaking task has its own answer, and so has a role-play with the clock.
 {

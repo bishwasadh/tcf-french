@@ -14,6 +14,7 @@ import { screenWholeRoad, finishHtml, lights } from './road.js';
 import { stopPicture, letterPicture, wordPicture, wordArt, wordThumb } from './art.js';
 import { voiceMsg, fin, wordWall, art } from './social.js';
 import { layWords, hop } from './motion.js';
+import { sameOrder } from './order.js';
 import { ding, hush } from './ding.js';
 import { middleLessons, middleSteps, drawTalk, drawText, aboveQ, wireAbove, middleEnd } from './middle.js';
 
@@ -82,11 +83,11 @@ export function screenZeroLesson(id) {
   const showWords = mid || no > 14;                            // sentences are explained word by word from "I, you, he, she" on
   const quizHear = it => canHear(it) && quizClip(abc(it) ? '~' + it.say : it.say || sayText(it.fr));   // questions by ear only with a checked clip
   let S = buildSteps(l, quizHear), first = S.filter(s => s.t === 'q').length;
-  let i = -1, right = 0, picked = null, ti = 0, off = null;
+  let i = -1, right = 0, picked = null, moved = false, ti = 0, off = null;
   const opt = { back: mid ? '#/middle' : '#/zero', tab: 'practice' };
   const say = (it, slow) => { stop(); if (abc(it)) return speakSound(it.say, slow ? SLOW : 0.85, l.id === 'n01'); const t = it.say || sayText(it.fr); const r = !tts() && !hasClip(t) && recording(it.fr); if (r) { playRecording(r); return; } return speak(t, { rate: slow ? SLOW : Math.min(state.settings.rate, 0.85) }); };
   const top = () => `<div class="zbar" role="progressbar" aria-label="Lesson progress" aria-valuenow="${i + 1}" aria-valuemax="${S.length}"><i style="width:${Math.round((i + 1) / S.length * 100)}%"></i></div>`;
-  const next = () => { hush(); stop(); if (off) { off(); off = null; } picked = null; ti = 0; i++; keepPlace(); draw(); };
+  const next = () => { hush(); stop(); if (off) { off(); off = null; } picked = null; moved = false; ti = 0; i++; keepPlace(); draw(); };
   const keepPlace = () => { try { if (i > 0 && S[i]) localStorage.setItem(PLACE, JSON.stringify({ id: l.id, i, right, first, S })); else if (i > 0) localStorage.removeItem(PLACE); } catch { } };
   const wireHear = it => { const h = $('#hear'), s = $('#slow'); if (h) h.onclick = () => say(it); if (s) s.onclick = () => say(it, true); };
 
@@ -145,7 +146,7 @@ export function screenZeroLesson(id) {
     const done = picked != null; const it = q.it, letter = abc(it || {});
     const hear = q.hear ? `${voiceMsg()}${speedHtml()}` : '';
     let body;
-    if (q.type === 'type') body = `<input type="text" id="ty" lang="fr" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type what you hear" value="${esc(done ? picked : '')}" ${done ? 'disabled' : ''}><div class="accents">${[...'éèêàçôîùœ'].map(c => `<button data-ac="${c}" ${done ? 'disabled' : ''}>${c}</button>`).join('')}</div>${done ? '' : '<div class="navrow"><button id="dk">I don\'t know</button><button class="primary grow" id="ck">Check</button></div>'}`;
+    if (q.type === 'type') body = `<input type="text" id="ty" lang="fr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Type what you hear" value="${esc(done ? picked : '')}" ${done ? 'disabled' : ''}><div class="accents">${[...'éèêàçôîùœ'].map(c => `<button data-ac="${c}" ${done ? 'disabled' : ''}>${c}</button>`).join('')}</div>${done ? '' : '<div class="navrow"><button id="dk">I don\'t know</button><button class="primary grow" id="ck">Check</button></div>'}`;
     else if (q.type === 'tiles') body = `<div class="answerline" id="al" lang="fr">${done ? esc(picked) : ''}</div><div class="tiles" lang="fr">${done ? '' : q.ch.map((w, k) => `<button data-t="${k}">${esc(w)}</button>`).join('')}</div>${done ? '' : '<div class="navrow"><button id="cl">Clear</button><button class="primary grow" id="ck" disabled>Check</button></div>'}${speedHtml()}`;
     else body = `<div class="choices">${q.ch.map((c, k) => `<button class="choice ${done ? (c === q.right ? 'right' : c === picked ? 'wrong' : '') : ''}" data-i="${k}" ${q.fr ? 'lang="fr"' : ''} ${done ? 'disabled' : ''}>${esc(c)}</button>`).join('')}</div>`;
     render(l.title, `${top()}${q.ctx ? aboveQ(l, q) : ''}<h2 class="zq">${esc(q.q)}</h2>${hear}${q.show ? `<div class="${letter ? 'zletter' : 'zword'}" lang="fr">${esc(q.show)}</div>` : ''}${body}`, opt);
@@ -158,11 +159,11 @@ export function screenZeroLesson(id) {
     } else if (!done && q.type === 'tiles') {
       const got = []; const upd = b => { layWords($('#al'), got.map(k => q.ch[k]), b); view().querySelectorAll('[data-t]').forEach(b => { b.disabled = got.includes(Number(b.dataset.t)); }); $('#ck').disabled = got.length !== q.ch.length; };
       view().querySelectorAll('[data-t]').forEach(b => b.onclick = () => { got.push(Number(b.dataset.t)); speak(b.textContent, { rate: .8 }); upd(b); });
-      $('#cl').onclick = () => { got.length = 0; upd(); }; $('#ck').onclick = () => { const v = got.map(k => q.ch[k]).join(' '); answer(v === q.right, v); };
+      $('#cl').onclick = () => { got.length = 0; upd(); }; $('#ck').onclick = () => { const v = got.map(k => q.ch[k]), ok = sameOrder(v, q.right.split(' ')); moved = ok && v.join(' ') !== q.right; answer(ok, v.join(' ')); };
     } else if (!done) view().querySelectorAll('[data-i]').forEach(b => b.onclick = () => { const v = q.ch[Number(b.dataset.i)]; answer(v === q.right, v); });
     if (!done) return;
     const acc = ok && q.type === 'type' && picked.toLowerCase() !== q.right.toLowerCase();
-    bar(ok, ok ? (acc ? `Right. Written: ${esc(q.right)}` : 'Correct') : `The answer is: ${esc(q.right)}`, it ? `<b lang="fr">${esc(it.fr)}</b> = ${esc(it.en)}${letter ? '' : neHtml(it.fr, true) + pronHtml(it.fr, it.pron)}` : '', !!it, it && !letter ? wordThumb(it) : '');
+    bar(ok, ok ? (acc ? `Right. Written: ${esc(q.right)}` : moved && q.type === 'tiles' ? `Right. Also: ${esc(q.right)}` : 'Correct') : `The answer is: ${esc(q.right)}`, it ? `<b lang="fr">${esc(it.fr)}</b> = ${esc(it.en)}${letter ? '' : neHtml(it.fr, true) + pronHtml(it.fr, it.pron)}` : '', !!it, it && !letter ? wordThumb(it) : '');
   };
   const drawTry = items => {
     const it = items[ti];
