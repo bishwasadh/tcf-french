@@ -23,6 +23,7 @@ import { pronHtml, speedHtml, speakPanel, wordByWord, wireWords } from './say.js
 import { initIcons } from './icons.js';
 import { screenHome, countWords } from './road.js';
 import { ding } from './ding.js';
+import { turnPage } from './motion.js';
 import { stage, fromZero, zeroLessons, zeroDone, nextZero, a1Done, NEED, practicePool } from './path.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, tipCard, enHtml } from './help.js';
 
@@ -852,7 +853,7 @@ async function boot() {
     await loadContent();
     C.credits = await (await fetch('data/credits.html')).text();
   } catch (e) { view.innerHTML = `<div class="card">Could not load the study content. Connect to the internet once, then reopen the app.<br><span class="small muted">${esc(e.message)}</span></div>`; return; }
-  countWords(wordQueueSize); addEventListener('hashchange', route);
+  countWords(wordQueueSize); addEventListener('hashchange', () => turnPage(route));
   initTap(); initIcons(); initSearch(); setMainAccent(state.settings.accent); setPace(state.settings.pace); setTeacher(state.settings.teacher);
   document.addEventListener('click', e => {
     const b = e.target.closest?.('[data-teacher]'); if (!b) return;
