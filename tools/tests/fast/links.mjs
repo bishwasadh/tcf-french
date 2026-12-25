@@ -8,6 +8,10 @@ is('les amis', 'layz ah-MEE'); is('Les enfants, ils aident.', 'layz ahn-FAHN eel
 is('nous et vous', 'noo ay voo'); is('vos yeux', 'vohz yuh'); is('dans un sac', 'dahnz uhn sahk'); is('quand on parle', 'kahnt ohn pahrl'); is('neuf heures', 'nuhv uhr'); is('à dix heures', 'ah deez uhr'); is('dix minutes', 'dee mee-NÜT'); is('six', 'sees');
 is('tous les jours', 'too lay zhoor'); is('en plus, un ami', 'ahn plüs uhnn ah-MEE'); is('plus agréable', 'plüz ah-gray-AHBL'); is('vas-y', 'vah-ZEE'); is('Dort-il ?', 'dohr-TEEL');
 for (const w of ['haut', 'hockey', 'onze', 'huit']) if (P.w[w] && /^\S*z /.test(byWord('les ' + w))) { bad++; console.log('BAD', 'les ' + w, byWord('les ' + w)); }
+is('vingt ans', 'vant ahn'); is('vingt et un', 'van ay uhn');
+// A sentence with digits: the numbers are read, too.
+{ const numbers = new Function('phon', src.slice(src.indexOf('export const U ='), src.indexOf('const nep = ')).replace(/export /g, '') + '; return spelled;')(phon);
+  for (const [a, b] of [["J'ai 30 ans.", "J'ai trente ans."], ['le 1er mai', 'le premier mai'], ['à 10 h 30', 'à dix heures trente'], ['à 1 h', 'à une heure'], ['25 $ et 50 %', 'vingt-cinq dollars et cinquante pour cent'], ['en 1960', 'en mille neuf cent soixante'], ['97 pages', 'quatre-vingts dix-sept pages'], ['huit heures', 'huit heures']]) if (numbers(a) !== b) { bad++; console.log('BAD', a, '|', numbers(a), '| should be', b); } }
 // The app and the tool that makes the Devanagari lines must link the same words.
-const L = JSON.stringify(['les des aux ces mes tes ses nos vos leurs nous vous ils elles chers deux trois dans sans chez très plus', 'un en on mon ton son', 'est quand'].map(x => src.includes(`'${x}'`) && py.includes(`'${x}'`))); if (/false/.test(L)) { bad++; console.log('BAD the lists in js/say.js and tools/phon_join.py differ', L); }
+const L = JSON.stringify(['les des aux ces mes tes ses nos vos leurs nous vous ils elles chers deux trois dans sans chez très plus', 'un en on mon ton son', 'est quand vingt cent'].map(x => src.includes(`'${x}'`) && py.includes(`'${x}'`))); if (/false/.test(L)) { bad++; console.log('BAD the lists in js/say.js and tools/phon_join.py differ', L); }
 console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(bad ? 1 : 0);
