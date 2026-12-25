@@ -122,6 +122,18 @@ Object.assign(O, {
   basket: () => at(-14, -14, .44, O.apple()) + at(14, -16, .46, O.bread()) + p(K.wood, 'M-40-6h80l-9 44h-62z') + l(K.woodd, 4, 'M-37 8h74M-34 23h68M-14-6l3 44M14-6l-3 44') + l(K.woodd, 6, 'M-34-6q2-34 34-34t34 34'),
   cart: () => l(K.ink, 5, 'M-46-30h13l15 48h50') + p(K.teal, 'M-29-20h70l-9 30h-52z') + l(K.white, 3, 'M-23-10h60M-20 0h54M-6-20l3 30M14-20l-2 30') + c(K.ink, -12, 32, 6) + c(K.ink, 26, 32, 6),
   eraser: () => at(0, 0, 1, r(K.rose, -36, -17, 40, 34, 7) + r(K.blue, -8, -17, 44, 34, 5) + r(K.white, 6, -5, 20, 10, 2), -18),
+  // the words of the alphabet page
+  cherry: () => l(K.leafd, 5, 'M-17 12Q-12-20 12-36M18 14Q22-14 12-36') + p(K.leaf, 'M12-37q14-14 30-6-10 16-30 6z') + c(K.red, -17, 24, 17) + c(K.red, 19, 27, 17) + c('#ff9376', -22, 18, 4) + c('#ff9376', 14, 21, 4),
+  melon: () => p('#7fb85c', 'M-46-14a46 46 0 0 0 92 0z') + p('#d8e6a0', 'M-39-14a39 39 0 0 0 78 0z') + p('#f7a552', 'M-34-14a34 34 0 0 0 68 0z') + [[-14, -4], [0, -2], [14, -4], [-7, 6], [7, 6]].map(([x, y]) => e(K.cream, x, y, 2.4, 4)).join(''),
+  giraffe: () => p(K.gold, 'M0-14h22l4 62h-28z') + [[8, 2, 5], [17, 16, 5.5], [6, 26, 5], [17, 39, 5]].map(a => c(K.wood, ...a)).join('') + l(K.wood, 4, 'M4-38v-9M14-38v-9') + c(K.woodd, 4, -48, 4) + c(K.woodd, 14, -48, 4) + e(K.gold, 27, -32, 9, 5) + p(K.gold, 'M-36-20q0-11 13-13L2-40q20 0 20 18 0 14-17 14h-26q-15 0-15-12z') + e(K.cream, -27, -19, 9, 9) + c(K.woodd, -30, -21, 2) + c(K.ink, -1, -28, 3.4),
+  kangaroo: () => e(K.wood, -11, -38, 6, 14) + e(K.wood, 11, -38, 6, 14) + e(K.rose, -11, -37, 2.8, 9) + e(K.rose, 11, -37, 2.8, 9) + p(K.wood, 'M-15-10h30q18 26 13 52h-56q-5-26 13-52z') + e(K.wood, 0, -19, 17, 14) + e(K.cream, 0, -13, 9, 6.5) + e(K.ink, 0, -16, 4, 2.8) + c(K.ink, -8, -22, 2.8) + c(K.ink, 8, -22, 2.8) + c(K.woodd, 0, 11, 8.5) + e(K.woodd, -6, 2, 3, 6) + e(K.woodd, 6, 2, 3, 6) + c(K.ink, -3, 10, 1.5) + c(K.ink, 3, 10, 1.5) + p(K.cream, 'M-16 16h32v8q0 15-16 15t-16-15z') + e(K.woodd, -17, 43, 13, 5) + e(K.woodd, 17, 43, 13, 5),
+  moto: () => l(K.grey, 6, 'M18-14l12 36M-6 10l-22 12') + c(K.ink, -28, 22, 17) + c(K.ink, 30, 22, 17) + c(K.grey, -28, 22, 8) + c(K.grey, 30, 22, 8) + p(K.red, 'M-32 4q4-10 16-10h12l8-12h16l8 18-14 14h-30z') + p(K.ink, 'M-36-6q2-7 12-7h22l-5 9h-28z') + l(K.ink, 5, 'M19-16l-6-15h-11') + c(K.yel, 27, -13, 5),
+  wall: () => r('#d0694a', -43, -32, 86, 68, 3) + l(K.cream, 4, 'M-43-15h86M-43 2h86M-43 19h86M-14-32v17M18-32v17M-28-15v17M4-15v17M32-15v17M-14 2v17M18 2v17M-28 19v17M4 19v17M32 19v17'),
+  kiwi: () => c('#8a5a2c', 0, 2, 38) + c('#9bcb4a', 0, 2, 33) + e('#f3f6d0', 0, 2, 9, 11) + Array.from({ length: 14 }, (_, k) => at(17 * Math.cos(k * Math.PI / 7), 2 + 18 * Math.sin(k * Math.PI / 7), 1, e(K.ink, 0, 0, 1.8, 3.2), k * 180 / 7 + 90)).join(''),
+  zebra: () => p(K.white, 'M-22-26l-8-18 17 7zM22-26l8-18-17 7z') + r(K.ink, -6, -47, 12, 22, 5) + p(K.white, 'M-24-26q24-14 48 0 4 26-7 44v14h-34V18q-11-18-7-44z') + l(K.ink, 5, 'M-23-14l13 5M23-14l-13 5M-22 0l12 4M22 0l-12 4M-18 13l9 2M18 13l-9 2M-5-28l5 10 5-10') + c(K.ink, -12, -4, 0) + e(K.ink, 0, 32, 19, 13) + c(K.grey, -7, 31, 2.6) + c(K.grey, 7, 31, 2.6) + c(K.white, -14, -5, 5) + c(K.white, 14, -5, 5) + c(K.ink, -14, -5, 3.2) + c(K.ink, 14, -5, 3.2),
+  feather: () => p(K.blue, 'M32-44Q-36-32-28 26q8 6 15-3Q38 4 32-44z') + l(K.white, 3, 'M26-36Q-2-6-32 44') + l(K.pale, 3, 'M2-8l-16-6M-10 6l-14-3M4-9l14 4M-8 6l13 6M14-21l-13-7'),
+  cake: () => e(K.white, 0, 36, 46, 9) + r('#f3c987', -34, 2, 68, 32, 4) + r(K.cream, -34, 16, 68, 6, 0) + p(K.pink, 'M-34 8V0q0-10 10-10h48q10 0 10 10v8q-5 9-11 0-6 9-12 0-5 9-11 0-6 9-12 0-5 9-11 0-6 9-11 0z') + [[-18, K.blue], [0, K.yel], [18, K.teal]].map(([x, f]) => r(f, x - 3, -28, 6, 19, 1) + p(K.gold, `M${x}-43q7 8 0 13-7-5 0-13z`)).join(''),
+  building: () => r(K.woodd, -31, -44, 62, 8, 2) + r(K.red, -28, -38, 56, 82, 2) + [-28, -10, 8].map(y => [-19, -4, 11].map(x => r(K.cream, x, y, 9, 11, 1.5)).join('')).join('') + r(K.ink, -8, 27, 16, 17, 2) + e(K.leaf, -34, 40, 9, 7) + e(K.leaf, 34, 40, 9, 7),
   butter: () => e(K.white, 0, 26, 47, 10) + p('#fff0ae', 'M-32-4l12-12h48l-10 12z') + r(K.yel, -32, -4, 50, 27, 2) + p(K.gold, 'M18-4l10-12v27l-10 12z'),
   shower: () => l(K.grey, 6, 'M-32 42v-66q0-16 16-16h20') + p(K.grey, 'M-12-28q0-14 18-14t18 14z') + l(K.blue, 4.5, 'M-8-18v11M6-18v11M20-18v11M-14 2v11M0 2v11M14 2v11M28 2v11M-6 22v11M8 22v11M22 22v11'),
 });
@@ -229,8 +241,8 @@ export function stopSpec(s) {
   if (s.kind === 'story') return ['park', [STORY[s.id] || 'book', 200, 150, 1.5]];
   const x = about(s); if (x && s.kind === 'ask') return [+s.id.slice(1) % 2 ? 'street' : 'cafe', ['p4', 112, 220, 1.25], [x, 210, TALL.test(x) ? 212 : 164, .72], ['p7', 306, 222, 1.2]];
   const w = word1(s); if (w) { const t = tintOf(s.kind + s.id); return [['flat', t], ['tile', 200, 152, 1.45, { t: w, i: INK[t] }]]; }
-  if (x) return [['flat', tintOf(s.kind + s.id)], TALL.test(x) ? [x, 200, 206, 1.7] : [x, 200, 144, 1.72]];
-  const k = KIND[s.kind] || ['book']; return [BACK[s.kind] || ['flat', k[1]], [k[0], 200, 144, 1.72]];
+  if (x) return [['flat', tintOf(s.kind + s.id)], TALL.test(x) ? [x, 200, 206, 1.7] : [x, 200, 148, 1.58]];
+  const k = KIND[s.kind] || ['book']; return [BACK[s.kind] || ['flat', k[1]], [k[0], 200, 148, 1.6]];
 }
 const SPOT = { s01: 'street', s02: 'street', s03: 'desk', s04: 'park', s05: 'room', s08: 'street', s09: 'street', s10: 'room', s12: 'room', s13: 'room', s14: 'room', s15: 'room', s16: 'park', s07: 'room' };
 export const stopPicture = (s, o) => picture(stopSpec(s), o);
@@ -252,6 +264,7 @@ add(['headache', 'sand'], 'j\'ai mal à la tête|la tête'); add(['belly', 'sand
 for (const [w, f, t] of [['blanc / blanche', '#fff', 'teal'], ['noir / noire', '#1b1f22', 'sand'], ['rouge', K.red, 'sand'], ['bleu / bleue', K.blue, 'sand'], ['bleu', K.blue, 'sand'], ['vert / verte', K.leaf, 'sand'], ['jaune', K.yel, 'teal']]) M[w] = ['blob', t, { f }];
 'lundi mardi mercredi jeudi vendredi samedi dimanche'.split(' ').forEach((d, i) => { M[d] = ['cal', TINTS[i % 5], { t: d.slice(0, 3).toUpperCase() }]; }); 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split(' ').forEach((m, i) => { M[m] = ['cal', ['blue', 'blue', 'leaf', 'leaf', 'pink', 'sun', 'sun', 'sun', 'red', 'red', 'sand', 'blue'][i], { t: MON[i] }]; }); add(['cal', 'pink', { t: '1 MAI' }], 'le premier mai|je suis né en mai'); add(['cal', 'teal'], 'quand ?|quel jour ?|un rendez-vous|aujourd\'hui');
 for (const [w, h, m] of [['quelle heure est-il ?', 10, 10], ['il est une heure', 1, 0], ['il est huit heures', 8, 0], ['huit heures et demie', 8, 30], ['neuf heures et quart', 9, 15], ['midi', 12, 0], ['quinze heures', 15, 0], ['dix-neuf heures trente', 19, 30]]) M[w] = ['clock', h > 12 ? 'navy' : 'sun', { h, m }];
+M.quatre = ['num', 'sun', { n: '4' }];
 for (const line of MORE_WORDS.split('\n')) { const [k, ...W] = line.split('|'), [o, t] = k.split(' '); W.forEach(w => { M[w] ||= [o, t]; }); }
 // Nouns alone, for the dictionary and "le or la?": 'object tint|noun|noun'. Only things that a picture shows without doubt.
 const NOUN = {}; for (const line of `desk sun|emploi
@@ -262,7 +275,8 @@ folder sun|dossier
 bulb teal|projet
 chart blue|rapport|budget
 group sand|équipe|réunion
-tower blue|entreprise|immeuble
+building teal|immeuble
+factory sand|entreprise
 talk teal|entretien|entrevue
 list sand|tâche|contrat|ordonnance
 mug sun|pause
@@ -335,10 +349,12 @@ hat sun|chapeau
 gift teal|cadeau
 card sun|carte bancaire
 percent leaf|réduction|rabais
-seller teal|vendeuse|vendeur
+seller teal|vendeur
+p4 red|vendeuse
+p8 sun|professeure
 coat teal|veste|manteau
 palette sand|couleur
-teacher sun|cours|leçon|professeure|professeur
+teacher sun|cours|leçon|professeur
 student sand|élève
 book teal|cahier|lecture
 pencil sun|devoir|crayon
@@ -348,18 +364,35 @@ laptop sun|ordinateur
 tv sun|écran
 school blue|classe
 mail sun|lettre
-eraser sun|gomme`.split('\n')) { const [k, ...W] = line.split('|'); W.forEach(w => { NOUN[w] ||= k.split(' '); }); }
+eraser sun|gomme
+greentree sun|arbre
+ball teal|balle|ballon
+cherry teal|cerise
+flag sand|drapeau
+melon teal|melon
+flower sun|fleur
+giraffe teal|girafe
+plant sand|jardin
+kangaroo teal|kangourou
+moto sun|moto
+wall teal|mur
+kiwi sun|kiwi
+zebra leaf|zèbre
+feather sand|plume
+cake teal|gâteau
+fire navy|feu`.split('\n')) { const [k, ...W] = line.split('|'); W.forEach(w => { NOUN[w] ||= k.split(' '); }); }
 // "la voiture" and "voiture" find the picture of "une voiture". le livre and la livre stay apart: g = m or f.
 const noun = (w, g) => (g !== 'f' && (M['un ' + w] || M['le ' + w] || M['du ' + w])) || (g !== 'm' && (M['une ' + w] || M['la ' + w] || M['de la ' + w])) || M["l'" + w] || M['des ' + w] || M['les ' + w] || NOUN[w] || M[w] || null;
+const TWO = { 'pêche': /peach/i, carte: /menu|card/i };      // the same word with another meaning: no picture
 // it = { fr, en, g? }: the picture of its meaning, or null. g (m, f or mf) = fr is a noun alone, without its small word. A number shows its digits, a letter shows itself.
 export function wordArt(it) {
-  const fr = (it.fr || '').replace(/’/g, "'").trim(); if (M[fr]) return M[fr];
+  const fr = (it.fr || '').replace(/’/g, "'").trim(), two = TWO[fr.replace(/^(la|une) /, '')]; if (two?.test(it.en || '')) return null; if (M[fr]) return M[fr];
   const n = /^(\d{1,4})\b(?!\s*(p\.m|a\.m))/.exec(it.en || ''); if (n && !/dollar|heure|ans/.test(fr)) return ['num', tintOf(fr), { n: n[1] }];
   const a = /^(?:(?:(un|le|du)|(une|la|de la)|des|les)\s+|l'|de l')(\S.*)$/.exec(fr); if (a) return noun(a[3], a[1] ? 'm' : a[2] ? 'f' : '');
   return it.g ? noun(fr, it.g) : null;
 }
 export function wordPicture(it, stop, o = {}) {
-  const w = wordArt(it); return w ? picture([['flat', w[1]], TALL.test(w[0]) ? [w[0], 200, 171, 1.64, w[2]] : [w[0], 200, 138, 1.76, w[2]]], o) : stop ? stopPicture(stop, o) : '';
+  const w = wordArt(it); return w ? picture([['flat', w[1]], TALL.test(w[0]) ? [w[0], 200, 171, 1.64, w[2]] : [w[0], 200, 146, 1.6, w[2]]], o) : stop ? stopPicture(stop, o) : '';
 }
 // A letter or a sound of the first lessons: on wooden-toy tiles, the capital and the small one.
 export function letterPicture(fr, k = 0) {

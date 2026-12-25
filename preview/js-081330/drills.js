@@ -106,7 +106,7 @@ function soundsRound() {
   const P = C.v2.sounds?.pairs || [];
   return weighted(P, p => 's:' + p.id).slice(0, ROUND).map(p => {
     const t = Math.random() < .5 ? 0 : 1, words = [p.a, p.b];
-    return { key: 's:' + p.id, title: 'Which word do you hear?', prompt: `<p class="muted">${esc(p.sound)}</p>`, two: true, say: words[t], autoplay: true,
+    return { key: 's:' + p.id, title: 'Which word do you hear?', prompt: `<p class="muted">${esc(p.sound.replace(/\//g, ' or '))}</p>`, two: true, say: words[t], autoplay: true,
       choices: words, a: t, chLang: 'fr', reveal: `You heard <b lang="fr">${esc(words[t])}</b>. <span class="small muted">${esc(p.hint)}</span>` };
   });
 }
