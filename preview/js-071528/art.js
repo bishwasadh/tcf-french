@@ -168,6 +168,15 @@ const INK = { teal: K.teal, sun: '#8a5a00', red: '#c23f25', leaf: '#1d6b3f', pin
 const tileOn = (t, tint) => ['tile', tint, { t, i: INK[tint] }];
 // Pages, for the search and for lists: the same picture as in the Library.
 export const PAGE = { '#/today': ['road', 'leaf'], '#/tests': ['exam', 'sand'], '#/feed': ['swipe', 'red'], '#/practice': ['books', 'teal'], '#/dictionary': ['books', 'red'], '#/zero': ['road', 'leaf'], '#/middle': ['city', 'blue'], '#/talk': ['talk', 'pink'], '#/story': ['book', 'red'], '#/charts': ['aa', 'blue'], '#/charts/alphabet': ['aa', 'blue'], '#/charts/vowels': ['lips', 'sun'], '#/charts/grammar': ['blocks', 'pink'], '#/tricky': ['lips', 'pink'], '#/words': ['cards', 'sun'], '#/wordlist': ['list', 'pink'], '#/missed': ['again', 'teal'], '#/answer': ['head', 'pink'], '#/pairs': ['ear', 'sun'], '#/scene': ['mask', 'teal'], '#/ear': ['head', 'red'], '#/dictation': ['pen', 'sand'], '#/build': ['puzzle', 'red'], '#/firsttext': ['pen', 'pink'], '#/repeat': ['again', 'sun'], '#/challenge': ['stopw', 'sun'], '#/grammar': ['blocks', 'leaf'], '#/drills': ['num', 'blue', { n: '1 2' }], '#/listening': ['head', 'sun'], '#/ladder': ['up', 'leaf'], '#/long': ['look', 'teal'], '#/reading': ['news', 'sand'], '#/questions': ['ask', 'teal'], '#/theme': ['cards', 'pink'], '#/speaking': ['bubble', 'sun'], '#/writing': ['pen', 'blue'], '#/quicktest': ['stopw', 'sun'], '#/mock': ['exam', 'red'], '#/timed': ['clock', 'pink'], '#/ask': ['ask', 'sun'], '#/exam': ['bulb', 'sand'], '#/placement': ['pin', 'blue'], '#/mistakes': ['look', 'pink'], '#/record': ['mic', 'red'], '#/real': ['radio', 'sand'], '#/progress': ['medal', 'sun'], '#/settings': ['key', 'sand'], '#/road': ['road', 'leaf'] };
+// The picture over a list page. ui.js puts it there by itself when a page starts with <section class="lead">.
+const COVER = {
+  '#/mock': ['desk', ['exam', 140, 146, 1.42], ['stopw', 268, 154, 1.1]], '#/timed': ['desk', ['timer', 138, 148, 1.3], ['pen', 268, 150, 1.15]], '#/quicktest': ['desk', ['stopw', 200, 144, 1.4], ['pen', 312, 168, .8]],
+  '#/long': ['desk', ['news', 148, 148, 1.4], ['mug', 276, 162, .9]], '#/firsttext': ['desk', ['pen', 144, 148, 1.3], ['mail', 272, 152, 1.1]], '#/build': [['flat', 'red'], ['puzzle', 138, 144, 1.3], ['blocks', 270, 150, 1.1]],
+  '#/charts': [['flat', 'blue'], ['aa', 136, 146, 1.3], ['lips', 274, 150, 1.05]], '#/pairs': [['flat', 'sun'], ['ear', 138, 146, 1.25], ['lips', 270, 150, 1.05]], '#/theme': [['flat', 'pink'], ['cards', 138, 146, 1.3], ['bubble', 272, 146, 1.1]],
+  '#/ear': [['flat', 'teal'], ['head', 138, 146, 1.3], ['mug', 270, 152, 1]], '#/ask': ['street', ['p4', 116, 236, 1.05], ['ask', 200, 178, .66], ['p7', 292, 238, 1]], '#/scene': ['cafe', ['p1', 116, 236, 1.05], ['talk', 204, 176, .66], ['p5', 292, 238, 1]],
+  '#/talk': ['room', ['p8', 116, 236, 1.05], ['talk', 204, 176, .66], ['p3', 292, 238, 1]], '#/road': ['park', ['road', 200, 156, 1.3]],
+};
+export const pageCover = h => (COVER[h] ? picture(COVER[h], { foot: true }) : '');
 export const pageThumb = h => { const p = PAGE[h]; return p ? thumb(p[0], p[1], p[2]) : ''; };
 const LONG = 'house books snowman train mail veg list driver houses school bike cal pharm clock apple map seller worker key bulb city heart book bubble'.split(' ');
 const nth = (L, id) => { const n = L[(+String(id || '').slice(1) || 0) - 1]; return n ? n.replace(/\d$/, '') : ''; };
@@ -177,7 +186,7 @@ const KIND = { listen: ['up', 'leaf'], ask: ['ask', 'sun'], theme: ['cards', 'pi
 // stop = a stop of the path ({ kind, id }) or a thing from the daily plan ({ kind }).
 export function stopThumb(s) {
   const L = LES[s.id]; if (L && (s.kind === 'lesson' || s.kind === 'middle')) return thumb(L[0], L[1], L[3]);
-  if (s.kind === 'scene' && SCENE[s.id]) return thumb(SCENE[s.id], 'teal'); if (s.kind === 'story' && STORY[s.id]) return thumb(STORY[s.id], 'red'); if (s.kind === 'talk') return thumb(TALK[s.id] || 'talk', 'pink');
+  if (s.kind === 'scene' && SCENE[s.id]) return thumb(SCENE[s.id], 'teal'); if (s.kind === 'story' && STORY[s.id]) return thumb(STORY[s.id], ['red', 'blue', 'sun', 'teal', 'pink', 'leaf'][(+s.id.slice(1) - 1) % 6]); if (s.kind === 'talk') return thumb(TALK[s.id] || 'talk', 'pink');
   const x = about(s), t = tintOf(s.kind + s.id), w = word1(s); if (x) return thumb(x, t); if (w) return thumb(...tileOn(w, t));
   const k = KIND[s.kind] || ['book', 'teal']; return thumb(k[0], k[1]);
 }
@@ -218,7 +227,7 @@ export function wordArt(it) {
   return null;
 }
 export function wordPicture(it, stop, o = {}) {
-  const w = wordArt(it); return w ? picture([['flat', w[1]], TALL.test(w[0]) ? [w[0], 200, 148, 1.9, w[2]] : [w[0], 200, 138, 1.76, w[2]]], o) : stop ? stopPicture(stop, o) : '';
+  const w = wordArt(it); return w ? picture([['flat', w[1]], TALL.test(w[0]) ? [w[0], 200, 158, 1.72, w[2]] : [w[0], 200, 138, 1.76, w[2]]], o) : stop ? stopPicture(stop, o) : '';
 }
 // A letter or a sound of the first lessons: on wooden-toy tiles, the capital and the small one.
 export function letterPicture(fr, k = 0) {
