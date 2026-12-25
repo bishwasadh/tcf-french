@@ -745,10 +745,10 @@
    ],
    "q": "Pourquoi A est-elle en retard ?",
    "ch": [
-    "Elle a oublié l'heure.",
-    "Elle était malade.",
-    "Elle a raté l'autobus.",
-    "Il y avait des bouchons sur la route."
+    "Elle a oublié l'heure de la réunion.",
+    "Elle était malade ce matin.",
+    "Elle a raté l'autobus de huit heures.",
+    "Il y avait des bouchons."
    ],
    "a": 3,
    "ev": [
@@ -821,7 +821,7 @@
    "ch": [
     "Un rabais de 10 %",
     "Rien, sans reçu",
-    "Réparer le manteau",
+    "Réparer la fermeture éclair du manteau",
     "Un échange ou un remboursement"
    ],
    "a": 3,
@@ -1009,10 +1009,10 @@
    ],
    "q": "Où B a-t-il passé la fin de semaine ?",
    "ch": [
-    "Chez ses parents",
-    "En ville",
-    "Dans une maison à la campagne",
-    "À l'hôtel"
+    "Chez ses parents, en banlieue",
+    "En ville, avec des amis",
+    "À la campagne",
+    "À l'hôtel, près d'un lac"
    ],
    "a": 2,
    "ev": [
@@ -1150,9 +1150,9 @@
    ],
    "q": "Que faut-il apporter ?",
    "ch": [
-    "Une photo et de l'argent",
+    "Une photo récente et de l'argent pour l'inscription",
     "Une pièce d'identité et une preuve d'adresse",
-    "Une lettre de l'employeur",
+    "Une lettre de l'employeur et une facture de téléphone",
     "Seulement une carte de crédit"
    ],
    "a": 1,

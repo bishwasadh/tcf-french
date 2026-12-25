@@ -84,9 +84,9 @@
    ],
    "q": "Quel moyen de transport préfère B ?",
    "ch": [
-    "La voiture",
-    "L'autobus",
-    "Le train",
+    "La voiture de son père",
+    "L'autobus de la ville",
+    "Le train de banlieue",
     "La bicyclette"
    ],
    "a": 3,
@@ -216,7 +216,7 @@
    ],
    "q": "Quel est le métier du père ?",
    "ch": [
-    "Mécanicien",
+    "Mécanicien dans un garage",
     "Cuisinier",
     "Chauffeur d'autobus",
     "Vendeur"
@@ -383,7 +383,7 @@
    ],
    "q": "Qu'est-ce qu'un imperméable ?",
    "ch": [
-    "Une paire de lunettes",
+    "Une paire de lunettes pour le vélo",
     "Un sac à dos",
     "Un manteau contre la pluie",
     "Un chapeau d'été"
@@ -417,10 +417,10 @@
    ],
    "q": "Pourquoi B ne vient-il pas au concert ?",
    "ch": [
-    "Il doit travailler.",
+    "Il doit travailler ce soir-là jusqu'à minuit.",
     "Il fête l'anniversaire de son père.",
     "Il est malade.",
-    "Il n'aime pas la musique."
+    "Il n'aime pas beaucoup la musique de ce groupe."
    ],
    "a": 1,
    "ev": [
@@ -453,7 +453,7 @@
     "22 $",
     "12 $",
     "10 $",
-    "Rien, c'est gratuit."
+    "Rien"
    ],
    "a": 3,
    "ev": [
@@ -578,10 +578,10 @@
    ],
    "q": "Pourquoi fait-on cette annonce ?",
    "ch": [
-    "Pour fermer le magasin",
-    "Pour retrouver le propriétaire d'un téléphone perdu",
-    "Pour vendre un téléphone",
-    "Pour annoncer une promotion"
+    "Pour prévenir que le magasin va fermer",
+    "Pour rendre un téléphone perdu",
+    "Pour vendre un téléphone à moitié prix",
+    "Pour annoncer une promotion aux caisses"
    ],
    "a": 1,
    "ev": [
@@ -753,9 +753,9 @@
    ],
    "q": "Que décide A ?",
    "ch": [
-    "D'abandonner le cours",
-    "De s'inscrire sur la liste d'attente du mardi",
-    "De suivre le cours le jeudi",
+    "D'abandonner l'idée de suivre ce cours",
+    "D'attendre une place le mardi",
+    "De suivre le cours du jeudi à la même heure",
     "De changer d'horaire de travail"
    ],
    "a": 1,
@@ -878,10 +878,10 @@
    ],
    "q": "Pourquoi B est-il content de son nouvel appartement ?",
    "ch": [
-    "Il est immense.",
-    "Il est proche de son travail et dans un quartier calme.",
+    "Il est immense, bien plus grand que l'ancien.",
+    "Il est bien situé et au calme.",
     "Il coûte deux fois moins cher.",
-    "Il a un grand jardin."
+    "Il a un grand jardin derrière la maison."
    ],
    "a": 1,
    "ev": [
@@ -912,8 +912,8 @@
    "q": "Que font-ils pendant leurs vacances ?",
    "ch": [
     "Ils vont à l'hôtel à Toronto.",
-    "Ils travaillent sur un chantier.",
-    "Ils dorment sous la tente ou en camping dans une région du Québec.",
+    "Ils travaillent sur un chantier tout l'été.",
+    "Ils font du camping au Québec.",
     "Ils rénovent leur maison."
    ],
    "a": 2,
@@ -945,8 +945,8 @@
    "q": "Qu'est-il arrivé à B ?",
    "ch": [
     "La date limite a été repoussée.",
-    "Il a obtenu le poste.",
-    "Il n'a pas pu soumettre sa candidature à temps.",
+    "Il a obtenu le poste à la ville.",
+    "Il n'a pas postulé à temps.",
     "Il a envoyé trois lettres hier soir."
    ],
    "a": 2,
@@ -1007,8 +1007,8 @@
    "q": "Pourquoi B est-il revenu si vite ?",
    "ch": [
     "Il a pris un taxi.",
-    "Il a oublié son argent.",
-    "Il n'y avait pas de file d'attente aux caisses.",
+    "Il a oublié son argent sur la table de la cuisine.",
+    "Il n'y avait pas de file aux caisses.",
     "L'épicerie était fermée."
    ],
    "a": 2,
@@ -1039,10 +1039,10 @@
    ],
    "q": "Que doivent faire les conducteurs aux feux éteints ?",
    "ch": [
-    "Passer rapidement",
-    "Faire demi-tour",
+    "Passer rapidement, sans klaxonner",
+    "Faire demi-tour au carrefour",
     "Klaxonner avant de passer",
-    "S'arrêter comme à un panneau d'arrêt"
+    "S'arrêter complètement"
    ],
    "a": 3,
    "ev": [
@@ -1073,9 +1073,9 @@
    "q": "Pourquoi B apprécie-t-il ce cours ?",
    "ch": [
     "Il n'y a pas de professeur.",
-    "Il dure cinq minutes.",
-    "Il est gratuit.",
-    "Les petits groupes permettent de beaucoup parler."
+    "Il ne dure que cinq minutes.",
+    "Il est gratuit pour les débutants.",
+    "On y parle beaucoup."
    ],
    "a": 3,
    "ev": [
@@ -1105,10 +1105,10 @@
    ],
    "q": "Pourquoi le frère a-t-il quitté cet emploi ?",
    "ch": [
-    "Les clients étaient impolis.",
-    "Le salaire était trop bas.",
+    "Les clients étaient souvent impolis avec lui.",
+    "Le salaire était trop bas pour vivre en ville.",
     "Le restaurant a fermé.",
-    "Les horaires tardifs et imprévisibles ne lui convenaient pas."
+    "Les horaires ne lui convenaient pas."
    ],
    "a": 3,
    "ev": [
@@ -1200,8 +1200,8 @@
    ],
    "q": "Quelle réserve certains juristes expriment-ils ?",
    "ch": [
-    "La nuit, personne ne conduit.",
-    "Il est difficile d'identifier le bon véhicule dans le trafic.",
+    "La nuit, presque personne ne conduit dans ces quartiers calmes.",
+    "On ne sait pas toujours quel véhicule est bruyant.",
     "Les riverains sont contre le projet.",
     "Les radars coûtent trop cher."
    ],
@@ -1234,8 +1234,8 @@
    "q": "Que recommande B ?",
    "ch": [
     "Interdire les appels téléphoniques au travail",
-    "Supprimer tous les bureaux physiques",
-    "Aménager des espaces calmes et isolés pour compléter l'aire ouverte",
+    "Supprimer tous les bureaux et passer au télétravail",
+    "Ajouter des espaces calmes et isolés",
     "Travailler uniquement le soir"
    ],
    "a": 2,
@@ -1266,10 +1266,10 @@
    ],
    "q": "Que révèle B ?",
    "ch": [
-    "Personne n'a d'imprimante.",
-    "La politique fonctionne parfaitement.",
+    "Personne n'a d'imprimante à son bureau.",
+    "La politique fonctionne parfaitement depuis le début.",
     "Le papier est interdit sous peine d'amende.",
-    "Les pannes du logiciel poussent les employés à continuer d'imprimer."
+    "On imprime encore, à cause des pannes."
    ],
    "a": 3,
    "ev": [

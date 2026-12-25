@@ -151,9 +151,9 @@
    "q": "Que boit B le matin ?",
    "ch": [
     "De l'eau et du thé vert",
-    "Du jus d'orange",
-    "Du café noir",
-    "Du lait chaud"
+    "Du jus d'orange avec du pain",
+    "Un grand café noir sans sucre",
+    "Du lait chaud avec du miel"
    ],
    "a": 0,
    "ev": [
@@ -280,7 +280,7 @@
      "D'accord, mais plutôt à midi et quart, je finis mon appel à midi."
     ]
    ],
-   "q": "À quelle heure se retrouvent-elles ?",
+   "q": "À quelle heure se retrouvent-ils ?",
    "ch": [
     "À 12 h 30",
     "À 12 h 00",
@@ -344,10 +344,10 @@
    ],
    "q": "Que demande A ?",
    "ch": [
-    "Le prix d'entrée du parc",
+    "Le prix d'entrée du parc pour une famille",
     "L'heure d'ouverture du parc",
     "Un arrêt de taxi",
-    "Le chemin pour aller au parc Lafontaine"
+    "Le chemin pour aller au parc"
    ],
    "a": 3,
    "ev": [
@@ -509,10 +509,10 @@
    ],
    "q": "Qu'est-ce qui a gêné B ?",
    "ch": [
-    "Les recettes étaient trop difficiles.",
+    "Les recettes étaient trop difficiles pour des débutants.",
     "Le chef n'était pas clair.",
     "Le cours était trop court.",
-    "La salle était trop petite pour autant de personnes."
+    "Il manquait de place pour bouger."
    ],
    "a": 3,
    "ev": [
@@ -543,8 +543,8 @@
    "q": "Où A doit-il aller pour acheter des timbres ?",
    "ch": [
     "À la banque voisine",
-    "Au comptoir postal au fond du dépanneur",
-    "À la pharmacie",
+    "Au fond du dépanneur",
+    "À la pharmacie d'en face",
     "À la gare routière"
    ],
    "a": 1,
@@ -576,9 +576,9 @@
    "q": "Quel est le but de cette annonce ?",
    "ch": [
     "Appeler un employé",
-    "Annoncer une promotion",
-    "Prévenir de la fermeture prochaine du magasin",
-    "Demander de sortir par l'arrière"
+    "Annoncer une promotion sur les produits d'été",
+    "Prévenir que le magasin va fermer",
+    "Demander aux clients de sortir par l'arrière"
    ],
    "a": 2,
    "ev": [
@@ -775,10 +775,10 @@
    ],
    "q": "Pourquoi B n'a-t-il pas acheté la table ?",
    "ch": [
-    "Elle avait un défaut et le vendeur ne voulait pas négocier.",
-    "Il n'avait pas assez de monnaie.",
+    "Elle était abîmée et trop chère.",
+    "Il n'avait pas assez de monnaie sur lui.",
     "Elle était trop grande.",
-    "Elle était déjà vendue."
+    "Elle était déjà vendue à quelqu'un d'autre."
    ],
    "a": 0,
    "ev": [
@@ -809,9 +809,9 @@
    "q": "Qu'est-ce qui change sur la ligne quarante-cinq ?",
    "ch": [
     "Le numéro de la ligne",
-    "Le prix du billet",
+    "Le prix du billet pour les adultes",
     "Le trajet et les arrêts",
-    "La fréquence des passages aux heures de pointe"
+    "Le nombre de passages"
    ],
    "a": 3,
    "ev": [
@@ -872,8 +872,8 @@
    "q": "Comment B se prépare-t-il ?",
    "ch": [
     "En achetant un costume neuf",
-    "En apprenant un discours par cœur",
-    "En relisant l'offre et en préparant des exemples de projets",
+    "En apprenant par cœur un long discours sur l'entreprise",
+    "En relisant l'offre et en préparant des exemples",
     "En appelant les anciens employés"
    ],
    "a": 2,
@@ -937,10 +937,10 @@
    ],
    "q": "Pourquoi B dort-il mal ?",
    "ch": [
-    "Son lit est cassé.",
-    "Son logement sous le toit garde la chaleur sans climatisation.",
+    "Son lit est cassé depuis une semaine.",
+    "Son logement garde la chaleur.",
     "Il travaille de nuit.",
-    "Ses voisins font du bruit."
+    "Ses voisins font du bruit sur le toit."
    ],
    "a": 1,
    "ev": [
@@ -966,10 +966,10 @@
    ],
    "q": "Comment éviter les frais d'annulation ?",
    "ch": [
-    "En prévenant au moins 24 heures avant le rendez-vous",
+    "En prévenant un jour avant",
     "En envoyant une lettre recommandée",
-    "En payant en espèces",
-    "En venant avec un ami"
+    "En payant sa facture en espèces",
+    "En venant accompagné d'un ami"
    ],
    "a": 0,
    "ev": [
@@ -999,8 +999,8 @@
    ],
    "q": "Qu'apprend-on ?",
    "ch": [
-    "B a déjà acheté les billets hier soir.",
-    "Il n'y a plus de places.",
+    "B a déjà les billets.",
+    "Il n'y a plus de places pour samedi.",
     "Le spectacle est annulé.",
     "B a oublié de réserver."
    ],
@@ -1066,9 +1066,9 @@
    ],
    "q": "Pourquoi B préfère-t-il l'horaire du matin ?",
    "ch": [
-    "Il finit à midi.",
-    "L'ambiance est calme avant l'ouverture au public.",
-    "Il est mieux payé le matin.",
+    "Il finit à midi et rentre manger chez lui.",
+    "Le magasin est encore calme.",
+    "Il est mieux payé pour ces heures-là.",
     "Il n'y a pas de rangement à faire."
    ],
    "a": 1,
@@ -1099,9 +1099,9 @@
    ],
    "q": "Qu'est-ce qui a retardé le déménagement ?",
    "ch": [
-    "Une panne du camion",
-    "La route glacée qui a ralenti le camion",
-    "Une erreur d'adresse",
+    "Une panne de moteur du camion",
+    "Le verglas sur l'autoroute",
+    "Une erreur dans l'adresse",
     "L'absence d'ascenseur"
    ],
    "a": 1,
@@ -1162,9 +1162,9 @@
    "q": "Que signifie la pastille rouge sur le livre ?",
    "ch": [
     "Il est écrit en espagnol.",
-    "Il coûte plus cher.",
-    "On ne peut pas le sortir de la bibliothèque.",
-    "Il est en promotion."
+    "Il coûte plus cher que les autres.",
+    "Il doit rester sur place.",
+    "Il est en promotion cette semaine."
    ],
    "a": 2,
    "ev": [
@@ -1194,10 +1194,10 @@
    ],
    "q": "Que critiquent ces associations ?",
    "ch": [
-    "Le prix du bois",
-    "Un aménagement présenté comme moderne qui exclut en réalité certains usages",
+    "Le prix du bois utilisé pour fabriquer ces bancs",
+    "Des bancs qui excluent certaines personnes",
     "La couleur des bancs",
-    "Le manque de bancs dans les parcs"
+    "Le manque de bancs dans les parcs et près des écoles"
    ],
    "a": 1,
    "ev": [
@@ -1227,8 +1227,8 @@
    ],
    "q": "Quel est l'avantage de ce modèle selon B ?",
    "ch": [
-    "Il baisse les coûts et renforce l'implication des membres.",
-    "Les magasins restent ouverts la nuit.",
+    "Il coûte moins cher et implique les membres.",
+    "Les magasins restent ouverts la nuit et la fin de semaine.",
     "Il supprime tous les emplois.",
     "Les produits sont gratuits."
    ],
@@ -1260,10 +1260,10 @@
    ],
    "q": "Que souligne B ?",
    "ch": [
-    "La ventilation fonctionne parfaitement.",
+    "La ventilation fonctionne parfaitement depuis huit ans.",
     "Le rapport est trop long.",
-    "Les plantes ne règlent pas le problème de fond de la ventilation.",
-    "Les plantes vertes sont dangereuses."
+    "On n'a pas réglé le vrai problème.",
+    "Les plantes vertes sont dangereuses pour la santé."
    ],
    "a": 2,
    "ev": [
@@ -1289,10 +1289,10 @@
    ],
    "q": "Selon l'étude, quel est l'effet des commerces de proximité ?",
    "ch": [
-    "Ils augmentent la circulation automobile.",
+    "Ils augmentent la circulation automobile dans le quartier.",
     "Ils font baisser les loyers.",
     "Ils remplacent les hôpitaux.",
-    "Ils aident les aînés à rester autonomes et actifs plus longtemps."
+    "Ils aident les aînés à rester autonomes."
    ],
    "a": 3,
    "ev": [
@@ -1352,9 +1352,9 @@
    "q": "Que met en évidence le récit de B ?",
    "ch": [
     "L'absence d'élus à la réunion",
-    "Les habitants ne veulent pas de parc.",
+    "Les habitants ne veulent pas de nouveau parc dans leur quartier.",
     "Le manque d'arbres dans le pays",
-    "Une contradiction entre le désir d'espaces verts et le refus de céder du stationnement"
+    "On veut des arbres, mais sans perdre de stationnement."
    ],
    "a": 3,
    "ev": [

@@ -32,8 +32,8 @@
    "q": "Où Nadia attend-elle Hugo ?",
    "ch": [
     "Devant la sortie principale",
-    "Sur le quai",
-    "Au café",
+    "Sur le quai, près du train",
+    "Au café de la gare, à l'intérieur",
     "Chez elle"
    ],
    "a": 0,
@@ -56,7 +56,7 @@
     "13 $",
     "5 $",
     "8 $",
-    "C'est gratuit."
+    "Rien"
    ],
    "a": 3,
    "ev": "Entrée gratuite",
@@ -142,7 +142,7 @@
    "q": "Qu'est-ce qui est vendu avec le vélo ?",
    "ch": [
     "Un cadenas et une lumière",
-    "Un panier",
+    "Un panier et une pompe à vélo",
     "Une pompe",
     "Un casque"
    ],
@@ -165,7 +165,7 @@
    "ch": [
     "Déplacer leur voiture avant 8 h",
     "Rester chez eux",
-    "Fermer les fenêtres",
+    "Fermer les fenêtres du garage avant 15 h",
     "Laver leur voiture"
    ],
    "a": 0,
@@ -207,7 +207,7 @@
    "text": "Chère tante Claire,\nNous passons une belle semaine en Gaspésie. Hier, nous avons vu des baleines en bateau ! Demain, nous visitons le phare avant de rentrer à Montréal.\nJe t'embrasse,\nSarah",
    "q": "Qu'ont-ils vu hier ?",
    "ch": [
-    "Des ours",
+    "Des ours dans la forêt",
     "Des baleines",
     "Un musée",
     "Un phare"
@@ -229,10 +229,10 @@
    "text": "Soupe aux légumes\nRéchauffer 3 minutes au micro-ondes ou 5 minutes à feu doux dans une casserole. Ne pas faire bouillir.",
    "q": "Quelle précaution faut-il prendre ?",
    "ch": [
-    "Ajouter de l'eau",
+    "Ajouter un grand verre d'eau",
     "Ne pas faire bouillir",
-    "Cuire au four",
-    "Servir froid"
+    "Cuire au four pendant 5 minutes",
+    "Servir la soupe bien froide"
    ],
    "a": 1,
    "ev": "Ne pas faire bouillir.",
@@ -361,7 +361,7 @@
    "text": "Parc régional du Mont-Bleu\nLes chiens sont admis sur les sentiers principaux à condition d'être tenus en laisse en tout temps. Ils ne sont toutefois pas autorisés sur la plage ni dans les aires de pique-nique.",
    "q": "Où les chiens sont-ils acceptés ?",
    "ch": [
-    "Partout sans laisse",
+    "Partout dans le parc, même sans laisse",
     "Sur les sentiers principaux, en laisse",
     "Dans les aires de pique-nique",
     "Sur la plage"
@@ -385,8 +385,8 @@
    "ch": [
     "La personne veut vendre le café.",
     "Les clients ne viennent pas assez.",
-    "Le café va bientôt fermer.",
-    "Tenir son propre commerce demande plus d'heures que prévu."
+    "Le café va fermer dans trois mois, faute d'argent.",
+    "Un commerce demande beaucoup d'heures."
    ],
    "a": 3,
    "ev": "mes journées dépassent souvent onze heures",
@@ -428,7 +428,7 @@
    "q": "Qui s'occupe des ruches sur les toits ?",
    "ch": [
     "Les services municipaux",
-    "Des étudiants bénévoles",
+    "Des étudiants bénévoles de l'université",
     "Les employés eux-mêmes",
     "Des apiculteurs professionnels"
    ],
@@ -451,8 +451,8 @@
    "ch": [
     "Un nouveau stationnement",
     "Des autobus scolaires gratuits",
-    "La fermeture de la rue",
-    "Un passage piéton sécurisé devant l'école"
+    "La fermeture complète de la rue",
+    "Une traversée plus sûre"
    ],
    "a": 3,
    "ev": "l'installation d'un passage piéton sécurisé devant l'entrée nord",
@@ -494,9 +494,9 @@
    "q": "Que cherche Samir ?",
    "ch": [
     "Un partenaire de tennis",
-    "Un cours de natation",
+    "Un cours de natation le samedi",
     "Une salle de musculation",
-    "Un groupe de course pour débutants"
+    "Un groupe de coureurs"
    ],
    "a": 3,
    "ev": "un club de course à pied convivial pour débutants",
@@ -581,10 +581,10 @@
    "text": "Votre dossier sur le logement oublie un aspect essentiel : la solitude des personnes âgées qui vivent seules dans de grandes maisons devenues trop difficiles à entretenir. Des programmes de cohabitation intergénérationnelle, où un étudiant loue une chambre à bas prix en échange de menus services, mériteraient d'être davantage soutenus.",
    "q": "Que propose le lecteur ?",
    "ch": [
-    "Encourager le partage de logement entre aînés et étudiants",
+    "Faire habiter ensemble aînés et étudiants",
     "Baisser les taxes des étudiants",
     "Construire plus de résidences privées",
-    "Interdire les grandes maisons"
+    "Interdire les maisons trop grandes pour une seule personne"
    ],
    "a": 0,
    "ev": "Des programmes de cohabitation intergénérationnelle, où un étudiant loue une chambre à bas prix en échange de menus services, mériteraient d'être davantage soutenus.",

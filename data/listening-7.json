@@ -249,10 +249,10 @@
    ],
    "q": "Quel temps fait-il ?",
    "ch": [
-    "Il neige.",
-    "Il pleut.",
-    "Il fait gris.",
-    "Il fait beau et ensoleillé."
+    "Il neige un peu.",
+    "Il pleut un peu.",
+    "Il fait gris et froid.",
+    "Il fait beau."
    ],
    "a": 3,
    "ev": [
@@ -344,8 +344,8 @@
    ],
    "q": "Quel est le problème ?",
    "ch": [
-    "Il n'y a plus de monnaie.",
-    "La machine à cartes ne fonctionne pas.",
+    "Il n'y a plus de monnaie dans la caisse.",
+    "On ne peut pas payer par carte.",
     "La carte de A est refusée.",
     "Le magasin est fermé."
    ],
@@ -505,8 +505,8 @@
    ],
    "q": "Qu'est-ce qui a déplu à B ?",
    "ch": [
-    "Le manque de lumière dans le salon",
-    "Le prix du loyer",
+    "Le salon trop sombre",
+    "Le prix du loyer, trop élevé",
     "La distance du métro",
     "L'état de l'immeuble"
    ],
@@ -638,10 +638,10 @@
    ],
    "q": "Pourquoi B choisit-il le train ?",
    "ch": [
-    "Il part plus tard le soir.",
-    "L'autobus est complet.",
-    "Il est plus confortable pour lire et bouger pendant le trajet.",
-    "Il est moins cher que l'autobus."
+    "Il part plus tard le soir que l'autobus.",
+    "L'autobus est complet jusqu'à dimanche.",
+    "Il peut lire et bouger à bord.",
+    "Il est moins cher."
    ],
    "a": 2,
    "ev": [
@@ -770,10 +770,10 @@
    ],
    "q": "Quel défaut B relève-t-il ?",
    "ch": [
-    "Les tables sont trop proches les unes des autres.",
-    "Le service était trop lent.",
-    "L'addition était fausse.",
-    "La cuisine était moyenne."
+    "On est trop près des voisins.",
+    "Le service était trop lent pour un soir de semaine.",
+    "L'addition était fausse et trop élevée.",
+    "La cuisine était moyenne et trop chère."
    ],
    "a": 0,
    "ev": [
@@ -799,10 +799,10 @@
    ],
    "q": "À quoi sert cette nouvelle application ?",
    "ch": [
-    "Signaler des problèmes dans l'espace public avec une photo",
+    "Signaler un problème dans la rue",
     "Payer ses impôts en ligne",
-    "Consulter les horaires de bus",
-    "Réserver un terrain de sport"
+    "Consulter les horaires de bus et de métro",
+    "Réserver un terrain de sport de la ville"
    ],
    "a": 0,
    "ev": [
@@ -929,9 +929,9 @@
    "q": "Quel est l'inconvénient de cet horaire selon B ?",
    "ch": [
     "Il gagne moins d'argent.",
-    "Ses journées de travail sont si longues qu'il est épuisé les soirs de semaine.",
-    "Ses collègues sont jaloux.",
-    "Il travaille le samedi."
+    "Il est épuisé le soir.",
+    "Ses collègues sont jaloux de lui.",
+    "Il travaille le samedi matin."
    ],
    "a": 1,
    "ev": [
@@ -1053,9 +1053,9 @@
    "q": "Pourquoi B n'achète-t-il pas un téléphone neuf ?",
    "ch": [
     "Il n'a pas besoin de téléphone.",
-    "Il n'aime pas les nouveaux modèles.",
-    "Il attend un cadeau.",
-    "Il préfère réparer le sien tant que la batterie fonctionne bien."
+    "Il n'aime pas la taille des nouveaux modèles.",
+    "Il attend un cadeau pour son anniversaire.",
+    "Le sien fonctionne encore bien."
    ],
    "a": 3,
    "ev": [
@@ -1180,9 +1180,9 @@
    ],
    "q": "Quel paradoxe souligne l'intervenant ?",
    "ch": [
-    "La multiplication d'outils non coordonnés finit par créer du travail supplémentaire.",
+    "Trop d'outils finissent par faire perdre du temps.",
     "Les ordinateurs tombent toujours en panne.",
-    "Les employés refusent d'utiliser les logiciels.",
+    "Les employés refusent d'utiliser les logiciels de leur service.",
     "Les outils numériques sont trop lents."
    ],
    "a": 0,
@@ -1213,10 +1213,10 @@
    ],
    "q": "Quel avantage principal ont les arbustes selon B ?",
    "ch": [
-    "Ils empêchent les voitures de passer.",
-    "Ils coûtent zéro dollar à planter.",
+    "Ils empêchent les voitures de passer sur le trottoir.",
+    "Ils ne coûtent rien à planter.",
     "Ils poussent plus vite que l'herbe.",
-    "Ils demandent moins d'entretien tout en retenant l'eau et aidant la biodiversité."
+    "Ils demandent moins d'entretien."
    ],
    "a": 3,
    "ev": [
@@ -1246,9 +1246,9 @@
    ],
    "q": "Que pointe B ?",
    "ch": [
-    "Derrière le discours sur la flexibilité se cache une disponibilité élargie contraignante.",
-    "L'entreprise offre une liberté totale sans contrepartie.",
-    "Les horaires sont trop courts.",
+    "Il faut être disponible très longtemps en échange.",
+    "L'entreprise offre une liberté totale, sans rien demander.",
+    "Les horaires sont trop courts pour finir tout le travail prévu.",
     "Le communiqué est mal écrit."
    ],
    "a": 0,
@@ -1275,10 +1275,10 @@
    ],
    "q": "Qu'est-ce qui encourage les voyageurs à marcher selon cette étude ?",
    "ch": [
-    "Des couloirs plus larges",
+    "Des couloirs plus larges et mieux éclairés",
     "La fermeture des escalators",
-    "La hausse du prix des billets",
-    "L'affichage clair de la durée de marche entre deux stations"
+    "La hausse du prix des billets aux heures de pointe",
+    "Savoir combien de temps il faut marcher"
    ],
    "a": 3,
    "ev": [
@@ -1338,8 +1338,8 @@
    "q": "Quel effet pervers décrit B ?",
    "ch": [
     "Les réunions sont devenues plus efficaces.",
-    "Raccourcir artificiellement les réunions multiplie finalement le nombre de rencontres.",
-    "Les décisions sont prises trop vite.",
+    "Il y a finalement plus de réunions.",
+    "Les décisions sont prises trop vite et sans réflexion.",
     "Personne ne vient plus aux réunions."
    ],
    "a": 1,

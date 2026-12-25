@@ -97,10 +97,10 @@
    "text": "Coucou Julie, je suis en retard de quinze minutes parce qu'il y a beaucoup de neige sur la route. À tout de suite !\nPaul",
    "q": "Pourquoi Paul est-il en retard ?",
    "ch": [
-    "Il est chez le médecin.",
+    "Il est encore chez le médecin.",
     "Il a oublié l'heure.",
     "Il a raté son bus.",
-    "Il y a beaucoup de neige sur la route."
+    "Il neige beaucoup."
    ],
    "a": 3,
    "ev": "parce qu'il y a beaucoup de neige sur la route",
@@ -339,9 +339,9 @@
    "text": "Bonjour à tous,\nPour faciliter les échanges entre les services, la pause café commune du jeudi matin aura désormais lieu à 10 h 15 dans la grande cuisine du 3e étage au lieu de la salle B.\nBonne semaine,\nLes ressources humaines",
    "q": "Qu'est-ce qui change pour la pause café du jeudi ?",
    "ch": [
-    "Chacun doit apporter son café.",
-    "Elle change de lieu et passe à la grande cuisine du 3e étage.",
-    "Elle est annulée.",
+    "Chacun doit apporter son propre café.",
+    "Elle change de lieu.",
+    "Elle est annulée jusqu'à la fin du mois.",
     "Elle a lieu le vendredi."
    ],
    "a": 1,
@@ -383,9 +383,9 @@
    "text": "Quand j'ai commencé à courir, j'essayais d'aller le plus vite possible dès la première semaine et j'avais toujours mal aux jambes. Le jour où j'ai accepté de courir lentement en alternant avec de la marche, j'ai enfin pris plaisir.",
    "q": "Qu'a appris cette personne ?",
    "ch": [
-    "Il faut courir tous les jours sans arrêt.",
+    "Il faut courir tous les jours sans jamais s'arrêter.",
     "Il faut acheter des chaussures très chères.",
-    "Commencer doucement et alterner marche et course évite les douleurs et donne du plaisir.",
+    "Commencer doucement évite les douleurs.",
     "La course est un sport dangereux."
    ],
    "a": 2,
@@ -427,9 +427,9 @@
    "text": "De plus en plus de bibliothèques proposent des « ateliers de réparation numérique » gratuits : des bénévoles aident les habitants à nettoyer un ordinateur ralenti ou à remplacer une batterie de téléphone sans tout jeter.",
    "q": "Que font les bénévoles dans ces ateliers ?",
    "ch": [
-    "Ils vendent des ordinateurs neufs.",
-    "Ils prêtent des téléphones.",
-    "Ils aident les gens à réparer et prolonger la vie de leurs appareils.",
+    "Ils vendent des ordinateurs neufs à petit prix.",
+    "Ils prêtent des téléphones aux habitants du quartier.",
+    "Ils aident à réparer des appareils.",
     "Ils donnent des cours de cuisine."
    ],
    "a": 2,
@@ -449,10 +449,10 @@
    "text": "Madame, Monsieur,\nJ'ai reçu un avis de renouvellement pour mon assurance habitation avec une hausse de 22 % par rapport à l'an dernier, alors que je n'ai déclaré aucun sinistre. Avant de comparer ailleurs, pourriez-vous m'expliquer cette augmentation ?\nCordialement,\nT. Bernard",
    "q": "Pourquoi T. Bernard écrit-il à son assureur ?",
    "ch": [
-    "Pour déclarer un dégât d'eau",
+    "Pour déclarer un dégât d'eau survenu l'an dernier",
     "Pour résilier son contrat dès aujourd'hui",
     "Pour assurer une deuxième voiture",
-    "Pour demander une explication sur la forte hausse de sa prime"
+    "Pour comprendre la hausse de sa prime"
    ],
    "a": 3,
    "ev": "pourriez-vous m'expliquer cette augmentation ?",
@@ -493,9 +493,9 @@
    "text": "Salut ! Je viens d'être embauché à Québec et je cherche un trajet rapide entre Limoilou et Sainte-Foy sans voiture. Le bus express est-il fiable en plein hiver quand il neige beaucoup ?\n— Antoine",
    "q": "Que veut vérifier Antoine avant de s'installer ?",
    "ch": [
-    "Les horaires des trains de nuit",
+    "Les horaires des trains de nuit vers Québec",
     "Où acheter des pneus d'hiver",
-    "La fiabilité du transport en commun par temps de neige",
+    "Si le bus est fiable quand il neige",
     "Le prix d'une voiture neuve"
    ],
    "a": 2,
@@ -515,9 +515,9 @@
    "text": "Plusieurs écoles secondaires installent des fontaines d'eau filtrée adaptées aux gourdes réutilisables, ce qui a permis de réduire nettement le nombre de bouteilles en plastique jetées chaque semaine.",
    "q": "Quel résultat concret ont eu ces fontaines ?",
    "ch": [
-    "La quantité de déchets de bouteilles en plastique a nettement baissé.",
-    "La cantine a fermé.",
-    "Les gourdes sont interdites.",
+    "On jette moins de bouteilles.",
+    "La cantine a fermé pendant l'hiver.",
+    "Les gourdes sont interdites en classe.",
     "Les élèves boivent moins d'eau."
    ],
    "a": 0,
@@ -538,8 +538,8 @@
    "q": "Quelle limite de l'apprentissage purement autonome souligne l'auteur ?",
    "ch": [
     "Les vidéos en ligne sont toujours de mauvaise qualité.",
-    "Les cours en ligne coûtent trop cher.",
-    "Sans rythme fixe ni interaction humaine, la motivation s'essouffle rapidement.",
+    "Les cours en ligne coûtent trop cher pour la plupart des apprenants.",
+    "Seul et sans rythme fixe, on se décourage vite.",
     "Personne n'a accès à Internet."
    ],
    "a": 2,
@@ -560,9 +560,9 @@
    "q": "Que révèle cette enquête ?",
    "ch": [
     "Seuls les touristes s'assoient dehors.",
-    "Des bancs gratuits encouragent les aînés et les familles à profiter de l'espace public.",
-    "Les terrasses payantes sont toujours vides.",
-    "Les gens préfèrent les rues sans bancs."
+    "Des bancs gratuits font sortir les gens plus longtemps.",
+    "Les terrasses payantes sont toujours vides, même les fins de semaine.",
+    "Les gens préfèrent les rues sans bancs, plus faciles à traverser."
    ],
    "a": 1,
    "ev": "la présence de bancs publics gratuits — sans obligation de consommer en terrasse — augmente nettement le temps passé dehors",
@@ -581,10 +581,10 @@
    "text": "La direction du métro nous encourage à utiliser les escaliers pour rester en forme, avec de grandes affiches colorées. C'est une bonne idée, mais pourquoi les escaliers de cette station restent-ils mal éclairés et étroits pendant que trois escalators montent côte à côte ?",
    "q": "Que pointe ce lecteur ?",
    "ch": [
-    "Les affiches sont trop petites.",
+    "Les affiches sont trop petites pour être lues de loin.",
     "Il n'y a pas d'escalators dans la station.",
-    "Une contradiction entre le discours incitatif et un aménagement qui décourage l'usage des escaliers",
-    "Les escalators devraient être plus rapides."
+    "Le discours et l'aménagement se contredisent.",
+    "Les escalators devraient être plus rapides aux heures de pointe."
    ],
    "a": 2,
    "ev": "pourquoi les escaliers de cette station restent-ils mal éclairés et étroits",
@@ -603,9 +603,9 @@
    "text": "Plusieurs bibliothèques publiques remplacent les salles de lecture uniformes par des zones graduées : espace calme pour travailler seul, table d'échange à voix basse et coin détente, afin de répondre à des usages devenus très variés.",
    "q": "Pourquoi les bibliothèques créent-elles ces zones graduées ?",
    "ch": [
-    "Pour économiser sur le chauffage",
-    "Pour adapter l'espace aux différents besoins des usagers actuels",
-    "Pour réduire le nombre de livres",
+    "Pour économiser sur le chauffage des grandes salles",
+    "Pour répondre à des besoins différents",
+    "Pour réduire le nombre de livres sur les étagères",
     "Pour interdire les ordinateurs"
    ],
    "a": 1,

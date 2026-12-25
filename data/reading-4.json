@@ -97,10 +97,10 @@
    "text": "Bonjour maman, je suis chez tante Sophie. Je rentre à la maison après le souper, vers 20 h.\nLéo",
    "q": "Où est Léo ?",
    "ch": [
-    "À l'école",
+    "À l'école, avec ses amis",
     "Chez tante Sophie",
-    "À la maison",
-    "Au cinéma"
+    "À la maison avec sa mère",
+    "Au cinéma, jusqu'à 20 h"
    ],
    "a": 1,
    "ev": "je suis chez tante Sophie",
@@ -230,7 +230,7 @@
    "q": "À quoi les personnes allergiques doivent-elles faire attention ?",
    "ch": [
     "Aux noix et au gluten",
-    "Aux fraises",
+    "Aux fraises et aux framboises",
     "Au lait",
     "Au poisson"
    ],
@@ -253,7 +253,7 @@
    "ch": [
     "Pour signaler une panne",
     "Pour résilier son bail",
-    "Pour visiter un appartement à louer",
+    "Pour voir un logement",
     "Pour vendre des meubles"
    ],
    "a": 2,
@@ -296,7 +296,7 @@
    "q": "Quand Camille appellera-t-elle sa mère ?",
    "ch": [
     "Après avoir récupéré sa valise",
-    "Avant le décollage",
+    "Avant le décollage de l'avion pour Halifax",
     "Le lendemain matin",
     "Dans l'avion"
    ],
@@ -317,10 +317,10 @@
    "text": "Les bibliothèques de semences se développent dans plusieurs quartiers. Au printemps, les habitants empruntent gratuitement des sachets de graines de tomates, de basilic ou de courgettes. À l'automne, ceux qui le peuvent rapportent de nouvelles graines récoltées dans leur jardin.",
    "q": "Comment fonctionne une bibliothèque de semences ?",
    "ch": [
-    "On loue un terrain de jardinage.",
-    "On suit des cours payants.",
+    "On loue un terrain de jardinage pour tout l'été.",
+    "On suit des cours payants avec un jardinier.",
     "On achète des légumes frais.",
-    "On emprunte des graines au printemps et on en rapporte à l'automne si possible."
+    "On emprunte des graines et on en rapporte."
    ],
    "a": 3,
    "ev": "Au printemps, les habitants empruntent gratuitement des sachets de graines de tomates, de basilic ou de courgettes.",
@@ -427,7 +427,7 @@
    "text": "De plus en plus de cafés remplacent les gobelets jetables par un système de tasses consignées : le client paie un dépôt de deux dollars, récupéré lorsqu'il rapporte la tasse dans n'importe quel café participant.",
    "q": "Comment le client récupère-t-il son dépôt de 2 $ ?",
    "ch": [
-    "En rapportant la tasse dans un café participant",
+    "En rapportant la tasse",
     "En montrant un reçu papier",
     "En gardant la tasse chez lui",
     "En achetant dix cafés"
@@ -450,9 +450,9 @@
    "q": "Que demande S. Patel ?",
    "ch": [
     "Le remplacement de l'ascenseur",
-    "La réparation de la serrure de la porte principale",
-    "L'installation de caméras",
-    "Un nouveau code d'entrée"
+    "La réparation d'une serrure",
+    "L'installation de caméras à l'entrée",
+    "Un nouveau code pour la porte d'entrée"
    ],
    "a": 1,
    "ev": "faire réparer la serrure rapidement",
@@ -494,9 +494,9 @@
    "q": "De quoi Thomas a-t-il besoin ?",
    "ch": [
     "De louer un garage pour l'hiver",
-    "De vendre ses pneus",
-    "De faire réviser sa voiture et changer ses freins",
-    "D'acheter une voiture neuve"
+    "De vendre ses anciens pneus d'hiver",
+    "De faire réviser sa voiture",
+    "D'acheter une voiture neuve à Sherbrooke"
    ],
    "a": 2,
    "ev": "faire l'entretien annuel de ma voiture et changer mes freins",
@@ -515,9 +515,9 @@
    "text": "Dans plusieurs quartiers, des citoyens organisent des « marches exploratoires » le soir : ils parcourent les rues avec des élus locaux pour noter les trottoirs abîmés, les zones mal éclairées et les passages dangereux.",
    "q": "Quel est le but de ces marches exploratoires ?",
    "ch": [
-    "Organiser des visites touristiques",
-    "Manifester contre les voitures",
-    "Repérer concrètement les problèmes d'aménagement avec les élus",
+    "Organiser des visites touristiques du quartier",
+    "Manifester contre les voitures et le bruit",
+    "Repérer les endroits à améliorer",
     "Faire du sport en groupe"
    ],
    "a": 2,
@@ -537,7 +537,7 @@
    "text": "On vante souvent les bienfaits des « villes intelligentes » où des capteurs mesurent tout, du trafic à la qualité de l'air. Mais la technologie ne remplace pas la décision politique : savoir exactement où se trouvent les embouteillages ne sert à rien si l'on refuse de financer de meilleurs transports collectifs.",
    "q": "Que soutient l'auteur ?",
    "ch": [
-    "Les données technologiques ne remplacent pas les choix politiques d'investissement.",
+    "Mesurer ne remplace pas décider.",
     "Il faut supprimer tous les capteurs.",
     "Les capteurs urbains sont inutiles.",
     "Les villes intelligentes coûtent trop cher."
@@ -559,10 +559,10 @@
    "text": "Plusieurs universités intègrent désormais des stages rémunérés obligatoires dans des programmes autrefois purement théoriques. Selon les responsables, cette expérience aide les étudiants à préciser leur projet professionnel et facilite leur entrée sur le marché du travail.",
    "q": "Quel avantage des stages obligatoires est mentionné ?",
    "ch": [
-    "Ils sont uniquement à l'étranger.",
+    "Ils ont lieu uniquement à l'étranger.",
     "Ils remplacent tous les examens.",
     "Ils réduisent la durée des études.",
-    "Ils aident les étudiants à clarifier leur orientation et à trouver un emploi."
+    "Ils aident à trouver sa voie."
    ],
    "a": 3,
    "ev": "aide les étudiants à préciser leur projet professionnel et facilite leur entrée sur le marché du travail",
@@ -581,10 +581,10 @@
    "text": "On annonce en grande pompe l'ouverture d'une nouvelle piste cyclable de cinq kilomètres. C'est une bonne nouvelle, mais tant qu'elle s'arrêtera brusquement devant un carrefour dangereux sans continuité vers le centre-ville, seuls les cyclistes les plus aguerris oseront l'emprunter.",
    "q": "Quelle critique formule ce lecteur ?",
    "ch": [
-    "Le manque de continuité et de sécurité aux carrefours limite son usage.",
-    "La piste cyclable est trop longue.",
+    "Elle s'arrête à un endroit dangereux.",
+    "La nouvelle piste cyclable est trop longue pour la ville.",
     "Les cyclistes roulent trop vite.",
-    "Il préfère les voitures."
+    "Il préfère les voitures, plus rapides que les vélos."
    ],
    "a": 0,
    "ev": "tant qu'elle s'arrêtera brusquement devant un carrefour dangereux sans continuité",
@@ -603,10 +603,10 @@
    "text": "Une étude sur le bruit urbain montre que l'exposition constante à la circulation routière, même à un niveau modéré, perturbe la qualité du sommeil profond et augmente le stress cardiovasculaire, souvent sans que les habitants en aient pleinement conscience.",
    "q": "Que révèle cette étude sur le bruit de la circulation ?",
    "ch": [
-    "Il nuit au sommeil et à la santé même sans qu'on s'en rende compte.",
+    "Il nuit à la santé sans qu'on le sache.",
     "Seuls les bruits très forts sont dangereux.",
-    "Il n'affecte que les personnes âgées.",
-    "Les habitants s'y habituent complètement."
+    "Il n'affecte que les personnes âgées ou déjà malades.",
+    "Les habitants s'y habituent complètement après quelques mois."
    ],
    "a": 0,
    "ev": "perturbe la qualité du sommeil profond et augmente le stress cardiovasculaire, souvent sans que les habitants en aient pleinement conscience",

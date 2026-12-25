@@ -51,8 +51,8 @@
    ],
    "q": "Où est le sac ?",
    "ch": [
-    "Sur la table de la cuisine",
-    "Dans l'entrée",
+    "Sur la table",
+    "Dans l'entrée, sur une chaise",
     "Dans la voiture",
     "Sous la chaise"
    ],
@@ -150,10 +150,10 @@
    ],
    "q": "Avec qui B habite-t-il ?",
    "ch": [
-    "Avec ses parents",
+    "Avec ses parents et son frère",
     "Avec son frère et un chat",
-    "Tout seul",
-    "Avec des amis"
+    "Tout seul, sans animal",
+    "Avec des amis de l'université"
    ],
    "a": 1,
    "ev": [
@@ -539,10 +539,10 @@
    ],
    "q": "Quand le colis arrivera-t-il à Toronto ?",
    "ch": [
-    "Vendredi matin",
-    "Mardi soir",
+    "Vendredi matin avant midi",
+    "Mardi soir, vers 18 h",
     "Jeudi après-midi",
-    "Mercredi matin avant midi"
+    "Mercredi matin"
    ],
    "a": 3,
    "ev": [
@@ -640,9 +640,9 @@
    ],
    "q": "Que va faire B dimanche après-midi ?",
    "ch": [
-    "Visiter un musée",
+    "Visiter un musée avec son cousin",
     "Prendre le train",
-    "Aider son cousin à peindre",
+    "Peindre avec son cousin",
     "Aller au cinéma"
    ],
    "a": 2,
@@ -739,10 +739,10 @@
    ],
    "q": "Comment B décrit-il son appel ?",
    "ch": [
-    "Personne n'a répondu.",
-    "L'attente a été longue, mais l'agent a vite réglé le problème.",
+    "Personne n'a répondu à ses questions.",
+    "C'était long, mais utile.",
     "L'agent était pressé et impoli.",
-    "Le dossier n'est pas réglé."
+    "Son dossier n'est toujours pas réglé."
    ],
    "a": 1,
    "ev": [
@@ -772,9 +772,9 @@
    ],
    "q": "Pourquoi B évite-t-il la voiture les soirs de match ?",
    "ch": [
-    "Parce que le métro est gratuit",
-    "Sa voiture est en panne.",
-    "À cause des rues fermées et du stationnement cher",
+    "Parce que le métro est gratuit ce soir-là",
+    "Parce que sa voiture est en panne",
+    "À cause des rues fermées",
     "Parce qu'il n'a pas de permis"
    ],
    "a": 2,
@@ -805,10 +805,10 @@
    ],
    "q": "Que propose désormais la bibliothèque ?",
    "ch": [
-    "Vendre des tablettes",
-    "Donner des cours de cuisine",
-    "Prêter des tablettes pour les ateliers sur place",
-    "Réparer des téléphones"
+    "Des tablettes neuves à acheter en ligne",
+    "Des cours de cuisine",
+    "Des tablettes pour les ateliers",
+    "La réparation des téléphones"
    ],
    "a": 2,
    "ev": [
@@ -868,10 +868,10 @@
    ],
    "q": "Quel problème rencontre B le matin ?",
    "ch": [
-    "Il est difficile de trouver une place libre pour rendre le vélo près de la gare.",
-    "Les vélos sont trop lourds.",
+    "Il ne trouve pas de place pour rendre le vélo.",
+    "Les vélos sont trop lourds pour monter jusqu'à la gare.",
     "Les vélos sont tous cassés.",
-    "L'abonnement est trop cher."
+    "L'abonnement est trop cher pour quelques trajets par semaine."
    ],
    "a": 0,
    "ev": [
@@ -934,9 +934,9 @@
    ],
    "q": "Quel défaut découvre B en hiver ?",
    "ch": [
-    "Les voisins sont bruyants.",
-    "L'isolation des fenêtres laisse passer le froid et coûte cher en chauffage.",
-    "La rivière déborde.",
+    "Les voisins sont bruyants toute la nuit.",
+    "Le froid entre par les fenêtres.",
+    "La rivière déborde presque chaque année.",
     "Il y a trop de moustiques."
    ],
    "a": 1,
@@ -967,10 +967,10 @@
    ],
    "q": "Qui peut s'inscrire dès le 15 mars à 9 h ?",
    "ch": [
-    "Uniquement les personnes âgées",
+    "Uniquement les personnes âgées de la ville",
     "Tout le monde sans distinction",
-    "Seulement les non-résidents",
-    "Uniquement les familles résidentes pendant les 48 premières heures"
+    "Seulement les familles non résidentes",
+    "Seulement les familles résidentes"
    ],
    "a": 3,
    "ev": [
@@ -1030,10 +1030,10 @@
    ],
    "q": "Quel est le but des « rues scolaires » ?",
    "ch": [
-    "Prolonger les cours",
-    "Créer des stationnements",
-    "Interdire les vélos",
-    "Sécuriser l'entrée et la sortie des élèves à pied"
+    "Prolonger les cours de vingt minutes par jour",
+    "Créer des stationnements pour les parents",
+    "Interdire les vélos près des écoles",
+    "Protéger les élèves à pied"
    ],
    "a": 3,
    "ev": [
@@ -1063,8 +1063,8 @@
    ],
    "q": "Pourquoi B aime-t-il ce bénévolat ?",
    "ch": [
-    "Cela lui change les idées après son travail de bureau.",
-    "Il est payé le samedi.",
+    "Cela lui change les idées.",
+    "Il est bien payé le samedi.",
     "C'est obligatoire pour son école.",
     "Il veut adopter dix chiens."
    ],
@@ -1159,9 +1159,9 @@
    "q": "Que propose le magasin sans reçu-cadeau ?",
    "ch": [
     "Un bon valable seulement le jour même",
-    "Un remboursement complet en argent",
+    "Un remboursement complet en argent comptant",
     "Rien du tout",
-    "Un échange basé sur le prix le plus bas des 30 derniers jours"
+    "Un échange au prix le plus bas"
    ],
    "a": 3,
    "ev": [
@@ -1192,8 +1192,8 @@
    "q": "Quelle critique formule ce passage ?",
    "ch": [
     "Les employés n'aiment pas le sport.",
-    "Les semaines de bien-être coûtent trop cher.",
-    "Des activités ponctuelles ne compensent pas une surcharge de travail chronique.",
+    "Les semaines de bien-être coûtent beaucoup trop cher aux entreprises.",
+    "Ces activités ne remplacent pas de bonnes conditions de travail.",
     "Le yoga est mauvais pour la santé."
    ],
    "a": 2,
@@ -1258,9 +1258,9 @@
    "q": "Que reproche B au conférencier ?",
    "ch": [
     "Il ne connaissait rien à la technologie.",
-    "Il parlait trop doucement.",
-    "La conférence était trop courte.",
-    "Il a vendu des promesses sans aborder les contraintes concrètes du métier."
+    "Il parlait trop doucement pour être entendu au fond.",
+    "Il a terminé trop vite.",
+    "Il a évité les vraies questions."
    ],
    "a": 3,
    "ev": [
@@ -1286,9 +1286,9 @@
    ],
    "q": "Selon l'enquête, quel est le principal frein à la réparation ?",
    "ch": [
-    "L'absence totale de réparateurs",
-    "La durée des garanties",
-    "Le coût élevé des pièces détachées comparé au neuf",
+    "L'absence totale de réparateurs dans la région",
+    "La durée trop courte des garanties",
+    "Le prix élevé des pièces",
     "Le manque de place à la maison"
    ],
    "a": 2,
@@ -1348,9 +1348,9 @@
    ],
    "q": "Quelle erreur a été commise ?",
    "ch": [
-    "Ne pas avoir créé de site web",
-    "Supprimer l'aide téléphonique avant de vérifier l'autonomie numérique de tous",
-    "Le site web est payant.",
+    "Ne pas avoir créé de site web pour les citoyens de la ville",
+    "Croire que tout le monde saurait aller en ligne",
+    "Faire payer l'accès au site web",
     "Avoir trop d'employés au téléphone"
    ],
    "a": 1,

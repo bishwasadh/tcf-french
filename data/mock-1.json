@@ -151,10 +151,10 @@
    ],
    "q": "Quel est le problème ?",
    "ch": [
-    "Le magasin est fermé.",
-    "Il n'y a pas de pantalon bleu.",
-    "Le pantalon est trop cher.",
-    "Il n'y a plus le pantalon noir en taille moyenne."
+    "Le magasin ferme dans cinq minutes.",
+    "Il n'y a pas de pantalon bleu dans le magasin.",
+    "Le pantalon est trop cher pour lui.",
+    "Il ne reste pas sa taille en noir."
    ],
    "a": 3,
    "ev": [
@@ -395,10 +395,10 @@
    ],
    "q": "Pourquoi fait-on cette annonce ?",
    "ch": [
-    "Un enfant a perdu ses parents.",
-    "Un magasin ferme.",
-    "Un concours commence.",
-    "Un objet a été trouvé."
+    "Un enfant attend ses parents.",
+    "Un magasin ferme dans quelques minutes.",
+    "Un concours commence au rez-de-chaussée.",
+    "Un sac a été trouvé près de l'entrée."
    ],
    "a": 0,
    "ev": [
@@ -428,10 +428,10 @@
    ],
    "q": "Pourquoi B préfère-t-il le train ?",
    "ch": [
-    "Il peut travailler et la gare est bien située.",
+    "Il peut travailler en route.",
     "C'est plus rapide.",
     "C'est moins cher.",
-    "Il a peur de l'avion."
+    "Il a peur de prendre l'avion en hiver."
    ],
    "a": 0,
    "ev": [
@@ -536,10 +536,10 @@
    ],
    "q": "Que conseille B ?",
    "ch": [
-    "D'acheter en ligne",
+    "D'acheter un cadeau en ligne",
     "D'aller au centre commercial",
     "D'aller au marché",
-    "D'attendre les soldes"
+    "D'attendre les soldes de la semaine prochaine"
    ],
    "a": 1,
    "ev": [
@@ -646,7 +646,7 @@
    "ch": [
     "Sa voiture est en panne.",
     "Il est bloqué dans la circulation.",
-    "Il s'est perdu.",
+    "Il s'est perdu en cherchant l'adresse.",
     "Il a oublié le rendez-vous."
    ],
    "a": 1,
@@ -716,8 +716,8 @@
    "ch": [
     "Fermer des cliniques",
     "Augmenter le salaire des médecins",
-    "Confier plus de tâches à d'autres professionnels de la santé",
-    "Former plus de médecins à l'étranger"
+    "Confier plus de tâches à d'autres professionnels",
+    "Former plus de médecins à l'étranger, puis les faire venir ici"
    ],
    "a": 2,
    "ev": [
@@ -748,7 +748,7 @@
    "q": "Quel problème l'entreprise a-t-elle rencontré ?",
    "ch": [
     "Plus d'absences",
-    "Des employés mécontents",
+    "Des employés mécontents de leur nouvel horaire",
     "Le service aux clients le vendredi",
     "Une baisse des ventes"
    ],
@@ -788,10 +788,10 @@
    ],
    "q": "Que pense B du rapport ?",
    "ch": [
-    "Il est excellent.",
-    "B ne l'a pas lu.",
-    "Il est long mais pauvre en contenu.",
-    "Il est trop court."
+    "Il est excellent et très facile à lire.",
+    "B ne l'a pas encore lu.",
+    "Il est long, mais assez vide.",
+    "Il est beaucoup trop court pour être utile."
    ],
    "a": 2,
    "ev": [
@@ -822,10 +822,10 @@
    ],
    "q": "Que demandent les organismes ?",
    "ch": [
-    "Une nouvelle loi",
+    "Une nouvelle loi pour construire des logements moins chers",
     "La fermeture de refuges",
-    "Plus de lieux d'accueil et de l'aide bénévole",
-    "De l'argent pour l'été"
+    "Plus de lieux d'accueil et de bénévoles",
+    "De l'argent pour organiser des activités l'été"
    ],
    "a": 2,
    "ev": [
@@ -893,10 +893,10 @@
    ],
    "q": "Quelle est la position de B ?",
    "ch": [
-    "Indifférent",
-    "Favorable à la densité, mais critique de ce projet",
-    "Favorable au projet tel quel",
-    "Opposé à toute construction"
+    "Le projet le laisse complètement indifférent.",
+    "Il critique ce projet, mais pas la densité.",
+    "Il est favorable au projet tel qu'il est présenté.",
+    "Il s'oppose à toute construction."
    ],
    "a": 1,
    "ev": [
@@ -955,10 +955,10 @@
    ],
    "q": "Quel est le reproche de B ?",
    "ch": [
-    "Le sujet était mal choisi.",
-    "L'orateur était ennuyeux.",
-    "La salle était trop petite.",
-    "La conférence a duré trop longtemps."
+    "Le sujet était vraiment mal choisi.",
+    "L'orateur était ennuyeux et mal préparé.",
+    "La salle était trop petite pour le public.",
+    "Elle a duré trop longtemps."
    ],
    "a": 3,
    "ev": [
@@ -1058,9 +1058,9 @@
    ],
    "q": "Que veut montrer l'auteur ?",
    "ch": [
-    "Que la Gaspésie est un bel endroit touristique",
-    "Que les grandes questions existent aussi dans les petits lieux",
-    "Qu'il faut quitter les villages",
+    "Que la Gaspésie est un très bel endroit pour les touristes",
+    "Que les petits lieux posent aussi de grandes questions",
+    "Qu'il faut quitter les villages pour réussir sa vie en ville",
     "Que la vie au village est ennuyeuse"
    ],
    "a": 1,
@@ -1196,9 +1196,9 @@
    "q": "Quels arguments justifient le choix de la ville ?",
    "ch": [
     "Il protège le patrimoine et réduit les déchets.",
-    "Il est moins cher à court terme.",
+    "Il coûte moins cher à court terme et il sera terminé plus vite.",
     "L'usine était encore en activité.",
-    "Il crée plus d'emplois."
+    "Il crée plus d'emplois dans le quartier."
    ],
    "a": 0,
    "ev": [
@@ -1232,10 +1232,10 @@
    ],
    "q": "Selon l'auteur, la nostalgie est surtout…",
    "ch": [
-    "le souvenir d'une enfance heureuse",
+    "le souvenir d'une enfance heureuse à la campagne",
     "une maladie de la vieillesse",
-    "un sentiment réservé aux artistes",
-    "le regret de possibilités qui ne se sont pas réalisées"
+    "un sentiment réservé aux artistes et aux écrivains",
+    "le regret de ce qui n'a pas eu lieu"
    ],
    "a": 3,
    "ev": [
@@ -1406,9 +1406,9 @@
    "text": "STATIONNEMENT INTERDIT\nde 8 h à 16 h\nsauf détenteurs de permis",
    "q": "Qui peut se stationner ici à 10 h ?",
    "ch": [
-    "Tout le monde",
+    "Tout le monde, sans exception",
     "Les taxis",
-    "Les personnes qui ont un permis",
+    "Les personnes avec permis",
     "Personne"
    ],
    "a": 2,
@@ -1472,10 +1472,10 @@
    "text": "À vendre : sofa trois places, gris, très bon état. 200 $.\nÀ venir chercher sur place (3e étage, sans ascenseur).\nTexto seulement : 819 555-0190",
    "q": "Comment faut-il contacter le vendeur ?",
    "ch": [
-    "En personne",
+    "En personne, le soir",
     "Par message texte",
-    "Par téléphone",
-    "Par courriel"
+    "Par téléphone, après 18 h",
+    "Par courriel seulement"
    ],
    "a": 1,
    "ev": "Texto seulement",
@@ -1671,9 +1671,9 @@
    "q": "Qui peut participer au programme ?",
    "ch": [
     "Tous les étudiants",
-    "Tous les citoyens canadiens",
-    "Les employeurs",
-    "Les résidents permanents depuis moins de cinq ans"
+    "Tous les citoyens canadiens sans emploi",
+    "Les employeurs de la région",
+    "Des résidents permanents récents"
    ],
    "a": 3,
    "ev": "il faut être résident permanent depuis moins de cinq ans",
@@ -1693,9 +1693,9 @@
    "q": "Que fera le locataire si rien n'est fait avant vendredi ?",
    "ch": [
     "Il quittera le logement.",
-    "Il arrêtera de payer le loyer.",
+    "Il ne paiera plus le loyer.",
     "Il réparera lui-même le chauffage.",
-    "Il portera plainte auprès d'un organisme officiel."
+    "Il s'adressera à un tribunal."
    ],
    "a": 3,
    "ev": "faute de quoi je devrai m'adresser au Tribunal administratif du logement",
@@ -1736,9 +1736,9 @@
    "text": "Consignes en cas d'incendie\n1. Ne prenez pas l'ascenseur.\n2. Fermez les portes derrière vous.\n3. Rendez-vous au point de rassemblement dans le stationnement Est.\n4. Ne retournez pas dans l'immeuble avant l'autorisation des pompiers.",
    "q": "Où faut-il aller en cas d'incendie ?",
    "ch": [
-    "Sur le toit",
-    "À l'ascenseur",
-    "Dans son bureau",
+    "Sur le toit de l'immeuble",
+    "À l'ascenseur le plus proche",
+    "Dans son bureau, porte fermée",
     "Au stationnement Est"
    ],
    "a": 3,
@@ -1780,10 +1780,10 @@
    "text": "Le covoiturage, une solution sous-estimée\nAlors que les embouteillages coûtent des milliards chaque année, près de huit automobilistes sur dix voyagent seuls. Pourtant, partager son trajet réduirait non seulement la circulation, mais aussi les dépenses de chacun. Le principal obstacle ? La difficulté de trouver quelqu'un qui fait le même trajet aux mêmes heures.",
    "q": "Quel est le principal frein au covoiturage selon le texte ?",
    "ch": [
-    "Le coût",
+    "Le coût de l'essence",
     "La sécurité",
-    "Trouver un partenaire compatible",
-    "Le manque de voitures"
+    "Trouver avec qui rouler",
+    "Le manque de voitures disponibles"
    ],
    "a": 2,
    "ev": "La difficulté de trouver quelqu'un qui fait le même trajet aux mêmes heures.",
@@ -1802,7 +1802,7 @@
    "text": "La décision de fermer la seule épicerie du village a été prise, nous dit-on, pour des raisons de rentabilité. On comprend la logique comptable. Mais pour les aînés sans voiture, c'est désormais un trajet de quarante kilomètres pour acheter du lait. La rentabilité ne devrait pas être le seul critère lorsqu'un service est essentiel.",
    "q": "Quelle est la position de l'auteur ?",
    "ch": [
-    "Un service essentiel ne doit pas être jugé seulement sur sa rentabilité.",
+    "La rentabilité n'est pas tout.",
     "Il critique les aînés.",
     "Il approuve la fermeture.",
     "Il propose d'ouvrir une deuxième épicerie."
@@ -1825,9 +1825,9 @@
    "q": "Pourquoi une nuit blanche avant un examen est-elle déconseillée ?",
    "ch": [
     "Parce qu'on a faim",
-    "Parce que le cerveau consolide la mémoire pendant le sommeil",
+    "Parce que la mémoire travaille la nuit",
     "Parce qu'on se sent seul",
-    "Parce que l'examen est le matin"
+    "Parce que l'examen a souvent lieu le matin"
    ],
    "a": 1,
    "ev": "le cerveau trie les informations de la journée et consolide certains souvenirs",
@@ -1868,9 +1868,9 @@
    "text": "Les bibliothèques se réinventent. On y emprunte toujours des livres, mais aussi des instruments de musique, des outils ou des jeux de société. Pour plusieurs responsables, la bibliothèque devient un « troisième lieu », entre la maison et le travail, où l'on vient autant pour rencontrer des gens que pour lire.",
    "q": "Qu'est-ce qu'un « troisième lieu » selon le texte ?",
    "ch": [
-    "Un lieu de travail partagé",
-    "Un entrepôt d'outils",
-    "Un espace social entre la maison et le travail",
+    "Un lieu de travail partagé entre plusieurs entreprises",
+    "Un entrepôt où l'on range des outils à louer",
+    "Un endroit pour rencontrer des gens",
     "Une salle de classe"
    ],
    "a": 2,
@@ -1934,10 +1934,10 @@
    "text": "Malgré la popularité des cartes de paiement, l'argent comptant n'a pas disparu. Pour certaines personnes âgées ou à faible revenu, il reste un moyen de mieux contrôler leur budget. C'est pourquoi plusieurs associations s'opposent aux commerces qui refusent désormais les billets.",
    "q": "Pourquoi certaines associations défendent-elles l'argent comptant ?",
    "ch": [
-    "Il est plus sécuritaire que les cartes.",
+    "Il est plus sécuritaire que les cartes de paiement.",
     "Il est plus rapide.",
-    "Il aide certaines personnes à contrôler leurs dépenses.",
-    "Les commerces le préfèrent."
+    "Il aide à contrôler ses dépenses.",
+    "Les commerces le préfèrent, car il coûte moins cher."
    ],
    "a": 2,
    "ev": "il reste un moyen de mieux contrôler leur budget",
@@ -1978,10 +1978,10 @@
    "text": "Le télétravail a modifié la géographie des grandes villes. Des quartiers d'affaires autrefois animés se vident après 17 h, tandis que les commerces de proximité des quartiers résidentiels profitent d'une nouvelle clientèle en semaine. Certains urbanistes proposent de transformer des tours de bureaux en logements.",
    "q": "Quelle conséquence du télétravail est mentionnée ?",
    "ch": [
-    "Les commerces des quartiers résidentiels ont plus de clients.",
-    "Les quartiers d'affaires sont plus animés.",
+    "Les commerces de quartier ont plus de clients.",
+    "Les quartiers d'affaires sont plus animés après 17 h.",
     "Les loyers baissent partout.",
-    "Les tours de bureaux sont démolies."
+    "Les tours de bureaux sont démolies pour faire des parcs."
    ],
    "a": 0,
    "ev": "les commerces de proximité des quartiers résidentiels profitent d'une nouvelle clientèle en semaine",
@@ -2022,8 +2022,8 @@
    "text": "Les villes qui ont misé sur la gratuité des transports en commun en dressent un bilan contrasté. La fréquentation augmente, certes, mais une part importante des nouveaux usagers sont d'anciens piétons ou cyclistes, et non d'anciens automobilistes. L'objectif environnemental n'est donc atteint que partiellement.",
    "q": "Pourquoi l'objectif environnemental n'est-il atteint que partiellement ?",
    "ch": [
-    "Beaucoup de nouveaux usagers n'utilisaient pas la voiture avant.",
-    "Les transports sont devenus plus chers.",
+    "Beaucoup de nouveaux usagers n'avaient pas de voiture.",
+    "Les transports sont devenus plus chers pour les gens des banlieues.",
     "Les automobilistes sont plus nombreux.",
     "La fréquentation a baissé."
    ],
@@ -2066,10 +2066,10 @@
    "text": "La notion de « surqualification » touche particulièrement les personnes immigrantes : ingénieurs devenus chauffeurs, médecins devenus préposés. Au-delà du gâchis individuel, ce phénomène représente une perte collective, puisque la société se prive de compétences pour lesquelles elle n'a rien eu à payer.",
    "q": "Pourquoi l'auteur parle-t-il de « perte collective » ?",
    "ch": [
-    "Parce que les médecins sont trop nombreux",
+    "Parce que les médecins sont trop nombreux dans les grandes villes",
     "Parce que les chauffeurs sont mal payés",
-    "Parce que les immigrants coûtent cher",
-    "Parce que la société n'utilise pas des compétences déjà acquises"
+    "Parce que les immigrants coûtent cher à la société",
+    "Parce que des compétences ne sont pas utilisées"
    ],
    "a": 3,
    "ev": "la société se prive de compétences pour lesquelles elle n'a rien eu à payer",
@@ -2110,10 +2110,10 @@
    "text": "Les entreprises qui affichent des engagements écologiques ambitieux sont de plus en plus surveillées. Des chercheurs ont constaté qu'une partie importante de ces promesses ne s'accompagne d'aucun plan précis ni d'échéancier. Les experts parlent d'« écoblanchiment » lorsque la communication remplace l'action.",
    "q": "Qu'appelle-t-on « écoblanchiment » selon le texte ?",
    "ch": [
-    "Communiquer sur l'écologie sans agir réellement",
-    "Réduire les emballages",
-    "Le recyclage du papier",
-    "Nettoyer des sites pollués"
+    "Parler d'écologie sans agir",
+    "Réduire les emballages des produits vendus",
+    "Recycler le papier des bureaux",
+    "Nettoyer des rivières et des sites pollués"
    ],
    "a": 0,
    "ev": "lorsque la communication remplace l'action",
@@ -2132,10 +2132,10 @@
    "text": "On confond volontiers la tolérance avec l'indifférence. Pourtant, tolérer suppose d'abord de désapprouver : on ne tolère pas ce qui nous est égal. La tolérance n'est donc pas l'absence de jugement, mais la décision de ne pas transformer ce jugement en contrainte.",
    "q": "Selon l'auteur, la tolérance consiste à…",
    "ch": [
-    "n'avoir aucune opinion",
-    "éviter les sujets sensibles",
-    "ne pas imposer son désaccord aux autres",
-    "approuver toutes les opinions"
+    "n'avoir aucune opinion sur les autres",
+    "éviter les sujets sensibles en famille",
+    "ne pas imposer son désaccord",
+    "approuver toutes les opinions, même les pires"
    ],
    "a": 2,
    "ev": "la décision de ne pas transformer ce jugement en contrainte",
@@ -2154,10 +2154,10 @@
    "text": "Elle avait gardé la maison telle quelle, comme on garde une phrase inachevée en espérant que quelqu'un vienne la terminer. Les années passaient sur les meubles sans les toucher ; seule la poussière, fidèle, revenait chaque semaine.",
    "q": "Que suggère ce passage ?",
    "ch": [
-    "La femme attend un retour ou une suite qui ne vient pas.",
-    "La maison est à vendre.",
-    "La femme aime faire le ménage.",
-    "Les meubles sont neufs."
+    "La femme attend quelqu'un.",
+    "La maison est à vendre depuis des années.",
+    "La femme aime faire le ménage chaque semaine.",
+    "Les meubles sont neufs et peu utilisés."
    ],
    "a": 0,
    "ev": "comme on garde une phrase inachevée en espérant que quelqu'un vienne la terminer",
@@ -2176,9 +2176,9 @@
    "text": "L'expertise jouit d'un prestige paradoxal : jamais on n'a autant consulté les spécialistes, et jamais on ne s'est autant méfié d'eux. Ce paradoxe n'est qu'apparent. Plus les questions publiques deviennent techniques, plus le citoyen dépend d'avis qu'il ne peut vérifier — et plus cette dépendance nourrit le soupçon.",
    "q": "Comment l'auteur explique-t-il la méfiance envers les experts ?",
    "ch": [
-    "Les experts se trompent souvent.",
-    "Dépendre d'avis qu'on ne peut pas vérifier crée le soupçon.",
-    "Les questions publiques sont devenues simples.",
+    "Les experts se trompent souvent sur les questions importantes.",
+    "On ne peut pas vérifier ce qu'ils disent.",
+    "Les questions publiques sont devenues trop simples pour eux.",
     "Les citoyens sont mieux informés qu'avant."
    ],
    "a": 1,
