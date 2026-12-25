@@ -163,7 +163,7 @@ export function screenDrill(kind, opt) {
     const q = qs[i];
     const tenseBar = kind === 'verbs' ? `<div class="tabs2">${[['all', 'All'], ...Object.entries(TENSES)].map(([k, n]) => `<button class="${(opt || 'all') === k ? 'on' : ''}" data-tense="${k}">${esc(n)}</button>`).join('')}</div>` : '';
     const word = q.pic && (wordPicture(q.pic, null, { foot: true }) || picture([['flat', tintOf(q.pic.fr)]], { foot: true }));
-    const top = q.pic ? `<section class="learncard dq"><div class="wpic low${wordArt(q.pic) ? '' : ' bare'}">${word}</div>${q.prompt}</section>` : q.who ? host(q.prompt, { who: q.who, tint: q.tint, long: q.long }) : '';
+    const top = q.pic ? `<section class="learncard dq"><div class="wpic low${wordArt(q.pic) ? '' : ' bare'}">${word}</div>${q.prompt}</section>` : q.who ? host(answered ? q.prompt.replace('_____', `<mark class="filled">${esc(q.choices?.[q.a])}</mark>`) : q.prompt, { who: q.who, tint: q.tint, long: q.long, still: answered }) : '';
     const hear = !q.say ? '' : q.autoplay ? voiceMsg() + speedHtml() : `<div class="row hearrow"><button id="hear">🔊 ${q.tell && !answered ? 'Hear the answer' : 'Hear it'}</button></div>${speedHtml()}`;
     render(D.short, `<div class="zbar" role="progressbar" aria-label="Question ${i + 1} of ${qs.length}" aria-valuenow="${i + 1}" aria-valuemax="${qs.length}"><i style="width:${Math.round((i + (answered ? 1 : .15)) / qs.length * 100)}%"></i></div>${tenseBar}
       ${top}<h2 class="zq">${esc(q.title)}</h2>${top ? '' : q.prompt}${q.autoplay ? hear : ''}
