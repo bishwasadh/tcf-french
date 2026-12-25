@@ -1,11 +1,27 @@
 # TCF French — status (Dec 21, 2026)
 
-## v5.17.0 (2026-12-25): longer single sounds
+## v5.19.0 (2026-12-25): longer single sounds
 - Lesson 1 (a, é, i, an, on, in) and the ear practice for letters now play sounds that were spoken long, 0.5 to 1.6 seconds, by the woman or the man. Before they were about 0.2 to 0.4 s. Keys `~~é` in `data/v2/voices.json`; `speakSound(t, rate, held)` in `js/speech.js`. The alphabet still uses real people.
 - Made with `tools/voices/held.py` (never stretched), chosen with `check.py`, resonances, pitch and noise; put in the app by `pick_held.py`. 15 sounds for the man, 12 for the woman. No good long take yet for: o and eu (both), ou (both), u (man), i, an, on (woman). They keep the short clip.
 - "tu" has a clip in both voices, "nain" in the man's. Three word clips that held the wrong word are gone (peu, parlez, loup in one voice); the other person says them.
 - Slower takes of the lesson sentences (the man speaks too fast) are being made: `tools/voices/calm.py`, branch `calm-takes`.
 - No French person has listened to these clips yet.
+
+## v5.18.0 (2026-12-25): ask out loud, and the official samples
+- "Ask out loud" (`js/ask.js`, `#/ask`, Library > Speak): number 3 of the research list. A real situation in English, the learner asks one question out loud, compares with the model (own recording if wanted, two other good ways), hears the answer and says what it means. 12 sets of 3, each a stop on the road after the lesson that teaches its words (z10 to z40). "Not yet" brings the question back once. First step towards speaking task 2; after it comes "Ask and get answers".
+- Source `tools/ask-src.txt`, then `tools/build_ask.py` (makes `data/v2/ask.json` and adds Devanagari lines to `phon.json`, put together from known pieces, until `build_phon.py` runs again). No French teacher has checked it. Results: `state.rounds` with `k: 'ask'`, so nothing new in the saved progress.
+- Voices: the sentences are in the list of `tools/voices/make_clips.py`. Until that runs again, sentences without a clip use the device voice.
+- Links to the exam makers' own samples on the exam page, in Real French and under the listening practice (`sampleLinks()` in `js/exam.js`). Links only: the recordings belong to France Éducation international, nothing is copied. Claude could not open the two pages (a check against automatic visitors, and a closed site), so please tap them once.
+- The exam page now says that a few centres use paper (Université de Sherbrooke) and what kinds of recordings there are.
+- Every lesson teaches before it asks. The first word opens the lesson with its sound and meaning, then the tips, then the other words. The guesses from small pieces are all still there, but each comes after the cards of its words (`buildSteps()`, `js/zero.js`). Lesson 1 keeps its tips first, because they say what will happen. `tools/tests/fast/lessons.mjs` fails if a guess comes before its card.
+- Exam page corrected after the check of all tasks: marking again is only paused (sessions from September 2026, back in autumn 2027: Concordia, Alliance Française de Delhi), and the keyboard depends on the centre (Concordia has a French Canadian one).
+- Tests: `tools/tests/fast/ask.mjs`, `kept.mjs`.
+
+## v5.17.0 (2026-12-25): exam words and study time
+- 406 new word cards, "Exam words 1 to 4": the words the exam questions (A1 to B2) use most and that nothing in the app taught. Known words in the questions go from 77% to 87%. Built by `tools/build_exam_words.py` into `data/v2/exam-words.json`; meanings from the dictionary, corrected by hand in `FIX` and `SKIP`; example lines from practice questions, never from mock tests. They come after all other cards and never during the beginner course. No own recordings yet, so the device voice says them.
+- Study time (`js/hours.js`): seconds with the app on the screen and a touch in the last two minutes, in `state.days[day].counts.sec`. Saved on the device every half minute with `addSeconds()`, which changes only that number, so an old open page never overwrites newer progress (no sync by itself). Two devices on the same day: the longer time counts, not the sum. `sec` is not an activity: leave it out where counts are added up.
+- Progress shows the hours next to "500 to 600 hours to B2" and, after two weeks, how long it takes at this speed.
+- Test: `tools/tests/hours.py`.
 
 ## v5.16.1 (2026-12-25): a short Library, small repairs
 - Library: one line for each part (`shelf()` in `screenPractice`, `js/app.js`). A tap opens it, one at a time; the open one is kept in sessionStorage `tcf-french-shelf`. New pages go in one of the lists in `R`. The page went from about 4,000 px to about 900 px for a finished learner.
@@ -27,13 +43,13 @@ The hello page lay under the title on a new device: `data-page=today` is only fo
 
 ## v5.15.0 (2026-12-25): a better first day
 From the research "TCF French app: what to change first" (14 ranked changes): numbers 2, 4 (first step), 5, 9 and 13.
-- Lesson 1 explains before it asks. In the first lesson every guess now waits for its card (`open` in `buildSteps()`, `js/zero.js`); the other lessons still open with a guess.
+- Lesson 1 explains before it asks. In the first lesson every guess now waits for its card (`open` in `buildSteps()`, `js/zero.js`). The other lessons since v5.17.0.
 - The four letter lessons each end with two real words to use the same day: bonjour, merci, ça va, oui, non, s'il vous plaît, au revoir. Source: lines with `+` in `tools/zero-src.txt` (`phrases` in `zero.json`). They light windows in the city. They are taught again in z01, z09 and z10, and only there do they become word cards.
 - Québec sound of t and d: `quebecHtml()` in `js/say.js` writes "In Québec you often hear puh-TSEE" on the card of a new word, made by a rule from the English line. Not shown when the voice is set to France. The tip is in the lesson with tu (z13), no longer only in lesson 40.
 - `js/exam.js`, `#/exam`, "The exam in plain words": parts, scores needed, price, 20 days between tries, what to bring, results. Facts checked on 2026-12-25, sources at the top of the file. Check them again now and then.
 - A new device starts with a short hello (`screenHello()` in `js/app.js`, remembered in `tcf-french-hello` on the device). It is not shown to someone with progress. The page shows a small sound wave until the app has started, and nothing waits for the licences file any more.
 - Icon buttons with only a loudspeaker have a name for screen readers (`js/icons.js`).
-- New quick tests that need no browser: `tools/tests/fast` (see `tools/tests/README.md`). The Playwright tests were adapted (hello page, order of lesson 1) but not run for this version.
+- New quick tests that need no browser: `tools/tests/fast` (see `tools/tests/README.md`). Before each release also `kept.mjs origin/main`: it compares the lists of lessons, words, questions, clips and pages with the version before (owner: "don't lose any contents"). The Playwright tests were adapted (hello page, order of lesson 1) and then run on v5.15.1 with a stand-in for Chrome (jsdom, no layout): mock test, saved progress, merging two devices, all lessons, practice, exam, grammar, talks, writing, tricky, sounds pass. Not run there: dragging the road, offline, mouse over a chart, "right answer is above the bar".
 
 ## v5.14.0 (2026-12-25): two-way talks, writing examples
 - "Ask and get answers" (`js/talks.js`, `#/talk`, Library > Exam skills, and a button in Speaking questions, part 2): 10 situations, 6 things to find out in each. The learner speaks, types or uses the keyboard's microphone; the app finds the key words and answers, then asks two questions back. Like task 2 of the speaking exam.

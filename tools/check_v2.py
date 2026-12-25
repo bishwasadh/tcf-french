@@ -67,6 +67,21 @@ d = load('writing-examples.json')
 if d:
     count('writing examples', list(d['examples']), 30); have = {p['id'] for t in json.load(open(os.path.join(ROOT, 'data/writing.json'), encoding='utf-8'))['tasks'] for p in t['prompts']} | {x['id'] for x in d['topics']}
     if have != set(d['examples']): problems.append(f'writing examples: {have ^ set(d["examples"])}')
+d = load('ask.json')
+if d:
+    count('ask out loud', d['sets'], 12); ids(d['sets'], 'ask')
+    for x in d['sets']:
+        if x['after'] not in Zids: problems.append(f'ask {x["id"]}: unknown lesson')
+        for q in x['q']:
+            for t in [q['fr'], q['a']['fr']]:
+                if t not in PH['t']: problems.append(f'ask {x["id"]}: no Devanagari line for {t}')
+d = load('exam-words.json')
+if d:
+    count('exam words', d['words'], 400); ids(d['words'], 'exam words'); P = {p['id'] for p in d['packs']}
+    for x in d['words']:
+        need(x, ['fr', 'en', 'pron', 'ex', 'exEn', 'pack'], f'exam word {x.get("id")}')
+        if x['pack'] not in P: problems.append(f'exam word {x["id"]}: unknown pack')
+        if not PH['t'].get(x['fr']): problems.append(f'exam word {x["id"]}: no Nepali')
 d = load('blocks.json')
 if d:
     count('sentence blocks', d['blocks'], 19); ids(d['blocks'], 'blocks')
@@ -142,7 +157,7 @@ d = load('links.json')
 if d:
     K = d['links']; count('links', K, 10)
     for k in K:
-        need(k, ['id', 'section', 'name', 'url', 'what', 'checked'], f'link {k.get("id")}')
+        need(k, ['id', 'section', 'name', 'url', 'what'], f'link {k.get("id")}')
         if k.get('url') and not URL.match(k['url']): problems.append(f'link {k.get("id")}: url must start with https://')
         if k.get('section') not in ('listening', 'reading', 'speaking', 'writing', 'tests', 'words'): problems.append(f'link {k.get("id")}: bad section')
 

@@ -37,13 +37,14 @@ export function makeQ(l, it, type, pool = l.items) {
 }
 // The whole lesson as a list of small steps.
 export function buildSteps(l, canHear = () => true) {
-  // The first guess opens the lesson, then its tips one by one. Every other guess comes right before its own card.
-  // The very first lesson explains before it asks: there every guess waits for its card.
-  const G = C.v2.guesses?.lessons?.[l.id] || []; const open = l.id === zeroLessons()[0]?.id ? 0 : 1; const S = [...G.slice(0, open).map(g => ({ t: 'guess', g })), ...l.intro.map(p => ({ t: 'tip', p }))]; const n = l.items.length; const size = n <= 5 ? n : n % 4 === 1 || n % 4 === 2 ? 3 : 4; const letter = l.kind === 'letter';
+  // Nothing is asked before it was heard and explained (owner, 2026-12-23): the first word opens the lesson with its sound and meaning,
+  // then the tips one by one, then the other words. A guess from small pieces comes after the cards of its words, never before them.
+  // Only the very first lesson starts with its tips, because they say what will happen.
+  const G = C.v2.guesses?.lessons?.[l.id] || []; const open = l.id === zeroLessons()[0]?.id ? 0 : 1; const S = [...l.items.slice(0, open).map(it => ({ t: 'learn', it })), ...l.intro.map(p => ({ t: 'tip', p }))]; const n = l.items.length; const size = n <= 5 ? n : n % 4 === 1 || n % 4 === 2 ? 3 : 4; const letter = l.kind === 'letter';
   const alt = t => ({ hearFr: 'enFr', hearEn: 'frEn', type: 'enFr' }[t] || t);
   const q = (it, t, pool) => { const x = makeQ(l, it, canHear(it) ? t : alt(t), pool); if (x.type || x.ch.length > 1) S.push({ t: 'q', q: x }); };
   for (let i = 0; i < n; i += size) {
-    const part = l.items.slice(i, i + size); part.forEach(it => { const g = G.slice(open).find(x => x.fr === it.fr); if (g) S.push({ t: 'guess', g }); S.push({ t: 'learn', it }); });
+    const part = l.items.slice(i, i + size); part.forEach((it, k) => { if (i + k >= open) S.push({ t: 'learn', it }); }); part.forEach(it => { const g = G.find(x => x.fr === it.fr); if (g) S.push({ t: 'guess', g }); });
     const known = l.items.slice(0, i + size);
     shuffle(part).slice(0, 3).forEach((it, k) => q(it, letter || l.kind === 'sound' ? ['hearFr', 'hearFr', 'frEn'][k] : ['hearEn', 'frEn', 'hearFr'][k], known.length > 2 ? known : l.items));
   }
@@ -90,15 +91,15 @@ export function screenZeroLesson(id) {
       <button class="primary wide startbtn" id="nx">Carry on</button><button class="wide btn2" id="again">Start again</button>`, opt);
     $('#nx').onclick = () => { S = p.S; first = p.first; right = p.right; i = p.i - 1; next(); }; $('#again').onclick = () => { localStorage.removeItem(PLACE); next(); };
   };
-  // Small pieces first, then a guess. It is never counted: guessing wrong is part of it.
+  // The small pieces of a word you just met, and what they make together. It is never counted.
   const drawGuess = g => {
-    const it = l.items.find(x => x.fr === g.fr), ch = shuffle(g.ch), after = S[i + 1]; const long = g.fr.length > 14;
+    const it = l.items.find(x => x.fr === g.fr), ch = shuffle(g.ch); const long = g.fr.length > 14;
     render(l.title, `${top()}<section class="guess"><p class="bits">${g.p.map(p => (p.txt ? `<span>${esc(p.txt)}</span>` : `<span><b ${/^[a-z]+ is /i.test(p.fr) ? '' : 'lang="fr"'}>${esc(p.fr)}</b> ${p.en ? 'is' : 'sounds like'} ${esc(p.en || p.snd)}</span>`)).join('')}</p>
         <h2 class="${long || g.q?.length > 40 ? 'long' : ''}">${g.q ? esc(g.q) : `So what is <span lang="fr">${esc(g.fr.replace(/\s*\?$/, ''))}</span>?`}</h2></section>
       <div class="choices big ${letter || l.kind === 'sound' ? '' : 'cap'}">${ch.map((c, k) => `<button class="choice" data-g="${k}">${esc(c)}</button>`).join('')}</div>
-      ${after ? `<div class="peek"><span class="small muted">Then</span><b>${after.t === 'learn' ? 'Hear how it sounds' : 'One quick tip'}</b></div>` : ''}`, opt);
+`, opt);
     view().querySelectorAll('[data-g]').forEach(b => b.onclick = () => {
-      const c = ch[+b.dataset.g], ok = c === g.ch[0]; view().querySelectorAll('[data-g]').forEach((x, k) => { x.disabled = true; x.classList.add(ch[k] === g.ch[0] ? 'right' : x === b ? 'wrong' : 'rest'); }); document.querySelector('.peek')?.remove();
+      const c = ch[+b.dataset.g], ok = c === g.ch[0]; view().querySelectorAll('[data-g]').forEach((x, k) => { x.disabled = true; x.classList.add(ch[k] === g.ch[0] ? 'right' : x === b ? 'wrong' : 'rest'); });
       bar(ok, ok ? 'You worked it out' : 'Good try. Look at the pieces again', `<b lang="fr">${esc(g.fr)}</b> = ${esc(it.en === g.ch[0] || letter || /sound/.test(g.q || '') ? g.ch[0] : it.en)}`); ding(ok, () => say(it));
     });
   };
@@ -116,7 +117,7 @@ export function screenZeroLesson(id) {
   };
   const drawLearn = it => {
     const letter = abc(it), rec = letter ? null : recording(it.fr);
-    render(l.title, `${top()}<section class="learncard">${it.use ? '<p class="small muted usetoday">You can use this one today</p>' : ''}
+    render(l.title, `${top()}<section class="learncard">${!i && S[1]?.t === 'tip' ? '<p class="small muted">First, just listen</p>' : ''}${it.use ? '<p class="small muted usetoday">You can use this one today</p>' : ''}
         <div class="${letter ? 'zletter' : 'zword'}" lang="fr">${esc(it.fr)}${letter && it.fr === it.fr.toUpperCase() ? ` <span>${esc(it.fr.toLowerCase())}</span>` : ''}</div>
         ${letter ? `${pronHtml(it.fr, it.en)}<p>${esc(it.note)}</p>` : `<div class="zen">${esc(it.en)}</div>${pronHtml(it.fr, it.pron)}${quebecHtml(it.fr, it.pron)}${it.note ? `<p class="muted">${esc(it.note)}</p>` : ''}`}
         <div class="row hearrow">${canHear(it) ? '<button class="primary" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button>' : ''}${rec && tts() ? '<button id="real">👤 Real person</button>' : ''}</div>

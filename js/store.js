@@ -73,6 +73,14 @@ export function save() {
   clearTimeout(syncTimer);
   syncTimer = setTimeout(() => pushRemote().catch(() => {}), 2500);
 }
+// For the study clock: adds seconds to what is saved on this device and touches nothing else, so a page left open can never write old progress over new.
+export function addSeconds(n) {
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY)); if (!s) return;
+    const d = (s.days ||= {})[today()] ||= { blocks: {}, counts: {} }; d.counts.sec = (d.counts.sec || 0) + n;
+    localStorage.setItem(KEY, JSON.stringify(s)); dayRec().counts.sec = d.counts.sec;
+  } catch (e) { console.warn(e); }
+}
 export function replaceState(s) {
   state = oneSpeed(Object.assign(blank(), s));
   save();

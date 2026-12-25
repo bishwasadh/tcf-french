@@ -81,6 +81,26 @@
    "checked": "2026-12-21"
   },
   {
+   "id": "fei-samples",
+   "section": "tests",
+   "name": "Official sample tests – France Éducation international",
+   "url": "https://www.france-education-international.fr/en/test/exemples-epreuves-tcf",
+   "what": "Examples of all four parts, from the people who make the exam.",
+   "free": true,
+   "canada_only": false,
+   "checked": ""
+  },
+  {
+   "id": "tv5-tcf",
+   "section": "tests",
+   "name": "TV5MONDE – practice for the TCF",
+   "url": "https://apprendre.tv5monde.com/fr/tcf",
+   "what": "Practice made together with the exam team: 40 questions without a clock, or 80 with one. Not made for TCF Canada only.",
+   "free": true,
+   "canada_only": false,
+   "checked": ""
+  },
+  {
    "id": "ircc-tests",
    "section": "tests",
    "name": "IRCC – Language test results",

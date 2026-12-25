@@ -54,6 +54,9 @@ async function loadV2(list) {
       seen.set(it.fr, nw); C.words.push(nw); C.byId[nw.id] = nw;
     });
   }
+  // The words the exam questions use most (tools/build_exam_words.py): new cards after all the others.
+  const X = C.v2['exam-words'];
+  if (X) { const have = new Set(C.words.map(w => w.fr)); C.packs.push(...X.packs); for (const x of X.words) if (!have.has(x.fr)) { const w = { pron: '', note: '', qc: '', ...x }; C.words.push(w); C.byId[w.id] = w; } }
   for (const x of C.v2['writing-examples']?.topics || []) C.writing.tasks.find(t => t.id === x.id.split('-')[0])?.prompts.push(x);   // more topics (tools/writing-src.txt)
   const g = C.v2.glossary?.entries || {};
   C.gloss = g;
