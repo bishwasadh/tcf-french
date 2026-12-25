@@ -182,7 +182,7 @@ export function screenRepeat(lvl) {
       <h2 class="zq">Listen, then say it the same way</h2>
       <section class="learncard"><div class="zword tapfr" lang="fr">${esc(s.fr)}</div><div class="zen">${esc(s.en)}</div>${pronHtml(s.fr, s.pron)}
         <div class="row hearrow"><button class="primary" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button></div>${speedHtml()}<div id="sp"></div>${wordByWord(s.fr)}</section>
-      <p class="small muted">After you record, you hear yourself first and then the model. Nobody is marking you.</p>
+      <p class="small muted">After you record, you hear yourself first and then the model. No marks here: “Which words were clear?” only shows you what to say again.</p>
       <div class="navrow"><button id="sk">Skip</button><button class="primary grow" id="nx">I said it, next</button></div>${said ? `<p class="center small muted">${said} said today in this round</p>` : ''}`, opt);
     wireTabs(); wireWords(view()); off = speakPanel($('#sp'), s);
     const say = r => { stop(); return speak(s.fr, { rate: r }); };
