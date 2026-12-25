@@ -3,7 +3,7 @@
 import { state, save, today, dayRec, bump, daysBetween, keepText, put } from './store.js';
 import { C } from './content.js';
 import { speak, speakSound, stop, playLines, preloadLines, norm, quizClip, speakQuiz, SLOW } from './speech.js';
-import { $, esc, render, onLeave, shuffle, fmtTime, toast, wc, copy, accentBar, SKIP, onSkip } from './ui.js';
+import { $, esc, render, onLeave, shuffle, fmtTime, toast, wc, copy, accentBar, SKIP, onSkip, onBack } from './ui.js';
 import { sayText } from './tap.js';
 import { pronHtml, neHtml, speedHtml, typedFit } from './say.js';
 import { lessonDone, practiceItems, markMissed, markKnown, missedOpen, missedNow, saveRound, roundsOf } from './learn.js';
@@ -37,14 +37,14 @@ export function dailyTool() {
 
 const FINPIC = { answer: 'listening', dictation: 'text' };        // the picture on the last page of a round
 // ---------- A round: some questions, one at a time. A wrong one comes back once at the end. ----------
-function round({ kind, title, back, steps, draw, again, more }) {
+function round({ kind, title, back, steps, draw, again, more, before }) {      // before: what Back on the first question shows
   let i = 0, right = 0, skipped = 0; const of = steps.length; const o = { ...opt, back };
   const top = () => `<div class="zbar" role="progressbar" aria-label="Progress" aria-valuenow="${Math.min(i + 1, steps.length)}" aria-valuemax="${steps.length}"><i style="width:${Math.round((i + 1) / steps.length * 100)}%"></i></div>`;
   const next = () => { hush(); stop(); i++; if (i < steps.length) draw(steps[i], api); else finish(); };
-  const show = html => { render(title, top() + html, o); onSkip(() => { if (!steps[i].again) skipped++; next(); }); };
+  const show = html => { render(title, top() + html, o); onSkip(() => { const s = steps[i]; if (!s.again && !s.met && !s.gone) { skipped++; s.gone = true; } next(); }); onBack(i ? () => { hush(); stop(); i--; draw(steps[i], api); } : before && (() => { hush(); stop(); before(); })); };
   const result = (ok, { msg = '', body = '', then }) => {
     ding(ok, then);
-    const s = steps[i]; if (ok && !s.again) right++; if (!ok && !s.again) steps.push({ ...s, again: true });
+    const s = steps[i]; if (s.gone) { skipped--; s.gone = false; } if (ok && !s.again && !s.met) right++; if (!ok && !s.again && !s.met) steps.push({ ...s, again: true }); s.met = true;
     const bar = document.createElement('div'); bar.className = 'fbar ' + (ok ? 'good' : 'badf'); bar.setAttribute('role', 'status');
     bar.innerHTML = `<div class="in"><div class="msg">${msg || (ok ? 'Correct' : 'Not quite')}</div><div class="fbit">${body}</div><div class="row"><button class="primary" id="next">${ok ? 'Next' : 'Got it, next'}</button></div></div>`;
     document.body.appendChild(bar); document.body.classList.add('hasbar'); $('#next').onclick = next; $('#next').focus({ preventScroll: true }); save();
@@ -160,11 +160,11 @@ export function screenPairs(id) {
       <div class="navrow"><button id="both">🔊 Play both</button><button class="primary grow" id="nx">${k + 1 < learn.length ? 'Next pair' : 'I am ready, test me'}</button></div>`, o);
     view().querySelectorAll('[data-s]').forEach(b => b.onclick = () => play(p, +b.dataset.s));
     let run = 0; $('#both').onclick = async () => { const me = ++run; for (const s of [0, 1]) { if (me !== run || !view().querySelector('.pairrow')) return; if (await play(p, s) === false) return; await new Promise(r => setTimeout(r, 500)); } };
-    $('#nx').onclick = () => { run++; stop(); if (++k < learn.length) compare(); else test(); };
+    $('#nx').onclick = () => { run++; stop(); if (++k < learn.length) compare(); else test(); }; onBack(k ? () => { run++; stop(); k--; compare(); } : null);
   };
   const test = () => {
     const steps = shuffle(Array.from({ length: 8 }, (_, n) => ({ p: all[n % Math.min(all.length, 6)], t: Math.random() < .5 ? 0 : 1 })));
-    round({ kind: 'pairs', title: g.title, back: '#/pairs', steps, more: { g: g.id }, again: () => screenPairs(g.id),
+    round({ kind: 'pairs', title: g.title, back: '#/pairs', steps, more: { g: g.id }, again: () => screenPairs(g.id), before: () => { k = learn.length - 1; compare(); },
       draw: (s, r) => {
         r.show(`<h2 class="zq">Which one do you hear?</h2>${voiceMsg()}${speedHtml()}<div class="pairrow">${cardBtn(s.p, 0, 'data-c')}${cardBtn(s.p, 1, 'data-c')}</div>${SKIP}`);
         const go = slow => play(s.p, s.t, slow); wireHear(go); if (s.p.letters) go(); else ask({ say: s.t ? s.p.b : s.p.a });

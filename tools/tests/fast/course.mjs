@@ -6,7 +6,7 @@ const local = { 'tcf-french-hello': '1' }, keep = s => JSON.stringify("zero roun
 { // 1. From the first step to the last, and back again
   const p = await boot({ st: { v: 1, path: 'zero' }, local }), { $, $$ } = p, B = w => $(`#course [data-course="${w}"]`), seen = [], kinds = new Set(), wrong = [];
   const start = $$('#view a[href^="#/"]').find(a => /start/i.test(a.textContent)) || $('#view a[href="#/zero/n01"]'); ok(start, 'the path has a start'); start.click(); await p.wait(25);
-  ok(!$('#course').hidden && B('path') && B('on') && /Step 1 of/.test(p.text('#course')), 'the first step has a way on, and a way to the path', p.text('#course')); const before = keep(p.store());
+  ok(!$('#course').hidden && !$('#backBtn').hidden && B('on') && /Step 1 of/.test(p.text('#course')), 'the first step has a way on, and a way to the path', p.text('#course')); const before = keep(p.store());
   for (let n = 0; n < 400; n++) {
     const h = p.W.location.hash; seen.push(h); kinds.add(h.split('/')[1]); if ($('#course').hidden || $('#view').textContent.trim().length < 10 || (n && !B('back'))) wrong.push(h);
     if (!B('on')) break; B('on').click(); await p.wait(4); if (p.W.location.hash === h) { wrong.push('stuck at ' + h); break; } await p.until(() => $('#course').innerHTML, 500).catch(() => wrong.push('no line at ' + p.W.location.hash));
@@ -26,7 +26,7 @@ const local = { 'tcf-french-hello': '1' }, keep = s => JSON.stringify("zero roun
   ok($('#course [data-course="on"]') && $('#course [data-course="back"]'), 'in the middle of the game both ways are open'); ok(!p.errs.length, 'no errors', p.errs[0]); p.close();
 }
 { // 3. The daily things, the learner who has finished the course, and pages outside of it
-  const p = await boot({ st: state(6), local }), { $ } = p; await p.go('#/tricky'); ok($('#course [data-course="path"]') && $('#course [data-course="on"]'), 'the daily drill has both ways'); $('#course [data-course="on"]').click(); await p.wait(25); ok(!$('#course').hidden && p.W.location.hash !== '#/tricky', 'and goes on to the next step', p.W.location.hash);
+  const p = await boot({ st: state(6), local }), { $ } = p; await p.go('#/tricky'); ok(!$('#backBtn').hidden && $('#course [data-course="on"]'), 'the daily drill has both ways'); $('#course [data-course="on"]').click(); await p.wait(25); ok(!$('#course').hidden && p.W.location.hash !== '#/tricky', 'and goes on to the next step', p.W.location.hash);
   await p.go('#/today'); ok($('#course').hidden, 'no line on the path itself'); await p.go('#/listening'); ok($('#course').hidden, 'none on other pages'); p.close();
   const q = await boot({ st: state(41, { path: 'some' }), local }); await q.go('#/zero/z05'); ok(q.$('#course').hidden, 'none after the course'); ok(!q.errs.length, 'no errors', q.errs[0]); q.close();
 }
