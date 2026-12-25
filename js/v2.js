@@ -257,7 +257,7 @@ export function screenQuestions(topicId, task) {
       ${task === 'task1' ? '' : `<label class="small muted">Topic<select id="tp">${T.map(t => `<option value="${esc(t.id)}" ${t.id === topic.id ? 'selected' : ''}>${esc(t.topic)} · ${esc(t.en)}</option>`).join('')}</select></label>`}
       <section class="learncard" style="margin-top:12px"><p class="muted" style="margin:0 0 8px">${INFO[0]}</p><div class="zen tapfr" lang="fr"><b>${esc(q)}</b></div>${en ? `<p class="muted" style="margin:4px 0 0">${esc(en)}</p>` : ''}
         <div class="row hearrow"><button id="hear">🔊 Listen</button><button id="tm">${end ? '■ Stop the timer' : '▶ Start the timer'}</button></div>
-        <p class="small muted"><span class="timer" id="clock">${fmtTime(end ? (end - Date.now()) / 1000 : limit)}</span> ${INFO[1]}</p><div id="rb"></div></section>
+        <p class="small muted"><span class="timer" id="clock">${fmtTime(end ? (end - Date.now()) / 1000 : limit)}</span> ${INFO[1]}</p><div id="rb"></div></section>${task === 'task2' && C.v2.talks ? '<a class="btn wide" href="#/talk">Practise with answers: you ask, the app replies</a>' : ''}
       <div class="navrow"><button id="cp" aria-label="Copy for a Claude voice call">📋 For Claude</button><button class="primary grow" id="nx">Next question</button></div>`, { back: '#/practice', tab: 'practice' });
     wireTabs(); off = recordBox($('#rb'), { kind: 'ask', prompt: q, max: limit, onSaved: () => { dayRec(); bump('speaking'); save(); } });
     $('#hear').onclick = () => { stop(); speak(q, { rate: rate() }); };

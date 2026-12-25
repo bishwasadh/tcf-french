@@ -10,6 +10,7 @@ def items():
     for f in sorted(glob.glob(os.path.join(R, 'data/listening-*.json'))) + sorted(glob.glob(os.path.join(R, 'data/mock-*.json'))) + [os.path.join(R, 'data/placement.json')]:
         d = json.load(open(f, encoding='utf-8')); yield from d.get('items') or d['listening']
     yield from json.load(open(os.path.join(R, 'data/v2/stories.json'), encoding='utf-8'))['chapters']            # W and M in the source say who reads
+    yield from json.load(open(os.path.join(R, 'data/v2/talks.json'), encoding='utf-8'))['talks']
     # the everyday lessons: conversation (W and M say who speaks), text (one reader), and the lesson's words and sentences in both voices
     for n, l in enumerate(json.load(open(os.path.join(R, 'data/v2/middle.json'), encoding='utf-8'))['lessons']):
         yield l['talk']; yield {**l['text'], 'lines': [['wm'[n % 2].upper(), t] for _, t in l['text']['lines']]}
