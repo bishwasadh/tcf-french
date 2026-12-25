@@ -12,7 +12,7 @@ def go(b,h,st=None,**k):
     p=page(b,st or state(99),**k); p.add_init_script(FAST); p.dlg=[]; p.on('dialog',lambda d:(p.dlg.append(d.message),d.accept())); p.goto(U+h); p.wait_for_selector('#view :is(h2,.card)'); return p
 S1=lambda p:p.evaluate("JSON.parse(localStorage.getItem('tcf-french-state-v1'))")
 def start(p,sec):
-    p.click('#newMock'); p.click(f'[data-sec={sec}]'); p.wait_for_selector('#go'); p.click('#go'); p.wait_for_selector('#timer')
+    p.click('#newMock'); plain_mock(p); p.click(f'[data-sec={sec}]'); p.wait_for_selector('#go'); p.click('#go'); p.wait_for_selector('#timer')
 def shot(p,n): p.wait_for_timeout(500); p.screenshot(path=S+n+'.png',full_page=True)
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--autoplay-policy=no-user-gesture-required','--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream'])
