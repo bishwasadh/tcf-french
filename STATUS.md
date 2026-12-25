@@ -2,7 +2,7 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.22.0 (2026-12-25): real feedback on writing and speaking
+## v5.23.0 (2026-12-25): real feedback on writing and speaking
 The owner agreed to this: record an answer, see which words were wrong and a rough level; type an answer, see the grammar mistakes, a better version and a rough level.
 - Everything is free, with no key and no account. Rule: never a made-up score. Where a level has no real basis, none is shown.
 - Writing (`js/marking.js`, `writingPanel()` in `js/feedback.js`): the text goes to LanguageTool, only after a tap, and the button says so. The app adds its own rules, repairs the text, checks it again (up to three times), and explains every mistake in simple English with a link to the grammar lesson. "Your text, corrected" changes only the mistakes.
@@ -15,6 +15,9 @@ The owner agreed to this: record an answer, see which words were wrong and a rou
 - The level estimate on Progress uses the last three checked texts or answers when they are newer than the last mock test. New fields: `mark` and `lvl` in `state.writings`, rounds with `k: 'speak'`.
 - Not checked: a real iPhone microphone, Safari on an iPhone (only WebKit on Linux), a real learner's voice, the explanations by a French teacher.
 - Test: `tools/tests/feedback.py`.
+
+## v5.22.0 (2026-12-25)
+Vowel chart and tricky-letters drill use the long-spoken computer voices (`~~` in voices.json) as soon as a clip is there; bad files are passed over by name (`SKIP` in `js/charts.js`), so a remade clip needs no other change. Passed over now: ku (heard as ki or ke) and the man's i (heard as u). The chart says who speaks. In the drill's “which one do you hear” both answers stay real people, so the voice gives nothing away.
 
 ## v5.21.0 (2026-12-25): clearer listening questions
 Small repairs after looking at 5.19.0 in the live app.
