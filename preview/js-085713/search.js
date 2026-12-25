@@ -87,6 +87,7 @@ function appItems() {
   (C.v2.scenes?.scenes || []).forEach(s => add(s.title, s.where + ' ' + s.lines.map(l => `${l.fr} ${l.en}`).join(' '), '#/scene/' + s.id, '💬', 'listening', 'Scene', s.after));
   (C.v2.ladder?.climbs || []).forEach(c => add(c.title, c.fr + ' ' + c.words.map(w => w.join(' ')).join(' '), '#/ladder/' + c.id, '🎧', 'listening', 'Listening, step by step', c.after));
   (C.v2.themes?.themes || []).forEach(t => add('Words: ' + t.title, t.fr + ' ' + [...t.need, ...t.good, ...t.but].map(w => w.join(' ')).join(' '), '#/theme/' + t.id, '🃏', 'speaking', 'Words by theme'));
+  (C.v2.talks?.talks || []).forEach(t => add(t.title, `${t.sit} ${t.role} ${t.goals.map(g => `${g.want} ${g.q}`).join(' ')}`, '#/talk/' + t.id, '💬', 'speaking', 'You ask, the app answers'));
   (C.v2.opinion?.topics || []).forEach(t => add('Your opinion: ' + t.title_en, `${t.title} ${t.q.join(' ')} ${t.words.map(w => w.join(' ')).join(' ')}`, '#/opinion/' + t.id, '🗣️', 'speaking', 'Give your opinion'));
   (C.v2.recordings?.items || []).forEach(t => add(t.title_en, `${t.title} ${t.theme} ` + t.words.map(w => w.join(' ')).join(' '), '#/recordings/' + t.id, '🎧', 'listening', `Long recording, ${t.lvl}`));
   (C.v2.long?.texts || []).forEach(t => add(t.title_en, `${t.title} ${t.theme} ` + t.words.map(w => w.join(' ')).join(' '), '#/long/' + t.id, '📝', 'reading', `Long text, ${t.lvl}`));
