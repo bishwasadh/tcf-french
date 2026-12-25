@@ -3,7 +3,7 @@
 // The word list (data/v2/dict.json, made by tools/build_dict.py) is loaded the first time it is needed, so the app still opens fast.
 import { pageThumb, stopThumb, wordArt, wordThumb, wordPicture } from './art.js';
 import { stopPic } from './social.js';
-import { state, save, today } from './store.js';
+import { state, save, keepWord } from './store.js';
 import { C } from './content.js';
 import { speak, stop } from './speech.js';
 import { $, esc, render, toast, onLeave } from './ui.js';
@@ -286,6 +286,6 @@ export async function screenWord(fr) {
     <p class="small muted">${w.wik ? 'Meaning from <a href="https://en.wiktionary.org/wiki/' + encodeURIComponent(w.fr) + '#French" target="_blank" rel="noopener">Wiktionary</a> (CC BY-SA 4.0).' + (w.ne ? ' The Nepali was written by AI. No person has checked it yet.' : '') : `The ${w.src ? 'meanings were' : 'Nepali was'} written by AI. No person has checked ${w.src ? 'them' : 'it'} yet.`}</p>`, { back });
   $('#hear').onclick = () => say(w.fr); $('#slow').onclick = () => say(w.fr, .55); if (rec) $('#real').onclick = () => { stop(); playRecording(rec, () => say(w.fr)); };
   $('#view').querySelectorAll('[data-hear]').forEach(b => b.onclick = () => say(b.dataset.hear)); wireWords($('#view'));
-  $('#sv').onclick = e => { state.myWords[id] = { id, fr: w.fr, form: w.fr, en: w.en + (w.ne ? ` · ${w.ne}` : ''), ex: S[0]?.fr || '', date: today() }; save(); toast('Added to your word cards ✓'); e.target.disabled = true; e.target.textContent = '✓ In your word cards'; };
+  $('#sv').onclick = e => { keepWord({ id, fr: w.fr, form: w.fr, en: w.en + (w.ne ? ` · ${w.ne}` : ''), ex: S[0]?.fr || '' }); save(); toast('Added to your word cards ✓'); e.target.disabled = true; e.target.textContent = '✓ In your word cards'; };
   onLeave(stop);
 }

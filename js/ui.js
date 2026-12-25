@@ -40,6 +40,9 @@ export function render(title, html, { back = null, tab = null } = {}) {
   window.scrollTo(0, 0);
   moveTab(); animateRender($('#view'), { back: to || null });
 }
+// "Skip": every question outside a test can be passed. No mark, no mistake, and it is not asked again. SKIP goes under the question, onSkip(f) after render(); look.css hides it as soon as the answer bar is there.
+export const SKIP = '<button class="ghost skipq" id="skq">Skip</button>';
+export const onSkip = f => { const b = $('#skq'); if (b) b.onclick = f; };
 // The bar at the bottom after an answer: right (true), not (false) or neither (null: no tick, no cross), one reason, and the button that goes on. body = html, already safe.
 export function answerBar(ok, msg, body, next) {
   const el = document.createElement('div'); el.className = 'fbar ' + (ok === null ? 'plain' : ok ? 'good' : 'badf'); el.setAttribute('role', 'status');

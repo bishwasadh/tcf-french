@@ -4,7 +4,7 @@
 import { save, dayRec, bump } from './store.js';
 import { C } from './content.js';
 import { speak, stop, SLOW } from './speech.js';
-import { $, esc, render, onLeave, shuffle } from './ui.js';
+import { $, esc, render, onLeave, shuffle, SKIP, onSkip } from './ui.js';
 import { pronHtml, quebecHtml, speakPanel, speedHtml, barSpeed } from './say.js';
 import { lessonDone, saveRound, roundsOf } from './learn.js';
 import { finishHtml } from './road.js';
@@ -22,7 +22,7 @@ const mixed = () => shuffle(askSets().filter(s => askDone(s.id)).flatMap(s => s.
 export function screenAsk(id) {
   const set = askSets().find(s => s.id === id), again = id === 'mix' ? mixed() : [];
   if (!set && !again.length) return list();
-  const title = set ? set.title : 'Ask again', opt = { back: '#/ask', tab: 'practice' }; let S = (set ? set.q : again).map(q => ({ q })), i = 0, right = 0, said = 0, off = null; const all = S.length;
+  const title = set ? set.title : 'Ask again', opt = { back: '#/ask', tab: 'practice' }; let S = (set ? set.q : again).map(q => ({ q })), i = 0, right = 0, said = 0, skipped = 0, off = null; const all = S.length;
   onLeave(() => { stop(); if (off) off(); });
   const top = part => `<div class="zbar" role="progressbar" aria-label="Progress" aria-valuenow="${i * 3 + part}" aria-valuemax="${S.length * 3}"><i style="width:${Math.round((i * 3 + part) / (S.length * 3) * 100)}%"></i></div>`;
   const clear = () => { stop(); if (off) { off(); off = null; } };
@@ -50,7 +50,7 @@ export function screenAsk(id) {
   const answer = () => {
     clear(); const { q, again: old } = S[i], ch = shuffle(q.a.ch), say = slow => { stop(); return speak(q.a.fr, { rate: slow ? SLOW : .85 }); };
     render(title, `${top(2)}<h2 class="zq">They answer. What do they say?</h2>${voiceMsg()}${speedHtml()}
-      <div class="choices">${ch.map((c, k) => `<button class="choice" data-i="${k}">${esc(c)}</button>`).join('')}</div>`, opt);
+      <div class="choices">${ch.map((c, k) => `<button class="choice" data-i="${k}">${esc(c)}</button>`).join('')}</div>${SKIP}`, opt); onSkip(() => { if (!old) skipped++; i++; situation(); });
     $('#hear').onclick = () => say(); $('#slow').onclick = () => say(true); say();
     document.querySelectorAll('#view [data-i]').forEach(b => b.onclick = () => {
       const ok = ch[+b.dataset.i] === q.a.ch[0]; if (ok && !old) right++; stop();
@@ -62,7 +62,7 @@ export function screenAsk(id) {
   };
   const done = () => {
     clear(); saveRound('ask', right, all, { id: set ? set.id : 'mix', said }); dayRec(); if (said) bump('speaking', said); save();
-    render(title, `${fin({ stop: { kind: 'ask', id: set?.id }, right, of: all, title: `${all} questions asked`, text: `You understood ${right} of ${all} answers.${said < all ? ' Come back to this one tomorrow: asking gets easier the second time.' : ''}` })}${finishHtml()}`, opt);
+    render(title, `${fin({ stop: { kind: 'ask', id: set?.id }, right, of: all, skipped, title: `${all} questions asked`, text: `You understood ${right} of ${all} answers.${said < all ? ' Come back to this one tomorrow: asking gets easier the second time.' : ''}` })}${finishHtml()}`, opt);
   };
   situation();
 }

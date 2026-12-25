@@ -5,7 +5,7 @@
 import { state, save, today, dayRec, bump } from './store.js';
 import { C } from './content.js';
 import { stop } from './speech.js';
-import { $, esc, render, onLeave, shuffle, fmtTime } from './ui.js';
+import { $, esc, render, onLeave, shuffle, fmtTime, SKIP, onSkip } from './ui.js';
 import { enMode, enHtml } from './help.js';
 import { rowsHtml, wireRows } from './ladder.js';
 import { paperHtml } from './papers.js';
@@ -68,7 +68,7 @@ export function screenReadsteps(id) {
   const mix = () => { const own = new Set(readsteps().flatMap(x => [...x.find || [], x.alone, ...x.clock || []])), got = []; for (const lv of s.mix) { const P = shuffle(C.reading.filter(x => x.lvl === lv && !own.has(x.id) && !got.includes(x))); got.push(P.find(x => !state.done[x.id]) || P[0]); } return got; };
   const S = s.mix ? [{ t: 'start' }, ...mix().map(it => ({ t: 'q', it, k: 2 }))]
     : [{ t: 'start' }, { t: 'show' }, ...s.find.map(i => ({ t: 'q', it: Q(i), k: 0 })), { t: 'q', it: Q(s.alone), k: 1 }, { t: 'q', it: Q(fresh(s.clock)), k: 2 }];
-  let i = 0, halt = null, timer = 0, sec = 0; const res = [];
+  let i = 0, halt = null, timer = 0, sec = 0, skipped = 0; const res = [];
   const quiet = () => { hush(); clearInterval(timer); if (halt) halt(); halt = null; stop(); };
   onLeave(quiet);
   const top = () => `<div class="zbar" role="progressbar" aria-label="Progress" aria-valuenow="${i + 1}" aria-valuemax="${S.length}"><i style="width:${Math.round((i + 1) / S.length * 100)}%"></i></div>`;
@@ -110,7 +110,7 @@ export function screenReadsteps(id) {
     render(s.title, `${top()}${s.mix ? '' : rungs(k)}<div class="reads noen">${k === 2 ? `<div class="rclock" role="timer"><b>${fmtTime(all)}</b><span class="rbar"><i></i></span></div><p class="muted" id="say">${s.mix ? `Text ${nr} of ${S.length - 1}. ` : ''}Take about ${all < 60 ? `${all} seconds` : all === 60 ? 'a minute' : all === 90 ? 'a minute and a half' : 'two minutes'} for this one.</p>` : `<p class="muted" id="say">${TEXT[k]}</p>`}
       <h2 class="zq ladq" lang="fr">${esc(it.q)}${E(it.en?.q)}</h2><div id="pp">${k ? paper(it, esc(it.text)) : paper(it, taps).replace('class="text tapfr"', 'class="text taplines"')}</div>
       <div class="choices" ${k ? '' : 'hidden'}>${it.ch.map((x, j) => `<button class="choice" data-c="${j}"><span lang="fr">${esc(x)}</span>${E(it.en?.ch?.[j])}</button>`).join('')}</div>
-      ${mode === 'none' ? '' : `<p class="center" id="enP" ${k === 2 ? 'hidden' : ''}>${enBtn}</p>`}</div>`, opt);
+      ${mode === 'none' ? '' : `<p class="center" id="enP" ${k === 2 ? 'hidden' : ''}>${enBtn}</p>`}${SKIP}</div>`, opt); onSkip(() => { skipped++; res.push({ ok: false, k }); next(); });
     wireEn(mode === 'lots' && k < 2);
 
     // The line first. A wrong tap says so; after the second one the line is shown.
@@ -143,11 +143,11 @@ export function screenReadsteps(id) {
 
   const finish = () => {
     const right = res.filter(r => r.ok).length, of = res.length, clock = res[of - 1].ok; sec = Math.round(sec);
-    state.zero[s.id] = { date: today(), right, of, n: (old?.n || 0) + 1, ...(s.mix ? { sec } : {}) }; dayRec(); save();
-    const n = nextReadstep(), took = sec < 3600 ? `You needed ${fmtTime(sec)} for five texts. In the exam that is about ${fmtTime(5 * 60 * 60 / 39)}.` : '';
+    state.zero[s.id] = { date: today(), right, of, n: (old?.n || 0) + 1, ...(s.mix && !skipped ? { sec } : {}) }; dayRec(); save();
+    const n = nextReadstep(), took = sec < 3600 && !skipped ? `You needed ${fmtTime(sec)} for five texts. In the exam that is about ${fmtTime(5 * 60 * 60 / 39)}.` : '';
     const word = s.mix ? `${took} ${right > 3 ? 'That is the pace you want.' : 'Right first, fast later. The speed comes with the words.'}` : clock ? 'You found the last one alone, with the clock running. That is what the exam asks.' : right ? 'Finding the line is the main thing. The clock gets easier with every lesson.' : 'These were hard ones. Do the same lesson again tomorrow, and look at the marked lines first.';
     const good = [0, 1, 2].map(k => res.filter(r => r.k === k).every(r => r.ok));
-    render(s.title, `${fin({ stop: { kind: 'reads', id: s.id }, right, of, title: `${right} of ${of} right`, text: word })}${s.mix ? '' : `<section><ol class="rungs end">${STEP.map((x, k) => `<li class="${good[k] ? 'ok' : 'no'}">${x}<span class="vh">${good[k] ? ', right' : ', not yet'}</span></li>`).join('')}</ol></section>`}
+    render(s.title, `${fin({ stop: { kind: 'reads', id: s.id }, right, of, skipped, title: `${right} of ${of} right`, text: word })}${s.mix ? '' : `<section><ol class="rungs end">${STEP.map((x, k) => `<li class="${good[k] ? 'ok' : 'no'}">${x}<span class="vh">${good[k] ? ', right' : ', not yet'}</span></li>`).join('')}</ol></section>`}
       ${stage() === 0 ? finishHtml() : `<div class="ends"><a class="btn wide primary startbtn" href="#/today">Back to your path</a>${n ? `<a class="btn wide" href="#/reads/${n.id}">One more: ${esc(n.title)}</a>` : ''}</div>`}
       <button class="wide" id="again" style="margin-top:9px">${s.mix ? 'Five new texts' : s.clock.some(x => !state.done[x]) ? 'Again, with a new last text' : 'Do it again'}</button>`, opt);
     $('#again').onclick = () => { quiet(); screenReadsteps(s.id); };

@@ -1,7 +1,7 @@
 // Safety copies of the progress. Once a day, before the learner does anything, the progress as it stands goes into a second box of the browser (IndexedDB), apart from
 // the one the app writes to after every answer. If a fault ever damages the progress, the days before are still there. Nothing leaves the device.
 // Bringing a copy back joins it with what is there now (merge in store.js), so it can only add. Test: tools/tests/fast/copies.mjs
-import { state, today, merge, replaceState, onSave, damaged } from './store.js';
+import { state, today, merge, replaceState, wanted, onSave, damaged } from './store.js';
 import { esc, niceDay, toast } from './ui.js';
 
 const DB = 'tcf-copies', STORE = 'days', DAYS = 7;      // the newest seven days with work in them
@@ -36,7 +36,7 @@ export function initCopies() { keepCopy(); onSave(() => { if (done !== today()) 
 // Adds what is missing now, and takes nothing away. true = there was such a copy
 export async function bringBack(day) {
   const c = (await copies()).find(x => x.day === day); if (!c) return false;
-  const old = JSON.parse(c.json), now = merge(state, old); if (!workOf(state).all) { now.settings = old.settings || now.settings; now.path = old.path || now.path; now.createdAt = old.createdAt || now.createdAt; } replaceState(now); return true;
+  const old = wanted(JSON.parse(c.json)), now = merge(state, old); if (!workOf(state).all) { now.path = old.path || now.path; now.createdAt = old.createdAt || now.createdAt; } replaceState(now); return true;
 }
 
 // ---- What the learner sees ----

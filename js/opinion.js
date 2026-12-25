@@ -5,7 +5,7 @@
 import { state, save, today, dayRec, bump } from './store.js';
 import { C } from './content.js';
 import { stop, quizClip } from './speech.js';
-import { $, esc, render, onLeave, shuffle, toast, fmtTime } from './ui.js';
+import { $, esc, render, onLeave, shuffle, toast, fmtTime, SKIP, onSkip } from './ui.js';
 import { pronHtml, speedHtml } from './say.js';
 import { rowsHtml, wireRows } from './ladder.js';
 import { recordBox } from './recbox.js';
@@ -75,7 +75,7 @@ export function screenOpinion(id, part) {
   // One question with three answers. item = { q, fr, en, ch, a, ear }: ear = by ear only, when there is a real voice for it.
   const ask = (n, { q, fr, en, ch, a, by, note = '' }, next) => {
     const ear = by && quizClip(fr);
-    render(title, `${top(n)}<h2 class="zq">${q}</h2>${by === 'examiner' ? host(ear ? '<p>Listen to my question.</p>' : `<div class="zword" lang="fr">${esc(fr)}</div>`, { who: examiner(), tint: 'teal', long: fr.length > 38 }) : ear ? '' : `<div class="${fr.length > 38 ? 'zen' : 'zword'}" lang="fr">${esc(fr)}</div>`}${LISTEN}${speedHtml()}<div class="choices">${ch.map((c, i) => `<button class="choice" data-c="${i}"><span>${esc(c)}</span></button>`).join('')}</div>`, PAGE);
+    render(title, `${top(n)}<h2 class="zq">${q}</h2>${by === 'examiner' ? host(ear ? '<p>Listen to my question.</p>' : `<div class="zword" lang="fr">${esc(fr)}</div>`, { who: examiner(), tint: 'teal', long: fr.length > 38 }) : ear ? '' : `<div class="${fr.length > 38 ? 'zen' : 'zword'}" lang="fr">${esc(fr)}</div>`}${LISTEN}${speedHtml()}<div class="choices">${ch.map((c, i) => `<button class="choice" data-c="${i}"><span>${esc(c)}</span></button>`).join('')}</div>${SKIP}`, PAGE); onSkip(() => { asked++; clear(); next(); });
     $('#hear').onclick = () => say(fr); $('#slow').onclick = () => say(fr, .6); say(fr);
     all('[data-c]').forEach(b => b.onclick = () => {
       const ok = ch[+b.dataset.c] === a; asked++; if (ok) right++; all('[data-c]').forEach((x, i) => { x.disabled = true; if (ch[i] === a) x.classList.add('right'); else if (x === b) x.classList.add('wrong'); });

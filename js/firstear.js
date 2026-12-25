@@ -6,7 +6,7 @@
 import { state, save, today, dayRec, bump } from './store.js';
 import { C } from './content.js';
 import { speak, speakRow, stop, unlock, ownClip } from './speech.js';
-import { $, esc, render, onLeave, shuffle, answerBar } from './ui.js';
+import { $, esc, render, onLeave, shuffle, answerBar, SKIP, onSkip } from './ui.js';
 import { pronHtml, speedHtml } from './say.js';
 import { rowsHtml, wireRows } from './ladder.js';
 import { lessonDone, saveRound, roundsOf } from './learn.js';
@@ -90,7 +90,7 @@ export function screenFirstear(id) {
   // First the sentences: the four that fit the pictures, and four that don't, so that the question stays a question.
   const learn = [shuffle(P.flatMap((q, k) => [q.s[0], q.s[1 + k % 3]]).filter((x, i, L) => L.indexOf(x) === i)).map(pair), A.map(q => pair(q.ask))];
   const S = [{ t: 'learn', k: 0 }, ...P.map((q, k) => ({ t: 'ask', q, k })), { t: 'learn', k: 1 }, ...A.map((q, k) => ({ t: 'ask', q, k: k + 4 }))];
-  let i = 0, halt = stop, gone = false; const res = [];
+  let i = 0, halt = stop, gone = false, skipped = 0; const res = [];
   onLeave(() => { gone = true; hush(); halt(); stop(); });
   const top = () => `<div class="zbar" role="progressbar" aria-label="Progress" aria-valuenow="${i + 1}" aria-valuemax="${S.length}"><i style="width:${Math.round((i + 1) / S.length * 100)}%"></i></div>`;
   const next = () => { hush(); halt(); halt = stop; turn++; on = false; stop(); i++; draw(); };
@@ -102,7 +102,7 @@ export function screenFirstear(id) {
   };
   const drawAsk = ({ q, k }) => {
     const x = deal(q, `${s.id}-${k}`, k); let done = false;
-    render(s.title, `${top()}${topHtml(x)}${askHtml(x)}${k % 4 ? '' : '<p class="muted">Listen to all four, then tap a letter. As often as you like.</p>'}${speedHtml({ voice: false, replay: '#play' })}<div class="choices spoken">${[0, 1, 2, 3].map(j => rowHtml(j, true)).join('')}</div>`, opt);
+    render(s.title, `${top()}${topHtml(x)}${askHtml(x)}${k % 4 ? '' : '<p class="muted">Listen to all four, then tap a letter. As often as you like.</p>'}${speedHtml({ voice: false, replay: '#play' })}<div class="choices spoken">${[0, 1, 2, 3].map(j => rowHtml(j, true)).join('')}</div>${SKIP}`, opt); onSkip(() => { skipped++; next(); });
     const start = () => { quiet(x); hear(x); };
     $('#play').onclick = () => (on ? quiet(x) : start());
     view().querySelectorAll('[data-h]').forEach(b => b.onclick = async () => { quiet(x); const r = b.closest('.arow'); r.classList.add('now'); await speak(x.S[+b.dataset.h], { rate: .85, who: x.who }); if (!on) r.classList.remove('now'); });
@@ -114,9 +114,9 @@ export function screenFirstear(id) {
     start();
   };
   const finish = () => {
-    const right = res.filter(Boolean).length, of = res.length, old = state.zero[s.id]; state.zero[s.id] = { date: today(), right, of, n: (old?.n || 0) + 1 }; dayRec(); save();
+    const right = res.filter(Boolean).length, of = P.length + A.length, old = state.zero[s.id]; state.zero[s.id] = { date: today(), right, of, n: (old?.n || 0) + 1 }; dayRec(); save();
     const miss = [...P, ...A].filter((q, k) => !res[k]).flatMap(q => [...(q.ask ? [q.ask] : []), q.s[0]]).map(pair), n = nextFirst();
-    render(s.title, `${fin({ stop: { kind: 'firstear', id: s.id }, right, of, title: `${right} of ${of} right`, text: right === of ? 'You understood every sentence without reading a word.' : 'Questions like these come first in the exam, so every one you learn here is an early point.' })}
+    render(s.title, `${fin({ stop: { kind: 'firstear', id: s.id }, right, of, skipped, title: `${right} of ${of} right`, text: right === of ? 'You understood every sentence without reading a word.' : 'Questions like these come first in the exam, so every one you learn here is an early point.' })}
       ${stage() === 0 ? finishHtml() : `<div class="ends"><a class="btn wide primary startbtn" href="#/today">Back to your path</a>${n ? `<a class="btn wide" href="#/firstear/${n.id}">One more: ${esc(n.title)}</a>` : ''}</div>`}
       <button class="wide" id="again" style="margin-top:9px">Do it again</button>
       ${miss.length ? `<section class="group"><h3>Hear these once more</h3>${rowsHtml(miss, { one: true })}</section>` : ''}`, opt);

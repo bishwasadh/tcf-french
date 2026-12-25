@@ -45,5 +45,5 @@ export function lazyArt(root) {
 // Under a text you write: a line that fills up to the right length. It turns green between min and max.
 export const wordBar = (min, max) => { const top = max * 1.12; return `<div class="wline" aria-hidden="true" data-min="${min}" data-max="${max}" style="--a:${(min / top * 100).toFixed(1)}%;--b:${(max / top * 100).toFixed(1)}%"><i></i></div>`; };
 export function fillBar(n) { const b = document.querySelector('#view .wline'); if (!b) return; const min = +b.dataset.min, max = +b.dataset.max; b.style.setProperty('--p', Math.min(1, n / (max * 1.12)).toFixed(3)); b.classList.toggle('good', n >= min && n <= max); b.classList.toggle('over', n > max); }
-// A finished page: fin({ stop: { kind, id }, right, of, title, text, n: [[number, label, href]] }), then what comes next.
-export const fin = ({ stop: s, right = 1, of = 1, title, text = '', n = [] }) => `<section class="fin">${finTop({ picture: stopPic(s), right, of, title, text })}${n.length ? nums(n) : ''}</section>`;
+// A finished page: fin({ stop: { kind, id }, right, of, title, text, n: [[number, label, href]], skipped: how many questions were passed }), then what comes next.
+export const fin = ({ stop: s, right = 1, of = 1, title, text = '', n = [], skipped = 0 }) => { const N = skipped ? [...n, [skipped, 'skipped']] : n; return `<section class="fin">${finTop({ picture: stopPic(s), right, of, title, text })}${N.length ? nums(N) : ''}</section>`; };

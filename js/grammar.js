@@ -3,7 +3,7 @@
 import { state, save, today, dayRec, bump } from './store.js';
 import { C } from './content.js';
 import { speak, stop, quizClip, speakQuiz, SLOW } from './speech.js';
-import { $, esc, render, onLeave, shuffle } from './ui.js';
+import { $, esc, render, onLeave, shuffle, SKIP, onSkip } from './ui.js';
 import { pronHtml, speedHtml, barSpeed, wordByWord, wireWords } from './say.js';
 import { ding, hush } from './ding.js';
 import { finishHtml } from './road.js';
@@ -58,10 +58,10 @@ export function buildSteps(x) {
 export function screenLesson(id) {
   const x = id === 'today' ? todaysLesson() : all().find(l => l.id === id);
   if (!x) { location.hash = '#/grammar'; return; }
-  const S = buildSteps(x), of = S.filter(s => s.t === 'pick' || s.t === 'order').length; let i = 0, right = 0, run = 0;
+  const S = buildSteps(x), of = S.filter(s => s.t === 'pick' || s.t === 'order').length; let i = 0, right = 0, run = 0, skipped = 0;
   const halt = () => { run++; stop(); }; onLeave(() => { hush(); halt(); });
   const show = html => render(x.title_en, `<div class="zbar" role="progressbar" aria-label="Lesson progress" aria-valuenow="${i + 1}" aria-valuemax="${S.length}"><i style="width:${Math.round((i + 1) / S.length * 100)}%"></i></div>${html}`, opt);
-  const next = () => { hush(); halt(); i++; draw(); };
+  const next = () => { hush(); halt(); i++; draw(); }, pass = () => { if (!S[i].again) skipped++; next(); };
   const line = (fr, en) => `<b lang="fr">${esc(fr)}</b> = ${esc(en)}${pronHtml(fr)}`;
 
   // One answer, then a bar with the right one. A wrong one comes back once at the end.
@@ -106,7 +106,7 @@ export function screenLesson(id) {
   const drawPick = s => {
     const ear = s.ear && quizClip(s.ear);
     show(`<h2 class="zq">${esc(s.q)}</h2>${ear ? `${voiceMsg()}${speedHtml()}` : s.ear ? `<div class="zword" lang="fr">${esc(s.ear)}</div>` : ''}
-      <div class="choices">${s.ch.map((c, k) => `<button class="choice" data-c="${k}" ${s.fr ? 'lang="fr"' : ''}>${esc(c)}</button>`).join('')}</div>`);
+      <div class="choices">${s.ch.map((c, k) => `<button class="choice" data-c="${k}" ${s.fr ? 'lang="fr"' : ''}>${esc(c)}</button>`).join('')}</div>${SKIP}`); onSkip(pass);
     if (ear) { const me = run; $('#hear').onclick = () => { halt(); speak(s.ear, { rate: rate() }); }; $('#slow').onclick = () => { halt(); speak(s.ear, { rate: SLOW }); }; speakQuiz(s.ear, rate(), () => run === me); }
     view().querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
       const ok = s.ch[+b.dataset.c] === s.right; view().querySelectorAll('[data-c]').forEach((y, k) => { y.disabled = true; if (s.ch[k] === s.right) y.classList.add('right'); else if (y === b) y.classList.add('wrong'); });
@@ -118,7 +118,7 @@ export function screenLesson(id) {
   const drawOrder = s => {
     const [fr, en] = s.e, W = words(fr), T = shuffle(W), got = [];
     show(`<h2 class="zq">Put it together in French</h2><div class="zen askline">${esc(en)}</div><div class="answerline" id="al" lang="fr"></div>
-      <div class="tiles" lang="fr">${T.map((w, k) => `<button data-t="${k}">${esc(w)}</button>`).join('')}</div><div class="navrow"><button id="cl">Clear</button><button class="primary grow" id="ck" disabled>Check</button></div>`);
+      <div class="tiles" lang="fr">${T.map((w, k) => `<button data-t="${k}">${esc(w)}</button>`).join('')}</div><div class="navrow"><button id="cl">Clear</button>${SKIP}<button class="primary grow" id="ck" disabled>Check</button></div>`); onSkip(pass);
     const upd = b => { layWords($('#al'), got.map(k => T[k]), b); view().querySelectorAll('[data-t]').forEach(b => { b.disabled = got.includes(+b.dataset.t); }); $('#ck').disabled = got.length < T.length; };
     view().querySelectorAll('[data-t]').forEach(b => b.onclick = () => { got.push(+b.dataset.t); upd(b); }); $('#cl').onclick = () => { got.length = 0; upd(); };
     $('#ck').onclick = () => { const L = got.map(k => T[k]), ok = sameOrder(L, W), moved = ok && L.join(' ') !== W.join(' '); view().querySelectorAll('.tiles button,.navrow button').forEach(b => { b.disabled = true; }); result(ok, moved ? 'Right. The usual order:' : ok ? 'Correct' : 'The usual way to say it:', line(fr, en), fr); };
@@ -129,7 +129,7 @@ export function screenLesson(id) {
     if (s) { ({ why: drawWhy, hear: drawHear, pick: drawPick, order: drawOrder })[s.t](s); return; }
     state.grammar[x.id] = { date: today(), right, of }; dayRec().blocks.grammar = true; bump('grammar'); save();
     const L = all(), nx = L.slice(L.indexOf(x) + 1).find(y => !state.grammar[y.id]);
-    render(x.title_en, `${fin({ stop: { kind: 'grammar', id: x.id }, right, of, title: 'Lesson finished', text: `${right} of ${of} right on the first try.${right < of - 1 ? ' You can do it again tomorrow.' : ''}` })}${finishHtml()}
+    render(x.title_en, `${fin({ stop: { kind: 'grammar', id: x.id }, right, of, skipped, title: 'Lesson finished', text: `${right} of ${of} right on the first try.${right < of - 1 ? ' You can do it again tomorrow.' : ''}` })}${finishHtml()}
       ${nx ? `<a class="btn wide" href="#/lesson/${nx.id}" style="margin-top:9px">Next in grammar: ${esc(nx.title_en)}</a>` : ''}`, opt);
   };
   draw();

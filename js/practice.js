@@ -3,7 +3,7 @@
 import { state, save, today, dayRec, bump, daysBetween, keepText, put } from './store.js';
 import { C } from './content.js';
 import { speak, speakSound, stop, playLines, preloadLines, norm, quizClip, speakQuiz, SLOW } from './speech.js';
-import { $, esc, render, onLeave, shuffle, fmtTime, toast, wc, copy, accentBar } from './ui.js';
+import { $, esc, render, onLeave, shuffle, fmtTime, toast, wc, copy, accentBar, SKIP, onSkip } from './ui.js';
 import { sayText } from './tap.js';
 import { pronHtml, neHtml, speedHtml, typedFit } from './say.js';
 import { lessonDone, practiceItems, markMissed, markKnown, missedOpen, missedNow, saveRound, roundsOf } from './learn.js';
@@ -38,10 +38,10 @@ export function dailyTool() {
 const FINPIC = { answer: 'listening', dictation: 'text' };        // the picture on the last page of a round
 // ---------- A round: some questions, one at a time. A wrong one comes back once at the end. ----------
 function round({ kind, title, back, steps, draw, again, more }) {
-  let i = 0, right = 0; const of = steps.length; const o = { ...opt, back };
+  let i = 0, right = 0, skipped = 0; const of = steps.length; const o = { ...opt, back };
   const top = () => `<div class="zbar" role="progressbar" aria-label="Progress" aria-valuenow="${Math.min(i + 1, steps.length)}" aria-valuemax="${steps.length}"><i style="width:${Math.round((i + 1) / steps.length * 100)}%"></i></div>`;
-  const show = html => render(title, top() + html, o);
   const next = () => { hush(); stop(); i++; if (i < steps.length) draw(steps[i], api); else finish(); };
+  const show = html => { render(title, top() + html, o); onSkip(() => { if (!steps[i].again) skipped++; next(); }); };
   const result = (ok, { msg = '', body = '', then }) => {
     ding(ok, then);
     const s = steps[i]; if (ok && !s.again) right++; if (!ok && !s.again) steps.push({ ...s, again: true });
@@ -52,7 +52,7 @@ function round({ kind, title, back, steps, draw, again, more }) {
   };
   const finish = () => {
     const old = roundsOf(kind).filter(x => x.g === more?.g).pop(); saveRound(kind, right, of, more); dayRec(); bump('prac'); save(); const m = missedNow().length;
-    render(title, `${fin({ stop: { kind: FINPIC[kind] || kind }, right, of, title: `${right} of ${of} right`, text: `${right === of ? 'All of them. Well done!' : right >= of * .6 ? 'Good work.' : 'These were hard ones. They get easier each time you hear them.'}${old ? ` Last time: ${old.r} of ${old.of}.` : ''}` })}
+    render(title, `${fin({ stop: { kind: FINPIC[kind] || kind }, right, of, skipped, title: `${right} of ${of} right`, text: `${right === of ? 'All of them. Well done!' : right >= of * .6 ? 'Good work.' : 'These were hard ones. They get easier each time you hear them.'}${old ? ` Last time: ${old.r} of ${old.of}.` : ''}` })}
       <button class="primary wide startbtn" id="again">Another round</button>${m ? `<a class="btn wide" style="margin-top:8px" href="#/missed">Practise the words you missed (${m})</a>` : ''}<a class="btn wide" style="margin-top:8px" href="#/today">Back to your path</a>`, o);
     $('#again').onclick = again;
   };
@@ -78,7 +78,7 @@ export function screenAnswer() {
   const pool = practiceItems(it => !!quizClip(textOf(it)));
   round({ kind: 'answer', title: 'Listen and answer', steps: choose(pool, 8).map(it => listenQ(it, pool)), again: screenAnswer, back: '#/practice',
     draw: (s, r) => {
-      r.show(`<h2 class="zq">${s.q}</h2>${s.hint ? `<div class="zen askline">${esc(s.hint)}</div>` : ''}${voiceMsg()}${speedHtml()}<div class="choices">${s.ch.map((c, k) => `<button class="choice" data-c="${k}">${esc(c)}</button>`).join('')}</div>`);
+      r.show(`<h2 class="zq">${s.q}</h2>${s.hint ? `<div class="zen askline">${esc(s.hint)}</div>` : ''}${voiceMsg()}${speedHtml()}<div class="choices">${s.ch.map((c, k) => `<button class="choice" data-c="${k}">${esc(c)}</button>`).join('')}</div>${SKIP}`);
       wireHear(slow => say(s.it, slow)); ask(s.it);
       view().querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
         const ok = s.ch[+b.dataset.c] === s.right;
@@ -112,7 +112,7 @@ export function screenDictation(mode) {
         <h2 class="zq">Listen and type what you hear</h2>${voiceMsg()}${speedHtml()}
         <input type="text" id="ty" lang="fr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Type what you hear">
         <div class="accents">${[...'éèêàçôîùœ'].map(c => `<button data-ac="${c}">${c}</button>`).join('')}</div>
-        <div id="hint"></div><div class="navrow"><button id="hb">Give me a hint</button><button class="primary grow" id="ck">Check</button></div>`);
+        <div id="hint"></div><div class="navrow"><button id="hb">Hint</button>${SKIP}<button class="primary grow" id="ck">Check</button></div>`);
       const ty = $('#ty'); wireHear(slow => say(s.it, slow)); ask(s.it);
       view().querySelectorAll('[data-m]').forEach(b => b.onclick = () => { location.hash = '#/dictation/' + b.dataset.m; });
       view().querySelectorAll('[data-ac]').forEach(b => b.onclick = () => { ty.setRangeText(b.dataset.ac, ty.selectionStart, ty.selectionEnd, 'end'); ty.focus(); });
@@ -166,7 +166,7 @@ export function screenPairs(id) {
     const steps = shuffle(Array.from({ length: 8 }, (_, n) => ({ p: all[n % Math.min(all.length, 6)], t: Math.random() < .5 ? 0 : 1 })));
     round({ kind: 'pairs', title: g.title, back: '#/pairs', steps, more: { g: g.id }, again: () => screenPairs(g.id),
       draw: (s, r) => {
-        r.show(`<h2 class="zq">Which one do you hear?</h2>${voiceMsg()}${speedHtml()}<div class="pairrow">${cardBtn(s.p, 0, 'data-c')}${cardBtn(s.p, 1, 'data-c')}</div>`);
+        r.show(`<h2 class="zq">Which one do you hear?</h2>${voiceMsg()}${speedHtml()}<div class="pairrow">${cardBtn(s.p, 0, 'data-c')}${cardBtn(s.p, 1, 'data-c')}</div>${SKIP}`);
         const go = slow => play(s.p, s.t, slow); wireHear(go); if (s.p.letters) go(); else ask({ say: s.t ? s.p.b : s.p.a });
         view().querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
           const ok = +b.dataset.c === s.t; const w = state.drills.wrong ||= {}, id = 's:' + s.p.id; const d = state.drills.sounds ||= { n: 0, ok: 0 }; d.n++; d.date = today();

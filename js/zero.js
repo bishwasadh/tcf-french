@@ -5,7 +5,7 @@
 import { state, save, today, dayRec, bump } from './store.js';
 import { C } from './content.js';
 import { speak, stop, voiceStatus, VOICE_HELP, hasClip, norm, speakSound, speakQuiz, quizClip, SLOW } from './speech.js';
-import { $, esc, render, onLeave, shuffle } from './ui.js';
+import { $, esc, render, onLeave, shuffle, SKIP } from './ui.js';
 import { recording, playRecording, sayText } from './tap.js';
 import { pronHtml, neHtml, quebecHtml, wordByWord, wireWords, speakPanel, speedHtml, barSpeed, typedFit, soundsClose } from './say.js';
 import { zeroLessons } from './path.js';
@@ -83,12 +83,14 @@ export function screenZeroLesson(id) {
   const showWords = mid || no > 14;                            // sentences are explained word by word from "I, you, he, she" on
   const quizHear = it => canHear(it) && quizClip(abc(it) ? '~' + it.say : it.say || sayText(it.fr));   // questions by ear only with a checked clip
   let S = buildSteps(l, quizHear), first = S.filter(s => s.t === 'q').length;
-  let i = -1, right = 0, picked = null, moved = false, ti = 0, off = null;
+  let i = -1, right = 0, skipped = 0, picked = null, moved = false, ti = 0, off = null;
   const opt = { back: mid ? '#/middle' : '#/zero', tab: 'practice' };
   const say = (it, slow) => { stop(); if (abc(it)) return speakSound(it.say, slow ? SLOW : 0.85, l.id === 'n01'); const t = it.say || sayText(it.fr); const r = !tts() && !hasClip(t) && recording(it.fr); if (r) { playRecording(r); return; } return speak(t, { rate: slow ? SLOW : Math.min(state.settings.rate, 0.85) }); };
   const top = () => `<div class="zbar" role="progressbar" aria-label="Lesson progress" aria-valuenow="${i + 1}" aria-valuemax="${S.length}"><i style="width:${Math.round((i + 1) / S.length * 100)}%"></i></div>`;
   const next = () => { hush(); stop(); if (off) { off(); off = null; } picked = null; moved = false; ti = 0; i++; keepPlace(); draw(); };
-  const keepPlace = () => { try { if (i > 0 && S[i]) localStorage.setItem(PLACE, JSON.stringify({ id: l.id, i, right, first, S })); else if (i > 0) localStorage.removeItem(PLACE); } catch { } };
+  // Every question can be passed: it is not marked, does not come back and goes to no list of mistakes. The last page says how many there were.
+  const wireSkip = q => { $('#skq').onclick = () => { if (q && !q.again) skipped++; next(); }; };
+  const keepPlace = () => { try { if (i > 0 && S[i]) localStorage.setItem(PLACE, JSON.stringify({ id: l.id, i, right, skipped, first, S })); else if (i > 0) localStorage.removeItem(PLACE); } catch { } };
   const wireHear = it => { const h = $('#hear'), s = $('#slow'); if (h) h.onclick = () => say(it); if (s) s.onclick = () => say(it, true); };
 
   // Only when the lesson was left halfway.
@@ -96,17 +98,16 @@ export function screenZeroLesson(id) {
     const p = place(l.id);
     render(l.title, `<div class="wpic">${stopPicture({ kind: mid ? 'middle' : 'lesson', id: l.id }, { foot: true })}</div><section class="unithead"><p class="small muted">${mid ? 'Lesson' : `Lesson ${no}`}</p><h2>You stopped at step ${p.i + 1} of ${p.S.length}</h2><div class="meter"><i style="width:${(p.i / p.S.length * 100).toFixed(1)}%"></i></div></section>
       <button class="primary wide startbtn" id="nx">Carry on</button><button class="wide btn2" id="again">Start again</button>`, opt);
-    $('#nx').onclick = () => { S = p.S; first = p.first; right = p.right; i = p.i - 1; next(); }; $('#again').onclick = () => { localStorage.removeItem(PLACE); next(); };
+    $('#nx').onclick = () => { S = p.S; first = p.first; right = p.right; skipped = p.skipped || 0; i = p.i - 1; next(); }; $('#again').onclick = () => { localStorage.removeItem(PLACE); next(); };
   };
   // The small pieces of a word you just met, and what they make together. It is never counted.
   const drawGuess = g => {
     const it = l.items.find(x => x.fr === g.fr), ch = shuffle(g.ch); const long = g.fr.length > 14;
     render(l.title, `${top()}<section class="guess">${art(state.settings.teacher === 'm' ? 'p7' : 'p2', state.settings.teacher === 'm' ? 'sun' : 'red', 'gface')}<p class="bits">${g.p.map(p => (p.txt ? `<span>${esc(p.txt)}</span>` : `<span><b ${/^[a-z]+ is /i.test(p.fr) ? '' : 'lang="fr"'}>${esc(p.fr)}</b> ${p.en ? 'is' : 'sounds like'} ${esc(p.en || p.snd)}</span>`)).join('')}</p>
         <h2 class="${long || g.q?.length > 40 ? 'long' : ''}">${g.q ? esc(g.q) : `So what is <span lang="fr">${esc(g.fr.replace(/\s*\?$/, ''))}</span>?`}</h2></section>
-      <div class="choices big ${letter || l.kind === 'sound' ? '' : 'cap'}">${ch.map((c, k) => `<button class="choice" data-g="${k}">${esc(c)}</button>`).join('')}</div>
-`, opt);
+      <div class="choices big ${letter || l.kind === 'sound' ? '' : 'cap'}">${ch.map((c, k) => `<button class="choice" data-g="${k}">${esc(c)}</button>`).join('')}</div>${SKIP}`, opt); wireSkip();
     view().querySelectorAll('[data-g]').forEach(b => b.onclick = () => {
-      const c = ch[+b.dataset.g], ok = c === g.ch[0]; view().querySelectorAll('[data-g]').forEach((x, k) => { x.disabled = true; x.classList.add(ch[k] === g.ch[0] ? 'right' : x === b ? 'wrong' : 'rest'); });
+      const c = ch[+b.dataset.g], ok = c === g.ch[0]; $('#skq').hidden = true; view().querySelectorAll('[data-g]').forEach((x, k) => { x.disabled = true; x.classList.add(ch[k] === g.ch[0] ? 'right' : x === b ? 'wrong' : 'rest'); });
       bar(ok, ok ? 'You worked it out' : 'Good try. Look at the pieces again', `<b lang="fr">${esc(g.fr)}</b> = ${esc(it.en === g.ch[0] || letter || /sound/.test(g.q || '') ? g.ch[0] : it.en)}`); ding(ok, () => say(it));
     });
   };
@@ -147,11 +148,11 @@ export function screenZeroLesson(id) {
     const done = picked != null; const it = q.it, letter = abc(it || {});
     const hear = q.hear ? `${voiceMsg()}${speedHtml()}` : '';
     let body;
-    if (q.type === 'type') body = `<input type="text" id="ty" lang="fr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Type what you hear" value="${esc(done ? picked : '')}" ${done ? 'disabled' : ''}><div class="accents">${[...'éèêàçôîùœ'].map(c => `<button data-ac="${c}" ${done ? 'disabled' : ''}>${c}</button>`).join('')}</div>${done ? '' : '<div class="navrow"><button id="dk">I don\'t know</button><button class="primary grow" id="ck">Check</button></div>'}`;
-    else if (q.type === 'tiles') body = `<div class="answerline" id="al" lang="fr">${done ? esc(picked) : ''}</div><div class="tiles" lang="fr">${done ? '' : q.ch.map((w, k) => `<button data-t="${k}">${esc(w)}</button>`).join('')}</div>${done ? '' : '<div class="navrow"><button id="cl">Clear</button><button class="primary grow" id="ck" disabled>Check</button></div>'}${speedHtml()}`;
-    else body = `<div class="choices">${q.ch.map((c, k) => `<button class="choice ${done ? (c === q.right ? 'right' : c === picked ? 'wrong' : '') : ''}" data-i="${k}" ${q.fr ? 'lang="fr"' : ''} ${done ? 'disabled' : ''}>${esc(c)}</button>`).join('')}</div>`;
+    if (q.type === 'type') body = `<input type="text" id="ty" lang="fr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Type what you hear" value="${esc(done ? picked : '')}" ${done ? 'disabled' : ''}><div class="accents">${[...'éèêàçôîùœ'].map(c => `<button data-ac="${c}" ${done ? 'disabled' : ''}>${c}</button>`).join('')}</div>${done ? '' : '<div class="navrow"><button id="dk">I don\'t know</button>' + SKIP + '<button class="primary grow" id="ck">Check</button></div>'}`;
+    else if (q.type === 'tiles') body = `<div class="answerline" id="al" lang="fr">${done ? esc(picked) : ''}</div><div class="tiles" lang="fr">${done ? '' : q.ch.map((w, k) => `<button data-t="${k}">${esc(w)}</button>`).join('')}</div>${done ? '' : '<div class="navrow"><button id="cl">Clear</button>' + SKIP + '<button class="primary grow" id="ck" disabled>Check</button></div>'}${speedHtml()}`;
+    else body = `<div class="choices">${q.ch.map((c, k) => `<button class="choice ${done ? (c === q.right ? 'right' : c === picked ? 'wrong' : '') : ''}" data-i="${k}" ${q.fr ? 'lang="fr"' : ''} ${done ? 'disabled' : ''}>${esc(c)}</button>`).join('')}</div>${done ? '' : SKIP}`;
     render(l.title, `${top()}${q.ctx ? aboveQ(l, q) : ''}<h2 class="zq">${esc(q.q)}</h2>${hear}${q.show ? `<div class="${letter ? 'zletter' : 'zword'}" lang="fr">${esc(q.show)}</div>` : ''}${body}`, opt);
-    if (q.ctx) wireAbove(l, q);
+    if (q.ctx) wireAbove(l, q); if (!done) wireSkip(q);
     if (q.hear) { wireHear(it); if (!done) { if (letter) say(it); else { stop(); let open = true; view().addEventListener('click', () => { open = false; }, { once: true, capture: true }); speakQuiz(it.say || sayText(it.fr), Math.min(state.settings.rate, .85), () => open && picked == null && S[i]?.q === q && !!$('#hear')); } } }
     if (!done && q.type === 'type') {
       const ty = $('#ty'); const go = () => { const v = ty.value.trim(); if (v) answer(!!typedFit(v, q.right) || norm(v) === norm(it.en), v); };
@@ -178,10 +179,11 @@ export function screenZeroLesson(id) {
   const finish = () => {
     stop(); if (off) { off(); off = null; }
     const isNew = !state.zero[l.id], before = lights().on; state.zero[l.id] = { date: today(), right, of: first }; dayRec(); bump(mid ? 'middle' : 'zero'); save();
-    if (mid) return render(l.title, `${fin({ stop: here, right, of: first, title: `Lesson ${no} of ${L.length} done`, text: esc(l.title), n: [[right, `of ${first} right the first time`], [l.items.length, 'words and sentences']] })}${wordWall(l.items.slice(0, 9))}${middleEnd(l)}`, opt), wall(l.items);
+    const passed = skipped ? [[skipped, 'skipped']] : [];
+    if (mid) return render(l.title, `${fin({ stop: here, right, of: first, title: `Lesson ${no} of ${L.length} done`, text: esc(l.title), n: [[right, `of ${first} right the first time`], ...passed, [l.items.length, 'words and sentences']] })}${wordWall(l.items.slice(0, 9))}${middleEnd(l)}`, opt), wall(l.items);
     const words = isNew ? lights().on - before : 0;
     const got = letter ? [...(l.phrases || []), ...l.items] : l.kind === 'dialog' ? [] : l.items;
-    render(l.title, `${fin({ stop: here, right, of: first, title: `Lesson ${no} done`, text: esc(l.title), n: [[right, `of ${first} right the first time`], ...(got.length ? [[got.length, letter ? 'sounds and words' : 'words']] : []), [lights().on, 'lights in your city']] })}${got.length ? `<h3 class="wallh">${letter ? 'What you can read now' : 'Your new words'}</h3>${wordWall(got.slice(0, 9))}` : ''}${finishHtml(words)}`, opt); wall(got);
+    render(l.title, `${fin({ stop: here, right, of: first, title: `Lesson ${no} done`, text: esc(l.title), n: [[right, `of ${first} right the first time`], ...passed, ...(got.length ? [[got.length, letter ? 'sounds and words' : 'words']] : []), [lights().on, 'lights in your city']] })}${got.length ? `<h3 class="wallh">${letter ? 'What you can read now' : 'Your new words'}</h3>${wordWall(got.slice(0, 9))}` : ''}${finishHtml(words)}`, opt); wall(got);
   };
   const wall = items => view().querySelectorAll('[data-hearw]').forEach((b, k) => b.onclick = () => { hop(b.firstElementChild); say(items[k]); });
   const draw = () => { if (i < 0) return place(l.id) ? drawIntro() : next(); const s = S[i]; if (!s) return finish(); if (s.t === 'learn') drawLearn(s.it); else if (s.t === 'guess') drawGuess(s.g); else if (s.t === 'tip') drawTip(s.p); else if (s.t === 'q') drawQ(s.q); else if (s.t === 'talk') drawTalk(l, s, { top: top(), opt, next }); else if (s.t === 'text') drawText(l, { top: top(), opt, next }); else drawTry(s.items); };

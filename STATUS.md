@@ -2,6 +2,32 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.93.0 (2026-12-25): every practice question can be skipped too
+- The quiet **"Skip"** of 5.91.0 is now on the practice pages as well: grammar, verbs, repair, join, word sets, themes, sentence building, the drills, sound pairs, typing, listening and reading step by step, first listening, long texts, long recordings, stories, scenes, asking, the first questions of the speaking and writing lessons, the French of the exam screen, and the single listening and reading questions.
+- What you skip gets no mark, goes to no list of mistakes and is not asked again in that round. The last page says how many ("3 skipped"). A single listening or reading question that was skipped does not come back while the page is open and others are left.
+- There is no such button in the mock test, and none in "Like in the exam". The short timed test keeps the one it had.
+- For new pages: put `SKIP` from `js/ui.js` under the question, call `onSkip(f)` after `render()`, and give `skipped` to `fin()`. It disappears by itself when the answer bar comes.
+- Test: `skip_practice.mjs` skips every question on one page of each kind.
+
+## v5.92.0 (2026-12-25): four small repairs for people with two devices
+- **A new device no longer resets speed, voice and look.** When a lesson was done there before signing in, its untouched standard settings won on every device. Now each setting is joined by itself (`joinSettings` in `js/store.js`): the one somebody chose last wins (`state.setAt`), and a chosen one always wins over a standard one that nobody touched.
+- **A word taken out of "My words" goes away on every device.** It leaves a note (`state.gone`), so another device can't bring it back. Saved again later, it stays. When it is not clear which came first, the word stays. A device with an older version can write the word back into the account; the newer one takes it out again until that device has its update.
+- The list of safety copies shows the date and the number of lessons on two lines, and the arrow beside "Safety copies" points down while the list is closed.
+- Tests: `sync.mjs` has both cases with made-up devices; `node tools/tests/fast/sync.mjs FOLDER` adds a device with a real older version. The real account was not touched.
+
+## v5.91.0 (2026-12-25): every question of a lesson can be skipped
+- The owner: "do not lock anything. I should be able to go forward or back." The steps of the course had it since 5.87.0, but inside a lesson a question still wanted an answer. Now every question of the beginner and everyday lessons has a quiet **"Skip"**: choosing, typing, putting words in order, and working out a word from its pieces.
+- What you skip is not marked, does not come back and goes to no list of mistakes. The last page says how many there were ("5 skipped"), also when the lesson was left halfway.
+- Tests: `skip.mjs` passes every question of all lessons; `update_real.py` and `stuck_real.py` try an update and a broken version in a real browser.
+
+## v5.90.0 (2026-12-25): progress syncs by itself
+- The owner: "I don't have to press sync every time." Signed in, the app now syncs without a button: a moment after a change (at most every 15 seconds while you work), when you leave the app, when you come back to it, when the internet is back, and every five minutes while it is open. "Sync now" is still there.
+- **A device with old progress can't write over newer progress any more.** Until now a change was sent without looking at what the account had. Now every sync reads the account first, joins both, and writes only when the account lacks something. Progress in the account that can't be read is never written over.
+- What comes from another device goes into the app only on a main page, never into an open lesson, a test or a text. The voice and the look chosen on the other device come with it.
+- The Profile page says it plainly: signed out means that the progress is only on this device, and that it takes one sign-in on each device.
+- Repaired: since 5.87.0 the big letters on the alphabet page were small, and lines that should stay under the header did not, because a height and the font of the titles had the same name in the styles. `course.mjs` finds this kind of clash now.
+- Test `sync.mjs`: made-up devices with a made-up account, one old, one offline, one in the middle of a lesson, a server that is down, an account that can't be read. The real account was not touched.
+
 ## v5.89.0 (2026-12-25): own voices for the story, talks and long recordings
 - Our own clips now play in 493 of 500 listening questions (463 before), 47 of the 50 conversations and texts of the everyday lessons, 10 of 12 story chapters, 19 of 24 talks and 14 of 20 long recordings. What is left has a line that did not pass the check; it stays with the device voice as a whole, so a voice never changes in the middle.
 - About 200 more words and sentences of the everyday lessons, woman and man.

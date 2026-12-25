@@ -1,12 +1,12 @@
 import { todaysLesson, screenGrammar, screenLesson } from './grammar.js';
 import { hoursCard, startClock } from './hours.js';
 import { state, save, today, addDays, daysBetween, dayRec, bump, onSave, exportBackup, importBackup, put, keepText, onFull, storageFull,
-  sync, initSync, onSync, signIn, signOutUser, resetPassword, pullRemote } from './store.js';
+  sync, initSync, onSync, signIn, signOutUser, resetPassword, syncNow, takeNew, setCalm, dropWord } from './store.js';
 import { C, loadContent, TAGS } from './content.js';
 import { speak, stop, playLines, hasVoice, voiceStatus, VOICE_HELP, setMainAccent, setPace, setTeacher, hasTeachers, hasExamVoices } from './speech.js';
 import { nclc, nclcLabel, TARGET, MAX, estimateFromLevels } from './scoring.js';
 import { fsrs, generatorParameters, createEmptyCard, Rating } from '../vendor/ts-fsrs.js';
-import { $, esc, onLeave, runCleanup, toast, copy, render, fmtTime, niceDay, wc, fr, block, accentBar } from './ui.js';
+import { $, esc, onLeave, runCleanup, toast, copy, render, fmtTime, niceDay, wc, fr, block, accentBar, SKIP, onSkip } from './ui.js';
 import { initTap, playWord, wordExtras, wireExtras, recordingCredit, myWordList } from './tap.js';
 import * as V2 from './v2.js';
 import * as DR from './drills.js';
@@ -63,7 +63,7 @@ import { airHtml, airLine, airOn } from './onair.js';
 import { paperHtml } from './papers.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, TIPS, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.89.0';
+const VERSION = '5.93.0';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -337,7 +337,7 @@ function screenWordBook(P, L, how) {
     <div class="row wbuttons">${n < L.length && !L.some(w => w.course || w.mine) ? `<a class="btn primary" href="#/sets/${esc(P.id)}">Learn eight at a time</a>` : ''}<a class="btn" href="#/words/${esc(P.id)}">${n < L.length ? 'Learn as cards' : 'Practise the cards'}</a></div>
     <nav class="tabs2" aria-label="How the words are shown"><a class="${list ? '' : 'on'}" ${list ? '' : 'aria-current="true"'} href="${href}">Pictures</a><a class="${list ? 'on' : ''}" ${list ? 'aria-current="true"' : ''} href="${href}/list">List</a></nav>${speedHtml({ stick: true })}${list || !drawn && P.id === 'mine' ? rows() : book()}`, { back: '#/wordlist', tab: 'practice' }); onLeave(lazyArt(view));
   view.querySelectorAll('[data-word]').forEach(b => b.onclick = () => { if (!list) { view.querySelectorAll('.book .open').forEach(x => x !== b && x.classList.remove('open')); b.classList.toggle('open'); } playWord(L.find(w => w.id === b.dataset.word), state.settings.rate); });
-  view.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { if (!confirm('Remove this word from My words?')) return; delete state.myWords[b.dataset.del]; delete state.cards[b.dataset.del]; save(); if (Object.keys(state.myWords).length) screenWordList('mine', how); else location.hash = '#/wordlist'; });
+  view.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { if (!confirm('Remove this word from My words?')) return; dropWord(b.dataset.del); save(); if (Object.keys(state.myWords).length) screenWordList('mine', how); else location.hash = '#/wordlist'; });
 }
 
 // ---------------- Library and Tests ----------------
@@ -445,7 +445,7 @@ function recordAnswer(item, ok, src = 'practice') {
 
 const HEAR = [['slow', 'Slow'], ['normal', 'Normal'], ['once', 'Once only']];
 // One listening or reading question in practice mode (explanations, replay, transcript).
-function practiceItem(item, { title, back, onNext, note = '' }) {
+function practiceItem(item, { title, back, onNext, onPass, note = '' }) {
   let picked = null, answered = false, cur = -1, playing = false;
   const isL = item.skill === 'listening';
   const mode = enMode(); const en = item.en || null;
@@ -481,7 +481,7 @@ function practiceItem(item, { title, back, onNext, note = '' }) {
         else if (i === picked) cls = 'sel';
         return `<button class="choice ${cls}" data-ch="${i}" ${answered ? 'disabled' : ''}><span>${'ABCD'[i]}. ${esc(c)}${E(en?.ch?.[i])}</span></button>${answered && showWhy ? `<div class="why">${i === item.a ? '<b>✓ Right:</b> ' : ''}${esc(item.why[i])}</div>` : ''}`;
       }).join('')}</div>
-      ${answered ? '' : `<button class="primary wide" id="check" ${picked == null ? 'disabled' : ''}>Check answer</button>`}
+      ${answered ? '' : `<button class="primary wide" id="check" ${picked == null ? 'disabled' : ''}>Check answer</button>${SKIP}`}
       </div>${tip.replace('class="tip"', 'class="tip after"')}
       ${isL && !once() ? `<div class="transcript ${answered ? '' : 'blur'}" id="tr"><div class="lines tapfr" lang="fr">${lines}</div><button class="cover">Tap to show the words (transcript)</button></div>` : ''}
       ${!isL && !item.long && ['B1', 'B2', 'C1', 'C2'].includes(item.lvl) && longTexts().length ? '<p class="small muted center">Texts get much longer in the exam. Try the <a href="#/long">long texts</a></p>' : ''}
@@ -511,7 +511,7 @@ function practiceItem(item, { title, back, onNext, note = '' }) {
   const wire = () => {
     view.querySelectorAll('[data-ch]').forEach(b => b.onclick = () => { if (answered) return; picked = Number(b.dataset.ch); view.querySelectorAll('[data-ch]').forEach(x => x.classList.toggle('sel', x === b)); $('#check').disabled = false; });
     const ck = $('#check'); if (ck) ck.onclick = () => { if (picked == null || answered) return; answered = true; turn++; stop(); ding(picked === item.a); playing = false; recordAnswer(item, picked === item.a); bump(item.skill); markBlocks(); save(); inPlace(draw); };
-    const nx = $('#next'); if (nx) nx.onclick = () => { stop(); onNext(); };
+    const nx = $('#next'); if (nx) nx.onclick = () => { stop(); onNext(); }; onSkip(() => { turn++; stop(); (onPass || onNext)(); });
     const wy = $('#why'); if (wy) wy.onclick = () => { showWhy = true; draw(); view.querySelector('.choice.right')?.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
     const et = $('#enT'); if (et) et.onclick = () => { showEn = !showEn; inPlace(draw); };
     if (!isL) return;
@@ -532,11 +532,12 @@ function screenPool(skill, lvl) {
   const all = skill === 'listening' ? C.listening : C.reading, L = ['A1', 'A2', 'B1', 'B2'].filter(v => all.some(x => x.lvl === v)); if (!L.includes(lvl)) lvl = '';
   const pool = lvl ? all.filter(x => x.lvl === lvl) : practicePool(all);
   const tabs = `<nav class="tabs2" aria-label="Level">${['', ...L].map(v => `<a class="${v === lvl ? 'on' : ''}" ${v === lvl ? 'aria-current="true"' : ''} href="#/${skill}${v ? '/' + v : ''}">${v || 'My level'}</a>`).join('')}</nav>`;
+  const passed = new Set();      // passed with Skip: not again as long as this page is open and other questions are left
   const go = () => {
-    const { item, recycled } = nextItem(pool);
+    const rest = pool.filter(x => !passed.has(x.id)), { item, recycled } = nextItem(rest.length ? rest : pool);
     const note = recycled ? `<div class="note">You've done every ${skill} question in this batch. These are repeats (wrong ones first) until the next content batch is added.</div>` : '';
     const c = dayRec().counts[skill] || 0;
-    practiceItem(item, { title: `${skill === 'listening' ? 'Listening' : 'Reading'}, ${c} today`, back: '#/practice', onNext: go, note: tabs + note + (skill === 'listening' && !c && (!lvl || lvl === 'A1') ? firstRow() : '') });
+    practiceItem(item, { title: `${skill === 'listening' ? 'Listening' : 'Reading'}, ${c} today`, back: '#/practice', onNext: go, onPass: () => { passed.add(item.id); go(); }, note: tabs + note + (skill === 'listening' && !c && (!lvl || lvl === 'A1') ? firstRow() : '') });
   };
   go();
 }
@@ -768,7 +769,7 @@ const openMistakes = () => Object.values(state.mistakes).filter(m => !m.fixed).l
 // The Profile page is a short list. Each line says how it is set now and opens in place; which ones are open stays while you use the page.
 const panes = new Set();
 const PANE = {
-  account: () => sync.user ? 'Signed in, your progress is saved online' : sync.enabled ? 'Sign in to have your progress on every device' : 'Your progress is saved on this device',
+  account: () => sync.user ? (sync.status === 'offline' ? 'Offline, it syncs when you are back' : 'Signed in, it syncs by itself') : sync.enabled ? 'Signed out: your progress is only on this device' : 'Your progress is saved on this device',
   learn: () => `${LENGTHS.find(l => l[0] === (state.settings.dayMin || USUAL))?.[1]} a day, ${state.settings.newPerDay} new words`,
   sound: () => `${hasTeachers() && state.settings.teacher !== 'device' ? state.settings.teacher === 'm' ? 'The man speaks' : 'The woman speaks' : 'This device speaks'}, speed ${state.settings.pace || 1}×`,
   look: () => ({ light: 'Light', dark: 'Dark' })[state.settings.theme] || 'Same as this device',
@@ -777,6 +778,7 @@ const PANE = {
   keys: () => 'Answer without the mouse',
 };
 const pane = (id, face, name, h, more = '') => `<details class="shelf pane ${more}" data-pane="${id}" ${panes.has(id) ? 'open' : ''}><summary>${art(...face)}<span class="grow">${name}<span class="sub">${esc(PANE[id]())}</span></span></summary><div class="pbody">${h}</div></details>`;
+const syncWords = () => ({ off: 'Connecting', 'signed-out': 'Signed out', 'signed-in': 'Signed in', syncing: 'Syncing…', synced: `Synced ✓${sync.lastSync ? ' at ' + sync.lastSync.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : ''}`, offline: 'Offline. Everything is saved here and syncs when you are back online.', error: 'Sync did not work just now. It tries again by itself.' })[sync.status] || sync.status;
 function screenSettings() {
   if (sync.status === 'signed-out' && !panes.size) panes.add('account');
   const st = { off: 'Connecting', 'signed-out': 'Signed out', 'signed-in': 'Signed in', syncing: 'Syncing…', synced: 'Synced ✓', offline: 'Offline, saved when you are back online', error: 'Sync error' }[sync.status] || sync.status;
@@ -786,8 +788,8 @@ function screenSettings() {
     <ul class="rows">${row('#/progress', ['medal', 'sun'], 'My progress', 'Scores, streak and goal', 'mock')}${row('#/road', ['road', 'leaf'], 'From zero to the exam', 'How long it takes, and what helped others', 'extra')}${openMistakes() ? row('#/mistakes', ['look', 'pink'], 'Mistakes to fix', `${openMistakes()} waiting`, 'writing') : ''}<li><button class="zrow plain" id="forClaude">${art('list', 'blue')}<span class="grow">Copy today for Claude<span class="small muted sub">Your mistakes and topic, ready to paste</span></span></button></li></ul>
     <div class="shelves">${pane('account', ['mail', 'teal'], 'Account and sync', `
       ${!sync.enabled ? `<p class="small muted">Sync isn't set up yet (Firebase config missing). Your progress is saved on this device. Use Backup below.</p>` :
-      sync.user ? `<p>${esc(sync.user.email)}<br><span class="small muted">${esc(st)}</span></p>${sync.onlyHere ? `<p class="small muted">Your account is full. Your ${sync.onlyHere} oldest texts are only on this device, so download a backup now and then.</p>` : ''}<div class="row"><button id="syncNow">Sync now</button><button id="out">Sign out</button></div>` :
-      `<p class="small muted">${esc(st)}. Sign in to sync progress between iPhone, PC and laptop.</p>
+      sync.user ? `<p>${esc(sync.user.email)}<br><span class="small muted" id="syncline" role="status">${esc(syncWords())}</span></p><p class="small muted">Your progress syncs by itself, also when you come back to the app. Sign in with the same email on each device.</p>${sync.onlyHere ? `<p class="small muted">Your account is full. Your ${sync.onlyHere} oldest texts are only on this device, so download a backup now and then.</p>` : ''}<div class="row"><button id="syncNow">Sync now</button><button id="out">Sign out</button></div>` :
+      `<p class="small muted"><span id="syncline" role="status">${esc(syncWords())}</span>. Your progress is only on this device. Sign in once on each device, with the same email. After that it syncs by itself.</p>
        <input type="email" id="em" placeholder="Email" autocomplete="username" style="margin-bottom:8px">
        <input type="password" id="pw" placeholder="Password (6+ characters)" autocomplete="current-password" style="margin-bottom:8px">
        <div class="row"><button class="primary grow" id="in">Sign in</button><button class="grow" id="up">Create account</button></div>
@@ -845,7 +847,7 @@ function screenSettings() {
     catch (e) { toast(({ 'auth/invalid-credential': 'Wrong email or password.', 'auth/email-already-in-use': 'That email already has an account. Sign in instead.', 'auth/network-request-failed': 'No internet connection.' })[e.code] || e.message); }
   };
   if ($('#in')) { $('#in').onclick = () => auth(false); $('#up').onclick = () => auth(true); $('#forgot').onclick = async e => { e.preventDefault(); const em = $('#em').value.trim(); if (!em) return toast('Type your email first.'); try { await resetPassword(em); toast('Reset email sent.'); } catch (x) { toast(x.message); } }; }
-  if ($('#out')) { $('#out').onclick = async () => { await signOutUser(); }; $('#syncNow').onclick = () => pullRemote(); }
+  if ($('#out')) { $('#out').onclick = async () => { await signOutUser(); }; $('#syncNow').onclick = () => syncNow(); }
 }
 
 function screenCredits() {
@@ -873,8 +875,10 @@ const routes = {
   exam: screenExam, examfr: screenExamFr, repair: screenRepair, join: screenJoin, writeback: screenWriteback, mytexts: screenMyTexts, cando: screenCanDo, ask: screenAsk, ladder: screenLadder, firstear: screenFirstear, reads: screenReadsteps, theme: screenTheme, long: screenLong, write: screenWrite, about: screenAbout, opinion: screenOpinion, recordings: screenRecordings, sets: screenSets, verbs: () => screenVerbs(), verb: screenVerbs, typing: screenTyping, charts: screenCharts, tricky: screenTricky, grammar: screenGrammar, lesson: screenLesson, drills: DR.screenDrills, drill: DR.screenDrill,
   real: V2.screenReal, shadow: V2.screenShadow, repeat: V2.screenRepeat, questions: V2.screenQuestions, record: V2.screenRecord,
 };
+// The main pages: here nothing is half done, so progress from another device may come in.
+const quiet = () => !state.activeMock && /^#\/(today|practice|tests|progress|settings)?$/.test(location.hash || '#/') && !document.activeElement?.matches?.('input,textarea,select');
 function route() {
-  runCleanup();
+  runCleanup(); takeNew();
   const [name, ...args] = (location.hash.replace(/^#\/?/, '') || 'today').split('/');
   if (state.activeMock && name !== 'mockrun') { location.hash = '#/mockrun'; return; }
   document.body.dataset.mode = name === 'mockrun' ? 'exam' : ''; document.body.classList.toggle('finding', name === 'search' || name === 'dictionary');
@@ -908,7 +912,9 @@ async function boot() {
     document.querySelectorAll('[data-teacher]').forEach(x => x.setAttribute('aria-pressed', x.dataset.teacher === b.dataset.teacher)); if ($('#teach')) $('#teach').value = b.dataset.teacher;
     document.getElementById('hear')?.click();
   });
-  onSync(() => { if (location.hash.startsWith('#/settings')) screenSettings(); });
+  // Only the lines that changed, so an open list or a half-typed password stays as it is. In or out of the account is another page.
+  const whoNow = () => sync.user?.uid || (sync.status === 'signed-out' ? 'out' : ''); let who = whoNow(); onSync(() => { const w = whoNow(), other = w !== who; who = w; if (!location.hash.startsWith('#/settings')) return; if (other || !$('#syncline')) { screenSettings(); return; } $('#syncline').textContent = syncWords(); const x = document.querySelector('[data-pane=account] .sub'); if (x) x.textContent = PANE.account(); });
+  setCalm(quiet, () => { if (/^#\/(today|progress|settings)?$/.test(location.hash || '#/')) route(); }, () => { setTeacher(state.settings.teacher || 'w'); setMainAccent(state.settings.accent || 'qc'); applyTheme(); });      // the voice and the look chosen on the other device
   onFull(sayFull); onSave(updateStreak); startClock(); initCopies(); onSave(() => { setPace(state.settings.pace); showPace(); });      // also when the speed comes from another device
   if (window.speechSynthesis) speechSynthesis.addEventListener?.('voiceschanged', () => { if (location.hash.startsWith('#/settings')) screenSettings(); });
   route();
