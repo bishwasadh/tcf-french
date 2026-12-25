@@ -2,6 +2,13 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.93.0 (2026-12-25): every practice question can be skipped too
+- The quiet **"Skip"** of 5.91.0 is now on the practice pages as well: grammar, verbs, repair, join, word sets, themes, sentence building, the drills, sound pairs, typing, listening and reading step by step, first listening, long texts, long recordings, stories, scenes, asking, the first questions of the speaking and writing lessons, the French of the exam screen, and the single listening and reading questions.
+- What you skip gets no mark, goes to no list of mistakes and is not asked again in that round. The last page says how many ("3 skipped"). A single listening or reading question that was skipped does not come back while the page is open and others are left.
+- There is no such button in the mock test, and none in "Like in the exam". The short timed test keeps the one it had.
+- For new pages: put `SKIP` from `js/ui.js` under the question, call `onSkip(f)` after `render()`, and give `skipped` to `fin()`. It disappears by itself when the answer bar comes.
+- Test: `skip_practice.mjs` skips every question on one page of each kind.
+
 ## v5.92.0 (2026-12-25): four small repairs for people with two devices
 - **A new device no longer resets speed, voice and look.** When a lesson was done there before signing in, its untouched standard settings won on every device. Now each setting is joined by itself (`joinSettings` in `js/store.js`): the one somebody chose last wins (`state.setAt`), and a chosen one always wins over a standard one that nobody touched.
 - **A word taken out of "My words" goes away on every device.** It leaves a note (`state.gone`), so another device can't bring it back. Saved again later, it stays. When it is not clear which came first, the word stays. A device with an older version can write the word back into the account; the newer one takes it out again until that device has its update.

@@ -4,7 +4,7 @@ import { ding, hush } from './ding.js';
 import { state, save, today, dayRec, bump } from './store.js';
 import { C } from './content.js';
 import { speak, stop } from './speech.js';
-import { $, esc, render, onLeave, shuffle } from './ui.js';
+import { $, esc, render, onLeave, shuffle, SKIP, onSkip } from './ui.js';
 import { pronHtml, speedHtml, barSpeed } from './say.js';
 import { nextBlock, put } from './learn.js';
 import { stopPic, mark, fin } from './social.js';
@@ -35,7 +35,7 @@ export function screenBuild(id) {
     shuffle(b.p).slice(0, 2).forEach(p => S.push({ t: 'do', f, p, frames: older.length > 1 ? older : b.f.slice(0, 2) }));
   });
   shuffle(b.f.flatMap(f => b.p.map(p => ({ t: 'do', f, p, frames: b.f })))).slice(0, 4).forEach(x => S.push(x));
-  const of = S.filter(s => s.t === 'do').length; let i = 0, right = 0;
+  const of = S.filter(s => s.t === 'do').length; let i = 0, right = 0, skipped = 0;
   onLeave(stop);
   const top = () => `<div class="zbar"><i style="width:${Math.round((i + 1) / S.length * 100)}%"></i></div>`;
   const next = () => { hush(); stop(); i++; draw(); };
@@ -43,7 +43,7 @@ export function screenBuild(id) {
     const s = S[i];
     if (!s) {
       state.build[b.id] = { date: today(), right, of }; dayRec(); bump('build'); save();
-      render(b.title, `${fin({ stop: { kind: 'build', id: b.id }, right, of, title: `You can now say ${b.f.length * b.p.length} sentences`, text: esc(b.title), n: [[right, `of ${of} right the first time`], [b.f.length, 'sentence starts'], [b.p.length, 'words to put in']] })}
+      render(b.title, `${fin({ stop: { kind: 'build', id: b.id }, right, of, skipped, title: `You can now say ${b.f.length * b.p.length} sentences`, text: esc(b.title), n: [[right, `of ${of} right the first time`], [b.f.length, 'sentence starts'], [b.p.length, 'words to put in']] })}
         <ul class="rows">${b.f.map(f => `<li class="zrow"><span class="grow"><b lang="fr">${esc(f[0].replace('{}', '…'))}</b><span class="small muted sub">${esc(f[1].replace('{}', '…'))}</span></span></li>`).join('')}</ul>
         ${finishHtml()}`, opt); return;
     }
@@ -64,7 +64,7 @@ export function screenBuild(id) {
     const tiles = shuffle([...new Set([...want, ...shuffle(s.frames.filter(f => f !== s.f)).slice(0, 2).flatMap(cut), ...shuffle(b.p.filter(p => p !== s.p)).slice(0, 2).map(p => p[0])])]);
     const got = [];
     render(b.title, `${top()}<h2 class="zq">Put it together in French</h2><div class="zen askline">${esc(en)}</div><div class="answerline" id="al" lang="fr"></div>
-      <div class="tiles" lang="fr">${tiles.map((t, k) => `<button data-t="${k}">${esc(t)}</button>`).join('')}</div><div class="navrow"><button id="cl">Clear</button><button class="primary grow" id="ck" disabled>Check</button></div>`, opt);
+      <div class="tiles" lang="fr">${tiles.map((t, k) => `<button data-t="${k}">${esc(t)}</button>`).join('')}</div><div class="navrow"><button id="cl">Clear</button>${SKIP}<button class="primary grow" id="ck" disabled>Check</button></div>`, opt); onSkip(() => { if (!s.again) skipped++; next(); });
     const upd = b => { layWords($('#al'), got.map(k => tiles[k]), b); view().querySelectorAll('[data-t]').forEach(x => { x.disabled = got.includes(+x.dataset.t); }); $('#ck').disabled = got.length < 2; };
     view().querySelectorAll('[data-t]').forEach(x => x.onclick = () => { got.push(+x.dataset.t); upd(x); });
     $('#cl').onclick = () => { got.length = 0; upd(); };

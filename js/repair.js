@@ -5,7 +5,7 @@
 import { state, save, today, dayRec, bump } from './store.js';
 import { C } from './content.js';
 import { speak, stop } from './speech.js';
-import { $, esc, render, onLeave, shuffle, pick, toast, answerBar } from './ui.js';
+import { $, esc, render, onLeave, shuffle, pick, toast, answerBar, SKIP, onSkip } from './ui.js';
 import { pronHtml, speedHtml } from './say.js';
 import { stopPic, mark, fin, art } from './social.js';
 import { stopPicture } from './art.js';
@@ -72,17 +72,17 @@ export function check(typed, s) {
 }
 
 function run(title, Q, opt, end) {
-  let i = 0, right = 0; const miss = [];
+  let i = 0, right = 0, skipped = 0; const miss = [];
   onLeave(() => { hush(); stop(); });
   const next = () => { hush(); stop(); i++; draw(); };
   const draw = () => {
-    if (i >= Q.length) return end(right, miss); const q = Q[i], { s, x } = q; let done = false;
+    if (i >= Q.length) return end(right, miss, skipped); const q = Q[i], { s, x } = q; let done = false;
     render(title, `<div class="zbar" role="progressbar" aria-label="Question ${i + 1} of ${Q.length}" aria-valuenow="${i + 1}" aria-valuemax="${Q.length}"><i style="width:${Math.round((i + .3) / Q.length * 100)}%"></i></div>
       <p class="small muted">${q.small}</p>
       ${q.kind === 'tap' ? `<div class="tapline" lang="fr">${q.W.map((w, k) => `<button data-w="${k}">${esc(w.t)}</button>`).join(' ')}</div><p class="muted">${esc(s.en)}</p>`
         : `${q.big ? `<h2 class="zq gapq" lang="fr">${esc(q.big)}</h2><p class="muted">${esc(s.en)}</p>` : `<h2 class="zq gapq">${esc(s.en)}</h2>`}
-      ${q.kind === 'type' ? `<input type="text" id="ans" lang="fr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Write the right sentence"><div class="accents">${[...'éèêàçôîùœ'].map(c => `<button data-ac="${c}">${c}</button>`).join('')}</div><button class="primary wide" id="check" style="margin-top:10px">Check</button>`
-        : `<div class="choices">${q.ch.map((c, k) => `<button class="choice" data-c="${k}" ${q.fr ? 'lang="fr"' : ''}><span>${esc(c)}</span></button>`).join('')}</div>`}`}`, opt);
+      ${q.kind === 'type' ? `<input type="text" id="ans" lang="fr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Write the right sentence"><div class="accents">${[...'éèêàçôîùœ'].map(c => `<button data-ac="${c}">${c}</button>`).join('')}</div><button class="primary wide" id="check" style="margin-top:10px">Check</button>${SKIP}`
+        : `<div class="choices">${q.ch.map((c, k) => `<button class="choice" data-c="${k}" ${q.fr ? 'lang="fr"' : ''}><span>${esc(c)}</span></button>`).join('')}</div>${SKIP}`}`}${q.kind === 'tap' ? SKIP : ''}`, opt); onSkip(() => { skipped++; next(); });
     const answer = (ok, note = '') => {
       done = true; if (ok) right++; else miss.push(x); ding(ok); bump('drills'); save();
       const trap = q.kind === 'judge' && !q.wrong;
@@ -104,9 +104,9 @@ const keep = (id, right, of) => { const old = state.zero[id]; state.zero[id] = {
 
 function screenMix() {
   const opt = { back: '#/repair', tab: 'tests' }, Q = mixed();
-  run('Mixed round', Q, opt, (right, miss) => {
+  run('Mixed round', Q, opt, (right, miss, skipped) => {
     keep('tmmix', right, Q.length); const n = nextRepair();
-    render('Mixed round', `${fin({ stop: { kind: 'repair', id: 'mix' }, right, of: Q.length, title: `${right} of ${Q.length} right`, text: right >= 9 ? 'You see these mistakes at once. Read your next text the same way.' : 'A mistake that you find yourself does not cost you points. Try another round tomorrow.' })}
+    render('Mixed round', `${fin({ stop: { kind: 'repair', id: 'mix' }, right, of: Q.length, skipped, title: `${right} of ${Q.length} right`, text: right >= 9 ? 'You see these mistakes at once. Read your next text the same way.' : 'A mistake that you find yourself does not cost you points. Try another round tomorrow.' })}
       <div class="ends">${n ? `<a class="btn wide primary startbtn" href="#/repair/${n.id}">Next: ${esc(n.title)}</a>` : '<a class="btn wide primary startbtn" href="#/writing">Write a text</a>'}<button class="wide" id="again">Another round</button><a class="btn wide" href="#/repair">All typical mistakes</a></div>${again(miss)}`, opt);
     $('#again').onclick = screenMix;
   });
@@ -124,9 +124,9 @@ export function screenRepair(id) {
     <p>${esc(x.why)}</p>${x.ne && state.settings.mean !== 'en' ? `<p class="gne">${icon('letters')}<span>${esc(x.ne)}</span></p>` : ''}
     ${speedHtml({ replay: '#hear' })}<button class="primary wide startbtn" id="nx">Six short questions</button>`, opt);
   $('#hear').onclick = () => { stop(); speak(x.right, { rate: .85 }); };
-  $('#nx').onclick = () => { stop(); const Q = lesson(x); run(x.title, Q, opt, right => {
+  $('#nx').onclick = () => { stop(); const Q = lesson(x); run(x.title, Q, opt, (right, miss, skipped) => {
     keep(x.id, right, Q.length); const n = nextRepair();
-    render(x.title, `${fin({ stop: { kind: 'repair', id: x.id }, right, of: Q.length, title: `${right} of ${Q.length} right`, text: right === Q.length ? 'You find it and you can repair it. Look for it in your next text.' : 'Read the right sentence aloud three times, then try once more.' })}
+    render(x.title, `${fin({ stop: { kind: 'repair', id: x.id }, right, of: Q.length, skipped, title: `${right} of ${Q.length} right`, text: right === Q.length ? 'You find it and you can repair it. Look for it in your next text.' : 'Read the right sentence aloud three times, then try once more.' })}
       <p class="center"><b lang="fr">${esc(x.right)}</b></p>
       <div class="ends"><a class="btn wide primary startbtn" href="#/repair/${n ? n.id : 'mix'}">${n ? `Next: ${esc(n.title)}` : 'Mixed round: ten sentences'}</a><button class="wide" id="again">Do it again</button>${g ? `<a class="btn wide" href="#/lesson/${g.id}">Grammar lesson: ${esc(g.title_en)}</a>` : ''}<a class="btn wide" href="#/repair">All typical mistakes</a></div>`, opt);
     $('#again').onclick = () => screenRepair(x.id);

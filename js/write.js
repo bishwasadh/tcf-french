@@ -5,7 +5,7 @@
 import { state, save, today, dayRec, bump, keepText, put } from './store.js';
 import { C } from './content.js';
 import { stop } from './speech.js';
-import { $, esc, render, onLeave, wc, shuffle, toast, accentBar } from './ui.js';
+import { $, esc, render, onLeave, wc, shuffle, toast, accentBar, SKIP, onSkip } from './ui.js';
 import { rowsHtml, wireRows } from './ladder.js';
 import { enMode } from './help.js';
 import { ding, hush } from './ding.js';
@@ -79,7 +79,7 @@ export function screenWrite(id) {
     const q = Q[k]; let pick = -1;
     const draw = () => {
       const done = pick >= 0;
-      render('Which one?', `${top(2 + k)}${q.sub ? `<p class="small muted">${q.sub}</p><h2 class="zq tapfr" lang="fr">${esc(q.q)}</h2>` : `<h2 class="zq">${esc(q.q)}</h2>`}<div class="choices">${q.ch.map((c, i) => `<button class="choice ${done ? (i === q.a ? 'right' : i === pick ? 'wrong' : '') : ''}" data-i="${i}" ${q.sub || q.en ? '' : 'lang="fr"'} ${done ? 'disabled' : ''}><span>${esc(c)}</span></button>`).join('')}</div>`, opt);
+      render('Which one?', `${top(2 + k)}${q.sub ? `<p class="small muted">${q.sub}</p><h2 class="zq tapfr" lang="fr">${esc(q.q)}</h2>` : `<h2 class="zq">${esc(q.q)}</h2>`}<div class="choices">${q.ch.map((c, i) => `<button class="choice ${done ? (i === q.a ? 'right' : i === pick ? 'wrong' : '') : ''}" data-i="${i}" ${q.sub || q.en ? '' : 'lang="fr"'} ${done ? 'disabled' : ''}><span>${esc(c)}</span></button>`).join('')}</div>${done ? '' : SKIP}`, opt); onSkip(() => { asked++; hush(); quiz(k + 1); });
       if (!done) document.querySelectorAll('#view [data-i]').forEach(b => b.onclick = () => { pick = +b.dataset.i; asked++; if (pick === q.a) right++; draw(); ding(pick === q.a); bar(pick === q.a, pick === q.a ? 'Right' : 'Not quite', q.why, 'Next', () => quiz(k + 1)); });
     };
     draw();

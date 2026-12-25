@@ -6,7 +6,7 @@ import { C, loadContent, TAGS } from './content.js';
 import { speak, stop, playLines, hasVoice, voiceStatus, VOICE_HELP, setMainAccent, setPace, setTeacher, hasTeachers, hasExamVoices } from './speech.js';
 import { nclc, nclcLabel, TARGET, MAX, estimateFromLevels } from './scoring.js';
 import { fsrs, generatorParameters, createEmptyCard, Rating } from '../vendor/ts-fsrs.js';
-import { $, esc, onLeave, runCleanup, toast, copy, render, fmtTime, niceDay, wc, fr, block, accentBar } from './ui.js';
+import { $, esc, onLeave, runCleanup, toast, copy, render, fmtTime, niceDay, wc, fr, block, accentBar, SKIP, onSkip } from './ui.js';
 import { initTap, playWord, wordExtras, wireExtras, recordingCredit, myWordList } from './tap.js';
 import * as V2 from './v2.js';
 import * as DR from './drills.js';
@@ -63,7 +63,7 @@ import { airHtml, airLine, airOn } from './onair.js';
 import { paperHtml } from './papers.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, TIPS, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.92.0';
+const VERSION = '5.93.0';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -445,7 +445,7 @@ function recordAnswer(item, ok, src = 'practice') {
 
 const HEAR = [['slow', 'Slow'], ['normal', 'Normal'], ['once', 'Once only']];
 // One listening or reading question in practice mode (explanations, replay, transcript).
-function practiceItem(item, { title, back, onNext, note = '' }) {
+function practiceItem(item, { title, back, onNext, onPass, note = '' }) {
   let picked = null, answered = false, cur = -1, playing = false;
   const isL = item.skill === 'listening';
   const mode = enMode(); const en = item.en || null;
@@ -481,7 +481,7 @@ function practiceItem(item, { title, back, onNext, note = '' }) {
         else if (i === picked) cls = 'sel';
         return `<button class="choice ${cls}" data-ch="${i}" ${answered ? 'disabled' : ''}><span>${'ABCD'[i]}. ${esc(c)}${E(en?.ch?.[i])}</span></button>${answered && showWhy ? `<div class="why">${i === item.a ? '<b>✓ Right:</b> ' : ''}${esc(item.why[i])}</div>` : ''}`;
       }).join('')}</div>
-      ${answered ? '' : `<button class="primary wide" id="check" ${picked == null ? 'disabled' : ''}>Check answer</button>`}
+      ${answered ? '' : `<button class="primary wide" id="check" ${picked == null ? 'disabled' : ''}>Check answer</button>${SKIP}`}
       </div>${tip.replace('class="tip"', 'class="tip after"')}
       ${isL && !once() ? `<div class="transcript ${answered ? '' : 'blur'}" id="tr"><div class="lines tapfr" lang="fr">${lines}</div><button class="cover">Tap to show the words (transcript)</button></div>` : ''}
       ${!isL && !item.long && ['B1', 'B2', 'C1', 'C2'].includes(item.lvl) && longTexts().length ? '<p class="small muted center">Texts get much longer in the exam. Try the <a href="#/long">long texts</a></p>' : ''}
@@ -511,7 +511,7 @@ function practiceItem(item, { title, back, onNext, note = '' }) {
   const wire = () => {
     view.querySelectorAll('[data-ch]').forEach(b => b.onclick = () => { if (answered) return; picked = Number(b.dataset.ch); view.querySelectorAll('[data-ch]').forEach(x => x.classList.toggle('sel', x === b)); $('#check').disabled = false; });
     const ck = $('#check'); if (ck) ck.onclick = () => { if (picked == null || answered) return; answered = true; turn++; stop(); ding(picked === item.a); playing = false; recordAnswer(item, picked === item.a); bump(item.skill); markBlocks(); save(); inPlace(draw); };
-    const nx = $('#next'); if (nx) nx.onclick = () => { stop(); onNext(); };
+    const nx = $('#next'); if (nx) nx.onclick = () => { stop(); onNext(); }; onSkip(() => { turn++; stop(); (onPass || onNext)(); });
     const wy = $('#why'); if (wy) wy.onclick = () => { showWhy = true; draw(); view.querySelector('.choice.right')?.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
     const et = $('#enT'); if (et) et.onclick = () => { showEn = !showEn; inPlace(draw); };
     if (!isL) return;
@@ -532,11 +532,12 @@ function screenPool(skill, lvl) {
   const all = skill === 'listening' ? C.listening : C.reading, L = ['A1', 'A2', 'B1', 'B2'].filter(v => all.some(x => x.lvl === v)); if (!L.includes(lvl)) lvl = '';
   const pool = lvl ? all.filter(x => x.lvl === lvl) : practicePool(all);
   const tabs = `<nav class="tabs2" aria-label="Level">${['', ...L].map(v => `<a class="${v === lvl ? 'on' : ''}" ${v === lvl ? 'aria-current="true"' : ''} href="#/${skill}${v ? '/' + v : ''}">${v || 'My level'}</a>`).join('')}</nav>`;
+  const passed = new Set();      // passed with Skip: not again as long as this page is open and other questions are left
   const go = () => {
-    const { item, recycled } = nextItem(pool);
+    const rest = pool.filter(x => !passed.has(x.id)), { item, recycled } = nextItem(rest.length ? rest : pool);
     const note = recycled ? `<div class="note">You've done every ${skill} question in this batch. These are repeats (wrong ones first) until the next content batch is added.</div>` : '';
     const c = dayRec().counts[skill] || 0;
-    practiceItem(item, { title: `${skill === 'listening' ? 'Listening' : 'Reading'}, ${c} today`, back: '#/practice', onNext: go, note: tabs + note + (skill === 'listening' && !c && (!lvl || lvl === 'A1') ? firstRow() : '') });
+    practiceItem(item, { title: `${skill === 'listening' ? 'Listening' : 'Reading'}, ${c} today`, back: '#/practice', onNext: go, onPass: () => { passed.add(item.id); go(); }, note: tabs + note + (skill === 'listening' && !c && (!lvl || lvl === 'A1') ? firstRow() : '') });
   };
   go();
 }

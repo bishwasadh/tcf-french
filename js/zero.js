@@ -5,7 +5,7 @@
 import { state, save, today, dayRec, bump } from './store.js';
 import { C } from './content.js';
 import { speak, stop, voiceStatus, VOICE_HELP, hasClip, norm, speakSound, speakQuiz, quizClip, SLOW } from './speech.js';
-import { $, esc, render, onLeave, shuffle } from './ui.js';
+import { $, esc, render, onLeave, shuffle, SKIP } from './ui.js';
 import { recording, playRecording, sayText } from './tap.js';
 import { pronHtml, neHtml, quebecHtml, wordByWord, wireWords, speakPanel, speedHtml, barSpeed, typedFit, soundsClose } from './say.js';
 import { zeroLessons } from './path.js';
@@ -89,7 +89,7 @@ export function screenZeroLesson(id) {
   const top = () => `<div class="zbar" role="progressbar" aria-label="Lesson progress" aria-valuenow="${i + 1}" aria-valuemax="${S.length}"><i style="width:${Math.round((i + 1) / S.length * 100)}%"></i></div>`;
   const next = () => { hush(); stop(); if (off) { off(); off = null; } picked = null; moved = false; ti = 0; i++; keepPlace(); draw(); };
   // Every question can be passed: it is not marked, does not come back and goes to no list of mistakes. The last page says how many there were.
-  const SKIP = '<button class="ghost skipq" id="skq">Skip</button>', wireSkip = q => { $('#skq').onclick = () => { if (q && !q.again) skipped++; next(); }; };
+  const wireSkip = q => { $('#skq').onclick = () => { if (q && !q.again) skipped++; next(); }; };
   const keepPlace = () => { try { if (i > 0 && S[i]) localStorage.setItem(PLACE, JSON.stringify({ id: l.id, i, right, skipped, first, S })); else if (i > 0) localStorage.removeItem(PLACE); } catch { } };
   const wireHear = it => { const h = $('#hear'), s = $('#slow'); if (h) h.onclick = () => say(it); if (s) s.onclick = () => say(it, true); };
 
