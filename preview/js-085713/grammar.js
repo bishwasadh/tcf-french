@@ -16,11 +16,17 @@ const view = () => $('#view'); const opt = { back: '#/grammar', tab: 'practice' 
 const all = () => C.v2.grammar?.lessons || [];
 const rate = () => Math.min(state.settings.rate, .85);
 const marked = s => esc(s).replace(/\*([^*]+)\*/g, '<b lang="fr">$1</b>').replace(/>-/g, '>-\u2060');   // French words stand out; an ending like -iez is not cut at the end of a line
-const WORDS = `<details class="tip"><summary>Grammar words in plain English</summary><p>
-  <b>noun</b>: a person, place or thing (table, city) · <b>verb</b>: an action or state (eat, be) · <b>basic form</b> (infinitive): the verb as in the dictionary (to eat = manger) ·
-  <b>describing word</b> (adjective): big, red · <b>singular / plural</b>: one / more than one ·
-  <b>masculine / feminine</b>: the two groups of French nouns (un / une) · <b>imparfait</b>: how things were, what you used to do (je mangeais) ·
-  <b>passé composé</b>: what you did (j'ai mangé) · <b>conditionnel</b>: what you would do (je mangerais) · <b>subjonctif</b>: the form after il faut que</p></details>`;
+const WORDS = `<details class="tip"><summary>Grammar words in plain English</summary><ul class="plainlist">
+  <li><b>noun</b>: a person, place or thing (table, city)</li>
+  <li><b>verb</b>: an action or state (eat, be)</li>
+  <li><b>basic form</b> (infinitive): the verb as in the dictionary (to eat = manger)</li>
+  <li><b>describing word</b> (adjective): big, red</li>
+  <li><b>singular / plural</b>: one / more than one</li>
+  <li><b>masculine / feminine</b>: the two groups of French nouns (un / une)</li>
+  <li><b>imparfait</b>: how things were, what you used to do (je mangeais)</li>
+  <li><b>passé composé</b>: what you did (j'ai mangé)</li>
+  <li><b>conditionnel</b>: what you would do (je mangerais)</li>
+  <li><b>subjonctif</b>: the form after il faut que</li></ul></details>`;
 
 // The first lesson not done yet, in the order of the list; when all are done, the weakest and oldest one.
 export function todaysLesson() {

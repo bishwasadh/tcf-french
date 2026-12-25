@@ -47,6 +47,7 @@ const PAGES = [
   ['Drills', 'practice exercises gender verbs numbers linking', '#/drills', '🎯', 'grammar'],
   ['Listening practice', 'exam tcf questions audio सुन्ने परीक्षा', '#/listening', '🎧', 'listening'],
   ['Listening, step by step', 'slow normal once only ladder exam tcf audio easy listening practice sunne सुन्ने परीक्षा', '#/ladder', '🎧', 'listening'],
+  ['Reading, step by step', 'how to read exam tcf find the answer line tricks signs ads messages prices hours main idea unknown word clock speed padhnu पढ्ने परीक्षा', '#/reads', '📖', 'reading'],
   ['Reading practice', 'exam tcf questions text पढ्ने परीक्षा', '#/reading', '📖', 'reading'],
   ['Speaking questions', 'exam tcf task oral examiner बोल्ने परीक्षा', '#/questions', '🗣️', 'speaking'],
   ['Words by theme', 'vocabulary themes speaking task 3 opinion long talk words travel family work housing health food sport technology environment school shopping canada culture बोल्ने शब्द परीक्षा', '#/theme', '🃏', 'speaking'],
@@ -86,6 +87,7 @@ function appItems() {
   (C.v2.blocks?.blocks || []).forEach(b => add(b.title, b.f.map(f => f.join(' ')).join(' ') + ' ' + b.p.map(p => p.join(' ')).join(' '), '#/build/' + b.id, '🔗', 'grammar', 'Build sentences', b.after));
   (C.v2.scenes?.scenes || []).forEach(s => add(s.title, s.where + ' ' + s.lines.map(l => `${l.fr} ${l.en}`).join(' '), '#/scene/' + s.id, '💬', 'listening', 'Scene', s.after));
   (C.v2.ladder?.climbs || []).forEach(c => add(c.title, c.fr + ' ' + c.words.map(w => w.join(' ')).join(' '), '#/ladder/' + c.id, '🎧', 'listening', 'Listening, step by step', c.after));
+  (C.v2.readsteps?.steps || []).forEach(s => add(s.title, `${s.fr} ${s.tip} ` + s.words.map(w => w.join(' ')).join(' '), '#/reads/' + s.id, '📖', 'reading', 'Reading, step by step', s.after));
   (C.v2.themes?.themes || []).forEach(t => add('Words: ' + t.title, t.fr + ' ' + [...t.need, ...t.good, ...t.but].map(w => w.join(' ')).join(' '), '#/theme/' + t.id, '🃏', 'speaking', 'Words by theme'));
   (C.v2.talks?.talks || []).forEach(t => add(t.title, `${t.sit} ${t.role} ${t.goals.map(g => `${g.want} ${g.q}`).join(' ')}`, '#/talk/' + t.id, '💬', 'speaking', 'You ask, the app answers'));
   (C.v2.opinion?.topics || []).forEach(t => add('Your opinion: ' + t.title_en, `${t.title} ${t.q.join(' ')} ${t.words.map(w => w.join(' ')).join(' ')}`, '#/opinion/' + t.id, '🗣️', 'speaking', 'Give your opinion'));
