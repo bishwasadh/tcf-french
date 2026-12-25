@@ -49,6 +49,8 @@ export function wireRows(rows, rate = .8) {            // returns halt(): call i
 // What was said, as a conversation: French, and English under it. Tap a line to hear it slowly.
 const chat = it => `<div class="chat">${it.lines.map(([w, fr], k) => `<button class="bub ${w === it.lines[0][0] ? '' : 'me'}" data-l="${k}"><b lang="fr">${esc(fr)}</b>${it.en?.lines?.[k] ? `<span>${esc(it.en.lines[k])}</span>` : ''}</button>`).join('')}</div>`;
 const mark = k => view().querySelectorAll('[data-l]').forEach(b => b.classList.toggle('now', +b.dataset.l === k));
+// The questions say A and B for the people who talk. A always speaks first.
+export const whoHtml = it => { const t = [it.q, ...it.ch].join(' '), W = ['A', 'B'].filter(x => it.lines.some(l => l[0] === x) && new RegExp(`(^|[^\\p{L}])${x}(?![\\p{L}-])`, 'u').test(t)); return W.length ? `<p class="small muted">${W.map(x => `${x} is the ${x === 'A' ? 'first' : 'second'} person you hear.`).join(' ')}</p>` : ''; };
 const play = (it, o = {}) => { stop(); return playLines(it, 0, it.lines.length - 1, { rate: 1, ...o }); };
 
 const STEP = ['Slow', 'Normal', 'Once only'];
@@ -61,7 +63,7 @@ function screenList() {
   const row = c => { const d = state.zero[c.id], open = climbOpen(c), t = open ? 'a' : 'div';
     return `<li data-k="listening"><${t} class="zrow ${open ? '' : 'off'}" ${open ? `href="#/ladder/${c.id}"` : ''}><span class="znum ${d ? 'ok' : c === n ? 'nx' : ''}">${d ? '✓' : open ? L.indexOf(c) + 1 : '🔒'}</span><span class="grow">${esc(c.title)}<span class="small muted sub">${d ? `${d.right} of ${d.of} right` : open ? `<span lang="fr">${esc(c.fr)}</span>` : c.after ? `Opens after lesson ${no(c.after)}` : 'Opens after the beginner course'}</span></span></${t}></li>`; };
   render('Listening, step by step', `<section class="lead"><h2>${climbsDone() ? `${climbsDone()} of ${L.length} done` : 'Slow, then normal, then once only'}</h2><p>In the exam you hear each recording one time. Here you get there in three steps, about 5 minutes at a time.</p></section>
-    ${n ? `<a class="btn primary wide startbtn" href="#/ladder/${n.id}">${esc(n.title)}</a>` : ''}
+    ${n ? `<a class="btn primary wide startbtn" href="#/ladder/${n.id}">${climbsDone() ? 'Next' : 'Start'}: ${esc(n.title)}</a>` : ''}
     ${Object.keys(LEVEL).map(lv => { const M = L.filter(c => c.lvl === lv); return M.length ? `<section class="group ladlist"><h3>${LEVEL[lv]} <span class="muted">${lv}, ${M.filter(c => state.zero[c.id]).length} of ${M.length}</span></h3><ul class="rows list">${M.map(row).join('')}</ul></section>` : ''; }).join('')}`, { back: '#/practice', tab: 'practice' });
 }
 
@@ -103,16 +105,16 @@ export function screenLadder(id) {
     const once = k === 2, en = it.en; let english = enMode() === 'lots' && !once, done = false, heard = !once;
     const E = s => (english && s ? enHtml(s) : '');
     const paint = () => {
-      render(c.title, `${top()}${rungs(k)}<p class="muted">${TEXT[k]}</p>${k === 0 ? `<p class="gne">${icon('bulb')}<span>${esc(c.tip)}</span></p>` : ''}
-        ${once ? (heard ? '' : `<button class="primary wide startbtn onceplay" id="play">▶ Play, once only</button>`) : `<button class="wide btn2" id="play">🔊 ${k ? 'Play' : 'Play slowly'}</button>${speedHtml({ voice: false, replay: '#play' })}`}
-        ${heard ? `<h2 class="zq ladq" lang="fr">${esc(it.q)}${E(en?.q)}</h2><div class="choices">${it.ch.map((x, j) => `<button class="choice" data-c="${j}"><span lang="fr">${esc(x)}</span>${E(en?.ch?.[j])}</button>`).join('')}</div>${en?.q && enMode() !== 'none' ? `<p class="center"><button class="enbtn" id="en">${english ? 'Hide' : 'Show'} English</button></p>` : ''}` : ''}`, opt);
+      render(c.title, `${top()}${rungs(k)}<p class="muted">${once && heard ? 'That was it, one time. Now the question.' : TEXT[k]}</p>${k === 0 ? `<p class="gne">${icon('bulb')}<span>${esc(c.tip)}</span></p>` : ''}
+        ${once ? (heard ? '' : `<div class="row hearrow oncerow"><button class="primary onceplay" id="play">▶ Play, once only</button></div>`) : `<button class="primary wide startbtn" id="play">🔊 ${k ? 'Play' : 'Play slowly'}</button>${speedHtml({ voice: false, replay: '#play' })}`}
+        ${heard ? `<h2 class="zq ladq" lang="fr">${esc(it.q)}${E(en?.q)}</h2>${whoHtml(it)}<div class="choices">${it.ch.map((x, j) => `<button class="choice" data-c="${j}"><span lang="fr">${esc(x)}</span>${E(en?.ch?.[j])}</button>`).join('')}</div>${en?.q && enMode() !== 'none' ? `<p class="center"><button class="enbtn" id="en">${english ? 'Hide' : 'Show'} English</button></p>` : ''}` : ''}`, opt);
       const p = $('#play'); if (p) p.onclick = once ? playOnce : () => play(it, { rate: k ? 1 : SLOW_STEP });
       if ($('#en')) $('#en').onclick = () => { english = !english; paint(); };
       view().querySelectorAll('[data-c]').forEach(b => b.onclick = () => pick(+b.dataset.c));
     };
     const playOnce = async () => {
-      const b = $('#play'); b.disabled = true; b.textContent = 'Listen…'; const ok = await play(it, { real: true });
-      if (gone || !b.isConnected) return; if (ok === false) { b.disabled = false; b.textContent = '▶ Play, once only'; return; } heard = true; paint();      // stopped by a phone call or another sound: it may start again
+      const b = $('#play'); b.disabled = true; b.innerHTML = '🔊 Listen…'; const ok = await play(it, { real: true });
+      if (gone || !b.isConnected) return; if (ok === false) { b.disabled = false; b.innerHTML = '▶ Play, once only'; return; } heard = true; paint();      // stopped by a phone call or another sound: it may start again
     };
     const pick = j => {
       if (done) return; done = true; stop(); const ok = j === it.a; res[k] = ok; ding(ok); answered(it, ok); bump('listening'); save();

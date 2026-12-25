@@ -26,7 +26,7 @@ import { screenTricky } from './tricky.js';
 import { initMock, screenMock, screenMockStart, screenMockRun, screenMockResult, screenMockReview, screenMockScore, screenTimed } from './mock.js';
 import { screenExam, sampleLinks } from './exam.js';
 import { screenAsk, askSets, askOpen, asked } from './ask.js';
-import { initLadder, screenLadder, climbs, climbsDone, climbOpen, climbToday, nextClimb, SLOW_STEP } from './ladder.js';
+import { initLadder, screenLadder, climbs, climbsDone, climbOpen, climbToday, nextClimb, whoHtml, SLOW_STEP } from './ladder.js';
 import { screenTheme, themes, themesDone, nextTheme, themeToday } from './themes.js';
 import { initSearch, screenSearch, screenDictionary, screenWord } from './search.js';
 import { pronHtml, speedHtml, showPace, speakPanel, wordByWord, wireWords } from './say.js';
@@ -388,7 +388,7 @@ function practiceItem(item, { title, back, onNext, note = '' }) {
         <button id="again" title="Replay this sentence" aria-label="Replay this sentence">🔁</button>
         <button id="nextL" title="Forward one sentence" aria-label="Forward one sentence">⏭</button>
       </div>${speedHtml({ voice: false, replay: '#again' })}<div class="small muted">Press ▶ to listen. ⏮ ⏭ jump one sentence, 🔁 replays it. Slower is easier.</div>` : ''}
-      <div class="card" style="margin-top:10px" ${once() && !heard ? 'hidden' : ''}><b lang="fr" class="tapfr">${esc(item.q)}</b>${E(en?.q)}
+      <div class="card" style="margin-top:10px" ${once() && !heard ? 'hidden' : ''}><b lang="fr" class="tapfr">${esc(item.q)}</b>${E(en?.q)}${isL ? whoHtml(item) : ''}
       <div class="small muted" style="margin-top:4px">Pick one answer, then press Check.</div>
       <div class="choices">${item.ch.map((c, i) => {
         let cls = '';
