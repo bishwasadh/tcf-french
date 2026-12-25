@@ -2,6 +2,13 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.69.0 (2026-12-25): a possible answer for every opinion question
+- Speaking questions, part 3 (Opinion): under each of the 75 questions waits "One possible answer". It opens on a tap, after your own try: your opinion, two reasons, the other side, the end, about 60 easy words. The English is one more tap away, "Listen" reads it line by line, and every word can be tapped. The question of the week (Weekly recording) has one too.
+- Tap a word: 632 forms had no meaning ("mangez", "montagnes", "blanches"). Now every French word in the lessons, texts and questions has one.
+- Path: stops that stand next to each other no longer show the same picture (four clocks in a row, for example), and the three alphabet lessons show their own letters.
+- Library, Write: the number of lessons counts the new ones too. Four example sentences of the 960 words are better.
+- New: `tools/answers-src.txt`, `tools/build_answers.py`, `data/v2/answers.json`, `tools/tests/fast/answers.mjs`.
+
 ## v5.68.0 (2026-12-25): small repairs
 - "Better sentences" and the answers of "Typical mistakes": the small lines stand on lines of their own ("Two sentences" had stuck to the sentence).
 - The old letters (Atkinson Hyperlegible) are not loaded any more: every page uses Figtree. Each update is 53 KB smaller.

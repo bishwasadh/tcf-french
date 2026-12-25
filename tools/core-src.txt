@@ -70,7 +70,7 @@ tout à coup | suddenly | [Tout à coup], la lumière s'est éteinte. | Suddenly
 le corps | the body | Le sport est bon pour [le corps]. | Sport is good for the body.
 une bouche | a mouth | Ouvrez la [bouche], s'il vous plaît. | Open your mouth, please.
 un nez | a nose | J'ai le [nez] bouché. | My nose is blocked.
-une oreille | an ear | L'enfant a mal à une [oreille]. | The child has an ear ache.
+une oreille | an ear | L'enfant a mal à une [oreille]. | The child has an earache.
 une dent | a tooth | Je me brosse les [dents] deux fois par jour. | I brush my teeth twice a day.
 un cheveu | a hair; des cheveux = hair | Elle a les [cheveux] longs. | She has long hair.
 un visage | a face | Il a le [visage] tout rouge. | His face is all red.
@@ -243,7 +243,7 @@ la laine | wool | Un chandail de [laine] tient chaud. | A wool sweater keeps you
 le coton | cotton | Je préfère les draps en [coton]. | I prefer cotton sheets.
 le cuir | leather | Ces bottes sont en [cuir]. | These boots are made of leather.
 des lunettes | glasses | Je ne vois rien sans mes [lunettes]. | I can't see anything without my glasses.
-une montre | a watch | Ma [montre] est en retard. | My watch is slow.
+une montre | a watch | Ma [montre] ne marche plus. | My watch doesn't work any more.
 un bijou | a piece of jewellery | Ce [bijou] vient de ma mère. | This piece of jewellery comes from my mother.
 une taille | a size; a waist | Quelle [taille] faites-vous ? | What size are you?
 une pointure | a shoe size | Quelle est votre [pointure] ? | What is your shoe size?
@@ -278,7 +278,7 @@ geler | to freeze | Le lac [gèle] en décembre. | The lake freezes in December.
 fondre | to melt | La neige [fond] vite au soleil. | Snow melts fast in the sun.
 humide | humid, damp | L'été est chaud et [humide]. | The summer is hot and humid.
 sec | dry | L'air est très [sec] en hiver. | The air is very dry in winter. | Feminine: sèche.
-doux | mild; soft | Il fait [doux] pour un mois de mars. | It's mild for a month of March. | Feminine: douce.
+doux | mild; soft | Il fait [doux] pour un mois de mars. | It's mild for March. | Feminine: douce.
 la mer | the sea | On passe nos vacances à la [mer]. | We spend our holidays by the sea.
 un lac | a lake | Il y a un [lac] près du chalet. | There is a lake near the cottage.
 une forêt | a forest | On marche dans la [forêt]. | We're walking in the forest.
@@ -871,7 +871,7 @@ un ministère | a government department | Écrivez au [ministère] de la Santé.
 un expert | an expert | Un [expert] répond à vos questions. | An expert answers your questions.
 un acheteur | a buyer | L'[acheteur] veut voir la maison. | The buyer wants to see the house.
 un utilisateur | a user (of a program) | L'application a mille [utilisateurs]. | The app has a thousand users.
-un automobiliste | a driver, a motorist | Un [automobiliste] a oublié ses phares. | A motorist forgot his headlights.
+un automobiliste | a driver, a motorist | Un [automobiliste] roule sans phares. | A motorist is driving without headlights.
 un élu | an elected official | Les [élus] votent ce soir. | The elected officials vote tonight.
 une génération | a generation | Trois [générations] vivent ici. | Three generations live here.
 l'enfance | childhood | Il parle de son [enfance]. | He talks about his childhood.

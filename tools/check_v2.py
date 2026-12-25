@@ -70,6 +70,10 @@ if d:
 d = load('writing-simple.json')
 if d:
     count('simple writing examples', list(d['texts']), 60)
+d = load('answers.json')
+if d:
+    A = [a for t in d['topics'].values() for a in t]; count('possible answers', A, 75)
+    if any(len(a) != 5 for a in A): problems.append('answers: five lines each')
 d = load('long.json')
 if d:
     count('long texts', d['texts'], 24); ids(d['texts'], 'long')

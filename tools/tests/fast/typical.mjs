@@ -7,7 +7,7 @@ const T = new Map(), put = (f, t) => { if (typeof t === 'string' && t.length > 7
 const FR = /^(fr|text|ex|script|model|title_fr|say|s|lines?|sit_fr|t|full|q_fr)$/;
 const walk = (f, x, k = '') => { if (Array.isArray(x)) x.forEach(y => walk(f, y, k)); else if (x && typeof x === 'object') Object.entries(x).forEach(([a, y]) => walk(f, y, a)); else if (FR.test(k)) put(f, x); };
 for (const f of fs.readdirSync(ROOT + '/data').filter(f => /^(listening|reading|mock|speaking|writing|words)/.test(f))) walk(f, J(f));
-for (const f of ['zero', 'middle', 'talks', 'ask', 'long', 'write', 'about', 'recordings', 'opinion', 'core-words', 'ladder', 'examfr', 'readsteps', 'themes', 'stories', 'writing-examples', 'writing-simple', 'writing-templates', 'shadowing', 'tatoeba', 'scenes', 'blocks', 'question-bank', 'repeat', 'verb-lines', 'first-texts']) walk('v2/' + f, J(`v2/${f}.json`));
+for (const f of ['zero', 'middle', 'talks', 'ask', 'long', 'write', 'about', 'recordings', 'opinion', 'answers', 'core-words', 'ladder', 'examfr', 'readsteps', 'themes', 'stories', 'writing-examples', 'writing-simple', 'writing-templates', 'shadowing', 'tatoeba', 'scenes', 'blocks', 'question-bank', 'repeat', 'verb-lines', 'first-texts']) walk('v2/' + f, J(`v2/${f}.json`));
 { const v = J('v2/verb-lines.json').lines; for (const L of Object.values(v)) for (const s of L) put('verb-lines', s[0] + s[1] + s[2]); }
 const ENGLISH = /\b(the|you|is|and|of|to|your|this|with)\b/, all = [...T].filter(([t]) => !ENGLISH.test(t)), hits = [];
 for (const [t, f] of all) for (const m of ownMistakes(t)) hits.push(`${f}: ${m.bad} -> ${m.good} [${m.tm || m.rule}]  in: ${t.slice(Math.max(0, m.at - 30), m.at + m.len + 30).replace(/\n/g, ' ')}`);

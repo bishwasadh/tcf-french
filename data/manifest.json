@@ -70,6 +70,7 @@
   "dict": "data/v2/dict.json",
   "heard": "data/v2/heard.json",
   "verb-lines": "data/v2/verb-lines.json",
-    "writing-simple": "data/v2/writing-simple.json"
+    "writing-simple": "data/v2/writing-simple.json",
+    "answers": "data/v2/answers.json"
  }
 }
