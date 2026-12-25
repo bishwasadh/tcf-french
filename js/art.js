@@ -401,6 +401,13 @@ export function wordArt(it) {
 export function wordPicture(it, stop, o = {}) {
   const w = wordArt(it); return w ? picture([['flat', w[1]], TALL.test(w[0]) ? [w[0], 200, 171, 1.64, w[2]] : [w[0], 200, 146, 1.6, w[2]]], o) : stop ? stopPicture(stop, o) : '';
 }
+// The words that wait for a review, as a hand of three cards with their pictures. '' when fewer than three of them have one.
+export function deckPicture(its, { foot = false } = {}) {
+  const A = [], late = []; for (const it of its) { const w = wordArt(it); if (!w || TALL.test(w[0]) || /^(yes|no|blob|tile)$/.test(w[0]) || [...A, ...late].some(a => a[0] === w[0])) continue; (/^(num|cal|clock|wave|again|up|left|right|arrow\w+)$/.test(w[0]) ? late : A).push(w); if (A.length === 3) break; }
+  const [a, b, d] = [...A, ...late]; if (!d) return '';
+  const card = (w, x, y, turn, s) => at(x, y, s, `<g class="pop">${r('#fff', -46, -58, 92, 116, 13) + r(TINT[w[1]][0], -38, -50, 76, 78, 8) + at(0, -11, .7, object(w[0], w[2])) + r('#ccd8dc', -24, 38, 48, 7, 3.5)}</g>`, turn);
+  return `<svg class="art" viewBox="0 ${foot ? 18 : 0} 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${B.flat({ c: TINT.leaf })}${card(b, 106, 158, -13, 1.12)}${card(d, 294, 158, 13, 1.12)}${card(a, 200, 146, 0, 1.4)}</svg>${foot ? bank : ''}`;
+}
 // A letter or a sound of the first lessons: on wooden-toy tiles, the capital and the small one.
 export function letterPicture(fr, k = 0) {
   const C = [['#fff', K.teal], [K.yel, K.ink], [K.teal, '#fff'], [K.ink, '#fff']], t = TINTS[k % 5], c = C[t === 'sun' ? 2 : k % 4], up = fr === fr.toUpperCase() && fr !== fr.toLowerCase(), one = [...fr].length;

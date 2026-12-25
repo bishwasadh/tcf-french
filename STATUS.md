@@ -2,6 +2,25 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.44.0 (2026-12-25): Reading, step by step
+- **Why:** the app had 224 short reading questions, 24 long texts and mock tests, but nothing that shows *how* to read when most words are still new. Listening has its three steps since 5.19.0; now reading has them too.
+- **"Reading, step by step"** (`js/readsteps.js`, `#/reads`): 15 lessons of about 6 minutes, each with one way to look. Opening hours, prices, what kind of text it is, short messages, allowed or not, why somebody writes, numbers with a little maths, the same idea in other words, small words that turn it around, the trap (a word from the text in a wrong answer), reasons, unknown words, the main idea, the writer's opinion, and all together at exam speed.
+- A lesson: the trick and a few words; one short text where the app shows the place and then the answer; two questions where **you tap the line that holds the answer** before the four answers come; one on your own; one with a clock at the speed of the exam (30 seconds for the easy texts, two minutes for the hard ones). Nothing stops when the time is over. The place that proves the answer is marked in the text after every question.
+- The last lesson takes five texts that no other lesson uses, from easy to hard, new ones each time.
+- The questions are the app's own (`data/reading-*.json`), so an answer also counts in Reading questions and a wrong one goes to the mistake notebook. Saved in `state.zero` (`rd01` ...). Never change an id.
+- Where: Library > Listen and read, the first line for reading; four stops on the road; the daily plan offers one a day in place of "Reading" (long texts keep their days); the search. Everything is open.
+- New pictures: `signs`, `calc`, `turn`, `trap`. A little room between the notes and the tip on the page that prepares a talk.
+- Source `tools/readsteps-src.txt`, then `tools/build_readsteps.py`. Only the few words of each lesson are heard; the texts are for reading. No French teacher has read the 14 example texts yet. Test: `tools/tests/fast/reads.mjs`.
+
+## v5.43.0 (2026-12-25): your own waiting words on the review card, plainer wording
+- **The review card shows your own words.** "Words to review" on the first screen and "Review my words" in the Library show a hand of three cards with pictures of words that really wait today (`deckPicture` in `js/art.js`). The words themselves are not on the cards, so nothing is given away.
+- Plainer wording: "Mistake 2 of 5", "3 of 20, new", "120 words, aim for 120 to 150. 5 too many", "Writing and speaking" in the placement test. The grammar words in plain English are a list now, one line each.
+- The number beside a heading ("60 to 120 words") starts at the left when it moves to the next line.
+- No lesson, page or saved progress was changed.
+
+## v5.42.0 (2026-12-25): the new texts read a second time
+- "Talk about yourself", "Give your opinion" (all 24), the 20 long recordings, the 960 words and the 14 new talks were read again (by Claude, not by a teacher). Five sentences changed: "la pêche sur glace", "l'égalité entre hommes et femmes est un droit", "ne porte pas de jugement trop vite", "on ne manque aucun cours" (it said that there is no lack of classes), "les employeurs nous font plus confiance". One note under "une hausse" is clearer.
+
 ## v5.41.0 (2026-12-25): twice as many questions for speaking task 3
 - **Why:** two lists of topics that candidates reported in 2026 show what comes up in the last speaking task: first the internet and phones, then work, then immigration and language, then studies, media, city life and travel.
 - **"Give your opinion"** has 24 questions now. The new ones (`op13` to `op24`): speaking the language of the country, making friends in a new country, liking your job, changing jobs, work messages in the evening, a phone at ten, video games, television, tourists, eating less meat, living with grandparents, many years of study. Both sides, three reasons and an examiner who asks back, like before. The list has two groups (`* title` in the source).

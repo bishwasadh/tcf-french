@@ -41,7 +41,7 @@ html,body{font-family:var(--head);font-size:17px;line-height:1.45;background:var
 h2,h3,.big{letter-spacing:-.015em;font-weight:600}
 .lead h2{font-size:1.65rem;font-weight:600;line-height:1.16;letter-spacing:-.02em}
 .lead{margin:12px 0 24px} .lead p{color:var(--muted)} .lead.center p{max-width:none}
-.group{margin:0 0 28px} .group h3{font-size:1.18rem;font-weight:600;margin:0 0 4px} .group h3 .muted{font-size:.92rem;font-weight:400;margin-left:8px}
+.group{margin:0 0 28px} .group h3{font-size:1.18rem;font-weight:600;margin:0 0 4px} .group h3 .muted{font-size:.92rem;font-weight:400;margin-left:0} .group h3:has(>.muted){display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px} .plainlist{margin:10px 0 0;padding-left:18px} .plainlist li{margin:6px 0}
 h2.zq{font-size:1.4rem;font-weight:600;line-height:1.24;margin:12px 0 16px;letter-spacing:-.015em}
 .zword{font-size:clamp(2.2rem,11vw,3rem);font-weight:600;line-height:1.05;letter-spacing:-.035em;margin:0 0 6px;overflow-wrap:break-word}
 .zletter{font-size:6rem;font-weight:600;line-height:1;letter-spacing:-.04em;margin:0 0 6px}
