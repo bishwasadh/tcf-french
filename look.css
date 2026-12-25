@@ -386,3 +386,11 @@ body[data-page=practice] .shelf .rows:not(.list) .zrow .grow{flex:1;width:auto;f
 body[data-page=practice] .shelf .rows:not(.list) .zrow .sub{margin-top:2px;font-size:.92rem;color:var(--muted);opacity:1}
 body[data-page=practice] .shelf .rows:not(.list) .zrow .ico,.shelf .rows:not(.list) .zrow .ico .i{width:26px;height:26px;color:var(--text);place-items:center}
 @media (min-width:760px){.shelves{grid-template-columns:1fr 1fr;align-items:start}}
+
+/* Listening, step by step (js/ladder.js): the three steps, each one a little higher than the last */
+.rungs{display:flex;align-items:flex-end;gap:6px;list-style:none;margin:0 0 16px;padding:0} .rungs li{flex:1;display:grid;place-items:center;min-height:36px;padding:4px 6px;border-radius:12px;background:var(--chip);color:var(--muted);font-size:.95rem;font-weight:600;text-align:center}
+.rungs li:nth-child(2){min-height:44px} .rungs li:nth-child(3){min-height:52px} .rungs li.on{background:var(--brand);color:var(--brand-ink)} .rungs li.ok{background:var(--ok-bg);color:var(--ok)} .rungs.end{margin:22px 0 0} .rungs.end li.ok::before{content:"✓"} .rungs.end li.no::before{content:"–"}
+.ladq .en{font-family:"Digits","Hyper",sans-serif;font-size:1.05rem;font-weight:400;margin-top:6px} .ladlist .znum.nx{color:var(--brand-ink)}
+/* Words by theme (js/themes.js) */
+.themechips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px} .themechips button{min-height:44px;padding:6px 14px;font-size:1rem;font-weight:600;border-radius:14px} .themechips button[aria-pressed=true]{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.themeplan li{padding-bottom:8px} #mean{min-height:1.5em} .grows .crow>small{display:block;color:var(--muted);font-size:.9rem;font-weight:600}

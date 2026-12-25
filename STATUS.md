@@ -1,11 +1,22 @@
 # TCF French — status (Dec 21, 2026)
 
-## v5.19.0 (2026-12-25): longer single sounds
+## v5.20.0 (2026-12-25): longer single sounds
 - Lesson 1 (a, é, i, an, on, in) and the ear practice for letters now play sounds that were spoken long, 0.5 to 1.6 seconds, by the woman or the man. Before they were about 0.2 to 0.4 s. Keys `~~é` in `data/v2/voices.json`; `speakSound(t, rate, held)` in `js/speech.js`. The alphabet still uses real people.
 - Made with `tools/voices/held.py` (never stretched), chosen with `check.py`, resonances, pitch and noise; put in the app by `pick_held.py`. 15 sounds for the man, 12 for the woman. No good long take yet for: o and eu (both), ou (both), u (man), i, an, on (woman). They keep the short clip.
 - "tu" has a clip in both voices, "nain" in the man's. Three word clips that held the wrong word are gone (peu, parlez, loup in one voice); the other person says them.
 - Slower takes of the lesson sentences (the man speaks too fast) are being made: `tools/voices/calm.py`, branch `calm-takes`.
 - No French person has listened to these clips yet.
+
+## v5.19.0 (2026-12-25): listening step by step, and words by theme
+Numbers 8 and 12 of the research list.
+- "Listening, step by step" (`js/ladder.js`, `#/ladder`, Library > Listen): 38 sets from A1 to B2. In each one: 4 or 5 words of the recordings, two quick checks that do not count, then three recordings about the same thing. Slow (0.75, the slider makes it slower or faster), normal, once only. After each answer the learner reads what was said and hears it again. Once only is like the exam: one play, no slider, and the question comes after it. Doing a set again brings another last recording.
+- The recordings are 146 of the app's own listening questions that have our own voices, so an answer here also counts in Listening questions and in the mistake notebook. Mock test questions are never used. 12 sets are stops on the road, each after the lesson that teaches its words (`after`); the others open after the beginner course. In the full plan one set a day comes first in the listening part.
+- Listening questions have the same three speeds (`HEAR` in `js/app.js`, kept in `settings.hear`). Normal is now the real speed; it was 0.9.
+- "Words by theme" (`js/themes.js`, `#/theme`, Library > Speak): the 15 themes of the question bank. 12 words in three small groups with checks, a model talk of six lines made with them, the learner's own talk without a clock, then a tap on the words they used. No marks. After the beginner course and the starting test, a button opens the same theme with the exam clock (`#/timed/s/3/<theme>`). The words become word cards when their theme is done. All 75 opinion questions have English now.
+- Progress of both: `state.zero`, under `c01` to `c38` and `t-<theme>`, so it syncs like the lessons.
+- Sources `tools/ladder-src.txt` and `tools/themes-src.txt`, then `tools/build_ladder.py` and `tools/build_themes.py` (they check levels, clips, repeats and lengths, and add the Devanagari lines with `tools/phon_join.py`). Everything was written for this app; nothing comes from an official exam. No French teacher has checked it.
+- Voices: the new words and talks are in the list of `tools/voices/make_clips.py`. Until that runs again, those without a clip use the device voice.
+- Tests: `tools/tests/fast/ladder.mjs`, `themes.mjs`. Not tried on a real iPhone.
 
 ## v5.18.0 (2026-12-25): ask out loud, and the official samples
 - "Ask out loud" (`js/ask.js`, `#/ask`, Library > Speak): number 3 of the research list. A real situation in English, the learner asks one question out loud, compares with the model (own recording if wanted, two other good ways), hears the answer and says what it means. 12 sets of 3, each a stop on the road after the lesson that teaches its words (z10 to z40). "Not yet" brings the question back once. First step towards speaking task 2; after it comes "Ask and get answers".

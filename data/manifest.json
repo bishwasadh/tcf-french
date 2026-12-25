@@ -34,6 +34,8 @@
   "middle": "data/v2/middle.json",
   "talks": "data/v2/talks.json",
   "ask": "data/v2/ask.json",
+  "ladder": "data/v2/ladder.json",
+  "themes": "data/v2/themes.json",
   "stories": "data/v2/stories.json",
   "guesses": "data/v2/guesses.json",
   "grammar": "data/v2/grammar.json",
