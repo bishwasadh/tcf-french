@@ -77,7 +77,7 @@ function fillBar(v, was, now) { const i = v.querySelector('.zbar i'); if (!i || 
 // ---------- One step of a lesson ----------
 // It comes in piece by piece from the side you are going to: first what you read, then what you tap. The things in the picture jump up last.
 function arrive(v, dir = 1, fresh = true) {
-  const parts = [...v.children].filter(c => !c.matches('.zbar,.navrow,.examhead,.startbtn')).flatMap(c => (c.matches('.choices,.guess,.pairrow') ? [...c.children].flatMap(x => (x.matches('.bits') ? [...x.children] : [x])) : c.matches('.learncard') ? [...c.children].filter(x => !x.matches('.wpic')) : [c])).slice(0, 10);
+  const parts = [...v.children].filter(c => !c.matches('.zbar,.navrow,.examhead,.startbtn,.wpic')).flatMap(c => (c.matches('.choices,.guess,.pairrow') ? [...c.children].flatMap(x => (x.matches('.bits') ? [...x.children] : [x])) : c.matches('.learncard') ? [...c.children].filter(x => !x.matches('.wpic')) : [c])).slice(0, 10);
   parts.forEach((c, i) => go(c, c.matches('.choice') ? from(0, 14, .985) : from(18 * dir), 300, i * 30));
   const p = fresh && v.querySelector('.wpic'); if (p) {      // the same picture as before stays where it is
     go(p.querySelector('.art'), [{ opacity: 0, transform: 'scale(1.06)' }, { opacity: 1, transform: 'none' }], 420); standUp(p, 90); }
@@ -124,7 +124,7 @@ document.addEventListener('answered', e => requestAnimationFrame(() => {
   const r = el.getBoundingClientRect(), near = ok && performance.now() - tap.t < 900 && tap.y > r.y - 8 && tap.y < r.bottom + 8, x = near ? tap.x - r.x : r.width / 2, y = near ? tap.y - r.y : r.height / 2, wait = ok ? 0 : 200;
   if (el.matches('.choice,.pairbtn')) {
     const c = getComputedStyle(el), w = document.createElement('i'); w.className = 'wash'; w.setAttribute('aria-hidden', 'true'); el.prepend(w); const root = getComputedStyle(document.documentElement), card = root.getPropertyValue('--card').trim(), text = root.getPropertyValue('--text').trim();
-    go(el, [{ backgroundColor: card, color: text, boxShadow: 'inset 0 0 0 1px ' + root.getPropertyValue('--line').trim() }, { backgroundColor: card, color: c.color, offset: .55 }, { backgroundColor: c.backgroundColor, color: c.color, boxShadow: 'none' }], 300, wait, 'linear');
+    go(el, [{ backgroundColor: card, color: text, boxShadow: 'inset 0 0 0 1px ' + root.getPropertyValue('--line').trim() }, { backgroundColor: card, color: c.color, offset: .25 }, { backgroundColor: c.backgroundColor, color: c.color, boxShadow: 'none' }], 300, wait, 'linear');
     go(w, [{ clipPath: `circle(0px at ${x}px ${y}px)` }, { clipPath: `circle(${Math.ceil(Math.hypot(r.width, r.height))}px at ${x}px ${y}px)` }], 420, wait).onfinish = () => w.remove();
   }
   if (!ok) return;
