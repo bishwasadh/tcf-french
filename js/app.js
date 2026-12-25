@@ -63,7 +63,7 @@ import { airHtml, airLine, airOn } from './onair.js';
 import { paperHtml } from './papers.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, TIPS, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.93.0';
+const VERSION = '5.96.0';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -585,7 +585,7 @@ function screenSpeaking(taskId) {
       <div class="row"><button class="grow" id="again">↻ Again later</button><button class="primary grow" id="ok">✓ Got it</button></div>
       <p class="center small muted">${c} practised today, phrase ${(i % order.length) + 1} of ${order.length}</p>
       <div class="card"><b>${esc(task.name)}</b><div class="small muted">${esc(task.info)}</div>
-        ${task.model ? `<details style="margin-top:8px"><summary>Model answer</summary><p><button class="ghost" data-say="${esc(task.model.fr)}">🔊</button> <span lang="fr" class="tapfr">${esc(task.model.fr)}</span></p><p class="small muted">${esc(task.model.en)}</p></details>` : ''}
+        ${task.model ? `<details class="tpl"><summary>Model answer</summary><p><button class="ghost" data-say="${esc(task.model.fr)}">🔊</button> <span lang="fr" class="tapfr">${esc(task.model.fr)}</span></p><p class="small muted">${esc(task.model.en)}</p></details>` : ''}
       </div>`, { back: '#/practice', tab: 'practice' });
     const say = (t, r) => { stop(); speak(t, { rate: r }); };
     view.querySelectorAll('[data-say]').forEach(b => b.onclick = () => say(b.dataset.say, state.settings.rate));
@@ -634,7 +634,7 @@ function screenWriting(taskId, promptId) {
     <div class="card" style="margin-top:10px"><b>Self-check</b>${checksOf(prompt.id, C.writing.checklist[task.id]).map((c, i) => `<label class="check"><input type="checkbox" data-c="${i}"> <span>${esc(c)}</span></label>`).join('')}</div>
     <button class="primary wide" id="save">Save this text</button>
     ${guideRows(task.id)}
-    ${state.writings.filter(w => w.task === task.id).length ? `<details style="margin-top:12px"><summary>My saved texts (${state.writings.filter(w => w.task === task.id).length})</summary>${state.writings.filter(w => w.task === task.id).slice(-5).reverse().map(w => `<div class="card small"><div class="muted">${niceDay(w.date)}, ${w.words} words${w.lvl ? `, rough level ${esc(w.lvl)}` : ''}</div><div style="white-space:pre-wrap">${esc(w.text)}</div></div>`).join('')}<a class="btn wide" id="alltexts" href="#/mytexts">See all my texts, ${state.writings.length} in all</a></details>` : ''}
+    ${state.writings.filter(w => w.task === task.id).length ? `<details class="tpl" style="margin-top:4px"><summary>My saved texts (${state.writings.filter(w => w.task === task.id).length})</summary>${state.writings.filter(w => w.task === task.id).slice(-5).reverse().map(w => `<div class="card small"><div class="muted">${niceDay(w.date)}, ${w.words} words${w.lvl ? `, rough level ${esc(w.lvl)}` : ''}</div><div style="white-space:pre-wrap">${esc(w.text)}</div></div>`).join('')}<a class="btn wide" id="alltexts" href="#/mytexts">See all my texts, ${state.writings.length} in all</a></details>` : ''}
   `, { back: '#/practice', tab: 'practice' });
   wireTabs(); V2.wireSimple();
   const ta = $('#txt'), cnt = $('#cnt');

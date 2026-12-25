@@ -13,6 +13,7 @@
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <link rel="icon" href="../icons/icon-192.png">
 <link rel="preload" as="font" type="font/woff2" href="fonts/figtree-latin-wght-normal.woff2" crossorigin>
+<script src="seed.js?v=js-214254"></script>
 <script>
 // The lessons start to load now, side by side with the program (js/content.js picks them up). If this fails, js/content.js loads them itself.
 (function () {
@@ -20,74 +21,140 @@
   get('data/manifest.json').then(function (m) { [m.words, m.placement, m.speaking, m.writing].concat(m.listening, m.reading, m.mocks, Object.keys(m.v2 || {}).map(function (k) { return m.v2[k]; })).forEach(function (u) { get(u).catch(quiet); }); }).catch(quiet);
 })();
 </script>
-<link rel="stylesheet" href="js-091609/styles.css">
-<link rel="stylesheet" href="js-091609/look.css">
-<link rel="stylesheet" href="js-091609/charts.css">
-<link rel="stylesheet" href="js-091609/search.css">
-<link rel="stylesheet" href="js-091609/mock.css">
-<link rel="stylesheet" href="js-091609/feedback.css">
-<link rel="modulepreload" href="js-091609/store.js">
-<link rel="modulepreload" href="js-091609/content.js">
-<link rel="modulepreload" href="js-091609/speech.js">
-<link rel="modulepreload" href="js-091609/scoring.js">
-<link rel="modulepreload" href="js-091609/ui.js">
-<link rel="modulepreload" href="js-091609/motion.js">
-<link rel="modulepreload" href="js-091609/road.js">
-<link rel="modulepreload" href="js-091609/art.js">
-<link rel="modulepreload" href="js-091609/social.js">
-<link rel="modulepreload" href="js-091609/ding.js">
-<link rel="modulepreload" href="js-091609/wave.js">
-<link rel="modulepreload" href="js-091609/tap.js">
-<link rel="modulepreload" href="js-091609/v2.js">
-<link rel="modulepreload" href="js-091609/drills.js">
-<link rel="modulepreload" href="js-091609/recorder.js">
-<link rel="modulepreload" href="js-091609/help.js">
-<link rel="modulepreload" href="js-091609/path.js">
-<link rel="modulepreload" href="js-091609/zero.js">
-<link rel="modulepreload" href="js-091609/icons.js">
-<link rel="modulepreload" href="js-091609/say.js">
-<link rel="modulepreload" href="js-091609/learn.js">
-<link rel="modulepreload" href="js-091609/build.js">
-<link rel="modulepreload" href="js-091609/scenes.js">
-<link rel="modulepreload" href="js-091609/ear.js">
-<link rel="modulepreload" href="js-091609/feed.js">
-<link rel="modulepreload" href="js-091609/practice.js">
-<link rel="modulepreload" href="js-091609/recbox.js">
-<link rel="modulepreload" href="js-091609/search.js">
-<link rel="modulepreload" href="js-091609/charts.js">
+<script>
+// If the app cannot open: a plain line and a button that gets the newest version. It stands here, outside the program, so that it works when the program
+// does not. Saved progress is never touched: only the app's own files are loaded again. Test: tools/tests/fast/stuck.mjs
+(function () {
+  var sw = navigator.serviceWorker, $ = function (s) { return document.querySelector(s); };
+  function show(title, text, why) {
+    var v = $('#view'); if (!v || $('#stuck')) return;
+    var d = document.createElement('div'); d.className = 'card'; d.id = 'stuck'; d.setAttribute('role', 'alert');
+    d.innerHTML = '<b></b><p></p><button class="primary wide" data-newest>Get the newest version</button><p class="small muted"></p>';
+    d.children[0].textContent = title; d.children[1].textContent = text; d.children[3].textContent = why || ''; v.appendChild(d);
+    if (sw) sw.getRegistration().then(function (r) { return r && r.update(); }).catch(function () { });      // a repair that is already there comes by itself
+  }
+  function fault(why) {                                                  // a moment later: some faults do not stop the start
+    setTimeout(function () { var b = $('#view .boot'); if (!b) return; b.remove(); show('The app could not open', 'Your progress is safe on this device. Get the newest version, then the app starts again.', why); }, 1200);
+  }
+  addEventListener('error', function (e) { if (e.message || (e.target && e.target.tagName === 'SCRIPT')) fault(String(e.message || 'A part of the app did not load').slice(0, 140)); }, true);
+  addEventListener('unhandledrejection', function (e) { fault(String((e.reason && e.reason.message) || e.reason || '').slice(0, 140)); });
+  setTimeout(function () { if ($('#view .boot')) show('Still opening', 'The first start can take a minute on a slow connection. If nothing moves, get the newest version. Your progress stays.'); }, 25000);
+  // A newer version that arrives while the app is stuck starts at once.
+  if (sw) sw.addEventListener('controllerchange', function () { if ($('#stuck')) location.reload(); });
+  async function newest(b) {
+    var name = b.textContent, box = b.parentNode, p = box.querySelector('.newsay'); if (!p) { p = document.createElement('p'); p.className = 'small newsay'; p.setAttribute('role', 'status'); b.after(p); }
+    var say = function (t) { p.textContent = t; }, back = function (t) { b.disabled = false; b.textContent = name; say(t); };
+    b.disabled = true; b.textContent = 'Getting it…'; say('');
+    try { if (!(await fetch('sw.js?now=' + Date.now(), { method: 'HEAD', cache: 'no-store' })).ok) throw 0; } catch (e) { return back('No connection to the internet right now. Connect, then try again.'); }
+    try {
+      var r = sw && await sw.getRegistration();
+      if (r) {
+        try { await r.update(); } catch (e) { }
+        var n = r.installing || r.waiting;
+        if (n) {                                                         // there is a newer one: wait until it is complete
+          say('A newer version is loading. This can take a minute.');
+          await new Promise(function (ok) { var see = function () { if (n.state === 'activated' || n.state === 'redundant') ok(); }; n.addEventListener('statechange', see); see(); setTimeout(ok, 90000); });
+          if (n.state === 'activated') return location.reload();
+        }
+        await r.unregister();                                            // the same version, or the update did not finish: load all files of the app again
+      }
+      if (window.caches) for (var k of await caches.keys()) if (k.indexOf('tcf-preview-v') === 0) await caches.delete(k);      // the voices have a box of their own and stay
+      var files = ['./', 'js/app.js'].concat([].map.call(document.querySelectorAll('link[rel=modulepreload],link[rel=stylesheet]'), function (l) { return l.getAttribute('href'); }));
+      await Promise.all(files.map(function (u) { return fetch(u, { cache: 'reload' }).catch(function () { }); }));
+      location.reload();
+    } catch (e) { back('That did not work. Close the app, open it again and try once more.'); }
+  }
+  addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-newest]'); if (b && !b.disabled) newest(b); });
+})();
+</script>
+<link rel="stylesheet" href="js-214254/styles.css">
+<link rel="stylesheet" href="js-214254/look.css">
+<link rel="stylesheet" href="js-214254/charts.css">
+<link rel="stylesheet" href="js-214254/search.css">
+<link rel="stylesheet" href="js-214254/mock.css">
+<link rel="stylesheet" href="js-214254/feedback.css">
+<link rel="modulepreload" href="js-214254/store.js">
+<link rel="modulepreload" href="js-214254/content.js">
+<link rel="modulepreload" href="js-214254/speech.js">
+<link rel="modulepreload" href="js-214254/scoring.js">
+<link rel="modulepreload" href="js-214254/ui.js">
+<link rel="modulepreload" href="js-214254/motion.js">
+<link rel="modulepreload" href="js-214254/road.js">
+<link rel="modulepreload" href="js-214254/dayplan.js">
+<link rel="modulepreload" href="js-214254/art.js">
+<link rel="modulepreload" href="js-214254/social.js">
+<link rel="modulepreload" href="js-214254/ding.js">
+<link rel="modulepreload" href="js-214254/wave.js">
+<link rel="modulepreload" href="js-214254/tap.js">
+<link rel="modulepreload" href="js-214254/v2.js">
+<link rel="modulepreload" href="js-214254/drills.js">
+<link rel="modulepreload" href="js-214254/recorder.js">
+<link rel="modulepreload" href="js-214254/help.js">
+<link rel="modulepreload" href="js-214254/path.js">
+<link rel="modulepreload" href="js-214254/zero.js">
+<link rel="modulepreload" href="js-214254/icons.js">
+<link rel="modulepreload" href="js-214254/say.js">
+<link rel="modulepreload" href="js-214254/learn.js">
+<link rel="modulepreload" href="js-214254/build.js">
+<link rel="modulepreload" href="js-214254/scenes.js">
+<link rel="modulepreload" href="js-214254/ear.js">
+<link rel="modulepreload" href="js-214254/feed.js">
+<link rel="modulepreload" href="js-214254/practice.js">
+<link rel="modulepreload" href="js-214254/recbox.js">
+<link rel="modulepreload" href="js-214254/search.js">
+<link rel="modulepreload" href="js-214254/charts.js">
 <link rel="modulepreload" href="../vendor/ts-fsrs.js">
-<link rel="modulepreload" href="js-091609/grammar.js">
+<link rel="modulepreload" href="js-214254/grammar.js">
 <link rel="modulepreload" href="firebase-config.js">
-<link rel="modulepreload" href="js-091609/art-more.js">
-<link rel="modulepreload" href="js-091609/art-talk.js">
-<link rel="modulepreload" href="js-091609/feedback.js">
-<link rel="modulepreload" href="js-091609/marking.js">
-<link rel="modulepreload" href="js-091609/sounds-like.js">
-<link rel="modulepreload" href="js-091609/hear.js">
-<link rel="modulepreload" href="js-091609/middle.js">
-<link rel="modulepreload" href="js-091609/host.js">
-<link rel="modulepreload" href="js-091609/tricky.js">
-<link rel="modulepreload" href="js-091609/hours.js">
-<link rel="modulepreload" href="js-091609/themes.js">
-<link rel="modulepreload" href="js-091609/ladder.js">
-<link rel="modulepreload" href="js-091609/onair.js">
-<link rel="modulepreload" href="js-091609/cast.js">
-<link rel="modulepreload" href="js-091609/talks.js">
-<link rel="modulepreload" href="js-091609/asked.js">
-<link rel="modulepreload" href="js-091609/stories.js">
-<link rel="modulepreload" href="js-091609/owl.js">
-<link rel="modulepreload" href="js-091609/mock.js">
-<link rel="modulepreload" href="js-091609/exam.js">
-<link rel="modulepreload" href="js-091609/ask.js">
-<link rel="modulepreload" href="js-091609/readsteps.js">
-<link rel="modulepreload" href="js-091609/papers.js">
-<link rel="modulepreload" href="js-091609/long.js">
-<link rel="modulepreload" href="js-091609/sets.js">
-<link rel="modulepreload" href="js-091609/write.js">
-<link rel="modulepreload" href="js-091609/recordings.js">
-<link rel="modulepreload" href="js-091609/about.js">
-<link rel="modulepreload" href="js-091609/aloud.js">
-<link rel="modulepreload" href="js-091609/opinion.js">
+<link rel="modulepreload" href="js-214254/art-more.js">
+<link rel="modulepreload" href="js-214254/art-talk.js">
+<link rel="modulepreload" href="js-214254/art-cards.js">
+<link rel="modulepreload" href="js-214254/art-sets.js">
+<link rel="modulepreload" href="js-214254/feedback.js">
+<link rel="modulepreload" href="js-214254/marking.js">
+<link rel="modulepreload" href="js-214254/sounds-like.js">
+<link rel="modulepreload" href="js-214254/hear.js">
+<link rel="modulepreload" href="js-214254/middle.js">
+<link rel="modulepreload" href="js-214254/host.js">
+<link rel="modulepreload" href="js-214254/tricky.js">
+<link rel="modulepreload" href="js-214254/hours.js">
+<link rel="modulepreload" href="js-214254/themes.js">
+<link rel="modulepreload" href="js-214254/ladder.js">
+<link rel="modulepreload" href="js-214254/firstear.js">
+<link rel="modulepreload" href="js-214254/examfr.js">
+<link rel="modulepreload" href="js-214254/repair.js">
+<link rel="modulepreload" href="js-214254/join.js">
+<link rel="modulepreload" href="js-214254/writeback.js">
+<link rel="modulepreload" href="js-214254/mytexts.js">
+<link rel="modulepreload" href="js-214254/cando.js">
+<link rel="modulepreload" href="js-214254/compare.js">
+<link rel="modulepreload" href="js-214254/typical.js">
+<link rel="modulepreload" href="js-214254/onair.js">
+<link rel="modulepreload" href="js-214254/cast.js">
+<link rel="modulepreload" href="js-214254/talks.js">
+<link rel="modulepreload" href="js-214254/asked.js">
+<link rel="modulepreload" href="js-214254/stories.js">
+<link rel="modulepreload" href="js-214254/owl.js">
+<link rel="modulepreload" href="js-214254/mock.js">
+<link rel="modulepreload" href="js-214254/exam.js">
+<link rel="modulepreload" href="js-214254/ask.js">
+<link rel="modulepreload" href="js-214254/readsteps.js">
+<link rel="modulepreload" href="js-214254/keys.js">
+<link rel="modulepreload" href="js-214254/papers.js">
+<link rel="modulepreload" href="js-214254/long.js">
+<link rel="modulepreload" href="js-214254/sets.js">
+<link rel="modulepreload" href="js-214254/order.js">
+<link rel="modulepreload" href="js-214254/write.js">
+<link rel="modulepreload" href="js-214254/ownwords.js">
+<link rel="modulepreload" href="js-214254/topickinds.js">
+<link rel="modulepreload" href="js-214254/copies.js">
+<link rel="modulepreload" href="js-214254/recordings.js">
+<link rel="modulepreload" href="js-214254/about.js">
+<link rel="modulepreload" href="js-214254/aloud.js">
+<link rel="modulepreload" href="js-214254/opinion.js">
+<link rel="modulepreload" href="js-214254/verbs.js">
+<link rel="modulepreload" href="js-214254/typing.js">
+<link rel="modulepreload" href="js-214254/verbforms.js">
 </head>
 <body>
 <header class="top">
@@ -97,6 +164,7 @@
   <a class="find" id="findBtn" href="#/search" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.2"/><path d="M15.2 15.2 20 20"/></svg></a>
 </header>
 <nav class="subs" id="subs" aria-label="Practice" hidden><a href="#/today">Path</a><a href="#/practice">Library</a><a href="#/feed">Feed</a><i></i></nav>
+<nav class="course" id="course" aria-label="Steps of the course" hidden></nav>
 <main id="view" tabindex="-1"><div class="boot" role="status"><i></i><i></i><i></i><i></i><i></i><p>Opening your lessons</p></div></main>
 <nav class="tabs" id="tabs">
   <a href="#/today" data-tab="today"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 11 12 4l8 7v9.500h-5.500V15h-5v5.500H4z"/></svg>Practice</a>
@@ -105,7 +173,6 @@
   <a href="#/settings" data-tab="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle pathLength="1" cx="12" cy="8" r="3.800"/><path pathLength="1" d="M4.500 20.500c.8-4 3.900-6 7.500-6s6.700 2 7.500 6"/></svg>Profile</a>
 </nav>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="seed.js?v=js-091609"></script>
-<script type="module" src="js-091609/app.js"></script>
+<script type="module" src="js-214254/app.js"></script>
 </body>
 </html>

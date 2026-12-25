@@ -1,0 +1,78 @@
+// Small UI helpers shared by app.js and the Version 2 screens.
+import { animateRender, moveTab } from './motion.js';
+import { pageCover } from './art.js';
+export const $ = s => document.querySelector(s);
+export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let cleanup = [];
+export const onLeave = fn => cleanup.push(fn);
+export function runCleanup() { cleanup.forEach(fn => { try { fn(); } catch { } }); cleanup = []; }
+
+export function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 2600); }
+export async function copy(text, msg = 'Copied. Paste it into your Claude chat.') {
+  try { await navigator.clipboard.writeText(text); toast(msg); }
+  catch { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast('Copied.'); }
+}
+// Screens where one lesson or talk fills the phone: the tab bar is hidden (see body.focus in look.css).
+const FOCUS = /^#\/(mockrun|(zero|middle|story|ladder|firstear|examfr|repair|join|writeback|reads|theme|long|recordings|write|typing|about|opinion|ask|talk|timed|build|lesson|scene|ear|pairs|firsttext|dictation|mockstart)\/.|(answer|missed|repeat|tricky)\b|sets\/\w+\/\d)/;
+// The addresses with their own place in the tabs. Path, Library and Feed stand side by side under Practice.
+export const ROOTS = { '#/today': 'today', '#/practice': 'today', '#/feed': 'today', '#/tests': 'tests', '#/progress': 'progress', '#/settings': 'settings' };
+const EXAM = /^#\/(mock\w*|timed|quicktest|exam|examfr|repair|join|writeback|mytexts|cando|placement|listening|reading|writing|write|questions|speaking|record|recordings|talk|theme|opinion|long|mistakes|fix)\b/;      // opened directly, these belong to Tests
+let courseBar = () => '';                                  // js/road.js knows the steps
+export const setCourse = fn => { courseBar = fn; };
+let here = '', from = '', small = false, root = '';       // the screen now, the one before it, whether the one now is a full-screen lesson, and the last main page
+export function render(title, html, { back = null, tab = null } = {}) {
+  document.querySelector('.fbar')?.remove(); document.body.classList.remove('hasbar');
+  $('#title').textContent = title;
+  const now = location.hash || '#/today', main = !back && ROOTS[now]; if (main) root = now;
+  const b = $('#backBtn'); b.hidden = !back; const focus = FOCUS.test(location.hash) || (location.hash === '#/quicktest' && document.body.dataset.mode === 'exam');
+  if (now !== here) { if (!small) from = here; here = now; small = focus; }
+  // Back: to the main page or the part you came from, otherwise to the list the screen belongs to.
+  const up = back && ROOTS[back] ? root || (EXAM.test(now) ? '#/tests' : back) : back, to = back && (ROOTS[from] || from.startsWith('#/unit/')) ? from : up;
+  b.onclick = () => { location.hash = to; };
+  document.body.classList.toggle('focus', focus); document.body.classList.toggle('sub', !!back); document.body.dataset.page = main ? now.slice(2) : back ? '' : tab || '';
+  const cb = $('#course'), steps0 = cb ? courseBar(now) : ''; if (cb) { if (cb.innerHTML !== steps0) cb.innerHTML = steps0; cb.hidden = !steps0; } document.body.classList.toggle('onstep', !!steps0);
+  const subs = $('#subs'); if (subs) subs.hidden = !(main && ROOTS[now] === 'today');
+  const pic = back && !focus && /^\s*<section class="lead">/.test(html) && pageCover(now); $('#view').innerHTML = pic ? `<div class="unitcover list">${pic}</div>${html}` : html;
+  const zb = $('#view .zbar'), steps = +zb?.getAttribute('aria-valuemax'); if (steps > 1 && steps < 25) zb.style.setProperty('--n', steps);      // the bar on top has one piece for each step
+  const lit = main || ROOTS[root] || (EXAM.test(now) ? 'tests' : tab === 'settings' ? 'settings' : 'today');
+  document.querySelectorAll('.tabs a').forEach(a => { const on = a.dataset.tab === lit; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  subs?.querySelectorAll('a').forEach(a => { const on = a.getAttribute('href') === now; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  window.scrollTo(0, 0);
+  moveTab(); animateRender($('#view'), { back: to || null });
+}
+// "Skip": every question outside a test can be passed. No mark, no mistake, and it is not asked again. SKIP goes under the question, onSkip(f) after render(); look.css hides it as soon as the answer bar is there.
+export const SKIP = '<button class="ghost skipq" id="skq">Skip</button>';
+export const onSkip = f => { const b = $('#skq'); if (b) b.onclick = f; };
+// The bar at the bottom after an answer: right (true), not (false) or neither (null: no tick, no cross), one reason, and the button that goes on. body = html, already safe.
+export function answerBar(ok, msg, body, next) {
+  const el = document.createElement('div'); el.className = 'fbar ' + (ok === null ? 'plain' : ok ? 'good' : 'badf'); el.setAttribute('role', 'status');
+  el.innerHTML = `<div class="in"><div class="msg">${msg}</div>${body ? `<div class="small fbit">${body}</div>` : ''}<div class="row"><button class="primary" id="next">${ok === null || ok ? 'Next' : 'Got it, next'}</button></div></div>`;
+  document.body.appendChild(el); document.body.classList.add('hasbar'); const b = el.querySelector('#next'); b.onclick = next; b.focus({ preventScroll: true });
+}
+// The bar must not hide the right answer (small phones): whatever page puts the bar there, the page moves up just enough. Pages that show more than that do it themselves before.
+if (window.MutationObserver) new window.MutationObserver(L => {
+  const bar = L.flatMap(m => [...m.addedNodes]).find(n => n.classList?.contains('fbar')); if (!bar) return;
+  const high = bar.offsetHeight + (parseFloat(window.getComputedStyle(bar).bottom) || 0);      // on some pages it stands on the tabs
+  document.body.style.setProperty('--fbar-h', high + 'px');      // look.css leaves this much room under the page
+  requestAnimationFrame(() => {
+    const r = bar.isConnected && [...document.querySelectorAll('#view .choice.right, #view .pairbtn.right')].at(-1); if (!r) return;
+    const by = r.getBoundingClientRect().bottom - (window.innerHeight - high - 14); if (by > 0) window.scrollBy({ top: by, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
+}).observe(document.body, { childList: true });
+// A date for people: "December 22", with the year only when it is not this one.
+// The French letters, for keyboards that don't show them. They go into the field with this id, at the cursor, and the keyboard stays open.
+const LETTERS = ['é', 'è', 'ê', 'à', 'ç', 'ô', 'î', 'ù', 'œ'], MARKS = ['â', 'û', 'É', 'À', '« ', ' »'];
+export const accentBar = (id, long = false) => `<div class="accents" role="group" aria-label="French letters">${[...LETTERS, ...(long ? MARKS : [])].map(c => `<button type="button" data-into="${id}" data-l="${c}" lang="fr">${c.trim()}</button>`).join('')}</div>`;
+document.addEventListener('pointerdown', e => { if (e.target.closest?.('[data-into]')) e.preventDefault(); });
+document.addEventListener('click', e => {
+  const b = e.target.closest?.('[data-into]'), f = b && document.getElementById(b.dataset.into); if (!f || f.disabled) return;
+  f.setRangeText(b.dataset.l, f.selectionStart, f.selectionEnd, 'end'); f.focus({ preventScroll: true }); f.dispatchEvent(new Event('input', { bubbles: true }));
+});
+export const niceDay = d => { const [y, m, n] = String(d || '').split('-').map(Number); return n ? new Date(y, m - 1, n).toLocaleDateString('en-CA', { month: 'long', day: 'numeric', ...(y === new Date().getFullYear() ? {} : { year: 'numeric' }) }) : String(d || ''); };
+export const fmtTime = s => { s = Math.max(0, Math.round(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+export const wc = t => (t.trim().match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu) || []).length;
+export const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+export const pick = a => a[Math.floor(Math.random() * a.length)];
+// French text the learner can tap for a meaning (see tap.js).
+export const fr = (s, tag = 'span', cls = '') => `<${tag} lang="fr" class="tapfr ${cls}">${esc(s)}</${tag}>`;
+export const block = (href, ico, name, sub, k = '') => `<a class="block" ${k ? `data-k="${k}"` : ''} href="${href}"><span class="ico">${ico}</span><span class="grow"><b>${esc(name)}</b><span class="small muted">${sub}</span></span>›</a>`;

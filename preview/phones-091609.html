@@ -1,4 +1,0 @@
-<!doctype html><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Phone sizes</title><style>body{margin:0;background:#777;display:flex;gap:10px;padding:8px;align-items:flex-start}iframe{border:0;background:#fff;flex:none}</style><script>
-const q = new URLSearchParams(location.search), size = (q.get('sizes') || '375x667,320x568,430x932').split(','), goes = (q.get('go') || '/today').split(','), go = goes[0], seed = q.get('q') || 's=20';
-addEventListener('DOMContentLoaded', () => { const next = i => { if (i >= Math.max(size.length, goes.length)) return; const [w, h] = (size[i] || size[size.length - 1]).split('x'), f = document.createElement('iframe'); f.width = w; f.height = h; f.title = 'Phone ' + size[i]; f.src = 't-091609.html?' + seed + '#' + (goes[i] || go); f.onload = () => setTimeout(() => next(i + 1), 300); document.body.append(f); }; next(0); });
-</script>

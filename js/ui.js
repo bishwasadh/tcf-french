@@ -49,6 +49,16 @@ export function answerBar(ok, msg, body, next) {
   el.innerHTML = `<div class="in"><div class="msg">${msg}</div>${body ? `<div class="small fbit">${body}</div>` : ''}<div class="row"><button class="primary" id="next">${ok === null || ok ? 'Next' : 'Got it, next'}</button></div></div>`;
   document.body.appendChild(el); document.body.classList.add('hasbar'); const b = el.querySelector('#next'); b.onclick = next; b.focus({ preventScroll: true });
 }
+// The bar must not hide the right answer (small phones): whatever page puts the bar there, the page moves up just enough. Pages that show more than that do it themselves before.
+if (window.MutationObserver) new window.MutationObserver(L => {
+  const bar = L.flatMap(m => [...m.addedNodes]).find(n => n.classList?.contains('fbar')); if (!bar) return;
+  const high = bar.offsetHeight + (parseFloat(window.getComputedStyle(bar).bottom) || 0);      // on some pages it stands on the tabs
+  document.body.style.setProperty('--fbar-h', high + 'px');      // look.css leaves this much room under the page
+  requestAnimationFrame(() => {
+    const r = bar.isConnected && [...document.querySelectorAll('#view .choice.right, #view .pairbtn.right')].at(-1); if (!r) return;
+    const by = r.getBoundingClientRect().bottom - (window.innerHeight - high - 14); if (by > 0) window.scrollBy({ top: by, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
+}).observe(document.body, { childList: true });
 // A date for people: "December 22", with the year only when it is not this one.
 // The French letters, for keyboards that don't show them. They go into the field with this id, at the cursor, and the keyboard stays open.
 const LETTERS = ['é', 'è', 'ê', 'à', 'ç', 'ô', 'î', 'ù', 'œ'], MARKS = ['â', 'û', 'É', 'À', '« ', ' »'];

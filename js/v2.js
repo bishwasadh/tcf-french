@@ -330,7 +330,7 @@ export function writingHelpHtml(taskId, best) {      // best: the title of the p
   const T = (C.v2['writing-templates']?.templates || []).filter(t => t.task === taskId).sort((a, b) => (b.title === best) - (a.title === best));
   return `<div class="note" id="tuvous" hidden></div><div class="note" id="owncopy" hidden></div>
     <div id="ltOut" style="margin-top:10px"></div>
-    ${T.length ? `<div class="card" style="margin-top:10px"><b>Templates & useful phrases</b>${T.map(t => `<details style="margin-top:8px"><summary>${esc(t.title)}${t.title === best ? '<span class="small muted"> fits this topic</span>' : ''}</summary>
+    ${T.length ? `<div class="card" style="margin-top:10px"><b>Templates & useful phrases</b>${T.map(t => `<details class="tpl"><summary>${esc(t.title)}${t.title === best ? '<span class="small muted"> fits this topic</span>' : ''}</summary>
       <ol class="small">${t.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
       <ul class="list">${t.phrases.map(([f, e]) => `<li class="spread"><span><span lang="fr" class="tapfr">${esc(f)}</span><div class="small muted">${esc(e)}</div></span><button class="ghost" data-ins="${esc(f)}" aria-label="Insert">＋</button></li>`).join('')}</ul>
       ${t.model ? `<details><summary class="small">Model text</summary><p lang="fr" class="tapfr small" style="white-space:pre-wrap">${esc(t.model)}</p></details>` : ''}</details>`).join('')}</div>` : ''}`;
