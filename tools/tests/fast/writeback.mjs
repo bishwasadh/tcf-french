@@ -1,4 +1,4 @@
-// Write it back: all 60 texts cut into sentences with their English, what the comparison says about a typed sentence, three texts to the end, the plan, the lists, the search.
+// Write it back: all 82 texts cut into sentences with their English, what the comparison says about a typed sentence, three texts to the end, the plan, the lists, the search.
 import fs from 'node:fs'; import path from 'node:path'; import { boot, state, ROOT } from './kit.mjs';
 const { sentences, partsOf, compare } = await import(path.join(ROOT, 'js/compare.js')); const T = JSON.parse(fs.readFileSync(ROOT + '/data/v2/writing-simple.json')).texts; let bad = 0;
 const ok = (x, what, more = '') => { if (!x) bad++; console.log(x ? 'ok ' : 'BAD', what, x ? '' : more); }, flat = s => String(s ?? '').replace(/[\s\u00a0]+/g, ' ').trim();
@@ -24,13 +24,14 @@ ok(Object.values(T).flatMap(sentences).every(s => compare(s.fr, s.fr).same && co
 
 // 3. On the page
 const st = state(41, { path: 'some' }); let p = await boot({ st }); const { $, $$ } = p;
-await p.go('#/writeback'); ok($$('#view .zrow').length === 60 && $('.startbtn').getAttribute('href') === '#/writeback/t1-1', 'the list has 60 texts and begins with the first message', $$('#view .zrow').length);
+await p.go('#/writeback'); ok($$('#view .zrow').length === 82 && $('.startbtn').getAttribute('href') === '#/writeback/t1-1', 'the list has 82 texts and begins with the first message', $$('#view .zrow').length);
 const part = async (id, P, at, how) => {
   const S = P[at], ask = S.filter(s => s.ask), t = flat(p.text()); ok(S.every(s => t.includes(flat(s.fr)) && t.includes(flat(s.en))) && $('.tapfr') && $('#nx'), `${id} part ${at + 1}: first you read it, with the English`, t.slice(0, 200)); $('#nx').click(); const Q = ask.slice(); let seen = 0;
   for (let i = 0; i < Q.length; i++) {
     const s = Q[i], v = how(s, i, i >= ask.length), q = flat(p.text()); if (!q.includes(flat(s.en)) || q.includes(flat(s.fr)) || !$('#ans') || $$('.accents button').length < 12) ok(false, `${id}: the English is there and the French is not`, q);
     if (i === 0) { $('#word').click(); $('#word').click(); ok(flat($('#hint').textContent) === flat(s.fr).split(' ').slice(0, 2).join(' ') + ' …', 'two words given', $('#hint').textContent); $('#check').click(); ok(!$('.fbar'), 'nothing typed, nothing checked'); }
     $('#ans').value = v; $('#check').click(); const b = flat($('.fbar')?.textContent), r = compare(v, s.fr); if (!b.includes(flat(s.fr)) || !b.includes(r.same ? 'Word for word' : r.order ? 'another order' : `${r.hits} of ${r.of} words`) || !!$('.fbar .wb-other') !== r.W.some(w => w.k === 'other') || /wrong|not quite/i.test(b)) ok(false, `${id}: the example stands beside "${v}"`, b);
+    { const c = $('.fbar').className; if (r.share < .6 ? c !== 'fbar plain' : i > 0 && c !== 'fbar good') ok(false, `${id}: a tick only when most words are there, never a cross: "${v}"`, c); }
     if ((r.share < .6 || (i === 0 && flat(s.fr).replace(/ [?!:]/g, '').split(' ').length < 4)) && i < ask.length) { Q.push(s); seen++; } $('#next').click();
   }
   ok($('.fin') && ask.every(s => flat(p.text()).includes(flat(s.fr))), `${id} part ${at + 1}: an end with all sentences, ${seen} came twice`, flat(p.text()).slice(0, 200)); return ask.length;
@@ -42,7 +43,7 @@ await p.go('#/writeback/t1-1'); await p.until('#nx'); await part('t1-1', P, 1, (
 { const was = z('t1-1').of; $('#again').click(); await part('t1-1', P, 1, s => s.fr); ok(z('t1-1').of === was && z('t1-1').p === 2, 'a part done again does not count twice', JSON.stringify(z('t1-1'))); }
 P = parts('t2-6'); await p.go('#/writeback/t2-6'); await p.until('#nx'); for (let k = 0; k < P.length; k++) { await part('t2-6', P, k, s => s.fr.split(' ').slice(1).join(' ')); if (k < P.length - 1) $('#go').click(); } ok(z('t2-6').p === P.length, 'a long text in ' + P.length + ' parts, one after the other');
 await p.go('#/writeback/t1-3'); await p.until('#nx'); $('#nx').click(); $('#ans').value = 'Je suis 30 ans et j’ai faim.'; $('#check').click(); ok(/J['’]ai 30 ans/.test(flat($('.fbar .fb-fix b')?.textContent)), 'a sure mistake is named', flat($('.fbar').textContent));
-await p.go('#/writeback'); ok(/2 of 60 texts done/.test(p.text()), 'two of 60 done'); ok(!p.errs.length, 'no errors', p.errs[0]);
+await p.go('#/writeback'); ok(/2 of 82 texts done/.test(p.text()), 'two of 82 done'); ok(!p.errs.length, 'no errors', p.errs[0]);
 
 // 4. The ways there
 await p.go('#/writing/t1/t1-5'); await p.until('.wbto'); ok($('.wbto').getAttribute('href') === '#/writeback/t1-5', 'a way there under the simple example');

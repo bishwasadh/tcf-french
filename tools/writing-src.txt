@@ -707,3 +707,256 @@ Je reconnais pourtant que c'est parfois difficile. Quand on tombe malade ou que 
 En fin de compte, l'important n'est pas le nombre de personnes, mais la curiosité avec laquelle on voyage.
 look: En fin de compte | "In the end"
 look: la curiosité avec laquelle on voyage | "The curiosity with which we travel"
+
+## t1-21 | Vous cherchez quelqu'un pour faire du sport avec vous. Écrivez une annonce pour le tableau du centre communautaire : le sport, votre niveau, les jours. | You're looking for somebody to do sport with. Write a note for the board of the community centre: the sport, your level, the days.
+title: A partner for sport
+plan: Say which sport and who you are ; Give your level ; Say when and where ; Say how to answer you
+Cherche partenaire de badminton
+Bonjour ! Je m'appelle Lina, j'ai trente-deux ans et je viens d'arriver dans le quartier. J'aimerais jouer au badminton une ou deux fois par semaine.
+Je ne suis pas une championne : j'ai joué pendant trois ans à l'école, puis j'ai arrêté. Je cherche donc quelqu'un qui veut surtout bouger, rire et faire des progrès.
+Le gymnase du centre est libre le mardi et le jeudi, de dix-neuf heures à vingt et une heures. J'ai deux raquettes, alors vous n'avez besoin de rien.
+Si cela vous intéresse, laissez votre numéro à l'accueil.
+À bientôt sur le terrain !
+Lina
+look: je viens d'arriver | "I have just arrived"
+look: Si cela vous intéresse | "If you are interested"
+
+## t1-22 | Votre cours de français finit la semaine prochaine. Écrivez à toute la classe pour proposer un repas dehors : le lieu, l'heure et ce que chacun apporte. | Your French class ends next week. Write to the whole class and suggest a meal outdoors: the place, the time, what everyone brings.
+title: A meal in the park
+plan: Say why you are writing ; Give the day, the time and the place ; Say who brings what ; Ask for an answer
+Bonjour tout le monde,
+Notre cours se termine jeudi prochain et je trouve dommage de nous quitter sans fêter ça. Je vous propose donc un pique-nique au parc du Moulin, samedi midi.
+Rendez-vous à onze heures trente, près du terrain de jeux. Il y a des tables, de l'ombre et même une fontaine. Chacun pourrait apporter un plat de son pays, assez pour trois ou quatre personnes. De mon côté, je m'occupe des assiettes, des verres et du jus.
+Vos enfants sont les bienvenus. S'il pleut, nous irons dans la salle du centre.
+Dites-moi d'ici mercredi si vous venez et ce que vous préparez.
+Au plaisir de manger avec vous !
+Karim
+look: je trouve dommage de… | "I think it's a pity to…"
+look: d'ici mercredi | "By Wednesday"
+
+## t1-23 | Vous cherchez un appartement pour un an. Écrivez à une agence : présentez-vous, dites ce que vous cherchez et posez des questions. | You're looking for an apartment for one year. Write to an agency: introduce yourself, say what you need, ask questions.
+title: Looking for an apartment
+plan: Say who you are and why you write ; Describe what you need ; Ask two or three questions ; Say how to reach you
+Bonjour,
+Je m'appelle Thomas Weber et je commencerai un nouveau travail à Ottawa le premier mars. Je cherche donc un appartement pour un an, à partir de la mi-février.
+Nous sommes deux adultes et un enfant de quatre ans. Il nous faudrait deux chambres, si possible près d'une école et d'un arrêt d'autobus. Notre budget est de 1 700 $ par mois, chauffage compris. Nous n'avons pas d'animaux.
+Avez-vous un logement qui nous conviendrait ? Quels documents faut-il préparer ? Enfin, serait-il possible de faire une visite en vidéo, puisque nous habitons encore à Halifax ?
+Vous pouvez me joindre par courriel à toute heure.
+Je vous remercie d'avance.
+Thomas Weber
+look: Il nous faudrait… | "We would need…": more polite than « nous voulons »
+look: serait-il possible de… ? | A formal way to ask for something
+
+## t1-24 | Vous organisez une réunion pour vingt personnes. Écrivez au centre communautaire pour réserver une salle : dites ce qu'il vous faut et posez des questions. | You're organizing a meeting for twenty people. Write to the community centre to book a room: say what you need and ask questions.
+title: A room for a meeting
+plan: Say who you are and what you want to book ; Give the date and the time ; Say how many you are and what you need ; Ask about the price and the rules
+Madame, Monsieur,
+Je suis responsable d'un petit groupe de parents et j'aimerais réserver une salle dans votre centre pour notre prochaine réunion. Elle aura lieu le mercredi 12 mai, de dix-huit heures à vingt heures trente.
+Nous serons une vingtaine. Nous aurions besoin de tables, de chaises et d'un écran pour montrer des photos. Comme plusieurs parents viendront avec un bébé, une salle au rez-de-chaussée serait idéale.
+Pourriez-vous me dire combien coûte la location et s'il est permis d'apporter du café ? Y a-t-il aussi des places de stationnement gratuites ?
+Merci de me répondre avant vendredi, si possible.
+Cordialement,
+Sofia Moreno
+look: Elle aura lieu le… | "It will take place on…"
+look: Nous serons une vingtaine | "There will be about twenty of us"
+
+## t1-25 | Votre quartier organise un concours du plus beau balcon. Écrivez à vos voisins pour leur expliquer le concours et leur donner envie de participer. | Your neighbourhood holds a contest for the most beautiful balcony. Explain it to your neighbours and make them want to take part.
+title: A contest in the street
+plan: Announce the contest ; Explain the rules ; Say what one can win ; Invite them to take part
+Chers voisins,
+Cet été, notre rue va changer de couleur ! Nous organisons un concours du plus beau balcon, et tout le monde peut y participer, même avec trois pots de fleurs.
+Les règles sont simples : inscrivez-vous avant le 31 mai, décorez votre balcon ou votre fenêtre, puis envoyez-nous une photo. Un petit groupe passera le dernier samedi de juin pour choisir les trois gagnants.
+Le premier prix est un souper pour deux au restaurant du coin. Et si vous n'avez jamais planté une fleur de votre vie, venez nous voir dimanche : monsieur Girard donnera des plantes et des conseils.
+Alors, qui commence ? À bientôt !
+Nadia, du numéro 27
+look: tout le monde peut y participer | "Everybody can take part in it"
+look: si vous n'avez jamais planté… | "If you have never planted…"
+
+## t1-26 | Vous allez passer deux nuits à l'hôtel avec votre famille. Écrivez à l'hôtel pour réserver : donnez les détails utiles et posez des questions. | You'll spend two nights at a hotel with your family. Write to the hotel to book: give the details they need and ask questions.
+title: Two nights at the hotel
+plan: Say what you want to book and when ; Say who is coming and which room you like ; Say when you arrive ; Ask your questions
+Bonjour,
+Je souhaite réserver une chambre dans votre hôtel pour deux nuits, du vendredi 9 au dimanche 11 avril.
+Nous serons quatre : deux adultes et deux enfants de six et neuf ans. Une chambre avec deux grands lits nous conviendrait parfaitement. Nous préférons un étage élevé, car nous avons le sommeil léger.
+Nous arriverons en train vers vingt-deux heures. La réception sera-t-elle encore ouverte ? J'aimerais aussi savoir si le déjeuner est compris et si les enfants peuvent aller à la piscine le matin.
+Pourriez-vous me confirmer le prix total par courriel ?
+Merci d'avance et à bientôt,
+Julien Morel
+look: le déjeuner | In Canada this is breakfast, in France it is lunch
+look: nous conviendrait parfaitement | "Would suit us perfectly"
+
+## t2-21 | Vous avez suivi une formation avec votre entreprise. Racontez-la dans le journal de l'entreprise : ce que vous avez fait, ce que vous avez appris et ce que vous en pensez. | You took a training course with your company. Tell about it in the company's newsletter: what you did, what you learned, what you think of it.
+title: A training day at work
+plan: Say when, who and which course ; Tell what you did ; Say what was hard or funny ; Say what you think of it
+Une journée pour apprendre à sauver une vie
+Mardi dernier, douze employés de notre magasin ont suivi une formation en premiers soins. Je l'avoue, j'y allais sans enthousiasme : je m'attendais à écouter quelqu'un parler pendant des heures.
+C'était tout le contraire ! Après une courte présentation, l'infirmière nous a fait pratiquer tous les gestes. Nous avons appris à aider une personne qui s'étouffe, à arrêter le sang et à appeler les secours avec calme.
+L'après-midi, nous avons joué de petites scènes. Mon collègue Hugo, qui faisait le malade, était si drôle que nous avons ri aux larmes.
+Je suis sorti de cette journée fatigué, mais fier. Je me sens maintenant capable d'agir au lieu de regarder. À mon avis, chaque entreprise devrait offrir une telle formation à ses employés.
+look: je m'attendais à… | "I expected to…"
+look: au lieu de regarder | "Instead of watching"
+
+## t2-22 | Vous êtes arrivé(e) dans un nouveau pays. Racontez dans un blogue vos premières heures là-bas : l'arrivée, vos surprises, vos sentiments. | You arrived in a new country. Tell in a blog about your first hours there: the arrival, your surprises, your feelings.
+title: The day you arrived
+plan: The moment you land ; The people you meet ; What surprises you ; How you feel in the evening
+Mes douze premières heures au Canada
+Quand l'avion a touché le sol, j'ai regardé par la fenêtre : tout était blanc. Je n'avais jamais vu de neige de ma vie, et il y en avait partout.
+À l'aéroport, l'agente m'a posé quelques questions, puis elle m'a dit : « Bienvenue chez vous ! » Ces trois mots m'ont presque fait pleurer. Dehors, mon cousin m'attendait avec un manteau, des bottes et un café.
+Ce qui m'a le plus étonnée, c'est le silence. Dans ma ville, il y a du bruit jour et nuit. Ici, la rue dormait déjà à vingt heures.
+Ce soir-là, je n'ai pas fermé l'œil. J'étais épuisée, heureuse et inquiète à la fois. Mais le lendemain matin, une voisine m'a saluée en souriant, et j'ai su que tout irait bien.
+look: Ce qui m'a le plus étonnée, c'est… | "What surprised me most is…"
+look: je n'ai pas fermé l'œil | "I didn't sleep at all"
+
+## t2-23 | Vous avez participé à une journée de nettoyage dans votre ville. Racontez cette journée et dites aux lecteurs pourquoi ils devraient essayer. | You took part in a cleaning day in your city. Tell about the day and say why the readers should try it.
+title: A cleaning day in the city
+plan: What you did and why it was new ; The people and the work ; What touched you ; Why the readers should come
+Un samedi, des gants et quarante sacs
+Samedi dernier, j'ai fait une chose que je n'avais jamais faite : j'ai ramassé les déchets des autres. Et je recommencerai !
+Nous étions une soixantaine au bord de la rivière. La ville nous a donné des gants, des sacs et une carte. Mon équipe devait nettoyer le petit bois derrière l'école. En trois heures, nous avons trouvé des bouteilles, un vieux vélo et même un fauteuil ! À midi, il y avait quarante sacs sur le trottoir.
+Ce qui m'a frappé, c'est la joie. Des gens qui ne se disent jamais bonjour ont travaillé, parlé et mangé ensemble.
+Pourquoi essayer ? Parce qu'on ne jette plus rien par terre après une journée comme celle-là. La prochaine aura lieu en octobre. Venez, les gants sont gratuits !
+look: Nous étions une soixantaine | "There were about sixty of us"
+look: une journée comme celle-là | "A day like that one"
+
+## t2-24 | Vous vous êtes occupé(e) d'une personne âgée chez elle. Racontez cette expérience dans un blogue : ce que vous faisiez, ce qui était difficile et ce que vous avez appris. | You looked after an older person at their home. Tell about it in a blog: what you used to do, what was hard, what you learned.
+title: Helping an older person
+plan: Who the person is ; What you used to do together ; What was difficult ; What you learned
+Les mardis avec madame Fortin
+Pendant un an, j'ai passé tous mes mardis après-midi chez madame Fortin, quatre-vingt-huit ans, qui vivait seule au troisième étage.
+Au départ, je devais seulement faire ses courses et préparer un repas. Très vite, j'ai compris qu'elle avait surtout besoin de parler. Alors, nous buvions un thé, et elle me racontait la ferme de son enfance et les hivers sans électricité.
+Tout n'était pas facile. Certains jours, elle oubliait mon nom ou refusait de manger. Il fallait de la patience et beaucoup de douceur.
+Cette année-là m'a changée. J'ai appris à marcher lentement et à écouter sans regarder l'heure. Si vous avez deux heures libres par semaine, allez voir un voisin âgé. Vous croirez donner, mais c'est vous qui recevrez.
+look: Il fallait de la patience | "It took patience"
+look: c'est vous qui recevrez | "You are the one who will receive"
+
+## t2-25 | Vous aimez une émission de télévision ou une série. Présentez-la dans un blogue : racontez de quoi elle parle, ce qui vous plaît et à qui vous la conseillez. | You like a TV programme or a series. Present it in a blog: say what it is about, what you like, and who should watch it.
+title: A programme you like
+plan: Name it and say when you watch it ; Say how it works ; Tell one moment from it ; Say why you like it and who it is for
+Le rendez-vous du dimanche soir
+Chaque dimanche à vingt heures, plus personne ne me téléphone : mes amis savent que je regarde « Un plat, un pays » !
+Le principe est simple. Une cuisinière part dans un village avec une seule valise. Elle habite une semaine chez une famille et apprend à préparer le plat de la région. Dans le dernier épisode, elle s'est perdue en montagne en cherchant des champignons, et c'est une fillette de huit ans qui l'a ramenée !
+Ce que j'apprécie, c'est qu'on voit la vraie vie : les disputes, les fous rires, les repas brûlés.
+Je la conseille à ceux qui aiment voyager sans quitter leur salon, et aux familles, car les enfants l'adorent. Un seul défaut : elle donne très faim. Préparez quelque chose à manger !
+look: Ce que j'apprécie, c'est… | "What I like is…"
+look: sans quitter leur salon | "Without leaving their living room"
+
+## t2-26 | Un livre vous a beaucoup plu. Parlez-en sur un site de lecteurs : racontez un peu l'histoire, dites ce que vous avez aimé et à qui vous le conseillez. | You liked a book a lot. Talk about it on a site for readers: tell a little of the story, say what you liked and who should read it.
+title: A book you loved
+plan: Name the book and your first feeling ; Tell the story, but not the end ; Say what you liked ; Say who should read it
+Un livre que j'ai lu debout dans l'autobus
+Je ne lis pas beaucoup, je l'avoue. Pourtant, « Le Grenier de Rose » m'a fait manquer mon arrêt deux fois cette semaine !
+Le roman raconte l'histoire de Rose, une enseignante à la retraite qui achète une vieille maison au bord de la mer. Dans le grenier, elle découvre des lettres écrites il y a soixante ans par une jeune femme disparue. Peu à peu, elle cherche à comprendre ce qui s'est passé. Rassurez-vous, je ne dirai pas la fin !
+J'ai aimé les phrases courtes, l'humour des voisins et surtout le courage de Rose, qui recommence sa vie à soixante-cinq ans.
+Je le recommande à ceux qui croient ne pas aimer lire et aux personnes qui apprennent le français : les chapitres font à peine cinq pages. Bonne lecture !
+look: m'a fait manquer mon arrêt | "Made me miss my stop"
+look: à peine cinq pages | "Barely five pages"
+
+## t3-21 | Document 1 : « Avec la consultation par vidéo, on voit un médecin en dix minutes, sans quitter sa maison. C'est une chance pour les malades. » Document 2 : « Un écran ne remplace pas un examen. À distance, le médecin peut ne pas voir une maladie grave. » Présentez les deux points de vue, puis donnez votre opinion. | Seeing a doctor by video: fast and easy vs a screen can't replace an exam. Present both, then your opinion.
+title: The doctor on a screen
+plan: The question ; What each document says ; Your opinion, with an example ; When video is not enough ; Conclusion
+Consulter un médecin sans sortir de chez soi : progrès ou danger ?
+Le premier document y voit une chance, car le patient obtient une réponse rapide sans se déplacer. Le second rappelle qu'un médecin a besoin de toucher, d'écouter et d'observer, et qu'il risque de ne pas voir une maladie grave à travers un écran.
+Pour ma part, je suis favorable à ces consultations, à condition de bien les utiliser. L'hiver dernier, mon fils avait une simple allergie. En un quart d'heure, une médecin a regardé sa peau à la caméra et a envoyé l'ordonnance à la pharmacie. Nous avons évité quatre heures dans une salle d'attente pleine de gens qui toussaient. De plus, dans les villages sans médecin, c'est parfois la seule solution.
+En revanche, si la douleur est forte ou si elle dure, il faut être examiné sur place.
+En somme, la vidéo ne doit pas remplacer le cabinet, mais ouvrir une porte de plus.
+look: à condition de bien les utiliser | "As long as they are used well"
+look: En somme | "In short"
+
+## t3-22 | Document 1 : « Sans diplôme, beaucoup de portes restent fermées. Les études sont la meilleure façon de réussir sa vie. » Document 2 : « Beaucoup de patrons n'ont jamais fini l'école. L'expérience et la volonté comptent plus qu'un papier. » Présentez les deux points de vue, puis donnez votre opinion. | Success: you need a diploma vs experience and will count more. Present both, then your opinion.
+title: Success without a diploma
+plan: The question ; What each document says ; Jobs that need a diploma ; An example without one ; Conclusion
+Faut-il un diplôme pour réussir ?
+D'après le premier texte, les études ouvrent des portes qui, sans elles, restent fermées. L'auteur du second pense au contraire que l'expérience et la volonté ont plus de valeur, et il cite des patrons qui ont quitté l'école très tôt.
+Selon moi, tout dépend du métier. Personne ne voudrait être opéré par quelqu'un qui a seulement « beaucoup de volonté » ! Un médecin ou une ingénieure a besoin d'une formation solide, et le diplôme prouve que cette personne l'a reçue.
+Cependant, je connais aussi une autre réussite. Ma cousine a commencé à vendre des gâteaux à dix-neuf ans, sans aucun diplôme. Aujourd'hui, elle dirige deux boulangeries et emploie quinze personnes. Elle a appris chaque jour, avec ses clients et avec ses erreurs.
+C'est pourquoi je dirais qu'un diplôme est un bon départ, mais jamais une garantie. Réussir, c'est surtout continuer à apprendre, à l'école ou ailleurs.
+look: D'après le premier texte | "According to the first text"
+look: C'est pourquoi | "That is why"
+
+## t3-23 | Document 1 : « Sur Internet, on apprend une langue quand on veut, à son rythme et presque gratuitement. L'école n'est plus nécessaire. » Document 2 : « Une langue s'apprend avec des personnes. Seul devant un écran, on n'ose pas parler et on abandonne vite. » Présentez les deux points de vue, puis donnez votre opinion. | Learning a language online: free and at your own speed vs you need real people. Present both, then your opinion.
+title: Learning a language online
+plan: The question ; What each document says ; What worked online ; What only a class gives ; Your advice
+Apprendre une langue en ligne : est-ce suffisant ?
+Les uns soulignent la liberté et le prix : chacun avance à son rythme, à l'heure qui lui convient. Les autres répondent qu'une langue vit entre des personnes et que, seul devant son écran, l'élève se décourage et n'ose pas parler.
+J'étudie l'espagnol depuis deux ans et j'ai essayé les deux méthodes. En ligne, j'ai appris des centaines de mots, souvent dans le métro. Je pouvais réécouter une phrase dix fois sans déranger personne. Mais le jour où un touriste mexicain m'a demandé son chemin, je suis restée muette !
+C'est dans un cours du soir que j'ai vraiment commencé à parler. Le groupe m'a donné du courage, et la professeure corrigeait des erreurs que je n'entendais pas.
+À mon avis, il faut donc combiner les deux : l'écran pour le vocabulaire et l'oreille, les rencontres pour la parole.
+look: à l'heure qui lui convient | "At the time that suits them"
+look: je suis restée muette | "I couldn't say a word"
+
+## t3-24 | Document 1 : « Partager ses photos et ses nouvelles en ligne, c'est garder un lien avec ses proches, même loin. » Document 2 : « Ce qu'on publie ne nous appartient plus. Il vaut mieux garder sa vie privée pour soi. » Présentez les deux points de vue, puis donnez votre opinion. | Sharing your life online: it keeps you close to your family vs keep your private life to yourself. Present both, then your opinion.
+title: Your life online
+plan: The question ; What each document says ; Why you share a little ; Your limits, with reasons ; Conclusion
+Faut-il raconter sa vie en ligne ?
+Le premier document insiste sur le lien : quelques photos suffisent pour rester proche de ceux qui vivent loin. Le second nous met en garde, car une image publiée peut circuler partout, et pour toujours.
+Je comprends l'envie de partager. Ma sœur habite en Australie, et sans ses photos, je n'aurais pas vu grandir mes neveux. Je crois pourtant qu'il faut fixer des limites claires.
+Avant tout, je ne montre jamais les enfants de mes amis sans leur accord. Ensuite, j'attends d'être rentré de vacances pour publier mes photos, car un de mes voisins a été cambriolé pendant son absence. Enfin, un employeur peut retrouver, dix ans plus tard, une photo ridicule.
+À mes yeux, la bonne question est donc : « Est-ce que je montrerais cette photo à un inconnu dans la rue ? » Si la réponse est non, un petit groupe fermé suffit.
+look: sans leur accord | "Without their permission"
+look: À mes yeux | "In my view"
+
+## t3-25 | Document 1 : « Il faut interdire les objets en plastique qu'on utilise une seule fois : ils salissent les rivières et les mers. » Document 2 : « Le plastique est léger, propre et bon marché. Il vaut mieux le recycler que l'interdire. » Présentez les deux points de vue, puis donnez votre opinion. | Plastic you use once: ban it vs recycle it. Present both, then your opinion.
+title: Life without plastic
+plan: The question ; What each document says ; Your opinion, with an example ; Where plastic is still needed ; Conclusion
+Interdire le plastique ou mieux le recycler ?
+Le premier auteur demande l'interdiction des objets jetables, qui polluent les rivières et les mers. Le second rappelle les avantages du plastique, léger et peu coûteux, et préfère le recyclage.
+Malheureusement, le recyclage ne suffit pas. Nous le faisons depuis des années, et une grande partie du plastique finit quand même à la poubelle. Je soutiens donc l'interdiction des objets qu'on utilise cinq minutes, comme les pailles et les sacs.
+D'ailleurs, on s'habitue vite. Quand mon épicerie a supprimé les sacs, je me suis plaint pendant une semaine. Aujourd'hui, j'ai toujours un sac en tissu dans ma poche, et je n'y pense même plus.
+Il faut toutefois rester raisonnable : dans un hôpital, le plastique protège les malades. Interdisons ce qui est inutile, gardons ce qui est nécessaire, et demandons aux entreprises de proposer autre chose à un prix juste.
+look: ne suffit pas | "Is not enough"
+look: je n'y pense même plus | "I don't even think about it any more"
+
+## t3-26 | Document 1 : « Un étudiant qui habite chez une personne âgée paie peu et lui tient compagnie : tout le monde y gagne. » Document 2 : « Vivre avec quelqu'un qui a soixante ans de plus, c'est difficile : les heures, le bruit et les habitudes sont trop différents. » Présentez les deux points de vue, puis donnez votre opinion. | A student who lives with an older person: good for both vs their habits are too different. Present both, then your opinion.
+title: Young and old in one home
+plan: The question ; What each document says ; Your own experience ; The rules that help ; Conclusion
+Un étudiant chez une personne âgée : bonne idée ?
+Selon le premier document, chacun en profite : le jeune paie moins cher, la personne âgée n'est plus seule. Le second doute que l'on puisse partager un toit quand les habitudes sont si différentes.
+Ce doute est compréhensible, mais mon expérience me fait penser le contraire. Pendant mes études, j'ai loué une chambre chez monsieur Lavoie, un ancien facteur de quatre-vingts ans. Je payais la moitié du prix habituel. En échange, je sortais les poubelles et nous soupions ensemble trois soirs par semaine.
+Bien sûr, il a fallu fixer des règles dès le premier jour : pas de musique après vingt-deux heures, et chacun son étagère dans le réfrigérateur. Ensuite, tout s'est bien passé. Il m'a appris à jouer aux échecs ; je lui ai montré comment appeler ses petits-enfants en vidéo.
+Dans une ville où les loyers montent, je trouve cette solution à la fois simple et humaine.
+look: En échange | "In return"
+look: à la fois simple et humaine | "Both simple and human"
+
+## t3-27 | Document 1 : « Le journal en papier va disparaître, et c'est normal : en ligne, les nouvelles sont plus rapides et souvent gratuites. » Document 2 : « On lit mieux sur papier, et un vrai journal prend le temps de vérifier. » Présentez les deux points de vue, puis donnez votre opinion. | The paper newspaper: it will disappear, online is faster vs we read better on paper. Present both, then your opinion.
+title: Newspapers on paper
+plan: The question ; What each document says ; How you read the news ; What really counts ; Conclusion
+La fin du journal en papier ?
+Pour les uns, cette fin est logique : les nouvelles en ligne arrivent plus vite et ne coûtent presque rien. Pour les autres, le papier reste précieux, car on le lit avec plus d'attention et les articles y sont mieux vérifiés.
+Pour ma part, je lis presque tout sur mon téléphone. Pourtant, je remarque que je regarde seulement les titres et que j'oublie presque tout. Quand je lis le journal du samedi chez mes parents, au contraire, je découvre des sujets que je n'aurais jamais choisis, et nous en discutons à table.
+Cependant, le vrai problème n'est pas le papier, mais le travail des journalistes. Sur papier ou sur écran, une bonne enquête coûte cher. Si personne ne paie, qui vérifiera les faits ?
+J'accepterais donc que le papier disparaisse, pourvu que nous soyons prêts à payer un peu pour une information sérieuse.
+look: au contraire | "On the contrary"
+look: pourvu que nous soyons prêts à… | "As long as we are ready to…"
+
+## t3-28 | Document 1 : « La télévision est mauvaise pour les enfants : ils bougent moins, lisent moins et dorment mal. » Document 2 : « Une bonne émission ouvre l'esprit d'un enfant et lui apprend des mots nouveaux. » Présentez les deux points de vue, puis donnez votre opinion. | Children and television: they move and sleep less vs a good programme teaches them a lot. Present both, then your opinion.
+title: Children and television
+plan: The question ; What each document says ; What you see at home ; Your rules ; Conclusion
+La télévision, amie ou ennemie des enfants ?
+Le premier document accuse la télévision de remplacer le jeu, la lecture et le sommeil. Le second la défend : bien choisie, une émission apprend des mots et donne le goût d'apprendre.
+Comme souvent, la vérité se trouve entre les deux. Ma fille de cinq ans connaît le nom de vingt dinosaures grâce à un dessin animé ! En revanche, lorsqu'elle regarde un écran plus d'une heure, elle devient nerveuse et s'endort difficilement.
+À la maison, nous avons donc trois règles : pas d'écran pendant les repas, jamais plus de quarante-cinq minutes par jour, et surtout, nous regardons avec elle. De cette manière, elle pose des questions et la télévision devient un moment partagé.
+À mon sens, le danger vient moins de l'appareil que des adultes qui l'utilisent comme une gardienne. Il ne faut pas jeter la télévision, mais apprendre à l'éteindre.
+look: grâce à un dessin animé | "Thanks to a cartoon"
+look: De cette manière | "In this way"
+
+## t3-29 | Document 1 : « Chacun peut agir pour le climat : manger moins de viande, marcher, éteindre les lumières. » Document 2 : « Les petits gestes ne changent presque rien. Les gouvernements et les grandes entreprises doivent agir. » Présentez les deux points de vue, puis donnez votre opinion. | Who must act for the climate: each of us, with small things vs governments and big companies. Present both, then your opinion.
+title: Who must save the climate
+plan: The question ; What each document says ; Which side you are closer to ; Why small things still count ; Conclusion
+Climat : qui doit agir en premier ?
+Dans le premier texte, la réponse est : chacun d'entre nous, avec de petits gestes tous les jours. Le second pense que ces gestes ne suffisent pas et demande des décisions aux gouvernements et aux grandes entreprises.
+Je me sens plus proche du second point de vue. J'aimerais bien laisser ma voiture au garage, mais il n'y a qu'un autobus par heure dans mon quartier. Tant que la ville n'en ajoute pas, mes bonnes intentions ne servent à rien. Seules de grandes décisions peuvent changer les transports, le chauffage ou les usines.
+Pourtant, je n'abandonne pas les petits gestes, car ils montrent aux élus ce que nous voulons. Dans ma rue, trois familles ont commencé à composter ; un an plus tard, la ville a donné des bacs à tout le monde.
+Autrement dit, les deux avancent ensemble : les citoyens donnent l'exemple, les gouvernements donnent les moyens.
+look: Tant que la ville n'en ajoute pas | "As long as the city doesn't add any"
+look: Autrement dit | "In other words"
+
+## t3-30 | Document 1 : « Les centrales nucléaires produisent beaucoup d'électricité sans réchauffer la planète. Il faut en construire plus. » Document 2 : « Un accident serait terrible, et les déchets restent dangereux pendant des milliers d'années. Choisissons le vent, l'eau et le soleil. » Présentez les deux points de vue, puis donnez votre opinion. | Nuclear power: a lot of electricity without warming the planet vs accidents and waste. Present both, then your opinion.
+title: Nuclear power
+plan: The question ; What each document says ; Why the choice is hard ; What you would do ; Conclusion
+L'énergie nucléaire a-t-elle un avenir ?
+Le premier document la défend, parce qu'elle fournit beaucoup d'électricité sans réchauffer le climat. Le second souligne ses dangers, l'accident et les déchets, et lui préfère le vent, l'eau et le soleil.
+Je ne suis pas spécialiste, mais la question nous concerne tous. Nous voulons des voitures électriques, des maisons chaudes et des téléphones toujours chargés : cette énergie doit bien venir de quelque part. Or, le soleil se couche et le vent s'arrête parfois.
+C'est pourquoi je garderais les centrales qui fonctionnent bien, avec des contrôles très stricts. Par contre, je n'en construirais pas de nouvelles avant d'avoir trouvé une vraie solution pour les déchets. Les laisser à nos petits-enfants ne me semble pas juste.
+En attendant, la meilleure énergie est celle qu'on ne dépense pas : commençons par mieux isoler nos maisons.
+look: Or, le soleil se couche… | « Or » brings in a fact that changes the picture: "and yet"
+look: En attendant | "In the meantime"

@@ -1,5 +1,5 @@
 // Write it back (#/writeback): read a short text, then see only its English and write the French again, sentence by sentence.
-// The texts are the 60 simple examples of the writing topics (data/v2/writing-simple.json, source tools/writing-simple-src.txt), in parts of four to seven sentences.
+// The texts are the 82 simple examples of the writing topics (data/v2/writing-simple.json, source tools/writing-simple-src.txt), in parts of four to seven sentences.
 // There is more than one right way to say a thing, so nothing is called wrong: the example is shown beside your sentence and the words that differ are marked.
 // Only what is surely a mistake is named (ownMistakes in marking.js). Sentences that were far off come once more at the end of the part.
 // Progress is kept in state.zero under wb-<topic>: { date, right, of, p: parts done, ps: parts in all }. All of it is read and written, nothing has to be heard.
@@ -77,7 +77,7 @@ function write(p, title, P, at, opt) {
       over = true; f.disabled = true; view().querySelectorAll('.navrow button,.accents button').forEach(b => { b.disabled = true; });
       const r = compare(v, s.fr, spelled), own = r.same ? [] : sure(v, s.fr), fine = r.share >= .6 && given <= M.length / 2; if (!again) { hits += r.hits; of += r.of; } res.set(s, { v, r }); if (!fine && !again) Q.push({ s, again: true });
       ding(r.share >= .6); bump('drills'); save(); const W = new Set(r.W.map(w => w.k));
-      answerBar(true, r.same ? 'Word for word the same' : r.order ? 'Right, in another order' : `${r.hits} of ${r.of} words like the example`,
+      answerBar(fine ? true : null, r.same ? 'Word for word the same' : r.order ? 'Right, in another order' : `${r.hits} of ${r.of} words like the example`,
         `${r.same ? '' : `<span class="sub">In the example</span>`}<span class="fixed" lang="fr">${marked(r.W)}</span>${pronHtml(s.fr)}
         ${own.map(o => `<span class="sub fb-fix"><s lang="fr">${esc(o.bad.trim())}</s> <span class="vh">becomes</span> <b lang="fr">${esc(o.good.trim())}</b></span>`).join('')}
         ${W.has('other') ? '<span class="sub">Yellow: you wrote this another way, or left it out. Another way can be right too.</span>' : ''}${W.has('near') ? '<span class="sub">Underlined: nearly the same, so compare the letters.</span>' : ''}${!fine && !again ? '<span class="sub">This one comes once more at the end.</span>' : ''}`, next);

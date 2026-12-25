@@ -2,6 +2,16 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.81.0 (2026-12-25): 22 new writing topics, and a way out when the app cannot open
+- **22 new writing topics**, so 82 now (26, 26 and 30): the themes that candidates report for December 2026 and that the app did not have, for example a sports partner, renting through an agency, a day of cleaning, an older neighbour, a doctor on a screen, success without a diploma, paper newspapers, children and television, plastic, the climate, nuclear power. Written for this app, never copied: each with a plan, a simple example with its English and a richer one. They are in "Write it back" too.
+- **The topics stand in groups.** 82 topics are only 14 kinds of text (invite, book or ask, say there is a problem, tell what happened, nature and energy ...). Each group says what such a text needs and gives three sentences for it; on the page of a topic the plus puts one into the text (`js/topickinds.js`).
+- **When the app cannot open**, it no longer stays on "Opening your lessons": a plain line says that the progress is safe, and a button gets the newest version (or loads all files again when there is no newer one). A repair that is already published starts by itself. When only one page has a fault, that page says so and everything else works. Saved progress and the saved voices are never touched.
+- "What NCLC 5 means" promises nothing any more when all is ticked: it leads to a mock test.
+- "Write it back": a green tick only when most of the words are there.
+- After a text for task 3, more ways to give an opinion count ("pour ma part", "à mon sens", "d'après moi" ...).
+- 119 more words show their meaning when you tap them, so every French word of the writing topics and examples has one.
+- Tests: `stuck.mjs` (faults made on purpose), and more in `write.mjs`, `writeback.mjs`, `ownwords.mjs`, `cando.mjs`.
+
 ## v5.80.0 (2026-12-25): what NCLC 5 means
 - **New page "What NCLC 5 means"** (`#/cando`, from the exam page, Progress and the search): 16 things a person can do at level 5 and 16 at level 7, four for each part of the exam, in plain words, each with a French sentence of that level, its English and the page to practise it. The learner can tick what already works; the ticks are no score and change nothing else. Beside each part stands the number the TCF Canada asks for. Written in our own words after the overview of the Canadian levels by the Centre for Canadian Language Benchmarks.
 - "Write it back" says when a sentence comes once more.

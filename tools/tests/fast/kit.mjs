@@ -8,8 +8,8 @@ export const lessons = () => JSON.parse(fs.readFileSync(path.join(ROOT, 'data/v2
 export const day = n => { const d = new Date(Date.now() + n * 864e5); return d.toISOString().slice(0, 10); };
 export const state = (n, more = {}) => { const ids = lessons().map(l => l.id); const Z = Object.fromEntries((typeof n === 'number' ? ids.slice(0, n) : n).map(i => [i, { date: '2026-12-20', right: 5, of: 5 }])); return { v: 1, zero: Z, ...more }; };
 const cache = new Map(); const read = p => { if (!cache.has(p)) cache.set(p, fs.existsSync(p) ? fs.readFileSync(p) : null); return cache.get(p); };
-export async function boot({ st = null, hash = '', w = 390, h = 844, dark = true, noFrench = false, coarse = true, local = {}, ms = 1, early = false, days = 0 } = {}) {
-  const js = await bundle(); const errs = []; const vc = new VirtualConsole(); vc.on('jsdomError', e => { if (!/Not implemented/.test(e.message)) errs.push(e.message + (e.detail?.stack ? '\n' + e.detail.stack.split('\n').slice(0, 4).join('\n') : '')); }); vc.on('error', (...a) => errs.push('console: ' + a.join(' ')));
+export async function boot({ st = null, hash = '', w = 390, h = 844, dark = true, noFrench = false, coarse = true, local = {}, ms = 1, early = false, days = 0, code: own = null } = {}) {
+  const js = own || await bundle(); const errs = []; const vc = new VirtualConsole(); vc.on('jsdomError', e => { if (!/Not implemented/.test(e.message)) errs.push(e.message + (e.detail?.stack ? '\n' + e.detail.stack.split('\n').slice(0, 4).join('\n') : '')); }); vc.on('error', (...a) => errs.push('console: ' + a.join(' ')));
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').replace(/<script type="module"[^>]*><\/script>/, '').replace(/<link[^>]+>/g, '');
   const dom = new JSDOM(html, { url: 'http://localhost:8000/' + hash, runScripts: 'outside-only', pretendToBeVisual: true, virtualConsole: vc }); const W = dom.window; W.__said = []; W.__p = []; W.errs = errs;
   if (st) W.localStorage.setItem('tcf-french-state-v1', JSON.stringify(st)); for (const k in local) W.localStorage.setItem(k, local[k]);

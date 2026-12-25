@@ -1,4 +1,4 @@
-# The same 60 writing topics as in tools/writing-src.txt, written with short and simple sentences, for the first goal (NCLC 5). Built by tools/build_writing.py into data/v2/writing-simple.json. Written for this app.
+# The same 82 writing topics as in tools/writing-src.txt, written with short and simple sentences, for the first goal (NCLC 5). Built by tools/build_writing.py into data/v2/writing-simple.json. Written for this app.
 # ## topic id, then one paragraph a line: French || English
 
 ## t1-1
@@ -450,3 +450,202 @@ Certaines personnes aiment voyager seules. Elles sont libres et elles deviennent
 Moi, je préfère voyager avec ma sœur. D'abord, c'est moins cher : on partage la chambre et les repas. Ensuite, c'est plus facile quand il y a un problème. L'année dernière, à Halifax, j'ai perdu mon sac avec mon argent. Ma sœur a payé l'hôtel et elle m'a aidée à téléphoner. Enfin, après le voyage, nous regardons les photos et nous rions ensemble. || I prefer to travel with my sister. First, it's cheaper: we share the room and the meals. Then, it's easier when there is a problem. Last year in Halifax I lost my bag with my money. My sister paid for the hotel and she helped me make phone calls. Finally, after the trip we look at the photos and we laugh together.
 C'est vrai, nous ne sommes pas toujours d'accord. Elle aime les musées et moi, j'aime la plage. Alors, l'après-midi, chacune fait ce qu'elle veut. || It's true, we don't always agree. She likes museums and I like the beach. So in the afternoon, each of us does what she wants.
 À mon avis, c'est la meilleure façon de voyager : ensemble, mais libres. || In my opinion that's the best way to travel: together, but free.
+
+## t1-21
+Bonjour, || Hello,
+Je m'appelle Lina et j'ai trente-deux ans. Je suis nouvelle dans le quartier. Je cherche une personne pour jouer au badminton. || My name is Lina and I am thirty-two. I am new in the neighbourhood. I am looking for someone to play badminton with.
+Je ne joue pas très bien, mais j'aime beaucoup ce sport. Je veux bouger et rencontrer des gens. || I don't play very well, but I like this sport a lot. I want to move and meet people.
+Je suis libre le mardi soir et le dimanche matin. On peut jouer au centre, c'est gratuit. J'ai deux raquettes. || I am free on Tuesday evenings and Sunday mornings. We can play at the centre, it's free. I have two rackets.
+Est-ce que vous voulez jouer avec moi ? Mon numéro est en bas de la page. || Do you want to play with me? My number is at the bottom of the page.
+À bientôt ! || See you soon!
+Lina || Lina
+
+## t1-22
+Bonjour à tous, || Hello everyone,
+Le cours finit jeudi. Je veux faire une fête avec vous ! Samedi, on peut manger ensemble au parc. || The class ends on Thursday. I want to have a party with you! On Saturday we can eat together in the park.
+On se retrouve à midi, près des jeux pour enfants. Il y a des tables et de grands arbres. || We meet at noon, near the playground. There are tables and big trees.
+Chaque personne apporte un plat de son pays. Moi, j'apporte les verres et les boissons. Vous pouvez venir avec vos enfants. || Each person brings a dish from their country. I'm bringing the glasses and the drinks. You can come with your children.
+S'il pleut, on mange à l'école. || If it rains, we eat at the school.
+Est-ce que vous venez ? Répondez-moi avant mercredi, s'il vous plaît. || Are you coming? Please answer me before Wednesday.
+Merci et à samedi ! || Thank you and see you on Saturday!
+Karim || Karim
+
+## t1-23
+Bonjour, || Hello,
+Je m'appelle Thomas Weber. Je cherche un appartement à Ottawa pour un an. Je commence un nouveau travail là-bas le premier mars. || My name is Thomas Weber. I am looking for an apartment in Ottawa for one year. I start a new job there on March first.
+J'ai une femme et un fils de quatre ans. Nous cherchons un appartement avec deux chambres, près d'une école. Nous pouvons payer 1 700 $ par mois. || I have a wife and a four-year-old son. We are looking for an apartment with two bedrooms, near a school. We can pay $1,700 a month.
+J'ai trois questions. Est-ce que vous avez un appartement pour nous ? Est-ce que le chauffage est compris ? Quand est-ce que nous pouvons le visiter ? || I have three questions. Do you have an apartment for us? Is heating included? When can we visit it?
+Vous pouvez m'écrire ou m'appeler le soir. || You can write to me or call me in the evening.
+Merci beaucoup, || Thank you very much,
+Thomas Weber || Thomas Weber
+
+## t1-24
+Bonjour, || Hello,
+Je voudrais réserver une salle dans votre centre. J'organise une réunion avec des parents, le mercredi 12 mai. || I would like to book a room in your centre. I am organizing a meeting with parents on Wednesday, May 12.
+La réunion commence à dix-huit heures et finit à vingt heures. Nous sommes vingt personnes. Nous avons besoin de tables, de chaises et d'un écran. || The meeting starts at 6 p.m. and ends at 8 p.m. We are twenty people. We need tables, chairs and a screen.
+J'ai deux questions. Combien coûte la salle ? Est-ce que nous pouvons apporter du café ? || I have two questions. How much does the room cost? Can we bring coffee?
+Pouvez-vous me répondre avant vendredi, s'il vous plaît ? || Can you answer me before Friday, please?
+Merci et bonne journée, || Thank you and have a nice day,
+Sofia Moreno || Sofia Moreno
+
+## t1-25
+Chers voisins, || Dear neighbours,
+Cet été, il y a un concours dans notre rue. Nous cherchons le plus beau balcon ! || This summer there is a contest in our street. We are looking for the most beautiful balcony!
+C'est facile. Vous mettez des fleurs sur votre balcon ou à votre fenêtre. Ensuite, vous nous envoyez une photo avant le 30 juin. || It's easy. You put flowers on your balcony or at your window. Then you send us a photo before June 30.
+Le gagnant reçoit un souper pour deux personnes au restaurant. Il y a aussi deux petits cadeaux. || The winner gets a dinner for two at the restaurant. There are also two small gifts.
+Vous n'avez pas de fleurs ? Venez chez moi dimanche. J'ai des plantes pour tout le monde, et c'est gratuit. || You don't have any flowers? Come to my place on Sunday. I have plants for everybody, and it's free.
+Est-ce que vous voulez participer ? Écrivez votre nom sur la feuille, à l'entrée. || Do you want to take part? Write your name on the sheet at the entrance.
+Bonne chance ! || Good luck!
+Nadia || Nadia
+
+## t1-26
+Bonjour, || Hello,
+Je voudrais réserver une chambre pour deux nuits. Nous arrivons le vendredi 9 avril et nous partons le dimanche 11 avril. || I would like to book a room for two nights. We arrive on Friday, April 9 and we leave on Sunday, April 11.
+Nous sommes quatre personnes : deux adultes et deux enfants. Nous voulons une chambre avec deux grands lits. || We are four people: two adults and two children. We want a room with two big beds.
+Nous arrivons en train, à vingt-deux heures. Est-ce que la réception est ouverte le soir ? Est-ce que le déjeuner est compris ? Est-ce qu'il y a une piscine pour les enfants ? || We arrive by train at 10 p.m. Is the reception open in the evening? Is breakfast included? Is there a pool for the children?
+Combien coûte la chambre pour deux nuits ? || How much is the room for two nights?
+Merci de votre réponse, || Thank you for your answer,
+Julien Morel || Julien Morel
+
+## t2-21
+Une journée de formation || A day of training
+Mardi, j'ai suivi une formation avec mon entreprise. Nous étions douze personnes. Le sujet était : comment aider une personne malade ou blessée ? || On Tuesday I took a training course with my company. There were twelve of us. The topic was: how do you help a sick or injured person?
+Le matin, une infirmière a parlé pendant une heure. Elle a montré des photos et elle a expliqué les gestes. C'était très clair. || In the morning a nurse talked for an hour. She showed photos and she explained what to do. It was very clear.
+Ensuite, nous avons pratiqué. J'ai travaillé avec mon collègue Hugo. Il jouait le malade et moi, j'appelais le 911. Nous avons beaucoup ri ! À midi, nous avons mangé ensemble dans la cuisine du magasin. || Then we practised. I worked with my coworker Hugo. He played the sick person and I called 911. We laughed a lot! At noon we ate together in the kitchen of the store.
+L'après-midi, nous avons passé un petit test. J'ai réussi ! || In the afternoon we took a small test. I passed!
+J'ai beaucoup aimé cette journée. J'ai appris des choses utiles pour le travail et pour la maison. Maintenant, je n'ai plus peur et je peux aider les gens. || I liked this day a lot. I learned useful things for work and for home. Now I am not afraid any more and I can help people.
+Je voudrais faire une autre formation l'année prochaine. || I would like to take another course next year.
+
+## t2-22
+Mon premier jour au Canada || My first day in Canada
+Je suis arrivée au Canada un soir de janvier. Le voyage était long : vingt heures ! J'étais très fatiguée. || I arrived in Canada on an evening in January. The trip was long: twenty hours! I was very tired.
+À l'aéroport, une femme a regardé mes papiers. Elle m'a dit : « Bienvenue ! » J'étais très contente. || At the airport a woman looked at my papers. She said to me: "Welcome!" I was very happy.
+Mon cousin m'attendait à la sortie. Il avait un manteau et des bottes pour moi. Dehors, il faisait très froid et il y avait beaucoup de neige. Dans mon pays, il n'y a pas de neige. J'ai pris dix photos ! || My cousin was waiting for me at the exit. He had a coat and boots for me. Outside it was very cold and there was a lot of snow. In my country there is no snow. I took ten photos!
+Nous sommes allés chez lui en voiture. Sa femme a préparé une soupe chaude. J'ai parlé avec ma mère au téléphone. Elle a pleuré un peu, et moi aussi. || We went to his place by car. His wife made a hot soup. I talked to my mother on the phone. She cried a little, and so did I.
+La nuit, je n'ai pas bien dormi. Mais le matin, une voisine m'a dit bonjour avec un grand sourire. || At night I didn't sleep well. But in the morning a neighbour said hello to me with a big smile.
+Je ne vais jamais oublier ce jour. || I will never forget this day.
+
+## t2-23
+Une journée pour ma ville || A day for my city
+Samedi, j'ai aidé à nettoyer le parc près de la rivière. C'était la première fois pour moi. || On Saturday I helped to clean the park near the river. It was the first time for me.
+Le rendez-vous était à neuf heures. Il y avait soixante personnes : des familles, des étudiants et des personnes âgées. La ville a donné des gants et des sacs à tout le monde. || We met at nine. There were sixty people: families, students and older people. The city gave gloves and bags to everybody.
+J'ai travaillé avec mes voisins pendant trois heures. Nous avons trouvé des bouteilles, du papier et un vieux vélo. À la fin, il y avait quarante sacs ! Ensuite, nous avons mangé des sandwichs et nous avons parlé. || I worked with my neighbours for three hours. We found bottles, paper and an old bicycle. In the end there were forty bags! Then we ate sandwiches and we talked.
+J'étais fatigué, mais très content. Le parc est beau maintenant. J'ai aussi rencontré des gens sympathiques. || I was tired, but very happy. The park is beautiful now. I also met nice people.
+Vous devriez essayer. C'est gratuit, c'est bon pour la santé et c'est bon pour la ville. Vous pouvez venir avec vos enfants. || You should try it. It's free, it's good for your health and it's good for the city. You can come with your children.
+La prochaine journée est en octobre. Est-ce que vous venez avec moi ? || The next day is in October. Are you coming with me?
+
+## t2-24
+Mes mardis avec madame Fortin || My Tuesdays with Mrs. Fortin
+L'année dernière, j'ai aidé une personne âgée. Elle s'appelle madame Fortin et elle a quatre-vingt-huit ans. Elle habite seule, au troisième étage. || Last year I helped an older person. Her name is Mrs. Fortin and she is eighty-eight. She lives alone, on the third floor.
+J'allais chez elle tous les mardis après-midi. Je faisais les courses, je préparais une soupe et je rangeais la cuisine. Après, nous buvions un thé ensemble. Elle me parlait de ses enfants et de sa vie à la campagne. || I went to her place every Tuesday afternoon. I did the shopping, I made a soup and I tidied the kitchen. Afterwards we drank tea together. She talked to me about her children and her life in the country.
+Parfois, c'était difficile. Elle oubliait mon nom ou elle était triste. Je restais calme et je lui parlais doucement. || Sometimes it was difficult. She forgot my name or she was sad. I stayed calm and I talked to her gently.
+J'ai appris beaucoup de choses avec elle. J'ai appris des mots français, mais aussi la patience. Elle m'a montré comment faire une tarte aux pommes ! || I learned a lot with her. I learned French words, but also patience. She showed me how to make an apple pie!
+Maintenant, madame Fortin est mon amie. Je lui téléphone tous les dimanches. || Now Mrs. Fortin is my friend. I phone her every Sunday.
+Est-ce que vous avez un voisin âgé ? Allez lui dire bonjour ! || Do you have an older neighbour? Go and say hello!
+
+## t2-25
+Mon émission préférée || My favourite programme
+Le dimanche soir, je regarde toujours la même émission. Elle s'appelle « Un plat, un pays ». Elle commence à vingt heures et elle dure une heure. || On Sunday evenings I always watch the same programme. It's called "One dish, one country". It starts at 8 p.m. and it lasts an hour.
+Dans cette émission, une femme voyage avec une petite valise. Chaque semaine, elle va dans un autre pays. Elle habite chez une famille et elle apprend à faire un plat. || In this programme a woman travels with a small suitcase. Every week she goes to another country. She lives with a family and she learns to make a dish.
+La semaine dernière, elle était au Maroc. Elle a acheté des légumes au marché et elle a préparé un couscous avec une grand-mère. Elles ont beaucoup ri ! || Last week she was in Morocco. She bought vegetables at the market and she made a couscous with a grandmother. They laughed a lot!
+J'aime cette émission parce qu'elle est drôle et vraie. Les gens parlent lentement, alors je comprends bien. J'apprends aussi des mots français. || I like this programme because it is funny and real. People speak slowly, so I understand well. I also learn French words.
+Je la conseille à tout le monde, surtout aux familles. Les enfants l'aiment beaucoup. || I recommend it to everybody, especially to families. Children like it a lot.
+Après l'émission, j'ai toujours faim ! Et vous, qu'est-ce que vous regardez le dimanche soir ? || After the programme I am always hungry! And you, what do you watch on Sunday evenings?
+
+## t2-26
+Un livre que j'aime || A book I like
+Je viens de finir un livre. Il s'appelle « Le Grenier de Rose ». Je l'ai lu en trois jours ! || I have just finished a book. It's called "Rose's Attic". I read it in three days!
+C'est l'histoire de Rose. Elle a soixante-cinq ans et elle ne travaille plus. Elle achète une vieille maison près de la mer. Un jour, elle trouve des lettres sous le toit. Une jeune femme a écrit ces lettres il y a longtemps. Rose veut savoir qui elle est. || It's the story of Rose. She is sixty-five and she doesn't work any more. She buys an old house near the sea. One day she finds letters under the roof. A young woman wrote these letters a long time ago. Rose wants to know who she is.
+J'ai aimé ce livre parce que l'histoire est belle et pas trop triste. Les voisins de Rose sont très drôles. Les phrases sont courtes, alors c'est facile à lire. || I liked this book because the story is beautiful and not too sad. Rose's neighbours are very funny. The sentences are short, so it's easy to read.
+Je ne vous raconte pas la fin. C'est une surprise ! || I won't tell you the end. It's a surprise!
+Je conseille ce livre aux personnes qui apprennent le français. Vous pouvez le trouver à la bibliothèque. || I recommend this book to people who are learning French. You can find it at the library.
+Et vous, quel livre est-ce que vous aimez ? || And you, which book do you like?
+
+## t3-21
+Voir un médecin sur un écran : est-ce une bonne idée ? || Seeing a doctor on a screen: is it a good idea?
+Dans le premier document, on dit que c'est rapide et facile. On reste à la maison et on parle avec un médecin. Dans le deuxième document, on dit que c'est dangereux. Le médecin ne peut pas bien examiner le malade. || The first document says that it is fast and easy. You stay at home and you talk to a doctor. The second document says that it is dangerous. The doctor can't examine the patient well.
+Moi, je pense que la vidéo est utile pour les petits problèmes. || I think that video is useful for small problems.
+D'abord, on gagne du temps. À la clinique, on attend souvent trois ou quatre heures. Avec la vidéo, j'ai parlé avec un médecin après dix minutes. || First, you save time. At the clinic you often wait three or four hours. By video, I talked to a doctor after ten minutes.
+Ensuite, c'est pratique pour les personnes âgées et pour les gens qui habitent loin. Ma tante habite dans un village et il n'y a pas de médecin. || Then, it's practical for older people and for people who live far away. My aunt lives in a village and there is no doctor.
+Mais parfois, la vidéo ne suffit pas. Si on a très mal, il faut aller à l'hôpital. || But sometimes video is not enough. If you are in a lot of pain, you have to go to the hospital.
+Pour conclure, j'aime bien la vidéo, mais je veux aussi garder mon médecin. Les deux sont importants. || To conclude, I quite like video, but I also want to keep my doctor. Both are important.
+
+## t3-22
+Est-ce qu'on peut réussir sans diplôme ? || Can you succeed without a diploma?
+La première personne dit non. Pour elle, les études sont très importantes, parce qu'un diplôme aide à trouver un bon travail. La deuxième personne dit oui. Elle pense que l'expérience est plus importante que l'école. || The first person says no. For them, studies are very important, because a diploma helps you find a good job. The second person says yes. They think that experience is more important than school.
+À mon avis, les deux personnes ont un peu raison. || In my opinion, both people are a little bit right.
+Pour certains métiers, il faut un diplôme. Par exemple, un médecin ou une infirmière doit étudier longtemps. C'est important pour notre sécurité. || For some jobs you need a diploma. For example, a doctor or a nurse has to study for a long time. It's important for our safety.
+Mais pour d'autres métiers, on peut apprendre au travail. Mon oncle n'a pas de diplôme. Il a commencé dans un garage à dix-huit ans. Il a beaucoup travaillé et maintenant, il a son propre garage. Il a cinq employés. || But for other jobs you can learn at work. My uncle has no diploma. He started in a garage at eighteen. He worked a lot and now he has his own garage. He has five employees.
+Je pense aussi qu'il faut aimer son métier. Si on aime son travail, on apprend plus vite. || I also think that you have to like your job. If you like your work, you learn faster.
+Pour finir, un diplôme est utile, mais ce n'est pas la seule route. || To finish, a diploma is useful, but it is not the only road.
+
+## t3-23
+Apprendre une langue sur Internet ou à l'école ? || Learning a language on the internet or at school?
+Dans le document 1, on préfère Internet : c'est libre et ce n'est pas cher. Dans le document 2, on préfère les cours avec des gens, parce qu'on parle plus. || In document 1 they prefer the internet: it's free and it isn't expensive. In document 2 they prefer classes with people, because you speak more.
+Je comprends les deux idées, mais moi, je préfère faire les deux. || I understand both ideas, but I prefer to do both.
+D'abord, Internet est très pratique. J'apprends des mots dans l'autobus et j'écoute des dialogues le soir. Je peux écouter une phrase dix fois. C'est parfait, parce que je travaille beaucoup. || First, the internet is very practical. I learn words on the bus and I listen to dialogues in the evening. I can listen to a sentence ten times. It's perfect, because I work a lot.
+Mais il faut aussi parler avec des personnes. L'année dernière, je connaissais beaucoup de mots, mais j'avais peur de parler. Alors, j'ai pris un cours le samedi. Dans la classe, tout le monde fait des fautes, et on rit ensemble. Maintenant, je parle plus facilement. || But you also have to talk to people. Last year I knew many words, but I was afraid to speak. So I took a class on Saturdays. In the class everybody makes mistakes, and we laugh together. Now I speak more easily.
+En conclusion, on a besoin des deux : Internet pour apprendre et la classe pour parler. || In conclusion, you need both: the internet to learn and the class to speak.
+
+## t3-24
+Est-ce qu'il faut montrer sa vie sur Internet ? || Should you show your life on the internet?
+Dans le premier texte, la personne dit oui. Avec les photos, on reste proche de sa famille et de ses amis. Dans le deuxième texte, la personne dit que c'est dangereux, parce que tout le monde peut voir ces photos. || In the first text the person says yes. With photos you stay close to your family and your friends. In the second text the person says that it is dangerous, because everybody can see these photos.
+Moi, je suis d'accord avec la deuxième personne, mais pas toujours. || I agree with the second person, but not always.
+J'aime partager des photos avec ma famille. Ma sœur habite très loin et elle est contente de voir mes enfants. Mais je choisis bien. J'envoie mes photos à dix personnes, pas à tout le monde. || I like to share photos with my family. My sister lives very far away and she is happy to see my children. But I choose well. I send my photos to ten people, not to everybody.
+Je ne mets jamais mon adresse sur Internet. Je n'écris pas quand je pars en vacances, parce qu'un voleur peut lire mon message. || I never put my address on the internet. I don't write when I go on vacation, because a thief can read my message.
+Il faut aussi penser au travail. Un patron peut regarder vos photos avant un entretien. || You also have to think about work. A boss can look at your photos before an interview.
+Pour conclure, on peut partager un peu, mais il faut faire attention. || To conclude, you can share a little, but you have to be careful.
+
+## t3-25
+Est-ce qu'il faut interdire le plastique ? || Should plastic be banned?
+Le premier document dit oui, parce que le plastique est mauvais pour les rivières et la mer. Le deuxième document dit non. Le plastique est utile et pas cher, et on peut le recycler. || The first document says yes, because plastic is bad for the rivers and the sea. The second document says no. Plastic is useful and cheap, and you can recycle it.
+Je suis d'accord avec le premier document. || I agree with the first document.
+D'abord, nous jetons trop de choses. On utilise un sac pendant dix minutes, mais il reste dans la nature très longtemps. Dimanche, j'ai marché au bord du lac et j'ai vu des bouteilles partout. C'était triste. || First, we throw away too many things. You use a bag for ten minutes, but it stays in nature for a very long time. On Sunday I walked by the lake and I saw bottles everywhere. It was sad.
+Ensuite, il y a d'autres solutions. Moi, j'ai un sac en tissu et une bouteille en métal. C'est facile et je dépense moins d'argent. || Then, there are other solutions. I have a cloth bag and a metal bottle. It's easy and I spend less money.
+Mais on ne peut pas tout interdire. À l'hôpital, par exemple, on a besoin de plastique. || But you can't ban everything. At the hospital, for example, they need plastic.
+Pour finir, je pense qu'il faut interdire les sacs et les verres en plastique. Chaque personne peut faire un petit effort. || To finish, I think that plastic bags and cups should be banned. Each person can make a small effort.
+
+## t3-26
+Un étudiant peut-il habiter chez une personne âgée ? || Can a student live with an older person?
+Le premier texte dit que c'est une bonne idée. L'étudiant paie moins et la personne âgée n'est pas seule. Le deuxième texte dit que c'est difficile, parce que les deux personnes n'ont pas les mêmes habitudes. || The first text says that it is a good idea. The student pays less and the older person is not alone. The second text says that it is difficult, because the two people don't have the same habits.
+Moi, je trouve que c'est une très bonne idée. || I think it's a very good idea.
+Premièrement, les loyers sont très chers. Un étudiant n'a pas beaucoup d'argent. Chez une personne âgée, il peut avoir une chambre à petit prix. || First, rents are very expensive. A student doesn't have much money. At an older person's place they can have a room for little money.
+Deuxièmement, beaucoup de personnes âgées sont seules. Mon amie Léa habite chez une dame de quatre-vingts ans. Le soir, elles mangent ensemble. Léa fait les courses et la dame prépare de bons repas. || Second, many older people are alone. My friend Léa lives with a lady of eighty. In the evening they eat together. Léa does the shopping and the lady makes good meals.
+Il y a parfois des problèmes. Léa aime la musique et la dame se couche tôt. Alors, elles ont fait des règles, et ça marche bien. || Sometimes there are problems. Léa likes music and the lady goes to bed early. So they made rules, and it works well.
+Pour conclure, il faut parler de tout au début. Après, c'est comme une petite famille. || To conclude, you have to talk about everything at the start. After that, it's like a small family.
+
+## t3-27
+Faut-il encore lire le journal en papier ? || Should we still read the newspaper on paper?
+La première personne pense que non. Sur Internet, les nouvelles arrivent vite et souvent, on ne paie pas. La deuxième personne aime le papier, parce qu'on lit mieux et que les journalistes ont plus de temps. || The first person thinks not. On the internet the news comes fast and often you don't pay. The second person likes paper, because you read better and the journalists have more time.
+Moi, je lis les nouvelles sur mon téléphone, mais j'aime aussi le papier. || I read the news on my phone, but I also like paper.
+Le téléphone est pratique. Le matin, dans l'autobus, je peux lire les nouvelles du monde entier en dix minutes. || The phone is practical. In the morning, on the bus, I can read the news of the whole world in ten minutes.
+Mais sur Internet, il y a aussi de fausses nouvelles. Il faut faire attention. Dans un vrai journal, des journalistes vérifient les informations. C'est leur métier. || But on the internet there is also false news. You have to be careful. In a real newspaper journalists check the information. It's their job.
+Le samedi, mon père achète le journal. Nous le lisons à table, avec un café, et nous parlons ensemble. J'aime beaucoup ce moment. || On Saturdays my father buys the newspaper. We read it at the table, with a coffee, and we talk together. I like this moment a lot.
+Pour finir, je pense que le journal en papier doit rester. Il y a de la place pour les deux. || To finish, I think that the paper newspaper has to stay. There is room for both.
+
+## t3-28
+La télévision est-elle bonne pour les enfants ? || Is television good for children?
+Dans le document 1, on dit que non. Les enfants qui regardent la télévision bougent peu et dorment mal. Dans le document 2, on dit que oui, parce que les enfants apprennent des mots et des choses nouvelles. || Document 1 says no. Children who watch television move little and sleep badly. Document 2 says yes, because children learn words and new things.
+À mon avis, un peu de télévision, c'est bien. Trop de télévision, c'est mauvais. || In my opinion, a little television is good. Too much television is bad.
+Ma fille a cinq ans. Elle regarde une émission sur les animaux, trente minutes par jour. Elle apprend beaucoup de mots et elle me pose des questions. || My daughter is five. She watches a programme about animals, thirty minutes a day. She learns many words and she asks me questions.
+Mais chez mon voisin, la télévision est toujours allumée, même pendant le repas. Les enfants ne parlent pas et ne jouent pas dehors. Le soir, ils ne veulent pas dormir. || But at my neighbour's the television is always on, even during the meal. The children don't talk and don't play outside. In the evening they don't want to sleep.
+Je pense que les parents doivent choisir l'émission et l'heure. Ils peuvent aussi regarder avec leurs enfants. C'est plus amusant ! || I think that the parents have to choose the programme and the time. They can also watch with their children. It's more fun!
+Pour conclure, un enfant a surtout besoin de jouer, de bouger et de parler. || To conclude, a child above all needs to play, to move and to talk.
+
+## t3-29
+Qui doit agir pour le climat ? || Who has to act for the climate?
+Le premier document dit que chaque personne peut faire quelque chose. Par exemple, on peut marcher et manger moins de viande. Le deuxième document dit que ce n'est pas assez. Il demande de grandes décisions au gouvernement et aux usines. || The first document says that each person can do something. For example, you can walk and eat less meat. The second document says that this is not enough. It asks the government and the factories for big decisions.
+Je pense que les deux documents ont raison. || I think that both documents are right.
+Chez moi, je fais de petites choses. J'éteins les lumières, je prends l'autobus et j'achète des vêtements d'occasion. C'est facile, et je dépense moins. || At home I do small things. I turn off the lights, I take the bus and I buy second-hand clothes. It's easy, and I spend less.
+Mais tout seul, je ne peux pas changer le monde. Dans ma ville, il y a peu d'autobus, alors beaucoup de gens prennent leur voiture. La ville doit acheter plus d'autobus. Les grands magasins doivent aussi faire un effort. || But all alone I can't change the world. In my city there are few buses, so many people take their car. The city has to buy more buses. The big stores have to make an effort too.
+Les enfants peuvent nous montrer le chemin. À l'école, mon fils a planté des arbres avec sa classe. Il était très fier ! || Children can show us the way. At school my son planted trees with his class. He was very proud!
+Pour finir, tout le monde doit agir : nous, les entreprises et le gouvernement. || To finish, everybody has to act: we, the companies and the government.
+
+## t3-30
+Pour ou contre l'énergie nucléaire ? || For or against nuclear power?
+La première personne est pour. Cette énergie donne beaucoup d'électricité et elle ne réchauffe pas la planète. La deuxième personne est contre. Elle a peur d'un accident et elle préfère le vent, l'eau et le soleil. || The first person is for it. This energy gives a lot of electricity and it doesn't warm the planet. The second person is against it. They are afraid of an accident and they prefer wind, water and sun.
+C'est une question difficile. Moi, je suis plutôt contre, mais je comprends la première personne. || It's a difficult question. I am rather against it, but I understand the first person.
+D'abord, un accident est rare, mais il est très grave. Les gens doivent quitter leur maison, et parfois pour toujours. || First, an accident is rare, but it is very serious. People have to leave their homes, and sometimes for ever.
+Ensuite, il y a les déchets. Ils restent dangereux très longtemps. Ce n'est pas un beau cadeau pour nos enfants. || Then, there is the waste. It stays dangerous for a very long time. It's not a nice gift for our children.
+Au Canada, nous avons beaucoup d'eau, de vent et de place. On peut faire de l'électricité avec les rivières. || In Canada we have a lot of water, wind and space. We can make electricity with the rivers.
+Pour conclure, nous pouvons aussi utiliser moins d'énergie. Chez moi, j'éteins tout quand je sors. C'est un petit geste, mais c'est un bon début. || To conclude, we can also use less energy. At home I turn everything off when I go out. It's a small thing, but it's a good start.

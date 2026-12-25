@@ -54,6 +54,7 @@ import { screenHome, screenUnit, countWords, stopsOn, cityHtml, lights, DAY } fr
 import { ding } from './ding.js';
 import { turnPage, streakUp, swapLook } from './motion.js';
 import { picture, deckPicture, stopPicture, wordCard, wordArt, topicThumb, object, TINT } from './art.js';
+import { byKind, kindHtml, kindSentences } from './topickinds.js';
 import { art, nums, wordWall, wireWall, stopPic, pic, lazyArt, wordBar, fillBar, mark } from './social.js';
 import { host } from './host.js';
 import { stage, fromZero, zeroLessons, zeroDone, nextZero, a1Done, NEED, practicePool } from './path.js';
@@ -61,7 +62,7 @@ import { airHtml, airLine, airOn } from './onair.js';
 import { paperHtml } from './papers.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, TIPS, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.80.0';
+const VERSION = '5.81.0';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -603,8 +604,8 @@ const wireTabs = () => view.querySelectorAll('[data-task]').forEach(b => b.oncli
 function screenTopics(task) {
   const did = new Set(state.writings.map(w => w.prompt)), n = task.prompts.filter(p => did.has(p.id)).length;
   render('All topics', `${taskTabs(task, '/all')}
-    <section class="lead"><h2>${esc(task.name)}</h2><p>${n ? `${n} of ${task.prompts.length} written` : `${task.prompts.length} topics`}, ${task.min} to ${task.max} words each. Every topic has a plan and two good examples, a simple one and a richer one.</p></section>
-    <ul class="rows list">${task.prompts.map(p => `<li data-k="writing"><a class="zrow" href="#/writing/${task.id}/${p.id}">${pic(topicThumb(p.id), mark(did.has(p.id)))}<span class="grow">${esc(V2.topicName(p))}<span class="small muted sub">${esc(p.en)}</span></span></a></li>`).join('')}</ul>
+    <section class="lead"><h2>${esc(task.name)}</h2><p>${n ? `${n} of ${task.prompts.length} written` : `${task.prompts.length} topics`}, ${task.min} to ${task.max} words each. They are only ${byKind(task).length} kinds of text, so a few sentences help you with many topics. Every topic has a plan and two good examples, a simple one and a richer one.</p></section>
+    ${byKind(task).map(k => `<section class="group"><h3>${esc(k.name)}</h3>${k.what ? `<p class="small muted">${esc(k.what)}</p>` : ''}${kindSentences(k)}<ul class="rows list">${k.topics.map(p => `<li data-k="writing"><a class="zrow" href="#/writing/${task.id}/${p.id}">${pic(topicThumb(p.id), mark(did.has(p.id)))}<span class="grow">${esc(V2.topicName(p))}<span class="small muted sub">${esc(p.en)}</span></span></a></li>`).join('')}</ul></section>`).join('')}
     <p class="small muted">Written for this app, on the themes that come up most. They are not real exam questions.</p>`, { back: '#/writing/' + task.id, tab: 'practice' });
   wireTabs();
 }
@@ -621,7 +622,7 @@ function screenWriting(taskId, promptId) {
     <div class="card"><div class="taskhead">${pic(topicThumb(prompt.id))}<span class="grow"><b>${esc(task.name)}</b><span class="small muted sub">${task.min} to ${task.max} words</span></span></div>
       <p style="margin:12px 0 0" lang="fr" class="tapfr">${esc(prompt.fr)}</p><p class="small muted" style="margin:4px 0 0">${esc(prompt.en)}</p>
       <a class="btn wide" id="topics" style="margin-top:14px" href="#/writing/${task.id}/all">Choose another topic, ${task.prompts.length} in all</a></div>
-    ${V2.planHtml(prompt.id)}
+    ${V2.planHtml(prompt.id)}${kindHtml(prompt.id)}
     ${accentBar('txt', true)}<textarea id="txt" lang="fr" autocorrect="off" spellcheck="false" autocapitalize="sentences" placeholder="Écrivez ici…">${esc(draft)}</textarea>
     ${wordBar(task.min, task.max)}<div class="counter" id="cnt"></div>
     ${V2.writingHelpHtml(task.id)}
@@ -859,8 +860,16 @@ function route() {
   const [name, ...args] = (location.hash.replace(/^#\/?/, '') || 'today').split('/');
   if (state.activeMock && name !== 'mockrun') { location.hash = '#/mockrun'; return; }
   document.body.dataset.mode = name === 'mockrun' ? 'exam' : ''; document.body.classList.toggle('finding', name === 'search' || name === 'dictionary');
-  (routes[name] || screenToday)(...args.map(decodeURIComponent));
+  const was = view.firstChild, at = location.hash, wrong = e => { pageFault(e, name, was, at); };
+  try { const r = (routes[name] || screenToday)(...args.map(decodeURIComponent)); r?.catch?.(wrong); } catch (e) { wrong(e); }
   updateStreak();
+}
+// A page that cannot open says so, with a way out and a way to a repair. The rest of the app goes on. Everything that is saved stays.
+function pageFault(e, name, was, at) {
+  setTimeout(() => { throw e; });      // still a fault for the console and for the tests
+  if (location.hash !== at) return;
+  const note = `<div class="card" id="stuck" role="alert"><b>${view.firstChild === was ? 'This page could not open' : 'Something on this page did not load'}</b><p>Your progress is safe. A newer version may have a repair.</p><button class="primary wide" data-newest>Get the newest version</button><p class="small muted">${esc(String(e?.message || e).slice(0, 140))}</p></div>`;
+  if (view.firstChild === was) render('TCF French', note + (name === 'today' ? '<a class="btn wide" href="#/practice">Open the Library</a>' : '<a class="btn wide" href="#/today">Back to your path</a>'), name === 'today' ? {} : { back: '#/today' }); else view.insertAdjacentHTML('afterbegin', note);
 }
 
 // Shown on every page as long as the newest work is not stored on this device (store.js). It takes nothing away.
@@ -872,7 +881,7 @@ async function boot() {
   applyTheme();
   try {
     await loadContent();
-  } catch (e) { view.innerHTML = `<div class="card">Could not load the study content. Connect to the internet once, then reopen the app.<br><span class="small muted">${esc(e.message)}</span></div>`; return; }
+  } catch (e) { view.innerHTML = `<div class="card">Could not load the study content. Connect to the internet once, then reopen the app.<button class="primary wide" data-newest style="margin-top:14px">Get the newest version</button><p class="small muted">${esc(e.message)}</p></div>`; return; }
   countWords(wordQueueSize, wordQueue); addEventListener('hashchange', () => turnPage(route));
   initMock({ recordAnswer }); initLadder({ recordAnswer }); initReadsteps({ recordAnswer }); initLong({ recordAnswer }); initRecordings({ recordAnswer }); initSets({ learn: learnSet }); initTap(); initIcons(); initSearch(); initTyping(); initKeys(); setMainAccent(state.settings.accent); setPace(state.settings.pace); setTeacher(state.settings.teacher);
   document.addEventListener('click', e => {

@@ -37,10 +37,10 @@ export function render(title, html, { back = null, tab = null } = {}) {
   window.scrollTo(0, 0);
   moveTab(); animateRender($('#view'), { back: to || null });
 }
-// The bar at the bottom after an answer: right or not, one reason, and the button that goes on. body = html, already safe.
+// The bar at the bottom after an answer: right (true), not (false) or neither (null: no tick, no cross), one reason, and the button that goes on. body = html, already safe.
 export function answerBar(ok, msg, body, next) {
-  const el = document.createElement('div'); el.className = 'fbar ' + (ok ? 'good' : 'badf'); el.setAttribute('role', 'status');
-  el.innerHTML = `<div class="in"><div class="msg">${msg}</div>${body ? `<div class="small fbit">${body}</div>` : ''}<div class="row"><button class="primary" id="next">${ok ? 'Next' : 'Got it, next'}</button></div></div>`;
+  const el = document.createElement('div'); el.className = 'fbar ' + (ok === null ? 'plain' : ok ? 'good' : 'badf'); el.setAttribute('role', 'status');
+  el.innerHTML = `<div class="in"><div class="msg">${msg}</div>${body ? `<div class="small fbit">${body}</div>` : ''}<div class="row"><button class="primary" id="next">${ok === null || ok ? 'Next' : 'Got it, next'}</button></div></div>`;
   document.body.appendChild(el); document.body.classList.add('hasbar'); const b = el.querySelector('#next'); b.onclick = next; b.focus({ preventScroll: true });
 }
 // A date for people: "December 22", with the year only when it is not this one.
