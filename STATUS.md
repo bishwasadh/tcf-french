@@ -1,11 +1,18 @@
 # TCF French — status (Dec 21, 2026)
 
-## v5.12.1 (2026-12-25): cross-check of the whole app
+## v5.13.1 (2026-12-25): cross-check of the whole app
 - "How to say it" lines: the sound engine (espeak) read about 150 French words as English and `tools/phon.py` dropped the sounds it did not know ("dos" was "ds"). `RIGHT` in `phon.py` now holds the real sounds of these words, `RESPELL` stops wrong z sounds ("minutes à"), and `build_phon.py` and `build_dict.py` stop when a sound is unknown. `tools/check.py` refuses a line without a vowel. Checked against the free ipa-dict list; 553 rarer dictionary words are not in that list.
 - Letter names in lessons: Q is "kü" and U is "ü" (not "koo", "oo"), H is "ahsh", as on the charts.
 - The flame and the week on Progress now count a full day on the road (3 stops), also for past days. Before, the road said "complete" and the flame did not.
 - Reading and listening practice: after an answer the page moves so that the bar does not hide the right answer; the marked proof is readable in the evening look.
 - Inner pages light the Library tab.
+
+## v5.13.0 (2026-12-25): new grammar lessons
+- 96 lessons (62 before) in seven parts, in the order of Québec's own French course, from A1 to B1, with one part on how people talk in Québec. Each: the reason in simple words (French in colour, sometimes the same idea in Nepali), small pieces to tap, 5 examples with sound and "Play all, and repeat", then 6 to 8 questions, one per screen. A wrong one comes back once.
+- Source `tools/grammar-src.txt` (format at the top), then `tools/build_grammar.py` and `tools/build_phon.py`. Code `js/grammar.js`. `tools/v2/grammar.py` is gone. New ids g63 to g96; the old ids and saved results stay.
+- 12 lessons are stops on the road (4th field in the source = after which course lesson).
+- `tools/voices/make_clips.py` also makes the grammar sentences. Until those clips are in, the device voice says them.
+- Test: `tools/tests/grammar.py`. No French teacher has checked the lessons, and no person has checked the Nepali.
 
 ## v5.12.0 (2026-12-25): the app moves
 Asked for by the owner with a video about animation tools (GSAP, Lenis, React Bits). None of them is used: the browser does the same without a download, and stays smooth on a phone.
