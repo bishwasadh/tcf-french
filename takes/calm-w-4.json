@@ -1,0 +1,938 @@
+{
+"j'aimerais que": {
+"old": {
+"heard": "J'aimerais que...",
+"s": 1.0,
+"rate": 18.8,
+"gap": 0.06,
+"fit": -2.84,
+"wrong": 0,
+"ok": false,
+"t": 12.79
+},
+"new": {
+"heard": "J'aimerais que",
+"s": 1.0,
+"rate": 13.0,
+"gap": 0.09,
+"fit": -4.01,
+"wrong": 0,
+"ok": false,
+"t": 11.78,
+"way": "slow75",
+"take": 0
+}
+},
+"payer maintenant": {
+"old": {
+"heard": "Payez maintenant !",
+"s": 0.933,
+"rate": 22.1,
+"gap": 0.08,
+"fit": -2.69,
+"wrong": 0,
+"ok": false,
+"t": 10.8
+},
+"new": {
+"heard": "Payer maintenant.",
+"s": 1.0,
+"rate": 19.2,
+"gap": 0.04,
+"fit": -1.4,
+"wrong": 4,
+"ok": false,
+"t": 9.53,
+"way": "slow75",
+"take": 0
+}
+},
+"Je ne travaille pas aujourd'hui.": {
+"old": {
+"heard": "Je ne travaille pas aujourd'hui.",
+"s": 1.0,
+"rate": 19.3,
+"gap": 0.08,
+"fit": -4.95,
+"wrong": 5,
+"ok": false,
+"t": 0.9
+},
+"new": {
+"heard": "je ne travaille pas aujourd'hui",
+"s": 1.0,
+"rate": 12.6,
+"gap": 0.14,
+"fit": -6.83,
+"wrong": 5,
+"ok": false,
+"t": 0.16,
+"way": "slow65",
+"take": 1
+}
+},
+"J'aimerais changer mon rendez-vous.": {
+"old": {
+"heard": "J'aimerais changer mon rendez-vous.",
+"s": 1.0,
+"rate": 21.0,
+"gap": 0.01,
+"fit": -2.8,
+"wrong": 0,
+"ok": false,
+"t": 12.1
+},
+"new": {
+"heard": "J'aimerais changer mon rendez-vous.",
+"s": 1.0,
+"rate": 13.4,
+"gap": 0.01,
+"fit": -3.67,
+"wrong": 0,
+"ok": false,
+"t": 12.46,
+"way": "slow65",
+"take": 1
+}
+},
+"Vous aurez les résultats vendredi.": {
+"old": {
+"heard": "Vous aurez les résultats vendredi.",
+"s": 1.0,
+"rate": 19.0,
+"gap": 0.03,
+"fit": -3.06,
+"wrong": 1,
+"ok": false,
+"t": 10.78
+},
+"new": {
+"heard": "Vous aurez les résultats vendredi.",
+"s": 1.0,
+"rate": 13.2,
+"gap": 0.08,
+"fit": -4.33,
+"wrong": 0,
+"ok": false,
+"t": 11.14,
+"way": "slow75",
+"take": 0
+}
+},
+"C'était très bon.": {
+"old": {
+"heard": "C'était très bon.",
+"s": 1.0,
+"rate": 19.4,
+"gap": 0.02,
+"fit": -2.2,
+"wrong": 0,
+"ok": false,
+"t": 13.86
+},
+"new": {
+"heard": "c'était très bon",
+"s": 1.0,
+"rate": 15.3,
+"gap": 0.02,
+"fit": -2.82,
+"wrong": 0,
+"ok": true,
+"t": 14.05,
+"way": "slow75",
+"take": 0
+}
+},
+"ils parlent, elles parlent": {
+"old": {
+"heard": "Il parle, elle parle.",
+"s": 0.842,
+"rate": 19.0,
+"gap": 0.36,
+"fit": -4.75,
+"wrong": 1,
+"ok": false,
+"t": 4.44
+},
+"new": {
+"heard": "Il parle, elle parle",
+"s": 0.842,
+"rate": 14.5,
+"gap": 0.25,
+"fit": -4.37,
+"wrong": 0,
+"ok": false,
+"t": 8.1,
+"way": "slow65",
+"take": 1
+}
+},
+"vous vous levez": {
+"old": {
+"heard": "Vous vous levez.",
+"s": 1.0,
+"rate": 21.0,
+"gap": 0.01,
+"fit": -4.15,
+"wrong": 1,
+"ok": false,
+"t": 7.9
+},
+"new": {
+"heard": "vous vous vous levez",
+"s": 0.867,
+"rate": 15.3,
+"gap": 0.01,
+"fit": -2.87,
+"wrong": 0,
+"ok": false,
+"t": 11.49,
+"way": "slow65",
+"take": 1
+}
+},
+"Quand est-ce que vous commencez ?": {
+"old": {
+"heard": "Quand est-ce que vous commencez?",
+"s": 1.0,
+"rate": 21.0,
+"gap": 0.06,
+"fit": -2.85,
+"wrong": 1,
+"ok": false,
+"t": 10.5
+},
+"new": {
+"heard": "Quand est-ce que vous commencez ?",
+"s": 1.0,
+"rate": 18.8,
+"gap": 0.07,
+"fit": -2.85,
+"wrong": 1,
+"ok": false,
+"t": 11.27,
+"way": "slow65",
+"take": 1
+}
+},
+"C'est le billet le moins cher.": {
+"old": {
+"heard": "C'est le billet le moins cher.",
+"s": 1.0,
+"rate": 18.5,
+"gap": 0.01,
+"fit": -2.78,
+"wrong": 0,
+"ok": false,
+"t": 13.02
+},
+"new": {
+"heard": "C'est le billet le moins cher.",
+"s": 1.0,
+"rate": 14.2,
+"gap": 0.01,
+"fit": -2.71,
+"wrong": 0,
+"ok": true,
+"t": 14.38,
+"way": "slow65",
+"take": 1
+}
+},
+"j'ai travaillé": {
+"old": {
+"heard": "J'ai travaillé.",
+"s": 1.0,
+"rate": 20.3,
+"gap": 0.01,
+"fit": -3.7,
+"wrong": 0,
+"ok": false,
+"t": 10.54
+},
+"new": {
+"heard": "j'ai travaillé",
+"s": 1.0,
+"rate": 11.2,
+"gap": 0.01,
+"fit": -8.68,
+"wrong": 0,
+"ok": false,
+"t": 7.17,
+"way": "slow75",
+"take": 0
+}
+},
+"comment vous appelez-vous ?": {
+"old": {
+"heard": "Comment vous appelez-vous? Comment vous appelez-vous?",
+"s": 0.667,
+"rate": 19.5,
+"gap": 0.05,
+"fit": -3.83,
+"wrong": 0,
+"ok": false,
+"t": 4.1
+},
+"new": {
+"heard": "Comment vous appelez-vous ?",
+"s": 1.0,
+"rate": 20.0,
+"gap": 0.04,
+"fit": -3.82,
+"wrong": 0,
+"ok": false,
+"t": 10.41,
+"way": "slow75",
+"take": 0
+}
+},
+"Je vous écris pour demander un renseignement.": {
+"old": {
+"heard": "Je vous écris pour demander un renseignement.",
+"s": 1.0,
+"rate": 19.3,
+"gap": 0.01,
+"fit": -2.92,
+"wrong": 0,
+"ok": false,
+"t": 12.46
+},
+"new": {
+"heard": "Je vous écris pour demander un renseignement.",
+"s": 1.0,
+"rate": 15.0,
+"gap": 0.05,
+"fit": -3.54,
+"wrong": 0,
+"ok": false,
+"t": 12.72,
+"way": "slow75",
+"take": 0
+}
+},
+"Elle a trouvé un emploi en cherchant en ligne.": {
+"old": {
+"heard": "Elle a trouvé un emploi en cherchant en ligne.",
+"s": 1.0,
+"rate": 18.6,
+"gap": 0.01,
+"fit": -3.77,
+"wrong": 0,
+"ok": false,
+"t": 11.0
+},
+"new": {
+"heard": "elle a trouvé un emploi en cherchant en ligne",
+"s": 1.0,
+"rate": 11.0,
+"gap": 0.02,
+"fit": -4.97,
+"wrong": 0,
+"ok": false,
+"t": 9.16,
+"way": "slow65",
+"take": 1
+}
+},
+"On pourrait prendre un café.": {
+"old": {
+"heard": "On pourrait prendre un café.",
+"s": 1.0,
+"rate": 18.7,
+"gap": 0.01,
+"fit": -3.14,
+"wrong": 0,
+"ok": false,
+"t": 12.22
+},
+"new": {
+"heard": "On pourrait prendre un café.",
+"s": 1.0,
+"rate": 12.6,
+"gap": 0.04,
+"fit": -4.2,
+"wrong": 0,
+"ok": false,
+"t": 11.26,
+"way": "slow75",
+"take": 0
+}
+},
+"Parlez plus lentement, s'il vous plaît.": {
+"old": {
+"heard": "Parlez plus lentement, s'il vous plaît.",
+"s": 1.0,
+"rate": 20.0,
+"gap": 0.16,
+"fit": -3.43,
+"wrong": 0,
+"ok": false,
+"t": 11.19
+},
+"new": {
+"heard": "Parlez plus lentement s'il vous plaît.",
+"s": 1.0,
+"rate": 13.7,
+"gap": 0.18,
+"fit": -3.84,
+"wrong": 0,
+"ok": false,
+"t": 12.12,
+"way": "slow65",
+"take": 1
+}
+},
+"Les magasins ferment à neuf heures.": {
+"old": {
+"heard": "Les magasins ferment à 9 heures.",
+"s": 1.0,
+"rate": 19.1,
+"gap": 0.02,
+"fit": -1.97,
+"wrong": 4,
+"ok": false,
+"t": 8.43
+},
+"new": {
+"heard": "Les magasins ferment à 9 h.",
+"s": 1.0,
+"rate": 15.2,
+"gap": 0.04,
+"fit": -3.74,
+"wrong": 4,
+"ok": false,
+"t": 6.25,
+"way": "slow75",
+"take": 0
+}
+},
+"Je voudrais un billet pour demain.": {
+"old": {
+"heard": "Je voudrais un billet pour demain.",
+"s": 1.0,
+"rate": 20.3,
+"gap": 0.06,
+"fit": -2.75,
+"wrong": 0,
+"ok": false,
+"t": 12.45
+},
+"new": {
+"heard": "Je voudrais un billet pour demain.",
+"s": 1.0,
+"rate": 11.4,
+"gap": 0.06,
+"fit": -4.55,
+"wrong": 0,
+"ok": false,
+"t": 10.14,
+"way": "slow65",
+"take": 1
+}
+},
+"Je travaille avec lui.": {
+"old": {
+"heard": "Je travaille avec lui.",
+"s": 1.0,
+"rate": 18.8,
+"gap": 0.01,
+"fit": -3.36,
+"wrong": 0,
+"ok": false,
+"t": 11.75
+},
+"new": {
+"heard": "je travaille avec lui",
+"s": 1.0,
+"rate": 11.4,
+"gap": 0.03,
+"fit": -4.33,
+"wrong": 0,
+"ok": false,
+"t": 10.58,
+"way": "slow65",
+"take": 1
+}
+},
+"Janvier est le mois le plus froid.": {
+"old": {
+"heard": "Janvier est le mois le plus froid.",
+"s": 1.0,
+"rate": 19.9,
+"gap": 0.03,
+"fit": -3.4,
+"wrong": 2,
+"ok": false,
+"t": 8.29
+},
+"new": {
+"heard": "Janvier est le mois le plus froid.",
+"s": 1.0,
+"rate": 12.6,
+"gap": 0.07,
+"fit": -4.39,
+"wrong": 0,
+"ok": false,
+"t": 10.88,
+"way": "slow75",
+"take": 0
+}
+},
+"Notre appartement est petit.": {
+"old": {
+"heard": "Notre appartement est petit.",
+"s": 1.0,
+"rate": 18.9,
+"gap": 0.05,
+"fit": -3.16,
+"wrong": 0,
+"ok": false,
+"t": 12.12
+},
+"new": {
+"heard": "notre appartement est petit",
+"s": 1.0,
+"rate": 14.7,
+"gap": 0.08,
+"fit": -3.39,
+"wrong": 0,
+"ok": true,
+"t": 13.02,
+"way": "slow75",
+"take": 0
+}
+},
+"C'est tout près. Allez tout droit.": {
+"old": {
+"heard": "C'est tout prêt, aller tout droit.",
+"s": 0.923,
+"rate": 20.0,
+"gap": 0.36,
+"fit": -4.65,
+"wrong": 1,
+"ok": false,
+"t": 5.91
+},
+"new": {
+"heard": "C'est tout prêt, allez tout droit.",
+"s": 0.962,
+"rate": 17.7,
+"gap": 0.18,
+"fit": -4.11,
+"wrong": 1,
+"ok": false,
+"t": 8.57,
+"way": "slow75",
+"take": 0
+}
+},
+"Où sont les toilettes ?": {
+"old": {
+"heard": "Où sont les toilettes ?",
+"s": 1.0,
+"rate": 19.6,
+"gap": 0.09,
+"fit": -2.68,
+"wrong": 1,
+"ok": false,
+"t": 11.33
+},
+"new": {
+"heard": "Où sont les toilettes ?",
+"s": 1.0,
+"rate": 15.3,
+"gap": 0.16,
+"fit": -2.38,
+"wrong": 1,
+"ok": true,
+"t": 13.44,
+"way": "slow75",
+"take": 0
+}
+},
+"Il faut que j'aille à la banque.": {
+"old": {
+"heard": "Il faut que j'aille à la banque.",
+"s": 1.0,
+"rate": 20.7,
+"gap": 0.09,
+"fit": -3.01,
+"wrong": 2,
+"ok": false,
+"t": 8.79
+},
+"new": {
+"heard": "Il faut que j'aille à la banque.",
+"s": 1.0,
+"rate": 13.0,
+"gap": 0.02,
+"fit": -5.01,
+"wrong": 1,
+"ok": false,
+"t": 8.28,
+"way": "slow75",
+"take": 0
+}
+},
+"C'est le meilleur restaurant du quartier.": {
+"old": {
+"heard": "C'est le meilleur restaurant du quartier.",
+"s": 1.0,
+"rate": 22.5,
+"gap": 0.04,
+"fit": -3.16,
+"wrong": 0,
+"ok": false,
+"t": 10.86
+},
+"new": {
+"heard": "c'est le meilleur restaurant du quartier",
+"s": 1.0,
+"rate": 14.7,
+"gap": 0.08,
+"fit": -3.77,
+"wrong": 0,
+"ok": false,
+"t": 12.26,
+"way": "slow75",
+"take": 0
+}
+},
+"Qu'est-ce que vous feriez si vous gagniez à la loterie ?": {
+"old": {
+"heard": "qu'est-ce que vous feriez si vous gagnez à la loterie",
+"s": 0.988,
+"rate": 18.8,
+"gap": 0.02,
+"fit": -3.25,
+"wrong": 2,
+"ok": false,
+"t": 8.93
+},
+"new": {
+"heard": "Qu'est-ce que vous feriez si vous gagnez à la loterie?",
+"s": 0.988,
+"rate": 12.5,
+"gap": 0.12,
+"fit": -3.92,
+"wrong": 2,
+"ok": false,
+"t": 8.74,
+"way": "slow65",
+"take": 1
+}
+},
+"Où est ton manteau ?": {
+"old": {
+"heard": "Où est ton manteau?",
+"s": 1.0,
+"rate": 19.0,
+"gap": 0.05,
+"fit": -2.03,
+"wrong": 0,
+"ok": false,
+"t": 14.34
+},
+"new": {
+"heard": "Où est ton manteau?",
+"s": 1.0,
+"rate": 15.6,
+"gap": 0.06,
+"fit": -2.7,
+"wrong": 0,
+"ok": true,
+"t": 14.19,
+"way": "slow75",
+"take": 0
+}
+},
+"il faut que vous signiez": {
+"old": {
+"heard": "Il faut que vous signiez.",
+"s": 1.0,
+"rate": 18.9,
+"gap": 0.01,
+"fit": -4.67,
+"wrong": 2,
+"ok": false,
+"t": 6.1
+},
+"new": {
+"heard": "Il faut que vous signiez.",
+"s": 1.0,
+"rate": 14.6,
+"gap": 0.01,
+"fit": -5.04,
+"wrong": 1,
+"ok": false,
+"t": 8.22,
+"way": "slow75",
+"take": 0
+}
+},
+"J'ai un rendez-vous à  heures.": {
+"old": {
+"heard": "J'ai un rendez-vous à heure.",
+"s": 0.977,
+"rate": 15.0,
+"gap": 0.07,
+"fit": -4.47,
+"wrong": 0,
+"ok": false,
+"t": 10.6
+},
+"new": {
+"heard": "J'ai un rendez-vous à heure.",
+"s": 0.977,
+"rate": 13.2,
+"gap": 0.01,
+"fit": -4.41,
+"wrong": 0,
+"ok": true,
+"t": 10.72,
+"way": "slow75",
+"take": 0
+}
+},
+"J'ai trois pommes. J'en ai trois.": {
+"old": {
+"heard": "J'ai trois pommes, j'en ai trois.",
+"s": 1.0,
+"rate": 19.7,
+"gap": 0.35,
+"fit": -2.83,
+"wrong": 1,
+"ok": false,
+"t": 11.0
+},
+"new": {
+"heard": "J'ai trois pommes, j'en ai trois.",
+"s": 1.0,
+"rate": 12.3,
+"gap": 0.09,
+"fit": -4.98,
+"wrong": 0,
+"ok": false,
+"t": 9.6,
+"way": "slow75",
+"take": 0
+}
+},
+"Qu'est-ce que vous dites ?": {
+"old": {
+"heard": "Qu'est-ce que vous dites ?",
+"s": 1.0,
+"rate": 29.2,
+"gap": 0.16,
+"fit": -2.34,
+"wrong": 0,
+"ok": false,
+"t": 10.15
+},
+"new": {
+"heard": "Qu'est-ce que vous dites ?",
+"s": 1.0,
+"rate": 25.7,
+"gap": 0.13,
+"fit": -2.72,
+"wrong": 0,
+"ok": false,
+"t": 10.62,
+"way": "slow75",
+"take": 0
+}
+},
+"Ça ne va pas prendre longtemps.": {
+"old": {
+"heard": "Ça ne va pas prendre longtemps.",
+"s": 1.0,
+"rate": 19.8,
+"gap": 0.05,
+"fit": -4.19,
+"wrong": 3,
+"ok": false,
+"t": 5.24
+},
+"new": {
+"heard": "Ça ne va pas prendre longtemps.",
+"s": 1.0,
+"rate": 14.1,
+"gap": 0.09,
+"fit": -4.96,
+"wrong": 0,
+"ok": false,
+"t": 9.88,
+"way": "slow75",
+"take": 0
+}
+},
+"Il appelle pour prendre un rendez-vous.": {
+"old": {
+"heard": "Il appelle pour prendre un rendez-vous.",
+"s": 1.0,
+"rate": 19.5,
+"gap": 0.06,
+"fit": -3.04,
+"wrong": 0,
+"ok": false,
+"t": 12.15
+},
+"new": {
+"heard": "Il appelle pour prendre un rendez-vous.",
+"s": 1.0,
+"rate": 16.8,
+"gap": 0.08,
+"fit": -3.69,
+"wrong": 0,
+"ok": false,
+"t": 11.79,
+"way": "slow75",
+"take": 0
+}
+},
+"Tu aimes les pommes.": {
+"old": {
+"heard": "Tu aimes les pommes.",
+"s": 1.0,
+"rate": 15.5,
+"gap": 0.1,
+"fit": -3.79,
+"wrong": 0,
+"ok": false,
+"t": 12.04
+},
+"new": {
+"heard": "Tu aimes les pommes ?",
+"s": 1.0,
+"rate": 16.0,
+"gap": 0.08,
+"fit": -4.68,
+"wrong": 0,
+"ok": false,
+"t": 10.09,
+"way": "slow75",
+"take": 0
+}
+},
+"Parlez plus fort pour que je vous entende.": {
+"old": {
+"heard": "Parlez plus fort pour que je vous entende.",
+"s": 1.0,
+"rate": 19.7,
+"gap": 0.04,
+"fit": -2.86,
+"wrong": 1,
+"ok": false,
+"t": 10.94
+},
+"new": {
+"heard": "Parlez plus fort pour que je vous entende.",
+"s": 1.0,
+"rate": 15.2,
+"gap": 0.07,
+"fit": -3.32,
+"wrong": 3,
+"ok": false,
+"t": 8.59,
+"way": "slow75",
+"take": 0
+}
+},
+"Il faut signer ici.": {
+"old": {
+"heard": "Il faut signer ici.",
+"s": 1.0,
+"rate": 12.1,
+"gap": 0.01,
+"fit": -6.0,
+"wrong": 2,
+"ok": false,
+"t": 4.49
+},
+"new": {
+"heard": "Il faut signer ici.",
+"s": 1.0,
+"rate": 10.8,
+"gap": 0.01,
+"fit": -6.66,
+"wrong": 2,
+"ok": false,
+"t": 4.03,
+"way": "slow75",
+"take": 0
+}
+},
+"J'ai mal au dos.": {
+"old": {
+"heard": "j'ai mal au dos",
+"s": 1.0,
+"rate": 11.7,
+"gap": 0.01,
+"fit": -3.97,
+"wrong": 1,
+"ok": false,
+"t": 9.9
+},
+"new": {
+"heard": "J'ai mal au dos.",
+"s": 1.0,
+"rate": 10.9,
+"gap": 0.01,
+"fit": -2.88,
+"wrong": 1,
+"ok": true,
+"t": 11.81,
+"way": "slow75",
+"take": 0
+}
+},
+"Je dormais quand tu as appelé.": {
+"old": {
+"heard": "Je dormais quand tu as appelé.",
+"s": 1.0,
+"rate": 19.4,
+"gap": 0.04,
+"fit": -2.52,
+"wrong": 2,
+"ok": false,
+"t": 10.22
+},
+"new": {
+"heard": "J'ai dormi quand tu as appelé.",
+"s": 0.894,
+"rate": 15.4,
+"gap": 0.08,
+"fit": -2.9,
+"wrong": 4,
+"ok": false,
+"t": 5.94,
+"way": "slow75",
+"take": 0
+}
+},
+"Je ne vais pas travailler lundi.": {
+"old": {
+"heard": "Je ne vais pas travailler lundi.",
+"s": 1.0,
+"rate": 19.4,
+"gap": 0.05,
+"fit": -3.92,
+"wrong": 0,
+"ok": false,
+"t": 10.42
+},
+"new": {
+"heard": "Je ne vais pas travailler lundi.",
+"s": 1.0,
+"rate": 13.1,
+"gap": 0.06,
+"fit": -4.33,
+"wrong": 0,
+"ok": false,
+"t": 11.14,
+"way": "slow75",
+"take": 0
+}
+}
+}

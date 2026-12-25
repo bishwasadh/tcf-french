@@ -1,0 +1,962 @@
+{
+"J'ai beaucoup de tâches aujourd'hui.": {
+"old": {
+"heard": "J'ai beaucoup de tâches aujourd'hui.",
+"s": 1.0,
+"rate": 20.1,
+"gap": 0.04,
+"fit": -4.95,
+"wrong": 4,
+"ok": false,
+"t": 2.12
+},
+"new": {
+"heard": "J'ai beaucoup de tâches aujourd'hui.",
+"s": 1.0,
+"rate": 13.6,
+"gap": 0.09,
+"fit": -6.58,
+"wrong": 4,
+"ok": false,
+"t": 1.8,
+"way": "slow65",
+"take": 1
+}
+},
+"nouveau, nouvelle": {
+"old": {
+"heard": "Nouveau, nouvelle.",
+"s": 1.0,
+"rate": 20.8,
+"gap": 0.28,
+"fit": -3.71,
+"wrong": 0,
+"ok": false,
+"t": 10.35
+},
+"new": {
+"heard": "Nouveau, nouvelle",
+"s": 1.0,
+"rate": 9.3,
+"gap": 0.53,
+"fit": -3.71,
+"wrong": 0,
+"ok": true,
+"t": 10.77,
+"way": "slow65",
+"take": 7
+}
+},
+"Je parle mieux qu'avant.": {
+"old": {
+"heard": "Je parle mieux qu'avant.",
+"s": 1.0,
+"rate": 20.4,
+"gap": 0.04,
+"fit": -3.7,
+"wrong": 1,
+"ok": false,
+"t": 9.01
+},
+"new": {
+"heard": "Je parle mieux qu'avant.",
+"s": 1.0,
+"rate": 17.0,
+"gap": 0.04,
+"fit": -3.98,
+"wrong": 1,
+"ok": true,
+"t": 9.64,
+"way": "slow85",
+"take": 5
+}
+},
+"Fermez la porte, s'il vous plaît.": {
+"old": {
+"heard": "Fermez la porte, s'il vous plaît.",
+"s": 1.0,
+"rate": 18.5,
+"gap": 0.11,
+"fit": -4.06,
+"wrong": 0,
+"ok": false,
+"t": 10.46
+},
+"new": {
+"heard": "Fermez la porte, s'il vous plaît.",
+"s": 1.0,
+"rate": 17.2,
+"gap": 0.22,
+"fit": -3.95,
+"wrong": 0,
+"ok": true,
+"t": 11.13,
+"way": "slow85",
+"take": 2
+}
+},
+"Il parle aux clients.": {
+"old": {
+"heard": "Il parle au client.",
+"s": 0.938,
+"rate": 21.2,
+"gap": 0.05,
+"fit": -2.07,
+"wrong": 1,
+"ok": false,
+"t": 10.95
+},
+"new": {
+"heard": "Il parle au client.",
+"s": 0.938,
+"rate": 17.5,
+"gap": 0.08,
+"fit": -3.59,
+"wrong": 0,
+"ok": false,
+"t": 10.7,
+"way": "slow85",
+"take": 2
+}
+},
+"Appelez-moi demain.": {
+"old": {
+"heard": "Appelez-moi demain.",
+"s": 1.0,
+"rate": 19.5,
+"gap": 0.01,
+"fit": -2.61,
+"wrong": 0,
+"ok": false,
+"t": 13.01
+},
+"new": {
+"heard": "Appelez-moi demain.",
+"s": 1.0,
+"rate": 17.2,
+"gap": 0.04,
+"fit": -2.71,
+"wrong": 0,
+"ok": true,
+"t": 13.61,
+"way": "slow65",
+"take": 1
+}
+},
+"Je me couche à onze heures.": {
+"old": {
+"heard": "Je me couche à 11 heures.",
+"s": 1.0,
+"rate": 20.2,
+"gap": 0.02,
+"fit": -2.91,
+"wrong": 2,
+"ok": false,
+"t": 9.16
+},
+"new": {
+"heard": "Je me couche à onze heures.",
+"s": 1.0,
+"rate": 11.1,
+"gap": 0.11,
+"fit": -3.33,
+"wrong": 0,
+"ok": false,
+"t": 12.48,
+"way": "slow65",
+"take": 7
+}
+},
+"Aujourd'hui, il fait beau.": {
+"old": {
+"heard": "Aujourd'hui, il fait beau.",
+"s": 1.0,
+"rate": 18.9,
+"gap": 0.37,
+"fit": -7.5,
+"wrong": 9,
+"ok": false,
+"t": -7.06
+},
+"new": {
+"heard": "Aujourd'hui, il fait beau.",
+"s": 1.0,
+"rate": 12.1,
+"gap": 0.01,
+"fit": -9.04,
+"wrong": 7,
+"ok": false,
+"t": -3.01,
+"way": "slow65",
+"take": 4
+}
+},
+"Je viens de terminer.": {
+"old": {
+"heard": "Je viens de terminer.",
+"s": 1.0,
+"rate": 19.8,
+"gap": 0.03,
+"fit": -2.82,
+"wrong": 0,
+"ok": false,
+"t": 12.48
+},
+"new": {
+"heard": "Je viens de terminer.",
+"s": 1.0,
+"rate": 11.3,
+"gap": 0.14,
+"fit": -3.08,
+"wrong": 0,
+"ok": true,
+"t": 13.05,
+"way": "slow65",
+"take": 4
+}
+},
+"Où est-ce que tu travailles ?": {
+"old": {
+"heard": "Où est-ce que tu travailles ?",
+"s": 1.0,
+"rate": 21.2,
+"gap": 0.03,
+"fit": -3.98,
+"wrong": 1,
+"ok": false,
+"t": 8.17
+},
+"new": {
+"heard": "Où est-ce que tu travailles ?",
+"s": 1.0,
+"rate": 17.5,
+"gap": 0.04,
+"fit": -4.2,
+"wrong": 1,
+"ok": true,
+"t": 9.03,
+"way": "slow85",
+"take": 8
+}
+},
+"Quelle taille ?": {
+"old": {
+"heard": "Quel taille ?",
+"s": 0.909,
+"rate": 18.8,
+"gap": 0.06,
+"fit": -3.46,
+"wrong": 0,
+"ok": false,
+"t": 9.93
+},
+"new": {
+"heard": "Quelle taille !",
+"s": 1.0,
+"rate": 17.4,
+"gap": 0.12,
+"fit": -3.83,
+"wrong": 0,
+"ok": false,
+"t": 11.3,
+"way": "slow75",
+"take": 9
+}
+},
+"Il n'y a plus de lait.": {
+"old": {
+"heard": "Il n'y a plus de lait.",
+"s": 1.0,
+"rate": 20.8,
+"gap": 0.04,
+"fit": -5.98,
+"wrong": 1,
+"ok": false,
+"t": 4.31
+},
+"new": {
+"heard": "il n'y a plus de lait",
+"s": 1.0,
+"rate": 13.9,
+"gap": 0.03,
+"fit": -7.28,
+"wrong": 1,
+"ok": false,
+"t": 6.3,
+"way": "slow75",
+"take": 0
+}
+},
+"Ce serait parfait.": {
+"old": {
+"heard": "Ce serait parfait.",
+"s": 1.0,
+"rate": 20.0,
+"gap": 0.06,
+"fit": -3.19,
+"wrong": 1,
+"ok": false,
+"t": 10.17
+},
+"new": {
+"heard": "ce serait parfait.",
+"s": 1.0,
+"rate": 12.4,
+"gap": 0.07,
+"fit": -3.0,
+"wrong": 0,
+"ok": true,
+"t": 13.59,
+"way": "slow65",
+"take": 1
+}
+},
+"Qu'est-ce qu'il faut faire ?": {
+"old": {
+"heard": "Qu'est-ce qu'il faut faire?",
+"s": 1.0,
+"rate": 20.4,
+"gap": 0.02,
+"fit": -3.45,
+"wrong": 1,
+"ok": false,
+"t": 9.51
+},
+"new": {
+"heard": "Qu'est-ce qu'il faut faire?",
+"s": 1.0,
+"rate": 16.9,
+"gap": 0.06,
+"fit": -3.43,
+"wrong": 1,
+"ok": true,
+"t": 10.78,
+"way": "slow75",
+"take": 3
+}
+},
+"je suis d'accord": {
+"old": {
+"heard": "Je suis d'accord.",
+"s": 1.0,
+"rate": 20.0,
+"gap": 0.06,
+"fit": -4.03,
+"wrong": 0,
+"ok": false,
+"t": 9.99
+},
+"new": {
+"heard": "Je suis d'accord.",
+"s": 1.0,
+"rate": 14.3,
+"gap": 0.04,
+"fit": -4.32,
+"wrong": 0,
+"ok": true,
+"t": 11.16,
+"way": "slow85",
+"take": 2
+}
+},
+"Elle cherche une maison.": {
+"old": {
+"heard": "Elle cherche une maison.",
+"s": 1.0,
+"rate": 18.5,
+"gap": 0.01,
+"fit": -4.64,
+"wrong": 0,
+"ok": false,
+"t": 9.3
+},
+"new": {
+"heard": "Elle cherche une maison.",
+"s": 1.0,
+"rate": 15.3,
+"gap": 0.01,
+"fit": -4.66,
+"wrong": 0,
+"ok": true,
+"t": 10.38,
+"way": "slow75",
+"take": 0
+}
+},
+"C'est une bonne nouvelle.": {
+"old": {
+"heard": "C'est une bonne nouvelle.",
+"s": 1.0,
+"rate": 20.6,
+"gap": 0.01,
+"fit": -2.7,
+"wrong": 0,
+"ok": false,
+"t": 12.44
+},
+"new": {
+"heard": "C'est une bonne nouvelle.",
+"s": 1.0,
+"rate": 15.5,
+"gap": 0.01,
+"fit": -2.66,
+"wrong": 0,
+"ok": true,
+"t": 14.3,
+"way": "slow75",
+"take": 0
+}
+},
+"Ne m'attendez pas.": {
+"old": {
+"heard": "Ne m'attendez pas.",
+"s": 1.0,
+"rate": 18.9,
+"gap": 0.09,
+"fit": -3.07,
+"wrong": 1,
+"ok": false,
+"t": 10.8
+},
+"new": {
+"heard": "Ne m'attendez pas.",
+"s": 1.0,
+"rate": 15.1,
+"gap": 0.08,
+"fit": -2.91,
+"wrong": 1,
+"ok": true,
+"t": 12.45,
+"way": "slow75",
+"take": 0
+}
+},
+"J'apprends vite et j'aime le travail d'équipe.": {
+"old": {
+"heard": "J'apprends vite et j'aime le travail d'équipe.",
+"s": 1.0,
+"rate": 18.9,
+"gap": 0.21,
+"fit": -3.39,
+"wrong": 0,
+"ok": false,
+"t": 11.66
+},
+"new": {
+"heard": "J'apprends vite et j'aime le travail d'équipe.",
+"s": 1.0,
+"rate": 13.5,
+"gap": 0.13,
+"fit": -3.51,
+"wrong": 0,
+"ok": true,
+"t": 12.78,
+"way": "slow75",
+"take": 0
+}
+},
+"qu'est-ce que c'est ?": {
+"old": {
+"heard": "Qu'est-ce que c'est ?",
+"s": 1.0,
+"rate": 24.6,
+"gap": 0.03,
+"fit": -3.82,
+"wrong": 0,
+"ok": false,
+"t": 8.8
+},
+"new": {
+"heard": "Qu'est-ce que c'est ?",
+"s": 1.0,
+"rate": 16.7,
+"gap": 0.07,
+"fit": -3.81,
+"wrong": 0,
+"ok": true,
+"t": 11.59,
+"way": "slow65",
+"take": 1
+}
+},
+"Vous êtes au Canada depuis longtemps ?": {
+"old": {
+"heard": "Vous êtes au Canada depuis longtemps ?",
+"s": 1.0,
+"rate": 20.9,
+"gap": 0.03,
+"fit": -3.68,
+"wrong": 0,
+"ok": false,
+"t": 10.38
+},
+"new": {
+"heard": "Vous êtes au Canada depuis longtemps.",
+"s": 1.0,
+"rate": 15.7,
+"gap": 0.28,
+"fit": -3.45,
+"wrong": 1,
+"ok": true,
+"t": 11.16,
+"way": "slow65",
+"take": 1
+}
+},
+"la crème glacée": {
+"old": {
+"heard": "la crème glacée",
+"s": 1.0,
+"rate": 10.7,
+"gap": 0.01,
+"fit": -2.98,
+"wrong": 0,
+"ok": true,
+"t": 13.04
+},
+"new": {
+"heard": "la crème glacée",
+"s": 1.0,
+"rate": 9.8,
+"gap": 0.02,
+"fit": -2.93,
+"wrong": 0,
+"ok": true,
+"t": 12.82,
+"way": "slow75",
+"take": 0
+}
+},
+"Est-ce que vous allez manger ?": {
+"old": {
+"heard": "est-ce que vous allez manger",
+"s": 1.0,
+"rate": 20.4,
+"gap": 0.02,
+"fit": -4.36,
+"wrong": 1,
+"ok": false,
+"t": 7.69
+},
+"new": {
+"heard": "Est-ce que vous allez manger ?",
+"s": 1.0,
+"rate": 18.1,
+"gap": 0.02,
+"fit": -4.17,
+"wrong": 1,
+"ok": false,
+"t": 8.88,
+"way": "slow65",
+"take": 7
+}
+},
+"Un petit appartement lumineux.": {
+"old": {
+"heard": "Un petit appartement lumineux.",
+"s": 1.0,
+"rate": 19.4,
+"gap": 0.06,
+"fit": -1.88,
+"wrong": 1,
+"ok": false,
+"t": 13.0
+},
+"new": {
+"heard": "un petit appartement lumineux.",
+"s": 1.0,
+"rate": 11.6,
+"gap": 0.11,
+"fit": -2.34,
+"wrong": 0,
+"ok": true,
+"t": 14.63,
+"way": "slow65",
+"take": 1
+}
+},
+"Je voudrais un billet pour Québec.": {
+"old": {
+"heard": "Je voudrais un billet pour Québec.",
+"s": 1.0,
+"rate": 21.1,
+"gap": 0.14,
+"fit": -3.09,
+"wrong": 0,
+"ok": false,
+"t": 11.49
+},
+"new": {
+"heard": "Je voudrais un billet pour Québec.",
+"s": 1.0,
+"rate": 15.1,
+"gap": 0.07,
+"fit": -4.22,
+"wrong": 0,
+"ok": false,
+"t": 11.33,
+"way": "slow75",
+"take": 3
+}
+},
+"C'est ma voisine.": {
+"old": {
+"heard": "C'est ma voisine.",
+"s": 1.0,
+"rate": 18.6,
+"gap": 0.01,
+"fit": -3.36,
+"wrong": 4,
+"ok": false,
+"t": 5.82
+},
+"new": {
+"heard": "C'est ma voisine.",
+"s": 1.0,
+"rate": 11.2,
+"gap": 0.01,
+"fit": -2.21,
+"wrong": 0,
+"ok": true,
+"t": 14.75,
+"way": "slow75",
+"take": 0
+}
+},
+"C'est quand, le cours ?": {
+"old": {
+"heard": "C'est qu'un le cours",
+"s": 0.903,
+"rate": 11.1,
+"gap": 0.28,
+"fit": -2.82,
+"wrong": 0,
+"ok": false,
+"t": 11.76
+},
+"new": {
+"heard": "C'est quand le cours ?",
+"s": 1.0,
+"rate": 12.6,
+"gap": 0.23,
+"fit": -3.31,
+"wrong": 0,
+"ok": false,
+"t": 13.04,
+"way": "slow75",
+"take": 6
+}
+},
+"ça va bien": {
+"old": {
+"heard": "Ça va bien.",
+"s": 1.0,
+"rate": 11.9,
+"gap": 0.01,
+"fit": -5.52,
+"wrong": 0,
+"ok": false,
+"t": 8.38
+},
+"new": {
+"heard": "Ça va bien.",
+"s": 1.0,
+"rate": 12.7,
+"gap": 0.01,
+"fit": -5.52,
+"wrong": 0,
+"ok": true,
+"t": 8.66,
+"way": "slow75",
+"take": 0
+}
+},
+"je travaillais": {
+"old": {
+"heard": "Je travaillais.",
+"s": 1.0,
+"rate": 21.7,
+"gap": 0.01,
+"fit": -2.27,
+"wrong": 0,
+"ok": false,
+"t": 12.92
+},
+"new": {
+"heard": "Je travaillais.",
+"s": 1.0,
+"rate": 16.9,
+"gap": 0.01,
+"fit": -2.75,
+"wrong": 0,
+"ok": true,
+"t": 13.64,
+"way": "slow85",
+"take": 5
+}
+},
+"Elle demande si vous êtes prêt.": {
+"old": {
+"heard": "Elle demande si vous êtes prêts.",
+"s": 0.98,
+"rate": 20.2,
+"gap": 0.12,
+"fit": -3.9,
+"wrong": 0,
+"ok": false,
+"t": 9.98
+},
+"new": {
+"heard": "Elle demande si vous êtes prêts.",
+"s": 0.98,
+"rate": 17.0,
+"gap": 0.16,
+"fit": -3.86,
+"wrong": 0,
+"ok": true,
+"t": 11.18,
+"way": "slow75",
+"take": 3
+}
+},
+"nous habitions": {
+"old": {
+"heard": "Nous habitions",
+"s": 1.0,
+"rate": 18.6,
+"gap": 0.01,
+"fit": -2.89,
+"wrong": 1,
+"ok": false,
+"t": 11.26
+},
+"new": {
+"heard": "nous habitions",
+"s": 1.0,
+"rate": 15.7,
+"gap": 0.01,
+"fit": -3.4,
+"wrong": 1,
+"ok": false,
+"t": 11.26,
+"way": "slow85",
+"take": 5
+}
+},
+"Il fait froid. Pourtant, nous sortons.": {
+"old": {
+"heard": "il fait froid pourt'un nous sortons",
+"s": 0.949,
+"rate": 18.8,
+"gap": 0.74,
+"fit": -3.78,
+"wrong": 1,
+"ok": false,
+"t": 7.43
+},
+"new": {
+"heard": "Il fait froid, pourtant nous sortons.",
+"s": 1.0,
+"rate": 15.1,
+"gap": 0.57,
+"fit": -3.71,
+"wrong": 0,
+"ok": false,
+"t": 11.87,
+"way": "slow85",
+"take": 2
+}
+},
+"Nous avons attendu une heure.": {
+"old": {
+"heard": "Nous avons attendu une heure.",
+"s": 1.0,
+"rate": 19.7,
+"gap": 0.02,
+"fit": -3.7,
+"wrong": 0,
+"ok": false,
+"t": 10.76
+},
+"new": {
+"heard": "Nous avons attendu une heure.",
+"s": 1.0,
+"rate": 16.7,
+"gap": 0.04,
+"fit": -2.91,
+"wrong": 0,
+"ok": true,
+"t": 13.39,
+"way": "slow85",
+"take": 2
+}
+},
+"Malheureusement, c'est complet.": {
+"old": {
+"heard": "malheureusement c'est complet",
+"s": 1.0,
+"rate": 18.7,
+"gap": 0.02,
+"fit": -2.55,
+"wrong": 0,
+"ok": false,
+"t": 13.41
+},
+"new": {
+"heard": "Malheureusement, c'est complet.",
+"s": 1.0,
+"rate": 17.4,
+"gap": 0.05,
+"fit": -2.91,
+"wrong": 0,
+"ok": true,
+"t": 13.14,
+"way": "slow75",
+"take": 0
+}
+},
+"Elle n'a pas d'enfants.": {
+"old": {
+"heard": "Elle n'a pas d'enfant.",
+"s": 0.97,
+"rate": 18.9,
+"gap": 0.06,
+"fit": -4.43,
+"wrong": 0,
+"ok": false,
+"t": 9.18
+},
+"new": {
+"heard": "Elle n'a pas d'enfant.",
+"s": 0.97,
+"rate": 17.0,
+"gap": 0.11,
+"fit": -4.68,
+"wrong": 0,
+"ok": true,
+"t": 9.34,
+"way": "slow85",
+"take": 2
+}
+},
+"Il faut fermer cette fenêtre.": {
+"old": {
+"heard": "Il faut fermer cette fenêtre.",
+"s": 1.0,
+"rate": 20.2,
+"gap": 0.09,
+"fit": -3.94,
+"wrong": 0,
+"ok": false,
+"t": 10.1
+},
+"new": {
+"heard": "Il faut fermer cette fenêtre.",
+"s": 1.0,
+"rate": 15.2,
+"gap": 0.05,
+"fit": -3.97,
+"wrong": 0,
+"ok": true,
+"t": 11.79,
+"way": "slow75",
+"take": 0
+}
+},
+"Pourriez-vous parler plus lentement ?": {
+"old": {
+"heard": "Pourriez-vous parler plus lentement?",
+"s": 1.0,
+"rate": 21.5,
+"gap": 0.05,
+"fit": -2.95,
+"wrong": 0,
+"ok": false,
+"t": 11.62
+},
+"new": {
+"heard": "Pourriez-vous parler plus lentement ?",
+"s": 1.0,
+"rate": 15.9,
+"gap": 0.05,
+"fit": -3.08,
+"wrong": 1,
+"ok": true,
+"t": 11.83,
+"way": "slow75",
+"take": 0
+}
+},
+"Vous allez où ?": {
+"old": {
+"heard": "Vous allez où ?",
+"s": 1.0,
+"rate": 19.0,
+"gap": 0.01,
+"fit": -3.99,
+"wrong": 1,
+"ok": false,
+"t": 8.92
+},
+"new": {
+"heard": "Vous allez où ?",
+"s": 1.0,
+"rate": 19.6,
+"gap": 0.01,
+"fit": -4.04,
+"wrong": 0,
+"ok": false,
+"t": 10.11,
+"way": "slow85",
+"take": 5
+}
+},
+"Nous ne sommes pas sortis.": {
+"old": {
+"heard": "Nous ne sommes pas sortis.",
+"s": 1.0,
+"rate": 19.6,
+"gap": 0.05,
+"fit": -4.11,
+"wrong": 0,
+"ok": false,
+"t": 9.97
+},
+"new": {
+"heard": "Nous ne sommes pas sortis.",
+"s": 1.0,
+"rate": 14.5,
+"gap": 0.07,
+"fit": -4.9,
+"wrong": 0,
+"ok": false,
+"t": 10.0,
+"way": "slow75",
+"take": 3
+}
+},
+"Je suis content que vous soyez là.": {
+"old": {
+"heard": "Je suis content que vous soyez là.",
+"s": 1.0,
+"rate": 19.9,
+"gap": 0.01,
+"fit": -4.05,
+"wrong": 2,
+"ok": false,
+"t": 6.99
+},
+"new": {
+"heard": "Je suis content que vous soyez là.",
+"s": 1.0,
+"rate": 12.8,
+"gap": 0.03,
+"fit": -3.58,
+"wrong": 0,
+"ok": true,
+"t": 12.57,
+"way": "slow75",
+"take": 0
+}
+}
+}

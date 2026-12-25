@@ -1,0 +1,1346 @@
+{
+"Il dit que c'est une bonne idée.": {
+"old": {
+"heard": "Il dit que c'est une bonne idée.",
+"s": 1.0,
+"rate": 16.3,
+"gap": 0.01,
+"fit": -5.13,
+"wrong": 0,
+"ok": false,
+"t": 9.09
+},
+"new": {
+"heard": "Il dit que c'est une bonne idée.",
+"s": 1.0,
+"rate": 16.1,
+"gap": 0.01,
+"fit": -4.83,
+"wrong": 0,
+"ok": true,
+"t": 9.76,
+"way": "slow75",
+"take": 0
+}
+},
+"payer maintenant": {
+"old": {
+"heard": "Payez maintenant.",
+"s": 0.933,
+"rate": 22.7,
+"gap": 0.02,
+"fit": -2.76,
+"wrong": 0,
+"ok": false,
+"t": 10.45
+},
+"new": {
+"heard": "Paye maintenant !",
+"s": 0.966,
+"rate": 20.5,
+"gap": 0.01,
+"fit": -3.36,
+"wrong": 0,
+"ok": false,
+"t": 10.68,
+"way": "slow65",
+"take": 1
+}
+},
+"Est-ce qu'il y a un stationnement près d'ici ?": {
+"old": {
+"heard": "Est-ce qu'il y a un stationnement près d'ici",
+"s": 1.0,
+"rate": 23.3,
+"gap": 0.01,
+"fit": -3.16,
+"wrong": 2,
+"ok": false,
+"t": 7.58
+},
+"new": {
+"heard": "Est-ce qu'il y a un stationnement près d'ici?",
+"s": 1.0,
+"rate": 19.1,
+"gap": 0.01,
+"fit": -4.52,
+"wrong": 2,
+"ok": false,
+"t": 6.33,
+"way": "slow75",
+"take": 0
+}
+},
+"Salut Marie ! Ça va bien ? Je t'invite à manger chez moi samedi à dix-huit heures. Je vais faire du poulet et des légumes. Est-ce que tu aimes le poulet ? J'habite près de la bibliothèque, au centre-ville. Il y a un arrêt d'autobus en face de la maison. Réponds-moi, s'il te plaît. À samedi !": {
+"old": {
+"heard": "Salut Marie, ça va bien ? Je t'invite à manger chez moi samedi à 18h. Je vais faire du poulet et des légumes. Est-ce que tu aimes le poulet ? J'habite près de la bibliothèque, au centre-ville. Il y a un arrêt d'autobus en face de la maison. Réponds-moi s",
+"s": 0.962,
+"rate": 22.3,
+"gap": 0.65,
+"fit": -2.76,
+"wrong": 9,
+"ok": false,
+"t": -3.14
+},
+"new": {
+"heard": "Salut Marie, ça va bien ? Je t'invite à manger chez moi samedi à 18h. Je vais faire du poulet et des légumes. Est-ce que tu aimes le poulet ? J'habite près de la bibliothèque. Au centre-ville, il y a un arrêt d'autobus en face de la maison. Réponds-moi s'il te plaît. A samedi.",
+"s": 1.0,
+"rate": 16.2,
+"gap": 0.47,
+"fit": -3.12,
+"wrong": 7,
+"ok": false,
+"t": 2.56,
+"way": "slow65",
+"take": 1
+}
+},
+"Voulez-vous votre reçu ?": {
+"old": {
+"heard": "voulez-vous votre reçu",
+"s": 1.0,
+"rate": 17.1,
+"gap": 0.17,
+"fit": -3.54,
+"wrong": 0,
+"ok": false,
+"t": 11.98
+},
+"new": {
+"heard": "Voulez-vous votre reçu ?",
+"s": 1.0,
+"rate": 14.6,
+"gap": 0.02,
+"fit": -4.33,
+"wrong": 0,
+"ok": false,
+"t": 11.14,
+"way": "slow75",
+"take": 0
+}
+},
+"La pharmacie ferme à six heures.": {
+"old": {
+"heard": "La pharmacie ferme à 6 heures.",
+"s": 1.0,
+"rate": 16.4,
+"gap": 0.01,
+"fit": -2.06,
+"wrong": 0,
+"ok": true,
+"t": 15.19
+},
+"new": {
+"heard": "La pharmacie ferme à 6 heures.",
+"s": 1.0,
+"rate": 13.8,
+"gap": 0.01,
+"fit": -2.04,
+"wrong": 1,
+"ok": true,
+"t": 14.22,
+"way": "slow65",
+"take": 1
+}
+},
+"Il y a un stationnement derrière l'immeuble.": {
+"old": {
+"heard": "Il y a un stationnement derrière l'immeuble.",
+"s": 1.0,
+"rate": 21.2,
+"gap": 0.01,
+"fit": -4.38,
+"wrong": 2,
+"ok": false,
+"t": 5.87
+},
+"new": {
+"heard": "Il y a un stationnement derrière l'immeuble.",
+"s": 1.0,
+"rate": 17.2,
+"gap": 0.01,
+"fit": -3.83,
+"wrong": 2,
+"ok": false,
+"t": 8.37,
+"way": "slow65",
+"take": 1
+}
+},
+"Il manque du sel.": {
+"old": {
+"heard": "il manque du sel",
+"s": 1.0,
+"rate": 18.6,
+"gap": 0.01,
+"fit": -3.52,
+"wrong": 0,
+"ok": false,
+"t": 11.5
+},
+"new": {
+"heard": "il manque du sel",
+"s": 1.0,
+"rate": 12.4,
+"gap": 0.01,
+"fit": -3.66,
+"wrong": 0,
+"ok": true,
+"t": 12.27,
+"way": "slow75",
+"take": 0
+}
+},
+"Je finis à trois heures et demie.": {
+"old": {
+"heard": "Je finis à 3h30.",
+"s": 0.863,
+"rate": 18.4,
+"gap": 0.01,
+"fit": -5.1,
+"wrong": 1,
+"ok": false,
+"t": 4.37
+},
+"new": {
+"heard": "Je finis à 3h30.",
+"s": 0.863,
+"rate": 16.8,
+"gap": 0.02,
+"fit": -5.83,
+"wrong": 1,
+"ok": false,
+"t": 3.47,
+"way": "slow85",
+"take": 2
+}
+},
+"C'est-tu loin ?": {
+"old": {
+"heard": "C'est-tu loin ?",
+"s": 1.0,
+"rate": 19.2,
+"gap": 0.01,
+"fit": -3.67,
+"wrong": 0,
+"ok": false,
+"t": 10.99
+},
+"new": {
+"heard": "C'est-tu loin ?",
+"s": 1.0,
+"rate": 16.9,
+"gap": 0.01,
+"fit": -4.15,
+"wrong": 0,
+"ok": false,
+"t": 10.84,
+"way": "slow75",
+"take": 0
+}
+},
+"Je marche jusqu’au parc.": {
+"old": {
+"heard": "Je vais marcher jusqu'au parc.",
+"s": 0.884,
+"rate": 19.6,
+"gap": 0.04,
+"fit": -3.54,
+"wrong": 0,
+"ok": false,
+"t": 8.99
+},
+"new": {
+"heard": "Je marche jusqu'au parc.",
+"s": 1.0,
+"rate": 12.1,
+"gap": 0.08,
+"fit": -4.3,
+"wrong": 0,
+"ok": false,
+"t": 10.89,
+"way": "slow65",
+"take": 1
+}
+},
+"est-ce que vous parlez anglais ?": {
+"old": {
+"heard": "Est-ce que vous parlez anglais ?",
+"s": 1.0,
+"rate": 23.1,
+"gap": 0.01,
+"fit": -3.99,
+"wrong": 1,
+"ok": false,
+"t": 7.48
+},
+"new": {
+"heard": "Est-ce que vous parlez anglais ?",
+"s": 1.0,
+"rate": 15.8,
+"gap": 0.01,
+"fit": -4.55,
+"wrong": 1,
+"ok": false,
+"t": 8.92,
+"way": "slow65",
+"take": 1
+}
+},
+"comment vous appelez-vous ?": {
+"old": {
+"heard": "comment vous appelez-vous",
+"s": 1.0,
+"rate": 27.2,
+"gap": 0.01,
+"fit": -4.12,
+"wrong": 0,
+"ok": false,
+"t": 7.29
+},
+"new": {
+"heard": "Comment vous appelez-vous ?",
+"s": 1.0,
+"rate": 22.2,
+"gap": 0.01,
+"fit": -4.0,
+"wrong": 0,
+"ok": false,
+"t": 9.28,
+"way": "slow75",
+"take": 0
+}
+},
+"Deux cafés, s’il vous plaît.": {
+"old": {
+"heard": "2 cafés s'il vous plaît.",
+"s": 1.0,
+"rate": 18.4,
+"gap": 0.01,
+"fit": -4.76,
+"wrong": 0,
+"ok": false,
+"t": 9.09
+},
+"new": {
+"heard": "Deux cafés, s'il vous plaît.",
+"s": 1.0,
+"rate": 16.4,
+"gap": 0.13,
+"fit": -4.54,
+"wrong": 0,
+"ok": true,
+"t": 10.23,
+"way": "slow75",
+"take": 0
+}
+},
+"Je voudrais une bouteille d'huile.": {
+"old": {
+"heard": "Je voudrais une bouteille d'huile.",
+"s": 1.0,
+"rate": 17.8,
+"gap": 0.01,
+"fit": -2.82,
+"wrong": 1,
+"ok": false,
+"t": 11.68
+},
+"new": {
+"heard": "Je voudrais une bouteille d'huile.",
+"s": 1.0,
+"rate": 14.0,
+"gap": 0.04,
+"fit": -3.85,
+"wrong": 0,
+"ok": false,
+"t": 12.1,
+"way": "slow65",
+"take": 1
+}
+},
+"Je vais à la bibliothèque. C'est quel arrêt ?": {
+"old": {
+"heard": "Je vais à la bibliothèque. C'est quel arrêt ?",
+"s": 1.0,
+"rate": 20.6,
+"gap": 0.47,
+"fit": -2.65,
+"wrong": 0,
+"ok": false,
+"t": 12.46
+},
+"new": {
+"heard": "Je vais à la bibliothèque. C'est quel arrêt ?",
+"s": 1.0,
+"rate": 17.3,
+"gap": 0.59,
+"fit": -2.53,
+"wrong": 0,
+"ok": false,
+"t": 13.38,
+"way": "slow85",
+"take": 2
+}
+},
+"Je cherche une pharmacie.": {
+"old": {
+"heard": "Je cherche une pharmacie.",
+"s": 1.0,
+"rate": 17.6,
+"gap": 0.01,
+"fit": -3.53,
+"wrong": 2,
+"ok": false,
+"t": 8.83
+},
+"new": {
+"heard": "Je cherche une pharmacie.",
+"s": 1.0,
+"rate": 15.8,
+"gap": 0.01,
+"fit": -3.15,
+"wrong": 0,
+"ok": true,
+"t": 13.22,
+"way": "slow85",
+"take": 2
+}
+},
+"Est-ce que vous allez partir ?": {
+"old": {
+"heard": "Est-ce que vous allez partir ?",
+"s": 1.0,
+"rate": 19.2,
+"gap": 0.02,
+"fit": -4.66,
+"wrong": 1,
+"ok": false,
+"t": 7.51
+},
+"new": {
+"heard": "Est-ce que vous allez partir ?",
+"s": 1.0,
+"rate": 15.1,
+"gap": 0.02,
+"fit": -4.25,
+"wrong": 1,
+"ok": true,
+"t": 9.77,
+"way": "slow65",
+"take": 1
+}
+},
+"le stationnement": {
+"old": {
+"heard": "Le stationnement",
+"s": 1.0,
+"rate": 17.6,
+"gap": 0.01,
+"fit": -2.11,
+"wrong": 0,
+"ok": false,
+"t": 14.67
+},
+"new": {
+"heard": "Le stationnement",
+"s": 1.0,
+"rate": 16.3,
+"gap": 0.01,
+"fit": -2.76,
+"wrong": 0,
+"ok": true,
+"t": 13.83,
+"way": "slow75",
+"take": 0
+}
+},
+"Est-ce que vous allez étudier ?": {
+"old": {
+"heard": "Est-ce que vous allez étudier ?",
+"s": 1.0,
+"rate": 20.9,
+"gap": 0.02,
+"fit": -4.7,
+"wrong": 1,
+"ok": false,
+"t": 6.84
+},
+"new": {
+"heard": "Est-ce que vous allez étudier ?",
+"s": 1.0,
+"rate": 14.2,
+"gap": 0.01,
+"fit": -5.18,
+"wrong": 1,
+"ok": false,
+"t": 7.94,
+"way": "slow65",
+"take": 1
+}
+},
+"Le client attend sa commande.": {
+"old": {
+"heard": "le client attend sa commande",
+"s": 1.0,
+"rate": 20.9,
+"gap": 0.01,
+"fit": -3.34,
+"wrong": 0,
+"ok": false,
+"t": 11.06
+},
+"new": {
+"heard": "Le client attend sa commande.",
+"s": 1.0,
+"rate": 16.2,
+"gap": 0.01,
+"fit": -2.9,
+"wrong": 0,
+"ok": true,
+"t": 13.58,
+"way": "slow75",
+"take": 0
+}
+},
+"Ce chandail est trop grand pour moi.": {
+"old": {
+"heard": "Ce chandail est trop grand pour moi.",
+"s": 1.0,
+"rate": 18.2,
+"gap": 0.01,
+"fit": -3.13,
+"wrong": 0,
+"ok": false,
+"t": 12.42
+},
+"new": {
+"heard": "Ce chandail est trop grand pour moi.",
+"s": 1.0,
+"rate": 15.8,
+"gap": 0.01,
+"fit": -3.73,
+"wrong": 0,
+"ok": false,
+"t": 12.06,
+"way": "slow75",
+"take": 0
+}
+},
+"Ma chambre est petite.": {
+"old": {
+"heard": "Ma chambre est petite.",
+"s": 1.0,
+"rate": 21.2,
+"gap": 0.09,
+"fit": -3.31,
+"wrong": 0,
+"ok": false,
+"t": 11.01
+},
+"new": {
+"heard": "Ma chambre est petite.",
+"s": 1.0,
+"rate": 15.7,
+"gap": 0.07,
+"fit": -3.37,
+"wrong": 0,
+"ok": true,
+"t": 12.82,
+"way": "slow75",
+"take": 0
+}
+},
+"C'est quand, le rendez-vous ?": {
+"old": {
+"heard": "C'est quand le rendez-vous ?",
+"s": 1.0,
+"rate": 17.8,
+"gap": 0.36,
+"fit": -3.68,
+"wrong": 0,
+"ok": false,
+"t": 11.46
+},
+"new": {
+"heard": "C'est quand le rendez-vous ?",
+"s": 1.0,
+"rate": 13.8,
+"gap": 0.39,
+"fit": -4.54,
+"wrong": 0,
+"ok": false,
+"t": 10.72,
+"way": "slow65",
+"take": 1
+}
+},
+"Le loyer est cher.": {
+"old": {
+"heard": "Le loyer est cher.",
+"s": 1.0,
+"rate": 13.5,
+"gap": 0.01,
+"fit": -4.14,
+"wrong": 0,
+"ok": false,
+"t": 11.52
+},
+"new": {
+"heard": "Le loyer est cher.",
+"s": 1.0,
+"rate": 12.2,
+"gap": 0.01,
+"fit": -4.18,
+"wrong": 0,
+"ok": true,
+"t": 11.16,
+"way": "slow65",
+"take": 1
+}
+},
+"Vous pouvez échanger le produit demain.": {
+"old": {
+"heard": "Vous pouvez échanger le produit demain.",
+"s": 1.0,
+"rate": 24.6,
+"gap": 0.01,
+"fit": -3.27,
+"wrong": 0,
+"ok": false,
+"t": 9.9
+},
+"new": {
+"heard": "Vous pouvez échanger le produit demain.",
+"s": 1.0,
+"rate": 14.2,
+"gap": 0.01,
+"fit": -4.1,
+"wrong": 0,
+"ok": false,
+"t": 11.6,
+"way": "slow65",
+"take": 1
+}
+},
+"Est-ce que je peux essayer ?": {
+"old": {
+"heard": "est-ce que je peux essayer",
+"s": 1.0,
+"rate": 20.2,
+"gap": 0.01,
+"fit": -5.61,
+"wrong": 1,
+"ok": false,
+"t": 5.26
+},
+"new": {
+"heard": "Est-ce que je peux essayer ?",
+"s": 1.0,
+"rate": 14.6,
+"gap": 0.01,
+"fit": -6.36,
+"wrong": 1,
+"ok": false,
+"t": 6.3,
+"way": "slow65",
+"take": 1
+}
+},
+"celui-là, celle-là": {
+"old": {
+"heard": "celui-là, celle-là.",
+"s": 1.0,
+"rate": 19.4,
+"gap": 0.01,
+"fit": -3.22,
+"wrong": 2,
+"ok": false,
+"t": 8.82
+},
+"new": {
+"heard": "Celui-là, celle-là.",
+"s": 1.0,
+"rate": 11.3,
+"gap": 0.17,
+"fit": -5.24,
+"wrong": 0,
+"ok": false,
+"t": 8.73,
+"way": "slow75",
+"take": 0
+}
+},
+"Moyenne. Est-ce que vous avez du noir ?": {
+"old": {
+"heard": "Moyenne, est-ce que vous avez du noir ?",
+"s": 1.0,
+"rate": 20.4,
+"gap": 1.02,
+"fit": -4.17,
+"wrong": 1,
+"ok": false,
+"t": 5.79
+},
+"new": {
+"heard": "Est-ce que vous avez du noir ?",
+"s": 0.863,
+"rate": 14.9,
+"gap": 0.93,
+"fit": -4.96,
+"wrong": 1,
+"ok": false,
+"t": 3.92,
+"way": "slow65",
+"take": 1
+}
+},
+"Où est la pharmacie ?": {
+"old": {
+"heard": "Où est la pharmacie ?",
+"s": 1.0,
+"rate": 22.2,
+"gap": 0.01,
+"fit": -2.5,
+"wrong": 1,
+"ok": false,
+"t": 10.78
+},
+"new": {
+"heard": "Où est la pharmacie ?",
+"s": 1.0,
+"rate": 14.5,
+"gap": 0.01,
+"fit": -3.17,
+"wrong": 0,
+"ok": false,
+"t": 13.46,
+"way": "slow65",
+"take": 1
+}
+},
+"il est, elle est": {
+"old": {
+"heard": "il est elle est",
+"s": 1.0,
+"rate": 21.4,
+"gap": 0.31,
+"fit": -7.59,
+"wrong": 1,
+"ok": false,
+"t": 4.06
+},
+"new": {
+"heard": "Ile, ele",
+"s": 0.667,
+"rate": 10.3,
+"gap": 0.72,
+"fit": -5.14,
+"wrong": 1,
+"ok": false,
+"t": -0.46,
+"way": "slow65",
+"take": 1
+}
+},
+"grands-parents": {
+"old": {
+"heard": "grands parents",
+"s": 1.0,
+"rate": 19.1,
+"gap": 0.01,
+"fit": -1.74,
+"wrong": 0,
+"ok": false,
+"t": 14.88
+},
+"new": {
+"heard": "grands parents",
+"s": 1.0,
+"rate": 16.7,
+"gap": 0.01,
+"fit": -2.68,
+"wrong": 0,
+"ok": false,
+"t": 13.85,
+"way": "slow65",
+"take": 1
+}
+},
+"Où est l'arrêt d'autobus ?": {
+"old": {
+"heard": "Où est l'arrêt d'autobus",
+"s": 1.0,
+"rate": 19.8,
+"gap": 0.01,
+"fit": -3.08,
+"wrong": 0,
+"ok": false,
+"t": 11.96
+},
+"new": {
+"heard": "Où est l'arrêt d'autobus ?",
+"s": 1.0,
+"rate": 13.7,
+"gap": 0.01,
+"fit": -2.32,
+"wrong": 0,
+"ok": true,
+"t": 15.16,
+"way": "slow75",
+"take": 0
+}
+},
+"Avez-vous besoin de temps ?": {
+"old": {
+"heard": "Avez-vous besoin de temps ?",
+"s": 1.0,
+"rate": 17.6,
+"gap": 0.02,
+"fit": -4.38,
+"wrong": 0,
+"ok": false,
+"t": 10.13
+},
+"new": {
+"heard": "Avez-vous besoin de temps ?",
+"s": 1.0,
+"rate": 15.1,
+"gap": 0.01,
+"fit": -3.57,
+"wrong": 0,
+"ok": true,
+"t": 12.62,
+"way": "slow65",
+"take": 1
+}
+},
+"les grands-parents": {
+"old": {
+"heard": "les grands-parents,",
+"s": 1.0,
+"rate": 25.8,
+"gap": 0.01,
+"fit": -3.15,
+"wrong": 0,
+"ok": false,
+"t": 9.72
+},
+"new": {
+"heard": "Les grands-parents",
+"s": 1.0,
+"rate": 21.1,
+"gap": 0.02,
+"fit": -2.77,
+"wrong": 0,
+"ok": false,
+"t": 12.13,
+"way": "slow75",
+"take": 0
+}
+},
+"Voici ma collègue Léa.": {
+"old": {
+"heard": "Voici ma collègue Léa.",
+"s": 1.0,
+"rate": 18.2,
+"gap": 0.01,
+"fit": -3.22,
+"wrong": 0,
+"ok": false,
+"t": 12.24
+},
+"new": {
+"heard": "Voici ma collègue Léa.",
+"s": 1.0,
+"rate": 13.2,
+"gap": 0.01,
+"fit": -3.29,
+"wrong": 0,
+"ok": true,
+"t": 13.22,
+"way": "slow65",
+"take": 1
+}
+},
+"La réunion commence à neuf heures.": {
+"old": {
+"heard": "La réunion commence à 9h.",
+"s": 1.0,
+"rate": 19.3,
+"gap": 0.01,
+"fit": -4.01,
+"wrong": 0,
+"ok": false,
+"t": 10.28
+},
+"new": {
+"heard": "La réunion commence à 9 heures.",
+"s": 1.0,
+"rate": 15.1,
+"gap": 0.01,
+"fit": -3.93,
+"wrong": 0,
+"ok": true,
+"t": 11.91,
+"way": "slow65",
+"take": 1
+}
+},
+"J'habite à Toronto.": {
+"old": {
+"heard": "J'habite à Toronto.",
+"s": 1.0,
+"rate": 17.9,
+"gap": 0.01,
+"fit": -2.49,
+"wrong": 0,
+"ok": false,
+"t": 13.81
+},
+"new": {
+"heard": "J'habite à Toronto.",
+"s": 1.0,
+"rate": 10.3,
+"gap": 0.01,
+"fit": -2.57,
+"wrong": 1,
+"ok": false,
+"t": 12.21,
+"way": "slow65",
+"take": 1
+}
+},
+"Je cherche un stylo.": {
+"old": {
+"heard": "Je cherche un stylo.",
+"s": 1.0,
+"rate": 19.3,
+"gap": 0.01,
+"fit": -3.8,
+"wrong": 0,
+"ok": false,
+"t": 10.7
+},
+"new": {
+"heard": "Je cherche un stylo.",
+"s": 1.0,
+"rate": 13.1,
+"gap": 0.03,
+"fit": -4.06,
+"wrong": 0,
+"ok": true,
+"t": 11.68,
+"way": "slow65",
+"take": 1
+}
+},
+"Bonjour, comment allez-vous ?": {
+"old": {
+"heard": "Bonjour, comment allez-vous ?",
+"s": 1.0,
+"rate": 19.2,
+"gap": 0.41,
+"fit": -3.17,
+"wrong": 1,
+"ok": false,
+"t": 10.49
+},
+"new": {
+"heard": "Bonjour, comment allez-vous ?",
+"s": 1.0,
+"rate": 16.3,
+"gap": 0.07,
+"fit": -3.9,
+"wrong": 0,
+"ok": false,
+"t": 11.54,
+"way": "slow75",
+"take": 0
+}
+},
+"Oui, et il vente beaucoup.": {
+"old": {
+"heard": "Oui, et ils vendent beaucoup.",
+"s": 0.884,
+"rate": 20.6,
+"gap": 0.39,
+"fit": -5.85,
+"wrong": 1,
+"ok": false,
+"t": 2.52
+},
+"new": {
+"heard": "Oui, et ils vendent beaucoup.",
+"s": 0.884,
+"rate": 15.4,
+"gap": 0.33,
+"fit": -5.74,
+"wrong": 1,
+"ok": false,
+"t": 4.56,
+"way": "slow75",
+"take": 0
+}
+},
+"Tu finis à dix-sept heures.": {
+"old": {
+"heard": "Tu finis à 17h.",
+"s": 1.0,
+"rate": 21.2,
+"gap": 0.01,
+"fit": -4.21,
+"wrong": 1,
+"ok": false,
+"t": 7.71
+},
+"new": {
+"heard": "Tu finis à 17h.",
+"s": 1.0,
+"rate": 15.4,
+"gap": 0.01,
+"fit": -5.6,
+"wrong": 1,
+"ok": false,
+"t": 6.96,
+"way": "slow75",
+"take": 0
+}
+},
+"Demain, il va faire beau.": {
+"old": {
+"heard": "Demain, il va faire beau.",
+"s": 1.0,
+"rate": 16.5,
+"gap": 0.37,
+"fit": -4.5,
+"wrong": 0,
+"ok": false,
+"t": 10.28
+},
+"new": {
+"heard": "Demain, il va faire beau.",
+"s": 1.0,
+"rate": 11.8,
+"gap": 0.8,
+"fit": -4.34,
+"wrong": 0,
+"ok": false,
+"t": 9.3,
+"way": "slow65",
+"take": 1
+}
+},
+"Est-ce que je peux vous aider ?": {
+"old": {
+"heard": "Est-ce que je peux vous aider ?",
+"s": 1.0,
+"rate": 17.8,
+"gap": 0.03,
+"fit": -5.77,
+"wrong": 1,
+"ok": false,
+"t": 5.78
+},
+"new": {
+"heard": "Est-ce que je peux vous aider?",
+"s": 1.0,
+"rate": 15.0,
+"gap": 0.01,
+"fit": -7.17,
+"wrong": 1,
+"ok": false,
+"t": 6.3,
+"way": "slow65",
+"take": 1
+}
+},
+"le patron, la patronne": {
+"old": {
+"heard": "Le patron, la patronne.",
+"s": 1.0,
+"rate": 18.0,
+"gap": 0.3,
+"fit": -2.28,
+"wrong": 0,
+"ok": false,
+"t": 14.19
+},
+"new": {
+"heard": "le patron, la patronne",
+"s": 1.0,
+"rate": 11.4,
+"gap": 0.24,
+"fit": -2.69,
+"wrong": 0,
+"ok": true,
+"t": 13.86,
+"way": "slow75",
+"take": 0
+}
+},
+"Le dîner est à midi.": {
+"old": {
+"heard": "Le dîner est à midi.",
+"s": 1.0,
+"rate": 12.6,
+"gap": 0.01,
+"fit": -4.72,
+"wrong": 0,
+"ok": false,
+"t": 10.22
+},
+"new": {
+"heard": "Le dîner est à midi.",
+"s": 1.0,
+"rate": 12.0,
+"gap": 0.02,
+"fit": -3.57,
+"wrong": 0,
+"ok": true,
+"t": 12.31,
+"way": "slow75",
+"take": 0
+}
+},
+"Hier soir, je suis rentré très tard.": {
+"old": {
+"heard": "Hier soir, je suis rentré très tard.",
+"s": 1.0,
+"rate": 18.9,
+"gap": 0.47,
+"fit": -4.2,
+"wrong": 0,
+"ok": false,
+"t": 9.96
+},
+"new": {
+"heard": "Hier soir, je suis rentré très tard.",
+"s": 1.0,
+"rate": 12.4,
+"gap": 0.24,
+"fit": -4.12,
+"wrong": 0,
+"ok": true,
+"t": 11.35,
+"way": "slow75",
+"take": 0
+}
+},
+"rester à la maison": {
+"old": {
+"heard": "Restez à la maison.",
+"s": 0.933,
+"rate": 21.7,
+"gap": 0.01,
+"fit": -3.46,
+"wrong": 0,
+"ok": false,
+"t": 9.39
+},
+"new": {
+"heard": "Restez à la maison.",
+"s": 0.933,
+"rate": 15.5,
+"gap": 0.02,
+"fit": -3.5,
+"wrong": 0,
+"ok": false,
+"t": 11.48,
+"way": "slow75",
+"take": 0
+}
+},
+"Je cherche l'arrêt d'autobus.": {
+"old": {
+"heard": "Je cherche à l'arrêt d'autobus.",
+"s": 0.979,
+"rate": 19.3,
+"gap": 0.01,
+"fit": -4.01,
+"wrong": 1,
+"ok": false,
+"t": 8.55
+},
+"new": {
+"heard": "Je cherche l'arrêt d'autobus.",
+"s": 1.0,
+"rate": 12.8,
+"gap": 0.01,
+"fit": -3.29,
+"wrong": 0,
+"ok": true,
+"t": 13.15,
+"way": "slow65",
+"take": 1
+}
+},
+"Mes parents habitent à": {
+"old": {
+"heard": "Mes parents habitent à ça.",
+"s": 0.95,
+"rate": 23.2,
+"gap": 0.01,
+"fit": -2.48,
+"wrong": 2,
+"ok": false,
+"t": 8.17
+},
+"new": {
+"heard": "Mes parents habitent à.",
+"s": 1.0,
+"rate": 12.2,
+"gap": 0.03,
+"fit": -3.91,
+"wrong": 1,
+"ok": false,
+"t": 10.2,
+"way": "slow65",
+"take": 1
+}
+},
+"le mot de passe": {
+"old": {
+"heard": "Le mot de passe. Le mot de passe.",
+"s": 0.667,
+"rate": 17.6,
+"gap": 0.01,
+"fit": -3.17,
+"wrong": 1,
+"ok": false,
+"t": 4.59
+},
+"new": {
+"heard": "Le mot de passe.",
+"s": 1.0,
+"rate": 13.0,
+"gap": 0.01,
+"fit": -3.52,
+"wrong": 0,
+"ok": false,
+"t": 12.76,
+"way": "slow75",
+"take": 0
+}
+},
+"Je cherche un logement près du métro.": {
+"old": {
+"heard": "Je cherche un logement près du métro.",
+"s": 1.0,
+"rate": 21.9,
+"gap": 0.01,
+"fit": -3.93,
+"wrong": 0,
+"ok": false,
+"t": 9.53
+},
+"new": {
+"heard": "Je cherche un logement près du métro.",
+"s": 1.0,
+"rate": 15.1,
+"gap": 0.01,
+"fit": -4.09,
+"wrong": 0,
+"ok": true,
+"t": 11.59,
+"way": "slow65",
+"take": 1
+}
+},
+"Où est la sortie ?": {
+"old": {
+"heard": "Où est la sortie ?",
+"s": 1.0,
+"rate": 20.3,
+"gap": 0.01,
+"fit": -3.71,
+"wrong": 0,
+"ok": false,
+"t": 10.53
+},
+"new": {
+"heard": "Où est la sortie ?",
+"s": 1.0,
+"rate": 14.9,
+"gap": 0.05,
+"fit": -4.58,
+"wrong": 0,
+"ok": false,
+"t": 10.64,
+"way": "slow75",
+"take": 0
+}
+},
+"Nous parlons français ici.": {
+"old": {
+"heard": "Nous parlons français ici.",
+"s": 1.0,
+"rate": 18.2,
+"gap": 0.02,
+"fit": -3.53,
+"wrong": 0,
+"ok": false,
+"t": 11.62
+},
+"new": {
+"heard": "Nous parlons français ici.",
+"s": 1.0,
+"rate": 13.4,
+"gap": 0.02,
+"fit": -3.87,
+"wrong": 0,
+"ok": false,
+"t": 12.06,
+"way": "slow65",
+"take": 1
+}
+},
+"Je ne suis pas occupé.": {
+"old": {
+"heard": "Je ne suis pas occupé.",
+"s": 1.0,
+"rate": 19.3,
+"gap": 0.02,
+"fit": -4.01,
+"wrong": 0,
+"ok": false,
+"t": 10.28
+},
+"new": {
+"heard": "Je ne suis pas occupé.",
+"s": 1.0,
+"rate": 15.2,
+"gap": 0.02,
+"fit": -3.75,
+"wrong": 0,
+"ok": true,
+"t": 12.23,
+"way": "slow75",
+"take": 0
+}
+},
+"Elle a démissionné le mois dernier.": {
+"old": {
+"heard": "Elle a démissionné le mois dernier.",
+"s": 1.0,
+"rate": 23.8,
+"gap": 0.01,
+"fit": -3.38,
+"wrong": 0,
+"ok": false,
+"t": 9.96
+},
+"new": {
+"heard": "Elle a démissionné le mois dernier.",
+"s": 1.0,
+"rate": 14.1,
+"gap": 0.01,
+"fit": -3.97,
+"wrong": 0,
+"ok": false,
+"t": 11.86,
+"way": "slow65",
+"take": 1
+}
+}
+}

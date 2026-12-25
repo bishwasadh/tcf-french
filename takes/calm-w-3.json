@@ -1,0 +1,938 @@
+{
+"Merci beaucoup !": {
+"old": {
+"heard": "Merci beaucoup.",
+"s": 1.0,
+"rate": 18.6,
+"gap": 0.02,
+"fit": -2.5,
+"wrong": 0,
+"ok": false,
+"t": 13.54
+},
+"new": {
+"heard": "Merci beaucoup.",
+"s": 1.0,
+"rate": 16.7,
+"gap": 0.02,
+"fit": -2.97,
+"wrong": 0,
+"ok": true,
+"t": 13.27,
+"way": "slow85",
+"take": 2
+}
+},
+"Elle habite dans un petit appartement.": {
+"old": {
+"heard": "Elle habite dans un petit appartement.",
+"s": 1.0,
+"rate": 19.9,
+"gap": 0.06,
+"fit": -3.16,
+"wrong": 0,
+"ok": false,
+"t": 11.77
+},
+"new": {
+"heard": "Elle habite dans un petit appartement.",
+"s": 1.0,
+"rate": 14.7,
+"gap": 0.14,
+"fit": -3.71,
+"wrong": 0,
+"ok": false,
+"t": 12.38,
+"way": "slow65",
+"take": 1
+}
+},
+"Est-ce que tu aimes  ?": {
+"old": {
+"heard": "Est-ce que tu aimes ?",
+"s": 1.0,
+"rate": 15.3,
+"gap": 0.02,
+"fit": -5.1,
+"wrong": 1,
+"ok": false,
+"t": 8.0
+},
+"new": {
+"heard": "Est-ce que tu ame?",
+"s": 0.929,
+"rate": 12.5,
+"gap": 0.04,
+"fit": -4.41,
+"wrong": 2,
+"ok": false,
+"t": 6.59,
+"way": "slow75",
+"take": 0
+}
+},
+"Si vous avez le temps, appelez-moi.": {
+"old": {
+"heard": "Si vous avez le temps, appelez-moi.",
+"s": 1.0,
+"rate": 18.9,
+"gap": 0.16,
+"fit": -4.85,
+"wrong": 0,
+"ok": false,
+"t": 8.74
+},
+"new": {
+"heard": "Si vous avez le temps, appelez-moi.",
+"s": 1.0,
+"rate": 14.9,
+"gap": 0.18,
+"fit": -5.05,
+"wrong": 0,
+"ok": true,
+"t": 9.7,
+"way": "slow65",
+"take": 1
+}
+},
+"Il a dit qu'il avait perdu ses papiers.": {
+"old": {
+"heard": "Il a dit qu'il avait perdu ses papiers.",
+"s": 1.0,
+"rate": 18.9,
+"gap": 0.06,
+"fit": -4.3,
+"wrong": 0,
+"ok": false,
+"t": 9.84
+},
+"new": {
+"heard": "Il a dit qu'il avait perdu ses papiers.",
+"s": 1.0,
+"rate": 15.5,
+"gap": 0.07,
+"fit": -4.89,
+"wrong": 0,
+"ok": false,
+"t": 9.85,
+"way": "slow85",
+"take": 2
+}
+},
+"Vous parlez anglais ?": {
+"old": {
+"heard": "Vous parlez anglais? Vous parlez anglais?",
+"s": 0.667,
+"rate": 19.8,
+"gap": 0.01,
+"fit": -3.57,
+"wrong": 0,
+"ok": false,
+"t": 4.52
+},
+"new": {
+"heard": "Vous parle anglais ?",
+"s": 0.97,
+"rate": 17.3,
+"gap": 0.01,
+"fit": -3.37,
+"wrong": 0,
+"ok": false,
+"t": 11.85,
+"way": "slow85",
+"take": 2
+}
+},
+"Ça ne fait rien.": {
+"old": {
+"heard": "Ça ne fait rien.",
+"s": 1.0,
+"rate": 19.0,
+"gap": 0.01,
+"fit": -5.09,
+"wrong": 0,
+"ok": false,
+"t": 8.22
+},
+"new": {
+"heard": "Ça ne fait rien.",
+"s": 1.0,
+"rate": 12.0,
+"gap": 0.01,
+"fit": -5.15,
+"wrong": 0,
+"ok": true,
+"t": 9.15,
+"way": "slow65",
+"take": 1
+}
+},
+"J'ai rendez-vous à quatorze heures.": {
+"old": {
+"heard": "J'ai rendez-vous à 14h.",
+"s": 1.0,
+"rate": 20.4,
+"gap": 0.06,
+"fit": -2.9,
+"wrong": 1,
+"ok": false,
+"t": 10.61
+},
+"new": {
+"heard": "J'ai rendez-vous à 14h.",
+"s": 1.0,
+"rate": 15.4,
+"gap": 0.04,
+"fit": -3.42,
+"wrong": 1,
+"ok": false,
+"t": 11.32,
+"way": "slow75",
+"take": 0
+}
+},
+"C'est le film dont tout le monde parle.": {
+"old": {
+"heard": "C'est le film dont tout le monde parle.",
+"s": 1.0,
+"rate": 19.6,
+"gap": 0.11,
+"fit": -2.9,
+"wrong": 0,
+"ok": false,
+"t": 12.39
+},
+"new": {
+"heard": "C'est le film dont tout le monde parle.",
+"s": 1.0,
+"rate": 15.7,
+"gap": 0.08,
+"fit": -3.21,
+"wrong": 0,
+"ok": false,
+"t": 13.14,
+"way": "slow65",
+"take": 1
+}
+},
+"Est-ce que je peux avoir de l'eau ?": {
+"old": {
+"heard": "Est-ce que je peux avoir de l'eau ?",
+"s": 1.0,
+"rate": 20.2,
+"gap": 0.02,
+"fit": -4.51,
+"wrong": 1,
+"ok": false,
+"t": 7.46
+},
+"new": {
+"heard": "Est-ce que je peux avoir de l'eau ?",
+"s": 1.0,
+"rate": 18.8,
+"gap": 0.08,
+"fit": -4.74,
+"wrong": 1,
+"ok": false,
+"t": 7.49,
+"way": "slow85",
+"take": 2
+}
+},
+"Nous leur avons donné les clés.": {
+"old": {
+"heard": "Nous leur avons donné les clés.",
+"s": 1.0,
+"rate": 19.7,
+"gap": 0.04,
+"fit": -3.33,
+"wrong": 0,
+"ok": false,
+"t": 11.5
+},
+"new": {
+"heard": "Nous leur avons donné les clés.",
+"s": 1.0,
+"rate": 15.5,
+"gap": 0.05,
+"fit": -3.31,
+"wrong": 0,
+"ok": true,
+"t": 13.0,
+"way": "slow75",
+"take": 0
+}
+},
+"J'ai trente-deux ans.": {
+"old": {
+"heard": "J'ai 32 ans.",
+"s": 1.0,
+"rate": 19.0,
+"gap": 0.03,
+"fit": -3.91,
+"wrong": 1,
+"ok": false,
+"t": 9.08
+},
+"new": {
+"heard": "J'ai 32 ans.",
+"s": 1.0,
+"rate": 9.6,
+"gap": 0.1,
+"fit": -3.88,
+"wrong": 1,
+"ok": true,
+"t": 9.35,
+"way": "slow65",
+"take": 1
+}
+},
+"Nous sommes quatre.": {
+"old": {
+"heard": "Nous sommes quatre.",
+"s": 1.0,
+"rate": 20.8,
+"gap": 0.1,
+"fit": -4.85,
+"wrong": 0,
+"ok": false,
+"t": 8.07
+},
+"new": {
+"heard": "Nous sommes quatre.",
+"s": 1.0,
+"rate": 16.3,
+"gap": 0.07,
+"fit": -4.76,
+"wrong": 0,
+"ok": true,
+"t": 9.83,
+"way": "slow65",
+"take": 1
+}
+},
+"depuis deux ans": {
+"old": {
+"heard": "depuis deux ans",
+"s": 1.0,
+"rate": 20.0,
+"gap": 0.02,
+"fit": -3.09,
+"wrong": 0,
+"ok": false,
+"t": 11.87
+},
+"new": {
+"heard": "depuis deux ans",
+"s": 1.0,
+"rate": 11.2,
+"gap": 0.06,
+"fit": -2.01,
+"wrong": 0,
+"ok": true,
+"t": 15.15,
+"way": "slow65",
+"take": 1
+}
+},
+"Nous ne sommes pas prêts.": {
+"old": {
+"heard": "Nous ne sommes pas prêts.",
+"s": 1.0,
+"rate": 22.0,
+"gap": 0.06,
+"fit": -4.36,
+"wrong": 0,
+"ok": false,
+"t": 8.63
+},
+"new": {
+"heard": "Nous ne sommes pas prêts.",
+"s": 1.0,
+"rate": 16.9,
+"gap": 0.05,
+"fit": -4.43,
+"wrong": 0,
+"ok": true,
+"t": 10.28,
+"way": "slow65",
+"take": 1
+}
+},
+"Est-ce que vous allez rester à la maison ?": {
+"old": {
+"heard": "Est-ce que vous allez rester à la maison ?",
+"s": 1.0,
+"rate": 20.3,
+"gap": 0.06,
+"fit": -5.08,
+"wrong": 1,
+"ok": false,
+"t": 6.29
+},
+"new": {
+"heard": "Est-ce que vous allez rester à la maison ?",
+"s": 1.0,
+"rate": 14.2,
+"gap": 0.08,
+"fit": -5.81,
+"wrong": 1,
+"ok": false,
+"t": 6.68,
+"way": "slow65",
+"take": 1
+}
+},
+"elle était partie": {
+"old": {
+"heard": "Elle était partie.",
+"s": 1.0,
+"rate": 18.8,
+"gap": 0.07,
+"fit": -4.31,
+"wrong": 0,
+"ok": false,
+"t": 9.85
+},
+"new": {
+"heard": "Elle était partie.",
+"s": 1.0,
+"rate": 16.1,
+"gap": 0.08,
+"fit": -4.2,
+"wrong": 0,
+"ok": true,
+"t": 11.02,
+"way": "slow75",
+"take": 0
+}
+},
+"C'est le quartier où je travaille.": {
+"old": {
+"heard": "C'est le quartier où je travaille.",
+"s": 1.0,
+"rate": 20.3,
+"gap": 0.04,
+"fit": -4.14,
+"wrong": 0,
+"ok": false,
+"t": 9.67
+},
+"new": {
+"heard": "C'est le quartier où je travaille.",
+"s": 1.0,
+"rate": 15.3,
+"gap": 0.02,
+"fit": -4.72,
+"wrong": 0,
+"ok": false,
+"t": 10.26,
+"way": "slow85",
+"take": 2
+}
+},
+"Tu viens avec moi ?": {
+"old": {
+"heard": "Tu viens avec moi ?",
+"s": 1.0,
+"rate": 20.3,
+"gap": 0.04,
+"fit": -4.49,
+"wrong": 0,
+"ok": false,
+"t": 8.96
+},
+"new": {
+"heard": "Tu viens avec moi?",
+"s": 1.0,
+"rate": 14.6,
+"gap": 0.02,
+"fit": -4.77,
+"wrong": 0,
+"ok": true,
+"t": 10.26,
+"way": "slow75",
+"take": 0
+}
+},
+"D'un côté, la ville est pratique. De l'autre, elle est bruyante.": {
+"old": {
+"heard": "d'un côté la vie l'est pratique de l'autre elle est bruyante",
+"s": 0.968,
+"rate": 18.6,
+"gap": 0.35,
+"fit": -3.17,
+"wrong": 2,
+"ok": false,
+"t": 8.76
+},
+"new": {
+"heard": "D'un côté, la ville est pratique, de l'autre, elle est bruyante.",
+"s": 1.0,
+"rate": 12.2,
+"gap": 0.52,
+"fit": -3.81,
+"wrong": 1,
+"ok": false,
+"t": 10.12,
+"way": "slow65",
+"take": 1
+}
+},
+"J'écoute des balados en marchant.": {
+"old": {
+"heard": "J'écoute des balados en marchant.",
+"s": 1.0,
+"rate": 18.6,
+"gap": 0.02,
+"fit": -2.26,
+"wrong": 2,
+"ok": false,
+"t": 11.02
+},
+"new": {
+"heard": "J'écoute des balados en marchant",
+"s": 1.0,
+"rate": 12.6,
+"gap": 0.04,
+"fit": -3.56,
+"wrong": 4,
+"ok": false,
+"t": 6.54,
+"way": "slow75",
+"take": 0
+}
+},
+"le quart de travail": {
+"old": {
+"heard": "le quart de travail",
+"s": 1.0,
+"rate": 12.0,
+"gap": 0.02,
+"fit": -2.61,
+"wrong": 0,
+"ok": true,
+"t": 14.23
+},
+"new": {
+"heard": "le quart de travail",
+"s": 1.0,
+"rate": 11.8,
+"gap": 0.04,
+"fit": -2.87,
+"wrong": 0,
+"ok": true,
+"t": 13.64,
+"way": "slow75",
+"take": 0
+}
+},
+"Vous m'entendez bien ?": {
+"old": {
+"heard": "Vous m'entendez bien?",
+"s": 1.0,
+"rate": 19.3,
+"gap": 0.01,
+"fit": -2.19,
+"wrong": 0,
+"ok": false,
+"t": 13.92
+},
+"new": {
+"heard": "Vous m'entendez bien ?",
+"s": 1.0,
+"rate": 16.0,
+"gap": 0.01,
+"fit": -2.74,
+"wrong": 0,
+"ok": true,
+"t": 13.97,
+"way": "slow75",
+"take": 0
+}
+},
+"Elle n'aime pas le froid.": {
+"old": {
+"heard": "Elle n'aime pas le froid.",
+"s": 1.0,
+"rate": 19.0,
+"gap": 0.08,
+"fit": -4.37,
+"wrong": 0,
+"ok": false,
+"t": 9.66
+},
+"new": {
+"heard": "Elle n'aime pas le froid.",
+"s": 1.0,
+"rate": 13.9,
+"gap": 0.11,
+"fit": -4.55,
+"wrong": 0,
+"ok": true,
+"t": 10.7,
+"way": "slow65",
+"take": 1
+}
+},
+"Nous déménageons le premier juillet.": {
+"old": {
+"heard": "nous déménageons le premier juillet",
+"s": 1.0,
+"rate": 19.9,
+"gap": 0.02,
+"fit": -2.95,
+"wrong": 0,
+"ok": false,
+"t": 12.19
+},
+"new": {
+"heard": "Nous déménageons le 1er juillet.",
+"s": 0.881,
+"rate": 14.5,
+"gap": 0.01,
+"fit": -3.78,
+"wrong": 0,
+"ok": false,
+"t": 10.06,
+"way": "slow75",
+"take": 0
+}
+},
+"Nous allons à Québec.": {
+"old": {
+"heard": "Nous allons à Québec.",
+"s": 1.0,
+"rate": 18.9,
+"gap": 0.16,
+"fit": -3.83,
+"wrong": 0,
+"ok": false,
+"t": 10.78
+},
+"new": {
+"heard": "Nous allons à Québec.",
+"s": 1.0,
+"rate": 14.2,
+"gap": 0.1,
+"fit": -4.14,
+"wrong": 1,
+"ok": false,
+"t": 10.02,
+"way": "slow65",
+"take": 1
+}
+},
+"Où est-ce que vous habitez ?": {
+"old": {
+"heard": "Où est-ce que vous habitez ?",
+"s": 1.0,
+"rate": 20.8,
+"gap": 0.07,
+"fit": -3.59,
+"wrong": 1,
+"ok": false,
+"t": 9.09
+},
+"new": {
+"heard": "Où est-ce que vous habitez ?",
+"s": 1.0,
+"rate": 13.8,
+"gap": 0.12,
+"fit": -4.81,
+"wrong": 1,
+"ok": false,
+"t": 8.68,
+"way": "slow65",
+"take": 1
+}
+},
+"Je parlais souvent français à la maison.": {
+"old": {
+"heard": "Je parlais souvent français à la maison.",
+"s": 1.0,
+"rate": 18.6,
+"gap": 0.01,
+"fit": -2.84,
+"wrong": 1,
+"ok": false,
+"t": 11.36
+},
+"new": {
+"heard": "Je parlais souvent français à la maison.",
+"s": 1.0,
+"rate": 14.2,
+"gap": 0.02,
+"fit": -4.21,
+"wrong": 0,
+"ok": false,
+"t": 11.38,
+"way": "slow75",
+"take": 0
+}
+},
+"Attache ta tuque !": {
+"old": {
+"heard": "attache ta tchuc",
+"s": 0.786,
+"rate": 13.9,
+"gap": 0.15,
+"fit": -1.97,
+"wrong": 0,
+"ok": false,
+"t": 11.78
+},
+"new": {
+"heard": "Attache ta tuc",
+"s": 0.846,
+"rate": 11.2,
+"gap": 0.12,
+"fit": -1.76,
+"wrong": 0,
+"ok": false,
+"t": 12.77,
+"way": "slow65",
+"take": 1
+}
+},
+"Je vous appellerai demain matin.": {
+"old": {
+"heard": "Je vous appellerai demain matin.",
+"s": 1.0,
+"rate": 21.6,
+"gap": 0.07,
+"fit": -2.5,
+"wrong": 0,
+"ok": false,
+"t": 12.49
+},
+"new": {
+"heard": "Je vous appellerai demain matin.",
+"s": 1.0,
+"rate": 16.5,
+"gap": 0.11,
+"fit": -2.49,
+"wrong": 0,
+"ok": true,
+"t": 14.29,
+"way": "slow75",
+"take": 0
+}
+},
+"Je pars en vacances lundi.": {
+"old": {
+"heard": "je pars en vacances lundi",
+"s": 1.0,
+"rate": 10.6,
+"gap": 0.06,
+"fit": -3.84,
+"wrong": 1,
+"ok": false,
+"t": 9.78
+},
+"new": {
+"heard": "Je pars en vacances lundi.",
+"s": 1.0,
+"rate": 10.0,
+"gap": 0.07,
+"fit": -4.53,
+"wrong": 1,
+"ok": false,
+"t": 8.19,
+"way": "slow75",
+"take": 0
+}
+},
+"la carte d'assurance maladie": {
+"old": {
+"heard": "la carte d'assurance maladie",
+"s": 1.0,
+"rate": 14.9,
+"gap": 0.04,
+"fit": -2.98,
+"wrong": 1,
+"ok": false,
+"t": 12.34
+},
+"new": {
+"heard": "la carte d'assurance maladie",
+"s": 1.0,
+"rate": 11.8,
+"gap": 0.07,
+"fit": -4.79,
+"wrong": 0,
+"ok": false,
+"t": 9.8,
+"way": "slow75",
+"take": 0
+}
+},
+"Mes parents habitent au Népal.": {
+"old": {
+"heard": "Mes parents habitent au Népal.",
+"s": 1.0,
+"rate": 19.4,
+"gap": 0.06,
+"fit": -2.03,
+"wrong": 1,
+"ok": false,
+"t": 12.7
+},
+"new": {
+"heard": "Mes parents habitent au Népal.",
+"s": 1.0,
+"rate": 14.1,
+"gap": 0.07,
+"fit": -2.82,
+"wrong": 0,
+"ok": true,
+"t": 14.16,
+"way": "slow75",
+"take": 0
+}
+},
+"nous parlerons": {
+"old": {
+"heard": "Nous parlerons.",
+"s": 1.0,
+"rate": 18.8,
+"gap": 0.01,
+"fit": -2.95,
+"wrong": 0,
+"ok": false,
+"t": 12.57
+},
+"new": {
+"heard": "Nous parlerons",
+"s": 1.0,
+"rate": 13.5,
+"gap": 0.04,
+"fit": -3.55,
+"wrong": 0,
+"ok": false,
+"t": 12.7,
+"way": "slow75",
+"take": 0
+}
+},
+"Je vais appeler le médecin.": {
+"old": {
+"heard": "Je vais appeler le médecin.",
+"s": 1.0,
+"rate": 22.0,
+"gap": 0.04,
+"fit": -3.45,
+"wrong": 0,
+"ok": false,
+"t": 10.45
+},
+"new": {
+"heard": "Je vais appeler le médecin.",
+"s": 1.0,
+"rate": 12.4,
+"gap": 0.05,
+"fit": -3.69,
+"wrong": 0,
+"ok": true,
+"t": 12.21,
+"way": "slow75",
+"take": 0
+}
+},
+"Je voudrais parler à un conseiller.": {
+"old": {
+"heard": "Je voudrais parler à un conseiller.",
+"s": 1.0,
+"rate": 18.6,
+"gap": 0.04,
+"fit": -3.37,
+"wrong": 0,
+"ok": false,
+"t": 11.8
+},
+"new": {
+"heard": "Je voudrais parler à un conseiller.",
+"s": 1.0,
+"rate": 12.8,
+"gap": 0.06,
+"fit": -4.47,
+"wrong": 0,
+"ok": false,
+"t": 10.79,
+"way": "slow75",
+"take": 0
+}
+},
+"J’ai un billet de train.": {
+"old": {
+"heard": "J'ai un billet de train.",
+"s": 1.0,
+"rate": 19.8,
+"gap": 0.06,
+"fit": -3.29,
+"wrong": 0,
+"ok": false,
+"t": 11.54
+},
+"new": {
+"heard": "J'ai un billet de train.",
+"s": 1.0,
+"rate": 12.2,
+"gap": 0.14,
+"fit": -4.12,
+"wrong": 0,
+"ok": false,
+"t": 11.28,
+"way": "slow65",
+"take": 1
+}
+},
+"Elle est partie tôt.": {
+"old": {
+"heard": "Elle est partie tôt.",
+"s": 1.0,
+"rate": 19.0,
+"gap": 0.07,
+"fit": -3.03,
+"wrong": 2,
+"ok": false,
+"t": 9.34
+},
+"new": {
+"heard": "Elle est partie tôt.",
+"s": 1.0,
+"rate": 13.2,
+"gap": 0.18,
+"fit": -1.68,
+"wrong": 0,
+"ok": true,
+"t": 16.44,
+"way": "slow75",
+"take": 0
+}
+},
+"Je prends des notes pour mieux comprendre.": {
+"old": {
+"heard": "Je prends des notes pour mieux comprendre.",
+"s": 1.0,
+"rate": 19.3,
+"gap": 0.07,
+"fit": -3.24,
+"wrong": 0,
+"ok": false,
+"t": 11.81
+},
+"new": {
+"heard": "Je prends des notes pour mieux comprendre.",
+"s": 1.0,
+"rate": 15.0,
+"gap": 0.11,
+"fit": -3.52,
+"wrong": 0,
+"ok": true,
+"t": 12.76,
+"way": "slow75",
+"take": 0
+}
+}
+}
