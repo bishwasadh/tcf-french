@@ -39,6 +39,7 @@ Two teams of Claude work on this app at the same time: **Project** (the threads 
 | Duet | Checking every release like a learner would use it. It only checks and writes nothing in the app | none | Running |
 | Duet | Feedback on writing and speaking: mistakes explained, a corrected text, unclear words, a rough level (`js/feedback.js`, `marking.js`, `hear*.js`, `sounds-like.js`) | `feedback` | Live since 5.23.0, small repairs in 5.26.1. Nothing half done |
 | Project | Owner's wish of 2026-12-25: "do not keep any lesson hidden or locked." Every gate goes away (road, lists, Library, search, word cards, question levels); the road only suggests. A fast test `open.mjs` guards it. Duet: please keep it that way in the new look; what changes will be in `STATUS.md` | `open-all` | Live with 5.27.0. Nothing half done |
+| Duet | About 800 words for NCLC 5 that no lesson and no card teaches yet (mais, si, chez, la mer, triste, danser, améliorer). Measured: the words taught today cover 83 of 100 words in our exam texts, and 95 are needed to understand a text. Own file `data/v2/core-words.json`, sets of eight words with practice (`#/sets`). `exam-words.json` and `words.json` stay as they are | `next-duet` | Being built |
 | Duet | (your next job) | | |
 
 ## Free small tasks
