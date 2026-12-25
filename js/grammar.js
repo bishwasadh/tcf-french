@@ -10,6 +10,7 @@ import { finishHtml } from './road.js';
 import { icon } from './icons.js';
 import { voiceMsg, fin, stopPic, art, mark } from './social.js';
 import { layWords } from './motion.js';
+import { sameOrder } from './order.js';
 import { stopPicture } from './art.js';
 
 const view = () => $('#view'); const opt = { back: '#/grammar', tab: 'practice' };
@@ -120,7 +121,7 @@ export function screenLesson(id) {
       <div class="tiles" lang="fr">${T.map((w, k) => `<button data-t="${k}">${esc(w)}</button>`).join('')}</div><div class="navrow"><button id="cl">Clear</button><button class="primary grow" id="ck" disabled>Check</button></div>`);
     const upd = b => { layWords($('#al'), got.map(k => T[k]), b); view().querySelectorAll('[data-t]').forEach(b => { b.disabled = got.includes(+b.dataset.t); }); $('#ck').disabled = got.length < T.length; };
     view().querySelectorAll('[data-t]').forEach(b => b.onclick = () => { got.push(+b.dataset.t); upd(b); }); $('#cl').onclick = () => { got.length = 0; upd(); };
-    $('#ck').onclick = () => { const ok = got.map(k => T[k]).join(' ') === W.join(' '); view().querySelectorAll('.tiles button,.navrow button').forEach(b => { b.disabled = true; }); result(ok, ok ? 'Correct' : 'The usual way to say it:', line(fr, en), fr); };
+    $('#ck').onclick = () => { const L = got.map(k => T[k]), ok = sameOrder(L, W), moved = ok && L.join(' ') !== W.join(' '); view().querySelectorAll('.tiles button,.navrow button').forEach(b => { b.disabled = true; }); result(ok, moved ? 'Right. The usual order:' : ok ? 'Correct' : 'The usual way to say it:', line(fr, en), fr); };
   };
 
   const draw = () => {

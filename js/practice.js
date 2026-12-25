@@ -3,7 +3,7 @@
 import { state, save, today, dayRec, bump, daysBetween } from './store.js';
 import { C } from './content.js';
 import { speak, speakSound, stop, playLines, preloadLines, norm, quizClip, speakQuiz, SLOW } from './speech.js';
-import { $, esc, render, onLeave, shuffle, fmtTime, toast, wc, copy } from './ui.js';
+import { $, esc, render, onLeave, shuffle, fmtTime, toast, wc, copy, accentBar } from './ui.js';
 import { sayText } from './tap.js';
 import { pronHtml, neHtml, speedHtml } from './say.js';
 import { lessonDone, practiceItems, markMissed, markKnown, missedOpen, missedNow, saveRound, roundsOf } from './learn.js';
@@ -215,7 +215,7 @@ export function screenFirstText(id) {
   }
   const dk = 'draft-first-' + t.id; const o = { ...opt, back: '#/firsttext' }; onLeave(stop);
   render(t.title, `<section class="lead"><h2>${esc(t.title)}</h2><p>${esc(t.en)}</p><p class="small muted" lang="fr">${esc(t.fr)}</p></section>
-    <textarea id="txt" lang="fr" spellcheck="false" autocapitalize="sentences" placeholder="Écrivez ici…" aria-label="Your text">${esc(localStorage.getItem(dk) || '')}</textarea>${wordBar(t.min, Math.round(t.min * 2.5))}<div class="counter" id="cnt"></div>
+    <textarea id="txt" lang="fr" autocorrect="off" spellcheck="false" autocapitalize="sentences" placeholder="Écrivez ici…" aria-label="Your text">${esc(localStorage.getItem(dk) || '')}</textarea>${wordBar(t.min, Math.round(t.min * 2.5))}<div class="counter" id="cnt"></div>
     <div class="accents">${[...'éèêàçôîùœ'].map(c => `<button data-ac="${c}">${c}</button>`).join('')}</div>
     <section class="group"><h3>Tap a sentence to use it</h3>${speedHtml()}<ul class="rows">${t.use.map(([f, e]) => `<li><div class="zrow"><button class="ghost" data-h="${esc(f)}" aria-label="Listen">🔊</button><button class="zrow plain" data-ins="${esc(f)}"><span class="grow"><b lang="fr">${esc(f)}</b><span class="small muted sub">${esc(e)}</span></span></button></div></li>`).join('')}</ul></section>
     <button class="primary wide startbtn" id="save">I am done, compare with an example</button>`, o);
@@ -231,7 +231,7 @@ export function screenFirstText(id) {
     bump('writing'); bump('prac'); save(); localStorage.removeItem(dk);
     render(t.title, `<section class="lead"><h2>Your text is saved</h2><p>${n} words. Now check it yourself, one point at a time.</p></section>
       <div class="card">${t.check.map(c => `<label class="check"><input type="checkbox"> <span>${esc(c)}</span></label>`).join('')}</div>
-      <section class="group"><h3>Your text</h3><textarea id="mine" lang="fr" spellcheck="false" style="min-height:110px" aria-label="Your text">${esc(text)}</textarea>${writingHelpHtml('first')}</section>
+      <section class="group"><h3>Your text</h3>${accentBar('mine', true)}<textarea id="mine" lang="fr" autocorrect="off" spellcheck="false" style="min-height:110px" aria-label="Your text">${esc(text)}</textarea>${writingHelpHtml('first')}</section>
       <section class="group"><h3>One way to write it</h3><div class="card"><p lang="fr" class="tapfr" style="margin-top:0">${esc(t.model)}</p><p class="small muted">${esc(t.modelEn)}</p><button id="hear">🔊 Listen</button>${speedHtml()}</div></section>
       <button class="wide" id="cp">📋 Copy it, to ask Claude for corrections</button><a class="btn primary wide startbtn" href="#/firsttext">Done</a>`, o);
     wireWritingHelp($('#mine'), 'first'); $('#hear').onclick = () => { stop(); speak(t.model, { rate: .75 }); };
