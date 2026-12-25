@@ -5,7 +5,7 @@ let bad = 0;
 const ok = (x, what, more = '') => { if (!x) bad++; console.log(x ? 'ok ' : 'BAD', what, x ? '' : more); };
 const flat = s => String(s ?? '').replace(/\s+/g, ' ').trim();
 const J = f => JSON.parse(fs.readFileSync(ROOT + '/' + f));
-const all = k => [1, 2, 3, 4, 5, 6, 7, 8].flatMap(i => J(`data/${k}-${i}.json`).items);
+const all = k => (k === "reading" ? [1, 2, 3, 4, 5, 6, 7, 8, 9] : [1, 2, 3, 4, 5, 6, 7, 8]).flatMap(i => J(`data/${k}-${i}.json`).items);
 
 // 1. Every reading text, with and without the marked proof, says exactly the same as in the data
 const { paperHtml } = await import(ROOT + '/js/papers.js');

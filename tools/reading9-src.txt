@@ -1,0 +1,413 @@
+# Reading questions 9: 32 texts as long as they are in the exam at A2, B1 and B2 (the first eight files have about 35 words each).
+# Built by tools/reading9.py. Written for this app, all people and places are made up.
+# @ level kind tag, then the French text, "=", the English text, "? question | English", "+ right | English | why", "- wrong | English | why", "! the words that prove it".
+
+@ A2 message detail
+Bonjour Nina,
+Merci de garder Filou cette semaine ! Il mange deux fois par jour, le matin et le soir. Ses croquettes sont sous l'évier. Il a peur de l'aspirateur, alors ne le passez pas quand il dort dans le salon. Samedi, ma sœur vient le chercher à midi. Vous pouvez laisser la clé dans la boîte aux lettres.
+Amélie
+=
+Hello Nina,
+Thank you for looking after Filou this week! He eats twice a day, in the morning and in the evening. His dry food is under the sink. He is afraid of the vacuum cleaner, so don't use it when he sleeps in the living room. On Saturday, my sister comes to pick him up at noon. You can leave the key in the mailbox.
+Amélie
+? Qui vient chercher Filou samedi ? | Who comes to pick up Filou on Saturday?
++ La sœur d'Amélie | Amélie's sister | "Ma sœur vient le chercher."
+- Amélie | Amélie | She wrote the message, but her sister comes.
+- Un voisin qui a la clé | A neighbour who has the key | No neighbour is named.
+- Nina | Nina | Nina looks after him until then.
+! ma sœur vient le chercher
+
+@ A2 annonce detail
+Le café des langues
+Vous apprenez le français ou l'anglais ? Venez parler avec nous tous les mercredis de 18 h à 20 h, au café de la gare. On parle français pendant une heure, puis anglais pendant une heure. La rencontre est gratuite, mais vous devez acheter une boisson. Vous n'avez pas besoin de vous inscrire. À mercredi !
+=
+The language café
+Are you learning French or English? Come and talk with us every Wednesday from 6 to 8 p.m., at the station café. We speak French for one hour, then English for one hour. The meeting is free, but you have to buy a drink. You don't need to sign up. See you on Wednesday!
+? Qu'est-ce qu'il faut payer ? | What do you have to pay for?
++ Une boisson | A drink | "Vous devez acheter une boisson."
+- L'inscription | The registration | There is no registration.
+- Le cours de français | The French class | The meeting is free.
+- Rien du tout | Nothing at all | You have to buy a drink.
+! vous devez acheter une boisson
+
+@ A2 avis inference
+Stationnement interdit
+Demain, mardi, la ville enlève la neige dans votre rue. De 7 h à 19 h, il est interdit de laisser sa voiture du côté des numéros pairs. Mercredi, ce sera l'autre côté. Les voitures qui gênent les machines seront déplacées, et leur propriétaire devra payer 90 $. Merci de votre aide.
+=
+No parking
+Tomorrow, Tuesday, the city removes the snow in your street. From 7 a.m. to 7 p.m., it is forbidden to leave your car on the side of the even numbers. On Wednesday, it will be the other side. Cars that are in the way of the machines will be moved, and their owner will have to pay $90. Thank you for your help.
+? Mardi à midi, où peut-on laisser sa voiture ? | On Tuesday at noon, where can you leave your car?
++ Du côté des numéros impairs | On the side of the odd numbers | On Tuesday only the even side is forbidden.
+- Du côté des numéros pairs | On the side of the even numbers | That side is forbidden until 7 p.m.
+- Des deux côtés de la rue | On both sides of the street | One side is forbidden.
+- Nulle part dans la rue | Nowhere in the street | The other side is free until Wednesday.
+! il est interdit de laisser sa voiture du côté des numéros pairs
+
+@ A2 courriel number
+Bonjour Monsieur Rahman,
+Votre rendez-vous pour la carte d'assurance maladie est le jeudi 14 à 10 h 15. Apportez votre passeport et une preuve d'adresse, par exemple une facture de téléphone. Arrivez dix minutes avant. Si vous ne pouvez pas venir, appelez-nous au moins deux jours avant.
+Le bureau des services
+=
+Hello Mr. Rahman,
+Your appointment for the health insurance card is on Thursday the 14th at 10:15 a.m. Bring your passport and a proof of address, for example a phone bill. Arrive ten minutes early. If you cannot come, call us at least two days before.
+The service office
+? M. Rahman ne peut pas venir. Quel est le dernier jour pour appeler ? | Mr. Rahman cannot come. What is the last day to call?
++ Le mardi 12 | Tuesday the 12th | Two days before Thursday the 14th.
+- Le mercredi 13 | Wednesday the 13th | That is only one day before.
+- Le jeudi 14 | Thursday the 14th | That is the day of the appointment.
+- Le vendredi 15 | Friday the 15th | That is after the appointment.
+! au moins deux jours avant
+
+@ B1 courriel detail
+Chers parents,
+À partir du 8 janvier, la garderie ouvrira à 7 h au lieu de 7 h 30. Plusieurs d'entre vous nous l'avaient demandé, parce que le premier train part à 7 h 20. Pour nous organiser, nous avons besoin de savoir qui viendra avant 7 h 30. Répondez au petit questionnaire avant le 20 décembre. Attention : l'heure de fermeture ne change pas. Un enfant ne doit pas rester plus de dix heures par jour avec nous. Si vous le déposez plus tôt, pensez donc à venir le chercher plus tôt aussi.
+Merci de votre confiance,
+Sylvie, directrice
+=
+Dear parents,
+From January 8, the daycare will open at 7 instead of 7:30 a.m. Several of you had asked us for it, because the first train leaves at 7:20. To get organized, we need to know who will come before 7:30. Answer the short questionnaire before December 20. Please note: the closing time does not change. A child must not stay with us for more than ten hours a day. So if you drop your child off earlier, remember to pick them up earlier too.
+Thank you for your trust,
+Sylvie, director
+? Pourquoi est-ce que la garderie change son horaire ? | Why is the daycare changing its hours?
++ Des parents prennent un train tôt le matin | Some parents take a train early in the morning | They asked for it because the first train leaves at 7:20.
+- Elle veut fermer plus tôt le soir | It wants to close earlier in the evening | The closing time does not change.
+- Certains enfants restent trop longtemps le soir | Some children stay too long in the evening | Ten hours is a rule, not the reason.
+- Trop peu de parents ont répondu | Too few parents answered | The questionnaire comes after the decision.
+! parce que le premier train part à 7 h 20
+
+@ B1 article inference
+Combien de temps gardez-vous votre téléphone ? Dans notre région, les gens en changent tous les trois ans, souvent alors qu'il marche encore. Karine Dubé, qui répare des appareils à Sherbrooke, voit cela tous les jours. « La plupart du temps, il suffit de changer la batterie. Cela coûte environ 80 dollars, dix fois moins qu'un appareil neuf », explique-t-elle. Depuis l'automne, elle donne aussi un atelier gratuit le premier samedi du mois. Les participants apprennent à nettoyer leur téléphone et à libérer de la mémoire. « Beaucoup arrivent avec l'idée d'en acheter un autre, et ils repartent avec l'ancien », dit-elle en riant.
+=
+How long do you keep your phone? In our area, people change it every three years, often while it still works. Karine Dubé, who repairs devices in Sherbrooke, sees this every day. "Most of the time, it is enough to change the battery. It costs about 80 dollars, ten times less than a new device," she explains. Since the fall, she has also been giving a free workshop on the first Saturday of the month. The participants learn to clean their phone and to free up memory. "Many arrive with the idea of buying another one, and they leave with the old one," she says, laughing.
+? Que pense Karine Dubé ? | What does Karine Dubé think?
++ On change souvent de téléphone sans en avoir besoin | People often change phones without needing to | Most of the time a new battery is enough.
+- Il faut acheter un téléphone tous les trois ans | You have to buy a phone every three years | People do it, but she finds it unnecessary.
+- Les batteries coûtent aussi cher qu'un appareil neuf | Batteries cost as much as a new device | They cost ten times less.
+- Les vieux téléphones sont trop difficiles à réparer | Old phones are too hard to repair | She says that it is often simple.
+! il suffit de changer la batterie
+
+@ B1 témoignage detail
+J'ai conduit pendant douze ans dans mon pays, alors je pensais que l'hiver canadien ne serait pas un problème. Ma première tempête m'a montré le contraire. À un feu rouge, j'ai freiné, et ma voiture a continué toute seule ! Heureusement, il n'y avait personne devant moi. Le lendemain, un collègue m'a emmené dans un grand stationnement vide. Pendant une heure, j'ai appris à freiner doucement et à tourner sur la glace. Maintenant, je pars vingt minutes plus tôt quand il neige, et je n'ai plus peur. Je conseille à tous les nouveaux arrivants de faire la même chose avant la première tempête.
+=
+I drove for twelve years in my country, so I thought that the Canadian winter would not be a problem. My first storm showed me the opposite. At a red light, I braked, and my car went on all by itself! Luckily, there was nobody in front of me. The next day, a colleague took me to a big empty parking lot. For an hour, I learned to brake gently and to turn on the ice. Now I leave twenty minutes earlier when it snows, and I am not afraid any more. I advise all newcomers to do the same before the first storm.
+? Qu'est-ce que l'auteur conseille ? | What does the author advise?
++ De s'entraîner dans un endroit sans voitures | To practise in a place without cars | He learned it in a big empty parking lot.
+- De prendre l'autobus pendant le premier hiver | To take the bus during the first winter | The bus is not mentioned.
+- De ne jamais conduire quand il neige | Never to drive when it snows | He drives, he only leaves earlier.
+- De demander à un collègue de conduire | To ask a colleague to drive | The colleague only showed him how.
+! un collègue m'a emmené dans un grand stationnement vide
+
+@ B1 règlement detail
+Buanderie de l'immeuble
+Les machines sont à votre disposition tous les jours de 8 h à 22 h. Pour que chacun puisse laver son linge, vous ne pouvez pas utiliser plus de deux machines en même temps. Quand votre lavage est fini, videz la machine dans les quinze minutes. Après ce délai, un voisin a le droit de poser votre linge dans le panier bleu. Ne mettez jamais de tapis dans les machines : l'une d'elles est tombée en panne le mois dernier à cause de cela. En cas de problème, n'essayez pas de la réparer vous-même, appelez le concierge.
+=
+The building's laundry room
+The machines are available every day from 8 a.m. to 10 p.m. So that everybody can wash their laundry, you cannot use more than two machines at the same time. When your wash is finished, empty the machine within fifteen minutes. After that, a neighbour has the right to put your laundry in the blue basket. Never put rugs in the machines: one of them broke down last month because of that. If there is a problem, don't try to repair it yourself, call the caretaker.
+? Qu'est-ce qu'un voisin a le droit de faire ? | What is a neighbour allowed to do?
++ Sortir votre linge après un quart d'heure | To take out your laundry after a quarter of an hour | After fifteen minutes they may put it in the blue basket.
+- Laver un tapis le soir | To wash a rug in the evening | Rugs are never allowed.
+- Utiliser trois machines en même temps le matin | To use three machines at the same time in the morning | Two at most.
+- Réparer une machine en panne | To repair a broken machine | You have to call the caretaker.
+! un voisin a le droit de poser votre linge dans le panier bleu
+
+@ B1 courriel inference
+Bonjour Madame Roy,
+Je travaille dans votre magasin depuis deux ans et j'aime beaucoup mon équipe. En septembre, je vais commencer un cours du soir en comptabilité, le mardi et le jeudi à 18 h. Ces jours-là, je termine normalement à 19 h. Est-ce que je pourrais commencer une heure et demie plus tôt le matin et partir à 17 h 30 ? J'en ai parlé à Lucie. Elle préfère justement travailler tard, et elle est prête à me remplacer à la caisse. Le cours dure jusqu'en décembre.
+Merci de votre réponse,
+Farid
+=
+Hello Ms. Roy,
+I have been working in your store for two years and I like my team very much. In September, I am going to start an evening course in accounting, on Tuesdays and Thursdays at 6 p.m. On those days, I normally finish at 7 p.m. Could I start an hour and a half earlier in the morning and leave at 5:30 p.m.? I talked about it with Lucie. As it happens, she prefers to work late, and she is ready to replace me at the cash. The course lasts until December.
+Thank you for your answer,
+Farid
+? Qu'est-ce que Farid demande ? | What is Farid asking for?
++ De changer ses heures deux jours par semaine | To change his hours two days a week | He wants to start and finish earlier on Tuesdays and Thursdays.
+- De travailler moins d'heures jusqu'en décembre | To work fewer hours until December | He starts earlier, so he works just as much.
+- De changer de magasin avec Lucie | To swap stores with Lucie | Lucie only replaces him at the cash in the evening.
+- De faire payer son cours par le magasin | To have the store pay for his course | He does not talk about money.
+! commencer une heure et demie plus tôt le matin et partir à 17 h 30
+
+@ B1 article detail
+À l'école primaire de Saint-Élie, les élèves de troisième année passent chaque vendredi matin dans la forêt, même quand il fait moins dix. Ils comptent les arbres, mesurent des traces d'animaux et écrivent de petits textes. Au début, certains parents s'inquiétaient : leurs enfants allaient-ils tomber malades ? Après un an, l'école a constaté le contraire. Les élèves sont moins souvent absents, et ils se concentrent mieux l'après-midi. L'enseignante ne cache pas que la préparation lui prend plus de temps qu'un cours normal. Mais elle ne voudrait pas revenir en arrière.
+=
+At the elementary school of Saint-Élie, the Grade 3 students spend every Friday morning in the forest, even when it is minus ten. They count trees, measure animal tracks and write short texts. In the beginning, some parents were worried: would their children get sick? After a year, the school noticed the opposite. The students are absent less often, and they concentrate better in the afternoon. The teacher does not hide that the preparation takes her more time than a normal class. But she would not want to go back.
+? Qu'est-ce que l'école a remarqué après un an ? | What did the school notice after a year?
++ Les élèves manquent moins souvent l'école | The students miss school less often | "Les élèves sont moins souvent absents."
+- Les élèves tombent plus souvent malades | The students get sick more often | That was the parents' fear, the opposite happened.
+- Les parents veulent arrêter les sorties | The parents want to stop the outings | They were only worried in the beginning.
+- Les cours sont plus rapides à préparer | The classes are quicker to prepare | The preparation takes more time.
+! Les élèves sont moins souvent absents
+
+@ B1 lettre detail
+Objet : votre bail
+Madame, Monsieur,
+Votre bail se termine le 30 juin. Nous vous proposons de le renouveler pour un an. À partir du 1er juillet, le loyer passera de 1 150 $ à 1 180 $ par mois. Le chauffage et l'eau chaude restent compris. Vous avez un mois pour nous répondre. Si vous acceptez, vous n'avez rien à faire : le bail sera renouvelé automatiquement. Si vous refusez l'augmentation ou si vous souhaitez partir, vous devez nous l'écrire.
+L'administration de l'immeuble
+=
+Subject: your lease
+Dear Madam or Sir,
+Your lease ends on June 30. We offer to renew it for one year. From July 1, the rent will go from $1,150 to $1,180 a month. Heating and hot water are still included. You have one month to answer us. If you accept, you have nothing to do: the lease will be renewed automatically. If you refuse the increase or if you wish to leave, you must write to us.
+The building's management
+? Que doit faire un locataire qui est d'accord ? | What does a tenant who agrees have to do?
++ Il n'a pas besoin de répondre | They don't need to answer | "Si vous acceptez, vous n'avez rien à faire."
+- Il doit écrire une lettre avant un mois | They must write a letter within a month | Only somebody who refuses or leaves writes.
+- Il doit signer un nouveau bail | They must sign a new lease | It is renewed automatically.
+- Il doit payer le chauffage à part | They must pay for heating separately | Heating is still included.
+! Si vous acceptez, vous n'avez rien à faire
+
+@ B1 témoignage detail
+Quand je suis arrivé à Moncton, je ne connaissais personne et je n'avais pas encore de travail. Une voisine m'a parlé de la banque alimentaire du quartier. J'y suis allé pour aider, deux après-midi par semaine. Je rangeais des boîtes, je préparais des sacs et, surtout, je parlais français avec tout le monde. Trois mois plus tard, un autre bénévole m'a dit que son entreprise cherchait quelqu'un pour l'entrepôt. J'ai eu le poste la semaine suivante. Aujourd'hui, je n'ai plus de temps libre en semaine, mais je continue d'y aller le samedi. C'est là que tout a commencé pour moi.
+=
+When I arrived in Moncton, I knew nobody and I did not have a job yet. A neighbour told me about the neighbourhood food bank. I went there to help, two afternoons a week. I put boxes away, I prepared bags and, above all, I spoke French with everybody. Three months later, another volunteer told me that his company was looking for somebody for the warehouse. I got the job the following week. Today I have no free time during the week any more, but I still go there on Saturdays. That is where everything started for me.
+? Comment est-ce que l'auteur a trouvé son emploi ? | How did the author find his job?
++ Grâce à quelqu'un qui aidait avec lui | Thanks to somebody who helped there with him | Another volunteer told him about it.
+- Grâce à sa voisine | Thanks to his neighbour | She told him about the food bank, not about the job.
+- En répondant à une annonce | By answering an ad | No ad is mentioned.
+- En suivant un cours de français le samedi | By taking a French class on Saturdays | He spoke French while helping, there was no class.
+! un autre bénévole m'a dit que son entreprise cherchait quelqu'un
+
+@ B1 annonce inference
+Covoiturage Trois-Rivières – Québec
+Je fais ce trajet pour mon travail du lundi au jeudi, et je cherche deux ou trois personnes pour partager les frais. Départ à 6 h 45 devant la pharmacie, retour vers 17 h 30. Le prix est de 12 $ par jour. Vous n'êtes pas obligé de venir tous les jours, mais prévenez-moi la veille avant 20 h. Si vous oubliez, vous payez quand même votre place. Dans la voiture, on peut dormir, discuter ou écouter de la musique avec des écouteurs. Par contre, on ne mange pas et on ne fume pas.
+Pascal
+=
+Carpool Trois-Rivières to Québec City
+I make this trip for my work from Monday to Thursday, and I am looking for two or three people to share the costs. Departure at 6:45 a.m. in front of the pharmacy, return around 5:30 p.m. The price is $12 a day. You don't have to come every day, but let me know the day before, before 8 p.m. If you forget, you still pay for your seat. In the car, you can sleep, talk or listen to music with earphones. However, we don't eat and we don't smoke.
+Pascal
+? Un passager ne vient pas le mercredi. Quand doit-il payer quand même ? | A passenger does not come on Wednesday. When does he still have to pay?
++ S'il n'a rien dit le mardi avant 20 h | If he said nothing on Tuesday before 8 p.m. | You have to tell Pascal the day before, before 8 p.m.
+- S'il a prévenu Pascal le lundi | If he told Pascal on Monday | Then he told him early enough.
+- S'il vient seulement deux jours par semaine | If he only comes two days a week | You don't have to come every day.
+- S'il a mangé dans la voiture | If he ate in the car | It is not allowed, but nothing is said about paying.
+! prévenez-moi la veille avant 20 h
+
+@ B1 article detail
+Depuis janvier, les élèves de l'école secondaire du Vieux-Moulin préparent eux-mêmes le repas du mercredi. Par groupes de huit, ils choisissent un menu, font les courses avec un budget de 300 $ et cuisinent pour cent personnes. Le cuisinier de l'école les aide, mais il ne décide pas à leur place. « La première fois, il n'y avait pas assez de riz, et tout le monde a mangé du pain », se souvient Mathis, 15 ans. Depuis, on calcule mieux. L'école a remarqué que les élèves jettent deux fois moins de nourriture ce jour-là que les autres jours. L'an prochain, ils cuisineront aussi le vendredi.
+=
+Since January, the students of the Vieux-Moulin high school have been preparing the Wednesday meal themselves. In groups of eight, they choose a menu, do the shopping with a budget of $300 and cook for a hundred people. The school's cook helps them, but he does not decide for them. "The first time, there was not enough rice, and everybody ate bread," remembers Mathis, 15. Since then, they have been calculating better. The school has noticed that the students throw away half as much food on that day as on the other days. Next year, they will also cook on Fridays.
+? Qu'est-ce qui est différent le mercredi ? | What is different on Wednesdays?
++ On jette moins de nourriture | Less food is thrown away | Half as much as on the other days.
+- Le cuisinier choisit le menu tout seul | The cook chooses the menu alone | The students choose it.
+- On mange toujours du riz | They always eat rice | That was only the first menu.
+- Le repas est servi plus tard | The meal is served later | Nothing is said about the time.
+! les élèves jettent deux fois moins de nourriture ce jour-là
+
+@ B1 courriel inference
+Bonjour Madame Nguyen,
+Nous avons bien reçu votre message au sujet de la lampe arrivée cassée. Nous sommes désolés. Vous avez deux possibilités. Nous pouvons vous envoyer une nouvelle lampe sans frais, mais elle n'arrivera que dans trois semaines. Ou bien nous vous remboursons dès demain. Dans les deux cas, vous n'avez pas besoin de renvoyer l'objet cassé. Dites-nous votre choix en répondant à ce message avant vendredi. Sans réponse de votre part, nous vous rembourserons.
+Le service à la clientèle
+=
+Hello Ms. Nguyen,
+We have received your message about the lamp that arrived broken. We are sorry. You have two choices. We can send you a new lamp at no cost, but it will only arrive in three weeks. Or we refund you as early as tomorrow. In both cases, you don't need to send back the broken item. Tell us your choice by answering this message before Friday. If we don't hear from you, we will refund you.
+Customer service
+? Mme Nguyen ne répond pas. Que se passe-t-il ? | Ms. Nguyen does not answer. What happens?
++ Elle reçoit son argent | She gets her money | Without an answer, they refund her.
+- Elle reçoit une autre lampe | She gets another lamp | Only if she chooses it.
+- Elle doit renvoyer la lampe cassée | She has to send back the broken lamp | She never has to.
+- Elle paie des frais de livraison | She pays for delivery | Nothing costs her anything.
+! Sans réponse de votre part, nous vous rembourserons
+
+@ B1 article inference
+Faut-il interdire les écrans aux petits ? À la garderie Les Lucioles, on a choisi une autre voie. Pendant un mois, les parents ont noté combien de temps leur enfant passait devant une tablette ou la télévision. Beaucoup ont été surpris : ils pensaient à une demi-heure, et c'était souvent deux heures. Ensuite, chaque famille a choisi un moment sans écran. Pour la plupart, c'était le repas du soir. « Nous ne donnons pas de leçons, explique l'éducatrice. Les parents sont fatigués, et nous aussi. Mais quand on voit les chiffres, on a envie de changer quelque chose. »
+=
+Should screens be forbidden for small children? At the daycare Les Lucioles, they chose another way. For a month, the parents wrote down how much time their child spent in front of a tablet or the television. Many were surprised: they were thinking of half an hour, and it was often two hours. Then each family chose a moment without screens. For most of them, it was the evening meal. "We don't lecture anybody," explains the educator. "The parents are tired, and so are we. But when you see the numbers, you feel like changing something."
+? Qu'est-ce que l'éducatrice veut dire ? | What does the educator mean?
++ Il vaut mieux informer que faire des reproches | It is better to inform than to blame | They don't lecture, they let the numbers speak.
+- Il faut interdire la télévision aux enfants | Television should be forbidden for children | They chose another way.
+- Les parents devraient travailler moins | Parents should work less | She only says that they are tired.
+- Les enfants regardent moins d'écrans qu'avant | Children watch screens less than before | Nothing is said about the past.
+! Nous ne donnons pas de leçons
+
+@ B1 message inference
+Bonjour Sami,
+J'ai vécu la même chose avec ma fille quand elle a voulu un téléphone. Au début, je lui disais toujours non, et elle pensait que je ne lui faisais pas confiance. Un jour, nous avons écrit des règles ensemble : pas de téléphone à table, pas de téléphone dans la chambre après 21 h, et elle paie elle-même la moitié du forfait. Elle a presque tout respecté, sans doute parce qu'elle avait choisi avec moi. Si tu décides seul, ça marchera moins bien. Et n'oublie pas : si tu regardes ton écran pendant le repas, ton fils le fera aussi !
+Bon courage,
+Hélène
+=
+Hello Sami,
+I went through the same thing with my daughter when she wanted a phone. In the beginning, I always said no to her, and she thought that I did not trust her. One day, we wrote rules together: no phone at the table, no phone in the bedroom after 9 p.m., and she pays half of the plan herself. She kept almost all of it, probably because she had chosen with me. If you decide alone, it will work less well. And don't forget: if you look at your screen during the meal, your son will do it too!
+Good luck,
+Hélène
+? D'après Hélène, pourquoi est-ce que les règles ont marché ? | According to Hélène, why did the rules work?
++ Sa fille avait aidé à les choisir | Her daughter had helped to choose them | "Parce qu'elle avait choisi avec moi."
+- Sa fille avait peur d'elle | Her daughter was afraid of her | Fear is not mentioned.
+- Hélène payait tout le forfait | Hélène paid for the whole plan | Her daughter pays half.
+- Hélène avait toujours dit non au début | Hélène had always said no in the beginning | That did not work well.
+! parce qu'elle avait choisi avec moi
+
+@ B1 avis detail
+Bourse aux équipements de sport
+Vos enfants ont grandi et leurs patins sont trop petits ? Apportez-les au centre communautaire le vendredi 3 octobre, entre 16 h et 20 h. Nos bénévoles fixeront le prix avec vous. La vente aura lieu le samedi, de 9 h à 15 h. Vous toucherez 80 % du prix. Le reste servira à offrir des patins et des casques aux familles qui ont peu d'argent. Les objets qui n'ont pas été vendus doivent être repris le samedi avant 17 h. Pour des raisons de sécurité, nous n'acceptons pas les casques de plus de cinq ans.
+=
+Sports equipment sale
+Your children have grown and their skates are too small? Bring them to the community centre on Friday, October 3, between 4 and 8 p.m. Our volunteers will set the price with you. The sale will take place on Saturday, from 9 a.m. to 3 p.m. You will receive 80% of the price. The rest will be used to give skates and helmets to families who have little money. Items that have not been sold must be picked up on Saturday before 5 p.m. For safety reasons, we don't accept helmets that are more than five years old.
+? À quoi sert une partie de l'argent de la vente ? | What is a part of the money from the sale used for?
++ À équiper des familles qui en ont besoin | To equip families who need it | The rest pays for skates and helmets for them.
+- À payer les bénévoles | To pay the volunteers | Volunteers are not paid.
+- À louer la salle du centre communautaire | To rent the room of the community centre | Rent is not mentioned.
+- À réparer les vieux casques | To repair the old helmets | Old helmets are refused.
+! Le reste servira à offrir des patins et des casques aux familles
+
+@ B1 témoignage inference
+Avant mon premier entretien d'embauche en français, je n'ai pas dormi de la nuit. J'avais appris toutes mes réponses par cœur. Mais la directrice a commencé par me parler de la neige et de ma ville d'origine. Comme je n'avais rien préparé là-dessus, j'ai dû improviser. J'ai fait des fautes, j'ai cherché mes mots, et nous avons ri. À la fin, elle m'a dit : « Les autres candidats récitaient. Vous, vous parlez. » J'ai obtenu le poste. Depuis, avant chaque situation difficile, je prépare quelques idées, mais jamais des phrases entières.
+=
+Before my first job interview in French, I did not sleep all night. I had learned all my answers by heart. But the director started by talking to me about the snow and about the city I come from. As I had prepared nothing about that, I had to improvise. I made mistakes, I searched for my words, and we laughed. At the end, she told me: "The other candidates were reciting. You, you talk." I got the job. Since then, before every difficult situation, I prepare a few ideas, but never whole sentences.
+? Pourquoi est-ce que la directrice a choisi cette personne ? | Why did the director choose this person?
++ Elle parlait de façon naturelle | They spoke in a natural way | The others recited, this person really talked.
+- Elle ne faisait pas de fautes | They made no mistakes | "J'ai fait des fautes."
+- Elle avait bien préparé la discussion sur la neige | They had prepared the talk about the snow well | They had prepared nothing about it.
+- Elle venait de la même ville | They came from the same city | Nothing says so.
+! Les autres candidats récitaient. Vous, vous parlez.
+
+@ B1 article inference
+Chaque printemps, des centaines de grenouilles traversent une route des Cantons-de-l'Est pour rejoindre un étang. Beaucoup se faisaient écraser. Il y a quatre ans, des habitants ont donc décidé de les porter de l'autre côté, dans des seaux, les soirs de pluie. Cette année, la municipalité a construit un petit tunnel sous la route. Les bénévoles avaient des doutes : les animaux allaient-ils le trouver ? Une caméra a répondu à la question. En trois semaines, plus de six cents grenouilles sont passées par là. « Nous allons pouvoir ranger nos seaux », dit Odile, un peu triste quand même.
+=
+Every spring, hundreds of frogs cross a road in the Eastern Townships to reach a pond. Many were run over. Four years ago, some residents therefore decided to carry them to the other side, in buckets, on rainy evenings. This year, the municipality built a small tunnel under the road. The volunteers had doubts: would the animals find it? A camera answered the question. In three weeks, more than six hundred frogs went through it. "We will be able to put our buckets away," says Odile, a little sad all the same.
+? Pourquoi est-ce qu'Odile est un peu triste ? | Why is Odile a little sad?
++ On n'a plus besoin de son aide | Her help is not needed any more | The tunnel works, so nobody has to carry the frogs.
+- Les grenouilles ne trouvent pas le tunnel | The frogs don't find the tunnel | More than six hundred went through it.
+- La municipalité a refusé le projet | The municipality refused the project | It built the tunnel.
+- Il y a moins de grenouilles qu'avant | There are fewer frogs than before | Nothing says so.
+! Nous allons pouvoir ranger nos seaux
+
+@ B1 annonce detail
+Notre résidence pour personnes âgées cherche quelqu'un pour la cuisine
+Vous préparez les légumes, vous servez le repas de midi et vous rangez la salle à manger. Vous travaillez du mercredi au dimanche, de 9 h à 15 h. L'expérience n'est pas nécessaire : nous vous formons pendant les deux premières semaines, et cette période est payée. En revanche, vous devez aimer le contact avec les personnes âgées et pouvoir rester debout longtemps. Un français simple suffit. Les repas sont offerts. Envoyez votre CV ou passez nous voir un matin.
+=
+Our residence for older people is looking for somebody for the kitchen
+You prepare the vegetables, you serve the noon meal and you tidy the dining room. You work from Wednesday to Sunday, from 9 a.m. to 3 p.m. Experience is not necessary: we train you during the first two weeks, and this period is paid. However, you must like being in contact with older people and be able to stay on your feet for a long time. Simple French is enough. Meals are free. Send your resume or come and see us one morning.
+? Qu'est-ce qui est obligatoire pour ce travail ? | What is required for this job?
++ Aimer être avec des personnes âgées | To like being with older people | "Vous devez aimer le contact avec les personnes âgées."
+- Avoir déjà travaillé dans une cuisine | To have worked in a kitchen before | Experience is not necessary.
+- Parler très bien français | To speak very good French | Simple French is enough.
+- Être libre le lundi | To be free on Mondays | The work is from Wednesday to Sunday.
+! vous devez aimer le contact avec les personnes âgées
+
+@ B1 courriel detail
+Bonjour à toutes et à tous,
+La météo annonce de la pluie verglaçante samedi matin. Nous ne pouvons donc pas monter au mont Pinacle comme prévu. Mais nous ne voulons pas annuler la journée ! Nous vous proposons une marche plus facile autour du lac, à partir de 13 h. La pluie devrait s'arrêter vers midi. Le rendez-vous est directement au stationnement du lac, et pas devant l'église. Apportez des crampons, car le sentier sera glissant. Ceux qui préfèrent la montagne peuvent attendre le samedi suivant.
+Répondez-moi avant vendredi soir, s'il vous plaît.
+Yves
+=
+Hello everybody,
+The forecast says freezing rain on Saturday morning. So we cannot climb Mont Pinacle as planned. But we don't want to cancel the day! We suggest an easier walk around the lake, starting at 1 p.m. The rain should stop around noon. The meeting point is directly at the parking lot of the lake, and not in front of the church. Bring crampons, because the trail will be slippery. Those who prefer the mountain can wait for the following Saturday.
+Please answer me before Friday evening.
+Yves
+? Qu'est-ce qui est prévu pour ce samedi ? | What is planned for this Saturday?
++ Une marche autour d'un lac l'après-midi | A walk around a lake in the afternoon | It starts at 1 p.m., when the rain should be over.
+- Une montée au mont Pinacle le matin | A climb of Mont Pinacle in the morning | The rain makes it impossible.
+- Un rendez-vous devant l'église à midi | A meeting in front of the church at noon | The meeting point is at the lake.
+- Rien, la sortie est annulée | Nothing, the outing is cancelled | They don't want to cancel the day.
+! une marche plus facile autour du lac, à partir de 13 h
+
+@ B1 article detail
+Depuis un an, les autobus de Rivière-Blanche sont gratuits pour tous les habitants. Résultat : il y a 40 % de passagers en plus. Ce sont surtout des adolescents et des personnes âgées, qui sortent davantage le soir et la fin de semaine. En revanche, la circulation en ville n'a presque pas changé. « Les gens qui allaient au travail en voiture continuent de le faire, reconnaît le maire. Pour eux, le prix n'était pas le problème : il n'y a pas assez d'autobus le matin. » La ville va donc en ajouter trois sur les lignes les plus utilisées, entre 6 h et 9 h.
+=
+For a year, the buses of Rivière-Blanche have been free for all residents. The result: there are 40% more passengers. They are mostly teenagers and older people, who go out more in the evening and on weekends. However, the traffic in the city has hardly changed. "The people who went to work by car still do," admits the mayor. "For them, the price was not the problem: there are not enough buses in the morning." So the city is going to add three on the most used lines, between 6 and 9 a.m.
+? Pourquoi est-ce que des gens vont encore au travail en voiture ? | Why do people still go to work by car?
++ Les autobus sont trop rares le matin | Buses are too rare in the morning | "Il n'y a pas assez d'autobus le matin."
+- Le billet d'autobus est trop cher | The bus ticket is too expensive | The buses are free.
+- Les adolescents font trop de bruit dans l'autobus | The teenagers make too much noise on the bus | Noise is not mentioned.
+- La ville a supprimé trois lignes | The city removed three lines | It is going to add three buses.
+! il n'y a pas assez d'autobus le matin
+
+@ B1 règlement detail
+Examen de chauffeur d'autobus : le jour de votre examen
+Présentez-vous 45 minutes avant l'heure de votre convocation. Dès que l'examen a commencé, la porte est fermée et aucun retard n'est accepté. Vous devez montrer la pièce d'identité que vous avez utilisée pour vous inscrire. Une photo sur votre téléphone ne suffit pas. Les téléphones et les montres restent dans un casier, éteints. Vous n'avez pas besoin de papier ni de stylo : nous vous en donnons. Entre les deux parties, vous pouvez boire et aller aux toilettes, mais vous ne pouvez pas sortir du bâtiment.
+=
+Bus driver exam: the day of your exam
+Arrive 45 minutes before the time on your invitation. As soon as the exam has started, the door is closed and nobody who is late is accepted. You must show the ID that you used to sign up. A photo on your phone is not enough. Phones and watches stay in a locker, switched off. You don't need paper or a pen: we give them to you. Between the two parts, you can drink and go to the washroom, but you cannot leave the building.
+? Qu'est-ce qu'un candidat doit apporter ? | What does a candidate have to bring?
++ Sa vraie pièce d'identité | Their real ID | A photo of it is not enough.
+- Un stylo et du papier | A pen and paper | They are given there.
+- Une montre | A watch | Watches stay in a locker.
+- Une photo de sa pièce d'identité | A photo of their ID | "Une photo sur votre téléphone ne suffit pas."
+! Vous devez montrer la pièce d'identité que vous avez utilisée pour vous inscrire
+
+@ B2 article inference
+Chaque année en janvier, les magasins reçoivent des milliers de cadeaux que personne ne voulait. Pour échapper à ce rituel, certaines familles ont décidé de ne plus s'offrir d'objets, mais du temps : un repas préparé ensemble, une journée de garde d'enfants, un cours de guitare donné par un oncle. L'idée séduit, mais elle est moins simple qu'elle n'en a l'air. « Acheter un foulard prend dix minutes, tenir une promesse demande une vraie place dans l'agenda », observe la sociologue Annie Forget. D'après son enquête, un bon sur trois n'est jamais utilisé. Elle ne conseille pas pour autant de revenir aux paquets. Selon elle, il suffit d'inscrire une date sur le bon avant de le glisser dans l'enveloppe.
+=
+Every year in January, the stores receive thousands of gifts that nobody wanted. To escape this ritual, some families have decided to stop giving each other objects and to give time instead: a meal prepared together, a day of babysitting, a guitar lesson given by an uncle. The idea is attractive, but it is less simple than it seems. "Buying a scarf takes ten minutes, keeping a promise needs a real place in the calendar," observes the sociologist Annie Forget. According to her survey, one voucher in three is never used. Even so, she does not advise going back to parcels. According to her, it is enough to write a date on the voucher before slipping it into the envelope.
+? Quel est le risque de ce type de cadeau ? | What is the risk with this kind of gift?
++ On oublie de tenir sa promesse | People forget to keep their promise | One voucher in three is never used.
+- Il coûte plus cher qu'un objet | It costs more than an object | The price is not mentioned.
+- On le rapporte au magasin en janvier | People take it back to the store in January | That happens with objects.
+- Il ne plaît pas aux familles | Families don't like it | "L'idée séduit."
+! un bon sur trois n'est jamais utilisé
+
+@ B2 article gist
+Crier, punir, interdire : pour beaucoup de parents d'autrefois, c'était la recette d'une bonne éducation. Les recherches récentes invitent à la prudence. Un enfant élevé dans la peur obéit, certes, mais surtout quand on le regarde. Dès que l'adulte s'éloigne, la règle disparaît avec lui. Faut-il en conclure que l'autorité est dépassée ? Pas du tout, répond le psychologue Marc Tessier. À ses yeux, les enfants ont besoin de limites claires, mais ils doivent aussi en comprendre la raison. « Une règle expliquée reste dans la tête de l'enfant, une règle imposée reste dans la main du parent », résume-t-il. Autrement dit, la question n'est pas de savoir s'il faut dire non, mais comment on le dit.
+=
+Shouting, punishing, forbidding: for many parents of the past, that was the recipe for a good upbringing. Recent research calls for caution. A child raised in fear does obey, but mostly when somebody is watching. As soon as the adult moves away, the rule disappears with them. Should we conclude that authority is out of date? Not at all, answers the psychologist Marc Tessier. In his eyes, children need clear limits, but they must also understand the reason for them. "A rule that is explained stays in the child's head, a rule that is imposed stays in the parent's hand," he sums up. In other words, the question is not whether to say no, but how to say it.
+? Quelle est l'opinion de Marc Tessier ? | What is Marc Tessier's opinion?
++ Il faut des règles, à condition de les expliquer | Rules are needed, as long as they are explained | Clear limits, and children must understand the reason.
+- L'autorité n'a plus sa place dans la famille | Authority has no place in the family any more | "Pas du tout," he answers.
+- Les parents devraient dire non moins souvent | Parents should say no less often | What counts is how they say it.
+- La peur est utile avec les plus jeunes | Fear is useful with the youngest | A rule that comes from fear disappears with the adult.
+! les enfants ont besoin de limites claires, mais ils doivent aussi en comprendre la raison
+
+@ B2 lettre inference
+Votre article sur notre village m'a étonné. Vous écrivez que les touristes « font vivre » la région, et c'est vrai pour les trois hôtels du bord de l'eau. Mais avez-vous demandé aux autres habitants ce qu'ils en pensent ? L'été, je mets quarante minutes pour aller au travail, au lieu de dix. La boulangerie où j'achetais mon pain est devenue une boutique de souvenirs, et mon fils ne trouve plus de logement, parce que les propriétaires préfèrent louer à la semaine. Je ne demande pas qu'on ferme la porte aux visiteurs. Je souhaite simplement qu'une partie de l'argent qu'ils laissent ici serve à ceux qui y vivent toute l'année.
+=
+Your article about our village surprised me. You write that tourists "keep the region alive", and that is true for the three hotels by the water. But did you ask the other residents what they think of it? In summer, it takes me forty minutes to get to work, instead of ten. The bakery where I used to buy my bread has become a souvenir shop, and my son cannot find a place to live any more, because the owners prefer to rent by the week. I am not asking to close the door to visitors. I simply wish that a part of the money that they leave here be used for those who live here all year.
+? Qu'est-ce que l'auteur de cette lettre souhaite ? | What does the writer of this letter wish for?
++ Que les habitants profitent aussi du tourisme | That the residents benefit from tourism too | A part of the money should serve those who live there.
+- Que les touristes ne viennent plus au village | That tourists don't come to the village any more | "Je ne demande pas qu'on ferme la porte."
+- Que les hôtels ferment pendant l'été | That the hotels close during the summer | He does not ask for that.
+- Que le journal écrive plus souvent sur la région | That the newspaper write about the region more often | He only criticizes one article.
+! qu'une partie de l'argent qu'ils laissent ici serve à ceux qui y vivent toute l'année
+
+@ B2 article inference
+Peut-on vivre dans un pays sans en parler la langue ? Dans les grandes villes, la réponse est souvent oui : on trouve un médecin, un épicier et des amis qui parlent la nôtre. C'est justement ce qui inquiète Leïla Haddad, qui accueille des nouveaux arrivants depuis vingt ans. « Les six premiers mois, tout le monde veut apprendre. Puis la vie s'organise, et l'urgence disparaît », dit-elle. Le problème se montre plus tard, quand il faut parler au professeur de son enfant, contester une facture ou changer d'emploi. Voilà pourquoi son association a déplacé ses cours. Ils n'ont plus lieu au centre communautaire, mais dans les entreprises, pendant la pause de midi, là où les gens se trouvent déjà.
+=
+Can you live in a country without speaking its language? In big cities, the answer is often yes: you find a doctor, a grocer and friends who speak yours. That is exactly what worries Leïla Haddad, who has been welcoming newcomers for twenty years. "In the first six months, everybody wants to learn. Then life gets organized, and the urgency disappears," she says. The problem shows up later, when you have to talk to your child's teacher, dispute a bill or change jobs. That is why her association has moved its classes. They no longer take place at the community centre, but in companies, during the noon break, where people already are.
+? Pourquoi est-ce que les cours ont lieu dans les entreprises ? | Why do the classes take place in companies?
++ On y trouve des gens qui ont cessé d'apprendre | People who have stopped learning can be found there | After six months the urgency is gone, so the classes go to the people.
+- Le centre communautaire a fermé ses portes | The community centre has closed | Nothing says so.
+- Les employés doivent passer un examen | The employees have to take an exam | No exam is mentioned.
+- Les nouveaux arrivants y cherchent leur premier emploi | The newcomers are looking for their first job there | They already work there.
+! Puis la vie s'organise, et l'urgence disparaît
+
+@ B2 article vocab
+On l'avait présenté comme le bureau de l'avenir : un grand espace ouvert, sans murs ni portes, où les idées circuleraient librement. Quinze ans plus tard, bien des entreprises font machine arrière. Les employés se plaignent du bruit, portent des écouteurs toute la journée et, curieusement, se parlent moins qu'avant : par peur de déranger, ils s'écrivent. Une maison d'édition de Montréal n'a pas remonté les murs pour autant. Elle a aménagé cinq petites pièces fermées, que chacun peut réserver pour une heure. Depuis, les courriels entre voisins de bureau ont diminué d'un tiers. La leçon est modeste : pour que les gens se parlent, il faut aussi leur permettre de se taire.
+=
+It had been presented as the office of the future: a big open space, without walls or doors, where ideas would circulate freely. Fifteen years later, many companies are backing out. The employees complain about the noise, wear earphones all day and, curiously, talk to each other less than before: for fear of disturbing, they write to each other. A publishing house in Montréal did not put the walls back up, though. It set up five small closed rooms, which everybody can book for an hour. Since then, the emails between desk neighbours have gone down by a third. The lesson is modest: for people to talk to each other, they must also be allowed to be silent.
+? Dans ce texte, que veut dire « font machine arrière » ? | In this text, what does "font machine arrière" mean?
++ Elles reviennent sur leur décision | They go back on their decision | They give up the open office that they had chosen.
+- Elles achètent de nouvelles machines | They buy new machines | "Machine" is only part of the expression.
+- Elles déménagent loin de la ville | They move far from the city | Moving is not mentioned.
+- Elles travaillent plus lentement | They work more slowly | The text is about the space, not the speed.
+! bien des entreprises font machine arrière
+
+@ B2 article gist
+« Je travaille mieux sous pression » : qui n'a jamais prononcé cette phrase la veille d'un examen ? Une équipe de chercheurs a voulu savoir si c'était vrai. Deux groupes d'étudiants ont reçu le même devoir, le premier trois semaines avant la date de remise, le second deux jours avant. Le second groupe a affirmé avoir été plus efficace. Les correcteurs, eux, n'étaient pas de cet avis : ses textes étaient plus courts et comptaient davantage d'erreurs. D'où vient alors cette impression ? Selon les chercheurs, nous confondons vitesse et qualité. Un peu de stress aide à commencer, concluent-ils, mais il ne remplace jamais le temps qu'il faut pour relire.
+=
+"I work better under pressure": who has never said this sentence the day before an exam? A team of researchers wanted to know if it was true. Two groups of students received the same assignment, the first three weeks before the due date, the second two days before. The second group claimed that it had been more efficient. The markers did not agree: its texts were shorter and had more mistakes. So where does this impression come from? According to the researchers, we confuse speed and quality. A little stress helps you to start, they conclude, but it never replaces the time that it takes to read your text again.
+? Qu'est-ce que cette étude a montré ? | What did this study show?
++ Travailler vite donne une fausse impression | Working fast gives a false impression | The second group felt efficient, but its texts were worse.
+- Les étudiants pressés écrivent de meilleurs textes | Students in a hurry write better texts | Their texts had more mistakes.
+- Trois semaines ne suffisent pas pour un devoir | Three weeks are not enough for an assignment | That group did better.
+- Le stress empêche toujours de commencer | Stress always keeps you from starting | A little stress helps you to start.
+! nous confondons vitesse et qualité
+
+@ B2 annonce number
+Avec notre site, vous louez votre voiture à des gens de votre quartier quand vous ne vous en servez pas. Vous fixez vous-même le prix et les jours. L'assurance est comprise pendant la location, mais elle ne couvre ni les amendes ni l'intérieur du véhicule : faites donc des photos avant chaque départ. Nous gardons un quart de la somme, et vous recevez le reste dans les cinq jours. Un conducteur peut annuler sans frais jusqu'à la veille à midi. S'il annule plus tard, il paie la moitié du prix, et cette somme vous revient entièrement. De votre côté, après trois annulations dans une même année, votre annonce est retirée du site.
+=
+With our site, you rent your car to people in your neighbourhood when you are not using it. You set the price and the days yourself. The insurance is included during the rental, but it covers neither fines nor the inside of the vehicle: so take photos before each departure. We keep a quarter of the amount, and you receive the rest within five days. A driver can cancel for free until noon the day before. If they cancel later, they pay half of the price, and this amount is entirely yours. As for you, after three cancellations in the same year, your ad is removed from the site.
+? Un conducteur annule le matin de la location. Que reçoit le propriétaire ? | A driver cancels on the morning of the rental. What does the owner receive?
++ La moitié du prix | Half of the price | It is too late to cancel for free, and the half is entirely the owner's.
+- Les trois quarts du prix | Three quarters of the price | That is what the owner gets for a rental that takes place.
+- Rien du tout | Nothing at all | Only if the driver cancels before noon the day before.
+- Le prix entier | The whole price | The driver only pays half.
+! il paie la moitié du prix, et cette somme vous revient entièrement
+
+@ B2 témoignage inference
+Ma grand-mère ne m'a jamais dit qu'elle parlait une autre langue. Je l'ai appris par hasard, à douze ans, en l'entendant se disputer au téléphone avec sa sœur. Quand je lui ai demandé pourquoi elle nous l'avait caché, elle a haussé les épaules. À l'école, on l'avait punie pour trois mots, et elle ne voulait pas que cela nous arrive. Pendant des années, j'ai respecté son silence. Puis, l'an dernier, je me suis inscrite à un cours. À Noël, j'ai lu à table une carte que j'avais écrite moi-même dans cette langue. Elle a corrigé deux fautes, d'une voix sèche. Ensuite, elle a continué à me parler dans sa langue jusqu'au dessert.
+=
+My grandmother never told me that she spoke another language. I learned it by chance, when I was twelve, when I heard her arguing on the phone with her sister. When I asked her why she had hidden it from us, she shrugged. At school, she had been punished for three words, and she did not want that to happen to us. For years, I respected her silence. Then, last year, I signed up for a course. At Christmas, I read a card at the table that I had written myself in that language. She corrected two mistakes, in a dry voice. Then she went on talking to me in her language until dessert.
+? Comment est-ce que la grand-mère réagit à la carte ? | How does the grandmother react to the card?
++ Elle est touchée, mais elle ne le dit pas | She is moved, but she does not say so | Her voice is dry, but she goes on in her language until dessert.
+- Elle se fâche et quitte la table | She gets angry and leaves the table | She stays until dessert.
+- Elle refuse de parler cette langue | She refuses to speak that language | She goes on speaking it.
+- Elle fait semblant de ne pas comprendre | She pretends not to understand | She corrects two mistakes.
+! elle a continué à me parler dans sa langue jusqu'au dessert

@@ -17,6 +17,8 @@ const FOCUS = /^#\/(mockrun|(zero|middle|story|ladder|firstear|examfr|repair|joi
 // The addresses with their own place in the tabs. Path, Library and Feed stand side by side under Practice.
 export const ROOTS = { '#/today': 'today', '#/practice': 'today', '#/feed': 'today', '#/tests': 'tests', '#/progress': 'progress', '#/settings': 'settings' };
 const EXAM = /^#\/(mock\w*|timed|quicktest|exam|examfr|repair|join|writeback|mytexts|cando|placement|listening|reading|writing|write|questions|speaking|record|recordings|talk|theme|opinion|long|mistakes|fix)\b/;      // opened directly, these belong to Tests
+let courseBar = () => '';                                  // js/road.js knows the steps
+export const setCourse = fn => { courseBar = fn; };
 let here = '', from = '', small = false, root = '';       // the screen now, the one before it, whether the one now is a full-screen lesson, and the last main page
 export function render(title, html, { back = null, tab = null } = {}) {
   document.querySelector('.fbar')?.remove(); document.body.classList.remove('hasbar');
@@ -28,6 +30,7 @@ export function render(title, html, { back = null, tab = null } = {}) {
   const up = back && ROOTS[back] ? root || (EXAM.test(now) ? '#/tests' : back) : back, to = back && (ROOTS[from] || from.startsWith('#/unit/')) ? from : up;
   b.onclick = () => { location.hash = to; };
   document.body.classList.toggle('focus', focus); document.body.classList.toggle('sub', !!back); document.body.dataset.page = main ? now.slice(2) : back ? '' : tab || '';
+  const cb = $('#course'), steps0 = cb ? courseBar(now) : ''; if (cb) { if (cb.innerHTML !== steps0) cb.innerHTML = steps0; cb.hidden = !steps0; } document.body.classList.toggle('onstep', !!steps0);
   const subs = $('#subs'); if (subs) subs.hidden = !(main && ROOTS[now] === 'today');
   const pic = back && !focus && /^\s*<section class="lead">/.test(html) && pageCover(now); $('#view').innerHTML = pic ? `<div class="unitcover list">${pic}</div>${html}` : html;
   const zb = $('#view .zbar'), steps = +zb?.getAttribute('aria-valuemax'); if (steps > 1 && steps < 25) zb.style.setProperty('--n', steps);      // the bar on top has one piece for each step
