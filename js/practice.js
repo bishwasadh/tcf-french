@@ -2,7 +2,7 @@
 // first texts, and a short timed test. Everything draws from finished lessons (learn.js), so nothing new shows up here.
 import { state, save, today, dayRec, bump, daysBetween } from './store.js';
 import { C } from './content.js';
-import { speak, speakSound, stop, playLines, voiceStatus, hasClip, norm } from './speech.js';
+import { speak, speakSound, stop, playLines, preloadLines, voiceStatus, hasClip, norm } from './speech.js';
 import { $, esc, render, onLeave, shuffle, fmtTime, toast, wc, copy } from './ui.js';
 import { sayText } from './tap.js';
 import { pronHtml, speedHtml } from './say.js';
@@ -261,12 +261,13 @@ export function screenQuickTest() {
   };
   const start = () => { document.body.dataset.mode = 'exam'; const t = () => { const left = (run.end - Date.now()) / 1000, el = $('#timer'); if (el) { el.textContent = fmtTime(left); el.classList.toggle('low', left < 120); } if (left <= 0) finish(); }; tick = setInterval(t, 1000); draw(); if (run) t(); };
   const draw = () => {
-    const n = run.ans.length; if (n >= run.ids.length) return finish(); const it = C.byId[run.ids[n]], L = it.skill === 'listening'; let picked = null;
+    const n = run.ans.length; if (n >= run.ids.length) return finish(); const it = C.byId[run.ids[n]], L = it.skill === 'listening', wait = L && !run.played; let picked = null; preloadLines(it); preloadLines(C.byId[run.ids[n + 1]]);
     render(`Question ${n + 1} of ${run.ids.length}`, `<div class="spread" style="margin-bottom:10px"><span class="chip">${L ? 'Listening' : 'Reading'}</span><span class="timer" id="timer" aria-label="Time left"></span></div>
       ${L ? `<button class="primary wide startbtn" id="play" ${run.played ? 'disabled' : ''}>${run.played ? 'Played once' : '▶ Play, once only'}</button>` : `<div class="text" lang="fr">${esc(it.text)}</div>`}
-      <h2 class="zq" lang="fr" style="margin-top:16px">${esc(it.q)}</h2><div class="choices">${it.ch.map((c, k) => `<button class="choice" data-c="${k}" lang="fr">${esc(c)}</button>`).join('')}</div>
+      ${wait ? '<p class="center muted" id="after" style="margin-top:16px">The question comes after the recording, like in the computer exam.</p>' : ''}
+      <div id="ask" ${wait ? 'hidden' : ''}><h2 class="zq" lang="fr" style="margin-top:16px">${esc(it.q)}</h2><div class="choices">${it.ch.map((c, k) => `<button class="choice" data-c="${k}" lang="fr">${esc(c)}</button>`).join('')}</div></div>
       <div class="navrow"><button id="skip">Skip</button><button class="primary grow" id="nx" disabled>Next question</button></div><p class="center small"><button class="ghost small" id="quit">Stop the test</button></p>`, { tab: 'practice' });
-    if (L) $('#play').onclick = async e => { run.played = true; keep(); const b = e.currentTarget; b.disabled = true; b.textContent = 'Playing…'; await playLines(it, 0, it.lines.length - 1, { rate: 1 }); if (b.isConnected) b.textContent = 'Played once'; };
+    if (L) $('#play').onclick = async e => { run.played = true; keep(); const b = e.currentTarget; b.disabled = true; b.textContent = 'Playing…'; await playLines(it, 0, it.lines.length - 1, { rate: 1 }); if (b.isConnected) { b.textContent = 'Played once'; $('#after').hidden = true; $('#ask').hidden = false; } };
     view().querySelectorAll('[data-c]').forEach(b => b.onclick = () => { picked = +b.dataset.c; view().querySelectorAll('[data-c]').forEach(x => x.classList.toggle('sel', x === b)); $('#nx').disabled = false; });
     const adv = v => { stop(); run.ans.push(v); run.played = false; keep(); draw(); const el = $('#timer'); if (el) el.textContent = fmtTime((run.end - Date.now()) / 1000); };
     $('#nx').onclick = () => adv(picked); $('#skip').onclick = () => adv(null);
