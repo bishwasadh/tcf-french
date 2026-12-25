@@ -57,7 +57,7 @@ export function screenWrite(id) {
   // 1. The task, and what the reader must find.
   const intro = () => {
     const has = mine.some(x => x?.trim());
-    render(TASK[g.task][0], `${top(0)}<div class="wpic low">${stopPicture({ kind: 'write', id: g.id }, { foot: true })}</div><section class="lead"><p class="small muted">${TASK[g.task][1]}, ${task.min} to ${task.max} words</p><h2 lang="fr">${esc(g.title)}</h2></section><section class="learncard">${taskHtml()}</section>
+    render(TASK[g.task][0], `${top(0)}<div class="wpic low">${stopPicture({ kind: 'write', id: g.id }, { foot: true })}</div><section class="lead"><p class="small muted">${TASK[g.task][1]}, ${task.min} to ${task.max} words</p><h2 lang="fr">${esc(g.title)}</h2></section><section class="taskbox">${taskHtml()}</section>
       <h3>The reader must find</h3><ul class="need">${g.need.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
       <div class="navrow"><button id="skip">${has ? 'Go on with my text' : 'Write now'}</button><button class="primary grow" id="nx">Learn six phrases</button></div>`, opt);
     $('#nx').onclick = words; $('#skip').onclick = () => { const k = P.findIndex((_, i) => !mine[i]?.trim()); part(has ? (k < 0 ? P.length : k) : 0); };
