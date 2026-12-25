@@ -29,6 +29,7 @@
 .crow::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--text);transform:scaleX(0);transform-origin:left} .crow.turning::after{animation:cturn var(--ms) linear both}
 @media (min-width:760px){.cgrid{grid-template-columns:repeat(7,1fr)} .cgrid>.on{transform-origin:center!important} .cgrid.four{grid-template-columns:repeat(6,1fr)}}
 @media (max-width:374px){.cbig{flex-basis:92px} .cbig b{font-size:3.2rem} .ctile b{font-size:1.5rem} .ctile .en{font-size:.76rem}}
+.cwho{display:block;font-size:.78rem;font-weight:600;line-height:1.2;opacity:.85}
 .cin{margin:0 0 6px;font-size:.95rem;font-weight:600;color:var(--muted)}
 /* The drill for tricky letters (js/tricky.js) */
 .dcard{overflow:hidden;text-align:center} body.focus .dcard{min-height:min(460px,57dvh)} body.focus .dcard>.dname{margin:0;font-size:1.05rem;color:var(--muted)} .dmid{margin:auto 0;padding:14px 0} .dmid h2{font-size:1.6rem;line-height:1.2;margin:14px 0 8px;text-wrap:balance} .dmid p{margin:0;font-size:1.15rem;color:var(--muted);text-wrap:balance}

@@ -88,6 +88,12 @@ const human = () => C.v2.human || {};
 const who = () => (state.settings.teacher === 'm' ? 'm' : 'w');
 // A word has only the woman's recording, so the man's letters are followed by her words.
 const urlOf = t => { const h = human(); for (const k of [who(), 'w']) if (h[k]?.files[t]) return h[k].dir + h[k].files[t]; return C.v2.lingualibre?.audio?.[t]?.url || null; };   // exact words only: "l'eau" must not play "eau"
+// Sounds spoken long by the woman's or the man's computer voice ("~~é" in voices.json), because the real recordings of a single sound last a third of a second.
+// A new long clip is used as soon as it is in voices.json. Only these files are passed over, so a remade clip (new file name) takes its place by itself:
+// ku, woman and man, and the man's i: a second recogniser heard another vowel; ji, and the woman's gé, ache, erre: not longer than the real person.
+const SKIP = ['8841fba0d5', 'adc9a45620', '4447b60f6b', '4898204b70', 'e2daeb78ba', '22716af130', '399157f26c', '09f22ab3c6'];
+const longKey = t => ({ '+ay': 'é', '+in': 'hein' }[t] || t.replace('+', ''));
+export const longOf = t => { const v = C.v2.voices?.[who()], f = v?.files['~~' + longKey(t)]; return f && !SKIP.includes(f.replace('.mp3', '')) ? v.dir + f : null; };
 const isHuman = t => !!urlOf(t);
 export function halt() { token++; stop(); player.pause(); ended?.(false); }
 function playFile(url, rate) {   // true = played to the end, false = stopped, null = could not play
@@ -100,15 +106,16 @@ function playFile(url, rate) {   // true = played to the end, false = stopped, n
   });
 }
 let told = 0;
-export async function sound(t, slow = 1) {   // slow: .7 = the 0.7 speed of the daily drill
-  const u = urlOf(t); if (!u) return speak(t, { rate: .8 * slow });
-  heard(() => { halt(); sound(t, slow); }); const r = await playFile(u, slow);
+// slow: .7 = the 0.7 speed of the daily drill. held = the long version if there is one, at its own speed: it is slow already.
+export async function sound(t, slow = 1, held = false) {
+  const long = held && longOf(t), u = long || urlOf(t); if (long) slow = 1; if (!u) return speak(t, { rate: .8 * slow });
+  heard(() => { halt(); sound(t, slow, held); }); const r = await playFile(u, slow);
   if (r === null && Date.now() - told > 8000) { told = Date.now(); toast('This sound needs the internet the first time.'); }
   return r;
 }
 export const wait = ms => new Promise(r => setTimeout(r, ms));
 // Saves the clips of this page on the phone, so they also play without a connection.
-export function keepClips(list) { if (navigator.onLine !== false) for (const u of new Set(list.map(urlOf))) if (u?.startsWith('data/')) fetch(u).catch(() => { }); }
+export function keepClips(list) { if (navigator.onLine !== false) for (const u of new Set(list.flatMap(t => [urlOf(t), longOf(t)]))) if (u?.startsWith('data/')) fetch(u).catch(() => { }); }
 
 // ---------- Small pieces ----------
 const mode = () => state.settings.pron || 'both';
@@ -145,7 +152,7 @@ function letterChart({ title, items, game = false, families = false, vowels = fa
       <div class="cset">${families ? `<div class="teacher" role="group" aria-label="Order">${[['az', 'A to Z'], ['sound', 'By sound']].map(([k, n]) => `<button data-order="${k}" aria-pressed="${(pref.order || 'az') === k}">${n}</button>`).join('')}</div>` : ''}
       <label class="ccheck"><input type="checkbox" id="withword" ${pref.word ? 'checked' : ''}> Say the word too</label></div>
       <div id="grid"></div>
-      <p class="small muted cnote">${vowels ? 'Tap a vowel for the sound alone. Tap the word to hear the sound inside it. All real people, not confirmed as Canadian. The sounds é, è, ou, eu, oi, an, on and in were cut out of longer words, so they are short. The man says a, é, e, i, o, u; the woman says the rest.' : 'Letters and words are said by real people: a woman and a man for the letters, the woman for the words. They are French speakers, not confirmed as Canadian. The letter names are the same in Canada.'}</p>`, opt);
+      <p class="small muted cnote">${vowels ? 'Tap a vowel for the sound alone. Tap the word to hear the sound inside it. Under the big letter you see who says the sound. The computer voices say it long. The real people are short, because most of those sounds were cut out of longer words. The words are real people, not confirmed as Canadian.' : 'Letters and words are said by real people: a woman and a man for the letters, the woman for the words. They are French speakers, not confirmed as Canadian. The letter names are the same in Canada.'}</p>`, opt);
     drawGrid(); stage(); buttons();
     $('#play').onclick = () => (playing ? halt() : playAll());
     if ($('#find')) $('#find').onclick = () => (find ? endFind() : startFind());
@@ -161,19 +168,20 @@ function letterChart({ title, items, game = false, families = false, vowels = fa
     });
   };
   const buttons = () => { const b = $('#play'); if (!b) return; b.hidden = !!find; b.innerHTML = playing ? `${icon('stop')} Stop` : `${icon('play')} Play all`; if ($('#find')) { $('#find').hidden = playing; $('#find').innerHTML = find ? `${icon('cross')} Stop the game` : `${icon('ear')} Find it`; } };
+  const whoSays = () => { const e = document.querySelector('.cwho'); if (e) e.textContent = longOf(cur.snd) ? 'Computer voice' : 'Real person'; };
   // The big letter on top. .turn is the time to repeat.
   const stage = (note = '') => {
     const s = $('#stage'); if (!s) return;
-    s.innerHTML = `<button class="cbig" id="hear" aria-label="Listen to ${esc(cur.k)}"><b lang="fr">${esc(cur.k)}${cur.k === cur.k.toUpperCase() ? `<i>${esc(cur.k.toLowerCase())}</i>` : ''}</b><span class="chint">${hints(cur)}</span></button>
+    s.innerHTML = `<button class="cbig" id="hear" aria-label="Listen to ${esc(cur.k)}"><b lang="fr">${esc(cur.k)}${cur.k === cur.k.toUpperCase() ? `<i>${esc(cur.k.toLowerCase())}</i>` : ''}</b><span class="chint">${hints(cur)}</span>${vowels ? '<small class="cwho"></small>' : ''}</button>
       <div class="cside">${note || `${cur.word ? `<p class="cin">${vowels ? 'Hear it in a word' : 'In a word'}</p>` : ''}${cur.word ? wordBtn(cur.word, 1) : ''}${cur.word2 ? wordBtn(cur.word2, 2) : ''}${cur.tip ? `<p class="ctip">${esc(cur.tip)}</p>` : ''}`}</div><div class="turn" id="turn"><i></i><span>Your turn</span></div>`;
-    $('#hear').onclick = () => { if (find) return; one(cur); };
+    whoSays(); $('#hear').onclick = () => { if (find) return; one(cur); };
     s.querySelectorAll('[data-word]').forEach(b => b.onclick = async () => { halt(); const me = token; b.classList.add('on'); await sound(b.dataset.word === '2' ? cur.word2.fr : cur.word.fr); if (me === token || b.isConnected) b.classList.remove('on'); });
   };
   const light = (x, on) => { $('#grid')?.querySelectorAll('.on').forEach(b => { b.classList.remove('on'); if (!on || b.dataset.l !== x.k) flip(b, false); }); const b = on && [...document.querySelectorAll('[data-l]')].find(e => e.dataset.l === x.k); if (b) { b.classList.add('on'); flip(b, true); } return b; };
   const lightWord = on => $('#stage')?.querySelector('[data-word="1"]')?.classList.toggle('on', on);
   // One item: the sound, then (when asked for) the word.
   const sayItem = async (x, withWord, me) => {
-    if (x.snd) { const r = await sound(x.snd); if (me !== token) return false; if (r === 'blocked') return r; }
+    if (x.snd) { const r = await sound(x.snd, 1, vowels); if (me !== token) return false; if (r === 'blocked') return r; }
     if (x.word && (withWord || !x.snd)) { if (x.snd) { await wait(350); if (me !== token) return false; } lightWord(true); const r = await sound(x.word.fr); lightWord(false); if (me !== token) return false; if (r === 'blocked') return r; }
     return true;
   };

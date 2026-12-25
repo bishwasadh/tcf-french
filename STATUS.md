@@ -2,6 +2,9 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.22.0 (2026-12-25)
+Vowel chart and tricky-letters drill use the long-spoken computer voices (`~~` in voices.json) as soon as a clip is there; bad files are passed over by name (`SKIP` in `js/charts.js`), so a remade clip needs no other change. Passed over now: ku (heard as ki or ke) and the man's i (heard as u). The chart says who speaks. In the drill's “which one do you hear” both answers stay real people, so the voice gives nothing away.
+
 ## v5.21.0 (2026-12-25): clearer listening questions
 Small repairs after looking at 5.19.0 in the live app.
 - Listening questions that say A or B (156 of 500) now have a line under them: "B is the second person you hear." (`whoHtml()` in `js/ladder.js`; A always speaks first in our recordings). In "Listening, step by step" and in Listening questions, not in the tests.
