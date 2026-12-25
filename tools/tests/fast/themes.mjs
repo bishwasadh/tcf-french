@@ -3,6 +3,9 @@ import { boot, state, ROOT } from './kit.mjs';
 import fs from 'node:fs';
 const J = f => JSON.parse(fs.readFileSync(ROOT + '/' + f)), T = J('data/v2/themes.json').themes, B = J('data/v2/question-bank.json').topics;
 let bad = 0; const ok = (x, what, more = '') => { if (!x) { bad++; console.log('BAD', what, more); } else if (!what.startsWith('- ')) console.log('ok ', what); };
+// A check by ear shows no word: find it from the clip that played.
+const V = J('data/v2/voices.json'), CLIP = {}; for (const k of ['w', 'm']) for (const [t, f] of Object.entries(V[k].files)) CLIP[f] = t; const plain = s => s.toLowerCase().replace(/[^\p{L}\p{N}']+/gu, ' ').trim();
+const heard = (p, en) => { const t = CLIP[p.W.__p.at(-1)?.[0].split('/').pop()]; return t && Object.keys(en).find(w => plain(w) === plain(t)); };
 const all = t => Object.fromEntries([...t.need, ...t.good, ...t.but]); const flat = s => s.replace(/[\s\u00a0\u202f]+/g, ' ').trim();
 
 // wrong: answers the first check wrongly, it has to come back once
@@ -10,7 +13,7 @@ async function theme(p, t, wrong) {
   const { $, $$ } = p, en = all(t); let checks = 0, words = 0, first = wrong; await p.go('#/theme/' + t.id); if ($('#words')) p.click('#words');
   for (let n = 0; n < 20 && !/A talk with these words/.test(p.text()); n++) {
     if ($('[data-r]')) { words += $$('[data-r]').length; ok($$('.crow').every(b => b.querySelector('.pron')?.textContent.trim()), '- sound lines ' + t.id); ok($('[data-pace]'), '- slider ' + t.id); p.click('#nx'); continue; }
-    checks++; await p.wait(4); const fr = $('.zword')?.textContent, right = fr ? en[fr] : null, C = $$('[data-c]'); ok(C.length === 3 && new Set(C.map(x => x.textContent)).size === 3, '- three answers ' + t.id);
+    checks++; await p.wait(4); if (!$('.zword')) p.click('#hear'); const fr = $('.zword')?.textContent || heard(p, en), right = fr ? en[fr] : null, C = $$('[data-c]'); ok(C.length === 3 && new Set(C.map(x => x.textContent)).size === 3, '- three answers ' + t.id); ok(right, '- the word of the check is known ' + t.id);
     const b = right ? C.find(x => (x.textContent === right) !== first) : C[0]; b.click(); if (right) ok($('.fbar').classList.contains('good') === !first, '- marked ' + t.id, fr); if (right) first = false; p.click('#next');
   }
   ok(words === 12 && checks === 6 + (wrong ? 1 : 0), '- 12 words and 6 checks ' + t.id, [words, checks]);
