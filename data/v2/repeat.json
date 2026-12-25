@@ -347,7 +347,7 @@
       "id": "r050",
       "lvl": "A1",
       "fr": "Nous faisons le dîner.",
-      "en": "We make dinner.",
+      "en": "We make dinner. (In Québec, dîner is the meal at noon.)",
       "topic": "food"
     },
     {
@@ -767,7 +767,7 @@
       "id": "r110",
       "lvl": "A2",
       "fr": "Nous allons dîner chez mes parents.",
-      "en": "We are going to have dinner at my parents’ house.",
+      "en": "We are going to have dinner at my parents’ house. (In Québec, dîner is the meal at noon.)",
       "topic": "family"
     },
     {
@@ -879,7 +879,7 @@
       "id": "r126",
       "lvl": "A2",
       "fr": "Les cousins arrivent après le déjeuner.",
-      "en": "The cousins are arriving after lunch.",
+      "en": "The cousins are arriving after lunch. (In Québec, déjeuner is breakfast.)",
       "topic": "family"
     },
     {

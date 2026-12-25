@@ -2,6 +2,13 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.54.0 (2026-12-25): pictures for about 540 more words
+- **Pictures.** The everyday lessons, the word cards, the words of the exam and the sets of new words had many words with no picture, also simple ones (*un chien*, *une bouteille*, *fermé*). 120 new drawings in `js/art-cards.js`, made like the others (shapes in code, no files). `CARD_WORDS` there says which word shows which picture. About 1,000 of the 1,540 word cards have one now. Words that nobody can draw (*alors*, *même*) keep the big letters: a wrong picture teaches a wrong meaning.
+- A card finds its picture however the word is written ("l'épicerie (f.)", "parler — je parle", "le voisin / la voisine", "avoir mal à…"): `bare` in `js/art.js`. `TWO` names words with a second meaning that must not show the picture (*la carte* = menu, *l'entrée* = entrance).
+- The bar on top of a lesson has one piece for each step now (it always had ten).
+- "Repeat after me": three sentences with *dîner* or *déjeuner* say in English what the word means in Québec.
+- Test `pictures.mjs` checks the new list, holes in the drawings, and the words with two meanings.
+
 ## v5.53.0 (2026-12-25): the verbs you need most
 - **Verbs** (`#/verbs`, on the Grammar page, in the Library and in the search): 65 verbs in 10 groups, each in seven times (Now, Past, Used to, Going to, Will, Would, After que). A page shows one time: the six forms with their sound, the changing part in colour, which forms sound the same, how the time is made, and one sentence. Then eight short questions, first to choose, then to type. Before this the drill "Verbs" asked for typed forms that no page showed, and only of 20 verbs.
 - `js/verbs.js` (pages and questions), `js/verbforms.js` (all forms from the stems), source `tools/verbs-src.txt` with 455 sentences, tool `python3 tools/build_verbs.py`. `data/v2/verbs.json` is small and loaded at the start; the sentences and 889 new sound lines are in `verb-lines.json`, which is read when a verb is opened. Progress is in `state.zero` under `vb-<verb>-<time>`.

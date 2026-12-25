@@ -55,7 +55,7 @@ Deux cafés, s’il vous plaît.|Two coffees, please.
 Je coupe une tomate.|I cut a tomato.
 Vous voulez du riz ?|Would you like rice?
 Le fromage est bon.|The cheese is good.
-Nous faisons le dîner.|We make dinner.
+Nous faisons le dîner.|We make dinner. (In Québec, dîner is the meal at noon.)
 Elle mange une poire.|She eats a pear.
 Je paie à la caisse.|I pay at the checkout.
 La tasse est sur la table.|The cup is on the table.
@@ -119,7 +119,7 @@ Nous cherchons un cadeau pour notre amie.|We are looking for a gift for our frie
 Cette lampe est moins chère que l’autre.|This lamp is cheaper than the other one.
 @A2|family
 Ma sœur vient nous voir ce week-end.|My sister is coming to see us this weekend.
-Nous allons dîner chez mes parents.|We are going to have dinner at my parents’ house.
+Nous allons dîner chez mes parents.|We are going to have dinner at my parents’ house. (In Québec, dîner is the meal at noon.)
 J’ai appelé mon cousin hier soir.|I called my cousin last night.
 Elle habite près de son frère.|She lives near her brother.
 Les enfants jouent dans le jardin.|The children are playing in the garden.
@@ -135,7 +135,7 @@ Ma fille préfère lire à la maison.|My daughter prefers reading at home.
 Nous avons passé la soirée ensemble.|We spent the evening together.
 Elle prépare une fête pour sa sœur.|She is preparing a party for her sister.
 Je vais demander à mon oncle de venir.|I will ask my uncle to come.
-Les cousins arrivent après le déjeuner.|The cousins are arriving after lunch.
+Les cousins arrivent après le déjeuner.|The cousins are arriving after lunch. (In Québec, déjeuner is breakfast.)
 @A2|technology
 Mon téléphone n’a plus de batterie.|My phone is out of battery.
 Je dois envoyer ce fichier ce soir.|I need to send this file tonight.
