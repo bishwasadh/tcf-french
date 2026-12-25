@@ -7,6 +7,9 @@
 - Test: `tools/tests/talks.py`.
 - Writing: 12 new topics (30 in all), and for each one a plan and a good example of the right length. Source `tools/writing-src.txt`, built by `tools/build_writing.py` into `data/v2/writing-examples.json`; the new topics are added to `C.writing` in `js/content.js`. After saving, the learner sees both texts together. No French teacher has checked the examples. Test: `tools/tests/writing.py`.
 
+## v5.13.2 (2026-12-25)
+Vowel chart and lesson n01: the sound of “in” is written “a in bank”, not “an (nose)”, which looked like the other sound an. “Say the word too” is big enough for a thumb.
+
 ## v5.13.1 (2026-12-25): cross-check of the whole app
 - "How to say it" lines: the sound engine (espeak) read about 150 French words as English and `tools/phon.py` dropped the sounds it did not know ("dos" was "ds"). `RIGHT` in `phon.py` now holds the real sounds of these words, `RESPELL` stops wrong z sounds ("minutes à"), and `build_phon.py` and `build_dict.py` stop when a sound is unknown. `tools/check.py` refuses a line without a vowel. Checked against the free ipa-dict list; 553 rarer dictionary words are not in that list.
 - Letter names in lessons: Q is "kü" and U is "ü" (not "koo", "oo"), H is "ahsh", as on the charts.
