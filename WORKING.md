@@ -26,6 +26,7 @@ Two teams of Claude work on this app at the same time: **Project** (the threads 
 | Project | This page and an hourly check of main | none | Running |
 | Duet | "Listening, step by step" and "Words by theme" (numbers 8 and 12 of the research list) | `ladder-themes` | Live since 5.19.0, small repairs in 5.21.0. Nothing half done |
 | Project | Vowel page and tricky-letters drill use the long single sounds | none | Live in 5.22.0. A remade clip is used by itself; `SKIP` in `js/charts.js` lists the files passed over |
+| Duet | The new look, Social (picked by the owner), with a movement for every action. Changes `look.css`, `charts.css`, `search.css`, `mock.css`, `index.html`, `js/ui.js`, `js/motion.js`, `js/road.js`, `js/tap.js`, the page layouts in `js/app.js` (Library, Tests, Progress, Profile), and the first and last page and the lists of `zero`, `middle`, `build`, `grammar`, `scenes`, `stories`, `talks`, `practice`, `ear`, `exam`, `ladder`, `ask`, `themes`, `feed`, `search`. New files `js/art.js` (pictures) and `js/social.js`. No lesson, question or saved key changes. New content is welcome meanwhile; please don't restyle | `social` | Being tested. `preview/` is a test copy with its own storage. It goes away with the release |
 | Duet | Feedback on writing and speaking: mistakes explained, a corrected text, unclear words, a rough level (`js/feedback.js`, `marking.js`, `hear*.js`, `sounds-like.js`) | `feedback` | Live with 5.23.0. Small repairs only from here |
 | Duet | (your next job) | | |
 
