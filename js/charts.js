@@ -46,21 +46,21 @@ export const LETTERS = [
 export const FAMILIES = [['They end in “ay” ए', 'BCDGPTV'], ['They have “ah” आ', 'AHK'], ['They have “ee” इ', 'IJXY'], ['They start with “eh” ए', 'FLMNRS'], ['One of a kind', 'EOQUWZ']];
 export const VOWELS = [
   L('a', 'ah', 'आ', 'a', W('un chat', 'a', 'a cat', 'uhn SHAH', 'अँ शा')),
-  L('é', 'ay', 'ए', '', W('une école', 'é', 'a school', 'ü-nay-KOHL', 'युनेकोल्'), 'Mouth nearly closed, as in एक.'),
-  L('è', 'eh', 'ए', '', W('une mère', 'è', 'a mother', 'ün MEHR', 'युन् मेर्'), 'Like the e in “bed”: ए with the mouth more open.'),
-  L('ê', 'eh', 'ए', '', W('une fenêtre', 'ê', 'a window', 'ün fuh-NEHTR', 'युन् फनेत्र्'), 'The same sound as è. In Quebec it is often longer.'),
+  L('é', 'ay', 'ए', '+é', W('une école', 'é', 'a school', 'ü-nay-KOHL', 'युनेकोल्'), 'Mouth nearly closed, as in एक.'),
+  L('è', 'eh', 'ए', '+è', W('une mère', 'è', 'a mother', 'ün MEHR', 'युन् मेर्'), 'Like the e in “bed”: ए with the mouth more open.'),
+  L('ê', 'eh', 'ए', '+è', W('une fenêtre', 'ê', 'a window', 'ün fuh-NEHTR', 'युन् फनेत्र्'), 'The same sound as è. In Quebec it is often longer.'),
   L('e', 'uh', 'अ', 'e', W('un genou', 'e', 'a knee', 'uhn zhuh-NOO', 'अँ झ़नु'), 'Like the u in “up”, with round lips. At the end of a word it is silent.'),
   L('i', 'ee', 'इ', 'i', W('un lit', 'i', 'a bed', 'uhn LEE', 'अँ लि')),
   L('o', 'oh', 'ओ', 'o', W('un piano', 'o', 'a piano', 'uhn pyah-NOH', 'अँ प्यानो')),
   L('u', 'ü', 'यु', 'u', W('une plume', 'u', 'a feather', 'ün PLÜM', 'युन् प्ल्युम्'), 'Say “ee”, keep your tongue there, and make your lips round. यु is only close.'),
-  L('ou', 'oo', 'उ', '', W('une souris', 'ou', 'a mouse', 'ün soo-REE', 'युन् सुरि'), 'Two letters, one sound: उ. Not the same as u.'),
-  L('eau', 'oh', 'ओ', '', W('un gâteau', 'eau', 'a cake', 'uhn gah-TOH', 'अँ गातो'), 'eau and au both sound like o.'),
-  L('ai', 'eh', 'ए', '', W('une maison', 'ai', 'a house', 'ün meh-ZOHN', 'युन् मेज़ोँ')),
-  L('eu', 'uh', 'अ', '', W('un feu', 'eu', 'a fire', 'uhn FUH', 'अँ फ'), 'Say “ay” with your lips in a circle.'),
-  L('oi', 'wah', 'वा', '', W('une étoile', 'oi', 'a star', 'ü-nay-TWAHL', 'युनेत्वाल्')),
-  L('an', 'ahn', 'आँ', '', W('un enfant', 'an', 'a child', 'uhn-nahn-FAHN', 'अँनाँफाँ'), 'Through the nose. Do not say the n. en sounds the same.'),
-  L('on', 'ohn', 'ओँ', '', W('un bouton', 'on', 'a button', 'uhn boo-TOHN', 'अँ बुतोँ'), 'Through the nose. Do not say the n.'),
-  L('in', 'an (nose)', 'एँ', '', W('un lapin', 'in', 'a rabbit', 'uhn lah-PAN', 'अँ लापेँ'), 'Through the nose. Do not say the n. ain sounds the same.'),
+  L('ou', 'oo', 'उ', '+ou', W('une souris', 'ou', 'a mouse', 'ün soo-REE', 'युन् सुरि'), 'Two letters, one sound: उ. Not the same as u.'),
+  L('eau', 'oh', 'ओ', 'o', W('un gâteau', 'eau', 'a cake', 'uhn gah-TOH', 'अँ गातो'), 'eau and au both sound like o.'),
+  L('ai', 'eh', 'ए', '+è', W('une maison', 'ai', 'a house', 'ün meh-ZOHN', 'युन् मेज़ोँ')),
+  L('eu', 'uh', 'अ', '+eu', W('un feu', 'eu', 'a fire', 'uhn FUH', 'अँ फ'), 'Say “ay” with your lips in a circle.'),
+  L('oi', 'wah', 'वा', '+oi', W('une étoile', 'oi', 'a star', 'ü-nay-TWAHL', 'युनेत्वाल्')),
+  L('an', 'ahn', 'आँ', '+an', W('un enfant', 'an', 'a child', 'uhn-nahn-FAHN', 'अँनाँफाँ'), 'Through the nose. Do not say the n. en sounds the same.'),
+  L('on', 'ohn', 'ओँ', '+on', W('un bouton', 'on', 'a button', 'uhn boo-TOHN', 'अँ बुतोँ'), 'Through the nose. Do not say the n.'),
+  L('in', 'an (nose)', 'एँ', '+in', W('un lapin', 'in', 'a rabbit', 'uhn lah-PAN', 'अँ लापेँ'), 'Through the nose. Do not say the n. ain sounds the same.'),
   L('un', 'uhn', 'अँ', 'un', null, 'Through the nose. This word means “a” or “one”.'),
 ];
 const R = (fr, en, say, ne, tip = '') => ({ fr, en, say, ne, tip });
@@ -125,14 +125,14 @@ const setPref = (k, v) => { pref[k] = v; try { localStorage.setItem(PREF, JSON.s
 const CHARTS = [['alphabet', 'letters', 'The alphabet', '26 letters, each with a word', 'grammar'], ['vowels', 'sound', 'The vowels', 'a, é, ou, on and the others', 'listening'], ['grammar', 'rule', 'Small grammar tables', 'a and the, I and you, to be, to have', 'speaking']];
 export function screenCharts(id) {
   if (id === 'alphabet') return letterChart({ title: 'The alphabet', items: LETTERS, game: true, families: true });
-  if (id === 'vowels') return letterChart({ title: 'The vowels', items: VOWELS, alwaysWord: true, cls: 'four' });
+  if (id === 'vowels') return letterChart({ title: 'The vowels', items: VOWELS, vowels: true, cls: 'four' });
   if (id === 'grammar') return screenTables();
   render('Charts', `<section class="lead"><h2>See it, tap it, say it</h2><p>Tap anything to hear it. Or press Play and repeat after each one.</p></section>
     <ul class="rows list">${CHARTS.map(([a, i, n, s, k]) => `<li data-k="${k}"><a class="zrow" href="#/charts/${a}"><span class="ico">${icon(i)}</span><span class="grow">${n}<span class="small muted sub">${s}</span></span></a></li>`).join('')}<li data-k="writing"><a class="zrow" href="#/tricky"><span class="ico">${icon('loop')}</span><span class="grow">Tricky letters<span class="small muted sub">G and J, H, R, U, Q. Two minutes a day</span></span></a></li></ul>`, { back: '#/practice', tab: 'practice' });
 }
 
 // ---------- Alphabet and vowels ----------
-function letterChart({ title, items, game = false, families = false, alwaysWord = false, cls = '' }) {
+function letterChart({ title, items, game = false, families = false, vowels = false, cls = '' }) {
   const opt = { back: '#/charts', tab: 'practice' }; const byKey = Object.fromEntries(items.map(x => [x.k, x]));
   let cur = items[0], playing = false, find = null;
   const order = () => (families && pref.order === 'sound' ? FAMILIES.flatMap(f => [...f[1]]).map(k => byKey[k]) : items);
@@ -141,15 +141,15 @@ function letterChart({ title, items, game = false, families = false, alwaysWord 
   const draw = () => {
     render(title, `<section class="cstage" id="stage"></section>
       <div class="cbar"><button class="primary" id="play"></button>${game ? `<button id="find">${icon('ear')} Find it</button>` : ''}</div>
-      ${families || !alwaysWord ? `<div class="cset">${families ? `<div class="teacher" role="group" aria-label="Order">${[['az', 'A to Z'], ['sound', 'By sound']].map(([k, n]) => `<button data-order="${k}" aria-pressed="${(pref.order || 'az') === k}">${n}</button>`).join('')}</div>` : ''}
-      ${alwaysWord ? '' : `<label class="ccheck"><input type="checkbox" id="withword" ${pref.word ? 'checked' : ''}> Say the word too</label>`}</div>` : ''}
+      <div class="cset">${families ? `<div class="teacher" role="group" aria-label="Order">${[['az', 'A to Z'], ['sound', 'By sound']].map(([k, n]) => `<button data-order="${k}" aria-pressed="${(pref.order || 'az') === k}">${n}</button>`).join('')}</div>` : ''}
+      <label class="ccheck"><input type="checkbox" id="withword" ${pref.word ? 'checked' : ''}> Say the word too</label></div>
       <div id="grid"></div>${speedHtml()}
-      <p class="small muted cnote">${alwaysWord ? `All real people, but not confirmed as Canadian. ${items.filter(x => x.snd).map(x => x.k).join(', ')} are said alone, then in a word. For the others we have no real recording of the sound alone, so you hear the word.` : 'Letters and words are said by real people: a woman and a man for the letters, the woman for the words. They are French speakers, not confirmed as Canadian. The letter names are the same in Canada.'}</p>`, opt);
+      <p class="small muted cnote">${vowels ? 'Tap a vowel for the sound alone. Tap the word to hear the sound inside it. All real people, not confirmed as Canadian. The sounds é, è, ou, eu, oi, an, on and in were cut out of longer words, so they are short. The man says a, é, e, i, o, u; the woman says the rest.' : 'Letters and words are said by real people: a woman and a man for the letters, the woman for the words. They are French speakers, not confirmed as Canadian. The letter names are the same in Canada.'}</p>`, opt);
     drawGrid(); stage(); buttons();
     $('#play').onclick = () => (playing ? halt() : playAll());
     if ($('#find')) $('#find').onclick = () => (find ? endFind() : startFind());
     document.querySelectorAll('[data-order]').forEach(b => b.onclick = () => { halt(); setPref('order', b.dataset.order); document.querySelectorAll('[data-order]').forEach(x => x.setAttribute('aria-pressed', x === b)); drawGrid(); });
-    if ($('#withword')) $('#withword').onchange = e => setPref('word', e.target.checked);
+    $('#withword').onchange = e => setPref('word', e.target.checked);
   };
   const drawGrid = () => {
     const g = $('#grid'); g.classList.toggle('quiz', !!find); const set = document.querySelector('.cset'); if (set) set.hidden = !!find;
@@ -164,13 +164,13 @@ function letterChart({ title, items, game = false, families = false, alwaysWord 
   const stage = (note = '') => {
     const s = $('#stage'); if (!s) return;
     s.innerHTML = `<button class="cbig" id="hear" aria-label="Listen to ${esc(cur.k)}"><b lang="fr">${esc(cur.k)}${cur.k === cur.k.toUpperCase() ? `<i>${esc(cur.k.toLowerCase())}</i>` : ''}</b><span class="chint">${hints(cur)}</span></button>
-      <div class="cside">${note || `${cur.word ? wordBtn(cur.word, 1) : ''}${cur.word2 ? wordBtn(cur.word2, 2) : ''}${cur.tip ? `<p class="ctip">${esc(cur.tip)}</p>` : ''}`}</div><div class="turn" id="turn"><i></i><span>Your turn</span></div>`;
+      <div class="cside">${note || `${cur.word ? `<p class="cin">${vowels ? 'Hear it in a word' : 'In a word'}</p>` : ''}${cur.word ? wordBtn(cur.word, 1) : ''}${cur.word2 ? wordBtn(cur.word2, 2) : ''}${cur.tip ? `<p class="ctip">${esc(cur.tip)}</p>` : ''}`}</div><div class="turn" id="turn"><i></i><span>Your turn</span></div>`;
     $('#hear').onclick = () => { if (find) return; one(cur); };
     s.querySelectorAll('[data-word]').forEach(b => b.onclick = async () => { halt(); const me = token; b.classList.add('on'); await sound(b.dataset.word === '2' ? cur.word2.fr : cur.word.fr); if (me === token || b.isConnected) b.classList.remove('on'); });
   };
   const light = (x, on) => { $('#grid')?.querySelectorAll('.on').forEach(b => b.classList.remove('on')); const b = on && [...document.querySelectorAll('[data-l]')].find(e => e.dataset.l === x.k); if (b) b.classList.add('on'); return b; };
   const lightWord = on => $('#stage')?.querySelector('[data-word="1"]')?.classList.toggle('on', on);
-  // One item: the sound, then (vowels, or when asked for) the word.
+  // One item: the sound, then (when asked for) the word.
   const sayItem = async (x, withWord, me) => {
     if (x.snd) { const r = await sound(x.snd); if (me !== token) return false; if (r === 'blocked') return r; }
     if (x.word && (withWord || !x.snd)) { if (x.snd) { await wait(350); if (me !== token) return false; } lightWord(true); const r = await sound(x.word.fr); lightWord(false); if (me !== token) return false; if (r === 'blocked') return r; }
@@ -179,7 +179,7 @@ function letterChart({ title, items, game = false, families = false, alwaysWord 
   const one = async (x, hover = false) => {
     if (hover && cur === x && document.querySelector('.ctile.on')?.dataset.l === x.k) return;
     halt(); const me = token; cur = x; stage(); light(x, true);
-    const r = await sayItem(x, alwaysWord, me); if (me !== token) return;
+    const r = await sayItem(x, false, me); if (me !== token) return;
     light(x, false); if (r === 'blocked' && hover) toast('Click once anywhere, then the mouse plays the sounds.');
   };
   const playAll = async () => {
@@ -187,7 +187,7 @@ function letterChart({ title, items, game = false, families = false, alwaysWord 
     const list = order(); const from = Math.max(0, list.indexOf(cur)); let left = list.slice(from === list.length - 1 ? 0 : from);
     for (const x of left) {
       cur = x; stage(); const b = light(x, true); b?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-      const t0 = performance.now(); const r = await sayItem(x, alwaysWord || pref.word, me); if (r !== true) break;
+      const t0 = performance.now(); const r = await sayItem(x, pref.word, me); if (r !== true) break;
       const ms = Math.max(1300, Math.min(3200, (performance.now() - t0) * 1.15 + 500)); turn(ms); await wait(ms); if (me !== token) break;
       b?.classList.add('done');
     }
