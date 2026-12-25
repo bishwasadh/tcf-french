@@ -154,7 +154,7 @@ body.focus main{min-height:calc(100dvh - 56px - env(safe-area-inset-top) - env(s
 body.focus .navrow,body.focus main>.startbtn:not(#play){margin-top:auto} body.focus main>:is(.navrow,.startbtn:not(#play)):last-child{position:sticky;bottom:0;z-index:2} body.focus .navrow{padding:12px 0;background:var(--bg)} body.focus main>.startbtn~.btn{margin-top:8px}
 body.focus main>.learncard+.navrow,body.focus main>.learncard+.startbtn:not(#play){margin-top:auto}
 .wpic{position:relative;height:min(40dvh,62vw,380px);margin:-16px calc(var(--pad)*-1) 0;overflow:hidden;view-transition-name:hero} .wpic.ltr{height:min(34dvh,56vw,340px)} .wpic.ltr~.zletter{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} .wpic.low{height:min(26dvh,46vw,260px)} .zbar+.learncard .wpic,.zbar+.wpic{margin-top:-8px}
-.learncard{position:relative;background:none;border-radius:0;padding:0 0 8px;margin:0} .wpic+*{position:relative;margin-top:-6px!important}
+.learncard{position:relative;background:none;border-radius:0;padding:0 0 8px;margin:0} .wpic+*{position:relative;margin-top:-6px!important} .wpic+h2.zq{margin-top:4px!important}
 .learncard p{margin:8px 0 0} .learncard .muted{color:var(--muted)} .learncard:not(:has(.wpic)){padding-top:16px} body.focus .learncard:not(:has(.wpic)){margin:auto 0}
 .learncard .zletter{margin-bottom:0} .learncard .zletter span{color:var(--muted);font-weight:500}
 .usetoday{order:-1;color:var(--muted)}
