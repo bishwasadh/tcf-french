@@ -185,7 +185,7 @@ const COVER = {
   '#/ear': [['flat', 'teal'], ['head', 138, 146, 1.3], ['mug', 270, 152, 1]], '#/ask': ['street', ['p4', 116, 236, 1.05], ['ask', 200, 178, .66], ['p7', 292, 238, 1]], '#/scene': ['cafe', ['p1', 116, 236, 1.05], ['talk', 204, 176, .66], ['p5', 292, 238, 1]],
   '#/talk': ['room', ['p8', 116, 236, 1.05], ['talk', 204, 176, .66], ['p3', 292, 238, 1]], '#/road': ['park', ['road', 200, 156, 1.3]],
   '#/mistakes': ['desk', ['list', 136, 146, 1.3], ['look', 272, 152, 1.15]], '#/placement': ['hills', ['p1', 122, 234, 1.05], ['pin', 258, 196, .92]], '#/drills': [['flat', 'blue'], ['num', 136, 148, 1.15, { n: '1 2' }], ['blocks', 270, 150, 1.1]],
-  '#/real': ['room', ['tv', 142, 152, 1.25], ['radio', 286, 160, 1]], '#/wordlist': [['flat', 'sun'], ['cards', 136, 146, 1.25], ['list', 270, 150, 1.1]],
+  '#/sets': [['flat', 'leaf'], ['cards', 136, 146, 1.25], ['target', 270, 148, 1.1]], '#/real': ['room', ['tv', 142, 152, 1.25], ['radio', 286, 160, 1]], '#/wordlist': [['flat', 'sun'], ['cards', 136, 146, 1.25], ['list', 270, 150, 1.1]],
 };
 export const pageCover = h => (COVER[h] ? picture(COVER[h], { foot: true }) : '');
 export const pageThumb = h => { const p = PAGE[h]; return p ? thumb(p[0], p[1], p[2]) : ''; };

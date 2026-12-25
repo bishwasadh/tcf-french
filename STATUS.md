@@ -2,6 +2,16 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.34.0 (2026-12-25): somebody to talk to, and pictures on the plain pages
+- **Somebody to talk to** (`js/host.js`): in Speaking phrases, Repeat after me, Speaking questions, Weekly recording, the role play of a scene, Ask out loud and the timed speaking tasks, a person says the sentence in a speech bubble. Their mouth moves while the voice is heard; while you record they listen and nod. When it is your line, you stand on the right with your own bubble. The teacher you chose (woman or man) has the face. The mock tests stay plain and still.
+- Talks and conversations look like a chat app: the other person has a small face beside their last line (`dress()`), and in "Ask and get answers" new lines come in one by one and the writing box stays at the bottom. Every talk has its own picture on the first page.
+- The time to talk is a line that empties; the weekly recording has a round record button.
+- Under a text you write, a line fills up and turns green when the length is right for the task (`wordBar`, `fillBar` in `js/social.js`). Not in the mock test. Each of the 30 writing topics has a picture.
+- Dictionary: nine pictured words for today, different ones every day. "All words" shows the pictures of the words; they are drawn only when they come near the screen.
+- Mistake notebook, placement test, drills, Real French, "All words" and "Learn new words" have a picture on top. The placement test shows who speaks, like the listening questions.
+- Repaired: the line that was being played in a conversation got the yellow card of the home page (extra space, the text jumped); two rows of four tabs were cut off on small phones; "undefined" in the picture of three number words; speaker buttons showed under the button at the bottom; a new version no longer restarts the app while you are recording.
+- Test: `tools/tests/fast/people.mjs` plays all ten talks, all 16 scenes and the whole placement test.
+
 ## v5.33.0 (2026-12-25): the words for NCLC 5
 - **Why:** counted in our own practice exams (questions, five mock tests, long texts: 57,600 words), all lessons and cards together taught 83 of 100 words. Everyday ones were missing: mais, si, chez, la mer, triste, danser, un cheval. Studies about reading in a second language say that about 95 of 100 are needed to follow a text without help. With these 960 words it is 92.5 of 100; most of the rest are names of people and towns, and other forms of known words.
 - **"Learn new words"** (`js/sets.js`, `#/sets`, Library > My words): 30 lists of 32 words, by theme, the last five from the exam texts. One set = eight words, about five minutes: four words with picture, sound, meaning and a sentence, four questions, four more, then the eight words in their sentences. What went wrong comes back at the end. After that they are ordinary word cards. The older lists that are open to everybody (key verbs, work, housing, exam words 1 to 4 ...) can be learned the same way.
