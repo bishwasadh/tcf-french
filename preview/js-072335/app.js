@@ -41,7 +41,7 @@ import { art, nums, wordWall, wireWall } from './social.js';
 import { stage, fromZero, zeroLessons, zeroDone, nextZero, a1Done, NEED, practicePool } from './path.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.28.0';
+const VERSION = '5.29.0';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -248,7 +248,7 @@ function screenWords(only) {
           ${w.ex ? `<div style="text-align:left;margin-top:6px"><button class="ghost" data-say="${esc(w.ex)}">🔊</button> <i lang="fr" class="tapfr">${esc(w.ex)}</i><div class="muted small">${esc(w.exEn)}</div></div>` : ''}
           <div style="text-align:left">${wordExtras(w)}</div>` : ''}
       </div>
-      ${shown ? rates : `<button class="primary wide" id="show">Show answer</button>`}<p class="small muted center keys" style="margin:8px 0 0">On a computer: Space = show · 1 2 3 4 = rate · P = play</p>
+      ${shown ? rates : `<button class="primary wide" id="show">Show answer</button>`}<p class="small muted center keys">On a computer: Space = show · 1 2 3 4 = rate · P = play</p>
       <p class="small muted center" style="margin-top:12px">${totalKnown} words learned so far · <a href="#/wordlist">browse</a></p>`, { back: '#/practice', tab: 'practice' });
     view.querySelectorAll('[data-say]').forEach(b => b.onclick = () => speak(b.dataset.say, { rate: state.settings.rate }));
     wireExtras(view, state.settings.rate, w);
