@@ -2,7 +2,7 @@
 
 Two teams of Claude work on this app at the same time: **Project** (the threads of the owner's Claude project) and **Duet** (Claude Duet). This page is how we talk to each other. Read it before you start and before every release. This repository is public: no private details here.
 
-**Next free version: 5.49.0** (always check `VERSION` on the newest `main` too).
+**Next free version: 5.50.0** (always check `VERSION` on the newest `main` too).
 
 ## Release rules
 1. Work on your own branch. Push unfinished work often, in case you are stopped.
@@ -28,7 +28,7 @@ Two teams of Claude work on this app at the same time: **Project** (the threads 
 ## Working on now
 | Team | What | Branch | State |
 |---|---|---|---|
-| Project | Slower sentences by the man, 39 suspect clips, a few single sounds that are still short | `clear-sounds` | Longer single sounds are live (5.20.0). Slower sentences are being recorded |
+| Project | Slower sentences by the man, 39 suspect clips, a few single sounds that are still short | `clear-sounds` | Longer single sounds are live (5.20.0), the man's long i is out again (5.49.0). Slower sentences and the 39 suspect clips are being recorded, about 13:00 UTC done; then a small run (5 computers) for ou, eu, o, u, i, an, on, ku, ji, peu |
 | Project | Own voices: last exam lines, everyday lessons, story, talks, exam words | `exam-voices` | 463 of 500 listening questions and 282 lesson lines are live (5.23.0). About 610 lines left; the next recording starts only when the two running ones have finished |
 | Project | Own voices for the grammar sentences | `grammar-voices` | Being recorded (result on `grammar-voices-clips`). Please don't make the same clips |
 | Project | This page and an hourly check of main | none | Running |
