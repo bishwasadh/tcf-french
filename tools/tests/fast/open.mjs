@@ -26,8 +26,8 @@ for (const [name, st] of [['new', null], ['five lessons', state(5)], ['course do
     for (const a of A[h]) { await p.go(a); ok(p.W.location.hash === a && page() !== list && !shut(p), 'does not open: ' + a); }
   }
   for (const lv of ['A1', 'A2', 'B1', 'B2']) for (const k of ['listening', 'reading']) { await p.go(`#/${k}/${lv}`); ok(p.$('#view .chip')?.textContent === lv, `${name}: ${k} ${lv}`); }
-  await p.go('#/wordlist'); const packs = p.$$('#view a[href^="#/words/"]').map(a => a.getAttribute('href'));
-  ok(packs.length > 10, name + ': every word pack can be learned'); await p.go(packs.at(-1)); ok(p.$('.flash'), name + ': cards of the last pack open');
+  await p.go('#/wordlist'); const packs = p.$$('#view a[href^="#/wordlist/"]').map(a => a.getAttribute('href').replace('wordlist', 'words'));
+  ok(packs.length > 40, name + ': every word pack is listed'); for (const h of [packs[0], packs[5], packs.at(-1)]) { await p.go(h.replace('words', 'wordlist')); ok(p.$(`#view a[href="${h}"]`) && p.$$('.book [data-word]').length > 8, `${name}: ${h} opens as pictures and can be learned`); } await p.go(packs.at(-1)); ok(p.$('.flash'), name + ': cards of the last pack open');
   for (const w of ['Weather', 'apartment']) {
     await p.go('#/search'); p.$('#sq').value = w; p.$('#sq').dispatchEvent(new p.W.Event('input', { bubbles: true })); await p.until('#view a.zrow', 4000).catch(() => { });      // a busy computer needs longer than a fixed wait
     ok(!shut(p) && p.$('#view a.zrow'), `${name}: search for ${w}`);

@@ -54,6 +54,7 @@ const PAGES = [
   ['Speaking questions', 'exam tcf task oral examiner बोल्ने परीक्षा', '#/questions', '🗣️', 'speaking'],
   ['Words by theme', 'vocabulary themes speaking task 3 opinion long talk words travel family work housing health food sport technology environment school shopping canada culture बोल्ने शब्द परीक्षा', '#/theme', '🃏', 'speaking'],
   ['Speaking phrases', 'exam useful sentences opinion', '#/speaking', '💬', 'speaking'],
+  ['Type like in the exam', 'keyboard typing accents clavier canadian french qwerty csa speed words per minute wpm é è ç à clavier canadien टाइप किबोर्ड', '#/typing', '⌨️', 'writing'],
   ['Writing', 'exam tcf task text correction लेख्ने परीक्षा', '#/writing', '✍️', 'writing'],
   ['Learn new words', 'vocabulary words nclc 5 b1 sets of eight lists cards coverage शब्द', '#/sets', '🃏', 'words'],
   ['Talk about yourself', 'speaking task 1 exam oral about me introduce yourself family work day hobbies interview answers questions examiner मेरो बारेमा परिचय बोल्ने परीक्षा', '#/about', '🗣️', 'speaking'],
