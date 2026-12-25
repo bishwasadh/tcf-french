@@ -1,5 +1,5 @@
 {
-"v": "5.85.0",
+"v": "5.86.0",
 "f": {
 "charts.css": "4cf28da89ddd",
 "data/credits.html": "ea8422b45634",
@@ -35,7 +35,7 @@
 "data/v2/core-words.json": "0ba3126720e6",
 "data/v2/dict.json": "7048d7512eb7",
 "data/v2/en-practice.json": "437778e171d4",
-"data/v2/exam-voices.json": "3772093e4e1b",
+"data/v2/exam-voices.json": "f1810b1ffa8e",
 "data/v2/exam-words.json": "47e5ced60cec",
 "data/v2/examfr.json": "d12991bf438e",
 "data/v2/first-texts.json": "ec7d9de486ca",
@@ -71,7 +71,7 @@
 "data/v2/themes.json": "65d6b5bce2ed",
 "data/v2/verb-lines.json": "de55d6cd2dd6",
 "data/v2/verbs.json": "34f08c7cbca0",
-"data/v2/voices.json": "d85e587d176e",
+"data/v2/voices.json": "52100b113b9d",
 "data/v2/write.json": "b5a792c0e900",
 "data/v2/writing-examples.json": "fddc3faae831",
 "data/v2/writing-simple.json": "fac99f96fe05",
@@ -89,7 +89,7 @@
 "index.html": "0f2097ca2fb4",
 "js/about.js": "eccab87eecb7",
 "js/aloud.js": "3d3a1532b0b2",
-"js/app.js": "210c34409575",
+"js/app.js": "ee0bfb658082",
 "js/art-cards.js": "7668bd4279e5",
 "js/art-more.js": "145253117731",
 "js/art-talk.js": "7b677a9e9b05",

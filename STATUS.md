@@ -2,6 +2,13 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.86.0 (2026-12-25): own voices for the story, talks and long recordings
+- Our own clips now play in 493 of 500 listening questions (463 before), 47 of the 50 conversations and texts of the everyday lessons, 10 of 12 story chapters, 19 of 24 talks and 14 of 20 long recordings. What is left has a line that did not pass the check; it stays with the device voice as a whole, so a voice never changes in the middle.
+- About 200 more words and sentences of the everyday lessons, woman and man.
+- New check `tools/voices/sounds_check.py`: writes down the single sounds of every clip and shows where three or more in a row are missing or different. 27 single words were unclear or began with an extra sound; they are out (`exam-refuse.txt`) and are made again.
+- `exam_clips.py`: the recogniser's short forms (M., Dr, cm, km) count as right; the man hears a slowed copy of himself first, so he speaks calmly (from `calm.py`); "algorithme" and "Groulx" are written so that they are not read as English.
+- "Mock test 5", the exam word cards, themes, "Give your opinion" and the 960 words still use the device voice.
+
 ## v5.85.0 (2026-12-25): a short Profile page, and a checklist that fits the topic
 - **Profile is a short list now**: account, learning, sound, light or dark, speech checker, backup, keys. Each line says how it is set ("The woman speaks, speed 0.8×") and opens in place. Nothing was taken out. A device that can't use the speech checker shows no empty box any more. Test: `panes.mjs`.
 - **The self-check under a writing topic fits the topic**: "Bonjour Madame" and "Cordialement" for a landlord, "Salut" and "À bientôt" for a friend, no greeting for an ad, and whether it has to be tu or vous, with the reason. Checked against both examples of all 26 short messages (`write.mjs`). The ready phrases that fit stand first.

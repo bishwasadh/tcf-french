@@ -45,7 +45,7 @@ with sync_playwright() as pw:
     X=json.load(open(ROOT+'/data/v2/stories.json'))['chapters']; p.goto(U+'#/story'); p.wait_for_selector('.line-map'); ok('list of chapters',p.locator('.line-map li').count()==len(X)); p.wait_for_timeout(300); p.screenshot(path=S+'story-list.png')
     for c in X:
         p.goto(U+'#/story/'+c['id']); p.wait_for_selector('.story')
-        if c is X[1]: p.wait_for_timeout(300); p.screenshot(path=S+'story-read.png',full_page=True); p.click('#hd'); ok('text can be hidden',p.locator('.story').count()==0); p.click('#hd'); p.click('#en'); ok('English shows',c['en'][0] in p.inner_text('.story')); n=p.evaluate('__said.length'); p.click('#play'); p.wait_for_timeout(200); ok('it is read aloud',p.evaluate('__said.length')>n)
+        if c is X[1]: p.wait_for_timeout(300); p.screenshot(path=S+'story-read.png',full_page=True); p.click('#hd'); ok('text can be hidden',p.locator('.story').count()==0); p.click('#hd'); p.click('#en'); ok('English shows',c['en'][0] in p.inner_text('.story')); n=p.evaluate('__said.length'); own=[]; p.on('request',lambda r:'/voice/exam/' in r.url and own.append(r.url)); p.click('#play'); p.wait_for_timeout(400); ok('it is read aloud',len(own)>0 or p.evaluate('__said.length')>n)      # our own clip, or the device voice where one is missing
         J(p,'#nx')
         for q in c['quiz']: p.locator('.choice').get_by_text(q['ch'][0],exact=True).click(); p.click('#nx')
         ok(c['id']+' finished','2 of 2' in p.inner_text('#view'))
