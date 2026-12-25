@@ -4,7 +4,7 @@
 // Words from finished lessons become word cards (see content.js: w.zl = lesson id).
 import { state, save, today, dayRec, bump } from './store.js';
 import { C } from './content.js';
-import { speak, stop, voiceStatus, VOICE_HELP, hasClip, norm, speakSound } from './speech.js';
+import { speak, stop, voiceStatus, VOICE_HELP, hasClip, norm, speakSound, speakQuiz, quizClip, SLOW } from './speech.js';
 import { $, esc, render, onLeave, shuffle } from './ui.js';
 import { recording, playRecording, sayText } from './tap.js';
 import { pronHtml, wordByWord, wireWords, speakPanel, speedHtml } from './say.js';
@@ -71,10 +71,11 @@ export function screenZeroLesson(id) {
   const letter = l.kind === 'letter'; const no = L.indexOf(l) + 1; const tts = () => voiceStatus() !== 'none';
   const canHear = it => tts() || hasClip(it.say || sayText(it.fr)) || (letter && hasClip('~' + it.say)) || (!letter && !!recording(it.fr));
   const showWords = no > 14;                            // sentences are explained word by word from "I, you, he, she" on
-  let S = buildSteps(l, canHear), first = S.filter(s => s.t === 'q').length;
+  const quizHear = it => canHear(it) && quizClip(letter ? '~' + it.say : it.say || sayText(it.fr));   // questions by ear only with a checked clip
+  let S = buildSteps(l, quizHear), first = S.filter(s => s.t === 'q').length;
   let i = -1, right = 0, picked = null, ti = 0, off = null;
   const opt = { back: '#/zero', tab: 'practice' };
-  const say = (it, slow) => { stop(); if (letter) return speakSound(it.say, slow ? 0.55 : 0.85); const t = it.say || sayText(it.fr); const r = !tts() && !hasClip(t) && !letter && recording(it.fr); if (r) { playRecording(r); return; } return speak(t, { rate: slow ? 0.55 : Math.min(state.settings.rate, 0.85) }); };
+  const say = (it, slow) => { stop(); if (letter) return speakSound(it.say, slow ? SLOW : 0.85); const t = it.say || sayText(it.fr); const r = !tts() && !hasClip(t) && !letter && recording(it.fr); if (r) { playRecording(r); return; } return speak(t, { rate: slow ? SLOW : Math.min(state.settings.rate, 0.85) }); };
   const top = () => `<div class="zbar" role="progressbar" aria-label="Lesson progress" aria-valuenow="${i + 1}" aria-valuemax="${S.length}"><i style="width:${Math.round((i + 1) / S.length * 100)}%"></i></div>`;
   const next = () => { stop(); if (off) { off(); off = null; } picked = null; ti = 0; i++; keepPlace(); draw(); };
   const keepPlace = () => { try { if (i > 0 && S[i]) localStorage.setItem(PLACE, JSON.stringify({ id: l.id, i, right, first, S })); else if (i > 0) localStorage.removeItem(PLACE); } catch { } };
@@ -118,7 +119,7 @@ export function screenZeroLesson(id) {
     else if (q.type === 'tiles') body = `<div class="answerline" id="al" lang="fr">${done ? esc(picked) : ''}</div><div class="tiles" lang="fr">${done ? '' : q.ch.map((w, k) => `<button data-t="${k}">${esc(w)}</button>`).join('')}</div>${done ? '' : '<div class="navrow"><button id="cl">Clear</button><button class="primary grow" id="ck" disabled>Check</button></div>'}`;
     else body = `<div class="choices">${q.ch.map((c, k) => `<button class="choice ${done ? (c === q.right ? 'right' : c === picked ? 'wrong' : '') : ''}" data-i="${k}" ${q.fr ? 'lang="fr"' : ''} ${done ? 'disabled' : ''}>${esc(c)}</button>`).join('')}</div>`;
     render(l.title, `${top()}<h2 class="zq">${esc(q.q)}</h2>${hear}${q.show ? `<div class="${letter ? 'zletter' : 'zword'}" lang="fr">${esc(q.show)}</div>` : ''}${body}`, opt);
-    if (q.hear) { wireHear(it); if (!done) say(it); }
+    if (q.hear) { wireHear(it); if (!done) { if (letter) say(it); else { stop(); let open = true; view().addEventListener('click', () => { open = false; }, { once: true, capture: true }); speakQuiz(it.say || sayText(it.fr), Math.min(state.settings.rate, .85), () => open && picked == null && S[i]?.q === q && !!$('#hear')); } } }
     if (!done && q.type === 'type') {
       const ty = $('#ty'); const go = () => { const v = ty.value.trim(); if (v) answer(norm(v) === norm(q.right) || norm(v) === norm(it.en), v); };
       $('#ck').onclick = go; $('#dk').onclick = () => answer(false, '…'); ty.onkeydown = e => { if (e.key === 'Enter') go(); };

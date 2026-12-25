@@ -44,7 +44,7 @@ export function screenScene(id) {
     render(s.title, `<p class="muted">${mine ? 'Your turn. Say this line, or just listen.' : 'They say:'}</p><section class="learncard"><div class="zword" lang="fr">${esc(l.fr)}</div><div class="zen">${esc(l.en)}</div>${pronHtml(l.fr, l.pron)}
       <div class="row hearrow"><button class="${mine ? '' : 'primary'}" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button></div>${mine ? '<div id="sp"></div>' : ''}${wordByWord(l.fr)}</section>
       <div class="navrow"><button id="sk">Finish here</button><button class="primary grow" id="nx">Next line</button></div>`, opt);
-    $('#hear').onclick = () => speak(l.fr, { rate: rate() }); $('#slow').onclick = () => speak(l.fr, { rate: .55 }); wireWords(view());
+    $('#hear').onclick = () => speak(l.fr, { rate: rate() }); $('#slow').onclick = () => speak(l.fr, { rate: .6 }); wireWords(view());
     if (mine) off = speakPanel($('#sp'), l); else speak(l.fr, { rate: rate() });
     $('#nx').onclick = () => { stop(); play(k + 1, right); }; $('#sk').onclick = () => done(right, false);
   };

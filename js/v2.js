@@ -229,7 +229,7 @@ export function screenRepeat(lvl) {
       <div class="navrow"><button id="sk">Skip</button><button class="primary grow" id="nx">I said it, next</button></div>${said ? `<p class="center small muted">${said} said today in this round</p>` : ''}`, opt);
     wireTabs(); wireWords(view()); off = speakPanel($('#sp'), s);
     const say = r => { stop(); return speak(s.fr, { rate: r }); };
-    $('#hear').onclick = () => say(Math.min(rate(), .85)); $('#slow').onclick = () => say(.55); say(Math.min(rate(), .85));
+    $('#hear').onclick = () => say(Math.min(rate(), .85)); $('#slow').onclick = () => say(.6); say(Math.min(rate(), .85));
     view().querySelectorAll('[data-lvl]').forEach(b => b.onclick = () => { state.settings.repeatLvl = b.dataset.lvl; save(); location.hash = '#/repeat/' + b.dataset.lvl; });
     const go = ok => { stop(); if (ok) { said++; state.repeat[s.id] = { ...state.repeat[s.id], n: (state.repeat[s.id]?.n || 0) + 1, date: today() }; dayRec(); bump('speaking'); save(); } i++; draw(); };
     $('#nx').onclick = () => go(true); $('#sk').onclick = () => go(false);

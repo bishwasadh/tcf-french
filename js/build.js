@@ -54,7 +54,7 @@ export function screenBuild(id) {
         <div class="row hearrow"><button class="primary" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button></div>${speedHtml()}</section>
         <button class="primary wide startbtn" id="nx">Next</button>`, opt);
       view().querySelectorAll('.piece')[1].onclick = () => speak(s.p[0], { rate: .7 }); view().querySelectorAll('.piece')[0].onclick = () => speak(full, { rate: .6 });
-      $('#hear').onclick = () => speak(full, { rate: rate() }); $('#slow').onclick = () => speak(full, { rate: .55 }); $('#nx').onclick = next; speak(full, { rate: rate() }); return;
+      $('#hear').onclick = () => speak(full, { rate: rate() }); $('#slow').onclick = () => speak(full, { rate: .6 }); $('#nx').onclick = next; speak(full, { rate: rate() }); return;
     }
     // do: tap the pieces in order
     const cut = f => { const [a, z] = sides(f); return [a, sameEnd(z)].filter(Boolean); };

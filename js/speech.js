@@ -11,7 +11,13 @@ export const setMainAccent = a => { mainAccent = a === 'fr' ? 'fr' : 'qc'; };
 let pace = 1;
 export const setPace = p => { pace = Math.max(.4, Math.min(1.4, Number(p) || 1)); };
 export const setClips = m => { clips = m || {}; };   // backup recordings for devices with no French voice at all
-export const hasClip = t => !!clips[t] || !!voiceUrl(t);
+export const hasClip = t => !!clips[t] || !!voiceUrl(t) || (t[0] === '~' && !!humanUrl(t.slice(1)));
+// A question where the sound is the only clue may only use a sound that was checked: our own clips, not the phone's voice (unless that is the chosen voice).
+export const quizClip = t => !!voiceUrl(t) || (t[0] === '~' && !!humanUrl(t.slice(1))) || teacher === 'device' || mainAccent !== 'qc' || !hasTeachers();
+// Real people saying the 26 letter names (data/v2/human.json). They are used for every "who speaks", so a letter always sounds right.
+let human = {};
+export const setHuman = h => { human = h || {}; };
+function humanUrl(t) { for (const k of teacher === 'm' ? ['m'] : ['w']) if (human[k]?.files?.[t]) return human[k].dir + human[k].files[t]; return null; }
 // The app's own two Canadian voices: 'w' woman, 'm' man. 'device' = the phone's or computer's voice.
 let voiceSets = {}; let teacher = 'w';
 const plain = t => t.toLowerCase().replace(/’/g, "'").replace(/\s*[.!…]+\s*$/, '').trim();   // "Merci !" can use the clip of "merci"; a question keeps its own
@@ -22,8 +28,9 @@ export const setVoiceSets = v => {
 export const setTeacher = v => { teacher = ['w', 'm', 'device'].includes(v) ? v : 'w'; };
 export const hasTeachers = () => !!(voiceSets.w && voiceSets.m);
 function voiceUrl(t) {
-  const s = voiceSets[teacher]; if (!s || mainAccent !== 'qc') return null;
-  const n = s.f[t] || (t[0] === '~' ? null : s.loose[plain(t)]); return n ? s.dir + n : null;
+  if (!voiceSets[teacher] || mainAccent !== 'qc') return null;
+  for (const s of [voiceSets[teacher], voiceSets[teacher === 'w' ? 'm' : 'w']]) { const n = s && (s.f[t] || (t[0] === '~' ? null : s.loose[plain(t)])); if (n) return s.dir + n; }   // a clip of the other person is clearer than the phone's voice
+  return null;
 }
 // One player for all clips: iPhones only let a player start by itself after it has once been started by a tap.
 const player = new Audio(); player.preload = 'auto'; let endPlay = null;
@@ -76,7 +83,7 @@ export function stop() { token++; if (synth) synth.cancel(); try { clip?.pause()
 
 // One sound or letter name, from our own long recordings, twice. Falls back to the device voice.
 export async function speakSound(t, rate = .85) {
-  const own = voiceUrl('~' + t);
+  const own = humanUrl(t) || voiceUrl('~' + t);
   if (own) {
     stop(); const me = token;
     for (let k = 0; k < 2; k++) {
@@ -95,6 +102,12 @@ export async function speakSound(t, rate = .85) {
   }
   return true;
 }
+// For a question by ear: a single word is said once, then once more slowly. alive() says if the question is still open.
+export async function speakQuiz(text, rate, alive) {
+  if (await speak(text, { rate }) === false || text.trim().split(/\s+/).length > 2) return;
+  await new Promise(r => setTimeout(r, 700)); if (alive()) await speak(text, { rate: SLOW });
+}
+export const SLOW = .6;   // about 0.7 of the normal speed; slower than that the phone smears the sound
 export async function speak(text, { accent = 'main', rate = 0.9 } = {}) {
   if (accent === 'main') {
     accent = mainAccent; rate *= pace; const own = voiceUrl(text);

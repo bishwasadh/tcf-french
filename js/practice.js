@@ -2,7 +2,7 @@
 // first texts, and a short timed test. Everything draws from finished lessons (learn.js), so nothing new shows up here.
 import { state, save, today, dayRec, bump, daysBetween } from './store.js';
 import { C } from './content.js';
-import { speak, speakSound, stop, playLines, voiceStatus, hasClip, norm } from './speech.js';
+import { speak, speakSound, stop, playLines, norm, quizClip, speakQuiz, SLOW } from './speech.js';
 import { $, esc, render, onLeave, shuffle, fmtTime, toast, wc, copy } from './ui.js';
 import { sayText } from './tap.js';
 import { pronHtml, speedHtml } from './say.js';
@@ -12,8 +12,9 @@ import { writingHelpHtml, wireWritingHelp } from './v2.js';
 
 const view = () => $('#view'); const opt = { back: '#/practice', tab: 'practice' };
 const textOf = it => it.say || sayText(it.fr);
-const canHear = t => voiceStatus() !== 'none' || hasClip(t);
-const say = (it, slow) => { stop(); return speak(textOf(it), { rate: slow ? .55 : Math.min(state.settings.rate, .85) }); };
+const say = (it, slow) => { stop(); return speak(textOf(it), { rate: slow ? SLOW : Math.min(state.settings.rate, .85) }); };
+// A question by ear: said once, then a short word once more slowly, until something is tapped or typed.
+const ask = it => { stop(); let open = true; const shut = () => { open = false; }; for (const e of ['click', 'input']) view().addEventListener(e, shut, { once: true, capture: true }); return speakQuiz(textOf(it), Math.min(state.settings.rate, .85), () => open && !!$('#hear')); };
 const lessonNo = id => zeroLessons().findIndex(l => l.id === id) + 1;
 
 // ---------- What is open, and what to do next ----------
@@ -71,12 +72,12 @@ export function listenQ(it, pool) {
   return { it, q: 'Listen. What does it mean?', right: it.en, ch: shuffle([it.en, ...out]) };
 }
 export function screenAnswer() {
-  const pool = knownItems().filter(it => canHear(textOf(it)));
+  const pool = knownItems().filter(it => quizClip(textOf(it)));
   if (!lessonDone(FIRST) || pool.length < 4) return locked('Listen and answer', 'You hear a word or a sentence you know, and answer one question about it.', FIRST);
   round({ kind: 'answer', title: 'Listen and answer', steps: choose(pool, 8).map(it => listenQ(it, pool)), again: screenAnswer, back: '#/practice',
     draw: (s, r) => {
       r.show(`<h2 class="zq">${s.q}</h2>${s.hint ? `<div class="zen askline">${esc(s.hint)}</div>` : ''}${hearRow}${speedHtml()}<div class="choices">${s.ch.map((c, k) => `<button class="choice" data-c="${k}">${esc(c)}</button>`).join('')}</div>`);
-      wireHear(slow => say(s.it, slow)); say(s.it);
+      wireHear(slow => say(s.it, slow)); ask(s.it);
       view().querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
         const ok = s.ch[+b.dataset.c] === s.right;
         view().querySelectorAll('[data-c]').forEach((x, k) => { x.disabled = true; if (s.ch[k] === s.right) x.classList.add('right'); else if (x === b) x.classList.add('wrong'); });
@@ -99,7 +100,7 @@ export function sameWords(typed, right) {
   return ok;
 }
 export function screenDictation(mode) {
-  const all = knownItems().filter(it => typable(it) && canHear(textOf(it))); const short = all.filter(it => it.n === 1), long = all.filter(it => it.n > 1);
+  const all = knownItems().filter(it => typable(it) && quizClip(textOf(it))); const short = all.filter(it => it.n === 1), long = all.filter(it => it.n > 1);
   if (!lessonDone(FIRST) || all.length < 3) return locked('Type what you hear', 'You hear a word you know and type it. Accents are allowed to be missing.', FIRST);
   if (mode !== 'words' && mode !== 'sentences') mode = long.length >= 6 && lessonDone('z14') ? 'sentences' : 'words';
   let pool = mode === 'words' ? short : long; if (pool.length < 3) { pool = all; mode = ''; }
@@ -111,7 +112,7 @@ export function screenDictation(mode) {
         <input type="text" id="ty" lang="fr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Type what you hear">
         <div class="accents">${[...'éèêàçôîùœ'].map(c => `<button data-ac="${c}">${c}</button>`).join('')}</div>
         <div id="hint"></div><div class="navrow"><button id="hb">Give me a hint</button><button class="primary grow" id="ck">Check</button></div>`);
-      const ty = $('#ty'); wireHear(slow => say(s.it, slow)); say(s.it);
+      const ty = $('#ty'); wireHear(slow => say(s.it, slow)); ask(s.it);
       view().querySelectorAll('[data-m]').forEach(b => b.onclick = () => { location.hash = '#/dictation/' + b.dataset.m; });
       view().querySelectorAll('[data-ac]').forEach(b => b.onclick = () => { ty.setRangeText(b.dataset.ac, ty.selectionStart, ty.selectionEnd, 'end'); ty.focus(); });
       $('#hb').onclick = () => { $('#hint').innerHTML = `<p class="muted">It means: ${esc(s.it.en)}<br>It starts like this: <b lang="fr">${esc(toWords(right).map(w => w[0] + '…').join(' '))}</b></p>`; ty.focus(); };
@@ -137,8 +138,8 @@ const GROUPS = [
   { id: 'end', sound: 'final consonant', title: 'Silent or spoken ending', after: 'z08' }, { id: 'rl', sound: 'r/l', title: 'r and l', after: 'z08' },
 ];
 function pairsOf(g) {
-  if (!g.letters) return (C.v2.sounds?.pairs || []).filter(p => p.sound === g.sound && canHear(p.a) && canHear(p.b));
-  const L = (zeroLessons().find(l => l.id === 'n01')?.items || []).filter(it => hasClip('~' + it.say)); const by = f => L.find(it => it.fr === f);
+  if (!g.letters) return (C.v2.sounds?.pairs || []).filter(p => p.sound === g.sound && quizClip(p.a) && quizClip(p.b));
+  const L = (zeroLessons().find(l => l.id === 'n01')?.items || []).filter(it => quizClip('~' + it.say)); const by = f => L.find(it => it.fr === f);
   return [['a', 'é'], ['o', 'ou'], ['a', 'o'], ['é', 'i'], ['é', 'ou'], ['an', 'on'], ['on', 'in'], ['an', 'in']].filter(([a, b]) => by(a) && by(b)).map(([a, b]) => ({ id: 'n-' + a + '-' + b, a, b, aEn: 'sounds like ' + by(a).en, bEn: 'sounds like ' + by(b).en, sayA: by(a).say, sayB: by(b).say, letters: true, hint: g.hint }));
 }
 const sideEx = g => { const p = pairsOf(g)[0]; return p ? `<span lang="fr">${esc(p.a)}</span> and <span lang="fr">${esc(p.b)}</span>` : ''; };
@@ -151,7 +152,7 @@ export function screenPairs(id) {
       ${later.length ? `<details class="later"><summary>Opens later (${later.length})</summary><ul class="rows">${later.map(x => `<li><div class="zrow off"><span class="znum">🔒</span><span class="grow">${esc(x.title)}<span class="small muted sub">After lesson ${lessonNo(x.after)}</span></span></div></li>`).join('')}</ul></details>` : ''}`, o); return;
   }
   const wrong = p => state.drills.wrong?.['s:' + p.id] || 0; const all = shuffle(pairsOf(g)).sort((a, b) => wrong(b) - wrong(a));
-  const play = (p, side, slow) => { stop(); return p.letters ? speakSound(side ? p.sayB : p.sayA, slow ? .6 : .85) : speak(side ? p.b : p.a, { rate: slow ? .5 : .75 }); };
+  const play = (p, side, slow) => { stop(); return p.letters ? speakSound(side ? p.sayB : p.sayA, slow ? SLOW : .85) : speak(side ? p.b : p.a, { rate: slow ? SLOW : .85 }); };
   const cardBtn = (p, side, attr) => `<button class="pairbtn" ${attr}="${side}"><b lang="fr">${esc(side ? p.b : p.a)}</b>${p.letters ? '' : pronHtml(side ? p.b : p.a)}<span>${esc(side ? p.bEn : p.aEn)}</span></button>`;
   const learn = all.slice(0, Math.min(3, all.length)); let k = 0; onLeave(stop); o.back = '#/pairs';
   const compare = () => {
@@ -167,7 +168,7 @@ export function screenPairs(id) {
     round({ kind: 'pairs', title: g.title, back: '#/pairs', steps, more: { g: g.id }, again: () => screenPairs(g.id),
       draw: (s, r) => {
         r.show(`<h2 class="zq">Which one do you hear?</h2>${hearRow}${speedHtml()}<div class="pairrow">${cardBtn(s.p, 0, 'data-c')}${cardBtn(s.p, 1, 'data-c')}</div>`);
-        const go = slow => play(s.p, s.t, slow); wireHear(go); go();
+        const go = slow => play(s.p, s.t, slow); wireHear(go); if (s.p.letters) go(); else ask({ say: s.t ? s.p.b : s.p.a });
         view().querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
           const ok = +b.dataset.c === s.t; const w = state.drills.wrong ||= {}, id = 's:' + s.p.id; const d = state.drills.sounds ||= { n: 0, ok: 0 }; d.n++; d.date = today();
           if (ok) { d.ok++; if (w[id] && !--w[id]) delete w[id]; } else w[id] = (w[id] || 0) + 1;

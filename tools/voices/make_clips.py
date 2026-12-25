@@ -39,6 +39,7 @@ for f in (glob.glob(os.path.join(A.work, 'report*.json')) if A.pack else [REP] i
 def save(): json.dump(rep, open(REP + '.tmp', 'w', encoding='utf-8'), ensure_ascii=False, indent=0); os.replace(REP + '.tmp', REP)
 
 if A.pack:
+    from finish import finish
     import imageio_ffmpeg; FF = imageio_ffmpeg.get_ffmpeg_exe(); O = J('data/v2/voices.json') if os.path.exists(os.path.join(R, 'data/v2/voices.json')) else {}
     O['credit'] = 'Two computer voices, made with VoxCPM2 (OpenBMB, Apache 2.0) from recordings that anonymous Canadian speakers gave to Mozilla Common Voice (CC0).'
     for v in ('w', 'm'):
@@ -46,9 +47,7 @@ if A.pack:
         for k, t in ALL.items():
             r = rep.get(v + '|' + k)
             if not (r and r['ok']): continue
-            a, sr = sf.read(wav(v, k)); a = a * min(10 ** ((-19 - 20 * np.log10(np.sqrt((a[np.abs(a) > .01] ** 2).mean()) + 1e-9)) / 20), .84 / np.abs(a).max())
-            a = np.concatenate([np.zeros(int(sr * .06)), a, np.zeros(int(sr * .08))]); q = os.path.join(A.work, 'pack.wav'); sf.write(q, a, sr)
-            b = subprocess.run([FF, '-loglevel', 'error', '-i', q, '-af', 'highpass=f=60', '-ar', '44100', '-ac', '1', '-b:a', '64k', '-f', 'mp3', '-'], capture_output=True, check=True).stdout
+            a, sr = sf.read(wav(v, k)); b = finish(a, sr, v, FF)
             for x in [x for x in F if plain(x) == k and x[0] != '~']: del F[x]
             n = hashlib.md5(b).hexdigest()[:10] + '.mp3'; F[t] = n; open(os.path.join(R, d, n), 'wb').write(b)
         for f in set(os.listdir(os.path.join(R, d))) - set(F.values()): os.remove(os.path.join(R, d, f))   # only this tool writes here
