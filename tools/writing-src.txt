@@ -200,7 +200,7 @@ plan: Where, when and why ; What you did ; One moment you remember ; Your opinio
 Trois heures par semaine qui changent tout
 L'hiver dernier, j'ai commencé à faire du bénévolat dans une banque alimentaire de mon quartier. Au début, je voulais seulement pratiquer mon français.
 Chaque samedi, nous étions une dizaine à trier les légumes et à préparer des boîtes. Ensuite, nous accueillions les familles. Je me souviens d'un homme âgé qui venait surtout pour parler. Il me racontait sa jeunesse à la campagne et il corrigeait gentiment mes fautes. Un matin, il m'a apporté un pot de confiture qu'il avait faite lui-même.
-Selon moi, le bénévolat aide autant ceux qui donnent que ceux qui reçoivent. J'ai rencontré des amis, j'ai pris confiance en moi et je connais maintenant tout le quartier.
+Selon moi, le bénévolat aide autant ceux qui donnent que ceux qui reçoivent. Je me suis fait des amis, j'ai pris confiance en moi et je connais maintenant tout le quartier.
 Si vous hésitez, essayez une seule fois. Vous n'avez pas besoin de bien parler : un sourire et deux bras suffisent !
 look: aide autant ceux qui… que ceux qui… | "Helps … as much as …"
 look: une dizaine | About ten

@@ -208,7 +208,7 @@ export function screenQuestions(topicId, task) {
   task = ['task1', 'task2', 'task3'].includes(task) ? task : 'task1';
   const order = task === 'task1' ? TASK1 : shuffle(topic[task]).map(q => [q, askEn(q)]); let i = 0, tick, end = 0, off = null;
   const limit = { task1: 120, task2: 210, task3: 270 }[task];
-  const INFO = { task1: ['Talk about yourself. Short sentences are fine.', '2 minutes (TCF task 1)'], task2: ['Role-play: ask the examiner questions like this one, with vous.', '3 min 30 s to talk (TCF task 2, after 2 min to prepare)'], task3: ['Give your opinion, your reasons and an example.', '4 min 30 s (TCF task 3)'] }[task];
+  const INFO = { task1: ['Talk about yourself. Short sentences are fine.', '2 minutes (TCF task 1)'], task2: ['Role-play: ask the examiner questions like this one, with vous (with tu if they play a friend).', '3 min 30 s to talk (TCF task 2, after 2 min to prepare)'], task3: ['Give your opinion, your reasons and an example.', '4 min 30 s (TCF task 3)'] }[task];
   const draw = () => {
     const [q, en] = order[i % order.length]; if (off) off();
     render('Speaking questions', `${speakTabs('questions')}

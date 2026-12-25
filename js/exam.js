@@ -20,6 +20,7 @@ const LISTS = [
     'Write all three texts, and stay inside the number of words. One text that is too short, missing or about something else can put your whole writing part below A1.',
     'Ask your centre which keyboard it has. Some have an English one, some a French Canadian one. Practise typing é, è, ç and à on it before the day.',
     'Missed a recording? Pick an answer and let it go. The next one starts in a moment.',
+    'In the second speaking task, look at who the examiner plays. Say tu to a friend, and vous to everybody else.',
   ]],
   ['Before you book', [
     'Expect to pay about $400. The centres we checked give no refund and no change of date.',

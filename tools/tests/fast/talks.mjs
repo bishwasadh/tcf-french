@@ -5,7 +5,7 @@ let bad = 0;
 const ok = (x, what, more = '') => { if (!x) bad++; console.log(x ? 'ok ' : 'BAD', what, x ? '' : more); };
 const flat = s => String(s ?? '').replace(/\s+/g, ' ').trim();
 const T = JSON.parse(fs.readFileSync(ROOT + '/data/v2/talks.json')).talks, st = state(41);
-const { match, waysIn } = await import(ROOT + '/js/asked.js');
+const { match, waysIn, manner, saysTu, saysVous } = await import(ROOT + '/js/asked.js');
 
 // Short, simple, sometimes with a mistake: which of the six things (0 to 5) is it?
 const SAID = {
@@ -35,6 +35,11 @@ for (const [id, s, k] of [['r24', 'Il y a combien d\'enfants ?', 4], ['r07', 'Il
 ok(!wrong.length, `${n} questions as a learner would type them`, wrong.join(' | '));
 ok(waysIn(['Où est-ce que tu habites ?', 'C\'est combien ?', 'Qu’est-ce que tu fais ?', 'un café ou un thé ?']).join() === 'combien,où,qu\'est-ce que,est-ce que' && !waysIn(['un café ou un thé ?']).length, 'the ways to ask are counted', waysIn(['Où est-ce que tu habites ?', 'C\'est combien ?', 'Qu’est-ce que tu fais ?']).join());
 
+// Tu or vous: everybody says one of the two all the time, and the questions of the app fit
+ok(T.filter(t => manner(t) === 'tu').map(t => t.id).join() === 'r04,r12,r13,r14,r20,r22,r23', 'friends, neighbours and a colleague say tu, all others vous', T.filter(t => manner(t) === 'tu').map(t => t.id).join());
+const both = T.flatMap(t => [...t.lines.map(l => l[1]), ...t.goals.map(g => g.q)].filter(manner(t) === 'tu' ? saysVous : saysTu).map(s => t.id + ' ' + s)); ok(!both.length, 'nobody mixes the two', both.join(' | '));
+ok(['Tu pars quand ?', 'As-tu le temps ?', 'T\'as un chat ?', 'C\'est pour toi ?', 'Quel est ton prix ?', 's\'il te plaît'].every(saysTu) && !['Vous partez quand ?', 'C\'est-tu loin ?', 'Il y a-tu un métro ?', 'Le tutoriel est où ?', 'Est-ce que c\'est loin ?', 'La route est belle ?', 'Combien t-il ?'].some(saysTu) && ['Avez-vous une place ?', 'Votre prix ?'].every(saysVous) && !saysVous('Tu veux venir ?'), 'tu and vous are heard right, and the Québec -tu is not a tu', ['C\'est-tu loin ?', 'Il y a-tu un métro ?'].filter(saysTu).join());
+
 const type = (p, s) => { const i = p.$('#say'); i.value = s; p.$('#f').dispatchEvent(new p.W.Event('submit', { cancelable: true })); };
 await Promise.all([0, 1, 2].map(async lane => {
   const p = await boot({ st });
@@ -48,6 +53,12 @@ await Promise.all([0, 1, 2].map(async lane => {
   }
   p.close();
 }));
+
+// The last page says it: right all the time, tu to a stranger, vous to a friend, nothing when neither was said
+{ const p = await boot({ st }); for (const [id, L, want] of [['r01', ['Vous louez à quel prix ?', 'C\'est libre quand ?'], /You said vous the whole time\. That is right with the owner/], ['r01', ['Tu loues à quel prix ?', 'Tu as un métro près de toi ?'], /You said tu in “Tu loues à quel prix \?” and 1 more\. To the owner of the apartment, say vous\./], ['r12', ['Vous avez dormi où ?'], /You said vous in “Vous avez dormi où \?”\. Your friend says tu to you, so say tu too\./], ['r01', ['Quel est le prix ?'], null]]) {
+  await p.go('#/talk'); await p.go('#/talk/' + id); ok(new RegExp('so say ' + manner(T.find(t => t.id === id)) + '\\.').test(flat(p.text())), id + ' the first page says which one'); p.click('#go'); await p.until('#f', 3000, 'the talk'); for (const s of L) { type(p, s); await p.wait(3); }
+  p.click('#enough'); await p.until('#skip', 3000, 'their question'); for (let i = 0; i < 4 && p.$('#skip'); i++) { p.click('#skip'); await p.wait(5); } await p.until('#fin', 4000, 'the end'); p.click('#fin'); const m = p.$('#manner'); ok(want ? want.test(flat(m?.textContent || '')) : !m, id + ' tu or vous on the last page: ' + (want ? 'yes' : 'nothing to say'), m && flat(m.textContent)); }
+p.close(); }
 
 const p = await boot({ st }), { $, $$ } = p; await p.go('#/talk');
 ok($$('a[href^="#/talk/r"]').length === T.length && $$('.group').length === 2, 'the list in two groups');

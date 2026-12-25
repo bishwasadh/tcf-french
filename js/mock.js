@@ -356,7 +356,7 @@ export function screenMockReview(aid, sec) {
 }
 
 // Writing and speaking: look at your own work, check it yourself, and add a mark somebody else gave you.
-const SPEAK_CHECK = [['I talked for most of the 2 minutes', 'I spoke about family, work and free time', 'I used full sentences'], ['I used “vous” all the time', 'I asked at least 8 questions', 'I asked them in different ways (est-ce que, combien, à quelle heure…)'], ['I said clearly what I think', 'I gave at least 2 reasons and an example', 'I used linking words: d\'abord, ensuite, mais, donc', 'I ended with a short conclusion']];
+const SPEAK_CHECK = [['I talked for most of the 2 minutes', 'I spoke about family, work and free time', 'I used full sentences'], ['I said “vous” all the time (“tu” if the examiner played a friend)', 'I asked at least 8 questions', 'I asked them in different ways (est-ce que, combien, à quelle heure…)'], ['I said clearly what I think', 'I gave at least 2 reasons and an example', 'I used linking words: d\'abord, ensuite, mais, donc', 'I ended with a short conclusion']];
 const checks = L => L.map(c => `<label class="check"><input type="checkbox"> <span>${esc(c)}</span></label>`).join('');
 async function fillRecordings(max = [], onMark = keepFlow) {
   const urls = []; onLeave(() => urls.forEach(u => URL.revokeObjectURL(u))); const boxes = [...view().querySelectorAll('[data-rec]')]; if (!boxes.length) return;
