@@ -2,6 +2,16 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.35.0 (2026-12-25): talk about yourself, speaking task 1
+- **Why:** the speaking exam starts with about two minutes of questions about the learner, without time to prepare. The questions are easy to guess, so the answers can be ready. The app had one model text and 15 phrases for it, and nothing that led from a first sentence to an own answer.
+- **"Talk about yourself"** (`js/about.js`, `#/about`): 12 topics (who you are, family, work and studies, food, a normal day, learning French, free time, where you live, life in Canada, last weekend, a trip, plans). One topic, about 10 minutes: three ways the examiner may ask, two questions by ear ("What does the examiner want to know?"), six sentences and one longer one where the learner taps what is true, the whole answer to hear and change, the same sentences without reading, then the examiner asks, with two questions that often follow.
+- Every sentence is whole and right from the start, with 3 to 6 choices for each gap. "Something else" takes a typed word; it looks in the word lists, so "work" finds "travail". A sentence can be left out.
+- **The interview** (`#/about/interview`): up to five questions from the finished topics, mixed, by ear, with one recording for all of it. **All my answers** (`#/about/mine`) and six sentences for when you don't understand (`#/about/help`).
+- Where: nine topics are stops on the path, right after the lesson that has their words. After the beginner course one topic a day is in the plan; in the exam stage it takes the place of "Speaking phrases" until all twelve are done, the phrases stay in the Library. Library > Speak, Speaking questions (task 1), and the search lead there. Nothing is closed.
+- Saved in `state.zero` (`ab01` ...) with the choices (`say`); an unfinished answer waits in localStorage (`draft-ab01`). **Never change the order of the sentences in the source**, their place is saved.
+- "How to say it" in Devanagari now also works for sentences that are put together in the app (`nepBy` in `js/say.js`, the same rules as `tools/phon_join.py`), and "c'est un", "d'un ami", "j'en ai" are linked. TCF is said tay-say-EHF.
+- Source `tools/about-src.txt`, then `tools/build_about.py`. No French teacher has read it yet. Test: `tools/tests/fast/about.mjs`.
+
 ## v5.34.1 (2026-12-25): word cards have their full size again
 - Repaired: since 5.31.0 the front of a word card was squeezed into a small oval, because the round faces in the listening questions used the same class name (`.face`). The round faces are now `.pface`. The speaker buttons no longer lie above the button at the bottom.
 - For everyone who adds styles: search `look.css` and `js/` for a class name before you use it. A bare rule like `.face{…}` reaches every screen.

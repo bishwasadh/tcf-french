@@ -46,7 +46,7 @@ import { airHtml, airLine, airOn } from './onair.js';
 import { paperHtml } from './papers.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, TIPS, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.33.0';
+const VERSION = '5.34.1';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -715,22 +715,26 @@ function screenSettings() {
        <p class="small"><a href="#" id="forgot">Forgot password?</a></p>`}
     </div>
     <div class="card"><h2>Backup</h2><div class="row"><button class="grow" id="bk" aria-label="Download backup">⬇︎ Download</button><label class="btn grow">⬆︎ Restore<input type="file" id="rs" accept="application/json,.json" hidden></label></div></div>
-    <div class="card"><h2>Settings</h2>
-      <label>My starting point<select id="pathSel"><option value="zero">I start from zero</option><option value="some">I already know some French (full plan)</option></select></label>
-      <label style="display:block;margin-top:8px">Theme<select id="theme"><option value="auto">Same as this device</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
-      <label style="display:block;margin-top:8px">English help<select id="enh"><option value="auto">Auto (now: ${EN_LABEL[enMode()]}), less as your level goes up</option><option value="lots">Lots: English under every line</option><option value="some">Some: tap "Show English"</option><option value="none">None: French only</option></select></label>
-      <p class="small muted" style="margin:4px 0 0">Mock tests are always French only, like the real exam.</p>
-      <label style="display:block;margin-top:8px">Sound speed, for the whole app</label>${speedHtml({ open: true })}<p class="small muted" style="margin:4px 0 0">The same slider is on every screen with sound. Only the tests play at exam speed.</p>
-      <label style="display:block;margin-top:8px">Sounds for right and wrong answers<select id="dings"><option value="on">On</option><option value="off">Off</option></select></label>
-      <label style="display:block;margin-top:8px">New words per day<select id="npd">${[5, 8, 10, 12, 15, 20].map(r => `<option value="${r}">${r}</option>`).join('')}</select></label>
-      <label style="display:block;margin-top:8px">Show how to say a word in<select id="pron"><option value="both">English letters and Nepali (नेपाली)</option><option value="ne">Nepali (नेपाली) only</option><option value="en">English letters only</option></select></label>
-      ${hasTeachers() ? `<label style="display:block;margin-top:8px">Who speaks<select id="teach"><option value="w">Woman (Canada)</option><option value="m">Man (Canada)</option><option value="device">This device's own voice</option></select></label>
-      <p class="small muted" style="margin:4px 0 0">The woman and the man are computer voices. In exam listening both speak, one voice for each person.</p>` : ''}
-      <label style="display:block;margin-top:8px">Main voice<select id="acc"><option value="qc">Canada (Quebec), France if missing</option><option value="fr">France</option></select></label>
-      <p class="small muted">Voices: Quebec ${hasVoice('qc') ? '✓' : '✗ (download a French (Canada) voice)'} · France ${hasVoice('fr') ? '✓' : '✗'}</p>
-      <button class="ghost" id="testv">🔊 Test voices</button></div>
+    <div class="card"><h2>Learning</h2>
+      <label class="pref"><span>My starting point</span><select id="pathSel"><option value="zero">I start from zero</option><option value="some">I know some French</option></select></label>
+      <p class="small muted">If you know some French, you get the full exam plan at once.</p>
+      <label class="pref"><span>English help</span><select id="enh"><option value="auto">Auto (now: ${EN_LABEL[enMode()]})</option><option value="lots">Lots: English under every line</option><option value="some">Some: tap "Show English"</option><option value="none">None: French only</option></select></label>
+      <p class="small muted">Auto gives you less English as your level goes up. Mock tests are always French only, like the real exam.</p>
+      <label class="pref"><span>New words per day</span><select id="npd">${[5, 8, 10, 12, 15, 20].map(r => `<option value="${r}">${r}</option>`).join('')}</select></label>
+      <label class="pref"><span>Write how it sounds in</span><select id="pron"><option value="both">English and नेपाली</option><option value="ne">नेपाली only</option><option value="en">English only</option></select></label></div>
+    <div class="card"><h2>Look</h2>
+      <label class="pref"><span>Theme</span><select id="theme"><option value="auto">Same as this device</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div>
+    <div class="card"><h2>Sound</h2>
+      <p class="prefh">Sound speed, for the whole app</p>${speedHtml({ open: true })}<p class="small muted">The same slider is on every screen with sound. Only the tests play at exam speed.</p>
+      ${hasTeachers() ? `<label class="pref"><span>Who speaks</span><select id="teach"><option value="w">Woman (Canada)</option><option value="m">Man (Canada)</option><option value="device">This device's own voice</option></select></label>
+      <p class="small muted">The woman and the man are computer voices. In exam listening both speak, one voice for each person.</p>` : ''}
+      <label class="pref"><span>Main voice</span><select id="acc"><option value="qc">Canada (Quebec)</option><option value="fr">France</option></select></label>
+      <p class="small muted">If your device has no Quebec voice, you hear the French one. On this device: Quebec ${hasVoice('qc') ? '✓' : '✗ (download a French (Canada) voice)'} · France ${hasVoice('fr') ? '✓' : '✗'}</p>
+      <label class="pref"><span>Sounds for right and wrong answers</span><select id="dings"><option value="on">On</option><option value="off">Off</option></select></label>
+      <button class="wide" id="testv" style="margin-top:14px">🔊 Test voices</button></div>
     <div class="card"><h2>Speech checker</h2><div id="hearBox"></div></div>
-    <div class="card"><a href="#/real">Real French & useful links</a> · <a href="#/credits">Credits & licences</a><p class="small muted">TCF French v${VERSION} · ${C.listening.length} listening, ${C.reading.length} reading practice questions, ${C.mocks.length} mock test${C.mocks.length === 1 ? '' : 's'}, ${C.words.length} words.</p><button class="small" id="upd">Check for update</button></div>`, { tab: 'settings' });
+    <div class="card"><ul class="rows"><li><a class="zrow" href="#/real">${art('radio', 'leaf')}<span class="grow">Real French and useful links</span></a></li><li><a class="zrow" href="#/credits">${art('heart', 'pink')}<span class="grow">Credits and licences</span></a></li></ul>
+      <button class="wide" id="upd" style="margin-top:8px">Check for update</button><p class="small muted">TCF French v${VERSION} · ${C.listening.length} listening, ${C.reading.length} reading practice questions, ${C.mocks.length} mock test${C.mocks.length === 1 ? '' : 's'}, ${C.words.length} words.</p></div>`, { tab: 'settings' });
   $('#pathSel').value = state.path === 'some' ? 'some' : 'zero'; $('#pathSel').onchange = e => { state.path = e.target.value; save(); toast('Your plan was updated ✓'); };
   $('#enh').value = state.settings.enHelp || 'auto'; $('#enh').onchange = e => { state.settings.enHelp = e.target.value; save(); screenSettings(); };
   $('#theme').value = ['light', 'dark'].includes(state.settings.theme) ? state.settings.theme : 'auto'; $('#npd').value = String(state.settings.newPerDay);

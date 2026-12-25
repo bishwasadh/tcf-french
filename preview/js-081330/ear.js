@@ -9,6 +9,7 @@ import * as REC from './recorder.js';
 import { wordLessons, nextEar, lessonDone } from './learn.js';
 import { stage } from './path.js';
 import { stopPic, mark, fin, art } from './social.js';
+import { host } from './host.js';
 
 const view = () => $('#view');
 // New word: French, English, French slowly, French. Then it comes back after 1, 3 and 6 other words: "How do you say …?", time to think, answer twice.
@@ -82,10 +83,11 @@ export async function screenChallenge() {
   const load = async () => { try { recs = (await REC.allRecs()).filter(r => r.kind === 'day'); } catch { recs = []; } };
   const draw = () => {
     const last = recs[recs.length - 1], first = recs[0];
-    render('One minute a day', `<section class="lead">${c.topic ? `<p class="muted">${esc(c.topic)}</p>` : ''}<h2 ${c.fr ? 'lang="fr" class="tapfr"' : ''}>${esc(c.q || c.fr)}</h2><p>Talk for up to one minute. Short sentences are fine, and so are pauses.</p></section>
-      <section class="group"><h3>Sentences you can use</h3><ul class="rows">${c.help.map(([f, e]) => `<li><button class="zrow plain" data-say="${esc(f.replace('…', ''))}"><span class="znum">🔊</span><span class="grow"><b lang="fr">${esc(f)}</b><span class="small muted sub">${esc(e)}</span></span></button></li>`).join('')}</ul>${speedHtml()}</section>
-      ${!REC.canRecord ? '<div class="note">This browser cannot record here. You can still say it out loud.</div>' : rec ? '<button class="primary wide startbtn live" id="st">■ Stop <span id="ck">0:00</span></button>' : `<button class="primary wide startbtn" id="go">🎤 ${last?.date === today() ? 'Record again' : 'Start talking'}</button>`}
+    render('One minute a day', `${host(`${c.topic ? `<small>${esc(c.topic)}</small>` : ''}<div class="zword${c.fr ? ' tapfr" lang="fr' : ''}">${esc(c.q || c.fr)}</div>`, { tint: 'sun', long: (c.q || c.fr).length > 30 })}
+      <p class="muted">Talk for up to one minute. Short sentences are fine, and so are pauses.</p>
+      ${!REC.canRecord ? '<div class="note">This browser cannot record here. You can still say it out loud.</div>' : rec ? '<button class="recbtn live" id="st"><span class="dot"></span><b id="ck">0:00</b>Stop and save</button><span class="tline run" style="--d:60s"><i></i></span>' : `<button class="recbtn" id="go"><span class="dot"></span>${last?.date === today() ? 'Record again' : 'Start talking'}</button>`}
       ${msg ? `<div class="note">${esc(msg)}</div>` : ''}
+      <section class="group"><h3>Sentences you can use</h3><ul class="rows">${c.help.map(([f, e]) => `<li><button class="zrow plain" data-say="${esc(f.replace('…', ''))}"><span class="znum">🔊</span><span class="grow"><b lang="fr">${esc(f)}</b><span class="small muted sub">${esc(e)}</span></span></button></li>`).join('')}</ul>${speedHtml()}</section>
       ${last ? `<section class="group"><h3>Your recordings</h3><p class="small muted">Latest, ${esc(last.date)}, ${fmtTime(last.secs)}</p><audio controls preload="none" src="${url(last)}"></audio>${first !== last ? `<p class="small muted">Your first one, ${esc(first.date)}, ${fmtTime(first.secs)}</p><audio controls preload="none" src="${url(first)}"></audio>` : ''}<button class="small" id="dl">Delete the latest</button><p class="small muted">Recordings stay on this device only.</p></section>` : ''}`, opt);
     view().querySelectorAll('[data-say]').forEach(b => b.onclick = () => speak(b.dataset.say, { rate: .75 }));
     if ($('#go')) $('#go').onclick = async () => { msg = ''; stop(); try { rec = await REC.start(); t0 = Date.now(); draw(); tick = setInterval(() => { const s = (Date.now() - t0) / 1000; const k = $('#ck'); if (k) k.textContent = fmtTime(s); if (s >= 60) $('#st')?.click(); }, 500); } catch (e) { rec = null; msg = e.name === 'NotAllowedError' ? 'The microphone is blocked for this site. Allow it in your browser settings.' : 'The microphone did not start.'; draw(); } };
