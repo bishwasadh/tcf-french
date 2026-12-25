@@ -2,11 +2,20 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.99.0 (2026-12-25): words you almost know, and right sound lines
+## v5.100.0 (2026-12-25): words you almost know, and right sound lines
 - **New: "Words you almost know"** (`#/almost`, `js/almost.js`, `data/v2/almost.json`, made by `tools/build_almost.py` from `tools/almost-src.txt`). Ten short lessons: words that English took from French or that look alike (-tion, -té, -ment, the "s" that went away: hôpital, forêt; and the false friends). Each has eight words with both voices, then nine questions: hear a word, meet a new one in a sentence, choose its meaning. They are stops of the beginner course (one after each of z15, z18, z20, z24, z27, z28, z31, z33, z37, z39), come into the plan of the day later, and stand under "Reading, step by step", "Learn new words" and in the search. Why: lessons and cards teach 93 of 100 words of our practice exams; about half of the rest look like English, and nothing taught how to use that.
 - **Sound lines: the cut between syllables.** "panier" was written "pahn-YAY", which reads as a nasal "an" in this app; now "pah-NYAY". The same for "emploi" (ahn-PLWAH, was ahnpl-WAH), "expérience", "dernier", "ingénieur": about 700 lines in `phon.json`, `dict.json`, `verb-lines.json` and `exam-words.json`. The rule is in `tools/phon.py` (`english`). Letters and Devanagari are the same as before, only the hyphen moved.
 - **Sound lines: wrong sounds.** The 2,500 words whose line came from spelling rules (not from the sound engine) were read one by one. 60 were wrong: récemment, évidemment (-ah-MAHN), paysage, emmène, foot, zoo, album, alcool, clown, porc, sculpture, vingt-huit, tournevis, pizza. They are in `RIGHT` in `tools/phon.py`. About 730 words of the newer texts had no line at all and have one now.
 - No question, text, clip or saved progress was changed. New test `almost.mjs`.
+
+## v5.99.0 (2026-12-25): pictures that stand somewhere, and Home, Tests and Progress laid out new
+- **Pictures stand somewhere now.** Behind nearly every thing there were the same three round shapes, and side by side that looked like a template. `js/art-sets.js` has eight places (a room, a tiled wall, stripes, light through a window, an arch, hills, snow, a round light), each with a floor and a shadow. The name of the thing decides which one it gets, so it is always the same. What belongs outside stands outside.
+- **A grammar word stands where words stand in a city:** on a street sign, a blackboard, a string of flags, a cinema, the front of a bus, or somebody says it. Before, it was always the same white tile. `wordPlace()` chooses.
+- Listening and talking: the people stand at a table with light behind them, bigger than before and not in circles.
+- **Home:** up to three things to do lie side by side and are swiped like the pictures of a post; dots, arrow keys and the picture that moves a little slower than its card. Each card says where it belongs. Before, "Words to review" stood under "About me, Stop 25 of 32". The list below goes on after them.
+- **Tests:** on top the exam as one line, each part as long as it takes, with your level when there is one. Then the five tests in a row that slides, then "Practise one part" with four buttons. It was about 20 rows of the same weight. Every link of before is on the page, and two more: "Listening, step by step" and "The first questions of the exam".
+- **Progress:** the study time of the last 14 days as columns with the average, the long explanation behind "How far is that?", and the newest words in one row that slides (it was six rows of tiles).
+- New test `looks.mjs` (cards, tests, columns), more in `pictures.mjs`. `ofall` is a new name in `classes.mjs`.
 
 ## v5.98.0 (2026-12-25): longer sounds, and the last quick sentences
 - 167 more sentences of the man and 111 of the woman at a calm pace; each one was also checked for swallowed sounds with `tools/voices/clearer.py`.

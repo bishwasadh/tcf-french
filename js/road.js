@@ -12,6 +12,7 @@ import { speak, stop } from './speech.js';
 import { zeroLessons, fromZero, stage } from './path.js';
 import { lessonDone, roundsOf, wordLessons } from './learn.js';
 import { leftHalfway } from './zero.js';
+import { swipes } from './motion.js';
 import { trickyDone } from './tricky.js';
 import { middleLessons, middleParts } from './middle.js';
 import { inHours, USUAL } from './dayplan.js';
@@ -117,6 +118,20 @@ function stories(now, today, fresh) {
     ${U.map(u => one('#/unit/' + u.n, ring(u.done, u.stops.length, fresh && u.name === now), art(...u.face), SHORT[u.name] || u.name, u.name === now)).join('')}
     ${M.length ? one('#/middle', ring(M.filter(l => state.zero[l.id]).length, M.length, fresh && st === 1), art('city', 'blue'), 'Everyday', st === 1) : ''}${C.v2.stories ? one('#/story', ring(C.v2.stories.chapters.filter(c => state.zero[c.id]).length, C.v2.stories.chapters.length), art('book', 'pink'), 'Stories') : ''}${one('#/tests', ring(0, 4), art('exam', 'sand'), 'The exam', st === 2)}</nav>`;
 }
+// Where a thing belongs: its part of the path, or "Every day" for the words and letters that come back. It stands over its own picture.
+const DAYFACE = { words: ['cards', 'sun', 'The words you have met', '#/wordlist'], tricky: ['lips', 'pink', 'Sounds that are hard at first', '#/charts'], ear: ['head', 'teal', 'An older lesson, for your ears', '#/ear'] };
+function whereOf(s) {
+  const D = DAYFACE[s.kind]; if (D) return { face: art(D[0], D[1]), name: 'Every day', sub: D[2], href: D[3] };
+  const U = units().find(u => u.name === s.unit), k = U ? U.stops.findIndex(x => x.id === s.id && x.kind === s.kind) : -1; return U ? { face: art(...U.face), name: U.name, sub: `Stop ${k + 1} of ${U.stops.length}`, href: '#/unit/' + U.n } : { face: art('road', 'leaf'), name: 'Your path', sub: '', href: '#/zero' };
+}
+// One of the things to do now: where it belongs, its picture, its name, one button. Up to three of them lie side by side and are swiped like pictures in a post.
+function slide(c, i, n, at, extra) {
+  const word = wordOf(c), half = c.kind === 'lesson' && leftHalfway(c.id), small = half ? 'Carry on where you stopped' : c.sub || KIND[c.kind]?.[1] || '';
+  return `<article class="post" ${n > 1 ? `aria-label="${i + 1} of ${n}"` : ''}><div class="who"><a class="thumb" href="${at.href}" aria-label="${esc(at.name)}">${at.face.replace(/^<span class="thumb ">|<\/span>$/g, '')}</a><div><b>${esc(at.name)}</b><small>${esc(at.sub)}</small></div><a class="more" href="${at.href}">See all</a></div>
+      <a class="pic" ${i ? '' : 'id="goPic"'} href="${c.href}" aria-label="${esc(c.title)}">${(c.kind === 'words' && deckPicture(waitingWords(), { foot: true })) || stopPicture(c, { foot: true })}${OUTSIDE.has(stopSpec(c)[0]) ? snowfall() : ''}${n > 1 ? `<span class="ofall" aria-hidden="true">${i + 1}/${n}</span>` : ''}</a>
+      <div class="txt">${word ? `<b class="pword ${word.length > 12 ? 'long' : ''}" lang="fr">${esc(word)}</b>` : ''}<h2>${esc(c.title)}</h2><p>${esc(small)}</p></div>
+      <div class="act"><a class="btn primary" ${i ? '' : 'id="goNow"'} href="${c.href}">${half ? 'Carry on' : c.kind === 'feed' ? 'Open the Feed' : 'Start'}</a>${word ? `<button ${i ? '' : 'id="hearWord"'} data-hearword="${esc(word)}" aria-label="Listen to ${esc(word)}">${icon('sound')}</button>` : ''}</div>${extra}</article>`;
+}
 // The first three days of a new part: what is different now, and what to do with it.
 function newPart(st) {
   if (!st || !fromZero()) return ''; const from = st === 1 ? zeroLessons().map(l => state.zero[l.id]?.date || '').sort().at(-1) : state.stage2At; if (!from || daysBetween(from, today()) > 2) return '';
@@ -125,29 +140,24 @@ function newPart(st) {
 // plan = today's plan (only used after the beginner course), as [{ title, sub, icon, href, done, kind, id }].
 // A thing with more = true did not fit into the time of the day (dayplan.js); it waits under "If you have more time" and counts like any other when it is done.
 export function screenHome({ plan, length, firstTime, onKnow, notice }) {
-  const st = stage(); let cur, next, where, small, today, key, more = [], minutes = 0;
+  const st = stage(); let cur, next, where, reel, today, key, more = [], minutes = 0, left3 = false;
   if (st === 0) {
     const all = allStops(), n = stopsToday(all), A = ahead(all); cur = A.cur; const U = units().find(u => u.name === A.at.unit);
-    where = { face: art(...U.face), name: U.name, sub: `Stop ${U.stops.findIndex(s => s.id === A.at.id && s.kind === A.at.kind) + 1} of ${U.stops.length}`, href: '#/unit/' + U.n };
-    small = cur.sub || KIND[cur.kind][1]; if (cur.kind === 'lesson' && leftHalfway(cur.id)) small = 'Carry on where you stopped';
-    today = [n, goal()]; next = A.next.slice(0, 6); key = all.filter(s => s.done).length;
+    where = whereOf({ unit: U.name, id: A.at.id, kind: A.at.kind });
+    today = [n, goal()]; reel = [cur, ...A.next.slice(0, 2)]; next = A.next.slice(2, 8); key = all.filter(s => s.done).length;
   } else {
-    const need = plan.filter(b => !b.more).length, ready = Math.min(need, plan.filter(b => b.done).length), full = ready >= need, left = full ? [] : plan.filter(b => !b.done && !b.more); cur = left[0] || { title: 'Done for today', sub: 'Relax with the Feed', kind: 'feed', href: '#/feed' }; small = cur.sub;
-    where = { face: art(st === 1 ? 'city' : 'exam', st === 1 ? 'blue' : 'sand'), name: st === 1 ? 'First real practice' : 'The exam', sub: `${ready} of ${need} done today`, href: st === 1 ? '#/middle' : '#/tests' };
-    today = [ready, need]; next = [...left.slice(1), ...plan.filter(b => b.done)]; more = plan.filter(b => !b.done && (full || b.more)); minutes = left.reduce((a, b) => a + (b.min || 0), 0); key = today[0] + '-' + Object.keys(state.zero).length;
+    const need = plan.filter(b => !b.more).length, ready = Math.min(need, plan.filter(b => b.done).length), full = ready >= need, left = full ? [] : plan.filter(b => !b.done && !b.more); cur = left[0] || { title: 'Done for today', sub: 'Relax with the Feed', kind: 'feed', href: '#/feed' }; reel = left.length ? left.slice(0, 3) : [cur]; left3 = left.length > 3;
+    where = { face: art(st === 1 ? 'city' : 'exam', st === 1 ? 'blue' : 'sand'), name: st === 1 ? 'First real practice' : 'The exam', sub: `${ready} of ${need} done today${left.length ? `, about ${inHours(left.reduce((a, b) => a + (b.min || 0), 0))}` : ''}`, href: st === 1 ? '#/middle' : '#/tests' };
+    today = [ready, need]; next = [...left.slice(3), ...plan.filter(b => b.done)]; more = plan.filter(b => !b.done && (full || b.more)); minutes = left.slice(3).reduce((a, b) => a + (b.min || 0), 0); key = today[0] + '-' + Object.keys(state.zero).length;
   }
   // Was something finished since you were last here? Then the new piece of the ring is drawn.
   let was = null; try { was = localStorage.getItem('tcf-french-ring'); localStorage.setItem('tcf-french-ring', key); } catch { }
-  const word = wordOf(cur), spec = stopSpec(cur), full = st === 0 ? today[0] >= today[1] : false;
+  const full = st === 0 ? today[0] >= today[1] : false;
   const item = s => `<li><a class="zrow ${s.done ? 'did' : ''}" href="${s.href}">${stopPic(s, mark(s.done))}<span class="grow">${esc(s.title)}<span class="small muted sub">${esc(s.done ? 'Done' : s.sub || KIND[s.kind]?.[1] || '')}</span></span></a></li>`;
   render('TCF French', `<div class="home">${stories(where.name, today, was !== null && was !== String(key))}${newPart(st)}
-    <article class="post"><div class="who"><a class="thumb" href="${where.href}" aria-label="${esc(where.name)}">${where.face.replace(/^<span class="thumb ">|<\/span>$/g, '')}</a><div><b>${esc(where.name)}</b><small>${esc(where.sub)}</small></div><a class="more" href="${where.href}">See all</a></div>
-      <a class="pic" id="goPic" href="${cur.href}" aria-label="${esc(cur.title)}">${(cur.kind === 'words' && deckPicture(waitingWords(), { foot: true })) || stopPicture(cur, { foot: true })}${OUTSIDE.has(spec[0]) ? snowfall() : ''}</a>
-      <div class="txt">${word ? `<b class="pword ${word.length > 12 ? 'long' : ''}" lang="fr">${esc(word)}</b>` : ''}<h2>${esc(cur.title)}</h2><p>${esc(small)}</p></div>
-      <div class="act"><a class="btn primary" id="goNow" href="${cur.href}">${/^Carry on/.test(small) ? 'Carry on' : cur.kind === 'feed' ? 'Open the Feed' : 'Start'}</a>${word ? `<button id="hearWord" aria-label="Listen to ${esc(word)}">${icon('sound')}</button>` : ''}</div>
-      ${firstTime ? '<p class="txt small"><a href="#" id="notZero">I already know some French</a></p>' : ''}${notice || ''}</article>
-    <section class="group">${full ? `<div class="daydone">${art('medal', 'sun')}<span><b>Your ${today[1]} stops for today are done</b>You can stop here, or do one more.</span></div>` : ''}${next.length ? `<h3>${st ? `Today${minutes ? ` <span class="muted">about ${inHours(minutes)}</span>` : ''}` : 'Next'}</h3><ul class="rows">${next.map(item).join('')}</ul>` : ''}${more.length ? `<h3>If you have more time</h3><ul class="rows" id="moreTime">${more.map(item).join('')}</ul><p class="small muted">Your day is set to ${esc(length || '2 hours')}. <a href="#/settings">Change it</a></p>` : ''}${st === 0 && !full ? `<p class="small muted">Your day is set to ${esc(length || '2 hours')}: ${today[1]} stops. <a href="#/settings">Change it</a></p>` : ''}<a class="btn wide" href="#/zero">See the whole path</a></section></div>`, { tab: 'today' });
-  if ($('#hearWord')) $('#hearWord').onclick = () => { stop(); speak(word, { rate: .85 }); };
+    <div class="lane"><div class="reel" ${reel.length > 1 ? 'tabindex="0" role="group" aria-label="What you can do now. Swipe for the next one"' : ''}>${reel.map((c, i) => slide(c, i, reel.length, st && !DAYFACE[c.kind] ? where : whereOf(c), i ? '' : `${firstTime ? '<p class="txt small"><a href="#" id="notZero">I already know some French</a></p>' : ''}${notice || ''}`)).join('')}</div>${reel.length > 1 ? `<div class="dots">${reel.map((c, i) => `<button data-slide="${i}" class="${i ? '' : 'on'}" aria-label="Show number ${i + 1}: ${esc(c.title)}"><i></i></button>`).join('')}</div>` : ''}</div>
+    <section class="group">${full ? `<div class="daydone">${art('medal', 'sun')}<span><b>Your ${today[1]} stops for today are done</b>You can stop here, or do one more.</span></div>` : ''}${next.length ? `<h3>${st ? `${left3 ? 'After that' : 'Today'}${minutes ? ` <span class="muted">about ${inHours(minutes)}</span>` : ''}` : 'After that'}</h3><ul class="rows">${next.map(item).join('')}</ul>` : ''}${more.length ? `<h3>If you have more time</h3><ul class="rows" id="moreTime">${more.map(item).join('')}</ul><p class="small muted">Your day is set to ${esc(length || '2 hours')}. <a href="#/settings">Change it</a></p>` : ''}${st === 0 && !full ? `<p class="small muted">Your day is set to ${esc(length || '2 hours')}: ${today[1]} stops. <a href="#/settings">Change it</a></p>` : ''}<a class="btn wide" href="#/zero">See the whole path</a></section></div>`, { tab: 'today' });
+  document.querySelectorAll('[data-hearword]').forEach(b => b.onclick = () => { stop(); speak(b.dataset.hearword, { rate: .85 }); }); swipes($('.reel'), $('.dots'));
   if ($('#notZero')) $('#notZero').onclick = e => { e.preventDefault(); onKnow(); };
 }
 

@@ -2,7 +2,7 @@
 // Whoever is speaking moves their mouth, and their circle opens up; the bar of that sentence fills while it plays.
 import { icon } from './icons.js';
 import { esc } from './ui.js';
-import { talker, thumb, TINT, hash } from './art.js';
+import { talker, standing, TINT, hash } from './art.js';
 import { manFirst } from './cast.js';
 
 const WOMEN = ['p2', 'p4', 'p8', 'p5'], MEN = ['p7', 'p1', 'p3', 'p6'], TONE = ['teal', 'sun', 'leaf', 'pink', 'blue', 'red', 'sand'];
@@ -17,12 +17,12 @@ const secs = text => .5 + text.length * .068;      // about how long a sentence 
 
 // mode: '' = play, stop, one sentence back or on · 'one' = only a play button · 'once' = plays one time
 export function airHtml(it, { mode = '', playing = false, cur = -1, heard = false, label = '' } = {}) {
-  const P = people(it), [c, c2] = TINT[TONE[hash(it.id) % TONE.length]], fresh = seen !== it.id; seen = it.id;
+  const P = people(it), [c, c2, c3] = TINT[TONE[hash(it.id) % TONE.length]], fresh = seen !== it.id; seen = it.id;
   const now = playing && live.id === it.id ? live.i : -1, past = Math.max(cur, now), gone = now >= 0 ? (performance.now() - live.t) / 1000 : 0;
-  const who = p => (p ? `<span class="spk ${now >= 0 && it.lines[now][0] === p.sp ? 'on' : ''}" data-sp="${esc(p.sp)}"><span class="pface">${p.face ? talker(p.face) : thumb('radio', 'sun')}</span>${p.face ? `<b>${esc(p.sp)}</b>` : ''}</span>` : '<span></span>');
+  const who = p => (p ? `<span class="spk ${now >= 0 && it.lines[now][0] === p.sp ? 'on' : ''}" data-sp="${esc(p.sp)}"><span class="pface">${p.face ? talker(p.face) : standing('radio')}</span>${p.face ? `<b>${esc(p.sp)}</b>` : ''}</span>` : '<span></span>');
   const eq = '<span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>', once = mode === 'once';
   const name = label || (once ? (heard ? 'Played once' : 'Play, once only') : 'Play');
-  return `<div class="air ${playing ? 'playing' : ''} ${fresh ? 'fresh' : ''} ${once ? 'once' : ''}" data-air="${esc(it.id)}" style="--c:${c};--c2:${c2}">
+  return `<div class="air ${playing ? 'playing' : ''} ${fresh ? 'fresh' : ''} ${once ? 'once' : ''}" data-air="${esc(it.id)}" style="--c:${c};--c2:${c2};--c3:${c3}">
     <div class="duo">${who(P[0])}${eq}<button id="play" class="disc" data-item="${esc(it.id)}" aria-label="${esc(playing && !once ? 'Stop' : name)}" ${once && (heard || playing) ? 'disabled' : ''}>${icon(once && heard ? 'check' : playing && !once ? 'pause' : 'play')}</button>${eq}${who(P[1])}</div>
     ${once || label ? `<p class="cap">${esc(name)}</p>` : ''}
     <div class="segs">${mode ? '' : `<button id="prev" title="Back one sentence" aria-label="Back one sentence">${icon('back1')}</button>`}<span class="bars">${it.lines.map((l, i) => `<i class="${i === now ? 'run' : i < past || (heard && !playing) ? 'full' : ''}" ${i === now ? `style="--d:${live.d}s;--o:-${gone.toFixed(2)}s"` : ''}></i>`).join('')}</span>${mode ? '' : `<button id="again" title="Replay this sentence" aria-label="Replay this sentence">${icon('loop')}</button><button id="nextL" title="Forward one sentence" aria-label="Forward one sentence">${icon('fwd1')}</button>`}</div>
