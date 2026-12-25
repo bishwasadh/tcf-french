@@ -76,6 +76,9 @@ function noteSettings() {
   seen = { ...now };
 }
 
+// A round with skipped questions is not a full result, so it never takes the place of a better one from before.
+export const keepBest = (old, right, of, skipped) => (skipped && old?.of > 0 && old.right / old.of > right / Math.max(1, of) ? { right: old.right, of: old.of } : { right, of });
+
 // ---------- My words: saved, and taken out again ----------
 // A word that is taken out leaves a note (gone), or another device that still has it would bring it back. A word saved later than its note stays.
 export function keepWord(w) { state.myWords[w.id] = { ...w, date: today(), at: Math.max(Date.now(), (state.gone?.[w.id]?.at || 0) + 1) }; }

@@ -455,3 +455,5 @@ kbd{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 
 body.onstep{--barh:100px} .course{position:sticky;top:calc(56px + env(safe-area-inset-top));z-index:5;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:4px;height:44px;max-width:640px;margin:0 auto;padding:0 calc(var(--pad) - 8px);background:var(--bg);box-shadow:inset 0 -1px var(--line)} .course[hidden]{display:none}
 .course button{justify-self:start;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 8px;border:0;background:none;box-shadow:none;color:var(--brand);font-size:1rem;font-weight:600;white-space:nowrap} .course button:last-child{justify-self:end} .course span{color:var(--muted);font-size:.92rem;white-space:nowrap} .course b{font-size:1.3em;line-height:1;font-weight:500}
 .cstep{margin:0 0 12px;line-height:1.45}
+/* The n of a nose sound in the line "how to say it": small and raised, because it is not said. */
+.pron sup,.qcsay sup,.en sup{font-size:.7em;line-height:0;vertical-align:.45em;text-transform:lowercase}

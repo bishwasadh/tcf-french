@@ -1,6 +1,6 @@
 // What the learner already knows. The road, the daily plan, the Feed and the practice rounds use this to suggest things that fit.
 // It never closes anything: every lesson can be opened at any time (owner, 2026-12-25). tools/tests/fast/open.mjs guards that.
-import { state, today } from './store.js';
+import { state, today, keepBest } from './store.js';
 import { C } from './content.js';
 import { zeroLessons, fromZero } from './path.js';
 
@@ -33,7 +33,8 @@ export const missedNow = () => missedOpen().filter(m => m.okDay !== today());
 
 // ---------- Results of short practice rounds (Progress page) ----------
 const ROUNDS_KEPT = 2000;
-export function saveRound(k, r, of, more = {}) {
+export function saveRound(k, r, of, { skipped = 0, ...more } = {}) {
+  if (skipped) { const last = roundsOf(k).filter(x => x.id === more.id && x.g === more.g).pop(), b = keepBest(last && { right: last.r, of: last.of }, r, of, skipped); r = b.right; of = b.of; }      // see keepBest: a skipped round never lowers the last result
   state.rounds[k + '-' + Date.now().toString(36)] = { k, date: today(), at: Date.now(), r, of, ...more };
   // The newest 2,000 stay, and of the older ones the first of each kind (Progress compares with it) and the last of each set, talk or group, because its green mark comes from it.
   const L = Object.entries(state.rounds).sort((a, b) => b[1].at - a[1].at); if (L.length <= ROUNDS_KEPT) return;

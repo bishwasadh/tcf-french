@@ -8,7 +8,7 @@ import { C } from './content.js';
 import { speak, stop } from './speech.js';
 import { $, esc, render, toast, onLeave } from './ui.js';
 import { lookup, sayText, recording, playRecording } from './tap.js';
-import { pronHtml, speedHtml, wordByWord, wireWords } from './say.js';
+import { pronHtml, nosed, speedHtml, wordByWord, wireWords } from './say.js';
 import { zeroLessons } from './path.js';
 import { middleLessons } from './middle.js';
 
@@ -273,7 +273,7 @@ export async function screenWord(fr) {
   const inL = zeroLessons().filter(l => l.kind !== 'letter' && l.items.some(i => norm(sayText(i.fr)).replace(ART, '') === norm(w.fr))).slice(0, 3);
   const id = 'my-' + w.fr.replace(/\s+/g, '_'); const has = () => !!state.myWords[id] || C.words.some(x => state.cards[x.id] && norm(sayText(x.fr)).replace(ART, '') === norm(w.fr));
   const rec = recording(w.fr); const type = TYPES[w.type];
-  const pron = w.pe ? `<div class="pron">${(state.settings.pron || 'both') !== 'ne' ? `<span>${esc(w.pe)}</span>` : ''}${state.settings.pron !== 'en' ? `<span lang="ne">${esc(w.pn)}</span>` : ''}</div>` : pronHtml(w.fr);
+  const pron = w.pe ? `<div class="pron">${(state.settings.pron || 'both') !== 'ne' ? `<span>${nosed(w.pe, w.pn || '')}</span>` : ''}${state.settings.pron !== 'en' ? `<span lang="ne">${esc(w.pn)}</span>` : ''}</div>` : pronHtml(w.fr);
   const pic = wordPicture({ fr: w.fr, en: w.en, g: NOUN.test(w.type) && w.type }, null, { foot: true });
   render('Dictionary', `<section class="learncard wordcard">${pic ? `<div class="wpic low">${pic}</div>` : ''}<div class="zword" lang="fr">${esc(w.fr)}</div>${pron}
       ${W.map(x => `<div class="mean"><span class="lang">English</span><div class="zen">${esc(x.en)}</div><span class="lang">Nepali</span><div class="zen" ${x.ne ? 'lang="ne"' : ''}>${x.ne ? esc(x.ne) : '<span class="muted small">Not in the list yet</span>'}</div></div>`).join('')}

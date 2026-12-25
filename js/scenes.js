@@ -1,7 +1,7 @@
 // Everyday scenes in Canada. Listen with the English → two quick questions → play your part (speaking is optional).
 import { finishHtml } from './road.js';
 import { ding } from './ding.js';
-import { state, save, today, dayRec, bump } from './store.js';
+import { state, save, today, dayRec, bump, keepBest } from './store.js';
 import { C } from './content.js';
 import { speak, stop } from './speech.js';
 import { $, esc, render, onLeave, shuffle, SKIP, onSkip } from './ui.js';
@@ -54,7 +54,7 @@ export function screenScene(id) {
   };
   const done = (right, role) => {
     stop(); if (off) { off(); off = null; }
-    state.scenes[s.id] = { date: today(), right, of: s.quiz.length, role: role || !!state.scenes[s.id]?.role }; dayRec(); bump('scenes'); if (role) bump('speaking'); save();
+    state.scenes[s.id] = { date: today(), ...keepBest(state.scenes[s.id], right, s.quiz.length, skipped), role: role || !!state.scenes[s.id]?.role }; dayRec(); bump('scenes'); if (role) bump('speaking'); save();
     render(s.title, `${fin({ stop: { kind: 'scene', id: s.id }, right, of: s.quiz.length, skipped, title: 'Scene finished', text: `${right} of ${s.quiz.length} questions right.` })}${finishHtml()}`, opt);
   };
   listenStep();

@@ -2,11 +2,11 @@
 // A word that went wrong comes back at the end. After a set its words are word cards like all others, and the cards bring them back before they are forgotten (app.js).
 // Progress is kept in state.zero under "set-<list>-<number>", so it syncs. The word cards (state.cards) decide what counts as learned.
 import { almostRow } from './almost.js';
-import { state, save, today, dayRec } from './store.js';
+import { state, save, today, dayRec, keepBest } from './store.js';
 import { C } from './content.js';
 import { speak, stop } from './speech.js';
 import { $, esc, render, onLeave, shuffle, SKIP, onSkip } from './ui.js';
-import { pronHtml, neHtml, speedHtml, barSpeed } from './say.js';
+import { pronHtml, noseHint, neHtml, speedHtml, barSpeed } from './say.js';
 import { wireRows } from './ladder.js';
 import { wordThumb } from './art.js';
 import { art, mark, fin, pic } from './social.js';
@@ -74,7 +74,7 @@ const asGap = w => { const g = gapOf(w); return g && g[0].toLowerCase() + g.slic
 export function screenSets(id, num) {
   if (!id) return screenLists(); const S = setsOf(id), n = +num, L = S[n - 1]; if (!L) return screenList(id);
   const all = wordsOf(id), opt = { back: '#/sets/' + id, tab: 'practice' }, title = [...coreLists(), ...otherLists()].find(p => p.id === id).name, halves = L.length > 5 ? [L.slice(0, Math.ceil(L.length / 2)), L.slice(Math.ceil(L.length / 2))] : [L];
-  const gaps = L.filter(w => gapOf(w)), steps = halves.length + L.length + gaps.length; let at = 0, halt = null, right = 0, of = 0, skipped = 0; const wrong = new Set();
+  const gaps = L.filter(w => gapOf(w)), steps = halves.length + L.length + gaps.length; let at = 0, halt = null, right = 0, of = 0, skipped = 0; const wrong = new Set(), tried = new Set();
   onLeave(() => { hush(); if (halt) halt(); stop(); });
   const top = () => `<div class="zbar" role="progressbar" aria-label="Progress" aria-valuenow="${Math.min(at, steps)}" aria-valuemax="${steps}"><i style="width:${Math.min(100, Math.round(at / steps * 100))}%"></i></div>`;
   const fbar = (ok, w, go) => {
@@ -85,7 +85,7 @@ export function screenSets(id, num) {
   // 1. Four words: picture, sound, meaning, and one sentence.
   const meet = h => {
     const H = halves[h], rows = H.map(w => [head(w), w.en]);
-    render(title, `${top()}<section class="lead"><h2>${h ? 'Four more' : `${H.length === 4 ? 'Four' : H.length} new words`}</h2><p>Tap a word to hear it. Say it out loud.</p></section><div class="cbar"><button class="primary" id="play"></button></div>${speedHtml()}
+    render(title, `${top()}<section class="lead"><h2>${h ? 'Four more' : `${H.length === 4 ? 'Four' : H.length} new words`}</h2><p>Tap a word to hear it. Say it out loud.</p>${noseHint(H.map(w => [head(w), w.pron]))}</section><div class="cbar"><button class="primary" id="play"></button></div>${speedHtml()}
       <div class="crows grows meet">${H.map((w, k) => { const t = wordThumb(w); return `<div class="mword ${t ? '' : 'noart'}"><button class="crow one" data-r="${k}">${t ? pic(t) : ''}<span><b lang="fr">${esc(head(w))}</b>${pronHtml(head(w), w.pron)}<span class="mean">${esc(w.en)}${neHtml(w.fr)}</span></span></button>${w.ex ? `<p class="mex"><button class="ghost" data-ex="${k}" aria-label="Hear the sentence">🔊</button><span><span class="tapfr" lang="fr">${esc(w.ex)}</span><span class="small muted">${esc(w.exEn)}</span></span></p>` : ''}${w.note ? `<p class="small muted mnote">${esc(w.note)}</p>` : ''}</div>`; }).join('')}</div>
       <div class="navrow"><button class="primary grow" id="nx">Try them</button></div>`, opt);
     halt = wireRows(rows); document.querySelectorAll('#view [data-ex]').forEach(b => b.onclick = () => { halt(); speak(H[+b.dataset.ex].ex, { rate: .85 }); });
@@ -101,7 +101,7 @@ export function screenSets(id, num) {
           ${gap ? '' : listen + speedHtml()}
           <div class="choices">${O.map((x, i) => `<button class="choice ${done ? (x === w ? 'right' : x === pick ? 'wrong' : '') : ''}" data-i="${i}" ${gap ? 'lang="fr"' : ''} ${done ? 'disabled' : ''}><span>${esc(key(x))}</span></button>`).join('')}</div>${gap ? listen : ''}${done ? '' : SKIP}`, opt); onSkip(() => { hush(); stop(); if (!back) { of++; at++; skipped++; } go(k + 1); });
         const say = () => speak(gap ? w.ex : head(w), { rate: .85 }); $('#hear').onclick = say;
-        if (!done) { if (!gap) say(); document.querySelectorAll('#view [data-i]').forEach(b => b.onclick = () => { stop(); pick = O[+b.dataset.i]; const ok = pick === w; if (!back) { of++; at++; if (ok) right++; } if (ok) { if (back) wrong.delete(w); } else wrong.add(w); draw(); ding(ok); if (gap) setTimeout(() => $('#hear')?.isConnected && document.querySelector('.fbar') && say(), 350); fbar(ok, w, () => go(k + 1)); }); }
+        if (!done) { if (!gap) say(); document.querySelectorAll('#view [data-i]').forEach(b => b.onclick = () => { stop(); pick = O[+b.dataset.i]; const ok = pick === w; tried.add(w); if (!back) { of++; at++; if (ok) right++; } if (ok) { if (back) wrong.delete(w); } else wrong.add(w); draw(); ding(ok); if (gap) setTimeout(() => $('#hear')?.isConnected && document.querySelector('.fbar') && say(), 350); fbar(ok, w, () => go(k + 1)); }); }
       };
       draw();
     };
@@ -111,8 +111,9 @@ export function screenSets(id, num) {
   const missed = new Set(); let round = 0;
   const again = () => { if (!round) wrong.forEach(w => missed.add(w)); return wrong.size && round < 2 ? (round++, ask(shuffle([...wrong]).map(w => ({ w, kind: 'mean' })), again, true)) : end(); };
   const end = () => {
-    const old = state.zero[setKey(id, n)]; state.zero[setKey(id, n)] = { date: today(), right, of, n: (old?.n || 0) + 1 }; learn(L, w => !missed.has(w)); dayRec(); save(); const nx = nextSet(), more = S[n] ? { id, n: n + 1 } : nx;
-    render('Set finished', `${fin({ stop: { kind: 'words' }, right, of, skipped, title: `${L.length} words learned`, text: `${right} of ${of} right the first time. They are word cards now, and the app shows them again before you forget them.` })}${speedHtml()}
+    const old = state.zero[setKey(id, n)]; state.zero[setKey(id, n)] = { date: today(), ...keepBest(old, right, of, skipped), n: (old?.n || 0) + 1 }; const met = L.filter(w => tried.has(w)); learn(met, w => !missed.has(w));      // a word that was only skipped does not become a card, and one that is a card already stays as it is
+    dayRec(); save(); const nx = nextSet(), more = S[n] ? { id, n: n + 1 } : nx;
+    render('Set finished', `${fin({ stop: { kind: 'words' }, right, of, skipped, title: `${met.length} word${met.length === 1 ? '' : 's'} learned`, text: `${right} of ${of} right the first time. ${met.length < L.length ? `The ${met.length ? 'others' : 'words'} that you skipped wait here until you want them.` : 'They are word cards now, and the app shows them again before you forget them.'}` })}${speedHtml()}
       <div class="crows grows">${L.map((w, k) => `<button class="crow" data-r="${k}"><span><b lang="fr">${esc(head(w))}</b></span><span>${missed.has(w) ? '<b class="badtxt">Comes back today.</b> ' : ''}${esc(w.en)}${neHtml(w.fr)}</span></button>`).join('')}</div>
       <div class="ends"><a class="btn wide primary startbtn" href="#/today">Back to your path</a>${more ? `<a class="btn wide" href="#/sets/${more.id}/${more.n}">Next set</a>` : ''}</div>`, opt);
     document.querySelectorAll('#view [data-r]').forEach(b => b.onclick = () => { stop(); speak(head(L[+b.dataset.r]), { rate: .85 }); });

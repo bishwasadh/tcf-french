@@ -8,7 +8,7 @@ import { C } from './content.js';
 import { speak, stop, atPace, heard } from './speech.js';
 import { $, esc, render, onLeave, shuffle, toast } from './ui.js';
 import { icon } from './icons.js';
-import { speedHtml } from './say.js';
+import { speedHtml, nosed } from './say.js';
 import { ding } from './ding.js';
 import { watch } from './wave.js';
 import { flip } from './motion.js';
@@ -121,8 +121,8 @@ export function keepClips(list) { if (navigator.onLine !== false) for (const u o
 
 // ---------- Small pieces ----------
 const mode = () => state.settings.pron || 'both';
-const hints = x => `${mode() !== 'ne' ? `<span class="en">${esc(x.en)}</span>` : ''}${mode() !== 'en' ? `<span class="ne" lang="ne">${esc(x.ne)}</span>` : ''}`;
-const say = x => `<span class="pron">${mode() !== 'ne' ? `<span>${esc(x.say)}</span>` : ''}${mode() !== 'en' ? `<span lang="ne">${esc(x.ne)}</span>` : ''}</span>`;
+const hints = x => `${mode() !== 'ne' ? `<span class="en">${nosed(x.en, x.ne)}</span>` : ''}${mode() !== 'en' ? `<span class="ne" lang="ne">${esc(x.ne)}</span>` : ''}`;
+const say = x => `<span class="pron">${mode() !== 'ne' ? `<span>${nosed(x.say, x.ne)}</span>` : ''}${mode() !== 'en' ? `<span lang="ne">${esc(x.ne)}</span>` : ''}</span>`;
 function marked(w) {   // colours the part that has the sound; the article in front stays plain
   const at = w.fr.lastIndexOf(' ') + 1; const i = w.fr.indexOf(w.part, at); if (i < 0) return esc(w.fr);
   return `${esc(w.fr.slice(0, i))}<mark>${esc(w.part)}</mark>${esc(w.fr.slice(i + w.part.length))}`;

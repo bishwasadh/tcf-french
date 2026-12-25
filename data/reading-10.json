@@ -1,0 +1,885 @@
+{
+ "batch": 10,
+ "items": [
+  {
+   "id": "R10-001",
+   "lvl": "A2",
+   "kind": "message",
+   "tag": "detail",
+   "text": "Salut Omar,\nJe rentre seulement lundi soir. Peux-tu sortir le bac demain avant 7 h ? Le bleu et le brun passent une semaine sur deux. La semaine dernière, c'était le bleu, donc cette fois c'est le brun. Il reste de la soupe dans le réfrigérateur : mange-la avant samedi. Et n'oublie pas la plante de la cuisine, elle a besoin d'un peu d'eau.\nMerci, Julien",
+   "q": "Quel bac Omar doit-il sortir demain ?",
+   "ch": [
+    "Les deux",
+    "Le bleu",
+    "Le brun",
+    "Aucun"
+   ],
+   "a": 2,
+   "ev": "cette fois c'est le brun",
+   "why": [
+    "They take turns: one each week.",
+    "That was last week.",
+    "\"Cette fois c'est le brun.\"",
+    "Julien asks him to put one out before 7 a.m."
+   ]
+  },
+  {
+   "id": "R10-002",
+   "lvl": "A2",
+   "kind": "avis",
+   "tag": "inference",
+   "text": "Vaccin contre la grippe\nLa pharmacie vaccine tous les mardis et jeudis, de 14 h à 18 h. Le vaccin est gratuit pour les personnes de 60 ans et plus, et pour les enfants de moins de 5 ans. Pour les autres, il coûte 20 $. Apportez votre carte d'assurance maladie et portez un vêtement à manches courtes. Après le vaccin, restez quinze minutes sur place.",
+   "q": "Une femme de 35 ans veut ce vaccin. Que doit-elle faire ?",
+   "ch": [
+    "Payer 20 $",
+    "Venir un lundi",
+    "Demander à son médecin",
+    "Repartir tout de suite après"
+   ],
+   "a": 0,
+   "ev": "Pour les autres, il coûte 20 $",
+   "why": [
+    "She is neither over 60 nor under 5, so it is not free for her.",
+    "They only do it on Tuesdays and Thursdays.",
+    "No doctor is needed.",
+    "She has to stay for fifteen minutes."
+   ]
+  },
+  {
+   "id": "R10-003",
+   "lvl": "A2",
+   "kind": "courriel",
+   "tag": "inference",
+   "text": "Bonjour Madame Thapa,\nMerci pour votre candidature. Nous aimerions vous rencontrer jeudi à 10 h pour le poste d'aide-cuisinière. L'entretien dure une demi-heure. Ensuite, vous visiterez la cuisine avec le chef. Notre restaurant ouvre à midi, alors passez par la porte de derrière. Si cette heure ne vous convient pas, appelez-moi avant mercredi.\nPaul Gendron",
+   "q": "Pourquoi doit-elle passer par la porte de derrière ?",
+   "ch": [
+    "La porte de devant est cassée.",
+    "Le chef travaille seulement le soir.",
+    "Elle va livrer des légumes.",
+    "Le restaurant est encore fermé à 10 h."
+   ],
+   "a": 3,
+   "ev": "Notre restaurant ouvre à midi",
+   "why": [
+    "Nothing is said about that.",
+    "She meets the chef that morning.",
+    "She comes for a job interview.",
+    "It opens at noon, and she comes at 10."
+   ]
+  },
+  {
+   "id": "R10-004",
+   "lvl": "A2",
+   "kind": "horaire",
+   "tag": "number",
+   "text": "Traversier de l'île\nDéparts du port : 8 h, 10 h, 14 h et 17 h. Départs de l'île : 9 h, 11 h, 15 h et 18 h. La traversée dure trente minutes. Le dimanche, il n'y a pas de départ à 8 h ni à 9 h. Avec une voiture, arrivez vingt minutes avant ; à pied, dix minutes suffisent. Les vélos voyagent gratuitement. Le bateau s'arrête de janvier à mars.",
+   "q": "Le dimanche, à quelle heure part le premier bateau du port ?",
+   "ch": [
+    "À 9 h",
+    "À 10 h",
+    "À 8 h",
+    "À 11 h"
+   ],
+   "a": 1,
+   "ev": "Le dimanche, il n'y a pas de départ à 8 h",
+   "why": [
+    "That one leaves from the island, and not on Sundays.",
+    "There is no departure at 8 on Sundays, so the next one is at 10.",
+    "Not on Sundays.",
+    "That one leaves from the island."
+   ]
+  },
+  {
+   "id": "R10-005",
+   "lvl": "A2",
+   "kind": "annonce",
+   "tag": "detail",
+   "text": "Canapé à donner\nJe déménage samedi, et mon canapé n'entre pas dans mon nouveau salon. Il est gris, confortable, et il a cinq ans. Un côté est un peu abîmé, parce que mon chat aime gratter. Il est gratuit, mais vous devez venir le chercher à deux personnes, avant vendredi soir. J'habite au deuxième étage, sans ascenseur.",
+   "q": "Pourquoi cette personne donne-t-elle son canapé ?",
+   "ch": [
+    "Son chat dort toujours dessus et perd ses poils.",
+    "Il est trop grand pour son nouveau logement.",
+    "Il est complètement cassé.",
+    "Elle n'aime pas la couleur."
+   ],
+   "a": 1,
+   "ev": "mon canapé n'entre pas dans mon nouveau salon",
+   "why": [
+    "The cat scratches it, nothing more is said.",
+    "\"N'entre pas\" means it does not fit in.",
+    "Only one side is a little damaged.",
+    "The colour is only described."
+   ]
+  },
+  {
+   "id": "R10-006",
+   "lvl": "A2",
+   "kind": "carte postale",
+   "tag": "detail",
+   "text": "Chers amis,\nNous voilà enfin aux Îles-de-la-Madeleine ! Hier, il y avait trop de vent pour la plage, alors nous avons visité une fromagerie. Aujourd'hui, il fait beau et les enfants jouent dans le sable depuis ce matin. Moi, je lis à l'ombre. Demain, nous ferons du kayak si la mer est calme. Nous rentrons dimanche, un peu trop tôt !\nBises, Fatima",
+   "q": "Qu'est-ce que la famille a fait hier ?",
+   "ch": [
+    "Elle a fait du kayak.",
+    "Elle est rentrée à la maison.",
+    "Elle est allée à la plage.",
+    "Elle a visité une fromagerie."
+   ],
+   "a": 3,
+   "ev": "nous avons visité une fromagerie",
+   "why": [
+    "That is the plan for tomorrow.",
+    "They go home on Sunday.",
+    "There was too much wind; the beach is today.",
+    "\"Hier… nous avons visité une fromagerie.\""
+   ]
+  },
+  {
+   "id": "R10-007",
+   "lvl": "A2",
+   "kind": "message",
+   "tag": "gist",
+   "text": "Bonjour Madame Côté,\nMa fille Anjali ne viendra pas à l'école aujourd'hui. Elle a de la fièvre depuis hier soir et elle tousse beaucoup. Nous allons chez le médecin cet après-midi. Demain, elle devait présenter son exposé sur les baleines. Est-ce qu'elle peut le faire la semaine prochaine ? Elle est triste, parce qu'elle a beaucoup travaillé.\nMerci, Sunil Karki",
+   "q": "Qu'est-ce que Sunil Karki demande ?",
+   "ch": [
+    "Une autre date pour l'exposé",
+    "Les devoirs de la semaine",
+    "Le nom d'un bon médecin",
+    "De l'aide pour préparer l'exposé sur les baleines"
+   ],
+   "a": 0,
+   "ev": "Est-ce qu'elle peut le faire la semaine prochaine ?",
+   "why": [
+    "\"Est-ce qu'elle peut le faire la semaine prochaine ?\"",
+    "Homework is not mentioned.",
+    "They already have an appointment this afternoon.",
+    "Anjali has already done the work."
+   ]
+  },
+  {
+   "id": "R10-008",
+   "lvl": "A2",
+   "kind": "avis",
+   "tag": "detail",
+   "text": "Objets trouvés\nVous avez perdu quelque chose dans le métro ? Attendez d'abord deux jours, puis remplissez le formulaire sur notre site. Si nous avons votre objet, nous vous envoyons un courriel. Vous venez ensuite le chercher à la station Berri, du lundi au vendredi, avec une pièce d'identité. Nous gardons les objets pendant trente jours. Après, nous les donnons à des associations.",
+   "q": "Que faut-il faire en premier ?",
+   "ch": [
+    "Aller à la station Berri",
+    "Téléphoner à une association",
+    "Attendre deux jours",
+    "Remplir le formulaire"
+   ],
+   "a": 2,
+   "ev": "Attendez d'abord deux jours",
+   "why": [
+    "Only after their e-mail.",
+    "Charities get the things after thirty days.",
+    "\"Attendez d'abord deux jours\": \"d'abord\" means first.",
+    "That comes second."
+   ]
+  },
+  {
+   "id": "R10-009",
+   "lvl": "A2",
+   "kind": "annonce",
+   "tag": "inference",
+   "text": "Souper du monde\nSamedi 14 mars, à 18 h, à la salle Saint-Paul. Chaque famille apporte un plat de son pays. Écrivez les ingrédients sur une petite carte, parce que certains invités ont des allergies. Nous avons déjà les boissons, les assiettes et les verres. L'entrée est gratuite, mais inscrivez-vous avant le 10 mars : il y a seulement cent places.",
+   "q": "Que faut-il apporter ?",
+   "ch": [
+    "Des assiettes et des verres",
+    "De l'argent pour l'entrée",
+    "Une boisson pour cent personnes",
+    "Un plat et une carte"
+   ],
+   "a": 3,
+   "ev": "Écrivez les ingrédients sur une petite carte",
+   "why": [
+    "They already have them.",
+    "Entry is free.",
+    "They have the drinks; 100 is the number of places.",
+    "A dish from your country, with its ingredients on a card."
+   ]
+  },
+  {
+   "id": "R10-010",
+   "lvl": "A2",
+   "kind": "étiquette",
+   "tag": "inference",
+   "text": "Crème solaire pour enfants\nMettez la crème trente minutes avant de sortir. Remettez-en toutes les deux heures, et aussi après chaque baignade. N'oubliez pas les oreilles et les pieds. S'il y a de la crème dans les yeux, lavez avec beaucoup d'eau. Ne pas utiliser pour les bébés de moins de six mois. À garder loin de la chaleur. À finir dans l'année.",
+   "q": "Quand faut-il remettre de la crème ?",
+   "ch": [
+    "Trente minutes après être sorti",
+    "Quand l'enfant sort de l'eau",
+    "Quand l'enfant a de la crème dans les yeux",
+    "Une seule fois, le matin"
+   ],
+   "a": 1,
+   "ev": "après chaque baignade",
+   "why": [
+    "It is thirty minutes before going out.",
+    "\"Après chaque baignade\": after every swim.",
+    "Then you wash the eyes with water.",
+    "Every two hours, not once."
+   ]
+  },
+  {
+   "id": "R10-011",
+   "lvl": "A2",
+   "kind": "courriel",
+   "tag": "detail",
+   "text": "Bonjour,\nUn technicien passera chez vous mardi, entre 13 h et 17 h, pour installer Internet. Un adulte doit être à la maison. Le technicien vous appellera trente minutes avant son arrivée. L'installation prend environ une heure. L'appareil est compris dans votre forfait : ne l'achetez pas. Pour changer la date, téléphonez avant lundi midi.\nLe service à la clientèle",
+   "q": "Comment saura-t-on que le technicien arrive bientôt ?",
+   "ch": [
+    "Il attend un appel du client.",
+    "Il arrive toujours à 13 h.",
+    "Il téléphone une demi-heure avant.",
+    "Il envoie un courriel lundi à midi."
+   ],
+   "a": 2,
+   "ev": "vous appellera trente minutes avant son arrivée",
+   "why": [
+    "The technician is the one who calls.",
+    "It can be any time between 1 and 5 p.m.",
+    "\"Trente minutes\" is \"une demi-heure\".",
+    "Monday noon is the limit for changing the date."
+   ]
+  },
+  {
+   "id": "R10-012",
+   "lvl": "A2",
+   "kind": "publicité",
+   "tag": "number",
+   "text": "Je déneige votre entrée !\nJ'ai 17 ans et j'habite le quartier. Je viens avant l'école, de 6 h à 7 h 30, ou après 16 h. La fin de semaine, je suis libre toute la journée. C'est 15 $ pour une petite entrée et 25 $ pour une grande. L'escalier est compris dans le prix. J'ai ma pelle, mais pas de machine. Appelez-moi ! Zoé",
+   "q": "Combien coûtent une grande entrée et l'escalier ?",
+   "ch": [
+    "25 $",
+    "40 $",
+    "15 $",
+    "30 $"
+   ],
+   "a": 0,
+   "ev": "L'escalier est compris dans le prix",
+   "why": [
+    "The stairs are included: \"compris dans le prix\".",
+    "You don't add the two prices.",
+    "That is a small driveway.",
+    "This price is not in the text."
+   ]
+  },
+  {
+   "id": "R10-013",
+   "lvl": "A2",
+   "kind": "message",
+   "tag": "gist",
+   "text": "Bonjour les voisins,\nSamedi soir, nous fêtons les 40 ans de mon mari. Il y aura une vingtaine de personnes et de la musique. Nous l'arrêterons à 23 h. Si elle est trop forte avant, sonnez à la porte 6 ou envoyez-moi un texto. Et si vous aimez le gâteau, venez vers 20 h : il y en aura assez pour tout l'immeuble !\nMerci de votre patience, Leïla",
+   "q": "Pourquoi Leïla écrit-elle à ses voisins ?",
+   "ch": [
+    "La musique des voisins est trop forte.",
+    "Elle vend des gâteaux dans l'immeuble.",
+    "Il y aura du bruit samedi.",
+    "Elle cherche vingt chaises."
+   ],
+   "a": 2,
+   "ev": "Il y aura une vingtaine de personnes et de la musique",
+   "why": [
+    "It is her own music.",
+    "The cake is free, for everybody.",
+    "She warns them about the party and the music.",
+    "Twenty is the number of guests."
+   ]
+  },
+  {
+   "id": "R10-014",
+   "lvl": "A2",
+   "kind": "panneau",
+   "tag": "inference",
+   "text": "Bureau des permis de conduire\nPrenez un numéro à l'entrée et asseyez-vous. Vous avez un rendez-vous ? Ne prenez pas de numéro, allez directement au guichet 5. Pour la photo, c'est le guichet 2. Nous acceptons les cartes, mais pas l'argent comptant. Le vendredi après-midi, il y a beaucoup de monde. Venez plutôt le mardi ou le mercredi matin.",
+   "q": "Vous avez rendez-vous à 10 h. Que faites-vous ?",
+   "ch": [
+    "Je vais au guichet 5.",
+    "Je reviens mercredi matin.",
+    "Je prends un numéro.",
+    "Je m'assieds et j'attends mon numéro."
+   ],
+   "a": 0,
+   "ev": "allez directement au guichet 5",
+   "why": [
+    "With an appointment you go straight to counter 5.",
+    "That is advice for people who can choose the day.",
+    "Only people without an appointment do that.",
+    "You have no number."
+   ]
+  },
+  {
+   "id": "R10-015",
+   "lvl": "A2",
+   "kind": "courriel",
+   "tag": "detail",
+   "text": "Bonjour Bina,\nVous êtes inscrite au cours de français du soir, niveau 2. Le cours commence le lundi 12 janvier à 18 h 30. Il a lieu le lundi et le jeudi, jusqu'au 26 mars. Achetez le livre avant le premier cours : la librairie en face de l'école le vend. Le premier soir, il y aura un petit test, mais il ne compte pas.\nL'École du Pont",
+   "q": "Que se passe-t-il le 12 janvier ?",
+   "ch": [
+    "Le cours de niveau 1 commence.",
+    "Le cours se termine.",
+    "L'école donne le livre.",
+    "Les étudiants font un petit test."
+   ],
+   "a": 3,
+   "ev": "Le premier soir, il y aura un petit test",
+   "why": [
+    "Bina is in level 2.",
+    "It ends on March 26.",
+    "You buy it yourself, before that day.",
+    "\"Le premier soir, il y aura un petit test.\""
+   ]
+  },
+  {
+   "id": "R10-016",
+   "lvl": "A2",
+   "kind": "affiche",
+   "tag": "inference",
+   "text": "Marche guidée dans le vieux port\nRendez-vous samedi à 10 h devant la fontaine. La marche dure deux heures et se termine au marché. Portez de bonnes chaussures, car il y a beaucoup d'escaliers. Les chiens en laisse sont les bienvenus. S'il pleut, nous marchons quand même. En cas d'orage, la visite aura lieu dimanche. Prix : 10 $, gratuit pour les moins de 12 ans.",
+   "q": "Il pleut samedi matin, sans orage. Que se passe-t-il ?",
+   "ch": [
+    "On va directement au marché.",
+    "On marche samedi.",
+    "On marche dimanche.",
+    "La visite devient gratuite pour tout le monde."
+   ],
+   "a": 1,
+   "ev": "S'il pleut, nous marchons quand même",
+   "why": [
+    "The market is only the end of the walk.",
+    "\"Quand même\" means anyway.",
+    "Only in case of a thunderstorm.",
+    "It is only free for under 12s."
+   ]
+  },
+  {
+   "id": "R10-017",
+   "lvl": "B1",
+   "kind": "article",
+   "tag": "inference",
+   "text": "Un frigo sur le trottoir\nDevant l'église de la rue Fleury, un réfrigérateur fonctionne jour et nuit. Chacun peut y déposer de la nourriture, et chacun peut se servir, sans donner son nom. L'idée vient de deux étudiantes, fatiguées de voir les restaurants jeter de bons repas. Au début, certains voisins avaient peur des odeurs et des rats. Aujourd'hui, ce sont eux qui nettoient le frigo, à tour de rôle. La règle est simple : on n'y met ni viande crue ni alcool. Chaque semaine, environ deux cents repas trouvent ainsi quelqu'un pour les manger.",
+   "q": "Qu'est-ce qui a changé chez certains voisins ?",
+   "ch": [
+    "Ils aidaient, et maintenant ils se plaignent.",
+    "Ils avaient peur, et maintenant ils aident.",
+    "Ils ne jettent plus la nourriture de leur restaurant.",
+    "Ils donnent maintenant leur nom."
+   ],
+   "a": 1,
+   "ev": "ce sont eux qui nettoient le frigo",
+   "why": [
+    "It is the other way round.",
+    "The same people who were afraid now clean the fridge.",
+    "The restaurants are not the neighbours.",
+    "Nobody has to give a name."
+   ]
+  },
+  {
+   "id": "R10-018",
+   "lvl": "B1",
+   "kind": "courriel",
+   "tag": "gist",
+   "text": "Objet : ma réservation du 3 juillet\nBonjour,\nJ'ai réservé une chambre pour deux nuits, du 3 au 5 juillet, et j'ai déjà versé la moitié du prix. Malheureusement, ma mère vient d'être opérée et je dois rester près d'elle. Je ne vous demande pas de me rendre l'argent, car vos conditions sont claires : à moins de dix jours de l'arrivée, rien n'est remboursé. Par contre, serait-il possible d'utiliser cette somme pour un séjour en septembre ? N'importe quelle fin de semaine me conviendrait. Je peux vous envoyer une lettre de l'hôpital si c'est nécessaire.\nAvec mes remerciements,\nHélène Morin",
+   "q": "Que souhaite Hélène Morin ?",
+   "ch": [
+    "Payer la deuxième moitié du prix en septembre",
+    "Être remboursée",
+    "Rester une nuit de plus en juillet",
+    "Venir plus tard, avec l'argent déjà payé"
+   ],
+   "a": 3,
+   "ev": "utiliser cette somme pour un séjour en septembre",
+   "why": [
+    "She asks to use the first half, not to pay the rest.",
+    "She says that she is not asking for that.",
+    "She cannot come in July at all.",
+    "She wants to use \"cette somme\" for a stay in September."
+   ]
+  },
+  {
+   "id": "R10-019",
+   "lvl": "B1",
+   "kind": "témoignage",
+   "tag": "inference",
+   "text": "Pendant quinze ans, j'ai été comptable. J'aimais les chiffres, mais je passais mes journées seul devant un écran. À quarante ans, j'ai suivi une formation de boulanger. Ma femme m'a soutenu, même si notre revenu a baissé d'un tiers. Maintenant, je me lève à trois heures du matin. C'est dur, surtout en hiver. Mais quand les clients entrent et disent que ça sent bon, je sais pourquoi je le fais. Mes amis me demandent souvent si mon ancien salaire me manque. Je leur réponds que je dors moins, mais mieux.",
+   "q": "Que pense cet homme de son nouveau métier ?",
+   "ch": [
+    "Il est content de son choix.",
+    "Il voudrait redevenir comptable.",
+    "Il trouve ses horaires faciles.",
+    "Il gagne enfin plus d'argent qu'avant."
+   ],
+   "a": 0,
+   "ev": "je dors moins, mais mieux",
+   "why": [
+    "\"Je dors moins, mais mieux\": it is hard, but he does not regret it.",
+    "He does not miss his old job.",
+    "\"C'est dur, surtout en hiver.\"",
+    "The income went down by a third."
+   ]
+  },
+  {
+   "id": "R10-020",
+   "lvl": "B1",
+   "kind": "règlement",
+   "tag": "detail",
+   "text": "Voyager en train avec un animal\nLes petits chiens et les chats voyagent gratuitement, à condition de rester dans une cage fermée, sous le siège. Un seul animal est accepté par passager. Les grands chiens paient la moitié d'un billet, doivent rester en laisse et ne sont pas admis dans le wagon-restaurant. Les chiens d'assistance voyagent sans frais dans toutes les voitures. Réservez au moins quarante-huit heures à l'avance : il n'y a que quatre places pour les animaux par train. Si votre animal dérange les autres passagers, le personnel peut vous demander de changer de voiture.",
+   "q": "Quel animal peut aller dans le wagon-restaurant ?",
+   "ch": [
+    "Un grand chien qui a un billet",
+    "Tous les chiens calmes",
+    "Un chien d'assistance",
+    "Un grand chien en laisse"
+   ],
+   "a": 2,
+   "ev": "Les chiens d'assistance voyagent sans frais dans toutes les voitures",
+   "why": [
+    "Even with a ticket, large dogs are not allowed there.",
+    "Being calm does not change the rule.",
+    "They may go into all the cars.",
+    "Large dogs are not allowed there."
+   ]
+  },
+  {
+   "id": "R10-021",
+   "lvl": "B1",
+   "kind": "lettre",
+   "tag": "detail",
+   "text": "Madame Pelletier,\nDepuis le 2 novembre, le chauffage de mon appartement ne fonctionne plus bien. Il fait 16 degrés dans la chambre de mon fils, qui a deux ans. Je vous ai téléphoné trois fois et j'ai laissé des messages. Votre employé est passé une fois, mais il n'avait pas la bonne pièce, et il n'est jamais revenu. J'ai donc acheté un petit radiateur électrique, et ma facture va augmenter. Je vous demande de faire réparer le chauffage avant vendredi. Sinon, je m'adresserai au tribunal du logement. Je joins des photos du thermomètre.\nRajesh Gurung",
+   "q": "Pourquoi le chauffage n'est-il pas encore réparé ?",
+   "ch": [
+    "Le radiateur électrique suffit.",
+    "Le locataire n'a pas prévenu la propriétaire.",
+    "Le tribunal n'a pas encore donné sa réponse.",
+    "L'employé n'est pas revenu avec la pièce."
+   ],
+   "a": 3,
+   "ev": "il n'avait pas la bonne pièce, et il n'est jamais revenu",
+   "why": [
+    "It is only a temporary solution, and it costs money.",
+    "He phoned three times.",
+    "He has not asked the tribunal yet.",
+    "The employee came once without the right part and never returned."
+   ]
+  },
+  {
+   "id": "R10-022",
+   "lvl": "B1",
+   "kind": "publicité",
+   "tag": "inference",
+   "text": "Les paniers de la ferme Gagnon\nDe juin à octobre, recevez chaque semaine des légumes cueillis le matin même. Vous choisissez la taille : petit panier à 22 $, grand panier à 35 $. Vous ne choisissez pas les légumes, c'est la saison qui décide ! Mais si vous n'aimez pas quelque chose, laissez-le dans la boîte d'échange et prenez autre chose. Vous partez en vacances ? Prévenez-nous une semaine avant, et vous recevrez un panier de plus à votre retour. Nous sommes au parc tous les mercredis, de 16 h à 19 h. Le paiement se fait chaque mois.",
+   "q": "Un client n'aime pas les betteraves. Que peut-il faire ?",
+   "ch": [
+    "Demander un panier plus petit",
+    "Les échanger au parc",
+    "Choisir ses légumes avant l'été",
+    "Prévenir la ferme une semaine avant"
+   ],
+   "a": 1,
+   "ev": "laissez-le dans la boîte d'échange et prenez autre chose",
+   "why": [
+    "A small basket can have beets, too.",
+    "There is an exchange box where the baskets are given out.",
+    "\"Vous ne choisissez pas les légumes.\"",
+    "That is for people who go on vacation."
+   ]
+  },
+  {
+   "id": "R10-023",
+   "lvl": "B1",
+   "kind": "forum",
+   "tag": "detail",
+   "text": "Premier hiver au volant\nBonjour ! J'ai mon permis depuis deux mois et la neige arrive. J'ai peur de glisser. Avez-vous des conseils ? Nour\nRéponse de Gilles : Change tes pneus maintenant, pas en décembre, car tous les garages seront pleins. Ensuite, va t'exercer dans un grand stationnement vide, un dimanche matin. Freine fort, pour sentir comment la voiture réagit. C'est comme ça que ma fille a appris. Et surtout, roule lentement et laisse beaucoup de place devant toi. Si la route est vraiment mauvaise, prends l'autobus : ce n'est pas une honte.",
+   "q": "D'après Gilles, que faut-il faire en premier ?",
+   "ch": [
+    "S'exercer dans un stationnement",
+    "Prendre l'autobus tout l'hiver",
+    "Changer les pneus",
+    "Demander de l'aide à sa fille"
+   ],
+   "a": 2,
+   "ev": "Change tes pneus maintenant",
+   "why": [
+    "That comes second: \"ensuite\".",
+    "Only when the road is really bad.",
+    "\"Change tes pneus maintenant\", and only then (\"ensuite\") practise.",
+    "The daughter is only an example."
+   ]
+  },
+  {
+   "id": "R10-024",
+   "lvl": "B1",
+   "kind": "avis",
+   "tag": "inference",
+   "text": "Faites bouillir votre eau\nÀ cause d'un tuyau cassé, l'eau du robinet n'est pas bonne à boire dans les rues situées au nord de la voie ferrée. Faites-la bouillir pendant une minute avant de la boire, de vous brosser les dents ou de laver des fruits. Vous pouvez prendre une douche et faire la lessive normalement, mais les jeunes enfants ne doivent pas avaler l'eau du bain. De l'eau en bouteille est distribuée à l'aréna, de 9 h à 20 h ; apportez une preuve d'adresse. La ville vous préviendra quand tout sera redevenu normal.",
+   "q": "Pour quoi peut-on utiliser l'eau du robinet sans la faire bouillir ?",
+   "ch": [
+    "Pour laver des vêtements",
+    "Pour se brosser les dents",
+    "Pour laver des pommes",
+    "Pour préparer du jus avec des glaçons"
+   ],
+   "a": 0,
+   "ev": "faire la lessive normalement",
+   "why": [
+    "\"Faire la lessive\" is to wash clothes.",
+    "It has to be boiled for that.",
+    "Fruit needs boiled water.",
+    "You would drink it."
+   ]
+  },
+  {
+   "id": "R10-025",
+   "lvl": "B1",
+   "kind": "article",
+   "tag": "detail",
+   "text": "Un toit, deux générations\nMadeleine a 81 ans et une grande maison. Kevin a 20 ans et très peu d'argent. Depuis septembre, ils vivent ensemble grâce à une association. Kevin ne paie que 200 $ par mois. En échange, il est là le soir, il enlève la neige et il soupe avec elle trois fois par semaine. Ce n'est pas un infirmier : il ne s'occupe ni des médicaments ni des soins. L'association leur téléphone chaque mois pour savoir si tout va bien. « Au début, je voulais seulement économiser, dit Kevin. Maintenant, elle me bat aux cartes, et j'ai une raison de rentrer. »",
+   "q": "Qu'est-ce que Kevin ne fait pas ?",
+   "ch": [
+    "Souper avec Madeleine",
+    "Enlever la neige",
+    "Donner des médicaments",
+    "Payer quelque chose pour sa chambre"
+   ],
+   "a": 2,
+   "ev": "il ne s'occupe ni des médicaments ni des soins",
+   "why": [
+    "He does so three times a week.",
+    "That is part of the exchange.",
+    "\"Il ne s'occupe ni des médicaments ni des soins.\"",
+    "He pays $200 a month."
+   ]
+  },
+  {
+   "id": "R10-026",
+   "lvl": "B1",
+   "kind": "courriel",
+   "tag": "detail",
+   "text": "Bonjour à toute l'équipe,\nÀ partir du 1er mars, les horaires ne seront plus affichés dans la salle de pause. Vous les trouverez dans l'application, deux semaines à l'avance au lieu d'une. Vous pourrez aussi y demander un congé et échanger une journée avec un collègue, mais je devrai toujours accepter l'échange. Ceux qui n'ont pas de téléphone intelligent peuvent utiliser l'ordinateur près de mon bureau. Hassan montrera comment ça marche lundi à 14 h et mardi à 9 h : venez quand vous voulez. D'ici là, rien ne change.\nCarole",
+   "q": "Quel est l'avantage du nouveau système ?",
+   "ch": [
+    "On connaît ses horaires plus tôt.",
+    "On peut travailler moins d'heures par semaine.",
+    "On reçoit un téléphone intelligent.",
+    "On échange ses journées sans l'accord de Carole."
+   ],
+   "a": 0,
+   "ev": "deux semaines à l'avance au lieu d'une",
+   "why": [
+    "Two weeks in advance, \"au lieu d'une\": instead of one.",
+    "Nothing is said about that.",
+    "Those who have none use the computer.",
+    "She still has to accept each swap."
+   ]
+  },
+  {
+   "id": "R10-027",
+   "lvl": "B1",
+   "kind": "témoignage",
+   "tag": "detail",
+   "text": "Au téléphone, en français, j'avais très peur. En personne, je voyais les visages et les mains, et je comprenais. Au téléphone, il n'y avait que des mots, trop rapides. Alors j'ai préparé un petit cahier. Avant chaque appel, j'écrivais deux phrases : qui je suis et ce que je veux. Et une troisième, pour me sauver : « Pouvez-vous répéter plus lentement, s'il vous plaît ? » Les gens étaient presque toujours gentils. Au bout de trois mois, j'ai appelé l'école de mon fils sans ouvrir le cahier. Je l'ai remarqué seulement après avoir raccroché.",
+   "q": "Qu'est-ce que cette personne a remarqué après l'appel à l'école ?",
+   "ch": [
+    "Son cahier était perdu.",
+    "L'école n'avait rien compris.",
+    "La personne de l'école parlait trop vite.",
+    "Son cahier n'avait pas servi."
+   ],
+   "a": 3,
+   "ev": "sans ouvrir le cahier",
+   "why": [
+    "It was only closed.",
+    "Nothing like that is said.",
+    "That was the problem in the beginning.",
+    "The call was made \"sans ouvrir le cahier\"."
+   ]
+  },
+  {
+   "id": "R10-028",
+   "lvl": "B1",
+   "kind": "annonce",
+   "tag": "inference",
+   "text": "Lire avec un enfant, une heure par semaine\nL'école du Ruisseau cherche des bénévoles pour le jeudi après-midi. Vous vous asseyez avec un élève de sept ou huit ans qui a du mal à lire. Il choisit le livre, il lit à voix haute, et vous l'aidez quand il bloque. Vous n'avez pas besoin d'un français parfait : beaucoup d'enfants apprennent aussi cette langue, et votre accent leur montre que c'est normal. Par contre, un enfant est très déçu quand personne ne vient. C'est pourquoi nous vous demandons d'être présent chaque semaine, de janvier à juin. L'école paie la vérification de police.",
+   "q": "Qu'est-ce qui est le plus important pour l'école ?",
+   "ch": [
+    "Avoir déjà travaillé dans une école",
+    "Venir régulièrement",
+    "Parler sans accent",
+    "Choisir de bons livres"
+   ],
+   "a": 1,
+   "ev": "nous vous demandons d'être présent chaque semaine",
+   "why": [
+    "Experience is not mentioned.",
+    "\"Être présent chaque semaine\", because a child is disappointed otherwise.",
+    "An accent is even useful, says the text.",
+    "The child chooses the book."
+   ]
+  },
+  {
+   "id": "R10-029",
+   "lvl": "B1",
+   "kind": "article",
+   "tag": "inference",
+   "text": "Une ordonnance pour le parc\nCertains médecins canadiens n'écrivent pas seulement le nom d'un médicament sur leurs ordonnances. Ils y notent aussi : deux heures dans la nature, chaque semaine. Les personnes qui passent ce temps dehors disent qu'elles dorment mieux et qu'elles sont moins stressées. Il n'est pas nécessaire de courir ni même de marcher vite : s'asseoir sous un arbre compte aussi, si l'on reste au moins vingt minutes. « Quand je leur donne ce conseil, mes patients sourient et l'oublient, raconte une médecin de Halifax. Quand je l'écris sur l'ordonnance, ils le font. »",
+   "q": "D'après la médecin de Halifax, pourquoi les patients suivent-ils ce conseil ?",
+   "ch": [
+    "Parce qu'ils ont peur des médicaments",
+    "Parce qu'il est écrit",
+    "Parce que c'est gratuit",
+    "Parce qu'ils aiment courir"
+   ],
+   "a": 1,
+   "ev": "Quand je l'écris sur l'ordonnance, ils le font",
+   "why": [
+    "Nothing is said about fear.",
+    "Only said, they forget it; written on the prescription, they do it.",
+    "The price is not mentioned.",
+    "Nobody has to run."
+   ]
+  },
+  {
+   "id": "R10-030",
+   "lvl": "B1",
+   "kind": "règlement",
+   "tag": "inference",
+   "text": "Vendre au marché aux puces : les règles\nUne place mesure trois mètres sur trois et coûte 15 $. Vous pouvez vous installer dès 6 h 30, et tout doit être prêt à 8 h. Après cette heure, aucune voiture ne peut rester sur la place : garez-vous derrière l'école. Vous pouvez vendre des objets d'occasion et ce que vous avez fabriqué vous-même. La nourriture et les boissons sont interdites, sauf pour les vendeurs qui ont un permis de la ville. À 16 h, vous remportez tout ce que vous n'avez pas vendu. Les personnes qui laissent des objets ne pourront pas revenir le mois suivant.",
+   "q": "Que peut vendre une personne qui n'a pas de permis ?",
+   "ch": [
+    "Des gâteaux faits à la maison",
+    "Rien du tout",
+    "Du jus de pomme de son jardin",
+    "Des foulards tricotés à la maison"
+   ],
+   "a": 3,
+   "ev": "ce que vous avez fabriqué vous-même",
+   "why": [
+    "Food needs a permit.",
+    "Second-hand things and handmade things are allowed.",
+    "Drinks need a permit, too.",
+    "Things that you have made yourself are allowed."
+   ]
+  },
+  {
+   "id": "R10-031",
+   "lvl": "B1",
+   "kind": "lettre",
+   "tag": "gist",
+   "text": "Madame la directrice,\nOn vous écrit sûrement plus souvent pour se plaindre que pour remercier. Moi, je voudrais vous parler de Martine, qui travaille à l'accueil de l'hôpital. Mardi dernier, je suis arrivé avec mon père, qui ne parle que népalais. J'étais perdu dans les couloirs et j'avais peur d'être en retard. Martine a quitté son bureau pour nous accompagner jusqu'au bon étage. Puis elle a écrit les étapes suivantes sur une feuille, en mots très simples. Elle dirait sans doute que ce n'est rien. Pour nous, cette feuille a changé toute la journée.\nDipesh Rai",
+   "q": "Pourquoi Dipesh Rai écrit-il à la directrice ?",
+   "ch": [
+    "Pour dire du bien de Martine",
+    "Pour se plaindre des couloirs",
+    "Pour demander une traduction en népalais",
+    "Pour excuser le retard de son père"
+   ],
+   "a": 0,
+   "ev": "je voudrais vous parler de Martine",
+   "why": [
+    "He thanks her for walking with them and for the sheet.",
+    "He was lost, but that is not why he writes.",
+    "He does not ask for anything.",
+    "He was afraid of being late, nothing more."
+   ]
+  },
+  {
+   "id": "R10-032",
+   "lvl": "B1",
+   "kind": "courriel",
+   "tag": "detail",
+   "text": "Bonjour Monsieur Shrestha,\nMerci d'être venu nous rencontrer la semaine dernière. Votre expérience nous a plu, et l'équipe a beaucoup aimé vos réponses. Pour ce poste, nous avons finalement choisi une personne qui parle espagnol, car la moitié de nos clients viennent du Mexique. Cependant, un autre poste s'ouvrira en avril dans notre entrepôt, avec un travail semblable et le même salaire. Si cela vous intéresse, vous n'avez pas besoin de refaire une demande : répondez simplement à ce message avant le 20 mars, et nous garderons votre dossier.\nCordialement,\nAnnie Lemieux",
+   "q": "M. Shrestha veut l'autre poste. Que doit-il faire ?",
+   "ch": [
+    "Attendre un appel de l'entrepôt",
+    "Refaire une demande en avril",
+    "Écrire à Annie Lemieux",
+    "Apprendre l'espagnol"
+   ],
+   "a": 2,
+   "ev": "répondez simplement à ce message avant le 20 mars",
+   "why": [
+    "He has to answer before March 20.",
+    "He does not need to apply again.",
+    "\"Répondez simplement à ce message.\"",
+    "That was for the first job."
+   ]
+  },
+  {
+   "id": "R10-033",
+   "lvl": "B1",
+   "kind": "article",
+   "tag": "detail",
+   "text": "Une cuisine pour commencer\nOuvrir un restaurant coûte cher, et beaucoup de bons cuisiniers n'essaient jamais. À Longueuil, une ancienne usine loue maintenant des cuisines à l'heure. On y trouve des fours, des réfrigérateurs et même un conseiller qui explique les règles d'hygiène. Samira y prépare ses sauces deux matins par semaine et les vend au marché. « Chez moi, je n'avais pas le droit de cuisiner pour vendre, explique-t-elle. Ici, la cuisine est contrôlée, donc c'est possible. » En deux ans, trente petites entreprises sont nées ainsi. Quatre ont fermé, mais elles ont perdu beaucoup moins d'argent qu'un restaurant.",
+   "q": "Pourquoi Samira loue-t-elle une cuisine ?",
+   "ch": [
+    "Parce que son four est trop petit",
+    "Parce qu'elle a dû fermer son restaurant au marché",
+    "Pour suivre un cours de cuisine",
+    "Pour avoir le droit de vendre ses sauces"
+   ],
+   "a": 3,
+   "ev": "je n'avais pas le droit de cuisiner pour vendre",
+   "why": [
+    "She does not talk about her oven.",
+    "She never had a restaurant.",
+    "The adviser explains hygiene; it is not a class.",
+    "At home it was not allowed, because the kitchen was not inspected."
+   ]
+  },
+  {
+   "id": "R10-034",
+   "lvl": "B1",
+   "kind": "publicité",
+   "tag": "detail",
+   "text": "La carte Famille : sortez plus, payez moins\nAvec la carte Famille, les enfants de moins de 14 ans voyagent gratuitement en autobus toute la fin de semaine, si un adulte paie son billet. Un adulte peut emmener jusqu'à cinq enfants, et pas seulement les siens : pensez aux cousins et aux amis ! La carte est gratuite. Demandez-la dans une station avec une pièce d'identité et la date de naissance des enfants. Pendant les vacances scolaires, elle est valable tous les jours. Elle ne fonctionne pas dans l'autobus de l'aéroport, qui garde son propre prix.",
+   "q": "Quand peut-on utiliser cette carte un mercredi ?",
+   "ch": [
+    "Toute l'année",
+    "Pendant les vacances scolaires",
+    "Quand on emmène plus de cinq enfants à l'école",
+    "Jamais"
+   ],
+   "a": 1,
+   "ev": "Pendant les vacances scolaires, elle est valable tous les jours",
+   "why": [
+    "In normal weeks only on weekends.",
+    "Then it is valid every day, not only on weekends.",
+    "Five is the highest number.",
+    "In the school holidays it works on every day."
+   ]
+  },
+  {
+   "id": "R10-035",
+   "lvl": "B1",
+   "kind": "forum",
+   "tag": "inference",
+   "text": "Des colis disparaissent\nBonsoir, deux de mes colis ont disparu devant ma porte ce mois-ci. Que faites-vous ? Émilie\nRéponse de Bao : J'avais le même problème. J'ai d'abord acheté une caméra, mais elle ne m'a montré que des gens avec une capuche. Ce qui marche, c'est de faire livrer au dépanneur : ils gardent le colis cinq jours, et je passe après le travail.\nRéponse de Louise : Moi, j'ai demandé à ma voisine, qui est à la retraite. Elle est presque toujours là, et je lui fais des biscuits. Depuis, plus rien ne disparaît, et nous sommes devenues amies.",
+   "q": "Qu'est-ce que Bao pense de la caméra ?",
+   "ch": [
+    "Elle coûte trop cher.",
+    "Elle a fait peur aux voleurs.",
+    "Elle n'a servi à rien.",
+    "Elle est très utile chez une personne retraitée."
+   ],
+   "a": 2,
+   "ev": "elle ne m'a montré que des gens avec une capuche",
+   "why": [
+    "The price is not mentioned.",
+    "The parcels still disappeared.",
+    "It only showed people with a hood, so nobody could be recognized.",
+    "The retired person is Louise's neighbour, with no camera."
+   ]
+  },
+  {
+   "id": "R10-036",
+   "lvl": "B1",
+   "kind": "avis",
+   "tag": "inference",
+   "text": "La ligne 12 change de trajet\nÀ partir du lundi 4 mai, l'autobus 12 ne passera plus par le centre commercial. Il suivra le boulevard Laurier et ira jusqu'au nouvel hôpital. Pour le centre commercial, prenez la ligne 30, qui passera toutes les dix minutes au lieu de toutes les vingt minutes. Le matin, le premier autobus 12 partira à 5 h 15, une demi-heure plus tôt, pour que le personnel arrive à temps à l'hôpital. Le prix ne change pas. Pendant la première semaine, des employés seront présents aux arrêts pour répondre à vos questions.",
+   "q": "Pour qui le premier autobus partira-t-il plus tôt ?",
+   "ch": [
+    "Pour les employés de l'hôpital",
+    "Pour les malades qui ont un rendez-vous",
+    "Pour les clients du centre commercial",
+    "Pour les personnes qui ont des questions"
+   ],
+   "a": 0,
+   "ev": "pour que le personnel arrive à temps à l'hôpital",
+   "why": [
+    "\"Le personnel\" means the people who work there.",
+    "The text speaks of the staff.",
+    "Bus 12 no longer goes there.",
+    "They find employees at the stops."
+   ]
+  },
+  {
+   "id": "R10-037",
+   "lvl": "B1",
+   "kind": "témoignage",
+   "tag": "inference",
+   "text": "Il y a un an, j'ai vendu ma voiture. Elle me coûtait près de 700 $ par mois, avec l'assurance, l'essence et le stationnement. Maintenant, je vais au travail à vélo d'avril à novembre, et en métro le reste du temps. Pour les grosses courses ou les visites chez mes parents, je loue une voiture, environ deux fois par mois. J'avoue que les matins de pluie, je me pose des questions. Et il faut tout prévoir, ce qui m'énerve parfois. Mais j'ai enfin payé mes dettes, et je connais maintenant le nom de mes voisins.",
+   "q": "Quel est, pour cette personne, un inconvénient de la vie sans voiture ?",
+   "ch": [
+    "On ne voit plus ses parents.",
+    "On ne connaît personne dans le quartier.",
+    "Il faut tout organiser à l'avance.",
+    "Le métro coûte plus cher que la voiture."
+   ],
+   "a": 2,
+   "ev": "il faut tout prévoir, ce qui m'énerve parfois",
+   "why": [
+    "A rented car makes the visits possible.",
+    "It is the opposite: the neighbours have names now.",
+    "\"Il faut tout prévoir, ce qui m'énerve parfois.\"",
+    "The car was very expensive."
+   ]
+  },
+  {
+   "id": "R10-038",
+   "lvl": "B1",
+   "kind": "article",
+   "tag": "inference",
+   "text": "Une histoire, deux langues\nChaque samedi matin, une bibliothèque de Brossard raconte des histoires en français et dans une autre langue. Un parent lit une page dans sa langue, puis un bibliothécaire lit la même page en français. Les enfants répondent comme ils veulent. « Avant, certains avaient honte de parler la langue de la maison devant les autres, dit la responsable. Maintenant, ils corrigent ma prononciation. » La bibliothèque pensait attirer surtout des familles arrivées depuis peu. En réalité, la moitié des parents sont nés ici et viennent par curiosité. Au printemps, les enfants écriront leurs propres histoires.",
+   "q": "Qu'est-ce que la bibliothèque n'avait pas prévu ?",
+   "ch": [
+    "Beaucoup de parents nés ici viennent aussi.",
+    "Les enfants ont honte de leur langue.",
+    "Peu de familles viennent le samedi matin.",
+    "Les enfants refusent de parler français."
+   ],
+   "a": 0,
+   "ev": "En réalité, la moitié des parents sont nés ici",
+   "why": [
+    "It expected mostly newcomers; \"en réalité\" shows the surprise.",
+    "That was before.",
+    "Nothing like that is said.",
+    "They answer as they like."
+   ]
+  },
+  {
+   "id": "R10-039",
+   "lvl": "B1",
+   "kind": "avis",
+   "tag": "detail",
+   "text": "Panne d'électricité : que faire ?\nRegardez d'abord chez vos voisins. S'ils ont de la lumière, le problème vient sans doute de chez vous : vérifiez votre panneau électrique. S'ils n'en ont pas, ne nous appelez pas, nous sommes déjà au courant. Gardez le réfrigérateur fermé : les aliments y restent froids environ quatre heures. N'utilisez jamais un barbecue à l'intérieur, car sa fumée est dangereuse. Éteignez vos appareils, mais laissez une lampe allumée. Ainsi, vous saurez tout de suite quand le courant reviendra. Et prenez des nouvelles des voisins âgés, surtout s'il fait froid.",
+   "q": "Tout le quartier est dans le noir. Que faut-il faire ?",
+   "ch": [
+    "Ouvrir le réfrigérateur pour sortir les aliments",
+    "Appeler la compagnie d'électricité",
+    "Vérifier son panneau électrique",
+    "Attendre sans téléphoner"
+   ],
+   "a": 3,
+   "ev": "ne nous appelez pas, nous sommes déjà au courant",
+   "why": [
+    "It has to stay closed.",
+    "\"Ne nous appelez pas.\"",
+    "Only if the neighbours have light.",
+    "If the neighbours have no light either, the company already knows."
+   ]
+  },
+  {
+   "id": "R10-040",
+   "lvl": "B1",
+   "kind": "article",
+   "tag": "detail",
+   "text": "Le village qui éteint ses lampes\nÀ Saint-Adrien, les lampes de la rue s'éteignent maintenant à 23 h. Au début, c'était pour économiser, et la facture d'électricité a baissé de 40 %. Plusieurs habitants avaient peur des vols. Un an plus tard, la police n'en a pas compté plus qu'avant. Par contre, quelque chose d'inattendu est arrivé : des visiteurs viennent de loin pour regarder les étoiles. L'auberge est pleine en août, et un jeune du village organise des sorties avec un télescope. Le maire sourit : « Nous voulions dépenser moins. Nous ne pensions pas gagner de l'argent avec le noir. »",
+   "q": "Quel résultat n'était pas prévu ?",
+   "ch": [
+    "La fermeture de l'auberge en août",
+    "L'arrivée de touristes",
+    "L'augmentation des vols",
+    "La baisse de la facture"
+   ],
+   "a": 1,
+   "ev": "des visiteurs viennent de loin pour regarder les étoiles",
+   "why": [
+    "The inn is full in August.",
+    "\"Quelque chose d'inattendu\": visitors come to see the stars.",
+    "There were no more thefts than before.",
+    "That was the goal."
+   ]
+  }
+ ]
+}

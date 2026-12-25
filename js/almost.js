@@ -1,11 +1,11 @@
 // Words you almost know (data/v2/almost.json, source tools/almost-src.txt): English and French share thousands of words. Ten small lessons, each one stop of the beginner course (after):
 // how the ending changes, eight words to hear (only words both voices say), then nine or ten questions: the word heard first, a new word read in a sentence, and which spelling is the French one.
 // The new words are never in the list, so the learner finds out that the rule works. Progress is kept in state.zero under kn01 to kn10, like the lessons, so it syncs.
-import { state, save, today, dayRec, bump } from './store.js';
+import { state, save, today, dayRec, bump, keepBest } from './store.js';
 import { C } from './content.js';
 import { speak, stop } from './speech.js';
 import { $, esc, render, onLeave, shuffle, answerBar, SKIP, onSkip } from './ui.js';
-import { pronHtml, speedHtml } from './say.js';
+import { pronHtml, noseHint, speedHtml } from './say.js';
 import { stage } from './path.js';
 import { finishHtml } from './road.js';
 import { stopPic, mark as tick, fin } from './social.js';
@@ -38,7 +38,7 @@ export function screenAlmost(id) {
   const drawRows = ({ rows, more }) => {
     const ne = state.settings.mean !== 'en';
     render(l.title, `${top()}${more ? '<h2 class="zq">Four more</h2>' : `<div class="wpic low">${stopPicture({ kind: 'almost', id: l.id }, { foot: true })}</div><section class="lead"><h2>${esc(l.title)}</h2><p>${esc(l.tip)}</p></section>`}
-      <p class="muted">Tap a word to hear it. Say it, too.</p>${speedHtml()}
+      <p class="muted">Tap a word to hear it. Say it, too.</p>${noseHint(rows.map(w => [w[0]]))}${speedHtml()}
       <div class="crows grows">${rows.map(([fr, en, np], j) => `<button class="crow one" data-r="${j}"><span><b lang="fr">${esc(fr)}</b>${pronHtml(fr)}</span><span>${esc(en)}${ne ? `<span class="nemean" lang="ne">${esc(np)}</span>` : ''}</span></button>`).join('')}</div>
       <button class="primary wide startbtn" id="nx">${more ? 'Next: a few questions' : 'Next'}</button>`, opt);
     view().querySelectorAll('[data-r]').forEach(b => b.onclick = async () => { stop(); view().querySelectorAll('[data-r]').forEach(x => x.classList.toggle('on', x === b)); await say(rows[+b.dataset.r][0]); b.classList.remove('on'); });
@@ -58,7 +58,7 @@ export function screenAlmost(id) {
     });
   };
   const finish = () => {
-    const old = state.zero[l.id]; state.zero[l.id] = { date: today(), right, of, n: (old?.n || 0) + 1 }; dayRec(); save(); const n = nextOne();
+    const old = state.zero[l.id]; state.zero[l.id] = { date: today(), ...keepBest(old, right, of, skipped), n: (old?.n || 0) + 1 }; dayRec(); save(); const n = nextOne();
     render(l.title, `${fin({ stop: { kind: 'almost', id: l.id }, right, of, skipped, title: `${right} of ${of} right`, text: 'You read words today that nobody taught you. Look for this ending in every text.' })}
       ${stage() === 0 ? finishHtml() : `<div class="ends"><a class="btn wide primary startbtn" href="#/today">Back to your path</a>${n ? `<a class="btn wide" href="#/almost/${n.id}">One more: ${esc(n.title)}</a>` : ''}</div>`}<button class="wide" id="again" style="margin-top:8px">Do it again</button>
       ${miss.length ? `<section class="group"><h3>Look at these again</h3><ul class="rows long">${miss.map(q => `<li class="xfm"><b lang="fr">${esc(q.k === 'w' ? q.ch[0] : q.q.replace(/[[\]]/g, ''))}</b><span class="small muted">${esc(q.why)}</span></li>`).join('')}</ul></section>` : ''}`, opt);

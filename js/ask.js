@@ -61,7 +61,7 @@ export function screenAsk(id) {
     });
   };
   const done = () => {
-    clear(); saveRound('ask', right, all, { id: set ? set.id : 'mix', said }); dayRec(); if (said) bump('speaking', said); save();
+    clear(); saveRound('ask', right, all, { id: set ? set.id : 'mix', said, skipped }); dayRec(); if (said) bump('speaking', said); save();
     render(title, `${fin({ stop: { kind: 'ask', id: set?.id }, right, of: all, skipped, title: `${all} questions asked`, text: `You understood ${right} of ${all} answers.${said < all ? ' Come back to this one tomorrow: asking gets easier the second time.' : ''}` })}${finishHtml()}`, opt);
   };
   situation();

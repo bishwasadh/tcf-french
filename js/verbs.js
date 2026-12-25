@@ -2,7 +2,7 @@
 // A verb page shows one time at a time: six forms with their sound, how the time is made, which forms sound the same, and one sentence.
 // "Practise" asks eight short questions about what was just shown: pick the form, say what it means, fill a sentence, then type two.
 // Progress is kept in state.zero under "vb-<verb>-<time>", so it syncs. A wrong form counts in the drill "Verbs" too, and comes back there.
-import { state, save, today, dayRec, bump } from './store.js';
+import { state, save, today, dayRec, bump, keepBest } from './store.js';
 import { C } from './content.js';
 import { speak, stop, hasClip, norm } from './speech.js';
 import { $, esc, render, onLeave, shuffle, pick, toast, accentBar, SKIP, onSkip } from './ui.js';
@@ -157,7 +157,7 @@ function screenGo(v, t) {
   const end = () => {
     const k = key(v.id, t), old = state.zero[k], W = state.drills.wrong ||= {}, w = `v:${v.id}:${t}`;      // what went wrong comes back in the drill
     if (right + skipped < Q.length) W[w] = Math.min(3, (W[w] || 0) + 1); else if (W[w] && !skipped && !--W[w]) delete W[w];
-    state.zero[k] = { date: today(), right, of: Q.length, n: (old?.n || 0) + 1 }; dayRec(); save(); const n = nextVerb();
+    state.zero[k] = { date: today(), ...keepBest(old, right, Q.length, skipped), n: (old?.n || 0) + 1 }; dayRec(); save(); const n = nextVerb();
     render('Verb practised', `${fin({ stop: { kind: 'words' }, right, of: Q.length, skipped, title: right === Q.length ? 'All right!' : `${right} of ${Q.length} right`, text: right > 5 ? 'The drill Mixed verbs brings this one back now and then.' : 'Look at the six forms once more, then try again. The second time is much easier.' })}
       <div class="ends">${n ? `<a class="btn wide primary startbtn" href="#/verb/${n.v.id}/${n.t}"><span>Next: <span lang="fr">${esc(n.v.inf)}</span>, ${plain(n.t)[1]}</span></a>` : ''}<a class="btn wide" href="#/verb/${v.id}/${t}">See the six forms again</a><a class="btn wide" href="#/today">Back to your path</a></div>`, opt);
   };

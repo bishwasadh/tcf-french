@@ -2,7 +2,7 @@
 // Four small lessons to read: the screen and the room, what a question asks, the writing tasks, what the examiner says.
 // A lesson = ten lines with their meaning, four questions, ten more lines, four more questions. Nothing here has to be heard: a tap says a line.
 // Progress is kept in state.zero under xf1 to xf4, like the lessons, so it syncs.
-import { state, save, today, dayRec, bump } from './store.js';
+import { state, save, today, dayRec, bump, keepBest } from './store.js';
 import { C } from './content.js';
 import { speak, stop } from './speech.js';
 import { $, esc, render, onLeave, shuffle, answerBar, SKIP, onSkip } from './ui.js';
@@ -56,7 +56,7 @@ export function screenExamFr(id) {
     });
   };
   const finish = () => {
-    const old = state.zero[l.id]; state.zero[l.id] = { date: today(), right, of, n: (old?.n || 0) + 1 }; dayRec(); save(); const n = nextFr();
+    const old = state.zero[l.id]; state.zero[l.id] = { date: today(), ...keepBest(old, right, of, skipped), n: (old?.n || 0) + 1 }; dayRec(); save(); const n = nextFr();
     render(l.title, `${fin({ stop: { kind: 'examfr', id: l.id }, right, of, skipped, title: `${right} of ${of} right`, text: right === of ? 'You know what they want from you. In the exam that saves you minutes.' : 'Look at these lines again before the exam. They come in every test.' })}
       <div class="ends">${n ? `<a class="btn wide primary startbtn" href="#/examfr/${n.id}">Next: ${esc(n.title)}</a>` : `<a class="btn wide primary startbtn" href="${stage() === 0 ? '#/today' : '#/tests'}">${stage() === 0 ? 'Back to your path' : 'To the tests'}</a>`}<button class="wide" id="again">Do it again</button></div>
       ${miss.length ? `<section class="group"><h3>Look at these again</h3><ul class="rows long">${miss.map(q => `<li class="xfm"><b lang="fr">${esc(q.fr || q.ch[0])}</b><span class="small muted">${esc(q.fr ? q.ch[0] : q.q)} ${esc(q.why)}</span></li>`).join('')}</ul></section>` : ''}`, opt);

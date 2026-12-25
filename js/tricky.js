@@ -52,7 +52,7 @@ export function screenTricky() {
   const top = () => `<div class="zbar" role="progressbar" aria-label="Progress" aria-valuenow="${at + 1}" aria-valuemax="${SCREENS.length}"><i style="width:${Math.round((at + 1) / SCREENS.length * 100)}%"></i></div>`;
   // Voice and speed, on every letter screen. A change is heard at once: replay plays this screen's sound again.
   const setRow = () => { const now = state.settings.teacher === 'm' ? 'm' : 'w'; return `<div class="dset"><div class="teacher" role="group" aria-label="Voice">${[['w', 'Woman'], ['m', 'Man']].map(([k, n]) => `<button data-teacher="${k}" aria-pressed="${now === k}">${n}</button>`).join('')}</div>${speedHtml({ voice: false, replay: '#turn,#hear' })}</div>`; };
-  const onSet = replay => document.querySelectorAll('.dset [data-teacher]').forEach(b => b.onclick = () => { if (!$('#hear')) setTimeout(replay); });   // after app.js saved the voice; it also presses #hear itself
+  const onSet = replay => document.querySelectorAll('.dset [data-teacher]').forEach(b => b.onclick = () => { if (!$('#hear')) setTimeout(() => $('#turn') && replay()); });   // after app.js saved the voice; it also presses #hear itself
   const label = d => `<p class="dname">${d.id === 'GJ' ? 'The letters G and J' : `The letter ${d.name}`}</p>`;
 
   const intro = () => {

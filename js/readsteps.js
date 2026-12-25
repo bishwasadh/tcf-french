@@ -2,7 +2,7 @@
 // A lesson = the trick with a few words, one short text where the trick is shown, then four of the app's own reading questions:
 // in two the learner first taps the line that holds the answer, one is done alone, one with the clock. The last lesson is five new texts at exam speed.
 // An answer here also counts in Reading questions. Progress is kept in state.zero under the lesson's id (rd01 ...), so it syncs.
-import { state, save, today, dayRec, bump } from './store.js';
+import { state, save, today, dayRec, bump, keepBest } from './store.js';
 import { C } from './content.js';
 import { stop } from './speech.js';
 import { $, esc, render, onLeave, shuffle, fmtTime, SKIP, onSkip } from './ui.js';
@@ -144,7 +144,7 @@ export function screenReadsteps(id) {
 
   const finish = () => {
     const right = res.filter(r => r.ok).length, of = res.length, clock = res[of - 1].ok; sec = Math.round(sec);
-    state.zero[s.id] = { date: today(), right, of, n: (old?.n || 0) + 1, ...(s.mix && !skipped ? { sec } : {}) }; dayRec(); save();
+    state.zero[s.id] = { date: today(), ...keepBest(old, right, of, skipped), n: (old?.n || 0) + 1, ...(s.mix ? (skipped ? (old?.sec ? { sec: old.sec } : {}) : { sec }) : {}) }; dayRec(); save();
     const n = nextReadstep(), took = sec < 3600 && !skipped ? `You needed ${fmtTime(sec)} for five texts. In the exam that is about ${fmtTime(5 * 60 * 60 / 39)}.` : '';
     const word = s.mix ? `${took} ${right > 3 ? 'That is the pace you want.' : 'Right first, fast later. The speed comes with the words.'}` : clock ? 'You found the last one alone, with the clock running. That is what the exam asks.' : right ? 'Finding the line is the main thing. The clock gets easier with every lesson.' : 'These were hard ones. Do the same lesson again tomorrow, and look at the marked lines first.';
     const good = [0, 1, 2].map(k => res.filter(r => r.k === k).every(r => r.ok));

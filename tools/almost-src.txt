@@ -184,7 +184,7 @@ la journée = the day (not a journey) = दिनभरि
 le coin = the corner (not a coin) = कुना
 attendre = to wait (not to attend) = पर्खनु
 un stage = an internship (not a stage) = इन्टर्नसिप
-le personnel = the staff (not personal) = कर्मचारी
+un médecin = a doctor (not medicine) = डाक्टर
 du pain = bread (not pain) = रोटी
 h attendre | to wait | to attend | to hear >> "Attendre" is to wait. To attend is "assister à", and to hear is "entendre".
 h la journée | the day | the journey | the newspaper >> The whole day, from morning to evening. A journey is "un voyage", a newspaper is "un journal".
