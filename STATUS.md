@@ -2,6 +2,11 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.75.0 (2026-12-25): the role-plays understand more of your questions
+- **I asked 463 good questions in the 24 role-plays in other words than ours, and 47 were not understood** ("Vous avez du yoga ?", "C'est loin d'ici ?", "Je dois apporter un lunch ?", "Il est comment ?"). All of them are understood now. The list is a test: `tools/tests/fast/asked.txt`.
+- **Typical mistakes in your text:** the checker's last 22 right sentences that were marked ("Je regarde à la télé tous les matchs", "Écris-moi si tu serais libre") are left alone now. 1,284 right sentences pass.
+- New sure rules: "je aime" (j'aime), "parce que il" (parce qu'il), "si il" (s'il), "je veux travaille" (travailler), "je viens de Népal" (du Népal), "est a la maison" (à), "quelqu'un ont" (a), "je parle plus bien" (mieux). On the checker's list of 80 real mistakes 72 are found, before it was 61.
+
 ## v5.74.0 (2026-12-25): writing French on a phone, and more than one right order
 - **An iPhone with an English keyboard "corrected" French words while you typed.** Autocorrect was off in the mock tests and in two practices only. Now it is off in every field where French is written.
 - **French letters above every text.** é è ê à ç ô î ù œ (and « » in long texts) are one tap away on the writing pages, in the step-by-step texts and in the verb practice, as they were in the mock tests. The letter goes in at the cursor and the keyboard stays open.

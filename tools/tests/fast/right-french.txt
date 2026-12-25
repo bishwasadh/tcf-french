@@ -523,3 +523,762 @@ Je n'ai jamais mangé de viande.
 Je n'ai plus de lait.
 Je n'ai que du lait.
 Rien n'est facile au début.
+# a / à after a verb or a place word
+La maison où nous vivons a trois chambres.
+L'immeuble où elle travaille a un ascenseur.
+La ville où je suis né a une belle plage.
+L'école où va mon fils a une grande cour.
+Le collègue avec qui je travaille a une voiture.
+La femme qui habite ici a deux enfants.
+L'homme qui parle a un accent.
+La clinique où je vais a de bons médecins.
+Le restaurant où on mange a une terrasse.
+Le quartier où j'habite a une bibliothèque.
+Mon ami qui étudie a un examen demain.
+La personne qui reste a la clé.
+Tout ce que je mange a du goût.
+Le temps qu'il reste a une valeur.
+L'argent qui reste a été donné à une école.
+Mon voisin d'en face a un chien.
+Le magasin près de chez moi a des fruits frais.
+Ma sœur a une amie à Montréal.
+Il a à peine vingt ans.
+Elle a à faire.
+Il y a à manger dans le frigo.
+J'ai quelque chose à dire.
+Mon père a travaillé à la ferme.
+Il va à pied au travail.
+Le petit déjeuner a lieu à huit heures.
+Le train qui arrive a dix minutes de retard.
+La réunion a commencé à midi.
+Celle que je préfère a un toit rouge.
+Mon fils qui joue a cinq ans.
+Tout le monde ici a un téléphone.
+Le bébé de ma cousine a un mois.
+La chambre où il dort a une fenêtre.
+Chaque personne qui arrive a un numéro.
+Le parc où nous allons a un lac.
+Celui qui demande a une réponse.
+Son frère qui voyage a visité le Japon.
+La dame qui aide a soixante ans.
+L'endroit où elle reste a une piscine.
+Le bus que je prends a du retard.
+La personne à qui je parle a raison.
+Le cours que je suis a un bon professeur.
+Le voisin qui déménage a vendu ses meubles.
+La fille qui chante a une belle voix.
+Quand on habite à la campagne, on a besoin d'une voiture.
+# nouns after il faut, je veux, etc.
+Il faut les papiers originaux.
+Il faut les clés pour entrer.
+Il faut les photos avant vendredi.
+Il faut la carte d'assurance maladie.
+Je veux le même gâteau.
+Je veux les résultats de l'examen.
+Je veux les deux.
+Je veux la paix.
+Je voudrais le numéro de la clinique.
+Je voudrais les horaires des autobus.
+Je veux le poste à temps partiel.
+Je dois le loyer de janvier.
+Il doit les frais d'inscription.
+Elle veut la porte ouverte.
+On veut le changement.
+Nous voulons les meilleures places.
+Je peux les aider demain.
+Il faut le café avant la réunion.
+Je veux les tables près de la fenêtre.
+Il faut les invités dans la salle à sept heures.
+Je voudrais le menu, s'il vous plaît.
+Il faut des œufs, du lait et de la farine.
+Il faut deux photos et une demande signée.
+Il faut une journée pour tout préparer.
+Je veux un travail près de chez moi.
+Il faut l'accord des parents.
+Je voudrais l'entrée du jour.
+Il faut les données de l'année dernière.
+Je veux le dîner à midi.
+Il veut les voyages organisés.
+Je préfère le marché du samedi.
+Il faut la marche ou le vélo pour rester en forme.
+Vous devez les remercier.
+Il faut les bons outils.
+Je veux les places du milieu.
+Il faut l'aide de tout le monde.
+Je veux le café sans sucre.
+# pour / depuis / pendant
+Je pars pour deux semaines.
+Je suis ici pour deux jours seulement.
+Nous restons ici pour une semaine, puis nous rentrons.
+J'ai un visa pour trois ans.
+Je travaille là-bas pour l'été.
+Il est absent pour la journée.
+Elle loue l'appartement pour six mois.
+J'ai travaillé pendant cinq ans dans un hôtel.
+J'ai habité à Delhi pendant dix ans.
+J'habite ici depuis deux ans.
+Je ne l'ai pas vu depuis trois ans.
+Je n'ai pas mangé depuis hier.
+J'ai changé trois fois de travail depuis mon arrivée.
+J'ai beaucoup appris depuis un an.
+J'ai perdu dix kilos depuis janvier.
+J'ai déménagé deux fois depuis 2022.
+Il a neigé trois fois depuis lundi.
+J'ai étudié le français pendant un an.
+Nous avons loué une voiture pour trois jours.
+Ce médicament est pour dix jours.
+J'étudie ici pour un an.
+Je travaille pour deux compagnies.
+Je travaille pour trois personnes âgées.
+J'ai cherché un logement pendant deux mois.
+Je vais au Népal pour un mois.
+Il y a deux ans, j'ai quitté mon pays.
+J'ai rencontré beaucoup de gens depuis que je suis ici.
+J'ai fini mes études il y a cinq ans.
+Je reste chez ma sœur pour quelques jours.
+J'ai visité quatre villes depuis l'été.
+Elle est partie depuis deux heures.
+J'habite chez mon oncle pour deux mois, en attendant un logement.
+J'ai eu trois emplois depuis mon arrivée au Canada.
+J'ai lu cinq livres depuis septembre.
+# adjectives before a noun
+C'est une magnifique maison.
+Nous avons passé une merveilleuse soirée.
+C'est un excellent restaurant.
+Elle a une charmante petite maison.
+C'était une incroyable aventure.
+Merci pour cet excellent souper.
+Il y a une énorme différence.
+C'est un véritable problème.
+C'est une simple question.
+J'ai trouvé un superbe appartement.
+Mon ancien patron était gentil.
+C'est ma propre chambre.
+Le célèbre chanteur habite ici.
+Nous avons une nouvelle grande table.
+C'est la seule solution.
+Quelle délicieuse odeur !
+Il a fait un long et difficile voyage.
+Un gros chat noir dort sur le lit.
+C'est un cher ami.
+Ma chère tante arrive demain.
+C'est une pauvre famille.
+La dernière semaine de mars est froide.
+La semaine dernière, j'étais malade.
+Une ancienne église se trouve au centre-ville.
+Quel magnifique paysage !
+C'est un important rendez-vous.
+Il y a d'importants travaux dans la rue.
+Les différentes cultures sont une richesse.
+C'est une excellente idée.
+Nous cherchons un autre grand appartement.
+C'est un vrai plaisir.
+La prochaine fois, je prendrai l'autobus.
+C'était une agréable surprise.
+Les premiers jours étaient difficiles.
+Mes nouveaux voisins sont très gentils.
+Nous avons mangé un délicieux couscous.
+C'est une très bonne et très belle école.
+# quelqu'un / un / une
+Quelqu'un parle au téléphone.
+Quelqu'un porte un manteau rouge.
+Quelqu'un marche dans le couloir.
+Quelqu'un frappe à la porte.
+Quelqu'un danse dans la rue.
+Quelqu'un photographie la maison.
+Quelqu'un facture trop cher.
+Quelqu'un classe les documents.
+Quelqu'un annonce le départ du train.
+Quelqu'un a pris mon parapluie.
+Quelqu'un travaille encore au bureau.
+Quelqu'un voyage avec nous.
+Quelqu'un poste les lettres.
+Quelqu'un filme la fête avec son téléphone.
+Quelqu'un vous demande à l'entrée.
+Il y a quelqu'un à la porte.
+J'attends quelqu'un d'important.
+Chacun cuisine un plat de son pays.
+L'un travaille le jour, l'autre la nuit.
+J'ai vingt et un livres.
+L'une des écoles est fermée.
+C'est l'un des plus beaux parcs de la ville.
+Aucun magasin n'est ouvert.
+Pas un magasin n'est ouvert le 25 décembre.
+Un après-midi, nous sommes allés au musée.
+Une après-midi au parc, c'est agréable.
+Un tour de la ville coûte vingt dollars.
+Nous avons fait un tour en bateau.
+Un livre coûte vingt dollars.
+Une livre de beurre coûte huit dollars.
+Un poste à temps plein est libre.
+Je cherche une poste ouverte le samedi.
+Le mode de vie est différent ici.
+La mode change chaque année.
+J'ai un mémoire à écrire.
+C'est un manche de couteau.
+# learner sentences in many patterns
+Je suis content de mon travail.
+Je suis née au Népal et j'ai grandi à Pokhara.
+Je suis allée au marché avec ma mère.
+Elle est allée chez le médecin.
+Ils sont arrivés hier soir.
+Nous sommes partis à cinq heures du matin.
+Je me suis levé tôt.
+Je me suis levée tôt et j'ai pris l'autobus.
+J'ai sorti les poubelles.
+J'ai passé un bon moment.
+Je suis passé chez toi.
+Elle a descendu les boîtes.
+J'ai retourné le colis.
+Il fait froid en hiver.
+J'ai froid aux mains.
+Il est chaud, attention !
+Je suis en forme.
+Je suis en retard.
+Il est tard.
+Il est huit heures et demie.
+Il est difficile de trouver un logement.
+C'est difficile à trouver.
+Il est médecin.
+C'est un médecin.
+C'est mon médecin.
+Elle est infirmière à l'hôpital.
+Elles sont étudiantes.
+Ce sont mes amis.
+Ma mère est cuisinière.
+Je ne mange pas de viande.
+Je ne mange pas la viande de ce magasin.
+Je n'aime pas la viande.
+Je ne bois pas du tout d'alcool.
+Ce n'est pas du pain, c'est du gâteau.
+Je n'ai pas le temps.
+Je n'ai pas besoin de voiture.
+Il n'y a pas assez de place.
+La plupart des gens parlent anglais.
+Beaucoup des élèves de ma classe viennent d'Asie.
+Peu de gens connaissent mon village.
+J'ai besoin des documents que vous avez reçus.
+Je me souviens de mon premier jour.
+Je téléphone à ma mère tous les soirs.
+J'écoute de la musique.
+Je regarde la télévision.
+Je cherche mes clés.
+J'attends l'autobus.
+Je demande à mon patron.
+Je demande un congé.
+Je joue au soccer et du piano.
+J'ai mal au dos.
+Je pense à toi.
+Que penses-tu de mon idée ?
+Je rends visite à ma tante.
+J'ai visité la maison de ma tante.
+Nous avons visité l'appartement avec mon frère.
+Mon pays me manque.
+J'ai manqué l'autobus.
+J'ai manqué mon frère de cinq minutes.
+Il me manque dix dollars.
+Je viens de finir mon travail.
+Je viens du Népal.
+Je vais finir mon travail.
+Je vais au Canada en avion.
+J'habite au Québec, à Gatineau.
+J'habite en Ontario, près de Toronto.
+Je suis allé à Québec, la capitale.
+La ville de Québec est belle.
+Je vais aux États-Unis.
+Je suis au bureau.
+Je serai en vacances du 3 au 10 mai.
+Le 5 mai, nous fêtons son anniversaire.
+Nous partons lundi matin.
+Le lundi, je travaille.
+En janvier, il neige beaucoup.
+Au printemps, il pleut.
+En été, on va à la plage.
+Le matin, je bois un thé.
+Je travaille le soir et la fin de semaine.
+Le matin du 3 mars, il faisait froid.
+Si j'avais le temps, je voyagerais plus.
+Si j'ai le temps, je viendrai.
+Si tu veux, on peut y aller ensemble.
+Je ne sais pas si je pourrai venir.
+Je me demande si elle viendra.
+Dis-moi si tu serais libre samedi.
+Quand je serai grand, je serai pilote.
+Il faut que je parte.
+Il faut partir.
+Je veux que tu viennes.
+Je pense que tu viens.
+J'espère que vous allez bien.
+J'espère que tu pourras venir.
+Bien que ce soit cher, j'aime ce quartier.
+Pour que les enfants soient en sécurité, il faut un mur.
+Avant de partir, je ferme la porte.
+Après avoir mangé, nous avons marché.
+Je suis fatigué parce que j'ai mal dormi.
+Merci de votre réponse.
+Merci pour votre aide.
+Merci d'avoir répondu si vite.
+Je vous remercie de votre message.
+Je t'écris pour t'inviter à mon anniversaire.
+Je vous écris au sujet de votre annonce.
+Pourriez-vous m'envoyer les informations ?
+Avez-vous un appartement à louer ?
+As-tu mangé ?
+Est-ce que tu as faim ?
+Où est la gare ?
+Qui est-ce ?
+Qu'est-ce qu'il y a ?
+Combien d'enfants avez-vous ?
+Combien coûte cette chemise ?
+Tu es plus grand que moi.
+C'est mieux que rien.
+C'est meilleur que le mien.
+Elle parle mieux que moi.
+C'est la meilleure école de la ville.
+Il fait plus chaud qu'hier.
+Je l'aime beaucoup.
+Je lui parle souvent.
+Je leur ai donné les clés.
+Leurs enfants sont petits.
+Leur maison est grande.
+J'y vais tous les jours.
+J'en veux deux.
+Donne-m'en un peu.
+On se voit demain ?
+On s'est rencontrés à l'école.
+Nous nous aidons entre voisins.
+Mes deux filles sont mariées.
+Tous les voisins sont venus.
+Toute la famille est là.
+Toutes mes amies travaillent.
+Chaque jour, j'apprends dix mots.
+Certains jours, je suis trop fatigué.
+Plusieurs personnes attendent.
+Les gens sont gentils ici.
+Tout le monde est content.
+La police est arrivée.
+Mon équipe a gagné.
+Mes vacances étaient courtes.
+Les informations sont utiles.
+Les meubles sont lourds.
+Mon pantalon est trop long.
+J'ai acheté des lunettes neuves.
+J'ai coupé mes cheveux.
+J'ai les cheveux noirs.
+Elle a les yeux bruns.
+Il porte des chaussures noires.
+J'ai une voiture bleue.
+La porte bleue est fermée.
+C'est une maison blanche avec un toit vert.
+Mon mari et moi cherchons un logement.
+Ma femme et mes enfants arrivent en juin.
+Mon frère et ma sœur habitent au Népal.
+Moi, je préfère la campagne.
+Quant à moi, je suis d'accord.
+À mon avis, c'est une bonne idée.
+Selon moi, le transport devrait être gratuit.
+D'un côté, c'est cher ; de l'autre, c'est pratique.
+Par contre, il y a un problème.
+En plus, c'est près du métro.
+Cependant, je ne suis pas d'accord.
+Grâce à ce cours, je parle mieux.
+À cause de la neige, l'école est fermée.
+Malgré le froid, nous sommes sortis.
+Je suis d'accord avec vous.
+Vous avez raison.
+Elle a tort.
+J'ai sommeil.
+J'ai hâte de te voir.
+J'ai envie de voyager.
+J'ai peur des chiens.
+J'ai de la chance.
+J'ai l'habitude de me lever tôt.
+J'ai fait la vaisselle.
+Je fais du vélo.
+Je prends une douche.
+Je prends mon déjeuner à sept heures.
+Je suis des cours de français.
+Je passe un examen vendredi.
+J'ai réussi mon examen.
+Je vais chez le dentiste.
+Je vais à la pharmacie.
+J'ai rendez-vous à dix heures.
+Le magasin ouvre à neuf heures.
+Il y a un parc à côté de chez moi.
+Le parc est en face de l'école.
+La banque est à cinq minutes à pied.
+J'y vais en autobus.
+J'ai pris le train de huit heures.
+Nous sommes six dans la famille.
+Nous étions quatre à table.
+J'aurai trente ans en mai.
+Mon fils aura six ans demain.
+Il vient d'avoir dix-huit ans.
+Ma grand-mère a quatre-vingts ans.
+C'est à vous ?
+Ce livre est à moi.
+C'est à deux pas d'ici.
+Il est à l'hôpital depuis mardi.
+Elle est de Montréal.
+Le lait est dans le frigo.
+Le lait est bon pour la santé.
+Le sucre n'est pas bon.
+J'aime les longues promenades.
+J'aime cuisiner et recevoir des amis.
+J'aime beaucoup lire le soir.
+J'aime mieux rester à la maison.
+J'aimerais bien visiter Québec.
+J'aimerais que tu viennes.
+Je préfère aller à pied.
+Je préfère Paris à Londres.
+J'essaie de parler français tous les jours.
+J'ai commencé à apprendre le français.
+J'ai fini de manger.
+J'ai oublié de fermer la fenêtre.
+J'ai décidé de changer de travail.
+Je continue à étudier.
+J'arrête de fumer.
+Je cherche à comprendre.
+Je t'invite à souper.
+Elle m'a aidé à remplir le formulaire.
+Il m'a dit de venir.
+Je lui ai demandé de m'aider.
+Je n'arrive pas à dormir.
+Je suis prêt à commencer.
+Je suis contente de vous rencontrer.
+C'est facile à faire.
+Il est facile de se tromper.
+Je suis capable de travailler en équipe.
+J'ai appris à nager à dix ans.
+Vivre à la campagne a ses avantages.
+Travailler à la maison a des inconvénients.
+Apprendre une langue demande du temps.
+Manger dehors coûte cher.
+Marcher est bon pour la santé.
+# aimed at the rules themselves
+J'ai déjà un contrat, je travaille au marché pour six mois.
+J'ai déjà trouvé un logement et j'habite chez ma tante pour deux semaines.
+J'étudie à Montréal pour quatre ans maintenant que j'ai ma bourse.
+Je regarde à la télé tous les matchs de hockey.
+On regarde à la télévision chaque soir les nouvelles.
+J'écoute à la radio tous les matins la même émission.
+J'ai écouté à la radio avec mon père une émission sur le Népal.
+La porte est grand ouverte.
+Les fenêtres sont grand ouvertes.
+Elle est petit à petit devenue plus forte.
+Elle est fort occupée.
+Ma mère est fort contente.
+Les nouvelles sont fort bonnes.
+Elle est bon public.
+La station est loin, elle est une rue plus loin.
+Il habite dans le même immeuble, il est un étage plus haut.
+Il est un exemple pour moi.
+Il est un père pour nous.
+Elle est une mère avant tout.
+Écris-moi si tu serais libre samedi.
+Réponds-moi si tu serais d'accord.
+Elle n'a pas un enfant. Elle a trois enfants.
+Je n'ai pas un chien ici, j'ai un chat.
+Je n'ai pas un emploi. J'ai deux emplois.
+Ce n'est pas un problème.
+Ce n'est pas une grande maison.
+Je ne suis pas un expert.
+Ce ne sont pas des amis, ce sont des collègues.
+Je ne veux pas un café, je veux un thé.
+Il n'a pas une minute à lui.
+Je prends deux pilules : une matin et soir.
+J'en prends une matin et soir.
+J'en ai un travail et maison.
+Les Misérables est un roman de Victor Hugo.
+Il est plus bon que méchant.
+Un place les chaises, l'autre met la table.
+L'un cuisine, l'autre fait la vaisselle.
+Nous vivons à cinq dans un petit appartement.
+Je l'ai vu à la télévision.
+J'ai entendu ça à la radio.
+Je suis restée à la maison pour regarder un film.
+Il a monté une entreprise.
+Il a sorti son téléphone.
+Elle a rentré la voiture dans le garage.
+Elle a passé trois ans au Japon.
+Il a descendu l'escalier.
+Elle est sortie sans manteau.
+Elle a sorti le chien.
+Nous sommes passés par Ottawa.
+Ils se sont mariés en Inde.
+Elles se sont parlé longtemps.
+Elle s'est lavé les mains.
+Elle s'est lavée ce matin.
+Ils se sont vus hier.
+Nous nous sommes téléphoné dimanche.
+Je me suis fait mal au genou.
+Elle s'est fait couper les cheveux.
+Il s'est cassé la jambe.
+Les lettres que j'ai écrites sont sur la table.
+La robe qu'elle a mise est belle.
+Les gens que j'ai rencontrés étaient gentils.
+Combien de photos as-tu prises ?
+Après être arrivée, elle a mangé.
+En arrivant, j'ai vu la neige.
+Étant malade, je suis resté chez moi.
+Il y a trop de bruit et pas assez de places.
+J'ai trop de travail en ce moment.
+Il fait trop chaud ici.
+J'ai assez dormi.
+J'ai beaucoup marché hier.
+J'en ai beaucoup.
+J'en ai assez.
+J'en ai assez du froid.
+J'ai assez des ennuis de mon frère.
+Je bois un peu du thé que tu as fait.
+J'ai besoin d'un peu de repos.
+Je parle un peu français.
+Je parle un peu le français et beaucoup l'anglais.
+Je comprends le français mieux que je ne le parle.
+Je parle français, anglais et népalais.
+J'apprends le français et l'espagnol.
+J'étudie en français.
+Le français est une belle langue.
+Les Français aiment le fromage.
+Mon professeur de français est canadien.
+Ma professeure est canadienne.
+Ma tante est professeure à l'université.
+Mon médecin est une femme.
+Ma fille est un vrai soleil.
+Mon fils est une personne calme.
+Mon chat est une femelle.
+La victime est un homme.
+Le bébé est une petite fille.
+Son père est un homme bien.
+Il est l'ami de mon frère.
+Il est le premier de la classe.
+Il est notre meilleur joueur.
+Elle est la plus jeune de la famille.
+Elle est des nôtres.
+Il est de bonne humeur.
+Il est en colère.
+Elle est en bonne santé.
+Il est à l'heure.
+Il est au téléphone.
+Il est au Canada depuis peu.
+Il est né au Mexique, au bord de la mer.
+Je reviens de France.
+J'arrive du Brésil.
+Je suis originaire de l'Inde.
+Je viens d'Haïti.
+Mon mari vient d'arriver de Chine.
+Elle vient d'Ontario.
+Je pense aller en Espagne cet été.
+Le vol de Toronto à Paris dure sept heures.
+Je préfère Montréal à Toronto.
+Je compare Toronto à Montréal.
+Nous visiterons Paris et Lyon.
+Le vieux Montréal est magnifique.
+On vit bien dans Montréal.
+Le Toronto d'aujourd'hui est très grand.
+Le Canada est un grand pays.
+J'aime le Canada.
+J'ai choisi le Canada pour mes enfants.
+Le Népal me manque.
+Mes parents me manquent beaucoup.
+Tu me manques.
+Tu nous as manqué.
+Il ne manque personne.
+Il manque une chaise.
+Je n'ai rien vu.
+Je n'ai vu personne.
+Personne n'est venu.
+Rien n'est facile.
+Je ne sais plus.
+Je n'ai jamais neigé... non, je n'ai jamais skié.
+Je ne connais que lui.
+Je ne fais que travailler.
+Je ne peux ni manger ni dormir.
+Pourquoi pas ?
+Pas de problème !
+Pas du tout.
+Moi non plus.
+Pas encore.
+Moi aussi, je veux venir.
+On ne peut pas entrer.
+Il ne faut pas fumer ici.
+Ne pas fumer.
+Prière de ne pas déranger.
+Je vous demande de ne pas parler.
+Il m'a dit de ne pas m'inquiéter.
+Je préfère ne pas y aller.
+Peux-tu me prêter ton vélo ?
+Pouvez-vous me dire où se trouve la gare ?
+Dis-moi où tu habites.
+Où habites-tu ?
+Où est-ce que tu travailles ?
+D'où viens-tu ?
+Tu viens ou tu restes ?
+On mange ici ou on va au restaurant ?
+Vous préférez le train ou l'avion ?
+Est-ce que tu es à la maison ou au bureau ?
+C'est vrai ou faux ?
+Ou est-il parti sans nous ?
+Mon frère et moi sommes proches.
+Mon frère et ma belle-sœur sont là.
+Ma sœur et son mari sont en vacances.
+Ma mère et sa sœur parlent au téléphone.
+Mes voisins et leurs enfants sont sympathiques.
+Mon ami et ancien collègue arrive demain.
+Ma collègue et chère amie est partie.
+Il et elle se connaissent.
+Les samedis, son mari travaille.
+Le soir, les enfants et leur père lisent.
+Ses parents et son frère sont au Népal.
+Ce sont ses parents.
+C'est son frère.
+Ces livres sont à moi.
+Ses livres sont neufs.
+C'est ce que je veux.
+Ce qui est important, c'est la famille.
+Ce que j'aime, c'est le calme.
+Ce dont j'ai besoin, c'est de temps.
+Ce soir, on sort.
+Cet hiver est long.
+Cet appartement est trop cher.
+Cette idée est bonne.
+Ces gens sont pressés.
+Quel temps fait-il ?
+Quelle heure est-il ?
+Quels sont vos projets ?
+Quelles sont vos disponibilités ?
+Quelle belle journée !
+Quelle est la différence ?
+Quelle est votre adresse ?
+Quel est votre nom ?
+Quel que soit le prix, je l'achète.
+J'ai tellement de choses à te raconter !
+J'ai tant de travail !
+Autant de gens, c'est rare.
+La moitié des élèves est absente.
+Une dizaine de personnes attendent.
+Un million de personnes habitent ici.
+La majorité des gens prennent l'autobus.
+Dix dollars, c'est assez.
+Cent dollars par mois, c'est trop.
+Un sur trois a répondu.
+Mon loyer est de mille dollars par mois.
+Mon loyer a augmenté de cinquante dollars.
+Je gagne vingt dollars de l'heure.
+Je travaille à temps plein.
+Je travaille à temps partiel dans une garderie.
+Je travaille à mon compte.
+Je travaille la nuit.
+Je travaille beaucoup.
+Je travaille comme cuisinier.
+Je travaille en tant que cuisinière.
+Je suis responsable de la caisse.
+Je m'occupe des clients.
+Je sers les clients et je nettoie les tables.
+J'ai suivi une formation de six mois.
+J'ai dix ans d'expérience.
+J'ai de l'expérience en cuisine.
+Je suis disponible le lundi et le mardi.
+Je serais disponible pour une entrevue.
+Je cherche un emploi pour l'été.
+Je cherche un appartement pour ma famille.
+Je cherche pour ma fille une école près de chez nous.
+J'attends la réponse de l'école.
+J'attends mon amie pour partir.
+J'attends pour entrer.
+Attends-moi !
+On attend pour manger.
+Nous sommes attendus pour le souper.
+Je postule au poste de serveur.
+Je t'attends devant le cinéma à dix-neuf heures.
+Rendez-vous samedi à quinze heures devant le musée.
+On se retrouve à la station Berri.
+Je t'embrasse.
+Bisous et à samedi !
+À bientôt !
+Au plaisir de vous rencontrer.
+Dans l'attente de votre réponse, je vous remercie.
+Veuillez agréer mes salutations distinguées.
+Je vous prie d'accepter mes excuses.
+Je suis désolée de vous répondre si tard.
+Je regrette de ne pas pouvoir venir.
+Je serai ravie de vous voir.
+Cela me fera plaisir.
+Ça me plaît beaucoup.
+Ça dépend.
+Ça a l'air bon.
+Ça ira.
+Tout va bien.
+Tout s'est bien passé.
+Tout à coup, il a commencé à pleuvoir.
+Tout d'abord, je voudrais vous remercier.
+Toute la journée, il a plu.
+Il a plu toute la nuit.
+Il pleuvait quand je suis sortie.
+Il neigeait et il faisait moins vingt.
+Quand j'étais petit, nous vivions à la campagne.
+Quand j'étais petite, je jouais dehors.
+À cette époque, on n'avait pas de téléphone.
+Avant, j'habitais dans un village ; maintenant, j'habite en ville.
+Je venais d'arriver quand il a appelé.
+J'avais oublié mon passeport.
+Nous étions très fatigués.
+Elle était contente, et nous aussi.
+La fête était réussie.
+La nourriture était délicieuse.
+Les gens dansaient et chantaient.
+On a dansé jusqu'à minuit.
+On a bien ri.
+On est rentrés tard.
+On est rentré tard.
+On est partis tôt.
+On est contents.
+On est tous arrivés à l'heure.
+Vous êtes venue seule, Madame ?
+Vous êtes gentil.
+Vous êtes gentils.
+Vous êtes arrivé quand ?
+Vous êtes le bienvenu.
+Tu es la bienvenue.
+Bienvenue chez nous !
+Joyeux anniversaire, maman !
+Bonne chance pour ton examen !
+Bon voyage et bonnes vacances !
+Félicitations pour ton nouveau travail !
+Salut Karim, j'espère que tu vas bien. Je t'écris parce que j'organise une petite fête chez moi samedi soir pour mes trente ans. On commence à dix-neuf heures. Il y aura de la musique, un bon souper et un gâteau au chocolat. Tu peux venir avec ta femme et tes enfants. Si tu peux, apporte une salade ou une boisson. Réponds-moi avant jeudi. À samedi !
+Bonjour Madame, je vous écris au sujet de l'appartement de deux chambres que vous louez rue Saint-Denis. Je suis très intéressée. Est-il encore libre ? Je voudrais savoir si le chauffage est compris et s'il y a un stationnement. Je travaille du lundi au vendredi, mais je suis libre le samedi pour une visite. Merci d'avance de votre réponse. Cordialement, Sita Rai
+L'été dernier, je suis allée à Québec avec ma sœur. Nous avons pris l'autobus parce que c'était moins cher que le train. Le voyage a duré trois heures. La ville est très belle et les gens sont accueillants. Nous avons marché dans les vieilles rues, nous avons visité un musée et nous avons mangé dans un petit restaurant. Il faisait beau, mais un peu froid le soir. J'ai adoré ce voyage et je vous le conseille.
+Certaines personnes pensent que les enfants ne devraient pas avoir de téléphone avant douze ans. D'autres disent que c'est utile pour leur sécurité. À mon avis, un enfant a besoin de jouer dehors et de parler avec sa famille. Un téléphone simple, sans Internet, est une bonne solution. Les parents peuvent l'appeler, et il ne passe pas ses soirées devant un écran. Bien sûr, chaque famille est différente, et il faut en parler avec l'enfant.
+Je m'appelle Bimala, j'ai trente-deux ans et je viens du Népal. Je vis au Canada depuis trois ans avec mon mari et notre fille, qui a cinq ans. Je travaille dans une garderie à temps partiel et j'étudie le français le soir. J'aime beaucoup mon travail, parce que les enfants sont drôles. Pendant mon temps libre, je cuisine des plats de mon pays et je me promène au bord du lac. Plus tard, je voudrais devenir éducatrice.
+Dans mon quartier, il n'y a pas assez de transports. L'autobus passe seulement toutes les trente minutes et il est souvent en retard. Le matin, il est plein. Les personnes âgées ont du mal à trouver une place assise. Je propose d'ajouter deux autobus entre sept et neuf heures. Cela coûterait un peu d'argent à la ville, mais plus de gens laisseraient leur voiture à la maison.
+Le premier document explique que le travail à la maison a des avantages : on gagne du temps et on dépense moins. Le deuxième document est contre, car les employés se sentent seuls et parlent moins à leurs collègues. Pour ma part, je pense qu'il faut les deux. Deux jours à la maison et trois jours au bureau, c'est un bon équilibre. J'ai essayé l'an dernier, et j'étais moins fatigué. En plus, j'ai pu aller chercher mon fils à l'école tous les mardis.
+Samedi dernier, j'ai participé au nettoyage du parc. Nous étions une trentaine de voisins. Quelqu'un avait apporté du café et des biscuits. Nous avons ramassé des sacs, des bouteilles et même un vieux vélo ! Il faisait un peu froid, mais tout le monde était de bonne humeur. J'ai rencontré une dame qui habite dans mon immeuble depuis vingt ans et qui m'a raconté l'histoire du quartier. Je vous conseille de venir la prochaine fois. C'est gratuit, c'est utile et on se fait des amis.
+Chère Anna, merci pour ton message. Je suis contente que tu viennes à Montréal en mai ! Le printemps est la meilleure saison : il fait doux et les parcs sont pleins de monde. Pour te déplacer, prends une carte de trois jours, c'est moins cher. Tu peux dormir chez nous, la chambre d'amis est petite, mais confortable. Il faut les bonnes chaussures, parce qu'on va beaucoup marcher. Dis-moi à quelle heure ton train arrive, et j'irai te chercher à la gare.
+La ville où je suis née a une grande rivière et un marché où tout le monde se connaît. Mon père y vend des légumes depuis quarante ans. L'école où j'allais a fermé, mais la maison où nous habitions est toujours là. Le voisin qui y habite a planté des pommiers. Quand j'y retourne, je reste chez ma tante pour deux ou trois semaines.
+Ce que je veux arrive toujours.
+Qui peut travaille, qui veut mange.
+Fais ce que tu peux, reste calme.
+Tu vas et parle avec lui.
+On va, mange un peu !
+Je hais la pluie.
+Puis-je aller aux toilettes ?
+Où suis-je allé hier ?
+Il dit que ils et elles sont des pronoms.
+Je viens de Québec, la ville.
+Je viens de France.
+Il vient de Canada Vie, son assurance.
+Je viens de manger du riz.
+Les amis de quelqu'un ont appelé.
+Les livres de chacun sont là.
+Il ne parle plus bien français.
+Moi non plus bien sûr.
+Il dort plus bien que mal.
+L'est a de la neige, l'ouest a du soleil.
+Celui qui est a tout vu.
+Je lui dois manger et logement.
+Il préfère manger seul.
+Le mot je est un pronom.
+Il faut aide et conseils pour ce projet.
+Il a dit que tout le monde est venu.
+Presque tout le monde a mangé.
+Tout le monde aime danser, et les enfants aiment courir.
