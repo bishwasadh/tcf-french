@@ -90,6 +90,13 @@ if d:
         if len(x['ask']) != 3 or len(x['lines']) != 7 or len(x['more']) != 2 or not x['want']: problems.append(f'about {x["id"]}: questions or sentences are missing')
         for l in x['lines']:
             if any(f'{{{k + 1}}}' not in l[t] for t in ('fr', 'en') for k in range(len(l['s']))) or not all(3 <= len(s) <= 6 and all(len(o) == 2 and all(o) for o in s) for s in l['s']): problems.append(f'about {x["id"]}: {l["goal"]}: gaps or choices are wrong')
+d = load('firstear.json')
+if d:
+    count('the first listening questions', d['sets'], 12); ids(d['sets'], 'firstear')
+    for x in d['sets']:
+        for k, q in enumerate(x['q']):
+            if len(q['s']) != 4 or len(set(q['s'])) != 4 or not q['why'] or q['who'] not in ('w', 'm', 'wm') or ('pic' in q) != (k < 4) or ('ask' in q) != (k > 3) or any(not d['en'].get(s) for s in q['s'] + ([q['ask']] if 'ask' in q else [])): problems.append(f'firstear {x["id"]}: question {k + 1}: a sentence, its English or its picture is missing')
+        if len(x['q']) != 8: problems.append(f'firstear {x["id"]}: not eight questions')
 d = load('readsteps.json')
 if d:
     count('reading, step by step', d['steps'], 15); ids(d['steps'], 'readsteps')
