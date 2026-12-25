@@ -10,7 +10,7 @@ cependant | however | L'hôtel est beau. [Cependant], il est cher. | The hotel i
 sinon | otherwise, or else | Pars maintenant, [sinon] tu vas être en retard. | Leave now, or else you'll be late.
 lorsque | when | [Lorsque] j'arrive, tout le monde dort. | When I arrive, everybody is asleep.
 encore | still, again | Il est midi et tu dors [encore] ! | It's noon and you are still sleeping!
-même si | even if, even though | Je marche [même si] il fait froid. | I walk even though it's cold.
+même si | even if, even though | Je marche [même si] c'est loin. | I walk even though it's far.
 ni | neither, nor | Je ne bois [ni] café ni thé. | I drink neither coffee nor tea.
 en effet | indeed, that's right | Tu es fatigué ? [En effet], j'ai mal dormi. | You're tired? Indeed, I slept badly.
 au contraire | on the contrary | Je ne suis pas triste, [au contraire] ! | I'm not sad, on the contrary!

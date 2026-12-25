@@ -2,6 +2,14 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.47.0 (2026-12-25): keys on a computer, and repairs at computer size
+- **Keys on a computer** (`js/keys.js`, test `keys.mjs`): 1 to 4 (or A to D) picks an answer, Enter checks or goes on, P plays the sound, the left arrow goes back one step, / opens the search. Each answer shows its number, but only where there is a mouse. Profile lists the keys. While you type, on the word cards and in the Feed (both have their own keys) and with Ctrl nothing happens; in a mock test the numbers choose and nothing else works. **A new question page gets the keys by itself** when its answers are `.choices > .choice` and its main button is `.navrow .primary`, `.fbar .primary` or `.startbtn`.
+- **Looked at every kind of page at 1440 x 900.** Repaired: the speed slider of the Feed stood behind the menu; the progress line of a lesson was wider than the lesson; wide, low pictures cut the drawing (`.airy` in js/art.js: the plain backdrop is now bigger than its frame, so the whole drawing fits); thin lines at the lower corners of pictures; the yellow box of the letter chart had no round corners; the button on the yellow "Next lesson" card touched its heading.
+- Dates are written as "December 22", not "2026-12-22" (`niceDay` in js/ui.js), and an open mock test says until which day it stays open.
+- **Ask and get answers:** "Il y a combien d'enfants ?" got the price as its answer. "Combien de ..." now never counts for a price, a rent or a pay, in all 24 talks (`COUNTS` in js/asked.js and in tools/build_talks.py); "C'est combien ?" still does.
+- Two sentences were wrong and are repaired: "Je marche même si c'est loin." (it said "même si il") and "on ne peut pas poser de questions à un livre" (it said "des"). Neither had a recorded clip yet.
+- No lesson, page or saved progress was changed.
+
 ## v5.46.0 (2026-12-25): faster start, mixed grammar, grammar lessons read again
 - The same as "faster start" under 5.45.0 below. Two releases had taken the number 5.45.0 within three minutes, so this one was published again with its own number; otherwise phones that already had 5.45.0 would have kept the old files.
 
