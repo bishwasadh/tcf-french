@@ -42,7 +42,7 @@ await p.go('#/sets'); ok($$('.zrow').length === K.packs.length + 11 && /Start: /
 const c1 = +/(\d+) of 100/.exec(p.text())[1]; ok(c1 > 0 && c1 < 95, `words you know in the exams: ${c1} of 100`);
 await p.go('#/sets/exam1/1'); ok($$('.mword').length === 4, 'the exam words of before can be learned in sets too');
 await p.go('#/sets/verbs/1'); ok($$('.mword').length === 4 && $('.crow b').textContent === 'être', 'and the key verbs');
-await p.go('#/words/co05'); ok(/1 \/ \d+/.test(p.text()), 'a list as cards');
+await p.go('#/words/co05'); ok(/1 of \d+/.test(p.text()), 'a list as cards');
 await p.go('#/wordlist'); ok($$('details li').length > 2000, 'All words shows ' + $$('details li').length);
 ok(!p.errs.length, 'no errors ' + (p.errs[0] || '')); p.close();
 const q = await boot({ st: null, local }); await q.go('#/sets'); ok(/0 of 100/.test(q.text()) && q.$('.startbtn'), 'open on the first day too'); q.close();
