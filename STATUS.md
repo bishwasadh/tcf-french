@@ -2,6 +2,14 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.26.0 (2026-12-25): a mock test of real length
+- "Mock test 5, full length" (`tools/mock5.py`, `data/mock-5.json`): 39 recordings and 39 texts written for this app, as long as the exam's clock asks for. Reading: B1 110 words, B2 154, C1 186, C2 194 (tests 1 to 4: 33 to 45). Listening: B1 68, B2 90, C1 115, C2 122 (tests 1 to 4: 24 to 45). Kinds that were missing: radio interview, news item with a reason, voicemail with a change of plan, a talk with an argument, irony. Writing task 3 has two real documents, with the word counts for both halves.
+- Long recordings need more of the 35 minutes, so this test has its own times to answer (`answer` in the file: 15 s after an A1 recording, up to 26 s at C1 and C2). `tools/mock5.py` checks that all of it stays inside the 35 minutes.
+- "Choose another test" on the mock page: every test can be opened at any time and in any order (rule 9). An unfinished test opens again where it was. A test counts as taken only when one part is finished. New field `at` in `state.mocks`.
+- 627 more words with a meaning for the tap dictionary: every word of the new test except names.
+- People, places and studies are invented, except the hills around Sudbury and the wild bees. No French teacher has read it yet. The recordings are said by the device voice until they are recorded (list in WORKING.md).
+- Test: `tools/tests/fast/mocktest.mjs`.
+
 ## v5.25.1 (2026-12-25): small repairs in the feedback
 After trying 5.23.0 on the live page with the real LanguageTool service.
 - "achete" becomes achète or acheté by its place in the sentence (`accented()` in `js/marking.js`), and "Premierement," at the start of a sentence is no longer taken for a name.

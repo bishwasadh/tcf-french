@@ -27,7 +27,8 @@
   "data/mock-1.json",
   "data/mock-2.json",
   "data/mock-3.json",
-  "data/mock-4.json"
+  "data/mock-4.json",
+  "data/mock-5.json"
  ],
  "v2": {
   "zero": "data/v2/zero.json",
