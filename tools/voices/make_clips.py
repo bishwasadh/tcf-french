@@ -22,6 +22,9 @@ def texts():
       + [re.sub(r'^le/la\s', '', clean(x['fr'])) for x in J('data/words.json')['words']] + [i['ex'][0] for l in Z for i in l['items'] if i.get('ex')] + PAIRS + [x['fr'] for x in REPEAT if x['lvl'] in ('A1', 'A2')] \
       + [x['ex'] for x in J('data/words.json')['words'] if x.get('ex')] + [y for x in J('data/v2/first-texts.json')['texts'] for y in [x['model']] + [clean(u[0]) for u in x['use']]]
     T += [x[-1] if len(x) > 2 else x[0] for l in J('data/v2/grammar.json')['lessons'] for x in l['examples'] + l['t']]
+    T += [x for s in J('data/v2/ask.json')['sets'] for q in s['q'] for x in [q['fr'], q['a']['fr'], *q['alt']]]      # Ask out loud
+    T += [re.sub(r'\s+', ' ', x.replace('…', '')).strip() for c in J('data/v2/ladder.json')['climbs'] for x, _ in c['words']]      # Listening, step by step
+    T += [re.sub(r'\s+', ' ', x.replace('…', '')).strip() for c in J('data/v2/themes.json')['themes'] for x, _ in c['need'] + c['good'] + c['but'] + c['talk'] + c['ask']]      # Words by theme
     # the "Word by word" buttons say one word of a sentence at a time (tokens() in js/say.js)
     T += [w.lower() for t in [clean(i['fr']) for l in Z if l.get('kind') != 'letter' for i in l['items']] + [x['fr'] for s in J('data/v2/scenes.json')['scenes'] for x in s['lines']] for w in (re.sub(r'^[«"(]+|[»".,!?:;)]+$', '', w) for w in t.split()) if re.search(r'[^\W\d_]', w)]
     out = {}

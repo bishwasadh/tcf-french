@@ -51,6 +51,7 @@ const PAGES = [
   ['Short timed test', 'exam quick test 15 minutes परीक्षा', '#/quicktest', '🎯', 'mock'],
   ['Full mock test', 'exam tcf canada score nclc clb परीक्षा', '#/mock', '📝', 'mock'],
   ['Timed writing and speaking', 'exam tcf task clock timer practice लेख्ने बोल्ने परीक्षा', '#/timed', '⏱', 'writing'],
+  ['Ask out loud', 'ask questions speaking task 2 oral situation shop clinic rent directions prices answer bolne sodhne सोध्ने प्रश्न बोल्ने', '#/ask', '🎤', 'speaking'],
   ['The exam in plain words', 'tcf canada information price cost book date bring id passport keyboard results valid score needed how long parts minutes rules day परीक्षा', '#/exam', '💡', 'mock'],
   ['Placement test', 'level find my level start', '#/placement', '🎯', 'mock'],
   ['Mistakes to fix', 'wrong answers errors notebook गल्ती', '#/mistakes', '📒', 'writing'],
@@ -76,6 +77,7 @@ function appItems() {
   (C.v2.scenes?.scenes || []).forEach(s => add(s.title, s.where + ' ' + s.lines.map(l => `${l.fr} ${l.en}`).join(' '), '#/scene/' + s.id, '💬', 'listening', 'Scene', s.after));
   (C.v2.ladder?.climbs || []).forEach(c => add(c.title, c.fr + ' ' + c.words.map(w => w.join(' ')).join(' '), '#/ladder/' + c.id, '🎧', 'listening', 'Listening, step by step', c.after));
   (C.v2.themes?.themes || []).forEach(t => add('Words: ' + t.title, t.fr + ' ' + [...t.need, ...t.good, ...t.but].map(w => w.join(' ')).join(' '), '#/theme/' + t.id, '🃏', 'speaking', 'Words by theme'));
+  (C.v2.ask?.sets || []).forEach(s => add(s.title, s.q.map(q => `${q.fr} ${q.en} ${q.sit}`).join(' '), '#/ask/' + s.id, '🎤', 'speaking', 'Ask out loud', s.after));
   (C.v2['question-bank']?.topics || []).forEach(t => add(t.en, t.topic, `#/questions/${t.id}/task2`, '🗣️', 'speaking', 'Speaking questions'));
   (C.v2['first-texts']?.texts || []).forEach(t => add(t.title, t.en, '#/firsttext/' + t.id, '📝', 'writing', 'Your first texts', t.after));
   out.forEach(x => { x.n = norm(x.name); x.m = ' ' + norm(x.more).replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ') + ' '; });
