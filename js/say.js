@@ -119,6 +119,12 @@ export function understood(heard, it) {
   return heard.some(h => similarity(h, t) >= .8 || soundOf(h) === soundOf(t) || (it.en && norm(h) === norm(it.en.split('(')[0])));
 }
 
+// Typed from the sound alone: "la mère" for "la mer", "elles parlent" for "elle parle". Nobody can hear the difference, so it was heard right. The words next to each other count too: "il ont" is not "ils ont".
+const lineOf = s => byWord(spelled(String(s).replace(/’/g, "'")), true).toLowerCase().replace(/[\s-]/g, '');
+export const soundsSame = (a, b) => { const x = lineOf(a); return !!x && x === lineOf(b); };
+// How a typed answer fits: 'same' (accents and a missing space are pointed out by the page), 'sound' = heard right but written in another way, '' = not right.
+export const typedFit = (v, right) => { const flat = s => norm(s).replace(/ /g, ''); return !flat(v) ? '' : flat(v) === flat(right) ? 'same' : soundsSame(v, right) ? 'sound' : ''; };
+
 // The panel: record yourself, play yourself next to the model, and see which words were clear (js/feedback.js). No score.
 // Without the speech checker on the device, the browser's own recognition can say what it hears, where the browser has one.
 export function speakPanel(box, it, { slow = .8 } = {}) {

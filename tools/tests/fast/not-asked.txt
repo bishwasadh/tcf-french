@@ -1,0 +1,211 @@
+# Sentences that ask for none of the six things of a talk (data/v2/talks.json). talks.mjs says them all: none may be answered as a question.
+# * = in every talk, r01 = only in this one. Most are from the check of 5.75.0.
+* Comment vous appelez-vous ?
+* Aimez-vous le hockey ?
+* Où est la gare ?
+* Pouvez-vous répéter, s'il vous plaît ?
+* Je ne comprends pas.
+* Bonjour !
+* Merci beaucoup.
+* Quelle heure est-il ?
+* Où sont les toilettes ?
+* Est-ce que vous avez des enfants ?
+* Quel est votre plat préféré ?
+* Vous habitez ici depuis longtemps ?
+* Tu aimes le chocolat ?
+* Qui est le premier ministre du Canada ?
+* Pouvez-vous parler plus lentement ?
+* D'où venez-vous ?
+* C'est quoi, votre numéro de téléphone ?
+* J'ai mal à la tête.
+* Mon frère est médecin.
+* Il fait beau aujourd'hui.
+r01 Est-ce que les animaux sont acceptés ?
+r01 À quel étage est l'appartement ?
+r01 Y a-t-il un ascenseur ?
+r01 Est-ce qu'il y a une laveuse ?
+r01 Le quartier est-il calme ?
+r01 Il y a un balcon ?
+r01 Est-ce qu'il y a une école dans le quartier ?
+r01 Les voisins sont-ils bruyants ?
+r01 Est-ce que je peux peindre les murs ?
+r01 Où est-ce que je peux garer ma voiture ?
+r02 Est-ce qu'il y a des douches ?
+r02 Où est le centre ?
+r02 Est-ce que je peux venir avec mon fils ?
+r02 Est-ce que l'eau de la piscine est chaude ?
+r02 Il y a un stationnement ?
+r02 Est-ce que les entraîneurs parlent anglais ?
+r03 Est-ce que le professeur est gentil ?
+r03 Où est l'école ?
+r03 Est-ce qu'il y a une pause ?
+r03 Est-ce qu'on reçoit un diplôme ?
+r03 Est-ce qu'il y a des devoirs ?
+r04 Il est de quelle couleur ?
+r04 Où est-ce que tu habites ?
+r04 C'est un vélo pour homme ou pour femme ?
+r04 Quelle est la marque ?
+r04 Est-ce que tu aimes le sport ?
+r05 Est-ce qu'il y a beaucoup de touristes ?
+r05 Est-ce que les gens parlent anglais là-bas ?
+r05 Où est-ce que je peux acheter des souvenirs ?
+r05 Est-ce que la ville est dangereuse la nuit ?
+r05 Est-ce que je peux garer ma voiture au centre-ville ?
+r06 Est-ce que je dois porter un uniforme ?
+r06 Combien de personnes travaillent ici ?
+r06 Où est le bureau ?
+r06 Est-ce que le patron est gentil ?
+r06 Quand est-ce que je commence ?
+r06 Est-ce que je dois parler anglais ?
+r07 Est-ce que vous parlez anglais ?
+r07 Où est la garderie ?
+r07 Quels papiers faut-il ?
+r07 Quel âge ont les enfants ?
+r07 Est-ce que je dois apporter des couches ?
+r07 Que faites-vous si mon enfant est malade ?
+r08 À quelle heure fermez-vous ?
+r08 Où est le restaurant ?
+r08 Est-ce qu'il y a un stationnement ?
+r08 Est-ce que vous vendez du vin ?
+r08 Est-ce que la salle est grande ?
+r09 Où est votre magasin ?
+r09 Est-ce que le réseau est bon à la campagne ?
+r09 Est-ce que je peux payer par carte ?
+r09 Vous êtes ouverts le dimanche ?
+r09 Est-ce que les textos sont illimités ?
+r10 Est-ce que je serai seul ?
+r10 Est-ce qu'il y a un repas ?
+r10 Est-ce que c'est payé ?
+r10 Quel âge ont les bénévoles ?
+r10 Est-ce que je dois avoir une voiture ?
+r11 Est-ce que la plage est belle ?
+r11 Quel temps fait-il là-bas ?
+r11 Est-ce qu'il y a une piscine à l'hôtel ?
+r11 Est-ce que les gens parlent français ?
+r11 Est-ce que l'eau est bonne à boire ?
+r11 Est-ce que je peux apporter deux valises ?
+r12 Est-ce qu'il a plu ?
+r12 Qu'est-ce que tu as mangé ?
+r12 Il y avait beaucoup de monde ?
+r12 Tu as acheté un chandail ?
+r12 Combien de jours ça a duré ?
+r13 Quel temps fait-il là-bas ?
+r13 Tes enfants aiment leur école ?
+r13 Combien d'habitants y a-t-il ?
+r13 Est-ce que je peux te visiter ?
+r13 Tu as acheté une maison ?
+r14 Est-ce qu'il y a Internet ?
+r14 Est-ce que la salle de bain est privée ?
+r14 Tu travailles où ?
+r14 Tu as quel âge ?
+r14 Est-ce que tu fais du bruit le soir ?
+r14 Je paie comment ?
+r15 Est-ce que le professeur est français ?
+r15 Où est la cuisine ?
+r15 Est-ce que je peux venir avec une amie ?
+r15 J'ai une allergie aux noix, c'est un problème ?
+r15 Combien de temps dure le cours ?
+r16 Où habitez-vous ?
+r16 Est-ce que vous avez une auto ?
+r16 Vous aimez les chiens ?
+r16 Vous étudiez à l'université ?
+r16 Est-ce que vous fumez ?
+r16 Quel âge avez-vous ?
+r17 Où sont les livres pour enfants ?
+r17 Est-ce que je peux manger ici ?
+r17 J'ai perdu un livre, qu'est-ce que je fais ?
+r17 Est-ce que vous cherchez des bénévoles ?
+r18 C'est quoi, la couleur de la voiture ?
+r18 Est-ce que la voiture est automatique ?
+r18 Est-ce que je dois faire le plein d'essence ?
+r18 Est-ce qu'un ami peut conduire aussi ?
+r18 Est-ce qu'il y a un GPS ?
+r19 J'ai mal à une dent, est-ce que c'est grave ?
+r19 Est-ce que ça fait mal ?
+r19 Est-ce qu'il y a un stationnement ?
+r19 Vous ouvrez le samedi ?
+r19 Est-ce que vous soignez les enfants ?
+r20 Tu es parti avec qui ?
+r20 Est-ce qu'il y avait Internet ?
+r20 Tu as pris des photos ?
+r20 Le train était à l'heure ?
+r20 Tu as vu des animaux ?
+r21 Comment s'appelle le chat ?
+r21 Est-ce que c'est un mâle ou une femelle ?
+r21 Pourquoi est-ce qu'il est ici ?
+r21 Est-ce que je peux le voir demain ?
+r21 Il dort où ?
+r21 Est-ce que vous avez aussi des chiens ?
+r22 Combien de voisins viennent ?
+r22 Est-ce qu'il y aura de la musique ?
+r22 Est-ce que je peux inviter une amie ?
+r22 Tu habites à quel étage ?
+r22 Est-ce que je dois payer ?
+r23 Est-ce que les professeurs sont bons ?
+r23 Tu habites sur le campus ?
+r23 Où est le collège ?
+r23 Tu veux faire quoi après tes études ?
+r23 Est-ce qu'il y a une cafétéria ?
+r24 Où est le camp ?
+r24 Est-ce que les animateurs parlent français ?
+r24 Est-ce que les enfants dorment là-bas ?
+r24 Est-ce que je dois donner une photo de mon fils ?
+r24 Et si mon enfant est malade ?
+r24 Est-ce qu'il y a une piscine ?
+* Merci, bonne journée !
+* D'accord, merci.
+* Très bien, merci beaucoup.
+* Au revoir !
+* Un instant, s'il vous plaît.
+* Bonjour, je voudrais des renseignements, s'il vous plaît.
+* Excusez-moi, je n'ai pas compris.
+* Je parle un peu français.
+* J'habite au Canada depuis un an.
+* Je suis arrivé il y a deux ans.
+* C'est parfait.
+* Je vais réfléchir.
+* Je vous rappelle demain.
+r18 Est-ce que je dois laisser une caution ?
+r18 Est-ce que je peux laisser mon auto ici ?
+r19 Est-ce que je peux venir avec ma fille ?
+r16 Est-ce que mon fils peut venir chez vous ?
+r16 Est-ce que vous pouvez venir en autobus ?
+r02 Est-ce que c'est difficile de se garer ?
+r02 Est-ce que je peux danser ici ?
+r05 Où est-ce que je peux mettre mes valises ?
+r05 Est-ce que je dois porter un masque ?
+r09 J'ai mon téléphone depuis deux ans.
+r10 Est-ce que je dois être présent à chaque réunion ?
+r10 Les bénévoles font une pause ?
+r12 Tu as chanté ?
+r12 Tes amis ont aimé ?
+r13 Tu as des amis là-bas ?
+r20 Tu as pris de longues vacances ?
+r23 Tu sors tous les soirs ?
+r21 Est-ce que la nourriture est gratuite ?
+r22 Est-ce qu'il y a un mauvais voisin ?
+r06 Est-ce qu'on m'aide si j'ai un problème ?
+r01 Est-ce que je peux voir le propriétaire ?
+r01 Vous habitez là maintenant ?
+r08 Est-ce que la viande vient du Québec ?
+r24 Est-ce que les enfants regardent le sport à la télé ?
+* Je n'ai rien compris.
+* Vous pouvez répéter ?
+* Pardon ?
+* C'est tout, merci.
+* Bonne soirée !
+* Oui.
+* Non, merci.
+* J'ai une question.
+* À demain !
+* Merci, à samedi.
+* Je cherche un cadeau pour ma mère.
+* Je suis un peu fatigué.
+r12 Oui
+r19 Oui, merci.
+r16 Il fait beau jeudi.
+r13 Tu as des amis là-bas ?
+r14 Je cherche une chambre.
+r01 Je cherche un appartement.
+r15 Je cherche un cours de cuisine depuis longtemps.
+r24 Je cherche un camp pour mon fils.

@@ -24,12 +24,12 @@ function numberQ() {
     const d = pick([rnd(1, 20), rnd(20, 99), rnd(70, 99), rnd(100, 450)]), c = pick([0, 25, 50, 75, 99, 95, rnd(1, 98)]);
     const show = `${d},${p2(c)} $`;
     return { kind: 'Price', say: `${numFr(d)} dollar${d > 1 ? 's' : ''}${c ? ' ' + numFr(c) : ''}`, hint: 'Type the price, e.g. 12.50', show,
-      ok: v => { const x = digits(v); return x === `${d}${p2(c)}` || (!c && x === String(d)); } };
+      ok: v => { const x = digits(v), [a, b] = v.match(/\d+/g) || []; return x === `${d}${p2(c)}` || (!c && x === String(d)) || (+a === d && !!b && b.length === 1 && +b * 10 === c); } };      // 12.5 is 12.50
   }
   if (kind === 'time') {
     const h = rnd(1, 23), m = pick([0, 15, 30, 45, rnd(1, 59)]);
     return { kind: 'Time', say: `${h === 1 ? 'une' : numFr(h)} heure${h > 1 ? 's' : ''}${m ? ' ' + numFr(m) : ''}`, hint: 'Type the time, e.g. 14:30', show: `${h} h ${p2(m)}`,
-      ok: v => { const x = digits(v); return x === `${h}${p2(m)}` || x === `${p2(h)}${p2(m)}` || (!m && x === String(h)); } };
+      ok: v => { const x = digits(v), [a, b] = v.match(/\d+/g) || []; return x === `${h}${p2(m)}` || x === `${p2(h)}${p2(m)}` || (!m && x === String(h)) || (b != null && +a === h && +b === m); } };
   }
   if (kind === 'date') {
     const mo = rnd(0, 11), d = rnd(1, DAYS_IN[mo]);
@@ -94,11 +94,14 @@ function soundsRound() {
       choices: words, a: t, chLang: 'fr', reveal: `You heard <b lang="fr">${esc(words[t])}</b>. <span class="small muted">${esc(p.hint)}</span>` };
   });
 }
+// Two linking words that would both fit in the same gap never stand in one question: donc / alors, car / parce que, pourtant / cependant.
+const SWAP = [['alors', 'ensuite', 'enfin', 'et', 'en plus'], ['puisque', 'depuis que', 'si'], ['même si', 'si', 'malgré'], ['enfin', 'enfin bref', 'en conclusion'], ['et', 'pendant que'], ['mais', 'même si'], ['car', 'puisque', 'depuis que']];
+export const swaps = (a, b) => (a.use === b.use && a.use !== 'sequence') || a.en === b.en || SWAP.some(g => g.includes(a.fr) && g.includes(b.fr));
 function linkingRound() {
   const W = C.v2.linking?.words || [];
   if (W.length < 4) return [];
   return shuffle(W).slice(0, ROUND).map(w => {
-    const others = shuffle(W.filter(x => x.fr !== w.fr)).slice(0, 3);
+    const others = shuffle(W.filter(x => x.fr !== w.fr && !swaps(x, w))).slice(0, 3);
     const re = new RegExp(`(^|[^\\p{L}])(${w.fr.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})(?=[^\\p{L}]|$)`, 'iu');
     if (re.test(w.ex)) {
       const ch = shuffle([w, ...others]);

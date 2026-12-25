@@ -241,7 +241,7 @@ export function safariUrl() {
 
 // ---------- Text comparison ----------
 export function norm(s) {
-  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  return s.toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae').normalize('NFD').replace(/[\u0300-\u036f]/g, '')      // sœur = soeur: some keyboards have no œ
     .replace(/['’\-]/g, ' ').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
 }
 export function similarity(a, b) {

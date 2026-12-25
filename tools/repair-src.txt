@@ -74,12 +74,12 @@ right: Je vais voir mes amis.
 en: I am visiting my friends.
 why: Visiter is for places: a city, a museum, an apartment. For people say aller voir, or rendre visite à.
 ne: Think of भेट्न जानु: aller voir.
-- Samedi, je {visite|vais voir|rends visite à} ma tante. = On Saturday I am visiting my aunt.
-- Elle {visite|va voir|rend visite à} ses parents en été. = She visits her parents in summer.
-- Dimanche, nous {visitons|allons voir|rendons visite à} nos voisins. = On Sunday we are visiting our neighbours.
+- Samedi, je {visite|vais voir|rends visite à|vois} ma tante. = On Saturday I am visiting my aunt.
+- Elle {visite|va voir|rend visite à|voit} ses parents en été. = She visits her parents in summer.
+- Dimanche, nous {visitons|allons voir|rendons visite à|voyons} nos voisins. = On Sunday we are visiting our neighbours.
 - Demain, je visite un appartement. = Tomorrow I am visiting an apartment.
-- Mon frère {visite|va voir|rend visite à} sa fille à Montréal. = My brother is visiting his daughter in Montréal.
-- Ce soir, je {visite|vais voir|rends visite à} un ami. = Tonight I am visiting a friend.
+- Mon frère {visite|va voir|rend visite à|voit} sa fille à Montréal. = My brother is visiting his daughter in Montréal.
+- Ce soir, je {visite|vais voir|rends visite à|vois} un ami. = Tonight I am visiting a friend.
 
 @ tm07 | week | | On Monday, in the morning | Lundi, le matin, le soir
 wrong: Je travaille sur lundi.
@@ -125,8 +125,8 @@ right: J'ai postulé à cet emploi.
 en: I applied for this job.
 why: Some French words look English and mean something else. Librairie = bookstore, actuellement = right now, rester = to stay, appliquer = to put on or to use.
 - J'emprunte des livres à la {librairie|bibliothèque}. = I borrow books from the library.
-- J'ai {appliqué pour|postulé à} un nouvel emploi. = I applied for a new job.
-- {Actuellement|En fait}, je ne suis pas d'accord. = Actually, I don't agree.
+- J'ai {appliqué pour|postulé à|postulé pour} un nouvel emploi. = I applied for a new job.
+- {Actuellement|En fait|En réalité}, je ne suis pas d'accord. = Actually, I don't agree.
 - Actuellement, je cherche un emploi. = Right now, I am looking for a job.
 - Le {caractère|personnage} principal du film est drôle. = The main character of the film is funny.
 - Le dimanche, je {reste|me repose}. = On Sundays I rest.

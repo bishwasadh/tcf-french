@@ -1,5 +1,5 @@
 """Builds data/v2/talks.json (two-way talks) from tools/talks-src.txt. Run: python3 tools/build_talks.py, then python3 tools/voices/exam_cast.py.
-It also checks that every model question finds its own answer, with the same rules as match() in js/talks.js."""
+It also checks that every model question finds its own answer, with the same rules as find() in js/asked.js."""
 import json, os, re, sys, unicodedata
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 T, bad = [], []; cut = lambda s: [x.strip() for x in s.split('|')]
@@ -9,7 +9,7 @@ for n, ln in enumerate(open(os.path.join(R, 'tools', 'talks-src.txt'), encoding=
         i, t, lvl, who, sit, role = cut(ln[3:]); x = {'id': i, 'title': t, 'lvl': lvl, 'who': who, 'sit': sit, 'role': role, 'goals': [], 'ask': []}; T.append(x); continue
     if not ln or ln[0] == '#': continue
     k, p = ln.split(':', 1); p = cut(p)
-    if k == 'goal' and len(p) == 6: x['goals'].append({'want': p[0], 'keys': [[y.strip() for y in a.split('+')] for a in p[1].split('/')], 'q': p[2], 'qEn': p[3], 'a': p[4], 'aEn': p[5]})
+    if k == 'goal' and len(p) == 6: x['goals'].append({'want': p[0], 'keys': [[re.sub(r'\.$', ' ', y.strip()) for y in a.split('+')] for a in p[1].split('/')], 'q': p[2], 'qEn': p[3], 'a': p[4], 'aEn': p[5]})
     elif k == 'ask' and len(p) == 2: x['ask'].append(p)
     elif k in ('open', 'end') and len(p) == 2: x[k] = p
     else: bad.append(f'line {n}: cannot read "{ln[:60]}"')
@@ -18,7 +18,7 @@ COUNTS = re.compile(r' combien (?:de|d) (?!argent |dollars? |frais |l |la )'); M
 def match(x, said, open_):
     s = norm(said); best = (0, None); counts = COUNTS.search(s)
     for k, g in enumerate(x['goals']):
-        v = sum(max(len(y) for y in a) for a in g['keys'] if all(' ' + y in s for y in a) and not (counts and any('combien' in y for y in a) and any(b[0] in MONEY for b in g['keys']))) + (.5 if k in open_ else 0)
+        v = sum(max(len(y.strip()) for y in a if y[0] != '-') for a in g['keys'] if a[0][0] != '?' and all((' ' + y[1:] not in s) if y[0] == '-' else ' ' + y in s for y in a) and not (counts and any('combien' in y for y in a) and any(b[0] in MONEY for b in g['keys']))) + (.5 if k in open_ else 0)
         if v >= 1 and v > best[0]: best = (v, k)
     return best[1]
 for x in T:

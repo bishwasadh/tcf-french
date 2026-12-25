@@ -74,7 +74,7 @@ r12 5: Tu y es allée avec qui ? | Tu étais seule ? | Avec tes amis ?
 r12 6: Quand est-ce qu'il faut réserver ? | C'est quand l'année prochaine ? | Quand est-ce que je dois acheter les billets ?
 r13 1: Pourquoi est-ce que tu as déménagé ? | Pour quelle raison ? | Pourquoi cette ville ?
 r13 2: Tu paies combien pour ton appartement ? | Les loyers sont chers ? | C'est cher, un logement ?
-r13 3: Les gens sont gentils ? | Comment sont les voisins ? | Tu as des amis là-bas ?
+r13 3: Les gens sont gentils ? | Comment sont les voisins ?
 r13 4: Est-ce qu'il faut une voiture ? | Il y a des autobus ? | Comment est-ce que tu te déplaces ?
 r13 5: Qu'est-ce que tu fais la fin de semaine ? | Qu'est-ce qu'on peut faire là-bas ? | Il y a des choses à faire ?
 r13 6: C'est facile de trouver un travail ? | Est-ce qu'il y a des emplois ? | Tu as trouvé un travail ?
