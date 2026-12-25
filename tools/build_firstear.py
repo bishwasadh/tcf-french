@@ -1,6 +1,7 @@
 """Builds data/v2/firstear.json from tools/firstear-src.txt. Every line must have a clip of our own voices, and its English is taken from the lessons where it comes from.
 Run: python3 tools/build_firstear.py"""
-import glob, json, os, re, sys
+import json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import phon_join, phon_rules
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); D = lambda *p: os.path.join(R, 'data', *p)
 V = json.load(open(D('v2', 'voices.json'), encoding='utf-8'))
 plain = lambda t: re.sub(r'\s*[.!…]+\s*$', '', t.lower().replace('’', "'")).strip()          # like plain() in js/speech.js
@@ -56,5 +57,17 @@ if miss: bad.append('no English:\n  ' + '\n  '.join(sorted(set(miss))))
 if bad: print('PROBLEMS:\n' + '\n'.join(bad)); sys.exit(1)
 en = {x: clean(x, EN[plain(x)]) for x in sorted(seen)}
 json.dump({'sets': sets, 'en': en}, open(D('v2', 'firstear.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+new, missing = phon_join.add(list(en))      # how to say each sentence
+if missing: phon_rules.fill(missing); new, missing = phon_join.add(list(en))
+ph = phon_join.load(); need = set()          # and each word, for the line in English style
+for t in en:
+    for w, _ in phon_join.words(t):
+        w = w[:-1] if w[-1] in "'’" else w
+        if len(w) < 3 or w in ph['w'] or (w + 'e') in ph['w']: continue
+        if w in phon_join.DICT: ph['w'][w] = phon_join.DICT[w]; new += 1
+        else: need.add(w)
+json.dump(ph, open(phon_join.F, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+if need: phon_rules.fill(sorted(need)); print('sounds by rule:', sorted(need))
+if missing: print('PROBLEMS: no sound for', missing); sys.exit(1)
 if '-v' in sys.argv: print('\n'.join(f'{a} = {b}' for a, b in sorted(en.items())))
-print(f'PASS firstear.json: {len(sets)} sets, {sum(len(s["q"]) for s in sets)} questions, {len(en)} sentences')
+print(f'PASS firstear.json: {len(sets)} sets, {sum(len(s["q"]) for s in sets)} questions, {len(en)} sentences, {new} new sound lines')

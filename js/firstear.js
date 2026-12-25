@@ -28,21 +28,21 @@ export const nextFirst = () => firstSets().find(s => fits(s) && !state.zero[s.id
 
 // ---------- One question ----------
 // Shuffles the four sentences and decides who speaks: one person says all four, and the other one asks.
-function deal(q, id, k) {
-  const at = shuffle([0, 1, 2, 3]), who = q.who.length > 1 ? 'wm'[k % 2] : q.who, S = at.map(i => q.s[i]);
-  return { q, id, S, a: at.indexOf(0), who, air: q.ask ? { id, man: who === 'w', lines: [['Asks', q.ask], ...S.map(s => ['Answers', s])] } : null };
+const deal = (q, id, k) => set4(q, id, shuffle([0, 1, 2, 3]), q.who.length > 1 ? 'wm'[k % 2] : q.who);
+function set4(q, id, at, who) {
+  const S = at.map(i => q.s[i]); return { q, id, S, a: at.indexOf(0), who, air: q.ask ? { id, man: who === 'w', lines: [['Asks', q.ask], ...S.map(s => ['Answers', s])] } : null };
 }
 const letter = (k, who) => ({ fr: ownClip(LETTER[k], who) ? LETTER[k] : ABC[k], who, k, gap: 250 });
 const script = x => [...(x.air ? [{ fr: x.q.ask, who: x.who === 'w' ? 'm' : 'w', k: -2, gap: 900 }] : []), ...x.S.flatMap((s, k) => [letter(k, x.who), { fr: s, who: x.who, gap: 800 }])];
 const WAVE = [10, 18, 26, 14, 22, 12, 20, 8];
-const rowHtml = (k, one) => `<div class="arow" data-k="${k}"><button class="choice" data-c="${k}" aria-label="Answer ${ABC[k]}"><span class="abc">${ABC[k]}</span><span class="sw" aria-hidden="true">${WAVE.map((h, i) => `<i style="--h:${h};--k:${i}"></i>`).join('')}</span></button>${one ? `<button class="snd" data-h="${k}" aria-label="Hear only ${ABC[k]}">${icon('sound')}</button>` : ''}</div>`;
+const rowHtml = (k, one, key = 'c') => `<div class="arow" data-k="${k}"><button class="choice" data-${key}="${k}" aria-label="Answer ${ABC[k]}"><span class="abc">${ABC[k]}</span><span class="sw" aria-hidden="true">${WAVE.map((h, i) => `<i style="--h:${h};--k:${i}"></i>`).join('')}</span></button>${one ? `<button class="snd" data-h="${k}" aria-label="Hear only ${ABC[k]}">${icon('sound')}</button>` : ''}</div>`;
 const discHtml = (off, label = 'Play') => `<button class="disc" id="play" aria-label="${label}" ${off ? 'disabled' : ''}>${icon(off ? 'check' : 'play')}</button>`;
-const topHtml = (x, { once = false } = {}) => (x.air ? airHtml(x.air, { mode: once ? 'once' : 'one' }) : `<div class="wpic low picplay">${onePicture(x.q.pic, { foot: true })}${discHtml(false)}</div>`);
+const topHtml = (x, { once = false, played = false } = {}) => (x.air ? airHtml(x.air, { mode: once ? 'once' : 'one', heard: played }) : `<div class="wpic low picplay">${onePicture(x.q.pic, { foot: true })}${discHtml(played, played ? 'Played once' : 'Play')}</div>`);
 const askHtml = x => `<h2 class="zq">${x.air ? 'Which answer fits the question?' : 'Which sentence goes with the picture?'}</h2>`;
 
 // Plays the question. The row that is heard lights up, and so does the person who speaks. ended(true) = heard to the end.
 let on = false, turn = 0;
-async function hear(x, { real = false, once = false } = {}) {
+export async function hear(x, { real = false, once = false } = {}) {
   const rows = view().querySelectorAll('.arow'), box = view().querySelector('.picplay'), disc = box?.querySelector('.disc'), me = ++turn; on = true;
   const show = k => { rows.forEach((r, j) => { r.classList.toggle('now', j === k); if (j < k || k === -1) r.classList.add('was'); }); if (x.air) airLine(x.air, k === -2 ? 0 : k < 0 ? -1 : k + 1); };
   const face = y => { if (x.air) airOn(x.air, y); else box.classList.toggle('playing', y); if (box && !once) { disc.innerHTML = icon(y ? 'pause' : 'play'); disc.setAttribute('aria-label', y ? 'Stop' : 'Play'); } };
@@ -52,12 +52,31 @@ async function hear(x, { real = false, once = false } = {}) {
 }
 function quiet(x) { turn++; on = false; stop(); view().querySelectorAll('.arow').forEach(r => r.classList.remove('now')); if (x.air) airOn(x.air, false); const d = view().querySelector('.picplay .disc'); d?.parentNode.classList.remove('playing'); if (d) { d.innerHTML = icon('play'); d.setAttribute('aria-label', 'Play'); } }
 
+// ---------- For the mock test ----------
+// A mock test starts with four of these, like the exam: two pictures, then two questions. The code of each, "fe03-1:2031w", is kept with the test:
+// the set, its number, the order of the sentences and who says them. So the same question comes back after a break and in the review.
+export function mockFirst(used = []) {
+  const past = new Set(used.map(c => c.split(':')[0])), pool = firstSets().flatMap(s => s.q.map((q, k) => ({ q, id: `${s.id}-${k}` })));
+  const two = f => { const L = shuffle(pool.filter(x => f(x.q))); return [...L.filter(x => !past.has(x.id)), ...L.filter(x => past.has(x.id))].slice(0, 2); };
+  return [...two(q => q.pic), ...two(q => q.ask)].map((x, k) => `${x.id}:${shuffle([0, 1, 2, 3]).join('')}${x.q.who.length > 1 ? 'wm'[k % 2] : x.q.who}`);
+}
+// The code as a question like the others of a mock test: q, ch, a, why, lines. null = this version does not know it.
+export function firstItem(code) {
+  const m = /^(fe\d\d)-(\d):([0-3]{4})([wm])$/.exec(code), q = m && firstSets().find(s => s.id === m[1])?.q[m[2]]; if (!q) return null;
+  const x = set4(q, code, [...m[3]].map(Number), m[4]), off = q.ask ? 1 : 0;
+  return { id: code, first: x, lvl: 'A1', skill: 'listening', q: q.ask || 'Quelle phrase va avec l\'image ?', ch: x.S, a: x.a, why: x.S.map((s, k) => `${en(s)}${k === x.a ? ' ' + q.why : ''}`), lines: [...(off ? [['Question', q.ask]] : []), ...x.S.map((s, k) => [ABC[k], s])], ev: [x.a + off] };
+}
+export const firstBody = (x, played, words) => `${topHtml(x, { once: true, played })}${words}<div class="choices spoken">${[0, 1, 2, 3].map(j => rowHtml(j, false, 'ch')).join('')}</div>`;
+export const firstPicture = x => (x.q.pic ? `<div class="rvpic">${onePicture(x.q.pic)}</div>` : '');
+// Lines from..to of the review, without the letters. The same answer as playLines: true = heard to the end.
+export const playFirst = (it, from, to, { rate = 1, onLine } = {}) => speakRow(it.lines.map((l, k) => ({ fr: l[1], who: it.first.air && !k ? (it.first.who === 'w' ? 'm' : 'w') : it.first.who, k })).slice(from, to + 1), { rate: .85 * rate, onItem: onLine });
+
 // ---------- The list ----------
 function screenList() {
   const L = firstSets(), n = nextFirst() || L.find(s => !state.zero[s.id]), some = firstDone(), last = roundsOf('firstear').pop();
   const row = s => { const d = state.zero[s.id];
     return `<li data-k="listening"><a class="zrow" href="#/firstear/${s.id}">${stopPic({ kind: 'firstear', id: s.id }, tick(d))}<span class="grow">${esc(s.title)}<span class="small muted sub">${d ? `${d.right} of ${d.of} right` : '8 questions'}</span></span></a></li>`; };
-  render('The first listening questions', `<div class="unitcover">${stopPicture({ kind: 'firstear', id: (n || L[0]).id }, { foot: true })}</div><section class="lead"><h2>${some ? `${some} of ${L.length} done` : 'Nothing to read, only to hear'}</h2><p>The listening part starts with two easy kinds of questions: a picture and four spoken sentences, or a question and four spoken answers. You see only A, B, C and D.</p></section>
+  render('The first listening questions', `<div class="unitcover">${stopPicture({ kind: 'firstear', id: (n || L[0]).id }, { foot: true })}</div><section class="lead"><h2>${some ? `${some} of ${L.length} done` : 'Nothing to read, only to hear'}</h2><p>The listening part starts with two easy kinds of questions: a picture and four spoken sentences, or a question and four spoken answers. You see only A, B, C and D. The mock tests start with four of them.</p></section>
     ${n ? `<a class="btn primary wide startbtn" href="#/firstear/${n.id}">${some ? 'Next' : 'Start'}: ${esc(n.title)}</a>` : ''}
     <ul class="rows"><li data-k="mock"><a class="zrow" href="#/firstear/exam">${stopPic({ kind: 'mock' }, tick(last))}<span class="grow">Like in the exam<span class="small muted sub">${last ? `Last time ${last.r} of ${last.of} right` : '10 questions, each one plays once'}</span></span></a></li></ul>
     <section class="group ladlist"><h3>Step by step</h3><ul class="rows list">${L.map(row).join('')}</ul></section>`, { back: '#/ladder', tab: 'practice' });
@@ -94,7 +113,8 @@ export function screenFirstear(id) {
     view().querySelectorAll('[data-h]').forEach(b => b.onclick = async () => { quiet(x); const r = b.closest('.arow'); r.classList.add('now'); await speak(x.S[+b.dataset.h], { rate: .85, who: x.who }); if (!on) r.classList.remove('now'); });
     view().querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
       if (done) return; done = true; quiet(x); const j = +b.dataset.c, ok = j === x.a; res[k] = ok; ding(ok); bump('listening'); save();
-      reveal(x, j); bar(ok, ok ? 'Correct' : `The answer is ${ABC[x.a]}`, `${q.ask ? `<b lang="fr">${esc(q.ask)}</b> ${esc(en(q.ask))}<br>` : ''}${esc(q.why)}`);
+      reveal(x, j); setTimeout(() => view().querySelector('.arow.open')?.parentNode.scrollIntoView({ block: 'end', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }), 60);      // all four stand over the bar
+      bar(ok, ok ? 'Correct' : `The answer is ${ABC[x.a]}`, `${q.ask ? `<b lang="fr">${esc(q.ask)}</b> ${esc(en(q.ask))}<br>` : ''}${esc(q.why)}`);
     });
     start();
   };

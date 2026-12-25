@@ -13,7 +13,7 @@ def go(b,h,st=None,mapped=True):
     p.goto(U+h); return p
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--autoplay-policy=no-user-gesture-required'])
-    start=lambda p:(p.click('#newMock'),p.click('[data-sec=listening]'),p.click('#go'),p.wait_for_selector('#now'))
+    start=lambda p:(p.click('#newMock'),plain_mock(p),p.click('[data-sec=listening]'),p.click('#go'),p.wait_for_selector('#now'))
     p=go(b,'#/mock',state(99)); start(p); it=M['listening'][0]; clips=lambda:[x for x in p.evaluate('__p') if x[0].endswith('.mp3')]
     ok('mock: question hidden before the sound',p.locator('.choice').count()==0 and not p.get_by_text(it['q'],exact=True).is_visible()); p.screenshot(path=S+'exam-before.png')
     p.wait_for_selector('.choice',timeout=15000); n=len(it['lines']); ok('mock: starts by itself, one clip per line at normal speed',clips()==[[W[i%2],1] for i in range(n)],clips())

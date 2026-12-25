@@ -2,6 +2,12 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.62.0 (2026-12-25): a mock test starts like the exam
+- The first four listening questions of a new mock test are now the kind whose answers are only heard: two pictures, two spoken questions, taken by chance from "The first listening questions". You can pick a letter while you listen, and then have 8 seconds. `m.first` in `state.mocks` keeps which ones they are ("fe03-1:2031w" = set, question, order of the sentences, voice), so they come back after a break and in the review, with picture, all sentences, sound and reason. The next test takes others.
+- A test begun or finished before this version keeps its own first four questions. Nothing is gone: those 20 questions (four from each of the five tests) are now in "Listening questions", level A1.
+- For the browser tests: `plain_mock(p)` in `tools/tests/common.py` takes the four questions out of a new test, and `mock.py` and `exam.py` use it, because they look at the recordings of `mock-1.json`. Not run in a real browser yet; the same is tested in `tools/tests/fast/mocktest.mjs`.
+- "The first listening questions": after an answer the page moves so that all four sentences stand over the bar. 33 words had no sound line in English style (comprimé, cherchez, montez ...), also in stories, grammar and talks; they have one now.
+
 ## v5.61.0 (2026-12-25): the first listening questions of the exam
 - The exam makers' handbook ("Manuel du candidat", version Q, September 2026) shows that the listening part starts with two kinds of questions whose answers are only heard: a picture with four spoken sentences, and a spoken question with four spoken answers. The app had neither, because all its listening questions have written answers.
 - **`#/firstear`** (`js/firstear.js`): 12 sets of eight. First the sentences with sound and meaning, then four pictures, then the questions, then four of them to answer. You see only A, B, C and D; after the answer all four sentences are written, with sound line and English. **Like in the exam** (`#/firstear/exam`): ten mixed questions, each once, at normal speed, with all answers at the end.

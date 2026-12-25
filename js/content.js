@@ -29,6 +29,7 @@ export async function loadContent() {
     m.listening.forEach(it => { it.skill = 'listening'; C.byId[it.id] = it; });
     m.reading.forEach(it => { it.skill = 'reading'; C.byId[it.id] = it; });
   }
+  C.listening.push(...C.mocks.flatMap(m => m.listening.slice(0, 4)));      // a mock test now starts with four questions from firstear.js, so its own first four are for practice
   for (const w of C.words) C.byId[w.id] = w;
   await loadV2(man.v2 || {});
   return C;

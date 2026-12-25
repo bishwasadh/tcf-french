@@ -25,7 +25,7 @@ async function set(p, s, { wrong = -1 } = {}) {
   const { $, $$, W } = p; await p.go('#/firstear/' + s.id);
   for (let n = 0; n < 8; n++) {
     if (n % 4 === 0) {
-      ok($$('[data-r]').length >= 4 && $$('.crow').every(b => b.querySelector('.pron')?.textContent.trim() && b.textContent.length > 8) && $('[data-pace]'), s.id + ' first the sentences, with sound line and meaning', $$('.crow').length);
+      ok($$('[data-r]').length >= 4 && $$('.crow').every(b => b.querySelector('.pron span:not([lang])')?.textContent.trim() && b.querySelector('.pron [lang=ne]')?.textContent.trim()) && $('[data-pace]'), s.id + ' first the sentences, with sound line and meaning', $$('.crow').length);
       const T = $$('.crow b').map(x => flat(x.textContent)); ok(n ? s.q.slice(4).every(q => T.includes(q.ask)) : s.q.slice(0, 4).every(q => T.includes(q.s[0])) && T.length >= 6, s.id + ' the ones that come next', T); W.__p.length = 0; $('#nx').click();
     }
     const q = s.q[n], name = `${s.id} ${n}`; ok(!!$('.wpic svg') === !!q.pic && !!$('.air') === !!q.ask, name + ' a picture or two people');
