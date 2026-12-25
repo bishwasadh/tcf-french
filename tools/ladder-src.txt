@@ -1,0 +1,423 @@
+# The listening ladder: 38 climbs. Built by tools/build_ladder.py into data/v2/ladder.json. Screens: js/ladder.js.
+# One climb = a few words first, then three different recordings about the same thing: slow, normal, and once only (like the exam).
+# The recordings are the app's own listening questions (data/listening-*.json). Only questions that have our own recorded voices may be used here.
+# ## id | title | the title in French | level | after which course lesson it opens on the road (only A1)
+# tip: one thing to do while listening
+# word: French | English          4 or 5 words; each one is said in one of the recordings
+# slow: / normal: / once: ids. "once" may have more than one: the learner gets the first one they have not heard yet.
+
+## c01 | How many? | Combien ? | A1 | z12
+tip: Wait for the number. The other words can pass by.
+word: combien de… ? | how many…?
+word: vous voulez | you want
+word: une pomme | an apple
+word: un billet | a ticket
+slow: L2-001
+normal: L4-001
+once: L6-001 L7-001
+
+## c02 | Family | La famille | A1 | z19
+tip: Listen for the family word first: sister, son, brother.
+word: une sœur | a sister
+word: elle s'appelle | her name is
+word: un fils | a son
+word: Quel âge a… ? | How old is…?
+word: un chat | a cat
+slow: L1-007
+normal: L4-006
+once: L6-005 L2-007
+
+## c03 | Jobs and towns | Les métiers et les villes | A1 | z20
+tip: Names of people and towns sound new. Let them go and catch the job.
+word: une infirmière | a nurse
+word: un chauffeur | a driver
+word: un autobus | a bus
+word: habiter | to live (somewhere)
+word: près de | near
+slow: L1-009
+normal: L3-007
+once: L2-002 L5-002
+
+## c04 | What date? | Quelle date ? | A1 | z22
+tip: In French the number comes before the month: le douze mai.
+word: l'anniversaire | the birthday
+word: C'est quand ? | When is it?
+word: quel jour | what day
+word: nous sommes | it is (for a date), we are
+slow: L1-008
+normal: L2-006
+once: L6-006
+
+## c05 | What time? | À quelle heure ? | A1 | z25
+tip: Two numbers come one after the other: the hour, then the minutes.
+word: quelle heure | what time
+word: et quart | quarter past
+word: le magasin ouvre | the store opens
+word: le film commence | the movie starts
+word: dix-neuf heures | 7 p.m.
+slow: L1-003
+normal: L4-004
+once: L2-004 L8-004 L7-004
+
+## c06 | At the café | Au café | A1 | z26
+tip: You don't need every word. Catch the thing they order.
+word: Qu'est-ce que vous prenez ? | What will you have?
+word: un thé | a tea
+word: du lait | milk
+word: une tarte aux pommes | an apple pie
+word: une table | a table
+slow: L1-002
+normal: L5-003
+once: L1-001
+
+## c07 | What does it cost? | Ça coûte combien ? | A1 | z27
+tip: “Dollars” comes right after the number, so listen just before it.
+word: Ça fait combien ? | How much is it all together?
+word: combien coûte… ? | how much is…?
+word: un cahier | a notebook
+word: quinze | fifteen
+word: cinquante | fifty
+slow: L1-010
+normal: L5-001
+once: L3-006
+
+## c08 | Where is it? | Où est-ce ? | A1 | z30
+tip: The place word comes just before the place: sur la table, en face de la poste.
+word: la cuisine | the kitchen
+word: la boulangerie | the bakery
+word: en face de | across from
+word: à côté de | next to
+word: l'étage | the floor (of a building)
+slow: L6-002
+normal: L2-008
+once: L4-002
+
+## c09 | Every day | Tous les jours | A1 | z31
+tip: Listen for the time of day too: le matin, à midi.
+word: boire | to drink
+word: toujours | always
+word: le matin | the morning
+word: le marché | the market
+word: à midi | at noon
+slow: L2-003
+normal: L4-003
+once: L7-005 L5-005
+
+## c10 | Getting there | Pour y aller | A1 | z34
+tip: The answer is often the very first word: À pied. Le vélo.
+word: à pied | on foot
+word: tout près | very near
+word: le vélo | the bike
+word: rapide | fast
+word: j'ai besoin de | I need
+slow: L2-005
+normal: L3-003
+once: L1-004 L5-008
+
+## c11 | The weather | La météo | A1 | z36
+tip: “Il pleut” and “il fait froid” each tell the whole story in two or three words.
+word: il pleut | it's raining
+word: un parapluie | an umbrella
+word: il fait froid | it's cold
+word: un manteau | a coat
+word: du vent | wind
+slow: L1-005
+normal: L6-007
+once: L5-007 L4-008
+
+## c12 | Plans | Des projets | A1 | z39
+tip: Listen for who goes and where. Both can be in one short line.
+word: faire du vélo | to ride a bike
+word: cet été | this summer
+word: la mer | the sea
+word: les vacances | the vacation
+word: avec qui ? | with whom?
+slow: L7-003
+normal: L3-005
+once: L8-005 L4-005
+
+## c13 | Making an appointment | Prendre rendez-vous | A2
+tip: They offer two times. Wait for the one the person takes. It comes last.
+word: prendre rendez-vous | to make an appointment
+word: disponible | available, free
+word: de la place | room, a free spot
+word: déplacer | to move, to change the time
+word: Ça vous convient ? | Does that work for you?
+slow: L1-011
+normal: L3-009
+once: L8-022
+
+## c14 | Announcements in a store | Au magasin | A2
+tip: Ask yourself one thing: what do they want people to do?
+word: fermer | to close
+word: les caisses | the checkouts
+word: chers clients | dear customers
+word: trouvé | found
+word: dans vingt minutes | in twenty minutes
+slow: L1-015
+normal: L3-018
+once: L7-018
+
+## c15 | At the station | À la gare | A2
+tip: A train announcement has many numbers. Catch the one after “quai”.
+word: le quai | the platform
+word: à destination de | going to
+word: prêt | ready
+word: la voie | the track
+word: un billet | a ticket
+slow: L1-020
+normal: L2-013
+once: L6-018 L8-018
+
+## c16 | Why is it closed? | Pourquoi c'est fermé ? | A2
+tip: “En raison de” means the reason comes next.
+word: en raison de | because of
+word: un accident | an accident
+word: du retard | a delay
+word: une course | a race
+word: fermé aux voitures | closed to cars
+slow: L3-015
+normal: L5-015
+once: L4-015 L6-015 L7-015
+
+## c17 | Can you come? | Tu viens ? | A2
+tip: After “mais” or “je ne peux pas” comes the real answer.
+word: libre | free (not busy)
+word: je ne peux pas | I can't
+word: l'anniversaire | the birthday
+word: ensemble | together
+word: garder les enfants | to look after the children
+slow: L1-013
+normal: L3-013
+once: L7-013 L2-020
+
+## c18 | Opening hours | Les heures d'ouverture | A2
+tip: The hours change with the day. Hold on to the day in the question.
+word: ouvert | open
+word: en semaine | on weekdays
+word: sauf | except
+word: seulement | only
+word: la fin de semaine | the weekend
+slow: L1-021
+normal: L2-010
+once: L3-022 L6-010
+
+## c19 | Prices and deals | Les prix et les rabais | A2
+tip: You often hear two prices. Which one is for this person, on this day?
+word: un chandail | a sweater
+word: un rabais | a discount
+word: un abonnement | a pass, a membership
+word: les étudiants | the students
+word: le stationnement | the parking
+slow: L2-015
+normal: L7-014
+once: L6-014 L3-014
+
+## c20 | The new apartment | Le nouvel appartement | A2
+tip: First they say what is good. The problem comes after “mais”.
+word: le loyer | the rent
+word: chauffage compris | heating included
+word: un ascenseur | an elevator
+word: lumineux | bright, full of light
+word: sombre | dark
+slow: L1-017
+normal: L2-017
+once: L7-016 L6-016
+
+## c21 | Lost and found | Objets perdus | A2
+tip: Who has the thing now? That is often the question.
+word: un portefeuille | a wallet
+word: vérifier | to check
+word: oublier | to forget
+word: la salle d'attente | the waiting room
+word: l'accueil | the front desk
+slow: L2-019
+normal: L5-022
+once: L7-022
+
+## c22 | At the post office | À la poste | A2
+tip: Slow or fast service? Each one has its own day.
+word: envoyer | to send
+word: un colis | a parcel
+word: un timbre | a stamp
+word: le comptoir | the counter
+word: il arrive demain | it arrives tomorrow
+slow: L3-017
+normal: L5-017
+once: L6-017 L8-017
+
+## c23 | How did it go? | Comment c'était ? | A2
+tip: The feeling is in the voice and in small words like “tellement”.
+word: hier soir | last night
+word: rester à la maison | to stay home
+word: gentil | kind, nice
+word: tellement de | so much, so many
+word: s'arrêter | to stop
+slow: L1-018
+normal: L1-019
+once: L3-016 L8-016
+
+## c24 | A trip | Un voyage | A2
+tip: Listen for “parce que”. The reason comes right after it.
+word: partir en vacances | to go on vacation
+word: pendant une semaine | for a week
+word: l'autobus | the bus
+word: moins cher | cheaper
+word: ma tante | my aunt
+slow: L2-011
+normal: L4-020
+once: L5-020 L3-020
+
+## c25 | Taking something back | Rapporter un achat | B1
+tip: The store gives a choice or a condition. Listen for “ou” and “sans”.
+word: un reçu | a receipt
+word: brisé | broken
+word: échanger | to exchange
+word: rembourser | to refund
+word: un remboursement | a refund
+slow: L1-025
+normal: L4-023
+once: L6-036
+
+## c26 | Something changes | Avis de changement | B1
+tip: “Au lieu de” means “instead of”. The new thing comes before it, the old one after.
+word: avis aux usagers | notice to users
+word: des travaux | roadwork, construction
+word: une fuite d'eau | a water leak
+word: au lieu de | instead of
+word: conseillé | advised
+slow: L3-025
+normal: L2-025
+once: L4-032 L4-025
+
+## c27 | Looking for work | Chercher un emploi | B1
+tip: Ask yourself: did it work out or not? The last sentence tells you.
+word: une entrevue | a job interview
+word: un poste | a position, a job
+word: son horaire | his or her work schedule
+word: dès lundi | from Monday on
+word: la date limite | the deadline
+slow: L3-034
+normal: L2-024
+once: L3-029
+
+## c28 | Finding a home | Trouver un logement | B1
+tip: People weigh good and bad sides. Keep one hand for each.
+word: le quartier | the neighbourhood
+word: les animaux | the animals, pets
+word: dommage | too bad, a pity
+word: la vue | the view
+word: la facture d'électricité | the electricity bill
+slow: L3-027
+normal: L1-033
+once: L6-029 L7-031
+
+## c29 | Which papers? | Quels papiers ? | B1
+tip: You hear a list. Count the papers on your fingers.
+word: une pièce d'identité | an ID, an identity document
+word: une preuve d'adresse | a proof of address
+word: une facture | a bill
+word: un bail | a lease
+word: un permis | a licence, a permit
+slow: L1-034
+normal: L5-023
+once: L7-023 L2-023
+
+## c30 | Good, but… | C'est bien, mais… | B1
+tip: “Par contre” turns the story around. The problem comes next.
+word: par contre | on the other hand
+word: tellement | so, so much
+word: superbe | beautiful, superb
+word: exagéré | too much, over the top
+word: délicieux | delicious
+slow: L3-024
+normal: L4-024
+once: L7-024 L7-029
+
+## c31 | Fast Québec speech | Le français parlé au Québec | B1
+tip: Little words melt together: “il y avait” becomes “y avait”.
+word: Voyons ! | Come on! (surprise)
+word: ben oui | well yes
+word: pis | and, and then
+word: T'as-tu… ? | Did you…? Do you have…?
+word: Enweille ! | Come on, hurry up!
+slow: L3-031
+normal: L2-031
+once: L4-031 L5-031 L6-031
+
+## c32 | On the phone | Au téléphone | B1
+tip: On the phone you can't see anyone. First find out who calls and why.
+word: signaler une panne | to report an outage
+word: une facture | a bill
+word: rester en ligne | to stay on the line
+word: déplacer une réunion | to move a meeting
+word: joindre quelqu'un | to reach someone
+slow: L1-027
+normal: L1-028
+once: L6-023 L2-032
+
+## c33 | New in town | Du nouveau en ville | B1
+tip: The first sentence says what is new. After it come the details: who, how long, how much.
+word: la ville lance | the city is starting
+word: désormais | from now on
+word: signaler | to report
+word: gratuitement | for free
+word: un trajet | a trip, a commute
+slow: L3-030
+normal: L7-025
+once: L4-030 L6-025
+
+## c34 | Winter trouble | Les tracas de l'hiver | B1
+tip: One thing causes another. Look for the ice or the snow, then for what it did.
+word: une tempête de neige | a snowstorm
+word: annulé | cancelled
+word: le verglas | freezing rain, ice on the road
+word: en panne | not working, out of order
+word: un camion | a truck
+slow: L1-031
+normal: L3-032
+once: L5-034 L7-034
+
+## c35 | Numbers in the news | Les chiffres dans les nouvelles | B2
+tip: Two numbers, two moments: this year and before. Put each one in its place.
+word: augmenter | to go up
+word: pour cent | percent
+word: selon une enquête | according to a survey
+word: pourtant | and yet
+word: un tiers | a third
+slow: L1-042
+normal: L1-040
+once: L7-041 L6-041
+
+## c36 | Nice words, another story | De belles paroles | B2
+tip: “En réalité” and “résultat” tell you what the person really thinks.
+word: promis | promised
+word: remplir un tableau | to fill in a chart
+word: en réalité | in reality
+word: trancher | to decide, to settle
+word: le vrai problème | the real problem
+slow: L4-042
+normal: L7-042
+once: L5-039 L8-039
+
+## c37 | A city debate | Un débat dans la ville | B2
+tip: Two sides speak in one breath. “Toutefois” and “mais” show where the other side starts.
+word: les habitants | the people who live there
+word: regretter | to be sorry about
+word: protester | to protest
+word: toutefois | however
+word: accueillant | welcoming
+slow: L2-037
+normal: L5-042
+once: L5-037 L3-037
+
+## c38 | Rules at work | Les règles au travail | B2
+tip: “À condition de” is where the catch begins.
+word: avoir droit à | to be entitled to
+word: à condition de | on condition that
+word: joignable | reachable
+word: en échange | in return
+word: un avantage | an advantage, a benefit
+slow: L2-039
+normal: L7-039
+once: L8-037 L4-037

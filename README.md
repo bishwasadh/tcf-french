@@ -37,7 +37,8 @@ Content sources: `tools/zero-src.txt`, `tools/scenes-src.txt`, `tools/blocks-src
 - Drills: le/la gender, 20 verbs × 4 tenses, numbers (prices, times, dates, phone numbers), hard sounds, linking words
 - Tap any French word for its meaning and save it to **My words** (reviewed like word cards)
 - Speaking: repeat-after-me with a closeness score, question bank for tasks 2–3, weekly self-recording (stays on the device)
-- Writing: templates and phrases per task, tu/vous mixing warning, "Check my writing" (LanguageTool, needs internet)
+- Writing: templates and phrases per task, tu/vous mixing warning, "Check my writing" (LanguageTool, needs internet: mistakes explained in simple English, a corrected version, a rough level)
+- Speaking: "Which words were clear?" and a rough level for smooth talking, from a free speech checker that runs on the device (59 MB, once, works offline)
 - Real French page (links) and daily shadowing with a real clip (RFI, Francolab)
 - Plan: month-3 checkpoint, +10 min for the weakest skill, easy catch-up after a missed day, "Copy today for Claude"
 - Ready for later data (app works without it): Lingua Libre recordings, Tatoeba sentences, full tap-a-word glossary
