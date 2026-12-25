@@ -2,6 +2,7 @@
 from common import *
 L=json.load(open(ROOT+'/data/v2/middle.json'))['lessons']; bad=[]
 def ok(n,c,x=''): print('ok  ' if c else 'FAIL',n,x if not c else ''); c or bad.append(n)
+J=lambda p,s:p.evaluate('s=>document.querySelector(s).click()',s)   # no waiting for the animations
 def walk(p,l,shots=False):
     "Goes through one lesson and gives the right answers. Returns the kinds of steps seen."
     R={q['q']:q['ch'][0] for q in l['talk']['quiz']+l['text']['quiz']}; fr={i['fr']:i for i in l['items']}; seen=[]
@@ -9,13 +10,13 @@ def walk(p,l,shots=False):
     for n in range(120):
         p.wait_for_timeout(5)
         if p.locator('.ends').count(): return seen
-        if p.locator('#next').count(): p.click('#next'); continue
+        if p.locator('#next').count(): J(p,'#next'); continue
         t=p.evaluate("()=>document.querySelector('.onetip')?'tip':document.querySelector('.chat')?'read':document.querySelector('#en')?'text':document.querySelector('#sk')?'try':document.querySelector('.learncard')?'learn':document.querySelector('#ty')?'type':document.querySelector('.tiles')?'tiles':document.querySelector('.choice')?'q':document.querySelector('#play')?'talk':'?'")
         if t not in seen and shots: p.wait_for_timeout(350); p.screenshot(path=S+f'middle-{t}.png')
         seen.append(t)
         if t=='text' and shots: p.click('#en'); p.wait_for_timeout(200); p.screenshot(path=S+'middle-text-en.png',full_page=True)
         if t=='talk': ok(l['id']+' words are hidden at first',l['talk']['lines'][1][1] not in p.inner_text('#view')) 
-        if t in('tip','read','text','learn','talk'): p.click('#nx')
+        if t in('tip','read','text','learn','talk'): J(p,'#nx')
         elif t=='try': p.click('#sk')
         elif t=='type': p.fill('#ty',right()); p.click('#ck')
         elif t=='tiles':
@@ -24,13 +25,13 @@ def walk(p,l,shots=False):
         elif t=='q':
             q=p.inner_text('h2.zq').replace('\xa0',' ').replace('\u202f',' '); c=[x.inner_text().replace('\xa0',' ').replace('\u202f',' ') for x in p.locator('.choice').all()]
             if q in R:
-                seen.append('about'); p.locator('.choice').nth(c.index(R[q])).click(); ok(l['id']+' right answer counts',p.locator('.fbar.good').count()==1,q)
+                seen.append('about'); p.locator('.choice').nth(c.index(R[q])).evaluate('e=>e.click()'); ok(l['id']+' right answer counts',p.locator('.fbar.good').count()==1,q)
                 if shots and 'shot' not in seen: seen.append('shot'); p.wait_for_timeout(300); p.screenshot(path=S+'middle-q.png')
-            else: p.locator('.choice').nth(c.index(right())).click()
+            else: p.locator('.choice').nth(c.index(right())).evaluate('e=>e.click()')
         else: ok(l['id']+' known step',False,p.inner_text('#view')[:200]); return seen
     ok(l['id']+' ends',False); return seen
 with sync_playwright() as pw:
-    b=pw.chromium.launch(executable_path='/usr/bin/google-chrome'); p=page(b,state(99),ms=2)
+    b=pw.chromium.launch(executable_path='/usr/bin/google-chrome'); p=page(b,state(99),ms=2); p.emulate_media(reduced_motion='reduce')
     p.goto(U+'#/today'); p.wait_for_selector('.stop'); ok('the plan offers the first lesson',L[0]['title'] in p.inner_text('.roadhome'),p.inner_text('.roadhome')); p.wait_for_timeout(600); p.screenshot(path=S+'middle-home.png')
     p.goto(U+'#/middle/m01'); s=walk(p,L[0],True); ok('every kind of step was shown',{'tip','learn','q','talk','read','text','try','about'}<=set(s),set(s)); p.wait_for_timeout(300); p.screenshot(path=S+'middle-end.png',full_page=True)
     ok('saved',p.evaluate("()=>!!JSON.parse(localStorage.getItem('tcf-french-state-v1')).zero.m01"))
