@@ -80,6 +80,11 @@ if d:
     count('guided writing', d['guides'], 12); ids(d['guides'], 'write')
     for x in d['guides']:
         if x['task'] not in ('t1', 't2', 't3') or len(x['words']) != 6 or len(x['q']) != 3 or not all(p['l'] and p['do'] and p['start'] and p['fr'] for p in x['parts']): problems.append(f'write {x["id"]}: phrases, questions or parts are missing')
+d = load('core-words.json')
+if d:
+    count('words for NCLC 5', d['words'], 960); ids(d['words'], 'core')
+    for x in d['words']:
+        if x['gap'] not in x['ex'] or x['pack'] not in {p['id'] for p in d['packs']}: problems.append(f'core {x["id"]}: the word is not in its example')
 d = load('ask.json')
 if d:
     count('ask out loud', d['sets'], 12); ids(d['sets'], 'ask')
