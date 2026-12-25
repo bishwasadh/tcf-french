@@ -20,9 +20,9 @@ export function airHtml(it, { mode = '', playing = false, cur = -1, heard = fals
   const now = playing && live.id === it.id ? live.i : -1, past = Math.max(cur, now), gone = now >= 0 ? (performance.now() - live.t) / 1000 : 0;
   const who = p => (p ? `<span class="spk ${now >= 0 && it.lines[now][0] === p.sp ? 'on' : ''}" data-sp="${esc(p.sp)}"><span class="face">${p.face ? talker(p.face) : thumb('radio', 'sun')}</span>${p.face ? `<b>${esc(p.sp)}</b>` : ''}</span>` : '<span></span>');
   const eq = '<span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>', once = mode === 'once';
-  const name = label || (once ? (heard ? 'Played once' : 'Play, once only') : playing ? 'Stop' : 'Play');
+  const name = label || (once ? (heard ? 'Played once' : 'Play, once only') : 'Play');
   return `<div class="air ${playing ? 'playing' : ''} ${fresh ? 'fresh' : ''} ${once ? 'once' : ''}" data-air="${esc(it.id)}" style="--c:${c};--c2:${c2}">
-    <div class="duo">${who(P[0])}${eq}<button id="play" class="disc" data-item="${esc(it.id)}" aria-label="${esc(name)}" ${once && (heard || playing) ? 'disabled' : ''}>${icon(once && heard ? 'check' : playing && !once ? 'pause' : 'play')}</button>${eq}${who(P[1])}</div>
+    <div class="duo">${who(P[0])}${eq}<button id="play" class="disc" data-item="${esc(it.id)}" aria-label="${esc(playing && !once ? 'Stop' : name)}" ${once && (heard || playing) ? 'disabled' : ''}>${icon(once && heard ? 'check' : playing && !once ? 'pause' : 'play')}</button>${eq}${who(P[1])}</div>
     ${once || label ? `<p class="cap">${esc(name)}</p>` : ''}
     <div class="segs">${mode ? '' : `<button id="prev" title="Back one sentence" aria-label="Back one sentence">${icon('back1')}</button>`}<span class="bars">${it.lines.map((l, i) => `<i class="${i === now ? 'run' : i < past || (heard && !playing) ? 'full' : ''}" ${i === now ? `style="--d:${live.d}s;--o:-${gone.toFixed(2)}s"` : ''}></i>`).join('')}</span>${mode ? '' : `<button id="again" title="Replay this sentence" aria-label="Replay this sentence">${icon('loop')}</button><button id="nextL" title="Forward one sentence" aria-label="Forward one sentence">${icon('fwd1')}</button>`}</div>
   </div>`;
@@ -39,5 +39,5 @@ export function airLine(it, i, rate = 1) {
 export function airOn(it, on) {
   if (!on) live.i = -1; const a = box(it); if (!a) return; a.classList.toggle('playing', on); a.classList.remove('fresh');
   if (!on) a.querySelectorAll('.spk').forEach(s => s.classList.remove('on')), a.querySelectorAll('.bars i.run').forEach(b => { b.className = ''; });
-  const p = a.querySelector('#play'); if (a.classList.contains('once') || !p) return; p.innerHTML = icon(on ? 'pause' : 'play'); if (!a.querySelector('.cap')) p.setAttribute('aria-label', on ? 'Stop' : 'Play');
+  const p = a.querySelector('#play'); if (a.classList.contains('once') || !p) return; p.innerHTML = icon(on ? 'pause' : 'play'); p.setAttribute('aria-label', on ? 'Stop' : a.querySelector('.cap')?.textContent || 'Play');
 }

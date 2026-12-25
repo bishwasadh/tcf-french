@@ -24,6 +24,7 @@ export function paperHtml(it, html) {
   const signed = SIGNED.test(it.kind) && n > 1 && last.length < 38 && !/[.!?:]$/.test(last.replace(/^(M|Mme|[A-Z])\. /, ''));
   if (signed && whole(L[n - 1])) h = L.slice(0, -1).join('\n') + `\n<span class="sig">${L[n - 1]}</span>`;
   if (named && whole(L[0])) h = `<b class="ttl">${L[0]}\n</b>` + h.slice(L[0].length + 1);
+  h = h.replace(/(\d) (?=[h$%])/g, '$1\u00a0');      // "8 h" and "15 $" stay together
   const say = SHOW[it.kind], pic = say ? '' : k === 'post' ? '' : TITLE.test(it.kind) ? about(k, named ? it.text.split('\n')[0] : it.text) : '', fresh = seen !== it.id; seen = it.id;
   const stamp = k === 'post' ? `<span class="stamp" aria-hidden="true">${thumb(['mountain', 'city', 'leaf', 'snowman'][it.id.length + it.id.charCodeAt(it.id.length - 1) & 3], ['blue', 'sun', 'pink', 'teal'][it.id.charCodeAt(it.id.length - 1) & 3])}</span>` : '';
   return `<div class="paper ${k} ${named ? 'named' : ''} ${fresh ? 'fresh' : ''}">${say ? `<p class="from"><span class="thumb round">${thumb(...say)}</span><b lang="fr">${it.kind[0].toUpperCase() + it.kind.slice(1)}</b></p>` : ''}${stamp}${pic ? `<span class="topic" aria-hidden="true">${pic}</span>` : ''}<div class="text tapfr" lang="fr">${h}</div></div>`;

@@ -36,14 +36,15 @@ export function writingPanel(box, { text, put, task = {}, spoken = false, onMark
     if (!box.isConnected) return null; show(t, r); return r;
   };
   const show = (t, r) => {
-    const big = r.mistakes.filter(m => !m.small && (!spoken || !['accents', 'spelling'].includes(m.kind))), tiny = spoken ? [] : r.mistakes.filter(m => m.small), all = r.mistakes, l = spoken ? null : r.level, good = spoken ? [] : goodThings(t, task, all);
-    const count = {}; big.forEach(m => { count[m.title] = (count[m.title] || 0) + 1; }); const top = Object.entries(count).sort((a, b) => b[1] - a[1])[0], topM = top && big.find(m => m.title === top[0]);
-    const n = big.length, same = r.better === t;
+    const counts = m => !m.small && (!spoken || !['accents', 'spelling'].includes(m.kind)), big = r.mistakes.filter(counts), late = r.later.filter(counts),      // late: found when the corrected text was read again
+      tiny = spoken ? [] : r.mistakes.filter(m => m.small), all = r.mistakes, l = spoken ? null : r.level, good = spoken ? [] : goodThings(t, task, all);
+    const count = {}, every = [...big, ...late]; every.forEach(m => { count[m.title] = (count[m.title] || 0) + 1; }); const top = Object.entries(count).sort((a, b) => b[1] - a[1])[0], topM = top && every.find(m => m.title === top[0]);
+    const n = every.length, same = r.better === t;
     if (!spoken && l && !lastMark && put) lastMark = { mark: l.mark, lvl: levelText(l.level) }; onMark?.(l, r);
     box.innerHTML = `<div class="fb" role="status"><h3 class="fb-h">${n ? `${n} thing${n > 1 ? 's' : ''} to fix` : tiny.length ? 'Only small details to fix' : 'The checker found no mistakes'}</h3>
       ${good.length ? `<ul class="fb-good">${good.map(g => `<li>${esc(g)}</li>`).join('')}</ul>` : ''}
       ${all.length && !spoken ? `<p class="fb-text" lang="fr">${marked(t, all)}</p>` : ''}
-      ${n ? `<ol class="fb-list">${big.map(m => missHtml(m, all.indexOf(m))).join('')}${r.later.map(m => missHtml(m, -1)).join('')}</ol>` : ''}
+      ${n ? `<ol class="fb-list">${big.map(m => missHtml(m, all.indexOf(m))).join('')}${late.map(m => missHtml(m, -1)).join('')}</ol>` : ''}
       ${tiny.length ? `<details class="fb-tiny"><summary>${tiny.length} small detail${tiny.length > 1 ? 's' : ''}</summary><ul class="fb-list">${tiny.map(m => missHtml(m, all.indexOf(m))).join('')}</ul></details>` : ''}
       ${same ? '' : `<h3 class="fb-h">Your text, corrected</h3><p class="fb-text good" lang="fr">${changes(t, r.better).map(x => (x.new ? `<mark class="fb-new">${esc(x.t)}</mark>` : esc(x.t))).join('')}</p><div class="row"><button data-say>🔊 Listen</button>${put ? '<button data-put>Use this version</button>' : ''}</div>${barSpeed()}<p class="small muted">Only the mistakes are changed. Your ideas and your style stay as they are.</p>`}
       ${l ? levelBox(l.level, l.mark, '', WHY_W(l)) : spoken ? '' : '<p class="small muted">Write at least 40 words to see a rough level.</p>'}
