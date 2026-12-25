@@ -20,7 +20,7 @@ export function animateRender(v, { back }) {
     if (i && was.bar !== now.bar) go(i, [{ width: was.bar + '%' }, { width: now.bar + '%' }], 520);
     if (was.sig === now.sig) return;
     if (v.querySelector('.bigicon') && !v.querySelector('.earbtns')) requestAnimationFrame(() => confetti(v));      // the icon is drawn a moment after the text
-    [...v.children].filter(c => !c.matches('.zbar,.navrow')).forEach(c => go(c, slide(26), 300));
+    [...v.children].filter(c => !c.matches('.zbar,.navrow,.examhead')).forEach(c => go(c, slide(26), 300));
     return;
   }
   if (now.hash === was.back) go(v, slide(-34));           // going back

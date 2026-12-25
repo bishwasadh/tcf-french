@@ -240,7 +240,7 @@ export function screenRepeat(lvl) {
 }
 
 // Questions like the ones in the exam. Task 1 comes with English, because it is the first one a beginner can do.
-const TASK1 = [['Présentez-vous.', 'Introduce yourself.'], ['Parlez-moi de votre famille.', 'Tell me about your family.'], ['Que faites-vous dans la vie ?', 'What do you do for a living?'], ['Où habitez-vous ? Aimez-vous votre quartier ?', 'Where do you live? Do you like your neighbourhood?'],
+export const TASK1 = [['Présentez-vous.', 'Introduce yourself.'], ['Parlez-moi de votre famille.', 'Tell me about your family.'], ['Que faites-vous dans la vie ?', 'What do you do for a living?'], ['Où habitez-vous ? Aimez-vous votre quartier ?', 'Where do you live? Do you like your neighbourhood?'],
   ['Qu\'est-ce que vous aimez faire la fin de semaine ?', 'What do you like to do on the weekend?'], ['Pourquoi apprenez-vous le français ?', 'Why are you learning French?'], ['Racontez une journée normale.', 'Describe a normal day.'], ['Quels sont vos projets au Canada ?', 'What are your plans in Canada?']];
 export function screenQuestions(topicId, task) {
   const T = C.v2['question-bank']?.topics || [];

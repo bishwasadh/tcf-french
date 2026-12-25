@@ -1,5 +1,16 @@
 # TCF French — status (Dec 21, 2026)
 
+## v@V@ (2026-12-25): the mock test feels like the real one
+All of it is in `js/mock.js` and `mock.css` (moved out of `js/app.js`). Owner asked for: strict clocks, result as NCLC, review that plays missed clips, timed writing and speaking, and three moving parts (score counts up, gauge fills, timer ring shrinks).
+- Listening runs by itself: recording once, then the question, then 30 seconds to answer (our number, the exam's exact pace is not published). After the app was closed it waits for one tap, because phones block sound without a tap. The clock never waits.
+- Reading: any order, answers can change until the time is up. No level or points are shown during the test.
+- Speaking: task 1 2:00, task 2 2:00 to prepare + 3:30, task 3 4:30, each recorded on the device (`m.sRecs`). English is shown only after the test.
+- Results: `#/mockresult/<attempt>`, `#/mockreview/...`, `#/mockscore/...`. NCLC tables are those of IRCC (checked 2026-12-25). Points per question are our estimate, and the app says so. The app never grades writing or speaking; a mark is typed in.
+- `#/timed`: one writing task (10, 20 or 30 minutes, our split of the 60) or one speaking task. The eight role-plays (`ROLE`) and the texts were not checked by a French teacher.
+- Only wrong answers that were given go to the mistake notebook, not the empty ones.
+- `merge()` in `js/store.js`: a running test stays on its own device, and answers and texts of both devices are kept.
+- Test: `tools/tests/mock.py`.
+
 ## v5.8.0 (2026-12-25): clearer lesson sounds
 - Some word clips held the wrong word (the man said "petite" for "aimer"): `make_clips.py` cut slow lists apart and checked the whole list. `tools/voices/check.py` now compares every short clip, sound by sound, with all short words. `redo.py` + `voice-redo.yml` (branch `clear-sounds`, starts when `redo.txt` changes) make new takes, `pack_redo.py` puts the better ones in. 331 clips replaced. Clips that stayed wrong are out; the other person's clip is used then.
 - `finish.py` is the last step for every clip: the woman gets back the 2 to 4 kHz range her reference lacks, both are a little louder and start after a short silence. Run it once per clip only (`voices.json` has `finished`).
