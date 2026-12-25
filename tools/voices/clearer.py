@@ -24,10 +24,10 @@ if __name__ == '__main__':
         for k, new in list(F.items()):
             old = O[v]['files'].get(k)
             if k[0] == '~' or not old or old == new or not os.path.exists(os.path.join(R, d, new)): continue
-            b = git(f"{sys.argv[1]}:{O[v]['dir']}{old}"); open('/tmp/clearer.mp3', 'wb').write(b); a, c = wrong(k, '/tmp/clearer.mp3'), wrong(k, os.path.join(R, d, new)); n[0] += 1; n[1] += a; n[2] += c
+            b = git(f"{sys.argv[1]}:" + os.path.normpath(O[v]['dir'] + old).replace(os.sep, '/')); open('/tmp/clearer.mp3', 'wb').write(b); a, c = wrong(k, '/tmp/clearer.mp3'), wrong(k, os.path.join(R, d, new)); n[0] += 1; n[1] += a; n[2] += c
             if c >= a + 2: back.append((k, a, c)); out[f'{v}|{k}'] = [a, c]
             if back and back[-1][0] == k and '--write' in sys.argv:
                 open(os.path.join(R, d, old), 'wb').write(b); F[k] = old
-                if new not in F.values(): os.remove(os.path.join(R, d, new))
+                if '/' not in new and new not in F.values(): os.remove(os.path.join(R, d, new))
         print(v, 'changed', n[0], 'wrong sounds in all: old', n[1], 'new', n[2], 'old clip back:', len(back)); [print('  ', *x) for x in back]
     if '--write' in sys.argv: json.dump(N, open(P, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

@@ -2,6 +2,13 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v9.9.9 (2026-12-25): longer sounds, and the last quick sentences
+- 167 more sentences of the man and 111 of the woman at a calm pace; each one was also checked for swallowed sounds with `tools/voices/clearer.py`.
+- Longer single sounds: woman é, u, ku, ache, erre (0.7 to 1.5 s); man é, è, u, on, erre (0.7 to 1.4 s). All are heard exactly right by `heard()`.
+- Still short or missing as a long sound: woman in, an, on, è, oi, o; man ou, i, ku; both eu. The short clip, the real person or the other voice plays there.
+- `voices.json` may point to `../exam/`: these files are shared, so the packing tools never delete them.
+- Checked by computer only. No French person has listened.
+
 ## v5.96.0 (2026-12-25): low lines are easier to tap
 - "Tip", "Model text", "Model answer", "What does it mean?", the templates for writing and the small links under an explanation were 22 to 35 px high, too low for a finger. The area to tap is 44 px or a little less now; the look is the same, only the templates stand a little further apart.
 - Test: `tools/tests/readable.py` opens about 120 kinds of pages on the smallest iPhone and in evening mode, also with an answer on the screen. It looks for pale text, tiny text, cut words, pages that slide sideways, and buttons that are too small or have no name. Apart from the low lines it found nothing to repair.

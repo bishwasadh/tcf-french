@@ -15,6 +15,6 @@ if __name__ == '__main__':
     for id, f in json.load(open(sys.argv[2], encoding='utf-8')).items():
         v, k = id.split('|'); a, sr = sf.read(os.path.join(sys.argv[1], f)); b = finish(one(a, sr), sr, v); n = hashlib.md5(b).hexdigest()[:10] + '.mp3'; key = k if k in WORDS else '~~' + k
         F = V[v]['files']; old = F.get(key); open(os.path.join(R, V[v]['dir'], n), 'wb').write(b); F[key] = n
-        if old and old != n and old not in F.values(): os.remove(os.path.join(R, V[v]['dir'], old))
+        if old and old != n and '/' not in old and old not in F.values(): os.remove(os.path.join(R, V[v]['dir'], old))
         print(id, round(len(one(a, sr)) / sr, 2), 's')
     json.dump(V, open(VF, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
