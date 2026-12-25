@@ -240,4 +240,28 @@ glass sun|boire
 station sun|le quai
 train teal|la voie
 stopw sun|une course|rapide
-chair sun|la salle d'attente|de la place`;
+chair sun|la salle d'attente|de la place
+cat teal|un animal
+heart pink|s'occuper de|rapprocher
+sun pink|se lever tôt|le temps libre
+bed blue|se coucher tard
+cal teal|la journée
+tired teal|être fatigué
+no pink|interdire
+warn sand|une urgence
+p7 sun|tout seul
+eraser teal|une erreur
+again leaf|pratiquer|remplacer
+bus teal|les transports en commun
+pie teal|partager
+broom teal|le ménage
+books teal|les études
+money pink|gagner de l'argent
+help leaf|le bénévolat
+sofa blue|se reposer
+mail sand|donner des nouvelles
+two sun|en personne
+p4 sun|être heureux
+heart leaf|le bonheur
+headache leaf|s'inquiéter
+printer sun|une machine`;

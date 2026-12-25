@@ -13,10 +13,10 @@ export async function copy(text, msg = 'Copied. Paste it into your Claude chat.'
   catch { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast('Copied.'); }
 }
 // Screens where one lesson or talk fills the phone: the tab bar is hidden (see body.focus in look.css).
-const FOCUS = /^#\/(mockrun|(zero|middle|story|ladder|theme|long|recordings|write|about|ask|talk|timed|build|lesson|scene|ear|pairs|firsttext|dictation|mockstart)\/.|(answer|missed|repeat|tricky)\b|sets\/\w+\/\d)/;
+const FOCUS = /^#\/(mockrun|(zero|middle|story|ladder|theme|long|recordings|write|about|opinion|ask|talk|timed|build|lesson|scene|ear|pairs|firsttext|dictation|mockstart)\/.|(answer|missed|repeat|tricky)\b|sets\/\w+\/\d)/;
 // The addresses with their own place in the tabs. Path, Library and Feed stand side by side under Practice.
 export const ROOTS = { '#/today': 'today', '#/practice': 'today', '#/feed': 'today', '#/tests': 'tests', '#/progress': 'progress', '#/settings': 'settings' };
-const EXAM = /^#\/(mock\w*|timed|quicktest|exam|placement|listening|reading|writing|write|questions|speaking|record|recordings|talk|theme|long|mistakes|fix)\b/;      // opened directly, these belong to Tests
+const EXAM = /^#\/(mock\w*|timed|quicktest|exam|placement|listening|reading|writing|write|questions|speaking|record|recordings|talk|theme|opinion|long|mistakes|fix)\b/;      // opened directly, these belong to Tests
 let here = '', from = '', small = false, root = '';       // the screen now, the one before it, whether the one now is a full-screen lesson, and the last main page
 export function render(title, html, { back = null, tab = null } = {}) {
   document.querySelector('.fbar')?.remove(); document.body.classList.remove('hasbar');

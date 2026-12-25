@@ -87,6 +87,14 @@ if d:
         if len(x['ask']) != 3 or len(x['lines']) != 7 or len(x['more']) != 2 or not x['want']: problems.append(f'about {x["id"]}: questions or sentences are missing')
         for l in x['lines']:
             if any(f'{{{k + 1}}}' not in l[t] for t in ('fr', 'en') for k in range(len(l['s']))) or not all(3 <= len(s) <= 6 and all(len(o) == 2 and all(o) for o in s) for s in l['s']): problems.append(f'about {x["id"]}: {l["goal"]}: gaps or choices are wrong')
+d = load('opinion.json')
+if d:
+    count('give your opinion', d['topics'], 12); ids(d['topics'], 'opinion')
+    for x in d['topics']:
+        if len(x['q']) != 2 or len(x['words']) != 4 or not x['about'] or [s['k'] for s in x['sides']] != ['yes', 'no']: problems.append(f'opinion {x["id"]}: question, words or sides are missing')
+        for s in x['sides']:
+            if any(len(s[k]) != 2 for k in ('say', 'pos', 'but', 'end')) or [len(r) for r in s['r']] != [4, 4, 4] or [len(a) for a in s['ask']] != [4, 4]: problems.append(f'opinion {x["id"]} {s["k"]}: a part of the talk is missing')
+    if len(d['more']) != 5 or len(d['help']) != 8: problems.append('opinion: questions for every topic, or the sentences that help')
 d = load('recordings.json')
 if d:
     count('long recordings', d['items'], 20); ids(d['items'], 'recordings')
