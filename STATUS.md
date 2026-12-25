@@ -1,11 +1,18 @@
 # TCF French — status (Dec 21, 2026)
 
-## v5.13.0 (2026-12-25): two-way talks, writing examples
+## v5.14.0 (2026-12-25): two-way talks, writing examples
 - "Ask and get answers" (`js/talks.js`, `#/talk`, Library > Exam skills, and a button in Speaking questions, part 2): 10 situations, 6 things to find out in each. The learner speaks, types or uses the keyboard's microphone; the app finds the key words and answers, then asks two questions back. Like task 2 of the speaking exam.
 - Source `tools/talks-src.txt`, built by `tools/build_talks.py`, which also checks that every model question finds its own answer. No marks for French or pronunciation, on purpose. Results are `state.rounds` with `k: 'talk'`.
 - Voices: ids r01 to r10 in `exam_cast.py`; not recorded yet, so the device voice answers.
 - Test: `tools/tests/talks.py`.
 - Writing: 12 new topics (30 in all), and for each one a plan and a good example of the right length. Source `tools/writing-src.txt`, built by `tools/build_writing.py` into `data/v2/writing-examples.json`; the new topics are added to `C.writing` in `js/content.js`. After saving, the learner sees both texts together. No French teacher has checked the examples. Test: `tools/tests/writing.py`.
+
+## v5.13.0 (2026-12-25): new grammar lessons
+- 96 lessons (62 before) in seven parts, in the order of Québec's own French course, from A1 to B1, with one part on how people talk in Québec. Each: the reason in simple words (French in colour, sometimes the same idea in Nepali), small pieces to tap, 5 examples with sound and "Play all, and repeat", then 6 to 8 questions, one per screen. A wrong one comes back once.
+- Source `tools/grammar-src.txt` (format at the top), then `tools/build_grammar.py` and `tools/build_phon.py`. Code `js/grammar.js`. `tools/v2/grammar.py` is gone. New ids g63 to g96; the old ids and saved results stay.
+- 12 lessons are stops on the road (4th field in the source = after which course lesson).
+- `tools/voices/make_clips.py` also makes the grammar sentences. Until those clips are in, the device voice says them.
+- Test: `tools/tests/grammar.py`. No French teacher has checked the lessons, and no person has checked the Nepali.
 
 ## v5.12.0 (2026-12-25): the app moves
 Asked for by the owner with a video about animation tools (GSAP, Lenis, React Bits). None of them is used: the browser does the same without a download, and stays smooth on a phone.

@@ -356,3 +356,10 @@ body[data-page=today]:not(.sub) .tabs a{color:#c3c4ea} body[data-page=today]:not
 .qlist button{width:100%;border:0;background:none;justify-content:flex-start;text-align:left;padding-left:0;padding-right:0}
 .mtext p{margin:0 0 10px} .mtext p:last-child{margin:0} .looks{padding-left:18px} .looks li{margin:8px 0}
 #txt{min-height:170px}
+
+/* ---------- Grammar lessons (js/grammar.js) ---------- */
+.gwhy .say{font-size:1.3rem;line-height:1.5;text-wrap:pretty;margin:18px 0} .gwhy .say b{color:#ffd35c;font-weight:700} :root[data-theme=light] .gwhy .say b{color:#a84f00} .gwhy h2+p{margin:8px 0 0}
+.gne{display:flex;gap:12px;align-items:center;margin:0 0 18px;padding:14px 18px;border-radius:20px;background:var(--card);font-size:1.12rem;line-height:1.45} .gne .i{flex:none;width:26px;height:26px;color:var(--warn)}
+.grows{margin-top:14px} .crow.one{grid-template-columns:1fr;gap:4px;min-height:0} .grows .crow b{font-size:1.24rem} .grows .crow::after{border-radius:0 0 18px 18px}
+.gqc{margin:16px 0;padding:16px 18px;border-radius:20px;background:var(--card);display:grid;gap:10px} .gqc p{margin:0;line-height:1.3} .gqc span{display:block;font-size:.9rem;color:var(--muted)} .gqc b{font:650 1.2rem/1.2 var(--head)}
+.k-grammar .dot{background:#5fd0c5;color:#1b1740}
