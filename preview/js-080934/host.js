@@ -6,7 +6,7 @@ import { talker, TINT } from './art.js';
 const man = () => state.settings.teacher === 'm';
 export const teacher = () => (man() ? 'p7' : 'p2');         // the voice the learner chose has a face
 export const examiner = () => (man() ? 'p6' : 'p5');
-export const face = n => `<span class="face">${talker(n)}</span>`;
+export const face = n => `<span class="pface">${talker(n)}</span>`;
 let seen = '';      // the face and the bubble come in once for each new line, not again when the screen is drawn again
 // says = html, already safe · mine = it is your line, so you stand on the right
 export function host(says, { who = teacher(), tint = 'teal', name = '', long = false, mine = false } = {}) {

@@ -2,7 +2,7 @@
 // each one: the one you hear grows, the others step back. The recordings are real people (data/v2/human.json); the few
 // lines that only have a computer voice say so on the screen.
 // Hints: "zh" is the s in measure, "ü" is ee with round lips. Nepali: झ़ = zh, ज़ = z.
-import { pageThumb } from './art.js';
+import { pageThumb, wordThumb } from './art.js';
 import { state, save } from './store.js';
 import { C } from './content.js';
 import { speak, stop, atPace, heard } from './speech.js';
@@ -126,7 +126,7 @@ function marked(w) {   // colours the part that has the sound; the article in fr
   const at = w.fr.lastIndexOf(' ') + 1; const i = w.fr.indexOf(w.part, at); if (i < 0) return esc(w.fr);
   return `${esc(w.fr.slice(0, i))}<mark>${esc(w.part)}</mark>${esc(w.fr.slice(i + w.part.length))}`;
 }
-const wordBtn = (w, n) => `<button class="cword" data-word="${n}">${icon('sound')}<span><b lang="fr">${marked(w)}</b> <span class="cmean">${esc(w.en)}</span>${say(w)}</span></button>`;
+const wordBtn = (w, n) => `<button class="cword" data-word="${n}">${(t => (t ? `<span class="thumb">${t}</span>` : ''))(wordThumb({ fr: w.fr, en: w.en }))}<span><b lang="fr">${marked(w)}</b> <span class="cmean">${esc(w.en)}</span>${say(w)}</span>${icon('sound')}</button>`;
 const PREF = 'tcf-preview-charts'; const pref = (() => { try { return JSON.parse(localStorage.getItem(PREF)) || {}; } catch { return {}; } })();
 const setPref = (k, v) => { pref[k] = v; try { localStorage.setItem(PREF, JSON.stringify(pref)); } catch { } };
 
