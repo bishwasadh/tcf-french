@@ -1,0 +1,984 @@
+// Long reading texts, as long as the ones in the exam. Written for this app. People, places of work and studies in them are invented.
+// # id | level | kind | theme | French title | English title
+// w: six words to know first (French = English ; ...)
+// French paragraphs (an empty line between two), then ---, then the same number of English paragraphs, then ---
+// ? tag | question | question in English     = right answer | English | why     - wrong answer | English | why     > the words of the text that prove it
+// The reasons name the trap: "Word trap" (a word of the text, another meaning), "Too strong", "True, but not the question", "Wrong person", "Opposite", "Not said".
+
+# lr01 | B1 | courriel | Housing | Des travaux dans l'immeuble | Work in the building
+w: un tuyau = a pipe ; une fuite = a leak ; durer = to last ; couper = to cut off ; le loyer = the rent ; déranger = to bother
+Objet : travaux dans l'immeuble
+
+Bonjour à toutes et à tous,
+
+Comme vous le savez, les tuyaux de notre immeuble ont plus de quarante ans. Après les deux fuites de cet automne, nous avons décidé de les remplacer. Les travaux commenceront le lundi 12 janvier et dureront environ trois semaines.
+
+Pendant cette période, l'eau sera coupée du lundi au vendredi, de 9 h à 15 h. Nous vous conseillons de remplir quelques bouteilles le matin. Les plombiers devront aussi entrer une fois dans chaque appartement. Vous recevrez un message deux jours avant leur visite. Si vous ne pouvez pas être là, vous pouvez laisser une clé au concierge.
+
+Nous savons que ces travaux vont vous déranger. C'est pourquoi votre loyer de février sera réduit de cent dollars. Vous n'avez rien à faire : la réduction sera automatique.
+
+Merci de votre patience.
+Nadia Fortin, gestionnaire
+---
+Subject: work in the building
+
+Hello everyone,
+
+As you know, the pipes in our building are more than forty years old. After the two leaks this fall, we decided to replace them. The work will start on Monday, January 12 and will last about three weeks.
+
+During this time, the water will be cut off from Monday to Friday, from 9 a.m. to 3 p.m. We advise you to fill a few bottles in the morning. The plumbers will also have to go into each apartment once. You will get a message two days before their visit. If you can't be there, you can leave a key with the building caretaker.
+
+We know that this work will bother you. That is why your February rent will be reduced by one hundred dollars. You have nothing to do: the reduction will be automatic.
+
+Thank you for your patience.
+Nadia Fortin, manager
+---
+? inference | Pourquoi fait-on ces travaux ? | Why is this work being done?
+= Les tuyaux sont vieux et ont déjà coulé. | The pipes are old and have already leaked. | "Plus de quarante ans" and "deux fuites": old, and they leaked.
+- Des locataires ont demandé une nouvelle salle de bain. | Some tenants asked for a new bathroom. | Not said.
+- L'eau de l'immeuble n'est pas bonne à boire. | The water in the building is not good to drink. | Word trap: the water is cut off, nothing is wrong with it.
+- La gestionnaire veut augmenter les loyers. | The manager wants to raise the rents. | Opposite: the February rent goes down.
+> les tuyaux de notre immeuble ont plus de quarante ans. Après les deux fuites de cet automne, nous avons décidé de les remplacer
+? detail | Que peut faire un locataire absent le jour de la visite ? | What can a tenant do who is away on the day of the visit?
+= Donner une clé au concierge. | Give a key to the caretaker. | "Vous pouvez laisser une clé au concierge."
+- Demander une autre date par message. | Ask for another date by message. | Word trap: a message comes to you, you don't send one.
+- Remplir des bouteilles pour les plombiers. | Fill bottles for the plumbers. | Word trap: the bottles are for you, when the water is off.
+- Attendre la fin des trois semaines. | Wait until the three weeks are over. | Not said.
+> Si vous ne pouvez pas être là, vous pouvez laisser une clé au concierge
+? detail | Que faut-il faire pour payer moins en février ? | What do you have to do to pay less in February?
+= Rien, cela se fera tout seul. | Nothing, it will happen by itself. | "Vous n'avez rien à faire : la réduction sera automatique."
+- Écrire à la gestionnaire avant la fin de janvier. | Write to the manager before the end of January. | Opposite: you have nothing to do.
+- Être présent pendant toute la durée des travaux. | Be there during all the work. | Not said.
+- Payer cent dollars de plus en janvier. | Pay one hundred dollars more in January. | Word trap: the hundred dollars are taken off, in February.
+> Vous n'avez rien à faire : la réduction sera automatique
+
+# lr02 | B1 | article | Community | Une bibliothèque qui prête des outils | A library that lends tools
+w: prêter = to lend ; emprunter = to borrow ; un outil = a tool ; un bénévole = a volunteer ; une amende = a fine ; emménager = to move in
+À Sherbrooke, une petite bibliothèque de quartier ne prête plus seulement des livres. Depuis le printemps, on peut aussi y emprunter une perceuse, une échelle ou une machine à coudre. L'idée vient de Marc Gagné, un menuisier à la retraite. « Dans ma rue, tout le monde avait la même perceuse et s'en servait deux fois par an, raconte-t-il. C'était de l'argent perdu et beaucoup de place pour rien. »
+
+Les habitants ont donné une centaine d'outils. Des bénévoles les ont nettoyés et réparés. Pour emprunter un objet, il faut être membre de la bibliothèque, ce qui est gratuit, et le rapporter dans les sept jours. En cas de retard, on ne paie pas d'amende, mais on ne peut plus rien emprunter pendant un mois.
+
+Le samedi matin, Marc donne aussi de petits cours. On y apprend à poser une étagère ou à réparer une chaise. Au début, il attendait surtout des jeunes qui venaient d'emménager. Finalement, ce sont les personnes âgées les plus nombreuses. « Certaines n'avaient jamais tenu un marteau, dit-il. Maintenant, elles réparent tout chez leurs voisins ! »
+---
+In Sherbrooke, a small neighbourhood library no longer lends only books. Since spring, you can also borrow a drill, a ladder or a sewing machine there. The idea comes from Marc Gagné, a retired carpenter. "On my street, everyone had the same drill and used it twice a year," he says. "It was wasted money and a lot of space for nothing."
+
+The people of the area gave about a hundred tools. Volunteers cleaned and repaired them. To borrow an object, you have to be a member of the library, which is free, and bring it back within seven days. If you are late, you don't pay a fine, but you can't borrow anything for a month.
+
+On Saturday mornings, Marc also gives short classes. You learn how to put up a shelf or repair a chair. At first, he mostly expected young people who had just moved in. In the end, older people are the most numerous. "Some had never held a hammer," he says. "Now they repair everything at their neighbours'!"
+---
+? inference | Qu'est-ce qui a donné cette idée à Marc Gagné ? | What gave Marc Gagné this idea?
+= Chacun achetait des outils qu'il utilisait très peu. | Everyone bought tools that they hardly used. | Everyone had the same drill and used it "deux fois par an".
+- Il n'avait plus assez d'argent pour ses outils. | He no longer had enough money for his tools. | Word trap: "argent perdu" is everyone's wasted money.
+- La bibliothèque cherchait une activité pour les jeunes. | The library was looking for an activity for young people. | Not said.
+- Des voisins lui empruntaient toujours sa perceuse. | Neighbours were always borrowing his drill. | Opposite: everyone had their own.
+> tout le monde avait la même perceuse et s'en servait deux fois par an
+? detail | Que se passe-t-il si on rend un outil en retard ? | What happens if you bring a tool back late?
+= On doit attendre un mois avant d'en emprunter un autre. | You have to wait a month before borrowing another one. | "On ne peut plus rien emprunter pendant un mois."
+- On paie une petite amende pour chaque jour. | You pay a small fine for each day. | Opposite: "on ne paie pas d'amende".
+- On perd sa carte de membre pour toujours. | You lose your membership card for good. | Too strong: only for a month.
+- On doit aider à réparer des outils. | You have to help repair tools. | Word trap: volunteers repair the tools.
+> on ne paie pas d'amende, mais on ne peut plus rien emprunter pendant un mois
+? detail | Qu'est-ce que Marc n'avait pas prévu pour ses cours ? | What had Marc not expected for his classes?
+= Le grand nombre de participants âgés. | The large number of older participants. | He expected young people; older people came.
+- L'arrivée de jeunes qui viennent d'emménager. | The arrival of young people who have just moved in. | Opposite: those are the people he did expect.
+- Le manque d'outils pour tous les élèves. | The lack of tools for all the students. | Not said.
+- La demande de cours en semaine. | The demand for classes on weekdays. | Not said.
+> Finalement, ce sont les personnes âgées les plus nombreuses
+
+# lr03 | B1 | témoignage | Moving | Mon premier hiver à Rimouski | My first winter in Rimouski
+w: le lever du soleil = sunrise ; au bout de = after (some time) ; avoir envie de = to feel like ; des raquettes = snowshoes ; se sentir mieux = to feel better ; n'importe quel = any
+Je suis arrivée à Rimouski en novembre pour travailler comme infirmière. Avant de partir, j'avais lu beaucoup de choses sur le froid et j'avais acheté le manteau le plus chaud du magasin. En réalité, ce n'est pas le froid qui m'a posé le plus de problèmes. On s'habille bien, on marche vite, et ça passe.
+
+Le plus difficile, c'était la nuit. En décembre, je commençais à l'hôpital avant le lever du soleil et je sortais quand il était déjà couché. Au bout de quelques semaines, j'étais fatiguée tout le temps et je n'avais plus envie de voir personne.
+
+C'est une collègue, Geneviève, qui m'a aidée. Un dimanche, elle est venue me chercher avec deux paires de raquettes. Je n'en avais jamais fait. Nous avons marché une heure dans la forêt, sous le soleil, et je me suis sentie beaucoup mieux. Depuis, j'y vais presque toutes les semaines, même quand il neige.
+
+Aux gens qui arrivent en hiver, je donne toujours le même conseil : n'attendez pas le printemps pour sortir. Il est long à venir, et la lumière de midi fait plus de bien que n'importe quel manteau.
+---
+I arrived in Rimouski in November to work as a nurse. Before leaving, I had read a lot about the cold and I had bought the warmest coat in the store. In fact, it isn't the cold that gave me the most trouble. You dress well, you walk fast, and it's fine.
+
+The hardest part was the dark. In December, I started at the hospital before sunrise and I left when the sun had already set. After a few weeks, I was tired all the time and I didn't feel like seeing anyone any more.
+
+It was a colleague, Geneviève, who helped me. One Sunday, she came to get me with two pairs of snowshoes. I had never done it. We walked for an hour in the forest, in the sun, and I felt much better. Since then, I go almost every week, even when it's snowing.
+
+To people who arrive in winter, I always give the same advice: don't wait for spring to go out. It takes a long time to come, and the light at noon does more good than any coat.
+---
+? gist | Qu'est-ce qui a été le plus dur pour l'auteure ? | What was hardest for the author?
+= Le manque de lumière. | The lack of light. | She started before sunrise and left after sunset.
+- Le froid de novembre. | The cold in November. | Opposite: "ce n'est pas le froid".
+- Le travail de nuit à l'hôpital. | Night work at the hospital. | Word trap: "la nuit" is the dark outside; she works during the day.
+- Le caractère de ses collègues. | Her colleagues' character. | Opposite: a colleague helped her.
+> je commençais à l'hôpital avant le lever du soleil et je sortais quand il était déjà couché
+? detail | Qu'a fait Geneviève pour l'aider ? | What did Geneviève do to help her?
+= Elle l'a emmenée marcher dans la neige. | She took her for a walk in the snow. | Snowshoes and an hour in the forest.
+- Elle lui a prêté un manteau plus chaud. | She lent her a warmer coat. | Word trap: the author bought the coat before leaving.
+- Elle a travaillé à sa place le dimanche. | She worked in her place on Sunday. | Word trap: Sunday is the day of the walk.
+- Elle lui a présenté d'autres infirmières. | She introduced her to other nurses. | Not said.
+> elle est venue me chercher avec deux paires de raquettes
+? gist | Quel conseil donne-t-elle ? | What advice does she give?
+= Sortir pendant la journée, même en hiver. | Go out during the day, even in winter. | "N'attendez pas le printemps pour sortir", and the light at noon.
+- Arriver dans la région au printemps. | Arrive in the area in spring. | Word trap: spring is what you should not wait for.
+- Choisir un très bon manteau avant le départ. | Choose a very good coat before leaving. | Opposite: light does more good than any coat.
+- Rester chez soi quand il neige beaucoup. | Stay home when it snows a lot. | Opposite: she goes out "même quand il neige".
+> n'attendez pas le printemps pour sortir
+
+# lr04 | B1 | forum | Travel | Québec et Montréal : comment voyagez-vous ? | Québec City and Montréal: how do you travel?
+w: un trajet = a trip, a ride ; le covoiturage = carpooling ; annuler = to cancel ; la veille = the day before ; un bouchon = a traffic jam ; échanger = to exchange
+Karim : Bonjour ! Je déménage à Québec en mars, mais je garde mon travail à Montréal deux jours par semaine. Comment faites-vous ce trajet ?
+
+Solène : J'ai essayé le covoiturage pendant un an. C'est de loin le moins cher, et on rencontre des gens sympathiques. Par contre, si le conducteur annule la veille, il faut trouver une autre solution très vite. Ça m'est arrivé trois fois en janvier, à cause de la neige.
+
+Paul : Moi, je prends le train. Je paie plus, c'est vrai, mais je travaille pendant tout le voyage. Donc, pour moi, ce ne sont pas trois heures perdues. Un conseil : achetez vos billets au moins deux semaines avant. Le jour même, le prix peut doubler.
+
+Inès : Et l'autobus ? Il part presque toutes les heures, même tard le soir. Il n'est pas toujours à l'heure quand il y a des bouchons, mais on peut échanger son billet sans frais.
+
+Karim : Merci à tous ! Mes horaires changent souvent au dernier moment, alors je pense que je vais commencer par la solution d'Inès. Je vous dirai comment ça se passe.
+---
+Karim: Hello! I'm moving to Québec City in March, but I'm keeping my job in Montréal two days a week. How do you make this trip?
+
+Solène: I tried carpooling for a year. It's by far the cheapest, and you meet nice people. On the other hand, if the driver cancels the day before, you have to find another solution very quickly. It happened to me three times in January, because of the snow.
+
+Paul: I take the train. I pay more, it's true, but I work during the whole trip. So for me those are not three lost hours. One piece of advice: buy your tickets at least two weeks before. On the same day, the price can double.
+
+Inès: What about the bus? It leaves almost every hour, even late in the evening. It isn't always on time when there are traffic jams, but you can exchange your ticket at no cost.
+
+Karim: Thanks, everyone! My schedule often changes at the last minute, so I think I'll start with Inès's solution. I'll tell you how it goes.
+---
+? detail | Quel problème Solène a-t-elle eu ? | What problem did Solène have?
+= Des conducteurs ont annulé juste avant le départ. | Drivers cancelled just before leaving. | "Si le conducteur annule la veille": three times in January.
+- Les autres passagers n'étaient pas aimables. | The other passengers were not friendly. | Opposite: "des gens sympathiques".
+- Le voyage lui coûtait trop cher. | The trip cost her too much. | Opposite: "de loin le moins cher".
+- Elle est restée bloquée dans des bouchons. | She was stuck in traffic jams. | Wrong person: Inès talks about traffic jams.
+> si le conducteur annule la veille, il faut trouver une autre solution très vite. Ça m'est arrivé trois fois en janvier
+? inference | Pourquoi Paul préfère-t-il le train ? | Why does Paul prefer the train?
+= Il peut utiliser le temps du voyage. | He can use the travel time. | He works during the trip, so the hours are not lost.
+- Les billets sont moins chers le jour même. | Tickets are cheaper on the same day. | Opposite: on the same day the price can double.
+- Il arrive plus vite qu'en voiture. | He arrives faster than by car. | Not said.
+- Il y rencontre des gens sympathiques. | He meets nice people there. | Wrong person: Solène says that about carpooling.
+> je travaille pendant tout le voyage
+? inference | Pourquoi Karim choisit-il l'autobus ? | Why does Karim choose the bus?
+= Il pourra changer l'heure de son billet. | He will be able to change the time of his ticket. | His schedule changes, and a bus ticket can be exchanged at no cost.
+- L'autobus est toujours à l'heure. | The bus is always on time. | Opposite: "pas toujours à l'heure".
+- C'est la solution la moins chère. | It's the cheapest solution. | Wrong person: carpooling is the cheapest.
+- Il veut travailler pendant le trajet. | He wants to work during the trip. | Wrong person: that is Paul.
+> Mes horaires changent souvent au dernier moment
+
+# lr05 | B1 | lettre | Family | Une réponse de la garderie | An answer from the daycare
+w: une garderie = a daycare ; une demande = a request ; une liste d'attente = a waiting list ; se libérer = to become free ; prévenir = to let (someone) know ; portes ouvertes = open house
+Objet : inscription de votre fille
+
+Chère Madame Diallo,
+
+Nous avons bien reçu votre demande pour votre fille Aïssata, qui aura deux ans en août. Malheureusement, notre garderie n'a plus de place pour le mois de septembre : les vingt-quatre places du groupe des petits sont prises depuis le mois d'avril.
+
+Cependant, deux familles doivent déménager pendant l'automne. Nous avons donc inscrit Aïssata sur notre liste d'attente, où elle est en troisième position. Une place pourrait se libérer avant Noël, mais nous ne pouvons pas vous le promettre.
+
+En attendant, vous pouvez appeler Mme Roy, au bureau de la ville. Elle connaît toutes les personnes du quartier qui gardent des enfants à la maison et elle saura vous dire qui a encore de la place.
+
+Si vous trouvez une autre solution, merci de nous prévenir. La place pourra ainsi aller à une autre famille. Enfin, nous vous invitons à notre journée portes ouvertes, le samedi 6 juin. Vous pourrez visiter la garderie et rencontrer les éducatrices, même si votre fille n'a pas encore de place.
+
+Cordialement,
+Hélène Caron, directrice
+---
+Subject: your daughter's registration
+
+Dear Ms. Diallo,
+
+We have received your request for your daughter Aïssata, who will be two in August. Unfortunately, our daycare has no more places for September: the twenty-four places in the toddlers' group have been taken since April.
+
+However, two families are due to move during the fall. So we have put Aïssata on our waiting list, where she is in third position. A place could become free before Christmas, but we can't promise you that.
+
+In the meantime, you can call Ms. Roy at the city office. She knows everyone in the neighbourhood who looks after children at home, and she will be able to tell you who still has room.
+
+If you find another solution, please let us know. The place can then go to another family. Finally, we invite you to our open house on Saturday, June 6. You can visit the daycare and meet the educators, even if your daughter doesn't have a place yet.
+
+Kind regards,
+Hélène Caron, director
+---
+? gist | Quelle est la réponse de la garderie ? | What is the daycare's answer?
+= Il n'y a pas de place pour l'instant. | There is no place for now. | All twenty-four places are taken, and she is on a waiting list.
+- Aïssata est trop jeune pour ce groupe. | Aïssata is too young for this group. | Word trap: her age is given, but it's not the problem.
+- Aïssata pourra commencer en septembre. | Aïssata can start in September. | Opposite: no more places for September.
+- Une place lui est réservée pour Noël. | A place is reserved for her at Christmas. | Too strong: "nous ne pouvons pas vous le promettre".
+> notre garderie n'a plus de place pour le mois de septembre
+? detail | Pourquoi Mme Diallo devrait-elle appeler Mme Roy ? | Why should Ms. Diallo call Ms. Roy?
+= Pour trouver quelqu'un qui garde des enfants chez soi. | To find someone who looks after children at home. | Ms. Roy knows the people "qui gardent des enfants à la maison".
+- Pour payer l'inscription de sa fille. | To pay for her daughter's registration. | Not said.
+- Pour visiter la garderie un samedi. | To visit the daycare on a Saturday. | Word trap: that is the open house, with the director.
+- Pour gagner des places sur la liste d'attente. | To move up on the waiting list. | Word trap: the list belongs to the daycare.
+> Elle connaît toutes les personnes du quartier qui gardent des enfants à la maison
+? detail | Que demande la directrice à Mme Diallo ? | What does the director ask Ms. Diallo to do?
+= De lui dire si elle n'a plus besoin de la place. | To tell her if she no longer needs the place. | "Si vous trouvez une autre solution, merci de nous prévenir."
+- De téléphoner chaque mois à la garderie. | To phone the daycare every month. | Not said.
+- De venir obligatoirement le 6 juin. | To come on June 6 without fail. | Too strong: it's only an invitation.
+- D'envoyer une nouvelle demande à l'automne. | To send a new request in the fall. | Word trap: in the fall two families move.
+> Si vous trouvez une autre solution, merci de nous prévenir
+
+# lr06 | B1 | article | Environment | Des tomates sur le toit de l'école | Tomatoes on the school roof
+w: un toit = a roof ; récolter = to harvest ; solide = strong ; léger = light ; une graine = a seed ; convaincre = to convince
+À l'école Champlain de Moncton, la cour est petite, mais le toit est grand. Depuis deux ans, les élèves y cultivent des légumes avec leur professeure de sciences, Mme LeBlanc. L'été dernier, ils ont récolté plus de trois cents kilos de tomates, de haricots et de courgettes.
+
+Le projet a failli ne jamais commencer. La ville avait peur que le toit ne soit pas assez solide. Il a fallu attendre la visite d'un ingénieur, puis remplacer la terre ordinaire par un mélange beaucoup plus léger. « On a perdu un an, mais on a appris la patience », dit Mme LeBlanc en souriant.
+
+Une partie des légumes est servie à la cafétéria. Le reste est vendu aux parents le jeudi, et l'argent paie les graines de l'année suivante. Les élèves s'occupent de tout : ils arrosent, pèsent et tiennent la caisse.
+
+Selon la professeure, le plus beau résultat n'est pas dans les assiettes. « Des élèves qui n'aimaient pas les sciences viennent maintenant me poser des questions pendant la récréation. » L'année prochaine, la classe voudrait installer deux ruches. Il reste à convaincre les voisins.
+---
+At Champlain School in Moncton, the yard is small but the roof is big. For two years, the students have been growing vegetables there with their science teacher, Ms. LeBlanc. Last summer, they harvested more than three hundred kilos of tomatoes, beans and zucchini.
+
+The project almost never started. The city was afraid that the roof was not strong enough. They had to wait for an engineer's visit, then replace the ordinary soil with a much lighter mix. "We lost a year, but we learned patience," says Ms. LeBlanc with a smile.
+
+Some of the vegetables are served in the cafeteria. The rest is sold to the parents on Thursdays, and the money pays for the next year's seeds. The students take care of everything: they water, weigh and run the cash box.
+
+According to the teacher, the best result is not on the plates. "Students who didn't like science now come and ask me questions at recess." Next year, the class would like to put in two beehives. The neighbours still have to be convinced.
+---
+? inference | Pourquoi le projet a-t-il pris du retard ? | Why was the project delayed?
+= Il fallait vérifier la solidité du toit. | They had to check that the roof was strong enough. | The city was worried about the roof and an engineer had to come.
+- Il n'y avait pas d'argent pour la terre. | There was no money for the soil. | Word trap: the soil was changed because it was heavy.
+- Les parents n'étaient pas d'accord. | The parents did not agree. | Wrong person: only the neighbours still have to be convinced, about the bees.
+- Les élèves n'aimaient pas les sciences. | The students didn't like science. | Word trap: that is about the good result, later.
+> La ville avait peur que le toit ne soit pas assez solide
+? detail | À quoi sert l'argent des ventes ? | What is the money from the sales used for?
+= À acheter de nouvelles graines. | To buy new seeds. | "L'argent paie les graines de l'année suivante."
+- À payer les repas de la cafétéria. | To pay for the cafeteria meals. | Word trap: vegetables go to the cafeteria, not the money.
+- À faire réparer le toit de l'école. | To have the school roof repaired. | Not said.
+- À installer deux ruches. | To put in two beehives. | Word trap: the hives are a wish for next year.
+> l'argent paie les graines de l'année suivante
+? gist | Pour Mme LeBlanc, quelle est la plus grande réussite ? | For Ms. LeBlanc, what is the greatest success?
+= Des élèves s'intéressent davantage aux sciences. | Some students are more interested in science. | The best result "n'est pas dans les assiettes": students now ask questions.
+- La cafétéria sert de meilleurs repas. | The cafeteria serves better meals. | Opposite: not what is on the plates.
+- La classe a récolté trois cents kilos de légumes. | The class harvested three hundred kilos of vegetables. | True, but not the question: it isn't what she calls the best result.
+- Les voisins ont accepté les ruches. | The neighbours have accepted the beehives. | Opposite: they still have to be convinced.
+> Des élèves qui n'aimaient pas les sciences viennent maintenant me poser des questions
+
+# lr07 | B1 | avis | Sport | Piscine : ce qui change | Swimming pool: what is changing
+w: une règle = a rule ; nager = to swim ; accompagné de = with, accompanied by ; le bord = the edge ; un bonnet de bain = a swim cap ; prolonger = to extend
+Avis aux membres
+
+À partir du 1er octobre, la piscine du centre Laurier change ses horaires et quelques règles. Merci de lire ce message jusqu'au bout.
+
+Le matin, de 6 h à 8 h 30, la piscine sera réservée aux adultes qui veulent nager sans s'arrêter. Les enfants pourront venir à partir de 9 h. Les moins de dix ans doivent toujours être accompagnés d'un adulte, et cet adulte doit être dans l'eau avec eux, pas seulement au bord de la piscine.
+
+Le bonnet de bain devient obligatoire pour tout le monde, même pour les cheveux courts. Vous pouvez en acheter un à l'accueil pour cinq dollars ou en emprunter un gratuitement pendant le mois d'octobre.
+
+Le prix de l'abonnement ne change pas. Toutefois, les membres qui viennent moins de deux fois par mois ont intérêt à choisir la nouvelle carte de dix entrées : elle est valable un an et on peut la partager avec sa famille.
+
+Enfin, la piscine sera fermée du 20 au 27 décembre pour l'entretien. Les abonnements seront prolongés d'une semaine.
+---
+Notice to members
+
+From October 1, the pool at the Laurier Centre is changing its hours and a few rules. Please read this message to the end.
+
+In the morning, from 6 to 8:30, the pool will be kept for adults who want to swim without stopping. Children can come from 9 a.m. Those under ten must always be with an adult, and this adult must be in the water with them, not only at the edge of the pool.
+
+A swim cap becomes compulsory for everyone, even for short hair. You can buy one at the front desk for five dollars or borrow one for free during October.
+
+The price of the membership does not change. However, members who come less than twice a month would do better to choose the new ten-visit card: it is valid for one year and you can share it with your family.
+
+Finally, the pool will be closed from December 20 to 27 for maintenance. Memberships will be extended by one week.
+---
+? detail | Un enfant de huit ans veut nager. Que faut-il ? | An eight-year-old child wants to swim. What is needed?
+= Un adulte dans l'eau avec lui. | An adult in the water with the child. | "Cet adulte doit être dans l'eau avec eux."
+- Une arrivée avant 8 h 30. | Arriving before 8:30. | Opposite: children come from 9 a.m.
+- Un adulte au bord de la piscine. | An adult at the edge of the pool. | Opposite: "pas seulement au bord".
+- Un abonnement à son nom. | A membership in the child's name. | Not said.
+> cet adulte doit être dans l'eau avec eux, pas seulement au bord de la piscine
+? inference | À qui la nouvelle carte convient-elle le mieux ? | Who is the new card best for?
+= Aux personnes qui nagent rarement. | People who rarely swim. | Those who come "moins de deux fois par mois".
+- Aux personnes qui nagent tous les matins. | People who swim every morning. | Opposite: for them the membership is better.
+- Aux enfants de moins de dix ans. | Children under ten. | Word trap: ten visits, not ten years old.
+- Aux membres qui viennent pendant les fêtes. | Members who come over the holidays. | Opposite: the pool is closed then.
+> les membres qui viennent moins de deux fois par mois ont intérêt à choisir la nouvelle carte de dix entrées
+? detail | Que recevront les abonnés à cause de la fermeture ? | What will members get because of the closing?
+= Une semaine de plus. | One more week. | "Les abonnements seront prolongés d'une semaine."
+- Un bonnet de bain gratuit. | A free swim cap. | Word trap: caps can be borrowed for free, in October.
+- Dix entrées pour leur famille. | Ten visits for their family. | Word trap: that is the new card, which you buy.
+- Une réduction de cinq dollars. | Five dollars off. | Word trap: five dollars is the price of a cap.
+> Les abonnements seront prolongés d'une semaine
+
+# lr08 | B1 | article | Work | Du taxi au four à pain | From the taxi to the bread oven
+w: remercier = to thank ; un boulanger = a baker ; une formation = a training course ; avoir l'habitude de = to be used to ; rédiger = to write ; ancien = former
+Pendant dix-sept ans, Youssef Haddad a conduit un taxi à Laval. Il connaissait toutes les rues, mais il rentrait souvent à minuit, quand ses enfants dormaient déjà. Un soir d'hiver, une cliente lui a donné un pain encore chaud pour le remercier de l'avoir aidée à porter ses sacs. « Je l'ai mangé dans la voiture, sans beurre, et j'ai pensé à mon grand-père, qui était boulanger à Tripoli. »
+
+À quarante-six ans, il a donc repris des études. La formation durait dix mois, et il était de loin le plus âgé de sa classe. Le plus compliqué, ce n'était pas de se lever à trois heures du matin, car il avait l'habitude des horaires bizarres. C'était d'écrire : il n'avait pas rédigé un seul texte en français depuis des années. Une camarade de dix-neuf ans l'a aidé tous les vendredis.
+
+Aujourd'hui, sa boulangerie emploie quatre personnes, dont cette ancienne camarade. Il gagne un peu moins qu'avant et travaille autant d'heures. Mais il est chez lui à quinze heures, et c'est lui qui va chercher les enfants à l'école.
+---
+For seventeen years, Youssef Haddad drove a taxi in Laval. He knew all the streets, but he often came home at midnight, when his children were already asleep. One winter evening, a customer gave him a loaf that was still warm to thank him for helping her carry her bags. "I ate it in the car, without butter, and I thought of my grandfather, who was a baker in Tripoli."
+
+So, at forty-six, he went back to school. The course lasted ten months, and he was by far the oldest in his class. The hardest part wasn't getting up at three in the morning, because he was used to odd hours. It was writing: he hadn't written a single text in French for years. A nineteen-year-old classmate helped him every Friday.
+
+Today, his bakery employs four people, including that former classmate. He earns a little less than before and works just as many hours. But he is home at three in the afternoon, and he is the one who picks up the children from school.
+---
+? inference | Pourquoi Youssef a-t-il pensé à changer de métier ? | Why did Youssef think about changing jobs?
+= Un pain lui a rappelé son grand-père. | A loaf of bread reminded him of his grandfather. | He ate the bread and thought of his grandfather, a baker.
+- Une cliente lui a offert un emploi. | A customer offered him a job. | Word trap: she gave him bread, not a job.
+- Il n'aimait plus conduire en hiver. | He no longer liked driving in winter. | Word trap: it was a winter evening, nothing more.
+- Il ne trouvait plus assez de clients. | He could no longer find enough customers. | Not said.
+> j'ai pensé à mon grand-père, qui était boulanger à Tripoli
+? detail | Qu'est-ce qui a été le plus difficile pendant la formation ? | What was hardest during the course?
+= Rédiger en français. | Writing in French. | "C'était d'écrire."
+- Se lever au milieu de la nuit. | Getting up in the middle of the night. | Opposite: he was used to odd hours.
+- Être plus vieux que les autres. | Being older than the others. | True, but not the question: he was the oldest, but it wasn't the hard part.
+- Travailler le vendredi soir. | Working on Friday evenings. | Word trap: Friday is when a classmate helped him.
+> C'était d'écrire : il n'avait pas rédigé un seul texte en français depuis des années
+? gist | Qu'a-t-il gagné en changeant de vie ? | What did he gain by changing his life?
+= Du temps avec ses enfants. | Time with his children. | He is home at three and picks them up from school.
+- Un meilleur salaire. | A better salary. | Opposite: "un peu moins qu'avant".
+- Des journées de travail plus courtes. | Shorter working days. | Opposite: "autant d'heures".
+- De plus longues vacances. | Longer holidays. | Not said.
+> il est chez lui à quinze heures, et c'est lui qui va chercher les enfants à l'école
+
+# lr09 | B2 | article | Regions | Quand le télétravail repeuple les villages | When remote work brings villages back to life
+w: un habitant = a resident ; le télétravail = remote work ; du jour au lendemain = overnight, suddenly ; un bilan = an overall result ; se loger = to find a place to live ; lancer = to start (a business)
+Il y a dix ans, Saint-Aubert perdait une vingtaine d'habitants par an et son école menaçait de fermer. Aujourd'hui, on y construit des maisons. Ce changement ne doit rien à une nouvelle usine : il s'explique par l'arrivée d'une centaine de télétravailleurs, attirés par des loyers modestes et une connexion Internet que bien des quartiers de Montréal pourraient envier.
+
+Le maire, Luc Therrien, ne cache pas sa satisfaction. L'école a ouvert une classe supplémentaire et l'épicerie a engagé deux personnes. Il reconnaît toutefois que l'affaire n'est pas gagnée. « Ces gens ont choisi le village, mais leur employeur peut les rappeler au bureau du jour au lendemain. On ne bâtit pas un avenir sur les décisions d'une banque de Toronto. »
+
+Pour les anciens habitants, le bilan est plus partagé. Les commerces se portent mieux, certes, mais le prix des maisons a augmenté de 40 % en quatre ans. Des jeunes nés ici, qui gagnent leur vie à la ferme ou à l'usine de bois, ne trouvent plus à se loger. « On nous dit que le village est sauvé, résume une agricultrice. J'aimerais savoir pour qui. »
+
+La municipalité tente de corriger la situation. Elle a acheté trois terrains sur lesquels seuls des ménages travaillant dans la région pourront construire. Surtout, elle a transformé une ancienne école en bureaux partagés. Le but n'est pas que les télétravailleurs y répondent à leurs courriels, ce qu'ils font très bien chez eux, mais qu'ils y lancent leurs propres entreprises. Car un emploi créé sur place, lui, ne repart pas avec un message de la direction.
+---
+Ten years ago, Saint-Aubert was losing about twenty residents a year and its school was in danger of closing. Today, houses are being built there. This change owes nothing to a new factory: it is explained by the arrival of about a hundred remote workers, attracted by modest rents and an Internet connection that many Montréal neighbourhoods could envy.
+
+The mayor, Luc Therrien, does not hide his satisfaction. The school has opened an extra class and the grocery store has hired two people. He admits, however, that the battle isn't won. "These people chose the village, but their employer can call them back to the office overnight. You don't build a future on the decisions of a bank in Toronto."
+
+For long-time residents, the result is more mixed. Businesses are doing better, certainly, but the price of houses has gone up by 40% in four years. Young people born here, who earn their living on the farm or at the wood factory, can no longer find a place to live. "They tell us the village is saved," sums up one farmer. "I'd like to know who for."
+
+The town is trying to correct the situation. It has bought three pieces of land where only households working in the area will be able to build. Above all, it has turned a former school into shared offices. The aim is not for remote workers to answer their emails there, which they do very well at home, but for them to start their own businesses there. Because a job created on the spot does not leave again with a message from head office.
+---
+? inference | Que craint surtout le maire ? | What does the mayor fear most?
+= Que les nouveaux habitants soient obligés de repartir. | That the new residents will have to leave again. | Their employer can call them back "du jour au lendemain".
+- Que la connexion Internet devienne trop lente. | That the Internet connection will become too slow. | Opposite: the connection is excellent.
+- Que l'école n'ait plus assez de place. | That the school will no longer have enough room. | Word trap: the extra class makes him happy.
+- Qu'une banque refuse de prêter de l'argent au village. | That a bank will refuse to lend the village money. | Word trap: the bank is an example of an employer.
+> leur employeur peut les rappeler au bureau du jour au lendemain
+? inference | Que veut dire l'agricultrice par « J'aimerais savoir pour qui » ? | What does the farmer mean by "I'd like to know who for"?
+= Tous les gens du village ne profitent pas de ce succès. | Not everyone in the village benefits from this success. | Young people from the village can no longer find a home there.
+- Elle ne connaît pas encore ses nouveaux voisins. | She doesn't know her new neighbours yet. | Word trap: "savoir pour qui" is a criticism, not a real question.
+- Elle ignore qui a acheté les trois terrains. | She doesn't know who bought the three pieces of land. | Word trap: the town bought them.
+- Le maire ne répond pas aux questions des habitants. | The mayor doesn't answer the residents' questions. | Not said.
+> Des jeunes nés ici, qui gagnent leur vie à la ferme ou à l'usine de bois, ne trouvent plus à se loger
+? detail | Dans quel but la municipalité a-t-elle créé des bureaux partagés ? | Why did the town create shared offices?
+= Pour faire naître des emplois dans le village. | To create jobs in the village. | People should start businesses there; a local job stays.
+- Pour offrir aux télétravailleurs un endroit plus calme. | To give remote workers a quieter place. | Opposite: they work "très bien chez eux".
+- Pour loger les jeunes de la région. | To house young people from the area. | Word trap: the land is for housing, not the offices.
+- Pour rouvrir l'ancienne école. | To open the old school again. | Word trap: the building is an old school, but it now holds offices.
+> un emploi créé sur place, lui, ne repart pas avec un message de la direction
+
+# lr10 | B2 | opinion | Education | Faut-il supprimer les notes ? | Should we get rid of grades?
+w: une note = a grade ; décourager = to discourage ; un bulletin = a report card ; faute de = for lack of ; un classement = a ranking ; un brouillon = a rough draft
+On reproche souvent aux notes de décourager les élèves. L'argument n'est pas absurde : un enfant qui collectionne les 50 % finit par croire qu'il vaut 50 %. Plusieurs écoles les ont donc remplacées par des commentaires. J'ai longtemps applaudi. Après douze ans d'enseignement, je suis plus prudente.
+
+D'abord, parce que supprimer le chiffre ne supprime pas le jugement. Les élèves sont d'habiles traducteurs : « en progrès » devient vite, dans la cour, « pas bon ». Le mot est plus doux, la blessure est la même, et les parents, eux, ne comprennent plus rien au bulletin.
+
+Ensuite, parce qu'un commentaire ne vaut que si on a le temps de l'écrire. Avec cent trente élèves, je peux rédiger une phrase utile à chacun une fois par mois, pas chaque semaine. Faute de temps, des collègues finissent par copier des formules toutes faites. Un « bon travail, continue ainsi » répété vingt-huit fois n'aide personne.
+
+Faut-il pour autant revenir au classement affiché sur la porte, comme dans mon enfance ? Certainement pas. Je défends plutôt une solution modeste : garder des notes, mais moins nombreuses, et permettre à l'élève de refaire un travail raté. Dans ma classe, la deuxième note remplace la première. Les élèves ont vite compris le message : une erreur n'est pas une condamnation, c'est un brouillon.
+
+Le vrai problème n'a jamais été le chiffre en haut de la copie. C'est ce qui se passe, ou ne se passe pas, après.
+---
+Grades are often blamed for discouraging students. The argument isn't absurd: a child who collects 50% marks ends up believing they are worth 50%. So several schools have replaced them with comments. For a long time I applauded. After twelve years of teaching, I am more careful.
+
+First, because removing the number does not remove the judgment. Students are skilled translators: in the schoolyard, "making progress" soon becomes "not good". The word is softer, the hurt is the same, and the parents no longer understand anything in the report card.
+
+Next, because a comment is only worth something if you have time to write it. With one hundred and thirty students, I can write a useful sentence to each one once a month, not every week. For lack of time, some colleagues end up copying ready-made phrases. A "good work, keep it up" repeated twenty-eight times helps no one.
+
+Does that mean we should go back to the ranking posted on the door, as in my childhood? Certainly not. Instead I defend a modest solution: keep grades, but fewer of them, and let the student redo a failed piece of work. In my class, the second grade replaces the first. The students quickly understood the message: a mistake is not a sentence, it's a rough draft.
+
+The real problem was never the number at the top of the paper. It's what happens, or doesn't happen, afterwards.
+---
+? gist | Quelle est l'opinion de l'auteure sur les notes ? | What is the author's opinion about grades?
+= Il faut en donner moins et offrir une deuxième chance. | Give fewer of them and offer a second chance. | "Moins nombreuses, et permettre à l'élève de refaire un travail raté."
+- Il faut les remplacer par des commentaires. | Replace them with comments. | Word trap: other schools do that; she no longer agrees.
+- Il faut revenir au classement de son enfance. | Go back to the ranking of her childhood. | Opposite: "Certainement pas".
+- Il faut en donner chaque semaine. | Give them every week. | Word trap: "chaque semaine" is about comments.
+> garder des notes, mais moins nombreuses, et permettre à l'élève de refaire un travail raté
+? inference | Pourquoi dit-elle que les élèves sont « d'habiles traducteurs » ? | Why does she say that students are "skilled translators"?
+= Ils devinent le jugement caché derrière les mots. | They guess the judgment hidden behind the words. | "En progrès" becomes "pas bon" in the schoolyard.
+- Ils expliquent le bulletin à leurs parents. | They explain the report card to their parents. | Word trap: the parents don't understand it, but nobody explains.
+- Beaucoup d'entre eux parlent plusieurs langues. | Many of them speak several languages. | Word trap: "traducteurs" is an image here.
+- Ils copient les phrases des professeurs. | They copy the teachers' sentences. | Wrong person: some teachers copy phrases.
+> « en progrès » devient vite, dans la cour, « pas bon »
+? detail | Quel défaut trouve-t-elle aux commentaires ? | What fault does she find with comments?
+= Bien les écrire demande trop de temps. | Writing them well takes too much time. | "Un commentaire ne vaut que si on a le temps de l'écrire."
+- Ils blessent davantage que les chiffres. | They hurt more than numbers. | Too strong: "la blessure est la même".
+- Les élèves refusent de les lire. | Students refuse to read them. | Not said.
+- Ils sont moins justes que les notes. | They are less fair than grades. | Not said.
+> un commentaire ne vaut que si on a le temps de l'écrire
+
+# lr11 | B2 | courrier des lecteurs | Transport | Du vélo en janvier ? | Cycling in January?
+w: déneiger = to clear the snow ; une piste cyclable = a bike path ; donner raison à = to agree with ; dégagé = cleared ; se plaindre = to complain ; le stationnement = parking
+Madame, Monsieur,
+
+Dans votre édition de samedi, un lecteur s'indigne que la ville déneige les pistes cyclables en janvier « pour trois fous en vélo ». Étant l'un de ces fous, je me permets de lui répondre.
+
+Sur un point, je lui donne raison : nous ne sommes pas nombreux. Selon les compteurs de la ville, un cycliste sur sept continue de rouler en hiver. Mais ce chiffre mesure autant l'état des pistes que notre courage. Dans les quartiers où elles sont dégagées avant sept heures, la proportion double. On ne peut pas laisser un chemin sous la neige, puis se plaindre que personne ne l'emprunte.
+
+Quant au coût, il vaut la peine de regarder les comptes en entier. Déneiger un kilomètre de piste revient environ quatre fois moins cher qu'un kilomètre de rue, tout simplement parce qu'il y a moins de neige à transporter. Et chaque personne qui laisse sa voiture à la maison, c'est une place de stationnement de plus pour ce lecteur en colère.
+
+Enfin, qu'on me permette de rappeler qui utilise ces pistes à six heures du matin. Ce ne sont pas des sportifs en vêtements fluorescents. Ce sont des employés d'hôpitaux, des cuisiniers, des étudiants, pour qui un abonnement de transport représente une vraie dépense et dont l'autobus ne passe pas encore.
+
+Je n'en veux pas à ce lecteur. Je l'invite même à m'accompagner un matin de février. Je lui prêterai des gants.
+
+Étienne Marois, Gatineau
+---
+Dear Editor,
+
+In your Saturday edition, a reader is outraged that the city clears the bike paths in January "for three crazy people on bikes". Being one of these crazy people, I am taking the liberty of answering.
+
+On one point, I agree with him: there aren't many of us. According to the city's counters, one cyclist in seven keeps riding in winter. But this number measures the state of the paths as much as our courage. In neighbourhoods where they are cleared before seven, the proportion doubles. You can't leave a path under the snow and then complain that nobody takes it.
+
+As for the cost, it is worth looking at the whole accounts. Clearing a kilometre of bike path costs about four times less than a kilometre of street, simply because there is less snow to carry away. And every person who leaves their car at home is one more parking space for this angry reader.
+
+Finally, let me remind you who uses these paths at six in the morning. They are not athletes in fluorescent clothes. They are hospital employees, cooks and students, for whom a transit pass is a real expense and whose bus is not running yet.
+
+I have no hard feelings towards this reader. I even invite him to come with me one February morning. I will lend him some gloves.
+
+Étienne Marois, Gatineau
+---
+? gist | Pourquoi Étienne Marois écrit-il au journal ? | Why is Étienne Marois writing to the newspaper?
+= Pour répondre à un lecteur qui critiquait la ville. | To answer a reader who criticized the city. | "Je me permets de lui répondre."
+- Pour demander la création de nouvelles pistes. | To ask for new bike paths. | Not said: he talks about clearing the ones there are.
+- Pour se plaindre du prix des transports. | To complain about the price of transit. | Word trap: the price is only one argument.
+- Pour annoncer une sortie à vélo en février. | To announce a bike ride in February. | Word trap: the invitation is a friendly joke at the end.
+> Étant l'un de ces fous, je me permets de lui répondre
+? inference | Que veut-il montrer avec les quartiers où « la proportion double » ? | What does he want to show with the neighbourhoods where "the proportion doubles"?
+= Des pistes bien dégagées attirent plus de cyclistes. | Well-cleared paths attract more cyclists. | You can't leave a path under snow and complain that it is empty.
+- Les cyclistes d'hiver sont les plus courageux. | Winter cyclists are the bravest. | Opposite: the number measures the paths as much as courage.
+- Les compteurs de la ville se trompent souvent. | The city's counters are often wrong. | Not said.
+- La ville dépense deux fois trop. | The city spends twice too much. | Word trap: the number of cyclists doubles, not the cost.
+> On ne peut pas laisser un chemin sous la neige, puis se plaindre que personne ne l'emprunte
+? detail | Selon lui, qui roule à vélo très tôt en hiver ? | According to him, who rides a bike very early in winter?
+= Des travailleurs et des étudiants aux moyens modestes. | Workers and students with little money. | For them a transit pass is "une vraie dépense".
+- Des sportifs bien équipés. | Well-equipped athletes. | Opposite: "Ce ne sont pas des sportifs".
+- Des automobilistes qui cherchent une place. | Drivers looking for a parking space. | Word trap: the parking space is for the angry reader.
+- Des employés chargés de déneiger les rues. | Workers who clear the streets. | Not said.
+> des employés d'hôpitaux, des cuisiniers, des étudiants, pour qui un abonnement de transport représente une vraie dépense
+
+# lr12 | B2 | article | Work | Quatre jours, et après ? | Four days, and then what?
+w: un atelier = a workshop ; recruter = to recruit ; un soudeur = a welder ; baisser = to go down ; à tour de rôle = in turn ; déçu = disappointed
+Chez Métal Richelieu, un atelier de soixante employés de Saint-Hyacinthe, les machines se taisent désormais le vendredi. Depuis dix-huit mois, tout le monde travaille quatre jours, pour le même salaire. Au départ, la directrice, Sophie Lambert, n'avait aucune ambition sociale : elle n'arrivait tout simplement plus à recruter de soudeurs. « Je ne pouvais pas payer autant que les grandes entreprises. J'ai offert ce qu'elles n'offraient pas : du temps. »
+
+Les premiers mois ont été rudes. La production a baissé de 12 % et deux clients ont menacé de partir. L'équipe a alors revu son organisation : moins de réunions, des pièces préparées la veille, des machines entretenues par ceux qui s'en servent. À la fin de la première année, l'atelier produisait autant qu'avant. Les absences, elles, avaient diminué de moitié.
+
+Tout n'est pas réglé pour autant. Certains employés trouvent les journées plus intenses et regrettent les pauses d'autrefois, où l'on prenait le temps de bavarder. Au service à la clientèle, on travaille à tour de rôle le vendredi, car les clients, eux, n'ont pas changé leurs habitudes. « Quand c'est mon tour, j'ai l'impression d'être punie », confie une employée.
+
+Faut-il généraliser la formule ? Sophie Lambert se garde bien de donner des leçons. Elle reçoit chaque mois des chefs d'entreprise curieux et leur répète la même chose : la semaine de quatre jours ne répare pas une entreprise mal organisée, elle montre où sont les problèmes. Beaucoup repartent déçus. Quelques-uns reviennent.
+---
+At Métal Richelieu, a workshop with sixty employees in Saint-Hyacinthe, the machines are now silent on Fridays. For eighteen months, everyone has worked four days for the same pay. At the start, the director, Sophie Lambert, had no social ambition: she simply couldn't recruit welders any more. "I couldn't pay as much as the big companies. I offered what they didn't offer: time."
+
+The first months were tough. Production went down by 12% and two customers threatened to leave. The team then looked again at how it worked: fewer meetings, parts prepared the day before, machines maintained by the people who use them. At the end of the first year, the workshop was producing as much as before. As for absences, they had gone down by half.
+
+That doesn't mean everything is settled. Some employees find the days more intense and miss the breaks of the past, when people took the time to chat. In customer service, people take turns working on Fridays, because the customers haven't changed their habits. "When it's my turn, I feel like I'm being punished," says one employee.
+
+Should everyone do the same? Sophie Lambert is careful not to give lessons. Every month she welcomes curious business leaders and tells them the same thing: the four-day week doesn't fix a badly organized company, it shows where the problems are. Many leave disappointed. A few come back.
+---
+? detail | Pourquoi la directrice a-t-elle choisi la semaine de quatre jours ? | Why did the director choose the four-day week?
+= Pour attirer des employés difficiles à trouver. | To attract employees who are hard to find. | She couldn't recruit welders any more.
+- Pour réduire le total des salaires. | To cut the total pay. | Opposite: "pour le même salaire".
+- Pour améliorer la santé de son équipe. | To improve her team's health. | Opposite: "aucune ambition sociale"; fewer absences came later.
+- Pour faire comme les grandes entreprises. | To do as the big companies do. | Opposite: she offered what they don't.
+> elle n'arrivait tout simplement plus à recruter de soudeurs
+? inference | De quoi se plaint l'employée du service à la clientèle ? | What does the customer service employee complain about?
+= De ne pas avoir tous ses vendredis libres. | Not having every Friday off. | On her Friday turn she feels "punie".
+- De devoir préparer les pièces la veille. | Having to prepare parts the day before. | Wrong person: that is the workshop.
+- De gagner moins que les soudeurs. | Earning less than the welders. | Not said.
+- De ne plus pouvoir bavarder pendant les pauses. | No longer being able to chat at break time. | Wrong person: other employees say that.
+> Quand c'est mon tour, j'ai l'impression d'être punie
+? inference | Quel message Sophie Lambert donne-t-elle aux autres chefs d'entreprise ? | What message does Sophie Lambert give other business leaders?
+= Il faut d'abord une bonne organisation. | You need good organization first. | The four-day week "ne répare pas une entreprise mal organisée".
+- La formule marche dans toutes les entreprises. | It works in every company. | Too strong: she refuses to give lessons.
+- Mieux vaut attendre quelques années. | It's better to wait a few years. | Not said.
+- Les clients s'habituent vite au vendredi fermé. | Customers soon get used to closed Fridays. | Opposite: they haven't changed their habits.
+> la semaine de quatre jours ne répare pas une entreprise mal organisée, elle montre où sont les problèmes
+
+# lr13 | B2 | entretien | Health | Pharmacienne à Chibougamau | A pharmacist in Chibougamau
+w: une ordonnance = a prescription ; renouveler = to renew ; tomber malade = to fall ill ; éteindre = to turn off ; une prime = a bonus ; étouffant = stifling
+Anaïs Bélanger est pharmacienne à Chibougamau depuis six ans. Elle raconte un métier qu'elle imaginait très différent.
+
+— Vous aviez prévu de rester deux ans. Qu'est-ce qui vous a retenue ?
+— Le travail lui-même. En ville, je passais mes journées à vérifier des ordonnances à la chaîne. Ici, le médecin est parfois absent pendant une semaine. Les gens viennent donc me voir en premier. Je renouvelle des traitements, je vaccine, j'écoute. J'ai enfin l'impression d'utiliser tout ce que j'ai appris.
+
+— Cela doit être lourd à porter.
+— Ça l'a été. La première année, je répondais au téléphone le soir, le dimanche, en vacances. J'ai fini par tomber malade, ce qui est un comble pour une pharmacienne. Une infirmière plus âgée m'a dit : « Si tu es toujours disponible, tu ne tiendras pas, et là, ils n'auront plus personne. » Depuis, j'éteins mon téléphone à dix-neuf heures. Personne ne me l'a reproché.
+
+— Que diriez-vous à un étudiant qui hésite ?
+— De ne pas venir pour la prime. Elle est intéressante, mais ceux qui viennent seulement pour ça repartent dès qu'ils le peuvent. Je lui dirais plutôt de venir un été, en stage, et de regarder s'il aime croiser ses patients à l'épicerie. Parce qu'ici, on ne ferme jamais tout à fait la porte de la pharmacie derrière soi. Moi, ça me plaît. Ma sœur, elle, trouverait ça étouffant, et elle n'aurait pas tort.
+---
+Anaïs Bélanger has been a pharmacist in Chibougamau for six years. She tells us about a job that she had imagined very differently.
+
+— You had planned to stay for two years. What kept you here?
+— The work itself. In the city, I spent my days checking prescriptions one after another. Here, the doctor is sometimes away for a week. So people come to see me first. I renew treatments, I vaccinate, I listen. At last I feel that I'm using everything I learned.
+
+— That must be a heavy load.
+— It was. In the first year, I answered the phone in the evening, on Sundays, on vacation. I ended up falling ill, which is a bit much for a pharmacist. An older nurse told me: "If you are always available, you won't last, and then they'll have nobody." Since then, I turn off my phone at seven in the evening. Nobody has blamed me for it.
+
+— What would you say to a student who is hesitating?
+— Not to come for the bonus. It's attractive, but those who come only for that leave as soon as they can. Instead I would tell them to come for a summer, as an intern, and see if they like running into their patients at the grocery store. Because here you never completely close the pharmacy door behind you. I like that. My sister would find it stifling, and she wouldn't be wrong.
+---
+? inference | Pourquoi Anaïs est-elle restée à Chibougamau ? | Why did Anaïs stay in Chibougamau?
+= Son travail y est plus complet qu'en ville. | Her work there is more complete than in the city. | She renews, vaccinates, listens, and uses "tout ce que j'ai appris".
+- Elle y reçoit une prime intéressante. | She gets an attractive bonus there. | Opposite: she says not to come for the bonus.
+- Elle voulait se rapprocher de sa sœur. | She wanted to be closer to her sister. | Word trap: her sister would not like it there.
+- Elle n'a pas trouvé de poste en ville. | She found no job in the city. | Opposite: she worked in the city before.
+> J'ai enfin l'impression d'utiliser tout ce que j'ai appris
+? inference | Qu'a-t-elle compris grâce à l'infirmière ? | What did she understand thanks to the nurse?
+= Il faut se reposer pour pouvoir continuer. | You have to rest to be able to go on. | "Toujours disponible, tu ne tiendras pas."
+- Une pharmacienne ne doit jamais être malade. | A pharmacist must never be ill. | Word trap: her illness is only a funny detail.
+- Les patients appellent souvent pour rien. | Patients often call for nothing. | Not said.
+- Elle devait trouver quelqu'un pour la remplacer. | She had to find someone to replace her. | Word trap: "plus personne" means the town would have nobody.
+> Si tu es toujours disponible, tu ne tiendras pas
+? gist | Que conseille-t-elle à un étudiant ? | What does she advise a student to do?
+= D'essayer la vie locale avant de décider. | To try local life before deciding. | "Venir un été, en stage, et regarder s'il aime…"
+- De demander une meilleure prime. | To ask for a better bonus. | Word trap: the bonus is the wrong reason to come.
+- De commencer sa carrière en ville. | To start their career in the city. | Not said.
+- D'éviter ses patients en dehors du travail. | To avoid their patients outside work. | Opposite: you meet them at the grocery store.
+> de venir un été, en stage, et de regarder s'il aime croiser ses patients à l'épicerie
+
+# lr14 | B2 | article | Education | Commencer les cours à 9 heures | Starting classes at 9
+w: une cloche = a bell ; repousser = to push back ; craindre = to fear ; en revanche = on the other hand ; se garder de = to be careful not to ; un miracle = a miracle
+Les adolescents dorment trop peu, et on accuse volontiers les écrans. Une équipe de chercheurs a voulu vérifier une autre piste : l'heure à laquelle sonne la première cloche. Pendant deux ans, elle a suivi 3 200 élèves de douze écoles secondaires. Six d'entre elles ont repoussé le début des cours de 8 h à 9 h ; les six autres n'ont rien changé.
+
+Premier résultat : dans les écoles qui commencent plus tard, les élèves ont dormi en moyenne trente-quatre minutes de plus par nuit. Contrairement à ce que craignaient beaucoup de parents, ils ne se sont pas couchés plus tard. Les retards ont diminué d'un tiers, de même que les visites à l'infirmerie.
+
+Sur les notes, en revanche, l'effet est plus modeste. Elles ont progressé en mathématiques et en sciences, deux matières enseignées surtout le matin, mais pas ailleurs. Les auteurs se gardent donc de parler de miracle. Ils rappellent aussi que les écoles volontaires étaient peut-être déjà mieux organisées que les autres.
+
+Reste la question pratique. Dans trois des six écoles, il a fallu modifier les trajets des autobus scolaires, qui transportent aussi les élèves du primaire. Des parents qui commencent tôt n'étaient plus là au moment du départ. Enfin, les équipes sportives se sont entraînées plus tard, parfois à la nuit tombée.
+
+« Notre étude ne dit pas aux écoles ce qu'elles doivent faire, conclut la chercheuse principale. Elle leur permet de savoir ce qu'elles gagnent et ce que cela coûte. »
+---
+Teenagers sleep too little, and people are quick to blame screens. A team of researchers wanted to check another idea: the time at which the first bell rings. For two years, they followed 3,200 students in twelve high schools. Six of them pushed back the start of classes from 8 to 9 a.m.; the other six changed nothing.
+
+First result: in the schools that start later, students slept on average thirty-four minutes more per night. Contrary to what many parents feared, they did not go to bed later. Late arrivals went down by a third, and so did visits to the school nurse.
+
+On grades, on the other hand, the effect is more modest. They improved in mathematics and science, two subjects taught mostly in the morning, but not elsewhere. So the authors are careful not to talk of a miracle. They also point out that the schools that volunteered were perhaps already better organized than the others.
+
+Then there is the practical question. In three of the six schools, the routes of the school buses, which also carry elementary students, had to be changed. Parents who start early were no longer there when it was time to leave. Finally, the sports teams trained later, sometimes after dark.
+
+"Our study doesn't tell schools what they should do," concludes the lead researcher. "It lets them know what they gain and what it costs."
+---
+? detail | Quelle crainte des parents ne s'est pas réalisée ? | Which fear of the parents did not come true?
+= Que les élèves se couchent plus tard. | That students would go to bed later. | "Contrairement à ce que craignaient beaucoup de parents."
+- Que les notes baissent en sciences. | That grades would drop in science. | Not said: they went up in science.
+- Que les autobus changent de trajet. | That the buses would change routes. | True, but not the question: this did happen.
+- Que les élèves passent plus de temps devant un écran. | That students would spend more time on screens. | Word trap: screens are only the usual explanation.
+> Contrairement à ce que craignaient beaucoup de parents, ils ne se sont pas couchés plus tard
+? inference | Pourquoi les chercheurs restent-ils prudents ? | Why do the researchers remain careful?
+= Les écoles choisies avaient peut-être déjà un avantage. | The schools chosen perhaps already had an advantage. | "Peut-être déjà mieux organisées que les autres."
+- Trop peu d'élèves ont participé. | Too few students took part. | Not said: 3,200 students were followed.
+- Les notes ont baissé dans plusieurs matières. | Grades dropped in several subjects. | Too strong: elsewhere they simply didn't improve.
+- L'étude n'a duré que quelques mois. | The study lasted only a few months. | Opposite: two years.
+> les écoles volontaires étaient peut-être déjà mieux organisées que les autres
+? gist | Que veut dire la chercheuse à la fin ? | What does the researcher mean at the end?
+= Chaque école doit comparer les avantages et les difficultés. | Each school has to compare the benefits and the difficulties. | "Ce qu'elles gagnent et ce que cela coûte."
+- Toutes les écoles devraient commencer à 9 h. | All schools should start at 9. | Opposite: the study "ne dit pas aux écoles ce qu'elles doivent faire".
+- Cette solution coûte trop cher. | This solution is too expensive. | Word trap: "coûte" is about difficulties, and she gives no verdict.
+- Il faut refaire l'étude dans d'autres villes. | The study should be done again in other cities. | Not said.
+> Elle leur permet de savoir ce qu'elles gagnent et ce que cela coûte
+
+# lr15 | B2 | article | Community | Un frigo sur le trottoir | A fridge on the sidewalk
+w: un trottoir = a sidewalk ; le gaspillage = waste ; la hausse = the rise ; une file = a line of people ; un pansement = a bandage ; soulager = to relieve
+Rue Ontario, à Montréal, un réfrigérateur peint en bleu fonctionne jour et nuit sur le trottoir. Chacun peut y déposer de la nourriture, chacun peut en prendre, sans donner son nom ni expliquer sa situation. Derrière cette simplicité se cache une organisation précise, assurée par une quarantaine de bénévoles qui passent trois fois par jour nettoyer, trier et jeter ce qui doit l'être.
+
+À l'origine du projet, Claudine Ouellet voulait d'abord lutter contre le gaspillage. « Je travaillais dans un restaurant. Chaque soir, on jetait de quoi nourrir dix personnes. » L'aide aux plus pauvres est venue ensuite, presque par surprise. Avec la hausse des prix, le frigo se vide aujourd'hui en moins d'une heure, et ceux qui s'y servent ne sont pas toujours ceux que l'on imagine : des étudiants, des retraités, mais aussi des familles où les deux parents travaillent.
+
+Ce succès inquiète autant qu'il réjouit. Des commerçants se plaignent de la file qui se forme devant leur vitrine. Surtout, certaines associations craignent que ce genre d'initiative ne serve d'excuse au gouvernement. « Un frigo, c'est un pansement, dit le responsable d'une banque alimentaire. Il soulage, mais il ne guérit pas. »
+
+Claudine Ouellet ne le contredit pas. Elle refuse seulement d'attendre. « Quand quelqu'un a faim à midi, on ne lui parle pas de la réforme de l'année prochaine. » En revanche, elle a cessé de donner des conseils aux quartiers qui veulent l'imiter. Elle leur pose une question : qui viendra nettoyer le frigo le 26 décembre ?
+---
+On Ontario Street in Montréal, a fridge painted blue runs day and night on the sidewalk. Anyone can leave food in it, anyone can take some, without giving their name or explaining their situation. Behind this simplicity is a careful organization, run by about forty volunteers who come three times a day to clean, sort and throw away what has to be thrown away.
+
+At the start of the project, Claudine Ouellet first wanted to fight waste. "I worked in a restaurant. Every evening, we threw away enough to feed ten people." Helping the poorest came later, almost by surprise. With rising prices, the fridge now empties in less than an hour, and those who use it are not always the people you imagine: students, retired people, but also families where both parents work.
+
+This success is as worrying as it is pleasing. Shopkeepers complain about the line that forms in front of their window. Above all, some associations fear that this kind of initiative will serve as an excuse for the government. "A fridge is a bandage," says the head of a food bank. "It gives relief, but it doesn't cure."
+
+Claudine Ouellet doesn't contradict him. She simply refuses to wait. "When someone is hungry at noon, you don't talk to them about next year's reform." On the other hand, she has stopped giving advice to neighbourhoods that want to copy her. She asks them one question: who will come and clean the fridge on December 26?
+---
+? detail | Quel était le premier but de Claudine Ouellet ? | What was Claudine Ouellet's first goal?
+= Éviter de jeter de la nourriture. | To avoid throwing food away. | "Voulait d'abord lutter contre le gaspillage."
+- Aider les familles pauvres du quartier. | To help poor families in the area. | True, but not the question: that "est venue ensuite".
+- Faire connaître son restaurant. | To make her restaurant known. | Word trap: she only worked in a restaurant.
+- Remplacer les banques alimentaires. | To replace the food banks. | Not said.
+> Claudine Ouellet voulait d'abord lutter contre le gaspillage
+? inference | Pourquoi le responsable parle-t-il d'un « pansement » ? | Why does the head of the food bank speak of a "bandage"?
+= Le frigo aide sans régler la cause du problème. | The fridge helps without solving the cause of the problem. | "Il soulage, mais il ne guérit pas."
+- Le frigo n'est pas assez propre pour des malades. | The fridge is not clean enough for sick people. | Word trap: the bandage is an image.
+- Les bénévoles se blessent parfois en travaillant. | Volunteers sometimes hurt themselves at work. | Word trap: nobody is hurt.
+- Le frigo devrait être placé près d'un hôpital. | The fridge should be placed near a hospital. | Not said.
+> Il soulage, mais il ne guérit pas
+? inference | Que veut faire comprendre Claudine avec sa question sur le 26 décembre ? | What does Claudine want people to understand with her question about December 26?
+= Un tel projet demande du travail toute l'année. | A project like this takes work all year round. | Someone has to clean it three times a day, holidays included.
+- Le frigo reste fermé pendant les fêtes. | The fridge stays closed during the holidays. | Opposite: it runs day and night.
+- Les gens donnent davantage à Noël. | People give more at Christmas. | Not said.
+- Les bénévoles devraient recevoir un salaire. | Volunteers should be paid. | Not said.
+> une quarantaine de bénévoles qui passent trois fois par jour nettoyer, trier et jeter ce qui doit l'être
+
+# lr16 | B2 | opinion | Travel | Visiter moins, rester plus | Visit less, stay longer
+w: un autocar = a coach (bus) ; un phare = a lighthouse ; une foule = a crowd ; une recette = income (also: a recipe) ; une auberge = an inn ; s'attarder = to linger
+Chaque été, la même scène se répète dans les petits ports de l'Est. À dix heures, trois autocars se garent près du quai. À midi, ils sont repartis. Entre les deux, des centaines de visiteurs ont photographié le phare, acheté un souvenir, utilisé les toilettes publiques, et parfois rien d'autre.
+
+On présente volontiers ce tourisme comme une chance pour les régions. Les chiffres, il est vrai, sont spectaculaires. Mais une foule n'est pas une recette. Dans le village de mes parents, un groupe de cinquante personnes laisse en moyenne moins d'argent qu'un couple qui dort deux nuits à l'auberge, mange du poisson le soir et achète du pain le matin.
+
+Certains réclament un nombre maximal de visiteurs. L'idée me met mal à l'aise : qui déciderait, et au nom de quoi, que tel visiteur mérite le paysage et tel autre non ? D'autres voudraient taxer les autocars, au risque de punir les personnes âgées, pour qui c'est souvent la seule façon de voyager.
+
+Il existe une voie moins brutale. Elle consiste à donner envie de s'attarder. Des bancs, un sentier bien indiqué, un concert en semaine, un restaurant ouvert après vingt heures : rien de spectaculaire. Le village voisin a essayé. Il accueille moins de monde qu'avant, et ses commerçants n'ont jamais aussi bien vécu.
+
+Nous avons pris l'habitude de compter les visiteurs. Comptons plutôt les nuits. Une région n'est pas un musée dont on fait le tour avant la fermeture.
+---
+Every summer, the same scene is repeated in the small ports of the East. At ten o'clock, three coaches park near the dock. At noon, they have left. In between, hundreds of visitors have photographed the lighthouse, bought a souvenir, used the public toilets, and sometimes nothing else.
+
+This kind of tourism is often presented as an opportunity for the regions. The numbers, it's true, are spectacular. But a crowd is not an income. In my parents' village, a group of fifty people leaves on average less money than a couple who sleep two nights at the inn, eat fish in the evening and buy bread in the morning.
+
+Some people are asking for a maximum number of visitors. The idea makes me uneasy: who would decide, and in the name of what, that one visitor deserves the landscape and another doesn't? Others would like to tax the coaches, at the risk of punishing older people, for whom it is often the only way to travel.
+
+There is a less brutal way. It consists of making people want to linger. Benches, a well-marked trail, a concert during the week, a restaurant open after eight: nothing spectacular. The next village tried. It welcomes fewer people than before, and its shopkeepers have never lived so well.
+
+We have got into the habit of counting visitors. Let's count nights instead. A region is not a museum that you tour before closing time.
+---
+? inference | Que veut dire « une foule n'est pas une recette » ? | What does "a crowd is not an income" mean?
+= Beaucoup de visiteurs ne rapportent pas toujours beaucoup. | Many visitors don't always bring in much money. | Fifty people leave less money than one couple who stays.
+- Les touristes n'aiment pas la cuisine locale. | Tourists don't like the local cooking. | Word trap: "recette" also means recipe, but here it is money.
+- Les restaurants manquent de place en été. | Restaurants are short of space in summer. | Not said.
+- Aucune solution ne convient à toutes les régions. | No solution suits every region. | Word trap: "recette" is not a method here.
+> un groupe de cinquante personnes laisse en moyenne moins d'argent qu'un couple qui dort deux nuits à l'auberge
+? detail | Que pense l'auteur d'un nombre maximal de visiteurs ? | What does the author think of a maximum number of visitors?
+= Il s'en méfie, car le choix serait injuste. | He distrusts it, because the choice would be unfair. | "L'idée me met mal à l'aise : qui déciderait… ?"
+- Il le demande pour protéger le paysage. | He asks for it to protect the landscape. | Wrong person: "certains" ask for it.
+- Il le trouve trop coûteux pour les villages. | He finds it too expensive for the villages. | Not said.
+- Il l'accepte seulement pour les autocars. | He accepts it only for the coaches. | Word trap: the coaches belong to the tax idea.
+> qui déciderait, et au nom de quoi, que tel visiteur mérite le paysage et tel autre non
+? gist | Quelle solution l'auteur défend-il ? | What solution does the author defend?
+= Encourager les visiteurs à rester plus longtemps. | Encourage visitors to stay longer. | "Donner envie de s'attarder": count the nights.
+- Faire payer une taxe aux autocars. | Make the coaches pay a tax. | Wrong person: others want that, and he fears it punishes older people.
+- Ouvrir un musée dans chaque village. | Open a museum in every village. | Word trap: the museum is an image.
+- Attirer le plus de monde possible en été. | Attract as many people as possible in summer. | Opposite: fewer people, longer stays.
+> Elle consiste à donner envie de s'attarder
+
+# lr17 | C1 | essai | Society | Ce que savait la caissière | What the cashier knew
+w: une caisse = a checkout ; de guerre lasse = tired of resisting ; usant = wearing, tiring ; à la moindre erreur = at the slightest mistake ; veiller sur = to look after ; une objection = an objection
+Il est des disparitions qui ne font pas de bruit. Dans le supermarché où je fais mes courses depuis vingt ans, les caisses automatiques ont d'abord été présentées comme un service de plus, destiné aux gens pressés. Puis on a réduit le nombre de caisses ordinaires, la file s'y est allongée, et les clients, de guerre lasse, se sont tournés vers les machines. Le magasin peut désormais affirmer, chiffres à l'appui, que le public les préfère. Rarement un choix aura été aussi bien orienté.
+
+Je n'ai pas la nostalgie facile. Le métier de caissière est usant, mal payé, et je me garderai bien de le peindre en rose depuis l'autre côté du tapis. Que des machines épargnent à des femmes, car ce sont surtout des femmes, des milliers de gestes identiques, nul ne songerait à le regretter si ces gestes étaient remplacés par un travail meilleur. Or, dans la plupart des cas, ils sont simplement transférés à l'acheteur, qui scanne, pèse, emballe et, à la moindre erreur, se voit soupçonné de vol.
+
+Mais ce qui me frappe le plus échappe aux comptables. Madame Fournier, à la caisse 4, savait que mon voisin vivait seul. Lorsqu'elle ne l'a pas vu pendant une semaine, elle a prévenu quelqu'un. Personne ne lui avait confié cette tâche, et aucun contrat ne la mentionnait. Cette tâche n'a d'ailleurs jamais figuré dans le calcul, lorsqu'il s'est agi d'évaluer ce que coûtait son poste, et donc ce que rapporterait sa suppression.
+
+On objectera que ce n'est pas à un supermarché de veiller sur les personnes âgées. C'est exact. Mais il faudrait alors nous dire à qui revient ce rôle, maintenant que la banque, la poste et la gare ont elles aussi remplacé leurs employés par des écrans. Chacune de ces décisions, prise séparément, se défend. C'est leur addition qui produit une ville où l'on peut passer une journée entière sans que personne ne vous adresse la parole.
+
+Les machines ne sont pas responsables de notre solitude. Elles ont seulement le mérite, si l'on peut dire, de la rendre parfaitement audible : il suffit d'écouter ce que la caisse automatique répète, d'une voix égale, à chacun d'entre nous. « Veuillez déposer l'article dans la zone prévue. »
+---
+Some disappearances make no noise. In the supermarket where I have shopped for twenty years, self-checkouts were first presented as an extra service for people in a hurry. Then the number of ordinary checkouts was cut, the line there grew longer, and customers, tired of resisting, turned to the machines. The store can now state, with figures to prove it, that the public prefers them. Rarely has a choice been so well steered.
+
+I am not easily nostalgic. A cashier's job is wearing and badly paid, and I will be careful not to paint it in pink from the other side of the belt. If machines spare women, for they are mostly women, thousands of identical movements, nobody would think of regretting it, if those movements were replaced by better work. But in most cases they are simply passed on to the shopper, who scans, weighs, packs and, at the slightest mistake, is suspected of theft.
+
+But what strikes me most escapes the accountants. Madame Fournier, at checkout 4, knew that my neighbour lived alone. When she didn't see him for a week, she told someone. Nobody had given her this task, and no contract mentioned it. Nor did this task ever appear in the calculation when it came to working out what her job cost, and therefore what removing it would bring in.
+
+People will object that it is not a supermarket's job to look after the elderly. That's right. But then we should be told whose role it is, now that the bank, the post office and the train station have also replaced their employees with screens. Each of these decisions, taken separately, can be defended. It is their sum that produces a city where you can spend a whole day without anyone speaking to you.
+
+Machines are not responsible for our loneliness. They only have the merit, if one can say so, of making it perfectly audible: just listen to what the self-checkout repeats, in an even voice, to each one of us. "Please place the item in the bagging area."
+---
+? inference | Selon l'auteur, pourquoi les clients utilisent-ils les caisses automatiques ? | According to the author, why do customers use the self-checkouts?
+= Le magasin les y a peu à peu poussés. | The store pushed them towards it little by little. | Fewer ordinary checkouts, longer lines: a choice "bien orienté".
+- Ils sont de plus en plus pressés. | They are more and more in a hurry. | Word trap: that was only the store's first explanation.
+- Ils y paient leurs achats moins cher. | They pay less for their shopping there. | Not said.
+- Ils n'aiment pas parler aux caissières. | They don't like talking to cashiers. | Not said.
+> Rarement un choix aura été aussi bien orienté
+? inference | Pourquoi raconte-t-il l'histoire de Madame Fournier ? | Why does he tell the story of Madame Fournier?
+= Pour montrer un rôle humain que personne n'a compté. | To show a human role that nobody counted. | The task "n'a jamais figuré dans le calcul".
+- Pour demander un meilleur salaire pour les caissières. | To ask for better pay for cashiers. | True, but not the question: he says the job is badly paid, not that the story is about pay.
+- Pour expliquer le départ de son voisin. | To explain why his neighbour left. | Word trap: the neighbour was not seen for a week, he didn't move.
+- Pour prouver que les machines font des erreurs. | To prove that machines make mistakes. | Word trap: the mistakes are the shopper's.
+> Cette tâche n'a d'ailleurs jamais figuré dans le calcul
+? gist | Quelle est l'idée principale du texte ? | What is the main idea of the text?
+= Ces changements, mis ensemble, nous isolent. | Put together, these changes isolate us. | "C'est leur addition qui produit une ville où… personne ne vous adresse la parole."
+- Les machines sont la cause de notre solitude. | Machines are the cause of our loneliness. | Opposite: "Les machines ne sont pas responsables."
+- Le métier de caissière était agréable. | A cashier's job was pleasant. | Opposite: "usant, mal payé".
+- Les magasins doivent s'occuper des personnes âgées. | Stores must look after the elderly. | Opposite: he agrees that it isn't their job.
+> C'est leur addition qui produit une ville où l'on peut passer une journée entière sans que personne ne vous adresse la parole
+
+# lr18 | C1 | analyse | Economy | Manque-t-on vraiment de travailleurs ? | Are we really short of workers?
+w: une pénurie = a shortage ; faire valoir = to argue ; combler = to fill (a gap) ; une compétence = a skill ; un ordre professionnel = a professional body ; renoncer = to give up
+Voilà bientôt dix ans que les employeurs répètent qu'ils manquent de bras. L'expression est devenue si familière qu'on oublie de l'interroger. Que signifie, au juste, « manquer » de travailleurs ? Si un restaurateur ne trouve pas de cuisinier au salaire qu'il propose, s'agit-il d'une pénurie ou d'un prix mal fixé ? Les économistes se disputent depuis longtemps sur ce point, et les deux camps ont de bons arguments.
+
+Les premiers font valoir que, dans un marché ordinaire, une rareté fait monter les prix jusqu'à ce qu'elle disparaisse. À les entendre, il suffirait donc de mieux payer. Les faits ne leur donnent qu'à moitié raison. Les hôtels qui ont nettement augmenté les salaires ont bel et bien recruté ; mais ils l'ont fait, pour l'essentiel, en attirant les employés de leurs voisins. Le trou s'est déplacé, il ne s'est pas comblé.
+
+Les seconds invoquent la démographie : quand les départs à la retraite dépassent les arrivées de jeunes, aucune augmentation ne fera naître un soudeur de trente ans. C'est juste. Encore faut-il ajouter que les régions les plus touchées comptent aussi des diplômés étrangers qui livrent des repas, faute de voir leurs compétences reconnues. On ne peut à la fois déplorer un vide et tenir la porte fermée.
+
+Car la reconnaissance des diplômes reste le point aveugle du débat. Elle dépend d'une multitude d'ordres professionnels, chacun soucieux, et à bon droit, de protéger le public. Mais entre la prudence et l'immobilité, la frontière est mince. Une ingénieure que nous avons suivie a mis quatre ans et dépensé onze mille dollars pour obtenir le droit d'exercer le métier qu'elle pratiquait depuis quinze ans. Elle a tenu bon. Combien ont renoncé, personne ne le sait : aucun organisme ne tient ce compte.
+
+Il serait commode de conclure qu'une seule mesure, salaires, natalité ou immigration, réglera la question. Il est plus honnête d'admettre que la pénurie est moins une fatalité qu'un miroir. Elle reflète ce que nous acceptons de payer, ceux que nous acceptons de voir, et le temps que nous sommes prêts à leur faire perdre.
+---
+For almost ten years now, employers have been repeating that they are short of hands. The expression has become so familiar that we forget to question it. What exactly does it mean to be "short" of workers? If a restaurant owner can't find a cook at the wage he offers, is it a shortage or a badly set price? Economists have long argued about this point, and both sides have good arguments.
+
+The first group argues that, in an ordinary market, scarcity makes prices rise until it disappears. To hear them, it would be enough to pay better. The facts prove them only half right. Hotels that clearly raised wages did indeed recruit; but they did so mostly by attracting their neighbours' employees. The hole moved, it was not filled.
+
+The second group points to demography: when more people retire than young people arrive, no raise will bring a thirty-year-old welder into the world. That's right. But it must be added that the regions most affected also have foreign graduates who deliver meals because their skills are not recognized. You can't complain about an empty space and keep the door closed at the same time.
+
+For the recognition of diplomas remains the blind spot of the debate. It depends on a multitude of professional bodies, each anxious, and rightly so, to protect the public. But between caution and standing still, the line is thin. An engineer whom we followed took four years and spent eleven thousand dollars to get the right to do the job she had been doing for fifteen years. She held on. How many gave up, nobody knows: no organization keeps that count.
+
+It would be convenient to conclude that a single measure, wages, birth rate or immigration, will settle the question. It is more honest to admit that the shortage is less a fate than a mirror. It reflects what we agree to pay, the people we agree to see, and the time we are ready to make them lose.
+---
+? detail | Qu'a produit la hausse des salaires dans les hôtels ? | What did the wage increase in the hotels lead to?
+= Le problème est passé d'un hôtel à l'autre. | The problem moved from one hotel to another. | "Le trou s'est déplacé, il ne s'est pas comblé."
+- Le manque d'employés a disparu. | The lack of employees disappeared. | Opposite: the hole "ne s'est pas comblé".
+- Plusieurs hôtels ont dû fermer. | Several hotels had to close. | Not said.
+- Des diplômés étrangers ont été recrutés. | Foreign graduates were recruited. | Word trap: they deliver meals; the hotels took their neighbours' staff.
+> Le trou s'est déplacé, il ne s'est pas comblé
+? inference | Que critique l'auteur dans la reconnaissance des diplômes ? | What does the author criticize about the recognition of diplomas?
+= Une lenteur que la prudence ne justifie pas entièrement. | A slowness that caution doesn't fully justify. | "Entre la prudence et l'immobilité, la frontière est mince."
+- Un manque de protection pour le public. | A lack of protection for the public. | Opposite: protecting the public is their right concern.
+- Une préférence pour les ingénieurs. | A preference for engineers. | Word trap: the engineer is an example of someone who had to wait.
+- La publication de chiffres inexacts. | The publication of wrong figures. | Word trap: no figures are kept at all.
+> entre la prudence et l'immobilité, la frontière est mince
+? gist | Pourquoi compare-t-il la pénurie à un miroir ? | Why does he compare the shortage to a mirror?
+= Elle révèle les choix de la société. | It reveals society's choices. | "Ce que nous acceptons de payer, ceux que nous acceptons de voir."
+- Elle donne une image fausse de l'économie. | It gives a false picture of the economy. | Word trap: the mirror shows us as we are.
+- Elle revient à chaque génération. | It comes back with each generation. | Not said.
+- Elle ne peut être évitée par personne. | Nobody can avoid it. | Opposite: "moins une fatalité qu'un miroir".
+> Elle reflète ce que nous acceptons de payer, ceux que nous acceptons de voir
+
+# lr19 | C1 | critique | Culture | Une maison à vendre | A house for sale
+w: une enquête = an investigation ; en vain = in vain ; un grenier = an attic ; une facture = a bill ; le benjamin = the youngest ; une réserve = a doubt, a reservation
+Avec La Rive nord, son troisième roman, Élise Marchand prend un risque que peu d'auteurs à succès s'autorisent : celui de décevoir ses lecteurs. Ceux qui avaient dévoré ses deux premiers livres, des enquêtes menées à toute vitesse, chercheront en vain un cadavre. Il n'y en a pas. Il y a une maison à vendre, trois frères et sœurs qui ne se parlent plus depuis l'enterrement de leur père, et une fin de semaine pour décider de ce qu'on garde.
+
+On craint d'abord le déjà-lu. Le roman familial encombre les librairies, et la scène du grenier où l'on ouvre de vieilles boîtes a servi plus souvent que les boîtes elles-mêmes. Marchand le sait, et s'en amuse : ses personnages ne trouvent rien, ou presque. Ni lettre d'amour, ni dette cachée. Seulement des factures d'électricité, classées par année, avec une régularité qui finit par serrer la gorge. C'est dans ces détails sans éclat que l'auteure excelle. Elle n'explique pas le silence du père, elle nous le fait compter.
+
+Tout n'a pas la même force. Le benjamin, revenu de Vancouver avec des chaussures trop propres, tient davantage de la caricature que du portrait, et l'on devine vingt pages trop tôt qui rachètera la maison. Quant aux chapitres racontés par la voisine, charmants pris un à un, ils ralentissent un récit qui n'en avait nul besoin.
+
+Ces réserves pèsent peu au moment de refermer le livre. La dernière scène, un repas où personne ne dit ce qu'il faudrait dire et où, pourtant, tout est dit, compte parmi les plus justes que j'aie lues cette année. On avait quitté une romancière habile ; on retrouve une écrivaine.
+
+Reste à savoir si son public la suivra. Les premières semaines ne sont pas encourageantes, et son éditeur, paraît-il, lui réclame déjà une nouvelle enquête. Souhaitons à Élise Marchand de ne pas répondre trop vite.
+---
+With La Rive nord, her third novel, Élise Marchand takes a risk that few successful authors allow themselves: that of disappointing her readers. Those who had devoured her first two books, investigations told at full speed, will look in vain for a body. There isn't one. There is a house for sale, three siblings who haven't spoken since their father's funeral, and one weekend to decide what to keep.
+
+At first you fear you have read it all before. Family novels crowd the bookstores, and the scene in the attic where old boxes are opened has been used more often than the boxes themselves. Marchand knows it, and has fun with it: her characters find nothing, or almost nothing. No love letter, no hidden debt. Only electricity bills, filed by year, with a regularity that ends up bringing a lump to your throat. It is in these plain details that the author excels. She doesn't explain the father's silence, she makes us count it.
+
+Not everything is equally strong. The youngest brother, back from Vancouver with shoes that are too clean, is closer to a caricature than a portrait, and you guess twenty pages too early who will buy back the house. As for the chapters told by the neighbour, charming one by one, they slow down a story that didn't need it at all.
+
+These doubts weigh little when you close the book. The last scene, a meal where nobody says what should be said and where, all the same, everything is said, is among the truest that I have read this year. We had left a skilful novelist; we find a writer.
+
+It remains to be seen whether her public will follow. The first weeks are not encouraging, and her publisher, it seems, is already asking her for a new investigation. Let us hope that Élise Marchand doesn't answer too quickly.
+---
+? detail | En quoi ce roman est-il différent des précédents ? | How is this novel different from the earlier ones?
+= Ce n'est pas une histoire policière. | It isn't a crime story. | Readers will look "en vain" for a body.
+- Il raconte la jeunesse de l'auteure. | It tells of the author's youth. | Not said.
+- Il se déroule sur plusieurs années. | It takes place over several years. | Word trap: the bills are filed by year; the story lasts a weekend.
+- Il est écrit par plusieurs personnes. | It is written by several people. | Word trap: the neighbour is a character who tells some chapters.
+> chercheront en vain un cadavre
+? inference | Que pense la critique du personnage du benjamin ? | What does the reviewer think of the youngest brother?
+= Il est dessiné de façon trop grossière. | He is drawn too roughly. | "Davantage de la caricature que du portrait."
+- Il est le plus émouvant de la famille. | He is the most moving of the family. | Opposite: he is one of the weak points.
+- Il apparaît trop tard dans le récit. | He appears too late in the story. | Word trap: "trop tôt" is about guessing the end.
+- Il devrait racheter la maison. | He should buy back the house. | Word trap: someone buys it, and you guess who too early.
+> tient davantage de la caricature que du portrait
+? gist | Quelle est l'opinion générale de la critique ? | What is the reviewer's general opinion?
+= Malgré ses défauts, ce livre révèle une vraie écrivaine. | In spite of its faults, this book reveals a real writer. | "On avait quitté une romancière habile ; on retrouve une écrivaine."
+- Le livre est bon, mais moins que les deux premiers. | The book is good, but not as good as the first two. | Opposite: she has grown from "habile" to a true writer.
+- Le livre plaira surtout aux amateurs d'enquêtes. | The book will mostly please fans of investigations. | Opposite: those readers may be disappointed.
+- Le livre répète ce qu'on a déjà lu ailleurs. | The book repeats what we have read elsewhere. | Word trap: that is only the first fear.
+> On avait quitté une romancière habile ; on retrouve une écrivaine
+
+# lr20 | C1 | article scientifique | Science | Oublie-t-on vraiment une langue ? | Do we really forget a language?
+w: honteux = ashamed ; définitif = final ; un écart = a gap, a difference ; conserver = to keep ; tenace = stubborn ; mesuré = careful, moderate
+Beaucoup d'adultes arrivés enfants dans un nouveau pays font la même confidence, mi-amusée, mi-honteuse : ils auraient « perdu » leur première langue. Ils la reconnaissent à la radio, rient parfois avant d'avoir compris pourquoi, mais seraient incapables de commander un café. Cette perte, que l'on croyait définitive, intrigue les chercheurs, car elle est sans doute moins complète qu'il n'y paraît.
+
+Une série d'expériences a consisté à faire réapprendre à de tels adultes les sons de la langue de leur petite enfance. Comparés à de vrais débutants, ils ne partaient, en apparence, avec aucun avantage : aux premiers tests, leurs résultats étaient aussi faibles. L'écart n'est apparu qu'ensuite. Au bout de quelques séances, ils distinguaient des sons que les autres confondaient encore. Tout se passe comme si la mémoire avait conservé non pas les mots, mais le chemin qui y mène.
+
+Il faut se garder d'en tirer des conclusions trop généreuses. Ces études portent sur de petits groupes, et sur la perception des sons plus que sur la grammaire ou le vocabulaire. Rien ne permet d'affirmer qu'il suffirait de quelques soirées pour retrouver la langue de sa grand-mère. Les chercheurs soulignent en outre que la motivation, si difficile à mesurer, joue probablement un rôle : on n'aborde pas de la même façon une langue quelconque et celle dans laquelle on a été bercé.
+
+L'intérêt de ces travaux est peut-être ailleurs. Ils invitent à revoir une image tenace, celle d'un cerveau où les langues se disputeraient la place, chaque nouvelle venue chassant l'ancienne. Des générations de parents, à qui l'on recommandait de ne parler que la langue du pays à la maison « pour ne pas mélanger les enfants », ont agi en se fondant sur cette idée. Elle n'a jamais été démontrée.
+
+Quant à ceux qui croient avoir tout perdu, les chercheurs leur font une réponse mesurée. Ce qui a disparu, ce n'est pas tant la langue que l'occasion de s'en servir.
+---
+Many adults who arrived in a new country as children confess the same thing, half amused, half ashamed: they have "lost" their first language. They recognize it on the radio, sometimes laugh before they have understood why, but would be unable to order a coffee. This loss, which was thought to be final, intrigues researchers, because it is probably less complete than it seems.
+
+A series of experiments consisted of having such adults relearn the sounds of the language of their early childhood. Compared with real beginners, they apparently started with no advantage: in the first tests, their results were just as weak. The gap appeared only later. After a few sessions, they could tell apart sounds that the others still mixed up. It is as if memory had kept not the words, but the path that leads to them.
+
+We should be careful not to draw conclusions that are too generous. These studies look at small groups, and at the perception of sounds more than at grammar or vocabulary. Nothing allows us to say that a few evenings would be enough to find your grandmother's language again. The researchers also stress that motivation, so hard to measure, probably plays a part: you don't approach just any language in the same way as the one you were rocked to sleep in.
+
+The value of this work is perhaps elsewhere. It invites us to look again at a stubborn picture, that of a brain where languages fight for space, each newcomer driving out the old one. Generations of parents, who were advised to speak only the language of the country at home "so as not to mix up the children", acted on this idea. It has never been proved.
+
+As for those who believe they have lost everything, the researchers give them a careful answer. What has disappeared is not so much the language as the chance to use it.
+---
+? detail | Que montrent les expériences décrites ? | What do the experiments described show?
+= L'avantage de ces adultes apparaît après quelques séances. | These adults' advantage appears after a few sessions. | "L'écart n'est apparu qu'ensuite."
+- Ces adultes retrouvent tout de suite leurs mots. | These adults find their words again at once. | Opposite: the first results were just as weak.
+- Les vrais débutants progressent plus vite. | Real beginners make faster progress. | Opposite: they still mix up the sounds.
+- Les deux groupes restent toujours au même niveau. | The two groups always stay at the same level. | Too strong: only in the first tests.
+> L'écart n'est apparu qu'ensuite
+? inference | Pourquoi l'auteur appelle-t-il à la prudence ? | Why does the author call for caution?
+= Les études portent sur peu de gens et surtout sur les sons. | The studies cover few people and mostly sounds. | "De petits groupes, et sur la perception des sons."
+- Les chercheurs ne sont pas d'accord entre eux. | The researchers disagree with each other. | Not said.
+- Les participants manquaient de motivation. | The participants lacked motivation. | Word trap: motivation is hard to measure, not missing.
+- La grammaire revient plus vite que les sons. | Grammar comes back faster than sounds. | Not said: grammar was hardly studied.
+> Ces études portent sur de petits groupes, et sur la perception des sons plus que sur la grammaire ou le vocabulaire
+? inference | Que pense-t-il du conseil donné autrefois aux parents ? | What does he think of the advice once given to parents?
+= Il reposait sur une idée sans preuve. | It rested on an idea without proof. | "Elle n'a jamais été démontrée."
+- Il a aidé les enfants à mieux parler. | It helped children speak better. | Not said.
+- Il reste valable pour les très jeunes enfants. | It is still valid for very young children. | Opposite: the idea behind it was never proved.
+- Il n'a été suivi par presque personne. | Almost nobody followed it. | Opposite: "des générations de parents" did.
+> Elle n'a jamais été démontrée
+
+# lr21 | C1 | opinion | City | La ville à quinze minutes | The fifteen-minute city
+w: flâner = to stroll ; un trottoir = a sidewalk ; modeste = with little money ; grimper = to climb ; rare = scarce, not common ; une aide-soignante = a care aide
+Faire ses courses, déposer un enfant à l'école, consulter un médecin, flâner dans un parc, le tout à moins d'un quart d'heure à pied de chez soi : l'idée a séduit des maires du monde entier, et l'on comprend pourquoi. Elle promet à la fois moins de voitures, moins de pollution et davantage de vie de quartier. Qui voterait contre ?
+
+C'est précisément cet accord général qui devrait éveiller l'attention. Sur le terrain, la ville du quart d'heure existe déjà. Elle porte même un nom : le centre. Ceux qui y vivent ont tout sous la main, et le paient. Dans les quartiers où l'on a récemment élargi les trottoirs, planté des arbres et ouvert une bibliothèque, les loyers ont grimpé plus vite que la moyenne. Les habitants les plus modestes, ceux-là mêmes à qui la proximité rendrait le plus service, sont partis s'installer plus loin. À quarante minutes, en général.
+
+Les défenseurs du projet répondent que ce n'est pas la proximité qui chasse les gens, mais sa rareté. Si chaque quartier disposait de commerces et de services, aucun ne serait assez exceptionnel pour faire flamber les prix. Le raisonnement se tient. Il suppose seulement que l'on équipe tout le monde en même temps, ce qu'aucun budget municipal ne permet. Il faut donc commencer quelque part. Or on commence rarement par les quartiers qui se plaignent le moins fort.
+
+Il y a aussi ce que le quart d'heure ne dit pas. Une aide-soignante peut avoir une boulangerie en bas de chez elle et traverser la ville à cinq heures du matin pour rejoindre son travail. On rapproche les magasins, on rapproche les écoles ; on ne rapproche pas les emplois par simple règlement.
+
+Faut-il renoncer ? Ce serait jeter une bonne idée avec ses défauts. Mais la mesurer au nombre d'arbres plantés ou de rues fermées aux voitures revient à juger un repas à la beauté de l'assiette. La seule question qui vaille est de savoir, dix ans plus tard, qui habite encore là.
+---
+Doing your shopping, dropping a child off at school, seeing a doctor, strolling in a park, all within a quarter of an hour's walk from home: the idea has won over mayors around the world, and you can see why. It promises fewer cars, less pollution and more neighbourhood life, all at once. Who would vote against it?
+
+It is precisely this general agreement that should make us pay attention. On the ground, the fifteen-minute city already exists. It even has a name: downtown. Those who live there have everything at hand, and pay for it. In neighbourhoods where sidewalks have recently been widened, trees planted and a library opened, rents have climbed faster than the average. The residents with the least money, the very people whom closeness would help most, have gone to live farther away. Forty minutes away, as a rule.
+
+The defenders of the project answer that it isn't closeness that drives people out, but its scarcity. If every neighbourhood had shops and services, none would be exceptional enough to send prices soaring. The reasoning holds. It only assumes that everyone gets them at the same time, which no city budget allows. So you have to start somewhere. And you rarely start with the neighbourhoods that complain the least loudly.
+
+There is also what the quarter of an hour doesn't say. A care aide may have a bakery downstairs and still cross the city at five in the morning to get to work. You bring the shops closer, you bring the schools closer; you don't bring jobs closer with a simple by-law.
+
+Should we give up? That would be throwing out a good idea along with its faults. But measuring it by the number of trees planted or streets closed to cars is like judging a meal by the beauty of the plate. The only question worth asking is who still lives there ten years later.
+---
+? inference | Que critique surtout l'auteur ? | What does the author mainly criticize?
+= Les améliorations finissent par chasser les plus modestes. | The improvements end up driving out those with the least money. | They moved farther away when rents climbed.
+- Marcher un quart d'heure est trop long. | Walking for a quarter of an hour is too long. | Word trap: he has nothing against walking.
+- Les maires copient des idées étrangères. | Mayors copy foreign ideas. | Word trap: the idea has won over mayors everywhere; that isn't his criticism.
+- Les arbres coûtent trop cher aux villes. | Trees cost cities too much. | Not said.
+> Les habitants les plus modestes, ceux-là mêmes à qui la proximité rendrait le plus service, sont partis s'installer plus loin
+? detail | Quelle faiblesse voit-il dans la réponse des défenseurs ? | What weakness does he see in the defenders' answer?
+= On ne peut pas équiper tous les quartiers à la fois. | You can't equip every neighbourhood at the same time. | "Ce qu'aucun budget municipal ne permet."
+- Les commerces refusent de quitter le centre. | Shops refuse to leave downtown. | Not said.
+- Les prix baisseraient beaucoup trop vite. | Prices would fall much too fast. | Not said.
+- Les habitants ne veulent pas de nouveaux services. | Residents don't want new services. | Not said.
+> Il suppose seulement que l'on équipe tout le monde en même temps, ce qu'aucun budget municipal ne permet
+? inference | Selon lui, comment faudrait-il juger le projet ? | According to him, how should the project be judged?
+= En regardant si les habitants ont pu rester. | By looking at whether the residents could stay. | "Qui habite encore là", ten years later.
+- En comptant les arbres et les rues piétonnes. | By counting trees and car-free streets. | Opposite: that is judging a meal by its plate.
+- En mesurant le temps de marche vers les magasins. | By measuring the walking time to the shops. | Word trap: closeness is not enough for him.
+- En interrogeant les maires qui l'ont adopté. | By asking the mayors who adopted it. | Not said.
+> La seule question qui vaille est de savoir, dix ans plus tard, qui habite encore là
+
+# lr22 | C2 | essai | Ideas | De l'authentique | On being authentic
+w: galvaudé = overused ; un aveu = a confession ; pétrir = to knead ; lucide = clear-sighted ; une politesse = a courtesy ; flatteur = flattering
+Nul mot n'est plus galvaudé que celui d'authenticité. On le trouve sur les pots de confiture, dans les profils des réseaux sociaux et jusque dans les discours des chefs d'entreprise, sommés d'être « vrais » devant leurs employés, de préférence à date fixe. Il fut un temps où l'on demandait aux gens d'être polis, loyaux ou compétents ; on exige à présent qu'ils soient eux-mêmes, comme s'il s'agissait là d'une chose simple, et comme si l'on savait qui d'autre ils pourraient bien être.
+
+Le paradoxe tient en peu de mots : l'authenticité ne survit pas à l'effort qu'on fait pour la montrer. Celui qui se dit sincère a déjà un œil sur son public. L'écrivain qui promet de tout avouer ne peut s'empêcher de soigner ses phrases ; on ne lui en tiendra pas rigueur, puisque c'est à ses phrases, et non à ses aveux, qu'il devra d'être lu. Quant à l'artisan dont on vante le pain « comme autrefois », il pétrit, la plupart du temps, selon une recette mise au point l'an dernier, pour répondre à notre désir d'autrefois.
+
+Faut-il pour autant donner raison au cynique, pour qui tout n'est que masque et qui se croit lucide parce qu'il ne croit plus à rien ? Ce serait aller vite en besogne. Que nous jouions des rôles ne signifie pas que nous mentions. Le médecin qui adopte une voix calme au chevet d'un malade n'est pas un hypocrite : il fait à l'autre la politesse de ne pas lui imposer son inquiétude. Il y a des masques qui protègent ceux qui les regardent.
+
+Peut-être avons-nous simplement interverti deux questions. Nous demandons : « Suis-je vraiment moi-même ? », et l'introspection, miroir complaisant, ne tarde jamais à nous rassurer. Il serait moins flatteur, mais plus utile, de demander : « Puis-je être cru ? » La première n'engage que notre humeur. La seconde se vérifie, lentement, dans l'accord de ce que nous disons aujourd'hui et de ce que nous ferons demain.
+
+Cela suppose du temps, de la constance et, pour tout dire, un peu d'ennui : autant de qualités que l'on imprime rarement sur les pots de confiture.
+---
+No word is more overused than authenticity. You find it on jam jars, in social media profiles and even in the speeches of company heads, who are ordered to be "real" in front of their employees, preferably on a fixed date. There was a time when people were asked to be polite, loyal or competent; now they are required to be themselves, as if that were a simple thing, and as if we knew who else they could possibly be.
+
+The paradox fits in a few words: authenticity does not survive the effort we make to show it. Whoever calls himself sincere already has one eye on his audience. The writer who promises to confess everything can't help polishing his sentences; we won't hold it against him, since it is to his sentences, and not to his confessions, that he will owe his readers. As for the craftsman whose bread is praised as being "like in the old days", most of the time he kneads it from a recipe developed last year to answer our desire for the old days.
+
+Does that mean we should agree with the cynic, for whom everything is a mask and who thinks himself clear-sighted because he no longer believes in anything? That would be moving too fast. The fact that we play roles does not mean that we lie. The doctor who takes on a calm voice at a sick person's bedside is not a hypocrite: he does the other person the courtesy of not forcing his worry on them. There are masks that protect the people who look at them.
+
+Perhaps we have simply swapped two questions. We ask, "Am I really myself?", and introspection, an obliging mirror, never takes long to reassure us. It would be less flattering, but more useful, to ask, "Can I be believed?" The first commits only our mood. The second is checked, slowly, in the agreement between what we say today and what we will do tomorrow.
+
+That takes time, constancy and, to be frank, a little boredom: qualities that are rarely printed on jam jars.
+---
+? inference | Que pense l'auteur du mot « authenticité » aujourd'hui ? | What does the author think of the word "authenticity" today?
+= On l'emploie si souvent qu'il a perdu son sens. | It is used so often that it has lost its meaning. | "Nul mot n'est plus galvaudé": from jam jars to company heads.
+- Il rend les entreprises plus humaines. | It makes companies more human. | Opposite: he makes fun of bosses who must be "vrais" on a fixed date.
+- Il devrait être réservé aux bons produits. | It should be kept for good products. | Word trap: the jam jars are there to make fun of the word.
+- Il rappelle la politesse d'autrefois. | It recalls the politeness of the past. | Opposite: in the past people were asked for other things.
+> Nul mot n'est plus galvaudé que celui d'authenticité
+? inference | À quoi sert l'exemple du médecin ? | What is the example of the doctor for?
+= À montrer qu'un rôle peut être une marque de respect. | To show that a role can be a sign of respect. | He spares the patient his own worry.
+- À critiquer les médecins qui cachent la vérité. | To criticize doctors who hide the truth. | Opposite: the doctor "n'est pas un hypocrite".
+- À prouver que jouer un rôle, c'est mentir. | To prove that playing a role is lying. | Opposite: roles do "not" mean that we lie.
+- À expliquer comment on devient sincère. | To explain how one becomes sincere. | Not said.
+> il fait à l'autre la politesse de ne pas lui imposer son inquiétude
+? gist | Que devrait-on se demander, selon l'auteur ? | What should we ask ourselves, according to the author?
+= Si nos actes confirment nos paroles. | Whether our actions confirm our words. | "L'accord de ce que nous disons aujourd'hui et de ce que nous ferons demain."
+- Si nous sommes vraiment nous-mêmes. | Whether we are really ourselves. | Opposite: this is the wrong question, the flattering one.
+- Si les autres portent un masque. | Whether others are wearing a mask. | Wrong person: that is the cynic's idea.
+- Si nos défauts sont connus de tous. | Whether everyone knows our faults. | Not said.
+> dans l'accord de ce que nous disons aujourd'hui et de ce que nous ferons demain
+
+# lr23 | C2 | récit | Literature | Le retour | The return
+w: une provision = a supply ; désarmé = disarmed, helpless ; retarder = to be slow (a clock) ; un reproche = a reproach ; en guise de = by way of ; une marche = a step (of stairs)
+Le train me déposa sous une pluie si fine qu'on hésitait à lui donner ce nom. Rien n'avait changé, et c'était bien ce qu'il y avait de plus pénible. J'avais préparé, durant tout le trajet, une provision d'indulgence pour les choses abîmées ; je me retrouvai désarmée devant une gare repeinte de frais, un banc à sa place, et l'horloge qui, depuis toujours, retardait de quatre minutes.
+
+Mon oncle m'attendait à l'endroit exact où il se tenait trente ans plus tôt, le jour de mon départ. Je crus un instant, bêtement, qu'il n'en avait pas bougé. Il prit ma valise, la souleva, et déclara qu'elle était légère. J'y entendis un reproche. Ce n'en était sans doute pas un : chez nous, on commentait le poids des bagages pour n'avoir pas à parler du reste, et le reste, ce soir-là, tenait dans une chambre au premier étage dont il savait que je demanderais la clé.
+
+Nous remontâmes la rue sans hâte. Il me nommait les maisons comme on récite une leçon, celle-ci vendue, celle-là vide, cette autre occupée par des gens « très bien », ce qui, dans sa bouche, voulait dire qu'ils saluaient et ne posaient pas de questions. Je hochais la tête. J'aurais voulu lui dire que j'avais écrit, souvent, et que les lettres étaient restées dans un tiroir ; mais on n'offre pas un tiroir en guise d'excuse.
+
+Devant la porte, il chercha longuement ses clés, lui qui ne les avait jamais perdues. Je compris qu'il me laissait le temps. De l'autre côté de la rue, une lampe s'alluma, un rideau bougea. « Elle a gardé tes cahiers, finit-il par dire, sans se retourner. Tous. Elle disait que tu passerais les prendre. » Puis, comme si cette phrase l'avait épuisé, il ajouta d'une voix de tous les jours que le chauffage était capricieux et qu'il faudrait que je me méfie de la troisième marche.
+
+Je me méfiai de la troisième marche. C'était, de toute la maison, la seule chose que je savais encore faire sans y penser.
+---
+The train set me down in a rain so fine that you hesitated to call it that. Nothing had changed, and that was the most painful part. During the whole trip I had prepared a supply of indulgence for damaged things; I found myself disarmed before a freshly painted station, a bench in its place, and the clock which, as always, was four minutes slow.
+
+My uncle was waiting for me at the exact spot where he had stood thirty years earlier, on the day I left. For a moment I foolishly believed that he had never moved. He took my suitcase, lifted it, and declared that it was light. I heard a reproach in it. It probably wasn't one: in our family, we commented on the weight of luggage so as not to have to talk about the rest, and the rest, that evening, was held in a room on the second floor whose key he knew I would ask for.
+
+We walked up the street without hurrying. He named the houses for me as one recites a lesson, this one sold, that one empty, this other one occupied by "very nice" people, which, coming from him, meant that they said hello and didn't ask questions. I nodded. I would have liked to tell him that I had written, often, and that the letters had stayed in a drawer; but one doesn't offer a drawer by way of an excuse.
+
+At the door, he spent a long time looking for his keys, he who had never lost them. I understood that he was giving me time. Across the street, a lamp came on, a curtain moved. "She kept your notebooks," he said at last, without turning round. "All of them. She used to say that you would come by to get them." Then, as if this sentence had worn him out, he added in an everyday voice that the heating was temperamental and that I should watch out for the third step.
+
+I watched out for the third step. In the whole house, it was the only thing that I still knew how to do without thinking.
+---
+? inference | Pourquoi la narratrice est-elle troublée en arrivant ? | Why is the narrator upset when she arrives?
+= Elle s'attendait à trouver des choses abîmées. | She expected to find things damaged. | She had prepared indulgence "pour les choses abîmées", and nothing had changed.
+- Personne n'est venu la chercher. | Nobody came to get her. | Opposite: her uncle is there.
+- La gare est en très mauvais état. | The station is in very bad condition. | Opposite: "repeinte de frais".
+- Elle a manqué l'heure de son rendez-vous. | She missed the time of her appointment. | Word trap: the clock is slow, she isn't.
+> Rien n'avait changé, et c'était bien ce qu'il y avait de plus pénible
+? inference | Pourquoi l'oncle cherche-t-il ses clés si longtemps ? | Why does the uncle look for his keys for so long?
+= Pour la laisser se préparer. | To let her prepare herself. | "Je compris qu'il me laissait le temps."
+- Parce qu'il les perd souvent. | Because he often loses them. | Opposite: he "ne les avait jamais perdues".
+- Parce qu'il refuse de la laisser entrer. | Because he refuses to let her in. | Not said.
+- Parce qu'il fait trop sombre dans la rue. | Because it's too dark in the street. | Word trap: the lamp is across the street.
+> Je compris qu'il me laissait le temps
+? inference | Que comprend-on à propos des lettres ? | What do we understand about the letters?
+= Elle les a écrites sans jamais les envoyer. | She wrote them without ever sending them. | They "étaient restées dans un tiroir".
+- L'oncle les a cachées dans une chambre. | The uncle hid them in a bedroom. | Word trap: the bedroom holds something else, and the drawer is hers.
+- Elles se sont perdues à la poste. | They got lost in the mail. | Not said.
+- Elles ont été gardées avec les cahiers. | They were kept with the notebooks. | Word trap: the notebooks were kept in the house, the letters never got there.
+> les lettres étaient restées dans un tiroir
+
+# lr24 | C2 | essai | Language | Une administration qui ne dit jamais non | An administration that never says no
+w: digne de ce nom = worthy of the name ; le destinataire = the person who receives (a letter) ; la brume = mist ; demander des comptes = to hold to account ; se heurter à = to run into ; s'apercevoir de = to notice
+Une administration digne de ce nom ne dit jamais non. Elle informe l'intéressé que sa demande n'a pu recevoir une suite favorable, l'invite à prendre connaissance des dispositions en vigueur et le prie d'agréer, au passage, l'expression de sentiments dont il se serait volontiers passé. Le refus n'est pas absent de la lettre ; il y est dilué, à dose si faible que le destinataire doit la relire trois fois pour s'assurer qu'il a bien perdu.
+
+On aurait tort de n'y voir que de la maladresse. Cette brume a ses raisons. La tournure impersonnelle efface celui qui décide : « il a été constaté » n'a ni visage ni bureau, et l'on ne proteste pas contre un participe passé. Le jargon, de son côté, protège. À qui écrit clairement, on peut demander des comptes ; à qui écrit obscurément, on demande tout au plus des précisions.
+
+De là vient que les partisans de la langue claire, dont les guides se multiplient dans les ministères, se heurtent à une résistance qu'ils attribuent un peu vite à la paresse. Ils remplacent « s'acquitter du montant exigible » par « payer », divisent les phrases, ajoutent des titres. C'est excellent, et l'on aurait mauvaise grâce à s'en plaindre : les citoyens se trompent moins, téléphonent moins, et paient même plus tôt. Mais on peut rédiger avec une clarté parfaite une lettre parfaitement injuste. La clarté ne corrige pas la règle ; elle empêche seulement qu'on se cache derrière elle.
+
+Et c'est sans doute là sa vertu la moins avouée. Une fonctionnaire me racontait avoir dû réécrire en mots simples un formulaire d'aide au logement. À la troisième ligne, elle s'était arrêtée : une fois débarrassée de ses ornements, la condition qu'elle venait de traduire était absurde, et tout le service s'en aperçut en même temps. Le texte n'a pas été simplifié ce jour-là. C'est la condition qui a disparu.
+
+Voilà qui devrait réconcilier les amoureux de la langue et ceux du bon sens. On croit que l'on pense d'abord et que l'on écrit ensuite. Il arrive, plus souvent qu'on ne l'admet, qu'une phrase honnête découvre ce que la pensée s'employait à ne pas voir.
+---
+An administration worthy of the name never says no. It informs the person concerned that their request could not be given a favourable response, invites them to take note of the provisions in force and asks them to accept, in passing, the expression of feelings that they would gladly have done without. The refusal is not absent from the letter; it is diluted in it, in such a weak dose that the reader has to go over it three times to make sure that they have really lost.
+
+It would be wrong to see only clumsiness in this. This mist has its reasons. The impersonal phrase erases the person who decides: "it has been noted" has neither a face nor an office, and one doesn't protest against a past participle. Jargon, for its part, protects. Someone who writes clearly can be held to account; someone who writes obscurely is asked, at most, for details.
+
+This is why the supporters of plain language, whose guides are multiplying in the ministries, run into a resistance that they put down a little quickly to laziness. They replace "discharge the amount payable" with "pay", split the sentences, add headings. That's excellent, and it would be ungracious to complain: citizens make fewer mistakes, phone less, and even pay sooner. But you can write a perfectly unfair letter with perfect clarity. Clarity doesn't correct the rule; it only prevents people from hiding behind it.
+
+And that is probably its least admitted virtue. A public servant told me that she had had to rewrite a housing assistance form in simple words. At the third line, she had stopped: once stripped of its ornaments, the condition she had just translated was absurd, and the whole department noticed it at the same time. The text was not simplified that day. It was the condition that disappeared.
+
+This should reconcile lovers of language and lovers of common sense. We believe that we think first and write afterwards. It happens, more often than we admit, that an honest sentence uncovers what the mind was working hard not to see.
+---
+? inference | Selon l'auteur, à quoi sert le style obscur de l'administration ? | According to the author, what is the administration's obscure style for?
+= À éviter d'avoir à répondre de ses décisions. | To avoid having to answer for its decisions. | "Celui qui décide" is erased, and jargon "protège".
+- À gagner du temps dans la rédaction. | To save time when writing. | Word trap: others blame laziness; he doesn't.
+- À montrer du respect aux citoyens. | To show respect to citizens. | Opposite: the polite phrases are of no use to them.
+- À respecter une longue tradition. | To respect a long tradition. | Not said.
+> À qui écrit clairement, on peut demander des comptes
+? inference | Quelle limite voit-il à la langue claire ? | What limit does he see to plain language?
+= Elle ne rend pas une décision plus juste. | It doesn't make a decision fairer. | "Une clarté parfaite", "une lettre parfaitement injuste".
+- Elle fait augmenter le nombre d'appels. | It increases the number of calls. | Opposite: citizens phone less.
+- Elle appauvrit la langue française. | It makes the French language poorer. | Not said.
+- Elle allonge beaucoup les lettres. | It makes letters much longer. | Not said.
+> on peut rédiger avec une clarté parfaite une lettre parfaitement injuste
+? detail | Que s'est-il passé avec le formulaire d'aide au logement ? | What happened with the housing assistance form?
+= Une condition absurde a été supprimée. | An absurd condition was removed. | "C'est la condition qui a disparu."
+- Il a été traduit en plusieurs langues. | It was translated into several languages. | Word trap: "traduire" means putting it into simple words.
+- Il a été raccourci de trois lignes. | It was shortened by three lines. | Word trap: she stopped at the third line.
+- La fonctionnaire a dû tout recommencer. | The public servant had to start all over again. | Not said.
+> C'est la condition qui a disparu
