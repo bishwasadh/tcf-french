@@ -19,12 +19,16 @@ def look(t, h):
         if d >= 3: what.append(f'{w[i:j]}>{h[k:l]}')
         best = max(best, d)
     return best, round(n / max(1, len(w)), 2), what
+def extra(t, h):
+    "An extra sound before a short line, such as p-allumer: the voice was still saying the end of its example text."
+    w, h = plain(sounds(t)[0]), plain(h); tag, i, j, k, l = difflib.SequenceMatcher(None, w, h, autojunk=False).get_opcodes()[0]
+    return len(t) <= 25 and tag != 'equal' and l - k > j - i
 if __name__ == '__main__':
     X = json.load(open(os.path.join(R, 'data/v2/exam-voices.json'), encoding='utf-8')); L = json.load(open(os.path.join(R, 'tools/voices/exam-lines.json'), encoding='utf-8'))
     C = sys.argv[1] if len(sys.argv) > 1 else '/tmp/heard.json'; H = json.load(open(C, encoding='utf-8')) if os.path.exists(C) else {}; out = []
     for k, f in X['clips'].items():
         if f not in H: H[f] = heard(os.path.join(R, X['dir'], f))
         b, s, what = look(L[k][1], H[f])
-        if b >= 3 or s > .25: out.append((b, s, f, *L[k], what))
+        if b >= 3 or s > .25 or extra(L[k][1], H[f]): out.append((b, s, f, *L[k], what))
     json.dump(H, open(C, 'w', encoding='utf-8'), ensure_ascii=False); print(len(out), 'of', len(X['clips']), 'to look at')
     for o in sorted(out, key=lambda o: (-o[0], -o[1])): print(*o)

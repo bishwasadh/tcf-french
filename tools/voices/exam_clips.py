@@ -19,20 +19,19 @@ if A.do == 'pack':
     import hashlib, imageio_ffmpeg; FF = imageio_ffmpeg.get_ffmpeg_exe(); d = 'data/voice/exam/'; os.makedirs(os.path.join(R, d), exist_ok=True)
     old = os.path.join(R, 'data/v2/exam-voices.json'); have = json.load(open(old, encoding='utf-8'))['clips'] if os.path.exists(old) else {}
     rep = {}; [rep.update(json.load(open(f, encoding='utf-8'))) for f in glob.glob(os.path.join(A.work, 'exam-report-*.json'))]
-    clips = {k: n for k, n in have.items() if k in LINES and n not in open(os.path.join(H, 'exam-refuse.txt')).read()}
+    refuse = set(open(os.path.join(H, 'exam-refuse.txt')).read().split())            # key:take of clips with a swallowed or wrong sound (sounds_check.py): never again; the next good take takes their place
+    no = {x.split(':')[0] for x in refuse}; clips = {k: n for k, n in have.items() if k in LINES and k not in no}
     CAP = {'A1': 14.5, 'A2': 15.5, 'B1': 16.5}; cap = {}                        # letters a second: the first questions of the exam are spoken slowly, and the man's voice tends to rush
     for x in items():
         for v, l in zip(cast(x), x['lines']): cap[key(v, l[1])] = min(cap.get(key(v, l[1]), 99), CAP.get(x['lvl'], 17.5))
     good = set(open(os.path.join(H, 'exam-accept.txt')).read().split())            # the recogniser wrote the same words another way (3,50 $), looked at by hand
-    refuse = set(open(os.path.join(H, 'exam-refuse.txt')).read().split())            # clips with a swallowed or wrong sound (sounds_check.py): never again, and the next take takes their place
     def fine(k):
-        r = rep.get(k); return r and (r['ok'] or k in good or r['s'] >= .97 and r['lost'] <= 2 and r['gap'] <= 1 and r['rate'] > 18)      # right words, only too fast: slowed down below
+        r = rep.get(k); return r and f"{k}:{r['take']}" not in refuse and (r['ok'] or k in good or r['s'] >= .97 and r['lost'] <= 2 and r['gap'] <= 1 and r['rate'] > 18)      # right words, only too fast: slowed down below
     for k, (v, t) in LINES.items():
         if fine(k):
             a, sr = sf.read(os.path.join(A.work, k + '.wav')); f = max(.72, min(1, cap[k] / rep[k]['rate']))
             if f < .97 and len(t) >= 12: a = slower(a, sr, f, FF)
             b = finish(a, sr, v, FF); n = hashlib.md5(b).hexdigest()[:10] + '.mp3'
-            if n in refuse: continue
             clips[k] = n; open(os.path.join(R, d, n), 'wb').write(b)
     for f in set(os.listdir(os.path.join(R, d))) - set(clips.values()): os.remove(os.path.join(R, d, f))   # only this tool writes here
     its = {x['id']: [clips.get(key(v, l[1])) for v, l in zip(cast(x), x['lines'])] for x in items()}
@@ -41,6 +40,7 @@ if A.do == 'pack':
     bad = [(k, LINES[k], rep.get(k)) for k in LINES if k not in clips]; print(len(clips), 'clips,', len(bad), 'missing'); [print(b) for b in bad]; sys.exit()
 
 import torch, sherpa_onnx
+from sounds_check import look, heard, extra
 from num2words import num2words
 from voxcpm import VoxCPM
 n, of = map(int, A.shard.split('/')); KEYS = sorted(LINES)
@@ -65,6 +65,10 @@ def trim(a):
     gap = int(np.diff(on).max()) / 100 if len(on) > 1 else 9; tail = (len(e) - 1 - on[-1]) / 100
     a = a[max(0, (on[0] - 4) * f):(on[-1] + 10) * f].copy(); k = SR // 200; a[:k] *= np.linspace(0, 1, k); a[-6 * k:] *= np.linspace(1, 0, 6 * k); return a, gap, tail
 SAY = lambda t: t.replace('lgorithme', 'lgoritme').replace('Lionel-Groulx', 'Lionel-Grou')            # words it reads as English
+LINE = lambda t: t[0].upper() + t[1:] + ('' if t[-1] in '.?!…' else '.')            # a bare word was read as the rest of the prompt: "réparer" began with "pwin"
+def single(a, t):
+    "The single sounds, for short lines: Whisper guesses the word it expects (sounds_check.py)."
+    f = os.path.join(A.work, 'now.tmp.wav'); sf.write(f, a, SR); h = heard(f); b, s, _ = look(t, h); return b, s + .3 * extra(t, h)
 def say(v, t, seed):
     torch.manual_seed(seed); r = os.path.join(H, 'ref', v); pr = r + '.wav'
     if v == 'm':                                                                          # he rushes: a slowed copy of him as the prompt makes him speak calmly (tested in calm.py), nothing is stretched
@@ -74,11 +78,11 @@ def say(v, t, seed):
 t0 = time.time()
 for take in range(A.first, A.first + A.takes):
     for k in KEYS:
-        if rep.get(k, {}).get('ok') and (take > A.first + 1 or rep[k]['s'] >= .985): continue     # a second take when the first was only good
+        if rep.get(k, {}).get('ok') and (take > A.first + 1 or rep[k]['s'] - rep[k]['wrong'] >= .9): continue     # a second take when the first was only good
         if time.time() - t0 > A.minutes * 60: sys.exit(print('time is up'))
-        v, t = LINES[k]; raw = say(v, SAY(t).replace('« ', '').replace(' »', '').replace('«', '').replace('»', ''), take * 1000 + 7); a, gap, tail = trim(raw); h = hear(a); s, lost = same(h, t); sec = len(a) / SR
+        v, t = LINES[k]; raw = say(v, LINE(SAY(t)).replace('« ', '').replace(' »', '').replace('«', '').replace('»', ''), take * 1000 + 7); a, gap, tail = trim(raw); h = hear(a); s, lost = same(h, t); sec = len(a) / SR
         rate = len(re.sub(r'[^\w]', '', t)) / sec                                            # letters a second: natural speech is about 9 to 18
-        ok = s >= .93 and lost <= 3 and gap <= 1.0 and (7 <= rate <= 19 or len(t) < 25 and 4 <= rate <= 20); r = {'ok': bool(ok), 's': round(s, 3), 'lost': lost, 'gap': gap, 'tail': tail, 'rate': round(rate, 1), 'sec': round(sec, 2), 'heard': h, 'take': take}
-        if k not in rep or (r['ok'], r['s'] - max(0, gap - .6) * .1) > (rep[k]['ok'], rep[k]['s'] - max(0, rep[k]['gap'] - .6) * .1): rep[k] = r; sf.write(os.path.join(A.work, k + '.wav'), a, SR)
+        ok = s >= .93 and lost <= 3 and gap <= 1.0 and (7 <= rate <= 19 or len(t) < 25 and 4 <= rate <= 20); b, w = single(a, t) if ok and len(t) <= 60 else (0, 0); ok = ok and b <= 2 and w <= .25; r = {'ok': bool(ok), 'wrong': w, 's': round(s, 3), 'lost': lost, 'gap': gap, 'tail': tail, 'rate': round(rate, 1), 'sec': round(sec, 2), 'heard': h, 'take': take}
+        if k not in rep or (r['ok'], r['s'] - w - max(0, gap - .6) * .1) > (rep[k]['ok'], rep[k]['s'] - rep[k]['wrong'] - max(0, rep[k]['gap'] - .6) * .1): rep[k] = r; sf.write(os.path.join(A.work, k + '.wav'), a, SR)
         json.dump(rep, open(REP, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     print('take', take, 'passed', sum(r['ok'] for r in rep.values()), 'of', len(KEYS), round((time.time() - t0) / 60), 'min', flush=True)
