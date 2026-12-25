@@ -7,7 +7,7 @@ H = os.path.dirname(os.path.abspath(__file__)); R = os.path.dirname(os.path.dirn
 from exam_cast import items, key
 P = os.path.join(R, 'data/v2/voices.json'); V = json.load(open(P, encoding='utf-8')); X = json.load(open(os.path.join(R, 'data/v2/exam-voices.json'), encoding='utf-8'))
 for v in 'wm': V[v]['files'] = {t: n for t, n in V[v]['files'].items() if not n.startswith('../exam/') or n[8:] in set(X['clips'].values())}
-new = [(v, t, X['clips'][key(v, t)]) for x in items() if re.fullmatch(r'(m\d\d|xw|th|la|tq|ab)-[wm]', x['id']) for v, t in ((s.lower(), t) for s, t in x['lines']) if t not in V[v]['files'] and key(v, t) in X['clips']]
+new = [(v, t, X['clips'][key(v, t)]) for x in items() if re.fullmatch(r'(m\d\d|xw|th|la|tq|ab|cw|ce)-[wm]', x['id']) for v, t in ((s.lower(), t) for s, t in x['lines']) if t not in V[v]['files'] and key(v, t) in X['clips']]
 S = [n for n in new if len(n[1]) <= 13]; good = [n for n in new if len(n[1]) > 13]; bad = []
 if S:
     import check
