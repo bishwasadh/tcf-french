@@ -27,6 +27,14 @@ def clean(f, least):
     top = np.abs(x).max(); x *= min(1, .89 / top)
     return np.concatenate([np.zeros(int(.05 * SR), np.float32), x, np.zeros(int(.14 * SR), np.float32)])
 def write(x, f): run('-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-c:a', 'libmp3lame', '-b:a', '96k', f, data=x.astype(np.float32).tobytes())
+# Parts of a letter's name for the daily drill (js/tricky.js), cut out of the finished clips: seconds from, to.
+PIECES = {'+zh': ('g', {'w': (.09, .42), 'm': (.11, .25)}), '+ay': ('g', {'w': (.48, .80), 'm': (.28, .43)}), '+sh': ('h', {'w': (.33, .68), 'm': (.19, .41)})}
+def piece(x, a, b, least=.34):
+    x = x[int(a * SR):int(b * SR)].copy(); k = max((b - a) / least, 1 / 1.7)
+    if k < 1: x = np.frombuffer(run('-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', f'rubberband=tempo={k:.3f}:formant=preserved', '-f', 'f32le', '-', data=x.tobytes()), np.float32).copy()
+    n = int(.025 * SR); x[:n] *= np.linspace(0, 1, n); x[-2 * n:] *= np.linspace(1, 0, 2 * n)
+    x *= 10 ** (-19 / 20) / np.sqrt((x ** 2).mean()); x *= min(1, .89 / np.abs(x).max())
+    return np.concatenate([np.zeros(int(.05 * SR), np.float32), x, np.zeros(int(.1 * SR), np.float32)])
 def main(gc, kl):
     res = {'credit': 'Letter names and example words, woman: Zohra Coudoin, for GCompris (GNU GPL 3). Letter names, man: Ludovic Grossard, for KLettres by KDE (GNU GPL 2 or later). Real people. Silence was cut, very short clips were made a little longer, and the loudness was evened out.'}
     for k in 'wm': os.makedirs(OUT + k, exist_ok=True)
@@ -35,6 +43,8 @@ def main(gc, kl):
         for i, s in enumerate(SAY):
             src = f'{gc}/fr/alphabet/U{0x61 + i:04X}.ogg' if who == 'w' else f'{kl}/sounds/fr/alpha/a-{i}.ogg'
             files[s] = f'{chr(97 + i)}.mp3'; write(clean(src, .45), OUT + who + '/' + files[s])
+        for name, (src, cut) in PIECES.items():
+            files[name] = f'p-{name[1:]}.mp3'; write(piece(load(OUT + who + '/' + src + '.mp3'), *cut[who]), OUT + who + '/' + files[name])
         if who == 'w':
             for n, (fr, en) in enumerate(WORDS.items()):
                 files[fr] = f'w{n:02d}.mp3'; write(clean(f'{gc}/fr/words/{en}.ogg', .4), OUT + 'w/' + files[fr])

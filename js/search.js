@@ -21,6 +21,7 @@ const PAGES = [
   ['Alphabet chart', 'letters abc a to z names spell pronunciation real person varnamala वर्णमाला अक्षर उच्चारण', '#/charts/alphabet', '🔤', 'grammar'],
   ['Vowel chart', 'vowels sounds a é è e i o u ou eau oi an on in un nose swar स्वर उच्चारण', '#/charts/vowels', '🔊', 'listening'],
   ['Small grammar tables', 'articles un une le la les pronouns je tu il elle nous vous être avoir to be to have vyakaran व्याकरण', '#/charts/grammar', '📐', 'grammar'],
+  ['Tricky letters', 'daily drill practice g j h r u q pronunciation repeat hard sounds two minutes उच्चारण अभ्यास', '#/tricky', '🔁', 'speaking'],
   ['Word cards', 'review flashcards vocabulary memory शब्द', '#/words', '🃏', 'words'],
   ['All words', 'word list vocabulary my words saved शब्द', '#/wordlist', '🃏', 'words'],
   ['Words you miss', 'mistakes wrong missed difficult', '#/missed', '🔁', 'words'],

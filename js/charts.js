@@ -85,7 +85,7 @@ const who = () => (state.settings.teacher === 'm' ? 'm' : 'w');
 // A word has only the woman's recording, so the man's letters are followed by her words.
 const urlOf = t => { const h = human(); for (const k of [who(), 'w']) if (h[k]?.files[t]) return h[k].dir + h[k].files[t]; return C.v2.lingualibre?.audio?.[t]?.url || null; };   // exact words only: "l'eau" must not play "eau"
 const isHuman = t => !!urlOf(t);
-function halt() { token++; stop(); player.pause(); ended?.(false); }
+export function halt() { token++; stop(); player.pause(); ended?.(false); }
 function playFile(url, rate) {   // true = played to the end, false = stopped, null = could not play
   ended?.(false);
   return new Promise(res => {
@@ -97,15 +97,15 @@ function playFile(url, rate) {   // true = played to the end, false = stopped, n
 }
 const pace = () => Number(state.settings.pace) || 1;
 let told = 0;
-async function sound(t) {
-  const u = urlOf(t); if (!u) return speak(t, { rate: .8 });
-  const r = await playFile(u, pace());
+export async function sound(t, slow = 1) {   // slow: .7 = the 0.7 speed of the daily drill
+  const u = urlOf(t); if (!u) return speak(t, { rate: .8 * slow });
+  const r = await playFile(u, pace() * slow);
   if (r === null && Date.now() - told > 8000) { told = Date.now(); toast('This sound needs the internet the first time.'); }
   return r;
 }
-const wait = ms => new Promise(r => setTimeout(r, ms));
+export const wait = ms => new Promise(r => setTimeout(r, ms));
 // Saves the clips of this page on the phone, so they also play without a connection.
-function keepClips(list) { if (navigator.onLine !== false) for (const u of new Set(list.map(urlOf))) if (u?.startsWith('data/')) fetch(u).catch(() => { }); }
+export function keepClips(list) { if (navigator.onLine !== false) for (const u of new Set(list.map(urlOf))) if (u?.startsWith('data/')) fetch(u).catch(() => { }); }
 
 // ---------- Small pieces ----------
 const mode = () => state.settings.pron || 'both';
@@ -126,7 +126,7 @@ export function screenCharts(id) {
   if (id === 'vowels') return letterChart({ title: 'The vowels', items: VOWELS, alwaysWord: true, cls: 'four' });
   if (id === 'grammar') return screenTables();
   render('Charts', `<section class="lead"><h2>See it, tap it, say it</h2><p>Tap anything to hear it. Or press Play and repeat after each one.</p></section>
-    <ul class="rows list">${CHARTS.map(([a, i, n, s, k]) => `<li data-k="${k}"><a class="zrow" href="#/charts/${a}"><span class="ico">${icon(i)}</span><span class="grow">${n}<span class="small muted sub">${s}</span></span></a></li>`).join('')}</ul>`, { back: '#/practice', tab: 'practice' });
+    <ul class="rows list">${CHARTS.map(([a, i, n, s, k]) => `<li data-k="${k}"><a class="zrow" href="#/charts/${a}"><span class="ico">${icon(i)}</span><span class="grow">${n}<span class="small muted sub">${s}</span></span></a></li>`).join('')}<li data-k="writing"><a class="zrow" href="#/tricky"><span class="ico">${icon('loop')}</span><span class="grow">Tricky letters<span class="small muted sub">G and J, H, R, U, Q. Two minutes a day</span></span></a></li></ul>`, { back: '#/practice', tab: 'practice' });
 }
 
 // ---------- Alphabet and vowels ----------
