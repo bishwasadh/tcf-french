@@ -2,6 +2,10 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.34.1 (2026-12-25): word cards have their full size again
+- Repaired: since 5.31.0 the front of a word card was squeezed into a small oval, because the round faces in the listening questions used the same class name (`.face`). The round faces are now `.pface`. The speaker buttons no longer lie above the button at the bottom.
+- For everyone who adds styles: search `look.css` and `js/` for a class name before you use it. A bare rule like `.face{…}` reaches every screen.
+
 ## v5.34.0 (2026-12-25): somebody to talk to, and pictures on the plain pages
 - **Somebody to talk to** (`js/host.js`): in Speaking phrases, Repeat after me, Speaking questions, Weekly recording, the role play of a scene, Ask out loud and the timed speaking tasks, a person says the sentence in a speech bubble. Their mouth moves while the voice is heard; while you record they listen and nod. When it is your line, you stand on the right with your own bubble. The teacher you chose (woman or man) has the face. The mock tests stay plain and still.
 - Talks and conversations look like a chat app: the other person has a small face beside their last line (`dress()`), and in "Ask and get answers" new lines come in one by one and the writing box stays at the bottom. Every talk has its own picture on the first page.

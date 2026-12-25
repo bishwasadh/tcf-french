@@ -12,7 +12,7 @@ const { $, $$ } = p;
 // 1. Speaking: the question or phrase stands in the bubble, whole, and the buttons work
 for (const [h, face] of [['#/questions', 1], ['#/speaking', 1], ['#/repeat', 1], ['#/record', 1]]) {
   await p.go(h);
-  ok($('.host .face svg') && flat($('.says .zword').textContent).length > 3, h + ' somebody says it');
+  ok($('.host .pface svg') && flat($('.says .zword').textContent).length > 3, h + ' somebody says it');
   if ($('#hear')) { const n = p.W.__said.length + p.W.__p.length; p.click('#hear'); await p.wait(30); ok(p.W.__said.length + p.W.__p.length > n, h + ' it can be heard'); }
 }
 await p.go('#/speaking'); const first = flat($('.says .zword').textContent); p.click('#ok'); await p.wait(10);
