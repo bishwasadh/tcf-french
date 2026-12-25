@@ -62,7 +62,7 @@ export const VOWELS = [
   L('oi', 'wah', 'वा', '+oi', W('une étoile', 'oi', 'a star', 'ü-nay-TWAHL', 'युनेत्वाल्')),
   L('an', 'ahn', 'आँ', '+an', W('un enfant', 'an', 'a child', 'uhn-nahn-FAHN', 'अँनाँफाँ'), 'Through the nose. Do not say the n. en sounds the same.'),
   L('on', 'ohn', 'ओँ', '+on', W('un bouton', 'on', 'a button', 'uhn boo-TOHN', 'अँ बुतोँ'), 'Through the nose. Do not say the n.'),
-  L('in', 'an (nose)', 'एँ', '+in', W('un lapin', 'in', 'a rabbit', 'uhn lah-PAN', 'अँ लापेँ'), 'Through the nose. Do not say the n. ain sounds the same.'),
+  L('in', 'a in bank', 'एँ', '+in', W('un lapin', 'in', 'a rabbit', 'uhn lah-PAN', 'अँ लापेँ'), 'The a of “bank”, through the nose. Do not say the n. ain sounds the same.'),
   L('un', 'uhn', 'अँ', 'un', null, 'Through the nose. This word means “a” or “one”.'),
 ];
 const R = (fr, en, say, ne, tip = '') => ({ fr, en, say, ne, tip });

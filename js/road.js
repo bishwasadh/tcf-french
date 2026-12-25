@@ -53,8 +53,8 @@ export const stopsToday = all => stopsOn(today(), all);
 
 // ---------- Lights: one for every word ----------
 export function lights() {
-  const L = zeroLessons().filter(l => !['letter', 'dialog'].includes(l.kind)); const seen = new Set(), on = new Set();
-  for (const l of L) for (const it of l.items) { seen.add(it.fr); if (state.zero[l.id]) on.add(it.fr); }
+  const seen = new Set(), on = new Set();
+  for (const l of zeroLessons()) for (const it of l.kind === 'letter' ? l.phrases || [] : l.kind === 'dialog' ? [] : l.items) { seen.add(it.fr); if (state.zero[l.id]) on.add(it.fr); }
   if (!fromZero()) for (const w of C.words) if (state.cards[w.id] && seen.has(w.fr)) on.add(w.fr);
   return { on: on.size, all: seen.size };
 }

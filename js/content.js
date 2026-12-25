@@ -54,6 +54,7 @@ async function loadV2(list) {
       seen.set(it.fr, nw); C.words.push(nw); C.byId[nw.id] = nw;
     });
   }
+  for (const x of C.v2['writing-examples']?.topics || []) C.writing.tasks.find(t => t.id === x.id.split('-')[0])?.prompts.push(x);   // more topics (tools/writing-src.txt)
   const g = C.v2.glossary?.entries || {};
   C.gloss = g;
   setClips(C.v2.clips?.files); setVoiceSets(C.v2.voices); setHuman(C.v2.human); setExamVoices(C.v2['exam-voices']);

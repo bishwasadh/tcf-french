@@ -207,7 +207,7 @@ export function screenQuestions(topicId, task) {
       ${task === 'task1' ? '' : `<label class="small muted">Topic<select id="tp">${T.map(t => `<option value="${esc(t.id)}" ${t.id === topic.id ? 'selected' : ''}>${esc(t.topic)} · ${esc(t.en)}</option>`).join('')}</select></label>`}
       <section class="learncard" style="margin-top:12px"><p class="muted" style="margin:0 0 8px">${INFO[0]}</p><div class="zen tapfr" lang="fr"><b>${esc(q)}</b></div>${en ? `<p class="muted" style="margin:4px 0 0">${esc(en)}</p>` : ''}
         <div class="row hearrow"><button id="hear">🔊 Listen</button><button id="tm">${end ? '■ Stop the timer' : '▶ Start the timer'}</button></div>
-        <p class="small muted"><span class="timer" id="clock">${fmtTime(end ? (end - Date.now()) / 1000 : limit)}</span> ${INFO[1]}</p><div id="rb"></div></section>
+        <p class="small muted"><span class="timer" id="clock">${fmtTime(end ? (end - Date.now()) / 1000 : limit)}</span> ${INFO[1]}</p><div id="rb"></div></section>${task === 'task2' && C.v2.talks ? '<a class="btn wide" href="#/talk">Practise with answers: you ask, the app replies</a>' : ''}
       <div class="navrow"><button id="cp" aria-label="Copy for a Claude voice call">📋 For Claude</button><button class="primary grow" id="nx">Next question</button></div>`, { back: '#/practice', tab: 'practice' });
     wireTabs(); off = recordBox($('#rb'), { kind: 'ask', prompt: q, max: limit, onSaved: () => { dayRec(); bump('speaking'); save(); } });
     $('#hear').onclick = () => { stop(); speak(q, { rate: rate() }); };
@@ -272,6 +272,10 @@ export async function screenRecord() {
 }
 
 // ================= Writing help (C7) =================
+// A plan and a good example for every topic (data/v2/writing-examples.json).
+const example = id => C.v2['writing-examples']?.examples?.[id];
+export const planHtml = id => { const x = example(id); return x ? `<details class="card" style="margin-top:10px"><summary>A plan for this topic</summary><ol class="small">${x.plan.map(s => `<li>${esc(s)}</li>`).join('')}</ol></details>` : ''; };
+export const exampleHtml = id => { const x = example(id); return x ? `<div class="mtext" lang="fr">${x.text.split('\n').map(p => `<p class="tapfr">${esc(p)}</p>`).join('')}</div><b>Worth copying</b><ul class="small looks">${x.look.map(([f, e]) => `<li><b lang="fr">${esc(f)}</b><br>${esc(e)}</li>`).join('')}</ul>` : ''; };
 export function writingHelpHtml(taskId) {
   const T = (C.v2['writing-templates']?.templates || []).filter(t => t.task === taskId);
   return `<div class="note" id="tuvous" hidden></div>

@@ -63,6 +63,10 @@ if d:
     count('story chapters', d['chapters'], 12); ids(d['chapters'], 'stories')
     for x in d['chapters']:
         if not len(x['lines']) == len(x['en']) == len(x['talk']): problems.append(f'story {x["id"]}: lines and English do not match')
+d = load('writing-examples.json')
+if d:
+    count('writing examples', list(d['examples']), 30); have = {p['id'] for t in json.load(open(os.path.join(ROOT, 'data/writing.json'), encoding='utf-8'))['tasks'] for p in t['prompts']} | {x['id'] for x in d['topics']}
+    if have != set(d['examples']): problems.append(f'writing examples: {have ^ set(d["examples"])}')
 d = load('blocks.json')
 if d:
     count('sentence blocks', d['blocks'], 19); ids(d['blocks'], 'blocks')

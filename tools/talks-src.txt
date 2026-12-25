@@ -1,0 +1,127 @@
+# Two-way talks: the learner asks, the app answers. Built by tools/build_talks.py. Same kind of task as TCF Canada speaking, task 2 (ask for information). Written for this app.
+# ## id | title | level | who answers, W or M | the situation in English | who the app plays (English)
+# open: French | English            the app's first line
+# goal: what to find out (English) | words to listen for | a good question | its English | the answer | its English
+#        words to listen for: "/" between choices, "+" when both must be there, no accents. Parts of words work: "coute" finds "coûte" and "coûtent".
+# ask: French | English             a question the app asks back; every answer is fine
+# end: French | English
+
+## r01 | L'appartement à louer | A2 | W | You saw an ad for an apartment. Call and ask about it. | the owner of the apartment
+open: Allô, bonjour ! Vous appelez pour l'appartement ? | Hello! Are you calling about the apartment?
+goal: How much the rent is | loyer/combien+mois/prix/coute/combien+appartement/cher | Quel est le prix du loyer ? | What is the rent? | C'est mille cent dollars par mois. | It's eleven hundred dollars a month.
+goal: If heating is included | chauff/electricite/inclus/compris | Est-ce que le chauffage est compris ? | Is heating included? | Le chauffage est compris, mais pas l'électricité. | Heating is included, but not electricity.
+goal: How many rooms there are | combien+piece/chambre/pieces/grand | Combien de chambres est-ce qu'il y a ? | How many bedrooms are there? | Il y a deux chambres, un salon et une grande cuisine. | There are two bedrooms, a living room and a big kitchen.
+goal: When it is free | quand+libre/libre/disponible/partir de quand/quelle date/demenag | À partir de quand est-ce qu'il est libre ? | From when is it available? | Il est libre à partir du premier juillet. | It's available from July first.
+goal: If the metro is close | metro/autobus/transport/bus | Est-ce que c'est près du métro ? | Is it close to the metro? | Oui, le métro est à cinq minutes à pied. | Yes, the metro is five minutes away on foot.
+goal: When you can visit | visit/voir+appartement/passer | Quand est-ce que je peux visiter ? | When can I visit? | Vous pouvez passer demain, vers dix-huit heures. | You can come by tomorrow, around 6 p.m.
+ask: Et vous, vous êtes combien de personnes ? | And you, how many people are you?
+ask: Est-ce que vous avez un animal ? | Do you have a pet?
+end: Très bien. Alors, à demain ! Bonne journée. | Very good. See you tomorrow then! Have a good day.
+
+## r02 | Le centre sportif | A2 | M | You want to do some sport this winter. Ask at the reception of the sports centre. | the person at the reception
+open: Bonjour et bienvenue ! Est-ce que je peux vous aider ? | Hello and welcome! Can I help you?
+goal: What activities they have | activite/sport/quels cours/quoi faire/faire ici/proposez/offrez | Quelles activités est-ce que vous proposez ? | What activities do you offer? | Il y a la natation, le yoga, le soccer et la danse. | There's swimming, yoga, soccer and dance.
+goal: How much it costs | prix/combien+cout/coute/tarif/combien/cher/abonnement | Combien coûte l'abonnement ? | How much is the membership? | C'est trente-cinq dollars par mois, ou huit dollars par visite. | It's thirty-five dollars a month, or eight dollars a visit.
+goal: The opening hours | heure/ouvert/horaire/ferme | Quelles sont vos heures d'ouverture ? | What are your opening hours? | Nous sommes ouverts tous les jours, de six heures à vingt-deux heures. | We're open every day, from 6 a.m. to 10 p.m.
+goal: If there are classes for beginners | debutant/jamais fait/niveau/commence | Est-ce qu'il y a des cours pour débutants ? | Are there classes for beginners? | Oui, le mardi et le jeudi soir, à dix-neuf heures. | Yes, on Tuesday and Thursday evenings, at 7 p.m.
+goal: What to bring | apporter/equipement/serviette/vetement/materiel/besoin | Qu'est-ce que je dois apporter ? | What do I need to bring? | Apportez des chaussures propres, une serviette et un cadenas. | Bring clean shoes, a towel and a padlock.
+goal: If you can try it for free | essay/gratuit/essai | Est-ce que je peux essayer gratuitement ? | Can I try it for free? | Oui, la première visite est gratuite. | Yes, the first visit is free.
+ask: Quel sport est-ce que vous aimez ? | What sport do you like?
+ask: Et vous préférez venir le matin ou le soir ? | And do you prefer to come in the morning or in the evening?
+end: Parfait. Voici le formulaire. À bientôt ! | Perfect. Here's the form. See you soon!
+
+## r03 | Le cours de français | A2 | W | You want to register for a French class. Ask for information. | the secretary of the school
+open: École de langues, bonjour ! Que puis-je faire pour vous ? | Language school, hello! What can I do for you?
+goal: When the class starts | commence/debut/quand/quelle date | Quand est-ce que le prochain cours commence ? | When does the next class start? | Le prochain cours commence le lundi douze janvier. | The next class starts on Monday, January twelfth.
+goal: Which days and hours | horaire/jour/heure/soir/matin/semaine | Quels jours et à quelle heure ? | Which days and at what time? | C'est du lundi au jeudi, de dix-huit heures à vingt et une heures. | It's Monday to Thursday, from 6 to 9 p.m.
+goal: The price | prix/coute/combien+cours/gratuit/payer/cher/tarif | Combien coûte le cours ? | How much is the class? | Pour les nouveaux arrivants, le cours est gratuit. | For newcomers, the class is free.
+goal: How many students there are | combien+personne/combien+etudiant/combien+eleve/groupe/classe | Combien de personnes est-ce qu'il y a dans le groupe ? | How many people are in the group? | Il y a quinze personnes au maximum. | There are fifteen people at most.
+goal: How they choose your level | niveau/test/examen/evaluat | Comment est-ce que je peux connaître mon niveau ? | How can I find out my level? | Vous passez un petit test à l'ordinateur, environ trente minutes. | You take a short test on the computer, about thirty minutes.
+goal: Which papers you need | papier/document/apporter/inscri/besoin | Quels documents est-ce que je dois apporter ? | Which documents do I have to bring? | Apportez une pièce d'identité avec photo et une preuve d'adresse. | Bring a photo ID and a proof of address.
+ask: Depuis combien de temps est-ce que vous apprenez le français ? | How long have you been learning French?
+ask: Pourquoi est-ce que vous apprenez le français ? | Why are you learning French?
+end: Très bien. Au plaisir de vous voir en classe ! | Very good. Looking forward to seeing you in class!
+
+## r04 | Le vélo d'occasion | A2 | M | Your neighbour is selling a bike. Ask about it before you buy it. | your neighbour
+open: Salut ! Tu viens voir le vélo ? Le voilà ! | Hi! Are you here to see the bike? Here it is!
+goal: The price | prix/combien/coute/vends/cher | Tu le vends combien ? | How much are you selling it for? | Je demande cent vingt dollars. | I'm asking a hundred and twenty dollars.
+goal: How old it is | age/vieux/annee/quand+achet/neuf/longtemps | Il a quel âge, ce vélo ? | How old is this bike? | Je l'ai acheté il y a trois ans. | I bought it three years ago.
+goal: If something is broken | brise/casse/probleme/etat/marche/repar/frein | Est-ce qu'il y a un problème avec le vélo ? | Is there a problem with the bike? | Il est en bon état, mais il faut changer le frein arrière. | It's in good condition, but the back brake needs changing.
+goal: Why your neighbour is selling it | pourquoi/raison | Pourquoi est-ce que tu le vends ? | Why are you selling it? | J'ai mal au genou, alors je n'en fais plus. | My knee hurts, so I don't ride any more.
+goal: If you can try it | essay/faire un tour/tester | Est-ce que je peux l'essayer ? | Can I try it? | Bien sûr ! Fais un tour dans la rue. | Of course! Take a ride in the street.
+goal: If the lock and helmet come with it | cadenas/casque/lumiere/accessoire/donne | Est-ce que tu donnes le casque et le cadenas avec ? | Do the helmet and the lock come with it? | Le cadenas, oui. Mais je garde le casque. | The lock, yes. But I'm keeping the helmet.
+ask: Tu veux le vélo pour aller au travail ? | Do you want the bike to go to work?
+ask: Alors, tu le prends ? | So, are you taking it?
+end: D'accord ! Tu peux me le dire demain si tu veux réfléchir. | All right! You can tell me tomorrow if you want to think about it.
+
+## r05 | Une fin de semaine à Québec | B1 | W | You want to spend a weekend in Quebec City. Ask at the tourist office. | the person at the tourist office
+open: Bureau du tourisme, bonjour ! Vous préparez un voyage ? | Tourist office, hello! Are you planning a trip?
+goal: How to get there | comment+aller/comment+rendre/train/autobus/transport/voiture | Comment est-ce qu'on peut se rendre à Québec ? | How can one get to Quebec City? | De Montréal, il y a le train et l'autobus. Il faut compter environ trois heures. | From Montréal, there's the train and the bus. It takes about three hours.
+goal: What to visit | visiter/voir/faire/activite/interessant/musee | Qu'est-ce que vous me conseillez de visiter ? | What do you recommend visiting? | Le Vieux-Québec, bien sûr, et la chute Montmorency, à quinze minutes de la ville. | Old Québec, of course, and Montmorency Falls, fifteen minutes from the city.
+goal: Where to sleep | hotel/dormir/loger/chambre/auberge/hebergement | Où est-ce que je peux dormir sans payer trop cher ? | Where can I sleep without paying too much? | Il y a une auberge de jeunesse au centre. Une chambre coûte environ quatre-vingts dollars. | There's a hostel in the centre. A room costs about eighty dollars.
+goal: What the weather is like | temps+fait/meteo/froid/temperature/vetement/neige | Quel temps fait-il en février ? | What's the weather like in February? | Il fait très froid, souvent moins quinze. Mettez de bonnes bottes ! | It's very cold, often minus fifteen. Wear good boots!
+goal: If there is a festival | festival/carnaval/fete/evenement/spectacle/special | Est-ce qu'il y a un événement spécial en hiver ? | Is there a special event in winter? | Oui, le Carnaval ! Il dure dix jours et il y a des sculptures de glace partout. | Yes, the Carnival! It lasts ten days and there are ice sculptures everywhere.
+goal: Where to eat well | manger/restaurant/plat/specialite/cuisine | Où est-ce qu'on peut manger de la cuisine québécoise ? | Where can you eat Québec food? | Allez dans le quartier Saint-Roch. C'est moins cher et moins touristique. | Go to the Saint-Roch neighbourhood. It's cheaper and less touristy.
+ask: Vous voyagez seul ou avec des amis ? | Are you travelling alone or with friends?
+ask: Est-ce que vous avez déjà visité une autre ville du Québec ? | Have you already visited another city in Québec?
+end: Je vous envoie une carte par courriel. Bon voyage ! | I'll send you a map by email. Have a good trip!
+
+## r06 | Un nouvel emploi | B1 | M | You have been offered a job in a warehouse. Ask your future boss about it. | your future boss
+open: Bonjour ! Je suis content de vous parler. Avez-vous des questions sur le poste ? | Hello! I'm glad to talk to you. Do you have questions about the job?
+goal: The pay | salaire/paye/gagne/argent/combien+heure | Quel est le salaire ? | What is the pay? | On commence à vingt-deux dollars de l'heure. Après trois mois, c'est vingt-quatre. | We start at twenty-two dollars an hour. After three months, it's twenty-four.
+goal: The working hours | horaire/quelle heure/heures+semaine/jour/fin de semaine/nuit | Quel est l'horaire de travail ? | What are the working hours? | Du lundi au vendredi, de sept heures à quinze heures trente, avec une pause d'une demi-heure. | Monday to Friday, 7 a.m. to 3:30 p.m., with a half-hour break.
+goal: What you will do | tache/faire/responsab/travail consiste/role | Quelles seront mes tâches ? | What will my tasks be? | Vous allez préparer les commandes et vérifier les colis avant la livraison. | You'll prepare orders and check the parcels before delivery.
+goal: If there is training | formation/former/apprendre/montrer/experience | Est-ce qu'il y a une formation au début ? | Is there training at the start? | Oui, vous serez avec un collègue pendant les deux premières semaines. | Yes, you'll be with a co-worker for the first two weeks.
+goal: Holidays | vacances/conge/ferie/malad | Combien de semaines de vacances est-ce qu'on a ? | How many weeks of vacation do we get? | Deux semaines la première année, et trois semaines après trois ans. | Two weeks the first year, and three weeks after three years.
+goal: How people get there | transport/stationnement/autobus/voiture/venir/rendre/metro | Est-ce qu'on peut venir en transport en commun ? | Can you get here by public transit? | Oui, l'autobus 90 s'arrête devant la porte. Le stationnement est gratuit aussi. | Yes, the 90 bus stops in front of the door. Parking is free too.
+ask: Est-ce que vous avez déjà travaillé en équipe ? | Have you worked in a team before?
+ask: Quand est-ce que vous pourriez commencer ? | When could you start?
+end: Excellent. Je vous envoie le contrat cet après-midi. Bienvenue dans l'équipe ! | Excellent. I'll send you the contract this afternoon. Welcome to the team!
+
+## r07 | La garderie | B1 | W | You are looking for a daycare for a small child. Ask the director. | the director of the daycare
+open: Bonjour, garderie Les Petits Loups ! Je vous écoute. | Hello, Little Wolves daycare! I'm listening.
+goal: If there is a place | place/liste/attente/disponible/libre | Est-ce que vous avez encore de la place ? | Do you still have room? | Une place se libère en mars. Sinon, il y a une liste d'attente. | A place opens up in March. Otherwise, there's a waiting list.
+goal: The price | prix/coute/combien+jour/tarif/payer/cher | Combien est-ce que ça coûte par jour ? | How much does it cost a day? | C'est un peu moins de dix dollars par jour. | It's a little less than ten dollars a day.
+goal: The hours | heure/horaire/ouvert/ferme | À quelle heure est-ce que vous ouvrez et fermez ? | What time do you open and close? | Nous ouvrons à sept heures et nous fermons à dix-huit heures. | We open at seven and close at six.
+goal: What the children eat | mange/repas/diner/allergi/nourriture/collation | Est-ce que les repas sont fournis ? | Are meals provided? | Oui, un repas chaud et deux collations. Dites-nous si votre enfant a une allergie. | Yes, a hot meal and two snacks. Tell us if your child has an allergy.
+goal: What they do all day | journee/activite/font/joue/dehors/programme | Qu'est-ce que les enfants font pendant la journée ? | What do the children do during the day? | Ils jouent, ils chantent, ils dorment l'après-midi, et ils sortent tous les jours, même l'hiver. | They play, sing, sleep in the afternoon, and go outside every day, even in winter.
+goal: How many children are with one adult | combien+enfant/educatri/groupe/adulte | Combien d'enfants est-ce qu'il y a par éducatrice ? | How many children are there for each educator? | Il y a huit enfants pour une éducatrice, et cinq pour les bébés. | There are eight children for one educator, and five for the babies.
+ask: Quel âge a l'enfant ? | How old is the child?
+ask: Est-ce qu'il ou elle parle un peu français ? | Does he or she speak a little French?
+end: Venez visiter la garderie jeudi matin, si vous voulez. À bientôt ! | Come and visit the daycare on Thursday morning, if you like. See you soon!
+
+## r08 | Une fête au restaurant | B1 | M | You want to hold a birthday supper for fifteen people. Ask at the restaurant. | the manager of the restaurant
+open: Restaurant Chez Marcel, bonsoir ! | Chez Marcel restaurant, good evening!
+goal: If they can take a group | groupe/quinze/personne/reserv/place/table | Est-ce que vous avez de la place pour quinze personnes ? | Do you have room for fifteen people? | Oui, nous avons une petite salle pour vingt personnes, au fond. | Yes, we have a small room for twenty people, at the back.
+goal: The price for each person | prix/coute/combien/c est combien/tarif/cher/menu | Combien coûte le menu par personne ? | How much is the menu per person? | Le menu de groupe est à trente-huit dollars, sans les boissons. | The group menu is thirty-eight dollars, without drinks.
+goal: If there are dishes without meat | vegetari/sans viande/allergi/vegan/halal | Est-ce qu'il y a un plat végétarien ? | Is there a vegetarian dish? | Bien sûr, nous avons deux plats sans viande. | Of course, we have two dishes without meat.
+goal: If you can bring a cake | gateau/dessert/apporter | Est-ce que je peux apporter un gâteau ? | Can I bring a cake? | Oui, mais nous demandons deux dollars par personne pour le service. | Yes, but we charge two dollars a person for serving it.
+goal: If you can play music | musique/danser/bruit/chanson | Est-ce qu'on peut mettre de la musique ? | Can we play music? | Oui, dans la petite salle, mais pas après vingt-trois heures. | Yes, in the small room, but not after 11 p.m.
+goal: How to cancel | annul/changer/depot/avance/acompte | Et si je dois annuler ? | And if I have to cancel? | Appelez-nous au moins trois jours avant, et vous ne payez rien. | Call us at least three days before, and you pay nothing.
+ask: C'est pour quelle date ? | What date is it for?
+ask: C'est la fête de qui ? | Whose birthday is it?
+end: C'est noté ! Je vous envoie une confirmation. Bonne soirée ! | Noted! I'll send you a confirmation. Have a good evening!
+
+## r09 | Le forfait de téléphone | B1 | W | You want a new phone plan. Ask the salesperson. | the salesperson
+open: Bonjour ! Vous cherchez un nouveau forfait ? | Hello! Are you looking for a new plan?
+goal: The monthly price | prix/coute/combien+mois/tarif/cher | Combien coûte le forfait par mois ? | How much is the plan per month? | Le plus populaire est à trente-quatre dollars par mois, avant les taxes. | The most popular one is thirty-four dollars a month, before tax.
+goal: How much data you get | donnee/internet/giga/data | Combien de données est-ce que j'ai ? | How much data do I get? | Vous avez vingt gigaoctets. Après, c'est plus lent, mais il n'y a pas de frais. | You get twenty gigabytes. After that it's slower, but there's no charge.
+goal: Calls to other countries | etranger/pays/international/appel/telephoner | Est-ce que je peux appeler à l'étranger ? | Can I call abroad? | Les appels au Canada sont compris. Pour l'étranger, c'est dix dollars de plus. | Calls in Canada are included. For other countries, it's ten dollars more.
+goal: How long the contract is | contrat/duree/engage/longtemps/quitter/annuler | Est-ce qu'il y a un contrat ? | Is there a contract? | Non, vous pouvez partir quand vous voulez, sans frais. | No, you can leave whenever you want, at no cost.
+goal: If you can keep your number | garder/numero | Est-ce que je peux garder mon numéro ? | Can I keep my number? | Oui, apportez seulement votre dernière facture. | Yes, just bring your last bill.
+goal: If you need a new phone | telephone/appareil/nouveau/cellulaire | Est-ce que je dois acheter un nouveau téléphone ? | Do I have to buy a new phone? | Non, votre téléphone fonctionne très bien avec notre réseau. | No, your phone works fine with our network.
+ask: Vous utilisez surtout Internet ou les appels ? | Do you mostly use the Internet or calls?
+ask: Vous payez combien en ce moment ? | How much do you pay at the moment?
+end: Parfait, je prépare votre carte. Ça prend cinq minutes. | Perfect, I'll get your card ready. It takes five minutes.
+
+## r10 | Le bénévolat | B1 | M | You want to help at a food bank and meet people. Ask the person in charge. | the person in charge of the volunteers
+open: Bonjour ! C'est gentil de vouloir nous aider. Qu'est-ce que vous voulez savoir ? | Hello! It's kind of you to want to help us. What would you like to know?
+goal: What volunteers do | faire/benevoles font/tache/role/aide/consiste | Qu'est-ce que les bénévoles font ? | What do the volunteers do? | Ils trient la nourriture, ils préparent des boîtes et ils accueillent les familles. | They sort the food, prepare boxes and welcome the families.
+goal: How many hours a week | heure/temps/semaine/souvent/jour/horaire | Combien d'heures par semaine est-ce que ça prend ? | How many hours a week does it take? | Trois heures par semaine suffisent. Vous choisissez votre jour. | Three hours a week is enough. You choose your day.
+goal: If your French is good enough | francais/parler/langue/niveau/accent | Est-ce que mon français est assez bon ? | Is my French good enough? | Oui, tout à fait ! Beaucoup de bénévoles apprennent le français ici. | Yes, absolutely! Many volunteers learn French here.
+goal: Where it is | ou+trouve/c est ou/adresse/situe/metro/ou est/quartier | Où est-ce que ça se trouve ? | Where is it? | Nous sommes dans le sous-sol de l'église, à côté du métro Jarry. | We're in the basement of the church, beside Jarry metro.
+goal: If you get a letter afterwards | lettre/attestation/reference/preuve/papier/experience | Est-ce que je peux avoir une lettre de référence ? | Can I get a reference letter? | Oui, après trois mois, je peux vous écrire une lettre pour un employeur. | Yes, after three months, I can write you a letter for an employer.
+goal: When you can start | commenc/quand/debut | Quand est-ce que je peux commencer ? | When can I start? | Venez samedi à neuf heures. On vous montrera tout. | Come on Saturday at nine. We'll show you everything.
+ask: Pourquoi est-ce que vous voulez faire du bénévolat ? | Why do you want to volunteer?
+ask: Quels jours est-ce que vous êtes libre ? | Which days are you free?
+end: Merci beaucoup ! On a vraiment besoin de vous. À samedi ! | Thank you very much! We really need you. See you on Saturday!
