@@ -124,7 +124,7 @@ export function merge(a, b) {
   for (const [k, v] of Object.entries(other.mocks || {})) {
     const m = out.mocks[k];
     if (!m) out.mocks[k] = v;
-    else for (const f of ['listening', 'reading', 'writing', 'speaking']) if (m[f] == null && v[f] != null) m[f] = v[f];
+    else for (const f of Object.keys(v)) if (m[f] == null && v[f] != null) m[f] = v[f];   // answers, texts and marks from both
   }
   for (const [k, v] of Object.entries(other.phrases || {})) out.phrases[k] = out.phrases[k] ? later(out.phrases[k], v, 'date') : v;
   if (!out.placement && other.placement) out.placement = other.placement;
@@ -137,6 +137,8 @@ export function merge(a, b) {
     else if (id === 'wrong') { for (const [w, n] of Object.entries(v)) m[w] = Math.max(n, m[w] || 0); }
     else if ((v.n || 0) > (m.n || 0)) out.drills[id] = v;
   }
+  // A running test belongs to the device it runs on (a = this device). It never jumps to the other one, and signing in never ends it.
+  out.activeMock = a.activeMock || null;
   out.path ||= other.path || null; out.stage2At ||= other.stage2At || null;
   if (!out.checkpoint && other.checkpoint) out.checkpoint = other.checkpoint;
   const seen = new Set(out.writings.map(w => w.id));

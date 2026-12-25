@@ -1,5 +1,16 @@
 # TCF French — status (Dec 21, 2026)
 
+## v5.10.0 (2026-12-25): the mock test feels like the real one
+All of it is in `js/mock.js` and `mock.css` (moved out of `js/app.js`). Owner asked for: strict clocks, result as NCLC, review that plays missed clips, timed writing and speaking, and three moving parts (score counts up, gauge fills, timer ring shrinks).
+- Listening runs by itself: recording once, then the question, then 30 seconds to answer (our number, the exam's exact pace is not published). After the app was closed it waits for one tap, because phones block sound without a tap. The clock never waits.
+- Reading: any order, answers can change until the time is up. No level or points are shown during the test.
+- Speaking: task 1 2:00, task 2 2:00 to prepare + 3:30, task 3 4:30, each recorded on the device (`m.sRecs`). English is shown only after the test.
+- Results: `#/mockresult/<attempt>`, `#/mockreview/...`, `#/mockscore/...`. NCLC tables are those of IRCC (checked 2026-12-25). Points per question are our estimate, and the app says so. The app never grades writing or speaking; a mark is typed in.
+- `#/timed`: one writing task (10, 20 or 30 minutes, our split of the 60) or one speaking task. The eight role-plays (`ROLE`) and the texts were not checked by a French teacher.
+- Only wrong answers that were given go to the mistake notebook, not the empty ones.
+- `merge()` in `js/store.js`: a running test stays on its own device, and answers and texts of both devices are kept.
+- Test: `tools/tests/mock.py`.
+
 ## v5.9.0 (2026-12-25): everyday lessons after the beginner course
 - 25 lessons, A2 to B1, in five parts (town, home, health and services, work, talking about the world). Topics follow levels 2 to 6 of Québec's own French course. Each: tips, 9 words, 3 sentences, a conversation (sound first, words after the questions), a short text, 4 questions, and links to the grammar lessons that go with it.
 - Source `tools/middle-src.txt`, then `tools/build_middle.py` (makes `data/v2/middle.json`), `tools/voices/exam_cast.py`, `tools/build_phon.py`. Code: `js/middle.js`, and the step player in `js/zero.js`, which both courses share. Address `#/middle`.

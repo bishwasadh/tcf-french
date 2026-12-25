@@ -42,7 +42,7 @@ export function animateRender(v, { back }) {
 }
 // One step of a lesson comes in piece by piece: first what you read, then what you tap. All of it is there from the start.
 function arrive(v, wait = 0) {
-  const parts = [...v.children].filter(c => !c.matches('.zbar,.navrow')).flatMap(c => (c.matches('.choices,.guess') ? [...c.children].flatMap(x => (x.matches('.bits') ? [...x.children] : [x])) : [c])).slice(0, 12);
+  const parts = [...v.children].filter(c => !c.matches('.zbar,.navrow,.examhead')).flatMap(c => (c.matches('.choices,.guess') ? [...c.children].flatMap(x => (x.matches('.bits') ? [...x.children] : [x])) : [c])).slice(0, 12);
   parts.forEach((c, i) => go(c, c.matches('.choice') ? [{ opacity: 0, transform: 'translateY(22px) scale(.96)' }, { opacity: 1, transform: 'none' }] : slide(22), 340, wait + i * 48));
   letters(v.querySelector('.zword'), wait + 60);
 }

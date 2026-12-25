@@ -1,8 +1,8 @@
 import { state, save, today, addDays, daysBetween, dayRec, bump, onSave, exportBackup, importBackup,
   sync, initSync, onSync, signIn, signOutUser, resetPassword, pullRemote } from './store.js';
 import { C, loadContent, TAGS } from './content.js';
-import { speak, stop, playLines, hasVoice, voiceStatus, VOICE_HELP, setMainAccent, setPace, setTeacher, hasTeachers, hasExamVoices, preloadLines } from './speech.js';
-import { POINTS, nclc, nclcLabel, TARGET, MAX, mockScore, estimateFromLevels } from './scoring.js';
+import { speak, stop, playLines, hasVoice, voiceStatus, VOICE_HELP, setMainAccent, setPace, setTeacher, hasTeachers, hasExamVoices } from './speech.js';
+import { nclc, nclcLabel, TARGET, MAX, estimateFromLevels } from './scoring.js';
 import { fsrs, generatorParameters, createEmptyCard, Rating } from '../vendor/ts-fsrs.js';
 import { $, esc, onLeave, runCleanup, toast, copy, render, fmtTime, wc, fr, block } from './ui.js';
 import { initTap, playWord, wordExtras, wireExtras, recordingCredit, myWordList } from './tap.js';
@@ -18,7 +18,7 @@ import { nextBlock, nextScene, nextEar, markMissed, markKnown, missedNow, missed
 import { TOOLS, toolOpen, dailyTool, screenAnswer, screenDictation, screenPairs, screenMissed, screenFirstText, screenQuickTest } from './practice.js';
 import { screenCharts } from './charts.js';
 import { screenTricky } from './tricky.js';
-import { recordBox } from './recbox.js';
+import { initMock, screenMock, screenMockStart, screenMockRun, screenMockResult, screenMockReview, screenMockScore, screenTimed } from './mock.js';
 import { initSearch, screenSearch, screenDictionary, screenWord } from './search.js';
 import { pronHtml, speedHtml, speakPanel, wordByWord, wireWords } from './say.js';
 import { initIcons } from './icons.js';
@@ -28,7 +28,7 @@ import { turnPage } from './motion.js';
 import { stage, fromZero, zeroLessons, zeroDone, nextZero, a1Done, NEED, practicePool } from './path.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.9.0';
+const VERSION = '5.10.0';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -269,7 +269,7 @@ function screenPractice() {
   const group = (t, h) => (h ? `<section class="group"><h3>${t}</h3><ul class="rows">${h}</ul></section>` : '');
   const openOf = k => items[k].filter(x => x.open).map(x => x.html).join('');
   const later = Object.values(items).flat().filter(x => !x.open); const no = id => zeroLessons().findIndex(l => l.id === id) + 1;
-  const test = row('#/quicktest', '🎯', 'Short timed test', lastOf('test') || '12 questions in 15 minutes', 'mock') + row('#/mock', '📝', 'Full mock test', 'All 4 parts, with the real TCF Canada times', 'mock');
+  const test = row('#/quicktest', '🎯', 'Short timed test', lastOf('test') || '12 questions in 15 minutes', 'mock') + row('#/mock', '📝', 'Full mock test', 'Real TCF Canada times, result as NCLC level', 'mock') + row('#/timed', '⏱', 'Timed writing and speaking', 'One task with the clock', 'writing');
   const charts = row('#/zero', '📍', 'The whole road', 'Every lesson, scene and game, in order', 'grammar') + (st > 0 && middleLessons().length ? row('#/middle', '🏙️', 'Everyday lessons', `${middleDone()} of ${middleLessons().length} done`, 'grammar') : '') + row('#/charts', '🔤', 'Charts to tap and hear', 'Alphabet, vowels, small grammar tables', 'reading') + row('#/tricky', '🔁', 'Tricky letters', 'G and J, H, R, U, Q. Two minutes', 'speaking') + row('#/dictionary', '🔎', 'Dictionary', 'French, English and Nepali', 'words') + row('#/words', '🃏', 'Review my words', `${wordQueueSize()} waiting`, 'words');
   const words = row('#/missed', '🔁', 'Words you miss', miss ? `${miss} to practise` : missedOpen().length ? 'Done for today' : 'Words you get wrong come here', 'words') + row('#/wordlist', '🃏', 'All words', `${C.words.length} words`, 'words');
   const exam = group('Exam skills', row('#/listening', '🎧', 'Listening', `${doneL} of ${C.listening.length} done`, 'listening') + row('#/reading', '📖', 'Reading', `${doneR} of ${C.reading.length} done`, 'reading') + row('#/questions', '🗣️', 'Speaking questions', 'Record your answer, tasks 1, 2 and 3', 'speaking') + row('#/writing', '✍️', 'Writing', 'Tasks 1, 2 and 3 with word counter', 'writing') + row('#/mistakes', '📒', 'Mistake notebook', `${Object.values(state.mistakes).filter(m => !m.fixed).length} to fix`, 'writing'))
@@ -494,6 +494,7 @@ function screenWriting(taskId, promptId) {
 }
 
 // ---------------- Placement test ----------------
+const AFTER = 'The question comes after the recording, like in the computer exam.';
 function screenPlacement() {
   const P = C.placement;
   const items = [...P.listening.map(x => ({ ...x, skill: 'listening' })), ...P.reading.map(x => ({ ...x, skill: 'reading' }))];
@@ -542,177 +543,6 @@ function screenPlacement() {
       <a class="btn primary wide" href="#/today">Go to today's plan</a>`, { back: '#/today' });
   };
   intro(); $('#go').onclick = step;
-}
-
-// ---------------- Mock tests ----------------
-const AFTER = 'The question comes after the recording, like in the computer exam.';
-const SECTIONS = {
-  listening: { name: 'Listening', mins: 35 },
-  reading: { name: 'Reading', mins: 60 },
-  writing: { name: 'Writing', mins: 60 },
-  speaking: { name: 'Speaking', mins: 12 },
-};
-function currentAttempt() {
-  const list = Object.entries(state.mocks).sort((a, b) => (a[1].date < b[1].date ? 1 : -1));
-  const open = list.find(([, m]) => !(m.listening != null && m.reading != null && m.wDone && m.sDone) && daysBetween(m.date, today()) < 7);
-  return open ? open[0] : null;
-}
-function pickMock() {
-  const taken = new Set(Object.values(state.mocks).map(m => m.mockId));
-  const fresh = C.mocks.find(m => !taken.has(m.id));
-  if (fresh) return { mock: fresh, repeat: false };
-  const lastUse = id => Object.values(state.mocks).filter(m => m.mockId === id).map(m => m.date).sort().pop() || '';
-  return { mock: C.mocks.slice().sort((a, b) => (lastUse(a.id) < lastUse(b.id) ? -1 : 1))[0], repeat: true };
-}
-function screenMock() {
-  if (state.activeMock) { location.hash = '#/mockrun'; return; }
-  let aid = currentAttempt();
-  const past = Object.entries(state.mocks).sort((a, b) => (a[1].date < b[1].date ? 1 : -1));
-  let html = '';
-  if (!aid) {
-    const { mock, repeat } = pickMock();
-    html += `<div class="card"><h2>Weekly mock test</h2><p>Real TCF Canada timing: listening 35 min (39 questions), reading 60 min (39 questions), writing 60 min (3 tasks), speaking 12 min (3 tasks). You can do the sections on different days of the same week.</p>
-      <p class="small muted">No going back to earlier questions. Listening plays only once.</p>
-      ${repeat ? `<div class="note">You've taken every mock in the app. This one (${esc(mock.name)}) is a repeat until the next content batch arrives.</div>` : ''}
-      <button class="primary wide" id="newMock">Start ${esc(mock.name)}</button></div>`;
-  } else {
-    const m = state.mocks[aid]; const mock = C.mocks.find(x => x.id === m.mockId);
-    html += `<div class="card"><h2>${esc(mock?.name || 'Mock')} <span class="chip">started ${m.date}</span></h2>
-      ${Object.entries(SECTIONS).map(([k, s]) => {
-        const done = k === 'writing' ? m.wDone : k === 'speaking' ? m.sDone : m[k] != null;
-        const score = m[k] != null ? `${m[k]}/${MAX[k]} · NCLC ${nclcLabel(nclc(k, m[k]))}` : done ? 'enter score' : `${s.mins} min`;
-        return `<div class="block ${done && m[k] != null ? 'done' : ''}"><span class="grow"><b>${s.name}</b><span class="small muted">${score}</span></span>${!done ? `<button class="primary" data-sec="${k}">Start</button>` : (k === 'writing' || k === 'speaking') ? `<a class="btn" href="#/mockscore/${aid}/${k}">${m[k] != null ? 'Edit' : 'Enter /20'}</a>` : `<a class="btn" href="#/mockreview/${aid}/${k}">Review</a>`}</div>`;
-      }).join('')}</div>`;
-  }
-  if (past.length) html += `<div class="card"><h3 style="margin-top:0">Past mocks</h3><table class="sc"><tr><th>Date</th><th>L</th><th>R</th><th>W</th><th>S</th></tr>${past.map(([id, m]) => `<tr><td>${m.date}</td>${['listening', 'reading', 'writing', 'speaking'].map(k => `<td>${m[k] ?? '—'}${m[k] != null ? `<div class="small muted">N${nclcLabel(nclc(k, m[k]))}</div>` : ''}</td>`).join('')}</tr>`).join('')}</table></div>`;
-  render('Mock test', html, { back: '#/practice', tab: 'practice' });
-  const nm = $('#newMock');
-  if (nm) nm.onclick = () => {
-    const { mock } = pickMock(); const id = 'A' + Date.now().toString(36);
-    state.mocks[id] = { mockId: mock.id, date: today() }; save(); screenMock();
-  };
-  view.querySelectorAll('[data-sec]').forEach(b => b.onclick = () => {
-    const sec = b.dataset.sec;
-    if (!confirm(`Start ${SECTIONS[sec].name}? The ${SECTIONS[sec].mins}-minute timer starts now and you can't go back to earlier questions.`)) return;
-    state.activeMock = { aid, section: sec, idx: 0, answers: [], start: Date.now(), end: Date.now() + SECTIONS[sec].mins * 60000, played: false, texts: ['', '', ''] };
-    save(); location.hash = '#/mockrun';
-  });
-}
-
-function screenMockRun() {
-  const A = state.activeMock;
-  if (!A) { location.hash = '#/mock'; return; }
-  const m = state.mocks[A.aid]; const mock = C.mocks.find(x => x.id === m.mockId);
-  const sec = A.section;
-  let tick;
-  const timerHtml = () => `<span class="timer" id="timer"></span>`;
-  const startTimer = onEnd => {
-    const t = () => { const left = (A.end - Date.now()) / 1000; const el = $('#timer'); if (el) { el.textContent = '⏱ ' + fmtTime(left); el.classList.toggle('low', left < 300); } if (left <= 0) { clearInterval(tick); onEnd(); } };
-    tick = setInterval(t, 1000); t(); onLeave(() => clearInterval(tick));
-  };
-  if (sec === 'listening' || sec === 'reading') {
-    const items = mock[sec];
-    const finish = () => {
-      clearInterval(tick); stop();
-      while (A.answers.length < items.length) A.answers.push(null);
-      m[sec] = mockScore(items, A.answers); m[sec[0] + 'Ans'] = A.answers; m[sec + 'Date'] = today();
-      // Wrong mock answers go to the mistake notebook; mock answers don't count as practice.
-      items.forEach((it, k) => { if (A.answers[k] !== it.a) { const had = state.done[it.id]; recordAnswer(it, false, 'mock'); if (had) state.done[it.id] = had; else delete state.done[it.id]; } });
-      dayRec().blocks[m.listening != null && m.reading != null ? 'mockLR' : 'mockPart'] = true;
-      state.activeMock = null; save(); location.hash = `#/mockreview/${A.aid}/${sec}`;
-    };
-    const draw = () => {
-      if (A.idx >= items.length) return finish();
-      const it = items[A.idx]; let picked = A.answers[A.idx] ?? null; const wait = sec === 'listening' && !A.played;
-      preloadLines(it); preloadLines(items[A.idx + 1]);
-      render(`${SECTIONS[sec].name} · ${A.idx + 1}/39`, `
-        <div class="spread" style="margin-bottom:8px"><span class="chip">${it.lvl} · ${POINTS[it.lvl]} pts</span>${timerHtml()}</div>
-        ${sec === 'reading' ? `${it.title ? `<h3 style="margin:4px 0">${esc(it.title)}</h3>` : ''}<div class="text">${esc(it.text)}</div>` : `<button class="primary wide" id="play" ${A.played ? 'disabled' : ''}>${A.played ? 'Played (once only)' : '▶ Play — once only'}</button>`}
-        <div id="after" ${wait ? '' : 'hidden'}><p class="center muted">${AFTER}</p></div>
-        <div class="card" style="margin-top:10px"><div id="ask" ${wait ? 'hidden' : ''}><b>${esc(it.q)}</b><div class="choices">${it.ch.map((c, k) => `<button class="choice ${k === picked ? 'sel' : ''}" data-ch="${k}">${'ABCD'[k]}. ${esc(c)}</button>`).join('')}</div>
-        <button class="primary wide" id="nx" ${picked == null ? 'disabled' : ''}>Confirm and go to next ›</button></div>
-        <button class="ghost wide small" id="skip">Skip (counts as wrong)</button></div>
-        <button class="ghost wide small muted" id="end">End this section now</button>`, { back: null });
-      const pl = $('#play');
-      if (pl) pl.onclick = async () => { A.played = true; save(); pl.disabled = true; pl.textContent = '🔊 Playing…'; const me = A.idx; await playLines(it, 0, it.lines.length - 1, { rate: 1 }); if (me === A.idx && pl.isConnected) { pl.textContent = 'Played (once only)'; $('#after').hidden = true; $('#ask').hidden = false; } };
-      view.querySelectorAll('[data-ch]').forEach(b => b.onclick = () => { picked = Number(b.dataset.ch); view.querySelectorAll('[data-ch]').forEach(x => x.classList.toggle('sel', Number(x.dataset.ch) === picked)); $('#nx').disabled = false; });
-      const adv = val => { stop(); A.answers[A.idx] = val; A.idx++; A.played = false; save(); draw(); };
-      $('#nx').onclick = () => adv(picked);
-      $('#skip').onclick = () => adv(null);
-      $('#end').onclick = () => { if (confirm('End the section? Unanswered questions count as wrong.')) finish(); };
-    };
-    startTimer(finish); draw();
-  } else if (sec === 'writing') {
-    const W = mock.writing;
-    const finish = () => {
-      clearInterval(tick);
-      m.wTexts = A.texts.slice(); m.wDone = true; m.writingDate = today();
-      state.writings.push(...A.texts.map((t, k) => ({ id: Date.now().toString(36) + k, date: today(), task: W[k].task, prompt: 'mock', text: t, words: wc(t) })));
-      dayRec().blocks.mockPart = true;
-      state.activeMock = null; save(); location.hash = `#/mockscore/${A.aid}/writing`;
-    };
-    render('Mock · Writing', `
-      <div class="spread" style="margin-bottom:8px"><span class="small muted">3 tasks · 60 min total</span>${timerHtml()}</div>
-      ${W.map((t, k) => `<div class="card"><b>Task ${k + 1}</b> <span class="chip">${t.min}–${t.max} words</span><p style="margin:6px 0">${esc(t.fr)}</p><p class="small muted" style="margin:0 0 6px">${esc(t.en)}</p>
-        <textarea data-t="${k}" lang="fr" spellcheck="false">${esc(A.texts[k])}</textarea><div class="counter" data-cn="${k}"></div></div>`).join('')}
-      <button class="primary wide" id="fin">Finish writing</button>`);
-    const upd = (k, ta) => { const n = wc(ta.value), t = W[k]; const el = view.querySelector(`[data-cn="${k}"]`); el.textContent = `${n} words · ${t.min}–${t.max}`; el.className = 'counter ' + (n < t.min ? 'low' : n > t.max ? 'high' : 'okc'); };
-    view.querySelectorAll('[data-t]').forEach(ta => { const k = Number(ta.dataset.t); upd(k, ta); ta.oninput = () => { A.texts[k] = ta.value; upd(k, ta); clearTimeout(ta._s); ta._s = setTimeout(save, 1500); }; });
-    $('#fin').onclick = () => { if (confirm('Finish the writing section?')) finish(); };
-    startTimer(finish);
-  } else if (sec === 'speaking') {
-    const S = mock.speaking;
-    const finish = () => { clearInterval(tick); m.sDone = true; m.speakingDate = today(); dayRec().blocks.mockPart = true; state.activeMock = null; save(); location.hash = `#/mockscore/${A.aid}/speaking`; };
-    const forClaude = `TCF Canada speaking mock — please be my examiner (serious mode) and mark me out of 20 at the end.\n\nTask 1 (2 min, no prep): ${S[0].fr}\nTask 2 (5 min 30 s incl. 2 min prep, role-play): ${S[1].fr}\nTask 3 (4 min 30 s, no prep, opinion): ${S[2].fr}`;
-    render('Mock · Speaking', `
-      <div class="spread" style="margin-bottom:8px"><span class="small muted">12 min total</span>${timerHtml()}</div>
-      <div class="note">Do this part on a voice call with Claude, or record your answers here and listen to them afterwards. For the call: copy the tasks, start the call, paste them, and Claude plays the examiner. Afterwards, type Claude's mark out of 20 into the app.</div>
-      <button class="wide" id="cp">📋 Copy the 3 tasks for Claude</button>
-      ${S.map((t, k) => `<div class="card"><b>Task ${k + 1}</b> <span class="chip">${esc(t.time)}</span><p style="margin:6px 0">${esc(t.fr)}</p><p class="small muted" style="margin:0">${esc(t.en)}</p><div data-rb="${k}" style="margin-top:10px"></div></div>`).join('')}
-      <button class="primary wide" id="fin">I've finished speaking</button>`);
-    $('#cp').onclick = () => copy(forClaude);
-    view.querySelectorAll('[data-rb]').forEach(b => onLeave(recordBox(b, { kind: 'mock', prompt: S[b.dataset.rb].fr, max: [120, 330, 270][b.dataset.rb] })));
-    $('#fin').onclick = finish;
-    startTimer(() => toast('Time is up for speaking.'));
-  }
-}
-
-function screenMockReview(aid, sec) {
-  const m = state.mocks[aid]; if (!m) { location.hash = '#/mock'; return; }
-  const mock = C.mocks.find(x => x.id === m.mockId); const items = mock[sec]; const ans = m[sec[0] + 'Ans'] || [];
-  const score = m[sec]; const n = nclc(sec, score);
-  const right = items.filter((it, k) => ans[k] === it.a).length;
-  render(`${SECTIONS[sec].name} result`, `
-    <div class="card center"><div class="big">${score} / 699</div><div>NCLC <b>${nclcLabel(n)}</b> · ${right}/39 right</div>
-      <div class="small muted">NCLC 5 needs ${TARGET[sec][5]} · NCLC 7 needs ${TARGET[sec][7]}</div></div>
-    <div class="card"><b>Review</b><ul class="list">${items.map((it, k) => {
-      const ok = ans[k] === it.a;
-      return `<li><div>${ok ? '<span class="ok">✓</span>' : '<span class="bad">✗</span>'} <b>${k + 1}.</b> <span class="chip">${it.lvl}</span> ${esc(it.q)}</div>
-        <div class="small">Your answer: ${ans[k] == null ? '—' : esc(it.ch[ans[k]])}${ok ? '' : ` · Right: <b>${esc(it.ch[it.a])}</b>`}</div>
-        <details class="small"><summary>Why</summary>${it.ch.map((c, i) => `<div class="why">${'ABCD'[i]}. ${i === it.a ? '<b>✓</b> ' : ''}${esc(it.why[i])}</div>`).join('')}
-        ${sec === 'listening' ? `<div class="transcript"><div class="lines tapfr" lang="fr">${it.lines.map((l, i) => `<div class="line ${(it.ev || []).includes(i) ? 'ev' : ''}"><span class="sp">${esc(l[0])}:</span>${esc(l[1])}</div>`).join('')}</div></div>` : `<div class="text tapfr" lang="fr">${esc(it.text).replace(esc(it.ev || '\u0000'), `<mark class="ev">${esc(it.ev)}</mark>`)}</div>`}</details></li>`;
-    }).join('')}</ul></div>
-    <a class="btn primary wide" href="#/mock">Back to mock test</a>`, { back: '#/mock' });
-}
-
-function screenMockScore(aid, sec) {
-  const m = state.mocks[aid]; if (!m) { location.hash = '#/mock'; return; }
-  const mock = C.mocks.find(x => x.id === m.mockId);
-  const forClaude = sec === 'writing' && m.wTexts ? `Please mark my TCF Canada writing mock out of 20 (TCF criteria) and list my main mistakes.\n\n` + mock.writing.map((t, k) => `TASK ${k + 1} (${t.min}-${t.max} words): ${t.fr}\nMY ANSWER (${wc(m.wTexts[k])} words):\n${m.wTexts[k]}`).join('\n\n') : '';
-  render(`${SECTIONS[sec].name} score`, `
-    ${sec === 'writing' ? `<div class="card"><p>Send your 3 texts to Claude for marking, then type the mark out of 20 here.</p><button class="wide" id="cp">📋 Copy my 3 texts for Claude</button></div>` : `<div class="card"><p>Type the mark out of 20 that Claude gave you on the voice call.</p></div>`}
-    <div class="card"><label>Mark out of 20<input type="number" id="sc" min="0" max="20" step="1" inputmode="numeric" value="${m[sec] ?? ''}"></label>
-    <p class="small muted">NCLC 5 needs 6/20 · NCLC 7 needs 10/20.</p>
-    <button class="primary wide" id="sv">Save mark</button></div>
-    <a class="btn wide" href="#/mock">Later</a>`, { back: '#/mock' });
-  const cp = $('#cp'); if (cp) cp.onclick = () => copy(forClaude);
-  $('#sv').onclick = () => {
-    const v = Number($('#sc').value);
-    if ($('#sc').value === '' || isNaN(v) || v < 0 || v > 20) { toast('Enter a number from 0 to 20.'); return; }
-    m[sec] = Math.round(v);
-    if (m.wDone && m.sDone) dayRec().blocks.mockWS = true;
-    save(); toast(`Saved: NCLC ${nclcLabel(nclc(sec, m[sec]))}`); location.hash = '#/mock';
-  };
 }
 
 // ---------------- Progress ----------------
@@ -833,7 +663,7 @@ const routes = {
   today: screenToday, words: screenWords, wordlist: screenWordList, practice: screenPractice,
   listening: () => screenPool('listening'), reading: () => screenPool('reading'),
   speaking: screenSpeaking, writing: screenWriting, mistakes: screenMistakes, fix: screenFix,
-  placement: screenPlacement, mock: screenMock, mockrun: screenMockRun, mockreview: screenMockReview, mockscore: screenMockScore,
+  placement: screenPlacement, mock: screenMock, mockstart: screenMockStart, mockrun: screenMockRun, mockresult: screenMockResult, timed: screenTimed, mockreview: screenMockReview, mockscore: screenMockScore,
   progress: screenProgress, settings: screenSettings, credits: screenCredits,
   feed: screenFeed, build: screenBuild, scene: screenScene, ear: screenEar, challenge: screenChallenge, road: screenRoad,
   answer: screenAnswer, dictation: screenDictation, pairs: screenPairs, missed: screenMissed, firsttext: screenFirstText, quicktest: screenQuickTest,
@@ -859,7 +689,7 @@ async function boot() {
     C.credits = await (await fetch('data/credits.html')).text();
   } catch (e) { view.innerHTML = `<div class="card">Could not load the study content. Connect to the internet once, then reopen the app.<br><span class="small muted">${esc(e.message)}</span></div>`; return; }
   countWords(wordQueueSize); addEventListener('hashchange', () => turnPage(route));
-  initTap(); initIcons(); initSearch(); setMainAccent(state.settings.accent); setPace(state.settings.pace); setTeacher(state.settings.teacher);
+  initMock({ recordAnswer }); initTap(); initIcons(); initSearch(); setMainAccent(state.settings.accent); setPace(state.settings.pace); setTeacher(state.settings.teacher);
   document.addEventListener('click', e => {
     const b = e.target.closest?.('[data-teacher]'); if (!b) return;
     state.settings.teacher = b.dataset.teacher; setTeacher(b.dataset.teacher); save(); stop();

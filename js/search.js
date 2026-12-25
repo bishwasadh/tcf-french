@@ -46,6 +46,7 @@ const PAGES = [
   ['Writing', 'exam tcf task text correction लेख्ने परीक्षा', '#/writing', '✍️', 'writing'],
   ['Short timed test', 'exam quick test 15 minutes परीक्षा', '#/quicktest', '🎯', 'mock'],
   ['Full mock test', 'exam tcf canada score nclc clb परीक्षा', '#/mock', '📝', 'mock'],
+  ['Timed writing and speaking', 'exam tcf task clock timer practice लेख्ने बोल्ने परीक्षा', '#/timed', '⏱', 'writing'],
   ['Placement test', 'level find my level start', '#/placement', '🎯', 'mock'],
   ['Mistakes to fix', 'wrong answers errors notebook गल्ती', '#/mistakes', '📒', 'writing'],
   ['Weekly recording', 'record voice speaking month', '#/record', '🎙️', 'speaking'],
