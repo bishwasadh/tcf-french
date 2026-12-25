@@ -27,6 +27,13 @@ for x in J('data/v2/repeat.json')['sentences']:
     if x['lvl'] == 'A1': t.setdefault(x['fr'], say(x['fr'])[1])
 for l in J('data/v2/grammar.json')['lessons']:
     for x in l['examples'] + l['t']: t.setdefault(x[-1] if len(x) > 2 else x[0], say(x[-1] if len(x) > 2 else x[0])[1])
+for s in J('data/v2/ask.json')['sets']:
+    for q in s['q']:
+        for x in [q['fr'], q['a']['fr'], *q['alt']]: t.setdefault(x, say(x)[1])
+for c in J('data/v2/ladder.json')['climbs']:
+    for x, _ in c['words']: t.setdefault(x, say(clean(x))[1])
+for c in J('data/v2/themes.json')['themes']:
+    for x, _ in c['need'] + c['good'] + c['but'] + c['talk']: t.setdefault(x, say(clean(x))[1])
 w['y'] = ['ee', 'इ']
 json.dump({'w': w, 't': t}, open(os.path.join(R, 'data/v2/phon.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 bad = [k for k, v in t.items() if not v]

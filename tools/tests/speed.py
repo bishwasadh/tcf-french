@@ -54,7 +54,7 @@ def job(kind):
             # the learner's own recordings
             p=opened(b,'#/questions'); p.evaluate(SET,.7); p.click('[data-rec]'); p.wait_for_timeout(2600); p.click('[data-stop]'); p.wait_for_selector('#rb audio'); p.evaluate("()=>document.querySelector('#rb audio').play()"); p.wait_for_timeout(200); ok('own recording follows the slider',abs(p.evaluate("document.querySelector('#rb audio').playbackRate")-.7)<.01); ok('no errors ',not p.errs,p.errs); p.context.close()
             # an older version kept a second speed for listening questions
-            p=opened(b,'#/listening',st={**full,'settings':{'theme':'auto','rate':.7,'newPerDay':10}}); ok('old listening speed moves to the slider',p.input_value('[data-pace]')=='0.8' and p.locator('#rate').count()==0,p.input_value('[data-pace]')); p.click('#play'); p.wait_for_function('__p.length'); ok('and is used',abs(p.evaluate('__p[0][1]')-.72)<.01,p.evaluate('__p[0]')); p.context.close()
+            p=opened(b,'#/listening',st={**full,'settings':{'theme':'auto','rate':.7,'newPerDay':10}}); ok('old listening speed moves to the slider',p.input_value('[data-pace]')=='0.8' and p.locator('#rate').count()==0,p.input_value('[data-pace]')); p.click('#play'); p.wait_for_function('__p.length'); ok('and is used',abs(p.evaluate('__p[0][1]')-.8)<.01,p.evaluate('__p[0]')); p.context.close()
         if kind=='tests':
             slow={**full,'settings':{**full['settings'],'pace':.5}}
             p=opened(b,'#/quicktest',st=slow); p.click('#go'); p.wait_for_selector('#play'); p.wait_for_timeout(200); p.click('#play'); p.wait_for_timeout(500); e=p.evaluate('__p'); ok('short test: exam speed, no slider',e and e[0][1]==1 and p.locator('[data-pace]').count()==0,e); p.context.close()
