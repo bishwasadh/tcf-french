@@ -707,8 +707,8 @@
    "q": "Avec qui madame Tremblay a-t-elle rendez-vous ?",
    "ch": [
     "Avec Julie",
-    "Aujourd'hui",
-    "À 15 heures",
+    "Avec Nadia",
+    "Avec David",
     "Avec Marc"
    ],
    "a": 3,
@@ -717,8 +717,8 @@
    ],
    "why": [
     "Not mentioned.",
-    "Tomorrow, not today.",
-    "14:00, not 15:00.",
+    "Not mentioned.",
+    "Not mentioned.",
     "'À quatorze heures avec Marc'."
    ]
   },

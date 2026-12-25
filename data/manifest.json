@@ -63,10 +63,12 @@
   "voices": "data/v2/voices.json",
   "exam-voices": "data/v2/exam-voices.json",
   "human": "data/v2/human.json",
-  "exam-words": "data/v2/exam-words.json"
+  "exam-words": "data/v2/exam-words.json",
+  "nepali": "data/v2/nepali.json"
  },
  "later": {
   "dict": "data/v2/dict.json",
-  "heard": "data/v2/heard.json"
+  "heard": "data/v2/heard.json",
+  "verb-lines": "data/v2/verb-lines.json"
  }
 }

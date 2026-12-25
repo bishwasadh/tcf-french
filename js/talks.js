@@ -16,6 +16,9 @@ const SORRY = 10, MORE = 11;                             // places in t.lines (s
 const lastOf = id => roundsOf('talk').filter(r => r.id === id).pop();
 export const talksDone = () => talks().filter(t => lastOf(t.id)).length;
 export const talkCount = () => talks().length;
+export const talkToday = () => roundsOf('talk').some(r => r.date === today());
+// For the plan of the day: the next talk that was not done yet (of this level, if one is given). After all 24 the one that was done longest ago.
+export const nextTalk = lvl => { const T = talks().filter(t => !lvl || t.lvl === lvl); return T.find(t => !lastOf(t.id)) || (lvl ? null : T.slice().sort((a, b) => (lastOf(a.id).date < lastOf(b.id).date ? -1 : 1))[0] || null); };
 const PREP = 120, CLOCK = 210;                           // seconds, as in the exam: two minutes to prepare, three and a half to talk
 
 export function screenTalks(id) {
@@ -66,7 +69,8 @@ export function screenTalks(id) {
     on('#fin', finish); on('#en', () => { keep(); en = !en; draw(); }); on('#skip', () => { stop(); goOn(); }); on('#enough', () => { stop(); askBack(); });
     on('#hp', () => { keep(); const L = [...open]; help = L[(L.indexOf(help) + 1) % L.length]; draw(); }); on('#hq', () => { stop(); speak(g.q, { rate: .8 }); }); on('#uq', () => send(g.q, false));
     on('#mic', async () => { stop(); keep(); busy = true; draw(); try { const h = await listen('fr-CA'); busy = false; if (!gone) send(h[0], true); } catch (e) { busy = false; draw(); toast(e.message); } });
-    if ($('#f')) { $('#f').onsubmit = e => { e.preventDefault(); send($('#say').value.trim(), true); }; $('#log').lastElementChild?.scrollIntoView({ block: 'nearest' }); window.scrollTo(0, document.body.scrollHeight); }
+    if ($('#f')) { $('#f').onsubmit = e => { e.preventDefault(); send($('#say').value.trim(), true); }; }
+    $('#log').lastElementChild?.scrollIntoView({ block: 'nearest' }); window.scrollTo(0, document.body.scrollHeight);   // also after the goodbye, when nothing is left to type
   };
   // Only the lines that are new since the last drawing come in with a movement.
   let shown = 0; const fresh = () => { const L = document.querySelectorAll('#log .bub'); for (let i = shown; i < L.length; i++) { L[i].classList.add('new'); L[i].style.setProperty('--n', i - shown); } shown = L.length; };

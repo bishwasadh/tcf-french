@@ -1,0 +1,515 @@
+# The Nepali meaning of word cards: french|nepali. Written by Claude (AI) on 2026-12-25, not checked by a person.
+# Only cards that need their own line stand here: whole phrases, and words where the dictionary (dict.json) names other senses first.
+# Every other card takes its Nepali from the dictionary. Run: python3 tools/build_nepali.py (writes data/v2/nepali.json).
+# Words with more than one sense
+l'entrée|सुरुको परिकार (स्टार्टर)
+manquer|नहुनु, कमी हुनु
+une qualité|राम्रो गुण
+se souvenir|सम्झनु
+une nouvelle|समाचार, खबर
+une casserole|कसौँडी
+s'habiller|लुगा लगाउनु
+désert|सुनसान
+se perdre|बाटो बिराउनु, हराउनु
+diriger|चलाउनु, नेतृत्व गर्नु
+se tromper|गल्ती गर्नु
+informatique|कम्प्युटरको
+le ski|स्की खेल
+s'amuser|रमाउनु, रमाइलो गर्नु
+se baigner|पौडी खेल्न जानु
+s'installer|बस्न थाल्नु, सर्नु
+se coucher|सुत्न जानु
+s'endormir|निदाउनु
+transformer|बदल्नु
+se passer|हुनु, घट्नु
+certes|हो, पक्कै (तर …)
+cordialement|सादर (इमेलको अन्त्यमा)
+le prix|मूल्य
+le déjeuner|बिहानको खाना
+le dîner|दिउँसोको खाना
+le reçu|रसिद
+le poste|पद, जागिर
+un poste|पद, जागिर
+la cuisine|भान्सा
+le vol|उडान
+le retard|ढिलाइ
+la carte|नक्सा, कार्ड
+bienvenue|स्वागत छ
+se sentir|महसुस गर्नु
+se reposer|आराम गर्नु
+pis|अनि
+un char|गाडी, कार
+la ligne|लाइन, रुट
+le quai|प्लेटफर्म
+la place|सिट, ठाउँ
+arriver|आइपुग्नु
+avant|पहिले, अघि
+pendant|को बेला, … सम्म
+se retrouver|भेट्नु
+frais|ताजा
+un plat|परिकार
+servir|पस्कनु, सेवा गर्नु
+une lettre|चिठी
+louer|भाडामा लिनु
+compris|समावेश
+une panne|बिग्रने, काम नगर्ने समस्या
+une fuite|चुहावट
+marcher|चल्नु, हिँड्नु
+la glace|बरफ
+attention|होसियार!
+un comprimé|औषधिको चक्की
+une fois|एक पटक
+l'argent|पैसा
+un code|कोड, पिन नम्बर
+voler|चोर्नु
+l'expérience|अनुभव
+apprendre|सिक्नु, सिकाउनु
+ponctuel|समयमै आउने
+rappeler|फेरि फोन गर्नु
+laisser|छोड्नु
+demander|सोध्नु
+trouver|भेट्टाउनु
+un livre|किताब
+le livre|किताब
+une pomme|स्याउ
+rien|केही पनि
+la femme|श्रीमती, महिला
+la fille|छोरी, केटी
+qui ?|को
+quand ?|कहिले
+une amie|साथी (केटी)
+une application|एप
+propre|सफा
+une personne|मान्छे, व्यक्ति
+juste|भर्खर, ठीक, न्यायोचित
+une course|दौड (faire des courses = किनमेल गर्नु)
+pratique|सजिलो, काम लाग्ने
+une voie|लेन, रेलको बाटो
+conseiller|सल्लाह दिनु
+une étude|अध्ययन
+un croissant|क्रोइसाँ रोटी
+un air|हावा, अनुहारको भाव
+déposer|छोड्नु, पुर्‍याइदिनु
+récupérer|लिन जानु, फिर्ता लिनु
+une orange|सुन्तला
+local|स्थानीय
+le personnel|कर्मचारीहरू
+un rapport|प्रतिवेदन
+un moyen|उपाय, साधन
+un verre|गिलास
+une piste|बाटो, ट्र्याक
+un bassin|पोखरी
+un dossier|फाइल
+un tarif|दर, मूल्य
+une location|भाडामा लिने काम
+la natation|पौडी खेल
+une photographie|फोटोग्राफी, फोटो
+une réserve|भण्डार, आरक्षण
+une politique|नीति, राजनीति
+se promener|घुम्न जानु
+une confirmation|पुष्टि
+une émission|टिभी वा रेडियो कार्यक्रम
+sonore|आवाजको
+si|यदि
+autrement|अर्कै तरिकाले, नत्र
+un étranger|विदेशी (à l'étranger = विदेशमा)
+enceinte|गर्भवती
+désolé|माफ गर्नुहोस्
+un caractère|स्वभाव
+s'inquiéter|चिन्ता गर्नु
+un oncle|काका, मामा, ठूलोबुबा
+une tante|काकी, सानिमा, फुपू, माइजू
+se séparer|छुट्टिनु
+un aîné|जेठो सन्तान, ज्येष्ठ नागरिक
+un plafond|सिलिङ
+une poêle|फ्राइङ प्यान
+une serviette|तौलिया, न्याप्किन
+une clôture|बार
+une cour|आँगन
+couler|चुहिनु, बग्नु
+du riz|भात, चामल
+du bœuf|गाईगोरुको मासु
+une crêpe|पातलो मिठो रोटी (क्रेप)
+une addition|बिल (रेस्टुरेन्टको)
+une taille|साइज, कम्मर
+repasser|आइरन लगाउनु, फेरि आउनु
+enlever|फुकाल्नु, हटाउनु
+une étagère|र्‍याक, तख्ता
+une bouche|मुख
+doux|न्यानो (मौसम), नरम
+humide|ओसिलो
+la pêche|माछा मार्ने काम, आरु
+pousser|उम्रनु, बढ्नु, धकेल्नु
+un stade|रङ्गशाला
+un théâtre|नाट्यघर
+une correspondance|अर्को बस वा रेलमा चढ्ने (ट्रान्सफर)
+un guide|गाइड, पथप्रदर्शक
+une chute|झरना, लड्ने काम
+se dépêcher|हतार गर्नु
+le temps partiel|आंशिक समय
+une augmentation|तलब वृद्धि, वृद्धि
+une prime|बोनस
+un directeur|निर्देशक, प्रमुख
+manuel|हातले गरिने
+engager|काममा राख्नु
+un prêt|ऋण
+une promotion|विशेष छुट, बढुवा
+se plaindre|गुनासो गर्नु
+une note|अङ्क, टिपोट
+un bulletin|प्रगति पत्र, बुलेटिन
+un tableau|पाटी, चित्र, तालिका
+une souris|माउस, मुसा
+un lien|लिङ्क
+une pile|ब्याट्री
+une revue|पत्रिका (म्यागेजिन)
+une chaîne|च्यानल, सिक्री
+allonger|लम्ब्याउनु (s'allonger = पल्टिनु)
+transmettre|पठाउनु, पुर्‍याउनु
+un loisir|सोख, फुर्सदको काम
+un droit|अधिकार
+un interprète|दोभासे
+une culture|संस्कृति
+une société|समाज, कम्पनी
+une ampoule|चिम
+croire|विश्वास गर्नु
+proposer|सुझाव दिनु, प्रस्ताव गर्नु
+s'asseoir|बस्नु
+se réveiller|ब्युँझनु
+se taire|चुप लाग्नु
+lancer|फाल्नु, सुरु गर्नु
+une occasion|अवसर, मौका
+clair|स्पष्ट, हल्का (रङ)
+mou|नरम
+prêt|तयार
+un public|दर्शक, सर्वसाधारण
+une consigne|निर्देशन
+un cas|अवस्था, घटना
+ton|तिम्रो
+celui|त्यो चाहिँ
+un état|अवस्था
+un niveau|तह
+un ordre|आदेश, क्रम
+un genre|किसिम
+défendre|रक्षा गर्नु, मनाही गर्नु
+assurer|ढुक्क पार्नु, बीमा गर्नु
+présenter|चिनाउनु, प्रस्तुत गर्नु
+paraître|देखिनु, प्रकाशित हुनु
+retenir|सम्झिराख्नु, रोक्नु
+sportif|खेलकुदको
+une critique|आलोचना, समीक्षा
+une technique|तरिका, प्रविधि
+une installation|सुविधा (भवन, मैदान), जडान
+convaincre|विश्वास दिलाउनु, मनाउनु
+français|फ्रेन्च
+été|गर्मी याम
+un cousin|काका, मामा वा फुपूको छोरा
+un entretien|अन्तर्वार्ता, मर्मतसम्भार
+un bouton|टाँक, बटन
+# Phrases, and words the dictionary does not have
+être — je suis|हुनु — म हुँ
+avoir — j'ai|(आफूसँग) हुनु — मसँग छ
+aller — je vais|जानु — म जान्छु
+faire — je fais|गर्नु, बनाउनु — म गर्छु
+pouvoir — je peux|सक्नु — म सक्छु
+vouloir — je voudrais|चाहनु — म चाहन्थेँ
+devoir — je dois|गर्नैपर्नु — मैले गर्नुपर्छ
+savoir — je sais|थाहा हुनु — मलाई थाहा छ
+prendre — je prends|लिनु — म लिन्छु
+venir — je viens|आउनु — म आउँछु
+dire — je dis|भन्नु — म भन्छु
+parler — je parle|बोल्नु — म बोल्छु
+mettre — je mets|राख्नु, लगाउनु — म राख्छु
+voir — je vois|देख्नु — म देख्छु
+trouver — je trouve|भेट्टाउनु — म भेट्टाउँछु
+donner — je donne|दिनु — म दिन्छु
+partir — je pars|जानु, हिँड्नु — म हिँड्छु
+habiter — j'habite|बस्नु — म बस्छु
+travailler — je travaille|काम गर्नु — म काम गर्छु
+comprendre — je comprends|बुझ्नु — म बुझ्छु
+excusez-moi|माफ गर्नुहोस्
+l'heure (f.)|घण्टा, समय
+l'argent (m.)|पैसा
+l'adresse (f.)|ठेगाना
+le numéro de téléphone|फोन नम्बर
+l'ami / l'amie|साथी
+c'est correct|ठिकै छ
+l'épicerie (f.)|किराना पसल
+le centre commercial|किनमेल केन्द्र (मल)
+les légumes (m.)|तरकारी
+la crème glacée|आइसक्रिम
+le blé d'Inde|मकै
+les bas (m.)|मोजा
+l'emploi (m.)|जागिर, काम
+l'entrevue (f.)|जागिरको अन्तर्वार्ता
+l'employeur (m.)|काम दिने मालिक, कम्पनी
+le/la collègue|सहकर्मी
+le gérant / la gérante|म्यानेजर, प्रबन्धक
+l'horaire (m.)|समयतालिका
+à temps plein|पूरा समयको (काम)
+à temps partiel|आंशिक समयको (काम)
+le temps supplémentaire|ओभरटाइम
+l'entreprise (f.)|कम्पनी
+le client / la cliente|ग्राहक
+l'expérience (f.)|अनुभव
+le patron / la patronne|मालिक, हाकिम
+le quart de travail|कामको पालो (सिफ्ट)
+l'uniforme (m.)|पोसाक (युनिफर्म)
+l'appartement (m.)|अपार्टमेन्ट, फ्ल्याट
+le/la propriétaire|घरधनी
+le/la locataire|भाडामा बस्ने मान्छे
+l'électricité (f.)|बिजुली
+l'immeuble (m.)|भवन
+l'étage (m.)|तला
+le voisin / la voisine|छिमेकी
+meublé / meublée|फर्निचर सहितको
+à louer|भाडामा
+la clinique sans rendez-vous|समय नलिई जान मिल्ने क्लिनिक
+l'urgence (f.)|आपत्कालीन कक्ष
+le pharmacien / la pharmacienne|औषधि पसले, फार्मासिस्ट
+l'ordonnance (f.)|डाक्टरको पुर्जा
+avoir mal à…|… दुख्नु
+l'infirmier / l'infirmière|नर्स
+l'allergie (f.)|एलर्जी
+le/la dentiste|दाँतको डाक्टर
+l'autobus (m.)|बस
+l'arrêt d'autobus (m.)|बस बिसौनी
+l'aller-retour (m.)|जाने र फर्कने टिकट
+l'aéroport (m.)|विमानस्थल
+l'essence (f.)|पेट्रोल
+tourner à gauche|बायाँ मोडिनु
+le feu (de circulation)|ट्राफिक बत्ती
+l'hôtel (m.)|होटल
+les vacances (f.)|बिदा, छुट्टी
+les amis|साथीहरू
+ça va ?|कस्तो छ?
+ça va bien|मलाई सन्चै छ
+et vous ?|अनि तपाईंलाई?
+et toi ?|अनि तिमीलाई?
+merci beaucoup|धेरै धन्यवाद
+plus lentement|अलि बिस्तारै
+pouvez-vous répéter ?|फेरि भन्न सक्नुहुन्छ?
+je parle un peu français|म अलिअलि फ्रेन्च बोल्छु
+tu es|तिमी हौ
+il est|ऊ हो
+elle est|उनी हुन्
+nous sommes|हामी हौँ
+vous êtes|तपाईं हुनुहुन्छ
+ils sont|उनीहरू हुन्
+je suis fatigué|म थाकेको छु (पुरुषले भन्दा)
+je suis au Canada|म क्यानडामा छु
+les livres|किताबहरू
+les enfants|बच्चाहरू
+j'ai|मसँग छ
+tu as|तिमीसँग छ
+il a|ऊसँग छ
+elle a|उनीसँग छ
+nous avons|हामीसँग छ
+vous avez|तपाईंसँग छ
+ils ont|उनीहरूसँग छ
+j'ai trente ans|म तीस वर्षको भएँ
+j'ai faim|मलाई भोक लाग्यो
+j'ai soif|मलाई तिर्खा लाग्यो
+je m'appelle Sam|मेरो नाम साम हो
+comment vous appelez-vous ?|तपाईंको नाम के हो?
+j'habite à Toronto|म टोरन्टोमा बस्छु
+où habitez-vous ?|तपाईं कहाँ बस्नुहुन्छ?
+je viens de loin|म टाढाबाट आएको हुँ
+je suis né en mai|म मे महिनामा जन्मेको हुँ (पुरुषले भन्दा)
+je parle anglais|म अङ्ग्रेजी बोल्छु
+j'apprends le français|म फ्रेन्च सिक्दै छु
+mon frère|मेरो दाजु, मेरो भाइ
+ma sœur|मेरी दिदी, मेरी बहिनी
+mes parents|मेरा आमाबुबा
+les grands-parents|हजुरबुबा र हजुरआमा
+je travaille|म काम गर्छु
+un employé / une employée|कर्मचारी
+le premier mai|मे १ गते
+vingt et un|एक्काइस
+deux cents|दुई सय
+quelle heure est-il ?|कति बज्यो?
+il est une heure|एक बज्यो
+il est huit heures|आठ बज्यो
+huit heures et demie|साढे आठ बजे
+neuf heures et quart|सवा नौ बजे
+quinze heures|दिउँसो तीन बजे
+dix-neuf heures trente|बेलुका साढे सात बजे
+des légumes|तरकारी
+des œufs|अण्डा
+de l'eau|पानी
+je voudrais un café|मलाई एउटा कफी दिनुहोस् न
+combien ça coûte ?|यसको कति पर्छ?
+c'est combien ?|कति हो?
+cinq dollars|पाँच डलर
+l'addition, s'il vous plaît|बिल दिनुहोस् न
+par carte|कार्डबाट
+en argent comptant|नगदमा
+c'est tout|त्यति नै
+c'est cher|यो महँगो छ
+blanc / blanche|सेतो
+noir / noire|कालो
+bleu / bleue|निलो
+vert / verte|हरियो
+grand / grande|ठूलो, अग्लो
+petit / petite|सानो
+nouveau / nouvelle|नयाँ
+une voiture rouge|रातो गाडी
+au marché|बजारमा
+à la banque|बैंकमा
+où est la gare ?|रेल स्टेसन कहाँ छ?
+près d'ici|यहाँ नजिकै
+je parle|म बोल्छु
+vous parlez|तपाईं बोल्नुहुन्छ
+j'aime le café|मलाई कफी मन पर्छ
+nous mangeons|हामी खान्छौँ
+je ne parle pas|म बोल्दिनँ
+je n'aime pas|मलाई मन पर्दैन
+ce n'est pas loin|टाढा छैन
+je ne travaille pas demain|म भोलि काम गर्दिनँ
+je n'ai pas de voiture|मसँग गाडी छैन
+il n'y a pas de problème|कुनै समस्या छैन
+quel jour ?|कुन दिन?
+est-ce que vous parlez anglais ?|तपाईं अङ्ग्रेजी बोल्नुहुन्छ?
+qu'est-ce que c'est ?|यो के हो?
+je vais|म जान्छु, म जाँदै छु
+tu vas|तिमी जान्छौ
+il va|ऊ जान्छ
+nous allons|हामी जान्छौँ
+vous allez|तपाईं जानुहुन्छ
+ils vont|उनीहरू जान्छन्
+je vais au travail|म काममा जाँदै छु
+je vais manger|म खान लागेको छु
+on y va !|जाऔँ!
+en autobus|बसमा
+en voiture|गाडीमा
+le lit|खाट, ओछ्यान
+il fait beau|मौसम राम्रो छ
+il fait froid|जाडो छ
+il fait chaud|गर्मी छ
+il pleut|पानी परिरहेको छ
+il neige|हिउँ परिरहेको छ
+il vente|हावा चलिरहेको छ
+quel temps fait-il ?|मौसम कस्तो छ?
+moins dix|माइनस दस
+j'ai mal à la tête|मेरो टाउको दुख्यो
+j'ai mal au dos|मेरो ढाड दुख्यो
+je suis malade|म बिरामी छु
+j'ai besoin d'aide|मलाई मद्दत चाहिन्छ
+des bottes|बुट जुत्ता
+des gants|पन्जा
+des souliers|जुत्ता
+ce manteau|यो कोट
+cette chemise|यो कमिज
+en solde|छुटमा
+trop grand|धेरै ठूलो
+à cause de|ले गर्दा, का कारण
+les légumes|तरकारी
+les fruits|फलफूल
+moins cher|अझ सस्तो
+une pièce d'identité|परिचयपत्र
+chauffé|तताइएको, तताउने खर्च समावेश
+des mitaines|औँला नछुट्टिएको पन्जा
+par jour|प्रतिदिन
+pendant une semaine|एक हप्तासम्म
+chercher du travail|काम खोज्नु
+organisé|व्यवस्थित
+d'abord|सुरुमा, पहिला
+la semaine dernière|गएको हप्ता
+en ligne|अनलाइन
+les déchets|फोहोर
+je pense que|मलाई लाग्छ कि
+à mon avis|मेरो विचारमा
+être d'accord|सहमत हुनु
+par exemple|उदाहरणका लागि
+lors de|को बेला, को क्रममा
+un micro-ondes|माइक्रोवेभ
+de l'huile|तेल
+un jour ouvrable|काम हुने दिन (सोमदेखि शुक्र)
+les impôts|कर (आयकर)
+au-delà de|भन्दा पर, भन्दा बढी
+c'est pourquoi|त्यसैकारण
+même si|भए पनि, तापनि
+en effet|साँच्चै, हो
+au contraire|उल्टो, त्यसको विपरीत
+grâce à|को कारणले (राम्रो कुरा), को मद्दतले
+à part|बाहेक
+afin de|का लागि, गर्नलाई
+en revanche|अर्कोतिर भने
+de plus|त्यसमाथि
+tandis que|जबकि
+selon moi|मेरो विचारमा
+quant à|को कुरा गर्दा
+tant que|जबसम्म
+autour de|को वरिपरि
+au milieu de|को बीचमा
+au bout de|को अन्त्यमा, को छेउमा
+au fond de|को भित्री भागमा, को पिँधमा
+en haut|माथि
+nulle part|कहीँ पनि
+tout à coup|अचानक
+épuisé|धेरै थाकेको, बिकेर सकिएको
+en forme|तन्दुरुस्त
+avoir honte|लाज लाग्नु
+faire connaissance|चिनजान गर्नु
+emménager|नयाँ घरमा सर्नु
+cru|काँचो
+une pointure|जुत्ताको साइज
+une cabine d'essayage|लुगा लगाएर हेर्ने कोठा
+le bois|काठ, जङ्गल
+une ferme|खेत र गोठ भएको फार्म
+une érablière|मेपल रूखको बगान
+un feu de circulation|ट्राफिक बत्ती
+un passage piéton|बाटो काट्ने ठाउँ (जेब्रा क्रसिङ)
+une auberge|सानो होटल, लज
+une carte routière|सडकको नक्सा
+une découverte|नयाँ खोज
+un hébergement|बस्ने ठाउँ
+un quart de travail|कामको पालो (सिफ्ट)
+un travail d'équipe|मिलेर गर्ने काम
+un informaticien|कम्प्युटर विशेषज्ञ
+gagner sa vie|कमाएर खानु
+les taxes|मूल्यमा थपिने कर
+coûter les yeux de la tête|एकदमै महँगो पर्नु
+bon marché|सस्तो
+tout neuf|एकदम नयाँ
+une file d'attente|लाइन (पालो कुर्ने)
+les mathématiques|गणित
+deviner|अड्कल काट्नु
+faire semblant|नाटक गर्नु, बहाना बनाउनु
+les nouvelles|समाचार
+assister à|(कार्यक्रममा) उपस्थित हुनु
+collectionner|सङ्कलन गर्नु
+une aide financière|आर्थिक सहयोग
+une langue maternelle|मातृभाषा
+se sentir chez soi|आफ्नै घर जस्तो लाग्नु
+appartenir à|को हुनु, को स्वामित्वमा हुनु
+le réchauffement|तातो बढ्ने क्रम
+en danger|खतरामा
+l'énergie solaire|सौर्य ऊर्जा
+nier|होइन भन्नु, अस्वीकार गर्नु
+un point de vue|दृष्टिकोण
+inutile de|गरिरहनु पर्दैन
+d'après|अनुसार
+croiser|बाटोमा भेट्नु
+ressembler à|जस्तै देखिनु
+se moquer de|गिल्ला गर्नु
+s'habituer à|बानी पर्नु
+renoncer à|छोड्नु, त्याग्नु
+permettre de|सम्भव बनाउनु
+s'occuper de|हेरचाह गर्नु, सम्हाल्नु
+prendre soin de|ख्याल राख्नु
+quelques-uns|केही, दुई-चार जना
+une part|भाग, टुक्रा
+plein de|धेरै, भरिएको
+une portion|एक जनाको भाग
+à peu près|लगभग
+obligé|गर्नैपर्ने, बाध्य
+une panne d'électricité|बिजुली जाने समस्या
+une fuite d'eau|पानी चुहिने समस्या
+un avertissement|चेतावनी
+arriver à|गर्न सक्नु, सफल हुनु
+une infraction|नियम उल्लङ्घन
+hors de|को बाहिर
+auprès de|सँग, कहाँ (व्यक्ति वा कार्यालय)
+contrairement à|भन्दा फरक, को विपरीत
+se méfier de|होसियार हुनु, विश्वास नगर्नु
+s'intéresser à|चासो राख्नु

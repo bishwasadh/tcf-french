@@ -8,6 +8,7 @@ import { C } from './content.js';
 import { speak, stop, norm } from './speech.js';
 import { $, esc, render, toast, shuffle, pick, onLeave, block } from './ui.js';
 import { speedHtml } from './say.js';
+import { TIMES } from './verbforms.js';
 
 // ---------- French numbers in words (0–9999), for the number drill ----------
 const U = ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix', 'onze', 'douze', 'treize', 'quatorze', 'quinze', 'seize', 'dix-sept', 'dix-huit', 'dix-neuf'];
@@ -81,8 +82,10 @@ function genderRound() {
       reveal: `<b lang="fr">${n.g === 'm' ? 'un' : 'une'} ${esc(n.noun)}</b> · <span lang="fr">${esc(art)}${art.endsWith("'") ? '' : ' '}${esc(n.noun)}</span>${n.rule ? `<div class="small muted">${esc(n.rule)}</div>` : ''}` };
   });
 }
-const TENSES = { present: 'présent', passe_compose: 'passé composé', futur_proche: 'futur proche', conditionnel: 'conditionnel' };
-const VT = { present: 'teal', passe_compose: 'sand', futur_proche: 'leaf', conditionnel: 'pink' };
+const TENSES = { present: 'présent', passe_compose: 'passé composé', futur_proche: 'futur proche', conditionnel: 'conditionnel', imparfait: 'imparfait', futur: 'futur simple' };
+const VT = { present: 'teal', passe_compose: 'sand', futur_proche: 'leaf', conditionnel: 'pink', imparfait: 'blue', futur: 'sun' };
+// The verbs asked here: the ones practised on the verb pages (verbs.js), and always the first ones. "All" asks four times, and every other time that was practised.
+const EARLY = new Set('prendre venir dire mettre voir partir comprendre'.split(' ')), met = (v, t) => state.zero[`vb-${v.id}-${t}`];
 const PRON = ['je', 'tu', 'il / elle', 'nous', 'vous', 'ils / elles'];
 // "il est allé / elle est allée", "nous sommes allé(e)s" → every accepted spelling
 const expand = f => { const m = f.match(/\(([^)]*)\)/); if (!m) return [f]; return [...expand(f.replace(m[0], '')), ...expand(f.replace(m[0], m[1]))]; };
@@ -90,16 +93,18 @@ const alts = form => form.split(/\s+\/\s+/).flatMap(f => expand(f.replace(/\s+\(
 const exactStrip = s => s.trim().toLowerCase().replace(/’/g, "'").replace(/^(je |j'|tu |il\/elle |il |elle |on |nous |vous |ils\/elles |ils |elles )/, '');
 const stripPron = s => norm(s).replace(/^(je|j|tu|il elle|il|elle|on|nous|vous|ils elles|ils|elles) /, '');
 function verbRound(tense) {
-  const V = C.v2.verbs?.verbs || [];
-  if (!V.length) return [];
-  return Array.from({ length: ROUND }, () => {
-    const v = pick(V), t = tense && tense !== 'all' ? tense : pick(Object.keys(TENSES)), p = rnd(0, 5);
+  const all = C.v2.verbs?.verbs || []; if (!all.length) return [];
+  const V = all.filter(v => ['big', 'can', 'er'].includes(v.g) || EARLY.has(v.id) || TIMES.some(([t]) => met(v, t))), T = v => Object.keys(TENSES).filter((t, k) => k < 4 || met(v, t));
+  // Two of the ten are forms that went wrong before.
+  const back = shuffle(V.flatMap(v => T(v).filter(t => wrongW(`v:${v.id}:${t}`) && (!tense || tense === 'all' || t === tense)).map(t => [v, t]))).slice(0, 2);
+  return Array.from({ length: ROUND }, (_, k) => {
+    const [v, t] = back[k - 4] || (x => [x, tense && tense !== 'all' ? tense : pick(T(x))])(pick(V)), p = rnd(0, 5);
     const form = v[t][p];
     return { key: `v:${v.id}:${t}`, title: 'Put the verb in the right form', who: ['p1', 'p4', 'p7', 'p8', 'p5', 'p3'][p], tint: VT[t], prompt: `<small>${esc(TENSES[t])}</small><div class="zword" lang="fr">${esc(PRON[p])} · ${esc(v.inf)}</div><p>${esc(v.en)}</p>`, tell: true,
       hint: 'With or without the pronoun',
       ok: x => alts(form).some(f => stripPron(x) === stripPron(f) || norm(x) === norm(f)),
       exact: x => alts(form).some(f => exactStrip(x) === exactStrip(f)),
-      say: form, reveal: `<b lang="fr">${esc(form)}</b>${v.note ? `<div class="small muted">${esc(v.note)}</div>` : ''}` };
+      say: form, reveal: `<b lang="fr">${esc(form)}</b>${v.note ? `<div class="small muted">${esc(v.note)}</div>` : ''}<div class="small"><a href="#/verb/${v.id}/${t}">See the six forms</a></div>` };
   });
 }
 function soundsRound() {
@@ -146,7 +151,7 @@ function mixRound() {
 export const DRILLS = {
   mix: { short: 'Mixed grammar', name: 'Mixed grammar, from the lessons you did', ico: '🧩', make: mixRound, need: 'grammar' },
   gender: { short: 'Gender', name: 'le or la? (gender)', ico: '⚥', make: genderRound, need: 'gender' },
-  verbs: { short: 'Verbs', name: 'Verbs · 4 tenses', ico: '🔤', make: verbRound, need: 'verbs' },
+  verbs: { short: 'Verbs', name: 'Mixed verbs', ico: '🔤', make: verbRound, need: 'verbs' },
   numbers: { short: 'Numbers', name: 'Numbers: prices, times, dates, phones', ico: '🔢', make: numbersRound },
   sounds: { short: 'Hard sounds', name: 'Hard sounds (u/ou, an/on/in…)', ico: '👂', make: soundsRound, need: 'sounds' },
   linking: { short: 'Linking words', name: 'Linking words', ico: '🔗', make: linkingRound, need: 'linking' },

@@ -14,5 +14,5 @@ export const waysIn = said => WAYS.filter(([, rx]) => said.some(s => rx.test(s.t
 // Tu or vous? Everybody in a talk says one of the two all the time (tools/tests/fast/talks.mjs checks it), so that is what the learner should say too. The examiner listens for it.
 // The Québec question word -tu ("C'est-tu loin ?") is not the pronoun. "Vous" to a friend can also mean several people, so talks.js says that one more softly.
 const TU = /(?<![\p{L}-])(?:tu|toi|te|ton|ta|tes)(?!\p{L})|(?<=\p{L}-)(?:tu|toi)(?!\p{L})|(?<![\p{L}-])t['’](?=\p{L})/iu, VOUS = /(?<!\p{L})(?:vous|votre|vos)(?!\p{L})/iu, QC = /(?<!\p{L})(?:c['’]est|y a|(?:ça|il|elle|on) \p{L}+)-tu(?!\p{L})/giu;
-export const saysTu = s => TU.test(s.replace(QC, ' ')), saysVous = s => VOUS.test(s);
+export const saysTu = s => TU.test(s.replace(QC, ' ')), saysVous = s => VOUS.test(s.replace(/rendez[- ]vous/giu, ' '));
 export const manner = t => { const L = [...t.lines.map(l => l[1]), ...t.goals.map(g => g.q)]; return L.filter(saysTu).length > L.filter(saysVous).length ? 'tu' : 'vous'; };

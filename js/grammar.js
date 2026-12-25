@@ -8,7 +8,7 @@ import { pronHtml, speedHtml, barSpeed, wordByWord, wireWords } from './say.js';
 import { ding, hush } from './ding.js';
 import { finishHtml } from './road.js';
 import { icon } from './icons.js';
-import { voiceMsg, fin, stopPic, mark } from './social.js';
+import { voiceMsg, fin, stopPic, art, mark } from './social.js';
 import { layWords } from './motion.js';
 import { stopPicture } from './art.js';
 
@@ -39,7 +39,7 @@ export function screenGrammar() {
   const t = L.find(x => !state.grammar[x.id]) || todaysLesson(); const G = state.grammar;
   const row = x => { const g = G[x.id]; return `<li data-k="grammar"><a class="zrow" href="#/lesson/${esc(x.id)}">${stopPic({ kind: 'grammar', id: x.id }, mark(g))}<span class="grow">${L.indexOf(x) + 1}. ${esc(x.title_en)}${g ? `<span class="small muted sub">${g.right} of ${g.of} right</span>` : ''}</span></a></li>`; };
   render('Grammar', `<section class="now">${stopPic({ kind: 'grammar', id: t.id })}<p>${G[t.id] ? 'Good to repeat' : 'Next lesson'}</p><h2>${esc(t.title_en)}</h2><a class="btn go" href="#/lesson/${esc(t.id)}">Start, about 6 min</a></section>
-    <ul class="rows list"><li data-k="grammar"><a class="zrow" href="#/drill/mix">${stopPic({ kind: 'mix' }, '')}<span class="grow">Mixed questions<span class="small muted sub">Ten from the lessons you did, 3 minutes</span></span></a></li></ul>
+    <ul class="rows list"><li data-k="grammar"><a class="zrow" href="#/drill/mix">${stopPic({ kind: 'mix' }, '')}<span class="grow">Mixed questions<span class="small muted sub">Ten from the lessons you did, 3 minutes</span></span></a></li><li data-k="grammar"><a class="zrow" href="#/verbs">${art('blocks', 'sun')}<span class="grow">Verbs<span class="small muted sub">All forms of the 65 you need most, one at a time</span></span></a></li></ul>
     ${[...new Set(L.map(x => x.part))].map(p => { const M = L.filter(x => x.part === p); return `<section class="group"><h3>${esc(p)} <span class="small muted">${M.filter(x => G[x.id]).length} of ${M.length}</span></h3><ul class="rows list">${M.map(row).join('')}</ul></section>`; }).join('')}`, { back: '#/practice', tab: 'practice' });
 }
 

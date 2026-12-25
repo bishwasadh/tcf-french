@@ -2,6 +2,33 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.53.0 (2026-12-25): the verbs you need most
+- **Verbs** (`#/verbs`, on the Grammar page, in the Library and in the search): 65 verbs in 10 groups, each in seven times (Now, Past, Used to, Going to, Will, Would, After que). A page shows one time: the six forms with their sound, the changing part in colour, which forms sound the same, how the time is made, and one sentence. Then eight short questions, first to choose, then to type. Before this the drill "Verbs" asked for typed forms that no page showed, and only of 20 verbs.
+- `js/verbs.js` (pages and questions), `js/verbforms.js` (all forms from the stems), source `tools/verbs-src.txt` with 455 sentences, tool `python3 tools/build_verbs.py`. `data/v2/verbs.json` is small and loaded at the start; the sentences and 889 new sound lines are in `verb-lines.json`, which is read when a verb is opened. Progress is in `state.zero` under `vb-<verb>-<time>`.
+- The drill (now "Mixed verbs") also has imparfait and futur simple, asks the verbs that were practised, brings back what went wrong and links to the six forms. Its old 20 verbs and their forms are the same. The dictionary page of a verb links to all its forms, and typing a form in the search (*voudrais*) finds its verb.
+- **Second reading of listening.** All 336 practice questions and the listening and reading parts of mock tests 1 to 4 (312) were read again by eye: every answer key is right. Four written lines were clumsy and are better now: the question of `L2-024`, a choice in `L4-036` ("des frais"), two choices in `L6-022` that did not fit the question, a choice in `M4-L-022`. No spoken line was changed, so `kept.mjs` names `L2-024` as gone and new.
+- The example on a word card stands straight under the word. "nous habitions" had the sound of a noun in its sound line; repaired.
+- Tests: `verbs.mjs` is new. The French and the Nepali were written by AI and not checked by a teacher.
+
+## v5.52.0 (2026-12-25): the meaning in Nepali too
+- **Nepali beside English.** Lessons, word cards, sets of new words, the Feed and the list of all words show the meaning in Nepali under the English one (`neHtml` in js/say.js, `data/v2/nepali.json`, 2,076 cards). It is never inside a question, so nothing gets easier to guess. Profile > Learning > "Meanings of words in" turns it off (`state.settings.mean`).
+- The meanings come from `tools/nepali-cards-src.txt` (510 cards: phrases, and words where the card means one thing only, *le vol* = flight) and else from the dictionary. After a change in lessons, word lists or dictionary run `python3 tools/build_nepali.py`; the test `nepali.mjs` says when a card has none.
+- **Dictionary finished.** All 6,900 rarer words are written now: Nepali for all but 88 (names and rude words mostly), and a right English meaning for about 2,900.
+- The Nepali was written by AI and not checked by a person.
+
+## v5.51.0 (2026-12-25): a new word is shown before it is asked, and a day that fits your time
+- **Word cards teach first.** After the beginner course a card with a word that was never met asked for its meaning at once. Now a new word is shown with its picture, sound, meaning and example ("Got it"), and asked three cards later: four new words, then their questions, then the next four. Words from a lesson that was done are asked at once, as before. Nothing is saved before the first answer (`first`, `seen` in `screenWords`, js/app.js).
+- **The plan of the day fits the time.** On a weekday the full plan listed about three hours, for a learner with two. The minutes were from the first version of the app and too high for the new sets (a listening set was "35 min" and takes 10). Now they are real, and `fitDay` (js/dayplan.js, new) keeps what fits; the rest stands under "If you have more time" and counts like any other. What was not done for the longest time comes first, so every part of the exam comes back within a few days, also with one hour a day. Profile > Learning has "Time for French each day": 30 minutes to 3 hours, 2 hours if nothing is chosen (`state.settings.dayMin`). The weekly mock tests are never left out.
+- **Ask and get answers** (speaking task 2) is in the plan now, one talk a day; it was the only exam task that never came up.
+- Dictionary: 850 more of the rarer words have Nepali and a right English meaning (4,150 of 6,900).
+- Test `dayplan.mjs`. The beginner course, the lessons and saved progress were not changed.
+
+## v5.50.0 (2026-12-25): better meanings in the dictionary, three small repairs
+- **Dictionary.** Of the 6,900 rarer words, which come from Wiktionary, the 3,300 most common now have a Nepali meaning (they had none), and about 1,480 a new English one, because Wiktionary often names a rare meaning first: *gendarme* was "firebug", *fiancée* "a large yellow underwing", *usure* "usury", *abonné* "plagued". Very rude words say so. Source `tools/rare-src.txt`, tool `tools/dict_rare.py` (no sound engine needed), test `dictionary.mjs`. The page of a word says whether its meaning is from Wiktionary or written by AI. No person has checked them yet. No word was taken out.
+- **Ask and get answers:** "rendez-vous" no longer counts as saying *vous*; at the end of a talk the page stays at the goodbye instead of jumping to the top.
+- **Keys:** in a mock test the left arrow does nothing any more; only the numbers work there.
+- No lesson, page or saved progress was changed.
+
 ## v5.49.0 (2026-12-25): one sound repaired
 - The man's long "i" (lesson 1) could be heard as u, so it is out. The real person says it until a clearer one is made.
 - `tools/check.py` now also checks that every clip in `voices.json` is there.

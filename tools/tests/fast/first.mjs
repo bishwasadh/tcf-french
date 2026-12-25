@@ -5,7 +5,7 @@ const flag = { 'tcf-french-hello': '1' };
 
 let p = await boot({});
 ok(p.$('#hiGo') && p.$('.hellopic svg') && !p.$('.post'), 'a new device starts with the hello page, with a picture'); p.click('#hiHear'); await p.wait(10);
-ok(p.W.__p.some(x => /voice\//.test(x[0])), 'bonjour plays with our own clip'); p.click('#hiGo'); await p.wait(40);
+ok(p.W.__p.some(x => /voice\//.test(x[0])), 'bonjour plays with our own clip'); p.click('#hiGo'); await p.wait(40); await p.until('.onetip').catch(() => 0);
 ok(p.$('.onetip'), 'lesson 1 opens with a tip, not with a question');
 let seen = '', heard = false, asked = 0;
 for (let i = 0; i < 300 && !p.$('.fin'); i++) {

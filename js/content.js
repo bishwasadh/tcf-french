@@ -1,5 +1,6 @@
 // Loads all study content listed in data/manifest.json.
 // New content batches are added by dropping new files into data/ and listing them in the manifest.
+import { fill } from './verbforms.js';
 import { setClips, setVoiceSets, setHuman, setExamVoices } from './speech.js';
 export const C = { words: [], packs: [], listening: [], reading: [], mocks: [], placement: null, speaking: null, writing: null, byId: {}, v2: {} };
 
@@ -40,6 +41,7 @@ async function loadV2(list) {
   const names = Object.keys(list);
   const res = await Promise.allSettled(names.map(n => get(list[n])));
   names.forEach((n, i) => { C.v2[n] = res[i].status === 'fulfilled' ? res[i].value : null; });
+  try { (C.v2.verbs?.verbs || []).forEach(fill); } catch { C.v2.verbs = null; }      // the forms of every verb, from its stems
   // Glossary: also index the 175 word cards themselves, so tapping a card word always works.
   // English help for practice questions (v2.1): data/v2/en-practice.json → item.en
   for (const [id, e] of Object.entries(C.v2['en-practice']?.items || {})) if (C.byId[id]) C.byId[id].en = e;
