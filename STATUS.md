@@ -1,5 +1,12 @@
 # TCF French — status (Dec 21, 2026)
 
+## v5.9.0 (2026-12-25): everyday lessons after the beginner course
+- 25 lessons, A2 to B1, in five parts (town, home, health and services, work, talking about the world). Topics follow levels 2 to 6 of Québec's own French course. Each: tips, 9 words, 3 sentences, a conversation (sound first, words after the questions), a short text, 4 questions, and links to the grammar lessons that go with it.
+- Source `tools/middle-src.txt`, then `tools/build_middle.py` (makes `data/v2/middle.json`), `tools/voices/exam_cast.py`, `tools/build_phon.py`. Code: `js/middle.js`, and the step player in `js/zero.js`, which both courses share. Address `#/middle`.
+- Progress is in `state.zero` under m01 to m25. `zeroLessons()`, `stage()` and the lights only count the beginner course. The words become cards (pack `middle`). After the beginner course today's plan starts with one everyday lesson a day.
+- Conversations and texts play through `playLines()` with ids like `m01-talk`, so clips in `exam-voices.json` are used as soon as they exist. Until then: the device voice.
+- Test: `tools/tests/middle.py`. No French teacher has checked these lessons.
+
 ## v5.8.0 (2026-12-25): clearer lesson sounds
 - Some word clips held the wrong word (the man said "petite" for "aimer"): `make_clips.py` cut slow lists apart and checked the whole list. `tools/voices/check.py` now compares every short clip, sound by sound, with all short words. `redo.py` + `voice-redo.yml` (branch `clear-sounds`, starts when `redo.txt` changes) make new takes, `pack_redo.py` puts the better ones in. 331 clips replaced. Clips that stayed wrong are out; the other person's clip is used then.
 - `finish.py` is the last step for every clip: the woman gets back the 2 to 4 kHz range her reference lacks, both are a little louder and start after a short silence. Run it once per clip only (`voices.json` has `finished`).

@@ -11,6 +11,7 @@ import { zeroLessons, fromZero, stage } from './path.js';
 import { lessonDone, roundsOf } from './learn.js';
 import { leftHalfway } from './zero.js';
 import { trickyDone } from './tricky.js';
+import { middleLessons, middleParts } from './middle.js';
 
 export const DAY = 3;                                     // stops that make a full day
 const KIND = { lesson: ['letters', 'Lesson, about 8 min'], words: ['cards', 'Your words, about 5 min'], build: ['pieces', 'Build sentences, 6 min'], scene: ['talk', 'A real scene, 6 min'], text: ['pen', 'Your own text, 5 min'], pairs: ['ear', 'Hear the difference, 3 min'], chart: ['sound', 'Hear a letter, tap it, 4 min'], tricky: ['loop', 'Daily drill, about 2 min'] };
@@ -212,7 +213,7 @@ export function screenWholeRoad() {
     return `<section class="line-map u${n + 1}"><h3><i>${n + 1}</i>${esc(u)}<span class="muted">${M.filter(s => s.done).length} of ${M.length}</span></h3><ol>${M.map(s => { const nx = s === next, lesson = s.kind === 'lesson', d = lesson && state.zero[s.id]; const t = s.open ? 'a' : 'div';
       return `<li class="${s.done ? 'ok' : nx ? 'nx' : ''} ${lesson ? '' : 'mini'}"><${t} ${s.open ? `href="${s.href}"` : ''} ${nx ? 'aria-current="step"' : ''}><span class="stn"></span><span class="grow">${nx ? `<span class="small">Next stop</span><b>${esc(s.title)}</b>` : esc(s.title)}</span>${d ? `<span class="small muted">${d.right} of ${d.of}</span>` : lesson ? '' : `<span class="small muted kindof">${icon(KIND[s.kind][0])}${KIND[s.kind][1].split(',')[0]}</span>`}</${t}></li>`; }).join('')}</ol></section>`; };
   const st = stage();
-  render('The whole road', `<section class="lead"><h2>${next ? `${L.filter(l => state.zero[l.id]).length} of ${L.length} lessons done` : 'You finished the course'}</h2></section>${units.map(part).join('')}
-    <section class="line-map u5"><h3><i>${units.length + 1}</i>The exam</h3><ol><li class="${st > 1 ? 'ok' : st === 1 ? 'nx' : ''}"><a href="#/road"><span class="stn"></span><span class="grow">First real practice</span></a></li><li class="${st > 1 ? 'nx' : ''}"><a href="#/road"><span class="stn"></span><span class="grow">Full training and mock tests</span></a></li></ol></section>`, { back: '#/today', tab: 'today' });
+  render('The whole road', `<section class="lead"><h2>${next ? `${L.filter(l => state.zero[l.id]).length} of ${L.length} lessons done` : 'You finished the course'}</h2></section>${units.map(part).join('')}${middleParts(units.length + 1)}
+    <section class="line-map u5"><h3><i>${units.length + 1 + new Set(middleLessons().map(l => l.unit)).size}</i>The exam</h3><ol><li class="${st > 1 ? 'ok' : st === 1 ? 'nx' : ''}"><a href="#/road"><span class="stn"></span><span class="grow">First real practice</span></a></li><li class="${st > 1 ? 'nx' : ''}"><a href="#/road"><span class="stn"></span><span class="grow">Full training and mock tests</span></a></li></ol></section>`, { back: '#/today', tab: 'today' });
   if (all.some(s => s.done)) document.querySelector('.line-map .nx')?.scrollIntoView({ block: 'center' });
 }
