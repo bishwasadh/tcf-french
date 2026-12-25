@@ -2,6 +2,14 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.37.0 (2026-12-25): quick rounds, word pages and settings in the new look, 130 more words with a picture
+- **Quick rounds** (le or la, verbs, numbers, hard sounds, linking words) look like the rest of the app now: a picture or a person who asks, a line that fills with each question, big buttons, and a last page with a ring for the score. The sound button of verbs and gaps is called "Hear the answer", because it says it.
+- **Pictures of words:** 205 of the 252 nouns of "le or la?" have a picture (76 before), 28 of them newly drawn: suitcase, basket, giraffe, wall, cake and others. The same pictures show on the dictionary's word pages, on word cards and on the alphabet page. `wordArt` finds "la voiture" and "voiture" through "une voiture"; `le livre` and `la livre` stay apart; `TWO` holds words with a second meaning (pêche).
+- **Word pages** show the picture of the word and the pictures of its lessons.
+- **Shadowing, One minute a day, Tricky letters:** picture on top, a round record button, steps to tick, a line that grows with the minutes.
+- **Profile:** settings are short lines in three groups (Learning, Look, Sound). Nothing was taken out. Tick boxes have the app's own look.
+- New test: `tools/tests/fast/rounds.mjs` goes through all five rounds to the last page. It found a crash that was only in the new last page, before release.
+
 ## v5.35.0 (2026-12-25): talk about yourself, speaking task 1
 - **Why:** the speaking exam starts with about two minutes of questions about the learner, without time to prepare. The questions are easy to guess, so the answers can be ready. The app had one model text and 15 phrases for it, and nothing that led from a first sentence to an own answer.
 - **"Talk about yourself"** (`js/about.js`, `#/about`): 12 topics (who you are, family, work and studies, food, a normal day, learning French, free time, where you live, life in Canada, last weekend, a trip, plans). One topic, about 10 minutes: three ways the examiner may ask, two questions by ear ("What does the examiner want to know?"), six sentences and one longer one where the learner taps what is true, the whole answer to hear and change, the same sentences without reading, then the examiner asks, with two questions that often follow.

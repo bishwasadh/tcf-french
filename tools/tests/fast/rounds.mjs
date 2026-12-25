@@ -17,6 +17,7 @@ for (const kind of ['gender', 'verbs', 'verbs/present', 'numbers', 'sounds', 'li
     else p.click('[data-ch]');
     if ($('.goodnote.dans')) right++; else if (!$('.note.dans')) b.push('no answer shown');
     if ($('#ans') ? !$('#ans').disabled : $$('.choice.right').length !== 1) b.push('the right one is not shown');
+    if (kind === 'linking' && /Fill/.test($('h2.zq').textContent) && ($('.says').textContent.includes('__') || flat($('.says .filled').textContent) !== flat($('.choice.right span').textContent))) b.push('the gap is not filled');
     p.click('#next'); await p.wait(2);
   }
   ok(!b.length && n === 10 && $('.fin .finring') && $('#again'), kind + ', ten questions', [...new Set(b)].join(', ') + ' n=' + n);
