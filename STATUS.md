@@ -2,6 +2,11 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.24.0 (2026-12-25): more own voices
+- 463 of 500 listening questions now play our own clips (were 441). The other 37 stay with the device voice as a whole.
+- 282 new clips for the words and sentences of the everyday lessons, woman and man. `tools/voices/lesson_voices.py` adds them to `data/v2/voices.json`; the files stay in `data/voice/exam`, so the names there start with `../exam/`. Words up to 13 letters also passed the sound-by-sound check of `check.py`; 8 did not and are being made again.
+- Still to make: about 610 lines (last exam lines, story, talks, rest of the everyday lessons).
+
 ## v5.23.0 (2026-12-25): real feedback on writing and speaking
 The owner agreed to this: record an answer, see which words were wrong and a rough level; type an answer, see the grammar mistakes, a better version and a rough level.
 - Everything is free, with no key and no account. Rule: never a made-up score. Where a level has no real basis, none is shown.
