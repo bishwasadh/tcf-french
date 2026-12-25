@@ -91,8 +91,8 @@ const who = () => (state.settings.teacher === 'm' ? 'm' : 'w');
 const urlOf = t => { const h = human(); for (const k of [who(), 'w']) if (h[k]?.files[t]) return h[k].dir + h[k].files[t]; return C.v2.lingualibre?.audio?.[t]?.url || null; };   // exact words only: "l'eau" must not play "eau"
 // Sounds spoken long by the woman's or the man's computer voice ("~~é" in voices.json), because the real recordings of a single sound last a third of a second.
 // A new long clip is used as soon as it is in voices.json. Only these files are passed over, so a remade clip (new file name) takes its place by itself:
-// ku, woman and man, and the man's i: a second recogniser heard another vowel; ji, and the woman's gé, ache, erre: not longer than the real person.
-const SKIP = ['8841fba0d5', 'adc9a45620', '4447b60f6b', '4898204b70', 'e2daeb78ba', '22716af130', '399157f26c', '09f22ab3c6'];
+// the woman's è, o, on, oi, gé, ache and erre last no longer than the real person saying the same, so the real person is better.
+const SKIP = ['8fc3b89bfa', '23515b1ada', 'a6795a3e25', 'be9568ee83', '22716af130', 'bf64f552d9', '6662e4c898'];
 const longKey = t => ({ '+ay': 'é', '+in': 'hein' }[t] || t.replace('+', ''));
 export const longOf = t => { const v = C.v2.voices?.[who()], f = v?.files['~~' + longKey(t)]; return f && !SKIP.includes(f.replace('.mp3', '')) ? v.dir + f : null; };
 const isHuman = t => !!urlOf(t);

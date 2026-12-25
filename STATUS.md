@@ -2,6 +2,9 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.78.0 (2026-12-25): the longer sound wins
+Vowel chart and tricky-letters drill: the list of clips passed over (`SKIP` in `js/charts.js`) follows the new single sounds of 5.77.0. The woman's ou, i and u and the man's o, J and é are the long clips; seven of the woman's clips are no longer than the real person, so the real person says those.
+
 ## v5.77.0 (2026-12-25): the single sounds, checked sound by sound
 - New check, `heard()` in `tools/voices/clearer.py`: it writes down the single sounds of a clip without guessing the word. With it every single sound was checked again. It found clips that other checks had passed: the man's short "ou" was o, his "o" was empty, the woman's "hein" ended in m, both long "ku" were ki and ke. All of them are replaced or out.
 - New long sounds: woman ou, i, u, o, on, è, oi, ache, erre; man o, on, hein, è, gé, ji, erre. Every `~~` clip now gives the right sound in this check. Lesson 1: the woman's "an" is said by the man until she has a clear one.
