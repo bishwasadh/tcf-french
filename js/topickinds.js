@@ -28,7 +28,7 @@ export function byKind(task) {
   return out;
 }
 const lines = (k, put) => `<ul class="list ksay">${k.say.map(([f, e]) => `<li class="spread"><span><span lang="fr" class="tapfr">${esc(f)}</span><div class="small muted">${esc(e)}</div></span>${put ? `<button class="ghost" data-ins="${esc(f)}" aria-label="Insert">＋</button>` : ''}</li>`).join('')}</ul>`;
-export const kindSentences = k => (k.say.length ? `<details class="ksay"><summary>Three sentences for it</summary>${lines(k)}</details>` : '');
+export const kindSentences = k => (k.say.length ? `<details class="ksay"><summary>Three sentences that help</summary>${lines(k)}</details>` : '');
 // On the page of one topic: which kind of text it is, and its three sentences. The plus puts a sentence into the text, and then you change it.
 export function kindHtml(id) {
   const k = kindOf(id); if (!k) return '';

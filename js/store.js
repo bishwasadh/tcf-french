@@ -53,12 +53,16 @@ function oneSpeed(s) {
   const t = s.settings; if (t && t.rate !== .9) { if (t.rate > 0) t.pace = Math.round(Math.max(.5, Math.min(1.3, (t.pace || 1) * t.rate / .9)) * 10) / 10; t.rate = .9; }
   return s;
 }
+// true = something was saved, but it could not be read. It is put aside, never overwritten, and js/copies.js offers the copy of the day before.
+export let damaged = false;
 export let state = load();
 function load() {
+  let raw = null;
   try {
-    const s = JSON.parse(localStorage.getItem(KEY));
+    raw = localStorage.getItem(KEY); const s = JSON.parse(raw);
     if (s && s.v === 1) return oneSpeed(Object.assign(blank(), s));
-  } catch (e) { /* ignore */ }
+  } catch (e) { /* see below */ }
+  if (raw) { damaged = true; try { if (!localStorage.getItem(KEY + '-damaged')) localStorage.setItem(KEY + '-damaged', raw); } catch { } }
   return blank();
 }
 

@@ -55,6 +55,7 @@ import { ding } from './ding.js';
 import { turnPage, streakUp, swapLook } from './motion.js';
 import { picture, deckPicture, stopPicture, wordCard, wordArt, topicThumb, object, TINT } from './art.js';
 import { byKind, kindHtml, kindSentences } from './topickinds.js';
+import { initCopies, offerCopy, copiesBox } from './copies.js';
 import { art, nums, wordWall, wireWall, stopPic, pic, lazyArt, wordBar, fillBar, mark } from './social.js';
 import { host } from './host.js';
 import { stage, fromZero, zeroLessons, zeroDone, nextZero, a1Done, NEED, practicePool } from './path.js';
@@ -62,7 +63,7 @@ import { airHtml, airLine, airOn } from './onair.js';
 import { paperHtml } from './papers.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, TIPS, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.81.0';
+const VERSION = '5.82.0';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -187,6 +188,7 @@ function screenToday() {
     if (st === 2 && !state.placement) plan.unshift({ title: 'Find your starting level', sub: 'A short test, about 15 minutes', kind: 'placement', href: '#/placement', done: false });
   }
   const fresh = st === 0 && !zeroDone() && !leftHalfway(zeroLessons()[0]?.id); let met = false; try { met = !!localStorage.getItem('tcf-french-hello'); } catch { }
+  if (fresh) setTimeout(() => offerCopy(view, screenToday));      // the progress is gone, but a copy is here (copies.js)
   if (fresh && !met) return screenHello();
   screenHome({ plan, length: LENGTHS.find(l => l[0] === (state.settings.dayMin || USUAL))?.[1] || '', firstTime: st === 0 && !zeroDone(), onKnow: () => { if (!confirm('Skip the beginner course and open the full TCF plan? You can change this any time in Profile.')) return; state.path = 'some'; save(); screenToday(); } });
 }
@@ -604,7 +606,7 @@ const wireTabs = () => view.querySelectorAll('[data-task]').forEach(b => b.oncli
 function screenTopics(task) {
   const did = new Set(state.writings.map(w => w.prompt)), n = task.prompts.filter(p => did.has(p.id)).length;
   render('All topics', `${taskTabs(task, '/all')}
-    <section class="lead"><h2>${esc(task.name)}</h2><p>${n ? `${n} of ${task.prompts.length} written` : `${task.prompts.length} topics`}, ${task.min} to ${task.max} words each. They are only ${byKind(task).length} kinds of text, so a few sentences help you with many topics. Every topic has a plan and two good examples, a simple one and a richer one.</p></section>
+    <section class="lead"><h2>${esc(task.name)}</h2><p>${n ? `${n} of ${task.prompts.length} written` : `${task.prompts.length} topics`}, ${task.min} to ${task.max} words each. ${task.id === 't3' ? `They belong to ${byKind(task).length} themes` : `They are only ${byKind(task).length} kinds of text`}, so a few sentences help you with many topics. Every topic has a plan and two good examples, a simple one and a richer one.</p></section>
     ${byKind(task).map(k => `<section class="group"><h3>${esc(k.name)}</h3>${k.what ? `<p class="small muted">${esc(k.what)}</p>` : ''}${kindSentences(k)}<ul class="rows list">${k.topics.map(p => `<li data-k="writing"><a class="zrow" href="#/writing/${task.id}/${p.id}">${pic(topicThumb(p.id), mark(did.has(p.id)))}<span class="grow">${esc(V2.topicName(p))}<span class="small muted sub">${esc(p.en)}</span></span></a></li>`).join('')}</ul></section>`).join('')}
     <p class="small muted">Written for this app, on the themes that come up most. They are not real exam questions.</p>`, { back: '#/writing/' + task.id, tab: 'practice' });
   wireTabs();
@@ -778,7 +780,7 @@ function screenSettings() {
        <div class="row"><button class="primary grow" id="in">Sign in</button><button class="grow" id="up">Create account</button></div>
        <p class="small"><a href="#" id="forgot">Forgot password?</a></p>`}
     </div>
-    <div class="card"><h2>Backup</h2><div class="row"><button class="grow" id="bk" aria-label="Download backup">⬇︎ Download</button><label class="btn grow">⬆︎ Restore<input type="file" id="rs" accept="application/json,.json" hidden></label></div></div>
+    <div class="card"><h2>Backup</h2><div class="row"><button class="grow" id="bk" aria-label="Download backup">⬇︎ Download</button><label class="btn grow">⬆︎ Restore<input type="file" id="rs" accept="application/json,.json" hidden></label></div><div id="copies"></div></div>
     <div class="card"><h2>Learning</h2>
       <label class="pref"><span>My starting point</span><select id="pathSel"><option value="zero">I start from zero</option><option value="some">I know some French</option></select></label>
       <p class="small muted">If you know some French, you get the full exam plan at once.</p>
@@ -817,7 +819,7 @@ function screenSettings() {
   $('#npd').onchange = e => { state.settings.newPerDay = Number(e.target.value); save(); };
   $('#dayMin').onchange = e => { state.settings.dayMin = Number(e.target.value); save(); };
   $('#testv').onclick = async () => { if (hasTeachers() && state.settings.teacher !== 'device') await speak('bonjour'); await speak('Bonjour, je suis la voix du Québec.', { accent: 'qc' }); await speak('Bonjour, je suis la voix de France.', { accent: 'fr' }); };
-  $('#bk').onclick = exportBackup;
+  $('#bk').onclick = exportBackup; copiesBox($('#copies'), screenSettings);
   $('#rs').onchange = async e => { const f = e.target.files[0]; if (!f) return; if (!confirm('Replace the progress on this device with this backup? The texts you have written here stay.')) return; try { await importBackup(f); toast('Restored ✓'); screenSettings(); } catch (err) { toast(err.message); } };
   $('#upd').onclick = async () => { const r = await navigator.serviceWorker?.getRegistration(); if (r) { await r.update(); toast('Checked. If there is a new version, the app loads it by itself in a moment.'); } else location.reload(); };
   const auth = async create => {
@@ -891,7 +893,7 @@ async function boot() {
     document.getElementById('hear')?.click();
   });
   onSync(() => { if (location.hash.startsWith('#/settings')) screenSettings(); });
-  onFull(sayFull); onSave(updateStreak); startClock(); onSave(() => { setPace(state.settings.pace); showPace(); });      // also when the speed comes from another device
+  onFull(sayFull); onSave(updateStreak); startClock(); initCopies(); onSave(() => { setPace(state.settings.pace); showPace(); });      // also when the speed comes from another device
   if (window.speechSynthesis) speechSynthesis.addEventListener?.('voiceschanged', () => { if (location.hash.startsWith('#/settings')) screenSettings(); });
   route();
   initSync();

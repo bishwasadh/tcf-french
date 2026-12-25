@@ -2,6 +2,13 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.82.0 (2026-12-25): a safety copy of the progress, every day
+- **Safety copies.** Once a day, at the first start and before anything changes, the app puts a copy of the progress into a second box of the browser (IndexedDB), and keeps the last seven days with work in them. Settings, Backup, "Safety copies on this device" lists them; "Bring back" joins the old day with what is there now, so it only adds. Nothing leaves the device.
+- If the progress is gone or cannot be read, the first screen says so and offers the newest copy with one tap. What could not be read is put aside, never overwritten (before, a new empty progress took its place).
+- The app asks the browser to keep its data for good (`navigator.storage.persist`). Safari grants that to an app on the Home Screen. In Safari itself, on an iPhone or iPad, the settings say that the app belongs on the Home Screen, because Safari can clear what a website saved after 7 days without a visit.
+- The topics of writing task 3 are called themes, and "Fewer flights" has a plane.
+- Test: `copies.mjs`.
+
 ## v5.81.0 (2026-12-25): 22 new writing topics, and a way out when the app cannot open
 - **22 new writing topics**, so 82 now (26, 26 and 30): the themes that candidates report for December 2026 and that the app did not have, for example a sports partner, renting through an agency, a day of cleaning, an older neighbour, a doctor on a screen, success without a diploma, paper newspapers, children and television, plastic, the climate, nuclear power. Written for this app, never copied: each with a plan, a simple example with its English and a richer one. They are in "Write it back" too.
 - **The topics stand in groups.** 82 topics are only 14 kinds of text (invite, book or ask, say there is a problem, tell what happened, nature and energy ...). Each group says what such a text needs and gives three sentences for it; on the page of a topic the plus puts one into the text (`js/topickinds.js`).
