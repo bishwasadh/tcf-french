@@ -1,5 +1,10 @@
 # TCF French — status (Dec 21, 2026)
 
+## v5.22.0 (2026-12-25): more own voices
+- 463 of 500 listening questions now play our own clips (were 441). The other 37 stay with the device voice as a whole.
+- 282 new clips for the words and sentences of the everyday lessons, woman and man. `tools/voices/lesson_voices.py` adds them to `data/v2/voices.json`; the files stay in `data/voice/exam`, so the names there start with `../exam/`. Words up to 13 letters also passed the sound-by-sound check of `check.py`; 8 did not and are being made again.
+- Still to make: about 610 lines (last exam lines, story, talks, rest of the everyday lessons).
+
 ## v5.19.0 (2026-12-25): listening step by step, and words by theme
 Numbers 8 and 12 of the research list.
 - "Listening, step by step" (`js/ladder.js`, `#/ladder`, Library > Listen): 38 sets from A1 to B2. In each one: 4 or 5 words of the recordings, two quick checks that do not count, then three recordings about the same thing. Slow (0.75, the slider makes it slower or faster), normal, once only. After each answer the learner reads what was said and hears it again. Once only is like the exam: one play, no slider, and the question comes after it. Doing a set again brings another last recording.
