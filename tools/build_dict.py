@@ -5,7 +5,7 @@ Row: [french, english, nepali, type, say it in English letters, in Nepali letter
 type: m f mf (noun and its gender) n v adj adv prep conj intj pron or ''.  Needs: pip install piper-tts
 Run after build_glossary.py: python3 -W ignore tools/build_dict.py"""
 import json, os, re
-from phon import say
+from phon import say, DROPPED
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 J = lambda f: json.load(open(os.path.join(R, f), encoding='utf-8'))
 def entries(f):
@@ -40,6 +40,7 @@ for k, e in sorted(en.items()):
     add(k, e, ne.get(k) or same.get(e, ''), t, 0)
 for fr, e, n in entries('dict-src.txt'): add(fr, e, n, 'v' if e.startswith('to ') and ' ' not in fr else typ.get(fr, ''), 0, always=fr in g)
 for w, e, n, t in rare: add(w, e, n, t, 1)
+assert not DROPPED, f'sounds were left out, add these words to RIGHT in phon.py: {DROPPED}'
 json.dump({'source': 'French and Nepali meanings written for this app; rarer words from Wiktionary (CC BY-SA 4.0)', 'rows': rows}, open(os.path.join(R, 'data/v2/dict.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 own = [r for r in rows if not r[6]]
 print(f'dict.json: {len(rows)} words, {len(own)} of our own; no Nepali: {len([r for r in rows if not r[2]])}, of our own: {[r[0] for r in own if not r[2]]}; no sound: {[r[0] for r in rows if not r[5]][:20]}')

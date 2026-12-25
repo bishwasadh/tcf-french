@@ -22,7 +22,8 @@ export function render(title, html, { back = null, tab = null } = {}) {
   b.onclick = () => { location.hash = from === '#/today' && back !== '#/today' ? from : back; };                     // a stop opened from the road goes back to the road
   document.body.classList.toggle('focus', focus); document.body.classList.toggle('sub', !!back); document.body.dataset.page = back ? '' : tab || '';
   $('#view').innerHTML = html;
-  document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === tab));
+  const lit = tab || (back === '#/settings' ? 'settings' : back && back !== '#/today' ? 'practice' : '');            // inner pages belong to the Library unless they say otherwise
+  document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === lit));
   window.scrollTo(0, 0);
   moveTab(); animateRender($('#view'), { back });
 }

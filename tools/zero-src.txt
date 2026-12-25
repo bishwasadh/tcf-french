@@ -25,7 +25,7 @@ D | day | like the word "day" | dé
 E | uh | like "u" in up, with rounded lips | e
 F | eff | same as English | effe
 G | zhay | "zh" as in measure + "ay" | gé
-H | ash | like "ash" in fire ash | ache
+H | ahsh | like "ash" in fire ash | ache
 I | ee | like "ee" in see | i
 ? Which French letter is called "ee"? :: I :: E :: A
 ? Which letter is called "zhay"? :: G :: J :: H
@@ -40,7 +40,7 @@ M | em | same as English | emme
 N | en | same as English | enne
 O | oh | like "o" in go, but shorter | o
 P | pay | like the word "pay" | pé
-Q | koo | say "ee" with your lips in a circle | ku
+Q | kü | say "ee" with your lips in a circle | ku
 R | air | "air" with a soft throat sound at the end | erre
 ? J in French is called… :: zhee :: jay :: zhay
 ? G in French is called… :: zhay :: jee :: zhee
@@ -50,7 +50,7 @@ R | air | "air" with a soft throat sound at the end | erre
 > To spell a double letter, say "deux" (two) first: "deux L" means LL.
 S | ess | same as English | esse
 T | tay | "t" + "ay" | té
-U | oo (tight) | say "ee", keep your tongue there, and round your lips | u
+U | ü | say "ee", keep your tongue there, and round your lips | u
 V | vay | "v" + "ay" | vé
 W | doo-bluh vay | double V | double vé
 X | eeks | "ee" + "ks" | ixe
