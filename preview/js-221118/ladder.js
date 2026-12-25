@@ -5,7 +5,7 @@
 import { state, save, today, dayRec, bump } from './store.js';
 import { C } from './content.js';
 import { speak, stop, playLines, preloadLines, quizClip } from './speech.js';
-import { $, esc, render, onLeave, shuffle, SKIP, onSkip } from './ui.js';
+import { $, esc, render, onLeave, shuffle, SKIP, onSkip, onBack } from './ui.js';
 import { wordThumb } from './art.js';
 import { pronHtml, neHtml, speedHtml } from './say.js';
 import { enMode, enHtml } from './help.js';
@@ -93,10 +93,10 @@ export function screenLadder(id) {
   const rec = [Q(c.slow), Q(c.normal), Q(last)]; rec.forEach(preloadLines);
   const words = c.words.map(([fr, en]) => ({ fr, en })), ask = shuffle(words).slice(0, 2);
   const S = [{ t: 'words' }, ...ask.map(w => ({ t: 'check', w })), ...rec.flatMap((it, k) => [{ t: 'rec', it, k }, { t: 'read', it, k }])];
-  let i = 0, halt = stop, gone = false, skipped = 0; const res = [];
+  let i = 0, halt = stop, gone = false, skipped = 0; const res = [], gone1 = [];      // the answers, and the questions passed
   onLeave(() => { gone = true; hush(); halt(); stop(); });
   const top = () => `<div class="zbar" role="progressbar" aria-label="Progress" aria-valuenow="${i + 1}" aria-valuemax="${S.length}"><i style="width:${Math.round((i + 1) / S.length * 100)}%"></i></div>`;
-  const next = () => { hush(); halt(); halt = stop; stop(); i++; draw(); };
+  const next = () => { hush(); halt(); halt = stop; stop(); i++; draw(); }, back = () => onBack(i ? () => { turn++; on = false; hush(); halt(); halt = stop; stop(); i--; draw(); } : null);
   const bar = (ok, msg, body) => {
     const el = document.createElement('div'); el.className = 'fbar ' + (ok ? 'good' : 'badf'); el.setAttribute('role', 'status');
     el.innerHTML = `<div class="in"><div class="msg">${msg}</div>${body ? `<div class="small fbit">${body}</div>` : ''}<div class="row"><button class="primary" id="next">${ok ? 'Next' : 'Got it, next'}</button></div></div>`;
@@ -124,7 +124,7 @@ export function screenLadder(id) {
     const paint = () => {
       render(c.title, `${top()}${rungs(k)}<p class="muted">${once && heard ? 'That was it, one time. Now the question.' : TEXT[k]}</p>${k === 0 ? `<p class="gne">${icon('bulb')}<span>${esc(c.tip)}</span></p>` : ''}
         ${once ? (heard ? '' : airHtml(it, { mode: 'once' })) : `${airHtml(it, { mode: 'one', label: k ? 'Play' : 'Play slowly', playing: on })}${speedHtml({ voice: false, replay: '#play' })}`}
-        ${heard ? `<h2 class="zq ladq" lang="fr">${esc(it.q)}${E(en?.q)}</h2>${whoHtml(it)}<div class="choices">${it.ch.map((x, j) => `<button class="choice" data-c="${j}"><span lang="fr">${esc(x)}</span>${E(en?.ch?.[j])}</button>`).join('')}</div>${en?.q && enMode() !== 'none' ? `<p class="center"><button class="enbtn" id="en">${english ? 'Hide' : 'Show'} English</button></p>` : ''}` : ''}${SKIP}`, opt); onSkip(() => { skipped++; turn++; on = false; next(); });
+        ${heard ? `<h2 class="zq ladq" lang="fr">${esc(it.q)}${E(en?.q)}</h2>${whoHtml(it)}<div class="choices">${it.ch.map((x, j) => `<button class="choice" data-c="${j}"><span lang="fr">${esc(x)}</span>${E(en?.ch?.[j])}</button>`).join('')}</div>${en?.q && enMode() !== 'none' ? `<p class="center"><button class="enbtn" id="en">${english ? 'Hide' : 'Show'} English</button></p>` : ''}` : ''}${SKIP}`, opt); onSkip(() => { if (res[k] === undefined && !gone1[k]) { skipped++; gone1[k] = true; } turn++; on = false; next(); }); back();
       const p = $('#play'); if (p) p.onclick = once ? playOnce : () => { if (on) { turn++; on = false; stop(); airOn(it, false); } else onAir(it, { rate: k ? 1 : SLOW_STEP }); };
       if ($('#en')) $('#en').onclick = () => { english = !english; paint(); };
       view().querySelectorAll('[data-c]').forEach(b => b.onclick = () => pick(+b.dataset.c));
@@ -134,7 +134,7 @@ export function screenLadder(id) {
       if (gone || !b.isConnected) return; if (ok === false) { b.disabled = false; return; } heard = true; paint();      // stopped by a phone call or another sound: it may start again
     };
     const pick = j => {
-      if (done) return; done = true; turn++; on = false; stop(); airOn(it, false); const ok = j === it.a; res[k] = ok; ding(ok); answered(it, ok); bump('listening'); save();
+      if (done) return; done = true; turn++; on = false; stop(); airOn(it, false); const ok = j === it.a; if (gone1[k]) { skipped--; gone1[k] = false; } if (res[k] === undefined) { res[k] = ok; answered(it, ok); bump('listening'); } ding(ok); save();
       view().querySelectorAll('[data-c]').forEach((x, n) => { x.disabled = true; if (n === it.a) x.classList.add('right'); else if (n === j) x.classList.add('wrong'); }); if ($('#en')) $('#en').remove(); if ($('#play') && once) $('#play').remove();
       bar(ok, ok ? 'Correct' : `The answer: <span lang="fr">${esc(it.ch[it.a])}</span>`, esc(it.why[it.a]));
     };
@@ -156,6 +156,6 @@ export function screenLadder(id) {
       <button class="wide" id="again" style="margin-top:9px">${more ? 'Again, with a new last recording' : 'Do it again'}</button>`, opt);
     $('#again').onclick = () => { gone = true; screenLadder(c.id); };
   };
-  const draw = () => { const s = S[i]; if (!s) return finish(); ({ words: drawWords, check: drawCheck, rec: drawRec, read: drawRead })[s.t](s); };
+  const draw = () => { const s = S[i]; if (!s) return finish(); ({ words: drawWords, check: drawCheck, rec: drawRec, read: drawRead })[s.t](s); if (s.t !== 'rec') back(); };
   draw();
 }
