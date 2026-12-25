@@ -24,7 +24,7 @@ export function airHtml(it, { mode = '', playing = false, cur = -1, heard = fals
   return `<div class="air ${playing ? 'playing' : ''} ${fresh ? 'fresh' : ''} ${once ? 'once' : ''}" data-air="${esc(it.id)}" style="--c:${c};--c2:${c2}">
     <div class="duo">${who(P[0])}${eq}<button id="play" class="disc" data-item="${esc(it.id)}" aria-label="${esc(name)}" ${once && (heard || playing) ? 'disabled' : ''}>${icon(once && heard ? 'check' : playing && !once ? 'pause' : 'play')}</button>${eq}${who(P[1])}</div>
     ${once || label ? `<p class="cap">${esc(name)}</p>` : ''}
-    <div class="segs">${mode ? '' : `<button id="prev" title="Back one sentence" aria-label="Back one sentence">${icon('back1')}</button>`}<span class="bars">${it.lines.map((l, i) => `<i class="${i === now ? 'now' : i < past || (heard && !playing) ? 'done' : ''}" ${i === now ? `style="--d:${live.d}s;--o:-${gone.toFixed(2)}s"` : ''}></i>`).join('')}</span>${mode ? '' : `<button id="again" title="Replay this sentence" aria-label="Replay this sentence">${icon('loop')}</button><button id="nextL" title="Forward one sentence" aria-label="Forward one sentence">${icon('fwd1')}</button>`}</div>
+    <div class="segs">${mode ? '' : `<button id="prev" title="Back one sentence" aria-label="Back one sentence">${icon('back1')}</button>`}<span class="bars">${it.lines.map((l, i) => `<i class="${i === now ? 'run' : i < past || (heard && !playing) ? 'full' : ''}" ${i === now ? `style="--d:${live.d}s;--o:-${gone.toFixed(2)}s"` : ''}></i>`).join('')}</span>${mode ? '' : `<button id="again" title="Replay this sentence" aria-label="Replay this sentence">${icon('loop')}</button><button id="nextL" title="Forward one sentence" aria-label="Forward one sentence">${icon('fwd1')}</button>`}</div>
   </div>`;
 }
 const box = it => { const a = document.querySelector('#view .air'); return a?.dataset.air === it.id ? a : null; };
@@ -33,11 +33,11 @@ export function airLine(it, i, rate = 1) {
   const pace = Number(document.querySelector('#view [data-pace]')?.value) || 1; if (i >= 0) live = { id: it.id, i, t: performance.now(), d: +(secs(it.lines[i][1]) / rate / pace).toFixed(2) };
   const a = box(it); if (!a) return;
   a.querySelectorAll('.spk').forEach(s => s.classList.toggle('on', i >= 0 && s.dataset.sp === it.lines[i][0]));
-  a.querySelectorAll('.bars i').forEach((b, k) => { b.className = i < 0 || k < i ? 'done' : ''; if (k === i) { b.style.cssText = `--d:${live.d}s;--o:0s`; b.className = 'now'; } });
+  a.querySelectorAll('.bars i').forEach((b, k) => { b.className = i < 0 || k < i ? 'full' : ''; if (k === i) { b.style.cssText = `--d:${live.d}s;--o:0s`; b.className = 'run'; } });
 }
 // The recording starts or stops: the button changes and the people come to rest.
 export function airOn(it, on) {
   if (!on) live.i = -1; const a = box(it); if (!a) return; a.classList.toggle('playing', on); a.classList.remove('fresh');
-  if (!on) a.querySelectorAll('.spk').forEach(s => s.classList.remove('on')), a.querySelectorAll('.bars i.now').forEach(b => { b.className = ''; });
+  if (!on) a.querySelectorAll('.spk').forEach(s => s.classList.remove('on')), a.querySelectorAll('.bars i.run').forEach(b => { b.className = ''; });
   const p = a.querySelector('#play'); if (a.classList.contains('once') || !p) return; p.innerHTML = icon(on ? 'pause' : 'play'); if (!a.querySelector('.cap')) p.setAttribute('aria-label', on ? 'Stop' : 'Play');
 }

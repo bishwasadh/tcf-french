@@ -403,13 +403,12 @@ function practiceItem(item, { title, back, onNext, note = '' }) {
     }
     const enBtn = en && mode !== 'none' ? `<button class="enbtn ${showEn ? 'on' : ''}" id="enT">${showEn ? 'Hide English' : 'Show English'}</button>` : '';
     render(title, `
-      ${note}${tip}
-      <div class="skillhead" data-k="${item.skill}"><span class="dot"></span><b>${isL ? 'Listening' : 'Reading'}</b><span class="grow"></span>${enBtn}</div>
-      <div class="row" style="margin-bottom:6px">${lvlChip}</div>
+      ${note}
+      <div class="qtop"><span class="chips">${title.startsWith(isL ? 'Listening' : 'Reading') ? '' : `<span class="chip">${isL ? 'Listening' : 'Reading'}</span>`}${lvlChip}</span>${enBtn}</div>
       ${item.title ? `<h3 style="margin:4px 0">${esc(item.title)}</h3>` : ''}
       ${text}
-      ${isL && !answered ? `<div class="tabs2" role="group" aria-label="How you hear it">${HEAR.map(([k, n]) => `<button class="${k === hear ? 'on' : ''}" data-hear="${k}" aria-pressed="${k === hear}">${n}</button>`).join('')}</div>` : ''}
       ${once() ? `${airHtml(item, { mode: 'once', playing, heard })}${heard ? '' : `<p class="center muted">${AFTER}</p>`}` : isL ? `${airHtml(item, { playing, cur })}${speedHtml({ voice: false, replay: '#again' })}${firstOnes ? '<p class="small muted">Press the big button to listen. The small ones go back one sentence, say it again, or go on. Slower is easier.</p>' : ''}` : ''}
+      ${isL && !answered ? `<div class="tabs2" role="group" aria-label="How you hear it">${HEAR.map(([k, n]) => `<button class="${k === hear ? 'on' : ''}" data-hear="${k}" aria-pressed="${k === hear}">${n}</button>`).join('')}</div>` : ''}
       <div class="card" style="margin-top:10px" ${once() && !heard ? 'hidden' : ''}><b lang="fr" class="tapfr">${esc(item.q)}</b>${E(en?.q)}${isL ? whoHtml(item) : ''}
       <div class="small muted" style="margin-top:4px">Pick one answer, then press Check.</div>
       <div class="choices">${item.ch.map((c, i) => {
@@ -419,7 +418,7 @@ function practiceItem(item, { title, back, onNext, note = '' }) {
         return `<button class="choice ${cls}" data-ch="${i}" ${answered ? 'disabled' : ''}><span>${'ABCD'[i]}. ${esc(c)}${E(en?.ch?.[i])}</span></button>${answered && showWhy ? `<div class="why">${i === item.a ? '<b>✓ Right:</b> ' : ''}${esc(item.why[i])}</div>` : ''}`;
       }).join('')}</div>
       ${answered ? '' : `<button class="primary wide" id="check" ${picked == null ? 'disabled' : ''}>Check answer</button>`}
-      </div>
+      </div>${tip.replace('class="tip"', 'class="tip after"')}
       ${isL && !once() ? `<div class="transcript ${answered ? '' : 'blur'}" id="tr"><div class="lines tapfr" lang="fr">${lines}</div><div class="cover">Tap to show the words (transcript)</div></div>` : ''}
       ${!isL && !item.long && ['B1', 'B2', 'C1', 'C2'].includes(item.lvl) && longTexts().length ? '<p class="small muted center">Texts get much longer in the exam. Try the <a href="#/long">long texts</a></p>' : ''}
       ${isL && !once() && sampleLinks()[0] ? `<p class="small muted center">Want the exam makers' own recordings? <a href="${esc(sampleLinks()[0].url)}" target="_blank" rel="noopener">Official samples</a> (needs internet)</p>` : ''}
