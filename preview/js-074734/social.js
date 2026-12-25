@@ -36,5 +36,14 @@ export const nums = L => `<div class="nums">${L.map(([n, t, href]) => `<${href ?
 // Words as a wall of pictures. Tap one to hear it: wireWall(view) after render().
 export const wordWall = list => `<div class="wgrid" lang="fr">${list.map(it => { const a = wordThumb(it); return `<button data-hearw="${esc(it.fr)}">${a ? `${a}<span class="w">${esc(it.fr)}</span>` : `<span class="noart">${esc(it.fr)}</span>`}</button>`; }).join('')}</div>`;
 export const wireWall = root => root.querySelectorAll('[data-hearw]').forEach(b => b.onclick = () => { stop(); hop(b.firstElementChild); speak(b.dataset.hearw, { rate: .85 }); });
+// Long lists of words draw their small pictures only when they come near the screen. Returns a function that stops the watching.
+export function lazyArt(root) {
+  const L = root.querySelectorAll('[data-art]'), put = s => { s.innerHTML = wordThumb({ fr: s.dataset.art, en: s.dataset.en }); };
+  if (!('IntersectionObserver' in window)) { L.forEach(put); return () => { }; }
+  const o = new IntersectionObserver(E => E.forEach(e => { if (e.isIntersecting) { put(e.target); o.unobserve(e.target); } }), { rootMargin: '400px' }); L.forEach(s => o.observe(s)); return () => o.disconnect();
+}
+// Under a text you write: a line that fills up to the right length. It turns green between min and max.
+export const wordBar = (min, max) => { const top = max * 1.12; return `<div class="wline" aria-hidden="true" data-min="${min}" data-max="${max}" style="--a:${(min / top * 100).toFixed(1)}%;--b:${(max / top * 100).toFixed(1)}%"><i></i></div>`; };
+export function fillBar(n) { const b = document.querySelector('#view .wline'); if (!b) return; const min = +b.dataset.min, max = +b.dataset.max; b.style.setProperty('--p', Math.min(1, n / (max * 1.12)).toFixed(3)); b.classList.toggle('good', n >= min && n <= max); b.classList.toggle('over', n > max); }
 // A finished page: fin({ stop: { kind, id }, right, of, title, text, n: [[number, label, href]] }), then what comes next.
 export const fin = ({ stop: s, right = 1, of = 1, title, text = '', n = [] }) => `<section class="fin">${finTop({ picture: stopPic(s), right, of, title, text })}${n.length ? nums(n) : ''}</section>`;

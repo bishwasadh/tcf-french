@@ -8,6 +8,7 @@ import { $, esc, render } from './ui.js';
 import { speedHtml } from './say.js';
 import { stopPic, mark } from './social.js';
 import { stopPicture } from './art.js';
+import { dress } from './host.js';
 
 export const middleLessons = () => C.v2.middle?.lessons || [];
 export const middleDone = () => middleLessons().filter(l => state.zero[l.id]).length;
@@ -32,6 +33,7 @@ export function drawTalk(l, s, { top, opt, next }) {
       <div class="navrow"><button id="play">🔊 Play all</button><button class="primary grow" id="nx">Next</button></div>`
     : `${top}<div class="wpic">${stopPicture({ kind: 'middle', id: l.id }, { foot: true })}</div><section class="lead center"><h2>Listen to a conversation</h2><p>${T.lines.some(x => x[0] === 'W') ? 'A woman and a man are talking.' : ''} Try to get the main idea. Two questions come after it.</p></section>
       <button class="wide btn2" id="play">🔊 Play</button>${speedHtml()}<button class="primary wide startbtn" id="nx">I listened, next</button>`, opt);
+  if (s.open) dress($('#view'), T.lines[0][0] === 'M' ? 'p7' : 'p2');
   const mark = marker(); $('#play').onclick = () => { stop(); playAll(T, s.open ? mark : undefined); }; $('#nx').onclick = next;
   document.querySelectorAll('#view [data-l]').forEach(b => b.onclick = () => { stop(); playOne(T, +b.dataset.l, mark); });
   if (!s.open) playAll(T);

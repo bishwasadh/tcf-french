@@ -11,7 +11,7 @@ import { enMode } from './help.js';
 import { ding, hush } from './ding.js';
 import { writingPanel, newDraft, draftMark } from './feedback.js';
 import { tuVous } from './v2.js';
-import { stopPic, mark, fin } from './social.js';
+import { stopPic, mark, fin, wordBar, fillBar } from './social.js';
 import { stopPicture } from './art.js';
 
 export const guides = () => C.v2.write?.guides || [];
@@ -99,10 +99,10 @@ export function screenWrite(id) {
     render(`Part ${k + 1} of ${P.length}`, `${top(3 + Q.length + k)}<section class="lead"><h2>${esc(p.l)}</h2><p>${esc(p.do)}</p></section>
       ${g.docs.length && k < 3 ? `<details class="tip" ${k ? 'open' : ''}><summary>Read the two documents again</summary>${docs()}</details>` : ''}
       <div class="startchips" role="group" aria-label="Start with">${p.start.map((s, i) => `<button data-s="${i}" lang="fr">${esc(s)}</button>`).join('')}</div>
-      <textarea id="txt" lang="fr" spellcheck="false" autocapitalize="sentences" style="min-height:120px" placeholder="Écrivez ici…" aria-label="Your text for this part">${esc(mine[k] || '')}</textarea><div class="counter" id="cnt"></div>
+      <textarea id="txt" lang="fr" spellcheck="false" autocapitalize="sentences" style="min-height:120px" placeholder="Écrivez ici…" aria-label="Your text for this part">${esc(mine[k] || '')}</textarea>${wordBar(task.min, task.max)}<div class="counter" id="cnt"></div>
       <details class="tip" id="ex"><summary>How the example says it</summary><p class="tapfr" lang="fr" style="white-space:pre-wrap">${esc(p.fr)}</p></details>
       <div class="navrow"><button id="bk">Back</button><button class="primary grow" id="nx">${k + 1 < P.length ? 'Next part' : 'Put it together'}</button></div>`, opt);
-    const ta = $('#txt'), upd = () => { mine[k] = ta.value; keep(); $('#cnt').textContent = `${sofar()} words so far, ${task.min} to ${task.max} in the end`; };
+    const ta = $('#txt'), upd = () => { mine[k] = ta.value; keep(); fillBar(sofar()); $('#cnt').textContent = `${sofar()} words so far, ${task.min} to ${task.max} in the end`; };
     ta.oninput = upd; upd();
     document.querySelectorAll('#view [data-s]').forEach(b => b.onclick = () => { const s = startOf(p.start[+b.dataset.s]), a = ta.selectionStart ?? ta.value.length, z = ta.selectionEnd ?? a, pre = ta.value.slice(0, a); const gap = pre && !/\s$/.test(pre) && !/^,/.test(s) ? ' ' : ''; ta.value = pre + gap + s + ta.value.slice(z); const at = a + gap.length + s.length; ta.focus(); ta.setSelectionRange(at, at); upd(); });
     $('#bk').onclick = () => (k ? part(k - 1) : intro());
@@ -112,11 +112,11 @@ export function screenWrite(id) {
   const whole = () => {
     const text = mine.map(x => (x || '').trim()).filter(Boolean).join('\n'); newDraft();
     render('Your text', `${top(all - 1)}<section class="lead"><h2>Read it once more</h2><p>Is everything there? ${g.need.map(x => esc(x)).join(', ')}.</p></section>
-      <textarea id="txt" class="tall" lang="fr" spellcheck="false" autocapitalize="sentences" aria-label="Your whole text">${esc(text)}</textarea><div class="counter" id="cnt"></div><div class="note" id="tv" hidden></div>
+      <textarea id="txt" class="tall" lang="fr" spellcheck="false" autocapitalize="sentences" aria-label="Your whole text">${esc(text)}</textarea>${wordBar(task.min, task.max)}<div class="counter" id="cnt"></div><div class="note" id="tv" hidden></div>
       <div id="chk" style="margin-top:12px"></div>
       <details class="tip"><summary>The whole example, ${g.n} words</summary>${P.map(p => `<p class="small muted" style="margin:10px 0 0">${esc(p.l)}</p><p class="tapfr" lang="fr" style="white-space:pre-wrap;margin:0">${esc(p.fr)}</p>`).join('')}</details>
       <div class="navrow"><button id="bk">Back</button><button class="primary grow" id="save">Save my text</button></div>`, opt);
-    const ta = $('#txt'), upd = () => { const n = wc(ta.value), r = tuVous(ta.value); $('#cnt').textContent = `${n} words, ${n < task.min ? `${task.min - n} more needed` : n > task.max ? `${n - task.max} too many` : 'good length'}`; $('#cnt').className = 'counter ' + (n < task.min ? 'low' : n > task.max ? 'high' : 'okc'); $('#tv').hidden = !r.mixed || g.task === 't3'; $('#tv').textContent = 'You use both tu and vous. Choose one for the whole text.'; };
+    const ta = $('#txt'), upd = () => { const n = wc(ta.value), r = tuVous(ta.value); fillBar(n); $('#cnt').textContent = `${n} words, ${n < task.min ? `${task.min - n} more needed` : n > task.max ? `${n - task.max} too many` : 'good length'}`; $('#cnt').className = 'counter ' + (n < task.min ? 'low' : n > task.max ? 'high' : 'okc'); $('#tv').hidden = !r.mixed || g.task === 't3'; $('#tv').textContent = 'You use both tu and vous. Choose one for the whole text.'; };
     let changed = false; ta.oninput = () => { changed = true; upd(); }; upd();
     writingPanel($('#chk'), { text: () => ta.value, put: x => { ta.value = x; changed = true; upd(); }, task });
     $('#bk').onclick = () => { if (changed && !confirm('Go back to the parts? What you changed here is lost.')) return; part(P.length - 1); };
