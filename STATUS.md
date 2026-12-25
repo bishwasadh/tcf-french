@@ -2,6 +2,12 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.48.0 (2026-12-25): "tu" or "vous" in speaking task 2
+- **The app said "always say vous". That is wrong when the examiner plays a friend.** Now every one of the 24 talks says which one to use before it starts, the exam round asks the learner to decide it first, and the last page says if they mixed the two ("You said tu in ... To the owner of the apartment, say vous."). `manner`, `saysTu`, `saysVous` in js/asked.js; the Québec question word in "C'est-tu loin ?" does not count as *tu*. Seven talks are with somebody who says *tu* (r04, r12, r13, r14, r20, r22, r23); `talks.mjs` checks that nobody in a talk mixes them.
+- The same advice is corrected in the phrases for task 2, on the first page of the timed task, in the list after a mock test and on the page "The exam in plain words".
+- **Second reading of all French texts**, by eye (writing tasks and examples, scenes, speaking phrases, linking words, Québec words) and by script (32,800 lines: the right article for 6,800 nouns, verb endings, elision, plurals, and numbers, days, months and opposites against the English). One written sentence was not natural and is changed (writing example t2-8: "Je me suis fait des amis"). It has no recording. This does not replace a teacher.
+- No lesson, page or saved progress was changed.
+
 ## v5.47.1 (2026-12-25): small look repairs: the answer bar, the calculator
 - **Listening and reading questions:** one sign in the answer bar. The text had its own cross or check next to the round one that look.css draws. New rule, tested in `pictures.mjs`: no ✓ or ✗ in the words of an answer bar.
 - **Reading, step by step, lesson 7:** the sum on the calculator fits its screen (same test).
