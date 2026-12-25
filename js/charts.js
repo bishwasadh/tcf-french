@@ -13,6 +13,7 @@ import { ding } from './ding.js';
 import { watch } from './wave.js';
 import { flip } from './motion.js';
 import { saveRound } from './learn.js';
+import { stage as levelNow } from './path.js';
 
 // key, English hint, Nepali hint, the name in human.json, [word, the part that has the sound, meaning, English, Nepali], tip, second word
 const W = (fr, part, en, say, ne) => ({ fr, part, en, say, ne });
@@ -142,7 +143,8 @@ export function screenCharts(id) {
 
 // ---------- Alphabet and vowels ----------
 function letterChart({ title, items, game = false, families = false, vowels = false, cls = '' }) {
-  const opt = { back: '#/charts', tab: 'practice' }; const byKey = Object.fromEntries(items.map(x => [x.k, x]));
+  const step = game && levelNow() === 0;      // a step of the course: say what to do
+  const opt = { back: step ? '#/today' : '#/charts', tab: 'practice' }; const byKey = Object.fromEntries(items.map(x => [x.k, x]));
   let cur = items[0], playing = false, find = null;
   const order = () => (families && pref.order === 'sound' ? FAMILIES.flatMap(f => [...f[1]]).map(k => byKey[k]) : items);
   const tile = x => `<button class="ctile" data-l="${esc(x.k)}" aria-label="${esc(x.k)}, ${esc(x.en)}"><b lang="fr">${esc(x.k)}</b>${hints(x)}</button>`;
@@ -152,8 +154,8 @@ function letterChart({ title, items, game = false, families = false, vowels = fa
       <div class="cbar"><button class="primary" id="play"></button>${game ? `<button id="find">${icon('ear')} Find it</button>` : ''}</div>${speedHtml()}
       <div class="cset">${families ? `<div class="teacher" role="group" aria-label="Order">${[['az', 'A to Z'], ['sound', 'By sound']].map(([k, n]) => `<button data-order="${k}" aria-pressed="${(pref.order || 'az') === k}">${n}</button>`).join('')}</div>` : ''}
       <label class="ccheck"><input type="checkbox" id="withword" ${pref.word ? 'checked' : ''}> Say the word too</label></div>
-      <div id="grid"></div>
-      <p class="small muted cnote">${vowels ? 'Tap a vowel for the sound alone. Tap the word to hear the sound inside it. Under the big letter you see who says the sound. The computer voices say it long. The real people are short, because most of those sounds were cut out of longer words. The words are real people, not confirmed as Canadian.' : 'Letters and words are said by real people: a woman and a man for the letters, the woman for the words. They are French speakers, not confirmed as Canadian. The letter names are the same in Canada.'}</p>`, opt);
+      ${step ? '<p class="cstep">Tap a letter to hear it. Then tap <b>Find it</b>: you hear 8 letters and tap the right ones. You can also go on without the game.</p>' : ''}<div id="grid"></div>
+      ${step ? '<button class="primary wide startbtn" data-course="on">Next step</button>' : ''}<p class="small muted cnote">${vowels ? 'Tap a vowel for the sound alone. Tap the word to hear the sound inside it. Under the big letter you see who says the sound. The computer voices say it long. The real people are short, because most of those sounds were cut out of longer words. The words are real people, not confirmed as Canadian.' : 'Letters and words are said by real people: a woman and a man for the letters, the woman for the words. They are French speakers, not confirmed as Canadian. The letter names are the same in Canada.'}</p>`, opt);
     drawGrid(); stage(); buttons();
     $('#play').onclick = () => (playing ? halt() : playAll());
     if ($('#find')) $('#find').onclick = () => (find ? endFind() : startFind());
@@ -224,7 +226,7 @@ function letterChart({ title, items, game = false, families = false, vowels = fa
       f.lock = true; if (!f.tried) f.right++; f.tried = false; b.classList.add('right'); cur = x; stage(); ding(true); await wait(420); if (find !== f) return; await sound(x.snd); await wait(700); if (find !== f || !$('#grid')) return;
       b.classList.remove('right'); f.i++; if (f.i < f.list.length) return ask();
       const n = f.right, of = f.list.length; find = null; saveRound('chart', n, of, { g: 'alphabet' }); save(); drawGrid(); buttons();
-      stage(`<p class="cdone">${n} of ${of} on the first try.</p><p class="ctip">${n === of ? 'You know these.' : 'The ones you mix up get easier each round.'}</p><button class="primary" id="again">Play again</button><a class="btn" href="#/today">Back to your path</a>`); $('#again').onclick = startFind;
+      stage(`<p class="cdone">${n} of ${of} on the first try.</p><p class="ctip">${n === of ? 'You know these.' : 'The ones you mix up get easier each round.'}</p>${step ? '<button class="primary" data-course="on">Next step</button><button id="again">Play again</button>' : '<button class="primary" id="again">Play again</button><a class="btn" href="#/today">Back to your path</a>'}`); $('#again').onclick = startFind;
     } else {
       f.tried = true; f.lock = true; b.classList.add('wrong'); $('#stage .cside').innerHTML = `<p class="cdone">That one is ${esc(x.k)}, “${esc(x.en)}”.</p><p class="ctip">Hear the difference, then try again.</p>`;
       const me = token; ding(false); await wait(520); if (find !== f || me !== token) return; await sound(x.snd); await wait(450); b.classList.remove('wrong'); if (find !== f || me !== token || !$('#grid')) { f.lock = false; return; } ask('Now this one again. Which is it?');
