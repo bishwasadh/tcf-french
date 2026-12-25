@@ -1,5 +1,5 @@
 {
-"v": "5.76.0",
+"v": "5.78.0",
 "f": {
 "charts.css": "4cf28da89ddd",
 "data/credits.html": "ea8422b45634",
@@ -71,7 +71,7 @@
 "data/v2/themes.json": "65d6b5bce2ed",
 "data/v2/verb-lines.json": "de55d6cd2dd6",
 "data/v2/verbs.json": "34f08c7cbca0",
-"data/v2/voices.json": "696b84f5ba3c",
+"data/v2/voices.json": "d85e587d176e",
 "data/v2/write.json": "b5a792c0e900",
 "data/v2/writing-examples.json": "dc0aa5483641",
 "data/v2/writing-simple.json": "a7830faf798b",
@@ -89,7 +89,7 @@
 "index.html": "dc9d0481ab9b",
 "js/about.js": "eccab87eecb7",
 "js/aloud.js": "3d3a1532b0b2",
-"js/app.js": "755aba8f57fd",
+"js/app.js": "fe23e7c813d3",
 "js/art-cards.js": "7668bd4279e5",
 "js/art-more.js": "145253117731",
 "js/art-talk.js": "7b677a9e9b05",
@@ -98,7 +98,7 @@
 "js/asked.js": "e9ac14ce491b",
 "js/build.js": "f16a74fbef6a",
 "js/cast.js": "ba54b4e7c2d9",
-"js/charts.js": "5c450346d11b",
+"js/charts.js": "b82e054e5812",
 "js/content.js": "4a141b6e1d06",
 "js/dayplan.js": "98108a0fbb79",
 "js/ding.js": "155f3f9b84b0",

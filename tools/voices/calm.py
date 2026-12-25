@@ -4,10 +4,11 @@ The sentences are spoken again, never stretched: the model hears a slowed copy o
 --pilot N: every way of asking for N sentences, all takes kept, to compare by ear and by numbers."""
 import argparse, difflib, glob, hashlib, json, os, re, subprocess, sys, time, unicodedata
 import numpy as np, soundfile as sf
-ap = argparse.ArgumentParser(); ap.add_argument('work'); ap.add_argument('--voice'); ap.add_argument('--shard', default='1/1'); ap.add_argument('--minutes', type=float, default=240); ap.add_argument('--takes', type=int, default=8); ap.add_argument('--asr'); ap.add_argument('--pilot', type=int, default=0); ap.add_argument('--ways', default='slow75,slow65,slow85')
+ap = argparse.ArgumentParser(); ap.add_argument('work'); ap.add_argument('--voice'); ap.add_argument('--shard', default='1/1'); ap.add_argument('--minutes', type=float, default=240); ap.add_argument('--takes', type=int, default=8); ap.add_argument('--asr'); ap.add_argument('--pilot', type=int, default=0); ap.add_argument('--seed', type=int, default=500); ap.add_argument('--ways', default='slow75,slow65,slow85')
 A = ap.parse_args(); v = A.voice; me, of = map(int, A.shard.split('/')); os.makedirs(A.work, exist_ok=True); H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 from check import *
 import sherpa_onnx
+from clearer import wrong
 from num2words import num2words
 V = json.load(open(os.path.join(R, 'data/v2/voices.json'), encoding='utf-8')); T0 = time.time(); left = lambda: A.minutes * 60 - (time.time() - T0)
 MAX = {'w': 18.5, 'm': 17.5}[v]; AIM = 14
@@ -26,7 +27,8 @@ def judge(t, a, sr, old=None):
     h = hear(a, sr); on, _ = edges(a, sr); r = {'heard': h, 's': round(difflib.SequenceMatcher(None, norm(h), norm(t), autojunk=False).ratio(), 3), 'rate': round(rate(t, a, sr), 1), 'gap': int(np.diff(on).max()) / 100}
     try: r['fit'] = Words({t: sounds(t)}).score(a, sr, t)['fit']                                   # the single sounds: 0 is perfect
     except Exception: r['fit'] = -9
-    r['ok'] = bool(r['s'] >= .95 and r['fit'] > min(-3, old['fit'] - .3 if old and old['s'] >= .95 else -3) and 9 <= r['rate'] <= MAX - 1 and r['gap'] <= .7); r['t'] = round(20 * min(r['s'], .99) + 2 * max(r['fit'], -6) - .35 * max(0, abs(r['rate'] - AIM) - 1) - 4 * max(0, r['gap'] - .45), 2); return r
+    sf.write(os.path.join(A.work, 'judge.wav'), a, sr); r['wrong'] = wrong(t, os.path.join(A.work, 'judge.wav'))      # single sounds heard wrong or swallowed
+    r['ok'] = bool(r['wrong'] <= (old['wrong'] if old else 0) + (len(t) > 30) and r['s'] >= .95 and r['fit'] > min(-3, old['fit'] - .3 if old and old['s'] >= .95 else -3) and 9 <= r['rate'] <= MAX - 1 and r['gap'] <= .7); r['t'] = round(-1.5 * r['wrong'] + 20 * min(r['s'], .99) + 2 * max(r['fit'], -6) - .35 * max(0, abs(r['rate'] - AIM) - 1) - 4 * max(0, r['gap'] - .45), 2); return r
 sus = set(json.load(open(os.path.join(H, 'calm-suspects.json'), encoding='utf-8'))[v]); rep = {}
 for k in sorted(k for k, n in V[v]['files'].items() if k[0] != '~' and (k in sus or len(k) > 13)):
     a = load(os.path.join(R, V[v]['dir'], V[v]['files'][k])); r = rate(k, a, 44100)
@@ -52,7 +54,7 @@ for take in range(A.takes):
     L = [k for k in KEYS if A.pilot or not rep[k].get('new', {}).get('ok') or (take == 1 and rep[k]['new']['t'] < 13.5)]; print('take', take, 'left', len(L), round((time.time() - T0) / 60), 'min', flush=True)
     for k in L:
         if left() < 0: break
-        way = W[take % len(W)]; a = trim(say(cap(k), way, 500 + take), SR); r = judge(k, a, SR, rep[k]['old']); r.update(way=way, take=take); n = f'{v}-{hashlib.md5(k.encode()).hexdigest()[:12]}'
+        way = W[take % len(W)]; a = trim(say(cap(k), way, A.seed + take), SR); r = judge(k, a, SR, rep[k]['old']); r.update(way=way, take=take); n = f'{v}-{hashlib.md5(k.encode()).hexdigest()[:12]}'
         if A.pilot: rep[k].setdefault('all', []).append(r); sf.write(os.path.join(A.work, f'{n}-{take}.wav'), a, SR)
         elif 'new' not in rep[k] or (r['ok'], r['t']) > (rep[k]['new']['ok'], rep[k]['new']['t']): rep[k]['new'] = r; sf.write(os.path.join(A.work, n + '.wav'), a, SR)
         save()
