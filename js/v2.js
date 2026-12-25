@@ -16,6 +16,7 @@ import { host, examiner } from './host.js';
 import { art } from './social.js';
 import { writingPanel, answerPanel, newDraft, draftMark } from './feedback.js';
 import { rulesHtml, takenOver } from './ownwords.js';
+import { typicalHtml } from './repair.js';
 export { draftMark };
 
 const SKILLS = ['listening', 'reading', 'writing', 'speaking'];
@@ -317,8 +318,8 @@ export function tuVous(text) {
   const vous = count(/(?<![\p{L}])(?:vous|votre|vos|vôtre)(?![\p{L}])/gu);
   return { tu, vous, mixed: tu > 0 && vous > 0 };
 }
-// The exam's rules about a finished text (ownwords.js). p = the topic, or { fr } with the text of the task.
-export const rulesFor = (text, task, p, more = {}) => rulesHtml(text, task, { task: p?.fr || '', examples: p?.id ? examplesOf(p.id) : [], usesBoth: task.id !== 't3' && tuVous(text).mixed, ...more });
+// The exam's rules about a finished text (ownwords.js), then the typical mistakes in it (repair.js). p = the topic, or { fr } with the text of the task.
+export const rulesFor = (text, task, p, more = {}) => rulesHtml(text, task, { task: p?.fr || '', examples: p?.id ? examplesOf(p.id) : [], usesBoth: task.id !== 't3' && tuVous(text).mixed, ...more }) + typicalHtml(text);
 export function wireWritingHelp(ta, taskId, p = null) {
   newDraft();
   const flag = () => {
