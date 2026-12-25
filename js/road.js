@@ -126,8 +126,8 @@ export function screenHome({ plan, firstTime, onKnow, notice }) {
     return `<li>${open ? `<a class="zrow ${s.done ? 'did' : ''}" href="${s.href}">${inner}</a>` : `<button class="zrow plain off" data-shut="${s.after}">${inner}</button>`}</li>`; };
   render('TCF French', `<div class="home">${stories(where.name, today, was !== null && was !== String(key))}
     <article class="post"><div class="who"><a class="thumb" href="${where.href}" aria-label="${esc(where.name)}">${where.face.replace(/^<span class="thumb ">|<\/span>$/g, '')}</a><div><b>${esc(where.name)}</b><small>${esc(where.sub)}</small></div><a class="more" href="${where.href}">See all</a></div>
-      <a class="pic" id="goPic" href="${cur.href}" aria-label="${esc(cur.title)}">${stopPicture(cur, { foot: true })}${OUTSIDE.has(spec[0]) ? snowfall() : ''}${word ? `<b lang="fr">${esc(word)}</b>` : ''}</a>
-      <div class="txt"><h2>${esc(cur.title)}</h2><p>${esc(small)}</p></div>
+      <a class="pic" id="goPic" href="${cur.href}" aria-label="${esc(cur.title)}">${stopPicture(cur, { foot: true })}${OUTSIDE.has(spec[0]) ? snowfall() : ''}</a>
+      <div class="txt">${word ? `<b class="pword ${word.length > 12 ? 'long' : ''}" lang="fr">${esc(word)}</b>` : ''}<h2>${esc(cur.title)}</h2><p>${esc(small)}</p></div>
       <div class="act"><a class="btn primary" id="goNow" href="${cur.href}">${/^Carry on/.test(small) ? 'Carry on' : cur.kind === 'feed' ? 'Open the Feed' : 'Start'}</a>${word ? `<button id="hearWord" aria-label="Listen to ${esc(word)}">${icon('sound')}</button>` : ''}</div>
       ${firstTime ? '<p class="txt small"><a href="#" id="notZero">I already know some French</a></p>' : ''}${notice || ''}</article>
     <section class="group">${full ? `<div class="daydone">${art('medal', 'sun')}<span><b>Your ${DAY} stops for today are done</b>You can stop here, or do one more.</span></div>` : ''}${next.length ? `<h3>${st ? 'Today' : 'Next'}</h3><ul class="rows">${next.map(item).join('')}</ul>` : ''}<a class="btn wide" href="#/zero">See the whole path</a></section></div>`, { tab: 'today' });
@@ -142,7 +142,7 @@ const stopRow = (s, next) => { const nx = s === next, lesson = s.kind === 'lesso
 export function screenUnit(n) {
   const U = units(), u = U[n - 1]; if (!u) { screenWholeRoad(); return; } const all = allStops(), nx = stage() === 0 ? nextStop(all) : null, next = nx && u.stops.find(s => s.id === nx.id && s.kind === nx.kind);
   const lead = next || u.stops.find(s => s.kind === 'lesson');
-  render(u.name, `<div class="unitcover">${stopPicture(u.stops.filter(s => s.kind === 'lesson')[Math.min(4, u.stops.length - 1)] || lead, { foot: true })}</div><section class="unithead"><h2>${esc(u.name)}</h2><p>${u.done} of ${u.stops.length} stops done</p><div class="meter"><i style="width:${(u.done / u.stops.length * 100).toFixed(1)}%"></i></div>${next ? `<a class="btn primary wide startbtn" href="${next.href}">${esc(next.title)}</a>` : ''}</section>
+  render(u.name, `<div class="unitcover">${stopPicture(u.stops.filter(s => s.kind === 'lesson')[Math.min(4, u.stops.length - 1)] || lead, { foot: true })}</div><section class="unithead"><h2>${esc(u.name)}</h2><p>${u.done} of ${u.stops.length} stops done</p><div class="meter"><i style="width:${(u.done / u.stops.length * 100).toFixed(1)}%"></i></div>${next ? `<a class="btn primary wide startbtn" href="${next.href}">${u.done ? 'Next' : 'Start'}: ${esc(next.title)}</a>` : ''}</section>
     <section class="line-map"><ol>${u.stops.map(s => stopRow(s, next)).join('')}</ol></section><a class="btn wide" href="#/zero">See the whole path</a>`, { back: '#/today', tab: 'today' });
 }
 export function screenWholeRoad() {

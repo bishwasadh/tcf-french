@@ -204,6 +204,11 @@ export function wordArt(it) {
 export function wordPicture(it, stop, o = {}) {
   const w = wordArt(it); return w ? picture([['flat', w[1]], [w[0], 200, 140, 2, w[2]]], o) : stop ? stopPicture(stop, o) : '';
 }
+// A letter or a sound of the first lessons: on wooden-toy tiles, the capital and the small one.
+export function letterPicture(fr, k = 0) {
+  const C = [['#fff', K.teal], [K.yel, K.ink], [K.teal, '#fff'], [K.ink, '#fff']], t = TINTS[k % 5], c = C[t === 'sun' ? 2 : k % 4], up = fr === fr.toUpperCase() && fr !== fr.toLowerCase(), one = [...fr].length;
+  return picture([['flat', t], ...(up ? [['tile', 134, 128, 1.45, { t: fr, f: c[0], i: c[1] }], ['tile', 268, 146, 1.2, { t: fr.toLowerCase(), f: '#fff', i: K.teal }]] : [['tile', 200, 134, one > 2 ? 1.5 : 1.7, { t: fr, f: c[0], i: c[1] }]])], { foot: true });
+}
 export const wordThumb = (it, k = 0) => { const w = wordArt(it); return w ? thumb(w[0], w[1], w[2]) : ''; };
 // The thing alone, without a coloured ground (the Feed has its own).
 export const wordObject = it => { const w = wordArt(it); return w ? `<svg viewBox="0 0 100 100" aria-hidden="true">${TALL.test(w[0]) ? at(50, 56, .8, object(w[0], w[2])) : at(50, 50, .96, object(w[0], w[2]))}</svg>` : ''; };

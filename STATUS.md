@@ -2,6 +2,12 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.21.0 (2026-12-25): clearer listening questions
+Small repairs after looking at 5.19.0 in the live app.
+- Listening questions that say A or B (156 of 500) now have a line under them: "B is the second person you hear." (`whoHtml()` in `js/ladder.js`; A always speaks first in our recordings). In "Listening, step by step" and in Listening questions, not in the tests.
+- The once only step has the big round listen button with the moving wave, and says when the one play is over.
+- Sound lines: "tous les jours" is too lay zhoor (it was toos), "en plus" is ahn plüs, "dix minutes" is dee mee-NÜT (`beside()` in `js/say.js`, the same rule in `tools/phon_join.py`). Phrases with three dots have their English sound line too.
+
 ## v5.20.0 (2026-12-25): longer single sounds
 - Lesson 1 (a, é, i, an, on, in) and the ear practice for letters now play sounds that were spoken long, 0.5 to 1.6 seconds, by the woman or the man. Before they were about 0.2 to 0.4 s. Keys `~~é` in `data/v2/voices.json`; `speakSound(t, rate, held)` in `js/speech.js`. The alphabet still uses real people.
 - Made with `tools/voices/held.py` (never stretched), chosen with `check.py`, resonances, pitch and noise; put in the app by `pick_held.py`. 15 sounds for the man, 12 for the woman. No good long take yet for: o and eu (both), ou (both), u (man), i, an, on (woman). They keep the short clip.

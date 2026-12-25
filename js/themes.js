@@ -29,7 +29,7 @@ const say = (fr, rate = .8) => { stop(); return speak(fr.replace(/…/g, '').tri
 function screenList() {
   const n = nextTheme(), L = themes();
   render('Words by theme', `<section class="lead"><h2>${themesDone() ? `${themesDone()} of ${L.length} themes done` : 'First the words, then the long talk'}</h2><p>In the last speaking task you give your opinion for 4 and a half minutes. It is much easier when you have the words of the theme. One theme takes about 8 minutes.</p></section>
-    ${n ? `<a class="btn primary wide startbtn" href="#/theme/${n.id}">${esc(n.title)}</a>` : ''}
+    ${n ? `<a class="btn primary wide startbtn" href="#/theme/${n.id}">${themesDone() ? 'Next' : 'Start'}: ${esc(n.title)}</a>` : ''}
     <ul class="rows list">${L.map(t => { const d = state.zero[key(t.id)]; return `<li data-k="speaking"><a class="zrow" href="#/theme/${t.id}">${stopPic({ kind: 'theme', id: t.id }, mark(d))}<span class="grow">${esc(t.title)}<span class="small muted sub">${d ? (d.talk ? '12 words and your talk' : '12 words. Your talk is next') : `<span lang="fr">${esc(t.fr)}</span>`}</span></span></a></li>`; }).join('')}</ul>
     <p class="small muted">Written for this app. No French teacher has checked these words and talks yet.</p>`, { back: '#/practice', tab: 'practice' });
 }

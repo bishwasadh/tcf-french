@@ -11,7 +11,7 @@ import { pronHtml, quebecHtml, wordByWord, wireWords, speakPanel, speedHtml, bar
 import { zeroLessons } from './path.js';
 import { markMissed } from './learn.js';
 import { screenWholeRoad, finishHtml, lights } from './road.js';
-import { stopPicture, wordPicture, wordArt, wordThumb } from './art.js';
+import { stopPicture, letterPicture, wordPicture, wordArt, wordThumb } from './art.js';
 import { voiceMsg, fin, wordWall, art } from './social.js';
 import { layWords, hop } from './motion.js';
 import { ding, hush } from './ding.js';
@@ -78,7 +78,7 @@ export function screenZeroLesson(id) {
   const canHear = it => tts() || hasClip(it.say || sayText(it.fr)) || (abc(it) && hasClip('~' + it.say)) || (!abc(it) && !!recording(it.fr));
   const here = { kind: mid ? 'middle' : 'lesson', id: l.id };          // its picture (art.js)
   // The picture of a word, or of the word it is used in; without one the picture of the lesson.
-  const wpic = (it, cls = '') => { const p = abc(it) ? it.ex && wordArt({ fr: it.ex[0], en: it.ex[1] }) && wordPicture({ fr: it.ex[0], en: it.ex[1] }, null, { foot: true }) : wordPicture(it, here, { foot: true }); return p ? `<div class="wpic ${cls || (abc(it) ? 'low' : '')}">${p}</div>` : ''; };
+  const wpic = (it, cls = '') => { const p = abc(it) ? it.ex && wordArt({ fr: it.ex[0], en: it.ex[1] }) && wordPicture({ fr: it.ex[0], en: it.ex[1] }, null, { foot: true }) : wordPicture(it, here, { foot: true }); return p ? `<div class="wpic ${cls || (abc(it) ? 'low' : '')}">${p}</div>` : abc(it) ? `<div class="wpic ltr">${letterPicture(it.fr, l.items.indexOf(it))}</div>` : ''; };
   const showWords = mid || no > 14;                            // sentences are explained word by word from "I, you, he, she" on
   const quizHear = it => canHear(it) && quizClip(abc(it) ? '~' + it.say : it.say || sayText(it.fr));   // questions by ear only with a checked clip
   let S = buildSteps(l, quizHear), first = S.filter(s => s.t === 'q').length;
