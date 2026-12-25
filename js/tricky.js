@@ -55,7 +55,7 @@ export function screenTricky() {
   const label = d => `<p class="dname">${d.id === 'GJ' ? 'The letters G and J' : `The letter ${d.name}`}</p>`;
 
   const intro = () => {
-    render('Tricky letters', `<section class="guess"><p class="bits"><span>Five sounds, two minutes</span></p><h2>Listen. Then say it out loud.</h2></section>
+    render('Tricky letters', `<section class="guess"><p class="bits"><span>Five sounds, two minutes</span></p><h2>Listen. Then say it out loud.</h2><p class="muted small">Some sounds are a computer voice, because it can say them long. The others are real people.</p></section>
       <button class="primary wide startbtn" id="go">Start</button>`, opt);
     $('#go').onclick = () => { at = 0; right = asked = 0; show(); };
   };
@@ -73,7 +73,7 @@ export function screenTricky() {
       halted(); const me = run, n = s.join ? (hard.has(d.id) ? 10 : 6) : 3;
       for (let i = 0; i < n; i++) {
         say('Listen'); const list = s.join && i ? s.snd.slice(-1) : s.snd; const big = $('.dbig'); big.classList.remove('beat'); big.offsetWidth; big.classList.add('beat');
-        for (const [k, x] of list.entries()) { if (k) { await wait(220); if (!live(me)) return; } await sound(x, DRILL_SPEED); if (!live(me)) return; }
+        for (const [k, x] of list.entries()) { if (k) { await wait(220); if (!live(me)) return; } await sound(x, DRILL_SPEED, true); if (!live(me)) return; }
         const ms = list.length > 1 ? 1900 : 1500; say('Your turn', ms); await wait(ms); if (!live(me)) return;
       }
       say(`${icon('sound')} Hear it again`);
