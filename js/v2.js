@@ -12,6 +12,8 @@ import { pronHtml, wordByWord, wireWords, speakPanel, speedHtml } from './say.js
 import { knownItems, saveRound, roundsOf } from './learn.js';
 import { planStart } from './path.js';
 import { askEn, hasTheme } from './themes.js';
+import { host, examiner } from './host.js';
+import { art } from './social.js';
 import { writingPanel, answerPanel, newDraft, draftMark } from './feedback.js';
 export { draftMark };
 
@@ -97,14 +99,15 @@ function drillLabel(k) {
 
 // ================= Real French + shadowing (C5) =================
 const SECTIONS = { listening: '🎧 Listening', reading: '📖 Reading', speaking: '🗣️ Speaking', writing: '✍️ Writing', tests: '📝 Tests', words: '🃏 Words' };
+const SEC_ART = { listening: ['head', 'sun'], reading: ['news', 'sand'], speaking: ['mic', 'pink'], writing: ['pen', 'blue'], tests: ['exam', 'teal'], words: ['cards', 'red'] };
 export function screenReal() {
   const K = C.v2.links?.links || [];
-  let html = `<p class="small muted">Free real French from other sites. These are links only: nothing is copied into the app, and they need internet.</p>`;
-  if (C.v2.shadowing) html += block('#/shadow', '🗣️', "Today's shadowing", '20–30 min with a real clip and its transcript');
+  let html = `<section class="lead"><h2>French from real life</h2><p>Free radio, videos and articles from other sites. These are links only: nothing is copied into the app, and they need internet.</p></section>`;
+  if (C.v2.shadowing) html += `<ul class="rows"><li data-k="speaking"><a class="zrow" href="#/shadow">${art('radio', 'leaf')}<span class="grow">Today's shadowing<span class="small muted sub">20 to 30 minutes with a real clip and its transcript</span></span></a></li></ul>`;
   if (!K.length) html += `<div class="card muted">The link list is coming soon.</div>`;
   for (const [s, name] of Object.entries(SECTIONS)) {
     const list = K.filter(k => k.section === s); if (!list.length) continue;
-    html += `<div class="card"><h2>${name}</h2><ul class="list">${list.map(k => `<li><a href="${esc(k.url)}" target="_blank" rel="noopener"><b>${esc(k.name)}</b></a> ${k.free === false ? '<span class="chip">paid</span>' : '<span class="chip">free</span>'}${k.canada_only ? '<span class="chip">🇨🇦 Canada only</span>' : ''}<div class="small muted">${esc(k.what)}</div></li>`).join('')}</ul></div>`;
+    html += `<div class="card"><h2 class="picth">${art(...SEC_ART[s])}${name.replace(/^\S+ /, '')}</h2><ul class="list">${list.map(k => `<li><a href="${esc(k.url)}" target="_blank" rel="noopener"><b>${esc(k.name)}</b></a> ${k.free === false ? '<span class="chip">paid</span>' : '<span class="chip">free</span>'}${k.canada_only ? '<span class="chip">🇨🇦 Canada only</span>' : ''}<div class="small muted">${esc(k.what)}</div></li>`).join('')}</ul></div>`;
   }
   const dates = K.map(k => k.checked).filter(Boolean).sort();
   if (dates.length) html += `<p class="small muted center">Links last checked ${esc(dates[0])}${dates[0] !== dates[dates.length - 1] ? `–${esc(dates[dates.length - 1])}` : ''}.</p>`;
@@ -178,8 +181,8 @@ export function screenRepeat(lvl) {
     const s = pool[i % pool.length]; if (off) off();
     render('Repeat after me', `${speakTabs('repeat')}
       ${lvls.length > 1 ? `<div class="tabs2">${lvls.map(l => `<button class="${l === lvl ? 'on' : ''}" data-lvl="${l}">${l === MINE ? 'My lessons' : l}</button>`).join('')}</div>` : ''}
-      <h2 class="zq">Listen, then say it the same way</h2>
-      <section class="learncard"><div class="zword tapfr" lang="fr">${esc(s.fr)}</div><div class="zen">${esc(s.en)}</div>${pronHtml(s.fr, s.pron)}
+      ${host(`<div class="zword tapfr" lang="fr">${esc(s.fr)}</div>`, { tint: 'pink', long: s.fr.length > 38 })}
+      <section class="learncard"><h2 class="zq">Listen, then say it the same way</h2><div class="zen">${esc(s.en)}</div>${pronHtml(s.fr, s.pron)}
         <div class="row hearrow"><button class="primary" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button></div>${speedHtml()}<div id="sp"></div>${wordByWord(s.fr)}</section>
       <p class="small muted">After you record, you hear yourself first and then the model. No marks here: “Which words were clear?” only shows you what to say again.</p>
       <div class="navrow"><button id="sk">Skip</button><button class="primary grow" id="nx">I said it, next</button></div>${said ? `<p class="center small muted">${said} said today in this round</p>` : ''}`, opt);
@@ -212,15 +215,16 @@ export function screenQuestions(topicId, task) {
     render('Speaking questions', `${speakTabs('questions')}
       <div class="tabs2"><button class="${task === 'task1' ? 'on' : ''}" data-task="task1">1. About you</button><button class="${task === 'task2' ? 'on' : ''}" data-task="task2">2. Ask</button><button class="${task === 'task3' ? 'on' : ''}" data-task="task3">3. Opinion</button></div>
       ${task === 'task1' ? '' : `<label class="small muted">Topic<select id="tp">${T.map(t => `<option value="${esc(t.id)}" ${t.id === topic.id ? 'selected' : ''}>${esc(t.topic)} · ${esc(t.en)}</option>`).join('')}</select></label>`}
-      <section class="learncard" style="margin-top:12px"><p class="muted" style="margin:0 0 8px">${INFO[0]}</p><div class="zen tapfr" lang="fr"><b>${esc(q)}</b></div>${en ? `<p class="muted" style="margin:4px 0 0">${esc(en)}</p>` : ''}
+      ${host(`<div class="zword tapfr" lang="fr">${esc(q)}</div>${en ? `<p>${esc(en)}</p>` : ''}`, { who: examiner(), tint: { task1: 'teal', task2: 'sun', task3: 'pink' }[task], long: q.length > 38 })}
+      <section class="learncard"><p class="muted">${INFO[0]}</p>
         <div class="row hearrow"><button id="hear">🔊 Listen</button><button id="tm">${end ? '■ Stop the timer' : '▶ Start the timer'}</button></div>${speedHtml()}
-        <p class="small muted"><span class="timer" id="clock">${fmtTime(end ? (end - Date.now()) / 1000 : limit)}</span> ${INFO[1]}</p><div id="rb"></div></section>${task === 'task2' && C.v2.talks ? '<a class="btn wide" href="#/talk">Practise with answers: you ask, the app replies</a>' : ''}${task === 'task3' && hasTheme(topic.id) ? `<a class="btn wide" href="#/theme/${esc(topic.id)}">${state.zero['t-' + topic.id] ? 'The words of this theme' : 'First learn 12 words for this theme'}</a>` : ''}
+        <p class="small muted"><span class="timer" id="clock">${fmtTime(end ? (end - Date.now()) / 1000 : limit)}</span> ${INFO[1]}</p><span class="tline" id="tl" style="--d:${limit}s"><i></i></span><div id="rb"></div></section>${task === 'task2' && C.v2.talks ? '<a class="btn wide" href="#/talk">Practise with answers: you ask, the app replies</a>' : ''}${task === 'task3' && hasTheme(topic.id) ? `<a class="btn wide" href="#/theme/${esc(topic.id)}">${state.zero['t-' + topic.id] ? 'The words of this theme' : 'First learn 12 words for this theme'}</a>` : ''}
       <div class="navrow"><button id="cp" aria-label="Copy for a Claude voice call">📋 For Claude</button><button class="primary grow" id="nx">Next question</button></div>`, { back: '#/practice', tab: 'practice' });
     wireTabs(); off = recordBox($('#rb'), { kind: 'ask', prompt: q, max: limit, onSaved: () => { dayRec(); bump('speaking'); save(); }, onMark: keepFlow });
     $('#hear').onclick = () => { stop(); speak(q, { rate: rate() }); };
     if ($('#tp')) $('#tp').onchange = e => { location.hash = `#/questions/${e.target.value}/${task}`; };
     view().querySelectorAll('[data-task]').forEach(b => b.onclick = () => { location.hash = `#/questions/${topic.id}/${b.dataset.task}`; });
-    const label = () => { const b = $('#tm'); if (b) b.textContent = end ? '■ Stop the timer' : '▶ Start the timer'; const c = $('#clock'); if (c) c.textContent = fmtTime(end ? (end - Date.now()) / 1000 : limit); };
+    const label = () => { const b = $('#tm'); if (b) b.textContent = end ? '■ Stop the timer' : '▶ Start the timer'; const c = $('#clock'); if (c) c.textContent = fmtTime(end ? (end - Date.now()) / 1000 : limit); $('#tl')?.classList.toggle('run', !!end); };
     $('#tm').onclick = () => { clearInterval(tick); if (end) { end = 0; label(); return; } end = Date.now() + limit * 1000; label(); tick = setInterval(() => { if (end - Date.now() <= 0) { clearInterval(tick); end = 0; toast('Time is up.'); } label(); }, 500); };
     const about = { task1: 'task 1 (I talk about myself)', task2: `task 2 (role-play: I ask you questions, use vous) on the topic "${topic.topic}"`, task3: `task 3 (I give my opinion) on the topic "${topic.topic}"` }[task];
     $('#cp').onclick = () => copy(`Let's practise TCF Canada speaking ${about}. Play the examiner. Questions to use:\n- ${order.slice(0, 5).map(x => x[0]).join('\n- ')}\nAt the end, mark me out of 20 and list my 3 main mistakes.`);
@@ -249,10 +253,11 @@ export async function screenRecord() {
     const first = recs[0], last = recs[recs.length - 1];
     const weeksApart = first && last ? Math.round(daysBetween(first.date, last.date) / 7) : 0;
     render('Weekly recording', `${speakTabs('record')}
-      <div class="card"><b>This week</b><p style="margin:6px 0" lang="fr" class="tapfr">${esc(p.q)}</p><p class="small muted" style="margin:0">Speak for 2–4 minutes, like TCF task 3. Record once a week and hear yourself improve.</p></div>
+      ${host(`<b class="small">This week</b><div class="zword tapfr" lang="fr">${esc(p.q)}</div>`, { who: examiner(), tint: 'red', long: p.q.length > 38 })}
+      <p class="muted">Speak for 2 to 4 minutes, like TCF task 3. Record once a week and hear yourself improve.</p>
       <div class="card center">${!REC.canRecord ? `<div class="note">Recording isn't available in this browser.${isIOS && isStandalone ? ` <a href="${esc(safariUrl())}">Open in Safari</a> and try there.` : ''}</div>` :
-        recorder ? `<div class="big bad" id="clock">● 0:00</div><button class="primary wide" id="stopr" style="margin-top:8px">■ Stop and save</button>` :
-        `<button class="primary wide" id="rec">● Record ${mine.length ? 'again' : 'this week'}</button>`}
+        recorder ? `<button class="recbtn live" id="stopr"><span class="dot"></span><b id="clock">0:00</b>Stop and save</button>` :
+        `<button class="recbtn" id="rec"><span class="dot"></span>Record ${mine.length ? 'again' : 'this week'}</button>`}
         ${err ? `<div class="note">${esc(err)}${isIOS && isStandalone ? ` <a href="${esc(safariUrl())}">Open in Safari</a> to use the mic there.` : ''}</div>` : ''}</div>
       ${recs.length ? speedHtml({ voice: false }) : ''}${recs.length >= 2 ? `<div class="card"><b>Then and now</b>${weeksApart >= 8 ? ' <span class="chip">month 1 vs month 3</span>' : ` <span class="small muted">(after 3 months this compares month 1 with month 3)</span>`}
         <div class="small muted" style="margin-top:6px">First · ${esc(first.date)} · ${fmtTime(first.secs)}</div><audio controls preload="none" src="${url(first)}"></audio>
@@ -262,7 +267,7 @@ export async function screenRecord() {
     wireTabs();
     const rb = $('#rec'); if (rb) rb.onclick = async () => {
       err = '';
-      try { recorder = await REC.start(); t0 = Date.now(); draw(); tick = setInterval(() => { const c = $('#clock'); if (c) c.textContent = '● ' + fmtTime((Date.now() - t0) / 1000); }, 500); }
+      try { recorder = await REC.start(); t0 = Date.now(); draw(); tick = setInterval(() => { const c = $('#clock'); if (c) c.textContent = fmtTime((Date.now() - t0) / 1000); }, 500); }
       catch (e) { err = e.name === 'NotAllowedError' ? 'Microphone permission was refused.' : 'Could not start recording: ' + e.message; recorder = null; draw(); }
     };
     const sb = $('#stopr'); if (sb) sb.onclick = async () => {

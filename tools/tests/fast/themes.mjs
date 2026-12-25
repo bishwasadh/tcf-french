@@ -34,7 +34,7 @@ await p.go('#/theme/' + T[0].id); for (let n = 0; n < 20 && !p.$('.crow small');
 
 // Ways in
 p = await boot({ st: state(41, { stage2At: '2026-12-01', placement: { date: '2026-12-01', listening: 200, reading: 200, writing: 4, speaking: 4 } }), ms: 0 });
-await p.go('#/questions/' + T[2].id + '/task3'); ok(p.$(`a[href="#/theme/${T[2].id}"]`), 'link from the speaking questions'); const shown = p.$('.learncard .zen').textContent; ok(T[2].ask.some(([fr, en]) => flat(fr) === flat(shown) && p.text().includes(flat(en))), 'the question has English', shown);
+await p.go('#/questions/' + T[2].id + '/task3'); ok(p.$(`a[href="#/theme/${T[2].id}"]`), 'link from the speaking questions'); const shown = p.$('.says .zword').textContent; ok(T[2].ask.some(([fr, en]) => flat(fr) === flat(shown) && p.text().includes(flat(en))), 'the question has English', shown);
 for (let n = 0; n < 6; n++) { await p.go('#/today'); await p.go('#/timed/s/3/' + T[1].id); ok(B.find(t => t.id === T[1].id).task3.some(q => p.text().includes(flat(q))) || !/\?/.test(p.text()), '- the clock keeps to the theme', p.text().slice(0, 300)); } await p.go('#/timed/s/3'); ok(!p.errs.length && p.text().length > 60, 'the clock without a theme still works', p.errs[0]);
 await p.go('#/practice'); ok(p.$('a[href="#/theme"]'), 'in the Library'); await p.go('#/search'); const f = p.$('#view input'); f.value = 'housing'; f.dispatchEvent(new p.W.Event('input', { bubbles: true })); await p.wait(300); ok(p.$('a[href^="#/theme"]'), 'search finds it'); p.close();
 ok(T.every((t, k) => t.id === B[k].id && t.ask.every(([fr]) => B[k].task3.includes(fr))), 'same themes and questions as the question bank');

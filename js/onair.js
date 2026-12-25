@@ -11,6 +11,7 @@ function people(it) {
   const names = [...new Set(it.lines.map(l => l[0]))], h = hash(it.id), man = manFirst(it.id);
   return names.slice(0, 2).map((sp, k) => { const m = k ? !man : man, L = m ? MEN : WOMEN; return { sp, face: names[0] === 'N' ? null : L[(h >>> (k * 2)) % 4] }; });
 }
+export const firstFace = it => people(it)[0].face || 'p5';
 let live = { id: '', i: -1, t: 0, d: 0 }, seen = '';
 const secs = text => .5 + text.length * .068;      // about how long a sentence takes at normal speed: the bar only shows that it moves on
 

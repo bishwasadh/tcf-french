@@ -15,7 +15,8 @@ import { icon } from './icons.js';
 import { stopPic, mark as tick, fin } from './social.js';
 import { stopPicture } from './art.js';
 import { ding, hush } from './ding.js';
-import { airHtml, airLine, airOn } from './onair.js';
+import { airHtml, airLine, airOn, firstFace } from './onair.js';
+import { dress } from './host.js';
 
 const view = () => $('#view');
 export const SLOW_STEP = .75;                          // the usual speed of the slow step; the slider makes it slower or faster
@@ -136,7 +137,7 @@ export function screenLadder(id) {
   const READ = ['Same recording, normal speed', 'What they said', 'Now hear it again'];
   const drawRead = ({ it, k }) => {
     render(c.title, `${top()}${rungs(k)}<h2 class="zq">${READ[k]}</h2><p class="muted">Follow the words while you listen. Tap a line to hear it slowly.</p>${speedHtml({ voice: false, stick: true, replay: '#play' })}${chat(it)}
-      <div class="navrow"><button id="play">🔊 Play</button><button class="primary grow" id="nx">Next</button></div>`, opt);
+      <div class="navrow"><button id="play">🔊 Play</button><button class="primary grow" id="nx">Next</button></div>`, opt); dress(view(), firstFace(it));
     const all = () => play(it, { onLine: mark }); $('#play').onclick = all; $('#nx').onclick = next; if (k === 0) all();
     view().querySelectorAll('[data-l]').forEach(b => b.onclick = () => { stop(); playLines(it, +b.dataset.l, +b.dataset.l, { rate: SLOW_STEP, onLine: mark }); });
   };
