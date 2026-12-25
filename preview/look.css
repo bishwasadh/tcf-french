@@ -219,7 +219,6 @@ body.focus main>.learncard+.navrow,body.focus main>.learncard+.startbtn:not(#pla
 .rungs li:nth-child(2){min-height:44px} .rungs li:nth-child(3){min-height:52px} .rungs li.on{background:var(--text);color:var(--bg)} .rungs li.ok{background:var(--brand);color:var(--brand-ink)} .rungs.end{margin:20px 0 0} .rungs.end li.ok::before{content:"\2713"} .rungs.end li.no::before{content:"\2013"}
 .ladq .en{font-size:1.02rem;font-weight:400;margin-top:6px} .ladq+.small{margin:-4px 0 12px} .oncerow{margin:auto 0;justify-content:center} .oncerow .onceplay{min-width:220px;min-height:60px} .oncerow button:disabled{opacity:1}
 /* Words by theme (js/themes.js) */
-<<<<<<< HEAD
 .themechips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px} .themechips button{min-height:44px;padding:6px 14px;font-size:1rem;font-weight:600;border-radius:12px} .themechips button[aria-pressed=true]{background:var(--brand);color:var(--brand-ink)}
 .themeplan li{padding-bottom:8px} #mean{min-height:1.5em} .grows .crow>small{display:block;color:var(--muted);font-size:.88rem;font-weight:600}
 
@@ -233,6 +232,9 @@ body.focus main>.learncard+.navrow,body.focus main>.learncard+.startbtn:not(#pla
 .ends{display:grid;gap:8px} .won{display:grid;gap:4px;margin:8px 0 16px;font-weight:500;text-align:center} .lit{color:var(--warn)} .lit i{display:inline-block;width:9px;height:12px;border-radius:2px;margin-right:4px;background:#ffd34d}
 .citybox{position:relative;margin:0 calc(var(--pad)*-1) 16px;height:150px;overflow:hidden;background:var(--a-sky)} .citybox svg{position:absolute;inset:0;width:100%;height:100%} .citybox.tall{height:min(46vw,230px)}
 .new{animation:lit .9s var(--ease) calc(.6s + var(--n)*.14s) backwards} @keyframes lit{0%{opacity:0;fill:#fff}45%{opacity:1;fill:#fff}100%{opacity:1}}
+
+/* Long texts (js/long.js): a page to read, not a box to fill. */
+.longtext{white-space:normal;font-size:1.1rem;line-height:1.7;padding:0;background:none;border:0;margin:12px 0 16px} .longtext p{margin:0 0 .9em;white-space:pre-line} .longtext p:last-child{margin-bottom:0} .longtext .en{margin-top:-.5em;font-style:normal}
 
 /* ---------- Progress and Profile ---------- */
 .hours .n{font-size:1.6rem;letter-spacing:-.02em}
@@ -288,9 +290,3 @@ body.focus main>.learncard+.navrow,body.focus main>.learncard+.startbtn:not(#pla
   .home{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0 48px} .home>.stories{grid-column:1/-1} .post{border-top:0} .home .group{margin-top:12px} .pic{height:380px} .feed{left:232px!important} body.infeed .subs{left:232px;max-width:none;padding:0 24px} .fauto{left:256px} body:not(.focus) .fbar{left:232px}
   body.focus main{max-width:960px} body.focus .learncard:has(.wpic){display:grid;grid-template-columns:1fr 1fr;gap:0 48px;align-content:center;flex:1} body.focus .learncard .wpic{grid-row:1/20;height:min(60dvh,460px);align-self:center} body.focus .learncard>:not(.wpic){grid-column:2} body.focus main>:not(.learncard,.zbar){width:100%;max-width:640px;margin-left:auto;margin-right:auto} body.focus main>.wpic{height:300px}
 }
-=======
-.themechips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px} .themechips button{min-height:44px;padding:6px 14px;font-size:1rem;font-weight:600;border-radius:14px} .themechips button[aria-pressed=true]{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
-.themeplan li{padding-bottom:8px} #mean{min-height:1.5em} .grows .crow>small{display:block;color:var(--muted);font-size:.9rem;font-weight:600}
-/* Long texts (js/long.js): a page to read, not a box to fill. */
-.longtext{white-space:normal;font-size:1.08rem;line-height:1.65;padding:16px 18px;border-radius:18px;margin-top:12px} .longtext p{margin:0 0 .9em;white-space:pre-line} .longtext p:last-child{margin-bottom:0} .longtext .en{margin-top:-.5em;font-style:normal}
->>>>>>> origin/main
