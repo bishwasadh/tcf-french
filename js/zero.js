@@ -84,7 +84,7 @@ export function screenZeroLesson(id) {
   let S = buildSteps(l, quizHear), first = S.filter(s => s.t === 'q').length;
   let i = -1, right = 0, picked = null, ti = 0, off = null;
   const opt = { back: mid ? '#/middle' : '#/zero', tab: 'practice' };
-  const say = (it, slow) => { stop(); if (abc(it)) return speakSound(it.say, slow ? SLOW : 0.85); const t = it.say || sayText(it.fr); const r = !tts() && !hasClip(t) && recording(it.fr); if (r) { playRecording(r); return; } return speak(t, { rate: slow ? SLOW : Math.min(state.settings.rate, 0.85) }); };
+  const say = (it, slow) => { stop(); if (abc(it)) return speakSound(it.say, slow ? SLOW : 0.85, l.id === 'n01'); const t = it.say || sayText(it.fr); const r = !tts() && !hasClip(t) && recording(it.fr); if (r) { playRecording(r); return; } return speak(t, { rate: slow ? SLOW : Math.min(state.settings.rate, 0.85) }); };
   const top = () => `<div class="zbar" role="progressbar" aria-label="Lesson progress" aria-valuenow="${i + 1}" aria-valuemax="${S.length}"><i style="width:${Math.round((i + 1) / S.length * 100)}%"></i></div>`;
   const next = () => { hush(); stop(); if (off) { off(); off = null; } picked = null; ti = 0; i++; keepPlace(); draw(); };
   const keepPlace = () => { try { if (i > 0 && S[i]) localStorage.setItem(PLACE, JSON.stringify({ id: l.id, i, right, first, S })); else if (i > 0) localStorage.removeItem(PLACE); } catch { } };

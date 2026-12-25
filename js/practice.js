@@ -156,7 +156,7 @@ export function screenPairs(id) {
       ${later.length ? `<details class="later"><summary>Opens later (${later.length})</summary><ul class="rows">${later.map(x => `<li><div class="zrow off"><span class="znum">🔒</span><span class="grow">${esc(x.title)}<span class="small muted sub">After lesson ${lessonNo(x.after)}</span></span></div></li>`).join('')}</ul></details>` : ''}`, o); return;
   }
   const wrong = p => state.drills.wrong?.['s:' + p.id] || 0; const all = shuffle(pairsOf(g)).sort((a, b) => wrong(b) - wrong(a));
-  const play = (p, side, slow) => { stop(); return p.letters ? speakSound(side ? p.sayB : p.sayA, slow ? SLOW : .85) : speak(side ? p.b : p.a, { rate: slow ? SLOW : .85 }); };
+  const play = (p, side, slow) => { stop(); return p.letters ? speakSound(side ? p.sayB : p.sayA, slow ? SLOW : .85, true) : speak(side ? p.b : p.a, { rate: slow ? SLOW : .85 }); };
   const cardBtn = (p, side, attr) => `<button class="pairbtn" ${attr}="${side}"><b lang="fr">${esc(side ? p.b : p.a)}</b>${p.letters ? '' : pronHtml(side ? p.b : p.a)}<span>${esc(side ? p.bEn : p.aEn)}</span></button>`;
   const learn = all.slice(0, Math.min(3, all.length)); let k = 0; onLeave(stop); o.back = '#/pairs';
   const compare = () => {
