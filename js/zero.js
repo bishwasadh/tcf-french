@@ -7,7 +7,7 @@ import { C } from './content.js';
 import { speak, stop, voiceStatus, VOICE_HELP, hasClip, norm, speakSound, speakQuiz, quizClip, SLOW } from './speech.js';
 import { $, esc, render, onLeave, shuffle } from './ui.js';
 import { recording, playRecording, sayText } from './tap.js';
-import { pronHtml, neHtml, quebecHtml, wordByWord, wireWords, speakPanel, speedHtml, barSpeed } from './say.js';
+import { pronHtml, neHtml, quebecHtml, wordByWord, wireWords, speakPanel, speedHtml, barSpeed, typedFit, soundsSame } from './say.js';
 import { zeroLessons } from './path.js';
 import { markMissed } from './learn.js';
 import { screenWholeRoad, finishHtml, lights } from './road.js';
@@ -26,7 +26,7 @@ export const screenZero = screenWholeRoad;                 // the list of lesson
 // Wrong choices never look or sound the same as the right one (il / ils, elle / elles).
 function others(pool, it, field, n = 3) {
   const seen = new Set([it[field]]); const out = [];
-  for (const x of shuffle(pool)) if (x !== it && !seen.has(x[field]) && (!it.pron || x.pron !== it.pron) && x.en !== it.en) { seen.add(x[field]); out.push(x[field]); if (out.length === n) break; }
+  for (const x of shuffle(pool)) if (x !== it && !seen.has(x[field]) && (!it.pron || x.pron !== it.pron) && x.en !== it.en && !(field === 'fr' && soundsSame(x.fr, it.fr))) { seen.add(x[field]); out.push(x[field]); if (out.length === n) break; }
   return out;
 }
 const words = fr => fr.replace(/\s*[?!.]+$/, '').split(/\s+/);
@@ -153,7 +153,7 @@ export function screenZeroLesson(id) {
     if (q.ctx) wireAbove(l, q);
     if (q.hear) { wireHear(it); if (!done) { if (letter) say(it); else { stop(); let open = true; view().addEventListener('click', () => { open = false; }, { once: true, capture: true }); speakQuiz(it.say || sayText(it.fr), Math.min(state.settings.rate, .85), () => open && picked == null && S[i]?.q === q && !!$('#hear')); } } }
     if (!done && q.type === 'type') {
-      const ty = $('#ty'); const go = () => { const v = ty.value.trim(); if (v) answer(norm(v) === norm(q.right) || norm(v) === norm(it.en), v); };
+      const ty = $('#ty'); const go = () => { const v = ty.value.trim(); if (v) answer(!!typedFit(v, q.right) || norm(v) === norm(it.en), v); };
       $('#ck').onclick = go; $('#dk').onclick = () => answer(false, '…'); ty.onkeydown = e => { if (e.key === 'Enter') go(); };
       view().querySelectorAll('[data-ac]').forEach(b => b.onclick = () => { ty.setRangeText(b.dataset.ac, ty.selectionStart, ty.selectionEnd, 'end'); ty.focus(); });
     } else if (!done && q.type === 'tiles') {
@@ -163,7 +163,7 @@ export function screenZeroLesson(id) {
     } else if (!done) view().querySelectorAll('[data-i]').forEach(b => b.onclick = () => { const v = q.ch[Number(b.dataset.i)]; answer(v === q.right, v); });
     if (!done) return;
     const acc = ok && q.type === 'type' && picked.toLowerCase() !== q.right.toLowerCase();
-    bar(ok, ok ? (acc ? `Right. Written: ${esc(q.right)}` : moved && q.type === 'tiles' ? `Right. Also: ${esc(q.right)}` : 'Correct') : `The answer is: ${esc(q.right)}`, it ? `<b lang="fr">${esc(it.fr)}</b> = ${esc(it.en)}${letter ? '' : neHtml(it.fr, true) + pronHtml(it.fr, it.pron)}` : '', !!it, it && !letter ? wordThumb(it) : '');
+    bar(ok, ok ? (acc ? `${typedFit(picked, q.right) === 'sound' ? 'You heard it right' : 'Right'}. Written: ${esc(q.right)}` : moved && q.type === 'tiles' ? `Right. Also: ${esc(q.right)}` : 'Correct') : `The answer is: ${esc(q.right)}`, it ? `<b lang="fr">${esc(it.fr)}</b> = ${esc(it.en)}${letter ? '' : neHtml(it.fr, true) + pronHtml(it.fr, it.pron)}` : '', !!it, it && !letter ? wordThumb(it) : '');
   };
   const drawTry = items => {
     const it = items[ti];

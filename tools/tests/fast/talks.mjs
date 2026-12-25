@@ -5,7 +5,7 @@ let bad = 0;
 const ok = (x, what, more = '') => { if (!x) bad++; console.log(x ? 'ok ' : 'BAD', what, x ? '' : more); };
 const flat = s => String(s ?? '').replace(/\s+/g, ' ').trim();
 const T = JSON.parse(fs.readFileSync(ROOT + '/data/v2/talks.json')).talks, st = state(41);
-const { match, waysIn, manner, saysTu, saysVous } = await import(ROOT + '/js/asked.js');
+const { match, hear, waysIn, manner, saysTu, saysVous } = await import(ROOT + '/js/asked.js');
 
 // Short, simple, sometimes with a mistake: which of the six things (0 to 5) is it?
 const SAID = {
@@ -34,8 +34,15 @@ for (const t of T) { const g = t.goals.findIndex(g => g.keys.some(a => MONEY.tes
   for (const s of ['Il y a combien d\'enfants ?', 'Il y a combien de personnes ?', 'Combien de temps est-ce que ça prend ?', 'Vous avez combien de chambres ?', 'C\'est combien de jours ?', 'Combien d\'heures par jour ?', 'Combien de choses ?']) { const m = match(t, s, all); if (m === g && !/heure|jour/.test(String(t.goals[g].keys.filter(a => !a.includes('combien'))))) dear.push(`${t.id} "${s}"`); } }
 ok(!dear.length, '"combien de" is never the price', dear.join(' | '));
 for (const [id, s, k] of [['r24', 'Il y a combien d\'enfants ?', 4], ['r07', 'Il y a combien d\'enfants ?', 5], ['r14', 'Il y a combien de personnes ?', 1], ['r03', 'Combien de personnes ?', T.find(t => t.id === 'r03').goals.findIndex(g => /students/.test(g.want))], ['r16', 'Vous demandez combien de l\'heure ?', T.find(t => t.id === 'r16').goals.findIndex(g => /asks/.test(g.want))], ['r24', 'C\'est combien ?', 2], ['r24', 'Ça fait combien de dollars ?', 2], ['r14', 'C\'est combien par mois ?', 0]]) { n++; const m = match(T.find(t => t.id === id), s, all); if (m !== k) wrong.push(`${id} "${s}" gives ${m}`); }
+// The plainest question of all, in every talk with a price
+for (const t of T) { const g = t.goals.findIndex(g => g.keys.some(a => MONEY.test(a[0]))); if (g < 0) continue; for (const s of ['C\'est combien ?', 'Ça fait combien ?', ...(t.id === 'r06' ? [] : ['Combien ça coûte ?', 'Quel est le prix ?', 'Quel est le tarif ?', 'c\'est quoi le prix', 'Bonjour, c\'est combien, s\'il vous plaît ?'])]) { n++; if (match(t, s, all) !== g) wrong.push(`${t.id} "${s}" is not the price`); } }
 ok(!wrong.length, `${n} questions as a learner would type them`, wrong.join(' | '));
 ok(waysIn(['Où est-ce que tu habites ?', 'C\'est combien ?', 'Qu’est-ce que tu fais ?', 'un café ou un thé ?']).join() === 'combien,où,qu\'est-ce que,est-ce que' && !waysIn(['un café ou un thé ?']).length, 'the ways to ask are counted', waysIn(['Où est-ce que tu habites ?', 'C\'est combien ?', 'Qu’est-ce que tu fais ?']).join());
+
+// The other way round: hello, thank you, "I don't understand" and questions about something else get no answer that belongs to another question (not-asked.txt)
+{ let k = 0; const off = []; for (const l of fs.readFileSync(ROOT + '/tools/tests/fast/not-asked.txt', 'utf8').split('\n')) { const m = /^(\*|r\d+) (.*)/.exec(l); if (!m) continue; for (const t of T) if (m[1] === '*' || m[1] === t.id) { k++; const h = hear(t, m[2], all); if (h.k >= 0) off.push(`${t.id} "${m[2]}" -> ${t.goals[h.k].want}`); } } ok(k > 900 && !off.length, `${k} sentences that ask for something else or for nothing`, off.slice(0, 6).join(' | ')); }
+{ const r18 = T.find(t => t.id === 'r18'), is = (s, w) => { const h = hear(r18, s, all); return h[w] === true || (w === 'maybe' && h.maybe === 4 && h.k < 0); };
+  ok(is('Je ne comprends pas.', 'again') && is('Pardon ?', 'again') && is('Pouvez-vous parler plus lentement ?', 'again') && is('Merci, bonne journée !', 'bye') && is('Au revoir', 'bye') && is('Merci, à samedi !', 'bye') && is('Bonjour, je voudrais des renseignements.', 'chat') && is('Merci beaucoup.', 'chat') && !is('Merci beaucoup.', 'bye') && is('Est-ce que je dois laisser une caution ?', 'maybe') && match(r18, 'Pouvez-vous répéter le prix ?', all) === 0, 'again, goodbye, thank you and "not sure" are told apart'); }
 
 // Tu or vous: everybody says one of the two all the time, and the questions of the app fit
 ok(T.filter(t => manner(t) === 'tu').map(t => t.id).join() === 'r04,r12,r13,r14,r20,r22,r23', 'friends, neighbours and a colleague say tu, all others vous', T.filter(t => manner(t) === 'tu').map(t => t.id).join());
@@ -55,6 +62,12 @@ await Promise.all([0, 1, 2].map(async lane => {
   }
   p.close();
 }));
+
+// On the page: "thank you" and "I don't understand" find out nothing, an unsure question is asked back, and "Yes, that" gives the answer as the learner's own
+{ const p = await boot({ st }), got = () => p.$$('.finds li').filter(x => x.classList.contains('got')).length, last = () => p.$$('#log .bub').at(-1).textContent; await p.go('#/talk/r18'); p.click('#go'); await p.until('#f', 3000, 'the talk');
+  type(p, 'Merci beaucoup.'); await p.wait(5); const a = got() === 0 && /Autre chose/.test(last()); type(p, 'Je ne comprends pas.'); await p.wait(5); const b = got() === 0 && /Autre chose/.test(last()) && !p.$('.note');
+  type(p, 'Est-ce que je dois laisser une caution ?'); await p.wait(5); const c = got() === 0 && /pas bien compris/.test(last()) && /Did you mean this\?/.test(p.$('.note')?.textContent || ''); p.click('#uq'); await p.wait(5); const d = got() === 1 && /avant dix-huit heures/.test(last()) && !p.$('.note');
+  type(p, 'Au revoir !'); await p.until('#skip', 4000, 'their question'); ok(a && b && c && d, 'thank you, not understood, not sure, and yes', [a, b, c, d].join()); ok(!p.errs.length, 'no errors', p.errs[0]); p.close(); }
 
 // The last page says it: right all the time, tu to a stranger, vous to a friend, nothing when neither was said
 { const p = await boot({ st }); for (const [id, L, want] of [['r01', ['Vous louez à quel prix ?', 'C\'est libre quand ?'], /You said vous the whole time\. That is right with the owner/], ['r01', ['Tu loues à quel prix ?', 'Tu as un métro près de toi ?'], /You said tu in “Tu loues à quel prix \?” and 1 more\. To the owner of the apartment, say vous\./], ['r12', ['Vous avez dormi où ?'], /You said vous in “Vous avez dormi où \?”\. Your friend says tu to you, so say tu too\./], ['r01', ['Quel est le prix ?'], null]]) {

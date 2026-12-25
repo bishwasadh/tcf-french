@@ -436,7 +436,7 @@ le souper | supper (Quebec) | luh soo-PAY
 # z27 | 4. Daily life | Ordering and paying
 > "Je voudrais" (I would like) is the polite magic phrase. Put any thing after it. "Je veux" (I want) is correct but sounds like a child.
 je voudrais un café | I would like a coffee | zhuh voo-dreh uhn kah-FAY
-combien ça coûte ? | how much is it? | kohn-byan sah KOOT
+combien ça coûte ? | how much does it cost? | kohn-byan sah KOOT
 c'est combien ? | how much is it? (short) | seh kohn-BYAN
 cinq dollars | five dollars | san doh-LAR
 l'addition, s'il vous plaît | the bill, please | lah-dee-SYOHN seel voo pleh | In Quebec also "la facture".

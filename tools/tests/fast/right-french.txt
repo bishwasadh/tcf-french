@@ -1282,3 +1282,232 @@ Il faut aide et conseils pour ce projet.
 Il a dit que tout le monde est venu.
 Presque tout le monde a mangé.
 Tout le monde aime danser, et les enfants aiment courir.
+Je veux à boire.
+Je voudrais à manger, s'il vous plaît.
+Il veut à manger tout de suite.
+Elle ne veut à boire que le soir.
+Je lui dois d'avoir trouvé ce travail.
+Tu peux compter sur moi.
+Si tu veux, reste chez nous.
+Si tu peux, achète du pain.
+Si tu veux, appelle avant de venir.
+Si vous pouvez, arrivez tôt.
+Il veut étudier, et elle veut travailler.
+Il va et vient toute la journée.
+Je veux ton aide.
+Il faut ton aide.
+Je veux l'aide de mes voisins.
+Il faut aide et patience.
+Elle peut, trouve-t-il, réussir.
+Je peux, je travaille et je mange bien.
+Ce que je peux, je le trouve.
+Fais comme tu veux.
+Quand il peut, il aide sa mère.
+Quand elle va au marché, elle achète des fruits.
+Là où il va, il trouve des amis.
+Celui qui peut aide les autres.
+La personne qui veut parle en premier.
+Celle qui doit commence maintenant.
+L'enfant qui peut mange seul.
+Ceux que je veux arrivent demain.
+Tout ce qu'il veut arrive.
+Le bus qui va arrive à midi.
+Que veux-tu ? Mange !
+Je vais où tu vas.
+On y va. Reste derrière moi.
+Il le faut. Commence maintenant.
+J'aime ce quartier.
+J'adore ma ville.
+Puis-je avoir un verre d'eau ?
+Ai-je écrit la bonne adresse ?
+Je n'ai rien dit.
+Je ne la connais pas.
+Je hais le froid.
+Je hurle de joie.
+Je hausse les épaules.
+Ne riez pas.
+Il ne honore pas... non, il n'honore pas son contrat.
+Je oui... enfin, je veux dire oui.
+Que onze personnes viennent, c'est bien.
+Parce que hier, il a neigé.
+Parce que Ilyas est malade, nous restons.
+Parce que elle et lui, c'est fini.
+Je pense que Ilona viendra.
+Je sais que oui.
+Je crois que non.
+Je pense qu'il viendra.
+Parce qu'ils sont fatigués, ils dorment.
+Si elle vient, on mangera ensemble.
+Si on part tôt, on arrive tôt.
+Si Ilyas vient, je serai content.
+S'il pleut, on reste à la maison.
+Je ne sais pas s'ils viendront.
+Je viens de Québec.
+Je viens de Mexico.
+Je viens de Katmandou, au Népal.
+Je viens de l'Inde.
+Je viens d'Ottawa.
+Je viens de Canada Place, à Vancouver.
+Je viens de Manitoba Street.
+Le message vient de Canada Vie.
+La lettre vient de Portugal Télécom.
+Cette sauce vient du Mexique.
+Le lait vient de Québec, la ville.
+Je suis venue de Montréal en train.
+Elle revient de Cuba.
+Nous venons d'arriver.
+Il vient de partir.
+Je viens de Haïti.
+Il revient de France demain.
+L'est a une belle forêt.
+Le nord-est a froid en hiver.
+Montréal-Est a une grande usine.
+La côte Est a de belles plages.
+La ville où nous sommes a un musée.
+Le pays où elle est a une longue histoire.
+L'hôtel où nous étions a une piscine.
+L'endroit où tu es a l'air calme.
+Celui qui est a tout.
+Tout ce qui est a une fin.
+Une des sommes a été payée.
+L'été a été chaud.
+L'hiver a été long.
+Mon père a été malade.
+La fête a été belle.
+Le train est à l'heure.
+Nous sommes à la maison.
+Ils sont à Toronto.
+Le livre est à moi.
+Il est à peine huit heures.
+Tout le monde est là.
+Tout le monde a mangé.
+Tout le monde veut venir.
+Tout le monde et moi, nous sommes d'accord.
+Le nom de tout le monde est sur la liste.
+Les gens de tout le monde veulent la paix.
+Mes amis et tout le monde sont venus.
+Chacun a son idée.
+Chacun fait ce qu'il peut.
+Les enfants ont chacun leur chambre.
+Mes deux fils font chacun leur lit.
+Quelqu'un a oublié son sac.
+Quelqu'un est venu.
+Quelques-uns ont oublié leur livre.
+Quelques-unes sont parties.
+Y a-t-il quelqu'un ?
+Certains ont faim.
+Les amis de quelqu'un ont toujours raison.
+Mes parents et quelqu'un de l'école sont là.
+Je ne parle plus bien ma langue.
+Elle ne dort plus bien.
+Je n'entends plus bien.
+Il ne travaille plus, bien qu'il soit jeune.
+Elle travaille plus, bien qu'elle soit fatiguée.
+Je dors plus, bien sûr.
+Je parle bien plus maintenant.
+Il chante plus bien que mal.
+Je comprends plus ou moins bien.
+C'est de plus en plus bien.
+Je parle mieux qu'avant.
+Il est bien plus grand.
+Il est plus bon public que critique.
+Le vélo n'est plus bon.
+C'est plus bon marché.
+C'est bien meilleur.
+Je regarde à la télé le hockey.
+Je regarde à la télé tous les soirs les nouvelles.
+Il passe à la radio tous les matins.
+Je regarde la télé tous les soirs.
+On a écouté à la radio, dans la cuisine, un vieux concert.
+Nous avons entendu à la radio que la route est fermée.
+J'écoute à la porte.
+Il joue à la radio.
+Il est une station plus loin.
+Elle est une page plus loin.
+Il est un cran au-dessus.
+Il est un père formidable pour ses enfants.
+Ma mère et elle sont des amies d'enfance.
+Lui et moi sommes des amis.
+Mon frère et lui sont des passionnés de soccer.
+Les fruits qu'ils ont sont des pommes.
+Ils sont des milliers dans la rue.
+Elles sont des dizaines à attendre.
+Je n'ai pas un frère, j'ai deux frères.
+Je n'ai pas un vélo, mais deux.
+Elle n'a pas une carte, elle a trois cartes.
+Il n'a pas une maison. Il en a deux.
+Je n'ai pas une voiture. J'ai une moto.
+Je prends une pilule matin et soir.
+Prenez-en une matin, midi et soir.
+Un matin et une soirée, c'est peu.
+Il y a une table pour quatre.
+Un sur deux est absent.
+Un place, un autre sert.
+Les Voisins est un beau film.
+Les Affamés est un film québécois.
+Les Invincibles est une série.
+Les Canadiens est une équipe de hockey.
+Les Pays-Bas ont gagné.
+Confirmez-moi si vous seriez libre.
+Appelez-moi si vous auriez une question... non, si vous avez une question.
+Dites-nous si vous pourriez venir.
+Écrivez-nous si vous voulez participer.
+Indiquez si vous seriez disponible la fin de semaine.
+Préviens-moi si tu serais en retard.
+J'ai déjà mangé et je travaille ici pour deux jours.
+J'ai déjà un visa, donc j'habite ici pour trois ans.
+Mon fils étudie en Ontario pour deux ans, maintenant c'est décidé.
+Je travaille pour deux mois maintenant, puis je pars.
+Il habite déjà seul.
+Je travaille déjà depuis deux ans ici.
+J'habite déjà ici.
+J'espère que elles et vous... pardon, que vous irez bien.
+Je pense qu'on peut trouver une solution.
+Je sais qu'elle cherche un logement.
+C'est dommage qu'il parte.
+Il faut qu'on parle.
+Il faut que Omar vienne aussi.
+Dès qu'il arrive, on mange.
+Plus il parle, plus on rit.
+Plus on étudie, mieux on parle.
+Je veux bien.
+Je veux bien aider.
+Je peux aider ?
+On peut commencer.
+On va commencer.
+On va manger dans dix minutes.
+Tu dois manger avant de partir.
+Vous devez arriver à l'heure.
+Il doit travailler demain.
+Elle doit appeler l'école.
+Nous allons inviter les voisins.
+Vous pouvez utiliser mon téléphone.
+Ils vont préparer le souper.
+Ils veulent acheter une maison.
+Il faut acheter du lait.
+Il faut rester calme.
+Il faut chercher encore.
+Je voudrais habiter près de l'école.
+J'aimerais trouver un meilleur emploi.
+J'aime manger épicé.
+J'aime quitter le travail tôt.
+J'adore cuisiner pour mes amis.
+Il préfère conduire la nuit.
+Je déteste laver la vaisselle.
+Il a peur de conduire.
+J'ai l'intention de quitter mon emploi.
+J'ai le droit de passer.
+J'ai le temps de manger.
+J'ai envie de courir.
+Il est interdit de laver sa voiture ici.
+Je suis en train de nettoyer.
+Je passe mon temps à jardiner.
+J'apprends à conduire.
+J'ai une maison à vendre.
+J'ai des choses à donner.
+J'ai un examen à passer.
+J'ai du ménage à faire.
+Il reste des plats à laver.
+Vous avez quelque chose à boire ?
+Merci de répondre avant vendredi.
+Merci de ne rien mettre sur la table.

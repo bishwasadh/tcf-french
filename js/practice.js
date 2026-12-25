@@ -5,7 +5,7 @@ import { C } from './content.js';
 import { speak, speakSound, stop, playLines, preloadLines, norm, quizClip, speakQuiz, SLOW } from './speech.js';
 import { $, esc, render, onLeave, shuffle, fmtTime, toast, wc, copy, accentBar } from './ui.js';
 import { sayText } from './tap.js';
-import { pronHtml, neHtml, speedHtml } from './say.js';
+import { pronHtml, neHtml, speedHtml, typedFit } from './say.js';
 import { lessonDone, practiceItems, markMissed, markKnown, missedOpen, missedNow, saveRound, roundsOf } from './learn.js';
 import { zeroLessons, stage } from './path.js';
 import { ding, hush, fanfare } from './ding.js';
@@ -66,11 +66,12 @@ const choose = (pool, n) => shuffle(pool).map(it => ({ it, w: Math.random() + (s
 
 // ================= 1. Listen and answer =================
 const key = en => en.replace(/\(.*?\)/g, '').split(/[,/]/)[0].replace(/[.!?\s]+$/, '').trim().toLowerCase();
+const senses = en => en.replace(/\(.*?\)/g, '').split(/[,/]/).map(s => s.replace(/[.!?\s]+$/, '').trim().toLowerCase()).filter(Boolean);
 export function listenQ(it, pool) {
   if (it.piece && Math.random() < .6) return { it, q: 'Listen. Which words are missing?', hint: it.ask.replace('{}', '…'), right: it.piece, ch: shuffle([it.piece, ...shuffle(it.pieces.filter(p => p !== it.piece)).slice(0, 3)]) };
-  const seen = new Set([key(it.en)]); const out = [];
+  const seen = new Set([key(it.en)]), short = x => x.n < 3, twin = x => short(x) && short(it) && senses(x.en).some(s => senses(it.en).includes(s)); const out = [];      // "then" stands in two cards: never both in one question
   const close = shuffle(pool).sort((a, b) => ((a.n > 1) === (it.n > 1) ? 0 : 1) - ((b.n > 1) === (it.n > 1) ? 0 : 1));
-  for (const x of close) { if (seen.has(key(x.en))) continue; seen.add(key(x.en)); out.push(x.en); if (out.length === 3) break; }
+  for (const x of close) { if (seen.has(key(x.en)) || twin(x)) continue; seen.add(key(x.en)); out.push(x.en); if (out.length === 3) break; }
   return { it, q: 'Listen. What does it mean?', right: it.en, ch: shuffle([it.en, ...out]) };
 }
 export function screenAnswer() {
@@ -118,12 +119,12 @@ export function screenDictation(mode) {
       $('#hb').onclick = () => { $('#hint').innerHTML = `<p class="muted">It means: ${esc(s.it.en)}<br>It starts like this: <b lang="fr">${esc(toWords(right).map(w => w[0] + '…').join(' '))}</b></p>`; ty.focus(); };
       const go = () => {
         const v = ty.value.trim(); if (!v) { toast('Type something first, or ask for a hint.'); return; }
-        const ok = norm(v) === norm(right) || norm(v) === norm(s.it.en); const got = sameWords(v, right); const flat = x => toWords(x.toLowerCase().replace(/’/g, "'")).join(' ');
+        const fit = typedFit(v, right), ok = !!fit || norm(v) === norm(s.it.en); const got = sameWords(v, right); const flat = x => toWords(x.toLowerCase().replace(/’/g, "'")).join(' ');
         const spelled = ok && flat(v) !== flat(right);
         view().querySelectorAll('button,input').forEach(x => { if (!['hear', 'slow'].includes(x.id) && !x.closest('.speed,.teacher')) x.disabled = true; });
         if (!ok) markMissed(s.it);
-        r.result(ok, { then: ok ? null : () => say(s.it, true), msg: ok ? (spelled ? 'Right. Look at how it is written' : 'Correct') : 'Almost. It is written:',
-          body: `<div class="dict" lang="fr">${toWords(right).map((w, k) => (ok || got.has(k) ? esc(w) : `<mark>${esc(w)}</mark>`)).join(' ')}</div><div>${esc(s.it.en)}</div>${pronHtml(s.it.fr, s.it.pron)}` });
+        r.result(ok, { then: ok ? null : () => say(s.it, true), msg: ok ? (fit === 'sound' ? 'You heard it right. It is written:' : spelled ? 'Right. Look at how it is written' : 'Correct') : 'Almost. It is written:',
+          body: `<div class="dict" lang="fr">${toWords(right).map((w, k) => ((ok && fit !== 'sound') || got.has(k) ? esc(w) : `<mark>${esc(w)}</mark>`)).join(' ')}</div><div>${esc(s.it.en)}</div>${pronHtml(s.it.fr, s.it.pron)}` });
       };
       $('#ck').onclick = go; ty.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); go(); } };
     } });

@@ -2,6 +2,19 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.76.0 (2026-12-25): right answers count, wrong ones don't
+Repairs from the check of 5.75.0:
+- **Words put in order:** a time moves only as one piece. "samedi Nous travaillons le" counted as right, now only "le samedi Nous travaillons" does. Nothing moves into another part of the sentence any more, and a sentence of two stays as it is.
+- **Role-plays:** "Merci, bonne journée" and "Je ne comprends pas" are no questions. Hello and thank you get "Autre chose ?", "Je ne comprends pas" plays the last line again, slower, and "Au revoir" ends the questions. Key words no longer count inside other words ("cher" in "je cherche", "ou" in "oui", "jeu" in "jeudi"). **When the app is not sure it asks "Did you mean this?"** and answers after "Yes, that". Of 955 sentences that ask for something else, 101 got a wrong answer before; now 7 do, and those answers fit.
+- "C'est combien ?" was not understood in six talks. Now it is, in every talk with a price.
+- **Typical mistakes in your text:** "Je veux à boire" and seven more right sentences are left alone. 1,513 right sentences pass, 38 of 38 and 72 of 80 real mistakes on the checker's lists are found.
+
+Found on the way, in the same spirit:
+- **Type what you hear:** what sounds the same counts ("la mère" for "la mer", "elles parlent" for "elle parle", "30" for "trente"), and the bar shows how this one is written. "soeur" is right for "sœur", "weekend" for "week-end".
+- **Linking words:** two words that both fit the gap (donc and alors, car and parce que) no longer stand in one question. The same for two words with one meaning in "Listen and answer".
+- Numbers by ear: "7 h 5" and "12.5" count. Typical mistakes: "je vois ma tante", "postulé pour" and "En réalité" are right too.
+- É and À stand among the French letters above your texts. The cup in the picture of "une étagère" stands on a shelf.
+
 ## v5.75.0 (2026-12-25): the role-plays understand more of your questions
 - **I asked 463 good questions in the 24 role-plays in other words than ours, and 47 were not understood** ("Vous avez du yoga ?", "C'est loin d'ici ?", "Je dois apporter un lunch ?", "Il est comment ?"). All of them are understood now. The list is a test: `tools/tests/fast/asked.txt`.
 - **Typical mistakes in your text:** the checker's last 22 right sentences that were marked ("Je regarde à la télé tous les matchs", "Écris-moi si tu serais libre") are left alone now. 1,284 right sentences pass.

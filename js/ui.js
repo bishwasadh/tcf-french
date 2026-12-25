@@ -45,7 +45,7 @@ export function answerBar(ok, msg, body, next) {
 }
 // A date for people: "December 22", with the year only when it is not this one.
 // The French letters, for keyboards that don't show them. They go into the field with this id, at the cursor, and the keyboard stays open.
-const LETTERS = ['é', 'è', 'ê', 'à', 'ç', 'ô', 'î', 'ù', 'œ'], MARKS = ['â', 'û', '« ', ' »'];
+const LETTERS = ['é', 'è', 'ê', 'à', 'ç', 'ô', 'î', 'ù', 'œ'], MARKS = ['â', 'û', 'É', 'À', '« ', ' »'];
 export const accentBar = (id, long = false) => `<div class="accents" role="group" aria-label="French letters">${[...LETTERS, ...(long ? MARKS : [])].map(c => `<button type="button" data-into="${id}" data-l="${c}" lang="fr">${c.trim()}</button>`).join('')}</div>`;
 document.addEventListener('pointerdown', e => { if (e.target.closest?.('[data-into]')) e.preventDefault(); });
 document.addEventListener('click', e => {
