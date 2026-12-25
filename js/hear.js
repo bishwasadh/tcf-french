@@ -16,11 +16,18 @@ export async function hearReady() {
   if (!canHear) return false; if (ready) return true;
   try {
     const c = await caches.open(BOX), m = await c.match(new URL('data/hear/model.json', document.baseURI).href); if (!m) return false;
+    if (await c.match(new URL('data/hear/ready', document.baseURI).href)) return ready = true;
     const have = new Set((await c.keys()).map(r => r.url.split('/').pop())); return ready = Object.values((await m.json()).files).flat().every(([f]) => have.has(f));
   } catch { return false; }
 }
-export async function getHear(part) { await ask({ job: 'download' }, part); ready = true; navigator.storage?.persist?.().catch(() => { }); }
-export async function dropHear() { worker?.terminate(); worker = null; open.clear(); ready = null; await caches.delete(BOX); }
+// One download at a time. A screen that opens while it runs follows the same one.
+let load = null, at = 0; const watchers = new Set();
+export const hearLoading = () => !!load;
+export async function getHear(part) {
+  if (part) { watchers.add(part); if (load) part(at); }
+  load ||= ask({ job: 'download' }, p => { at = p; watchers.forEach(f => f(p)); }).then(() => { ready = true; navigator.storage?.persist?.().catch(() => { }); }).finally(() => { load = null; at = 0; watchers.clear(); }); return load;
+}
+export async function dropHear() { worker?.terminate(); worker = null; open.clear(); ready = load = null; await caches.delete(BOX); }
 
 // A recording as 16,000 values a second, one channel.
 async function toSound(blob) {

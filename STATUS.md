@@ -8,6 +8,7 @@ After trying 5.23.0 on the live page with the real LanguageTool service.
 - When the second look at a text changes a word again (tu veut, tu veux, que tu veuilles), the list shows the last form and its reason, the same as in the corrected text.
 - Names in the last line of a message are left alone.
 - Me, Speech checker: get it there too, and "Test it" lets the app's own voice speak into it, so it can be tried without a microphone.
+- The speech checker loads in pieces of 3 MB (byte ranges, `piece()` in `js/hear-worker.js`): three tries for each piece, it goes on where it stopped, also after leaving the page. Files of 12 MB in one go did not arrive in our test browser on the live page.
 - Test: `tools/tests/fast/marking.mjs`.
 
 ## v5.25.0 (2026-12-25): long texts
