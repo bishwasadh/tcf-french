@@ -1,6 +1,7 @@
 """Builds data/v2/zero.json ("Start from zero" course) from tools/zero-src.txt. Run: python3 tools/build_zero.py
 Lesson:  # id | unit | title | kind      (kind: letter, sound, dialog or empty = words)
 Text:    > English paragraph
+To hear: >> French = English | French = English      (words of the paragraph above, to tap and hear; only words that have a clip of both voices)
 Item:    French | English | how to say it | optional note      (letter lessons: LETTER | sound | note | what the voice says | optional real word = meaning)
 Quiz:    ? question :: right answer :: wrong :: wrong
 Phrase:  + French | English | how to say it | optional note      (something to use the same day, at the end of a letter lesson; taught again later)"""
@@ -13,6 +14,7 @@ for n, ln in enumerate(open(os.path.join(R, 'tools', 'zero-src.txt'), encoding='
     if ln[0] == '#':
         p = [x.strip() for x in ln[1:].split('|')]
         L.append({'id': p[0], 'unit': p[1], 'title': p[2], 'kind': p[3] if len(p) > 3 else 'words', 'intro': [], 'items': [], 'quiz': []})
+    elif ln.startswith('>>'): L[-1].setdefault('hear', {})[len(L[-1]['intro']) - 1] = [[y.strip() for y in x.split(' = ')] for x in ln[2:].split('|')]
     elif ln[0] == '>': L[-1]['intro'].append(ln[1:].strip())
     elif ln[0] == '+':
         p = [x.strip() for x in ln[1:].split('|')]

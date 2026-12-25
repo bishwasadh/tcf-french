@@ -68,7 +68,9 @@ Z | zed | like Canadian English "zed" | zède
 # z01 | 1. Alphabet and sounds | Your first French words
 > You have heard these five words already. Today you read them, type them, and say them at the end if you want to.
 > Under each French word you'll see how to say it, written with English sounds. CAPITALS mean "say this part a little stronger". In French that is almost always the last part of the word.
+>> bonjour = hello
 > The Nepali line under it shows the same sound in Devanagari. It is often closer to real French than the English one.
+>> merci = thank you
 bonjour | hello, good morning | bohn-ZHOOR | The "zh" is the sound in the middle of "measure".
 merci | thank you | mehr-SEE
 oui | yes | WEE
@@ -80,7 +82,9 @@ au revoir | goodbye | oh ruh-VWAHR
 # z05 | 1. Alphabet and sounds | Accents: é, è, ê, ç | sound
 > The little marks on letters are called accents. They are not decoration. They tell you how to say the letter.
 > é = "ay" (mouth closed, smiling). è and ê = "eh" (mouth more open). ç = always "s". On other letters, like à, î, ô or ù, the accent often changes the sound only a little. The recording always shows you.
+>> café = coffee | père = father | français = French
 > Two dots, as in Noël, mean "say this letter separately": no-EL.
+>> Noël = Christmas
 été | summer | ay-TAY | Two é, two "ay" sounds.
 café | coffee, café | kah-FAY
 père | father | PEHR
@@ -95,7 +99,9 @@ très | very | TREH
 
 # z06 | 1. Alphabet and sounds | Vowel teams: ou, oi, au, eu | sound
 > In French, two or three vowels together often make one single sound. Learn these and you can read thousands of words.
+>> eau = water | ou = or
 > ou = "oo". oi = "wah". au and eau = "oh". ai = "eh" (at the end of some words, like j'ai, it is "ay"). eu = "uh" with round lips.
+>> moi = me | eau = water | j'ai = I have
 > The u alone is a sound English doesn't have: say "ee" and round your lips.
 rouge | red | ROOZH | ou = oo
 vous | you (polite, or several people) | VOO | ou = oo
@@ -112,7 +118,9 @@ rue | street | RÜ | Say "ree" with your lips in a circle.
 
 # z07 | 1. Alphabet and sounds | Nose sounds: an, on, in | sound
 > When a vowel comes before n or m, French often sends the sound through the nose, and you don't close your mouth for the n. This makes French sound French.
+>> pain = bread | vin = wine
 > an / en = "ahn". on = "ohn". in / ain = close to "an" in the English word "can't", through the nose. un = "uh" through the nose. In Quebec you hear the difference clearly.
+>> un = one, a | vin = wine | pain = bread
 > To feel it: say "song" slowly and stop before the "g".
 France | France | FRAHNSS
 enfant | child | ahn-FAHN | en and an are the same sound.
@@ -127,9 +135,12 @@ un | one, a | UHN (nose)
 
 # z08 | 1. Alphabet and sounds | Silent letters and linking | sound
 > The last consonant of a French word is usually silent. "Paris" is "pah-REE". A final e is silent too.
+>> Paris = Paris
 > The letters C, R, F and L are often pronounced at the end. Remember the word CaReFuL.
 > H is always silent. "Hôtel" is "oh-TEL".
+>> hôtel = hotel
 > When the next word starts with a vowel, the silent letter can wake up: "les amis" = "lay-zah-MEE". This is called a liaison, and it is why French sounds like one long word.
+>> les amis = the friends
 Paris | Paris | pah-REE | Silent s.
 petit | small | puh-TEE | Silent t.
 hôtel | hotel | oh-TEL | Silent h.
@@ -145,7 +156,9 @@ famille | family | fah-MEEY | ille here = "ee" with a quick y at the end.
 
 # z09 | 2. First words | Saying hello and goodbye
 > In Canada, every conversation starts with "bonjour", even to ask one small question. Skipping it sounds rude.
+>> bonjour = hello
 > French has two words for "you": tu (friends, family, children) and vous (strangers, customers, your boss, or several people). When you're not sure, use vous.
+>> tu = you (a friend) | vous = you (a stranger, or several people)
 bonjour | hello (daytime) | bohn-ZHOOR
 bonsoir | good evening | bohn-SWAHR
 salut | hi / bye (friends only) | sah-LÜ
@@ -177,6 +190,7 @@ je ne sais pas | I don't know | zhuh nuh say PAH
 # z11 | 2. First words | Numbers 0 to 10
 > Numbers are everywhere in the TCF test: prices, times, phone numbers. Learn them so well that you don't have to think.
 > The final x in six and dix sounds like "s" when the number is alone.
+>> six = six | dix = ten
 zéro | 0 | zay-ROH
 un | 1 | UHN (nose)
 deux | 2 | DUH
@@ -193,6 +207,7 @@ dix | 10 | DEESS
 
 # z12 | 2. First words | Numbers 11 to 20
 > 11 to 16 all end in "-ze", which sounds like a z. After that it gets easy: 17 is "ten-seven", 18 is "ten-eight", 19 is "ten-nine".
+>> onze = eleven | dix-sept = seventeen | dix-huit = eighteen
 onze | 11 | OHNZ
 douze | 12 | DOOZ
 treize | 13 | TREZ
@@ -210,7 +225,9 @@ vingt | 20 | VAN (nose) | The g and t are silent.
 > A verb is an action word (eat, work, go) or a state word (be, have). In French the verb changes a little depending on who does it, so these small words matter.
 > "On" is very common in speech. It means "we" or "people".
 > In Québec, t and d change before the sounds "ee" and "ü". So tu sounds like "tsü". If you speak Nepali, it is close to च. In France people say "tü". Both are correct.
+>> tu = you
 > Before a vowel, je becomes j'. For example: j'aime = I like.
+>> je = I | j'aime = I like
 je | I | ZHUH
 tu | you (one friend) | TÜ
 il | he, it | EEL
@@ -226,6 +243,7 @@ elles | they (only women) | EL | Sounds exactly like "elle".
 # z14 | 2. First words | I am: the verb être
 > Être (to be) is the most important verb in French. It is irregular, like "am, are, is" in English, so just learn it by heart.
 > In fast Quebec speech, "je suis" often sounds like "chu". You don't have to say it, only recognize it.
+>> je suis = I am
 je suis | I am | zhuh SWEE
 tu es | you are (friend) | tü EH
 il est | he is | eel EH
@@ -242,7 +260,9 @@ je suis au Canada | I am in Canada | zhuh swee oh kah-nah-DAH
 # z15 | 2. First words | Masculine and feminine: un, une
 > A noun is a word for a thing, a person or a place: table, brother, city. In French every noun is either masculine or feminine, even objects. There is rarely a logical reason.
 > "A" is un for masculine words and une for feminine words.
+>> un ami = a friend (man) | une amie = a friend (woman)
 > The trick: never learn "table" alone. Always learn "une table", as if it were one word.
+>> une table = a table
 un livre | a book (m.) | uhn LEE-vruh
 un téléphone | a phone (m.) | uhn tay-lay-FUN
 un ami | a friend (male) | uhn-ah-MEE
@@ -257,7 +277,9 @@ une question | a question (f.) | ün kess-TYOHN
 
 # z16 | 2. First words | The: le, la, les
 > "The" is le for masculine words, la for feminine words, and l' before a vowel or a silent h.
+>> le livre = the book | la table = the table | l'école = the school
 > For more than one, it is always les, and you usually add a silent s to the noun. You can't hear that s, so listen for "lay" instead.
+>> le livre = the book | les livres = the books
 le livre | the book | luh LEE-vruh
 la table | the table | lah TAH-bluh
 l'ami | the friend | lah-MEE | le + ami = l'ami
@@ -272,6 +294,7 @@ la ville | the city | lah VEEL
 
 # z17 | 3. About me | I have: the verb avoir
 > Avoir (to have) is the second key verb. French also uses it where English uses "to be": you "have" your age, and you "have" hunger, thirst and cold.
+>> j'ai trente ans = I am thirty | j'ai faim = I am hungry
 j'ai | I have | ZHAY
 tu as | you have (friend) | tü AH
 il a | he has | eel AH
@@ -302,6 +325,7 @@ enchanté | nice to meet you | ahn-shahn-TAY
 
 # z19 | 3. About me | Family
 > "My" is mon for masculine words, ma for feminine words and mes for plural words. It follows the thing, not the owner: a man and a woman both say "ma sœur".
+>> mon frère = my brother | ma sœur = my sister | mes parents = my parents
 la mère | the mother | lah MEHR
 le père | the father | luh PEHR
 mon frère | my brother | mohn FREHR
@@ -333,6 +357,7 @@ le travail | the work, the job | luh trah-VYE
 # z21 | 3. About me | Days of the week
 > Days have no capital letter in French. The week starts on Monday. Six of the seven days end in "-di", which means "day".
 > "Le lundi" means every Monday. "Lundi" alone means one Monday, usually the one coming or the one just past.
+>> lundi = Monday
 lundi | Monday | luhn-DEE
 mardi | Tuesday | mar-DEE
 mercredi | Wednesday | mehr-kruh-DEE
@@ -348,6 +373,7 @@ hier | yesterday | YEHR
 
 # z22 | 3. About me | Months, seasons and dates
 > Months look like English, so you mostly need to learn the sound. For dates, say "le" + number + month: le 5 mai. The first of the month is special: le premier.
+>> le premier mai = May 1
 janvier | January | zhahn-VYAY
 février | February | fay-vree-YAY
 mars | March | MARSS
@@ -368,6 +394,7 @@ le premier mai | May first | luh pruh-MYAY meh
 
 # z23 | 3. About me | Numbers 20 to 69
 > You only need the tens. Then add the small number: vingt-deux (22), trente-cinq (35). For 21, 31, 41, 51 and 61, say "et un" (and one).
+>> vingt et un = twenty-one | vingt-deux = twenty-two | trente-cinq = thirty-five
 vingt | 20 | VAN (nose)
 vingt et un | 21 | van-tay-UHN
 vingt-deux | 22 | vant-DUH
@@ -384,7 +411,9 @@ soixante-neuf | 69 | swah-sahnt-NUHF
 
 # z24 | 3. About me | Numbers 70 to 1000
 > This is the famous strange part. French counts with little sums: 70 = 60 + 10. 80 = 4 × 20. 90 = 4 × 20 + 10.
+>> soixante-dix = seventy | quatre-vingts = eighty | quatre-vingt-dix = ninety
 > So 75 is "sixty-fifteen" and 99 is "four-twenty-nineteen". Everyone finds it odd. It becomes automatic.
+>> soixante-quinze = seventy-five
 soixante-dix | 70 (60 + 10) | swah-sahnt-DEESS
 soixante-quinze | 75 (60 + 15) | swah-sahnt-KANZ
 quatre-vingts | 80 (4 × 20) | kat-ruh-VAN (nose)
@@ -400,6 +429,7 @@ mille | 1000 | MEEL
 # z25 | 3. About me | What time is it?
 > Say the hour, then the word "heures", then the minutes: huit heures vingt = 8:20.
 > Canada and the TCF often use the 24-hour clock: quinze heures = 3 p.m. After 12, just subtract 12.
+>> quinze heures = 3 p.m.
 > When written, the time uses an h: 15 h 30.
 quelle heure est-il ? | what time is it? | kel ur eh-TEEL
 il est une heure | it is one o'clock | eel eh-tün UR
@@ -417,7 +447,9 @@ le soir | the evening, in the evening | luh SWAHR
 
 # z26 | 4. Daily life | Food and drink
 > For "some" food or drink, French uses du (masculine), de la (feminine), de l' (before a vowel) or des (plural). English often says nothing at all: je mange du pain = I eat bread.
+>> du pain = some bread
 > In Quebec, the three meals are le déjeuner (breakfast), le dîner (lunch) and le souper (supper). In France the names are different.
+>> le déjeuner = breakfast | le dîner = lunch | le souper = supper
 du pain | bread | dü PAN (nose)
 du fromage | cheese | dü froh-MAHZH
 de la viande | meat | duh lah VYAHND
@@ -435,6 +467,7 @@ le souper | supper (Quebec) | luh soo-PAY
 
 # z27 | 4. Daily life | Ordering and paying
 > "Je voudrais" (I would like) is the polite magic phrase. Put any thing after it. "Je veux" (I want) is correct but sounds like a child.
+>> Je voudrais un café. = I would like a coffee.
 je voudrais un café | I would like a coffee | zhuh voo-dreh uhn kah-FAY
 combien ça coûte ? | how much does it cost? | kohn-byan sah KOOT
 c'est combien ? | how much is it? (short) | seh kohn-BYAN
@@ -450,7 +483,9 @@ c'est cher | it's expensive | seh SHEHR
 
 # z28 | 4. Daily life | Colours and describing things
 > An adjective is a describing word: big, red, cold. In French it matches the noun. For a feminine noun you usually add e, and that often wakes up a silent letter: petit (puh-TEE) becomes petite (puh-TEET).
+>> petit = small (masculine) | petite = small (feminine)
 > Colours go after the noun: une voiture rouge = a red car.
+>> une voiture rouge = a red car
 blanc / blanche | white | BLAHN / BLAHNSH
 noir / noire | black | NWAHR
 rouge | red | ROOZH
@@ -466,6 +501,7 @@ une voiture rouge | a red car | ün vwah-tür ROOZH
 
 # z29 | 4. Daily life | Places in town
 > "To the" or "at the" is au for masculine places, à la for feminine places, and à l' before a vowel. So: au marché, à la banque, à l'hôpital.
+>> au marché = to the market | à la banque = to the bank
 la banque | the bank | lah BAHNK
 la pharmacie | the pharmacy | lah far-mah-SEE
 l'épicerie | the grocery store | lay-peess-REE
@@ -482,6 +518,7 @@ au marché | at / to the market | oh mar-SHAY
 
 # z30 | 4. Daily life | Asking for directions
 > Start with "excusez-moi", then "où est…?" (where is…?). You don't need to understand the whole answer. Listen for left, right and straight ahead.
+>> excusez-moi = excuse me | Où est la gare ? = Where is the station?
 où est la gare ? | where is the station? | oo eh lah GAR
 à gauche | on / to the left | ah GOHSH
 à droite | on / to the right | ah DRWAHT | You hear the t: "drwaht".
@@ -498,6 +535,7 @@ derrière | behind | deh-RYEHR
 # z31 | 4. Daily life | Everyday verbs
 > Most French verbs end in -er, and nearly all of them work the same way (aller, to go, is special). Take off -er and add: je -e, tu -es, il/elle -e, nous -ons, vous -ez, ils/elles -ent.
 > Happy surprise: -e, -es and -ent are all silent. So "je parle", "tu parles" and "ils parlent" sound the same.
+>> je parle = I speak
 parler | to speak | par-LAY
 je parle | I speak | zhuh PARL
 vous parlez | you speak | voo par-LAY
@@ -514,6 +552,7 @@ chercher | to look for | shehr-SHAY
 
 # z32 | 4. Daily life | Saying no: ne … pas
 > To make a sentence negative, put ne before the verb and pas after it, like a sandwich: je ne parle pas. Before a vowel, ne becomes n'.
+>> je ne parle pas = I don't speak
 > In everyday speech people drop the "ne": "je parle pas". Listen for pas. That is the word that says no.
 je ne parle pas | I don't speak | zhuh nuh parl PAH
 je n'aime pas | I don't like | zhuh nem PAH
@@ -545,6 +584,7 @@ qu'est-ce que c'est ? | what is it? | kess-kuh SEH
 
 # z34 | 4. Daily life | Going places, and the future
 > Aller (to go) is irregular but very useful. Bonus: je vais + a verb gives you the future, just like "I'm going to" in English.
+>> je vais = I go | Je vais manger. = I'm going to eat.
 je vais | I go, I'm going | zhuh VEH
 tu vas | you go (friend) | tü VAH
 il va | he goes | eel VAH
@@ -578,6 +618,7 @@ sous | under | SOO
 
 # z36 | 4. Daily life | The weather
 > French says "it makes" for the weather: il fait froid = it makes cold. Weather is small-talk number one in Canada.
+>> Il fait froid. = It is cold.
 il fait beau | the weather is nice | eel feh BOH
 il fait froid | it's cold | eel feh FRWAH
 il fait chaud | it's hot | eel feh SHOH
@@ -593,7 +634,9 @@ moins dix | minus ten | mwan DEESS
 
 # z37 | 4. Daily life | Body and health
 > To say something hurts, use "j'ai mal à": j'ai mal à la tête = I have a headache. It uses the same au / à la as places.
+>> J'ai mal à la tête. = I have a headache.
 > Emergency number in Canada: 911. The sentence to know is "J'ai besoin d'aide" (I need help).
+>> J'ai besoin d'aide. = I need help.
 la tête | the head | lah TET
 le ventre | the stomach, belly | luh VAHN-truh
 le dos | the back | luh DOH
@@ -610,6 +653,7 @@ un rendez-vous | an appointment | uhn rahn-day-VOO
 
 # z38 | 4. Daily life | Clothes and shopping
 > "This" is ce for masculine words, cette for feminine words and ces for plural words: ce manteau, cette tuque, ces bottes.
+>> ce manteau = this coat
 un manteau | a coat | uhn mahn-TOH
 des bottes | boots | day BUT
 une tuque | a winter hat (Canada) | ün TÜK

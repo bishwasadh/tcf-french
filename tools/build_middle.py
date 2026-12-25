@@ -12,7 +12,8 @@ for n, ln in enumerate(open(os.path.join(R, 'tools', 'middle-src.txt'), encoding
         L.append(x); part = None; continue
     if not ln or ln[0] == '#': continue
     m = re.match(r'(word|say|W|M|text|t|g): (.*)', ln); k = m[1] if m else ln[0]; p = cut(m[2] if m else ln[1:])
-    if k == '>': x['intro'].append(p[0])
+    if ln.startswith('>>'): x.setdefault('hear', {})[len(x['intro']) - 1] = [[y.strip() for y in z.split(' = ')] for z in cut(ln[2:])]
+    elif k == '>': x['intro'].append(p[0])
     elif k in ('word', 'say') and len(p) >= 2: x['items'].append({'fr': p[0], 'en': p[1], **({'note': p[2]} if len(p) > 2 else {}), **({'s': 1} if k == 'say' else {})})
     elif k in 'WM' and len(p) == 2: part = x['talk']; part['lines'].append([k, p[0]]); part['en'].append(p[1])
     elif k == 'text': part = x['text']; part['title'] = p[0]

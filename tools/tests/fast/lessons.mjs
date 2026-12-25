@@ -10,7 +10,7 @@ export async function walk(p, l, base = '#/zero/') {
     if ($('.fin')) break;
     const nx = $('#next'); if (nx) { nx.click(); continue; }
     if ($('[data-g]')) { n('guess'); order += 'G'; if (!$('.guess .gface svg') || $('.guess .says')) bad.push('guess without its face'); $$('[data-g]')[0].click(); if (!$('.fbar') || !$('.choice.right')) bad.push('guess stuck'); const w = ($('.fbar .fbit b')?.textContent || '').replace(/\s+/g, ' '); if (!met.has(w)) bad.push('asked before it was taught: ' + w); continue; }
-    if ($('.onetip')) { n('tip'); order += 'P'; $('#nx').click(); continue; }
+    if ($('.onetip')) { n('tip'); order += 'P'; for (const b of $$('[data-tw]')) { n('heard'); const k = W.__said.length + W.__p.length; b.click(); await p.wait(3); if (!b.querySelector('.pron')?.textContent.trim() || W.__said.length + W.__p.length === k) bad.push('a word of a tip without its sound: ' + b.textContent); } if ($('[data-tw]') && !$('[data-pace]')) bad.push('a tip with sound needs the slider'); $('#nx').click(); continue; }
     if ($('#sk')) { n('try'); order += 'T'; (st.try > 1 ? $('#sk') : $('#nx')).click(); continue; }
     if ($('.learncard')) { n('learn'); const w = $('.zword') ? $('.zword').textContent : $('.zletter').firstChild.textContent; met.add(w.trim().replace(/\s+/g, ' ')); order += $('.usetoday') ? 'S' : 'L'; if (!$('.pron')?.textContent.trim()) bad.push('no sound line: ' + $('.zword,.zletter')?.textContent); $('#nx').click(); continue; }
     if ($('#ty')) { n('type'); order += 'Q'; const h = W.__said.at(-1)?.[1] || ''; $('#ty').value = wrong ? 'zzz' : h; wrong = false; $('#ck').click(); if (!$('.fbar')) bad.push('type stuck'); continue; }
@@ -25,6 +25,7 @@ export async function walk(p, l, base = '#/zero/') {
   return { st, order, bad };
 }
 if (process.argv[1].endsWith('lessons.mjs')) {
+  { const V = JSON.parse(fs.readFileSync(ROOT + '/data/v2/voices.json')), no = [...Z, ...M].flatMap(l => Object.entries(l.hear || {}).flatMap(([i, L]) => L.filter(([f]) => !V.w.files[f] || !V.m.files[f] || !l.intro[i]).map(([f]) => l.id + ' ' + f))); if (no.length) { console.log('BAD words of the tips without a clip of both voices', no); process.exit(1); } }
   const p = await boot({ st: { v: 1, settings: { teacher: 'device', rate: .9, newPerDay: 10, theme: 'auto' } } }); const tot = {}; let fails = 0; const [a, b] = (process.argv[2] || '1/1').split('/').map(Number), mine = (_, i) => i % b === a - 1; let done = 0;
   for (const l of Z.filter(mine)) { done++;
     const r = await walk(p, l); if (r.bad.length) { fails++; console.log(l.id, r.bad.slice(0, 3)); }

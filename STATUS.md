@@ -2,6 +2,9 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.84.0 (2026-12-25): the tips of the lessons can be heard
+- 57 tips of the beginner and everyday lessons name French words that could only be read ("The last consonant is usually silent: Paris"). Now these words stand under the tip with their meaning and their sound lines, and a tap says them, 91 in all, with the speed slider. Only words that both voices have recorded already.
+
 ## v5.83.0 (2026-12-25): beginnings that fit every writing topic
 - The 82 writing topics stand in 17 groups now, and each group gives three **beginnings** that the learner finishes ("Je vous écris pour …", "D'après mon expérience, …") instead of whole sentences. Every beginning was held against every topic of its group: inviting one friend and inviting several people are two groups (tu, vous), a complaint has its own, and so have advice and thanks.
 - One English line in a simple example corrected ("Learning a language online").
