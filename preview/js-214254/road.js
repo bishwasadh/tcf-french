@@ -122,7 +122,7 @@ function whereOf(s) {
 function slide(c, i, n, at, extra) {
   const word = wordOf(c), half = c.kind === 'lesson' && leftHalfway(c.id), small = half ? 'Carry on where you stopped' : c.sub || KIND[c.kind]?.[1] || '';
   return `<article class="post" ${n > 1 ? `aria-label="${i + 1} of ${n}"` : ''}><div class="who"><a class="thumb" href="${at.href}" aria-label="${esc(at.name)}">${at.face.replace(/^<span class="thumb ">|<\/span>$/g, '')}</a><div><b>${esc(at.name)}</b><small>${esc(at.sub)}</small></div><a class="more" href="${at.href}">See all</a></div>
-      <a class="pic" ${i ? '' : 'id="goPic"'} href="${c.href}" aria-label="${esc(c.title)}">${(c.kind === 'words' && deckPicture(waitingWords(), { foot: true })) || stopPicture(c, { foot: true })}${OUTSIDE.has(stopSpec(c)[0]) ? snowfall() : ''}${n > 1 ? `<span class="count" aria-hidden="true">${i + 1}/${n}</span>` : ''}</a>
+      <a class="pic" ${i ? '' : 'id="goPic"'} href="${c.href}" aria-label="${esc(c.title)}">${(c.kind === 'words' && deckPicture(waitingWords(), { foot: true })) || stopPicture(c, { foot: true })}${OUTSIDE.has(stopSpec(c)[0]) ? snowfall() : ''}${n > 1 ? `<span class="ofall" aria-hidden="true">${i + 1}/${n}</span>` : ''}</a>
       <div class="txt">${word ? `<b class="pword ${word.length > 12 ? 'long' : ''}" lang="fr">${esc(word)}</b>` : ''}<h2>${esc(c.title)}</h2><p>${esc(small)}</p></div>
       <div class="act"><a class="btn primary" ${i ? '' : 'id="goNow"'} href="${c.href}">${half ? 'Carry on' : c.kind === 'feed' ? 'Open the Feed' : 'Start'}</a>${word ? `<button ${i ? '' : 'id="hearWord"'} data-hearword="${esc(word)}" aria-label="Listen to ${esc(word)}">${icon('sound')}</button>` : ''}</div>${extra}</article>`;
 }
