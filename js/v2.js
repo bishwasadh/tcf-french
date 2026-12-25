@@ -10,7 +10,7 @@ import * as REC from './recorder.js';
 import { recordBox } from './recbox.js';
 import { pronHtml, wordByWord, wireWords, speakPanel, speedHtml } from './say.js';
 import { knownItems, saveRound, roundsOf } from './learn.js';
-import { planStart, stage } from './path.js';
+import { planStart } from './path.js';
 import { askEn, hasTheme } from './themes.js';
 import { writingPanel, answerPanel, newDraft, draftMark } from './feedback.js';
 export { draftMark };
@@ -168,8 +168,7 @@ const MINE = 'mine';   // sentences from the learner's own lessons
 export function screenRepeat(lvl) {
   const S = C.v2.repeat?.sentences || []; const opt = { back: '#/practice', tab: 'practice' };
   const mine = knownItems().filter(x => !/[,/(…]/.test(x.fr)).map(x => ({ id: 'k:' + x.fr, lvl: MINE, fr: x.fr, en: x.en, pron: x.pron, n: x.n }));
-  const beginner = stage() === 0; const lvls = [...(mine.length ? [MINE] : []), ...(beginner ? [] : [...new Set(S.map(s => s.lvl))])];
-  if (!lvls.length) { render('Repeat after me', `<section class="lead"><h2>Not yet</h2><p>This opens when you finish “Your first French words”. You hear and understand a word first. Saying it comes after.</p><a class="btn primary wide startbtn" href="#/today">Back to the road</a></section>`, opt); return; }
+  const lvls = [...(mine.length ? [MINE] : []), ...new Set(S.map(s => s.lvl))];
   const saved = state.settings.repeatLvl;
   lvl = lvls.includes(lvl) ? lvl : lvls.includes(saved) ? saved : lvls[0];
   const date = s => state.repeat[s.id]?.date || '';
@@ -177,7 +176,7 @@ export function screenRepeat(lvl) {
   let i = 0, off = null, said = 0;
   const draw = () => {
     const s = pool[i % pool.length]; if (off) off();
-    render('Repeat after me', `${beginner ? '' : speakTabs('repeat')}
+    render('Repeat after me', `${speakTabs('repeat')}
       ${lvls.length > 1 ? `<div class="tabs2">${lvls.map(l => `<button class="${l === lvl ? 'on' : ''}" data-lvl="${l}">${l === MINE ? 'My lessons' : l}</button>`).join('')}</div>` : ''}
       <h2 class="zq">Listen, then say it the same way</h2>
       <section class="learncard"><div class="zword tapfr" lang="fr">${esc(s.fr)}</div><div class="zen">${esc(s.en)}</div>${pronHtml(s.fr, s.pron)}

@@ -45,10 +45,10 @@ await p.go('#/ladder'); ok(p.text().includes(`${some || L.length} of ${L.length}
 p = await boot({ st: state(41), ms: 0 }); const a = await climb(p, L[0]); p.click('#again'); const b = await climb(p, L[0]); ok(a.last === L[0].once[0] && b.last === L[0].once[1], 'again: another last recording', [a.last, b.last]); p.close();
 p = await boot({ st: state(41, { settings: { pace: .8 } }), ms: 0 }); await p.go('#/ladder/c01'); p.click('#nx'); for (let k = 0; k < 2; k++) { p.$$('[data-c]')[0].click(); p.click('#next'); } stopAll(p); p.click('#play'); await p.wait(20); ok(Math.abs(clips(p)[0]?.[1] - .6) < .001, 'the slider makes the slow step slower', clips(p)[0]); p.close();
 
-// 3. Locks, road, Library, search
+// 3. Always open, road, Library, search
 const at = J('data/v2/zero.json').lessons.findIndex(l => l.id === L[0].after) + 1;
-p = await boot({ st: state(at - 1) }); await p.go('#/ladder'); ok(!p.$('a[href^="#/ladder/c"]') && /Opens after lesson/.test(p.text()), 'closed before its lesson'); await p.go('#/ladder/c01'); ok(!p.$('[data-r]'), 'a closed one does not open'); p.close();
-p = await boot({ st: state(at) }); await p.go('#/ladder'); ok(p.$('a[href="#/ladder/c01"]') && !p.$('a[href="#/ladder/c03"]'), 'open after its lesson'); await p.go('#/today'); await p.wait(20); ok(p.$('a[href="#/ladder/c01"]'), 'a stop on the road', p.$$('#view a').map(x => x.getAttribute('href')).join(' ')); await p.go('#/practice'); ok(p.$('a[href="#/ladder"]'), 'in the Library'); p.close();
+p = await boot({ st: state(at - 1) }); await p.go('#/ladder'); ok(L.every(l => p.$(`a[href="#/ladder/${l.id}"]`)), 'all open before their lesson'); await p.go('#/ladder/c01'); ok(p.$('[data-r]'), 'and it starts'); p.close();
+p = await boot({ st: state(at) }); await p.go('#/ladder'); ok(p.$('a[href="#/ladder/c01"]'), 'open after its lesson'); await p.go('#/today'); await p.wait(20); ok(p.$('a[href="#/ladder/c01"]'), 'a stop on the road', p.$$('#view a').map(x => x.getAttribute('href')).join(' ')); await p.go('#/practice'); ok(p.$('a[href="#/ladder"]'), 'in the Library'); p.close();
 p = await boot({ st: state(41) }); await p.go('#/search'); const f = p.$('#view input'); f.value = L[14].title; f.dispatchEvent(new p.W.Event('input', { bubbles: true })); await p.wait(300); ok(p.$(`a[href="#/ladder/${L[14].id}"]`), 'search finds one'); p.close();
 
 // 4. Listening questions: the same three speeds

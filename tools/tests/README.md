@@ -13,5 +13,5 @@ Browser tests (Playwright + Chrome). From the repo root:
 Pictures go to /tmp/tcf-shots. "device voice used: 0" in sounds.py means single sounds play from our own clips.
 
 Without a browser (about a minute, no layout and no real sound): `mkdir ../testkit && cd ../testkit && npm i jsdom esbuild`, then from the repo
-`node tools/tests/fast/first.mjs`, `lessons.mjs` (every lesson to its end), `screens.mjs` (every address in six states: errors, empty pages, dead links, buttons without a name), `ladder.mjs` (Listening, step by step: every set, its three speeds, once only, locks), `themes.mjs` (Words by theme: every theme to the end of the talk, cards, links).
+`node tools/tests/fast/first.mjs`, `lessons.mjs` (every lesson to its end), `screens.mjs` (every address in six states: errors, empty pages, dead links, buttons without a name), `ladder.mjs` (Listening, step by step: every set, its three speeds, once only), `themes.mjs` (Words by theme: every theme to the end of the talk, cards, links), `open.mjs` (nothing is locked, grey or hidden, with no progress at all; the owner's rule).
 Good result: PASS. `KIT=<folder>` if the testkit is somewhere else.

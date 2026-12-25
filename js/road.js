@@ -4,7 +4,7 @@
 // and a window is lit when its word was learned.
 import { state, today, dayRec } from './store.js';
 import { C } from './content.js';
-import { $, esc, render, toast } from './ui.js';
+import { $, esc, render } from './ui.js';
 import { calm, diveInto, sparks } from './motion.js';
 import { icon } from './icons.js';
 import { zeroLessons, fromZero, stage } from './path.js';
@@ -19,7 +19,7 @@ const UNIT = l => l.unit.replace(/^\d+\. /, '');
 
 // ---------- The order ----------
 export function allStops() {
-  const out = []; const add = (kind, id, title, href, date, l) => out.push({ kind, id, title, href, date: date || '', done: !!date, after: l.id, unit: UNIT(l), open: kind === 'lesson' || lessonDone(l.id) });
+  const out = []; const add = (kind, id, title, href, date, l) => out.push({ kind, id, title, href, date: date || '', done: !!date, after: l.id, unit: UNIT(l) });
   const texts = Object.fromEntries(state.writings.filter(w => w.task === 'first').map(w => [w.prompt, w.date]));
   for (const l of zeroLessons()) {
     add('lesson', l.id, l.title, '#/zero/' + l.id, state.zero[l.id]?.date, l);
@@ -34,7 +34,7 @@ export function allStops() {
   }
   return out;
 }
-// The next stop is the first open one after the last finished one. Older stops that were skipped stay open, but don't pull you back.
+// The next stop is the first one after the last finished one. It is only a suggestion: every stop opens at any time. Older stops that were skipped don't pull you back.
 export function nextStop(all = allStops()) {
   const last = all.reduce((a, s, i) => (s.done ? i : a), -1);
   return all.slice(last + 1).find(s => !s.done) || all.find(s => !s.done) || null;
@@ -123,9 +123,9 @@ function ride(box, list, now, from, away) {
     lab.querySelector('small').hidden = n >= 5 && G.W <= 700;
   };
   const make = (s, i) => {
-    const [ic, sub] = KIND[s.kind] || [s.icon, s.sub], cur = i === now, shut = s.open === false, e = document.createElement(shut ? 'button' : 'a'); if (!shut) e.href = s.href; e.draggable = false;
+    const [ic, sub] = KIND[s.kind] || [s.icon, s.sub], cur = i === now, e = document.createElement('a'); e.href = s.href; e.draggable = false;
     e.innerHTML = `<span class="sz"><span class="dot">${icon(cur ? 'play' : s.done ? 'check' : ic)}</span></span><span class="lab"><span class="in"><b>${esc(s.title)}</b><small>${esc(s.done ? 'Done' : s.sub || sub)}</small></span></span>`;
-    e.onclick = ev => { if (shut) return toast(`This opens after the lesson “${zeroLessons().find(l => l.id === s.after)?.title}”.`); if (ev.metaKey || ev.ctrlKey) return; const r = e.querySelector('.dot').getBoundingClientRect(); dead = true; diveInto(box, r, getComputedStyle(e.querySelector('.dot')).backgroundColor); };
+    e.onclick = ev => { if (ev.metaKey || ev.ctrlKey) return; const r = e.querySelector('.dot').getBoundingClientRect(); dead = true; diveInto(box, r, getComputedStyle(e.querySelector('.dot')).backgroundColor); };
     return e;
   };
   const place = () => {
@@ -179,7 +179,7 @@ export function screenHome({ plan, firstTime, onKnow, notice }) {
   const st = stage(); let list, now, where, count;
   if (st === 0) {
     const all = allStops(), n = stopsToday(all), A = ahead(all); let cur = A.cur;
-    const back = all.slice(0, all.indexOf(A.at)).filter(s => s.done || s.open);
+    const back = all.slice(0, all.indexOf(A.at));
     if (cur.kind === 'lesson' && leftHalfway(cur.id)) cur = { ...cur, sub: 'Carry on where you stopped' };
     const U = all.filter(s => s.unit === A.at.unit); where = [U[0].unit, `stop ${U.indexOf(A.at) + 1} of ${U.length}`];
     count = n >= DAY ? `Your ${DAY} stops for today are done` : `${n} of ${DAY} stops today`;
@@ -215,8 +215,8 @@ addEventListener('resize', () => { const s = innerWidth + 'x' + innerHeight; if 
 export function screenWholeRoad() {
   const all = allStops(), next = stage() === 0 ? nextStop(all) : null, units = [...new Set(all.map(s => s.unit))], L = zeroLessons();
   const part = (u, n) => { const M = all.filter(s => s.unit === u);
-    return `<section class="line-map u${n + 1}"><h3><i>${n + 1}</i>${esc(u)}<span class="muted">${M.filter(s => s.done).length} of ${M.length}</span></h3><ol>${M.map(s => { const nx = s === next, lesson = s.kind === 'lesson', d = lesson && state.zero[s.id]; const t = s.open ? 'a' : 'div';
-      return `<li class="${s.done ? 'ok' : nx ? 'nx' : ''} ${lesson ? '' : 'mini'}"><${t} ${s.open ? `href="${s.href}"` : ''} ${nx ? 'aria-current="step"' : ''}><span class="stn"></span><span class="grow">${nx ? `<span class="small">Next stop</span><b>${esc(s.title)}</b>` : esc(s.title)}</span>${d ? `<span class="small muted">${d.right} of ${d.of}</span>` : lesson ? '' : `<span class="small muted kindof">${icon(KIND[s.kind][0])}${KIND[s.kind][1].split(',')[0]}</span>`}</${t}></li>`; }).join('')}</ol></section>`; };
+    return `<section class="line-map u${n + 1}"><h3><i>${n + 1}</i>${esc(u)}<span class="muted">${M.filter(s => s.done).length} of ${M.length}</span></h3><ol>${M.map(s => { const nx = s === next, lesson = s.kind === 'lesson', d = lesson && state.zero[s.id];
+      return `<li class="${s.done ? 'ok' : nx ? 'nx' : ''} ${lesson ? '' : 'mini'}"><a href="${s.href}" ${nx ? 'aria-current="step"' : ''}><span class="stn"></span><span class="grow">${nx ? `<span class="small">Next stop</span><b>${esc(s.title)}</b>` : esc(s.title)}</span>${d ? `<span class="small muted">${d.right} of ${d.of}</span>` : lesson ? '' : `<span class="small muted kindof">${icon(KIND[s.kind][0])}${KIND[s.kind][1].split(',')[0]}</span>`}</a></li>`; }).join('')}</ol></section>`; };
   const st = stage();
   render('The whole road', `<section class="lead"><h2>${next ? `${L.filter(l => state.zero[l.id]).length} of ${L.length} lessons done` : 'You finished the course'}</h2></section>${units.map(part).join('')}${middleParts(units.length + 1)}
     <section class="line-map u5"><h3><i>${units.length + 1 + new Set(middleLessons().map(l => l.unit)).size}</i>The exam</h3><ol><li class="${st > 1 ? 'ok' : st === 1 ? 'nx' : ''}"><a href="#/road"><span class="stn"></span><span class="grow">First real practice</span></a></li><li class="${st > 1 ? 'nx' : ''}"><a href="#/road"><span class="stn"></span><span class="grow">Full training and mock tests</span></a></li></ol></section>`, { back: '#/today', tab: 'today' });

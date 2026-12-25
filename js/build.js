@@ -6,8 +6,7 @@ import { C } from './content.js';
 import { speak, stop } from './speech.js';
 import { $, esc, render, onLeave, shuffle } from './ui.js';
 import { pronHtml, speedHtml, barSpeed } from './say.js';
-import { openBlocks, nextBlock, put, lessonDone } from './learn.js';
-import { zeroLessons } from './path.js';
+import { nextBlock, put } from './learn.js';
 
 const view = () => $('#view'); const opt = { back: '#/build', tab: 'practice' };
 const rate = () => Math.min(state.settings.rate, .85);
@@ -19,13 +18,12 @@ const frameEn = f => f[1].replace(/\s*[.?!]$/, '').replace('{}', '…');
 export function screenBuild(id) {
   const all = C.v2.blocks?.blocks || []; const b = all.find(x => x.id === id);
   if (!b) {
-    const open = new Set(openBlocks()); const nx = nextBlock();
+    const nx = nextBlock() || all.find(x => !state.build[x.id]);
     render('Build sentences', `<section class="lead"><h2>Small pieces, real sentences</h2><p>You learn one short piece, like <b lang="fr">c'est</b> (it is). Then you put a word after it: <b lang="fr">c'est facile</b>, it's easy.</p>${nx ? `<a class="btn primary wide startbtn" href="#/build/${nx.id}">${esc(nx.title)}</a>` : ''}</section>
-      <ul class="rows">${all.map(x => { const d = state.build[x.id]; const ok = open.has(x); const n = zeroLessons().findIndex(l => l.id === x.after) + 1;
-        return `<li>${ok ? `<a class="zrow" href="#/build/${x.id}">` : '<div class="zrow off">'}<span class="znum ${d ? 'ok' : ''}">${d ? '✓' : ok ? '' : '🔒'}</span><span class="grow">${esc(x.title)}<span class="small muted sub">${ok ? `<span lang="fr">${esc(put(x.f[0][0], x.p[0][0]))}</span>` : `Opens after lesson ${n}`}</span></span>${ok ? '</a>' : '</div>'}</li>`; }).join('')}</ul>`, { back: '#/practice', tab: 'practice' });
+      <ul class="rows">${all.map(x => { const d = state.build[x.id];
+        return `<li><a class="zrow" href="#/build/${x.id}"><span class="znum ${d ? 'ok' : ''}">${d ? '✓' : ''}</span><span class="grow">${esc(x.title)}<span class="small muted sub"><span lang="fr">${esc(put(x.f[0][0], x.p[0][0]))}</span></span></span></a></li>`; }).join('')}</ul>`, { back: '#/practice', tab: 'practice' });
     return;
   }
-  if (!lessonDone(b.after)) { location.hash = '#/build'; return; }
   const S = [{ t: 'why' }];
   // 1) see one piece change  2) build it yourself
   b.f.forEach((f, k) => {

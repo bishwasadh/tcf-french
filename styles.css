@@ -93,8 +93,9 @@ textarea{min-height:180px;resize:vertical}
 label.check{display:flex;gap:10px;align-items:flex-start;padding:6px 0}
 label.check input{width:20px;height:20px;margin-top:2px}
 .tabs2{display:flex;gap:6px;margin-bottom:10px;overflow-x:auto}
-.tabs2 button{flex:1;min-height:38px;padding:6px 10px;white-space:nowrap}
-.tabs2 button.on{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.tabs2 a{display:grid;place-items:center;text-decoration:none;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:12px;font-weight:600}
+.tabs2 :is(button,a){flex:1;min-height:38px;padding:6px 10px;white-space:nowrap}
+.tabs2 :is(button,a).on{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
 #toast{position:fixed;left:50%;bottom:calc(var(--tabh) + 16px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;max-width:90vw}
 #toast.show{opacity:1}
 table.sc{width:100%;border-collapse:collapse;font-size:.9rem}
