@@ -2,6 +2,15 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.27.0 (2026-12-25): every lesson is open
+The owner: "do not keep any lesson hidden or locked."
+- No gates any more: stops on the road, sentence sets, scenes, listening steps, "Ask out loud", first texts, sound pairs, ear lessons, the one-minute talk, "Repeat after me", search results. `lessonDone()` and `taughtBlocks()` / `taughtScenes()` in `js/learn.js` are only for suggestions (road, daily plan, Feed). Never use them to close something.
+- Practice rounds before the first lessons use the words of lessons 1 to 3 (`practiceItems()`).
+- Library: the same eight lines for everybody, each with how many are inside. "Opens later" and "For later: exam practice" are gone. The starting test is in it too.
+- Listening and reading questions: a choice of level on top (`#/listening/B1`); "My level" is the order from before.
+- Word cards: "Learn these as cards" at every pack in All words (`#/words/<pack>`, 20 new ones at a time). The daily cards still follow the lessons.
+- Test: `tools/tests/fast/open.mjs` opens everything with no progress and looks for locks. It has to stay PASS in every new look. New kinds of lessons go in its list `A`.
+
 ## v5.26.1 (2026-12-25): right French stays right
 After the check of 5.25.1 by another helper: some of the app's own writing rules changed right French into wrong French.
 - "Personne ne parle anglais" got a "pas", "Je suis pris ce soir" became "J'ai pris". Every own rule in `js/marking.js` is now narrow: where it cannot be sure, it marks nothing. All 23,000 French sentences of the app pass through the rules without a change.

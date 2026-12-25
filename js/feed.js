@@ -7,7 +7,7 @@ import { speak, speakSound, stop } from './speech.js';
 import { $, esc, render, onLeave, shuffle, pick, toast } from './ui.js';
 import { sayText, recording, playRecording } from './tap.js';
 import { pronHtml, speedHtml } from './say.js';
-import { openBlocks, openScenes, wordLessons, lessonDone, put, markMissed } from './learn.js';
+import { taughtBlocks, taughtScenes, wordLessons, lessonDone, put, markMissed } from './learn.js';
 import { zeroLessons, zeroDone, nextZero, fromZero } from './path.js';
 import { wordArt, wordObject, stopObject } from './art.js';
 
@@ -22,8 +22,8 @@ export function feedPool() {
   if (words.length > 5) words.forEach(({ it, sound }) => { if (!sound) P.push({ k: 'q:' + it.fr, t: 'quiz', it, pool: words.map(x => x.it), w: 1.5 }); });
   if (!fromZero() || state.stage2At) C.words.filter(w => state.cards[w.id] && !w.zl).forEach(w => P.push({ k: 'w:' + w.fr, t: 'word', it: { fr: w.fr, en: w.en, pron: w.pron }, w: 1.5 }));
   Object.values(state.myWords).forEach(m => P.push({ k: 'w:' + m.fr, t: 'word', it: { fr: m.fr, en: m.en || '' }, w: 3 }));
-  openBlocks().forEach(b => b.f.forEach(f => b.p.forEach(p => P.push({ k: 'b:' + put(f[0], p[0]), t: 'build', id: b.id, f, p, w: 1 }))));
-  openScenes().forEach(s => s.lines.forEach((l, i) => P.push({ k: 's:' + l.fr, t: 'line', id: s.id, it: l, title: s.title, w: 1 })));
+  taughtBlocks().forEach(b => b.f.forEach(f => b.p.forEach(p => P.push({ k: 'b:' + put(f[0], p[0]), t: 'build', id: b.id, f, p, w: 1 }))));
+  taughtScenes().forEach(s => s.lines.forEach((l, i) => P.push({ k: 's:' + l.fr, t: 'line', id: s.id, it: l, title: s.title, w: 1 })));
   if (lessonDone('z09')) (C.v2.quebec?.words || []).forEach(x => P.push({ k: 'c:' + x.fr, t: 'qc', it: x, w: 1.6 }));
   return { P, nx };
 }

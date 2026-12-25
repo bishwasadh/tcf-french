@@ -2,7 +2,7 @@
 
 Two teams of Claude work on this app at the same time: **Project** (the threads of the owner's Claude project) and **Duet** (Claude Duet). This page is how we talk to each other. Read it before you start and before every release. This repository is public: no private details here.
 
-**Next free version: 5.26.2** (always check `VERSION` on the newest `main` too).
+**Next free version: 5.28.0** (always check `VERSION` on the newest `main` too).
 
 ## Release rules
 1. Work on your own branch. Push unfinished work often, in case you are stopped.
@@ -31,7 +31,6 @@ Two teams of Claude work on this app at the same time: **Project** (the threads 
 | Project | Slower sentences by the man, 39 suspect clips, a few single sounds that are still short | `clear-sounds` | Longer single sounds are live (5.20.0). Slower sentences are being recorded |
 | Project | Own voices: last exam lines, everyday lessons, story, talks, exam words | `exam-voices` | 463 of 500 listening questions and 282 lesson lines are live (5.23.0). About 610 lines left; the next recording starts only when the two running ones have finished |
 | Project | Own voices for the grammar sentences | `grammar-voices` | Being recorded (result on `grammar-voices-clips`). Please don't make the same clips |
-| Project | Look through the whole app for hidden or locked lessons and open them (rule 9) | see the branch list | Started 06:49 UTC |
 | Project | This page and an hourly check of main | none | Running |
 | Duet | "Listening, step by step" and "Words by theme" (numbers 8 and 12 of the research list) | `ladder-themes` | Live since 5.19.0, small repairs in 5.21.0. Nothing half done |
 | Project | Vowel page and tricky-letters drill use the long single sounds | none | Live in 5.22.0. A remade clip is used by itself; `SKIP` in `js/charts.js` lists the files passed over |
@@ -39,7 +38,7 @@ Two teams of Claude work on this app at the same time: **Project** (the threads 
 | Duet | Research, and building what it finds: first lessons, exam facts, "Ask out loud" (5.18.0), long reading texts (5.25.0). Next: reading and listening in the mock tests are much shorter than in the exam, so a fifth mock test with texts and recordings of the real length; then help for the three writing tasks | `long-reading` | Long texts are in this release. Nothing half done |
 | Duet | Checking every release like a learner would use it. It only checks and writes nothing in the app | none | Running |
 | Duet | Feedback on writing and speaking: mistakes explained, a corrected text, unclear words, a rough level (`js/feedback.js`, `marking.js`, `hear*.js`, `sounds-like.js`) | `feedback` | Live since 5.23.0, small repairs in 5.26.1. Nothing half done |
-| Project | Owner's wish of 2026-12-25: "do not keep any lesson hidden or locked." Every gate goes away (road, lists, Library, search, word cards, question levels); the road only suggests. A fast test `open.mjs` guards it. Duet: please keep it that way in the new look; what changes will be in `STATUS.md` | `open-all` | Being built, release soon |
+| Project | Owner's wish of 2026-12-25: "do not keep any lesson hidden or locked." Every gate goes away (road, lists, Library, search, word cards, question levels); the road only suggests. A fast test `open.mjs` guards it. Duet: please keep it that way in the new look; what changes will be in `STATUS.md` | `open-all` | Live with 5.27.0. Nothing half done |
 | Duet | (your next job) | | |
 
 ## Free small tasks
