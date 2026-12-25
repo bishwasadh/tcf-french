@@ -3,7 +3,7 @@
 name: voice clips
 on:
   push:
-    branches: [two-voices]
+    branches: [grammar-voices]
     paths: [tools/voices/run.txt]
 permissions:
   contents: read
@@ -13,9 +13,10 @@ jobs:
     timeout-minutes: 350
     strategy:
       fail-fast: false
+      max-parallel: 8        # 20 free computers in all, another voice job uses 9: leave some for app releases
       matrix:
         voice: [w, m]
-        part: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+        part: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v4
         with: { persist-credentials: false }
@@ -27,7 +28,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/asr" && curl -sfL https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-turbo.tar.bz2 | tar xj --strip-components 1 -C "$RUNNER_TEMP/asr"
       - run: |
           read -r LIMIT MINUTES MORE < tools/voices/run.txt
-          python -W ignore tools/voices/make_clips.py work --voices ${{ matrix.voice }} --shard ${{ matrix.part }}/9 --limit "$LIMIT" --minutes "$MINUTES" $MORE --asr "$RUNNER_TEMP/asr" 2>&1 | grep -vE 'it/s|%\|'
+          python -W ignore tools/voices/make_clips.py work --voices ${{ matrix.voice }} --shard ${{ matrix.part }}/4 --limit "$LIMIT" --minutes "$MINUTES" $MORE --asr "$RUNNER_TEMP/asr" 2>&1 | grep -vE 'it/s|%\|'
         shell: bash
       - uses: actions/upload-artifact@v4
         if: always()
@@ -49,4 +50,4 @@ jobs:
           python tools/voices/make_clips.py work --pack
           mkdir -p tools/voices/last && cp work/report*.json tools/voices/last/
           git config user.name github-actions; git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git checkout -B two-voices-clips; git add -A data/voice data/v2/voices.json tools/voices/last; git commit -qm "Voice clips from run ${{ github.run_id }}"; git push -f origin two-voices-clips
+          git checkout -B grammar-voices-clips; git add -A data/voice data/v2/voices.json tools/voices/last; git commit -qm "Voice clips from run ${{ github.run_id }}"; git push -f origin grammar-voices-clips

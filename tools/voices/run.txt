@@ -1,1 +1,1 @@
-0 300 --missing --takes 14
+0 320 --missing --takes 10
