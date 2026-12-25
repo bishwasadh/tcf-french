@@ -94,3 +94,11 @@ with sync_playwright() as pw:
                 if (w==360 and r in('today','practice','progress')) or r=='pairs/first':q.screenshot(path=S+f'q_{name}_{w}_{r.replace("/","-")}.png',full_page=True)
             q.context.close()
     print('stages done')
+    # Three stops on the road make a full day: home, progress and the flame must agree.
+    T=p.evaluate("(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})()");st=state(14)
+    st['build']={'b01':{'date':T,'right':5,'of':5}};st['scenes']={k:{'date':T,'right':2,'of':2} for k in('s01','s02')};st['days']={T:{'blocks':{},'counts':{'build':1,'scenes':2}}}
+    p=page(b,st);p.goto(U);p.wait_for_selector('.stop');p.wait_for_timeout(200);check('three stops give the flame','1' in p.locator('#streak').inner_text(),p.locator('#streak').inner_text())
+    st['scenes'].pop('s02');p=page(b,st);p.goto(U);p.wait_for_selector('.stop');p.wait_for_timeout(200);check('two stops do not',p.locator('#streak').inner_text()=='',p.locator('#streak').inner_text())
+    # After an answer the bar at the bottom must not hide the right one.
+    p=page(b,state(41));p.goto(U+'#/reading');p.wait_for_selector('[data-ch]');p.locator('[data-ch="0"]').click();p.click('#check');p.wait_for_timeout(600)
+    check('right answer is above the bar',p.evaluate("()=>document.querySelector('.choice.right').getBoundingClientRect().bottom<document.querySelector('.fbar').getBoundingClientRect().top"))

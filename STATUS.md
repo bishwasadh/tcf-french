@@ -1,5 +1,12 @@
 # TCF French — status (Dec 21, 2026)
 
+## v5.10.1 (2026-12-25): cross-check of the whole app
+- "How to say it" lines: the sound engine (espeak) read about 150 French words as English and `tools/phon.py` dropped the sounds it did not know ("dos" was "ds"). `RIGHT` in `phon.py` now holds the real sounds of these words, `RESPELL` stops wrong z sounds ("minutes à"), and `build_phon.py` and `build_dict.py` stop when a sound is unknown. `tools/check.py` refuses a line without a vowel. Checked against the free ipa-dict list; 553 rarer dictionary words are not in that list.
+- Letter names in lessons: Q is "kü" and U is "ü" (not "koo", "oo"), H is "ahsh", as on the charts.
+- The flame and the week on Progress now count a full day on the road (3 stops), also for past days. Before, the road said "complete" and the flame did not.
+- Reading and listening practice: after an answer the page moves so that the bar does not hide the right answer; the marked proof is readable in the evening look.
+- Inner pages light the Library tab.
+
 ## v5.10.0 (2026-12-25): the mock test feels like the real one
 All of it is in `js/mock.js` and `mock.css` (moved out of `js/app.js`). Owner asked for: strict clocks, result as NCLC, review that plays missed clips, timed writing and speaking, and three moving parts (score counts up, gauge fills, timer ring shrinks).
 - Listening runs by itself: recording once, then the question, then 30 seconds to answer (our number, the exam's exact pace is not published). After the app was closed it waits for one tap, because phones block sound without a tap. The clock never waits.

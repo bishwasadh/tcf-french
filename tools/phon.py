@@ -8,9 +8,40 @@ V = {'a': ('ah', 'आ', 'ा'), 'ɑ': ('ah', 'आ', 'ा'), 'e': ('ay', 'ए', '
      'ɑ̃': ('ahn', 'आँ', 'ाँ'), 'ɔ̃': ('ohn', 'ओँ', 'ोँ'), 'ɛ̃': ('an', 'एँ', 'ेँ'), 'œ̃': ('uhn', 'अँ', 'ँ')}
 K = {'p': ('p', 'प'), 'b': ('b', 'ब'), 't': ('t', 'त'), 'd': ('d', 'द'), 'k': ('k', 'क'), 'g': ('g', 'ग'), 'ɡ': ('g', 'ग'), 'f': ('f', 'फ'), 'v': ('v', 'भ'), 's': ('s', 'स'),
      'z': ('z', 'ज़'), 'ʃ': ('sh', 'श'), 'ʒ': ('zh', 'झ़'), 'm': ('m', 'म'), 'n': ('n', 'न'), 'ɲ': ('ny', 'न्य'), 'ŋ': ('ng', 'ङ'), 'l': ('l', 'ल'), 'ʁ': ('r', 'र'), 'r': ('r', 'र'),
-     'j': ('y', 'य'), 'w': ('w', 'व'), 'ɥ': ('w', 'व'), 'h': ('h', 'ह'), 'x': ('k', 'ख')}
-def ipa(text):
+     'j': ('y', 'य'), 'w': ('w', 'व'), 'ɥ': ('w', 'व'), 'h': ('h', 'ह'), 'x': ('k', 'ख'), 'ð': ('th', 'द')}
+def raw(text):
     return ' '.join(''.join(s) for s in _P.phonemize('fr', text))
+# Words the engine reads wrongly (often as English): word -> its real sounds. Final -ct is silent in aspect, respect, suspect; "correct" is said the Québec way.
+RIGHT = {k: v for l in '''dos do;fils fis;roy ʁwa;bruns bʁœ̃;emprunts ɑ̃pʁœ̃;jouent ʒu;échouent eʃu;floues flu;flouer flue;consomment kɔ̃sɔm;roulent ʁul;paravent paʁavɑ̃;jeun ʒœ̃
+ben bɛ̃;avant-hier avɑ̃tjɛʁ;aspect aspɛ;respect ʁɛspɛ;suspect syspɛ;suspects syspɛ;correct koʁɛk;feta feta;fun fɔn;muffin mɔfin;solder sɔlde;fjord fjɔʁd;camping kɑ̃piŋ;jogging dʒɔɡiŋ
+shopping ʃɔpiŋ;lunch lœnʃ;puzzle pœzl;stress stʁɛs;anti-stress ɑ̃tistʁɛs;express ɛkspʁɛs;ferry fɛʁi;smoothie smuði;hull œl;duluth dylyt;jarry ʒaʁi;mary maʁi;montmorency mɔ̃moʁɑ̃si
+sherbrooke ʃɛʁbʁuk;sainte-foy sɛ̃tfwa;wellington wɛliŋtɔn;winnipeg winipɛɡ
+basketball baskɛtbɔl;football futbɔl;pull pyl;tee-shirt tiʃœʁt;t-shirt tiʃœʁt;volleyball vɔlebɔl;design dizajn;parking paʁkiŋ;bull byl;punk pœnk;poker pokɛʁ;stone ston;streaming stʁimiŋ;light lajt
+country kuntʁi;footballeur futbɔlœʁ;troll tʁɔl;british bʁitiʃ;book buk;spot spɔt;ring ʁiŋ;coke kɔk;email imɛl;leadership lidœʁʃip;planning planiŋ;round ʁawnd;thriller sʁilœʁ;whisky wiski;rush ʁœʃ;steak stɛk
+rallye ʁali;wallon walɔ̃;shop ʃɔp;body bɔdi;cookie kuki;lobby lɔbi;folk fɔlk;joker ʒokɛʁ;stream stʁim;timing tajmiŋ;feeling filiŋ;building bildiŋ;quick kwik;remake ʁimɛk;curry kyʁi;screen skʁin;shot ʃɔt
+copyright kɔpiʁajt;running ʁœniŋ;yacht jɔt;must mœst;flow flo;holding ɔldiŋ;punch pœnʃ;string stʁiŋ;fitness fitnɛs;trading tʁɛdiŋ;wiki wiki;cake kɛk;overdose ovœʁdoz;same sam;joke dʒok;trust tʁœst;bowling boliŋ
+swing swiŋ;bunker bunkɛʁ;discount diskawnt;méthane metan;cherry ʃɛʁi;ketchup kɛtʃœp;standing stɑ̃diŋ;strike stʁajk;lobbying lɔbiiŋ;viking vikiŋ;underground œndœʁɡʁawnd;living liviŋ;slow slo;gamer ɡɛmœʁ
+scotch skɔtʃ;crowdfunding kʁawdfœndiŋ;oued wɛd;pressing pʁesiŋ;freelance fʁilɑ̃s;shooting ʃutiŋ;brunch bʁœnʃ;goal ɡol;plug plœɡ;smiley smajlɛ;grill ɡʁil;hobby ɔbi;wilaya vilaja;calife kalif;freestyle fʁistajl
+pontife pɔ̃tif;winchester winʃɛstɛʁ;root ʁut;thrace tʁas;snowboard snobɔʁd;pitbull pitbul;boomerang bumʁɑ̃ɡ;dumping dœmpiŋ;follow fɔlo;mammouth mamut;éther etɛʁ;dancing dɑ̃siŋ;funky fœnki;rock'n'roll ʁɔkɛnʁɔl
+récup ʁekyp;smoking smɔkiŋ;won wɔn;scrabble skʁabœl;groove ɡʁuv;liner lajnœʁ;tory tɔʁi;toast tost;karting kaʁtiŋ;kidnapping kidnapiŋ;piercing piʁsiŋ;sponsoring spɔ̃sɔʁiŋ;insipide ɛ̃sipid;dressing dʁɛsiŋ
+maghrébin maɡʁebɛ̃;éthanol etanɔl;curling kœʁliŋ
+laid lɛ;tofu tofu;goyave ɡojav;jean dʒin;jeans dʒin;badminton badmintɔn;single siŋɡœl;derby dɛʁbi;cocktail kɔktɛl;barbecue baʁbəkju;mas ma;designer dizajnœʁ;scooter skutœʁ;bacon bekɔn;spencer spɛnsœʁ;handball ɑ̃dbal
+chut ʃyt;dilemme dilɛm;suspens syspɑ̃;ace ɛs;hit it;mile majl;tempo tɛmpo;chantilly ʃɑ̃tiji;gentleman dʒɛntlœman;ciao tʃao;skate skɛt;djihad dʒiad;fœtus fetys;joug ʒu;haïtien aisjɛ̃;beurk bœʁk;ouïe wi;barman baʁman
+millet mijɛ;raz ʁa;capillaire kapilɛʁ;libyen libjɛ̃;psyché psiʃe;cognitif kɔɡnitif;summum sɔmɔm;skipper skipœʁ;yin jin;dual dɥal;hardware aʁdwɛʁ;dandy dɑ̃di;kiwi kiwi;flamenco flamɛnko;prouesse pʁuɛs;waters watɛʁ
+anorexie anoʁɛksi;speaker spikœʁ;contresens kɔ̃tʁəsɑ̃s;cutter kœtœʁ'''.replace('\n', ';').split(';') for k, v in [l.split(' ')]}
+bare = lambda s: re.sub('[ˈˌː-]', '', s)
+WRONG = {k: bare(raw(k)) for k in RIGHT}
+RESPELL = [(r'\bquatre-vingt-', 'quatre-vin-'),          # the t is silent in 81 to 99
+           (r'\bneuf heures\b', 'neuve heures'), (r"\b(heure|minute|habite|commence|cour|dor|avantage|personne|pomme)s (?=[aeiouyàéêh])", r'\1 ')]     # no z sound is carried over here
+DROPPED = {}                                             # sounds left out because no table below knows them: must stay empty
+def ipa(text):
+    t = text
+    for a, b in RESPELL: t = re.sub(a, b, t)
+    s = raw(t)
+    for k in RIGHT:
+        if re.search(r'(?<![\w-])' + re.escape(k) + r'(?![\w-])', text.lower()):
+            s = ''.join(RIGHT[k] if bare(x) == WRONG[k] else x for x in re.split(r'([\s?!.,;:…«»"]+)', s))
+    return s
 def units(word):
     word = word.replace('ː', '').replace('-', '').replace('ˌ', '').replace('ˈ', '')
     out, i = [], 0
@@ -20,6 +51,7 @@ def units(word):
         i += 1
         if c in V: out.append(('V', c))
         elif c in K: out.append(('K', c))
+        elif c not in 'ʲ\u0303': DROPPED.setdefault(c, set()).add(word)
     return out
 def english(word):
     u = units(word); n = len(u)

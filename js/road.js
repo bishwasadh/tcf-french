@@ -46,7 +46,8 @@ function ahead(all) {
   return daily.length && stopsToday(all) ? { cur: daily[0], next: [...daily.slice(1), s, ...rest], at: s } : { cur: s, next: [...daily, ...rest], at: s };
 }
 const wordsDone = left => !left || (dayRec().counts.words || 0) >= 10;
-export const stopsToday = (all = allStops()) => all.filter(s => s.date === today()).length + ((dayRec().counts.words || 0) >= 10 ? 1 : 0) + (trickyDone() ? 1 : 0);
+export const stopsOn = (day, all = allStops()) => all.filter(s => s.date === day).length + ((state.days[day]?.counts.words || 0) >= 10 ? 1 : 0) + (trickyDone(day) ? 1 : 0);
+export const stopsToday = all => stopsOn(today(), all);
 
 // ---------- Lights: one for every word ----------
 export function lights() {

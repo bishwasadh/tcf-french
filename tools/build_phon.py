@@ -2,7 +2,7 @@
 w = single words from the dictionary {word: [english, nepali]}   t = course items, scene lines, word cards {text: nepali}
 Run after build_glossary.py, build_zero.py or build_scenes.py: python3 -W ignore tools/build_phon.py"""
 import json, os, re
-from phon import say
+from phon import say, DROPPED
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 J = lambda f: json.load(open(os.path.join(R, f), encoding='utf-8'))
 clean = lambda t: re.sub(r'\(.*?\)', '', t.split('—')[0]).replace('…', '').replace(' / ', ', ').replace('le/la ', '').strip()
@@ -27,4 +27,5 @@ for x in J('data/v2/repeat.json')['sentences']:
 w['y'] = ['ee', 'इ']
 json.dump({'w': w, 't': t}, open(os.path.join(R, 'data/v2/phon.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 bad = [k for k, v in t.items() if not v]
+assert not DROPPED, f'sounds were left out, add these words to RIGHT in phon.py: {DROPPED}'
 print(f'phon.json: {len(w)} words, {len(t)} texts, empty: {bad}')
