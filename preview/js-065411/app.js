@@ -31,6 +31,7 @@ import { screenTheme, themes, themesDone, nextTheme, themeToday } from './themes
 import { initSearch, screenSearch, screenDictionary, screenWord } from './search.js';
 import { pronHtml, speedHtml, showPace, speakPanel, wordByWord, wireWords } from './say.js';
 import { initIcons } from './icons.js';
+import { hearSettings } from './feedback.js';
 import { screenHome, screenUnit, countWords, stopsOn, cityHtml, lights, DAY } from './road.js';
 import { ding } from './ding.js';
 import { turnPage, streakUp, swapLook } from './motion.js';
@@ -39,7 +40,7 @@ import { art, nums, wordWall, wireWall } from './social.js';
 import { stage, fromZero, zeroLessons, zeroDone, nextZero, a1Done, NEED, practicePool } from './path.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.22.0';
+const VERSION = '5.24.0';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -531,7 +532,7 @@ function screenWriting(taskId, promptId) {
   const task = tasks.find(t => t.id === taskId) || tasks[0];
   const k = (daysBetween(state.createdAt, today()) + 0) % task.prompts.length;
   const prompt = task.prompts.find(p => p.id === promptId) || task.prompts[Math.abs(k)];
-  const draftKey = 'tcf-preview-draft-' + task.id + '-' + prompt.id;
+  const draftKey = 'draft-' + task.id + '-' + prompt.id;
   const draft = localStorage.getItem(draftKey) || '';
   render('Writing', `
     <div class="tabs2">${tasks.map(t => `<button class="${t.id === task.id ? 'on' : ''}" data-task="${t.id}">${esc(t.short)}</button>`).join('')}</div>
@@ -545,7 +546,7 @@ function screenWriting(taskId, promptId) {
     ${V2.exampleHtml(prompt.id) ? `<details class="card" style="margin-top:10px"><summary>A good example</summary><p class="small muted">Write your own text first. You learn more that way.</p>${V2.exampleHtml(prompt.id)}</details>` : ''}
     <div class="card" style="margin-top:10px"><b>Self-check</b>${C.writing.checklist[task.id].map((c, i) => `<label class="check"><input type="checkbox" data-c="${i}"> <span>${esc(c)}</span></label>`).join('')}</div>
     <button class="primary wide" id="save">Save this text</button>
-    ${state.writings.filter(w => w.task === task.id).length ? `<details style="margin-top:12px"><summary>My saved texts (${state.writings.filter(w => w.task === task.id).length})</summary>${state.writings.filter(w => w.task === task.id).slice(-5).reverse().map(w => `<div class="card small"><div class="muted">${w.date} · ${w.words} words</div><div style="white-space:pre-wrap">${esc(w.text)}</div></div>`).join('')}</details>` : ''}
+    ${state.writings.filter(w => w.task === task.id).length ? `<details style="margin-top:12px"><summary>My saved texts (${state.writings.filter(w => w.task === task.id).length})</summary>${state.writings.filter(w => w.task === task.id).slice(-5).reverse().map(w => `<div class="card small"><div class="muted">${w.date} · ${w.words} words${w.lvl ? ` · rough level ${esc(w.lvl)}` : ''}</div><div style="white-space:pre-wrap">${esc(w.text)}</div></div>`).join('')}</details>` : ''}
   `, { back: '#/practice', tab: 'practice' });
   view.querySelectorAll('[data-task]').forEach(b => b.onclick = () => { location.hash = '#/writing/' + b.dataset.task; });
   $('#topic').onchange = e => { location.hash = `#/writing/${task.id}/${e.target.value}`; };
@@ -557,15 +558,15 @@ function screenWriting(taskId, promptId) {
     localStorage.setItem(draftKey, ta.value);
   };
   ta.oninput = upd; upd();
-  V2.wireWritingHelp(ta);
+  V2.wireWritingHelp(ta, task.id);
   $('#save').onclick = () => {
     const n = wc(ta.value); if (n < 10) { toast('Write a bit more first.'); return; }
-    state.writings.push({ id: Date.now().toString(36), date: today(), task: task.id, prompt: prompt.id, text: ta.value, words: n });
+    state.writings.push({ id: Date.now().toString(36), date: today(), task: task.id, prompt: prompt.id, text: ta.value, words: n, ...V2.draftMark() });
     state.writings = state.writings.slice(-60);
     bump('writing'); markBlocks(); save();
     localStorage.removeItem(draftKey);
     if (!V2.exampleHtml(prompt.id)) { toast('Saved ✓'); location.hash = '#/today'; return; }
-    render('Your text is saved', `<section class="lead"><h2>Now compare</h2><p>Read both. Find one thing in the example that you want to use next time.</p></section><b>Your text, ${n} words</b><div class="mtext" lang="fr" style="white-space:pre-wrap">${esc(ta.value)}</div>
+    render('Your text is saved', `<section class="lead"><h2>Now compare</h2><p>${V2.draftMark().lvl ? `Rough level of your text: <b>${esc(V2.draftMark().lvl)}</b>. ` : ''}Read both. Find one thing in the example that you want to use next time.</p></section><b>Your text, ${n} words</b><div class="mtext" lang="fr" style="white-space:pre-wrap">${esc(ta.value)}</div>
       <b>A good example</b>${V2.exampleHtml(prompt.id)}<div class="ends"><a class="btn wide primary startbtn" href="#/today">Back to your path</a><a class="btn wide" href="#/writing/${task.id}/${prompt.id}">Write it again, better</a></div>`, { back: '#/writing', tab: 'practice' });
   };
 }
@@ -646,7 +647,7 @@ function screenProgress() {
   const ROUNDS = [['answer', 'Listen and answer'], ['pairs', 'Sound pairs'], ['dictation', 'Type what you hear'], ['test', 'Short timed test']];
   const scores = ROUNDS.map(([k, n]) => { const L = roundsOf(k); if (!L.length) return ''; const x = L[L.length - 1], f = L[0]; return `<li><a class="zrow" href="#/${k === 'test' ? 'quicktest' : k}"><span class="grow">${n}<span class="small muted sub">${L.length === 1 ? 'First time' : `${L.length} times, first score ${f.r} of ${f.of}`}</span></span><b>${x.r} of ${x.of}</b></a></li>`; }).join('');
   const exam = `<div class="card"><h2>Goal: NCLC ${goal7 ? '7' : '5'} in all 4 skills</h2>${bars}
-      <div class="small muted">Lines mark NCLC 5 and 7. Scores come from your latest mock (or the placement test until then).</div></div>
+      <div class="small muted">Lines mark NCLC 5 and 7. Scores come from your latest mock, or from the last texts and answers that the app checked.</div></div>
     ${(() => { const cp = V2.checkpoint(); const w = V2.weakestSkill();
       return `<div class="card"><h3 style="margin-top:0">📍 Month-3 checkpoint</h3>${cp.status === 'wait' ? `<p class="small">In ${cp.daysLeft} days (after week 12) a full mock decides whether your goal moves up to NCLC 7.</p>` : cp.status === 'due' ? `<p class="small">Due now: take one full mock (all 4 parts).</p><a class="btn primary" href="#/mock">Mock test</a>` : `<p class="small">Mock of ${esc(cp.mock.date)}: ${['listening', 'reading', 'writing', 'speaking'].map(k => `${k[0].toUpperCase()} N${nclcLabel(cp.levels[k])}`).join(' · ')}</p><p class="${cp.all5 ? 'ok' : ''}"><b>${cp.all5 ? 'On track: goal is now NCLC 7 ⭐' : 'Goal stays NCLC 5 for now. Keep going!'}</b></p>`}
         ${w ? `<p class="small muted">Weakest skill right now: <b>${w}</b> (gets +10 min in the daily plan).</p>` : ''}</div>`; })()}
@@ -709,6 +710,7 @@ function screenSettings() {
       <label style="display:block;margin-top:8px">Main voice<select id="acc"><option value="qc">Canada (Quebec), France if missing</option><option value="fr">France</option></select></label>
       <p class="small muted">Voices: Quebec ${hasVoice('qc') ? '✓' : '✗ (download a French (Canada) voice)'} · France ${hasVoice('fr') ? '✓' : '✗'}</p>
       <button class="ghost" id="testv">🔊 Test voices</button></div>
+    <div class="card"><h2>Speech checker</h2><div id="hearBox"></div></div>
     <div class="card"><a href="#/real">Real French & useful links</a> · <a href="#/credits">Credits & licences</a><p class="small muted">TCF French v${VERSION} · ${C.listening.length} listening, ${C.reading.length} reading practice questions, ${C.mocks.length} mock test${C.mocks.length === 1 ? '' : 's'}, ${C.words.length} words.</p><button class="small" id="upd">Check for update</button></div>`, { tab: 'settings' });
   $('#pathSel').value = state.path === 'some' ? 'some' : 'zero'; $('#pathSel').onchange = e => { state.path = e.target.value; save(); toast('Your plan was updated ✓'); };
   $('#enh').value = state.settings.enHelp || 'auto'; $('#enh').onchange = e => { state.settings.enHelp = e.target.value; save(); screenSettings(); };
@@ -717,6 +719,7 @@ function screenSettings() {
   $('#acc').value = state.settings.accent || 'qc'; $('#acc').onchange = e => { state.settings.accent = e.target.value; setMainAccent(e.target.value); save(); screenSettings(); };
   if ($('#teach')) { $('#teach').value = state.settings.teacher || 'w'; $('#teach').onchange = e => { state.settings.teacher = e.target.value; setTeacher(e.target.value); save(); screenSettings(); }; }
   $('#dings').value = state.settings.dings === false ? 'off' : 'on'; $('#dings').onchange = e => { state.settings.dings = e.target.value === 'on'; save(); ding(true); };
+  hearSettings($('#hearBox'));
   $('#forClaude').onclick = () => copy(V2.forClaudeText());
   $('#theme').onchange = e => { state.settings.theme = e.target.value; swapLook(applyTheme); save(); };
   $('#npd').onchange = e => { state.settings.newPerDay = Number(e.target.value); save(); };
@@ -785,7 +788,7 @@ async function boot() {
   onSave(updateStreak); startClock(); onSave(() => { setPace(state.settings.pace); showPace(); });      // also when the speed comes from another device
   if (window.speechSynthesis) speechSynthesis.addEventListener?.('voiceschanged', () => { if (location.hash.startsWith('#/settings')) screenSettings(); });
   route();
-  fetch('../data/credits.html').then(r => r.text()).then(t => { C.credits = t; if (location.hash === '#/credits') screenCredits(); }).catch(() => { });      // nobody waits for the licences
+  fetch('data/credits.html').then(r => r.text()).then(t => { C.credits = t; if (location.hash === '#/credits') screenCredits(); }).catch(() => { });      // nobody waits for the licences
   if (false) { const had = !!navigator.serviceWorker.controller; navigator.serviceWorker.register('sw.js').catch(() => {}); navigator.serviceWorker.addEventListener('controllerchange', () => { if (!had) return; const go = () => { if (!state.activeMock && !document.body.classList.contains('focus')) location.reload(); }; addEventListener('hashchange', () => setTimeout(go)); go(); }); }
 }
 boot();

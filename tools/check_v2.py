@@ -67,6 +67,14 @@ d = load('writing-examples.json')
 if d:
     count('writing examples', list(d['examples']), 30); have = {p['id'] for t in json.load(open(os.path.join(ROOT, 'data/writing.json'), encoding='utf-8'))['tasks'] for p in t['prompts']} | {x['id'] for x in d['topics']}
     if have != set(d['examples']): problems.append(f'writing examples: {have ^ set(d["examples"])}')
+d = load('long.json')
+if d:
+    count('long texts', d['texts'], 24); ids(d['texts'], 'long')
+    for x in d['texts']:
+        whole = '\n'.join(x['fr'])
+        if len(x['fr']) != len(x['en']) or len(x['words']) != 6 or len(x['q']) != 3: problems.append(f'long {x["id"]}: paragraphs, words or questions are missing')
+        for q in x['q']:
+            if q['ev'] not in whole or len(set(q['ch'])) != 4 or not (len(q['ch']) == len(q['en']) == len(q['why']) == 4) or not 0 <= q['a'] < 4: problems.append(f'long {q["id"]}: proof, answers or reasons are wrong')
 d = load('ask.json')
 if d:
     count('ask out loud', d['sets'], 12); ids(d['sets'], 'ask')

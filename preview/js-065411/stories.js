@@ -32,7 +32,7 @@ export function screenStories(id) {
   const no = L.indexOf(c) + 1, opt = { back: '#/story', tab: 'practice' }, name = `Chapter ${no}`; let en = false, hide = false;
   onLeave(() => { hush(); stop(); }); preloadLines(c);
   const read = () => {
-    render(name, `<h2 class="zq" lang="fr">${esc(c.title)}</h2><p class="muted">${hide ? 'Just listen. The words come back when you want them.' : 'Read, listen, or both. Tap a sentence to hear it slowly.'}</p>
+    render(name, `<div class="wpic low">${stopPicture({ kind: 'story', id: c.id }, { foot: true })}</div><h2 class="zq" lang="fr">${esc(c.title)}</h2><p class="muted">${hide ? 'Just listen. The words come back when you want them.' : 'Read, listen, or both. Tap a sentence to hear it slowly.'}</p>
       ${c.words.length && !hide ? `<p class="small storywords">${c.words.map(([f, e]) => `<span><b lang="fr">${esc(f)}</b> ${esc(e)}</span>`).join('')}</p>` : ''}${speedHtml({ stick: true })}${hide ? '<div class="center bigicon">🎧</div>' : prose(c, en)}
       <div class="row"><button id="play">🔊 Listen to it all</button><button id="en">${en ? 'Hide' : 'Show'} English</button><button id="hd">${hide ? 'Show the text' : 'Hide the text'}</button></div>
       <button class="primary wide startbtn" id="nx">Next</button>`, opt);
