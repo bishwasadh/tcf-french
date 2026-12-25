@@ -25,7 +25,7 @@ with sync_playwright() as pw:
         if r['bad']:print(l['id'],r['bad'][:4])
         o=r['st']['order']
         if l['id'] in('n01','z01','z27','z40'):print(l['id'],o)
-        if not re.match('GP+',o) or ('T' in o and o.index('T')<o.rindex('L')):print('order?',l['id'],o)
+        if not re.match('G?P+',o) or ('T' in o and o.index('T')<o.rindex('L')):print('order?',l['id'],o)
         for k in('guess','learn','q','type','tiles','try'):tot[k]=tot.get(k,0)+r['st'].get(k,0)
     print(tot,p.errs,'done',p.evaluate("Object.keys(JSON.parse(localStorage['tcf-french-state-v1']).zero).length"))
     # blocks

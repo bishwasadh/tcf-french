@@ -48,7 +48,7 @@ function blank() {
   };
 }
 
-// Until v5.14 the listening questions had their own speed list (rate). Now one slider (pace) does it all: a speed chosen there moves to the slider, once.
+// Until v5.15 the listening questions had their own speed list (rate). Now one slider (pace) does it all: a speed chosen there moves to the slider, once.
 function oneSpeed(s) {
   const t = s.settings; if (t && t.rate !== .9) { if (t.rate > 0) t.pace = Math.round(Math.max(.5, Math.min(1.3, (t.pace || 1) * t.rate / .9)) * 10) / 10; t.rate = .9; }
   return s;

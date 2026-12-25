@@ -49,6 +49,7 @@ const PAGES = [
   ['Short timed test', 'exam quick test 15 minutes परीक्षा', '#/quicktest', '🎯', 'mock'],
   ['Full mock test', 'exam tcf canada score nclc clb परीक्षा', '#/mock', '📝', 'mock'],
   ['Timed writing and speaking', 'exam tcf task clock timer practice लेख्ने बोल्ने परीक्षा', '#/timed', '⏱', 'writing'],
+  ['The exam in plain words', 'tcf canada information price cost book date bring id passport keyboard results valid score needed how long parts minutes rules day परीक्षा', '#/exam', '💡', 'mock'],
   ['Placement test', 'level find my level start', '#/placement', '🎯', 'mock'],
   ['Mistakes to fix', 'wrong answers errors notebook गल्ती', '#/mistakes', '📒', 'writing'],
   ['Weekly recording', 'record voice speaking month', '#/record', '🎙️', 'speaking'],

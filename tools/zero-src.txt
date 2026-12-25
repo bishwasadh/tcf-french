@@ -1,8 +1,6 @@
 # n01 | 1. Alphabet and sounds | French sounds you already know | letter
-> No words today, only eight sounds. You don't have to speak.
-> If you speak Nepali, you already know them: आ, ए, इ, ओ, उ, and the nose sounds आँ, ओँ and एँ.
-> Each sound plays twice, slowly. Under it is a whole word, said by a real person. Listen for the coloured part.
-> The alphabet starts in the next lesson.
+> First eight sounds, then two real words you can use today. You don't have to speak.
+> If you speak Nepali, you already know these sounds: आ, ए, इ, ओ, उ, and the nose sounds आँ, ओँ and एँ. Each one plays twice, slowly.
 a | ah | आ. The same sound as in आमा. | a | ami = friend
 é | ay | ए, as in एक. It sounds like the name of the English letter A. The French letter a is different: आ. | é | été = summer
 i | ee | इ. In French the letter i always sounds like इ, never like "eye". | i | midi = noon
@@ -13,6 +11,8 @@ on | ohn | ओँ. A nose sound. Don't say the n. | on | bon = good
 in | a in bank | एँ. A nose sound. Don't say the n. | hein | vin = wine
 ? Which French letters make the sound उ? :: ou :: o :: on
 ? What do you do with the n in "on"? :: send the sound through your nose :: say a clear n :: nothing, it is silent and there is no nose sound
++ bonjour | hello | bohn-ZHOOR | Say it to everyone, in every shop and on every bus.
++ merci | thank you | mehr-SEE
 
 # z02 | 1. Alphabet and sounds | The alphabet: A to I | letter
 > Good news: French uses the same 26 letters as English. Only their names are different.
@@ -29,6 +29,8 @@ H | ahsh | like "ash" in fire ash | ache
 I | ee | like "ee" in see | i
 ? Which French letter is called "ee"? :: I :: E :: A
 ? Which letter is called "zhay"? :: G :: J :: H
++ ça va ? | how's it going? | sah VAH | Friends ask this all day. ç sounds like s.
++ ça va bien | I'm fine | sah vah BYAN (nose) | The same two words, plus bien = well.
 
 # z03 | 1. Alphabet and sounds | The alphabet: J to R | letter
 > The big trap: G and J swap places compared with English. French G is "zhay" and French J is "zhee".
@@ -44,6 +46,8 @@ Q | kü | say "ee" with your lips in a circle | ku
 R | air | "air" with a soft throat sound at the end | erre
 ? J in French is called… :: zhee :: jay :: zhay
 ? G in French is called… :: zhay :: jee :: zhee
++ oui | yes | WEE
++ non | no | nohn | Send the end through your nose.
 
 # z04 | 1. Alphabet and sounds | The alphabet: S to Z | letter
 > Last part! W is "double V" in French, not "double U". And Y is called "Greek I".
@@ -58,9 +62,11 @@ Y | ee grek | means "Greek I" | i grec
 Z | zed | like Canadian English "zed" | zède
 ? How do you say W in French? :: double V :: double U :: Greek I
 ? "Deux L" when spelling means… :: LL :: two euros :: EL
++ s'il vous plaît | please | seel voo PLEH
++ au revoir | goodbye | oh ruh-VWAHR
 
 # z01 | 1. Alphabet and sounds | Your first French words
-> You know the letters now, so here are your first real words. First just listen and learn what they mean. You only try saying them at the end, if you want to.
+> You have heard these five words already. Today you read them, type them, and say them at the end if you want to.
 > Under each French word you'll see how to say it, written with English sounds. CAPITALS mean "say this part a little stronger". In French that is almost always the last part of the word.
 > The Nepali line under it shows the same sound in Devanagari. It is often closer to real French than the English one.
 bonjour | hello, good morning | bohn-ZHOOR | The "zh" is the sound in the middle of "measure".
@@ -203,6 +209,7 @@ vingt | 20 | VAN (nose) | The g and t are silent.
 # z13 | 2. First words | I, you, he, she
 > A verb is an action word (eat, work, go) or a state word (be, have). In French the verb changes a little depending on who does it, so these small words matter.
 > "On" is very common in speech. It means "we" or "people".
+> In Québec, t and d change before the sounds "ee" and "ü". So tu sounds like "tsü". If you speak Nepali, it is close to च. In France people say "tü". Both are correct.
 > Before a vowel, je becomes j'. For example: j'aime = I like.
 je | I | ZHUH
 tu | you (one friend) | TÜ

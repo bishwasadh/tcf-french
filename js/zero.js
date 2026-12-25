@@ -7,7 +7,7 @@ import { C } from './content.js';
 import { speak, stop, voiceStatus, VOICE_HELP, hasClip, norm, speakSound, speakQuiz, quizClip, SLOW } from './speech.js';
 import { $, esc, render, onLeave, shuffle } from './ui.js';
 import { recording, playRecording, sayText } from './tap.js';
-import { pronHtml, wordByWord, wireWords, speakPanel, speedHtml, barSpeed } from './say.js';
+import { pronHtml, quebecHtml, wordByWord, wireWords, speakPanel, speedHtml, barSpeed } from './say.js';
 import { zeroLessons } from './path.js';
 import { markMissed } from './learn.js';
 import { screenWholeRoad, finishHtml, lights } from './road.js';
@@ -38,11 +38,12 @@ export function makeQ(l, it, type, pool = l.items) {
 // The whole lesson as a list of small steps.
 export function buildSteps(l, canHear = () => true) {
   // The first guess opens the lesson, then its tips one by one. Every other guess comes right before its own card.
-  const G = C.v2.guesses?.lessons?.[l.id] || []; const S = [...G.slice(0, 1).map(g => ({ t: 'guess', g })), ...l.intro.map(p => ({ t: 'tip', p }))]; const n = l.items.length; const size = n <= 5 ? n : n % 4 === 1 || n % 4 === 2 ? 3 : 4; const letter = l.kind === 'letter';
+  // The very first lesson explains before it asks: there every guess waits for its card.
+  const G = C.v2.guesses?.lessons?.[l.id] || []; const open = l.id === zeroLessons()[0]?.id ? 0 : 1; const S = [...G.slice(0, open).map(g => ({ t: 'guess', g })), ...l.intro.map(p => ({ t: 'tip', p }))]; const n = l.items.length; const size = n <= 5 ? n : n % 4 === 1 || n % 4 === 2 ? 3 : 4; const letter = l.kind === 'letter';
   const alt = t => ({ hearFr: 'enFr', hearEn: 'frEn', type: 'enFr' }[t] || t);
   const q = (it, t, pool) => { const x = makeQ(l, it, canHear(it) ? t : alt(t), pool); if (x.type || x.ch.length > 1) S.push({ t: 'q', q: x }); };
   for (let i = 0; i < n; i += size) {
-    const part = l.items.slice(i, i + size); part.forEach(it => { const g = G.slice(1).find(x => x.fr === it.fr); if (g) S.push({ t: 'guess', g }); S.push({ t: 'learn', it }); });
+    const part = l.items.slice(i, i + size); part.forEach(it => { const g = G.slice(open).find(x => x.fr === it.fr); if (g) S.push({ t: 'guess', g }); S.push({ t: 'learn', it }); });
     const known = l.items.slice(0, i + size);
     shuffle(part).slice(0, 3).forEach((it, k) => q(it, letter || l.kind === 'sound' ? ['hearFr', 'hearFr', 'frEn'][k] : ['hearEn', 'frEn', 'hearFr'][k], known.length > 2 ? known : l.items));
   }
@@ -54,6 +55,9 @@ export function buildSteps(l, canHear = () => true) {
   }
   for (const w of l.quiz) S.push({ t: 'q', q: { q: w.q, right: w.ch[0], ch: shuffle(w.ch) } });
   if (l.talk) S.push(...middleSteps(l));
+  // Two real words at the end of a letter lesson, to use the same day. They are taught again in the word lessons.
+  const P = l.phrases || []; P.forEach(it => S.push({ t: 'learn', it }));
+  P.forEach(it => S.push({ t: 'q', q: { hear: canHear(it), show: canHear(it) ? '' : it.fr, q: canHear(it) ? 'Listen. What does it mean?' : 'What does this mean?', it, right: it.en, ch: shuffle([...P.map(x => x.en), P.some(x => x.en === 'yes') ? 'maybe' : 'good night']) } }));
   if (!letter) S.push({ t: 'try', items: mix.slice(0, 3) });
   return S;
 }
@@ -66,13 +70,14 @@ export function screenZeroLesson(id) {
   const mid = !!middleLessons().find(x => x.id === id); const L = mid ? middleLessons() : zeroLessons(); const l = L.find(x => x.id === id);   // the middle lessons (middle.js) use the same steps
   if (!l) { screenZero(); return; }
   const letter = l.kind === 'letter'; const no = L.indexOf(l) + 1; const tts = () => voiceStatus() !== 'none';
-  const canHear = it => tts() || hasClip(it.say || sayText(it.fr)) || (letter && hasClip('~' + it.say)) || (!letter && !!recording(it.fr));
+  const abc = it => letter && !it.use;                    // a letter or a sound, not one of the real words at the end
+  const canHear = it => tts() || hasClip(it.say || sayText(it.fr)) || (abc(it) && hasClip('~' + it.say)) || (!abc(it) && !!recording(it.fr));
   const showWords = mid || no > 14;                            // sentences are explained word by word from "I, you, he, she" on
-  const quizHear = it => canHear(it) && quizClip(letter ? '~' + it.say : it.say || sayText(it.fr));   // questions by ear only with a checked clip
+  const quizHear = it => canHear(it) && quizClip(abc(it) ? '~' + it.say : it.say || sayText(it.fr));   // questions by ear only with a checked clip
   let S = buildSteps(l, quizHear), first = S.filter(s => s.t === 'q').length;
   let i = -1, right = 0, picked = null, ti = 0, off = null;
   const opt = { back: mid ? '#/middle' : '#/zero', tab: 'practice' };
-  const say = (it, slow) => { stop(); if (letter) return speakSound(it.say, slow ? SLOW : 0.85); const t = it.say || sayText(it.fr); const r = !tts() && !hasClip(t) && !letter && recording(it.fr); if (r) { playRecording(r); return; } return speak(t, { rate: slow ? SLOW : Math.min(state.settings.rate, 0.85) }); };
+  const say = (it, slow) => { stop(); if (abc(it)) return speakSound(it.say, slow ? SLOW : 0.85); const t = it.say || sayText(it.fr); const r = !tts() && !hasClip(t) && recording(it.fr); if (r) { playRecording(r); return; } return speak(t, { rate: slow ? SLOW : Math.min(state.settings.rate, 0.85) }); };
   const top = () => `<div class="zbar" role="progressbar" aria-label="Lesson progress" aria-valuenow="${i + 1}" aria-valuemax="${S.length}"><i style="width:${Math.round((i + 1) / S.length * 100)}%"></i></div>`;
   const next = () => { hush(); stop(); if (off) { off(); off = null; } picked = null; ti = 0; i++; keepPlace(); draw(); };
   const keepPlace = () => { try { if (i > 0 && S[i]) localStorage.setItem(PLACE, JSON.stringify({ id: l.id, i, right, first, S })); else if (i > 0) localStorage.removeItem(PLACE); } catch { } };
@@ -110,10 +115,10 @@ export function screenZeroLesson(id) {
     document.body.appendChild(el); document.body.classList.add('hasbar'); $('#next').onclick = next; $('#next').focus({ preventScroll: true });
   };
   const drawLearn = it => {
-    const rec = letter ? null : recording(it.fr);
-    render(l.title, `${top()}<section class="learncard">
+    const letter = abc(it), rec = letter ? null : recording(it.fr);
+    render(l.title, `${top()}<section class="learncard">${it.use ? '<p class="small muted usetoday">You can use this one today</p>' : ''}
         <div class="${letter ? 'zletter' : 'zword'}" lang="fr">${esc(it.fr)}${letter && it.fr === it.fr.toUpperCase() ? ` <span>${esc(it.fr.toLowerCase())}</span>` : ''}</div>
-        ${letter ? `${pronHtml(it.fr, it.en)}<p>${esc(it.note)}</p>` : `<div class="zen">${esc(it.en)}</div>${pronHtml(it.fr, it.pron)}${it.note ? `<p class="muted">${esc(it.note)}</p>` : ''}`}
+        ${letter ? `${pronHtml(it.fr, it.en)}<p>${esc(it.note)}</p>` : `<div class="zen">${esc(it.en)}</div>${pronHtml(it.fr, it.pron)}${quebecHtml(it.fr, it.pron)}${it.note ? `<p class="muted">${esc(it.note)}</p>` : ''}`}
         <div class="row hearrow">${canHear(it) ? '<button class="primary" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button>' : ''}${rec && tts() ? '<button id="real">👤 Real person</button>' : ''}</div>
         ${it.ex ? `<button class="exword" id="ex">🔊 <span><span class="small muted sub">Now hear it inside a whole word</span><b lang="fr">${esc(it.ex[0]).split(it.fr).join(`<mark>${esc(it.fr)}</mark>`)}</b> = ${esc(it.ex[1])}${pronHtml(it.ex[0])}${it.ex[2] ? `<span class="small muted sub">${esc(it.ex[2])}</span>` : ''}</span></button>` : ''}
         ${speedHtml()}${showWords ? wordByWord(it.fr) : ''}</section>
@@ -125,12 +130,12 @@ export function screenZeroLesson(id) {
   };
   const answer = (ok, given) => {
     const q = S[i].q; picked = given; if (ok && !q.again) right++; ding(ok, () => { if (q.it && !(ok && q.hear)) say(q.it); });
-    if (!ok && q.it && !letter && !q.again) markMissed(q.it);
+    if (!ok && q.it && !abc(q.it) && !q.again) markMissed(q.it);
     if (!ok) S.splice(Math.min(S.length - (letter ? 0 : 1), i + 4), 0, { t: 'q', q: { ...q, again: true, ch: q.ch && shuffle(q.ch) } });   // comes back a little later
     drawQ(q, ok);
   };
   const drawQ = (q, ok) => {
-    const done = picked != null; const it = q.it;
+    const done = picked != null; const it = q.it, letter = abc(it || {});
     const hear = q.hear ? `<div class="row hearrow"><button class="primary" id="hear">🔊 Listen again</button><button id="slow">🐢 Slower</button></div>${speedHtml()}` : '';
     let body;
     if (q.type === 'type') body = `<input type="text" id="ty" lang="fr" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type what you hear" value="${esc(done ? picked : '')}" ${done ? 'disabled' : ''}><div class="accents">${[...'éèêàçôîùœ'].map(c => `<button data-ac="${c}" ${done ? 'disabled' : ''}>${c}</button>`).join('')}</div>${done ? '' : '<div class="navrow"><button id="dk">I don\'t know</button><button class="primary grow" id="ck">Check</button></div>'}`;
@@ -165,7 +170,7 @@ export function screenZeroLesson(id) {
     stop(); if (off) { off(); off = null; }
     const isNew = !state.zero[l.id], before = lights().on; state.zero[l.id] = { date: today(), right, of: first }; dayRec(); bump(mid ? 'middle' : 'zero'); save();
     if (mid) return render(l.title, `<section class="lead center"><div class="bigicon">🎉</div><h2>Lesson ${no} of ${L.length} done</h2><p>${right} of ${first} right on the first try.</p>${middleEnd(l)}`, opt);
-    const words = isNew && !['letter', 'dialog'].includes(l.kind) ? lights().on - before : 0;
+    const words = isNew ? lights().on - before : 0;
     render(l.title, `<section class="lead center"><div class="bigicon">🎉</div><h2>Lesson ${no} done</h2><p>${right} of ${first} right on the first try.</p>${finishHtml(words).replace('<div class="ends">', '</section><div class="ends">')}`, opt);
   };
   const draw = () => { if (i < 0) return place(l.id) ? drawIntro() : next(); const s = S[i]; if (!s) return finish(); if (s.t === 'learn') drawLearn(s.it); else if (s.t === 'guess') drawGuess(s.g); else if (s.t === 'tip') drawTip(s.p); else if (s.t === 'q') drawQ(s.q); else if (s.t === 'talk') drawTalk(l, s, { top: top(), opt, next }); else if (s.t === 'text') drawText(l, { top: top(), opt, next }); else drawTry(s.items); };

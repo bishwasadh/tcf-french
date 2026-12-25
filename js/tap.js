@@ -86,7 +86,7 @@ export function initTap() {
     if (hit) show(hit.word, hit.sentence);
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-  addEventListener('hashchange', close);
+  addEventListener('hashchange', () => { close(); try { cur?.pause(); } catch { } });
 }
 
 // "My words" as word-card objects for the FSRS queue.
@@ -102,8 +102,8 @@ export function recording(t) { return C.v2.lingualibre?.audio?.[bare(t)] || null
 let cur;
 export function playRecording(a, fallback) {
   try { cur?.pause(); } catch { }
-  cur = atPace(new Audio(a.url)); heard(() => playRecording(a, fallback)); let failed = false;
-  const fail = () => { if (!failed) { failed = true; fallback?.(); } };
+  cur = atPace(new Audio(a.url)); heard(() => playRecording(a, fallback)); let failed = false; const at = location.hash;
+  const fail = () => { if (!failed) { failed = true; if (location.hash === at) fallback?.(); } };      // not on the next screen
   cur.onerror = fail; cur.play().catch(fail);
 }
 // The whole card is read by the phone voice (so you also hear le / la); a one-word card uses the real recording.

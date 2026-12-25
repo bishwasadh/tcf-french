@@ -1,5 +1,28 @@
 # TCF French — status (Dec 21, 2026)
 
+## v5.16.0 (2026-12-25): the sound speed slider is everywhere
+Asked for by the owner: "there has to be the sound speed slider. Everywhere where the sound is."
+- One slider, always visible, on every screen that plays French (`speedHtml()` in `js/say.js`). The round part shows the speed; Slow and Fast move it one step; the small line is the normal speed. "Voice" next to it opens woman / man. When an answer is said out loud on a screen without a slider, the answer bar has one (`barSpeed()`).
+- One number for the whole app, `state.settings.pace` (0.5 to 1.3), kept and synced. Every player gets its speed in `atPace()` in `js/speech.js`: each sound has its usual speed and the slider multiplies it. New since this version: exam-style listening, everyday lessons, story, talks, recordings of real people, the learner's own recordings. The voice does not get higher or lower.
+- A sound that is playing changes at once. The device voice cannot, so it says the line again. When nothing plays you hear the last sound again.
+- The speed list of the listening questions (`settings.rate`) is gone; a speed chosen there moves to the slider once (`oneSpeed()` in `js/store.js`). `settings.rate` stays at 0.9. Slow / Normal in the tricky-letters drill is gone too; the drill is still 0.7 when the slider is at 1.
+- The tests have no slider and play at their own speed (`real: true`): mock test, short timed test, starting test. The owner wants tests like the real exam. The mock review has it.
+- New screen with sound: put `speedHtml()` on it. `common.py` reports "NO SLIDER" when a French sound plays without one, in every browser test.
+- Test: `tools/tests/speed.py`. Not tested on a real iPhone or in Safari.
+
+## v5.15.1 (2026-12-25)
+The hello page lay under the title on a new device: `data-page=today` is only for the road.
+
+## v5.15.0 (2026-12-25): a better first day
+From the research "TCF French app: what to change first" (14 ranked changes): numbers 2, 4 (first step), 5, 9 and 13.
+- Lesson 1 explains before it asks. In the first lesson every guess now waits for its card (`open` in `buildSteps()`, `js/zero.js`); the other lessons still open with a guess.
+- The four letter lessons each end with two real words to use the same day: bonjour, merci, ça va, oui, non, s'il vous plaît, au revoir. Source: lines with `+` in `tools/zero-src.txt` (`phrases` in `zero.json`). They light windows in the city. They are taught again in z01, z09 and z10, and only there do they become word cards.
+- Québec sound of t and d: `quebecHtml()` in `js/say.js` writes "In Québec you often hear puh-TSEE" on the card of a new word, made by a rule from the English line. Not shown when the voice is set to France. The tip is in the lesson with tu (z13), no longer only in lesson 40.
+- `js/exam.js`, `#/exam`, "The exam in plain words": parts, scores needed, price, 20 days between tries, what to bring, results. Facts checked on 2026-12-25, sources at the top of the file. Check them again now and then.
+- A new device starts with a short hello (`screenHello()` in `js/app.js`, remembered in `tcf-french-hello` on the device). It is not shown to someone with progress. The page shows a small sound wave until the app has started, and nothing waits for the licences file any more.
+- Icon buttons with only a loudspeaker have a name for screen readers (`js/icons.js`).
+- New quick tests that need no browser: `tools/tests/fast` (see `tools/tests/README.md`). The Playwright tests were adapted (hello page, order of lesson 1) but not run for this version.
+
 ## v5.14.0 (2026-12-25): two-way talks, writing examples
 - "Ask and get answers" (`js/talks.js`, `#/talk`, Library > Exam skills, and a button in Speaking questions, part 2): 10 situations, 6 things to find out in each. The learner speaks, types or uses the keyboard's microphone; the app finds the key words and answers, then asks two questions back. Like task 2 of the speaking exam.
 - Source `tools/talks-src.txt`, built by `tools/build_talks.py`, which also checks that every model question finds its own answer. No marks for French or pronunciation, on purpose. Results are `state.rounds` with `k: 'talk'`.

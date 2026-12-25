@@ -305,3 +305,11 @@ body.infeed{overflow:hidden} body.infeed .top{display:none} body.infeed main{max
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .tiles4{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 22px} .tile{background:var(--card);border-radius:16px;padding:14px 16px} .tile b{display:block;font-size:1.7rem;line-height:1.15} .tile small{font-size:1rem;font-weight:500;color:var(--muted)} .tile span{color:var(--muted);font-size:.92rem}
 details.card summary{min-height:32px} label.check input{flex:none}
+
+/* What the page shows until the app has started: a small sound wave, and words only if it takes longer. */
+.boot{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;min-height:60vh;align-content:center}
+.boot i{width:7px;height:34px;border-radius:4px;background:var(--brand);animation:boot 1s ease-in-out infinite;transform:scaleY(.35)} .boot i:nth-child(2){animation-delay:.12s} .boot i:nth-child(3){animation-delay:.24s} .boot i:nth-child(4){animation-delay:.36s} .boot i:nth-child(5){animation-delay:.48s}
+.boot p{flex-basis:100%;text-align:center;color:var(--muted);margin:16px 0 0;opacity:0;animation:bootsay .4s 1.2s forwards}
+@keyframes boot{50%{transform:scaleY(1)}} @keyframes bootsay{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.boot i{animation:none}}
+.hello .steps{margin-top:18px} .qcsay{margin:2px 0 0}

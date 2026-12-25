@@ -10,7 +10,7 @@ full=state(99,path='some',stage2At='2026-12-01',placement={'date':'2026-12-20','
 GO=[('#/zero/z09','card','#hear'),('#/zero/z09','card','#slow'),('#/words','','#hear'),('#/wordlist','','[data-word]'),('#/listening','','#play'),('#/speaking','','#hear'),('#/build/b01','#nx','#hear'),('#/scene/s01','','[data-l]'),('#/challenge','','[data-say]'),
  ('#/answer','','#hear'),('#/dictation','','#hear'),('#/pairs/first','','[data-s]'),('#/pairs/u','','[data-s]'),('#/missed','','#hear'),('#/word/maison','','#hear'),('#/word/maison','','[data-hear]'),('#/story/s01','','[data-l]'),('#/talk/r01','#go','[data-l]'),
  ('#/charts/alphabet','','.ctile'),('#/charts/vowels','','.ctile'),('#/charts/grammar','','.crow'),('#/lesson/g01','#nx','[data-r]'),('#/drill/numbers','','#hear'),('#/drill/sounds','','#hear'),('#/repeat','','#hear'),('#/questions','','#hear'),('#/mockreview/A1/listening','','[data-play]'),('#/timed/s/1','','#hear')]
-LOAD="!document.querySelector('#view').textContent.includes('Loading…')"
+LOAD="!document.querySelector('.boot')&&document.querySelector('#view').children.length>0"
 SET="v=>{const r=document.querySelector('[data-pace]');r.value=v;r.dispatchEvent(new Event('input',{bubbles:true}));r.dispatchEvent(new Event('change',{bubbles:true}))}"
 def opened(b,h,pre='',w=390,st=full,turn=0):
     p=page(b,st,w=w,ms=30); p.set_default_timeout(9000); p.add_init_script(SPY); p.emulate_media(reduced_motion='reduce'); p.goto(U+h); p.wait_for_function(LOAD); p.wait_for_timeout(350)
@@ -42,6 +42,8 @@ def job(kind):
             # the phone's own voice cannot change in the middle: the line starts again, once
             p=opened(b,'#/zero/z09','card',st={**full,'settings':{**full['settings'],'teacher':'device'}}); r=p.evaluate("""async()=>{const s=await import('./js/speech.js');s.stop();await new Promise(r=>setTimeout(r,100));const y=speechSynthesis;let live=null;y.speak=u=>{live=u;__p.push(['voice',+u.rate.toFixed(2)])};y.cancel=()=>{const u=live;live=null;u?.onerror?.({})};__p.length=0;let done=0;s.speak('Bonjour',{rate:1}).then(x=>{done++;window.__r=x});await new Promise(r=>setTimeout(r,30));
               const R=document.querySelector('[data-pace]');R.value=.5;R.dispatchEvent(new Event('change',{bubbles:true}));await new Promise(r=>setTimeout(r,30));const mid=done;live.onend({});await new Promise(r=>setTimeout(r,30));return [__p.map(x=>x[1]),mid,done,window.__r]}"""); ok('device voice: the same line again at the new speed',r==[[1,.5],0,1,True],r); p.context.close()
+            # the hello page of a new device
+            p=page(b,None,ms=30); p.add_init_script("localStorage.removeItem('tcf-french-hello')"); p.add_init_script(SPY); p.goto(U); p.wait_for_selector('#hiHear'); p.evaluate(SET,.6); p.wait_for_timeout(250); e=p.evaluate('__p'); ok('hello page: slider says the first word',e and e[0][1]==.6 and not p.errs,(e,p.errs)); p.set_viewport_size({'width':390,'height':700}); p.wait_for_timeout(200); p.screenshot(path=S+'speed-hello.png'); p.context.close()
             # before anything was played: a sample word
             p=opened(b,'#/settings'); p.evaluate(SET,.8); p.wait_for_timeout(200); e=p.evaluate('__p'); ok('settings: you hear a sample',len(e)==1 and e[0][1]==.8,e); p.context.close()
             p=opened(b,'#/words'); p.evaluate("()=>document.querySelector('.speed').remove()"); p.click('#hear'); p.wait_for_timeout(200); ok('the tests notice a sound without a slider',any('NO SLIDER' in e for e in p.errs),p.errs); p.context.close()
