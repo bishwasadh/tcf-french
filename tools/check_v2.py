@@ -89,7 +89,7 @@ if d:
             if any(f'{{{k + 1}}}' not in l[t] for t in ('fr', 'en') for k in range(len(l['s']))) or not all(3 <= len(s) <= 6 and all(len(o) == 2 and all(o) for o in s) for s in l['s']): problems.append(f'about {x["id"]}: {l["goal"]}: gaps or choices are wrong')
 d = load('opinion.json')
 if d:
-    count('give your opinion', d['topics'], 12); ids(d['topics'], 'opinion')
+    count('give your opinion', d['topics'], 24); ids(d['topics'], 'opinion')
     for x in d['topics']:
         if len(x['q']) != 2 or len(x['words']) != 4 or not x['about'] or [s['k'] for s in x['sides']] != ['yes', 'no']: problems.append(f'opinion {x["id"]}: question, words or sides are missing')
         for s in x['sides']:

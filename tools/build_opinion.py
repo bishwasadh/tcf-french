@@ -6,7 +6,7 @@ R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(R, 'tools'))
 import phon_join, phon_rules
 src = [l.rstrip() for l in open(os.path.join(R, 'tools', 'opinion-src.txt'), encoding='utf-8') if l.strip() and not l.startswith('//')]
-T, more, helps, bad, cur, side, part = [], [], [], [], None, None, ''
+T, more, helps, bad, cur, side, part, group = [], [], [], [], None, None, '', ''
 def cut(s, n, what):
     x = [y.strip() for y in s.split(' | ')]
     if len(x) != n or not all(x): bad.append(f'{what}: {n} parts, not {len(x)}: {s[:70]}')
@@ -14,8 +14,9 @@ def cut(s, n, what):
 for l in src:
     where = f"{cur['id'] if cur else part} {side['k'] if side else ''}".strip()
     if l in ('# more', '# help'): part, cur, side = l[2:], None, None
+    elif l.startswith('* '): group = l[2:]
     elif l.startswith('# '):
-        i, fr, en, ab = cut(l[2:], 4, l); cur = dict(id=i, title=fr, title_en=en, about=ab, q=[], words=[], sides=[]); side = None; T.append(cur)
+        i, fr, en, ab = cut(l[2:], 4, l); cur = dict(id=i, g=group, title=fr, title_en=en, about=ab, q=[], words=[], sides=[]); side = None; T.append(cur)
     elif cur is None: (more if part == 'more' else helps).append(cut(l, 4 if part == 'more' else 2, part))
     elif l[0] == '?': cur['q'] = cut(l[1:], 2, where)
     elif l[:2] == 'w ': cur['words'].append(cut(l[2:], 2, where))
@@ -34,7 +35,7 @@ for t in T:
         n = f"{t['id']} {s['k']}"
         if not (s['pos'] and len(s['r']) == 3 and s['but'] and s['end'] and len(s['ask']) == 2): bad.append(n + ': something is missing')
         for fr, en, ex, exen in s['r']:
-            if fr[0].isupper() or en[0].isupper() and not en.startswith('I'): bad.append(f'{n}: a reason starts with a small letter: {fr}')
+            if fr[0].isupper() and not fr.startswith('Internet') or en[0].isupper() and not en.startswith('I'): bad.append(f'{n}: a reason starts with a small letter: {fr}')
             if not ex.startswith('Par exemple, ') or not exen.startswith('For example, '): bad.append(f'{n}: an example starts with Par exemple: {ex}')
             say += ["D'abord, " + fr, 'En plus, ' + fr, 'Enfin, ' + fr, ex]
         if not re.match(r"(C'est vrai qu|Bien sûr, )", s['but'][0]) or ', mais ' not in s['but'][0]: bad.append(n + ': the other side starts with C\'est vrai or Bien sûr and has a mais')
@@ -47,7 +48,7 @@ for t in T:
 say += [y for m in more for y in (m[0], m[2])] + [h for h, _ in helps]
 for x in say:
     if re.search(r"’|  |[a-zé][?!:;]", x): bad.append('sign or space: ' + x)
-if len({t['id'] for t in T}) != 12 or len(T) != 12 or len({t['about'] for t in T}) != 12 or len(more) != 5 or len(helps) != 8: bad.append('12 questions, 5 that fit every topic, 8 sentences that help')
+if len({t['id'] for t in T}) != 24 or len(T) != 24 or len({t['about'] for t in T}) != 24 or not all(t['g'] for t in T) or len(more) != 5 or len(helps) != 8: bad.append('24 questions in groups, 5 that fit every topic, 8 sentences that help')
 if bad: print('PROBLEMS:\n' + '\n'.join(bad)); sys.exit(1)
 json.dump({'topics': T, 'more': more, 'help': helps}, open(os.path.join(R, 'data/v2/opinion.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print(f"PASS opinion.json: {len(T)} questions, {sum(len(t['sides']) for t in T)} sides, {len(set(say))} sentences to say")
