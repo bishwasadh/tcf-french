@@ -33,9 +33,9 @@ export const nextClimb = () => climbs().find(c => climbFits(c) && !state.zero[c.
 
 // ---------- A list of words or sentences: tap one, or play all with time to repeat (also used by themes.js) ----------
 // rows = [[French, English], ...]. When at least half of the words have a picture, each word gets a card with its picture, like in the word sets.
-const picCards = rows => { const P = rows.map(([fr, en]) => wordThumb({ fr, en })); return P.filter(Boolean).length * 2 >= rows.length ? P : null; };
-export const rowsHtml = (rows, { one = false } = {}) => `<div class="cbar"><button class="primary" id="play"></button></div>${speedHtml()}
-  <div class="crows grows">${(P => (P ? rows.map(([fr, en], k) => `<div class="mword ${P[k] ? '' : 'noart'}"><button class="crow one" data-r="${k}">${P[k] ? `<span class="thumb">${P[k]}</span>` : ''}<span><b lang="fr">${esc(fr)}</b>${pronHtml(fr)}<span class="mean">${esc(en)}</span></span></button></div>`) : rows.map(([fr, en], k) => `<button class="crow ${one ? 'one' : ''}" data-r="${k}"><span><b lang="fr">${esc(fr)}</b>${pronHtml(fr)}</span><span>${esc(en)}</span></button>`)).join(''))(one ? null : picCards(rows))}</div>`;
+const picCards = (rows, always) => { const P = rows.map(([fr, en]) => wordThumb({ fr, en })); return always || P.filter(Boolean).length * 2 >= rows.length ? P : null; };
+export const rowsHtml = (rows, { one = false, pics = false } = {}) => `<div class="cbar"><button class="primary" id="play"></button></div>${speedHtml()}
+  <div class="crows grows">${(P => (P ? rows.map(([fr, en], k) => `<div class="mword ${P[k] ? '' : 'noart'}"><button class="crow one" data-r="${k}">${P[k] ? `<span class="thumb">${P[k]}</span>` : ''}<span><b lang="fr">${esc(fr)}</b>${pronHtml(fr)}<span class="mean">${esc(en)}</span></span></button></div>`) : rows.map(([fr, en], k) => `<button class="crow ${one ? 'one' : ''}" data-r="${k}"><span><b lang="fr">${esc(fr)}</b>${pronHtml(fr)}</span><span>${esc(en)}</span></button>`)).join(''))(one ? null : picCards(rows, pics))}</div>`;
 const spoken = fr => fr.replace(/…/g, '').replace(/\s+([?!])/g, ' $1').trim();
 export function wireRows(rows, rate = .8) {            // returns halt(): call it before the next screen
   let run = 0, playing = false; const B = [...view().querySelectorAll('[data-r]')], live = me => run === me && !!B[0]?.isConnected;
