@@ -36,7 +36,7 @@ import { hearSettings } from './feedback.js';
 import { screenHome, screenUnit, countWords, stopsOn, cityHtml, lights, DAY } from './road.js';
 import { ding } from './ding.js';
 import { turnPage, streakUp, swapLook } from './motion.js';
-import { picture, stopPicture, wordPicture, wordArt } from './art.js';
+import { picture, stopPicture, wordCard } from './art.js';
 import { art, nums, wordWall, wireWall } from './social.js';
 import { stage, fromZero, zeroLessons, zeroDone, nextZero, a1Done, NEED, practicePool } from './path.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, tipCard, enHtml } from './help.js';
@@ -236,7 +236,7 @@ function screenWords() {
     render('Word cards', `
       <div class="spread small muted" style="margin-bottom:8px"><span>${i + 1} / ${queue.length}${isNew ? ' · <b class="warn">new</b>' : ''}</span><span>${esc(pack?.name || '')}</span></div>
       <div class="card flash center">
-        ${shown && wordArt(w) ? `<div class="wpic">${wordPicture(w, null, { foot: true })}</div>` : ''}<div class="big" lang="fr">${esc(w.fr)}</div>
+        ${wordCard(w, shown, queue[i + 1])}
         <div><button class="ghost" id="hear">🔊 Listen</button></div>${speedHtml()}
         ${shown ? `<div class="zen">${esc(w.en)}</div>
           ${pronHtml(w.fr, w.pron)}
@@ -251,7 +251,7 @@ function screenWords() {
     view.querySelectorAll('[data-say]').forEach(b => b.onclick = () => speak(b.dataset.say, { rate: state.settings.rate }));
     wireExtras(view, state.settings.rate, w);
     $('#hear').onclick = () => playWord(w, state.settings.rate);
-    const s = $('#show'); if (s) s.onclick = () => { shown = true; draw(); playWord(w, state.settings.rate); };
+    const s = $('#show'); if (s) view.querySelector('.face').onclick = () => s.click(); if (s) s.onclick = () => { shown = true; draw(); playWord(w, state.settings.rate); };
     // Keyboard on PC/laptop: Space = show answer, 1–4 = Again/Hard/Good/Easy, P = play.
     const key = e => { if (e.target.closest('input,textarea,select')) return;
       if (e.code === 'Space' && $('#show')) { e.preventDefault(); $('#show').click(); }
@@ -697,7 +697,7 @@ function screenSettings() {
        <div class="row"><button class="primary grow" id="in">Sign in</button><button class="grow" id="up">Create account</button></div>
        <p class="small"><a href="#" id="forgot">Forgot password?</a></p>`}
     </div>
-    <div class="card"><h2>Backup</h2><div class="row"><button class="grow" id="bk">⬇︎ Download backup</button><label class="btn grow">⬆︎ Restore<input type="file" id="rs" accept="application/json,.json" hidden></label></div></div>
+    <div class="card"><h2>Backup</h2><div class="row"><button class="grow" id="bk" aria-label="Download backup">⬇︎ Download</button><label class="btn grow">⬆︎ Restore<input type="file" id="rs" accept="application/json,.json" hidden></label></div></div>
     <div class="card"><h2>Settings</h2>
       <label>My starting point<select id="pathSel"><option value="zero">I start from zero</option><option value="some">I already know some French (full plan)</option></select></label>
       <label style="display:block;margin-top:8px">Theme<select id="theme"><option value="auto">Same as this device</option><option value="light">Light</option><option value="dark">Dark</option></select></label>

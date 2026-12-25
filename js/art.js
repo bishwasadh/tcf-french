@@ -225,6 +225,11 @@ export function letterPicture(fr, k = 0) {
   const C = [['#fff', K.teal], [K.yel, K.ink], [K.teal, '#fff'], [K.ink, '#fff']], t = TINTS[k % 5], c = C[t === 'sun' ? 2 : k % 4], up = fr === fr.toUpperCase() && fr !== fr.toLowerCase(), one = [...fr].length;
   return picture([['flat', t], ...(up ? [['tile', 134, 128, 1.45, { t: fr, f: c[0], i: c[1] }], ['tile', 268, 146, 1.2, { t: fr.toLowerCase(), f: '#fff', i: K.teal }]] : [['tile', 200, 134, one > 2 ? 1.5 : 1.7, { t: fr, f: c[0], i: c[1] }]])], { foot: true });
 }
+// The front of a word card: the word alone on the colour that its picture stands on. next = the card under it in the pile.
+export function wordCard(it, open, next) {
+  const w = wordArt(it), t = w?.[1] || tintOf(it.fr), pic = open && w, n = Math.max(...it.fr.split(/[\s-]+/).map(x => x.length), it.fr.length / 2.6, 4);
+  return `<div class="deck">${next ? `<i style="background:${TINT[wordArt(next)?.[1] || tintOf(next.fr)][0]}"></i>` : ''}<div class="wpic face">${pic ? wordPicture(it) : picture([['flat', t]])}${pic ? '' : `<div class="big${t === 'navy' ? ' pale' : ''}" lang="fr" style="--n:${n.toFixed(1)}">${it.fr.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`)}</div>`}</div></div>${pic ? `<div class="big" lang="fr">${it.fr.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`)}</div>` : ''}`;
+}
 export const wordThumb = (it, k = 0) => { const w = wordArt(it); return w ? thumb(w[0], w[1], w[2]) : ''; };
 // The same for a scene or a sentence game: what it is about.
 export const stopObject = s => { const n = s.kind === 'scene' ? SCENE[s.id] : about(s); return n ? `<svg viewBox="0 0 100 100" aria-hidden="true">${TALL.test(n) ? at(50, 56, .8, object(n)) : at(50, 50, .96, object(n))}</svg>` : ''; };
