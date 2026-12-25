@@ -4,6 +4,7 @@ import { setClips, setVoiceSets, setHuman, setExamVoices } from './speech.js';
 export const C = { words: [], packs: [], listening: [], reading: [], mocks: [], placement: null, speaking: null, writing: null, byId: {}, v2: {} };
 
 async function get(path) {
+  const early = window.tcfEarly?.[path]; if (early) { delete window.tcfEarly[path]; try { return await early; } catch { } }      // index.html has asked for it already; if that went wrong, once more here
   const r = await fetch(path);
   if (!r.ok) throw new Error('Could not load ' + path);
   return r.json();
