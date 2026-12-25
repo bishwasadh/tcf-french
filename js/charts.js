@@ -4,7 +4,7 @@
 // Hints: "zh" is the s in measure, "ü" is ee with round lips. Nepali: झ़ = zh, ज़ = z.
 import { state, save } from './store.js';
 import { C } from './content.js';
-import { speak, stop } from './speech.js';
+import { speak, stop, atPace, heard } from './speech.js';
 import { $, esc, render, onLeave, shuffle, toast } from './ui.js';
 import { icon } from './icons.js';
 import { speedHtml } from './say.js';
@@ -95,15 +95,14 @@ function playFile(url, rate) {   // true = played to the end, false = stopped, n
   return new Promise(res => {
     let guard; const fin = r => { if (ended !== fin) return; ended = null; clearTimeout(guard); player.onended = player.onerror = null; res(r); };
     ended = fin; player.onended = () => fin(true); player.onerror = () => fin(null); guard = setTimeout(() => fin(null), 9000);
-    player.src = url; player.preservesPitch = true; player.defaultPlaybackRate = player.playbackRate = Math.max(.5, Math.min(1.3, rate));
+    player.src = url; atPace(player, rate);
     player.play().catch(e => fin(e.name === 'NotAllowedError' ? 'blocked' : null));
   });
 }
-const pace = () => Number(state.settings.pace) || 1;
 let told = 0;
 export async function sound(t, slow = 1) {   // slow: .7 = the 0.7 speed of the daily drill
   const u = urlOf(t); if (!u) return speak(t, { rate: .8 * slow });
-  const r = await playFile(u, pace() * slow);
+  heard(() => { halt(); sound(t, slow); }); const r = await playFile(u, slow);
   if (r === null && Date.now() - told > 8000) { told = Date.now(); toast('This sound needs the internet the first time.'); }
   return r;
 }
@@ -142,10 +141,10 @@ function letterChart({ title, items, game = false, families = false, vowels = fa
   const grid = list => `<div class="cgrid ${cls}">${list.map(tile).join('')}</div>`;
   const draw = () => {
     render(title, `<section class="cstage" id="stage"></section>
-      <div class="cbar"><button class="primary" id="play"></button>${game ? `<button id="find">${icon('ear')} Find it</button>` : ''}</div>
+      <div class="cbar"><button class="primary" id="play"></button>${game ? `<button id="find">${icon('ear')} Find it</button>` : ''}</div>${speedHtml()}
       <div class="cset">${families ? `<div class="teacher" role="group" aria-label="Order">${[['az', 'A to Z'], ['sound', 'By sound']].map(([k, n]) => `<button data-order="${k}" aria-pressed="${(pref.order || 'az') === k}">${n}</button>`).join('')}</div>` : ''}
       <label class="ccheck"><input type="checkbox" id="withword" ${pref.word ? 'checked' : ''}> Say the word too</label></div>
-      <div id="grid"></div>${speedHtml()}
+      <div id="grid"></div>
       <p class="small muted cnote">${vowels ? 'Tap a vowel for the sound alone. Tap the word to hear the sound inside it. All real people, not confirmed as Canadian. The sounds é, è, ou, eu, oi, an, on and in were cut out of longer words, so they are short. The man says a, é, e, i, o, u; the woman says the rest.' : 'Letters and words are said by real people: a woman and a man for the letters, the woman for the words. They are French speakers, not confirmed as Canadian. The letter names are the same in Canada.'}</p>`, opt);
     drawGrid(); stage(); buttons();
     $('#play').onclick = () => (playing ? halt() : playAll());
@@ -229,11 +228,11 @@ function letterChart({ title, items, game = false, families = false, vowels = fa
 // ---------- Grammar tables ----------
 function screenTables() {
   let playing = null;
-  render('Small grammar tables', `<section class="lead"><p>Tap a line to hear it, or play a whole table and repeat after each line.</p></section>${TABLES.map(t => {
+  render('Small grammar tables', `<section class="lead"><p>Tap a line to hear it, or play a whole table and repeat after each line.</p></section>${speedHtml()}${TABLES.map(t => {
     const own = t.rows.filter(r => !isHuman(r.fr)); const all = own.length === t.rows.length;
     return `<section class="ctable" data-t="${t.id}"><div class="chead"><h3>${esc(t.name)}</h3><button class="cplay" data-play="${t.id}">${icon('play')} Play</button></div>${t.intro ? `<p class="muted">${esc(t.intro)}</p>` : ''}
       <div class="crows">${t.rows.map((r, i) => `<button class="crow" data-r="${i}"><span class="cfr"><b lang="fr">${esc(r.fr)}</b>${say(r)}</span><span class="cen">${esc(r.en)}${r.tip ? `<small>${esc(r.tip)}</small>` : ''}${!isHuman(r.fr) && !all ? '<small class="comp">Computer voice</small>' : ''}</span></button>`).join('')}</div>
-      <p class="small muted">${all ? 'Computer voice: we have no real recordings of these lines yet.' : `Real people${own.length ? ', except where it says computer voice' : ''}.`}</p></section>`; }).join('')}${speedHtml()}`, { back: '#/charts', tab: 'practice' });
+      <p class="small muted">${all ? 'Computer voice: we have no real recordings of these lines yet.' : `Real people${own.length ? ', except where it says computer voice' : ''}.`}</p></section>`; }).join('')}`, { back: '#/charts', tab: 'practice' });
   const rowsOf = id => [...document.querySelectorAll(`[data-t="${id}"] .crow`)];
   const off = () => document.querySelectorAll('.crow.on,.ctable.playing').forEach(e => e.classList.remove('on', 'turning', 'playing'));
   const labels = () => document.querySelectorAll('[data-play]').forEach(b => { b.innerHTML = playing === b.dataset.play ? `${icon('stop')} Stop` : `${icon('play')} Play`; });

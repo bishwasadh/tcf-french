@@ -6,7 +6,8 @@ Browser tests (Playwright + Chrome). From the repo root:
 5. `python3 charts.py` (alphabet, vowels and grammar charts; good result: PASS)
 5. `python3 search.py` (search and dictionary; good result: PASS)
 6. `python3 exam.py` and `python3 mock.py` (sound in the exam parts; the whole mock test with a fast clock; good result: PASS)
-7. `python3 tricky.py` (daily letter drill in real time, about 3 minutes; good result: PASS)
+7. `python3 speed.py` (the sound speed slider on every screen, about a minute; good result: PASS)
+8. `python3 tricky.py` (daily letter drill in real time, about 3 minutes; good result: PASS)
 Pictures go to /tmp/tcf-shots. "device voice used: 0" in sounds.py means single sounds play from our own clips.
 
 Without a browser (about a minute, no layout and no real sound): `mkdir ../testkit && cd ../testkit && npm i jsdom esbuild`, then from the repo

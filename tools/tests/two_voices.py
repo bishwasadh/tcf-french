@@ -8,8 +8,8 @@ with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--autoplay-policy=no-user-gesture-required'])
     p=page(b);p.add_init_script(SPY);p.goto(U+'#/zero/n01');to_card(p);p.wait_for_timeout(4000)
     ok('woman first, sound a twice',p.evaluate('__p')==[['w/a.mp3',1.0]]*2,p.evaluate('__p'))
-    p.click('.voice summary');p.click('[data-teacher=m]');p.wait_for_timeout(300);ok('man plays after tap',last(p)[0]=='m/a.mp3',last(p))
-    ok('man button marked',p.get_attribute('[data-teacher=m]','aria-pressed')=='true' and p.get_attribute('[data-teacher=w]','aria-pressed')=='false')
+    p.click('[data-voices]');p.click('[data-teacher=m]');p.wait_for_timeout(300);ok('man plays after tap',last(p)[0]=='m/a.mp3',last(p))
+    ok('man button marked',p.get_attribute('[data-teacher=m]','aria-pressed')=='true' and p.get_attribute('[data-teacher=w]','aria-pressed')=='false');p.wait_for_timeout(3500)   # quiet again: a sound that is still playing only changes its speed
     p.evaluate("()=>{const r=document.querySelector('[data-pace]');r.value=.6;r.dispatchEvent(new Event('change',{bubbles:true}))}");p.wait_for_timeout(300);ok('slider slows the man',last(p)==['m/a.mp3',.6],last(p))
     ok('device voice not used',p.evaluate('__said.length')==0);p.screenshot(path=S+'teacher.png')
     r=p.evaluate("""async()=>{const s=await import('./js/speech.js');const n=__said.length;s.setPace(1);const a=await s.speak('Bonjour !',{rate:.85});const f=__p.at(-1)[0];const c=__said.length;

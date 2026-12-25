@@ -21,7 +21,7 @@ export function screenScene(id) {
   let run = 0, off = null, en = true; const rate = () => Math.min(state.settings.rate, .9);
   onLeave(() => { run++; stop(); if (off) off(); });
   const listenStep = () => {
-    render(s.title, `<section class="lead"><p>${esc(s.where)}</p><div class="row"><button class="primary grow" id="play">▶ Play the talk</button><button id="en">${en ? 'Hide' : 'Show'} English</button></div>${speedHtml()}</section>
+    render(s.title, `<section class="lead"><p>${esc(s.where)}</p><div class="row"><button class="primary grow" id="play">▶ Play the talk</button><button id="en">${en ? 'Hide' : 'Show'} English</button></div></section>${speedHtml({ stick: true })}
       <div class="chat">${s.lines.map((l, k) => `<button class="bub ${l.who === 'S' ? 'me' : ''}" data-l="${k}"><b lang="fr">${esc(l.fr)}</b>${en ? `<span>${esc(l.en)}</span>` : ''}${pronHtml(l.fr, l.pron)}</button>`).join('')}</div>
       <p class="small muted">Your lines are on the right. Tap a line to hear it again.</p><button class="primary wide startbtn" id="nx">I listened, next</button>`, opt);
     const mark = k => view().querySelectorAll('.bub').forEach((b, j) => b.classList.toggle('now', j === k));
@@ -44,7 +44,7 @@ export function screenScene(id) {
     const l = s.lines[k]; if (!l) return done(right, true);
     const mine = l.who === 'S';
     render(s.title, `<p class="muted">${mine ? 'Your turn. Say this line, or just listen.' : 'They say:'}</p><section class="learncard"><div class="zword" lang="fr">${esc(l.fr)}</div><div class="zen">${esc(l.en)}</div>${pronHtml(l.fr, l.pron)}
-      <div class="row hearrow"><button class="${mine ? '' : 'primary'}" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button></div>${mine ? '<div id="sp"></div>' : ''}${wordByWord(l.fr)}</section>
+      <div class="row hearrow"><button class="${mine ? '' : 'primary'}" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button></div>${speedHtml()}${mine ? '<div id="sp"></div>' : ''}${wordByWord(l.fr)}</section>
       <div class="navrow"><button id="sk">Finish here</button><button class="primary grow" id="nx">Next line</button></div>`, opt);
     $('#hear').onclick = () => speak(l.fr, { rate: rate() }); $('#slow').onclick = () => speak(l.fr, { rate: .6 }); wireWords(view());
     if (mine) off = speakPanel($('#sp'), l); else speak(l.fr, { rate: rate() });
