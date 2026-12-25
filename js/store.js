@@ -27,7 +27,7 @@ function blank() {
     mocks: {},                // attemptId -> {mockId, date, listening, reading, writing, speaking, ...}
     activeMock: null,
     phrases: {},              // phraseId -> {ok, date}
-    writings: [],             // last texts
+    writings: [],             // every text the learner saved, never cut: {id, date, task, prompt, text, words, mark, lvl}
     // Version 2
     myWords: {},              // id -> {id, fr, lemma, en, ex, date}  (tap-a-word "Save")
     grammar: {},              // lessonId -> {date, right, of}
@@ -65,14 +65,35 @@ function load() {
 const listeners = new Set();
 export function onSave(fn) { listeners.add(fn); }
 
+// A browser gives the app about 5 MB, room for a few thousand texts beside the progress. When something does not fit, nothing is thrown away to make room:
+// it stays in the open app, and app.js says so on every page until it is stored (onFull).
+let full = false; const fullListeners = new Set();
+export const storageFull = () => full;
+export function onFull(fn) { fullListeners.add(fn); }
+// Stores one thing on this device. false = it is not stored.
+export function put(key, value) {
+  let ok = true; try { localStorage.setItem(key, value); } catch (e) { ok = false; console.warn(e); }
+  if ((key === KEY || !ok) && full === ok) { full = !ok; fullListeners.forEach(fn => fn()); }
+  return ok;
+}
+
 let syncTimer = null;
+// true = everything is stored on this device
 export function save() {
   state.updatedAt = Date.now();
-  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { console.warn(e); }
+  const ok = put(KEY, JSON.stringify(state));
   listeners.forEach(fn => fn());
   clearTimeout(syncTimer);
   syncTimer = setTimeout(() => pushRemote().catch(() => {}), 2500);
+  return ok;
 }
+// A text the learner has finished. All of them are kept. Call save() after it, and remove the draft only when save() says true.
+export function keepText(t) { const w = { id: Date.now().toString(36), date: today(), ...t }; state.writings.push(w); return w; }
+// The texts of two devices, or of a device and a backup: every one of them, in the order they were written.
+const joinTexts = (a = [], b = []) => {
+  const all = new Map(a.map(w => [w.id, w])); for (const w of b) if (!all.has(w.id) || (w.mark && !all.get(w.id).mark)) all.set(w.id, w);
+  return [...all.values()].sort((x, y) => (x.date === y.date ? (x.id < y.id ? -1 : x.id > y.id ? 1 : 0) : x.date < y.date ? -1 : 1));
+};
 // For the study clock: adds seconds to what is saved on this device and touches nothing else, so a page left open can never write old progress over new.
 export function addSeconds(n) {
   try {
@@ -96,7 +117,8 @@ export function bump(kind, n = 1) {
 
 // ---------- Backup / restore ----------
 export function exportBackup() {
-  const blob = new Blob([JSON.stringify(state, null, 1)], { type: 'application/json' });
+  const drafts = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i), v = localStorage.getItem(k); if (k.startsWith('draft-') && v) drafts[k] = v; }      // what you have begun to write
+  const blob = new Blob([JSON.stringify({ ...state, drafts }, null, 1)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = `tcf-french-backup-${today()}.json`;
@@ -104,9 +126,11 @@ export function exportBackup() {
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }
 export async function importBackup(file) {
-  const s = JSON.parse(await file.text());
-  if (!s || s.v !== 1) throw new Error('This is not a TCF French backup file.');
-  replaceState(s);
+  const { drafts, ...s } = JSON.parse(await file.text()) || {};
+  if (s.v !== 1) throw new Error('This is not a TCF French backup file.');
+  s.writings = joinTexts(s.writings, state.writings);      // the progress is the one of the backup, but no text gets lost
+  for (const [k, v] of Object.entries(drafts || {})) if (k.startsWith('draft-') && typeof v === 'string' && !localStorage.getItem(k)) put(k, v);
+  replaceState(s); if (full) throw new Error('The backup is open, but it could not be stored on this device.');
 }
 
 // ---------- Merge (so two devices never wipe each other's work) ----------
@@ -154,9 +178,7 @@ export function merge(a, b) {
   out.activeMock = a.activeMock || null;
   out.path ||= other.path || null; out.stage2At ||= other.stage2At || null;
   if (!out.checkpoint && other.checkpoint) out.checkpoint = other.checkpoint;
-  const seen = new Set(out.writings.map(w => w.id));
-  for (const w of other.writings || []) if (!seen.has(w.id)) out.writings.push(w);
-  out.writings.sort((x, y) => (x.date < y.date ? -1 : 1)); out.writings = out.writings.slice(-60);
+  out.writings = joinTexts(out.writings, other.writings);
   out.createdAt = [a.createdAt, b.createdAt].filter(Boolean).sort()[0] || out.createdAt;
   out.updatedAt = Math.max(a.updatedAt || 0, b.updatedAt || 0);
   return out;
@@ -209,19 +231,29 @@ export async function pullRemote() {
     if (snap.exists()) {
       const remote = JSON.parse(snap.data().state);
       state = oneSpeed(merge(state, remote));
-      localStorage.setItem(KEY, JSON.stringify(state));
+      put(KEY, JSON.stringify(state));
       listeners.forEach(fn => fn());
     }
     await pushRemote(true);
   } catch (e) { console.warn(e); setStatus(navigator.onLine ? 'error' : 'offline'); }
 }
 
+// The account takes one document of 1 MB at most. When everything is bigger than that, the oldest texts stay on this device only (merge() keeps the texts of both sides,
+// so nothing is lost by it), and after them the old results of short practice. Settings says how many texts that are.
+const CLOUD = 1000000, bytes = s => new TextEncoder().encode(s).length;
+export function forCloud(s, max = CLOUD) {
+  let json = JSON.stringify(s), over = bytes(json) - max; if (over <= 0) return { json, left: 0 };
+  let left = 0; for (const w of s.writings) { if (over <= 0) break; over -= bytes(JSON.stringify(w)) + 1; left++; }
+  const c = { ...s, writings: s.writings.slice(left) }; if (over > 0) c.rounds = Object.fromEntries(Object.entries(s.rounds).sort((a, b) => b[1].at - a[1].at).slice(0, 300));
+  return { json: JSON.stringify(c), left };
+}
 export async function pushRemote(force) {
   if (!sync.user || !navigator.onLine) { if (sync.user) setStatus('offline'); return; }
   const { m, db } = await fb();
   setStatus('syncing');
   try {
-    await m.setDoc(m.doc(db, 'users', sync.user.uid), { state: JSON.stringify(state), updatedAt: state.updatedAt });
+    const { json, left } = forCloud(state); sync.onlyHere = left;
+    await m.setDoc(m.doc(db, 'users', sync.user.uid), { state: json, updatedAt: state.updatedAt });
     sync.lastSync = new Date();
     setStatus('synced');
   } catch (e) { console.warn(e); setStatus('error'); }

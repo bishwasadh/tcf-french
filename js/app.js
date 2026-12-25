@@ -1,6 +1,6 @@
 import { todaysLesson, screenGrammar, screenLesson } from './grammar.js';
 import { hoursCard, startClock } from './hours.js';
-import { state, save, today, addDays, daysBetween, dayRec, bump, onSave, exportBackup, importBackup,
+import { state, save, today, addDays, daysBetween, dayRec, bump, onSave, exportBackup, importBackup, put, keepText, onFull, storageFull,
   sync, initSync, onSync, signIn, signOutUser, resetPassword, pullRemote } from './store.js';
 import { C, loadContent, TAGS } from './content.js';
 import { speak, stop, playLines, hasVoice, voiceStatus, VOICE_HELP, setMainAccent, setPace, setTeacher, hasTeachers, hasExamVoices } from './speech.js';
@@ -33,6 +33,8 @@ import { initKeys, keysHelp } from './keys.js';
 import { firstToday, nextFirst, firstDone, screenFirstear } from './firstear.js';
 import { screenExamFr, nextFr, frToday, frDone } from './examfr.js';
 import { screenJoin, joins, joinsDone, nextJoin, joinToday } from './join.js';
+import { screenMyTexts, textsLine } from './mytexts.js';
+import { screenWriteback, nextBack, backTitle, backToday, backsDone } from './writeback.js';
 import { screenRepair, repairs, repairsDone, nextRepair, repairToday } from './repair.js';
 import { initReadsteps, screenReadsteps, readsteps, readstepsDone, nextReadstep, readstepToday } from './readsteps.js';
 import { initLong, screenLong, longTexts, longDone, nextLong, longToday } from './long.js';
@@ -141,7 +143,7 @@ function planFor(day = today()) {
   }
   // Version 2 blocks (only when their content exists)
   if (weekday && C.v2.grammar) { const L = todaysLesson(); add('grammar', '📐', `Grammar: ${L.title_en || L.title}`, 10, '#/lesson/today', null, '', !!Object.values(state.grammar).find(g => g.date === day)); }
-  if (weekday) { verbNow(); repairNow(); { const n = !joinToday() && nextJoin(); if (joins().length) add('join', '🔗', n ? `Better sentences: ${n.title}` : 'Better sentences', 6, n ? '#/join/' + n.id : joinToday() ? '#/join' : '#/join/mix', null, '', joinToday()); } }      // one lesson a day on joining sentences or saying them another way (join.js)
+  if (weekday) { verbNow(); repairNow(); const wb = nextBack(); if (dow % 2 === 0 && (wb || backToday())) add('writeback', '✍️', wb && !backToday() ? `Write it back: ${backTitle(wb)}` : 'Write it back', 8, wb && !backToday() ? '#/writeback/' + wb.id : '#/writeback', null, '', backToday()); else { const n = !joinToday() && nextJoin(); if (joins().length) add('join', '🔗', n ? `Better sentences: ${n.title}` : 'Better sentences', 6, n ? '#/join/' + n.id : joinToday() ? '#/join' : '#/join/mix', null, '', joinToday()); } }      // Monday, Wednesday, Friday: joining sentences or saying them another way (join.js). Tuesday, Thursday: a short text written back from its English (writeback.js)
   if (weekday && C.v2.shadowing) add('shadowing', '🗣️', 'Shadowing a real clip', 15, '#/shadow', null, '', (state.shadow[day]?.mins || 0) >= 15);
   // Weakest skill gets +10 min (nothing else is cut)
   const weak = V2.weakestSkill();
@@ -370,7 +372,7 @@ function lists() {
     grammar: row('#/grammar', ['blocks', 'leaf'], 'Grammar lessons', C.v2.grammar ? `${n('grammar')} of ${C.v2.grammar.lessons.length} done` : 'Coming soon', 'grammar') + (verbs().length ? row('#/verbs', ['blocks', 'sun'], 'Verbs', verbsStarted() ? `${verbsStarted()} of ${verbs().length} started` : `${verbs().length} verbs, seven times each`, 'grammar') : '') + row('#/drills', ['num', 'blue', '', { n: '1 2' }], 'Drills', 'Gender, verbs, numbers, linking words', 'grammar'),
     listen: row('#/listening', ['head', 'sun'], 'Listening questions', `${doneL} of ${C.listening.length} done`, 'listening') + row('#/recordings', ['radio', 'blue'], 'Long recordings', recordingsDone() ? `${recordingsDone()} of ${recordings().length} done` : 'As long as in the exam: 40 to 80 seconds', 'listening'),
     read: row('#/reads', ['target', 'leaf'], 'Reading, step by step', readstepsDone() ? `${readstepsDone()} of ${readsteps().length} done` : 'How to find the answer without knowing every word', 'reading') + row('#/reading', ['news', 'sand'], 'Reading questions', `${doneR} of ${C.reading.length} done`, 'reading') + row('#/long', ['look', 'teal'], 'Long texts', longDone() ? `${longDone()} of ${longTexts().length} read` : 'As long as in the exam, with the proof for each answer', 'reading'),
-    write: row('#/writing', ['pen', 'blue'], 'Exam writing', `The three tasks. ${guidesDone()} of ${guides().length} written step by step`, 'writing') + row('#/typing', ['keys', 'teal'], 'Type like in the exam', typingDone() ? `${typingDone()} of ${TYPING.length} lessons done` : 'The French Canadian keyboard, and how fast you are', 'writing') + row('#/repair', ['trap', 'red'], 'Typical mistakes', repairsDone() ? `${repairsDone()} of ${repairs().length} done` : 'Find them and repair them, before the exam does', 'writing') + row('#/join', ['blocks', 'blue'], 'Better sentences', joinsDone() ? `${joinsDone()} of ${joins().length} done` : 'Join two short ones, or say one another way', 'writing') + row('#/mistakes', ['look', 'pink'], 'Mistake notebook', `${openMistakes()} to fix`, 'writing'),
+    write: row('#/writing', ['pen', 'blue'], 'Exam writing', `The three tasks. ${guidesDone()} of ${guides().length} written step by step`, 'writing') + row('#/typing', ['keys', 'teal'], 'Type like in the exam', typingDone() ? `${typingDone()} of ${TYPING.length} lessons done` : 'The French Canadian keyboard, and how fast you are', 'writing') + row('#/repair', ['trap', 'red'], 'Typical mistakes', repairsDone() ? `${repairsDone()} of ${repairs().length} done` : 'Find them and repair them, before the exam does', 'writing') + row('#/join', ['blocks', 'blue'], 'Better sentences', joinsDone() ? `${joinsDone()} of ${joins().length} done` : 'Join two short ones, or say one another way', 'writing') + row('#/writeback', ['again', 'leaf'], 'Write it back', backsDone() ? `${backsDone()} of 60 texts done` : 'Read a short text, then write it again from the English', 'writing') + row('#/mytexts', ['mail', 'teal'], 'My texts', textsLine(), 'writing') + row('#/mistakes', ['look', 'pink'], 'Mistake notebook', `${openMistakes()} to fix`, 'writing'),
     speak: ['about', 'talk', 'opinion', 'questions', 'theme', 'speaking', 'record'].map(x => SP[x]).join(''),
     real: row('#/real', ['radio', 'sand'], 'Real French', 'Free radio, TV, podcasts and practice sites', 'extra'),
   };
@@ -627,7 +629,7 @@ function screenWriting(taskId, promptId) {
     <div class="card" style="margin-top:10px"><b>Self-check</b>${C.writing.checklist[task.id].map((c, i) => `<label class="check"><input type="checkbox" data-c="${i}"> <span>${esc(c)}</span></label>`).join('')}</div>
     <button class="primary wide" id="save">Save this text</button>
     ${guideRows(task.id)}
-    ${state.writings.filter(w => w.task === task.id).length ? `<details style="margin-top:12px"><summary>My saved texts (${state.writings.filter(w => w.task === task.id).length})</summary>${state.writings.filter(w => w.task === task.id).slice(-5).reverse().map(w => `<div class="card small"><div class="muted">${niceDay(w.date)}, ${w.words} words${w.lvl ? `, rough level ${esc(w.lvl)}` : ''}</div><div style="white-space:pre-wrap">${esc(w.text)}</div></div>`).join('')}</details>` : ''}
+    ${state.writings.filter(w => w.task === task.id).length ? `<details style="margin-top:12px"><summary>My saved texts (${state.writings.filter(w => w.task === task.id).length})</summary>${state.writings.filter(w => w.task === task.id).slice(-5).reverse().map(w => `<div class="card small"><div class="muted">${niceDay(w.date)}, ${w.words} words${w.lvl ? `, rough level ${esc(w.lvl)}` : ''}</div><div style="white-space:pre-wrap">${esc(w.text)}</div></div>`).join('')}<a class="btn wide" id="alltexts" href="#/mytexts">See all my texts, ${state.writings.length} in all</a></details>` : ''}
   `, { back: '#/practice', tab: 'practice' });
   wireTabs(); V2.wireSimple();
   const ta = $('#txt'), cnt = $('#cnt');
@@ -635,16 +637,14 @@ function screenWriting(taskId, promptId) {
     const n = wc(ta.value);
     cnt.textContent = `${n} words, aim for ${task.min} to ${task.max}` + (n && n < task.min ? `. ${task.min - n} more needed` : n > task.max ? `. ${n - task.max} too many` : '');
     fillBar(n); cnt.className = 'counter ' + (n < task.min ? 'low' : n > task.max ? 'high' : 'okc');
-    localStorage.setItem(draftKey, ta.value);
+    put(draftKey, ta.value);
   };
   ta.oninput = upd; upd();
   V2.wireWritingHelp(ta, task.id, prompt);
   $('#save').onclick = () => {
     const n = wc(ta.value); if (n < 10) { toast('Write a bit more first.'); return; }
-    state.writings.push({ id: Date.now().toString(36), date: today(), task: task.id, prompt: prompt.id, text: ta.value, words: n, ...V2.draftMark() });
-    state.writings = state.writings.slice(-60);
-    bump('writing'); markBlocks(); save();
-    localStorage.removeItem(draftKey);
+    keepText({ task: task.id, prompt: prompt.id, text: ta.value, words: n, ...V2.draftMark() });
+    bump('writing'); markBlocks(); if (save()) localStorage.removeItem(draftKey);
     if (!V2.exampleHtml(prompt.id)) { toast('Saved ✓'); location.hash = '#/today'; return; }
     render('Your text is saved', `<section class="lead"><h2>Now compare</h2><p>${V2.draftMark().lvl ? `Rough level of your text: <b>${esc(V2.draftMark().lvl)}</b>. ` : ''}Read the example too. Find one thing in it that you want to use next time.</p></section><b>Your text, ${n} words</b><div class="mtext" lang="fr" style="white-space:pre-wrap">${esc(ta.value)}</div>${V2.rulesFor(ta.value, task, prompt)}
       <b>A simple example</b>${V2.simpleHtml(prompt.id)}<details class="card" style="margin:14px 0"><summary>A richer example, for later</summary>${V2.exampleHtml(prompt.id)}</details><div class="ends"><a class="btn wide primary startbtn" href="#/today">Back to your path</a><a class="btn wide" href="#/writing/${task.id}/${prompt.id}">Write it again, better</a></div>`, { back: '#/writing', tab: 'practice' }); V2.wireSimple();
@@ -768,7 +768,7 @@ function screenSettings() {
     <ul class="rows">${row('#/progress', ['medal', 'sun'], 'My progress', 'Scores, streak and goal', 'mock')}${row('#/road', ['road', 'leaf'], 'From zero to the exam', 'How long it takes, and what helped others', 'extra')}${openMistakes() ? row('#/mistakes', ['look', 'pink'], 'Mistakes to fix', `${openMistakes()} waiting`, 'writing') : ''}<li><button class="zrow plain" id="forClaude">${art('list', 'blue')}<span class="grow">Copy today for Claude<span class="small muted sub">Your mistakes and topic, ready to paste</span></span></button></li></ul>
     <div class="card"><h2>Account & sync</h2>
       ${!sync.enabled ? `<p class="small muted">Sync isn't set up yet (Firebase config missing). Your progress is saved on this device. Use Backup below.</p>` :
-      sync.user ? `<p>${esc(sync.user.email)}<br><span class="small muted">${esc(st)}</span></p><div class="row"><button id="syncNow">Sync now</button><button id="out">Sign out</button></div>` :
+      sync.user ? `<p>${esc(sync.user.email)}<br><span class="small muted">${esc(st)}</span></p>${sync.onlyHere ? `<p class="small muted">Your account is full. Your ${sync.onlyHere} oldest texts are only on this device, so download a backup now and then.</p>` : ''}<div class="row"><button id="syncNow">Sync now</button><button id="out">Sign out</button></div>` :
       `<p class="small muted">${esc(st)}. Sign in to sync progress between iPhone, PC and laptop.</p>
        <input type="email" id="em" placeholder="Email" autocomplete="username" style="margin-bottom:8px">
        <input type="password" id="pw" placeholder="Password (6+ characters)" autocomplete="current-password" style="margin-bottom:8px">
@@ -815,7 +815,7 @@ function screenSettings() {
   $('#dayMin').onchange = e => { state.settings.dayMin = Number(e.target.value); save(); };
   $('#testv').onclick = async () => { if (hasTeachers() && state.settings.teacher !== 'device') await speak('bonjour'); await speak('Bonjour, je suis la voix du Québec.', { accent: 'qc' }); await speak('Bonjour, je suis la voix de France.', { accent: 'fr' }); };
   $('#bk').onclick = exportBackup;
-  $('#rs').onchange = async e => { const f = e.target.files[0]; if (!f) return; if (!confirm('Replace the progress on this device with this backup?')) return; try { await importBackup(f); toast('Restored ✓'); screenSettings(); } catch (err) { toast(err.message); } };
+  $('#rs').onchange = async e => { const f = e.target.files[0]; if (!f) return; if (!confirm('Replace the progress on this device with this backup? The texts you have written here stay.')) return; try { await importBackup(f); toast('Restored ✓'); screenSettings(); } catch (err) { toast(err.message); } };
   $('#upd').onclick = async () => { const r = await navigator.serviceWorker?.getRegistration(); if (r) { await r.update(); toast('Checked. If there is a new version, the app loads it by itself in a moment.'); } else location.reload(); };
   const auth = async create => {
     const em = $('#em').value.trim(), pw = $('#pw').value;
@@ -849,7 +849,7 @@ const routes = {
   answer: screenAnswer, dictation: screenDictation, pairs: screenPairs, missed: screenMissed, firsttext: screenFirstText, quicktest: screenQuickTest,
   search: screenSearch, dictionary: screenDictionary, word: screenWord,
   zero: id => (id ? Z.screenZeroLesson(id) : Z.screenZero()), middle: id => (id ? Z.screenZeroLesson(id) : screenMiddleList()), story: screenStories, talk: screenTalks,
-  exam: screenExam, examfr: screenExamFr, repair: screenRepair, join: screenJoin, ask: screenAsk, ladder: screenLadder, firstear: screenFirstear, reads: screenReadsteps, theme: screenTheme, long: screenLong, write: screenWrite, about: screenAbout, opinion: screenOpinion, recordings: screenRecordings, sets: screenSets, verbs: () => screenVerbs(), verb: screenVerbs, typing: screenTyping, charts: screenCharts, tricky: screenTricky, grammar: screenGrammar, lesson: screenLesson, drills: DR.screenDrills, drill: DR.screenDrill,
+  exam: screenExam, examfr: screenExamFr, repair: screenRepair, join: screenJoin, writeback: screenWriteback, mytexts: screenMyTexts, ask: screenAsk, ladder: screenLadder, firstear: screenFirstear, reads: screenReadsteps, theme: screenTheme, long: screenLong, write: screenWrite, about: screenAbout, opinion: screenOpinion, recordings: screenRecordings, sets: screenSets, verbs: () => screenVerbs(), verb: screenVerbs, typing: screenTyping, charts: screenCharts, tricky: screenTricky, grammar: screenGrammar, lesson: screenLesson, drills: DR.screenDrills, drill: DR.screenDrill,
   real: V2.screenReal, shadow: V2.screenShadow, repeat: V2.screenRepeat, questions: V2.screenQuestions, record: V2.screenRecord,
 };
 function route() {
@@ -861,6 +861,11 @@ function route() {
   updateStreak();
 }
 
+// Shown on every page as long as the newest work is not stored on this device (store.js). It takes nothing away.
+function sayFull() {
+  let n = $('#full'); if (!n) { n = document.createElement('div'); n.id = 'full'; n.className = 'note'; n.setAttribute('role', 'alert'); view.before(n); n.innerHTML = '<b>Not saved on this device</b><p>Your newest work could not be stored. The storage for this app may be full. Nothing was deleted: keep the app open and download a backup, then free some space on the device.</p><button class="wide" id="fullbk">Download a backup</button>'; n.querySelector('button').onclick = exportBackup; }
+  n.hidden = !storageFull();
+}
 async function boot() {
   applyTheme();
   try {
@@ -875,7 +880,7 @@ async function boot() {
     document.getElementById('hear')?.click();
   });
   onSync(() => { if (location.hash.startsWith('#/settings')) screenSettings(); });
-  onSave(updateStreak); startClock(); onSave(() => { setPace(state.settings.pace); showPace(); });      // also when the speed comes from another device
+  onFull(sayFull); onSave(updateStreak); startClock(); onSave(() => { setPace(state.settings.pace); showPace(); });      // also when the speed comes from another device
   if (window.speechSynthesis) speechSynthesis.addEventListener?.('voiceschanged', () => { if (location.hash.startsWith('#/settings')) screenSettings(); });
   route();
   initSync();

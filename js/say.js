@@ -101,8 +101,9 @@ const byWord = (fr, own) => {
 const SIGN = { 'अ': '', 'आ': 'ा', 'इ': 'ि', 'ई': 'ी', 'उ': 'ु', 'ऊ': 'ू', 'ए': 'े', 'ऐ': 'ै', 'ओ': 'ो', 'औ': 'ौ' }, HALF = '्', FIRST = { j: 'झ़', n: 'न', d: 'द', l: 'ल', qu: 'क', s: 'स', m: 'म', t: 'त', c: 'स', jusqu: 'झ़्युस्क', lorsqu: 'लोर्‍स्क', puisqu: 'प्युइस्क' }, TIE = { z: 'ज़' + HALF, n: 'न' + HALF, t: 'त' + HALF };
 const BESIDE = { too: 'तु', 'plüs': 'प्ल्युस्', nuhv: 'नभ्', 'deez-NUHV': 'दिज़्नभ्', seez: 'सिज़्', deez: 'दिज़्', see: 'सि', dee: 'दि' };
 const wordNe = w => { const m = /^(j|n|d|l|qu|s|m|t|c|jusqu|lorsqu|puisqu)['’](.+)$/.exec(w), x = m && phon(m[2])?.[1]; return phon(w)?.[1] || (x ? FIRST[m[1]] + (x[0] in SIGN ? SIGN[x[0]] + x.slice(1) : HALF + x) : ''); };
-function nepBy(fr, own) {
-  const raw = fr.toLowerCase().split(/\s+/).filter(w => /\p{L}/u.test(w)), T = tokens(fr.toLowerCase()); if (T.length < 2) return '';
+const nepBy = (fr, own) => (tokens(fr).length < 2 ? '' : nepLine(fr, own));
+function nepLine(fr, own) {
+  const raw = fr.toLowerCase().split(/\s+/).filter(w => /\p{L}/u.test(w)), T = tokens(fr.toLowerCase());
   const p = T.map((w, i) => { const next = raw[i].endsWith(w) ? T[i + 1] || '' : '', x = BESIDE[beside(w, T[i - 1], next)] || wordNe(w) || (own ? w : ''); return x && x + (tie(w) && !(w === 'plus' && T[i - 1] === 'en') && linked(w, next) ? TIE[tie(w)] : ''); });
   return p.every(Boolean) ? p.join(' ') : '';
 }
@@ -120,8 +121,14 @@ export function understood(heard, it) {
 }
 
 // Typed from the sound alone: "la mère" for "la mer", "elles parlent" for "elle parle". Nobody can hear the difference, so it was heard right. The words next to each other count too: "il ont" is not "ils ont".
-const lineOf = s => byWord(spelled(String(s).replace(/’/g, "'")), true).toLowerCase().replace(/[\s-]/g, '');
+// Both sound lines must be the same: the English one writes bon and bonne alike, the Devanagari one does not. Two differences stand in neither of them: the short e of de, je, que beside deux, jeu, queue,
+// and in Canada the long vowel of pâte, fête, maître, nôtre beside patte, faite, mettre, notre.
+const said = s => spelled(String(s).replace(/’/g, "'")), joined = s => s.toLowerCase().replace(/[\s\u200c\u200d-]/g, ''), engOf = s => joined(byWord(said(s), true));
+const SHORT = /(?<![\p{L}'])(?:de|ce|ne|que|je|le|me|te|se)(?![\p{L}'])/giu, LONG_V = /(?<!\p{L})(?:pâte|mâle|fête|maître|nôtre|vôtre|tâche|côte)s?(?!\p{L})/giu, count = (s, re) => (s.match(re) || []).length;
+const lineOf = s => { const t = said(s), a = engOf(s), b = joined(nepLine(t, true)); return a && b && `${a}|${b}|${count(t, SHORT)}|${count(t, LONG_V)}`; };
 export const soundsSame = (a, b) => { const x = lineOf(a); return !!x && x === lineOf(b); };
+// Too close to stand side by side as two answers to choose from: also bon and bonne, de and deux.
+export const soundsClose = (a, b) => { const x = engOf(a); return !!x && x === engOf(b); };
 // How a typed answer fits: 'same' (accents and a missing space are pointed out by the page), 'sound' = heard right but written in another way, '' = not right.
 export const typedFit = (v, right) => { const flat = s => norm(s).replace(/ /g, ''); return !flat(v) ? '' : flat(v) === flat(right) ? 'same' : soundsSame(v, right) ? 'sound' : ''; };
 

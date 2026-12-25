@@ -4,7 +4,7 @@
 import { thumb, topicPicture } from './art.js';
 import { airHtml, airLine, airOn } from './onair.js';
 import { host, examiner } from './host.js';
-import { state, save, today, daysBetween, addDays, dayRec, bump } from './store.js';
+import { state, save, today, daysBetween, addDays, dayRec, bump, keepText, put } from './store.js';
 import { C } from './content.js';
 import { speak, stop, playLines, preloadLines, unlock } from './speech.js';
 import { nclc, nclcLabel, nextLevel, levelPlace, MAX, LEVELS, mockScore } from './scoring.js';
@@ -448,7 +448,7 @@ function timedWriting(id) {
   if (R?.task !== id || !task.prompts.some(p => p.id === R.prompt)) R = null;
   const used = new Set(state.writings.map(w => w.prompt)); const fresh = task.prompts.filter(p => !used.has(p.id));
   let p = R ? task.prompts.find(x => x.id === R.prompt) : pick(fresh.length ? fresh : task.prompts);
-  const keep = () => localStorage.setItem(TK, JSON.stringify(R));
+  const keep = () => put(TK, JSON.stringify(R));
   const intro = () => {
     render(task.short, `<div class="wpic low">${topicPicture(p.id)}</div><section class="lead"><h2>${mins} minutes, ${task.min} to ${task.max} words</h2><p>The exam gives 60 minutes for three texts. ${mins} minutes is a good share for this one.</p></section>
       <section class="taskbox"><p class="spq tapfr" lang="fr">${esc(p.fr)}</p><details class="small"><summary>What does it mean?</summary><p>${esc(p.en)}</p></details></section>
@@ -458,8 +458,8 @@ function timedWriting(id) {
   };
   const write = () => {
     exam(true); let over = false;
-    const finish = () => { if (over) return; over = true; T.off(); exam(false); localStorage.removeItem(TK); const n = wc(R.text);
-      if (n) { state.writings.push({ id: Date.now().toString(36), date: today(), task: id, prompt: p.id, text: R.text, words: n }); state.writings = state.writings.slice(-60); bump('writing'); save(); } after(R.text, Date.now() >= R.end); };
+    const finish = () => { if (over) return; over = true; T.off(); exam(false); const n = wc(R.text);
+      if (n) { keepText({ task: id, prompt: p.id, text: R.text, words: n }); bump('writing'); } if (save()) localStorage.removeItem(TK); after(R.text, Date.now() >= R.end); };
     render(task.short, `${head(`${task.min} to ${task.max} words`)}<p class="tapfr" lang="fr">${esc(p.fr)}</p>${accentBar()}<textarea id="txt" class="tall" lang="fr" spellcheck="false" autocorrect="off" autocomplete="off" aria-label="Your text">${esc(R.text)}</textarea><div class="counter" id="cnt"></div>
       <div class="navrow"><button id="quit">Stop</button><button class="primary grow" id="fin">I have finished</button></div>`, NOBACK);
     const T = clock('#timer', () => R.end, () => mins * 60, 60, finish), ta = $('#txt'), upd = () => { const n = wc(ta.value); $('#cnt').textContent = words(n, task); $('#cnt').className = wordCls(n, task); };

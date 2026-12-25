@@ -32,10 +32,13 @@ export const missedOpen = () => Object.values(state.missed).filter(m => !m.done)
 export const missedNow = () => missedOpen().filter(m => m.okDay !== today());
 
 // ---------- Results of short practice rounds (Progress page) ----------
+const ROUNDS_KEPT = 2000;
 export function saveRound(k, r, of, more = {}) {
   state.rounds[k + '-' + Date.now().toString(36)] = { k, date: today(), at: Date.now(), r, of, ...more };
-  const old = Object.entries(state.rounds).sort((a, b) => b[1].at - a[1].at).slice(300);
-  for (const [id] of old) delete state.rounds[id];
+  // The newest 2,000 stay, and of the older ones the first of each kind (Progress compares with it) and the last of each set, talk or group, because its green mark comes from it.
+  const L = Object.entries(state.rounds).sort((a, b) => b[1].at - a[1].at); if (L.length <= ROUNDS_KEPT) return;
+  const first = new Map(L.map(([id, x]) => [x.k, id])), last = new Set();
+  L.forEach(([id, x], i) => { const set = `${x.k} ${x.id ?? x.g ?? ''}`; if (i >= ROUNDS_KEPT && last.has(set) && first.get(x.k) !== id) delete state.rounds[id]; last.add(set); });
 }
 export const roundsOf = k => Object.values(state.rounds).filter(x => x.k === k).sort((a, b) => a.at - b.at);
 

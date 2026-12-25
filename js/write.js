@@ -2,7 +2,7 @@
 // One text = the task, six phrases, five short questions, the plan in the right order, then the learner's own text, one part at a time.
 // Every part says what to write, gives the start of a sentence to tap, and shows how the example says it. At the end the whole text can be checked (feedback.js).
 // Progress is kept in state.zero under the text's id (wr01 ...), the text itself in state.writings like every other text. What is not finished waits in localStorage.
-import { state, save, today, dayRec, bump } from './store.js';
+import { state, save, today, dayRec, bump, keepText, put } from './store.js';
 import { C } from './content.js';
 import { stop } from './speech.js';
 import { $, esc, render, onLeave, wc, shuffle, toast, accentBar } from './ui.js';
@@ -16,6 +16,7 @@ import { stopPicture } from './art.js';
 import { frRow } from './examfr.js';
 import { repairRow } from './repair.js';
 import { joinRow } from './join.js';
+import { backRow } from './writeback.js';
 
 export const guides = () => C.v2.write?.guides || [];
 export const guidesDone = () => guides().filter(g => state.zero[g.id]).length;
@@ -36,7 +37,7 @@ function screenList() {
     ${nx ? `<a class="btn primary wide startbtn" href="#/write/${nx.id}"><span>${some ? 'Next' : 'Start'}: <span lang="fr">${esc(nx.title)}</span></span></a>` : ''}
     <details class="tip"><summary>What the examiners look for</summary><p><b>Everything the task asks for.</b> If it says when, where and why, all three must be there.</p><p><b>The number of words.</b> A text that is too short, too long, missing or about something else can put the whole writing part below A1. So count, and never leave a task empty.</p><p><b>Joined ideas.</b> First, then, but, because, that is why.</p><p><b>Your own words.</b> In task 3 you may not copy the two documents.</p><p class="small muted">From the description of the test by the Université de Sherbrooke, a test centre.</p></details>
     <details class="tip"><summary>How to share the 60 minutes</summary><p>About 10 minutes for task 1, 20 for task 2 and 25 for task 3. Keep 5 minutes to read everything again: verbs, accents, le or la.</p></details>
-    ${frRow()}${joinRow()}${repairRow()}
+    ${frRow()}${joinRow()}${backRow()}${repairRow()}
     ${Object.entries(TASK).map(([t, [a, b]]) => { const M = L.filter(g => g.task === t), z = C.writing.tasks.find(x => x.id === t); return `<section class="group"><h3>${a}. ${b} <span class="muted">${z.min} to ${z.max} words</span></h3><ul class="rows list">${M.map(row).join('')}</ul></section>`; }).join('')}
     <p class="small muted">Written for this app. The people in the examples are invented. No French teacher has checked them yet.</p>`, { back: '#/writing', tab: 'practice' });
 }
@@ -47,7 +48,7 @@ export function screenWrite(id) {
   let halt = null, right = 0, asked = 0; onLeave(() => { hush(); if (halt) halt(); stop(); });
   const top = n => `<div class="zbar" role="progressbar" aria-label="Progress" aria-valuenow="${n}" aria-valuemax="${all}"><i style="width:${Math.round(n / all * 100)}%"></i></div>`;
   let mine = []; try { mine = JSON.parse(localStorage.getItem(KEY)) || []; } catch { } if (!Array.isArray(mine)) mine = [];
-  const keep = () => { try { mine.some(x => x?.trim()) ? localStorage.setItem(KEY, JSON.stringify(mine)) : localStorage.removeItem(KEY); } catch { } };
+  const keep = () => { try { mine.some(x => x?.trim()) ? put(KEY, JSON.stringify(mine)) : localStorage.removeItem(KEY); } catch { } };
   const E = s => (en ? `<p class="small muted">${esc(s)}</p>` : '');
   const docs = () => (g.docs.length ? g.docs.map(([f, e], i) => `<section class="text"><p class="small muted" style="margin:0 0 4px">Document ${i + 1}</p><p class="tapfr" lang="fr" style="margin:0">${esc(f)}</p>${en ? `<details class="small"><summary>What does it mean?</summary><p>${esc(e)}</p></details>` : ''}</section>`).join('') : '');
   const taskHtml = () => `<p class="tapfr" lang="fr">${esc(g.fr)}</p>${E(g.en)}${docs()}`;
@@ -126,9 +127,9 @@ export function screenWrite(id) {
     $('#bk').onclick = () => { if (changed && !confirm('Go back to the parts? What you changed here is lost.')) return; part(P.length - 1); };
     $('#save').onclick = () => {
       const n = wc(ta.value); if (n < 10) { toast('Write a bit more first.'); return; }
-      state.writings.push({ id: Date.now().toString(36), date: today(), task: g.task, prompt: g.id, text: ta.value, words: n, ...draftMark() }); state.writings = state.writings.slice(-60);
+      keepText({ task: g.task, prompt: g.id, text: ta.value, words: n, ...draftMark() });
       state.zero[g.id] = { date: today(), right: right || state.zero[g.id]?.right || 0, of: asked || state.zero[g.id]?.of || 0, words: n, n: (state.zero[g.id]?.n || 0) + 1 };
-      bump('writing'); dayRec(); save(); try { localStorage.removeItem(KEY); } catch { } mine = []; end(ta.value, n);
+      bump('writing'); dayRec(); if (save()) localStorage.removeItem(KEY); mine = []; end(ta.value, n);
     };
   };
   const end = (text, n) => {

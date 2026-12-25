@@ -7,7 +7,7 @@ import { C } from './content.js';
 import { speak, stop, voiceStatus, VOICE_HELP, hasClip, norm, speakSound, speakQuiz, quizClip, SLOW } from './speech.js';
 import { $, esc, render, onLeave, shuffle } from './ui.js';
 import { recording, playRecording, sayText } from './tap.js';
-import { pronHtml, neHtml, quebecHtml, wordByWord, wireWords, speakPanel, speedHtml, barSpeed, typedFit, soundsSame } from './say.js';
+import { pronHtml, neHtml, quebecHtml, wordByWord, wireWords, speakPanel, speedHtml, barSpeed, typedFit, soundsClose } from './say.js';
 import { zeroLessons } from './path.js';
 import { markMissed } from './learn.js';
 import { screenWholeRoad, finishHtml, lights } from './road.js';
@@ -26,7 +26,7 @@ export const screenZero = screenWholeRoad;                 // the list of lesson
 // Wrong choices never look or sound the same as the right one (il / ils, elle / elles).
 function others(pool, it, field, n = 3) {
   const seen = new Set([it[field]]); const out = [];
-  for (const x of shuffle(pool)) if (x !== it && !seen.has(x[field]) && (!it.pron || x.pron !== it.pron) && x.en !== it.en && !(field === 'fr' && soundsSame(x.fr, it.fr))) { seen.add(x[field]); out.push(x[field]); if (out.length === n) break; }
+  for (const x of shuffle(pool)) if (x !== it && !seen.has(x[field]) && (!it.pron || x.pron !== it.pron) && x.en !== it.en && !(field === 'fr' && soundsClose(x.fr, it.fr))) { seen.add(x[field]); out.push(x[field]); if (out.length === n) break; }
   return out;
 }
 const words = fr => fr.replace(/\s*[?!.]+$/, '').split(/\s+/);

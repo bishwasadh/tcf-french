@@ -1,0 +1,50 @@
+// No text of the learner ever gets lost: hundreds of them stay, on the page, after saving one more, in a backup, on two devices, and when the storage is full.
+// The results of short practice are cut late, and the green marks of talks, question sets and sound groups stay.
+import fs from 'node:fs'; import { boot, state, ROOT } from './kit.mjs';
+let bad = 0; const ok = (x, what, more = '') => { if (!x) bad++; console.log(x ? 'ok ' : 'BAD', what, x ? '' : more); }, flat = s => String(s ?? '').replace(/[\s\u00a0]+/g, ' ').trim();
+const day = n => new Date(Date.UTC(2026, 0, 1) + n * 864e5).toISOString().slice(0, 10), IDS = ['t1-1', 't2-3', 't3-5', 'wr02', 'f1', 'mock'];
+const text = (i, more = {}) => { const p = IDS[i % 6]; return { id: 'x' + String(i).padStart(5, '0'), date: day(i / 2 | 0), task: p === 'f1' ? 'first' : p === 'wr02' ? 't1' : p === 'mock' ? 't2' : p.slice(0, 2), prompt: p, text: `Bonjour Marie, c'est mon texte numéro ${i}.\nÀ bientôt !`, words: 9, ...more }; };
+const W = Array.from({ length: 300 }, (_, i) => text(i)), st = (more = {}) => state(41, { path: 'some', writings: W, ...more });
+const type = (p, sel, v) => { const f = p.$(sel); f.value = v; f.dispatchEvent(new p.W.Event('input', { bubbles: true })); };
+
+// 1. The page
+let p = await boot({ st: st() }); await p.go('#/mytexts'); const T = () => p.$$('#view details.mytext');
+ok(/300 texts, 2,700 words/.test(flat(p.text())) && T().length === 40, 'the page counts all 300 and shows the first 40', flat(p.text()).slice(0, 160));
+for (let i = 0; i < 20 && !p.$('#more').hidden; i++) p.$('#more').click(); ok(T().length === 300, 'the button brings all of them', T().length);
+{ const d = T()[0]; d.open = true; d.dispatchEvent(new p.W.Event('toggle')); await p.wait(20); ok(flat(d.querySelector('.mtext').textContent) === flat(W[299].text) && d.querySelector('[data-copy]') && /Mock test/.test(d.textContent) === (IDS[299 % 6] === 'mock'), 'the newest is on top and opens with its whole text', d.textContent); }
+ok(new Set(T().map(d => flat(d.querySelector('summary .grow').firstChild.textContent))).size >= 6 && !/undefined|A text,/.test(p.text()), 'every text has the name of its topic', [...new Set(T().map(d => flat(d.querySelector('summary').textContent)))].slice(0, 6).join(' | '));
+{ const n = {}; for (const [k, i] of [['t1', 0], ['t2', 1], ['t3', 2], ['first', 4]]) { await p.go('#/mytexts/' + k); n[k] = +/^(\d+) texts/.exec(flat(p.text()))?.[1]; } ok(n.t1 === 100 && n.t2 === 100 && n.t3 === 50 && n.first === 50, 'one list for each task', JSON.stringify(n)); }
+
+// 2. One more text: nothing goes away, and the old topics stay marked as written
+await p.go('#/writing/t1/t1-2'); type(p, '#txt', 'Bonjour Paul, je ne peux pas venir ce soir parce que je travaille. À demain !'); p.$('#save').click(); await p.wait(30);
+ok(p.store().writings.length === 301 && p.store().writings[0].id === W[0].id && !p.W.localStorage.getItem('draft-t1-t1-2'), 'text 301 is saved and the first one is still there', p.store().writings.length);
+await p.go('#/firsttext/f2'); type(p, '#txt', 'Bonjour ! Je suis Ana.'); p.$('#save').click(); await p.wait(30); type(p, '#mine', "Bonjour ! Je m'appelle Ana."); await p.go('#/today'); ok(p.store().writings.length === 302 && p.store().writings.at(-1).text === "Bonjour ! Je m'appelle Ana.", 'a first message, and what you repair in it, is kept', JSON.stringify(p.store().writings.at(-1)));
+await p.go('#/writing/t1/t1-1'); ok(p.$('#alltexts')?.getAttribute('href') === '#/mytexts' && /302 in all/.test(p.$('#alltexts').textContent), 'the writing page leads to all of them'); for (const h of ['#/practice', '#/search']) { await p.go(h); if (h === '#/search') { type(p, '#view input', 'my texts'); await p.wait(400); } ok(p.$('a[href="#/mytexts"]'), 'found on ' + h); }
+
+// 3. The storage is full: nothing is dropped, the page says it, the draft stays, and it goes away when there is room again
+{ const S = p.W.Storage.prototype, real = S.setItem; await p.go('#/writing/t1/t1-3'); type(p, '#txt', 'Bonjour Léa, voici mon nouveau numéro de téléphone. Tu peux me parler ce soir ?');
+  S.setItem = function () { throw new p.W.DOMException('full', 'QuotaExceededError'); }; p.$('#save').click(); await p.wait(30);
+  ok(p.$('#full') && !p.$('#full').hidden && /could not be stored/.test(p.text('#full')) && p.$('#fullbk'), 'full: it says so', p.text('#full')); ok(p.store().writings.length === 302 && /nouveau numéro/.test(p.W.localStorage.getItem('draft-t1-t1-3')), 'full: what was stored is untouched and the draft stays'); await p.go('#/mytexts'); ok(/303 texts/.test(p.text()) && !p.$('#full').hidden, 'full: the new text is in the app, on every page the line stays');
+  S.setItem = real; await p.go('#/writing/t1/t1-4'); type(p, '#txt', 'Bonjour Tom, merci pour ton message, je viens demain avec ma soeur.'); p.$('#save').click(); await p.wait(30); ok(p.$('#full').hidden && p.store().writings.length === 304, 'room again: all of it is stored, the line goes', p.store().writings.length); }
+
+// 4. A backup keeps everything, also what you have begun; restoring an old one drops no text
+await p.go('#/writing/t2/t2-2'); type(p, '#txt', 'Je commence un texte'); let file = null; p.W.URL.createObjectURL = b => { file = b; return 'blob:x'; }; p.W.URL.revokeObjectURL = () => { }; await p.go('#/settings'); p.$('#bk').click(); await p.wait(20);
+const read = b => new Promise(r => { const f = new p.W.FileReader(); f.onload = () => r(f.result); f.readAsText(b); }), B = JSON.parse(await read(file)); ok(B.writings.length === 304 && B.v === 1 && B.drafts['draft-t2-t2-2'] === 'Je commence un texte', 'the backup has 304 texts and the text you have begun'); p.close();
+const restore = async (q, s) => { await q.go('#/settings'); const f = q.$('#rs'), txt = JSON.stringify(s); Object.defineProperty(f, 'files', { value: [{ text: async () => txt }], configurable: true }); f.dispatchEvent(new q.W.Event('change')); await q.wait(60); return q.store(); };
+p = await boot({ st: state(3, { writings: [text(900, { text: 'Un texte sur cet appareil.' })] }) }); { const s = await restore(p, B); ok(s.writings.length === 305 && Object.keys(s.zero).length === Object.keys(B.zero).length && !('drafts' in s) && p.W.localStorage.getItem('draft-t2-t2-2') === 'Je commence un texte', 'restored: the progress of the backup, all its texts, and the one of this device', `${s.writings.length} ${'drafts' in s}`); }
+{ const old = { ...B, writings: W.slice(0, 60) }; delete old.drafts; const s = await restore(p, old); ok(s.writings.length === 305, 'a backup of before works too', s.writings.length); } ok(!p.errs.length, 'no errors', p.errs[0]); p.close();
+
+// 5. Two devices, and an account that takes 1 MB. The functions stand in js/store.js.
+{ const s = fs.readFileSync(ROOT + '/js/store.js', 'utf8'), cut = (a, b) => { const i = s.indexOf(a), j = s.indexOf(b, i); if (i < 0 || j < 0) throw new Error('not found: ' + a); return s.slice(i, j).replace(/export /g, ''); };
+  const { merge, forCloud } = new Function(cut('const joinTexts', 'export function replaceState').split('// For the study clock')[0].replace(/^\/\/.*$/gm, '') + cut('function later(', '// ---------- Firebase sync') + cut('const CLOUD', 'export async function pushRemote') + '; return { merge, forCloud };')();
+  const A = { ...state(5), updatedAt: 5, writings: W.slice(0, 200) }, C2 = { ...state(9), updatedAt: 9, writings: [...W.slice(100), text(100, { mark: 7, lvl: 'A2' })].filter((w, i, L) => L.findLastIndex(x => x.id === w.id) === i) }, M = merge(A, C2), N = merge(C2, A);
+  ok(M.writings.length === 300 && N.writings.length === 300 && M.writings.map(w => w.id).join() === W.map(w => w.id).join() && N.writings.map(w => w.id).join() === W.map(w => w.id).join() && M.writings[100].mark === 7 && N.writings[100].mark === 7, 'two devices: all 300 on both, in the order they were written', `${M.writings.length} ${N.writings.length}`);
+  const small = forCloud(A), big = { ...A, rounds: {}, writings: Array.from({ length: 3000 }, (_, i) => text(i, { text: 'é'.repeat(300) })) }, c = forCloud(big), sent = JSON.parse(c.json); ok(small.left === 0 && JSON.parse(small.json).writings.length === 200, 'a small state goes to the account as it is');
+  ok(Buffer.byteLength(c.json) <= 1000000 && c.left > 0 && sent.writings.length === 3000 - c.left && sent.writings.at(-1).id === big.writings.at(-1).id && big.writings.length === 3000 && merge(big, sent).writings.length === 3000, `too big for the account: the ${c.left} oldest stay on the device, and coming back nothing is lost`, `${Buffer.byteLength(c.json)} ${c.left}`); }
+
+// 6. The results of short practice
+{ const R = {}; for (let i = 0; i < 2600; i++) R['r' + i] = i === 0 ? { k: 'dictation', at: 1, date: day(0), r: 1, of: 8 } : i < 40 ? { k: 'talk', id: 'r' + String(i % 24 + 1).padStart(2, '0'), at: i + 1, date: day(0), r: 6, of: 6 } : i < 60 ? { k: 'ask', id: 'as' + (i % 12 + 1), at: i + 1, date: day(1), r: 3, of: 3 } : { k: 'dictation', at: i + 1, date: day(2), r: 5, of: 8 };
+  const q = await boot({ st: state(41, { path: 'some', rounds: R }) }); const marks = async h => { await q.go(h); return q.$$('#view .thumb.ok').length; }; const before = [await marks('#/talk'), await marks('#/ask')]; const src = fs.readFileSync(ROOT + '/js/learn.js', 'utf8'), i = src.indexOf('const ROUNDS_KEPT'), j = src.indexOf('export const roundsOf');
+  const S = { rounds: { ...R } }; new Function('state', 'today', src.slice(i, j).replace('export ', '') + '; saveRound("dictation", 8, 8);')(S, () => day(3)); const L = Object.values(S.rounds), talks = new Set(L.filter(x => x.k === 'talk').map(x => x.id)), asks = new Set(L.filter(x => x.k === 'ask').map(x => x.id));
+  ok(L.length > 2000 && L.length < 2060 && talks.size === 24 && asks.size === 12 && S.rounds.r0, 'after 2,601 rounds every talk and every set still has its last result, and the first round stays', `${L.length} ${talks.size} ${asks.size}`); ok(before[0] === 24, 'and the 24 talks show their mark', before.join()); q.close(); }
+console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(bad ? 1 : 0);

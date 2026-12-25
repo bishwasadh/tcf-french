@@ -1,6 +1,6 @@
 // Short practice with what you already know: listen and answer, type what you hear, sound pairs, words you miss,
 // first texts, and a short timed test. Everything draws from finished lessons (learn.js), so nothing new shows up here.
-import { state, save, today, dayRec, bump, daysBetween } from './store.js';
+import { state, save, today, dayRec, bump, daysBetween, keepText, put } from './store.js';
 import { C } from './content.js';
 import { speak, speakSound, stop, playLines, preloadLines, norm, quizClip, speakQuiz, SLOW } from './speech.js';
 import { $, esc, render, onLeave, shuffle, fmtTime, toast, wc, copy, accentBar } from './ui.js';
@@ -220,7 +220,7 @@ export function screenFirstText(id) {
     <div class="accents">${[...'éèêàçôîùœ'].map(c => `<button data-ac="${c}">${c}</button>`).join('')}</div>
     <section class="group"><h3>Tap a sentence to use it</h3>${speedHtml()}<ul class="rows">${t.use.map(([f, e]) => `<li><div class="zrow"><button class="ghost" data-h="${esc(f)}" aria-label="Listen">🔊</button><button class="zrow plain" data-ins="${esc(f)}"><span class="grow"><b lang="fr">${esc(f)}</b><span class="small muted sub">${esc(e)}</span></span></button></div></li>`).join('')}</ul></section>
     <button class="primary wide startbtn" id="save">I am done, compare with an example</button>`, o);
-  const ta = $('#txt'); const upd = () => { const n = wc(ta.value); fillBar(n); $('#cnt').textContent = `${n} words, aim for about ${t.min}`; $('#cnt').className = 'counter ' + (n >= t.min ? 'okc' : ''); localStorage.setItem(dk, ta.value); };
+  const ta = $('#txt'); const upd = () => { const n = wc(ta.value); fillBar(n); $('#cnt').textContent = `${n} words, aim for about ${t.min}`; $('#cnt').className = 'counter ' + (n >= t.min ? 'okc' : ''); put(dk, ta.value); };
   const ins = x => { const p = ta.selectionStart; const gap = p && !/\s$/.test(ta.value.slice(0, p)) && x.length > 1 ? ' ' : ''; ta.setRangeText(gap + x, p, ta.selectionEnd, 'end'); upd(); };
   ta.oninput = upd; upd();
   view().querySelectorAll('[data-ac]').forEach(b => b.onclick = () => { ins(b.dataset.ac); ta.focus(); });
@@ -228,14 +228,15 @@ export function screenFirstText(id) {
   view().querySelectorAll('[data-h]').forEach(b => b.onclick = () => { stop(); speak(b.dataset.h.replace('…', ''), { rate: .75 }); });
   $('#save').onclick = () => {
     const text = ta.value.trim(), n = wc(text); if (n < 3) { toast('Write a few words first. The sentences below can help.'); return; }
-    state.writings.push({ id: Date.now().toString(36), date: today(), task: 'first', prompt: t.id, text, words: n }); state.writings = state.writings.slice(-60);
-    bump('writing'); bump('prac'); save(); localStorage.removeItem(dk);
+    const w = keepText({ task: 'first', prompt: t.id, text, words: n });
+    bump('writing'); bump('prac'); if (save()) localStorage.removeItem(dk);
     render(t.title, `<section class="lead"><h2>Your text is saved</h2><p>${n} words. Now check it yourself, one point at a time.</p></section>
       <div class="card">${t.check.map(c => `<label class="check"><input type="checkbox"> <span>${esc(c)}</span></label>`).join('')}</div>
       <section class="group"><h3>Your text</h3>${accentBar('mine', true)}<textarea id="mine" lang="fr" autocorrect="off" spellcheck="false" style="min-height:110px" aria-label="Your text">${esc(text)}</textarea>${writingHelpHtml('first')}</section>
       <section class="group"><h3>One way to write it</h3><div class="card"><p lang="fr" class="tapfr" style="margin-top:0">${esc(t.model)}</p><p class="small muted">${esc(t.modelEn)}</p><button id="hear">🔊 Listen</button>${speedHtml()}</div></section>
       <button class="wide" id="cp">📋 Copy it, to ask Claude for corrections</button><a class="btn primary wide startbtn" href="#/firsttext">Done</a>`, o);
-    wireWritingHelp($('#mine'), 'first'); $('#hear').onclick = () => { stop(); speak(t.model, { rate: .75 }); };
+    let later = 0; const mine = $('#mine'), keepMine = () => { clearTimeout(later); if (mine.value.trim() && mine.value !== w.text) { w.text = mine.value; w.words = wc(mine.value); save(); } }; mine.addEventListener('input', () => { clearTimeout(later); later = setTimeout(keepMine, 800); }); onLeave(keepMine);      // what you repair here is kept too
+    wireWritingHelp(mine, 'first'); $('#hear').onclick = () => { stop(); speak(t.model, { rate: .75 }); };
     $('#cp').onclick = () => copy(`I am a beginner in French. Please correct my text in simple English. Show each mistake, the right form and one short reason.\n\nTask: ${t.en}\n\nMy text:\n${$('#mine').value}`);
   };
 }

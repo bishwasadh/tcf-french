@@ -323,7 +323,7 @@ export async function wireSimple() {
   const box = $('[data-simple]'); if (!box) return;
   try { simple ||= (await (await fetch('data/v2/writing-simple.json')).json()).texts; } catch { }
   const x = simple?.[box.dataset.simple]; if (!x) { (box.closest('details') || box).remove(); return; }
-  box.innerHTML = `<div class="mtext">${x.fr.map((p, i) => `<p class="tapfr" lang="fr">${esc(p)}</p>${x.en[i] === p ? '' : `<p class="small muted en">${esc(x.en[i])}</p>`}`).join('')}</div><button class="ghost" aria-pressed="false">Show English</button>`;
+  box.innerHTML = `<div class="mtext">${x.fr.map((p, i) => `<p class="tapfr" lang="fr">${esc(p)}</p>${x.en[i] === p ? '' : `<p class="small muted en">${esc(x.en[i])}</p>`}`).join('')}</div><button class="ghost" aria-pressed="false">Show English</button>${location.hash.startsWith('#/mock') ? '' : `<a class="fb-more wbto" href="#/writeback/${box.dataset.simple}">Write it back from the English</a>`}`;
   const b = box.querySelector('button'); b.onclick = () => { const off = box.classList.toggle('noen'); b.textContent = off ? 'Show English' : 'Hide English'; b.setAttribute('aria-pressed', !off); };
 }
 export function writingHelpHtml(taskId) {
