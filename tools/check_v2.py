@@ -67,6 +67,13 @@ d = load('writing-examples.json')
 if d:
     count('writing examples', list(d['examples']), 30); have = {p['id'] for t in json.load(open(os.path.join(ROOT, 'data/writing.json'), encoding='utf-8'))['tasks'] for p in t['prompts']} | {x['id'] for x in d['topics']}
     if have != set(d['examples']): problems.append(f'writing examples: {have ^ set(d["examples"])}')
+d = load('exam-words.json')
+if d:
+    count('exam words', d['words'], 400); ids(d['words'], 'exam words'); P = {p['id'] for p in d['packs']}
+    for x in d['words']:
+        need(x, ['fr', 'en', 'pron', 'ex', 'exEn', 'pack'], f'exam word {x.get("id")}')
+        if x['pack'] not in P: problems.append(f'exam word {x["id"]}: unknown pack')
+        if not PH['t'].get(x['fr']): problems.append(f'exam word {x["id"]}: no Nepali')
 d = load('blocks.json')
 if d:
     count('sentence blocks', d['blocks'], 19); ids(d['blocks'], 'blocks')

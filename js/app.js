@@ -1,4 +1,5 @@
 import { todaysLesson, screenGrammar, screenLesson } from './grammar.js';
+import { hoursCard, startClock } from './hours.js';
 import { state, save, today, addDays, daysBetween, dayRec, bump, onSave, exportBackup, importBackup,
   sync, initSync, onSync, signIn, signOutUser, resetPassword, pullRemote } from './store.js';
 import { C, loadContent, TAGS } from './content.js';
@@ -33,7 +34,7 @@ import { turnPage } from './motion.js';
 import { stage, fromZero, zeroLessons, zeroDone, nextZero, a1Done, NEED, practicePool } from './path.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.15.1';
+const VERSION = '5.17.0';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -587,7 +588,7 @@ function screenProgress() {
     return vals.length ? `${Math.round(vals.filter(([, d]) => d.ok).length / vals.length * 100)}% of ${vals.length}` : '—';
   };
   const weeks = daysBetween(state.createdAt, today()) / 7;
-  const st = stage(), run = streak(); const week = last7.slice().reverse(); const inDay = d => Object.entries(state.days[d]?.counts || {}).reduce((a, [k, n]) => a + (k === 'feed' ? 0 : n), 0);
+  const st = stage(), run = streak(); const week = last7.slice().reverse(); const inDay = d => Object.entries(state.days[d]?.counts || {}).reduce((a, [k, n]) => a + (k === 'feed' || k === 'sec' ? 0 : n), 0);
   const tile = (n, t) => `<div class="tile"><b>${n}</b><span>${t}</span></div>`;
   const miss = missedOpen().length;
   const ROUNDS = [['answer', 'Listen and answer'], ['pairs', 'Sound pairs'], ['dictation', 'Type what you hear'], ['test', 'Short timed test']];
@@ -603,6 +604,7 @@ function screenProgress() {
       <div class="week">${week.map(d => { const on = dayCounts(d), some = inDay(d) > 0; return `<div class="${on ? 'on' : some ? 'some' : ''}"><i>${on ? '✓' : some ? '•' : ''}</i><span>${new Date(d + 'T12:00').toLocaleDateString('en-CA', { weekday: 'short' })}</span><span class="vh">${on ? 'done' : some ? 'started' : 'no practice'}</span></div>`; }).join('')}</div>
       <p class="small muted">${stage() === 0 ? `A day gets a check when you finish ${DAY} stops.` : 'A day gets a check when you finish 2 things from your plan.'} A missed day takes nothing away.</p></section>
     <div class="tiles4">${fromZero() ? tile(`${zeroDone()}<small> of ${zeroLessons().length}</small>`, 'lessons') : tile(Object.keys(state.grammar).length, 'grammar lessons')}${tile(Object.keys(state.cards).length, 'words in your cards')}${tile(Object.values(state.days).reduce((a, d) => a + (d.counts?.speaking || 0), 0), 'times you spoke')}${tile(state.writings.length, 'texts written')}</div>
+    ${hoursCard()}
     <section class="group"><h3>Your practice scores</h3>${scores ? `<ul class="rows">${scores}</ul>` : '<p class="muted">Your scores show up here after your first short practice.</p>'}</section>
     ${miss ? `<ul class="rows">${row('#/missed', '🔁', 'Words you miss', `${miss} on your list`, 'words')}</ul>` : ''}
     ${st < 2 ? pathCard(st) : ''}
@@ -720,7 +722,7 @@ async function boot() {
   });
   document.addEventListener('change', e => { if (!e.target.matches('[data-pace]')) return; state.settings.pace = Number(e.target.value); setPace(state.settings.pace); save(); document.getElementById('hear')?.click(); });
   onSync(() => { if (location.hash.startsWith('#/settings')) screenSettings(); });
-  onSave(updateStreak);
+  onSave(updateStreak); startClock();
   if (window.speechSynthesis) speechSynthesis.addEventListener?.('voiceschanged', () => { if (location.hash.startsWith('#/settings')) screenSettings(); });
   route();
   initSync();

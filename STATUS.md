@@ -1,5 +1,11 @@
 # TCF French — status (Dec 21, 2026)
 
+## v5.17.0 (2026-12-25): exam words and study time
+- 406 new word cards, "Exam words 1 to 4": the words the exam questions (A1 to B2) use most and that nothing in the app taught. Known words in the questions go from 77% to 87%. Built by `tools/build_exam_words.py` into `data/v2/exam-words.json`; meanings from the dictionary, corrected by hand in `FIX` and `SKIP`; example lines from practice questions, never from mock tests. They come after all other cards and never during the beginner course. No own recordings yet, so the device voice says them.
+- Study time (`js/hours.js`): seconds with the app on the screen and a touch in the last two minutes, in `state.days[day].counts.sec`. Saved on the device every half minute with `addSeconds()`, which changes only that number, so an old open page never overwrites newer progress (no sync by itself). Two devices on the same day: the longer time counts, not the sum. `sec` is not an activity: leave it out where counts are added up.
+- Progress shows the hours next to "500 to 600 hours to B2" and, after two weeks, how long it takes at this speed.
+- Test: `tools/tests/hours.py`.
+
 ## v5.15.1 (2026-12-25)
 The hello page lay under the title on a new device: `data-page=today` is only for the road.
 
