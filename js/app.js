@@ -763,6 +763,6 @@ async function boot() {
   route();
   initSync();
   fetch('data/credits.html').then(r => r.text()).then(t => { C.credits = t; if (location.hash === '#/credits') screenCredits(); }).catch(() => { });      // nobody waits for the licences
-  if ('serviceWorker' in navigator) { const had = !!navigator.serviceWorker.controller; navigator.serviceWorker.register('sw.js').catch(() => {}); navigator.serviceWorker.addEventListener('controllerchange', () => { if (!had) return; const go = () => { if (!state.activeMock && !document.body.classList.contains('focus')) location.reload(); }; addEventListener('hashchange', () => setTimeout(go)); go(); }); }
+  if ('serviceWorker' in navigator) { const had = !!navigator.serviceWorker.controller; navigator.serviceWorker.register('sw.js').catch(() => {}); navigator.serviceWorker.addEventListener('controllerchange', () => { if (!had) return; const go = () => { if (!state.activeMock && !document.body.classList.contains('focus') && !document.querySelector('#view .fb, #view .fb-get, #view .fb-wait, #view [data-chk], #view .reclive, #view textarea:focus')) location.reload(); };      // never while someone writes, records or reads a result: then at the next page addEventListener('hashchange', () => setTimeout(go)); go(); }); }
 }
 boot();

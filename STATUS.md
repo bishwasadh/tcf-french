@@ -2,13 +2,20 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.99.0 (2026-12-25): right French stays right
+After the check of 5.25.1 by another helper: some of the app's own writing rules changed right French into wrong French.
+- "Personne ne parle anglais" got a "pas", "Je suis pris ce soir" became "J'ai pris". Every own rule in `js/marking.js` is now narrow: where it cannot be sure, it marks nothing. All 23,000 French sentences of the app pass through the rules without a change.
+- A misspelled first word before a comma ("Malheureusment,") is marked; names there are still left alone.
+- The speech checker loads in pieces of 3 MB (byte ranges, `piece()` in `js/hear-worker.js`): three tries for each piece, it goes on where it stopped, also after leaving the page. Files of 12 MB in one go did not arrive in our test browser on the live page.
+- An app update no longer restarts the page while someone writes, records or reads a result; it waits for the next page (`go()` in `js/app.js`).
+- Test: `tools/tests/fast/marking.mjs` has these sentences now, right ones and wrong ones.
+
 ## v5.25.1 (2026-12-25): small repairs in the feedback
 After trying 5.23.0 on the live page with the real LanguageTool service.
 - "achete" becomes achète or acheté by its place in the sentence (`accented()` in `js/marking.js`), and "Premierement," at the start of a sentence is no longer taken for a name.
 - When the second look at a text changes a word again (tu veut, tu veux, que tu veuilles), the list shows the last form and its reason, the same as in the corrected text.
 - Names in the last line of a message are left alone.
 - Me, Speech checker: get it there too, and "Test it" lets the app's own voice speak into it, so it can be tried without a microphone.
-- The speech checker loads in pieces of 3 MB (byte ranges, `piece()` in `js/hear-worker.js`): three tries for each piece, it goes on where it stopped, also after leaving the page. Files of 12 MB in one go did not arrive in our test browser on the live page.
 - Test: `tools/tests/fast/marking.mjs`.
 
 ## v5.25.0 (2026-12-25): long texts
