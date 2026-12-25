@@ -153,18 +153,26 @@ const LES = {
 };
 const SCENE = { s01: 'houses', s02: 'dunno', s03: 'handshake', s04: 'boy', s05: 'phoner', s06: 'mug', s07: 'bread', s08: 'map', s09: 'bus', s10: 'key', s11: 'cook', s12: 'coldc', s13: 'pills', s14: 'nurse', s15: 'coat', s16: 'leaf' };
 const TALK = { r01: 'key', r02: 'shoes', r03: 'book', r04: 'bike', r05: 'mountain', r06: 'worker', r07: 'kids', r08: 'party', r09: 'phone', r10: 'bag' }, STORY = { s01: 'book', s02: 'door', s03: 'bread', s04: 'mail', s05: 'hospital', s06: 'handshake', s07: 'mountain', s08: 'veg', s09: 'news', s10: 'train', s11: 'gift', s12: 'books' };
-const KIND = { words: ['cards', 'sun'], build: ['puzzle', 'red'], scene: ['mask', 'teal'], text: ['pen', 'pink'], pairs: ['ear', 'sun'], chart: ['aa', 'blue'], tricky: ['lips', 'pink'], grammar: ['blocks', 'leaf'], middle: ['city', 'teal'], story: ['book', 'red'], listening: ['head', 'sun'], reading: ['news', 'sand'], speaking: ['mic', 'pink'], writing: ['pen', 'blue'], mock: ['exam', 'teal'], prac: ['ear', 'leaf'], ear: ['head', 'teal'], shadowing: ['radio', 'sand'], repeat: ['mic', 'pink'], placement: ['pin', 'red'], feed: ['swipe', 'red'] };
+// Listening step by step, Ask out loud, Words by theme: what each one is about.
+const HEAR = 'eggs family worker cal clock mug bill map cal2 bus sun tree cal1 shop station door phoner clock tag key bag2 mail party train gift road desk house list heart radio phone city snowman chart mask talk exam'.split(' '), ASKS = 'help p6 map wave desk clock shop pin school houses steth exam'.split(' ');
+const THEME = { travel: 'train', family: 'family', work: 'worker', housing: 'key', health: 'steth', food: 'veg', sport: 'bike', technology: 'phone', environment: 'tree', school: 'school', 'city-country': 'city', shopping: 'bags', holidays: 'party', canada: 'leaf', culture: 'mask' };
+const nth = (L, id) => { const n = L[(+String(id || '').slice(1) || 0) - 1]; return n ? n.replace(/\d$/, '') : ''; };
+const about = s => (s.kind === 'listen' ? nth(HEAR, s.id) : s.kind === 'ask' ? nth(ASKS, s.id) : s.kind === 'theme' ? THEME[s.id] : '');
+const KIND = { listen: ['up', 'leaf'], ask: ['ask', 'sun'], theme: ['cards', 'pink'], words: ['cards', 'sun'], build: ['puzzle', 'red'], scene: ['mask', 'teal'], text: ['pen', 'pink'], pairs: ['ear', 'sun'], chart: ['aa', 'blue'], tricky: ['lips', 'pink'], grammar: ['blocks', 'leaf'], middle: ['city', 'teal'], story: ['book', 'red'], listening: ['head', 'sun'], reading: ['news', 'sand'], speaking: ['mic', 'pink'], writing: ['pen', 'blue'], mock: ['exam', 'teal'], prac: ['ear', 'leaf'], ear: ['head', 'teal'], shadowing: ['radio', 'sand'], repeat: ['mic', 'pink'], placement: ['pin', 'red'], feed: ['swipe', 'red'] };
 // stop = a stop of the path ({ kind, id }) or a thing from the daily plan ({ kind }).
 export function stopThumb(s) {
   const L = LES[s.id]; if (L && (s.kind === 'lesson' || s.kind === 'middle')) return thumb(L[0], L[1], L[3]);
   if (s.kind === 'scene' && SCENE[s.id]) return thumb(SCENE[s.id], 'teal'); if (s.kind === 'story' && STORY[s.id]) return thumb(STORY[s.id], 'red'); if (s.kind === 'talk') return thumb(TALK[s.id] || 'talk', 'pink');
+  const x = about(s); if (x) return thumb(x, tintOf(s.kind + s.id));
   const k = KIND[s.kind] || ['book', 'teal']; return thumb(k[0], k[1]);
 }
-const BACK = { scene: 'cafe', story: 'park', build: ['flat', 'red'], text: 'desk', pairs: ['flat', 'sun'], chart: ['flat', 'blue'], tricky: ['flat', 'pink'], grammar: ['flat', 'leaf'], words: ['flat', 'sun'], mock: 'desk', listening: 'metro', reading: 'desk', speaking: 'cafe', writing: 'desk' };
+const BACK = { listen: ['flat', 'leaf'], ask: ['flat', 'sun'], theme: ['flat', 'pink'], scene: 'cafe', story: 'park', build: ['flat', 'red'], text: 'desk', pairs: ['flat', 'sun'], chart: ['flat', 'blue'], tricky: ['flat', 'pink'], grammar: ['flat', 'leaf'], words: ['flat', 'sun'], mock: 'desk', listening: 'metro', reading: 'desk', speaking: 'cafe', writing: 'desk' };
 export function stopSpec(s) {
   const L = LES[s.id]; if (L && (s.kind === 'lesson' || s.kind === 'middle')) return L[2];
   if (s.kind === 'scene') return [SPOT[s.id] || 'cafe', ['p1', 112, 220, 1.25], [SCENE[s.id] || 'talk', 214, 120, .9], ['p5', 306, 222, 1.2]];
   if (s.kind === 'story') return ['park', [STORY[s.id] || 'book', 200, 176, 1.6]];
+  const x = about(s); if (x && s.kind === 'ask') return [+s.id.slice(1) % 2 ? 'street' : 'cafe', ['p4', 112, 220, 1.25], [x, 214, 116, .9], ['p7', 306, 222, 1.2]];
+  if (x) return [['flat', tintOf(s.kind + s.id)], TALL.test(x) ? [x, 200, 206, 1.7] : [x, 200, 152, 1.9]];
   const k = KIND[s.kind] || ['book']; return [BACK[s.kind] || ['flat', k[1]], [k[0], 200, 152, 1.9]];
 }
 const SPOT = { s01: 'street', s02: 'street', s03: 'desk', s04: 'park', s05: 'room', s08: 'street', s09: 'street', s10: 'room', s12: 'room', s13: 'room', s14: 'room', s15: 'room', s16: 'park', s07: 'room' };

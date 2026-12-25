@@ -201,6 +201,14 @@ body.focus main>.learncard+.navrow,body.focus main>.learncard+.startbtn:not(#pla
 .dict{font-size:1.5rem;font-weight:600} .earcard .zword{font-size:2.3rem}
 .inside{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none} .inside li{padding:8px 14px;border-radius:12px;background:var(--chip);font-weight:600}
 
+/* Listening, step by step (js/ladder.js): the three steps, each one a little higher than the last */
+.rungs{display:flex;align-items:flex-end;gap:4px;list-style:none;margin:0 0 16px;padding:0} .rungs li{flex:1;display:grid;place-items:center;min-height:36px;padding:4px 6px;border-radius:10px;background:var(--chip);color:var(--muted);font-size:.92rem;font-weight:600;text-align:center}
+.rungs li:nth-child(2){min-height:44px} .rungs li:nth-child(3){min-height:52px} .rungs li.on{background:var(--text);color:var(--bg)} .rungs li.ok{background:var(--brand);color:var(--brand-ink)} .rungs.end{margin:20px 0 0} .rungs.end li.ok::before{content:"\2713"} .rungs.end li.no::before{content:"\2013"}
+.ladq .en{font-size:1.02rem;font-weight:400;margin-top:6px}
+/* Words by theme (js/themes.js) */
+.themechips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px} .themechips button{min-height:44px;padding:6px 14px;font-size:1rem;font-weight:600;border-radius:12px} .themechips button[aria-pressed=true]{background:var(--brand);color:var(--brand-ink)}
+.themeplan li{padding-bottom:8px} #mean{min-height:1.5em} .grows .crow>small{display:block;color:var(--muted);font-size:.88rem;font-weight:600}
+
 /* ---------- Finished: a small profile page of what you did ---------- */
 .bigicon{color:var(--brand)} .bigicon .i{width:88px;height:88px;stroke-width:1.5;animation:pop .5s var(--spring) both} .bigicon .i path{stroke-dasharray:20;animation:draw .5s .28s ease-out both} body.focus .lead.center{margin:auto 0} body.focus .lead.center~.startbtn{margin-top:auto}
 .fin{margin:12px 0 0;text-align:center} .finring{position:relative;width:148px;height:148px;margin:12px auto 12px} .finring>svg{display:block;width:100%;height:100%;transform:rotate(-90deg)} .finring circle{fill:none;stroke-width:8} .finring .a{stroke:var(--line)} .finring .b{stroke:var(--brand);animation:fill 1.1s var(--ease) .15s backwards} @keyframes fill{from{stroke-dashoffset:var(--c)}} .finring .bigicon{position:absolute;inset:0;display:grid;place-items:center} .finring .thumb{position:absolute;inset:16px;width:auto;height:auto} .finring .thumb,.finring .thumb .art{border-radius:50%} .finring .thumb{animation:pop .5s var(--spring) .1s backwards}

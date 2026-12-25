@@ -33,6 +33,9 @@
   "zero": "data/v2/zero.json",
   "middle": "data/v2/middle.json",
   "talks": "data/v2/talks.json",
+  "ask": "data/v2/ask.json",
+  "ladder": "data/v2/ladder.json",
+  "themes": "data/v2/themes.json",
   "stories": "data/v2/stories.json",
   "guesses": "data/v2/guesses.json",
   "grammar": "data/v2/grammar.json",
@@ -58,7 +61,8 @@
   "quebec": "data/v2/quebec.json",
   "voices": "data/v2/voices.json",
   "exam-voices": "data/v2/exam-voices.json",
-  "human": "data/v2/human.json"
+  "human": "data/v2/human.json",
+  "exam-words": "data/v2/exam-words.json"
  },
  "later": {
   "dict": "data/v2/dict.json"

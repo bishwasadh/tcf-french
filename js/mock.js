@@ -12,6 +12,7 @@ import { owlHtml } from './owl.js';
 import { fanfare } from './ding.js';
 import * as REC from './recorder.js';
 import { speedHtml } from './say.js';
+import { askEn } from './themes.js';
 
 const view = () => $('#view');
 const each = (s, f) => view().querySelectorAll(s).forEach(f);
@@ -397,10 +398,10 @@ function timedRows() {
 }
 const TK = 'timed-writing';
 const exam = on => { document.body.dataset.mode = on ? 'exam' : ''; };
-export function screenTimed(kind, id) {
+export function screenTimed(kind, id, theme) {
   onLeave(() => exam(false));
   if (kind === 'w' && WRITE_MIN[id]) return timedWriting(id);
-  if (kind === 's' && SPK[id]) return timedSpeaking(+id);
+  if (kind === 's' && SPK[id]) return timedSpeaking(+id, theme);
   render('Practise with the clock', `<section class="lead"><h2>One task, real time</h2><p>Pick one. The clock starts when you say so. The app does not grade you: it helps you compare and check.</p></section>${timedRows()}`, { back: '#/practice', tab: 'practice' });
 }
 function timedWriting(id) {
@@ -436,10 +437,10 @@ function timedWriting(id) {
   };
   if (R) write(); else intro();
 }
-function timedSpeaking(n) {
+function timedSpeaking(n, theme) {          // theme: only the questions of this theme (themes.js)
   const phases = SPK[n][2].map(p => ({ ...p, task: 0 }));
   const bank = n === 1 ? [{ fr: 'Présentez-vous : votre nom, votre pays, votre famille, votre travail et vos loisirs.', en: 'Introduce yourself: name, country, family, work and hobbies.' }]
-    : n === 2 ? ROLE.map(([fr, en]) => ({ fr, en })) : (C.v2['question-bank']?.topics || []).flatMap(t => t.task3.map(fr => ({ fr, en: `The topic is: ${t.en.toLowerCase()}. Tap a word to see its meaning.` })));
+    : n === 2 ? ROLE.map(([fr, en]) => ({ fr, en })) : (C.v2['question-bank']?.topics || []).filter((t, _, L) => !L.some(x => x.id === theme) || t.id === theme).flatMap(t => t.task3.map(fr => ({ fr, en: askEn(fr) || `The topic is: ${t.en.toLowerCase()}. Tap a word to see its meaning.` })));
   let t = pick(bank), p = null, recId = '';
   const intro = () => {
     render(`Speaking ${n}`, `<section class="lead"><h2>${SPK[n][0]}</h2><p>${SPK[n][1]}. Your answer is recorded and stays on this device.</p></section>

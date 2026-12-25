@@ -1,4 +1,5 @@
 import { todaysLesson, screenGrammar, screenLesson } from './grammar.js';
+import { hoursCard, startClock } from './hours.js';
 import { state, save, today, addDays, daysBetween, dayRec, bump, onSave, exportBackup, importBackup,
   sync, initSync, onSync, signIn, signOutUser, resetPassword, pullRemote } from './store.js';
 import { C, loadContent, TAGS } from './content.js';
@@ -23,7 +24,10 @@ import { TOOLS, toolOpen, dailyTool, screenAnswer, screenDictation, screenPairs,
 import { screenCharts } from './charts.js';
 import { screenTricky } from './tricky.js';
 import { initMock, screenMock, screenMockStart, screenMockRun, screenMockResult, screenMockReview, screenMockScore, screenTimed } from './mock.js';
-import { screenExam } from './exam.js';
+import { screenExam, sampleLinks } from './exam.js';
+import { screenAsk, askSets, askOpen, asked } from './ask.js';
+import { initLadder, screenLadder, climbs, climbsDone, climbOpen, climbToday, nextClimb, SLOW_STEP } from './ladder.js';
+import { screenTheme, themes, themesDone, nextTheme, themeToday } from './themes.js';
 import { initSearch, screenSearch, screenDictionary, screenWord } from './search.js';
 import { pronHtml, speedHtml, showPace, speakPanel, wordByWord, wireWords } from './say.js';
 import { initIcons } from './icons.js';
@@ -35,7 +39,7 @@ import { art, nums, wordWall, wireWall } from './social.js';
 import { stage, fromZero, zeroLessons, zeroDone, nextZero, a1Done, NEED, practicePool } from './path.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.16.1';
+const VERSION = '5.19.0';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -67,6 +71,8 @@ function planFor(day = today()) {
   };
   // After the beginner course: one everyday lesson a day (middle.js) until all of them are done.
   const mid = () => { const m = nextMiddle(); if (fromZero() && (m || middleToday())) add('middle', '🏙️', m && !middleToday() ? 'Lesson: ' + m.title : 'Everyday lesson', 15, m && !middleToday() ? '#/middle/' + m.id : '#/middle', null, '', middleToday()); const s = fromZero() && !chapterToday() && chapterDue(); if (s || (fromZero() && chapterToday())) add('story', '📕', s ? 'Story: ' + s.title : 'Story', 8, s ? '#/story/' + s.id : '#/story', null, '', chapterToday()); };
+  // Listening starts with one step-by-step set a day (ladder.js), as long as there are new ones; its three questions count.
+  const listenNow = (name, min = 20) => { const n = !climbToday() && nextClimb(); return n ? ['Step by step: ' + n.title, min, '#/ladder/' + n.id] : [name, min, '#/listening']; };
   if (st < 2) {
     // Beginner steps (see path.js). Same plan every day, no tests, no catch-up pressure.
     if (st === 0) {
@@ -77,7 +83,7 @@ function planFor(day = today()) {
     } else {
       mid();
       add('words', '🃏', 'Word cards', 15, '#/words', null, '', wordsLeft === 0);
-      add('listening', '🎧', 'Listening (easy)', 20, '#/listening', 4, 'questions');
+      add('listening', '🎧', ...listenNow('Listening (easy)'), 4, 'questions');
       add('reading', '📖', 'Reading (easy)', 15, '#/reading', 3, 'questions');
       if (C.v2.grammar) { const L = todaysLesson(); add('grammar', '📐', `Grammar: ${L.title_en || L.title}`, 10, '#/lesson/today', null, '', !!Object.values(state.grammar).find(g => g.date === day)); }
       if (C.v2.repeat) add('repeat', '🗣️', 'Repeat after me', 10, '#/repeat/A1', 5, 'sentences');
@@ -99,8 +105,9 @@ function planFor(day = today()) {
   } else {
     mid();
     add('words', '🃏', 'Word cards', 25, '#/words', null, '', wordsLeft === 0);
-    add('listening', '🎧', 'Listening', 35, '#/listening', 6, 'questions');
+    add('listening', '🎧', ...listenNow('Listening', 35), 6, 'questions');
     add('reading', '📖', 'Reading', 25, '#/reading', 4, 'questions');
+    { const t = nextTheme(); if (weekday && (t || themeToday())) add('theme', '🗣️', t && !themeToday() ? 'Words by theme: ' + t.title : 'Words by theme', 8, t && !themeToday() ? '#/theme/' + t.id : '#/theme', null, '', themeToday()); }      // one theme a day, all 15 in three weeks
     add('speaking', '🗣️', 'Speaking phrases', 20, '#/speaking', 8, 'phrases');
     add('writing', '✍️', 'Writing', 15, '#/writing', 1, 'text');
   }
@@ -286,10 +293,10 @@ function lists() {
   const FACE = { answer: ['hello', 'teal'], pairs: ['ear', 'sun'], dictation: ['pen', 'blue'], firsttext: ['desk', 'pink'], repeat: ['again', 'leaf'] };
   const tool = id => { const t = TOOLS.find(x => x.id === id); return { open: toolOpen(t), after: t.after, html: row('#/' + id, FACE[id] || ['ear', 'teal'], t.name, lastOf(id) || t.sub, t.k), name: t.name }; };
   const items = {
-    listen: [tool('answer'), tool('pairs'), { open: !!nextScene() || n('scenes'), after: S[0]?.after, name: 'Scenes in Canada', html: row('#/scene', ['mask', 'teal'], 'Scenes in Canada', `${n('scenes')} of ${S.length} done`, 'listening') },
+    listen: [tool('answer'), { open: climbs().some(climbOpen), after: climbs()[0]?.after || 'z12', name: 'Listening, step by step', html: row('#/ladder', ['up', 'leaf'], 'Listening, step by step', climbsDone() ? `${climbsDone()} of ${climbs().length} done` : 'Slow, normal, then once only', 'listening') }, tool('pairs'), { open: !!nextScene() || n('scenes'), after: S[0]?.after, name: 'Scenes in Canada', html: row('#/scene', ['mask', 'teal'], 'Scenes in Canada', `${n('scenes')} of ${S.length} done`, 'listening') },
       { open: toolOpen({ after: 'z01' }), after: 'z01', name: 'Listen without looking', html: row('#/ear', ['head', 'red'], 'Listen without looking', 'For walking, cooking or the bus', 'listening') }],
     write: [tool('dictation'), { open: !!nextBlock() || n('build'), after: B[0]?.after, name: 'Build sentences', html: row('#/build', ['puzzle', 'red'], 'Build sentences', `${n('build')} of ${B.length} done`, 'grammar') }, tool('firsttext')],
-    speak: [tool('repeat'), { open: challengeOpen(), after: 'z18', name: 'One minute of talking', html: row('#/challenge', ['stopw', 'sun'], 'One minute of talking', 'A new topic every day', 'speaking') }],
+    speak: [tool('repeat'), { open: askOpen().length > 0, after: askSets()[0]?.after, name: 'Ask out loud', html: row('#/ask', ['ask', 'sun'], 'Ask out loud', asked() ? `${asked()} of ${askSets().length} done` : 'One question at a time. Like speaking task 2', 'speaking') }, { open: challengeOpen(), after: 'z18', name: 'One minute of talking', html: row('#/challenge', ['stopw', 'sun'], 'One minute of talking', 'A new topic every day', 'speaking') }],
   };
   const R = {
     road: row('#/zero', ['road', 'leaf'], 'The whole path', 'Every lesson, scene and game, in order', 'grammar') + (mid && middleLessons().length ? row('#/middle', ['city', 'blue'], 'Everyday lessons', `${middleDone()} of ${middleLessons().length} done`, 'grammar') : ''),
@@ -299,7 +306,7 @@ function lists() {
     listen: row('#/listening', ['head', 'sun'], 'Listening questions', `${doneL} of ${C.listening.length} done`, 'listening'),
     read: row('#/reading', ['news', 'sand'], 'Reading questions', `${doneR} of ${C.reading.length} done`, 'reading'),
     write: row('#/writing', ['pen', 'blue'], 'Exam writing', 'Tasks 1, 2 and 3 with word counter', 'writing') + row('#/mistakes', ['look', 'pink'], 'Mistake notebook', `${openMistakes()} to fix`, 'writing'),
-    speak: row('#/talk', ['talk', 'pink'], 'Ask and get answers', talksDone() ? `${talksDone()} of ${talkCount()} talks done` : 'You ask, the app answers. Like speaking task 2', 'speaking') + row('#/questions', ['ask', 'teal'], 'Speaking questions', 'Record your answer, tasks 1, 2 and 3', 'speaking') + row('#/speaking', ['bubble', 'sun'], 'Speaking phrases', 'Useful sentences for the exam', 'speaking') + row('#/record', ['mic', 'red'], 'Weekly recording', 'A longer talk, once a week', 'speaking'),
+    speak: row('#/theme', ['cards', 'pink'], 'Words by theme', themesDone() ? `${themesDone()} of ${themes().length} themes done` : '12 words, then your own talk', 'speaking') + row('#/talk', ['talk', 'pink'], 'Ask and get answers', talksDone() ? `${talksDone()} of ${talkCount()} talks done` : 'You ask, the app answers. Like speaking task 2', 'speaking') + row('#/questions', ['ask', 'teal'], 'Speaking questions', 'Record your answer, tasks 1, 2 and 3', 'speaking') + row('#/speaking', ['bubble', 'sun'], 'Speaking phrases', 'Useful sentences for the exam', 'speaking') + row('#/record', ['mic', 'red'], 'Weekly recording', 'A longer talk, once a week', 'speaking'),
     real: row('#/real', ['radio', 'sand'], 'Real French', 'Free radio, TV, podcasts and practice sites', 'extra'),
   };
   return { st, mid, miss, items, R, lastOf, group: (t, h) => (h ? `<section class="group"><h3>${t}</h3><ul class="rows">${h}</ul></section>` : ''), openOf: k => items[k].filter(x => x.open).map(x => x.html).join('') };
@@ -365,12 +372,16 @@ function recordAnswer(item, ok, src = 'practice') {
   }
 }
 
+const HEAR = [['slow', 'Slow'], ['normal', 'Normal'], ['once', 'Once only']];
 // One listening or reading question in practice mode (explanations, replay, transcript).
 function practiceItem(item, { title, back, onNext, note = '' }) {
   let picked = null, answered = false, cur = -1, playing = false;
   const isL = item.skill === 'listening';
   const mode = enMode(); const en = item.en || null;
   let showEn = mode === 'lots', showWhy = mode === 'lots';
+  // How the recording is heard: slow, normal, or once only (then the question comes after it, like in the exam). The choice is kept.
+  let hear = isL && HEAR.some(h => h[0] === state.settings.hear) ? state.settings.hear : 'normal', heard = false; const once = () => isL && hear === 'once' && !answered;
+  const speedOf = () => (hear === 'slow' ? SLOW_STEP : 1) * (hasExamVoices(item) ? 1 : .9);
   const tip = tipCard(item.tag);
   const lvlChip = `<span class="chip">${item.lvl}</span>${isL && !hasExamVoices(item) ? `<span class="chip">${{ qc: 'Quebec voice', fr: 'France voice', mix: 'Mixed voices' }[item.acc] || ''}</span>` : isL ? '' : `<span class="chip">${esc(item.kind || '')}${KIND_EN[item.kind] ? ` (${KIND_EN[item.kind]})` : ''}</span>`}<span class="chip">${esc(TAGS[item.tag] || '')}</span>`;
   const E = (s, cls) => showEn ? enHtml(s, cls) : '';
@@ -390,13 +401,14 @@ function practiceItem(item, { title, back, onNext, note = '' }) {
       <div class="row" style="margin-bottom:6px">${lvlChip}</div>
       ${item.title ? `<h3 style="margin:4px 0">${esc(item.title)}</h3>` : ''}
       ${text}
-      ${isL ? `<div class="player">
+      ${isL && !answered ? `<div class="tabs2" role="group" aria-label="How you hear it">${HEAR.map(([k, n]) => `<button class="${k === hear ? 'on' : ''}" data-hear="${k}" aria-pressed="${k === hear}">${n}</button>`).join('')}</div>` : ''}
+      ${once() ? `<button class="primary wide startbtn onceplay" id="play" ${heard || playing ? 'disabled' : ''}>${heard ? 'Played once' : playing ? 'Listen…' : '▶ Play, once only'}</button>${heard ? '' : `<p class="center muted">${AFTER}</p>`}` : isL ? `<div class="player">
         <button id="play" class="primary" data-item="${item.id}">${playing ? '■ Stop' : '▶ Play'}</button>
         <button id="prev" title="Back one sentence" aria-label="Back one sentence">⏮</button>
         <button id="again" title="Replay this sentence" aria-label="Replay this sentence">🔁</button>
         <button id="nextL" title="Forward one sentence" aria-label="Forward one sentence">⏭</button>
       </div>${speedHtml({ voice: false, replay: '#again' })}<div class="small muted">Press ▶ to listen. ⏮ ⏭ jump one sentence, 🔁 replays it. Slower is easier.</div>` : ''}
-      <div class="card" style="margin-top:10px"><b lang="fr" class="tapfr">${esc(item.q)}</b>${E(en?.q)}
+      <div class="card" style="margin-top:10px" ${once() && !heard ? 'hidden' : ''}><b lang="fr" class="tapfr">${esc(item.q)}</b>${E(en?.q)}
       <div class="small muted" style="margin-top:4px">Pick one answer, then press Check.</div>
       <div class="choices">${item.ch.map((c, i) => {
         let cls = '';
@@ -406,7 +418,8 @@ function practiceItem(item, { title, back, onNext, note = '' }) {
       }).join('')}</div>
       ${answered ? '' : `<button class="primary wide" id="check" ${picked == null ? 'disabled' : ''}>Check answer</button>`}
       </div>
-      ${isL ? `<div class="transcript ${answered ? '' : 'blur'}" id="tr"><div class="lines tapfr" lang="fr">${lines}</div><div class="cover">Tap to show the words (transcript)</div></div>` : ''}
+      ${isL && !once() ? `<div class="transcript ${answered ? '' : 'blur'}" id="tr"><div class="lines tapfr" lang="fr">${lines}</div><div class="cover">Tap to show the words (transcript)</div></div>` : ''}
+      ${isL && !once() && sampleLinks()[0] ? `<p class="small muted center">Want the exam makers' own recordings? <a href="${esc(sampleLinks()[0].url)}" target="_blank" rel="noopener">Official samples</a> (needs internet)</p>` : ''}
     `, { back });
     if (answered) {
       const ok = picked === item.a;
@@ -420,7 +433,7 @@ function practiceItem(item, { title, back, onNext, note = '' }) {
   };
   const playFrom = async (from, to) => {
     playing = true; draw();
-    await playLines(item, from, to ?? item.lines.length - 1, { rate: state.settings.rate, onLine: i => { if (i >= 0) cur = i; highlight(); } });
+    await playLines(item, from, to ?? item.lines.length - 1, { rate: speedOf(), onLine: i => { if (i >= 0) cur = i; highlight(); } });
     playing = false; const p = $('#play'); if (p && view.contains(p) && p.dataset.item === item.id) p.textContent = '▶ Play';
   };
   const highlight = () => view.querySelectorAll('.line').forEach(el => el.classList.toggle('now', Number(el.dataset.line) === cur));
@@ -431,6 +444,8 @@ function practiceItem(item, { title, back, onNext, note = '' }) {
     const wy = $('#why'); if (wy) wy.onclick = () => { showWhy = true; draw(); view.querySelector('.choice.right')?.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
     const et = $('#enT'); if (et) et.onclick = () => { showEn = !showEn; draw(); };
     if (!isL) return;
+    view.querySelectorAll('[data-hear]').forEach(b => b.onclick = () => { stop(); playing = false; cur = -1; hear = state.settings.hear = b.dataset.hear; save(); draw(); });
+    if (once()) { $('#play').onclick = async () => { playing = true; draw(); const ok = await playLines(item, 0, item.lines.length - 1, { rate: 1, real: true }); if (!$('#play.onceplay') || answered || !once()) return; playing = false; if (ok !== false) heard = true; draw(); }; return; }
     $('#play').onclick = () => { if (playing) { stop(); playing = false; draw(); } else playFrom(cur < 0 || cur >= item.lines.length - 1 ? 0 : cur); };
     $('#prev').onclick = () => playFrom(Math.max(0, cur - 1), Math.max(0, cur - 1));
     $('#again').onclick = () => playFrom(Math.max(0, cur), Math.max(0, cur));
@@ -625,7 +640,7 @@ function screenProgress() {
     return vals.length ? `${Math.round(vals.filter(([, d]) => d.ok).length / vals.length * 100)}% of ${vals.length}` : '—';
   };
   const weeks = daysBetween(state.createdAt, today()) / 7;
-  const st = stage(), run = streak(); const week = last7.slice().reverse(); const inDay = d => Object.entries(state.days[d]?.counts || {}).reduce((a, [k, n]) => a + (k === 'feed' ? 0 : n), 0);
+  const st = stage(), run = streak(); const week = last7.slice().reverse(); const inDay = d => Object.entries(state.days[d]?.counts || {}).reduce((a, [k, n]) => a + (k === 'feed' || k === 'sec' ? 0 : n), 0);
   const tile = (n, t) => `<div class="tile"><b>${n}</b><span>${t}</span></div>`;
   const miss = missedOpen().length;
   const ROUNDS = [['answer', 'Listen and answer'], ['pairs', 'Sound pairs'], ['dictation', 'Type what you hear'], ['test', 'Short timed test']];
@@ -645,6 +660,7 @@ function screenProgress() {
       <p class="small muted">${stage() === 0 ? `A day gets a check when you finish ${DAY} stops.` : 'A day gets a check when you finish 2 things from your plan.'} A missed day takes nothing away.</p></section>
     <div class="tiles4">${fromZero() ? tile(`${zeroDone()}<small> of ${zeroLessons().length}</small>`, 'lessons') : tile(Object.keys(state.grammar).length, 'grammar lessons')}${tile(Object.keys(state.cards).length, 'words in your cards')}${tile(Object.values(state.days).reduce((a, d) => a + (d.counts?.speaking || 0), 0), 'times you spoke')}${tile(state.writings.length, 'texts written')}</div>
     ${wall.length ? `<section class="group"><h3>Your newest words</h3>${wordWall(wall)}<a class="btn wide" href="#/wordlist">All words</a></section>` : ''}
+    ${hoursCard()}
     <section class="group"><h3>Your practice scores</h3>${scores ? `<ul class="rows">${scores}</ul>` : '<p class="muted">Your scores show up here after your first short practice.</p>'}</section>
     ${miss ? `<ul class="rows">${row('#/missed', ['again', 'teal'], 'Words you miss', `${miss} on your list`, 'words')}</ul>` : ''}
     ${st < 2 ? pathCard(st) : ''}
@@ -740,7 +756,7 @@ const routes = {
   answer: screenAnswer, dictation: screenDictation, pairs: screenPairs, missed: screenMissed, firsttext: screenFirstText, quicktest: screenQuickTest,
   search: screenSearch, dictionary: screenDictionary, word: screenWord,
   zero: id => (id ? Z.screenZeroLesson(id) : Z.screenZero()), middle: id => (id ? Z.screenZeroLesson(id) : screenMiddleList()), story: screenStories, talk: screenTalks,
-  exam: screenExam, charts: screenCharts, tricky: screenTricky, grammar: screenGrammar, lesson: screenLesson, drills: DR.screenDrills, drill: DR.screenDrill,
+  exam: screenExam, ask: screenAsk, ladder: screenLadder, theme: screenTheme, charts: screenCharts, tricky: screenTricky, grammar: screenGrammar, lesson: screenLesson, drills: DR.screenDrills, drill: DR.screenDrill,
   real: V2.screenReal, shadow: V2.screenShadow, repeat: V2.screenRepeat, questions: V2.screenQuestions, record: V2.screenRecord,
 };
 function route() {
@@ -758,7 +774,7 @@ async function boot() {
     await loadContent();
   } catch (e) { view.innerHTML = `<div class="card">Could not load the study content. Connect to the internet once, then reopen the app.<br><span class="small muted">${esc(e.message)}</span></div>`; return; }
   countWords(wordQueueSize); addEventListener('hashchange', () => turnPage(route));
-  initMock({ recordAnswer }); initTap(); initIcons(); initSearch(); setMainAccent(state.settings.accent); setPace(state.settings.pace); setTeacher(state.settings.teacher);
+  initMock({ recordAnswer }); initLadder({ recordAnswer }); initTap(); initIcons(); initSearch(); setMainAccent(state.settings.accent); setPace(state.settings.pace); setTeacher(state.settings.teacher);
   document.addEventListener('click', e => {
     const b = e.target.closest?.('[data-teacher]'); if (!b) return;
     state.settings.teacher = b.dataset.teacher; setTeacher(b.dataset.teacher); save(); stop();
@@ -766,7 +782,7 @@ async function boot() {
     document.getElementById('hear')?.click();
   });
   onSync(() => { if (location.hash.startsWith('#/settings')) screenSettings(); });
-  onSave(updateStreak); onSave(() => { setPace(state.settings.pace); showPace(); });      // also when the speed comes from another device
+  onSave(updateStreak); startClock(); onSave(() => { setPace(state.settings.pace); showPace(); });      // also when the speed comes from another device
   if (window.speechSynthesis) speechSynthesis.addEventListener?.('voiceschanged', () => { if (location.hash.startsWith('#/settings')) screenSettings(); });
   route();
   initSync();
