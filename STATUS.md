@@ -2,6 +2,13 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.66.0 (2026-12-25): typical mistakes
+- **"Typical mistakes"** (`#/repair`, lessons `#/repair/tm01` to `tm30`, `#/repair/mix`): the 30 things that teachers of English speakers correct most ("je suis 30 ans", "je visite mes amis", "si j'aurais"). A lesson shows the mistake beside the right sentence, says why (and what Nepali does), then asks six short questions: which one is right, is this right, tap the mistake, write it right. One sentence of the six is always right as it stands, so you also learn where the mistake is none. The mixed round takes ten sentences from what you did. Source `tools/repair-src.txt`, builder `tools/build_repair.py`. Progress in `state.zero.tm01` to `tm30`.
+- **After each text** a box names the typical mistakes in it, with the repair and the lesson for each. This runs on the device, without the internet (`js/typical.js`, used by `ownMistakes` in `js/marking.js`, so "Check my text" shows them too). It finds 167 of 180 wrong sentences and marks none of the 7,146 right French texts of the app (`tools/tests/fast/typical.mjs`). It is not a full check: a text without this box can still have mistakes.
+- What stands in your last twelve texts comes first in the list and in the plan of the day (one lesson a day, five minutes).
+- The choice of mistakes follows Queen's University, Alliance Française Ottawa, Berlitz (TEF Canada) and a study of beginners' sentences. The sentences are ours; no French teacher has read them yet.
+- Feed in the dark look: the Nepali meaning was too pale on the coloured cards.
+
 ## v5.65.0 (2026-12-25): small repairs after a walk through the practice screens
 - **Feed:** a question showed its picture after a moment, and the picture is the answer. Now it comes when you have answered (or in "Hands-free", together with the answer). A tap beside the answers only plays the word again. `tools/tests/fast/feed.mjs`.
 - **Words you saved by tapping** ("chien") had no picture and no Nepali meaning. They borrow both from the card of the same thing ("un chien") when both mean the same in English; "une livre" (a pound) does not get the book. What is saved stays as it was. A word saved in the dictionary shows its own Nepali once (`twin`, `myWordList` in `js/tap.js`).

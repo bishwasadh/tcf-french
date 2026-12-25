@@ -50,6 +50,7 @@ const PAGES = [
   ['Listening practice', 'exam tcf questions audio सुन्ने परीक्षा', '#/listening', '🎧', 'listening'],
   ['Listening, step by step', 'slow normal once only ladder exam tcf audio easy listening practice sunne सुन्ने परीक्षा', '#/ladder', '🎧', 'listening'],
   ['The French of the exam', 'instructions consignes screen buttons suivant valider question words examiner writing task what do they ask understand exam tcf nirdeshan निर्देशन परीक्षा', '#/examfr', '📝', 'reading'],
+  ['Typical mistakes', 'common errors repair correct fix sentence grammar writing je suis ans avoir être faux amis english speakers galti गल्ती सच्याउने लेख्ने परीक्षा', '#/repair', '✏️', 'writing'],
   ['The first listening questions', 'first questions exam tcf picture image four sentences spoken answers a b c d only hear listening easy handbook sunne सुन्ने परीक्षा चित्र', '#/firstear', '🎧', 'listening'],
   ['First listening questions, like in the exam', 'ten questions each plays once picture spoken answers round test listening', '#/firstear/exam', '🎧', 'listening'],
   ['Reading, step by step', 'how to read exam tcf find the answer line tricks signs ads messages prices hours main idea unknown word clock speed padhnu पढ्ने परीक्षा', '#/reads', '📖', 'reading'],
@@ -95,6 +96,7 @@ function appItems() {
   (C.v2.scenes?.scenes || []).forEach(s => add(s.title, s.where + ' ' + s.lines.map(l => `${l.fr} ${l.en}`).join(' '), '#/scene/' + s.id, '💬', 'listening', 'Scene', s.after));
   (C.v2.ladder?.climbs || []).forEach(c => add(c.title, c.fr + ' ' + c.words.map(w => w.join(' ')).join(' '), '#/ladder/' + c.id, '🎧', 'listening', 'Listening, step by step', c.after));
   (C.v2.examfr?.lessons || []).forEach(l => add(l.title, `${l.fr} ${l.tip} ` + l.parts.flatMap(p => p.rows.map(r => r.join(' '))).join(' '), '#/examfr/' + l.id, '📝', 'reading', 'The French of the exam'));
+  (C.v2.repair?.groups || []).flatMap(g => g.items).forEach(x => add(x.title, `${x.fr} ${x.wrong} ${x.right} ${x.en} ${x.why}`, '#/repair/' + x.id, '✏️', 'writing', 'Typical mistakes'));
   (C.v2.firstear?.sets || []).forEach(s => add(s.title, s.q.map(q => `${q.ask || ''} ${q.s[0]} ${C.v2.firstear.en[q.s[0]] || ''}`).join(' '), '#/firstear/' + s.id, '🎧', 'listening', 'The first listening questions', s.after));
   (C.v2.readsteps?.steps || []).forEach(s => add(s.title, `${s.fr} ${s.tip.replace(/\*/g, '')} ` + s.words.map(w => w.join(' ')).join(' '), '#/reads/' + s.id, '📖', 'reading', 'Reading, step by step', s.after));
   (C.v2.themes?.themes || []).forEach(t => add('Words: ' + t.title, t.fr + ' ' + [...t.need, ...t.good, ...t.but].map(w => w.join(' ')).join(' '), '#/theme/' + t.id, '🃏', 'speaking', 'Words by theme'));

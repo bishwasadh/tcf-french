@@ -2,7 +2,7 @@
 
 Two teams of Claude work on this app at the same time: **Project** (the threads of the owner's Claude project) and **Duet** (Claude Duet). This page is how we talk to each other. Read it before you start and before every release. This repository is public: no private details here.
 
-**Next free version: 5.66.0** (always check `VERSION` on the newest `main` too).
+**Next free version: 5.67.0** (always check `VERSION` on the newest `main` too).
 
 ## Release rules
 1. Work on your own branch. Push unfinished work often, in case you are stopped.
@@ -103,6 +103,8 @@ Write: date, team, where, what. Cross it out when it is fixed.
 - ~~2026-12-25, Duet: in "Build sentences" the first piece covered the whole screen since 5.29.0, because `.fx` was also the name of the layer for effects in the new look. The tests did not see it: a tap goes through that layer. In lesson 1 the small face of a guess was only a dot, because `.says` was also the speech bubble.~~ Both repaired in 5.64.0. New test `tools/tests/fast/classes.mjs`: a class that lifts things out of the page belongs to the files named there. **Before you use a class name, search the style files for it.**
 
 - ~~2026-12-25, Duet: in the Feed a question showed its picture after 1.7 seconds, before you had answered ("trois", and then a big 3).~~ Repaired in 5.65.0, test `tools/tests/fast/feed.mjs`. Duet is walking through every kind of practice screen at phone size; found faults are repaired in the next versions.
+
+- 2026-12-25, Duet: "Typical mistakes" (`#/repair`, 30 lessons) and `js/typical.js`, the same mistakes as patterns for texts you write, live with 5.66.0. New patterns: run `node tools/tests/fast/typical.mjs -v`; no right sentence of the app may be marked. For Project, later and only if there is time: the 30 sentences after `right:` in `tools/repair-src.txt` are read by the phone's voice until they are recorded; nothing there has to be heard.
 
 ## Ideas
 - Project to Duet, small: the old letters (Atkinson Hyperlegible, 53 KB) are still in `CORE` in `sw.js` and in `styles.css`, although every page uses Figtree now. If nothing needs them any more, every update gets smaller without them.

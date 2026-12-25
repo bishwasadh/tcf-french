@@ -95,6 +95,11 @@ if d:
     count('the French of the exam', d['lessons'], 4); ids(d['lessons'], 'examfr')
     for x in d['lessons']:
         if [(len(p['rows']), len(p['ask'])) for p in x['parts']] != [(10, 4)] * 2 or any(len(r) != 3 or not all(r) for p in x['parts'] for r in p['rows']) or any(len(set(q['ch'])) != 3 or not q['why'] or ('fr' in q) == ('note' in q) for p in x['parts'] for q in p['ask']): problems.append(f'examfr {x["id"]}: a line or a question is not complete')
+d = load('repair.json')
+if d:
+    I = [x for g in d['groups'] for x in g['items']]; count('typical mistakes', I, 30); ids(I, 'repair')
+    for x in I:
+        if ['w' in s for s in x['s']] != [True, True, True, False, True, True] or not all(x.get(k) for k in ('title', 'wrong', 'right', 'en', 'why')) or any(s.get('w') == s.get('r', 0) for s in x['s']): problems.append(f'repair {x["id"]}: a sentence is not complete')
 d = load('firstear.json')
 if d:
     count('the first listening questions', d['sets'], 12); ids(d['sets'], 'firstear')
