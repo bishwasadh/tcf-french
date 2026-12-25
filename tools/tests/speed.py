@@ -7,7 +7,7 @@ def ok(n,c,x=''): print('ok  ' if c else 'FAIL',n,x if not c else ''); c or bad.
 full=state(99,path='some',stage2At='2026-12-01',placement={'date':'2026-12-20','listening':200,'reading':200,'writing':5,'speaking':5},settings={'theme':'auto','rate':.9,'newPerDay':10},
   missed={'bonjour':{'fr':'bonjour','en':'hello','n':1,'ok':0,'at':1}},mocks={'A1':{'mockId':M['id'],'date':'2026-12-24','listening':200,'lAns':[0]*39,'reading':300,'rAns':[0]*39,'sDone':True,'sRecs':[None]*3}})
 # screen, steps to get to its sound, what makes the sound
-GO=[('#/zero/z09','card','#hear'),('#/zero/z09','card','#slow'),('#/words','','#hear'),('#/wordlist','','[data-word]'),('#/listening','','#play'),('#/speaking','','#hear'),('#/build/b01','#nx','#hear'),('#/scene/s01','','[data-l]'),('#/challenge','','[data-say]'),
+GO=[('#/zero/z09','card','#hear'),('#/zero/z09','card','#slow'),('#/words','','#hear'),('#/wordlist/housing','','[data-word]'),('#/listening','','#play'),('#/speaking','','#hear'),('#/build/b01','#nx','#hear'),('#/scene/s01','','[data-l]'),('#/challenge','','[data-say]'),
  ('#/answer','','#hear'),('#/dictation','','#hear'),('#/pairs/first','','[data-s]'),('#/pairs/u','','[data-s]'),('#/missed','','#hear'),('#/word/maison','','#hear'),('#/word/maison','','[data-hear]'),('#/story/s01','','[data-l]'),('#/talk/r01','#go','[data-l]'),
  ('#/charts/alphabet','','.ctile'),('#/charts/vowels','','.ctile'),('#/charts/grammar','','.crow'),('#/lesson/g01','#nx','[data-r]'),('#/drill/numbers','','#hear'),('#/drill/sounds','','#hear'),('#/repeat','','#hear'),('#/questions','','#hear'),('#/mockreview/A1/listening','','[data-play]'),('#/timed/s/1','','#hear')]
 LOAD="!document.querySelector('.boot')&&document.querySelector('#view').children.length>0"
@@ -62,7 +62,7 @@ def job(kind):
             p=opened(b,'#/mockstart/A2/listening',st={**slow,'mocks':{'A2':{'mockId':M['id'],'date':'2026-12-25'}}}); p.click('#go'); p.wait_for_function("window.__p.length>0",timeout=9000); e=p.evaluate('__p'); ok('mock test: exam speed, no slider',e[0][1]==1 and p.locator('[data-pace]').count()==0,e); p.context.close()
             p=opened(b,'#/mockstart/A2/speaking',st={**slow,'mocks':{'A2':{'mockId':M['id'],'date':'2026-12-25'}}}); p.click('#go'); p.wait_for_selector('#hear'); p.click('#hear'); p.wait_for_timeout(300); e=p.evaluate('__p'); ok('mock speaking: exam speed, no slider',e and e[0][1]>.85 and p.locator('[data-pace]').count()==0,e); p.context.close()
             for w,h in ((360,640),(1280,800)):
-                for r in ('#/zero/z09','#/feed','#/story/s01','#/tricky','#/wordlist','#/scene/s01','#/mockreview/A1/listening'):
+                for r in ('#/zero/z09','#/feed','#/story/s01','#/tricky','#/wordlist/housing','#/scene/s01','#/mockreview/A1/listening'):
                     p=opened(b,r,'card' if 'zero' in r else '#go' if 'tricky' in r else '',w=w); p.set_viewport_size({'width':w,'height':h}); p.wait_for_timeout(200); x=p.locator('[data-pace]').first.bounding_box(); ok(f'{r} fits {w}',x['width']>=100 and x['x']+x['width']<=w and p.evaluate('document.documentElement.scrollWidth-innerWidth')<=0,x); p.screenshot(path=S+f'speed-{w}-{r.split("/")[1]}.png'); p.context.close()
         b.close()
     return bad
