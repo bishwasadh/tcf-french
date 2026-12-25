@@ -3,8 +3,8 @@ import { boot, state, ROOT } from './kit.mjs';
 import fs from 'node:fs';
 const src = fs.readFileSync(ROOT + '/js/app.js', 'utf8'); const RUN = ['mockrun', 'mockresult', 'mockreview', 'mockscore'];
 const part = src.slice(src.indexOf('const routes = {'), src.indexOf('function route()'));
-const names = [...part.matchAll(/(?:^|[,{])\s*(\w+)\s*:\s*(?:screen|\(\)|id|DR|V2|Z)/gm)].map(m => m[1]).filter(n => !RUN.includes(n));
-const more = 'zero/z20 middle/m01 story/s01 build/b02 scene/s05 ear/z12 lesson/today lesson/g01 drill/gender drill/verbs drill/numbers charts/alphabet charts/vowels pairs/first word/bonjour talk/r01 timed/writing timed/s/3/travel ladder/c01 ladder/c20 theme/travel theme/culture'.split(' ');
+const names = [...part.matchAll(/(?:^|[,{])\s*(\w+)\s*:\s*(?:screen|\(\)|id|n =>|DR|V2|Z)/gm)].map(m => m[1]).filter(n => !RUN.includes(n));
+const more = 'unit/1 unit/2 unit/9 tests long/lr01 long/lr24 write/wr01 write/wr12 ask/a01 zero/z20 middle/m01 story/s01 build/b02 scene/s05 ear/z12 lesson/today lesson/g01 drill/gender drill/verbs drill/numbers charts/alphabet charts/vowels pairs/first word/bonjour talk/r01 timed/writing timed/s/3/travel ladder/c01 ladder/c20 theme/travel theme/culture'.split(' ');
 const S = {
   new: null, some: state(5), half: state(20), course: state(41), full: { v: 1, path: 'some' },
   exam: state(41, { stage2At: '2026-12-20', placement: { date: '2026-12-20', listening: 200, reading: 200, writing: 4, speaking: 4 } }),
@@ -16,7 +16,7 @@ for (const s in S) {
     const e0 = p.errs.length; await p.go('#/' + r); await p.wait(10); const t = p.text(), b = [];
     if (p.errs.length > e0) b.push(p.errs.slice(e0)[0]);
     if (t.length < 15) b.push('empty');
-    if (p.W.document.body.dataset.page === 'today' && !p.$('.roadhome')) b.push('a page without the road uses the layout of the road');
+    if (p.W.document.body.dataset.page === 'today' && !p.$('.home') && r !== 'today') b.push('a page that is not the home screen uses its layout');
     const odd = /.{0,40}(undefined|NaN|\[object|null (min|of)).{0,30}/.exec(t); if (odd) b.push('text: ' + odd[0]);
     for (const a of p.$$('a[href^="#/"]')) { const n = a.getAttribute('href').slice(2).split('/')[0]; if (!known.has(n)) b.push('dead link ' + a.getAttribute('href')); }
     for (const x of p.$$('button,a')) if (!x.textContent.trim() && !x.getAttribute('aria-label')) b.push('no name: ' + x.outerHTML.slice(0, 80));

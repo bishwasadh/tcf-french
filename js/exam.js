@@ -4,6 +4,8 @@
 import { esc, render } from './ui.js';
 import { TARGET } from './scoring.js';
 import { monthThreeGoal } from './v2.js';
+import { stopPic } from './social.js';
+import { picture } from './art.js';
 import { C } from './content.js';
 
 const PARTS = [
@@ -15,7 +17,7 @@ const PARTS = [
 const LISTS = [
   ['Points you can win without more French', [
     'Answer every question. A wrong answer costs nothing.',
-    'Stay inside the number of words in each writing task. Count while you write.',
+    'Write all three texts, and stay inside the number of words. One text that is too short, missing or about something else can put your whole writing part below A1.',
     'Ask your centre which keyboard it has. Some have an English one, some a French Canadian one. Practise typing é, è, ç and à on it before the day.',
     'Missed a recording? Pick an answer and let it go. The next one starts in a moment.',
   ]],
@@ -44,8 +46,8 @@ const samples = () => { const L = sampleLinks(); return L.length ? `<section cla
 
 export function screenExam() {
   const goal = monthThreeGoal() ? 7 : 5;
-  render('The exam', `<section class="lead"><h2>The TCF Canada in plain words</h2><p>Four parts, a little under three hours. Most centres use a computer, a few use paper. You speak with a real person.</p></section>
-    <section class="group"><h3>The four parts</h3><ul class="rows">${PARTS.map(([k, ico, n, t, d, href]) => `<li data-k="${k}"><a class="zrow" href="${href}"><span class="ico">${ico}</span><span class="grow">${n}<span class="small muted sub">${t}. ${d}</span></span></a></li>`).join('')}</ul></section>
+  render('The exam', `<div class="unitcover">${picture(['desk', ['bulb', 200, 128, 1.7]], { foot: true })}</div><section class="lead"><h2>The TCF Canada in plain words</h2><p>Four parts, a little under three hours. Most centres use a computer, a few use paper. You speak with a real person.</p></section>
+    <section class="group"><h3>The four parts</h3><ul class="rows">${PARTS.map(([k, , n, t, d, href]) => `<li data-k="${k}"><a class="zrow" href="${href}">${stopPic({ kind: k })}<span class="grow">${n}<span class="small muted sub">${t}. ${d}</span></span></a></li>`).join('')}</ul></section>
     <section class="group"><h3>The score you need</h3><div class="card"><table class="sc"><thead><tr><th>Part</th><th>NCLC 5</th><th>NCLC 7</th></tr></thead><tbody>${PARTS.map(([k, , n]) => `<tr><td>${n}</td><td>${TARGET[k][5]}</td><td>${TARGET[k][7]}</td></tr>`).join('')}</tbody></table>
       <p class="small muted">Listening and reading go up to 699, writing and speaking up to 20. Your goal in this app is NCLC ${goal} in every part.</p></div></section>
     ${samples()}

@@ -8,6 +8,9 @@ import { pronHtml, speedHtml, barSpeed, wordByWord, wireWords } from './say.js';
 import { ding, hush } from './ding.js';
 import { finishHtml } from './road.js';
 import { icon } from './icons.js';
+import { voiceMsg, fin, stopPic, mark } from './social.js';
+import { layWords } from './motion.js';
+import { stopPicture } from './art.js';
 
 const view = () => $('#view'); const opt = { back: '#/grammar', tab: 'practice' };
 const all = () => C.v2.grammar?.lessons || [];
@@ -28,8 +31,8 @@ export function todaysLesson() {
 export function screenGrammar() {
   const L = all(); if (!L.length) { render('Grammar', '<div class="card muted">Grammar lessons are coming soon.</div>', { back: '#/practice', tab: 'practice' }); return; }
   const t = L.find(x => !state.grammar[x.id]) || todaysLesson(); const G = state.grammar;
-  const row = x => { const g = G[x.id]; return `<li data-k="grammar"><a class="zrow" href="#/lesson/${esc(x.id)}"><span class="znum ${g ? 'ok' : ''}">${g ? '✓' : L.indexOf(x) + 1}</span><span class="grow">${esc(x.title_en)}${g ? `<span class="small muted sub">${g.right} of ${g.of} right</span>` : ''}</span></a></li>`; };
-  render('Grammar', `<section class="now"><p>${G[t.id] ? 'Good to repeat' : 'Next lesson'}</p><h2>${esc(t.title_en)}</h2><a class="btn go" href="#/lesson/${esc(t.id)}">Start, about 6 min</a></section>
+  const row = x => { const g = G[x.id]; return `<li data-k="grammar"><a class="zrow" href="#/lesson/${esc(x.id)}">${stopPic({ kind: 'grammar', id: x.id }, mark(g))}<span class="grow">${L.indexOf(x) + 1}. ${esc(x.title_en)}${g ? `<span class="small muted sub">${g.right} of ${g.of} right</span>` : ''}</span></a></li>`; };
+  render('Grammar', `<section class="now">${stopPic({ kind: 'grammar', id: t.id })}<p>${G[t.id] ? 'Good to repeat' : 'Next lesson'}</p><h2>${esc(t.title_en)}</h2><a class="btn go" href="#/lesson/${esc(t.id)}">Start, about 6 min</a></section>
     ${[...new Set(L.map(x => x.part))].map(p => { const M = L.filter(x => x.part === p); return `<section class="group"><h3>${esc(p)} <span class="small muted">${M.filter(x => G[x.id]).length} of ${M.length}</span></h3><ul class="rows list">${M.map(row).join('')}</ul></section>`; }).join('')}`, { back: '#/practice', tab: 'practice' });
 }
 
@@ -62,7 +65,7 @@ export function screenLesson(id) {
   };
 
   const drawWhy = () => {
-    show(`<section class="guess gwhy"><h2 class="${x.title_en.length > 24 ? 'long' : ''}">${esc(x.title_en)}</h2><p class="muted" lang="fr">${esc(x.title)}</p>
+    show(`<div class="wpic low">${stopPicture({ kind: 'grammar', id: x.id }, { foot: true })}</div><section class="guess gwhy"><h2 class="${x.title_en.length > 24 ? 'long' : ''}">${esc(x.title_en)}</h2><p class="muted" lang="fr">${esc(x.title)}</p>
       <p class="say">${marked(x.explain)}</p>${x.ne ? `<p class="gne">${icon('letters')}<span>${esc(x.ne)}</span></p>` : ''}${WORDS}</section>
       <button class="primary wide startbtn" id="nx">Next</button>`);
     $('#nx').onclick = next;
@@ -94,7 +97,7 @@ export function screenLesson(id) {
 
   const drawPick = s => {
     const ear = s.ear && quizClip(s.ear);
-    show(`<h2 class="zq">${esc(s.q)}</h2>${ear ? `<div class="row hearrow"><button class="primary" id="hear">🔊 Listen again</button><button id="slow">🐢 Slower</button></div>${speedHtml()}` : s.ear ? `<div class="zword" lang="fr">${esc(s.ear)}</div>` : ''}
+    show(`<h2 class="zq">${esc(s.q)}</h2>${ear ? `${voiceMsg()}${speedHtml()}` : s.ear ? `<div class="zword" lang="fr">${esc(s.ear)}</div>` : ''}
       <div class="choices">${s.ch.map((c, k) => `<button class="choice" data-c="${k}" ${s.fr ? 'lang="fr"' : ''}>${esc(c)}</button>`).join('')}</div>`);
     if (ear) { const me = run; $('#hear').onclick = () => { halt(); speak(s.ear, { rate: rate() }); }; $('#slow').onclick = () => { halt(); speak(s.ear, { rate: SLOW }); }; speakQuiz(s.ear, rate(), () => run === me); }
     view().querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
@@ -108,8 +111,8 @@ export function screenLesson(id) {
     const [fr, en] = s.e, W = words(fr), T = shuffle(W), got = [];
     show(`<h2 class="zq">Put it together in French</h2><div class="zen askline">${esc(en)}</div><div class="answerline" id="al" lang="fr"></div>
       <div class="tiles" lang="fr">${T.map((w, k) => `<button data-t="${k}">${esc(w)}</button>`).join('')}</div><div class="navrow"><button id="cl">Clear</button><button class="primary grow" id="ck" disabled>Check</button></div>`);
-    const upd = () => { $('#al').textContent = got.map(k => T[k]).join(' '); view().querySelectorAll('[data-t]').forEach(b => { b.disabled = got.includes(+b.dataset.t); }); $('#ck').disabled = got.length < T.length; };
-    view().querySelectorAll('[data-t]').forEach(b => b.onclick = () => { got.push(+b.dataset.t); upd(); }); $('#cl').onclick = () => { got.length = 0; upd(); };
+    const upd = b => { layWords($('#al'), got.map(k => T[k]), b); view().querySelectorAll('[data-t]').forEach(b => { b.disabled = got.includes(+b.dataset.t); }); $('#ck').disabled = got.length < T.length; };
+    view().querySelectorAll('[data-t]').forEach(b => b.onclick = () => { got.push(+b.dataset.t); upd(b); }); $('#cl').onclick = () => { got.length = 0; upd(); };
     $('#ck').onclick = () => { const ok = got.map(k => T[k]).join(' ') === W.join(' '); view().querySelectorAll('.tiles button,.navrow button').forEach(b => { b.disabled = true; }); result(ok, ok ? 'Correct' : 'The usual way to say it:', line(fr, en), fr); };
   };
 
@@ -118,7 +121,7 @@ export function screenLesson(id) {
     if (s) { ({ why: drawWhy, hear: drawHear, pick: drawPick, order: drawOrder })[s.t](s); return; }
     state.grammar[x.id] = { date: today(), right, of }; dayRec().blocks.grammar = true; bump('grammar'); save();
     const L = all(), nx = L.slice(L.indexOf(x) + 1).find(y => !state.grammar[y.id]);
-    render(x.title_en, `<section class="lead center"><div class="bigicon">🎉</div><h2>Lesson finished</h2><p>${right} of ${of} right on the first try.${right < of - 1 ? ' You can do it again tomorrow.' : ''}</p></section>${finishHtml()}
+    render(x.title_en, `${fin({ stop: { kind: 'grammar', id: x.id }, right, of, title: 'Lesson finished', text: `${right} of ${of} right on the first try.${right < of - 1 ? ' You can do it again tomorrow.' : ''}` })}${finishHtml()}
       ${nx ? `<a class="btn wide" href="#/lesson/${nx.id}" style="margin-top:9px">Next in grammar: ${esc(nx.title_en)}</a>` : ''}`, opt);
   };
   draw();

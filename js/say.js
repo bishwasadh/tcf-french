@@ -4,6 +4,8 @@ import { C } from './content.js';
 import { speak, stop, hasTeachers, listen, srAvailable, isStandalone, isIOS, safariUrl, similarity, norm, setPace, atPace, isSounding, inRow, respeak, lastHeard } from './speech.js';
 import { $, esc } from './ui.js';
 import * as REC from './recorder.js';
+import { sentencePanel } from './feedback.js';
+import { canHear, hearReady } from './hear.js';
 import { lookup, sayText } from './tap.js';
 
 const phon = w => C.v2.phon?.w?.[w] || null;
@@ -48,10 +50,21 @@ document.addEventListener('click', e => {
   const b = e.target.closest?.('[data-step]'); if (b) { const was = paceNow(); setSpeed(was + Number(b.dataset.step)); return hearSpeed(b.parentNode.querySelector('[data-pace]')); }
   const o = e.target.closest?.('[data-voices]'); if (o) { voiceOpen = !voiceOpen; document.querySelectorAll('[data-voices]').forEach(x => { x.setAttribute('aria-expanded', voiceOpen); const t = x.parentNode.nextElementSibling; if (t?.matches('.teacher')) t.hidden = !voiceOpen; }); }
 });
-const tokens = fr => fr.split(/\s+/).map(w => w.replace(/^[«"(]+|[»".,!?:;)]+$/g, '')).filter(w => /\p{L}/u.test(w));
+const tokens = fr => fr.split(/\s+/).map(w => w.replace(/^[«"(]+|[»".,!?:;)…]+$/g, '')).filter(w => /\p{L}/u.test(w));
 const EL = { j: 'zh', n: 'n', d: 'd', l: 'l', qu: 'k', s: 's', m: 'm', t: 't' };   // j'habite = zh + habite
 const wordEn = w => { const m = /^(j|n|d|l|qu|s|m|t)['’](.+)$/.exec(w); return phon(w)?.[0] || (m && phon(m[2]) ? EL[m[1]] + phon(m[2])[0] : null); };
-const byWord = fr => { const p = tokens(fr.toLowerCase()).map(w => { const x = wordEn(w); return x && !x.includes('-') ? x.toLowerCase() : x; }); return p.length && p.every(Boolean) ? p.join(' ') : ''; };
+// Words that sound different next to some other words: tous les jours = too, en plus = plüs, dix minutes = dee, neuf heures = nuhv, les amis = layz. was, next: the words around it; next is empty after a comma.
+// The last letter is heard in front of a vowel, but never before et, ou, onze, oui or an "aspirated" h. The same lists are in tools/phon_join.py.
+const LINK = Object.fromEntries([['z', 'les des aux ces mes tes ses nos vos leurs nous vous ils elles chers deux trois dans sans chez très plus'], ['n', 'un en on mon ton son'], ['t', 'est quand']].flatMap(([c, L]) => L.split(' ').map(w => [w, c])));
+const ALONE = /^(?:(?:et|ou|onze|onzième|oui|huit|huitième|hiérarchie|hasard|haricots?|héros|haut|haute|hauts|hautes|hauteur|hockey|hamburgers?|honte|hors|halls?|halte|hausse|haine|harcèlement|homards?|housse|huées?|hublot|hibou|hâte)$|handicap|hollandais|hongrois|y(?!eux$|vette$|ves$)\p{L})/u;
+const APART = /^(?:(?:nous|vous|ils|elles|un|on) (?:à|au|aux|en)|(?:ils|elles) aussi|plus (?:à|au|aux|il|elle|on|un|une))$/;
+const linked = (w, next) => /^[aeiouyhàâéèêëîïôûœ]/.test(next) && !ALONE.test(next) && !APART.test(`${w} ${next}`);
+const beside = (w, was, next) => (w === 'tous' && /^(les|ces|mes|tes|ses|nos|vos|leurs)$/.test(next) ? 'too' : w === 'plus' && was === 'en' ? 'plüs' : /^(dix-)?neuf$/.test(w) && /^(heures|ans)$/.test(next) ? (w === 'neuf' ? 'nuhv' : 'deez-NUHV')
+  : (w === 'six' || w === 'dix') && linked(w, next) ? (w === 'six' ? 'seez' : 'deez') : (w === 'six' || w === 'dix') && /^[bcdfgjklmnpqrstvwxz]/.test(next) ? (w === 'six' ? 'see' : 'dee') : '');
+const byWord = fr => {
+  const raw = fr.toLowerCase().split(/\s+/).filter(w => /\p{L}/u.test(w)); const p = tokens(fr.toLowerCase()).map((w, i, T) => { const next = raw[i].endsWith(w) ? T[i + 1] || '' : ''; const x = beside(w, T[i - 1], next) || wordEn(w); return x && (x.includes('-') ? x : x.toLowerCase()) + (LINK[w] && !(w === 'plus' && T[i - 1] === 'en') && linked(w, next) ? LINK[w] : ''); });
+  return p.length && p.every(Boolean) ? p.join(' ') : '';
+};
 export function wordByWord(fr) {
   const t = tokens(fr); if (t.length < 2) return '';
   return `<details class="wbw"><summary>Word by word</summary><div>${t.map(w => { const L = lookup(w); return `<button data-w="${esc(w)}"><b lang="fr">${esc(w)}</b><span>${esc((L.en || '').split(/[,(;]/)[0].trim() || '–')}</span></button>`; }).join('')}</div></details>`;
@@ -65,24 +78,28 @@ export function understood(heard, it) {
   return heard.some(h => similarity(h, t) >= .8 || soundOf(h) === soundOf(t) || (it.en && norm(h) === norm(it.en.split('(')[0])));
 }
 
-// The panel: record yourself, play yourself next to the model, or see what the phone hears. No score.
+// The panel: record yourself, play yourself next to the model, and see which words were clear (js/feedback.js). No score.
+// Without the speech checker on the device, the browser's own recognition can say what it hears, where the browser has one.
 export function speakPanel(box, it, { slow = .8 } = {}) {
-  let rec = null, url = null, busy = '', msg = '', timer; const model = () => speak(it.say || sayText(it.fr), { rate: slow });
+  let rec = null, url = null, blob = null, own = false, busy = '', msg = '', timer; const model = () => speak(it.say || sayText(it.fr), { rate: slow });
   const me = () => new Promise(r => { const a = atPace(new Audio(url)); a.onended = r; a.onerror = r; a.play().catch(r); });
   const micNote = isIOS && isStandalone ? ` <a href="${esc(safariUrl())}">Open in Safari</a> to use the microphone.` : '';
+  box.innerHTML = '<div></div><div></div>'; const [ctl, chk] = box.children, can = canHear && !it.say && /\p{L}{2}/u.test(it.fr);
+  const check = () => sentencePanel(chk, { blob, target: sayText(it.fr) });
   const draw = () => {
     if (!box.isConnected) return;
-    box.innerHTML = `<div class="sayit">${REC.canRecord ? `<button id="sRec" class="${rec ? 'live' : ''}">${rec ? '■ Stop' : `🎤 ${url ? 'Record again' : 'Record me'}`}</button>` : ''}
-      ${srAvailable && !it.say ? `<button id="sHear" ${rec || busy ? 'disabled' : ''}>${busy === 'hear' ? 'Listening…' : '👂 What does it hear?'}</button>` : ''}
-      ${url && !rec ? `<button id="sMe">▶ Me</button><button id="sBoth">▶ Me, then the model</button>` : ''}</div>
+    ctl.innerHTML = `<div class="sayit">${REC.canRecord ? `<button id="sRec" class="${rec ? 'live' : ''}">${rec ? '■ Stop' : `🎤 ${url ? 'Record again' : 'Record me'}`}</button>` : ''}
+      ${srAvailable && !it.say && !own ? `<button id="sHear" ${rec || busy ? 'disabled' : ''}>${busy === 'hear' ? 'Listening…' : '👂 What does it hear?'}</button>` : ''}
+      ${url && !rec ? `<button id="sMe">▶ Me</button><button id="sBoth">▶ Me, then the model</button>${can && !own ? '<button id="sWhich">👂 Which words were clear?</button>' : ''}` : ''}</div>
       ${msg ? `<div class="saymsg" role="status">${msg}</div>` : ''}${!REC.canRecord && !srAvailable ? `<p class="small muted">This browser can't use the microphone here.${micNote} You can still say it out loud.</p>` : ''}`;
     const on = (id, f) => { const b = box.querySelector(id); if (b) b.onclick = f; };
     on('#sRec', async () => {
-      if (rec) { clearTimeout(timer); const r = await rec.stop(); rec = null; if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(r.blob); msg = ''; draw(); await me(); await model(); return; }
-      stop(); msg = '';
+      if (rec) { clearTimeout(timer); const r = await rec.stop(); rec = null; if (url) URL.revokeObjectURL(url); blob = r.blob; url = URL.createObjectURL(blob); msg = ''; draw(); if (can && own) check(); await me(); await model(); return; }
+      stop(); msg = ''; chk.innerHTML = '';
       try { rec = await REC.start(); timer = setTimeout(() => box.querySelector('#sRec')?.click(), 7000); } catch (e) { msg = (e.name === 'NotAllowedError' ? 'The microphone is blocked for this site.' : 'The microphone did not start.') + micNote; rec = null; }
       draw();
     });
+    on('#sWhich', async () => { stop(); own = true; draw(); await check(); own = await hearReady(); draw(); });
     on('#sMe', () => { stop(); me(); });
     on('#sBoth', async () => { stop(); await me(); await model(); });
     on('#sHear', async () => {
@@ -92,6 +109,6 @@ export function speakPanel(box, it, { slow = .8 } = {}) {
       busy = ''; draw();
     });
   };
-  draw();
+  draw(); if (can) hearReady().then(r => { if (r) { own = true; if (!rec && !busy) draw(); } });
   return () => { clearTimeout(timer); if (rec) rec.stop().catch(() => { }); if (url) URL.revokeObjectURL(url); };
 }

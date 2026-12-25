@@ -4,7 +4,9 @@ import re
 FAKE="""(()=>{window.__play=[];HTMLMediaElement.prototype.play=function(){const s=this.src;__play.push(s.replace(/^.*\\//,''));setTimeout(()=>{if(this.src===s&&!this.__p)this.onended&&this.onended()},30);this.__p=false;return Promise.resolve()};HTMLMediaElement.prototype.pause=function(){}})()"""
 bad=[]
 def ok(n,v,more=''): print('ok ' if v else 'BAD',n,more); v or bad.append(n)
-H=json.load(open(ROOT+'/data/v2/human.json')); LL=json.load(open(ROOT+'/data/v2/lingualibre.json'))['audio']
+H=json.load(open(ROOT+'/data/v2/human.json')); VO=json.load(open(ROOT+'/data/v2/voices.json')); SKIP=re.findall(r"'([0-9a-f]{10})'",open(ROOT+'/js/charts.js',encoding='utf-8').read())
+def want(w,k,x): f=VO[w]['files'].get('~~'+k); return f if f and f[:10] not in SKIP else x+'.mp3'
+LL=json.load(open(ROOT+'/data/v2/lingualibre.json'))['audio']
 for f in 'wm':
     for t,n in H[f]['files'].items(): os.path.getsize(f"{ROOT}/{H[f]['dir']}{n}")>2000 or bad.append(n)
 with sync_playwright() as pw:
@@ -41,7 +43,7 @@ with sync_playwright() as pw:
     for w in 'wm':
         p.evaluate("w=>document.querySelector(`[data-teacher=${w}]`).click()",w); got=[]
         for i in range(17): p.evaluate('__play.length=0'); p.locator('.ctile').nth(i).click(); p.wait_for_timeout(500 if i==1 else 60); got.append(p.evaluate('__play'))
-        ok('vowels: a tap says the sound alone, '+w,got==[[x+'.mp3'] for x in ['a','v-e1','v-e2','v-e2','e','i','o','u','v-ou','o','v-e2','v-eu','v-oi','v-an','v-on','v-in','w43']],str(got))
+        ok('vowels: a tap says the sound alone, '+w,got==[[want(w,k,x)] for k,x in zip(['a','é','è','è','e','i','o','u','ou','o','è','eu','oi','an','on','hein','un'],['a','v-e1','v-e2','v-e2','e','i','o','u','v-ou','o','v-e2','v-eu','v-oi','v-an','v-on','v-in','w43'])],str(got))
     p.locator('.ctile').nth(1).click(); p.evaluate('__play.length=0'); p.click('[data-word="1"]'); ok('the second button says the word',p.evaluate('__play')==[H['w']['files']['une école']])
     p.goto(U+'#/charts/grammar'); p.wait_for_timeout(500); p.screenshot(path=S+'charts-grammar.png',full_page=True)
     p.click('[data-play=a]'); p.wait_for_timeout(1000); ok("l'eau is marked as computer voice",p.locator('[data-t=a] .comp').count()==1); ok('row lit',p.locator('.crow.on').count()==1); p.screenshot(path=S+'charts-row.png'); p.click('[data-play=a]')

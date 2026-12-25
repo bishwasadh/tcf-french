@@ -1,0 +1,45 @@
+// Small UI helpers shared by app.js and the Version 2 screens.
+import { animateRender, moveTab } from './motion.js';
+import { pageCover } from './art.js';
+export const $ = s => document.querySelector(s);
+export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let cleanup = [];
+export const onLeave = fn => cleanup.push(fn);
+export function runCleanup() { cleanup.forEach(fn => { try { fn(); } catch { } }); cleanup = []; }
+
+export function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 2600); }
+export async function copy(text, msg = 'Copied. Paste it into your Claude chat.') {
+  try { await navigator.clipboard.writeText(text); toast(msg); }
+  catch { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast('Copied.'); }
+}
+// Screens where one lesson or talk fills the phone: the tab bar is hidden (see body.focus in look.css).
+const FOCUS = /^#\/(mockrun|(zero|middle|story|ladder|theme|long|write|ask|talk|timed|build|lesson|scene|ear|pairs|firsttext|dictation|mockstart)\/.|(answer|missed|repeat|tricky)\b)/;
+// The addresses with their own place in the tabs. Path, Library and Feed stand side by side under Practice.
+export const ROOTS = { '#/today': 'today', '#/practice': 'today', '#/feed': 'today', '#/tests': 'tests', '#/progress': 'progress', '#/settings': 'settings' };
+const EXAM = /^#\/(mock\w*|timed|quicktest|exam|placement|listening|reading|writing|write|questions|speaking|record|talk|theme|long|mistakes|fix)\b/;      // opened directly, these belong to Tests
+let here = '', from = '', small = false, root = '';       // the screen now, the one before it, whether the one now is a full-screen lesson, and the last main page
+export function render(title, html, { back = null, tab = null } = {}) {
+  document.querySelector('.fbar')?.remove(); document.body.classList.remove('hasbar');
+  $('#title').textContent = title;
+  const now = location.hash || '#/today', main = !back && ROOTS[now]; if (main) root = now;
+  const b = $('#backBtn'); b.hidden = !back; const focus = FOCUS.test(location.hash) || (location.hash === '#/quicktest' && document.body.dataset.mode === 'exam');
+  if (now !== here) { if (!small) from = here; here = now; small = focus; }
+  // Back: to the main page or the part you came from, otherwise to the list the screen belongs to.
+  const up = back && ROOTS[back] ? root || (EXAM.test(now) ? '#/tests' : back) : back, to = back && (ROOTS[from] || from.startsWith('#/unit/')) ? from : up;
+  b.onclick = () => { location.hash = to; };
+  document.body.classList.toggle('focus', focus); document.body.classList.toggle('sub', !!back); document.body.dataset.page = main ? now.slice(2) : back ? '' : tab || '';
+  const subs = $('#subs'); if (subs) subs.hidden = !(main && ROOTS[now] === 'today');
+  const pic = back && !focus && /^\s*<section class="lead">/.test(html) && pageCover(now); $('#view').innerHTML = pic ? `<div class="unitcover list">${pic}</div>${html}` : html;
+  const lit = main || ROOTS[root] || (EXAM.test(now) ? 'tests' : tab === 'settings' ? 'settings' : 'today');
+  document.querySelectorAll('.tabs a').forEach(a => { const on = a.dataset.tab === lit; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  subs?.querySelectorAll('a').forEach(a => { const on = a.getAttribute('href') === now; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  window.scrollTo(0, 0);
+  moveTab(); animateRender($('#view'), { back: to || null });
+}
+export const fmtTime = s => { s = Math.max(0, Math.round(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+export const wc = t => (t.trim().match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu) || []).length;
+export const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+export const pick = a => a[Math.floor(Math.random() * a.length)];
+// French text the learner can tap for a meaning (see tap.js).
+export const fr = (s, tag = 'span', cls = '') => `<${tag} lang="fr" class="tapfr ${cls}">${esc(s)}</${tag}>`;
+export const block = (href, ico, name, sub, k = '') => `<a class="block" ${k ? `data-k="${k}"` : ''} href="${href}"><span class="ico">${ico}</span><span class="grow"><b>${esc(name)}</b><span class="small muted">${sub}</span></span>›</a>`;

@@ -35,7 +35,7 @@ with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path='/usr/bin/google-chrome');get=lambda p:json.loads(p.evaluate("localStorage['%s']"%KEY))
     quick=lambda x:(x.emulate_media(reduced_motion='reduce'),x)[1]
     p=quick(page(b,state(41,grammar={'g01':{'date':'2026-12-20','right':3,'of':3}},settings={'teacher':'device'}),ms=5));p.goto(U+'#/grammar');p.wait_for_selector('.now');p.screenshot(path=S+'g_list.png');fits(p,'list')
-    need(p.locator('.zrow').count()==len(G),'list is not complete');need(p.locator('.znum.ok').count()==1,'old progress lost')
+    need(p.locator('.zrow').count()==len(G),'list is not complete');need(p.locator('.thumb.ok').count()==1,'old progress lost')
     MINE=G[N-1::OF]
     for l in MINE:play(p,l,shots=l['id'] in('g63','g14','g87'))
     s=get(p)['grammar'];need(len(s)==len({'g01',*(l['id'] for l in MINE)}),'not all saved');need(all(v['right']==v['of'] for v in s.values()),'score: '+str([k for k,v in s.items() if v['right']!=v['of']]))

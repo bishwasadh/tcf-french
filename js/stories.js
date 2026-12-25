@@ -8,6 +8,8 @@ import { speedHtml } from './say.js';
 import { ding, hush } from './ding.js';
 import { playAll, playOne, marker, middleDone, middleLessons } from './middle.js';
 
+import { stopPic, mark, fin } from './social.js';
+import { stopPicture } from './art.js';
 export const chapters = () => C.v2.stories?.chapters || [];
 export const chaptersDone = () => chapters().filter(c => state.zero[c.id]).length;
 export const nextChapter = () => chapters().find(c => !state.zero[c.id]) || null;
@@ -21,16 +23,16 @@ export function screenStories(id) {
   const L = chapters(), c = L.find(x => x.id === id), S = C.v2.stories;
   if (!c) {
     const nx = nextChapter();
-    render('Stories', `<section class="lead"><h2 lang="fr">${esc(S?.title || '')}</h2><p>${esc(S?.title_en || '')}. A story in ${L.length} short chapters, about a newcomer in Montréal. The French gets a little harder as you go.</p>
+    render('Stories', `<div class="unitcover">${stopPicture({ kind: 'story', id: (nx || L[0]).id }, { foot: true })}</div><section class="lead"><h2 lang="fr">${esc(S?.title || '')}</h2><p>${esc(S?.title_en || '')}. A story in ${L.length} short chapters, about a newcomer in Montréal. The French gets a little harder as you go.</p>
       ${nx ? `<a class="btn primary wide startbtn" href="#/story/${nx.id}">${nx === L[0] ? 'Start the story' : 'Next chapter'}</a>` : ''}</section>
-      <section class="line-map u2"><ol>${L.map((x, k) => `<li class="${state.zero[x.id] ? 'ok' : x === nx ? 'nx' : ''}"><a href="#/story/${x.id}"><span class="stn"></span><span class="grow"><b lang="fr">${k + 1}. ${esc(x.title)}</b><span class="small muted sub">${esc(x.title_en)}</span></span></a></li>`).join('')}</ol></section>
+      <section class="line-map u2"><ol>${L.map((x, k) => `<li class="${state.zero[x.id] ? 'ok' : x === nx ? 'nx' : ''}"><a href="#/story/${x.id}">${stopPic({ kind: 'story', id: x.id }, mark(state.zero[x.id]))}<span class="grow"><b lang="fr">${k + 1}. ${esc(x.title)}</b><span class="small muted sub">${esc(x.title_en)}</span></span></a></li>`).join('')}</ol></section>
       <p class="small muted">Written for this app. No French teacher has checked it yet.</p>`, { back: '#/practice', tab: 'practice' });
     return;
   }
   const no = L.indexOf(c) + 1, opt = { back: '#/story', tab: 'practice' }, name = `Chapter ${no}`; let en = false, hide = false;
   onLeave(() => { hush(); stop(); }); preloadLines(c);
   const read = () => {
-    render(name, `<h2 class="zq" lang="fr">${esc(c.title)}</h2><p class="muted">${hide ? 'Just listen. The words come back when you want them.' : 'Read, listen, or both. Tap a sentence to hear it slowly.'}</p>
+    render(name, `<div class="wpic low">${stopPicture({ kind: 'story', id: c.id }, { foot: true })}</div><h2 class="zq" lang="fr">${esc(c.title)}</h2><p class="muted">${hide ? 'Just listen. The words come back when you want them.' : 'Read, listen, or both. Tap a sentence to hear it slowly.'}</p>
       ${c.words.length && !hide ? `<p class="small storywords">${c.words.map(([f, e]) => `<span><b lang="fr">${esc(f)}</b> ${esc(e)}</span>`).join('')}</p>` : ''}${speedHtml({ stick: true })}${hide ? '<div class="center bigicon">🎧</div>' : prose(c, en)}
       <div class="row"><button id="play">🔊 Listen to it all</button><button id="en">${en ? 'Hide' : 'Show'} English</button><button id="hd">${hide ? 'Show the text' : 'Hide the text'}</button></div>
       <button class="primary wide startbtn" id="nx">Next</button>`, opt);
@@ -49,8 +51,8 @@ export function screenStories(id) {
   };
   const end = right => {
     hush(); state.zero[c.id] = { date: today(), right, of: c.quiz.length }; dayRec(); bump('story'); save(); const n = L[no];
-    render(name, `<section class="lead center"><div class="bigicon">🎉</div><h2>${n ? `Chapter ${no} of ${L.length} done` : 'You read a whole story in French'}</h2><p>${right} of ${c.quiz.length} questions right.</p></section>
-      <div class="ends"><a class="btn wide primary startbtn" href="#/today">Back to the road</a>${n ? `<a class="btn wide" href="#/story/${n.id}">Next chapter: <span lang="fr">${esc(n.title)}</span></a>` : ''}</div>`, opt);
+    render(name, `${fin({ stop: { kind: 'story', id: c.id }, right, of: c.quiz.length, title: n ? `Chapter ${no} of ${L.length} done` : 'You read a whole story in French', text: `${right} of ${c.quiz.length} questions right.` })}
+      <div class="ends"><a class="btn wide primary startbtn" href="#/today">Back to your path</a>${n ? `<a class="btn wide" href="#/story/${n.id}">Next chapter: <span lang="fr">${esc(n.title)}</span></a>` : ''}</div>`, opt);
   };
   read();
 }

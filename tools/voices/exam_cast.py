@@ -15,6 +15,11 @@ def items():
     for n, l in enumerate(json.load(open(os.path.join(R, 'data/v2/middle.json'), encoding='utf-8'))['lessons']):
         yield l['talk']; yield {**l['text'], 'lines': [['wm'[n % 2].upper(), t] for _, t in l['text']['lines']]}
         for v in 'WM': yield {'id': f"{l['id']}-{v.lower()}", 'lvl': 'A1', 'lines': [[v, re.sub(r'\(.*?\)', '', i['fr']).strip()] for i in l['items']]}
+    # exam word cards, "Listening, step by step" and "Words by theme": every line in both voices, for speak()
+    J = lambda f: json.load(open(os.path.join(R, 'data/v2', f), encoding='utf-8')); clean = lambda t: re.sub(r'\s+', ' ', t.replace('…', '')).strip()
+    X = [('xw', [x['fr'] for x in J('exam-words.json')['words']]), ('th', [x for t in J('themes.json')['themes'] for x, _ in t['need'] + t['good'] + t['but'] + t['talk']]), ('la', [x for c in J('ladder.json')['climbs'] for x, _ in c['words']]), ('tq', [x for t in J('themes.json')['themes'] for x, _ in t['ask']])]
+    for i, T in X:
+        for v in 'WM': yield {'id': f'{i}-{v.lower()}', 'lvl': 'A1', 'lines': [[v, clean(t)] for t in dict.fromkeys(T)]}
 def first(x):
     if x['id'] in FIRST_MAN: return 'm'
     if x['id'] in FIRST_WOMAN: return 'w'

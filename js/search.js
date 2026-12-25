@@ -1,27 +1,29 @@
 // The search button: finds pages, lessons and words from one box, and the dictionary (French, English, Nepali).
 // #/search = everything, #/dictionary = words only, #/word/<french> = one word. Works offline.
 // The word list (data/v2/dict.json, made by tools/build_dict.py) is loaded the first time it is needed, so the app still opens fast.
+import { pageThumb, stopThumb } from './art.js';
 import { state, save, today } from './store.js';
 import { C } from './content.js';
 import { speak, stop } from './speech.js';
 import { $, esc, render, toast, onLeave } from './ui.js';
 import { lookup, sayText, recording, playRecording } from './tap.js';
 import { pronHtml, speedHtml, wordByWord, wireWords } from './say.js';
-import { lessonDone } from './learn.js';
 import { zeroLessons } from './path.js';
 import { middleLessons } from './middle.js';
 
 // ---------- What can be found ----------
 // name, extra words people may type (English, French, Nepali), address, icon, colour. New page in the app? Add a line.
 const PAGES = [
-  ['Path', 'home today road plan start daily next lesson aaja आज', '#/today', '📍', 'extra'],
+  ['Path', 'home today practice road plan start daily next lesson aaja आज', '#/today', '📍', 'extra'],
+  ['Tests', 'exam tcf canada mock test short timed level practice for each part परीक्षा', '#/tests', '📝', 'mock'],
   ['Feed', 'scroll videos quebec words', '#/feed', '📻', 'extra'],
   ['Library', 'practice extra look up', '#/practice', '📖', 'extra'],
   ['Dictionary', 'word meaning translate nepali french english sabdakosh शब्दकोश', '#/dictionary', '📖', 'words'],
-  ['The whole road', 'beginner course lessons alphabet letters sounds zero start sikai पाठ वर्णमाला', '#/zero', '🔤', 'grammar'],
+  ['The whole path', 'road beginner course lessons alphabet letters sounds zero start sikai पाठ वर्णमाला', '#/zero', '🔤', 'grammar'],
   ['Everyday lessons', 'middle lessons after the beginner course a2 b1 daily life work home shopping doctor apartment job quebec conversation reading', '#/middle', '🏙️', 'grammar'],
   ['Ask and get answers', 'talk conversation dialogue speaking task 2 two way role play question answer kurakani कुराकानी', '#/talk', '💬', 'speaking'],
   ['Stories', 'story read listen book chapters carnet rouge histoire lire katha कथा', '#/story', '📕', 'reading'],
+  ['Long texts', 'reading long article essay opinion exam b1 b2 c1 c2 proof traps comprehension ecrite lire texte padhnu पढ्नु', '#/long', '📝', 'reading'],
   ['Charts', 'tap hear table picture alphabet vowels grammar तालिका चार्ट', '#/charts', '🔤', 'grammar'],
   ['Alphabet chart', 'letters abc a to z names spell pronunciation real person varnamala वर्णमाला अक्षर उच्चारण', '#/charts/alphabet', '🔤', 'grammar'],
   ['Vowel chart', 'vowels sounds a é è e i o u ou eau oi an on in un nose swar स्वर उच्चारण', '#/charts/vowels', '🔊', 'listening'],
@@ -48,6 +50,7 @@ const PAGES = [
   ['Words by theme', 'vocabulary themes speaking task 3 opinion long talk words travel family work housing health food sport technology environment school shopping canada culture बोल्ने शब्द परीक्षा', '#/theme', '🃏', 'speaking'],
   ['Speaking phrases', 'exam useful sentences opinion', '#/speaking', '💬', 'speaking'],
   ['Writing', 'exam tcf task text correction लेख्ने परीक्षा', '#/writing', '✍️', 'writing'],
+  ['Write step by step', 'exam tcf writing task 1 2 3 guided plan phrases how to start message article two opinions documents example examiners लेख्ने परीक्षा', '#/write', '✍️', 'writing'],
   ['Short timed test', 'exam quick test 15 minutes परीक्षा', '#/quicktest', '🎯', 'mock'],
   ['Full mock test', 'exam tcf canada score nclc clb परीक्षा', '#/mock', '📝', 'mock'],
   ['Timed writing and speaking', 'exam tcf task clock timer practice लेख्ने बोल्ने परीक्षा', '#/timed', '⏱', 'writing'],
@@ -60,8 +63,8 @@ const PAGES = [
   ['Shadowing', 'speak along clip repeat', '#/shadow', '🗣️', 'speaking'],
   ['Progress', 'score level chart streak results nclc प्रगति', '#/progress', '⭐', 'extra'],
   ['From zero to the exam', 'how long road plan months', '#/road', '📍', 'extra'],
-  ['Me', 'more account progress settings', '#/settings', '💡', 'extra'],
-  ['Settings', 'voice right wrong sounds ding woman man speed theme light dark english help account sync backup sign in reset update version', '#/settings', '💡', 'extra'],
+  ['Profile', 'me more account progress settings name email', '#/settings', '💡', 'extra'],
+  ['Settings', 'voice right wrong sounds ding woman man speed theme light dark evening day english help account sync backup sign in reset update version', '#/settings', '💡', 'extra'],
   ['Credits', 'licence sources voices', '#/credits', '📋', 'extra'],
 ];
 const no = id => zeroLessons().findIndex(l => l.id === id) + 1;
@@ -77,6 +80,8 @@ function appItems() {
   (C.v2.scenes?.scenes || []).forEach(s => add(s.title, s.where + ' ' + s.lines.map(l => `${l.fr} ${l.en}`).join(' '), '#/scene/' + s.id, '💬', 'listening', 'Scene', s.after));
   (C.v2.ladder?.climbs || []).forEach(c => add(c.title, c.fr + ' ' + c.words.map(w => w.join(' ')).join(' '), '#/ladder/' + c.id, '🎧', 'listening', 'Listening, step by step', c.after));
   (C.v2.themes?.themes || []).forEach(t => add('Words: ' + t.title, t.fr + ' ' + [...t.need, ...t.good, ...t.but].map(w => w.join(' ')).join(' '), '#/theme/' + t.id, '🃏', 'speaking', 'Words by theme'));
+  (C.v2.long?.texts || []).forEach(t => add(t.title_en, `${t.title} ${t.theme} ` + t.words.map(w => w.join(' ')).join(' '), '#/long/' + t.id, '📝', 'reading', `Long text, ${t.lvl}`));
+  (C.v2.write?.guides || []).forEach(g => add('Write: ' + g.title_en, g.title + ' ' + g.words.map(w => w.join(' ')).join(' '), '#/write/' + g.id, '✍️', 'writing', `Step by step, writing task ${g.task[1]}`));
   (C.v2.ask?.sets || []).forEach(s => add(s.title, s.q.map(q => `${q.fr} ${q.en} ${q.sit}`).join(' '), '#/ask/' + s.id, '🎤', 'speaking', 'Ask out loud', s.after));
   (C.v2['question-bank']?.topics || []).forEach(t => add(t.en, t.topic, `#/questions/${t.id}/task2`, '🗣️', 'speaking', 'Speaking questions'));
   (C.v2['first-texts']?.texts || []).forEach(t => add(t.title, t.en, '#/firsttext/' + t.id, '📝', 'writing', 'Your first texts', t.after));
@@ -152,9 +157,8 @@ const remember = q => { q = q.trim(); if (q.length < 2) return; try { localStora
 let typed = '', cameFrom = '#/today', scrollY0 = 0, inside = false;
 const TYPES = { m: 'masculine, le', f: 'feminine, la', mf: 'le or la', v: 'verb', adj: 'describing word', adv: 'adverb', prep: 'small linking word', conj: 'linking word', intj: 'exclamation', pron: 'pronoun' };
 const wordRow = ({ w, why }) => `<li class="wrow"><a href="#/word/${encodeURIComponent(w.fr)}"><span class="wfr" lang="fr">${esc(w.fr)}</span>${w.qc ? '<span class="qc">Quebec</span>' : ''}<span class="wen">${esc(w.en)}</span>${w.ne ? `<span class="wne" lang="ne">${esc(w.ne)}</span>` : ''}${why ? `<span class="small muted">${esc(why)}</span>` : ''}</a><button class="ghost" data-hear="${esc(w.fr)}" aria-label="Listen to ${esc(w.fr)}">🔊</button></li>`;
-const appRow = x => { const shut = x.after && !lessonDone(x.after);
-  const inner = `<span class="ico">${shut ? '🔒' : x.ico}</span><span class="grow">${esc(x.name)}${x.sub || shut ? `<span class="small muted sub">${esc(x.sub)}${shut ? `, opens after lesson ${no(x.after)}` : ''}</span>` : ''}</span>`;
-  return `<li data-k="${x.k}">${shut ? `<div class="zrow off">${inner}</div>` : `<a class="zrow" href="${x.href}">${inner}</a>`}</li>`; };
+const appRow = x => { const pic = pageThumb(x.href.replace(/\/$/, '')) || (x.stop ? stopThumb(x.stop) : '');
+  return `<li data-k="${x.k}"><a class="zrow" href="${x.href}">${pic ? `<span class="thumb">${pic}</span>` : `<span class="ico">${x.ico}</span>`}<span class="grow">${esc(x.name)}${x.sub ? `<span class="small muted sub">${esc(x.sub)}</span>` : ''}</span></a></li>`; };
 const say = (t, r) => { stop(); const clean = sayText(t); return speak(clean, { rate: r || Math.min(state.settings.rate, .85) }); };
 
 // iPhones only open the keyboard when a box gets the focus during the tap itself. This box takes it until the real one is there.

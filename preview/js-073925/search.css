@@ -1,0 +1,23 @@
+/* Search button, search screen and dictionary (js/search.js). Colours come from look.css. */
+.find{flex:none;width:44px;height:44px;margin:0 -10px 0 auto;display:grid;place-items:center;border-radius:50%;background:none;color:var(--text);transition:transform .34s var(--spring)}
+.find svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.find:active{transform:scale(.86)}
+.streak:not(:empty):not([hidden])+.find{margin-left:4px}
+body.focus .find,body[data-mode=exam] .find,body.finding .find{display:none}
+.fakebox{position:fixed;top:0;left:0;width:1px;height:1px;min-height:0!important;padding:0;border:0;opacity:0;font-size:16px;pointer-events:none}
+.sbox{position:sticky;z-index:4;top:calc(56px + env(safe-area-inset-top));display:flex;align-items:center;gap:4px;margin:4px 0 22px;padding:0 6px 0 14px;border-radius:12px;background:var(--chip);border:0;transition:box-shadow var(--mid)}
+.sbox:focus-within{box-shadow:0 0 0 2px var(--brand)}
+.sbox .sico{display:grid;color:var(--muted)}
+.sbox input[type=search]{flex:1;min-width:0;min-height:52px;margin:0;padding:0 8px;border:0;outline:0;box-shadow:none!important;background:none;color:var(--text);font:inherit;font-size:1.1rem;-webkit-appearance:none;appearance:none}
+.sbox input::placeholder{color:var(--muted);opacity:1}
+.sbox input::-webkit-search-cancel-button{display:none}
+.sbox .ghost{min-width:44px;min-height:44px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px} .chips button{min-height:46px;padding:8px 16px;border-radius:12px;font-weight:600}
+.wrow{display:flex;align-items:center;gap:6px} .wrow a{flex:1;min-width:0;display:block;padding:12px 0;color:var(--text);text-decoration:none;overflow-wrap:break-word}
+.wrow a>span{display:block} .wrow .wfr{display:inline-block;font-family:var(--head);font-weight:600;font-size:1.2rem;line-height:1.2} .wrow .wne,.wrow .wen{line-height:1.4} .wrow .wne{color:var(--c-grammar)}
+.wrow a>.qc{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:6px;background:var(--chip);color:var(--muted);font-size:.8rem;font-weight:600;vertical-align:3px}
+.wrow button,.srow button{flex:none;width:48px;height:48px;min-height:48px;padding:0}
+.rows.list .zrow.off{opacity:.65}
+.wordcard .mean{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:baseline;margin-top:16px} .wordcard .mean .zen{margin:0;font-size:1.3rem;line-height:1.35;min-width:0;overflow-wrap:break-word} .wordcard .lang{color:var(--muted);font-size:.95rem}
+.wordcard+.startbtn{margin-top:14px}
+.srow{display:flex;align-items:center;gap:8px;padding:8px 0} .srow>span{min-width:0} .srow>span>span{display:block}

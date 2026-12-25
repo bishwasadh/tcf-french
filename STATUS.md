@@ -2,6 +2,115 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.31.0 (2026-12-25): listening with people, reading texts that look real
+- **Listening questions show who speaks** (`js/onair.js`, also in "Listening, step by step"): a woman and a man with the letters A and B, or a radio for an announcement. Whoever speaks moves their mouth and their circle opens up, and each sentence has its own bar that fills while it plays. One round button plays and stops; back, again and on are still there. The mock tests stay plain and still, like the exam.
+- Who is the woman and who is the man comes from `js/cast.js`, made by `python3 tools/build_cast.py` out of `tools/voices/exam_cast.py`. Project: please run it again if you change who speaks (`--check` compares).
+- **Reading texts look like what they are** (`js/papers.js`): an email, a text message, a note on the fridge, a menu, a poster, a road sign, a timetable, a label, a newspaper page and so on, 19 kinds, with a small picture that fits the subject. Every word stays the same and can still be tapped. A new kind of text only needs a line in `KIND`.
+- Practice pages are shorter: the recording or the text comes first, the tip stands under the answers, and the kind of question has a short name ("Details" instead of "Missed a detail").
+- Choosing an answer no longer jumps to the top of the page, and pressing "again" while a sentence plays no longer shows the wrong button.
+- The line about computer keys under a word card was cut in half; big letters on a picture no longer sink into the snow on small phones.
+- Test: `tools/tests/fast/practice.mjs` compares all 224 reading texts with the data word by word, checks the people of all 336 recordings, and plays, stops and answers.
+- The four numbers on Progress have colour and a picture.
+- For the test copy: `phones-*.html?go=/today,/feed&sizes=375x667` shows pages side by side in phone sizes, `kinds-*.html` every kind of text.
+
+## v5.30.0 (2026-12-25): write it step by step
+- "Write step by step" (`js/write.js`, `#/write`, on the Writing page): 12 guided texts, four for each writing task of the exam. The task with a list of what the reader must find, six phrases, five short questions with the reason, the plan in the right order, then your own text one small part at a time: what to write, the start of a sentence to tap, and how the example says it. At the end the whole text, the number of words, "Check my text" and the whole example. "Write now" skips the phrases; nothing is closed.
+- What you write waits on the phone until it is saved (`draft-wr01`...). Finished texts are in `state.writings` like all others, progress is in `state.zero` under the id of the text.
+- Source `tools/write-src.txt`, then `tools/build_write.py`: it checks that every example keeps to the number of words of its task, and that the length of an answer gives nothing away. People and places in the texts are invented. No French teacher has read them yet.
+- In the plan for the exam months the writing of the day is the next guided text, as long as there are new ones.
+- New fact on two pages: one text that is too short, too long, missing or about something else can put the whole writing part below A1 (description of the test by the Université de Sherbrooke, a test centre).
+- Sound lines for 1,194 words of the dictionary that had none (`tools/phon_rules.py`, French spelling rules; the same as the old tool for 95 of 100 words it was tried on), so every word of "Long texts" has one now. 54 more words with a meaning.
+- Repaired: "2 big mistakes" over a list of three. The number now counts what the list shows. Test: `tools/tests/fast/feedback.mjs`.
+- Repaired: the new letters (Figtree) were not in the offline list of 5.29.0, so without internet the app fell back to other letters.
+- Tests: `tools/tests/fast/write.mjs` writes all 12 texts from the first page to the last.
+
+## v5.29.0 (2026-12-25): the new look, Social
+The owner picked it from four designs, then asked for more pictures and colour, and "very premium looking animations, all of them with the code, for everything".
+- **Nothing was taken out.** Every page keeps its address, every saved key its name. `kept.mjs`, `open.mjs` and `screens.mjs` (83 addresses, 6 states) compare with the version before.
+- **Four tabs:** Practice (with Path, Library and Feed side by side at the top), Tests, Progress, Profile. Home is one big post for the next stop, circles for the parts of the path, and what follows. The road that you could drag is now two lists: one part (`#/unit/1`) and the whole path (`#/zero`). Everything about the exam is on Tests (`#/tests`) and also in the Library.
+- **Pictures:** `js/art.js` draws all of them (about 150 things, 8 places, people with different faces) as SVG in code; no files, nothing from outside. Maps in it say which picture a lesson (`LES`), a word (`M`), a page (`PAGE`, `COVER`) or a kind of stop gets. Without an entry there is always a fitting default. `js/social.js` has the shared pieces: small pictures, rings, the voice message, the finished page.
+- **Movement:** `js/motion.js`, only CSS and the browser's own animation functions. Frequent things are short (tap 0.08 s, answer 0.3 s), rare ones richer (word card turns over, lesson finished). Only `transform`, `opacity` and `clip-path` move, nothing waits for a movement, tests stay still, and "Reduce motion" on the phone turns it into a soft fade. `render()` in `js/ui.js` starts it, so new pages get it by themselves.
+- **Look:** letters in Figtree (OFL, `fonts/OFL-Figtree.txt`), white by day and near black in the evening; the theme follows the phone ("Same as this device") unless Light or Dark was picked. All colours are variables at the top of `look.css`; every text pair is above 4.5 to 1, day and night. Computers and tablets get the tabs on the left.
+- **Rules for new screens:** no locks (rule 9), no countdown to the exam, no guilt, no loss of points. Start buttons say what they start.
+- Checked: all fast tests; an update over a copy with progress (lessons, word cards, texts, settings and a half-finished lesson stayed the same, and the version before still opens that data); home, Library, lessons, answers, word cards, finished page and night colours in a real Chromium browser through `preview/`.
+- **Not checked:** a real iPhone, and the Playwright tests (`road.py`, `middle.py`, `practice.py`, `walk_everything.py`, `grammar.py`, `talks.py` were rewritten for the new pages, but could not be run here). Project: please run them when you can.
+
+## v5.28.0 (2026-12-25): a mock test of real length
+- "Mock test 5, full length" (`tools/mock5.py`, `data/mock-5.json`): 39 recordings and 39 texts written for this app, as long as the exam's clock asks for. Reading: B1 110 words, B2 154, C1 186, C2 194 (tests 1 to 4: 33 to 45). Listening: B1 68, B2 90, C1 115, C2 122 (tests 1 to 4: 24 to 45). Kinds that were missing: radio interview, news item with a reason, voicemail with a change of plan, a talk with an argument, irony. Writing task 3 has two real documents, with the word counts for both halves.
+- Long recordings need more of the 35 minutes, so this test has its own times to answer (`answer` in the file: 15 s after an A1 recording, up to 26 s at C1 and C2). `tools/mock5.py` checks that all of it stays inside the 35 minutes.
+- "Choose another test" on the mock page: every test can be opened at any time and in any order (rule 9). An unfinished test opens again where it was. A test counts as taken only when one part is finished. New field `at` in `state.mocks`.
+- 627 more words with a meaning for the tap dictionary: every word of the new test except names.
+- People, places and studies are invented, except the hills around Sudbury and the wild bees. No French teacher has read it yet. The recordings are said by the device voice until they are recorded (list in WORKING.md).
+- Test: `tools/tests/fast/mocktest.mjs`.
+
+## v5.27.0 (2026-12-25): every lesson is open
+The owner: "do not keep any lesson hidden or locked."
+- No gates any more: stops on the road, sentence sets, scenes, listening steps, "Ask out loud", first texts, sound pairs, ear lessons, the one-minute talk, "Repeat after me", search results. `lessonDone()` and `taughtBlocks()` / `taughtScenes()` in `js/learn.js` are only for suggestions (road, daily plan, Feed). Never use them to close something.
+- Practice rounds before the first lessons use the words of lessons 1 to 3 (`practiceItems()`).
+- Library: the same eight lines for everybody, each with how many are inside. "Opens later" and "For later: exam practice" are gone. The starting test is in it too.
+- Listening and reading questions: a choice of level on top (`#/listening/B1`); "My level" is the order from before.
+- Word cards: "Learn these as cards" at every pack in All words (`#/words/<pack>`, 20 new ones at a time). The daily cards still follow the lessons.
+- Test: `tools/tests/fast/open.mjs` opens everything with no progress and looks for locks. It has to stay PASS in every new look. New kinds of lessons go in its list `A`.
+
+## v5.26.1 (2026-12-25): right French stays right
+After the check of 5.25.1 by another helper: some of the app's own writing rules changed right French into wrong French.
+- "Personne ne parle anglais" got a "pas", "Je suis pris ce soir" became "J'ai pris". Every own rule in `js/marking.js` is now narrow: where it cannot be sure, it marks nothing. All 23,000 French sentences of the app pass through the rules without a change.
+- A misspelled first word before a comma ("Malheureusment,") is marked; names there are still left alone.
+- The speech checker loads in pieces of 3 MB (byte ranges, `piece()` in `js/hear-worker.js`): three tries for each piece, it goes on where it stopped, also after leaving the page. Files of 12 MB in one go did not arrive in our test browser on the live page.
+- An app update no longer restarts the page while someone writes, records or reads a result; it waits for the next page (`go()` in `js/app.js`).
+- Test: `tools/tests/fast/marking.mjs` has these sentences now, right ones and wrong ones.
+
+## v5.26.0 (2026-12-25): sound lines of words next to each other
+- "How to say it" now links words the way people say them: les amis = layz, quand on = kahnt, neuf heures = nuhv, dix heures = deez. Before, the English line never did, and 32 Devanagari lines missed it ("les habitants", "mon ami"). Nothing is linked over a comma, nor before et, ou, onze, huit or haut.
+- "vas-y" and "allons-y" ended in "GREHK" (y read as the name of the letter), "y" in the dictionary too. "dort-il", "court-il", "part-il", "sert-on", "sent-il", "vient-il" have their t.
+- The rule is in `js/say.js` (English) and `tools/phon_join.py` (Devanagari); the two lists must stay the same. Test: `tools/tests/fast/links.mjs`. Not checked by a French teacher.
+- Nine exam word cards have a new example, because the old one showed another meaning (casque, œuvre, arrivée, vide, risque, lieu, court, revenir, consulter). They are in `OWN` in `tools/build_exam_words.py`.
+
+## v5.25.1 (2026-12-25): small repairs in the feedback
+After trying 5.23.0 on the live page with the real LanguageTool service.
+- "achete" becomes achète or acheté by its place in the sentence (`accented()` in `js/marking.js`), and "Premierement," at the start of a sentence is no longer taken for a name.
+- When the second look at a text changes a word again (tu veut, tu veux, que tu veuilles), the list shows the last form and its reason, the same as in the corrected text.
+- Names in the last line of a message are left alone.
+- Me, Speech checker: get it there too, and "Test it" lets the app's own voice speak into it, so it can be tried without a microphone.
+- Test: `tools/tests/fast/marking.mjs`.
+
+## v5.25.0 (2026-12-25): long texts
+- "Long texts" (`js/long.js`, `#/long`, Library > Listen and read): 24 reading texts as long as the ones in the exam, 8 at B1 (about 180 words), 8 at B2 (250), 5 at C1 (340) and 3 at C2 (350). Until now the longest text in the app had 59 words, while the exam gives 60 minutes for 39 questions. Six words first, then the question, then the text, then four answers. After the choice every answer says why it is right or wrong, and the proof is marked in the text. The reasons name the trap ("Word trap", "Too strong", "True, but not the question", "Wrong person"), and the list page explains them.
+- All texts and questions were written for this app. People and studies in them are invented. No French teacher has read them yet. Source `tools/long-src.txt`, then `tools/build_long.py` (checks the proofs, the number of words, and that the length of an answer gives nothing away).
+- Saved in `state.zero` under the id of the text (`lr01`...), with the time for the first question. The 72 questions are in `C.byId` (`js/content.js`), so a wrong answer goes to the mistake notebook and can be asked again there. They are not in the 224 reading questions.
+- Plan: after the beginner and first exam steps, the reading of Monday, Wednesday and Friday is one long text, as long as there are new ones.
+- 534 more words with a meaning for the tap dictionary (`tools/glossary-src.txt`, last part): every word of the long texts except names.
+- "Ask out loud" fills the whole screen now, so its buttons are always in reach and an update never restarts a set; the other ways to ask are folded. The short timed test no longer says that you can't go back in the exam: in reading you can.
+- Test: `tools/tests/fast/long.mjs`.
+
+## v5.24.0 (2026-12-25): more own voices
+- 463 of 500 listening questions now play our own clips (were 441). The other 37 stay with the device voice as a whole.
+- 282 new clips for the words and sentences of the everyday lessons, woman and man. `tools/voices/lesson_voices.py` adds them to `data/v2/voices.json`; the files stay in `data/voice/exam`, so the names there start with `../exam/`. Words up to 13 letters also passed the sound-by-sound check of `check.py`; 8 did not and are being made again.
+- Still to make: about 610 lines (last exam lines, story, talks, rest of the everyday lessons).
+
+## v5.23.0 (2026-12-25): real feedback on writing and speaking
+The owner agreed to this: record an answer, see which words were wrong and a rough level; type an answer, see the grammar mistakes, a better version and a rough level.
+- Everything is free, with no key and no account. Rule: never a made-up score. Where a level has no real basis, none is shown.
+- Writing (`js/marking.js`, `writingPanel()` in `js/feedback.js`): the text goes to LanguageTool, only after a tap, and the button says so. The app adds its own rules, repairs the text, checks it again (up to three times), and explains every mistake in simple English with a link to the grammar lesson. "Your text, corrected" changes only the mistakes.
+- Rough level for writing: TCFLE-8 (Wilkens et al., EMNLP 2023) has 6,569 real TCF texts with their level; mistakes per word follow the level best (-0.77). The numbers are read from its Figure 2, so they are close, not exact. `ceiling()` looks at the sentence structures, so an easy text without mistakes is not called C1. Never above B2, never under 40 words.
+- Speaking (`js/hear.js`, `js/hear-worker.js`, `js/sounds-like.js`): a French speech model (Kroko ASR, 59 MB, `data/hear/`, built by `tools/build_hear.py`) runs on the device. No sound leaves it. The learner taps to download it once; it has its own box `tcf-hear-1` that an app update keeps, and works offline. "Remove it" is in Settings, Speech checker. The sounds of the words are compared (`data/v2/heard.json`, built by `tools/build_heard.py`), so "ses" for "c'est" is no mistake.
+- It finds words a listener would not understand. Measured with computer voices: 98% of clear words are accepted; of single wrong sounds only about 4 in 10 are found. The screen says this. It must never be called an accent score.
+- Rough level for speaking is only about how smoothly someone talks (syllables per minute, against Tavakoli, Nakatsuhara and Hunter 2020: 32 people, in English). It needs 25 seconds of talking, never gives more than 9 of 20, and the screen says what it leaves out.
+- Mock test: the same checks in the writing and speaking results. "Put N in the box" is a suggestion; a mark saved this way has `writingBy` / `speakingBy` = `app`, and Progress says "rough level from the app".
+- Recordings are now made as AAC first (`js/recorder.js`), because Safari cannot read Opus inside mp4.
+- The level estimate on Progress uses the last three checked texts or answers when they are newer than the last mock test. New fields: `mark` and `lvl` in `state.writings`, rounds with `k: 'speak'`.
+- Not checked: a real iPhone microphone, Safari on an iPhone (only WebKit on Linux), a real learner's voice, the explanations by a French teacher.
+- Test: `tools/tests/feedback.py`.
+
+## v5.22.0 (2026-12-25)
+Vowel chart and tricky-letters drill use the long-spoken computer voices (`~~` in voices.json) as soon as a clip is there; bad files are passed over by name (`SKIP` in `js/charts.js`), so a remade clip needs no other change. Passed over now: ku (heard as ki or ke) and the man's i (heard as u). The chart says who speaks. In the drill's “which one do you hear” both answers stay real people, so the voice gives nothing away.
+
+## v5.21.0 (2026-12-25): clearer listening questions
+Small repairs after looking at 5.19.0 in the live app.
+- Listening questions that say A or B (156 of 500) now have a line under them: "B is the second person you hear." (`whoHtml()` in `js/ladder.js`; A always speaks first in our recordings). In "Listening, step by step" and in Listening questions, not in the tests.
+- The once only step has the big round listen button with the moving wave, and says when the one play is over.
+- Sound lines: "tous les jours" is too lay zhoor (it was toos), "en plus" is ahn plüs, "dix minutes" is dee mee-NÜT (`beside()` in `js/say.js`, the same rule in `tools/phon_join.py`). Phrases with three dots have their English sound line too.
+
 ## v5.20.0 (2026-12-25): longer single sounds
 - Lesson 1 (a, é, i, an, on, in) and the ear practice for letters now play sounds that were spoken long, 0.5 to 1.6 seconds, by the woman or the man. Before they were about 0.2 to 0.4 s. Keys `~~é` in `data/v2/voices.json`; `speakSound(t, rate, held)` in `js/speech.js`. The alphabet still uses real people.
 - Made with `tools/voices/held.py` (never stretched), chosen with `check.py`, resonances, pitch and noise; put in the app by `pick_held.py`. 15 sounds for the man, 12 for the woman. No good long take yet for: o and eu (both), ou (both), u (man), i, an, on (woman). They keep the short clip.
