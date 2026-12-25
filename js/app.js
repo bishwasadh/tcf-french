@@ -594,7 +594,7 @@ const wireTabs = () => view.querySelectorAll('[data-task]').forEach(b => b.oncli
 function screenTopics(task) {
   const did = new Set(state.writings.map(w => w.prompt)), n = task.prompts.filter(p => did.has(p.id)).length;
   render('All topics', `${taskTabs(task, '/all')}
-    <section class="lead"><h2>${esc(task.name)}</h2><p>${n ? `${n} of ${task.prompts.length} written` : `${task.prompts.length} topics`}, ${task.min} to ${task.max} words each. Every topic has a plan and a good example.</p></section>
+    <section class="lead"><h2>${esc(task.name)}</h2><p>${n ? `${n} of ${task.prompts.length} written` : `${task.prompts.length} topics`}, ${task.min} to ${task.max} words each. Every topic has a plan and two good examples, a simple one and a richer one.</p></section>
     <ul class="rows list">${task.prompts.map(p => `<li data-k="writing"><a class="zrow" href="#/writing/${task.id}/${p.id}">${pic(topicThumb(p.id), mark(did.has(p.id)))}<span class="grow">${esc(V2.topicName(p))}<span class="small muted sub">${esc(p.en)}</span></span></a></li>`).join('')}</ul>
     <p class="small muted">Written for this app, on the themes that come up most. They are not real exam questions.</p>`, { back: '#/writing/' + task.id, tab: 'practice' });
   wireTabs();
@@ -616,13 +616,14 @@ function screenWriting(taskId, promptId) {
     <textarea id="txt" lang="fr" spellcheck="false" autocapitalize="sentences" placeholder="Écrivez ici…">${esc(draft)}</textarea>
     ${wordBar(task.min, task.max)}<div class="counter" id="cnt"></div>
     ${V2.writingHelpHtml(task.id)}
-    ${V2.exampleHtml(prompt.id) ? `<details class="card" style="margin-top:10px"><summary>A good example</summary><p class="small muted">Write your own text first. You learn more that way.</p>${V2.exampleHtml(prompt.id)}</details>` : ''}
+    ${V2.exampleHtml(prompt.id) ? `<details class="card" style="margin-top:10px"><summary>A simple example</summary><p class="small muted">Short sentences, enough for a first goal. Write your own text first: you learn more that way.</p>${V2.simpleHtml(prompt.id)}</details>
+    <details class="card" style="margin-top:10px"><summary>A richer example</summary><p class="small muted">The same topic with longer sentences, for later.</p>${V2.exampleHtml(prompt.id)}</details>` : ''}
     <div class="card" style="margin-top:10px"><b>Self-check</b>${C.writing.checklist[task.id].map((c, i) => `<label class="check"><input type="checkbox" data-c="${i}"> <span>${esc(c)}</span></label>`).join('')}</div>
     <button class="primary wide" id="save">Save this text</button>
     ${guideRows(task.id)}
     ${state.writings.filter(w => w.task === task.id).length ? `<details style="margin-top:12px"><summary>My saved texts (${state.writings.filter(w => w.task === task.id).length})</summary>${state.writings.filter(w => w.task === task.id).slice(-5).reverse().map(w => `<div class="card small"><div class="muted">${niceDay(w.date)}, ${w.words} words${w.lvl ? `, rough level ${esc(w.lvl)}` : ''}</div><div style="white-space:pre-wrap">${esc(w.text)}</div></div>`).join('')}</details>` : ''}
   `, { back: '#/practice', tab: 'practice' });
-  wireTabs();
+  wireTabs(); V2.wireSimple();
   const ta = $('#txt'), cnt = $('#cnt');
   const upd = () => {
     const n = wc(ta.value);
@@ -639,8 +640,8 @@ function screenWriting(taskId, promptId) {
     bump('writing'); markBlocks(); save();
     localStorage.removeItem(draftKey);
     if (!V2.exampleHtml(prompt.id)) { toast('Saved ✓'); location.hash = '#/today'; return; }
-    render('Your text is saved', `<section class="lead"><h2>Now compare</h2><p>${V2.draftMark().lvl ? `Rough level of your text: <b>${esc(V2.draftMark().lvl)}</b>. ` : ''}Read both. Find one thing in the example that you want to use next time.</p></section><b>Your text, ${n} words</b><div class="mtext" lang="fr" style="white-space:pre-wrap">${esc(ta.value)}</div>
-      <b>A good example</b>${V2.exampleHtml(prompt.id)}<div class="ends"><a class="btn wide primary startbtn" href="#/today">Back to your path</a><a class="btn wide" href="#/writing/${task.id}/${prompt.id}">Write it again, better</a></div>`, { back: '#/writing', tab: 'practice' });
+    render('Your text is saved', `<section class="lead"><h2>Now compare</h2><p>${V2.draftMark().lvl ? `Rough level of your text: <b>${esc(V2.draftMark().lvl)}</b>. ` : ''}Read the example too. Find one thing in it that you want to use next time.</p></section><b>Your text, ${n} words</b><div class="mtext" lang="fr" style="white-space:pre-wrap">${esc(ta.value)}</div>
+      <b>A simple example</b>${V2.simpleHtml(prompt.id)}<details class="card" style="margin:14px 0"><summary>A richer example, for later</summary>${V2.exampleHtml(prompt.id)}</details><div class="ends"><a class="btn wide primary startbtn" href="#/today">Back to your path</a><a class="btn wide" href="#/writing/${task.id}/${prompt.id}">Write it again, better</a></div>`, { back: '#/writing', tab: 'practice' }); V2.wireSimple();
   };
 }
 

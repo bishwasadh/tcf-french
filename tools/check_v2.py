@@ -67,6 +67,9 @@ d = load('writing-examples.json')
 if d:
     count('writing examples', list(d['examples']), 30); have = {p['id'] for t in json.load(open(os.path.join(ROOT, 'data/writing.json'), encoding='utf-8'))['tasks'] for p in t['prompts']} | {x['id'] for x in d['topics']}
     if have != set(d['examples']): problems.append(f'writing examples: {have ^ set(d["examples"])}')
+d = load('writing-simple.json')
+if d:
+    count('simple writing examples', list(d['texts']), 60)
 d = load('long.json')
 if d:
     count('long texts', d['texts'], 24); ids(d['texts'], 'long')

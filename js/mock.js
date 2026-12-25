@@ -9,7 +9,7 @@ import { speak, stop, playLines, preloadLines, unlock } from './speech.js';
 import { nclc, nclcLabel, nextLevel, levelPlace, MAX, LEVELS, mockScore } from './scoring.js';
 import { $, esc, onLeave, toast, copy, render, fmtTime, niceDay, wc, pick } from './ui.js';
 import { stage } from './path.js';
-import { TASK1, monthThreeGoal, keepFlow } from './v2.js';
+import { TASK1, monthThreeGoal, keepFlow, exampleHtml, simpleHtml, wireSimple } from './v2.js';
 import { owlHtml } from './owl.js';
 import { fanfare } from './ding.js';
 import * as REC from './recorder.js';
@@ -446,8 +446,9 @@ function timedWriting(id) {
     const n = wc(text), model = (C.v2['writing-templates']?.templates || []).find(t => t.task === id && t.model);
     render(task.short, `<section class="lead"><h2>${late ? 'Time is up' : 'Done in time'}</h2><p class="${wordCls(n, task)}" style="font-size:1rem">${words(n, task)}</p></section>
       ${n ? `<div class="text tapfr" lang="fr" style="white-space:pre-wrap">${esc(text)}</div>` : ''}<div id="chk" style="margin-top:12px"></div><section class="card" style="margin-top:12px"><b>Check it yourself</b>${checks(C.writing.checklist[id])}</section>
+      ${exampleHtml(p.id) ? `<details class="card"><summary>A simple example for this topic</summary>${simpleHtml(p.id)}</details><details class="card"><summary>A richer example</summary>${exampleHtml(p.id)}</details>` : ''}
       ${model ? `<details class="card"><summary>See how a text like this can look</summary><p class="tapfr" lang="fr">${esc(model.model)}</p></details>` : ''}
-      ${n ? '<button class="wide" id="cp">📋 Copy it for Claude to correct</button>' : ''}<a class="btn primary wide startbtn" href="#/mock" style="margin-top:10px">Finish</a>`, HUB);
+      ${n ? '<button class="wide" id="cp">📋 Copy it for Claude to correct</button>' : ''}<a class="btn primary wide startbtn" href="#/mock" style="margin-top:10px">Finish</a>`, HUB); wireSimple();
     if (n > 2) writingPanel($('#chk'), { text: () => text, task, onMark: l => { const w = state.writings[state.writings.length - 1]; if (l && w?.text === text && !w.mark) { w.mark = l.mark; w.lvl = l.level.join(' to '); save(); } } });
     if ($('#cp')) $('#cp').onclick = () => copy(`Please correct my TCF Canada writing (task ${id[1]}) in simple English. Show each mistake, the right form and one short reason. Then give a mark out of 20.\n\nTask: ${p.fr}\n\nMy text (${n} words, ${mins} minutes):\n${text}`);
   };

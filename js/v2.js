@@ -288,6 +288,16 @@ const example = id => C.v2['writing-examples']?.examples?.[id];
 export const topicName = p => example(p.id)?.title || p.en;
 export const planHtml = id => { const x = example(id); return x ? `<details class="card" style="margin-top:10px"><summary>A plan for this topic</summary><ol class="small">${x.plan.map(s => `<li>${esc(s)}</li>`).join('')}</ol></details>` : ''; };
 export const exampleHtml = id => { const x = example(id); return x ? `<div class="mtext" lang="fr">${x.text.split('\n').map(p => `<p class="tapfr">${esc(p)}</p>`).join('')}</div><b>Worth copying</b><ul class="small looks">${x.look.map(([f, e]) => `<li><b lang="fr">${esc(f)}</b><br>${esc(e)}</li>`).join('')}</ul>` : ''; };
+// The same topic in short sentences, with the English under each paragraph (data/v2/writing-simple.json, read when a page needs it).
+let simple = null;
+export const simpleHtml = id => `<div class="noen" data-simple="${id}"></div>`;
+export async function wireSimple() {
+  const box = $('[data-simple]'); if (!box) return;
+  try { simple ||= (await (await fetch('data/v2/writing-simple.json')).json()).texts; } catch { }
+  const x = simple?.[box.dataset.simple]; if (!x) { (box.closest('details') || box).remove(); return; }
+  box.innerHTML = `<div class="mtext">${x.fr.map((p, i) => `<p class="tapfr" lang="fr">${esc(p)}</p>${x.en[i] === p ? '' : `<p class="small muted en">${esc(x.en[i])}</p>`}`).join('')}</div><button class="ghost" aria-pressed="false">Show English</button>`;
+  const b = box.querySelector('button'); b.onclick = () => { const off = box.classList.toggle('noen'); b.textContent = off ? 'Show English' : 'Hide English'; b.setAttribute('aria-pressed', !off); };
+}
 export function writingHelpHtml(taskId) {
   const T = (C.v2['writing-templates']?.templates || []).filter(t => t.task === taskId);
   return `<div class="note" id="tuvous" hidden></div>
