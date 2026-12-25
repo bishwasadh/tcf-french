@@ -25,6 +25,6 @@ for f in sorted(glob.glob(os.path.join(A.takes, 'calm-*.json'))):
         if A.dry: continue
         a, sr = sf.read(os.path.join(A.takes, f"{v}-{hashlib.md5(k.encode()).hexdigest()[:12]}.wav")); b = finish(a, sr, v); name = hashlib.md5(b).hexdigest()[:10] + '.mp3'; old = F[k]
         open(os.path.join(R, V[v]['dir'], name), 'wb').write(b); F[k] = name
-        if old != name and old not in F.values(): os.remove(os.path.join(R, V[v]['dir'], old))
+        if old != name and '/' not in old and old not in F.values(): os.remove(os.path.join(R, V[v]['dir'], old))
 if not A.dry: json.dump(V, open(VF, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print({v: f'{c[1]} of {c[0]}' for v, c in C.items()}); [print(*x) for x in left]

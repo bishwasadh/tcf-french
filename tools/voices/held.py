@@ -4,8 +4,10 @@ Keeps the best takes of each sound as WORKDIR/<voice>_<sound>_<n>.wav with a lis
 import argparse, json, os, subprocess, sys, time
 import numpy as np, parselmouth as pm, soundfile as sf
 ap = argparse.ArgumentParser(); ap.add_argument('work'); ap.add_argument('--voice'); ap.add_argument('--part', default='1/1'); ap.add_argument('--minutes', type=float, default=30)
-ap.add_argument('--only', help='some sounds: ou,an,on'); A = ap.parse_args(); v = A.voice; me, of = map(int, A.part.split('/')); os.makedirs(A.work, exist_ok=True); H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
+ap.add_argument('--least', type=float, default=.3, help='shortest take in seconds'); ap.add_argument('--only', help='some sounds: ou,an,on'); A = ap.parse_args(); v = A.voice; me, of = map(int, A.part.split('/')); os.makedirs(A.work, exist_ok=True); H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 import check; from check import *
+from clearer import heard
+from pick_held import one
 from voxcpm import VoxCPM
 TB = {k: list(x) for k, x in VOWELS.items()}; TB.update({'oi': ['wa'], 'gé': [NFD('ʒe')], 'ji': ['ʒi'], 'ache': [NFD('aʃ')], 'erre': [NFD('ɛʁ')], 'ku': ['ky'], 'bé': ['be'], 'ka': ['ka'], 'wou': ['wu'], 'té': ['te']}); W = Words(TB)
 V = json.load(open(os.path.join(R, 'data/v2/voices.json'), encoding='utf-8')); LOST = {'eau': ['Eau...', "L'eau... l'eau... eau...", 'Ô...'], 'est': ['Est...', 'Haie...', 'Ait...'], 'nain': ['Un nain... un nain...', 'Nain...'], 'tu': ['Tu...', 'Tu vas... tu...', 'Tue...'], 'œufs': ['Eux...', 'Deux... œufs...'], 'es': ['Est...', 'Haie...'], 'peu': ['Peu... peu...', 'Un peu... un peu...', 'Peu.']}
@@ -15,6 +17,7 @@ WW = Words({k: sounds(k) for k in {*[k for x in 'wm' for k in V[x]['files'] if s
 T = {'é': ['Éééééé...', 'Ééééé, éééé...', 'Hééééé...'], 'ou': ['Ouuuuuu...', 'Ouuuu, ouuuu...', 'Houuuuu...', 'Oouuuu...'], 'an': ['Aaaaan...', 'Aaaan, aaaan...', 'Eeeennn...', 'Haaaan...', 'Annn, annn...'], 'on': ['Oooonn...', 'Ooonn, ooonn...', 'Hooonn...', 'Onnnn...', 'Oooooon.'],
      'hein': ['Heiiiin...', 'Heeeein...', 'Hiiinnn...', 'Aiiin...'], 'è': ['Èèèèèè...', 'Èèèè, èèèè...', 'Êêêêê...'], 'eu': ['Euuuuuh...', 'Heuuuuu...', 'Euuuu, euuuu...', 'Œuuuu...'], 'u': ['Uuuuuu...', 'Huuuuu...', 'Uuuu, uuuu...', 'Ûûûûû...'], 'i': ['Iiiiii...', 'Iiii, iiii...', 'Hiiiii...', 'Îîîîî...'], 'o': ['Ôôôôôô...', 'Ooooooh...', 'Ôôôô, ôôôô...', 'Hooooo...'],
      'a': ['Aaaaaah...', 'Aaaa, aaaa...'], 'ji': ['Jiiiii...', 'Jiiii, jiiii...', 'Jîîîî...', 'Giiii...'], 'ku': ['Cuuuuu...', 'Quuuuu...', 'Cûûûûû...', 'Kuuuu, kuuuu...', 'Écuuuu...'], 'gé': ['Géééé...', 'Jéééé...'], 'ache': ['Aaaache...', 'Haaaache...'], 'erre': ['Èèèèrre...', 'Aiiiirre...'], 'oi': ['Ouaaaaah...', 'Oiiii...']} | LOST
+SAY = {'a': 'a', 'é': 'e', 'è': 'ɛ', 'i': 'i', 'o': 'o', 'ou': 'u', 'u': 'y', 'eu': 'ø', 'an': 'ɑ̃', 'on': 'ɔ̃', 'hein': 'ɛ̃', 'oi': 'wa', 'ku': 'ky', 'ji': 'ʒi', 'gé': 'ʒe', 'ache': 'aʃ', 'erre': 'ɛʁ'}
 F2 = {'é': (1900, 2900), 'ou': (500, 1050), 'an': (850, 1700), 'on': (500, 1150), 'hein': (1450, 2450), 'è': (1550, 2500), 'eu': (1200, 1800), 'u': (1550, 2400), 'ku': (1550, 2400), 'i': (1950, 3200), 'ji': (1950, 3200), 'o': (600, 1150), 'gé': (1900, 2900)}
 def voweled(k, a):
     "A second opinion from the resonances: the recogniser takes ou for u in ku."
@@ -41,6 +44,8 @@ while time.time() - t0 < A.minutes * 60:
             if not whole or len(a) / SR > 1.7: continue
             r = (WW if k in LOST else W).score(a, SR, k); r.update(sec=round(len(a) / SR, 2), text=L[n // 2 % len(L)], n=n)
             if not r['right'] or r['margin'] < .3 or not voweled(k, a): continue
+            b = one(a, SR); sf.write(os.path.join(A.work, 'try.wav'), b, SR); h = NFD(heard(os.path.join(A.work, 'try.wav'))); r['heard'] = h; r['long'] = round(len(b) / SR, 2)
+            if k in SAY and not re.fullmatch('(' + NFD(SAY[k]) + ')+', h) or r['long'] < A.least: continue      # the strictest check: the sounds as they are heard, nothing else
             r['worth'] = round(worth(k, r), 2); r['file'] = f'{v}_{k}_{n}_{int(1000 * time.time()) % 10 ** 7}.wav'; sf.write(os.path.join(A.work, r['file']), a, SR); rep[k] = sorted([*rep[k], r], key=lambda x: -x['worth'])
             for x in rep[k][6:]: os.remove(os.path.join(A.work, x['file']))
             rep[k] = rep[k][:6]

@@ -2,11 +2,18 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.98.0 (2026-12-25): words you almost know, and right sound lines
+## v5.99.0 (2026-12-25): words you almost know, and right sound lines
 - **New: "Words you almost know"** (`#/almost`, `js/almost.js`, `data/v2/almost.json`, made by `tools/build_almost.py` from `tools/almost-src.txt`). Ten short lessons: words that English took from French or that look alike (-tion, -té, -ment, the "s" that went away: hôpital, forêt; and the false friends). Each has eight words with both voices, then nine questions: hear a word, meet a new one in a sentence, choose its meaning. They are stops of the beginner course (one after each of z15, z18, z20, z24, z27, z28, z31, z33, z37, z39), come into the plan of the day later, and stand under "Reading, step by step", "Learn new words" and in the search. Why: lessons and cards teach 93 of 100 words of our practice exams; about half of the rest look like English, and nothing taught how to use that.
 - **Sound lines: the cut between syllables.** "panier" was written "pahn-YAY", which reads as a nasal "an" in this app; now "pah-NYAY". The same for "emploi" (ahn-PLWAH, was ahnpl-WAH), "expérience", "dernier", "ingénieur": about 700 lines in `phon.json`, `dict.json`, `verb-lines.json` and `exam-words.json`. The rule is in `tools/phon.py` (`english`). Letters and Devanagari are the same as before, only the hyphen moved.
 - **Sound lines: wrong sounds.** The 2,500 words whose line came from spelling rules (not from the sound engine) were read one by one. 60 were wrong: récemment, évidemment (-ah-MAHN), paysage, emmène, foot, zoo, album, alcool, clown, porc, sculpture, vingt-huit, tournevis, pizza. They are in `RIGHT` in `tools/phon.py`. About 730 words of the newer texts had no line at all and have one now.
 - No question, text, clip or saved progress was changed. New test `almost.mjs`.
+
+## v5.98.0 (2026-12-25): longer sounds, and the last quick sentences
+- 167 more sentences of the man and 111 of the woman at a calm pace; each one was also checked for swallowed sounds with `tools/voices/clearer.py`.
+- Longer single sounds: woman é, u, ku, ache, erre (0.7 to 1.5 s); man é, è, u, on, erre (0.7 to 1.4 s). All are heard exactly right by `heard()`.
+- Still short or missing as a long sound: woman in, an, on, è, oi, o; man ou, i, ku; both eu. The short clip, the real person or the other voice plays there.
+- `voices.json` may point to `../exam/`: these files are shared, so the packing tools never delete them.
+- Checked by computer only. No French person has listened.
 
 ## v5.97.0 (2026-12-25): a day as long as the learner wants, from the first week on
 Found on a walk through day 1, 7, 30 and 45 of the way (a made-up learner played 45 days of the plan).

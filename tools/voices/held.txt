@@ -1,1 +1,1 @@
---minutes 40 --only ou,eu,o,u,i,an,on,peu,eau,ku,ji,gé,ache,erre
+--minutes 45 --least 0.65 --only é,è,hein,an,on,oi,o,eu,ku,ou,u,i,ache,erre
