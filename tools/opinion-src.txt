@@ -186,7 +186,7 @@ w une expérience | an experience
 ~ Bien sûr, tout le monde n'a pas le choix, mais il existe des bourses pour les étudiants. | Of course, not everyone has the choice, but there are grants for students.
 . En conclusion, les études durent peu de temps, alors il faut en profiter. | In conclusion, studies last a short time, so you should make the most of them.
 ! Et comment est-ce qu'il paie son loyer ? | And how does the student pay the rent? | On peut vivre chez ses parents ou demander un prêt. Ce n'est pas facile, je sais. | You can live with your parents or ask for a loan. It is not easy, I know.
-! Un emploi d'été, est-ce que ça suffit ? | Is a summer job enough? | Pas toujours, mais c'est un bon début, et on ne manque pas de cours. | Not always, but it is a good start, and you don't miss any classes.
+! Un emploi d'été, est-ce que ça suffit ? | Is a summer job enough? | Pas toujours, mais c'est un bon début, et on ne manque aucun cours. | Not always, but it is a good start, and you don't miss any classes.
 
 # op08 | Aider les autres | Helping others | helping people for free
 ? Tout le monde devrait-il faire du bénévolat ? | Should everyone volunteer?
@@ -409,7 +409,7 @@ w s'habituer à | to get used to
 @ no | Non, il vaut mieux rester | No, it is better to stay
 = À mon avis, il vaut mieux garder un emploi stable. | In my opinion, it is better to keep a stable job.
 - on devient vraiment bon dans son métier. | you become really good at your job. || Par exemple, mon boulanger fait du pain depuis trente ans, et il est excellent. | For example, my baker has been making bread for thirty years, and it is excellent.
-- les employeurs font plus confiance. | employers trust you more. || Par exemple, on me donne des tâches importantes parce que je suis là depuis longtemps. | For example, I am given important tasks because I have been there for a long time.
+- les employeurs nous font plus confiance. | employers trust you more. || Par exemple, on me donne des tâches importantes parce que je suis là depuis longtemps. | For example, I am given important tasks because I have been there for a long time.
 - on peut faire des projets. | you can make plans. || Par exemple, la banque prête plus facilement à une personne qui a un emploi stable. | For example, the bank lends more easily to a person who has a stable job.
 ~ Bien sûr, il faut partir si l'ambiance est mauvaise, mais pas après trois mois. | Of course, you should leave if the atmosphere is bad, but not after three months.
 . En conclusion, je préfère évoluer dans la même entreprise. | In conclusion, I prefer to move up in the same company.

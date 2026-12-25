@@ -2,11 +2,14 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.42.0 (2026-12-25): your own waiting words on the review card, plainer wording
+## v5.43.0 (2026-12-25): your own waiting words on the review card, plainer wording
 - **The review card shows your own words.** "Words to review" on the first screen and "Review my words" in the Library show a hand of three cards with pictures of words that really wait today (`deckPicture` in `js/art.js`). The words themselves are not on the cards, so nothing is given away.
 - Plainer wording: "Mistake 2 of 5", "3 of 20, new", "120 words, aim for 120 to 150. 5 too many", "Writing and speaking" in the placement test. The grammar words in plain English are a list now, one line each.
 - The number beside a heading ("60 to 120 words") starts at the left when it moves to the next line.
 - No lesson, page or saved progress was changed.
+
+## v5.42.0 (2026-12-25): the new texts read a second time
+- "Talk about yourself", "Give your opinion" (all 24), the 20 long recordings, the 960 words and the 14 new talks were read again (by Claude, not by a teacher). Five sentences changed: "la pêche sur glace", "l'égalité entre hommes et femmes est un droit", "ne porte pas de jugement trop vite", "on ne manque aucun cours" (it said that there is no lack of classes), "les employeurs nous font plus confiance". One note under "une hausse" is clearer.
 
 ## v5.41.0 (2026-12-25): twice as many questions for speaking task 3
 - **Why:** two lists of topics that candidates reported in 2026 show what comes up in the last speaking task: first the internet and phones, then work, then immigration and language, then studies, media, city life and travel.
