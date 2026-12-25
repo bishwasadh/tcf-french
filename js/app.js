@@ -56,7 +56,7 @@ import { airHtml, airLine, airOn } from './onair.js';
 import { paperHtml } from './papers.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, TIPS, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.64.0';
+const VERSION = '5.65.0';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -271,7 +271,7 @@ function screenWords(only) {
       <div class="card flash center">
         ${wordCard(w, shown, queue[i + 1])}
         <div><button class="ghost" id="hear">🔊 Listen</button></div>${speedHtml()}
-        ${shown ? `<div class="zen">${esc(w.en)}${neHtml(w.fr)}</div>
+        ${shown ? `<div class="zen">${esc(w.en)}${neHtml(w.fr, false, w.ne)}</div>
           ${pronHtml(w.fr, w.pron)}
           ${w.note ? `<div class="muted small">${esc(w.note)}</div>` : ''}
           ${recordingCredit(w)}
@@ -322,8 +322,8 @@ function screenWordBook(P, L, how) {
   const n = L.filter(w => state.cards[w.id]).length, list = how === 'list', drawn = L.filter(w => wordArt(w)).length, href = '#/wordlist/' + P.id, head = w => w.fr.split(' — ')[0];
   const more = w => `${w.qc ? `<div class="small muted">🍁 ${esc(w.qc)}</div>` : ''}${w.mine && w.ex ? `<div class="small muted" lang="fr">${esc(w.ex)}</div>` : ''}`;
   // The words with a picture first: they are the book. The others follow as coloured tiles.
-  const book = () => `<div class="wgrid book" lang="fr">${[...L].sort((a, b) => !wordArt(a) - !wordArt(b)).map(w => `<button data-word="${esc(w.id)}">${wordArt(w) ? `<span class="wt" data-art="${esc(w.fr)}" data-en="${esc(w.en)}"></span><span class="w">${esc(head(w))}<span class="m" lang="en">${esc(w.en)}${neHtml(w.fr)}</span></span>` : `<span class="noart"><span>${esc(head(w))}<span class="m" lang="en">${esc(w.en)}${neHtml(w.fr)}</span></span></span>`}</button>`).join('')}</div>`;
-  const rows = () => `<ul class="list wlist">${L.map(w => `<li><div class="spread">${wordArt(w) ? `<span class="thumb wt" data-art="${esc(w.fr)}" data-en="${esc(w.en)}"></span>` : ''}<span class="grow"><b lang="fr">${esc(w.fr)}</b> — ${esc(w.en)}${neHtml(w.fr)}</span><span>${w.mine ? `<button class="ghost" data-del="${esc(w.id)}" aria-label="Remove">🗑</button>` : ''}<button class="ghost" data-word="${esc(w.id)}" aria-label="Listen">🔊</button></span></div>${more(w)}</li>`).join('')}</ul>`;
+  const book = () => `<div class="wgrid book" lang="fr">${[...L].sort((a, b) => !wordArt(a) - !wordArt(b)).map(w => `<button data-word="${esc(w.id)}">${wordArt(w) ? `<span class="wt" data-art="${esc(w.fr)}" data-en="${esc(w.en)}"></span><span class="w">${esc(head(w))}<span class="m" lang="en">${esc(w.en)}${neHtml(w.fr, false, w.ne)}</span></span>` : `<span class="noart"><span>${esc(head(w))}<span class="m" lang="en">${esc(w.en)}${neHtml(w.fr, false, w.ne)}</span></span></span>`}</button>`).join('')}</div>`;
+  const rows = () => `<ul class="list wlist">${L.map(w => `<li><div class="spread">${wordArt(w) ? `<span class="thumb wt" data-art="${esc(w.fr)}" data-en="${esc(w.en)}"></span>` : ''}<span class="grow"><b lang="fr">${esc(w.fr)}</b> — ${esc(w.en)}${neHtml(w.fr, false, w.ne)}</span><span>${w.mine ? `<button class="ghost" data-del="${esc(w.id)}" aria-label="Remove">🗑</button>` : ''}<button class="ghost" data-word="${esc(w.id)}" aria-label="Listen">🔊</button></span></div>${more(w)}</li>`).join('')}</ul>`;
   render(P.name.replace(/ \(.*/, ''), `<section class="lead plain"><h2>${esc(P.name)}</h2><p>${L.length === 1 ? '1 word' : `${L.length} words`}, ${n} in your cards. ${list ? '' : 'Tap a word to hear it and see what it means.'}</p></section>
     <div class="row wbuttons">${n < L.length && !L.some(w => w.course || w.mine) ? `<a class="btn primary" href="#/sets/${esc(P.id)}">Learn eight at a time</a>` : ''}<a class="btn" href="#/words/${esc(P.id)}">${n < L.length ? 'Learn as cards' : 'Practise the cards'}</a></div>
     <nav class="tabs2" aria-label="How the words are shown"><a class="${list ? '' : 'on'}" ${list ? '' : 'aria-current="true"'} href="${href}">Pictures</a><a class="${list ? 'on' : ''}" ${list ? 'aria-current="true"' : ''} href="${href}/list">List</a></nav>${speedHtml({ stick: true })}${list || !drawn && P.id === 'mine' ? rows() : book()}`, { back: '#/wordlist', tab: 'practice' }); onLeave(lazyArt(view));
@@ -445,7 +445,7 @@ function practiceItem(item, { title, back, onNext, note = '' }) {
   let hear = isL && HEAR.some(h => h[0] === state.settings.hear) ? state.settings.hear : 'normal', heard = false; const once = () => isL && hear === 'once' && !answered;
   const speedOf = () => (hear === 'slow' ? SLOW_STEP : 1) * (hasExamVoices(item) ? 1 : .9);
   const tip = tipCard(item.tag), firstOnes = isL && Object.keys(state.done).filter(id => C.byId[id]?.skill === 'listening').length < 3;
-  const lvlChip = `<span class="chip">${item.lvl}</span>${isL && !hasExamVoices(item) ? `<span class="chip">${{ qc: 'Quebec voice', fr: 'France voice', mix: 'Mixed voices' }[item.acc] || ''}</span>` : isL ? '' : `<span class="chip">${esc(item.kind || '')}${KIND_EN[item.kind] ? ` (${KIND_EN[item.kind]})` : ''}</span>`}<span class="chip">${esc((TIPS[item.tag] || [TAGS[item.tag] || ''])[0])}</span>`;
+  const lvlChip = `<span class="chip">${item.lvl}</span>${isL && !hasExamVoices(item) ? `<span class="chip">${{ qc: 'Quebec voice', fr: 'France voice', mix: 'Mixed voices' }[item.acc] || ''}</span>` : isL ? '' : `<span class="chip">${esc(item.kind || '')}${KIND_EN[item.kind] && KIND_EN[item.kind] !== item.kind ? ` (${KIND_EN[item.kind]})` : ''}</span>`}<span class="chip">${esc((TIPS[item.tag] || [TAGS[item.tag] || ''])[0])}</span>`;
   const E = (s, cls) => showEn ? enHtml(s, cls) : '';
   const draw = () => {
     const evSet = new Set(item.ev || []);
@@ -758,7 +758,7 @@ const monthThreeGoal = V2.monthThreeGoal;
 // ---------------- Settings ----------------
 const openMistakes = () => Object.values(state.mistakes).filter(m => !m.fixed).length;
 function screenSettings() {
-  const st = { off: 'Connecting…', 'signed-out': 'Signed out', 'signed-in': 'Signed in', syncing: 'Syncing…', synced: 'Synced ✓', offline: 'Offline, saved when you are back online', error: 'Sync error' }[sync.status] || sync.status;
+  const st = { off: 'Connecting', 'signed-out': 'Signed out', 'signed-in': 'Signed in', syncing: 'Syncing…', synced: 'Synced ✓', offline: 'Offline, saved when you are back online', error: 'Sync error' }[sync.status] || sync.status;
   const doneNow = zeroDone(), run = streak();
   render('Profile', `<section class="prof">${art(state.settings.teacher === 'm' ? 'p7' : 'p2', 'sun')}<div><h2>${doneNow ? `${doneNow} lesson${doneNow > 1 ? 's' : ''} done` : 'Welcome'}</h2><p>${sync.user ? `${esc(sync.user.email)}, ${esc(st).toLowerCase()}` : 'Saved on this device'}</p></div></section>
     ${nums([[run, run === 1 ? 'day in a row' : 'days in a row', '#/progress'], [Object.keys(state.cards).length, 'words', '#/wordlist'], [lights().on, 'lights in your city', '#/progress']])}

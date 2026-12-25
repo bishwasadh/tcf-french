@@ -1,7 +1,7 @@
 // The full mock test: strict clock for each part, results as NCLC levels, a review that plays the missed clips again,
 // and timed practice of one writing or speaking task. Texts and recordings can be checked (js/feedback.js): mistakes, unclear words and a rough level.
 // Times: listening 35 min, reading 60 min (39 questions each), writing 60 min, speaking 2 + 5:30 (2 to prepare) + 4:30 = 12 min.
-import { thumb } from './art.js';
+import { thumb, topicPicture } from './art.js';
 import { airHtml, airLine, airOn } from './onair.js';
 import { host, examiner } from './host.js';
 import { state, save, today, daysBetween, addDays, dayRec, bump } from './store.js';
@@ -448,8 +448,8 @@ function timedWriting(id) {
   let p = R ? task.prompts.find(x => x.id === R.prompt) : pick(fresh.length ? fresh : task.prompts);
   const keep = () => localStorage.setItem(TK, JSON.stringify(R));
   const intro = () => {
-    render(task.short, `<section class="lead"><h2>${mins} minutes, ${task.min} to ${task.max} words</h2><p>The exam gives 60 minutes for three texts. ${mins} minutes is a good share for this one.</p></section>
-      <section class="learncard"><p class="spq tapfr" lang="fr">${esc(p.fr)}</p><details class="small"><summary>What does it mean?</summary><p>${esc(p.en)}</p></details></section>
+    render(task.short, `<div class="wpic low">${topicPicture(p.id)}</div><section class="lead"><h2>${mins} minutes, ${task.min} to ${task.max} words</h2><p>The exam gives 60 minutes for three texts. ${mins} minutes is a good share for this one.</p></section>
+      <section class="taskbox"><p class="spq tapfr" lang="fr">${esc(p.fr)}</p><details class="small"><summary>What does it mean?</summary><p>${esc(p.en)}</p></details></section>
       <div class="navrow"><button id="ot">Another topic</button><button class="primary grow" id="go">Start the ${mins} minutes</button></div>`, HUB);
     $('#ot').onclick = () => { const L = task.prompts; p = L[(L.indexOf(p) + 1) % L.length]; intro(); };
     $('#go').onclick = () => { R = { task: id, prompt: p.id, text: '', end: Date.now() + mins * 60000 }; keep(); write(); };

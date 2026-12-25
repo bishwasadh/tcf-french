@@ -17,8 +17,8 @@ export function pronHtml(fr, pron, own = false) {
   return `<div class="pron">${m !== 'ne' || !ne ? (en ? `<span>${esc(en)}</span>` : '') : ''}${m !== 'en' && ne ? `<span lang="ne">${esc(ne)}</span>` : ''}</div>`;
 }
 // The meaning in Nepali, under the English one, or behind it in a line of text (row). data/v2/nepali.json has every word card (tools/build_nepali.py). Profile > Meanings turns it off.
-export function neHtml(fr, row = false) {
-  const ne = state.settings.mean === 'en' ? '' : C.v2.nepali?.w?.[fr];
+export function neHtml(fr, row = false, own = '') {      // own = the meaning that a saved word brings along (tap.js)
+  const ne = state.settings.mean === 'en' ? '' : C.v2.nepali?.w?.[fr] || own;
   return ne ? `<span class="nemean${row ? ' inrow' : ''}" lang="ne">${esc(ne)}</span>` : '';
 }
 // In Québec, t and d change before the sounds "ee" and "ü": tu = tsü, midi = mee-DZEE. Shown on the card of a new word, unless the voice is set to France.

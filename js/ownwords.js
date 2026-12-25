@@ -47,5 +47,5 @@ export function examRules(text, { id = '', min = 0, max = 0 } = {}, { task = '',
 }
 export function rulesHtml(text, task, more) {
   const L = examRules(text, task, more); if (!L.length) return '';
-  return `<section class="exrules"><b>The exam's rules</b><ul>${L.map(x => `<li class="${x.ok === true ? 'ok' : x.ok === false ? 'no' : 'tip'}">${icon(x.ok === true ? 'check' : x.ok === false ? 'cross' : 'bulb')}<span><span class="vh">${x.ok === true ? 'Right: ' : x.ok === false ? 'To repair: ' : 'Tip: '}</span>${esc(x.text)}${x.part ? ` <q lang="fr">${esc(x.part)}</q>` : ''}</span></li>`).join('')}</ul></section>`;
+  return `<section class="exrules"><b>The exam's rules</b><ul>${L.map(x => `<li class="${x.ok === true ? 'ok' : x.ok === false ? 'no' : 'idea'}">${icon(x.ok === true ? 'check' : x.ok === false ? 'cross' : 'bulb')}<span><span class="vh">${x.ok === true ? 'Right: ' : x.ok === false ? 'To repair: ' : 'Tip: '}</span>${esc(x.text)}${x.part ? ` <q lang="fr">${esc(x.part)}</q>` : ''}</span></li>`).join('')}</ul></section>`;
 }

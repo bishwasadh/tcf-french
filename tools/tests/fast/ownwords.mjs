@@ -10,7 +10,7 @@ const p = await boot({ st: st(), local }); const put = (el, v) => { el.value = v
 // 1. A good text of one's own: length, own words, greeting and goodbye, so three rules and nothing red.
 const T1 = W.tasks[0].prompts[0], mine = "Bonjour Marc,\nJe ne peux pas venir au travail jeudi, parce que ma fille est malade et je dois rester avec elle à la maison. Est-ce que tu peux ouvrir le magasin à huit heures ? Les clés sont dans mon bureau, dans le premier tiroir. Il y a aussi un client qui passe à dix heures pour prendre ses livres. Tout est prêt sur la table.\nMerci beaucoup, et à vendredi !\nAnita";
 await p.go(`#/writing/t1/${T1.id}`); await p.until('#txt'); put(p.$('#txt'), mine); ok(p.$('#owncopy').hidden, 'an honest text: no note while writing'); p.click('#save'); await p.until('.exrules');
-ok(lines('ok').length === 2 && !lines('no').length && !lines('tip').length, 'an honest text: ' + lines('ok').join(' / ') + lines('no').join(' / ') + lines('tip').join(' / '));
+ok(lines('ok').length === 2 && !lines('no').length && !lines('idea').length, 'an honest text: ' + lines('ok').join(' / ') + lines('no').join(' / ') + lines('idea').join(' / '));
 
 // 2. Copied from the task: a note while writing, a red line with exactly the copied words, after saving.
 const long = 'pour lui dire que vous serez absent(e) demain'; ok(T1.fr.includes(long), 'the words come from the task');
