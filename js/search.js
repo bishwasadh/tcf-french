@@ -51,6 +51,7 @@ const PAGES = [
   ['Listening, step by step', 'slow normal once only ladder exam tcf audio easy listening practice sunne सुन्ने परीक्षा', '#/ladder', '🎧', 'listening'],
   ['The French of the exam', 'instructions consignes screen buttons suivant valider question words examiner writing task what do they ask understand exam tcf nirdeshan निर्देशन परीक्षा', '#/examfr', '📝', 'reading'],
   ['Better sentences', 'join sentences linking words connectors connecteurs mots de liaison longer complex rephrase paraphrase own words reformuler task 3 synonyms copy writing jodne जोड्ने वाक्य लेख्ने परीक्षा', '#/join', '🔗', 'writing'],
+  ['What NCLC 5 means', 'level levels clb nclc 5 7 b1 b2 can do goal what do i need to know tick list checklist स्तर लक्ष्य परीक्षा', '#/cando', '🎯', 'mock'],
   ['My texts', 'my saved writing old texts all history mero lekh मेरो लेख', '#/mytexts', '✉️', 'writing'],
   ['Write it back', 'translate translation back into french reverse english to french rewrite again sentences text writing practice anubad अनुवाद लेख्ने परीक्षा', '#/writeback', '✍️', 'writing'],
   ['Typical mistakes', 'common errors repair correct fix sentence grammar writing je suis ans avoir être faux amis english speakers galti गल्ती सच्याउने लेख्ने परीक्षा', '#/repair', '✏️', 'writing'],

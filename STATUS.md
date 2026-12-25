@@ -2,6 +2,11 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.80.0 (2026-12-25): what NCLC 5 means
+- **New page "What NCLC 5 means"** (`#/cando`, from the exam page, Progress and the search): 16 things a person can do at level 5 and 16 at level 7, four for each part of the exam, in plain words, each with a French sentence of that level, its English and the page to practise it. The learner can tick what already works; the ticks are no score and change nothing else. Beside each part stands the number the TCF Canada asks for. Written in our own words after the overview of the Canadian levels by the Centre for Canadian Language Benchmarks.
+- "Write it back" says when a sentence comes once more.
+- Tests: `cando.mjs`; `veteran.mjs` opens every page as a learner who has done everything, today or last week, and the home screen on each day of the week.
+
 ## v5.79.0 (2026-12-25): every text stays, and texts to write back
 - **The app kept only your newest 60 texts and showed the last five of each task.** Now every text stays, and "My texts" (Library, and under your saved texts) shows all of them by month, each with its typical mistakes, a button to copy it and the way back to its topic. A browser gives an app about 5 MB; the progress needs less than 1, so a few thousand texts fit. If something does not fit, a line on every page says so, nothing is deleted, and the draft stays. (Texts beyond 60 that an older version already dropped cannot come back.)
 - Restoring a backup no longer drops the texts written on this device, and a backup also holds what you have only begun. Two devices keep the texts of both. The account takes 1 MB: above that the oldest texts stay on the device, and Settings says how many.

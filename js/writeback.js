@@ -80,7 +80,7 @@ function write(p, title, P, at, opt) {
       answerBar(true, r.same ? 'Word for word the same' : r.order ? 'Right, in another order' : `${r.hits} of ${r.of} words like the example`,
         `${r.same ? '' : `<span class="sub">In the example</span>`}<span class="fixed" lang="fr">${marked(r.W)}</span>${pronHtml(s.fr)}
         ${own.map(o => `<span class="sub fb-fix"><s lang="fr">${esc(o.bad.trim())}</s> <span class="vh">becomes</span> <b lang="fr">${esc(o.good.trim())}</b></span>`).join('')}
-        ${W.has('other') ? '<span class="sub">Yellow: you wrote this another way, or left it out. Another way can be right too.</span>' : ''}${W.has('near') ? '<span class="sub">Underlined: nearly the same, so compare the letters.</span>' : ''}`, next);
+        ${W.has('other') ? '<span class="sub">Yellow: you wrote this another way, or left it out. Another way can be right too.</span>' : ''}${W.has('near') ? '<span class="sub">Underlined: nearly the same, so compare the letters.</span>' : ''}${!fine && !again ? '<span class="sub">This one comes once more at the end.</span>' : ''}`, next);
     };
     $('#word').onclick = () => { given = Math.min(M.length, given + 1); h.hidden = false; h.textContent = M.slice(0, given).join(' ') + (given < M.length ? ' …' : ''); if (given === M.length) $('#word').disabled = true; f.focus({ preventScroll: true }); };
     $('#check').onclick = go; f.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); go(); } }; f.focus({ preventScroll: true });

@@ -33,6 +33,7 @@ import { initKeys, keysHelp } from './keys.js';
 import { firstToday, nextFirst, firstDone, screenFirstear } from './firstear.js';
 import { screenExamFr, nextFr, frToday, frDone } from './examfr.js';
 import { screenJoin, joins, joinsDone, nextJoin, joinToday } from './join.js';
+import { screenCanDo, canRow } from './cando.js';
 import { screenMyTexts, textsLine } from './mytexts.js';
 import { screenWriteback, nextBack, backTitle, backToday, backsDone } from './writeback.js';
 import { screenRepair, repairs, repairsDone, nextRepair, repairToday } from './repair.js';
@@ -60,7 +61,7 @@ import { airHtml, airLine, airOn } from './onair.js';
 import { paperHtml } from './papers.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, TIPS, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.79.0';
+const VERSION = '5.80.0';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -744,6 +745,7 @@ function screenProgress() {
     ${hoursCard()}
     <section class="group"><h3>Your practice scores</h3>${scores ? `<ul class="rows">${scores}</ul>` : '<p class="muted">Your scores show up here after your first short practice.</p>'}</section>
     ${miss ? `<ul class="rows">${row('#/missed', ['again', 'teal'], 'Words you miss', `${miss} on your list`, 'words')}</ul>` : ''}
+    ${canRow()}
     ${st < 2 ? pathCard(st) : ''}
     ${st < 2 ? '' : exam}
     <details class="later"><summary>More numbers</summary><div class="card"><table class="sc">
@@ -849,7 +851,7 @@ const routes = {
   answer: screenAnswer, dictation: screenDictation, pairs: screenPairs, missed: screenMissed, firsttext: screenFirstText, quicktest: screenQuickTest,
   search: screenSearch, dictionary: screenDictionary, word: screenWord,
   zero: id => (id ? Z.screenZeroLesson(id) : Z.screenZero()), middle: id => (id ? Z.screenZeroLesson(id) : screenMiddleList()), story: screenStories, talk: screenTalks,
-  exam: screenExam, examfr: screenExamFr, repair: screenRepair, join: screenJoin, writeback: screenWriteback, mytexts: screenMyTexts, ask: screenAsk, ladder: screenLadder, firstear: screenFirstear, reads: screenReadsteps, theme: screenTheme, long: screenLong, write: screenWrite, about: screenAbout, opinion: screenOpinion, recordings: screenRecordings, sets: screenSets, verbs: () => screenVerbs(), verb: screenVerbs, typing: screenTyping, charts: screenCharts, tricky: screenTricky, grammar: screenGrammar, lesson: screenLesson, drills: DR.screenDrills, drill: DR.screenDrill,
+  exam: screenExam, examfr: screenExamFr, repair: screenRepair, join: screenJoin, writeback: screenWriteback, mytexts: screenMyTexts, cando: screenCanDo, ask: screenAsk, ladder: screenLadder, firstear: screenFirstear, reads: screenReadsteps, theme: screenTheme, long: screenLong, write: screenWrite, about: screenAbout, opinion: screenOpinion, recordings: screenRecordings, sets: screenSets, verbs: () => screenVerbs(), verb: screenVerbs, typing: screenTyping, charts: screenCharts, tricky: screenTricky, grammar: screenGrammar, lesson: screenLesson, drills: DR.screenDrills, drill: DR.screenDrill,
   real: V2.screenReal, shadow: V2.screenShadow, repeat: V2.screenRepeat, questions: V2.screenQuestions, record: V2.screenRecord,
 };
 function route() {

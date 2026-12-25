@@ -16,7 +16,7 @@ export async function copy(text, msg = 'Copied. Paste it into your Claude chat.'
 const FOCUS = /^#\/(mockrun|(zero|middle|story|ladder|firstear|examfr|repair|join|writeback|reads|theme|long|recordings|write|typing|about|opinion|ask|talk|timed|build|lesson|scene|ear|pairs|firsttext|dictation|mockstart)\/.|(answer|missed|repeat|tricky)\b|sets\/\w+\/\d)/;
 // The addresses with their own place in the tabs. Path, Library and Feed stand side by side under Practice.
 export const ROOTS = { '#/today': 'today', '#/practice': 'today', '#/feed': 'today', '#/tests': 'tests', '#/progress': 'progress', '#/settings': 'settings' };
-const EXAM = /^#\/(mock\w*|timed|quicktest|exam|examfr|repair|join|writeback|mytexts|placement|listening|reading|writing|write|questions|speaking|record|recordings|talk|theme|opinion|long|mistakes|fix)\b/;      // opened directly, these belong to Tests
+const EXAM = /^#\/(mock\w*|timed|quicktest|exam|examfr|repair|join|writeback|mytexts|cando|placement|listening|reading|writing|write|questions|speaking|record|recordings|talk|theme|opinion|long|mistakes|fix)\b/;      // opened directly, these belong to Tests
 let here = '', from = '', small = false, root = '';       // the screen now, the one before it, whether the one now is a full-screen lesson, and the last main page
 export function render(title, html, { back = null, tab = null } = {}) {
   document.querySelector('.fbar')?.remove(); document.body.classList.remove('hasbar');
