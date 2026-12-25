@@ -2,6 +2,11 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.73.0 (2026-12-25): small updates, and your own answers for task 1
+- **An update loads only the files that have changed.** Until now every update loaded all 168 files again, about 3 MB. `tools/stamp.py` writes `data/files.json` with a fingerprint of each file, and `sw.js` takes a file with the same fingerprint from the copy it already has. `js/app.js` is always loaded. If the list is missing or belongs to another version, everything is loaded as before. A file that the server sends in an old copy is not trusted: the next update loads it again. Test: `tools/tests/fast/update.mjs` runs the real `sw.js` with a pretend network. The first update after this one still loads everything, the next ones are small.
+- Speaking questions, part 1 (About you): the button under each question leads to its own topic of "Talk about yourself", and when you have built that answer it says "Read your own answer again".
+- "One minute of talking": when the question of the day is one of the 75 opinion questions, "One possible answer" waits under it.
+
 ## v5.72.0 (2026-12-25): the check of your own texts marks no right French any more
 - "Typical mistakes in your text" looked for patterns that are wrong in most cases, and marked some right sentences too. A list of 273 hard right sentences from the checker had 63 marks. Now it has 2, and those two are real mistakes.
 - What changed: where a rule can't be sure, it marks nothing. For example "a" after a verb becomes "à" only when a place, a time or an act follows and no "où, qui, que" stands before; "pour trois mois" is left alone, because it can be a plan; "il est mon voisin" and "un délicieux repas" are left alone; "un" and "pas un" have fewer nouns; "elle est fort sympathique", "il a parti son commerce" (Québec) and "j'en ai assez du bruit" are right.
