@@ -217,5 +217,7 @@ export function dropSheet(el) {
   if (!el) return; if (!el.animate || calm()) return el.remove(); el.className = 'fx sheetbye'; el.inert = true; el.querySelectorAll('[id]').forEach(x => x.removeAttribute('id'));
   el.animate([{ transform: 'translate(-50%,0)', opacity: 1 }, { transform: 'translate(-50%,48px)', opacity: 0 }], { duration: 180, easing: 'cubic-bezier(.4,0,1,.6)', fill: 'forwards' }).onfinish = () => el.remove(); setTimeout(() => el.remove(), 400);
 }
+// Lines that appear after a tap rise a little, one after another.
+export const rise = L => [...L].slice(0, 9).forEach((li, i) => go(li, from(0, 12), 320, i * 26));
 // Saved: the button gives one small jump.
 export const hop = el => go(el, [{ transform: 'scale(.9)' }, { transform: 'none' }], 564, 0, LIVELY);
