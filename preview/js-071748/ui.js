@@ -1,5 +1,6 @@
 // Small UI helpers shared by app.js and the Version 2 screens.
 import { animateRender, moveTab } from './motion.js';
+import { pageCover } from './art.js';
 export const $ = s => document.querySelector(s);
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let cleanup = [];
@@ -28,7 +29,7 @@ export function render(title, html, { back = null, tab = null } = {}) {
   b.onclick = () => { location.hash = to; };
   document.body.classList.toggle('focus', focus); document.body.classList.toggle('sub', !!back); document.body.dataset.page = main ? now.slice(2) : back ? '' : tab || '';
   const subs = $('#subs'); if (subs) subs.hidden = !(main && ROOTS[now] === 'today');
-  $('#view').innerHTML = html;
+  const pic = back && !focus && /^\s*<section class="lead">/.test(html) && pageCover(now); $('#view').innerHTML = pic ? `<div class="unitcover list">${pic}</div>${html}` : html;
   const lit = main || ROOTS[root] || (EXAM.test(now) ? 'tests' : tab === 'settings' ? 'settings' : 'today');
   document.querySelectorAll('.tabs a').forEach(a => { const on = a.dataset.tab === lit; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   subs?.querySelectorAll('a').forEach(a => { const on = a.getAttribute('href') === now; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
