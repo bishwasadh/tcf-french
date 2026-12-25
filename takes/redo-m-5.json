@@ -1,0 +1,510 @@
+{
+"moi": {
+"old": {
+"right": true,
+"margin": 7.45,
+"fit": -7.71,
+"near": "noire",
+"t": 0.6
+},
+"new": {
+"right": true,
+"margin": 9.71,
+"fit": -6.94,
+"near": "noire",
+"sec": 0.36,
+"take": 4,
+"t": 1.14
+}
+},
+"bon": {
+"old": {
+"right": true,
+"margin": 1.94,
+"fit": -5.23,
+"near": "banc",
+"t": -1.72
+},
+"new": {
+"right": true,
+"margin": 1.94,
+"fit": -2.21,
+"near": "banc",
+"sec": 0.34,
+"take": 0,
+"t": 0.39
+}
+},
+"dix": {
+"old": {
+"right": true,
+"margin": 2.03,
+"fit": -5.52,
+"near": "d'ici",
+"t": -1.83
+},
+"new": {
+"right": true,
+"margin": 3.35,
+"fit": -3.81,
+"near": "d'ici",
+"sec": 0.71,
+"take": 1,
+"t": 0.68
+}
+},
+"elles": {
+"old": {
+"right": false,
+"margin": -4.21,
+"fit": -12.08,
+"near": "elle est",
+"t": -12.67
+},
+"new": {
+"right": true,
+"margin": 4.25,
+"fit": -6.32,
+"near": "elle a",
+"sec": 0.42,
+"take": 3,
+"t": -0.17
+}
+},
+"il a": {
+"old": {
+"right": true,
+"margin": 4.64,
+"fit": -9.77,
+"near": "latte",
+"t": -2.2
+},
+"new": {
+"right": true,
+"margin": 7.16,
+"fit": -6.1,
+"near": "il est",
+"sec": 0.44,
+"take": 2,
+"t": 1.73
+}
+},
+"mai": {
+"old": {
+"right": true,
+"margin": 2.5,
+"fit": -6.11,
+"near": "main",
+"t": -1.78
+},
+"new": {
+"right": true,
+"margin": 2.37,
+"fit": -5.3,
+"near": "main",
+"sec": 0.5,
+"take": 7,
+"t": -1.34
+}
+},
+"vingt et un": {
+"old": {
+"right": true,
+"margin": 28.75,
+"fit": -7.86,
+"near": "vingt-deux",
+"t": 0.5
+},
+"new": {
+"right": true,
+"margin": 19.33,
+"fit": -4.72,
+"near": "vin",
+"sec": 0.98,
+"take": 0,
+"t": 2.7
+}
+},
+"il y a": {
+"old": {
+"right": true,
+"margin": 0.27,
+"fit": -8.58,
+"near": "il a",
+"t": -5.74
+},
+"new": {
+"right": true,
+"margin": 2.85,
+"fit": -10.44,
+"near": "il a",
+"sec": 0.52,
+"take": 6,
+"t": -4.46
+}
+},
+"froid": {
+"old": {
+"right": false,
+"margin": -11.34,
+"fit": -5.32,
+"near": "toi",
+"t": -15.06
+},
+"new": {
+"right": true,
+"margin": 1.53,
+"fit": -2.65,
+"near": "froide",
+"sec": 0.4,
+"take": 8,
+"t": -0.32
+}
+},
+"blanc": {
+"old": {
+"right": true,
+"margin": 2.97,
+"fit": -4.49,
+"near": "blanche",
+"t": -0.17
+},
+"new": {
+"right": true,
+"margin": 5.5,
+"fit": -4.21,
+"near": "blanche",
+"sec": 0.49,
+"take": 0,
+"t": 2.55
+}
+},
+"fou": {
+"old": {
+"right": true,
+"margin": 2.78,
+"fit": -9.06,
+"near": "fond",
+"t": -3.56
+},
+"new": {
+"right": true,
+"margin": 5.03,
+"fit": -7.38,
+"near": "fut",
+"sec": 0.42,
+"take": 4,
+"t": -0.14
+}
+},
+"bouche": {
+"old": {
+"right": true,
+"margin": 1.32,
+"fit": -5.91,
+"near": "gauche",
+"t": -2.82
+},
+"new": {
+"right": true,
+"margin": 7.77,
+"fit": -3.65,
+"near": "boue",
+"sec": 0.54,
+"take": 4,
+"t": 3.45
+}
+},
+"son": {
+"old": {
+"right": true,
+"margin": 4.97,
+"fit": -7.13,
+"near": "sans",
+"t": -0.02
+},
+"new": {
+"right": true,
+"margin": 2.57,
+"fit": -0.63,
+"near": "cents",
+"sec": 0.33,
+"take": 7,
+"t": 2.13
+}
+},
+"paon": {
+"old": {
+"right": false,
+"margin": -3.95,
+"fit": -5.02,
+"near": "va",
+"t": -7.46
+},
+"new": {
+"right": false,
+"margin": -2.49,
+"fit": -6.19,
+"near": "allons",
+"sec": 0.44,
+"take": 5,
+"t": -6.82
+}
+},
+"jeu": {
+"old": {
+"right": false,
+"margin": -1.63,
+"fit": -5.24,
+"near": "j'ai",
+"t": -5.3
+},
+"new": {
+"right": true,
+"margin": 1.22,
+"fit": -5.09,
+"near": "je",
+"sec": 0.67,
+"take": 1,
+"t": -2.34
+}
+},
+"robe": {
+"old": {
+"right": true,
+"margin": 7.93,
+"fit": -7.5,
+"near": "rond",
+"t": 0.75
+},
+"new": {
+"right": true,
+"margin": 7.56,
+"fit": -4.11,
+"near": "rat",
+"sec": 0.48,
+"take": 5,
+"t": 3.12
+}
+},
+"grosse": {
+"old": {
+"right": true,
+"margin": 1.36,
+"fit": -5.59,
+"near": "rond",
+"t": -2.55
+},
+"new": {
+"right": true,
+"margin": 4.75,
+"fit": -4.97,
+"near": "gros",
+"sec": 0.56,
+"take": 6,
+"t": 1.27
+}
+},
+"sais": {
+"old": {
+"right": false,
+"margin": -0.26,
+"fit": -8.27,
+"near": "sept",
+"t": -6.05
+},
+"new": {
+"right": true,
+"margin": 2.8,
+"fit": -4.51,
+"near": "sept",
+"sec": 0.66,
+"take": 1,
+"t": -0.36
+}
+},
+"comment": {
+"old": {
+"right": true,
+"margin": 0.33,
+"fit": -4.89,
+"near": "commences",
+"t": -3.09
+},
+"new": {
+"right": true,
+"margin": 2.54,
+"fit": -3.76,
+"near": "commences",
+"sec": 0.62,
+"take": 7,
+"t": -0.09
+}
+},
+"fille": {
+"old": {
+"right": false,
+"margin": -2.77,
+"fit": -5.03,
+"near": "fils",
+"t": -6.29
+},
+"new": {
+"right": true,
+"margin": 7.31,
+"fit": -6.13,
+"near": "fils",
+"sec": 0.47,
+"take": 8,
+"t": 1.71
+}
+},
+"gants": {
+"old": {
+"right": false,
+"margin": -3.94,
+"fit": -3.53,
+"near": "dent",
+"t": -6.41
+},
+"new": {
+"right": true,
+"margin": 5.02,
+"fit": -4.27,
+"near": "dent",
+"sec": 0.63,
+"take": 7,
+"t": 2.03
+}
+},
+"char": {
+"old": {
+"right": true,
+"margin": 1.97,
+"fit": -7.5,
+"near": "gare",
+"t": -3.28
+},
+"new": {
+"right": true,
+"margin": 6.61,
+"fit": -4.93,
+"near": "carte",
+"sec": 0.62,
+"take": 0,
+"t": 2.55
+}
+},
+"tes": {
+"old": {
+"right": true,
+"margin": 2.31,
+"fit": -4.62,
+"near": "des",
+"t": -0.92
+},
+"new": {
+"right": true,
+"margin": 5.06,
+"fit": -3.17,
+"near": "tout",
+"sec": 0.41,
+"take": 8,
+"t": 2.84
+}
+},
+"blonde": {
+"old": {
+"right": false,
+"margin": -6.13,
+"fit": -4.04,
+"near": "lent",
+"t": -8.96
+},
+"new": {
+"right": true,
+"margin": 1.51,
+"fit": -5.92,
+"near": "blanc",
+"sec": 0.81,
+"take": 7,
+"t": -2.63
+}
+},
+"oui": {
+"old": {
+"right": true,
+"margin": 8.14,
+"fit": -8.72,
+"near": "il",
+"t": -0.1
+},
+"new": {
+"right": true,
+"margin": 7.03,
+"fit": -6.42,
+"near": "riz",
+"sec": 0.45,
+"take": 1,
+"t": 1.51
+}
+},
+"vont": {
+"old": {
+"right": false,
+"margin": -1.84,
+"fit": -4.16,
+"near": "vent",
+"t": -4.75
+},
+"new": {
+"right": true,
+"margin": 4.35,
+"fit": -5.52,
+"near": "bon",
+"sec": 0.62,
+"take": 1,
+"t": 0.49
+}
+},
+"lobe": {
+"old": {
+"right": true,
+"margin": 3.9,
+"fit": -7.12,
+"near": "les bas",
+"t": -1.08
+},
+"new": {
+"right": true,
+"margin": 7.03,
+"fit": -2.85,
+"near": "l'eau",
+"sec": 0.42,
+"take": 4,
+"t": 4.0
+}
+},
+"~hein": {
+"new": {
+"right": true,
+"margin": 1.32,
+"fit": -0.94,
+"near": "è",
+"sec": 0.4,
+"take": 0,
+"t": 0.66
+}
+},
+"roy": {
+"new": {
+"right": true,
+"margin": 4.5,
+"fit": -4.21,
+"near": "toi",
+"sec": 0.49,
+"take": 1,
+"t": 1.55
+}
+}
+}

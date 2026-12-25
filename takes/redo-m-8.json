@@ -1,0 +1,508 @@
+{
+"beau": {
+"old": {
+"right": true,
+"margin": 1.9,
+"fit": -5.91,
+"near": "au",
+"t": -2.24
+}
+},
+"tu": {
+"old": {
+"right": false,
+"margin": -6.01,
+"fit": -6.39,
+"near": "tes",
+"t": -10.48
+}
+},
+"il est": {
+"old": {
+"right": true,
+"margin": 6.15,
+"fit": -7.94,
+"near": "il a",
+"t": 0.44
+},
+"new": {
+"right": true,
+"margin": 8.7,
+"fit": -8.97,
+"near": "elle est",
+"sec": 0.39,
+"take": 0,
+"t": -0.28
+}
+},
+"la femme": {
+"old": {
+"right": false,
+"margin": -7.83,
+"fit": -9.56,
+"near": "femme",
+"t": -14.52
+},
+"new": {
+"right": true,
+"margin": 13.87,
+"fit": -4.61,
+"near": "la famille",
+"sec": 0.57,
+"take": 0,
+"t": 2.77
+}
+},
+"cent": {
+"old": {
+"right": true,
+"margin": 2.22,
+"fit": -5.06,
+"near": "saint",
+"t": -1.32
+}
+},
+"malade": {
+"old": {
+"right": true,
+"margin": 0.07,
+"fit": -4.71,
+"near": "maladie",
+"t": -3.23
+},
+"new": {
+"right": true,
+"margin": 1.49,
+"fit": -4.11,
+"near": "maladie",
+"sec": 0.57,
+"take": 0,
+"t": -1.39
+}
+},
+"travaille": {
+"old": {
+"right": false,
+"margin": -4.59,
+"fit": -4.73,
+"near": "travailler",
+"t": -7.9
+}
+},
+"à la tête": {
+"old": {
+"right": true,
+"margin": 9.37,
+"fit": -7.37,
+"near": "la tête",
+"t": 0.84
+},
+"new": {
+"right": true,
+"margin": 9.21,
+"fit": -6.33,
+"near": "la tête",
+"sec": 0.7,
+"take": 0,
+"t": 1.57
+}
+},
+"la grippe": {
+"old": {
+"right": false,
+"margin": -27.65,
+"fit": -7.68,
+"near": "riz",
+"t": -33.03
+},
+"new": {
+"right": true,
+"margin": 23.45,
+"fit": -2.62,
+"near": "le prix",
+"sec": 0.55,
+"take": 0,
+"t": 4.17
+}
+},
+"su": {
+"old": {
+"right": true,
+"margin": 0.59,
+"fit": -3.48,
+"near": "c'est",
+"t": -1.85
+},
+"new": {
+"right": false,
+"margin": -0.18,
+"fit": -5.01,
+"near": "ceux",
+"sec": 0.41,
+"take": 0,
+"t": -3.69
+}
+},
+"banc": {
+"old": {
+"right": false,
+"margin": -1.04,
+"fit": -3.22,
+"near": "daim",
+"t": -3.29
+}
+},
+"pont": {
+"old": {
+"right": true,
+"margin": 1.19,
+"fit": -4.75,
+"near": "bon",
+"t": -2.13
+},
+"new": {
+"right": true,
+"margin": 0.15,
+"fit": -1.92,
+"near": "bon",
+"sec": 0.31,
+"take": 0,
+"t": -1.19
+}
+},
+"nain": {
+"old": {
+"right": false,
+"margin": -10.62,
+"fit": -7.14,
+"near": "moi",
+"t": -15.62
+}
+},
+"feu": {
+"old": {
+"right": false,
+"margin": -4.74,
+"fit": -7.22,
+"near": "ceux",
+"t": -9.79
+}
+},
+"lit": {
+"old": {
+"right": false,
+"margin": -3.07,
+"fit": -5.48,
+"near": "les",
+"t": -6.91
+},
+"new": {
+"right": true,
+"margin": 3.52,
+"fit": -3.03,
+"near": "les",
+"sec": 0.41,
+"take": 0,
+"t": 1.4
+}
+},
+"ça": {
+"old": {
+"right": false,
+"margin": -0.78,
+"fit": -9.81,
+"near": "salle",
+"t": -7.65
+},
+"new": {
+"right": false,
+"margin": -0.92,
+"fit": -11.31,
+"near": "salle",
+"sec": 0.52,
+"take": 0,
+"t": -8.84
+}
+},
+"ne": {
+"old": {
+"right": true,
+"margin": 1.31,
+"fit": -7.95,
+"near": "n'est",
+"t": -4.25
+},
+"new": {
+"right": false,
+"margin": -2.78,
+"fit": -5.72,
+"near": "n'est",
+"sec": 0.37,
+"take": 0,
+"t": -6.78
+}
+},
+"sommes": {
+"old": {
+"right": false,
+"margin": -5.35,
+"fit": -4.65,
+"near": "sam",
+"t": -8.61
+},
+"new": {
+"right": false,
+"margin": -6.99,
+"fit": -7.85,
+"near": "sam",
+"sec": 0.56,
+"take": 0,
+"t": -12.48
+}
+},
+"avez": {
+"old": {
+"right": true,
+"margin": 2.0,
+"fit": -7.01,
+"near": "avez-vous",
+"t": -2.91
+}
+},
+"où": {
+"old": {
+"right": false,
+"margin": -0.9,
+"fit": -10.51,
+"near": "poux",
+"t": -8.26
+},
+"new": {
+"right": false,
+"margin": -4.37,
+"fit": -20.6,
+"near": "au",
+"sec": 0.34,
+"take": 0,
+"t": -18.37
+}
+},
+"ma": {
+"old": {
+"right": true,
+"margin": 2.9,
+"fit": -3.55,
+"near": "mare",
+"t": 0.42
+},
+"new": {
+"right": true,
+"margin": 2.42,
+"fit": -5.38,
+"near": "mets",
+"sec": 0.43,
+"take": 0,
+"t": -1.35
+}
+},
+"étudiant": {
+"old": {
+"right": true,
+"margin": 0.17,
+"fit": -2.35,
+"near": "étudiante",
+"t": -1.48
+}
+},
+"heure": {
+"old": {
+"right": true,
+"margin": 1.0,
+"fit": -8.67,
+"near": "peur",
+"t": -5.07
+}
+},
+"gauche": {
+"old": {
+"right": true,
+"margin": 9.76,
+"fit": -8.64,
+"near": "à gauche",
+"t": -0.05
+}
+},
+"n'aime": {
+"old": {
+"right": false,
+"margin": -61.56,
+"fit": -27.8,
+"near": "la grippe",
+"t": -75.56
+},
+"new": {
+"right": true,
+"margin": 4.06,
+"fit": -5.05,
+"near": "aimer",
+"sec": 0.41,
+"take": 0,
+"t": 0.52
+}
+},
+"que": {
+"old": {
+"right": true,
+"margin": 1.45,
+"fit": -5.01,
+"near": "queue",
+"t": -2.06
+}
+},
+"pleut": {
+"old": {
+"right": true,
+"margin": 0.42,
+"fit": -1.95,
+"near": "bleue",
+"t": -0.95
+},
+"new": {
+"right": true,
+"margin": 1.37,
+"fit": -3.49,
+"near": "bleu",
+"sec": 0.38,
+"take": 0,
+"t": -1.07
+}
+},
+"courriel": {
+"old": {
+"right": false,
+"margin": -2.65,
+"fit": -4.98,
+"near": "gale",
+"t": -6.14
+}
+},
+"cherche": {
+"old": {
+"right": false,
+"margin": -1.85,
+"fit": -4.32,
+"near": "cherchez",
+"t": -4.87
+},
+"new": {
+"right": false,
+"margin": -2.11,
+"fit": -5.28,
+"near": "chercher",
+"sec": 0.57,
+"take": 0,
+"t": -5.81
+}
+},
+"chat": {
+"old": {
+"right": false,
+"margin": -4.58,
+"fit": -4.13,
+"near": "ça",
+"t": -7.47
+},
+"new": {
+"right": true,
+"margin": 3.64,
+"fit": -5.01,
+"near": "char",
+"sec": 0.36,
+"take": 0,
+"t": 0.13
+}
+},
+"rein": {
+"old": {
+"right": true,
+"margin": 1.53,
+"fit": -5.32,
+"near": "raie",
+"t": -2.19
+}
+},
+"cou": {
+"old": {
+"right": false,
+"margin": -4.92,
+"fit": -10.55,
+"near": "beau",
+"t": -12.3
+},
+"new": {
+"right": true,
+"margin": 3.86,
+"fit": -5.98,
+"near": "coûtent",
+"sec": 0.38,
+"take": 0,
+"t": -0.33
+}
+},
+"est-ce": {
+"old": {
+"right": true,
+"margin": 0.49,
+"fit": -12.28,
+"near": "ce",
+"t": -8.11
+}
+},
+"chez": {
+"old": {
+"right": true,
+"margin": 4.29,
+"fit": -12.7,
+"near": "chu",
+"t": -4.6
+},
+"new": {
+"right": true,
+"margin": 2.16,
+"fit": -10.1,
+"near": "cher",
+"sec": 0.48,
+"take": 0,
+"t": -4.91
+}
+},
+"gond": {
+"old": {
+"right": false,
+"margin": -17.52,
+"fit": -13.53,
+"near": "grande",
+"t": -26.99
+},
+"new": {
+"right": false,
+"margin": -3.61,
+"fit": -7.51,
+"near": "gant",
+"sec": 0.56,
+"take": 0,
+"t": -8.87
+}
+},
+"~an": {
+"new": {
+"right": true,
+"margin": 2.3,
+"fit": -3.3,
+"near": "on",
+"sec": 0.46,
+"take": 3,
+"t": -0.01
+}
+}
+}

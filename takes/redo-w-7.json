@@ -1,0 +1,600 @@
+{
+"eau": {
+"old": {
+"right": false,
+"margin": -11.9,
+"fit": -26.12,
+"near": "bon",
+"t": -25.9
+},
+"new": {
+"right": false,
+"margin": -2.74,
+"fit": -12.14,
+"near": "pour",
+"sec": 0.27,
+"take": 2,
+"t": -11.24
+}
+},
+"je": {
+"old": {
+"right": false,
+"margin": -5.97,
+"fit": -7.4,
+"near": "léo",
+"t": -11.15
+},
+"new": {
+"right": false,
+"margin": -0.03,
+"fit": -6.5,
+"near": "jeu",
+"sec": 0.42,
+"take": 2,
+"t": -4.58
+}
+},
+"tu es": {
+"old": {
+"right": false,
+"margin": -28.57,
+"fit": -28.48,
+"near": "le livre",
+"t": -42.57
+},
+"new": {
+"right": true,
+"margin": 8.86,
+"fit": -5.25,
+"near": "tu as",
+"sec": 0.45,
+"take": 0,
+"t": 2.33
+}
+},
+"l'eau": {
+"old": {
+"right": true,
+"margin": 4.22,
+"fit": -8.69,
+"near": "loup",
+"t": -1.86
+},
+"new": {
+"right": true,
+"margin": 5.16,
+"fit": -7.07,
+"near": "long",
+"sec": 0.4,
+"take": 2,
+"t": 0.21
+}
+},
+"aujourd'hui": {
+"old": {
+"right": true,
+"margin": 27.58,
+"fit": -8.25,
+"near": "jeudi",
+"t": 0.23
+},
+"new": {
+"right": true,
+"margin": 28.24,
+"fit": -7.87,
+"near": "jeudi",
+"sec": 0.68,
+"take": 3,
+"t": 0.49
+}
+},
+"à gauche": {
+"old": {
+"right": true,
+"margin": 9.75,
+"fit": -8.77,
+"near": "gauche",
+"t": -0.14
+},
+"new": {
+"right": true,
+"margin": 9.32,
+"fit": -8.75,
+"near": "gauche",
+"sec": 0.76,
+"take": 0,
+"t": -0.12
+}
+},
+"sur": {
+"old": {
+"right": false,
+"margin": -0.66,
+"fit": -3.89,
+"near": "sœur",
+"t": -3.38
+},
+"new": {
+"right": true,
+"margin": 6.4,
+"fit": -3.64,
+"near": "sourd",
+"sec": 0.58,
+"take": 2,
+"t": 3.45
+}
+},
+"chaud": {
+"old": {
+"right": false,
+"margin": -0.96,
+"fit": -7.48,
+"near": "son",
+"t": -6.2
+},
+"new": {
+"right": true,
+"margin": 3.72,
+"fit": -3.33,
+"near": "chu",
+"sec": 0.39,
+"take": 2,
+"t": 1.39
+}
+},
+"frais": {
+"old": {
+"right": true,
+"margin": 2.9,
+"fit": -4.22,
+"near": "frette",
+"t": -0.05
+},
+"new": {
+"right": true,
+"margin": 1.63,
+"fit": -3.47,
+"near": "frette",
+"sec": 0.46,
+"take": 1,
+"t": -0.8
+}
+},
+"le bail": {
+"old": {
+"right": true,
+"margin": 2.09,
+"fit": -6.5,
+"near": "le billet",
+"t": -2.46
+},
+"new": {
+"right": true,
+"margin": 9.26,
+"fit": -4.32,
+"near": "le billet",
+"sec": 0.75,
+"take": 1,
+"t": 2.98
+}
+},
+"pu": {
+"old": {
+"right": false,
+"margin": -3.06,
+"fit": -4.95,
+"near": "tes",
+"t": -6.53
+},
+"new": {
+"right": true,
+"margin": 0.27,
+"fit": -3.64,
+"near": "plus",
+"sec": 0.3,
+"take": 0,
+"t": -2.28
+}
+},
+"bulle": {
+"old": {
+"right": false,
+"margin": -0.97,
+"fit": -5.02,
+"near": "belle",
+"t": -4.48
+},
+"new": {
+"right": true,
+"margin": 4.61,
+"fit": -4.31,
+"near": "boule",
+"sec": 0.54,
+"take": 0,
+"t": 1.59
+}
+},
+"dent": {
+"old": {
+"right": false,
+"margin": -1.7,
+"fit": -2.42,
+"near": "daim",
+"t": -3.39
+},
+"new": {
+"right": true,
+"margin": 1.5,
+"fit": -1.16,
+"near": "daim",
+"sec": 0.51,
+"take": 1,
+"t": 0.69
+}
+},
+"main": {
+"old": {
+"right": false,
+"margin": -2.9,
+"fit": -4.35,
+"near": "mais",
+"t": -5.94
+},
+"new": {
+"right": true,
+"margin": 2.44,
+"fit": -2.11,
+"near": "mais",
+"sec": 0.35,
+"take": 3,
+"t": 0.96
+}
+},
+"jeu": {
+"old": {
+"right": true,
+"margin": 2.01,
+"fit": -8.52,
+"near": "jus",
+"t": -3.95
+},
+"new": {
+"right": true,
+"margin": 0.29,
+"fit": -6.74,
+"near": "je",
+"sec": 0.47,
+"take": 2,
+"t": -4.43
+}
+},
+"gros": {
+"old": {
+"right": true,
+"margin": 1.08,
+"fit": -5.18,
+"near": "grosse",
+"t": -2.55
+},
+"new": {
+"right": true,
+"margin": 2.32,
+"fit": -3.74,
+"near": "grosse",
+"sec": 0.46,
+"take": 1,
+"t": -0.3
+}
+},
+"forte": {
+"old": {
+"right": true,
+"margin": 2.72,
+"fit": -3.76,
+"near": "fort",
+"t": 0.09
+},
+"new": {
+"right": true,
+"margin": 3.17,
+"fit": -3.68,
+"near": "fort",
+"sec": 0.61,
+"take": 2,
+"t": 0.59
+}
+},
+"bonne": {
+"old": {
+"right": false,
+"margin": -1.32,
+"fit": -3.11,
+"near": "vent",
+"t": -3.5
+},
+"new": {
+"right": true,
+"margin": 6.6,
+"fit": -5.89,
+"near": "bon",
+"sec": 0.73,
+"take": 2,
+"t": 1.88
+}
+},
+"s'il": {
+"old": {
+"right": true,
+"margin": 2.4,
+"fit": -2.86,
+"near": "fils",
+"t": 0.4
+},
+"new": {
+"right": true,
+"margin": 1.62,
+"fit": -2.26,
+"near": "fils",
+"sec": 0.67,
+"take": 1,
+"t": 0.04
+}
+},
+"parle": {
+"old": {
+"right": false,
+"margin": -1.63,
+"fit": -3.26,
+"near": "parlez",
+"t": -3.91
+},
+"new": {
+"right": true,
+"margin": 2.84,
+"fit": -4.05,
+"near": "parlait",
+"sec": 0.5,
+"take": 2,
+"t": 0.01
+}
+},
+"en": {
+"old": {
+"right": false,
+"margin": -4.4,
+"fit": -10.56,
+"near": "un thé",
+"t": -11.79
+},
+"new": {
+"right": false,
+"margin": -0.81,
+"fit": -3.44,
+"near": "un",
+"sec": 0.36,
+"take": 2,
+"t": -3.22
+}
+},
+"quart": {
+"old": {
+"right": true,
+"margin": 2.53,
+"fit": -2.83,
+"near": "carte",
+"t": 0.55
+},
+"new": {
+"right": true,
+"margin": 2.66,
+"fit": -4.24,
+"near": "carte",
+"sec": 0.47,
+"take": 1,
+"t": -0.31
+}
+},
+"souper": {
+"old": {
+"right": true,
+"margin": 0.84,
+"fit": -2.99,
+"near": "soupe",
+"t": -1.25
+},
+"new": {
+"right": true,
+"margin": 2.72,
+"fit": -2.12,
+"near": "soupe",
+"sec": 0.5,
+"take": 3,
+"t": 1.24
+}
+},
+"comptant": {
+"old": {
+"right": false,
+"margin": -0.09,
+"fit": -4.02,
+"near": "chantait",
+"t": -2.9
+},
+"new": {
+"right": true,
+"margin": 14.88,
+"fit": -3.36,
+"near": "chantait",
+"sec": 0.54,
+"take": 0,
+"t": 3.65
+}
+},
+"ici": {
+"old": {
+"right": true,
+"margin": 8.93,
+"fit": -7.34,
+"near": "s'il",
+"t": 0.86
+},
+"new": {
+"right": true,
+"margin": 3.42,
+"fit": -4.1,
+"near": "d'ici",
+"sec": 0.56,
+"take": 1,
+"t": 0.55
+}
+},
+"mets": {
+"old": {
+"right": true,
+"margin": 2.54,
+"fit": -6.84,
+"near": "main",
+"t": -2.25
+},
+"new": {
+"right": true,
+"margin": 1.19,
+"fit": -3.4,
+"near": "mère",
+"sec": 0.35,
+"take": 3,
+"t": -1.19
+}
+},
+"cool": {
+"old": {
+"right": true,
+"margin": 2.05,
+"fit": -3.34,
+"near": "cale",
+"t": -0.29
+},
+"new": {
+"right": true,
+"margin": 6.84,
+"fit": -3.98,
+"near": "cale",
+"sec": 0.49,
+"take": 1,
+"t": 3.21
+}
+},
+"pis": {
+"old": {
+"right": true,
+"margin": 1.07,
+"fit": -3.07,
+"near": "pied",
+"t": -1.08
+},
+"new": {
+"right": true,
+"margin": 4.72,
+"fit": -3.71,
+"near": "qui",
+"sec": 0.37,
+"take": 0,
+"t": 2.12
+}
+},
+"lin": {
+"old": {
+"right": true,
+"margin": 0.47,
+"fit": -7.39,
+"near": "j'aime",
+"t": -4.7
+},
+"new": {
+"right": true,
+"margin": 1.31,
+"fit": -5.01,
+"near": "lait",
+"sec": 0.41,
+"take": 1,
+"t": -2.2
+}
+},
+"queue": {
+"old": {
+"right": false,
+"margin": -6.5,
+"fit": -10.97,
+"near": "qui",
+"t": -14.18
+},
+"new": {
+"right": false,
+"margin": -4.26,
+"fit": -2.48,
+"near": "qui ?",
+"sec": 0.27,
+"take": 2,
+"t": -6.0
+}
+},
+"malle": {
+"old": {
+"right": true,
+"margin": 4.43,
+"fit": -8.31,
+"near": "malade",
+"t": -1.39
+},
+"new": {
+"right": true,
+"margin": 10.14,
+"fit": -4.08,
+"near": "ma",
+"sec": 0.61,
+"take": 1,
+"t": 3.14
+}
+},
+"sac": {
+"old": {
+"right": false,
+"margin": -5.61,
+"fit": -6.59,
+"near": "cinq",
+"t": -10.22
+},
+"new": {
+"right": true,
+"margin": 8.18,
+"fit": -5.36,
+"near": "ça",
+"sec": 0.58,
+"take": 0,
+"t": 2.25
+}
+},
+"~ou": {
+"new": {
+"right": true,
+"margin": 0.96,
+"fit": -3.56,
+"near": "ò",
+"sec": 0.34,
+"take": 6,
+"t": -1.53
+}
+},
+"n'y": {
+"new": {
+"right": true,
+"margin": 3.44,
+"fit": -2.89,
+"near": "lis",
+"sec": 0.42,
+"take": 3,
+"t": 1.42
+}
+}
+}

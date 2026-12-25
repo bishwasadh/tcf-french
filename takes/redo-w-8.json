@@ -1,0 +1,546 @@
+{
+"beau": {
+"old": {
+"right": true,
+"margin": 1.36,
+"fit": -6.06,
+"near": "boue",
+"t": -2.88
+},
+"new": {
+"right": true,
+"margin": 3.04,
+"fit": -7.08,
+"near": "bottes",
+"sec": 0.42,
+"take": 6,
+"t": -1.92
+}
+},
+"tu": {
+"old": {
+"right": false,
+"margin": -2.82,
+"fit": -5.28,
+"near": "tu es",
+"t": -6.52
+},
+"new": {
+"right": false,
+"margin": -0.42,
+"fit": -3.45,
+"near": "tuque",
+"sec": 0.6,
+"take": 6,
+"t": -2.83
+}
+},
+"il est": {
+"old": {
+"right": true,
+"margin": 7.51,
+"fit": -9.05,
+"near": "il a",
+"t": -0.33
+},
+"new": {
+"right": true,
+"margin": 5.76,
+"fit": -4.42,
+"near": "il",
+"sec": 0.41,
+"take": 7,
+"t": 2.67
+}
+},
+"cent": {
+"old": {
+"right": false,
+"margin": -5.98,
+"fit": -7.24,
+"near": "sain",
+"t": -11.05
+},
+"new": {
+"right": false,
+"margin": -4.39,
+"fit": -4.98,
+"near": "sain",
+"sec": 0.45,
+"take": 8,
+"t": -7.88
+}
+},
+"rien": {
+"old": {
+"right": true,
+"margin": 6.95,
+"fit": -8.03,
+"near": "rein",
+"t": 0.38
+},
+"new": {
+"right": true,
+"margin": 5.8,
+"fit": -2.41,
+"near": "rein",
+"sec": 0.49,
+"take": 1,
+"t": 4.11
+}
+},
+"sous": {
+"old": {
+"right": true,
+"margin": 2.66,
+"fit": -4.48,
+"near": "sourd",
+"t": -0.48
+},
+"new": {
+"right": true,
+"margin": 2.8,
+"fit": -2.72,
+"near": "su",
+"sec": 0.49,
+"take": 9,
+"t": 0.9
+}
+},
+"signer ici": {
+"old": {
+"right": true,
+"margin": 16.98,
+"fit": -7.11,
+"near": "celui-ci",
+"t": 1.02
+},
+"new": {
+"right": true,
+"margin": 12.87,
+"fit": -4.56,
+"near": "ici",
+"sec": 0.99,
+"take": 4,
+"t": 2.81
+}
+},
+"tout": {
+"old": {
+"right": true,
+"margin": 2.36,
+"fit": -9.21,
+"near": "tousse",
+"t": -4.09
+},
+"new": {
+"right": true,
+"margin": 5.46,
+"fit": -5.36,
+"near": "tousse",
+"sec": 0.39,
+"take": 3,
+"t": 1.71
+}
+},
+"lent": {
+"old": {
+"right": false,
+"margin": -4.95,
+"fit": -5.17,
+"near": "la",
+"t": -8.57
+},
+"new": {
+"right": true,
+"margin": 1.75,
+"fit": -2.8,
+"near": "blanc",
+"sec": 0.48,
+"take": 11,
+"t": -0.21
+}
+},
+"nom": {
+"old": {
+"right": true,
+"margin": 7.68,
+"fit": -7.85,
+"near": "ne",
+"t": 0.51
+},
+"new": {
+"right": true,
+"margin": 6.29,
+"fit": -1.35,
+"near": "ne",
+"sec": 0.34,
+"take": 7,
+"t": 5.05
+}
+},
+"donnait": {
+"old": {
+"right": false,
+"margin": -4.47,
+"fit": -6.58,
+"near": "donner",
+"t": -9.08
+},
+"new": {
+"right": false,
+"margin": -0.32,
+"fit": -3.53,
+"near": "donner",
+"sec": 0.46,
+"take": 5,
+"t": -2.79
+}
+},
+"vœu": {
+"old": {
+"right": true,
+"margin": 1.73,
+"fit": -11.83,
+"near": "venez",
+"t": -6.55
+},
+"new": {
+"right": true,
+"margin": 1.87,
+"fit": -7.89,
+"near": "jeu",
+"sec": 0.49,
+"take": 9,
+"t": -3.65
+}
+},
+"sais": {
+"old": {
+"right": true,
+"margin": 0.16,
+"fit": -7.0,
+"near": "cette",
+"t": -4.74
+},
+"new": {
+"right": true,
+"margin": 1.4,
+"fit": -6.51,
+"near": "sept",
+"sec": 0.43,
+"take": 7,
+"t": -3.16
+}
+},
+"une": {
+"old": {
+"right": true,
+"margin": 3.17,
+"fit": -10.08,
+"near": "nez",
+"t": -3.89
+},
+"new": {
+"right": true,
+"margin": 10.51,
+"fit": -3.38,
+"near": "un",
+"sec": 0.46,
+"take": 5,
+"t": 3.63
+}
+},
+"fils": {
+"old": {
+"right": true,
+"margin": 1.06,
+"fit": -4.77,
+"near": "fait",
+"t": -2.28
+},
+"new": {
+"right": true,
+"margin": 4.51,
+"fit": -4.8,
+"near": "film",
+"sec": 0.64,
+"take": 5,
+"t": 1.15
+}
+},
+"face": {
+"old": {
+"right": true,
+"margin": 6.32,
+"fit": -7.71,
+"near": "facile",
+"t": 0.6
+},
+"new": {
+"right": true,
+"margin": 9.05,
+"fit": -5.11,
+"near": "femme",
+"sec": 0.66,
+"take": 7,
+"t": 2.42
+}
+},
+"quand": {
+"old": {
+"right": false,
+"margin": -8.73,
+"fit": -5.37,
+"near": "teint",
+"t": -12.49
+},
+"new": {
+"right": true,
+"margin": 2.71,
+"fit": -2.36,
+"near": "gain",
+"sec": 0.33,
+"take": 6,
+"t": 1.06
+}
+},
+"moins": {
+"old": {
+"right": false,
+"margin": -10.4,
+"fit": -15.94,
+"near": "la main",
+"t": -21.56
+},
+"new": {
+"right": true,
+"margin": 6.71,
+"fit": -3.95,
+"near": "loin",
+"sec": 0.47,
+"take": 2,
+"t": 3.23
+}
+},
+"bottes": {
+"old": {
+"right": false,
+"margin": -4.08,
+"fit": -3.1,
+"near": "bas",
+"t": -6.25
+},
+"new": {
+"right": true,
+"margin": 1.13,
+"fit": -5.91,
+"near": "bas",
+"sec": 0.57,
+"take": 10,
+"t": -3.01
+}
+},
+"commences": {
+"old": {
+"right": false,
+"margin": -0.68,
+"fit": -4.09,
+"near": "commencer",
+"t": -3.54
+},
+"new": {
+"right": true,
+"margin": 2.95,
+"fit": -2.9,
+"near": "commencer",
+"sec": 0.74,
+"take": 7,
+"t": 0.92
+}
+},
+"allé": {
+"old": {
+"right": true,
+"margin": 9.63,
+"fit": -7.28,
+"near": "les",
+"t": 0.9
+},
+"new": {
+"right": true,
+"margin": 8.53,
+"fit": -3.55,
+"near": "les",
+"sec": 0.39,
+"take": 3,
+"t": 3.52
+}
+},
+"j'ai": {
+"old": {
+"right": false,
+"margin": -9.62,
+"fit": -13.14,
+"near": "et",
+"t": -18.82
+},
+"new": {
+"right": true,
+"margin": 4.12,
+"fit": -7.5,
+"near": "je",
+"sec": 0.33,
+"take": 6,
+"t": -1.13
+}
+},
+"cher": {
+"old": {
+"right": true,
+"margin": 2.97,
+"fit": -5.03,
+"near": "cherche",
+"t": -0.55
+},
+"new": {
+"right": true,
+"margin": 5.48,
+"fit": -4.34,
+"near": "cherche",
+"sec": 0.66,
+"take": 5,
+"t": 2.44
+}
+},
+"bu": {
+"old": {
+"right": false,
+"margin": -5.19,
+"fit": -10.44,
+"near": "des",
+"t": -12.5
+},
+"new": {
+"right": true,
+"margin": 0.05,
+"fit": -3.07,
+"near": "du",
+"sec": 0.36,
+"take": 5,
+"t": -2.1
+}
+},
+"sain": {
+"old": {
+"right": true,
+"margin": 1.25,
+"fit": -3.13,
+"near": "cinq",
+"t": -0.94
+},
+"new": {
+"right": true,
+"margin": 1.71,
+"fit": -2.59,
+"near": "cinq",
+"sec": 0.5,
+"take": 11,
+"t": -0.1
+}
+},
+"cou": {
+"old": {
+"right": false,
+"margin": -0.38,
+"fit": -5.8,
+"near": "coûte",
+"t": -4.44
+},
+"new": {
+"right": true,
+"margin": 3.06,
+"fit": -1.26,
+"near": "tout",
+"sec": 0.28,
+"take": 7,
+"t": 2.18
+}
+},
+"au": {
+"old": {
+"right": false,
+"margin": -3.11,
+"fit": -8.23,
+"near": "pour",
+"t": -8.87
+},
+"new": {
+"right": true,
+"margin": 0.16,
+"fit": -3.54,
+"near": "oh",
+"sec": 0.36,
+"take": 2,
+"t": -2.32
+}
+},
+"droit": {
+"old": {
+"right": false,
+"margin": -0.73,
+"fit": -6.12,
+"near": "droite",
+"t": -5.01
+},
+"new": {
+"right": true,
+"margin": 0.28,
+"fit": -4.98,
+"near": "droite",
+"sec": 0.47,
+"take": 11,
+"t": -3.21
+}
+},
+"mois": {
+"old": {
+"right": true,
+"margin": 5.79,
+"fit": -8.25,
+"near": "moins",
+"t": 0.02
+},
+"new": {
+"right": true,
+"margin": 7.95,
+"fit": -5.97,
+"near": "moins",
+"sec": 0.34,
+"take": 7,
+"t": 1.82
+}
+},
+"~an": {
+"new": {
+"right": true,
+"margin": 3.36,
+"fit": -2.58,
+"near": "on",
+"sec": 0.28,
+"take": 7,
+"t": 1.55
+}
+},
+"coûtent": {
+"new": {
+"right": true,
+"margin": 1.28,
+"fit": -5.53,
+"near": "coûter",
+"sec": 0.48,
+"take": 3,
+"t": -2.59
+}
+}
+}

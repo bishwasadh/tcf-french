@@ -1,0 +1,366 @@
+{
+"dix": {
+"old": {
+"right": true,
+"margin": 2.67,
+"fit": -6.26,
+"near": "d'ici",
+"t": -1.71
+}
+},
+"elles": {
+"old": {
+"right": true,
+"margin": 2.86,
+"fit": -8.49,
+"near": "elle a",
+"t": -3.08
+},
+"new": {
+"right": true,
+"margin": 1.75,
+"fit": -6.23,
+"near": "elle a",
+"sec": 0.46,
+"take": 0,
+"t": -2.61
+}
+},
+"la table": {
+"old": {
+"right": false,
+"margin": -42.52,
+"fit": -9.84,
+"near": "dire",
+"t": -49.41
+},
+"new": {
+"right": true,
+"margin": 18.45,
+"fit": -3.61,
+"near": "table",
+"sec": 0.64,
+"take": 0,
+"t": 3.47
+}
+},
+"il a": {
+"old": {
+"right": true,
+"margin": 2.25,
+"fit": -4.04,
+"near": "il",
+"t": -0.58
+},
+"new": {
+"right": true,
+"margin": 3.04,
+"fit": -6.03,
+"near": "il est",
+"sec": 0.44,
+"take": 0,
+"t": -1.18
+}
+},
+"vingt et un": {
+"old": {
+"right": true,
+"margin": 32.41,
+"fit": -7.99,
+"near": "vingt-deux",
+"t": 0.41
+},
+"new": {
+"right": true,
+"margin": 36.58,
+"fit": -8.69,
+"near": "un thé",
+"sec": 0.67,
+"take": 1,
+"t": -0.08
+}
+},
+"il y a": {
+"old": {
+"right": false,
+"margin": -4.54,
+"fit": -10.98,
+"near": "il a",
+"t": -12.23
+},
+"new": {
+"right": false,
+"margin": -2.55,
+"fit": -12.79,
+"near": "il a",
+"sec": 0.62,
+"take": 0,
+"t": -11.5
+}
+},
+"grand": {
+"old": {
+"right": true,
+"margin": 2.04,
+"fit": -3.87,
+"near": "gain",
+"t": -0.67
+}
+},
+"boue": {
+"old": {
+"right": false,
+"margin": -2.26,
+"fit": -8.79,
+"near": "bon",
+"t": -8.41
+},
+"new": {
+"right": true,
+"margin": 1.37,
+"fit": -5.36,
+"near": "beau",
+"sec": 0.39,
+"take": 0,
+"t": -2.38
+}
+},
+"bûche": {
+"old": {
+"right": true,
+"margin": 1.4,
+"fit": -4.08,
+"near": "bouche",
+"t": -1.46
+},
+"new": {
+"right": true,
+"margin": 0.91,
+"fit": -6.54,
+"near": "lis",
+"sec": 0.51,
+"take": 1,
+"t": -3.67
+}
+},
+"rond": {
+"old": {
+"right": true,
+"margin": 0.34,
+"fit": -4.74,
+"near": "rang",
+"t": -2.98
+},
+"new": {
+"right": false,
+"margin": -1.61,
+"fit": -2.81,
+"near": "rang",
+"sec": 0.56,
+"take": 0,
+"t": -3.58
+}
+},
+"peur": {
+"old": {
+"right": false,
+"margin": -7.24,
+"fit": -7.33,
+"near": "par",
+"t": -12.37
+},
+"new": {
+"right": false,
+"margin": -2.49,
+"fit": -5.87,
+"near": "père",
+"sec": 0.5,
+"take": 0,
+"t": -6.6
+}
+},
+"rame": {
+"old": {
+"right": false,
+"margin": -5.13,
+"fit": -7.19,
+"near": "jamais",
+"t": -10.16
+}
+},
+"et": {
+"old": {
+"right": true,
+"margin": 1.07,
+"fit": -10.68,
+"near": "es",
+"t": -6.41
+},
+"new": {
+"right": true,
+"margin": 0.23,
+"fit": -5.16,
+"near": "est",
+"sec": 0.33,
+"take": 0,
+"t": -3.38
+}
+},
+"ans": {
+"old": {
+"right": false,
+"margin": -4.09,
+"fit": -8.31,
+"near": "un",
+"t": -9.91
+}
+},
+"vente": {
+"old": {
+"right": true,
+"margin": 0.05,
+"fit": -5.47,
+"near": "ventre",
+"t": -3.78
+},
+"new": {
+"right": false,
+"margin": -3.32,
+"fit": -5.72,
+"near": "ventre",
+"sec": 0.54,
+"take": 0,
+"t": -7.32
+}
+},
+"solde": {
+"old": {
+"right": true,
+"margin": 2.96,
+"fit": -4.26,
+"near": "salle",
+"t": -0.02
+},
+"new": {
+"right": true,
+"margin": 9.22,
+"fit": -2.76,
+"near": "salle",
+"sec": 0.57,
+"take": 0,
+"t": 4.07
+}
+},
+"billet": {
+"old": {
+"right": false,
+"margin": -44.38,
+"fit": -15.78,
+"near": "parlez",
+"t": -55.43
+},
+"new": {
+"right": true,
+"margin": 4.95,
+"fit": -3.87,
+"near": "bien",
+"sec": 0.51,
+"take": 0,
+"t": 2.24
+}
+},
+"tousse": {
+"old": {
+"right": false,
+"margin": -2.65,
+"fit": -7.31,
+"near": "tousser",
+"t": -7.77
+},
+"new": {
+"right": false,
+"margin": -1.94,
+"fit": -7.35,
+"near": "tousser",
+"sec": 0.46,
+"take": 0,
+"t": -7.08
+}
+},
+"long": {
+"old": {
+"right": true,
+"margin": 2.41,
+"fit": -3.8,
+"near": "lent",
+"t": -0.25
+}
+},
+"chantait": {
+"old": {
+"right": false,
+"margin": -3.64,
+"fit": -5.21,
+"near": "chanté",
+"t": -7.29
+},
+"new": {
+"right": false,
+"margin": -2.91,
+"fit": -4.97,
+"near": "chanté",
+"sec": 0.59,
+"take": 0,
+"t": -6.39
+}
+},
+"lard": {
+"old": {
+"right": true,
+"margin": 1.69,
+"fit": -6.08,
+"near": "la rue",
+"t": -2.57
+},
+"new": {
+"right": true,
+"margin": 3.29,
+"fit": -5.81,
+"near": "la rue",
+"sec": 0.48,
+"take": 0,
+"t": -0.78
+}
+},
+"quelle": {
+"old": {
+"right": true,
+"margin": 1.5,
+"fit": -5.86,
+"near": "quelque",
+"t": -2.6
+}
+},
+"~hein": {
+"new": {
+"right": true,
+"margin": 3.54,
+"fit": -2.57,
+"near": "è",
+"sec": 0.29,
+"take": 6,
+"t": 1.74
+}
+},
+"dès": {
+"new": {
+"right": true,
+"margin": 0.57,
+"fit": -5.45,
+"near": "des",
+"sec": 0.38,
+"take": 0,
+"t": -3.25
+}
+}
+}

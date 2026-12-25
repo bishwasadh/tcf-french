@@ -1,0 +1,528 @@
+{
+"lait": {
+"old": {
+"right": true,
+"margin": 0.88,
+"fit": -6.35,
+"near": "les",
+"t": -3.56
+},
+"new": {
+"right": true,
+"margin": 0.09,
+"fit": -2.71,
+"near": "est",
+"sec": 0.31,
+"take": 3,
+"t": -1.81
+}
+},
+"il": {
+"old": {
+"right": false,
+"margin": -1.12,
+"fit": -5.8,
+"near": "il est",
+"t": -5.18
+},
+"new": {
+"right": true,
+"margin": 2.7,
+"fit": -5.97,
+"near": "il est",
+"sec": 0.4,
+"take": 6,
+"t": -1.48
+}
+},
+"elle est": {
+"old": {
+"right": true,
+"margin": 6.11,
+"fit": -7.45,
+"near": "elle a",
+"t": 0.79
+},
+"new": {
+"right": true,
+"margin": 6.44,
+"fit": -6.75,
+"near": "elle a",
+"sec": 0.58,
+"take": 6,
+"t": 1.28
+}
+},
+"tu vas": {
+"old": {
+"right": true,
+"margin": 11.29,
+"fit": -7.82,
+"near": "tu as",
+"t": 0.53
+},
+"new": {
+"right": true,
+"margin": 9.98,
+"fit": -6.08,
+"near": "tu as",
+"sec": 0.66,
+"take": 0,
+"t": 1.74
+}
+},
+"être": {
+"old": {
+"right": true,
+"margin": 3.64,
+"fit": -8.22,
+"near": "mettre",
+"t": -2.11
+},
+"new": {
+"right": true,
+"margin": 6.65,
+"fit": -2.67,
+"near": "êtes",
+"sec": 0.63,
+"take": 2,
+"t": 4.13
+}
+},
+"lu": {
+"old": {
+"right": true,
+"margin": 1.72,
+"fit": -4.45,
+"near": "l'eau",
+"t": -1.39
+},
+"new": {
+"right": true,
+"margin": 2.6,
+"fit": -3.52,
+"near": "l'eau",
+"sec": 0.49,
+"take": 1,
+"t": 0.14
+}
+},
+"pour": {
+"old": {
+"right": true,
+"margin": 2.27,
+"fit": -5.73,
+"near": "bourg",
+"t": -1.74
+},
+"new": {
+"right": true,
+"margin": 3.38,
+"fit": -1.61,
+"near": "bourg",
+"sec": 0.28,
+"take": 4,
+"t": 2.25
+}
+},
+"gant": {
+"old": {
+"right": false,
+"margin": -3.34,
+"fit": -5.21,
+"near": "dent",
+"t": -6.99
+},
+"new": {
+"right": true,
+"margin": 5.51,
+"fit": -3.85,
+"near": "gain",
+"sec": 0.4,
+"take": 6,
+"t": 2.81
+}
+},
+"mais": {
+"old": {
+"right": false,
+"margin": -8.84,
+"fit": -12.99,
+"near": "et",
+"t": -17.93
+},
+"new": {
+"right": true,
+"margin": 1.16,
+"fit": -3.17,
+"near": "n'est",
+"sec": 0.3,
+"take": 3,
+"t": -1.06
+}
+},
+"ceux": {
+"old": {
+"right": false,
+"margin": -6.54,
+"fit": -9.48,
+"near": "saint",
+"t": -13.18
+},
+"new": {
+"right": true,
+"margin": 3.47,
+"fit": -5.24,
+"near": "ce",
+"sec": 0.47,
+"take": 5,
+"t": -0.2
+}
+},
+"lue": {
+"old": {
+"right": true,
+"margin": 0.23,
+"fit": -2.76,
+"near": "les",
+"t": -1.7
+},
+"new": {
+"right": true,
+"margin": 2.67,
+"fit": -4.49,
+"near": "l'eau",
+"sec": 0.47,
+"take": 1,
+"t": -0.47
+}
+},
+"va": {
+"old": {
+"right": true,
+"margin": 4.82,
+"fit": -9.22,
+"near": "vin",
+"t": -1.63
+},
+"new": {
+"right": true,
+"margin": 6.95,
+"fit": -5.2,
+"near": "vœu",
+"sec": 0.44,
+"take": 2,
+"t": 2.36
+}
+},
+"pas": {
+"old": {
+"right": true,
+"margin": 2.35,
+"fit": -7.02,
+"near": "par",
+"t": -2.56
+},
+"new": {
+"right": true,
+"margin": 1.98,
+"fit": -1.54,
+"near": "à",
+"sec": 0.25,
+"take": 5,
+"t": 0.9
+}
+},
+"le": {
+"old": {
+"right": false,
+"margin": -1.15,
+"fit": -5.82,
+"near": "lue",
+"t": -5.22
+},
+"new": {
+"right": true,
+"margin": 5.2,
+"fit": -7.14,
+"near": "les",
+"sec": 0.44,
+"take": 5,
+"t": 0.2
+}
+},
+"ont": {
+"old": {
+"right": false,
+"margin": -0.65,
+"fit": -4.54,
+"near": "fond",
+"t": -3.83
+},
+"new": {
+"right": true,
+"margin": 0.45,
+"fit": -2.7,
+"near": "en",
+"sec": 0.27,
+"take": 5,
+"t": -1.44
+}
+},
+"sœur": {
+"old": {
+"right": false,
+"margin": -2.35,
+"fit": -4.76,
+"near": "sers",
+"t": -5.68
+},
+"new": {
+"right": true,
+"margin": 2.49,
+"fit": -3.5,
+"near": "sers",
+"sec": 0.47,
+"take": 3,
+"t": 0.04
+}
+},
+"est-il": {
+"old": {
+"right": true,
+"margin": 11.23,
+"fit": -7.49,
+"near": "fait-il",
+"t": 0.76
+},
+"new": {
+"right": true,
+"margin": 9.71,
+"fit": -5.58,
+"near": "fait-il",
+"sec": 0.6,
+"take": 1,
+"t": 2.09
+}
+},
+"pomme": {
+"old": {
+"right": true,
+"margin": 0.02,
+"fit": -7.4,
+"near": "femme",
+"t": -5.16
+},
+"new": {
+"right": true,
+"margin": 6.94,
+"fit": -3.6,
+"near": "pont",
+"sec": 0.46,
+"take": 1,
+"t": 3.48
+}
+},
+"par": {
+"old": {
+"right": true,
+"margin": 1.49,
+"fit": -5.83,
+"near": "parles",
+"t": -2.59
+},
+"new": {
+"right": true,
+"margin": 2.3,
+"fit": -5.82,
+"near": "parles",
+"sec": 0.42,
+"take": 5,
+"t": -1.77
+}
+},
+"ce": {
+"old": {
+"right": false,
+"margin": -5.25,
+"fit": -7.11,
+"near": "sais",
+"t": -10.23
+},
+"new": {
+"right": false,
+"margin": -2.57,
+"fit": -5.08,
+"near": "ceux",
+"sec": 0.39,
+"take": 6,
+"t": -6.13
+}
+},
+"cette": {
+"old": {
+"right": false,
+"margin": -5.93,
+"fit": -9.59,
+"near": "c'est tout",
+"t": -12.64
+},
+"new": {
+"right": true,
+"margin": 1.83,
+"fit": -6.49,
+"near": "c'est tout",
+"sec": 0.46,
+"take": 0,
+"t": -2.71
+}
+},
+"parles": {
+"old": {
+"right": false,
+"margin": -3.46,
+"fit": -5.92,
+"near": "parlait",
+"t": -7.6
+},
+"new": {
+"right": true,
+"margin": 1.06,
+"fit": -5.84,
+"near": "parlé",
+"sec": 0.54,
+"take": 6,
+"t": -3.03
+}
+},
+"minutes": {
+"old": {
+"right": true,
+"margin": 0.44,
+"fit": -2.88,
+"near": "midi",
+"t": -1.58
+},
+"new": {
+"right": true,
+"margin": 6.12,
+"fit": -4.32,
+"near": "minuit",
+"sec": 0.66,
+"take": 1,
+"t": 2.98
+}
+},
+"taille": {
+"old": {
+"right": true,
+"margin": 4.67,
+"fit": -7.32,
+"near": "ta",
+"t": -0.45
+},
+"new": {
+"right": true,
+"margin": 6.07,
+"fit": -5.42,
+"near": "ta",
+"sec": 0.53,
+"take": 1,
+"t": 2.21
+}
+},
+"sain": {
+"old": {
+"right": true,
+"margin": 1.59,
+"fit": -4.26,
+"near": "cinq",
+"t": -1.39
+},
+"new": {
+"right": true,
+"margin": 2.41,
+"fit": -4.37,
+"near": "sais",
+"sec": 0.6,
+"take": 1,
+"t": -0.65
+}
+},
+"es": {
+"old": {
+"right": false,
+"margin": -8.66,
+"fit": -39.52,
+"near": "ce",
+"t": -22.66
+},
+"new": {
+"right": false,
+"margin": -1.02,
+"fit": -10.87,
+"near": "et",
+"sec": 0.38,
+"take": 5,
+"t": -8.63
+}
+},
+"vas": {
+"old": {
+"right": true,
+"margin": 1.39,
+"fit": -7.22,
+"near": "bas",
+"t": -3.66
+},
+"new": {
+"right": true,
+"margin": 7.72,
+"fit": -6.12,
+"near": "vent",
+"sec": 0.51,
+"take": 0,
+"t": 1.72
+}
+},
+"avons": {
+"old": {
+"right": false,
+"margin": -7.05,
+"fit": -6.93,
+"near": "vente",
+"t": -11.9
+},
+"new": {
+"right": true,
+"margin": 2.61,
+"fit": -6.57,
+"near": "avez",
+"sec": 0.43,
+"take": 4,
+"t": -1.99
+}
+},
+"~on": {
+"new": {
+"right": true,
+"margin": 1.53,
+"fit": -1.26,
+"near": "an",
+"sec": 0.39,
+"take": 7,
+"t": 0.65
+}
+},
+"queue": {
+"new": {
+"right": false,
+"margin": -0.52,
+"fit": -5.09,
+"near": "que",
+"sec": 0.31,
+"take": 7,
+"t": -4.08
+}
+}
+}
