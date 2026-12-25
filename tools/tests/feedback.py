@@ -1,6 +1,6 @@
 """Checked texts and recordings (js/feedback.js) with a pretend microphone. Needs a server on port 8000 (see README) and a recording to "speak":
   WAV=/path/one-sentence.wav SAYS="the sentence in it" python3 feedback.py      LT=http://localhost:8099 asks a LanguageTool of your own, otherwise a small saved answer is used.
-CHROME=/path/to/chrome if Playwright has no browser of its own. Good result: PASS."""
+CHROME=/path/to/chrome if it is not at /usr/bin/google-chrome. Good result: PASS."""
 import json, os, sys, urllib.request, urllib.parse
 from common import *
 WAV, SAYS, LT = os.environ.get('WAV'), os.environ.get('SAYS', ''), os.environ.get('LT'); bad = []
@@ -20,7 +20,7 @@ def answer(route):
 def wide(p): return p.evaluate("document.documentElement.scrollWidth-innerWidth")
 with sync_playwright() as pw:
     args = ['--no-sandbox', '--headless=new', '--disable-gpu', '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--autoplay-policy=no-user-gesture-required'] + ([f'--use-file-for-fake-audio-capture={WAV}%noloop'] if WAV else [])
-    b = pw.chromium.launch(executable_path=os.environ.get('CHROME'), args=args)
+    b = pw.chromium.launch(executable_path=os.environ.get('CHROME') or '/usr/bin/google-chrome', args=args)
     st = state(41, path='some', createdAt='2026-12-01')
     for w, h, name in [(390, 844, 'phone'), (1280, 800, 'desktop')]:
         p = page(b, st, dark=True, w=w, h=h); p.route('**/api.languagetool.org/**', answer); p.goto(U + '#/writing/t1'); p.wait_for_selector('#txt')
