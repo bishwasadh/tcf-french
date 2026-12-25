@@ -1,0 +1,102 @@
+# "Ask out loud" (js/ask.js): real situations where the learner asks one question, hears the answer and says what it means.
+# Built by tools/build_ask.py. Written for this app; no French teacher has checked it.
+# ## id | after which lesson | title
+# q: situation in English | the question in French | English | how to say it | first words (hint) | other good ways, with ";" between
+# a: the answer in French | what it means | wrong | wrong
+# The question and its answer use words from the lessons up to that point, plus at most one new word that is easy to guess.
+
+## a01 | z10 | Ask for help
+q: Someone said something and you missed it. Ask them to say it again. | Pouvez-vous répéter ? | Can you repeat? | poo-vay-voo ray-pay-TAY | Pouvez-vous | Pardon ?; Vous pouvez répéter, s'il vous plaît ?
+a: Oui, bien sûr. | Yes, of course. | No, sorry. | See you tomorrow.
+q: They speak too fast. Ask them to slow down. | Plus lentement, s'il vous plaît. | More slowly, please. | plü lahnt-MAHN, seel voo PLEH | Plus | Pouvez-vous parler plus lentement ?
+a: Oui, pardon ! | Yes, sorry! | No, thank you! | Good night!
+q: You meet your neighbour at the door. Ask how it's going. | Bonjour, ça va ? | Hello, how's it going? | bohn-ZHOOR, sah VAH | Bonjour, | Bonjour, comment ça va ?; Ça va bien ?
+a: Ça va bien, merci. Et vous ? | I'm fine, thank you. And you? | I don't know. And you? | Goodbye, and thank you.
+
+## a02 | z14 | Is it you?
+q: You are waiting for Marie, but you never met her. A woman walks in. Ask if it's her. | Vous êtes Marie ? | Are you Marie? | voo-zet mah-REE | Vous | Êtes-vous Marie ?
+a: Oui, c'est moi. | Yes, that's me. | No, it's not me. | Yes, it's for me.
+q: Your friend can hardly keep his eyes open. Ask if he is tired. | Tu es fatigué ? | Are you tired? | tü eh fah-tee-GAY | Tu | Est-ce que tu es fatigué ?; Es-tu fatigué ?
+a: Oui, un peu. | Yes, a little. | No, not at all. | I don't know.
+q: Someone gives you a glass with something white in it. Ask what it is. | C'est quoi ? | What is it? | seh KWAH | C'est | Qu'est-ce que c'est ?
+a: C'est du lait. | It's milk. | It's water. | It's coffee.
+
+## a03 | z16 | Where is it?
+q: You are in a café and you need the toilet. Ask where it is. | Où sont les toilettes ? | Where are the toilets? | oo sohn lay twah-LET | Où sont | Les toilettes, s'il vous plaît ?; Où est la salle de bain ?
+a: Ici, la porte bleue. | Here, the blue door. | Here, the red door. | Here, next to the café.
+q: You got lost and want to take the metro. Ask where it is. | Où est le métro ? | Where is the metro? | oo eh luh may-TROH | Où est | Le métro, s'il vous plaît ?; Excusez-moi, où est le métro ?
+a: Je ne sais pas. Désolé ! | I don't know. Sorry! | I don't speak French. Sorry! | It's not far. Thank you!
+q: You are in a big building and want to leave. Ask for the exit. | Où est la sortie ? | Where is the exit? | oo eh lah sor-TEE | Où est | La sortie, s'il vous plaît ?
+a: La sortie est ici. | The exit is here. | The exit is far. | There is no exit.
+
+## a04 | z18 | A new person
+q: It's your first day at work. Ask your new colleague's name, politely. | Comment vous appelez-vous ? | What's your name? | koh-mahn voo-zah-play VOO | Comment | Vous vous appelez comment ?; Quel est votre nom ?
+a: Je m'appelle Julie. | My name is Julie. | I'm looking for Julie. | This is for Julie.
+q: Ask where Julie lives. | Où habitez-vous ? | Where do you live? | oo ah-bee-tay VOO | Où | Vous habitez où ?; Où est-ce que vous habitez ?
+a: J'habite à Montréal. | I live in Montréal. | I work in Montréal. | I come from Montréal.
+q: You want to ask her something hard. Ask if she speaks English. | Vous parlez anglais ? | Do you speak English? | voo par-lay ahn-GLEH | Vous | Parlez-vous anglais ?; Est-ce que vous parlez anglais ?
+a: Oui, un peu. | Yes, a little. | Yes, very well. | No, only French.
+
+## a05 | z21 | Work and days
+q: You talk with someone at a party. Ask what they do for a living. | Qu'est-ce que vous faites dans la vie ? | What do you do for a living? | kess-kuh voo fet dahn lah VEE | Qu'est-ce que | Vous faites quoi dans la vie ?; Quel est votre travail ?
+a: Je suis infirmière. | I'm a nurse. | I'm a teacher. | I'm a student.
+q: You want to know if your colleague works tomorrow. Ask. | Vous travaillez demain ? | Are you working tomorrow? | voo trah-vah-yay duh-MAN | Vous | Est-ce que vous travaillez demain ?; Travaillez-vous demain ?
+a: Non, je travaille lundi. | No, I work on Monday. | No, I worked yesterday. | Yes, I work tomorrow.
+q: You lost track of the week. Ask what day it is. | On est quel jour ? | What day is it? | oh-neh kel ZHOOR | On est | Quel jour on est ?; Quel jour sommes-nous ?
+a: On est mardi. | It's Tuesday. | It's Wednesday. | It's Thursday.
+
+## a06 | z25 | What time?
+q: Your phone is off. Ask someone for the time. | Quelle heure est-il ? | What time is it? | kel ur eh-TEEL | Quelle heure | Il est quelle heure ?; Avez-vous l'heure ?
+a: Il est deux heures et demie. | It's half past two. | It's half past twelve. | It's two o'clock.
+q: You call a store. Ask what time it opens. | Vous ouvrez à quelle heure ? | What time do you open? | voo-zoo-vray ah kel UR | Vous ouvrez | À quelle heure est-ce que vous ouvrez ?; À quelle heure ouvrez-vous ?
+a: À neuf heures, du lundi au samedi. | At nine, Monday to Saturday. | At nine, Saturday and Sunday. | At seven, Monday to Saturday.
+q: You are booking a haircut. Ask if Thursday is possible. | Jeudi, c'est possible ? | Is Thursday possible? | zhuh-DEE, seh poh-SEEBL | Jeudi, | Est-ce que jeudi, c'est possible ?; Est-ce que c'est possible jeudi ?
+a: Oui, jeudi à dix heures. | Yes, Thursday at ten. | Yes, Thursday at six. | No, Friday at ten.
+
+## a07 | z27 | In a shop
+q: You like a scarf, but there is no price on it. Ask. | C'est combien ? | How much is it? | seh kohn-BYAN | C'est | Ça coûte combien ?; Combien ça coûte ?
+a: Douze dollars. | Twelve dollars. | Two dollars. | Ten dollars.
+q: You have no cash. Ask if you can pay by card. | Je peux payer par carte ? | Can I pay by card? | zhuh puh pay-yay par KART | Je peux | Est-ce que je peux payer par carte ?; Vous prenez les cartes ?
+a: Désolé, en argent comptant seulement. | Sorry, cash only. | Sorry, card only. | Yes, no problem.
+q: You bought a lot of things. Ask for a bag. | Je peux avoir un sac, s'il vous plaît ? | Can I have a bag, please? | zhuh puh ah-vwar uhn SAK, seel voo PLEH | Je peux avoir | Un sac, s'il vous plaît.; Est-ce que je peux avoir un sac ?
+a: Oui. C'est un dollar. | Yes. It's one dollar. | Yes. It's free. | No, sorry.
+
+## a08 | z30 | Finding your way
+q: You need medicine. Stop someone and ask where the pharmacy is. | Excusez-moi, où est la pharmacie ? | Excuse me, where is the pharmacy? | ex-kü-zay-MWAH, oo eh lah far-mah-SEE | Excusez-moi, | Pardon, je cherche la pharmacie.
+a: Allez tout droit, puis à droite. | Go straight, then right. | Go straight, then left. | Go left, then straight.
+q: Ask if there is a bank near here. | Est-ce qu'il y a une banque près d'ici ? | Is there a bank near here? | ess-keel yah ün BAHNK preh dee-SEE | Est-ce qu'il y a | Il y a une banque près d'ici ?; Y a-t-il une banque près d'ici ?
+a: Oui, en face de la gare. | Yes, across from the station. | Yes, behind the station. | No, there is no bank here.
+q: You are on foot. Ask if it's far. | C'est loin ? | Is it far? | seh LWAN | C'est | Est-ce que c'est loin ?
+a: Non, cinq minutes à pied. | No, five minutes on foot. | No, five minutes by bus. | Yes, fifty minutes on foot.
+
+## a09 | z33 | A class you want to join
+q: You see an ad for a French class. Call and ask when it starts. | Quand est-ce que ça commence ? | When does it start? | kahn tess-kuh sah koh-MAHNS | Quand | Ça commence quand ?; Le cours commence quand ?
+a: Le cours commence lundi soir. | The class starts Monday evening. | The class starts Monday morning. | The class starts on Sunday evening.
+q: Ask how long one class lasts. | Ça dure combien de temps ? | How long does it last? | sah dür kohn-byan duh TAHN | Ça dure | Combien de temps est-ce que ça dure ?
+a: Deux heures, avec une pause. | Two hours, with a break. | Ten hours, with a break. | Two hours, no break.
+q: Ask how many people are in the class. | Il y a combien de personnes ? | How many people are there? | eel yah kohn-byan duh pehr-SON | Il y a | Combien de personnes est-ce qu'il y a ?; On est combien ?
+a: Il y a quinze personnes. | There are fifteen people. | There are five people. | There are fifty people.
+
+## a10 | z35 | Renting a home
+q: You call about an apartment. Ask how much the rent is. | Le loyer, c'est combien ? | How much is the rent? | luh lwah-YAY, seh kohn-BYAN | Le loyer, | Quel est le prix du loyer ?; C'est combien par mois ?
+a: Neuf cents dollars par mois. | Nine hundred dollars a month. | One hundred dollars a month. | Nine hundred dollars a week.
+q: Ask how many bedrooms there are. | Il y a combien de chambres ? | How many bedrooms are there? | eel yah kohn-byan duh SHAHN-bruh | Il y a | Combien de chambres est-ce qu'il y a ?
+a: Deux chambres et un grand salon. | Two bedrooms and a big living room. | Two bedrooms and a big kitchen. | Ten bedrooms and a living room.
+q: Winter is coming. Ask if heating is included. | Est-ce que le chauffage est inclus ? | Is heating included? | ess-kuh luh shoh-FAHZH eh-tan-KLÜ | Est-ce que | C'est chauffé ?; Le chauffage est compris ?
+a: Oui, mais pas l'électricité. | Yes, but not electricity. | Yes, and electricity too. | No, only electricity.
+
+## a11 | z37 | At the clinic
+q: You are sick. Ask if you can see a doctor today. | Est-ce que je peux voir un médecin aujourd'hui ? | Can I see a doctor today? | ess-kuh zhuh puh vwar uhn made-SAN oh-zhoor-DWEE | Est-ce que je peux | Je peux voir un médecin aujourd'hui ?
+a: Oui, mais il faut attendre. | Yes, but you have to wait. | No, come back tomorrow. | Yes, right now.
+q: Ask how long you have to wait. | Il faut attendre combien de temps ? | How long is the wait? | eel foh-tah-tahndr kohn-byan duh TAHN | Il faut attendre | C'est long ?; Combien de temps est-ce que je dois attendre ?
+a: Trente minutes, environ. | About thirty minutes. | About three minutes. | About three hours.
+q: The pharmacist gives you pills. Ask how many times a day. | Combien de fois par jour ? | How many times a day? | kohn-byan duh fwah par ZHOOR | Combien | Je prends ça combien de fois par jour ?
+a: Deux fois par jour, après le repas. | Twice a day, after meals. | Twice a day, before meals. | Once a day, after meals.
+
+## a12 | z40 | Like in the exam
+q: Task 2 of the speaking exam: you want to join a gym. Ask about the prices. | Quels sont vos tarifs ? | What are your prices? | kel sohn voh tah-REEF | Quels sont | Combien coûte l'abonnement ?; C'est combien par mois ?
+a: C'est quarante dollars par mois. | It's forty dollars a month. | It's fourteen dollars a month. | It's forty dollars a week.
+q: Ask about the opening hours. | Quelles sont vos heures d'ouverture ? | What are your opening hours? | kel sohn voh-zur doo-vehr-TÜR | Quelles sont | Vous êtes ouverts à quelle heure ?; Vous fermez à quelle heure ?
+a: De six heures à vingt-deux heures. | From 6 a.m. to 10 p.m. | From 10 a.m. to 10 p.m. | From 6 a.m. to 8 p.m.
+q: Ask if you can try it for free. | Est-ce que je peux essayer gratuitement ? | Can I try it for free? | ess-kuh zhuh puh eh-say-yay grah-tweet-MAHN | Est-ce que je peux | Est-ce qu'il y a un essai gratuit ?
+a: Oui, la première visite est gratuite. | Yes, the first visit is free. | Yes, the first month is free. | No, nothing is free.
