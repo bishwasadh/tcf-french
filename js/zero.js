@@ -11,12 +11,15 @@ import { pronHtml, quebecHtml, wordByWord, wireWords, speakPanel, speedHtml, bar
 import { zeroLessons } from './path.js';
 import { markMissed } from './learn.js';
 import { screenWholeRoad, finishHtml, lights } from './road.js';
+import { stopPicture, wordPicture, wordArt, wordThumb } from './art.js';
+import { voiceMsg, fin, wordWall, art } from './social.js';
+import { layWords, hop } from './motion.js';
 import { ding, hush } from './ding.js';
 import { middleLessons, middleSteps, drawTalk, drawText, aboveQ, wireAbove, middleEnd } from './middle.js';
 
 const view = () => $('#view');
 
-export const screenZero = screenWholeRoad;                 // the list of lessons is now the whole road (road.js)
+export const screenZero = screenWholeRoad;                 // the list of lessons is now the whole path (road.js)
 
 // ---------- Questions ----------
 // Wrong choices never look or sound the same as the right one (il / ils, elle / elles).
@@ -72,6 +75,9 @@ export function screenZeroLesson(id) {
   const letter = l.kind === 'letter'; const no = L.indexOf(l) + 1; const tts = () => voiceStatus() !== 'none';
   const abc = it => letter && !it.use;                    // a letter or a sound, not one of the real words at the end
   const canHear = it => tts() || hasClip(it.say || sayText(it.fr)) || (abc(it) && hasClip('~' + it.say)) || (!abc(it) && !!recording(it.fr));
+  const here = { kind: mid ? 'middle' : 'lesson', id: l.id };          // its picture (art.js)
+  // The picture of a word, or of the word it is used in; without one the picture of the lesson.
+  const wpic = (it, cls = '') => { const p = abc(it) ? it.ex && wordArt({ fr: it.ex[0], en: it.ex[1] }) && wordPicture({ fr: it.ex[0], en: it.ex[1] }, null, { foot: true }) : wordPicture(it, here, { foot: true }); return p ? `<div class="wpic ${cls || (abc(it) ? 'low' : '')}">${p}</div>` : ''; };
   const showWords = mid || no > 14;                            // sentences are explained word by word from "I, you, he, she" on
   const quizHear = it => canHear(it) && quizClip(abc(it) ? '~' + it.say : it.say || sayText(it.fr));   // questions by ear only with a checked clip
   let S = buildSteps(l, quizHear), first = S.filter(s => s.t === 'q').length;
@@ -93,7 +99,7 @@ export function screenZeroLesson(id) {
   // Small pieces first, then a guess. It is never counted: guessing wrong is part of it.
   const drawGuess = g => {
     const it = l.items.find(x => x.fr === g.fr), ch = shuffle(g.ch), after = S[i + 1]; const long = g.fr.length > 14;
-    render(l.title, `${top()}<section class="guess"><p class="bits">${g.p.map(p => (p.txt ? `<span>${esc(p.txt)}</span>` : `<span><b ${/^[a-z]+ is /i.test(p.fr) ? '' : 'lang="fr"'}>${esc(p.fr)}</b> ${p.en ? 'is' : 'sounds like'} ${esc(p.en || p.snd)}</span>`)).join('')}</p>
+    render(l.title, `${top()}<section class="guess">${art(state.settings.teacher === 'm' ? 'p7' : 'p2', state.settings.teacher === 'm' ? 'sun' : 'red', 'says')}<p class="bits">${g.p.map(p => (p.txt ? `<span>${esc(p.txt)}</span>` : `<span><b ${/^[a-z]+ is /i.test(p.fr) ? '' : 'lang="fr"'}>${esc(p.fr)}</b> ${p.en ? 'is' : 'sounds like'} ${esc(p.en || p.snd)}</span>`)).join('')}</p>
         <h2 class="${long || g.q?.length > 40 ? 'long' : ''}">${g.q ? esc(g.q) : `So what is <span lang="fr">${esc(g.fr.replace(/\s*\?$/, ''))}</span>?`}</h2></section>
       <div class="choices big ${letter || l.kind === 'sound' ? '' : 'cap'}">${ch.map((c, k) => `<button class="choice" data-g="${k}">${esc(c)}</button>`).join('')}</div>
       ${after ? `<div class="peek"><span class="small muted">Then</span><b>${after.t === 'learn' ? 'Hear how it sounds' : 'One quick tip'}</b></div>` : ''}`, opt);
@@ -104,19 +110,19 @@ export function screenZeroLesson(id) {
   };
   const drawTip = p => {
     const from = S.findIndex(s => s.t === 'tip'), all = S.filter(s => s.t === 'tip').length;
-    render(l.title, `${top()}<section class="guess onetip"><p class="small muted">${all > 1 ? `Tip ${i - from + 1} of ${all}` : 'One tip'}</p><p class="say ${p.length > 170 ? 'long' : ''}">${esc(p)}</p>${no === 1 && !mid && i === from && matchMedia('(pointer:coarse)').matches ? '<p class="small muted">No sound? Turn off silent mode and turn the volume up.</p>' : ''}</section>
+    render(l.title, `${top()}<div class="wpic low">${stopPicture(here, { foot: true })}</div><section class="guess onetip"><p class="small muted">${all > 1 ? `Tip ${i - from + 1} of ${all}` : 'One tip'}</p><p class="say ${p.length > 170 ? 'long' : ''}">${esc(p)}</p>${no === 1 && !mid && i === from && matchMedia('(pointer:coarse)').matches ? '<p class="small muted">No sound? Turn off silent mode and turn the volume up.</p>' : ''}</section>
       ${i === from && !tts() ? `<div class="note">This device has no French voice, so you'll hear a backup voice from France. For a Canadian one: ${esc(VOICE_HELP)}</div>` : ''}
       <button class="primary wide startbtn" id="nx">Next</button>`, opt);
     $('#nx').onclick = next;
   };
-  const bar = (ok, msg, body, said = true) => {      // said: the answer is also spoken
+  const bar = (ok, msg, body, said = true, pic = '') => {      // said: the answer is also spoken
     const el = document.createElement('div'); el.className = 'fbar ' + (ok ? 'good' : 'badf'); el.setAttribute('role', 'status');
-    el.innerHTML = `<div class="in"><div class="msg">${msg}</div>${body ? `<div class="small fbit">${body}</div>` : ''}${said ? barSpeed() : ''}<div class="row"><button class="primary" id="next">${ok ? 'Next' : 'Got it, next'}</button></div></div>`;
+    el.innerHTML = `<div class="in"><div class="msg">${msg}</div>${body ? `<div class="small fbit">${pic ? `<span class="thumb">${pic}</span>` : ''}<div>${body}</div></div>` : ''}${said ? barSpeed() : ''}<div class="row"><button class="primary" id="next">${ok ? 'Next' : 'Got it, next'}</button></div></div>`;
     document.body.appendChild(el); document.body.classList.add('hasbar'); $('#next').onclick = next; $('#next').focus({ preventScroll: true });
   };
   const drawLearn = it => {
     const letter = abc(it), rec = letter ? null : recording(it.fr);
-    render(l.title, `${top()}<section class="learncard">${it.use ? '<p class="small muted usetoday">You can use this one today</p>' : ''}
+    render(l.title, `${top()}<section class="learncard">${wpic(it)}${it.use ? '<p class="small muted usetoday">You can use this one today</p>' : ''}
         <div class="${letter ? 'zletter' : 'zword'}" lang="fr">${esc(it.fr)}${letter && it.fr === it.fr.toUpperCase() ? ` <span>${esc(it.fr.toLowerCase())}</span>` : ''}</div>
         ${letter ? `${pronHtml(it.fr, it.en)}<p>${esc(it.note)}</p>` : `<div class="zen">${esc(it.en)}</div>${pronHtml(it.fr, it.pron)}${quebecHtml(it.fr, it.pron)}${it.note ? `<p class="muted">${esc(it.note)}</p>` : ''}`}
         <div class="row hearrow">${canHear(it) ? '<button class="primary" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button>' : ''}${rec && tts() ? '<button id="real">👤 Real person</button>' : ''}</div>
@@ -136,7 +142,7 @@ export function screenZeroLesson(id) {
   };
   const drawQ = (q, ok) => {
     const done = picked != null; const it = q.it, letter = abc(it || {});
-    const hear = q.hear ? `<div class="row hearrow"><button class="primary" id="hear">🔊 Listen again</button><button id="slow">🐢 Slower</button></div>${speedHtml()}` : '';
+    const hear = q.hear ? `${voiceMsg()}${speedHtml()}` : '';
     let body;
     if (q.type === 'type') body = `<input type="text" id="ty" lang="fr" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type what you hear" value="${esc(done ? picked : '')}" ${done ? 'disabled' : ''}><div class="accents">${[...'éèêàçôîùœ'].map(c => `<button data-ac="${c}" ${done ? 'disabled' : ''}>${c}</button>`).join('')}</div>${done ? '' : '<div class="navrow"><button id="dk">I don\'t know</button><button class="primary grow" id="ck">Check</button></div>'}`;
     else if (q.type === 'tiles') body = `<div class="answerline" id="al" lang="fr">${done ? esc(picked) : ''}</div><div class="tiles" lang="fr">${done ? '' : q.ch.map((w, k) => `<button data-t="${k}">${esc(w)}</button>`).join('')}</div>${done ? '' : '<div class="navrow"><button id="cl">Clear</button><button class="primary grow" id="ck" disabled>Check</button></div>'}${speedHtml()}`;
@@ -149,18 +155,18 @@ export function screenZeroLesson(id) {
       $('#ck').onclick = go; $('#dk').onclick = () => answer(false, '…'); ty.onkeydown = e => { if (e.key === 'Enter') go(); };
       view().querySelectorAll('[data-ac]').forEach(b => b.onclick = () => { ty.setRangeText(b.dataset.ac, ty.selectionStart, ty.selectionEnd, 'end'); ty.focus(); });
     } else if (!done && q.type === 'tiles') {
-      const got = []; const upd = () => { $('#al').textContent = got.map(k => q.ch[k]).join(' '); view().querySelectorAll('[data-t]').forEach(b => { b.disabled = got.includes(Number(b.dataset.t)); }); $('#ck').disabled = got.length !== q.ch.length; };
-      view().querySelectorAll('[data-t]').forEach(b => b.onclick = () => { got.push(Number(b.dataset.t)); speak(b.textContent, { rate: .8 }); upd(); });
+      const got = []; const upd = b => { layWords($('#al'), got.map(k => q.ch[k]), b); view().querySelectorAll('[data-t]').forEach(b => { b.disabled = got.includes(Number(b.dataset.t)); }); $('#ck').disabled = got.length !== q.ch.length; };
+      view().querySelectorAll('[data-t]').forEach(b => b.onclick = () => { got.push(Number(b.dataset.t)); speak(b.textContent, { rate: .8 }); upd(b); });
       $('#cl').onclick = () => { got.length = 0; upd(); }; $('#ck').onclick = () => { const v = got.map(k => q.ch[k]).join(' '); answer(v === q.right, v); };
     } else if (!done) view().querySelectorAll('[data-i]').forEach(b => b.onclick = () => { const v = q.ch[Number(b.dataset.i)]; answer(v === q.right, v); });
     if (!done) return;
     const acc = ok && q.type === 'type' && picked.toLowerCase() !== q.right.toLowerCase();
-    bar(ok, ok ? (acc ? `Right. Written: ${esc(q.right)}` : 'Correct') : `The answer is: ${esc(q.right)}`, it ? `<b lang="fr">${esc(it.fr)}</b> = ${esc(it.en)}${letter ? '' : pronHtml(it.fr, it.pron)}` : '', !!it);
+    bar(ok, ok ? (acc ? `Right. Written: ${esc(q.right)}` : 'Correct') : `The answer is: ${esc(q.right)}`, it ? `<b lang="fr">${esc(it.fr)}</b> = ${esc(it.en)}${letter ? '' : pronHtml(it.fr, it.pron)}` : '', !!it, it && !letter ? wordThumb(it) : '');
   };
   const drawTry = items => {
     const it = items[ti];
     render(l.title, `${top()}<h2 class="zq">Now try saying it, if you want to</h2><p class="muted">You know this one already. Listen once, then say it. Nobody is marking you.</p>
-      <section class="learncard"><div class="zword" lang="fr">${esc(it.fr)}</div><div class="zen">${esc(it.en)}</div>${pronHtml(it.fr, it.pron)}
+      <section class="learncard">${wpic(it, 'low')}<div class="zword" lang="fr">${esc(it.fr)}</div><div class="zen">${esc(it.en)}</div>${pronHtml(it.fr, it.pron)}
         <div class="row hearrow"><button class="primary" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button></div>${speedHtml()}<div id="sp"></div></section>
       <div class="navrow"><button id="sk">Skip speaking</button><button class="primary grow" id="nx">${ti + 1 < items.length ? 'Next word' : 'Finish'}</button></div>`, opt);
     wireHear(it); if (off) off(); off = speakPanel($('#sp'), it);
@@ -169,10 +175,12 @@ export function screenZeroLesson(id) {
   const finish = () => {
     stop(); if (off) { off(); off = null; }
     const isNew = !state.zero[l.id], before = lights().on; state.zero[l.id] = { date: today(), right, of: first }; dayRec(); bump(mid ? 'middle' : 'zero'); save();
-    if (mid) return render(l.title, `<section class="lead center"><div class="bigicon">🎉</div><h2>Lesson ${no} of ${L.length} done</h2><p>${right} of ${first} right on the first try.</p>${middleEnd(l)}`, opt);
+    if (mid) return render(l.title, `${fin({ stop: here, right, of: first, title: `Lesson ${no} of ${L.length} done`, text: esc(l.title), n: [[right, `of ${first} right the first time`], [l.items.length, 'words and sentences']] })}${wordWall(l.items.slice(0, 9))}${middleEnd(l)}`, opt), wall(l.items);
     const words = isNew ? lights().on - before : 0;
-    render(l.title, `<section class="lead center"><div class="bigicon">🎉</div><h2>Lesson ${no} done</h2><p>${right} of ${first} right on the first try.</p>${finishHtml(words).replace('<div class="ends">', '</section><div class="ends">')}`, opt);
+    const got = letter ? [...(l.phrases || []), ...l.items] : l.kind === 'dialog' ? [] : l.items;
+    render(l.title, `${fin({ stop: here, right, of: first, title: `Lesson ${no} done`, text: esc(l.title), n: [[right, `of ${first} right the first time`], ...(got.length ? [[got.length, letter ? 'sounds and words' : 'words']] : []), [lights().on, 'lights in your city']] })}${got.length ? `<h3 class="wallh">${letter ? 'What you can read now' : 'Your new words'}</h3>${wordWall(got.slice(0, 9))}` : ''}${finishHtml(words)}`, opt); wall(got);
   };
+  const wall = items => view().querySelectorAll('[data-hearw]').forEach((b, k) => b.onclick = () => { hop(b.firstElementChild); say(items[k]); });
   const draw = () => { if (i < 0) return place(l.id) ? drawIntro() : next(); const s = S[i]; if (!s) return finish(); if (s.t === 'learn') drawLearn(s.it); else if (s.t === 'guess') drawGuess(s.g); else if (s.t === 'tip') drawTip(s.p); else if (s.t === 'q') drawQ(s.q); else if (s.t === 'talk') drawTalk(l, s, { top: top(), opt, next }); else if (s.t === 'text') drawText(l, { top: top(), opt, next }); else drawTry(s.items); };
   onLeave(() => { hush(); stop(); if (off) off(); });
   draw();

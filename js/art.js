@@ -197,3 +197,5 @@ export function wordPicture(it, stop, o = {}) {
   const w = wordArt(it); return w ? picture([['flat', w[1]], [w[0], 200, 140, 2, w[2]]], o) : stop ? stopPicture(stop, o) : '';
 }
 export const wordThumb = (it, k = 0) => { const w = wordArt(it); return w ? thumb(w[0], w[1], w[2]) : ''; };
+// The thing alone, without a coloured ground (the Feed has its own).
+export const wordObject = it => { const w = wordArt(it); return w ? `<svg viewBox="0 0 100 100" aria-hidden="true">${TALL.test(w[0]) ? at(50, 56, .8, object(w[0], w[2])) : at(50, 50, .96, object(w[0], w[2]))}</svg>` : ''; };

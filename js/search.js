@@ -14,11 +14,12 @@ import { middleLessons } from './middle.js';
 // ---------- What can be found ----------
 // name, extra words people may type (English, French, Nepali), address, icon, colour. New page in the app? Add a line.
 const PAGES = [
-  ['Path', 'home today road plan start daily next lesson aaja आज', '#/today', '📍', 'extra'],
+  ['Path', 'home today practice road plan start daily next lesson aaja आज', '#/today', '📍', 'extra'],
+  ['Tests', 'exam tcf canada mock test short timed level practice for each part परीक्षा', '#/tests', '📝', 'mock'],
   ['Feed', 'scroll videos quebec words', '#/feed', '📻', 'extra'],
   ['Library', 'practice extra look up', '#/practice', '📖', 'extra'],
   ['Dictionary', 'word meaning translate nepali french english sabdakosh शब्दकोश', '#/dictionary', '📖', 'words'],
-  ['The whole road', 'beginner course lessons alphabet letters sounds zero start sikai पाठ वर्णमाला', '#/zero', '🔤', 'grammar'],
+  ['The whole path', 'road beginner course lessons alphabet letters sounds zero start sikai पाठ वर्णमाला', '#/zero', '🔤', 'grammar'],
   ['Everyday lessons', 'middle lessons after the beginner course a2 b1 daily life work home shopping doctor apartment job quebec conversation reading', '#/middle', '🏙️', 'grammar'],
   ['Ask and get answers', 'talk conversation dialogue speaking task 2 two way role play question answer kurakani कुराकानी', '#/talk', '💬', 'speaking'],
   ['Stories', 'story read listen book chapters carnet rouge histoire lire katha कथा', '#/story', '📕', 'reading'],
@@ -57,8 +58,8 @@ const PAGES = [
   ['Shadowing', 'speak along clip repeat', '#/shadow', '🗣️', 'speaking'],
   ['Progress', 'score level chart streak results nclc प्रगति', '#/progress', '⭐', 'extra'],
   ['From zero to the exam', 'how long road plan months', '#/road', '📍', 'extra'],
-  ['Me', 'more account progress settings', '#/settings', '💡', 'extra'],
-  ['Settings', 'voice right wrong sounds ding woman man speed theme light dark english help account sync backup sign in reset update version', '#/settings', '💡', 'extra'],
+  ['Profile', 'me more account progress settings name email', '#/settings', '💡', 'extra'],
+  ['Settings', 'voice right wrong sounds ding woman man speed theme light dark evening day english help account sync backup sign in reset update version', '#/settings', '💡', 'extra'],
   ['Credits', 'licence sources voices', '#/credits', '📋', 'extra'],
 ];
 const no = id => zeroLessons().findIndex(l => l.id === id) + 1;

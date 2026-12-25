@@ -3,6 +3,8 @@ import { state } from './store.js';
 import { icon } from './icons.js';
 import { thumb, stopThumb, wordThumb } from './art.js';
 import { esc } from './ui.js';
+import { speak, stop } from './speech.js';
+import { hop } from './motion.js';
 
 // A small picture. mark: 'ok' puts a tick on it, 'off' a lock.
 export const pic = (svg, cls = '') => `<span class="thumb ${cls}">${svg}</span>`;
@@ -31,5 +33,8 @@ export function finTop({ picture = '', right = 1, of = 1, title, text = '' }) {
   return `<div class="finring"><svg viewBox="0 0 148 148" aria-hidden="true"><circle class="a" cx="74" cy="74" r="66"/><circle class="b" cx="74" cy="74" r="66" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - p)).toFixed(1)}" style="--c:${C.toFixed(1)}"/></svg>${picture}<div class="bigicon">${icon('check')}</div></div><h2>${title}</h2>${text ? `<p class="muted">${text}</p>` : ''}`;
 }
 export const nums = L => `<div class="nums">${L.map(([n, t, href]) => `<${href ? `a href="${href}"` : 'span'}><b>${n}</b>${t}</${href ? 'a' : 'span'}>`).join('')}</div>`;
-// Words as a wall of pictures. Tap one to hear it (data-say is wired by the screen).
+// Words as a wall of pictures. Tap one to hear it: wireWall(view) after render().
 export const wordWall = list => `<div class="wgrid" lang="fr">${list.map(it => { const a = wordThumb(it); return `<button data-hearw="${esc(it.fr)}">${a ? `${a}<span class="w">${esc(it.fr)}</span>` : `<span class="noart">${esc(it.fr)}</span>`}</button>`; }).join('')}</div>`;
+export const wireWall = root => root.querySelectorAll('[data-hearw]').forEach(b => b.onclick = () => { stop(); hop(b.firstElementChild); speak(b.dataset.hearw, { rate: .85 }); });
+// A finished page: fin({ stop: { kind, id }, right, of, title, text, n: [[number, label, href]] }), then what comes next.
+export const fin = ({ stop: s, right = 1, of = 1, title, text = '', n = [] }) => `<section class="fin">${finTop({ picture: stopPic(s), right, of, title, text })}${n.length ? nums(n) : ''}</section>`;

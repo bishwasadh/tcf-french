@@ -5,16 +5,15 @@
 import { state, today, dayRec } from './store.js';
 import { C } from './content.js';
 import { $, esc, render, toast } from './ui.js';
-import { calm } from './motion.js';
 import { icon } from './icons.js';
-import { stopPicture, stopSpec, thumb } from './art.js';
-import { pic, art, stopPic, mark, ring } from './social.js';
+import { stopPicture, stopSpec } from './art.js';
+import { art, stopPic, mark, ring } from './social.js';
 import { speak, stop } from './speech.js';
 import { zeroLessons, fromZero, stage } from './path.js';
 import { lessonDone, roundsOf } from './learn.js';
 import { leftHalfway } from './zero.js';
 import { trickyDone } from './tricky.js';
-import { middleLessons, middleParts, nextMiddle } from './middle.js';
+import { middleLessons, middleParts } from './middle.js';
 
 export const DAY = 3;                                     // stops that make a full day
 const KIND = { lesson: ['letters', 'Lesson, about 8 min'], words: ['cards', 'Your words, about 5 min'], build: ['pieces', 'Build sentences, 6 min'], scene: ['talk', 'A real scene, 6 min'], text: ['pen', 'Your own text, 5 min'], pairs: ['ear', 'Hear the difference, 3 min'], chart: ['sound', 'Hear a letter, tap it, 4 min'], tricky: ['loop', 'Daily drill, about 2 min'], grammar: ['rule', 'Grammar, 6 min'] };
@@ -67,7 +66,7 @@ export function finishHtml(newWords = 0) {
   const all = allStops(), n = stopsToday(all), s = stage() === 0 && ahead(all).cur; const full = n === DAY;
   const go = s ? `<a class="btn wide ${full ? '' : 'primary startbtn'}" href="${s.href}">${full ? 'One more: ' : 'Next: '}${esc(s.title)}</a>` : '';
   const home = `<a class="btn wide ${full || !s ? 'primary startbtn' : ''}" href="#/today">Back to your path</a>`;
-  return `${newWords ? cityHtml({ fresh: newWords }) : ''}<p class="won">${newWords ? `<span class="lit">${newWords} new lights in your city</span>` : ''}<span>${full ? `That was stop ${DAY} of ${DAY}. Your day is complete.` : n < DAY ? `Stop ${n} of ${DAY} today` : `${n} stops today`}</span></p><div class="ends">${full ? home + go : go + home}</div>`;
+  return `${newWords ? cityHtml({ fresh: newWords }) : ''}<p class="won">${newWords ? `<span class="lit"><i></i>${newWords} new lights in your city</span>` : ''}<span>${full ? `That was stop ${DAY} of ${DAY}. Your day is complete.` : n < DAY ? `Stop ${n} of ${DAY} today` : `${n} stops today`}</span></p><div class="ends">${full ? home + go : go + home}</div>`;
 }
 
 // ---------- The city: one window for every word ----------

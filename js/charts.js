@@ -215,7 +215,7 @@ function letterChart({ title, items, game = false, families = false, vowels = fa
       f.lock = true; if (!f.tried) f.right++; f.tried = false; b.classList.add('right'); cur = x; stage(); ding(true); await wait(420); if (find !== f) return; await sound(x.snd); await wait(700); if (find !== f || !$('#grid')) return;
       b.classList.remove('right'); f.i++; if (f.i < f.list.length) return ask();
       const n = f.right, of = f.list.length; find = null; saveRound('chart', n, of, { g: 'alphabet' }); save(); drawGrid(); buttons();
-      stage(`<p class="cdone">${n} of ${of} on the first try.</p><p class="ctip">${n === of ? 'You know these.' : 'The ones you mix up get easier each round.'}</p><button class="primary" id="again">Play again</button><a class="btn" href="#/today">Back to the road</a>`); $('#again').onclick = startFind;
+      stage(`<p class="cdone">${n} of ${of} on the first try.</p><p class="ctip">${n === of ? 'You know these.' : 'The ones you mix up get easier each round.'}</p><button class="primary" id="again">Play again</button><a class="btn" href="#/today">Back to your path</a>`); $('#again').onclick = startFind;
     } else {
       f.tried = true; f.lock = true; b.classList.add('wrong'); $('#stage .cside').innerHTML = `<p class="cdone">That one is ${esc(x.k)}, “${esc(x.en)}”.</p><p class="ctip">Hear the difference, then try again.</p>`;
       const me = token; ding(false); await wait(520); if (find !== f || me !== token) return; await sound(x.snd); await wait(450); b.classList.remove('wrong'); if (find !== f || me !== token || !$('#grid')) { f.lock = false; return; } ask('Now this one again. Which is it?');

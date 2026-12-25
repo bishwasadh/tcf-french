@@ -8,6 +8,8 @@ import { $, esc, render, onLeave, shuffle } from './ui.js';
 import { pronHtml, wordByWord, wireWords, speakPanel, speedHtml } from './say.js';
 import { openScenes, nextScene, lessonDone } from './learn.js';
 import { zeroLessons } from './path.js';
+import { stopPic, mark, fin } from './social.js';
+import { stopPicture } from './art.js';
 
 const view = () => $('#view'); const opt = { back: '#/scene', tab: 'practice' };
 export function screenScene(id) {
@@ -15,13 +17,13 @@ export function screenScene(id) {
   if (!s) {
     const open = new Set(openScenes()), nx = nextScene();
     render('Scenes in Canada', `<section class="lead"><h2>Short talks from daily life</h2><p>First you listen, with the English under every line. Then you can play your part.</p>${nx ? `<a class="btn primary wide startbtn" href="#/scene/${nx.id}">${esc(nx.title)}</a>` : ''}</section>
-      <ul class="rows">${all.map(x => { const d = state.scenes[x.id], ok = open.has(x); return `<li>${ok ? `<a class="zrow" href="#/scene/${x.id}">` : '<div class="zrow off">'}<span class="znum ${d ? 'ok' : ''}">${d ? '✓' : ok ? '' : '🔒'}</span><span class="grow">${esc(x.title)}<span class="small muted sub">${ok ? esc(x.where) : `Opens after lesson ${zeroLessons().findIndex(l => l.id === x.after) + 1}`}</span></span>${ok ? '</a>' : '</div>'}</li>`; }).join('')}</ul>`, { back: '#/practice', tab: 'practice' }); return;
+      <ul class="rows">${all.map(x => { const d = state.scenes[x.id], ok = open.has(x); return `<li>${ok ? `<a class="zrow" href="#/scene/${x.id}">` : '<div class="zrow off">'}${stopPic({ kind: 'scene', id: x.id }, mark(d, ok))}<span class="grow">${esc(x.title)}<span class="small muted sub">${ok ? esc(x.where) : `Opens after lesson ${zeroLessons().findIndex(l => l.id === x.after) + 1}`}</span></span>${ok ? '</a>' : '</div>'}</li>`; }).join('')}</ul>`, { back: '#/practice', tab: 'practice' }); return;
   }
   if (!lessonDone(s.after)) { location.hash = '#/scene'; return; }
   let run = 0, off = null, en = true; const rate = () => Math.min(state.settings.rate, .9);
   onLeave(() => { run++; stop(); if (off) off(); });
   const listenStep = () => {
-    render(s.title, `<section class="lead"><p>${esc(s.where)}</p><div class="row"><button class="primary grow" id="play">▶ Play the talk</button><button id="en">${en ? 'Hide' : 'Show'} English</button></div></section>${speedHtml({ stick: true })}
+    render(s.title, `<div class="wpic low">${stopPicture({ kind: 'scene', id: s.id }, { foot: true })}</div><section class="lead"><p>${esc(s.where)}</p><div class="row"><button class="primary grow" id="play">▶ Play the talk</button><button id="en">${en ? 'Hide' : 'Show'} English</button></div></section>${speedHtml({ stick: true })}
       <div class="chat">${s.lines.map((l, k) => `<button class="bub ${l.who === 'S' ? 'me' : ''}" data-l="${k}"><b lang="fr">${esc(l.fr)}</b>${en ? `<span>${esc(l.en)}</span>` : ''}${pronHtml(l.fr, l.pron)}</button>`).join('')}</div>
       <p class="small muted">Your lines are on the right. Tap a line to hear it again.</p><button class="primary wide startbtn" id="nx">I listened, next</button>`, opt);
     const mark = k => view().querySelectorAll('.bub').forEach((b, j) => b.classList.toggle('now', j === k));
@@ -53,7 +55,7 @@ export function screenScene(id) {
   const done = (right, role) => {
     stop(); if (off) { off(); off = null; }
     state.scenes[s.id] = { date: today(), right, of: s.quiz.length, role: role || !!state.scenes[s.id]?.role }; dayRec(); bump('scenes'); if (role) bump('speaking'); save();
-    render(s.title, `<section class="lead center"><div class="bigicon">🎉</div><h2>Scene finished</h2><p>${right} of ${s.quiz.length} questions right.</p></section>${finishHtml()}`, opt);
+    render(s.title, `${fin({ stop: { kind: 'scene', id: s.id }, right, of: s.quiz.length, title: 'Scene finished', text: `${right} of ${s.quiz.length} questions right.` })}${finishHtml()}`, opt);
   };
   listenStep();
 }

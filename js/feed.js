@@ -9,6 +9,7 @@ import { sayText, recording, playRecording } from './tap.js';
 import { pronHtml, speedHtml } from './say.js';
 import { openBlocks, openScenes, wordLessons, lessonDone, put, markMissed } from './learn.js';
 import { zeroLessons, zeroDone, nextZero, fromZero } from './path.js';
+import { wordArt, wordObject } from './art.js';
 
 const LIMIT = 15 * 60e3; let opened = 0;     // time in the feed during this visit to the app
 export function feedPool() {
@@ -36,19 +37,20 @@ export function screenFeed() {
     const L = P.filter(p => p.t === ty).length ? P.filter(p => p.t === ty) : P; let r = Math.random() * L.reduce((a, p) => a + W(p), 0), c = L[0]; for (const p of L) { r -= W(p); if (r <= 0) { c = p; break; } }
     recent.push(c.k); if (recent.length > Math.min(25, P.length - 1)) recent.shift(); return { ...c };
   };
-  const TINT = ['a', 'b', 'c', 'd'];
+  const TINT = 'abcdef', FIT = { teal: 'b', sun: 'a', red: 'c', pink: 'c', leaf: 'd', blue: 'e', navy: 'e', sand: 'f' };      // a card with a picture gets the colour that suits it
+  const pic = it => { const p = wordObject(it); return p ? `<div class="fpic hid">${p}</div>` : ''; };
   const html = (c, i) => {
-    const wrap = x => `<section class="fcard t${TINT[i % 4]}" data-i="${i}"><div class="fin">${x}</div>${c.t === 'time' ? '' : `<div class="fside"><button data-act="again" aria-label="Play again">🔊</button><button data-act="slow" aria-label="Slower">🐢</button><button data-act="know" aria-label="I know this" aria-pressed="${!!state.feed[c.k]?.know}">✓</button></div>`}${i === 0 ? '<div class="fhint">Swipe up for the next one</div>' : ''}</section>`;
+    const wrap = x => `<section class="fcard t${FIT[c.it && c.t !== 'letter' && wordArt(c.it)?.[1]] || TINT[i % 6]}" data-i="${i}"><div class="fin">${x}</div>${c.t === 'time' ? '' : `<div class="fside"><button data-act="again" aria-label="Play again">🔊</button><button data-act="slow" aria-label="Slower">🐢</button><button data-act="know" aria-label="I know this" aria-pressed="${!!state.feed[c.k]?.know}">✓</button></div>`}${i === 0 ? '<div class="fhint">Swipe up for the next one</div>' : ''}</section>`;
     if (c.t === 'time') return wrap(`<p class="fk">${Math.round(spent() / 60e3)} minutes in the Feed</p><h2>Good place to stop</h2><p>Your lesson teaches new words, and then they show up here. You can also keep swiping.</p><a class="btn" href="#/today">Go to today's plan</a>`);
     if (c.t === 'letter') return wrap(`<div class="fbig" lang="fr">${esc(c.it.fr)}</div>${pronHtml(c.it.fr, c.it.en)}<p>${esc(c.it.note)}</p>`);
     if (c.t === 'build') return wrap(`<div class="fsum"><span lang="fr">${esc(c.f[0].replace(/\s*[.?!]$/, '').replace('{}', '…'))}</span><i>+</i><span lang="fr">${esc(c.p[0])}</span></div><div class="ffr" lang="fr">${esc(put(c.f[0], c.p[0]))}</div>${pronHtml(put(c.f[0], c.p[0]))}<div class="fen hid">${esc(put(c.f[1], c.p[1]))}</div>`);
-    if (c.t === 'quiz') { const ch = shuffle([c.it.en, ...shuffle([...new Set(c.pool.map(x => x.en))].filter(e => e !== c.it.en)).slice(0, 2)]); return wrap(`<p class="fk">What does it mean?</p><div class="ffr" lang="fr">${esc(c.it.fr)}</div><div class="fch">${ch.map(x => `<button data-a="${x === c.it.en ? 1 : 0}">${esc(x)}</button>`).join('')}</div>`); }
+    if (c.t === 'quiz') { const ch = shuffle([c.it.en, ...shuffle([...new Set(c.pool.map(x => x.en))].filter(e => e !== c.it.en)).slice(0, 2)]); return wrap(`${pic(c.it)}<p class="fk">What does it mean?</p><div class="ffr" lang="fr">${esc(c.it.fr)}</div><div class="fch">${ch.map(x => `<button data-a="${x === c.it.en ? 1 : 0}">${esc(x)}</button>`).join('')}</div>`); }
     const head = c.t === 'qc' ? '<p class="fk">🍁 Heard in Canada</p>' : c.t === 'line' ? `<p class="fk">${esc(c.title)}</p>` : '';
-    return wrap(`${head}<div class="ffr ${c.it.fr.length < 14 ? 'xl' : ''}" lang="fr">${esc(c.it.fr)}</div>${pronHtml(c.it.fr, c.it.pron)}<div class="fen hid">${esc(c.it.en)}</div>${c.it.note ? `<p class="fnote hid">${esc(c.it.note)}</p>` : ''}`);
+    return wrap(`${pic(c.it)}${head}<div class="ffr ${c.it.fr.length < 14 ? 'xl' : ''}" lang="fr">${esc(c.it.fr)}</div>${pronHtml(c.it.fr, c.it.pron)}<div class="fen hid">${esc(c.it.en)}</div>${c.it.note ? `<p class="fnote hid">${esc(c.it.note)}</p>` : ''}`);
   };
   document.body.classList.add('infeed');
   render('Feed', `<div class="feed" id="feed" tabindex="0" aria-label="Swipe up for the next card"></div><button class="fauto" id="fauto" aria-pressed="false">▶ Hands-free</button>${P.length ? speedHtml({ voice: false }) : ''}`, { tab: 'feed' });
-  const F = $('#feed'); if (!P.length) { F.innerHTML = '<section class="fcard ta"><div class="fin"><h2>Your Feed fills up as you learn</h2><a class="btn" href="#/today">Start a lesson</a></div></section>'; onLeave(() => document.body.classList.remove('infeed')); return; }
+  const F = $('#feed'); if (!P.length) { F.innerHTML = '<section class="fcard ta"><div class="fin"><h2>Your Feed fills up as you learn</h2><p>Every word you learn comes here, one card at a time.</p><a class="btn" href="#/today">Start a lesson</a></div></section>'; onLeave(() => document.body.classList.remove('infeed')); return; }
   const more = n => { for (let k = 0; k < n; k++) { const c = draw1(); cards.push(c); F.insertAdjacentHTML('beforeend', html(c, cards.length - 1)); io.observe(F.lastElementChild); } };
   const el = i => F.querySelector(`[data-i="${i}"]`);
   const text = c => (c.t === 'build' ? put(c.f[0], c.p[0]) : c.it.say || sayText(c.it.fr));
@@ -69,7 +71,7 @@ export function screenFeed() {
     if (!b) { if (!e.target.closest('a')) { stop(); show(i); play(c); } return; }
     if (b.dataset.act === 'again') { run++; stop(); play(c); } if (b.dataset.act === 'slow') { run++; stop(); play(c, .5); }
     if (b.dataset.act === 'know') { const s = state.feed[c.k]; s.know = !s.know; b.setAttribute('aria-pressed', s.know); save(); toast(s.know ? "OK, you'll see it less" : "OK, you'll see it more"); }
-    if (b.dataset.a) { const ok = b.dataset.a === '1'; ding(ok); el(i).querySelectorAll('[data-a]').forEach(x => { x.disabled = true; if (x.dataset.a === '1') x.classList.add('yes'); else if (x === b) x.classList.add('no'); }); state.feed[c.k].know = ok && !!state.feed[c.k].right; state.feed[c.k].right = ok; if (!ok) { recent.splice(0, 5); markMissed(c.it); } }
+    if (b.dataset.a) { const ok = b.dataset.a === '1'; ding(ok); show(i); el(i).querySelectorAll('[data-a]').forEach(x => { x.disabled = true; if (x.dataset.a === '1') x.classList.add('yes'); else if (x === b) x.classList.add('no'); }); state.feed[c.k].know = ok && !!state.feed[c.k].right; state.feed[c.k].right = ok; if (!ok) { recent.splice(0, 5); markMissed(c.it); } }
   };
   F.onkeydown = e => { const d = { ArrowDown: 1, ArrowUp: -1, ' ': 1, PageDown: 1, PageUp: -1 }[e.key]; if (d && !e.target.closest('button')) { e.preventDefault(); el(active + d)?.scrollIntoView({ behavior: 'smooth' }); } };
   $('#fauto').onclick = () => { auto = !auto; $('#fauto').setAttribute('aria-pressed', auto); $('#fauto').textContent = auto ? '■ Stop' : '▶ Hands-free'; if (auto) start(active); };

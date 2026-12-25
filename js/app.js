@@ -27,9 +27,11 @@ import { screenExam } from './exam.js';
 import { initSearch, screenSearch, screenDictionary, screenWord } from './search.js';
 import { pronHtml, speedHtml, showPace, speakPanel, wordByWord, wireWords } from './say.js';
 import { initIcons } from './icons.js';
-import { screenHome, countWords, stopsOn, DAY } from './road.js';
+import { screenHome, screenUnit, countWords, stopsOn, cityHtml, lights, DAY } from './road.js';
 import { ding } from './ding.js';
-import { turnPage } from './motion.js';
+import { turnPage, streakUp, swapLook } from './motion.js';
+import { picture, stopPicture, wordPicture, wordArt } from './art.js';
+import { art, nums, wordWall, wireWall } from './social.js';
 import { stage, fromZero, zeroLessons, zeroDone, nextZero, a1Done, NEED, practicePool } from './path.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, tipCard, enHtml } from './help.js';
 
@@ -131,41 +133,42 @@ function streak() {
   while (dayCounts(day)) { n++; day = addDays(day, -1); }
   return n;
 }
-function updateStreak() { const n = streak(); $('#streak').textContent = n ? `🔥 ${n}` : ''; $('#streak').title = n ? `${n} days in a row` : ''; }
+let ran = null;                                          // the day count that was shown last
+function updateStreak() { const n = streak(); if (n === ran) return; const s = $('#streak'); s.innerHTML = n ? `🔥 <b>${n}</b>` : ''; s.title = n ? `${n} days in a row` : ''; if (ran !== null && n > ran) setTimeout(() => streakUp(s), 30); ran = n; }
 
 const meta = b => `${b.min} min${b.target ? `, ${Math.min(b.have, b.target)} of ${b.target} ${b.unit}` : b.id === 'words' ? `, ${wordQueueSize()} waiting` : ''}${b.weak || b.catchUp ? ', extra time' : ''}`;
 function screenToday() {
   if (markBlocks()) save();
   const cp = V2.checkpoint(), st = stage(); let plan = [];
   if (st > 0) {
-    plan = planFor().map(b => ({ title: b.name, sub: meta(b), icon: PLAN_ICON[b.id] || 'star', href: b.href, done: b.done }));
-    if (cp.status === 'due') plan.unshift({ title: 'Month-3 checkpoint', sub: 'One full mock test this week. If every skill reaches NCLC 5, your goal moves up to NCLC 7', icon: 'target', href: '#/mock', done: false });
-    if (st === 2 && !state.placement) plan.unshift({ title: 'Find your starting level', sub: 'A short test, about 15 minutes', icon: 'target', href: '#/placement', done: false });
+    plan = planFor().map(b => ({ title: b.name, sub: meta(b), kind: PLAN_KIND[b.id] || b.id, id: b.href.split('/')[2], href: b.href, done: b.done }));
+    if (cp.status === 'due') plan.unshift({ title: 'Month-3 checkpoint', sub: 'One full mock test this week. If every skill reaches NCLC 5, your goal moves up to NCLC 7', kind: 'mock', href: '#/mock', done: false });
+    if (st === 2 && !state.placement) plan.unshift({ title: 'Find your starting level', sub: 'A short test, about 15 minutes', kind: 'placement', href: '#/placement', done: false });
   }
   const fresh = st === 0 && !zeroDone() && !leftHalfway(zeroLessons()[0]?.id); let met = false; try { met = !!localStorage.getItem('tcf-french-hello'); } catch { }
   if (fresh && !met) return screenHello();
-  screenHome({ plan, firstTime: st === 0 && !zeroDone(), onKnow: () => { if (!confirm('Skip the beginner course and open the full TCF plan? You can change this any time in Me › Settings.')) return; state.path = 'some'; save(); screenToday(); } });
+  screenHome({ plan, firstTime: st === 0 && !zeroDone(), onKnow: () => { if (!confirm('Skip the beginner course and open the full TCF plan? You can change this any time in Profile.')) return; state.path = 'some'; save(); screenToday(); } });
 }
-// The very first time on a device: three lines, one word to hear, one button. Then the road.
+// The very first time on a device: a picture, three lines, one word to hear, one button. Then the path.
 function screenHello() {
   const met = () => { try { localStorage.setItem('tcf-french-hello', '1'); } catch { } };
-  render('Bonjour !', `<section class="lead hello"><h2>French from zero, one small step at a time</h2><p>You need nothing to start. A lesson takes about 8 minutes.</p>
+  render('Bonjour !', `<div class="hellopic">${stopPicture({ kind: 'lesson', id: 'n01' }, { foot: true })}</div><section class="lead hello"><h2>French from zero, one small step at a time</h2><p>You need nothing to start. A lesson takes about 8 minutes.</p>
       <ol class="steps"><li><b>Listen</b><span>Clear Canadian voices, as slow as you like</span></li><li><b>Understand</b><span>What it means, in English and with Nepali sounds</span></li><li><b>Say it</b><span>Only when you want to. Nobody is marking you</span></li></ol></section>
     <button class="wide btn2" id="hiHear">🔊 Hear your first word: <b lang="fr">bonjour</b></button>${speedHtml({ voice: false, replay: '#hiHear' })}
     <a class="btn primary wide startbtn" id="hiGo" href="#/zero/${zeroLessons()[0].id}">Start lesson 1</a>
     <p class="center small"><a href="#" id="hiRoad">Look around first</a>, or <a href="#/settings" id="hiIn">sign in</a> if you already use the app</p>`, { tab: 'today' });
-  document.body.dataset.page = 'hello';                    // 'today' lays the road over the whole screen, title included
+  document.body.dataset.page = 'hello'; $('#subs').hidden = true;                    // not the home screen yet
   $('#hiHear').onclick = () => { stop(); speak('bonjour', { rate: .85 }); }; $('#hiGo').addEventListener('click', met); $('#hiIn').addEventListener('click', met);
   $('#hiRoad').onclick = e => { e.preventDefault(); met(); stop(); screenToday(); };
 }
-const PLAN_ICON = { middle: 'letters', story: 'book', words: 'cards', listening: 'head', reading: 'book', speaking: 'talk', writing: 'pen', grammar: 'rule', repeat: 'loop', build: 'pieces', scenes: 'talk', prac: 'ear', ear: 'head', shadowing: 'mic', mockLR: 'paper', mockWS: 'paper' };
+const PLAN_KIND = { scenes: 'scene', mockLR: 'mock', mockWS: 'mock' };          // which picture (js/art.js) a thing of the plan has
 // The three steps from zero to the full TCF plan.
 function pathCard(st) {
   const L = zeroLessons().length;
   const s = [['Beginner course', `${zeroDone()} of ${L} lessons`],
     ['First real practice', st === 1 ? `Listening ${Math.min(a1Done('listening'), NEED.listening)} of ${NEED.listening}, reading ${Math.min(a1Done('reading'), NEED.reading)} of ${NEED.reading}` : 'Short, easy listening and reading'],
     ['Full TCF training', 'All levels, speaking, writing and mock tests']];
-  return `<section class="group"><h3>Your road</h3><ol class="steps">${s.map(([n, d], i) => `<li class="${i < st ? 'ok' : i === st ? 'on' : ''}"><b>${n}</b><span class="small muted">${d}</span></li>`).join('')}</ol><p class="small"><a href="#/road">How people get from zero to the exam</a></p></section>`;
+  return `<section class="group"><h3>Your path</h3><ol class="steps">${s.map(([n, d], i) => `<li class="${i < st ? 'ok' : i === st ? 'on' : ''}"><b>${n}</b><span class="small muted">${d}</span></li>`).join('')}</ol><p class="small"><a href="#/road">How people get from zero to the exam</a></p></section>`;
 }
 function screenRoad() {
   const S = [['Sounds first, then listening every day', 'Common advice is 15 to 20 minutes a day, with Quebec voices from the start. In this app: the first lessons, “Listen without looking”, and the Feed.'],
@@ -176,7 +179,10 @@ function screenRoad() {
   render('From zero to the exam', `<section class="lead"><h2>It takes months, and that is normal</h2><p>Guides for complete beginners give about 12 to 18 months of regular study for NCLC 7. NCLC 5 comes earlier. Steady days matter more than long ones.</p></section><ol class="steps road">${S.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol>
     <p class="small muted">These learner stories come from language schools, which like to share their successes. Read them as examples, not promises. Read more: <a href="https://www.languagenext.com/blog/clb-7-french-timeline/" target="_blank" rel="noopener">LanguageNext</a>, <a href="https://www.frenchclass.in/blog/varshil-tcf-exam-experience/" target="_blank" rel="noopener">French Class</a>, <a href="https://tcfcad.com/en/blog/tcf-canada-from-scratch.html" target="_blank" rel="noopener">TCFcad</a>.</p>`, { back: '#/today', tab: 'today' });
 }
-const row = (href, ico, name, sub, k = 'extra') => `<li data-k="${k}"><a class="zrow" href="${href}"><span class="ico">${ico}</span><span class="grow">${esc(name)}<span class="small muted sub">${sub}</span></span></a></li>`;
+// ico = [object, colour] of a picture in js/art.js.
+const row = (href, ico, name, sub, k = 'extra') => `<li data-k="${k}"><a class="zrow" href="${href}">${Array.isArray(ico) ? art(...ico) : `<span class="ico">${ico}</span>`}<span class="grow">${esc(name)}<span class="small muted sub">${sub}</span></span></a></li>`;
+// A picture with a name under it; two stand side by side.
+const cover = (href, spec, name, sub) => `<li><a href="${href}"><span class="cover">${picture(spec)}</span><b>${esc(name)}</b><small>${sub}</small></a></li>`;
 
 // ---------------- Words (FSRS) ----------------
 function packOrder() { return C.packs.map(p => p.id); }
@@ -205,8 +211,8 @@ function screenWords() {
   const draw = () => {
     if (i >= queue.length) {
       markBlocks(); save();
-      if (!totalKnown && !i && stage() === 0) { render('Word cards', `<div class="card center"><div class="big">🃏</div><h2>Your words will appear here</h2><p class="muted">Finish your first lesson. Its words then become cards, and the app shows each one again just before you would forget it.</p></div><a class="btn primary wide startbtn" href="#/zero/${nextZero().id}">Start the first lesson ›</a>`, { back: '#/practice', tab: 'practice' }); return; }
-      render('Word cards', `<div class="card center"><div class="big">✓</div><h2>All caught up</h2><p class="muted">You have ${Object.keys(state.cards).length} words in review. ${stage() === 0 ? 'New words come with your next lesson.' : 'New words come tomorrow.'}</p><a class="btn wide" href="#/wordlist">Browse all words</a></div>${missedNow().length ? `<a class="btn wide" style="margin-bottom:8px" href="#/missed">Practise the words you miss (${missedNow().length})</a>` : ''}<a class="btn primary wide" href="#/today">Back to the road</a>`, { back: '#/practice', tab: 'practice' });
+      if (!totalKnown && !i && stage() === 0) { render('Word cards', `<div class="card center">${art('cards', 'sun', 'huge')}<h2>Your words will appear here</h2><p class="muted">Finish your first lesson. Its words then become cards, and the app shows each one again just before you would forget it.</p></div><a class="btn primary wide startbtn" href="#/zero/${nextZero().id}">Start the first lesson ›</a>`, { back: '#/practice', tab: 'practice' }); return; }
+      render('Word cards', `<div class="card center">${art('medal', 'sun', 'huge')}<h2>All caught up</h2><p class="muted">You have ${Object.keys(state.cards).length} words in review. ${stage() === 0 ? 'New words come with your next lesson.' : 'New words come tomorrow.'}</p><a class="btn wide" href="#/wordlist">Browse all words</a></div>${missedNow().length ? `<a class="btn wide" style="margin-bottom:8px" href="#/missed">Practise the words you miss (${missedNow().length})</a>` : ''}<a class="btn primary wide" href="#/today">Back to your path</a>`, { back: '#/practice', tab: 'practice' });
       return;
     }
     const w = queue[i];
@@ -221,10 +227,9 @@ function screenWords() {
     render('Word cards', `
       <div class="spread small muted" style="margin-bottom:8px"><span>${i + 1} / ${queue.length}${isNew ? ' · <b class="warn">new</b>' : ''}</span><span>${esc(pack?.name || '')}</span></div>
       <div class="card flash center">
-        <div class="big" lang="fr">${esc(w.fr)}</div>
+        ${shown && wordArt(w) ? `<div class="wpic">${wordPicture(w, null, { foot: true })}</div>` : ''}<div class="big" lang="fr">${esc(w.fr)}</div>
         <div><button class="ghost" id="hear">🔊 Listen</button></div>${speedHtml()}
-        ${shown ? `<hr style="border:0;border-top:1px solid var(--line);width:100%">
-          <div style="font-size:1.25rem;font-weight:600">${esc(w.en)}</div>
+        ${shown ? `<div class="zen">${esc(w.en)}</div>
           ${pronHtml(w.fr, w.pron)}
           ${w.note ? `<div class="muted small">${esc(w.note)}</div>` : ''}
           ${recordingCredit(w)}
@@ -271,57 +276,72 @@ function screenWordList() {
   view.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { if (!confirm('Remove this word from My words?')) return; delete state.myWords[b.dataset.del]; delete state.cards[b.dataset.del]; save(); screenWordList(); });
 }
 
-// ---------------- Practice hub ----------------
-// One clear next step on top, then short groups. Things that are not open yet wait in one closed list.
-function screenPractice() {
-  const st = stage(); const n = k => Object.keys(state[k] || {}).length; const miss = missedNow().length;
+// ---------------- Library and Tests ----------------
+// Every part of the app as rows, used by both pages. A new page goes in one of the lists in R.
+function lists() {
+  const st = stage(), mid = st > 0; const n = k => Object.keys(state[k] || {}).length; const miss = missedNow().length;
   const doneL = C.listening.filter(x => state.done[x.id]).length, doneR = C.reading.filter(x => state.done[x.id]).length;
   const B = C.v2.blocks?.blocks || [], S = C.v2.scenes?.scenes || [];
   const lastOf = id => { const r = roundsOf(id).pop(); return r ? `Last time ${r.r} of ${r.of} right` : ''; };
-  const tool = id => { const t = TOOLS.find(x => x.id === id); return { open: toolOpen(t), after: t.after, html: row('#/' + id, t.ico, t.name, lastOf(id) || t.sub, t.k), name: t.name }; };
+  const FACE = { answer: ['hello', 'teal'], pairs: ['ear', 'sun'], dictation: ['pen', 'blue'], firsttext: ['desk', 'pink'], repeat: ['again', 'leaf'] };
+  const tool = id => { const t = TOOLS.find(x => x.id === id); return { open: toolOpen(t), after: t.after, html: row('#/' + id, FACE[id] || ['ear', 'teal'], t.name, lastOf(id) || t.sub, t.k), name: t.name }; };
   const items = {
-    listen: [tool('answer'), tool('pairs'), { open: !!nextScene() || n('scenes'), after: S[0]?.after, name: 'Scenes in Canada', html: row('#/scene', '💬', 'Scenes in Canada', `${n('scenes')} of ${S.length} done`, 'listening') },
-      { open: toolOpen({ after: 'z01' }), after: 'z01', name: 'Listen without looking', html: row('#/ear', '🎧', 'Listen without looking', 'For walking, cooking or the bus', 'listening') }],
-    write: [tool('dictation'), { open: !!nextBlock() || n('build'), after: B[0]?.after, name: 'Build sentences', html: row('#/build', '🔗', 'Build sentences', `${n('build')} of ${B.length} done`, 'grammar') }, tool('firsttext')],
-    speak: [tool('repeat'), { open: challengeOpen(), after: 'z18', name: 'One minute of talking', html: row('#/challenge', '🎤', 'One minute of talking', 'A new topic every day', 'speaking') }],
+    listen: [tool('answer'), tool('pairs'), { open: !!nextScene() || n('scenes'), after: S[0]?.after, name: 'Scenes in Canada', html: row('#/scene', ['mask', 'teal'], 'Scenes in Canada', `${n('scenes')} of ${S.length} done`, 'listening') },
+      { open: toolOpen({ after: 'z01' }), after: 'z01', name: 'Listen without looking', html: row('#/ear', ['head', 'red'], 'Listen without looking', 'For walking, cooking or the bus', 'listening') }],
+    write: [tool('dictation'), { open: !!nextBlock() || n('build'), after: B[0]?.after, name: 'Build sentences', html: row('#/build', ['puzzle', 'red'], 'Build sentences', `${n('build')} of ${B.length} done`, 'grammar') }, tool('firsttext')],
+    speak: [tool('repeat'), { open: challengeOpen(), after: 'z18', name: 'One minute of talking', html: row('#/challenge', ['stopw', 'sun'], 'One minute of talking', 'A new topic every day', 'speaking') }],
   };
-  const group = (t, h) => (h ? `<section class="group"><h3>${t}</h3><ul class="rows">${h}</ul></section>` : '');
-  const openOf = k => items[k].filter(x => x.open).map(x => x.html).join('');
-  const later = Object.values(items).flat().filter(x => !x.open); const no = id => zeroLessons().findIndex(l => l.id === id) + 1;
-  const mid = st > 0;
   const R = {
-    road: row('#/zero', '📍', 'The whole road', 'Every lesson, scene and game, in order', 'grammar') + (mid && middleLessons().length ? row('#/middle', '🏙️', 'Everyday lessons', `${middleDone()} of ${middleLessons().length} done`, 'grammar') : ''),
-    story: mid && chapters().length ? row('#/story', '📕', 'Stories', chaptersDone() ? `${chaptersDone()} of ${chapters().length} chapters done` : 'A story in short chapters, to read and hear', 'reading') : '',
-    look: row('#/dictionary', '🔎', 'Dictionary', 'French, English and Nepali', 'words') + row('#/charts', '🔤', 'Charts to tap and hear', 'Alphabet, vowels, small grammar tables', 'reading') + row('#/tricky', '🔁', 'Tricky letters', 'G and J, H, R, U, Q. Two minutes', 'speaking'),
-    words: row('#/words', '🃏', 'Review my words', `${wordQueueSize()} waiting`, 'words') + row('#/missed', '🔁', 'Words you miss', miss ? `${miss} to practise` : missedOpen().length ? 'Done for today' : 'Words you get wrong come here', 'words') + row('#/wordlist', '📒', 'All words', `${C.words.length} words`, 'words'),
-    grammar: row('#/grammar', '📐', 'Grammar lessons', C.v2.grammar ? `${n('grammar')} of ${C.v2.grammar.lessons.length} done` : 'Coming soon', 'grammar') + row('#/drills', '🎯', 'Drills', 'Gender, verbs, numbers, linking words', 'grammar'),
-    listen: row('#/listening', '🎧', 'Listening questions', `${doneL} of ${C.listening.length} done`, 'listening'),
-    read: row('#/reading', '📖', 'Reading questions', `${doneR} of ${C.reading.length} done`, 'reading'),
-    write: row('#/writing', '✍️', 'Exam writing', 'Tasks 1, 2 and 3 with word counter', 'writing') + row('#/mistakes', '📒', 'Mistake notebook', `${Object.values(state.mistakes).filter(m => !m.fixed).length} to fix`, 'writing'),
-    speak: row('#/talk', '💬', 'Ask and get answers', talksDone() ? `${talksDone()} of ${talkCount()} talks done` : 'You ask, the app answers. Like speaking task 2', 'speaking') + row('#/questions', '🗣️', 'Speaking questions', 'Record your answer, tasks 1, 2 and 3', 'speaking') + row('#/speaking', '💬', 'Speaking phrases', 'Useful sentences for the exam', 'speaking') + row('#/record', '🎙️', 'Weekly recording', 'A longer talk, once a week', 'speaking'),
-    real: row('#/real', '📻', 'Real French', 'Free radio, TV, podcasts and practice sites', 'extra'),
-    test: row('#/quicktest', '🎯', 'Short timed test', lastOf('test') || '12 questions in 15 minutes', 'mock') + row('#/mock', '📝', 'Full mock test', 'Real TCF Canada times, result as NCLC level', 'mock') + row('#/timed', '⏱', 'Timed writing and speaking', 'One task with the clock', 'mock') + row('#/exam', '💡', 'The exam in plain words', 'What happens, what to bring, the score you need', 'extra'),
+    road: row('#/zero', ['road', 'leaf'], 'The whole path', 'Every lesson, scene and game, in order', 'grammar') + (mid && middleLessons().length ? row('#/middle', ['city', 'blue'], 'Everyday lessons', `${middleDone()} of ${middleLessons().length} done`, 'grammar') : ''),
+    story: mid && chapters().length ? row('#/story', ['book', 'red'], 'Stories', chaptersDone() ? `${chaptersDone()} of ${chapters().length} chapters done` : 'A story in short chapters, to read and hear', 'reading') : '',
+    words: row('#/words', ['cards', 'sun'], 'Review my words', `${wordQueueSize()} waiting`, 'words') + row('#/missed', ['again', 'teal'], 'Words you miss', miss ? `${miss} to practise` : missedOpen().length ? 'Done for today' : 'Words you get wrong come here', 'words') + row('#/wordlist', ['list', 'pink'], 'All words', `${C.words.length} words`, 'words'),
+    grammar: row('#/grammar', ['blocks', 'leaf'], 'Grammar lessons', C.v2.grammar ? `${n('grammar')} of ${C.v2.grammar.lessons.length} done` : 'Coming soon', 'grammar') + row('#/drills', ['num', 'blue', '', { n: '1 2' }], 'Drills', 'Gender, verbs, numbers, linking words', 'grammar'),
+    listen: row('#/listening', ['head', 'sun'], 'Listening questions', `${doneL} of ${C.listening.length} done`, 'listening'),
+    read: row('#/reading', ['news', 'sand'], 'Reading questions', `${doneR} of ${C.reading.length} done`, 'reading'),
+    write: row('#/writing', ['pen', 'blue'], 'Exam writing', 'Tasks 1, 2 and 3 with word counter', 'writing') + row('#/mistakes', ['look', 'pink'], 'Mistake notebook', `${openMistakes()} to fix`, 'writing'),
+    speak: row('#/talk', ['talk', 'pink'], 'Ask and get answers', talksDone() ? `${talksDone()} of ${talkCount()} talks done` : 'You ask, the app answers. Like speaking task 2', 'speaking') + row('#/questions', ['ask', 'teal'], 'Speaking questions', 'Record your answer, tasks 1, 2 and 3', 'speaking') + row('#/speaking', ['bubble', 'sun'], 'Speaking phrases', 'Useful sentences for the exam', 'speaking') + row('#/record', ['mic', 'red'], 'Weekly recording', 'A longer talk, once a week', 'speaking'),
+    real: row('#/real', ['radio', 'sand'], 'Real French', 'Free radio, TV, podcasts and practice sites', 'extra'),
   };
-  // One line for each part; a tap opens it, and only one is open at a time. The open one is remembered until the app closes.
+  return { st, mid, miss, items, R, lastOf, group: (t, h) => (h ? `<section class="group"><h3>${t}</h3><ul class="rows">${h}</ul></section>` : ''), openOf: k => items[k].filter(x => x.open).map(x => x.html).join('') };
+}
+// Library: the things you look up as pictures, then one line for each part.
+function screenPractice() {
+  const { mid, miss, items, R, openOf } = lists();
+  const later = Object.values(items).flat().filter(x => !x.open); const no = id => zeroLessons().findIndex(l => l.id === id) + 1;
+  // A tap opens a line, and only one is open at a time. The open one is remembered until the app closes.
   let was = ''; try { was = sessionStorage.getItem('tcf-french-shelf') || ''; } catch { }
-  const shelf = (id, ico, name, sub, k, h) => (h ? `<details class="shelf" name="shelf" data-shelf="${id}" data-k="${k}" ${was === id ? 'open' : ''}><summary><span class="ico">${ico}</span><span class="grow">${name}<span class="sub">${sub}</span></span></summary><ul class="rows">${h}</ul></details>` : '');
-  // The next step: words you missed, or today's short practice, or the first lesson.
-  const t = dailyTool(); const first = !t && nextZero();
-  const now = miss >= 3 ? ['Words you miss', `${miss} words you got wrong are waiting. It takes a few minutes.`, '#/missed', 'Practise them'] : t ? [t.name, t.sub + '. About 5 minutes.', '#/' + t.id, 'Start'] : first ? ['Start with your first lesson', 'Practice opens after it, one part at a time.', '#/zero/' + first.id, 'Start the lesson'] : null;
-  render('Library', `${miss >= 3 && now ? `<section class="now"><p class="when">Good to do now</p><h2>${now[0]}</h2><p>${now[1]}</p><a class="btn go" href="${now[2]}">${now[3]}</a></section>` : ''}
-    <div class="shelves">${shelf('road', '📍', mid ? 'Lessons and stories' : 'Lessons', mid ? 'In order, everyday life, a story' : 'All of them, in order', 'road', R.road + R.story)}
-    ${shelf('look', '🔎', 'Look things up', 'Dictionary, charts, tricky letters', 'reading', R.look)}
-    ${shelf('words', '🃏', 'My words', miss ? `${miss} to practise` : `${wordQueueSize()} waiting`, 'words', R.words)}
-    ${mid ? shelf('grammar', '📐', 'Grammar', 'Short lessons and drills', 'grammar', R.grammar) : ''}
-    ${shelf('listen', '🎧', mid ? 'Listen and read' : 'Listen', mid ? 'Questions, scenes, real French' : 'Short games and scenes', 'listening', openOf('listen') + (mid ? R.listen + R.read + R.real : ''))}
-    ${shelf('write', '✍️', 'Write', mid ? 'Sentences, texts, exam tasks' : 'Words, sentences, first texts', 'writing', openOf('write') + (mid ? R.write : ''))}
-    ${shelf('speak', '🎤', mid ? 'Speak' : 'Speak, if you want to', mid ? 'Repeat, answer, record yourself' : 'You can always skip it', 'speaking', openOf('speak') + (mid ? R.speak : ''))}
-    ${mid ? shelf('test', '⏱', 'Test yourself', 'Short test, full mock test', 'mock', R.test) : ''}</div>
+  const shelf = (id, face, name, sub, h) => (h ? `<details class="shelf" name="shelf" data-shelf="${id}" ${was === id ? 'open' : ''}><summary>${art(...face)}<span class="grow">${name}<span class="sub">${sub}</span></span></summary><ul class="rows">${h}</ul></details>` : '');
+  render('Library', `${miss >= 3 ? `<section class="now">${art('again', 'teal')}<p class="when">Good to do now</p><h2>Words you miss</h2><p>${miss} words you got wrong are waiting. It takes a few minutes.</p><a class="btn go" href="#/missed">Practise them</a></section>` : ''}
+    <ul class="grid2">${cover('#/dictionary', [['flat', 'red'], ['books', 200, 152, 1.9]], 'Dictionary', 'French, English, Nepali')}${cover('#/charts', [['flat', 'blue'], ['aa', 200, 152, 1.9]], 'Charts to tap and hear', 'Alphabet, vowels, grammar')}${cover('#/tricky', [['flat', 'pink'], ['lips', 200, 152, 1.9]], 'Tricky letters', 'G and J, H, R, U. 2 min')}${cover('#/words', [['flat', 'sun'], ['cards', 200, 152, 1.9]], 'Review my words', `${wordQueueSize()} waiting`)}</ul>
+    <div class="shelves">${shelf('road', ['road', 'leaf'], mid ? 'Lessons and stories' : 'Lessons', mid ? 'In order, everyday life, a story' : 'All of them, in order', R.road + R.story)}
+    ${shelf('words', ['cards', 'teal'], 'My words', miss ? `${miss} to practise` : `${wordQueueSize()} waiting`, R.words)}
+    ${mid ? shelf('grammar', ['blocks', 'leaf'], 'Grammar', 'Short lessons and drills', R.grammar) : ''}
+    ${shelf('listen', ['head', 'sun'], mid ? 'Listen and read' : 'Listen', mid ? 'Questions, scenes, real French' : 'Short games and scenes', openOf('listen') + (mid ? R.listen + R.read + R.real : ''))}
+    ${shelf('write', ['pen', 'blue'], 'Write', mid ? 'Sentences, texts, exam tasks' : 'Words, sentences, first texts', openOf('write') + (mid ? R.write : ''))}
+    ${shelf('speak', ['mic', 'pink'], mid ? 'Speak' : 'Speak, if you want to', mid ? 'Repeat, answer, record yourself' : 'You can always skip it', openOf('speak') + (mid ? R.speak : ''))}</div>
     ${later.length ? `<details class="later"><summary>Opens later (${later.length})</summary><ul class="rows list">${later.map(x => `<li><div class="zrow off"><span class="znum">🔒</span><span class="grow">${esc(x.name)}<span class="small muted sub">After lesson ${no(x.after)}</span></span></div></li>`).join('')}</ul></details>` : ''}
-    ${st === 0 ? `<details class="later"><summary>For later: exam practice</summary><p class="small muted">Made for after the beginner course. Your plan opens these step by step.</p>${group('Test yourself', R.test)}${group('Exam skills', R.listen + R.read + R.write + R.speak)}${group('More practice', R.grammar + R.real)}</details>` : ''}`, { tab: 'practice' });
+    ${mid ? '' : `<details class="later"><summary>For later: more practice</summary><p class="small muted">Made for after the beginner course. Your plan opens these step by step.</p><ul class="rows">${R.grammar + R.real}</ul></details>`}`, { tab: 'today' });
   document.querySelectorAll('.shelf').forEach(d => d.addEventListener('toggle', () => {
     try { if (d.open) sessionStorage.setItem('tcf-french-shelf', d.dataset.shelf); else if (sessionStorage.getItem('tcf-french-shelf') === d.dataset.shelf) sessionStorage.removeItem('tcf-french-shelf'); } catch { }
   }));
+}
+// Tests: everything about the exam in one place. In the beginner course it starts with what the exam is, later with the full mock test.
+function screenTests() {
+  const { st, R, group, lastOf } = lists(); const done = Object.keys(state.mocks).length;
+  const T = {
+    exam: ['#/exam', ['desk', ['bulb', 200, 128, 1.7]], 'The exam in plain words', 'What happens, what to bring, the score you need', 'Read it'],
+    mock: ['#/mock', ['desk', ['exam', 176, 140, 1.7], ['stopw', 304, 106, .9]], 'Full mock test', 'All four parts with the real TCF Canada times. Your result comes as an NCLC level', 'Open the mock tests'],
+    quick: ['#/quicktest', [['flat', 'sun'], ['stopw', 200, 152, 1.9]], 'Short timed test', lastOf('test') || '12 questions, 15 minutes'],
+    timed: ['#/timed', [['flat', 'pink'], ['timer', 200, 152, 1.9]], 'Timed writing and speaking', 'One task with the clock'],
+    level: ['#/placement', [['flat', 'teal'], ['pin', 200, 152, 1.9]], 'Find your starting level', 'About 15 minutes'],
+  };
+  const top = st === 0 ? 'exam' : st === 2 && !state.placement ? 'level' : 'mock', [href, spec, name, sub, go] = T[top], rest = ['quick', 'mock', 'timed', 'exam', 'level'].filter(k => k !== top);
+  const L = ['listening', 'reading', 'writing', 'speaking'].map(k => [k, latest(k)]);
+  render('Tests', `<article class="post first"><a class="pic" href="${href}" aria-label="${name}">${picture(spec, { foot: true })}</a><div class="txt"><h2>${name}</h2><p>${top === 'mock' && done ? `${done} done so far. ` : ''}${sub}.</p></div><div class="act"><a class="btn primary" href="${href}">${go || 'Start'}</a></div></article>
+    ${L.some(x => x[1]) ? `<section class="group"><h3>Your levels now</h3>${nums(L.map(([k, l]) => [l ? nclcLabel(nclc(k, l.score)) : '–', k[0].toUpperCase() + k.slice(1), '#/progress']))}</section>` : ''}
+    <ul class="grid2">${rest.map(k => cover(T[k][0], T[k][1], T[k][2], T[k][3].replace(/\. Your.*/, ''))).join('')}</ul>
+    ${st === 0 ? '<p class="note">The tests are made for after the beginner course. You can look around now, and your path brings you here when you are ready.</p>' : ''}
+    ${group('Listening and reading', R.listen + R.read)}${group('Writing', R.write)}${group('Speaking', R.speak)}`, { tab: 'tests' });
 }
 
 function nextItem(pool) {
@@ -531,7 +551,7 @@ function screenWriting(taskId, promptId) {
     localStorage.removeItem(draftKey);
     if (!V2.exampleHtml(prompt.id)) { toast('Saved ✓'); location.hash = '#/today'; return; }
     render('Your text is saved', `<section class="lead"><h2>Now compare</h2><p>Read both. Find one thing in the example that you want to use next time.</p></section><b>Your text, ${n} words</b><div class="mtext" lang="fr" style="white-space:pre-wrap">${esc(ta.value)}</div>
-      <b>A good example</b>${V2.exampleHtml(prompt.id)}<div class="ends"><a class="btn wide primary startbtn" href="#/today">Back to the road</a><a class="btn wide" href="#/writing/${task.id}/${prompt.id}">Write it again, better</a></div>`, { back: '#/writing', tab: 'practice' });
+      <b>A good example</b>${V2.exampleHtml(prompt.id)}<div class="ends"><a class="btn wide primary startbtn" href="#/today">Back to your path</a><a class="btn wide" href="#/writing/${task.id}/${prompt.id}">Write it again, better</a></div>`, { back: '#/writing', tab: 'practice' });
   };
 }
 
@@ -617,12 +637,16 @@ function screenProgress() {
         ${w ? `<p class="small muted">Weakest skill right now: <b>${w}</b> (gets +10 min in the daily plan).</p>` : ''}</div>`; })()}
     <a class="btn wide" href="#/mock">Mock tests</a>
     <p class="center small"><a href="#/placement">Retake placement test</a></p>`;
-  render('Progress', `<section class="lead"><h2>${run ? `${run} day${run > 1 ? 's' : ''} in a row` : 'Your week'}</h2>
+  // The words you learned last, as a wall of pictures. Tap one to hear it.
+  const seen = new Map(); for (const l of zeroLessons()) if (state.zero[l.id]) for (const it of l.kind === 'letter' ? l.phrases || [] : l.items) if (it.fr.length < 24) seen.set(it.fr, it); const wall = [...seen.values()].slice(-18).reverse(), L = lights();
+  render('Progress', `${cityHtml({ tall: true })}<p class="won"><span class="lit"><i></i>${L.on} of ${L.all} windows lit. Every word you learn lights one.</span></p>
+    <section class="lead"><h2>${run ? `${run} day${run > 1 ? 's' : ''} in a row` : 'Your week'}</h2>
       <div class="week">${week.map(d => { const on = dayCounts(d), some = inDay(d) > 0; return `<div class="${on ? 'on' : some ? 'some' : ''}"><i>${on ? '✓' : some ? '•' : ''}</i><span>${new Date(d + 'T12:00').toLocaleDateString('en-CA', { weekday: 'short' })}</span><span class="vh">${on ? 'done' : some ? 'started' : 'no practice'}</span></div>`; }).join('')}</div>
       <p class="small muted">${stage() === 0 ? `A day gets a check when you finish ${DAY} stops.` : 'A day gets a check when you finish 2 things from your plan.'} A missed day takes nothing away.</p></section>
     <div class="tiles4">${fromZero() ? tile(`${zeroDone()}<small> of ${zeroLessons().length}</small>`, 'lessons') : tile(Object.keys(state.grammar).length, 'grammar lessons')}${tile(Object.keys(state.cards).length, 'words in your cards')}${tile(Object.values(state.days).reduce((a, d) => a + (d.counts?.speaking || 0), 0), 'times you spoke')}${tile(state.writings.length, 'texts written')}</div>
+    ${wall.length ? `<section class="group"><h3>Your newest words</h3>${wordWall(wall)}<a class="btn wide" href="#/wordlist">All words</a></section>` : ''}
     <section class="group"><h3>Your practice scores</h3>${scores ? `<ul class="rows">${scores}</ul>` : '<p class="muted">Your scores show up here after your first short practice.</p>'}</section>
-    ${miss ? `<ul class="rows">${row('#/missed', '🔁', 'Words you miss', `${miss} on your list`, 'words')}</ul>` : ''}
+    ${miss ? `<ul class="rows">${row('#/missed', ['again', 'teal'], 'Words you miss', `${miss} on your list`, 'words')}</ul>` : ''}
     ${st < 2 ? pathCard(st) : ''}
     ${st < 2 ? '' : exam}
     <details class="later"><summary>More numbers</summary><div class="card"><table class="sc">
@@ -632,7 +656,8 @@ function screenProgress() {
       <tr><td>Shadowing, last 7 days</td><td>${last7.reduce((a, d) => a + (state.shadow[d]?.mins || 0), 0)} min</td></tr>
       <tr><td>Open exam mistakes</td><td>${Object.values(state.mistakes).filter(m => !m.fixed).length}</td></tr>
       <tr><td>Weeks studying</td><td>${weeks.toFixed(1)}</td></tr></table></div></details>
-    ${st < 2 ? `<details class="later"><summary>For later: exam scores</summary>${exam}</details>` : ''}`, { back: '#/settings', tab: 'settings' });
+    ${st < 2 ? `<details class="later"><summary>For later: exam scores</summary>${exam}</details>` : ''}`, { tab: 'progress' });
+  wireWall(view);
 }
 const monthThreeGoal = V2.monthThreeGoal;
 
@@ -640,8 +665,10 @@ const monthThreeGoal = V2.monthThreeGoal;
 const openMistakes = () => Object.values(state.mistakes).filter(m => !m.fixed).length;
 function screenSettings() {
   const st = { off: 'Connecting…', 'signed-out': 'Signed out', 'signed-in': 'Signed in', syncing: 'Syncing…', synced: 'Synced ✓', offline: 'Offline — will sync when back online', error: 'Sync error' }[sync.status] || sync.status;
-  render('Me', `
-    <ul class="rows list">${row('#/progress', '🎯', 'My progress', 'Scores, streak and goal', 'mock')}${row('#/road', '📍', 'From zero to the exam', 'How long it takes, and what helped others', 'extra')}${openMistakes() ? row('#/mistakes', '📒', 'Mistakes to fix', `${openMistakes()} waiting`, 'writing') : ''}<li><button class="zrow plain" id="forClaude"><span class="ico">📋</span><span class="grow">Copy today for Claude<span class="small muted sub">Your mistakes and topic, ready to paste</span></span></button></li></ul>
+  const doneNow = zeroDone(), run = streak();
+  render('Profile', `<section class="prof">${art(state.settings.teacher === 'm' ? 'p7' : 'p2', 'sun')}<div><h2>${doneNow ? `${doneNow} lesson${doneNow > 1 ? 's' : ''} done` : 'Welcome'}</h2><p>${sync.user ? `${esc(sync.user.email)}, ${esc(st).toLowerCase()}` : 'Saved on this device'}</p></div></section>
+    ${nums([[run, run === 1 ? 'day in a row' : 'days in a row', '#/progress'], [Object.keys(state.cards).length, 'words', '#/wordlist'], [lights().on, 'lights in your city', '#/progress']])}
+    <ul class="rows">${row('#/progress', ['medal', 'sun'], 'My progress', 'Scores, streak and goal', 'mock')}${row('#/road', ['road', 'leaf'], 'From zero to the exam', 'How long it takes, and what helped others', 'extra')}${openMistakes() ? row('#/mistakes', ['look', 'pink'], 'Mistakes to fix', `${openMistakes()} waiting`, 'writing') : ''}<li><button class="zrow plain" id="forClaude">${art('list', 'blue')}<span class="grow">Copy today for Claude<span class="small muted sub">Your mistakes and topic, ready to paste</span></span></button></li></ul>
     <div class="card"><h2>Account & sync</h2>
       ${!sync.enabled ? `<p class="small muted">Sync isn't set up yet (Firebase config missing). Your progress is saved on this device. Use Backup below.</p>` :
       sync.user ? `<p>${esc(sync.user.email)}<br><span class="small muted">${esc(st)}</span></p><div class="row"><button id="syncNow">Sync now</button><button id="out">Sign out</button></div>` :
@@ -654,7 +681,7 @@ function screenSettings() {
     <div class="card"><h2>Backup</h2><div class="row"><button class="grow" id="bk">⬇︎ Download backup</button><label class="btn grow">⬆︎ Restore<input type="file" id="rs" accept="application/json,.json" hidden></label></div></div>
     <div class="card"><h2>Settings</h2>
       <label>My starting point<select id="pathSel"><option value="zero">I start from zero</option><option value="some">I already know some French (full plan)</option></select></label>
-      <label style="display:block;margin-top:8px">Theme<select id="theme"><option value="auto">Evening (dark)</option><option value="light">Light</option></select></label>
+      <label style="display:block;margin-top:8px">Theme<select id="theme"><option value="auto">Same as this device</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
       <label style="display:block;margin-top:8px">English help<select id="enh"><option value="auto">Auto (now: ${EN_LABEL[enMode()]}), less as your level goes up</option><option value="lots">Lots: English under every line</option><option value="some">Some: tap "Show English"</option><option value="none">None: French only</option></select></label>
       <p class="small muted" style="margin:4px 0 0">Mock tests are always French only, like the real exam.</p>
       <label style="display:block;margin-top:8px">Sound speed, for the whole app</label>${speedHtml({ open: true })}<p class="small muted" style="margin:4px 0 0">The same slider is on every screen with sound. Only the tests play at exam speed.</p>
@@ -669,13 +696,13 @@ function screenSettings() {
     <div class="card"><a href="#/real">Real French & useful links</a> · <a href="#/credits">Credits & licences</a><p class="small muted">TCF French v${VERSION} · ${C.listening.length} listening, ${C.reading.length} reading practice questions, ${C.mocks.length} mock test${C.mocks.length === 1 ? '' : 's'}, ${C.words.length} words.</p><button class="small" id="upd">Check for update</button></div>`, { tab: 'settings' });
   $('#pathSel').value = state.path === 'some' ? 'some' : 'zero'; $('#pathSel').onchange = e => { state.path = e.target.value; save(); toast('Your plan was updated ✓'); };
   $('#enh').value = state.settings.enHelp || 'auto'; $('#enh').onchange = e => { state.settings.enHelp = e.target.value; save(); screenSettings(); };
-  $('#theme').value = state.settings.theme === 'light' ? 'light' : 'auto'; $('#npd').value = String(state.settings.newPerDay);
+  $('#theme').value = ['light', 'dark'].includes(state.settings.theme) ? state.settings.theme : 'auto'; $('#npd').value = String(state.settings.newPerDay);
   $('#pron').value = state.settings.pron || 'both'; $('#pron').onchange = e => { state.settings.pron = e.target.value; save(); };
   $('#acc').value = state.settings.accent || 'qc'; $('#acc').onchange = e => { state.settings.accent = e.target.value; setMainAccent(e.target.value); save(); screenSettings(); };
   if ($('#teach')) { $('#teach').value = state.settings.teacher || 'w'; $('#teach').onchange = e => { state.settings.teacher = e.target.value; setTeacher(e.target.value); save(); screenSettings(); }; }
   $('#dings').value = state.settings.dings === false ? 'off' : 'on'; $('#dings').onchange = e => { state.settings.dings = e.target.value === 'on'; save(); ding(true); };
   $('#forClaude').onclick = () => copy(V2.forClaudeText());
-  $('#theme').onchange = e => { state.settings.theme = e.target.value; applyTheme(); save(); };
+  $('#theme').onchange = e => { state.settings.theme = e.target.value; swapLook(applyTheme); save(); };
   $('#npd').onchange = e => { state.settings.newPerDay = Number(e.target.value); save(); };
   $('#testv').onclick = async () => { if (hasTeachers() && state.settings.teacher !== 'device') await speak('bonjour'); await speak('Bonjour, je suis la voix du Québec.', { accent: 'qc' }); await speak('Bonjour, je suis la voix de France.', { accent: 'fr' }); };
   $('#bk').onclick = exportBackup;
@@ -697,12 +724,14 @@ function screenCredits() {
 
 function applyTheme() {
   const t = state.settings.theme;
-  if (t === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.dataset.theme = t;
+  if (!['light', 'dark'].includes(t)) document.documentElement.removeAttribute('data-theme'); else document.documentElement.dataset.theme = t;      // without it look.css follows the device
+  const dark = t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches); document.querySelector('meta[name=theme-color]')?.setAttribute('content', dark ? '#0c1518' : '#ffffff');
 }
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', applyTheme);
 
 // ---------------- Router ----------------
 const routes = {
-  today: screenToday, words: screenWords, wordlist: screenWordList, practice: screenPractice,
+  today: screenToday, tests: screenTests, unit: n => screenUnit(Number(n)), words: screenWords, wordlist: screenWordList, practice: screenPractice,
   listening: () => screenPool('listening'), reading: () => screenPool('reading'),
   speaking: screenSpeaking, writing: screenWriting, mistakes: screenMistakes, fix: screenFix,
   placement: screenPlacement, mock: screenMock, mockstart: screenMockStart, mockrun: screenMockRun, mockresult: screenMockResult, timed: screenTimed, mockreview: screenMockReview, mockscore: screenMockScore,

@@ -163,7 +163,7 @@ export function screenRepeat(lvl) {
   const S = C.v2.repeat?.sentences || []; const opt = { back: '#/practice', tab: 'practice' };
   const mine = knownItems().filter(x => !/[,/(…]/.test(x.fr)).map(x => ({ id: 'k:' + x.fr, lvl: MINE, fr: x.fr, en: x.en, pron: x.pron, n: x.n }));
   const beginner = stage() === 0; const lvls = [...(mine.length ? [MINE] : []), ...(beginner ? [] : [...new Set(S.map(s => s.lvl))])];
-  if (!lvls.length) { render('Repeat after me', `<section class="lead"><h2>Not yet</h2><p>This opens when you finish “Your first French words”. You hear and understand a word first. Saying it comes after.</p><a class="btn primary wide startbtn" href="#/today">Back to the road</a></section>`, opt); return; }
+  if (!lvls.length) { render('Repeat after me', `<section class="lead"><h2>Not yet</h2><p>This opens when you finish “Your first French words”. You hear and understand a word first. Saying it comes after.</p><a class="btn primary wide startbtn" href="#/today">Back to your path</a></section>`, opt); return; }
   const saved = state.settings.repeatLvl;
   lvl = lvls.includes(lvl) ? lvl : lvls.includes(saved) ? saved : lvls[0];
   const date = s => state.repeat[s.id]?.date || '';
