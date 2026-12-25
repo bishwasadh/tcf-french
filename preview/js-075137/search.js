@@ -206,8 +206,8 @@ function box(only) {
 function wall() {
   if (!D) return ''; const seen = new Set(), day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
   const L = zeroLessons().filter(l => l.kind !== 'letter').flatMap(l => l.items).filter(wordArt).map(i => ({ i, w: dictRow(sayText(i.fr).toLowerCase().replace(ART, '')) })).filter(x => x.w && !seen.has(x.w.fr) && seen.add(x.w.fr));
-  const n = Math.min(9, L.length - L.length % 3), at = day * n % Math.max(1, L.length);
-  return n ? `<section class="group"><h3>Nine words for today</h3><div class="wgrid" lang="fr">${Array.from({ length: n }, (_, k) => L[(at + k) % L.length]).map(x => `<a href="#/word/${encodeURIComponent(x.w.fr)}">${wordThumb(x.i)}<span class="w">${esc(x.w.fr)}</span></a>`).join('')}</div></section>` : '';
+  const n = Math.min(9, L.length - L.length % 3), seg = Math.floor(L.length / Math.max(1, n));      // one from each ninth of the course, so the nine are different things
+  return n ? `<section class="group"><h3>Nine words for today</h3><div class="wgrid" lang="fr">${Array.from({ length: n }, (_, k) => L[k * seg + (day + k * 3) % seg]).map(x => `<a href="#/word/${encodeURIComponent(x.w.fr)}">${wordThumb(x.i)}<span class="w">${esc(x.w.fr)}</span></a>`).join('')}</div></section>` : '';
 }
 function empty(only) {
   const r = recent(); const chip = t => `<button data-try="${esc(t)}"${isNe(t) ? ' lang="ne"' : ''}>${esc(t)}</button>`;

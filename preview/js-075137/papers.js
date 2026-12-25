@@ -12,7 +12,6 @@ const ABOUT = [[/natation|piscine|\bnage/, 'swim', 'blue'], [/guitare|jazz|conce
   [/forfait|mobile|telephone|application/, 'phone', 'teal'], [/ecole|cours|etude|examen|universit|diplome|etudiant/, 'school', 'sun'], [/neige|hiver/, 'snowman', 'blue'], [/fete/, 'party', 'pink'], [/entreprise|travail|serveu|employ|salaire|main-d/, 'worker', 'sun'], [/ruche|jeunes|municipalit|quartier|ville|\brue\b/, 'city', 'teal']];
 const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const about = (kind, t) => { const s = plain(t), m = ABOUT.find(a => a[0].test(s)); return m ? thumb(m[1], m[2]) : ({ news: thumb('news', 'sand'), notice: thumb('list', 'sun'), ad: thumb('tag', 'pink'), hours: thumb('clock', 'sun'), poster: thumb('flag', 'red') })[kind] || ''; };
-export const topicArt = t => about('', t);
 const SHOW = { courriel: ['mail', 'blue'], forum: ['bubble', 'teal'], 'témoignage': ['talk', 'sun'], opinion: ['pen', 'pink'], 'courrier des lecteurs': ['mail', 'leaf'] };
 const whole = h => (h.match(/<mark/g) || []).length === (h.match(/<\/mark/g) || []).length;      // a piece never cuts the marked proof in two
 let seen = '';

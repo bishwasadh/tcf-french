@@ -103,7 +103,7 @@ const SEC_ART = { listening: ['head', 'sun'], reading: ['news', 'sand'], speakin
 export function screenReal() {
   const K = C.v2.links?.links || [];
   let html = `<section class="lead"><h2>French from real life</h2><p>Free radio, videos and articles from other sites. These are links only: nothing is copied into the app, and they need internet.</p></section>`;
-  if (C.v2.shadowing) html += block('#/shadow', '🗣️', "Today's shadowing", '20–30 min with a real clip and its transcript');
+  if (C.v2.shadowing) html += `<ul class="rows"><li data-k="speaking"><a class="zrow" href="#/shadow">${art('radio', 'leaf')}<span class="grow">Today's shadowing<span class="small muted sub">20 to 30 minutes with a real clip and its transcript</span></span></a></li></ul>`;
   if (!K.length) html += `<div class="card muted">The link list is coming soon.</div>`;
   for (const [s, name] of Object.entries(SECTIONS)) {
     const list = K.filter(k => k.section === s); if (!list.length) continue;
