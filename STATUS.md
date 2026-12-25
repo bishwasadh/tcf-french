@@ -2,6 +2,14 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.38.0 (2026-12-25): pictures for the words by theme, the long texts and the long recordings
+- **Pictures for the words that had none.** Words by theme: 179 of the 180 words and phrases have a picture now (voyager seul, un loyer élevé, se sentir seul…). So do about 200 words of the long texts, the long recordings and Listening step by step. A word without a clear picture stays without one, because a wrong picture teaches a wrong meaning.
+- New file `js/art-talk.js`: 27 new drawings (sad and bored faces, warning sign, rocket, umbrella, lighthouse, lunch box, dumbbells, traffic jam, blackboard…) and the list "word: picture". To add one, add a line there. It is read before `art-more.js`, so it wins when both name a word.
+- Word lists before a talk, a text or a recording are cards with picture, sound line and meaning, like in the word sets, when at least half of their words have a picture. The right answer after a question shows the picture too.
+- Each theme opens with its picture. The settings show their value at the right side, the four parts of the exam stand level with their pictures, buttons with a French title wrap as one line of text, and there is room between the word counter and the accent keys.
+- Credits name the typeface the app really uses (Figtree).
+- No lesson, page or saved progress was changed.
+
 ## v5.37.0 (2026-12-25): quick rounds, word pages and settings in the new look, 130 more words with a picture
 - **Quick rounds** (le or la, verbs, numbers, hard sounds, linking words) look like the rest of the app now: a picture or a person who asks, a line that fills with each question, big buttons, and a last page with a ring for the score. The sound button of verbs and gaps is called "Hear the answer", because it says it.
 - **Pictures of words:** 205 of the 252 nouns of "le or la?" have a picture (76 before), 28 of them newly drawn: suitcase, basket, giraffe, wall, cake and others. The same pictures show on the dictionary's word pages, on word cards and on the alphabet page. `wordArt` finds "la voiture" and "voiture" through "une voiture"; `le livre` and `la livre` stay apart; `TWO` holds words with a second meaning (pêche).
