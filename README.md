@@ -20,7 +20,7 @@ Made for someone starting from zero, with Canadian French first.
 Content sources: `tools/zero-src.txt`, `tools/scenes-src.txt`, `tools/blocks-src.txt`, `data/v2/quebec.json`. After a change run `build_zero.py`, `build_scenes.py`, `build_blocks.py`, then `build_phon.py`, `build_clips.py <model>`, `check_v2.py`.
 
 ## Version 1
-- Today's plan (~2 h) with day streak; weekends hold the weekly mock in two parts
+- Today's plan (~2 h) with day streak; weekends hold a full mock test in two parts (every fourth weekend for someone who started from zero)
 - Placement test on day one (sets starting levels)
 - Word cards with smart review (FSRS via ts-fsrs) — 175 words in 7 packs, Quebec note on each
 - Listening practice (phone voice, choices shown first, blurred transcript, speed, sentence replay, explanations)

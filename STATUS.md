@@ -2,6 +2,17 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.97.0 (2026-12-25): a day as long as the learner wants, from the first week on
+Found on a walk through day 1, 7, 30 and 45 of the way (a made-up learner played 45 days of the plan).
+- **The beginner course follows "Time for French each day", too.** It ended every day after 3 stops, about 20 minutes, also with 2 hours chosen, so the course took more than six weeks. Now a stop counts as ten minutes: 30 minutes are 3 stops, 1 hour 6, 2 hours 12 (`goal()` in `js/road.js`). Three stops still keep the row of days (`DAY`). Home says how the day is set and where to change it.
+- **Once a day a lesson from before comes back for the ears only** ("Listen without looking"), the oldest one first, when the day has an hour or more. It counts as a stop. Its last page, and the last page of the word cards, lead on along the path now.
+- **A new part says what is different.** For three days after the beginner course, and after the first practice, a short note on the home screen (`newPart`).
+- **Weekends.** The full training had a full mock test every weekend from its first week on. There are five, so they were used up before they could help. Someone who started from zero gets one every fourth weekend now, after twelve weeks every second one; the other weekends are study days with one short task against the clock. Whoever chose the full plan from the start keeps one every weekend. Every test opens at any time, as before.
+- **Grammar in the plan** starts with what the beginner course has not taught (17 lessons such as "A masculine noun: un" come last now, as a review: `TAUGHT` in `js/grammar.js`; the list keeps its order), and with two hours a day there is one every day. The past tense comes about three weeks after the course instead of three months.
+- In the plan "Step by step" is called "Listening" or "Reading" now, because both stood there with the same name.
+- **Sync:** when the connection is bad, the browser may answer with what it remembers of the account, and that may be old. Such an answer is not used any more (`fromCache` in `once()`). Thank you, Project: without the check an old answer could write over newer progress in the account; the test shows it.
+- New test `pace.mjs`; `sync.mjs` has the old answer. No lesson, text, question or saved progress was changed.
+
 ## v5.96.0 (2026-12-25): low lines are easier to tap
 - "Tip", "Model text", "Model answer", "What does it mean?", the templates for writing and the small links under an explanation were 22 to 35 px high, too low for a finger. The area to tap is 44 px or a little less now; the look is the same, only the templates stand a little further apart.
 - Test: `tools/tests/readable.py` opens about 120 kinds of pages on the smallest iPhone and in evening mode, also with an answer on the screen. It looks for pale text, tiny text, cut words, pages that slide sideways, and buttons that are too small or have no name. Apart from the low lines it found nothing to repair.

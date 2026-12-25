@@ -74,5 +74,5 @@ for (const [h, n] of [['#/questions/travel/task3', 'speaking questions, task 3']
 q.close();
 const about = JSON.parse(fs.readFileSync(ROOT + '/data/v2/about.json')).topics, z = Object.fromEntries(about.map(t => [t.id, { date: '2026-12-01', right: 5, of: 5, n: 7, say: {}, times: 1 }]));
 const r = await boot({ st: { ...st(), path: 'some', zero: { ...st().zero, ...z } }, local }); await r.go('#/today');
-ok(r.$$('#view a[href^="#/opinion/op"]').length > 0 || /Weekly mock/.test(r.text()), 'it is in the plan of the exam stage after "Talk about yourself"'); r.close();
+ok(r.$$('#view a[href^="#/opinion/op"]').length > 0 || /Mock test: /.test(r.text()), 'it is in the plan of the exam stage after "Talk about yourself"'); r.close();
 console.log(bad ? `FAIL: ${bad}` : 'PASS'); process.exit(bad ? 1 : 0);
