@@ -3,9 +3,10 @@ import { today } from './store.js';
 import { stop } from './speech.js';
 import { esc, fmtTime, toast } from './ui.js';
 import * as REC from './recorder.js';
+import { answerPanel } from './feedback.js';
 
 // kind = which list the recording belongs to. Returns a function that switches the microphone off (call it when leaving).
-export function recordBox(box, { kind, prompt, max = 270, onSaved } = {}) {
+export function recordBox(box, { kind, prompt, max = 270, onSaved, onMark } = {}) {
   let rec = null, t0 = 0, tick, last = null, url = null, msg = '', gone = false;
   const free = () => { if (url) URL.revokeObjectURL(url); url = null; };
   const draw = () => {
@@ -13,7 +14,8 @@ export function recordBox(box, { kind, prompt, max = 270, onSaved } = {}) {
     if (!REC.canRecord) { box.innerHTML = '<p class="small muted">This browser cannot record here. You can still say it out loud.</p>'; return; }
     box.innerHTML = `${rec ? '<button class="wide live" data-stop>■ Stop <span data-ck>0:00</span></button>' : `<button class="wide" data-rec>🎤 ${last ? 'Record again' : 'Record your answer'}</button>`}
       ${msg ? `<div class="note">${esc(msg)}</div>` : ''}
-      ${last && !rec ? `<p class="small muted" style="margin:10px 0 0">Your answer, ${fmtTime(last.secs)}. Listen to yourself. It stays on this device.</p><audio controls src="${url}"></audio><button class="small" data-del>Delete it</button>` : ''}`;
+      ${last && !rec ? `<p class="small muted" style="margin:10px 0 0">Your answer, ${fmtTime(last.secs)}. Listen to yourself. It stays on this device.</p><audio controls src="${url}"></audio><button class="small" data-del>Delete it</button><div data-chk style="margin-top:12px"></div>` : ''}`;
+    if (last && !rec) answerPanel(box.querySelector('[data-chk]'), { blob: last.blob, max, onMark });
     const on = (s, f) => { const b = box.querySelector(s); if (b) b.onclick = f; };
     on('[data-rec]', async () => {
       stop(); msg = '';

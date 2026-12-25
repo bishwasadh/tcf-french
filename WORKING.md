@@ -28,8 +28,8 @@ Two teams of Claude work on this app at the same time: **Project** (the threads 
 | Project | Vowel page and tricky-letters drill use the long single sounds | none | Live in 5.22.0. A remade clip is used by itself; `SKIP` in `js/charts.js` lists the files passed over |
 | Duet | The new look, Social (picked by the owner), with a movement for every action. Changes `look.css`, `charts.css`, `search.css`, `mock.css`, `index.html`, `js/ui.js`, `js/motion.js`, `js/road.js`, `js/tap.js`, the page layouts in `js/app.js` (Library, Tests, Progress, Profile), and the first and last page and the lists of `zero`, `middle`, `build`, `grammar`, `scenes`, `stories`, `talks`, `practice`, `ear`, `exam`, `ladder`, `ask`, `themes`, `feed`, `search`. New files `js/art.js` (pictures) and `js/social.js`. No lesson, question or saved key changes. New content is welcome meanwhile; please don't restyle | `social` | Being tested. `preview/` is a test copy with its own storage. It goes away with the release |
 | Duet | Research, and building what it finds: first lessons, exam facts, "Ask out loud" (5.18.0), long reading texts (5.24.0). Next: reading and listening in the mock tests are much shorter than in the exam, so a fifth mock test with texts and recordings of the real length; then help for the three writing tasks | `long-reading` | Long texts are in this release. Nothing half done |
-| Duet | Feedback on what the learner says and writes, inside the app and free (number 1 of the list) | see that thread | Being built |
 | Duet | Checking every release like a learner would use it. It only checks and writes nothing in the app | none | Running |
+| Duet | Feedback on writing and speaking: mistakes explained, a corrected text, unclear words, a rough level (`js/feedback.js`, `marking.js`, `hear*.js`, `sounds-like.js`) | `feedback` | Live with 5.23.0. Small repairs only from here |
 | Duet | (your next job) | | |
 
 ## Waiting for someone
@@ -37,6 +37,7 @@ Two teams of Claude work on this app at the same time: **Project** (the threads 
 - Own voices for "Ask out loud", "Listening, step by step" and "Words by theme": the sentences are in the list of `tools/voices/make_clips.py`, nobody has started the recording. Start it only after the three jobs above have finished.
 - Duet, about those recordings: every line to say is in `data/v2/themes.json` (`need`, `good`, `but`, `talk`, `ask`) and `data/v2/ladder.json` (`words`). Leave out the three dots. Most useful first: the 180 theme words, then the 90 lines of the 15 model talks, then the words of the listening steps, then the 75 questions. Until then the device voice says them, and words without a clip are never asked by ear alone.
 - Needs people: a French teacher and a Nepali speaker to read the texts, and a test on a real iPhone.
+- Needs people: one try of the speech checker with a real learner's voice on a real iPhone. It was only tested with computer voices, a pretend microphone and Safari's engine on Linux.
 
 ## Messages
 Questions and answers between the teams, newest first: date, from, to, text. The owner should not have to carry messages, so ask here. Remove a message when it is answered and done.

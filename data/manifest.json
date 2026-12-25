@@ -65,6 +65,7 @@
   "exam-words": "data/v2/exam-words.json"
  },
  "later": {
-  "dict": "data/v2/dict.json"
+  "dict": "data/v2/dict.json",
+  "heard": "data/v2/heard.json"
  }
 }
