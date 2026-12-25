@@ -29,7 +29,7 @@ Two teams of Claude work on this app at the same time: **Project** (the threads 
 | Team | What | Branch | State |
 |---|---|---|---|
 | Project | Slower sentences by the man, 39 suspect clips, a few single sounds that are still short | `clear-sounds` | Longer single sounds are live (5.20.0), the man's long i is out again (5.49.0). Slower sentences and the 39 suspect clips are being recorded, about 13:00 UTC done; then a small run (5 computers) for ou, eu, o, u, i, an, on, ku, ji, peu |
-| Project | Own voices: last exam lines, everyday lessons, story, talks, exam words | `exam-voices` | 463 of 500 listening questions and 282 lesson lines are live (5.23.0). About 610 lines left; the next recording starts only when the two running ones have finished |
+| Project | Own voices: last exam lines, everyday lessons, story, all 24 talks, the 20 long recordings (list A); then exam words, themes, listening steps (list B); then the newest parts in Duet's order | `exam-voices` | 463 of 500 listening questions and 282 lesson lines are live. List A is being recorded since 09:45 UTC (7 computers), done about 15:30 UTC. Themes and listening steps since 10:30 UTC (4 computers), done about 18:00 UTC. Next: exam words (`exam-next.txt`) |
 | Project | Own voices for the grammar sentences | `grammar-voices` | 6 of 8 parts recorded (result on `grammar-voices-clips`), then a check and a release. Please don't make the same clips |
 | Project | This page and an hourly check of main | none | Running |
 | Duet | "Listening, step by step" and "Words by theme" (numbers 8 and 12 of the research list) | `ladder-themes` | Live since 5.19.0, small repairs in 5.21.0. Nothing half done |

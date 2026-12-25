@@ -21,6 +21,10 @@ def items():
     X = [('xw', [x['fr'] for x in J('exam-words.json')['words']]), ('th', [x for t in J('themes.json')['themes'] for x, _ in t['need'] + t['good'] + t['but'] + t['talk']]), ('la', [x for c in J('ladder.json')['climbs'] for x, _ in c['words']]), ('tq', [x for t in J('themes.json')['themes'] for x, _ in t['ask']])]
     for i, T in X:
         for v in 'WM': yield {'id': f'{i}-{v.lower()}', 'lvl': 'A1', 'lines': [[v, clean(t)] for t in dict.fromkeys(T)]}
+    # "Long recordings": A is a woman, B a man, N a radio voice (the one who does not speak otherwise; alone, woman and man take turns)
+    for n, x in enumerate(J('recordings.json')['items']):
+        who = {l[0] for l in x['lines']}; N = 'W' if 'B' in who else 'M' if 'A' in who else 'WM'[n % 2]
+        yield {**x, 'lines': [[{'A': 'W', 'B': 'M', 'N': N}[l[0]], l[1]] for l in x['lines']]}
 def first(x):
     if x['id'] in FIRST_MAN: return 'm'
     if x['id'] in FIRST_WOMAN: return 'w'
