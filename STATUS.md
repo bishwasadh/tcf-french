@@ -1,5 +1,7 @@
 # TCF French — status (Dec 21, 2026)
 
+**Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
+
 ## v5.25.1 (2026-12-25): small repairs in the feedback
 After trying 5.23.0 on the live page with the real LanguageTool service.
 - "achete" becomes achète or acheté by its place in the sentence (`accented()` in `js/marking.js`), and "Premierement," at the start of a sentence is no longer taken for a name.
@@ -16,8 +18,6 @@ After trying 5.23.0 on the live page with the real LanguageTool service.
 - 534 more words with a meaning for the tap dictionary (`tools/glossary-src.txt`, last part): every word of the long texts except names.
 - "Ask out loud" fills the whole screen now, so its buttons are always in reach and an update never restarts a set; the other ways to ask are folded. The short timed test no longer says that you can't go back in the exam: in reading you can.
 - Test: `tools/tests/fast/long.mjs`.
-
-**Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
 ## v5.24.0 (2026-12-25): more own voices
 - 463 of 500 listening questions now play our own clips (were 441). The other 37 stay with the device voice as a whole.
