@@ -194,7 +194,12 @@ export function swipes(box, dots) {
 // A list or a page: the first rows rise a little, one after another. Bars grow, numbers count, on their own page only.
 function enterPage(v) {
   [...v.querySelectorAll('.rows>li,.grid2>li,.line-map li,.wgrid>*')].filter(x => seen(x)).slice(0, 9).forEach((li, i) => go(li, from(0, 12), 320, 40 + i * 28));
-  standUp(v.querySelector('.unitcover,.hellopic,.citybox,.now .thumb,.wpic'), 180); growBars(v); [...v.querySelectorAll('.cols i')].forEach((b, i) => { if (seen(b, 300)) { b.style.transformOrigin = '50% 100%'; go(b, [{ transform: 'scaleY(0)' }, { transform: 'none' }], 620, 200 + i * 34, SOFT); } }); if (document.body.dataset.page === 'progress') v.querySelectorAll('.nums b,.tile b').forEach((b, i) => countUp(b, 650, 120 + i * 50));
+  standUp(v.querySelector('.unitcover,.hellopic,.citybox,.now .thumb,.wpic'), 180); growBars(v); whenSeen(v.querySelector('.cols'), box => box.querySelectorAll('i').forEach((b, i) => go(b, [{ transform: 'scaleY(0)' }, { transform: 'none' }], 620, i * 34, SOFT))); if (document.body.dataset.page === 'progress') v.querySelectorAll('.nums b,.tile b').forEach((b, i) => countUp(b, 650, 120 + i * 50));
+}
+// Something further down moves when you get there. It is on the page in full before that, so nothing is ever missing.
+function whenSeen(el, f) {
+  if (!el || calm()) return; if (!window.IntersectionObserver) return;
+  const o = new window.IntersectionObserver(L => { if (L.some(x => x.isIntersecting)) { o.disconnect(); f(el); } }, { threshold: .35 }); o.observe(el);
 }
 const widths = new Map();                                  // a bar grows from where you last saw it
 function growBars(v) { v.querySelectorAll('.meter i,.bar i').forEach((b, i) => { const k = location.hash + i, w = parseFloat(b.style.width) || 0, old = widths.get(k) ?? 0; widths.set(k, w); if (w && old !== w && seen(b, 200)) { b.style.transformOrigin = '0 50%'; go(b, [{ transform: `scaleX(${old / w})` }, { transform: 'none' }], 800, 160 + i * 60); } }); }
