@@ -43,3 +43,7 @@ if "-l" in sys.argv: print("\n".join(f"{q["id"]} {len(q["ch"][q["a"]])} vs {sort
 if bad: print('PROBLEMS:\n' + '\n'.join(bad)); sys.exit(1)
 json.dump({'texts': T}, open(os.path.join(R, 'data', 'v2', 'long.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print(f'PASS long.json: {len(T)} texts, {len(Q)} questions; words {dict((l, [t["n"] for t in T if t["lvl"] == l]) for l in SIZE)}; right answer longest to shortest {[round(x) for x in rank]} %; places {dict(pos)}')
+import phon_join, phon_rules      # the "how to say it" lines of the six words
+new, missing = phon_join.add([w for t in T for w, _ in t['words']])
+if missing: phon_rules.fill(missing); new, missing = phon_join.add([w for t in T for w, _ in t['words']])
+print(f'phon.json: {new} new lines' + (f', no sound known for: {missing}' if missing else ''))

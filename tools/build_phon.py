@@ -34,6 +34,8 @@ for c in J('data/v2/ladder.json')['climbs']:
     for x, _ in c['words']: t.setdefault(x, say(clean(x))[1])
 for c in J('data/v2/themes.json')['themes']:
     for x, _ in c['need'] + c['good'] + c['but'] + c['talk']: t.setdefault(x, say(clean(x))[1])
+for x in J('data/v2/long.json')['texts']:
+    for f, _ in x['words']: t.setdefault(f, say(clean(f))[1])
 w['y'] = ['ee', 'इ']
 json.dump({'w': w, 't': t}, open(os.path.join(R, 'data/v2/phon.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 bad = [k for k, v in t.items() if not v]
