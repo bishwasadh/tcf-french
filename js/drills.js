@@ -1,12 +1,12 @@
 // Drills: le/la gender, verbs × 4 tenses, numbers (generated here), hard sounds (minimal pairs), linking words.
 import { thumb, picture, wordArt, wordPicture, tintOf } from './art.js';
-import { finTop, voiceMsg } from './social.js';
+import { finTop, voiceMsg, nums } from './social.js';
 import { host, teacher } from './host.js';
 import { ding } from './ding.js';
 import { state, save, today, bump } from './store.js';
 import { C } from './content.js';
 import { speak, stop, norm } from './speech.js';
-import { $, esc, render, toast, shuffle, pick, onLeave, block, accentBar } from './ui.js';
+import { $, esc, render, toast, shuffle, pick, onLeave, block, accentBar, SKIP, onSkip } from './ui.js';
 import { speedHtml, numFr, U } from './say.js';
 import { TIMES, spell } from './verbforms.js';
 
@@ -151,14 +151,14 @@ export function screenDrills() {
 
 export function screenDrill(kind, opt) {
   const D = DRILLS[kind]; if (!D) { location.hash = '#/drills'; return; }
-  let qs = D.make(opt), i = 0, right = 0, answered = false, val = '', picked = null, good = false, note = '';
+  let qs = D.make(opt), i = 0, right = 0, skipped = 0, answered = false, val = '', picked = null, good = false, note = '';
   if (!qs.length) { render(D.name, `<div class="card muted">Content for this drill isn't here yet.</div>`, { back: '#/drills' }); return; }
   const rate = () => state.settings.rate;
   const draw = () => {
     if (i >= qs.length) {
-      render(D.short, `<section class="fin">${finTop({ picture: `<span class="thumb">${thumb(...FACE[kind])}</span>`, right, of: qs.length, title: right === qs.length ? 'All right!' : `${right} of ${qs.length} right`, text: right === qs.length ? 'Parfait !' : right >= qs.length * .7 ? 'Bien joué ! The ones you missed come back more often.' : 'The ones you missed come back more often, so it gets easier.' })}</section>
+      render(D.short, `<section class="fin">${finTop({ picture: `<span class="thumb">${thumb(...FACE[kind])}</span>`, right, of: qs.length, title: right === qs.length ? 'All right!' : `${right} of ${qs.length} right`, text: right === qs.length ? 'Parfait !' : right >= qs.length * .7 ? 'Bien joué ! The ones you missed come back more often.' : 'The ones you missed come back more often, so it gets easier.' })}${skipped ? nums([[skipped, 'skipped']]) : ''}</section>
         <div class="navrow"><a class="btn grow" href="#/drills">All drills</a><button class="primary grow" id="again">Another round</button></div>`, { back: '#/drills', tab: 'practice' });
-      $('#again').onclick = () => { qs = D.make(opt); i = 0; right = 0; draw(); };
+      $('#again').onclick = () => { qs = D.make(opt); i = 0; right = skipped = 0; draw(); };
       return;
     }
     const q = qs[i];
@@ -174,7 +174,7 @@ export function screenDrill(kind, opt) {
       }).join('')}</div>`
       : `<input type="text" id="ans" lang="fr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${esc(q.hint || '')}" value="${esc(val)}" ${answered ? 'disabled' : ''}>
          ${answered ? '' : `${q.exact ? accentBar('ans') : ''}<button class="primary wide" id="check" style="margin-top:8px">Check</button>`}`}
-      ${answered ? `<div class="${good ? 'goodnote' : 'note'} dans">${good ? '✓ Right. ' : '✗ '}${note}${q.reveal}</div><button class="primary wide" id="next">${i + 1 < qs.length ? 'Next' : 'See how it went'}</button>` : ''}${q.autoplay ? '' : hear}`, { back: '#/drills', tab: 'practice' });
+      ${answered ? `<div class="${good ? 'goodnote' : 'note'} dans">${good ? '✓ Right. ' : '✗ '}${note}${q.reveal}</div><button class="primary wide" id="next">${i + 1 < qs.length ? 'Next' : 'See how it went'}</button>` : SKIP}${q.autoplay ? '' : hear}`, { back: '#/drills', tab: 'practice' });
     view().querySelectorAll('[data-tense]').forEach(b => b.onclick = () => { location.hash = '#/drill/verbs/' + b.dataset.tense; });
     const h = $('#hear'); if (h) h.onclick = () => speak(q.say, { rate: rate() });
     const sl = $('#slow'); if (sl) sl.onclick = () => speak(q.say, { rate: 0.65 });
@@ -190,7 +190,8 @@ export function screenDrill(kind, opt) {
       const go = () => { val = $('#ans').value; if (!val.trim()) { toast('Type your answer first.'); return; } const ok = q.ok(val); note = ok && q.exact && !q.exact(val) ? 'Watch the accents and spelling: ' : ''; finish(ok); };
       ck.onclick = go; $('#ans').onkeydown = e => { if (e.key === 'Enter') go(); }; $('#ans').focus();
     }
-    const nx = $('#next'); if (nx) nx.onclick = () => { stop(); i++; answered = false; val = ''; picked = null; note = ''; draw(); if (qs[i]?.autoplay) speak(qs[i].say, { rate: rate() }); };
+    const go = () => { stop(); i++; answered = false; val = ''; picked = null; note = ''; draw(); if (qs[i]?.autoplay) speak(qs[i].say, { rate: rate() }); };
+    const nx = $('#next'); if (nx) nx.onclick = go; onSkip(() => { skipped++; go(); });
   };
   onLeave(stop);
   draw();

@@ -5,7 +5,7 @@
 import { state, save, today, dayRec, bump } from './store.js';
 import { C } from './content.js';
 import { speak, stop } from './speech.js';
-import { $, esc, render, onLeave, shuffle, toast, answerBar, wc } from './ui.js';
+import { $, esc, render, onLeave, shuffle, toast, answerBar, wc, SKIP, onSkip } from './ui.js';
 import { pronHtml, speedHtml } from './say.js';
 import { stopPic, mark, fin, art } from './social.js';
 import { stopPicture } from './art.js';
@@ -53,21 +53,21 @@ export function judge(typed, q) {
 }
 
 function run(title, Q, opt, end) {
-  let i = 0, right = 0; const miss = [];
+  let i = 0, right = 0, skipped = 0; const miss = [];
   onLeave(() => { hush(); stop(); });
   const next = () => { hush(); stop(); i++; draw(); };
   const draw = () => {
-    if (i >= Q.length) return end(right, miss); const { x, q } = Q[i]; let done = false;
+    if (i >= Q.length) return end(right, miss, skipped); const { x, q } = Q[i]; let done = false;
     const two = `<div class="twos" lang="fr">${q.two.map(t => `<span>${esc(t)}</span>`).join('')}</div>`, en = `<p class="muted">${esc(q.en)}</p>`;
     const ch = q.t === 'gap' ? shuffle([q.one.match(/\*(.+?)\*/)[1], ...q.no]) : q.t === 'pick' || q.t === 'same' ? shuffle([plain(q.one), ...q.no]) : null, T = q.p && shuffle(q.p), got = [];
     render(title, `<div class="zbar" role="progressbar" aria-label="Question ${i + 1} of ${Q.length}" aria-valuenow="${i + 1}" aria-valuemax="${Q.length}"><i style="width:${Math.round((i + .3) / Q.length * 100)}%"></i></div>
       <p class="small muted">${{ gap: 'Which words join them?', pick: 'Join them. Which one is right?', same: 'Which one says the same?', order: same(x) ? 'Say it another way. Tap the pieces in order.' : 'Join them. Tap the pieces in order.', write: `Join them in one sentence. Use <b lang="fr">${link(q).map(esc).join(' … ')}</b>.` }[q.t]}</p>${two}
       ${q.t === 'gap' ? `<h2 class="zq gapq" lang="fr">${esc(q.one).replace(/\*.+?\*/, '<span class="blank">&nbsp;</span>')}</h2>` : ''}${en}
-      ${ch ? `<div class="choices">${ch.map((c, k) => `<button class="choice" data-c="${k}" lang="fr"><span>${esc(c)}</span></button>`).join('')}</div>`
-        : T ? `<div class="answerline" id="al" lang="fr"></div><div class="tiles" lang="fr">${T.map((w, k) => `<button data-t="${k}">${esc(w)}</button>`).join('')}</div><div class="navrow"><button id="cl">Clear</button><button class="primary grow" id="ck" disabled>Check</button></div>`
-          : `<textarea id="ans" lang="fr" rows="2" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" aria-label="Your sentence"></textarea><div class="accents">${[...'éèêàçôîùœ'].map(c => `<button data-ac="${c}">${c}</button>`).join('')}</div><button class="primary wide" id="check" style="margin-top:10px">Check</button>`}`, opt);
+      ${ch ? `<div class="choices">${ch.map((c, k) => `<button class="choice" data-c="${k}" lang="fr"><span>${esc(c)}</span></button>`).join('')}</div>${SKIP}`
+        : T ? `<div class="answerline" id="al" lang="fr"></div><div class="tiles" lang="fr">${T.map((w, k) => `<button data-t="${k}">${esc(w)}</button>`).join('')}</div><div class="navrow"><button id="cl">Clear</button>${SKIP}<button class="primary grow" id="ck" disabled>Check</button></div>`
+          : `<textarea id="ans" lang="fr" rows="2" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" aria-label="Your sentence"></textarea><div class="accents">${[...'éèêàçôîùœ'].map(c => `<button data-ac="${c}">${c}</button>`).join('')}</div><button class="primary wide" id="check" style="margin-top:10px">Check</button>${SKIP}`}`, opt); onSkip(() => { skipped++; next(); });
     const answer = (ok, note = '') => {
-      done = true; if (ok) right++; else miss.push(x); ding(ok); bump('writing'); save();
+      done = true; if (ok) right++; else miss.push(x); ding(ok); bump('drills'); save();
       answerBar(ok, ok ? 'Right' : 'Not quite', `<span class="fixed" lang="fr">${bold(q.one)}</span>${note ? `<span class="sub">${note}</span>` : ''}${ok ? '' : `<span class="sub">${esc(x.why)}</span>`}`, next);
     };
     if (ch) view().querySelectorAll('[data-c]').forEach(b => b.onclick = () => { if (done) return; const k = +b.dataset.c, r = ch.findIndex(c => c === (q.t === 'gap' ? q.one.match(/\*(.+?)\*/)[1] : plain(q.one))); if (q.t === 'gap') view().querySelector('.blank').outerHTML = `<span class="blank full">${esc(ch[r])}</span>`; view().querySelectorAll('[data-c]').forEach((y, j) => { y.disabled = true; if (j === r) y.classList.add('right'); else if (j === k) y.classList.add('wrong'); }); answer(k === r); });
@@ -91,9 +91,9 @@ function screenMix() {
   const did = joins().filter(x => state.zero[x.id]), pool = shuffle(did.length >= 3 ? did : joins()), all = pool.flatMap(x => x.q.map(q => ({ x, q }))), Q = [];
   for (const kinds of [['gap', 'same'], ['order'], ['pick', 'same'], ['write'], ['gap', 'same'], ['order'], ['pick', 'same'], ['write'], ['order'], ['gap', 'same']]) { const L = shuffle(all.filter(o => kinds.includes(o.q.t) && !Q.includes(o))); const o = L.find(a => !Q.some(b => b.x === a.x)) || L[0] || all.find(a => !Q.includes(a)); if (o) Q.push(o); }
   const opt = { back: '#/join', tab: 'tests' };
-  run('Mixed round', Q, opt, (right, miss) => {
+  run('Mixed round', Q, opt, (right, miss, skipped) => {
     keep('jnmix', right, Q.length); const n = nextJoin();
-    render('Mixed round', `${fin({ stop: { kind: 'join', id: 'mix' }, right, of: Q.length, title: `${right} of ${Q.length} right`, text: 'Use two of these in your next text. One good link is worth more than five short sentences.' })}
+    render('Mixed round', `${fin({ stop: { kind: 'join', id: 'mix' }, right, of: Q.length, skipped, title: `${right} of ${Q.length} right`, text: 'Use two of these in your next text. One good link is worth more than five short sentences.' })}
       <div class="ends">${n ? `<a class="btn wide primary startbtn" href="#/join/${n.id}">Next: ${esc(n.title)}</a>` : '<a class="btn wide primary startbtn" href="#/writing">Write a text</a>'}<button class="wide" id="again">Another round</button><a class="btn wide" href="#/join">All lessons</a></div>${again(miss)}`, opt);
     $('#again').onclick = screenMix;
   });
@@ -111,9 +111,9 @@ export function screenJoin(id) {
     <p>${esc(x.why)}</p>${x.ne && state.settings.mean !== 'en' ? `<p class="gne">${icon('letters')}<span>${esc(x.ne)}</span></p>` : ''}
     ${speedHtml({ replay: '#hear' })}<button class="primary wide startbtn" id="nx">Five short questions</button>`, opt);
   $('#hear').onclick = () => { stop(); speak(one, { rate: .85 }); };
-  $('#nx').onclick = () => { stop(); run(x.title, x.q.map(q => ({ x, q })), opt, right => {
+  $('#nx').onclick = () => { stop(); run(x.title, x.q.map(q => ({ x, q })), opt, (right, miss, skipped) => {
     keep(x.id, right, x.q.length); const n = nextJoin();
-    render(x.title, `${fin({ stop: { kind: 'join', id: x.id }, right, of: x.q.length, title: `${right} of ${x.q.length} right`, text: right === x.q.length ? 'Use it once in the next text you write.' : 'Read the example once more, then try again. The second time is much easier.' })}
+    render(x.title, `${fin({ stop: { kind: 'join', id: x.id }, right, of: x.q.length, skipped, title: `${right} of ${x.q.length} right`, text: right === x.q.length ? 'Use it once in the next text you write.' : 'Read the example once more, then try again. The second time is much easier.' })}
       <p class="center" lang="fr">${bold(x.one)}</p>
       <div class="ends"><a class="btn wide primary startbtn" href="#/join/${n ? n.id : 'mix'}">${n ? `Next: ${esc(n.title)}` : 'Mixed round: ten questions'}</a><button class="wide" id="again">Do it again</button>${g ? `<a class="btn wide" href="#/lesson/${g.id}">Grammar lesson: ${esc(g.title_en)}</a>` : ''}<a class="btn wide" href="#/join">All lessons</a></div>`, opt);
     $('#again').onclick = () => screenJoin(x.id);

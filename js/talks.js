@@ -1,6 +1,6 @@
 // Two-way talks (data/v2/talks.json): the learner asks questions in their own words, the app answers. Like task 2 of the speaking exam.
 // The app looks for key words in the question. It understands what is asked, it does not judge the French or the pronunciation.
-import { save, dayRec, bump } from './store.js';
+import { save, today, dayRec, bump } from './store.js';
 import { C } from './content.js';
 import { stop, playLines, preloadLines, srAvailable, listen, speak, hasExamVoices } from './speech.js';
 import { $, esc, render, onLeave, toast, fmtTime } from './ui.js';

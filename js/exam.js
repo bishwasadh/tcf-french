@@ -10,6 +10,7 @@ import { picture } from './art.js';
 import { C } from './content.js';
 import { firstRow } from './ladder.js';
 import { frRow } from './examfr.js';
+import { canRow } from './cando.js';
 
 const PARTS = [
   ['listening', '🎧', 'Listening', '35 minutes, 39 questions', 'Talks, phone calls, announcements, then radio and TV. Each recording plays once, and the question comes after it. The first ones have nothing to read: you only hear the answers. They get harder, so take all the points at the start.', '#/listening'],
@@ -58,7 +59,7 @@ export function screenExam() {
   render('The exam', `<div class="unitcover">${picture(['desk', ['bulb', 200, 128, 1.7]], { foot: true })}</div><section class="lead"><h2>The TCF Canada in plain words</h2><p>Four parts, a little under three hours. Most centres use a computer, a few use paper. You speak with a real person.</p></section>
     <section class="group"><h3>The four parts</h3><ul class="rows long">${PARTS.map(([k, , n, t, d, href]) => `<li data-k="${k}"><a class="zrow" href="${href}">${stopPic({ kind: k })}<span class="grow">${n}<span class="small muted sub">${t}. ${d}</span></span></a></li>`).join('')}</ul></section>
     <section class="group"><h3>The score you need</h3><div class="card"><table class="sc"><thead><tr><th>Part</th><th>NCLC 5</th><th>NCLC 7</th></tr></thead><tbody>${PARTS.map(([k, , n]) => `<tr><td>${n}</td><td>${TARGET[k][5]}</td><td>${TARGET[k][7]}</td></tr>`).join('')}</tbody></table>
-      <p class="small muted">Listening and reading go up to 699, writing and speaking up to 20. Your goal in this app is NCLC ${goal} in every part.</p></div></section>
+      <p class="small muted">Listening and reading go up to 699, writing and speaking up to 20. Your goal in this app is NCLC ${goal} in every part.</p></div>${canRow()}</section>
     ${samples()}
     ${frRow()}${firstRow()}<ul class="rows"><li><a class="zrow" href="#/typing">${art('keys', 'teal')}<span class="grow">Type like in the exam<span class="small muted sub">The French Canadian keyboard, with a clock</span></span></a></li></ul>
     ${LISTS.map(([h, L]) => `<section class="group"><h3>${h}</h3><div class="card"><ul class="rules">${L.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></section>`).join('')}

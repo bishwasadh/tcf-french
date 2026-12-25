@@ -123,7 +123,7 @@ writing = dict(
   ])),
  ],
  checklist=dict(
-  t1=["Greeting and sign-off (Salut… / À bientôt)","Answered every point in the task","Used 'tu' OR 'vous' the whole way, not both","Verbs correct: present, passé composé, futur proche","Checked le/la and accents","Between 60 and 120 words"],
+  t1=["Greeting and goodbye (Salut … À bientôt, or Bonjour Madame … Cordialement)","Answered every point in the task","Used 'tu' OR 'vous' the whole way, not both","Verbs correct: present, passé composé, futur proche","Checked le/la and accents","Between 60 and 120 words"],
   t2=["Clear beginning, middle and end","Told what happened (passé composé) and gave my opinion","Linking words: d'abord, ensuite, mais, parce que, donc","No word repeated too often","Between 120 and 150 words"],
   t3=["Short introduction of the topic","Document 1's view in my own words","Document 2's view in my own words","My opinion with at least 2 reasons","Linking words: d'un côté… de l'autre, cependant, à mon avis","Short conclusion","Between 120 and 180 words"],
  ))

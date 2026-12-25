@@ -5,7 +5,7 @@
 import { state, save, today, dayRec, bump } from './store.js';
 import { C } from './content.js';
 import { speak, stop, playLines, preloadLines, quizClip } from './speech.js';
-import { $, esc, render, onLeave, shuffle } from './ui.js';
+import { $, esc, render, onLeave, shuffle, SKIP, onSkip } from './ui.js';
 import { wordThumb } from './art.js';
 import { pronHtml, neHtml, speedHtml } from './say.js';
 import { enMode, enHtml } from './help.js';
@@ -93,7 +93,7 @@ export function screenLadder(id) {
   const rec = [Q(c.slow), Q(c.normal), Q(last)]; rec.forEach(preloadLines);
   const words = c.words.map(([fr, en]) => ({ fr, en })), ask = shuffle(words).slice(0, 2);
   const S = [{ t: 'words' }, ...ask.map(w => ({ t: 'check', w })), ...rec.flatMap((it, k) => [{ t: 'rec', it, k }, { t: 'read', it, k }])];
-  let i = 0, halt = stop, gone = false; const res = [];
+  let i = 0, halt = stop, gone = false, skipped = 0; const res = [];
   onLeave(() => { gone = true; hush(); halt(); stop(); });
   const top = () => `<div class="zbar" role="progressbar" aria-label="Progress" aria-valuenow="${i + 1}" aria-valuemax="${S.length}"><i style="width:${Math.round((i + 1) / S.length * 100)}%"></i></div>`;
   const next = () => { hush(); halt(); halt = stop; stop(); i++; draw(); };
@@ -111,7 +111,7 @@ export function screenLadder(id) {
   const drawCheck = ({ w }) => {
     const ear = quizClip(spoken(w.fr)), ch = shuffle([w.en, ...shuffle(words.filter(x => x !== w)).slice(0, 2).map(x => x.en)]); const say = () => { stop(); return speak(spoken(w.fr), { rate: .8 }); };
     render(c.title, `${top()}<h2 class="zq">${ear ? 'Listen. What does it mean?' : 'What does this mean?'}</h2>${ear ? '' : `<div class="zword" lang="fr">${esc(w.fr)}</div>`}<div class="row hearrow"><button class="primary" id="hear">🔊 Listen</button></div>${speedHtml()}
-      <div class="choices">${ch.map((x, k) => `<button class="choice" data-c="${k}">${esc(x)}</button>`).join('')}</div>`, opt);
+      <div class="choices">${ch.map((x, k) => `<button class="choice" data-c="${k}">${esc(x)}</button>`).join('')}</div>${SKIP}`, opt); onSkip(next);
     $('#hear').onclick = say; say();
     view().querySelectorAll('[data-c]').forEach(b => b.onclick = () => { const ok = ch[+b.dataset.c] === w.en; view().querySelectorAll('[data-c]').forEach((x, k) => { x.disabled = true; if (ch[k] === w.en) x.classList.add('right'); else if (x === b) x.classList.add('wrong'); });
       bar(ok, ok ? 'Correct' : 'Not quite', `<b lang="fr">${esc(w.fr)}</b> = ${esc(w.en)}${neHtml(w.fr, true)}${pronHtml(w.fr)}`); ding(ok); });
@@ -124,7 +124,7 @@ export function screenLadder(id) {
     const paint = () => {
       render(c.title, `${top()}${rungs(k)}<p class="muted">${once && heard ? 'That was it, one time. Now the question.' : TEXT[k]}</p>${k === 0 ? `<p class="gne">${icon('bulb')}<span>${esc(c.tip)}</span></p>` : ''}
         ${once ? (heard ? '' : airHtml(it, { mode: 'once' })) : `${airHtml(it, { mode: 'one', label: k ? 'Play' : 'Play slowly', playing: on })}${speedHtml({ voice: false, replay: '#play' })}`}
-        ${heard ? `<h2 class="zq ladq" lang="fr">${esc(it.q)}${E(en?.q)}</h2>${whoHtml(it)}<div class="choices">${it.ch.map((x, j) => `<button class="choice" data-c="${j}"><span lang="fr">${esc(x)}</span>${E(en?.ch?.[j])}</button>`).join('')}</div>${en?.q && enMode() !== 'none' ? `<p class="center"><button class="enbtn" id="en">${english ? 'Hide' : 'Show'} English</button></p>` : ''}` : ''}`, opt);
+        ${heard ? `<h2 class="zq ladq" lang="fr">${esc(it.q)}${E(en?.q)}</h2>${whoHtml(it)}<div class="choices">${it.ch.map((x, j) => `<button class="choice" data-c="${j}"><span lang="fr">${esc(x)}</span>${E(en?.ch?.[j])}</button>`).join('')}</div>${en?.q && enMode() !== 'none' ? `<p class="center"><button class="enbtn" id="en">${english ? 'Hide' : 'Show'} English</button></p>` : ''}` : ''}${SKIP}`, opt); onSkip(() => { skipped++; turn++; on = false; next(); });
       const p = $('#play'); if (p) p.onclick = once ? playOnce : () => { if (on) { turn++; on = false; stop(); airOn(it, false); } else onAir(it, { rate: k ? 1 : SLOW_STEP }); };
       if ($('#en')) $('#en').onclick = () => { english = !english; paint(); };
       view().querySelectorAll('[data-c]').forEach(b => b.onclick = () => pick(+b.dataset.c));
@@ -151,7 +151,7 @@ export function screenLadder(id) {
     const right = res.filter(Boolean).length, old = state.zero[c.id]; state.zero[c.id] = { date: today(), right, of: 3, n: (old?.n || 0) + 1 }; dayRec(); save();
     const n = nextClimb(), more = c.once.some(x => !state.done[x]);
     const word = res[2] ? 'You understood a new recording the first time you heard it. That is what the exam asks.' : right ? 'Once only is the hard part. It gets easier with every one you do.' : 'These were hard ones. Do the same one again tomorrow and you will hear much more.';
-    render(c.title, `${fin({ stop: { kind: 'listen', id: c.id }, right, of: 3, title: `${right} of 3 right`, text: word })}<section><ol class="rungs end">${STEP.map((s, k) => `<li class="${res[k] ? 'ok' : 'no'}">${s}<span class="vh">${res[k] ? ', right' : ', not yet'}</span></li>`).join('')}</ol></section>
+    render(c.title, `${fin({ stop: { kind: 'listen', id: c.id }, right, of: 3, skipped, title: `${right} of 3 right`, text: word })}<section><ol class="rungs end">${STEP.map((s, k) => `<li class="${res[k] ? 'ok' : 'no'}">${s}<span class="vh">${res[k] ? ', right' : ', not yet'}</span></li>`).join('')}</ol></section>
       ${stage() === 0 ? finishHtml() : `<div class="ends"><a class="btn wide primary startbtn" href="#/today">Back to your path</a>${n ? `<a class="btn wide" href="#/ladder/${n.id}">One more: ${esc(n.title)}</a>` : ''}</div>`}
       <button class="wide" id="again" style="margin-top:9px">${more ? 'Again, with a new last recording' : 'Do it again'}</button>`, opt);
     $('#again').onclick = () => { gone = true; screenLadder(c.id); };

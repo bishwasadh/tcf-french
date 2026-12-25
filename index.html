@@ -20,6 +20,52 @@
   get('data/manifest.json').then(function (m) { [m.words, m.placement, m.speaking, m.writing].concat(m.listening, m.reading, m.mocks, Object.keys(m.v2 || {}).map(function (k) { return m.v2[k]; })).forEach(function (u) { get(u).catch(quiet); }); }).catch(quiet);
 })();
 </script>
+<script>
+// If the app cannot open: a plain line and a button that gets the newest version. It stands here, outside the program, so that it works when the program
+// does not. Saved progress is never touched: only the app's own files are loaded again. Test: tools/tests/fast/stuck.mjs
+(function () {
+  var sw = navigator.serviceWorker, $ = function (s) { return document.querySelector(s); };
+  function show(title, text, why) {
+    var v = $('#view'); if (!v || $('#stuck')) return;
+    var d = document.createElement('div'); d.className = 'card'; d.id = 'stuck'; d.setAttribute('role', 'alert');
+    d.innerHTML = '<b></b><p></p><button class="primary wide" data-newest>Get the newest version</button><p class="small muted"></p>';
+    d.children[0].textContent = title; d.children[1].textContent = text; d.children[3].textContent = why || ''; v.appendChild(d);
+    if (sw) sw.getRegistration().then(function (r) { return r && r.update(); }).catch(function () { });      // a repair that is already there comes by itself
+  }
+  function fault(why) {                                                  // a moment later: some faults do not stop the start
+    setTimeout(function () { var b = $('#view .boot'); if (!b) return; b.remove(); show('The app could not open', 'Your progress is safe on this device. Get the newest version, then the app starts again.', why); }, 1200);
+  }
+  addEventListener('error', function (e) { if (e.message || (e.target && e.target.tagName === 'SCRIPT')) fault(String(e.message || 'A part of the app did not load').slice(0, 140)); }, true);
+  addEventListener('unhandledrejection', function (e) { fault(String((e.reason && e.reason.message) || e.reason || '').slice(0, 140)); });
+  setTimeout(function () { if ($('#view .boot')) show('Still opening', 'The first start can take a minute on a slow connection. If nothing moves, get the newest version. Your progress stays.'); }, 25000);
+  // A newer version that arrives while the app is stuck starts at once.
+  if (sw) sw.addEventListener('controllerchange', function () { if ($('#stuck')) location.reload(); });
+  async function newest(b) {
+    var name = b.textContent, box = b.parentNode, p = box.querySelector('.newsay'); if (!p) { p = document.createElement('p'); p.className = 'small newsay'; p.setAttribute('role', 'status'); b.after(p); }
+    var say = function (t) { p.textContent = t; }, back = function (t) { b.disabled = false; b.textContent = name; say(t); };
+    b.disabled = true; b.textContent = 'Getting it…'; say('');
+    try { if (!(await fetch('sw.js?now=' + Date.now(), { method: 'HEAD', cache: 'no-store' })).ok) throw 0; } catch (e) { return back('No connection to the internet right now. Connect, then try again.'); }
+    try {
+      var r = sw && await sw.getRegistration();
+      if (r) {
+        try { await r.update(); } catch (e) { }
+        var n = r.installing || r.waiting;
+        if (n) {                                                         // there is a newer one: wait until it is complete
+          say('A newer version is loading. This can take a minute.');
+          await new Promise(function (ok) { var see = function () { if (n.state === 'activated' || n.state === 'redundant') ok(); }; n.addEventListener('statechange', see); see(); setTimeout(ok, 90000); });
+          if (n.state === 'activated') return location.reload();
+        }
+        await r.unregister();                                            // the same version, or the update did not finish: load all files of the app again
+      }
+      if (window.caches) for (var k of await caches.keys()) if (k.indexOf('tcf-french-v') === 0) await caches.delete(k);      // the voices have a box of their own and stay
+      var files = ['./', 'js/app.js'].concat([].map.call(document.querySelectorAll('link[rel=modulepreload],link[rel=stylesheet]'), function (l) { return l.getAttribute('href'); }));
+      await Promise.all(files.map(function (u) { return fetch(u, { cache: 'reload' }).catch(function () { }); }));
+      location.reload();
+    } catch (e) { back('That did not work. Close the app, open it again and try once more.'); }
+  }
+  addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-newest]'); if (b && !b.disabled) newest(b); });
+})();
+</script>
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="look.css">
 <link rel="stylesheet" href="charts.css">
@@ -76,6 +122,10 @@
 <link rel="modulepreload" href="js/examfr.js">
 <link rel="modulepreload" href="js/repair.js">
 <link rel="modulepreload" href="js/join.js">
+<link rel="modulepreload" href="js/writeback.js">
+<link rel="modulepreload" href="js/mytexts.js">
+<link rel="modulepreload" href="js/cando.js">
+<link rel="modulepreload" href="js/compare.js">
 <link rel="modulepreload" href="js/typical.js">
 <link rel="modulepreload" href="js/onair.js">
 <link rel="modulepreload" href="js/cast.js">
@@ -94,6 +144,8 @@
 <link rel="modulepreload" href="js/order.js">
 <link rel="modulepreload" href="js/write.js">
 <link rel="modulepreload" href="js/ownwords.js">
+<link rel="modulepreload" href="js/topickinds.js">
+<link rel="modulepreload" href="js/copies.js">
 <link rel="modulepreload" href="js/recordings.js">
 <link rel="modulepreload" href="js/about.js">
 <link rel="modulepreload" href="js/aloud.js">
@@ -110,6 +162,7 @@
   <a class="find" id="findBtn" href="#/search" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.2"/><path d="M15.2 15.2 20 20"/></svg></a>
 </header>
 <nav class="subs" id="subs" aria-label="Practice" hidden><a href="#/today">Path</a><a href="#/practice">Library</a><a href="#/feed">Feed</a><i></i></nav>
+<nav class="course" id="course" aria-label="Steps of the course" hidden></nav>
 <main id="view" tabindex="-1"><div class="boot" role="status"><i></i><i></i><i></i><i></i><i></i><p>Opening your lessons</p></div></main>
 <nav class="tabs" id="tabs">
   <a href="#/today" data-tab="today"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 11 12 4l8 7v9.500h-5.500V15h-5v5.500H4z"/></svg>Practice</a>

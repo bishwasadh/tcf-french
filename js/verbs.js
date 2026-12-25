@@ -5,7 +5,7 @@
 import { state, save, today, dayRec, bump } from './store.js';
 import { C } from './content.js';
 import { speak, stop, hasClip, norm } from './speech.js';
-import { $, esc, render, onLeave, shuffle, pick, toast, accentBar } from './ui.js';
+import { $, esc, render, onLeave, shuffle, pick, toast, accentBar, SKIP, onSkip } from './ui.js';
 import { pronHtml, speedHtml, barSpeed } from './say.js';
 import { TIMES, ENDS, SUBJ, core, spell, twoWays, shown, withSubj, english } from './verbforms.js';
 import { wordThumb, wordPicture, wordArt, picture, thumb } from './art.js';
@@ -130,7 +130,7 @@ const cut = (s, L) => { const x = bareOf(s); return L.some(f => x === f || norm(
 export const check = (s, L) => { const x = cut(s, L); return { ok: L.some(f => norm(x) === norm(f)), exact: L.includes(x) }; };
 
 function screenGo(v, t) {
-  const S = lines[v.id][TIMES.findIndex(x => x[0] === t)], Q = questions(v, t, S), opt = { back: `#/verb/${v.id}/${t}`, tab: 'practice' }, name = plain(t)[1]; let i = 0, right = 0;
+  const S = lines[v.id][TIMES.findIndex(x => x[0] === t)], Q = questions(v, t, S), opt = { back: `#/verb/${v.id}/${t}`, tab: 'practice' }, name = plain(t)[1]; let i = 0, right = 0, skipped = 0;
   onLeave(() => { hush(); stop(); });
   const draw = (picked = null, typed = '') => {
     if (i >= Q.length) return end(); const q = Q[i], done = picked !== null;
@@ -139,7 +139,7 @@ function screenGo(v, t) {
       <p class="small muted">${q.small}</p><h2 class="zq ${q.long ? 'gapq' : 'vask'}">${big}</h2>${q.sub ? `<p class="muted">${esc(q.sub)}</p>` : ''}
       <div class="row" ${done || q.hear ? '' : 'hidden'}><button class="ghost" id="hear">🔊 Listen</button></div>
       ${q.type ? `<input type="text" id="ans" lang="fr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your answer" value="${esc(typed)}" ${done ? 'disabled' : ''}>${done ? '' : accentBar('ans') + '<button class="primary wide" id="check" style="margin-top:10px">Check</button>'}`
-        : `<div class="choices">${q.ch.map((c, k) => `<button class="choice ${done ? (c === q.right ? 'right' : k === picked ? 'wrong' : '') : ''}" data-i="${k}" ${q.fr ? 'lang="fr"' : ''} ${done ? 'disabled' : ''}><span>${esc(c)}</span></button>`).join('')}</div>`}`, opt);
+        : `<div class="choices">${q.ch.map((c, k) => `<button class="choice ${done ? (c === q.right ? 'right' : k === picked ? 'wrong' : '') : ''}" data-i="${k}" ${q.fr ? 'lang="fr"' : ''} ${done ? 'disabled' : ''}><span>${esc(c)}</span></button>`).join('')}</div>`}${done ? '' : SKIP}`, opt); onSkip(() => { skipped++; hush(); stop(); i++; draw(); });
     const say = () => { stop(); speak(q.say, { rate: .85 }); }; $('#hear').onclick = say; if (done) return;
     const answer = (ok, k, text = '', note = '') => {
       if (ok) right++;
@@ -155,9 +155,9 @@ function screenGo(v, t) {
   };
   const end = () => {
     const k = key(v.id, t), old = state.zero[k], W = state.drills.wrong ||= {}, w = `v:${v.id}:${t}`;      // what went wrong comes back in the drill
-    if (right < Q.length) W[w] = Math.min(3, (W[w] || 0) + 1); else if (W[w] && !--W[w]) delete W[w];
+    if (right + skipped < Q.length) W[w] = Math.min(3, (W[w] || 0) + 1); else if (W[w] && !skipped && !--W[w]) delete W[w];
     state.zero[k] = { date: today(), right, of: Q.length, n: (old?.n || 0) + 1 }; dayRec(); save(); const n = nextVerb();
-    render('Verb practised', `${fin({ stop: { kind: 'words' }, right, of: Q.length, title: right === Q.length ? 'All right!' : `${right} of ${Q.length} right`, text: right > 5 ? 'The drill Mixed verbs brings this one back now and then.' : 'Look at the six forms once more, then try again. The second time is much easier.' })}
+    render('Verb practised', `${fin({ stop: { kind: 'words' }, right, of: Q.length, skipped, title: right === Q.length ? 'All right!' : `${right} of ${Q.length} right`, text: right > 5 ? 'The drill Mixed verbs brings this one back now and then.' : 'Look at the six forms once more, then try again. The second time is much easier.' })}
       <div class="ends">${n ? `<a class="btn wide primary startbtn" href="#/verb/${n.v.id}/${n.t}"><span>Next: <span lang="fr">${esc(n.v.inf)}</span>, ${plain(n.t)[1]}</span></a>` : ''}<a class="btn wide" href="#/verb/${v.id}/${t}">See the six forms again</a><a class="btn wide" href="#/today">Back to your path</a></div>`, opt);
   };
   draw();

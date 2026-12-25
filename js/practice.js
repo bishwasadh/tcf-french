@@ -1,9 +1,9 @@
 // Short practice with what you already know: listen and answer, type what you hear, sound pairs, words you miss,
 // first texts, and a short timed test. Everything draws from finished lessons (learn.js), so nothing new shows up here.
-import { state, save, today, dayRec, bump, daysBetween } from './store.js';
+import { state, save, today, dayRec, bump, daysBetween, keepText, put } from './store.js';
 import { C } from './content.js';
 import { speak, speakSound, stop, playLines, preloadLines, norm, quizClip, speakQuiz, SLOW } from './speech.js';
-import { $, esc, render, onLeave, shuffle, fmtTime, toast, wc, copy, accentBar } from './ui.js';
+import { $, esc, render, onLeave, shuffle, fmtTime, toast, wc, copy, accentBar, SKIP, onSkip } from './ui.js';
 import { sayText } from './tap.js';
 import { pronHtml, neHtml, speedHtml, typedFit } from './say.js';
 import { lessonDone, practiceItems, markMissed, markKnown, missedOpen, missedNow, saveRound, roundsOf } from './learn.js';
@@ -38,10 +38,10 @@ export function dailyTool() {
 const FINPIC = { answer: 'listening', dictation: 'text' };        // the picture on the last page of a round
 // ---------- A round: some questions, one at a time. A wrong one comes back once at the end. ----------
 function round({ kind, title, back, steps, draw, again, more }) {
-  let i = 0, right = 0; const of = steps.length; const o = { ...opt, back };
+  let i = 0, right = 0, skipped = 0; const of = steps.length; const o = { ...opt, back };
   const top = () => `<div class="zbar" role="progressbar" aria-label="Progress" aria-valuenow="${Math.min(i + 1, steps.length)}" aria-valuemax="${steps.length}"><i style="width:${Math.round((i + 1) / steps.length * 100)}%"></i></div>`;
-  const show = html => render(title, top() + html, o);
   const next = () => { hush(); stop(); i++; if (i < steps.length) draw(steps[i], api); else finish(); };
+  const show = html => { render(title, top() + html, o); onSkip(() => { if (!steps[i].again) skipped++; next(); }); };
   const result = (ok, { msg = '', body = '', then }) => {
     ding(ok, then);
     const s = steps[i]; if (ok && !s.again) right++; if (!ok && !s.again) steps.push({ ...s, again: true });
@@ -52,7 +52,7 @@ function round({ kind, title, back, steps, draw, again, more }) {
   };
   const finish = () => {
     const old = roundsOf(kind).filter(x => x.g === more?.g).pop(); saveRound(kind, right, of, more); dayRec(); bump('prac'); save(); const m = missedNow().length;
-    render(title, `${fin({ stop: { kind: FINPIC[kind] || kind }, right, of, title: `${right} of ${of} right`, text: `${right === of ? 'All of them. Well done!' : right >= of * .6 ? 'Good work.' : 'These were hard ones. They get easier each time you hear them.'}${old ? ` Last time: ${old.r} of ${old.of}.` : ''}` })}
+    render(title, `${fin({ stop: { kind: FINPIC[kind] || kind }, right, of, skipped, title: `${right} of ${of} right`, text: `${right === of ? 'All of them. Well done!' : right >= of * .6 ? 'Good work.' : 'These were hard ones. They get easier each time you hear them.'}${old ? ` Last time: ${old.r} of ${old.of}.` : ''}` })}
       <button class="primary wide startbtn" id="again">Another round</button>${m ? `<a class="btn wide" style="margin-top:8px" href="#/missed">Practise the words you missed (${m})</a>` : ''}<a class="btn wide" style="margin-top:8px" href="#/today">Back to your path</a>`, o);
     $('#again').onclick = again;
   };
@@ -78,7 +78,7 @@ export function screenAnswer() {
   const pool = practiceItems(it => !!quizClip(textOf(it)));
   round({ kind: 'answer', title: 'Listen and answer', steps: choose(pool, 8).map(it => listenQ(it, pool)), again: screenAnswer, back: '#/practice',
     draw: (s, r) => {
-      r.show(`<h2 class="zq">${s.q}</h2>${s.hint ? `<div class="zen askline">${esc(s.hint)}</div>` : ''}${voiceMsg()}${speedHtml()}<div class="choices">${s.ch.map((c, k) => `<button class="choice" data-c="${k}">${esc(c)}</button>`).join('')}</div>`);
+      r.show(`<h2 class="zq">${s.q}</h2>${s.hint ? `<div class="zen askline">${esc(s.hint)}</div>` : ''}${voiceMsg()}${speedHtml()}<div class="choices">${s.ch.map((c, k) => `<button class="choice" data-c="${k}">${esc(c)}</button>`).join('')}</div>${SKIP}`);
       wireHear(slow => say(s.it, slow)); ask(s.it);
       view().querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
         const ok = s.ch[+b.dataset.c] === s.right;
@@ -112,7 +112,7 @@ export function screenDictation(mode) {
         <h2 class="zq">Listen and type what you hear</h2>${voiceMsg()}${speedHtml()}
         <input type="text" id="ty" lang="fr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Type what you hear">
         <div class="accents">${[...'éèêàçôîùœ'].map(c => `<button data-ac="${c}">${c}</button>`).join('')}</div>
-        <div id="hint"></div><div class="navrow"><button id="hb">Give me a hint</button><button class="primary grow" id="ck">Check</button></div>`);
+        <div id="hint"></div><div class="navrow"><button id="hb">Hint</button>${SKIP}<button class="primary grow" id="ck">Check</button></div>`);
       const ty = $('#ty'); wireHear(slow => say(s.it, slow)); ask(s.it);
       view().querySelectorAll('[data-m]').forEach(b => b.onclick = () => { location.hash = '#/dictation/' + b.dataset.m; });
       view().querySelectorAll('[data-ac]').forEach(b => b.onclick = () => { ty.setRangeText(b.dataset.ac, ty.selectionStart, ty.selectionEnd, 'end'); ty.focus(); });
@@ -166,7 +166,7 @@ export function screenPairs(id) {
     const steps = shuffle(Array.from({ length: 8 }, (_, n) => ({ p: all[n % Math.min(all.length, 6)], t: Math.random() < .5 ? 0 : 1 })));
     round({ kind: 'pairs', title: g.title, back: '#/pairs', steps, more: { g: g.id }, again: () => screenPairs(g.id),
       draw: (s, r) => {
-        r.show(`<h2 class="zq">Which one do you hear?</h2>${voiceMsg()}${speedHtml()}<div class="pairrow">${cardBtn(s.p, 0, 'data-c')}${cardBtn(s.p, 1, 'data-c')}</div>`);
+        r.show(`<h2 class="zq">Which one do you hear?</h2>${voiceMsg()}${speedHtml()}<div class="pairrow">${cardBtn(s.p, 0, 'data-c')}${cardBtn(s.p, 1, 'data-c')}</div>${SKIP}`);
         const go = slow => play(s.p, s.t, slow); wireHear(go); if (s.p.letters) go(); else ask({ say: s.t ? s.p.b : s.p.a });
         view().querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
           const ok = +b.dataset.c === s.t; const w = state.drills.wrong ||= {}, id = 's:' + s.p.id; const d = state.drills.sounds ||= { n: 0, ok: 0 }; d.n++; d.date = today();
@@ -220,7 +220,7 @@ export function screenFirstText(id) {
     <div class="accents">${[...'éèêàçôîùœ'].map(c => `<button data-ac="${c}">${c}</button>`).join('')}</div>
     <section class="group"><h3>Tap a sentence to use it</h3>${speedHtml()}<ul class="rows">${t.use.map(([f, e]) => `<li><div class="zrow"><button class="ghost" data-h="${esc(f)}" aria-label="Listen">🔊</button><button class="zrow plain" data-ins="${esc(f)}"><span class="grow"><b lang="fr">${esc(f)}</b><span class="small muted sub">${esc(e)}</span></span></button></div></li>`).join('')}</ul></section>
     <button class="primary wide startbtn" id="save">I am done, compare with an example</button>`, o);
-  const ta = $('#txt'); const upd = () => { const n = wc(ta.value); fillBar(n); $('#cnt').textContent = `${n} words, aim for about ${t.min}`; $('#cnt').className = 'counter ' + (n >= t.min ? 'okc' : ''); localStorage.setItem(dk, ta.value); };
+  const ta = $('#txt'); const upd = () => { const n = wc(ta.value); fillBar(n); $('#cnt').textContent = `${n} words, aim for about ${t.min}`; $('#cnt').className = 'counter ' + (n >= t.min ? 'okc' : ''); put(dk, ta.value); };
   const ins = x => { const p = ta.selectionStart; const gap = p && !/\s$/.test(ta.value.slice(0, p)) && x.length > 1 ? ' ' : ''; ta.setRangeText(gap + x, p, ta.selectionEnd, 'end'); upd(); };
   ta.oninput = upd; upd();
   view().querySelectorAll('[data-ac]').forEach(b => b.onclick = () => { ins(b.dataset.ac); ta.focus(); });
@@ -228,14 +228,15 @@ export function screenFirstText(id) {
   view().querySelectorAll('[data-h]').forEach(b => b.onclick = () => { stop(); speak(b.dataset.h.replace('…', ''), { rate: .75 }); });
   $('#save').onclick = () => {
     const text = ta.value.trim(), n = wc(text); if (n < 3) { toast('Write a few words first. The sentences below can help.'); return; }
-    state.writings.push({ id: Date.now().toString(36), date: today(), task: 'first', prompt: t.id, text, words: n }); state.writings = state.writings.slice(-60);
-    bump('writing'); bump('prac'); save(); localStorage.removeItem(dk);
+    const w = keepText({ task: 'first', prompt: t.id, text, words: n });
+    bump('writing'); bump('prac'); if (save()) localStorage.removeItem(dk);
     render(t.title, `<section class="lead"><h2>Your text is saved</h2><p>${n} words. Now check it yourself, one point at a time.</p></section>
       <div class="card">${t.check.map(c => `<label class="check"><input type="checkbox"> <span>${esc(c)}</span></label>`).join('')}</div>
       <section class="group"><h3>Your text</h3>${accentBar('mine', true)}<textarea id="mine" lang="fr" autocorrect="off" spellcheck="false" style="min-height:110px" aria-label="Your text">${esc(text)}</textarea>${writingHelpHtml('first')}</section>
       <section class="group"><h3>One way to write it</h3><div class="card"><p lang="fr" class="tapfr" style="margin-top:0">${esc(t.model)}</p><p class="small muted">${esc(t.modelEn)}</p><button id="hear">🔊 Listen</button>${speedHtml()}</div></section>
       <button class="wide" id="cp">📋 Copy it, to ask Claude for corrections</button><a class="btn primary wide startbtn" href="#/firsttext">Done</a>`, o);
-    wireWritingHelp($('#mine'), 'first'); $('#hear').onclick = () => { stop(); speak(t.model, { rate: .75 }); };
+    let later = 0; const mine = $('#mine'), keepMine = () => { clearTimeout(later); if (mine.value.trim() && mine.value !== w.text) { w.text = mine.value; w.words = wc(mine.value); save(); } }; mine.addEventListener('input', () => { clearTimeout(later); later = setTimeout(keepMine, 800); }); onLeave(keepMine);      // what you repair here is kept too
+    wireWritingHelp(mine, 'first'); $('#hear').onclick = () => { stop(); speak(t.model, { rate: .75 }); };
     $('#cp').onclick = () => copy(`I am a beginner in French. Please correct my text in simple English. Show each mistake, the right form and one short reason.\n\nTask: ${t.en}\n\nMy text:\n${$('#mine').value}`);
   };
 }

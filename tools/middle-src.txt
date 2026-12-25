@@ -6,6 +6,7 @@
 ## m01 | 5. Getting around town | Opening hours | A2 | Know when a place is open, and when it closes
 > In Québec, hours are often written like this: 9 h à 17 h. That means from 9 a.m. to 5 p.m.
 > "Jusqu'à" means until. It is on almost every sign: ouvert jusqu'à 21 h, open until 9 p.m.
+>> ouvert = open
 word: ouvert | open | A door, a store or a road can be ouvert. With a feminine word: ouverte.
 word: fermé | closed | With a feminine word: fermée.
 word: le magasin | the store
@@ -38,6 +39,7 @@ t: L'entrée est gratuite avant midi. | Entry is free before noon.
 ## m02 | 5. Getting around town | Bus, metro and train | A2 | Understand delays and changes on the way
 > "Prendre" is the verb for transport: je prends le métro, je prends l'autobus.
 > In Québec, people say l'autobus or la bus in everyday talk. On signs you will read autobus.
+>> l'autobus = the bus
 word: le train | the train
 word: la ligne | the line | la ligne verte = the green line
 word: le quai | the platform
@@ -104,6 +106,7 @@ t: Tu viens ? | Are you coming?
 ## m04 | 5. Getting around town | At the market and the grocery store | A2 | Buy food and compare prices
 g: g71
 > In Québec, people do "l'épicerie" or "la commande", the weekly grocery shopping.
+>> l'épicerie = the grocery shopping
 > Prices are often per pound, "la livre", in big letters, and per kilo in small letters.
 word: une bouteille | a bottle
 word: une boîte | a box, a can
@@ -137,6 +140,7 @@ t: Commandez en ligne avant midi et nous livrons le soir même. | Order online b
 
 ## m05 | 5. Getting around town | At the restaurant | A2 | Order a meal and say if something is wrong
 > In Québec, le déjeuner is breakfast, le dîner is lunch and le souper is supper. In France the words move by one meal.
+>> le déjeuner = breakfast | le dîner = lunch | le souper = supper
 > Tips are normal in Québec restaurants, usually around 15 percent before tax. The word is le pourboire.
 word: le repas | the meal
 word: un plat | a dish
@@ -171,6 +175,7 @@ t: Je vais revenir, mais un soir plus calme. | I will come back, but on a quiete
 ## m06 | 5. Getting around town | Parcels, letters and the post office | A2 | Send something and pick something up
 > In Québec, the post office is often a small counter inside a pharmacy or a dépanneur.
 > A dépanneur is a small corner store that is open late. People often say "le dep".
+>> le dépanneur = the corner store
 word: un colis | a parcel
 word: une lettre | a letter
 word: envoyer | to send
@@ -405,6 +410,7 @@ t: Si vous devez conduire, apportez une couverture et une pelle dans votre voitu
 g: g75
 > In Québec, a pharmacist can help with many small problems, and can renew many prescriptions. No appointment is needed.
 > Labels say "deux fois par jour": two times a day.
+>> par jour = a day, per day
 word: un médicament | a medicine
 word: une ordonnance | a prescription | In Québec you will also hear une prescription.
 word: un comprimé | a tablet, a pill
@@ -504,6 +510,7 @@ t: Si vous recevez un message comme cela, ne répondez pas. | If you get a messa
 g: g68
 > In Québec, you get a driver's licence at the SAAQ and a health card from the RAMQ. People often say SAAQ as one word: "la sack".
 > On forms, "nom" is the family name and "prénom" is the first name.
+>> le nom = the last name
 word: le prénom | the first name
 word: une adresse | an address
 word: la date de naissance | the date of birth
@@ -536,7 +543,9 @@ t: La réponse prend environ six semaines. | The answer takes about six weeks.
 
 ## m17 | 8. Work | Looking for a job | A2 | Understand a job ad and apply
 > In Québec, people say une job in everyday talk. In an ad you will read un emploi or un poste.
+>> un emploi = a job
 > "Temps plein" is full time, "temps partiel" is part time.
+>> à temps plein = full time | à temps partiel = part time
 word: un emploi | a job
 word: un poste | a position
 word: une entreprise | a company
@@ -640,6 +649,7 @@ t: Pour toute question, demandez à Nadia : elle est ici depuis dix ans. | For a
 g: g85
 > A polite email starts with "Bonjour" and ends with "Merci" or "Cordialement". Between them, say one thing at a time.
 > In Québec the word is un courriel, not un e-mail. A chat is un clavardage.
+>> un courriel = an email
 word: joindre | to reach someone, to attach
 word: un message | a message
 word: répondre | to answer
@@ -674,6 +684,7 @@ t: Bonne journée, Hugo | Have a good day, Hugo
 g: g74
 > Order words carry a story: d'abord (first), ensuite (then), finalement (in the end).
 > French has two past tenses here: j'ai perdu (it happened) and il pleuvait (what was going on around it).
+>> J'ai perdu mes clés. = I lost my keys.
 word: d'abord | first
 word: ensuite | then, next
 word: finalement | in the end, finally
@@ -737,6 +748,7 @@ t: Selon la directrice, il y aura environ vingt-cinq enfants en septembre. | Acc
 
 ## m23 | 9. Talking about the world | Phones, screens and the Internet | B1 | Talk about technology in daily life
 > Québec uses French words where France often uses English ones: un courriel, magasiner en ligne, une fin de semaine.
+>> en ligne = online
 > "Trop" is too much, "assez" is enough. Two small words that carry an opinion.
 word: un ordinateur | a computer
 word: un écran | a screen
@@ -801,6 +813,7 @@ t: Avec ce système, la ville espère réduire de moitié la quantité de déche
 ## m25 | 9. Talking about the world | Giving your opinion | B1 | Say what you think, agree and disagree politely
 g: g85 g93
 > Three steps make a clear opinion: je pense que (I think that), parce que (because), par exemple (for example). The speaking exam asks for exactly this.
+>> je pense que = I think that | par exemple = for example
 > To disagree politely, start with a small yes: "Oui, mais…" or "Je comprends, mais…".
 word: je pense que | I think that
 word: à mon avis | in my opinion

@@ -3,7 +3,7 @@
 import { boot, state, ROOT } from './kit.mjs';
 import fs from 'node:fs';
 const J = f => JSON.parse(fs.readFileSync(ROOT + '/' + f)), L = J('data/v2/readsteps.json').steps, Q = {};
-for (let k = 1; k < 9; k++) for (const x of J(`data/reading-${k}.json`).items) Q[x.id] = x;
+for (let k = 1; k < 10; k++) for (const x of J(`data/reading-${k}.json`).items) Q[x.id] = x;
 let bad = 0; const flat = s => s.replace(/[\s\u00a0\u202f]+/g, ' ').trim();
 const ok = (x, what, more = '') => { if (!x) { bad++; console.log('BAD', what, more); } else if (!/^rd\d\d /.test(what)) console.log('ok ', what); };
 

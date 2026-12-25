@@ -16,15 +16,15 @@ export function copied(text, source, n = 5) {
   }
   return out;
 }
-export const FROM_TASK = 8, FROM_EXAMPLE = 9;      // so many words in a row are not chance any more (the 120 examples of the app stay below: tools/tests/fast/ownwords.mjs)
+export const FROM_TASK = 8, FROM_EXAMPLE = 9;      // so many words in a row are not chance any more (the 164 examples of the app stay below: tools/tests/fast/ownwords.mjs)
 // Is one part taken over? { from: 'task' | 'example', part } or null
 export function takenOver(text, { task = '', examples = [] } = {}) {
   const a = copied(text, task, FROM_TASK).sort((x, y) => y.n - x.n)[0]; if (a) return { from: 'task', part: a.part };
   const b = examples.flatMap(e => copied(text, e, FROM_EXAMPLE)).sort((x, y) => y.n - x.n)[0]; return b ? { from: 'example', part: b.part } : null;
 }
 const low = t => t.toLowerCase().replace(/’/g, "'").replace(/\s+/g, ' ').trim();
-const AD = /annonce|affiche|petit mot/, HELLO = /^(bonjour|bonsoir|salut|cher|chère|chers|chères|coucou|allô|madame|monsieur|à qui)/, BYE = /(à (très )?bientôt|amitiés|réponds-moi|écri(s|vez)-moi|viens me voir|à demain|à plus|à la prochaine|cordialement|salutations|merci|bonne (journée|soirée|semaine|fin)|bises?|bisous|je t'embrasse|amicalement|bien à (vous|toi)|au plaisir|tu viens \?|à (lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)|en espérant|dans l'attente|au revoir)/;
-const MINE = /(je pense|je crois|je trouve|à mon avis|selon moi|pour moi|personnellement|je suis (plutôt |plus |tout à fait )?(d'accord|pour|contre|proche|convaincue?|sûre?|favorable)|je (préf|partage|propose|choisi|reconnais)|me semble|proche d|mon (opinion|avis)|en conclusion|pour conclure|pour finir|en définitive|il faut)/;
+const AD = /annonce|affiche|petit mot/, HELLO = /^(bonjour|bonsoir|salut|cher|chère|chers|chères|coucou|allô|madame|monsieur|à qui)/, BYE = /(à (très )?bientôt|à (très|tout) (vite|de suite)|à tout à l'heure|à ce soir|bonne chance|bon courage|prenez soin|prends soin|amitiés|réponds-moi|écri(s|vez)-moi|viens me voir|à demain|à plus|à la prochaine|cordialement|salutations|merci|bonne (journée|soirée|semaine|fin)|bises?|bisous|je t'embrasse|amicalement|bien à (vous|toi)|au plaisir|tu viens \?|à (lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)|en espérant|dans l'attente|au revoir)/;
+const MINE = /(je pense|je crois|je trouve|je dirais|j'estime|je soutiens|je conseille|à mon avis|à mon sens|à mes yeux|selon moi|d'après moi|pour moi|pour ma part|quant à moi|en ce qui me concerne|personnellement|je suis (plutôt |plus |tout à fait )?(d'accord|pour|contre|proche|convaincue?|sûre?|favorable)|je (préf|partage|propose|choisi|reconnais)|me semble|proche d|mon (opinion|avis)|en conclusion|pour conclure|pour finir|en définitive|il faut)/;
 const SIDES = [/(d'un côté|d'une part|premier|première|document 1|certaine?s|les uns|une personne|l'un |partisans|beaucoup de (gens|personnes)|les deux)/, /(de l'autre|d'autre part|d'un autre côté|deuxième|second|document 2|d'autres|les autres|l'autre|au contraire|à l'inverse|adversaires|par contre|cependant|les deux)/];
 // The lines of the box: [{ ok: true | false | null, text, part }]. null = a tip, not a mistake. usesBoth = tu and vous in one text (v2.js knows how to count that). counted = the page already says that the length is right.
 export function examRules(text, { id = '', min = 0, max = 0 } = {}, { task = '', examples = [], usesBoth = false, counted = false } = {}) {

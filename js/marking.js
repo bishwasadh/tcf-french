@@ -197,7 +197,7 @@ export function ceiling(text) {
 
 // ================= What went well =================
 const PAST = /(?<!\p{L})(?:ai|as|a|avons|avez|ont|suis|es|est|sommes|êtes|sont)\s+(?:(?:pas|bien|déjà|beaucoup|aussi|tous|toujours|jamais|vraiment)\s+)?(?:\p{L}{2,}(?:é|és|ée|ées)|(?:fini|choisi|parti|sorti|dormi|servi|réussi|pris|mis|appris|compris|fait|dit|écrit|vu|lu|bu|eu|reçu|venu|devenu|revenu|voulu|pu|su|connu|perdu|attendu|entendu|répondu|vendu|ouvert|offert|découvert)(?:e|s|es)?)(?!\p{L})/u;
-const VIEW = /à mon avis|je (?:pense|crois|trouve) qu|selon moi|pour moi,/;
+const VIEW = /à mon avis|à mon sens|à mes yeux|je (?:pense|crois|trouve|dirais) qu|j'estime qu|il me semble|selon moi|d'après moi|pour moi,|pour ma part|en ce qui me concerne|personnellement|je suis (?:plutôt |tout à fait )?(?:d'accord|favorable|pour |contre )/;
 const FUTURE = /(?<!\p{L})(?:(?:vais|vas|va|allons|allez|vont)\s+(?:me |te |se |vous |nous )?\p{L}+(?:er|ir|re|oir)|\p{L}{2,}(?:erai|erons|erez|eront|irai|rai))(?!\p{L})/u;
 export const LINKS = ['parce que', 'parce qu\'', 'mais', 'donc', 'alors', 'car', 'cependant', 'pourtant', 'd\'abord', 'ensuite', 'puis', 'enfin', 'finalement', 'par exemple', 'en effet', 'par contre', 'de plus', 'aussi', 'quand', 'si', 'd\'un côté', 'de l\'autre', 'd\'une part', 'd\'autre part', 'en conclusion', 'pour conclure', 'c\'est pourquoi', 'grâce à', 'malgré', 'même si', 'surtout', 'tandis que', 'afin de'];
 export function linksIn(text) { const t = ' ' + text.toLowerCase().replace(/’/g, "'").replace(/[^\p{L}' -]/gu, ' ').replace(/\s+/g, ' ') + ' '; return LINKS.filter(l => t.includes(' ' + l + (l.endsWith("'") ? '' : ' '))).map(l => l.replace(/ qu'$/, ' que')).filter((l, i, a) => a.indexOf(l) === i); }

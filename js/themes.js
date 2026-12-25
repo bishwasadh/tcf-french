@@ -4,7 +4,7 @@
 import { state, save, today, dayRec, bump } from './store.js';
 import { C } from './content.js';
 import { speak, stop, quizClip } from './speech.js';
-import { $, esc, render, onLeave, shuffle } from './ui.js';
+import { $, esc, render, onLeave, shuffle, SKIP, onSkip } from './ui.js';
 import { pronHtml, speedHtml } from './say.js';
 import { rowsHtml, wireRows } from './ladder.js';
 import { recordBox } from './recbox.js';
@@ -53,7 +53,7 @@ export function screenTheme(id, part) {
   const drawCheck = ({ w: [fr, mean], g, again }) => {
     const ear = quizClip(fr), ch = shuffle([mean, ...shuffle(t[g].filter(x => x[0] !== fr)).slice(0, 2).map(x => x[1])]);
     render(t.title, `${top()}<h2 class="zq">${ear ? 'Listen. What does it mean?' : 'What does this mean?'}</h2>${ear ? '' : `<div class="zword" lang="fr">${esc(fr)}</div>`}<div class="row hearrow"><button class="primary" id="hear">🔊 Listen</button></div>${speedHtml()}
-      <div class="choices">${ch.map((x, k) => `<button class="choice" data-c="${k}">${esc(x)}</button>`).join('')}</div>`, opt);
+      <div class="choices">${ch.map((x, k) => `<button class="choice" data-c="${k}">${esc(x)}</button>`).join('')}</div>${SKIP}`, opt); onSkip(next);
     $('#hear').onclick = () => say(fr); say(fr);
     view().querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
       const ok = ch[+b.dataset.c] === mean; if (ok && !again) right++; if (!ok && !again) S.splice(i + 2, 0, { t: 'check', w: [fr, mean], g, again: true });      // comes back once

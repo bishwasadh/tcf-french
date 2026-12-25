@@ -429,7 +429,7 @@ w le lendemain | the next day
 - en échange, on a des horaires plus souples. | in exchange, you have more flexible hours. || Par exemple, je peux partir à trois heures pour chercher mes enfants. | For example, I can leave at three to pick up my children.
 ~ C'est vrai qu'on a besoin de repos, mais un message par semaine, ce n'est pas grave. | It is true that you need rest, but one message a week is not serious.
 . Pour conclure, il faut de la confiance des deux côtés. | To finish, trust is needed on both sides.
-! Et si votre patron vous écrit tous les soirs ? | And if your boss writes to you every evening? | Alors, je lui en parlerais. Tous les soirs, c'est trop. | Then I would talk to him about it. Every evening is too much.
+! Et si votre patron vous écrit tous les soirs ? | And if your boss writes to you every evening? | Alors, je lui en parlerais. Tous les soirs, c'est trop. | Then I would talk to my boss about it. Every evening is too much.
 ! Regardez-vous vos messages pendant les vacances ? | Do you look at your messages during the holidays? | Non, jamais. J'écris une réponse automatique et je pars l'esprit tranquille. | No, never. I write an automatic reply and leave with peace of mind.
 @ no | Non, le soir est pour la vie privée | No, evenings are for private life
 = À mon avis, on ne doit pas répondre aux messages du travail le soir. | In my opinion, you shouldn't answer work messages in the evening.
@@ -463,7 +463,7 @@ w une règle | a rule
 - les écrans fatiguent les yeux et la tête. | screens tire the eyes and the head. || Par exemple, après deux heures d'écran, mon fils dort mal. | For example, after two hours of screen time, my son sleeps badly.
 ~ Bien sûr, les parents veulent pouvoir l'appeler, mais l'école a aussi un téléphone. | Of course, parents want to be able to call, but the school has a phone too.
 . En conclusion, je préfère attendre l'âge de treize ans. | In conclusion, I prefer to wait until the age of thirteen.
-! Mais il sera le seul de sa classe sans téléphone, non ? | But he will be the only one in his class without a phone, won't he? | Peut-être. Mais si les parents parlent entre eux, ils peuvent décider ensemble. | Maybe. But if parents talk to each other, they can decide together.
+! Mais il sera le seul de sa classe sans téléphone, non ? | But the child will be the only one in the class without a phone, right? | Peut-être. Mais si les parents parlent entre eux, ils peuvent décider ensemble. | Maybe. But if parents talk to each other, they can decide together.
 ! À quel âge avez-vous eu votre premier téléphone ? | At what age did you get your first phone? | J'avais seize ans. Avant, on se donnait rendez-vous et on arrivait à l'heure ! | I was sixteen. Before that, we made plans and arrived on time!
 
 # op19 | Les jeux vidéo | Video games | video games and young people

@@ -6,7 +6,7 @@ const src = f => fs.readFileSync(`${ROOT}/js/${f}.js`, 'utf8'), J = f => JSON.pa
 const cut = (s, a, b) => { const i = s.indexOf(a), j = s.indexOf(b, i); if (i < 0 || j < 0) throw new Error('not found: ' + a); return s.slice(i, j).replace(/export /g, ''); };
 const say = src('say'), P = J('phon'), phon = w => P.w[w] || null;
 const norm = new Function(cut(src('speech'), 'export function norm(s)', 'export function similarity') + '; return norm;')();
-const fit = new Function('phon', 'norm', cut(say, 'export const U =', 'const nep = ') + cut(say, 'const tokens = fr', 'export function wordByWord') + cut(say, 'const lineOf = ', '// The panel: record yourself') + '; return typedFit;')(phon, norm);
+const fit = new Function('phon', 'norm', cut(say, 'export const U =', 'const nep = ') + cut(say, 'const tokens = fr', 'export function wordByWord') + cut(say, 'const said = ', '// The panel: record yourself') + '; return typedFit;')(phon, norm);
 
 // 1. Typed, right, and what it should be
 const CASES = [
@@ -14,6 +14,11 @@ const CASES = [
   ['un verre vert', 'un vert verre', 'sound'], ['mon amie', 'mon ami', 'sound'], ['les ami', 'les amis', 'sound'], ['30 dollars', 'trente dollars', 'sound'],
   ['ma soeur', 'ma sœur', 'same'], ['des oeufs', 'des œufs', 'same'], ['ete', 'été', 'same'], ['weekend', 'week-end', 'same'], ['s’il vous plait', "s'il vous plaît", 'same'], ['cest combien', "c'est combien ?", 'same'], ['rendez vous', 'rendez-vous', 'same'],
   ['une amie', 'un ami', ''], ['il ont', 'ils ont', ''], ['le pain', 'le vin', ''], ['bonsoir', 'bonjour', ''], ['', 'oui', ''], ['?', 'oui', ''], ['je vais', 'je veux', ''], ['il est', 'il a', ''], ['deux heures', 'douze heures', ''], ['le lait', 'les', ''], ['je parle', 'je parlais', ''], ['xyz', 'oui', ''],
+  // Not the same sound, though the English sound line writes them alike or nearly alike
+  ['bon journée', 'bonne journée', ''], ['bonne', 'bon', ''], ['bon appétit', 'bonne appétit', ''], ['un', 'une', ''], ['un petit fille', 'une petite fille', ''], ['petit', 'petite', ''], ['grand', 'grande', ''], ['premier', 'première', ''], ['don', 'donne', ''], ['il son', 'il sonne', ''], ['patron', 'patronne', ''],
+  ['de', 'deux', ''], ["j'ai de billets", "j'ai deux billets", ''], ['je', 'jeu', ''], ['que', 'queue', ''], ['ce', 'ceux', ''], ['la faite', 'la fête', ''], ['mettre', 'maître', ''], ['la patte', 'la pâte', ''], ['le notre', 'le nôtre', 'same'], ['cet', 'ces', ''], ['mon', 'ma', ''], ['content', 'contente', ''], ['américain', 'américaine', ''], ['canadien', 'canadienne', ''],
+  // The same sound
+  ['cet femme', 'cette femme', 'sound'], ['ils parles', 'ils parlent', 'sound'], ['je vous aimer', 'je vous aimé', 'sound'], ['bonnes journées', 'bonne journée', 'sound'], ['il ce lève', 'il se lève', 'sound'], ['sa va', 'ça va', 'sound'], ['jeudi soirs', 'jeudi soir', 'sound'], ['quel heure', 'quelle heure', 'sound'],
 ];
 for (const [a, b, want] of CASES) if (fit(a, b) !== want) ok(false, `${a} for ${b}: "${fit(a, b)}", should be "${want}"`);
 ok(true, `${CASES.length} typed answers looked at`);
@@ -25,6 +30,12 @@ ok(lines.length > 250 && !off.length, `${lines.length} lines fit themselves ${of
 const flat = s => s.toLowerCase().replace(/[\s-]/g, ''), pron = new Map(items.map(i => [i.fr, i.pron])), L = lines.filter(s => pron.get(s)), odd = [];
 for (const a of L) for (const b of L) if (a < b && fit(a, b) === 'sound' && flat(pron.get(a)) !== flat(pron.get(b))) odd.push(`${a} / ${b}`);
 ok(!odd.length, `no two lines with a different sound count for each other ${odd.slice(0, 6).join(', ')}`);
+
+// Every pair of the app's words that counts as the same sound, beside the sounds of a French dictionary (data/v2/heard.json)
+{ const H = new Map(J('heard').w.split(' ').reduce((A, x, i) => { if (i % 2) A.at(-1).push(x); else A.push([x]); return A; }, [])), by = {}; for (const [w, v] of Object.entries(P.w)) if (H.has(w)) (by[v[0].toLowerCase().replace(/[\s-]/g, '')] ||= []).push(w);
+  const slips = 'accompagne consigne enseigne gagne joue jouent ligne loue loup loups louent montagne souligne éloigne tous œufs eux'.split(' ');      // there the dictionary itself is wrong
+  const no = [], lost = []; let n = 0; for (const L of Object.values(by)) for (const a of L) for (const b of L) if (a < b) { const same = fit(a, b) !== '', real = H.get(a) === H.get(b); if (same) n++; if (same && !real && !slips.includes(a) && !slips.includes(b)) no.push(a + '/' + b); if (!same && real && P.w[a][1] !== P.w[b][1]) lost.push(a + '/' + b); }
+  ok(n > 1500 && !no.length, `${n} pairs count as the same sound, and a dictionary says so too ${no.slice(0, 12)}`); ok(!lost.length, `none that really sound the same is refused ${lost.slice(0, 12)}`); }
 
 // 3. Numbers by ear: every usual way to write them
 const dr = src('drills'), U = 'zéro un deux trois quatre cinq six sept huit neuf'.split(' '), MONTHS = 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split(' '), p2 = x => String(x).padStart(2, '0'), no = [];
@@ -47,7 +58,7 @@ ok(!W.some(x => W.some(y => y !== x && x.en === y.en && !swaps(x, y))), 'no two 
 
 // 5. On the page: a word that sounds the same counts, and the bar shows how this one is written
 const G = {}, twin = new Map(); for (const [k, v] of Object.entries(P.w)) (G[v.join('|')] ||= []).push(k);
-for (const X of Object.values(G)) for (const a of X) { const b = X.find(x => norm(x) !== norm(a)); if (b) twin.set(a, b); }
+for (const X of Object.values(G)) for (const a of X) { const b = X.find(x => norm(x) !== norm(a) && fit(x, a) === 'sound'); if (b) twin.set(a, b); }
 const p = await boot({ st: state(41, { settings: { teacher: 'w', theme: 'auto', rate: .9 } }), local: { 'tcf-french-hello': '1' } }), { $, W: win } = p; let seen = false;
 for (let k = 0; k < 40 && !seen; k++) {
   await p.go('#/today'); await p.go('#/dictation/words'); await p.wait(8); if (!$('#hb')) continue;

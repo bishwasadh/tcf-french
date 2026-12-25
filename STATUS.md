@@ -2,6 +2,100 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.93.0 (2026-12-25): every practice question can be skipped too
+- The quiet **"Skip"** of 5.91.0 is now on the practice pages as well: grammar, verbs, repair, join, word sets, themes, sentence building, the drills, sound pairs, typing, listening and reading step by step, first listening, long texts, long recordings, stories, scenes, asking, the first questions of the speaking and writing lessons, the French of the exam screen, and the single listening and reading questions.
+- What you skip gets no mark, goes to no list of mistakes and is not asked again in that round. The last page says how many ("3 skipped"). A single listening or reading question that was skipped does not come back while the page is open and others are left.
+- There is no such button in the mock test, and none in "Like in the exam". The short timed test keeps the one it had.
+- For new pages: put `SKIP` from `js/ui.js` under the question, call `onSkip(f)` after `render()`, and give `skipped` to `fin()`. It disappears by itself when the answer bar comes.
+- Test: `skip_practice.mjs` skips every question on one page of each kind.
+
+## v5.92.0 (2026-12-25): four small repairs for people with two devices
+- **A new device no longer resets speed, voice and look.** When a lesson was done there before signing in, its untouched standard settings won on every device. Now each setting is joined by itself (`joinSettings` in `js/store.js`): the one somebody chose last wins (`state.setAt`), and a chosen one always wins over a standard one that nobody touched.
+- **A word taken out of "My words" goes away on every device.** It leaves a note (`state.gone`), so another device can't bring it back. Saved again later, it stays. When it is not clear which came first, the word stays. A device with an older version can write the word back into the account; the newer one takes it out again until that device has its update.
+- The list of safety copies shows the date and the number of lessons on two lines, and the arrow beside "Safety copies" points down while the list is closed.
+- Tests: `sync.mjs` has both cases with made-up devices; `node tools/tests/fast/sync.mjs FOLDER` adds a device with a real older version. The real account was not touched.
+
+## v5.91.0 (2026-12-25): every question of a lesson can be skipped
+- The owner: "do not lock anything. I should be able to go forward or back." The steps of the course had it since 5.87.0, but inside a lesson a question still wanted an answer. Now every question of the beginner and everyday lessons has a quiet **"Skip"**: choosing, typing, putting words in order, and working out a word from its pieces.
+- What you skip is not marked, does not come back and goes to no list of mistakes. The last page says how many there were ("5 skipped"), also when the lesson was left halfway.
+- Tests: `skip.mjs` passes every question of all lessons; `update_real.py` and `stuck_real.py` try an update and a broken version in a real browser.
+
+## v5.90.0 (2026-12-25): progress syncs by itself
+- The owner: "I don't have to press sync every time." Signed in, the app now syncs without a button: a moment after a change (at most every 15 seconds while you work), when you leave the app, when you come back to it, when the internet is back, and every five minutes while it is open. "Sync now" is still there.
+- **A device with old progress can't write over newer progress any more.** Until now a change was sent without looking at what the account had. Now every sync reads the account first, joins both, and writes only when the account lacks something. Progress in the account that can't be read is never written over.
+- What comes from another device goes into the app only on a main page, never into an open lesson, a test or a text. The voice and the look chosen on the other device come with it.
+- The Profile page says it plainly: signed out means that the progress is only on this device, and that it takes one sign-in on each device.
+- Repaired: since 5.87.0 the big letters on the alphabet page were small, and lines that should stay under the header did not, because a height and the font of the titles had the same name in the styles. `course.mjs` finds this kind of clash now.
+- Test `sync.mjs`: made-up devices with a made-up account, one old, one offline, one in the middle of a lesson, a server that is down, an account that can't be read. The real account was not touched.
+
+## v5.89.0 (2026-12-25): own voices for the story, talks and long recordings
+- Our own clips now play in 493 of 500 listening questions (463 before), 47 of the 50 conversations and texts of the everyday lessons, 10 of 12 story chapters, 19 of 24 talks and 14 of 20 long recordings. What is left has a line that did not pass the check; it stays with the device voice as a whole, so a voice never changes in the middle.
+- About 200 more words and sentences of the everyday lessons, woman and man.
+- New check `tools/voices/sounds_check.py`: writes down the single sounds of every clip and shows where three or more in a row are missing or different. 27 single words were unclear or began with an extra sound; they are out (`exam-refuse.txt`) and are made again.
+- `exam_clips.py`: the recogniser's short forms (M., Dr, cm, km) count as right; the man hears a slowed copy of himself first, so he speaks calmly (from `calm.py`); "algorithme" and "Groulx" are written so that they are not read as English.
+- "Mock test 5", the exam word cards, themes, "Give your opinion" and the 960 words still use the device voice.
+
+## v5.88.0 (2026-12-25): the steps of the course look right again
+- 5.87.0 was live for about four minutes with a broken layout on every step of the course: the page and the new line had the same class name. Repaired, and `course.mjs` now looks for a page class that has a layout of its own.
+
+## v5.87.0 (2026-12-25): forward and back on every step of the course
+- The owner was stuck on the alphabet (step 6 of the first part): the page counted only the game "Find it", nothing said so, and there was no button to go on.
+- **Every step of the course now has a line under the header: "Step back", "Step 6 of 11", "Next step"**, from its first second, finished or not. Nothing is locked. A step you go past stays open and is not counted as done; the path then suggests the one after it, and going back makes it suggest the earlier one again (`state.skips`, also in backups and sync).
+- The alphabet page says what to do, has "Next step" at its end and after the game.
+- After a finished step, "Next" leads to the step behind it, not past the last one you ever did.
+- New test `course.mjs`: walks through all 138 steps, 12 kinds, with "Next step", and back through all of them.
+
+## v5.86.0 (2026-12-25): 32 reading questions as long as in the exam
+- The 224 reading questions had about 36 words at B1, but a B1 text of the exam has about 100. Between them and the 24 long texts there was nothing. Now there are **32 more, 4 at A2, 20 at B1 and 8 at B2**, with 50 to 135 words: letters, rules, ads, news and stories from life in Canada (a lease, a laundry room, winter driving, a carpool, a daycare). Every one has its English, the proof in the text and a reason for each answer; the right answer is the longest in 7 of 32. 73 forms added to the dictionary, so every word shows its meaning. Built by `tools/reading9.py`, which also checks the length.
+- **Works without a mouse and for weak eyes**: a new test (`a11y.mjs`) opens 134 pages and looks for fields without a name, buttons inside buttons, things that only a finger can reach, and colours that are too pale, light and dark. One thing found and repaired: the hidden words of a listening question open with the keyboard too.
+
+## v5.85.0 (2026-12-25): a short Profile page, and a checklist that fits the topic
+- **Profile is a short list now**: account, learning, sound, light or dark, speech checker, backup, keys. Each line says how it is set ("The woman speaks, speed 0.8×") and opens in place. Nothing was taken out. A device that can't use the speech checker shows no empty box any more. Test: `panes.mjs`.
+- **The self-check under a writing topic fits the topic**: "Bonjour Madame" and "Cordialement" for a landlord, "Salut" and "À bientôt" for a friend, no greeting for an ad, and whether it has to be tu or vous, with the reason. Checked against both examples of all 26 short messages (`write.mjs`). The ready phrases that fit stand first.
+
+## v5.84.0 (2026-12-25): the tips of the lessons can be heard
+- 57 tips of the beginner and everyday lessons name French words that could only be read ("The last consonant is usually silent: Paris"). Now these words stand under the tip with their meaning and their sound lines, and a tap says them, 91 in all, with the speed slider. Only words that both voices have recorded already.
+
+## v5.83.0 (2026-12-25): beginnings that fit every writing topic
+- The 82 writing topics stand in 17 groups now, and each group gives three **beginnings** that the learner finishes ("Je vous écris pour …", "D'après mon expérience, …") instead of whole sentences. Every beginning was held against every topic of its group: inviting one friend and inviting several people are two groups (tu, vous), a complaint has its own, and so have advice and thanks.
+- One English line in a simple example corrected ("Learning a language online").
+
+## v5.82.0 (2026-12-25): a safety copy of the progress, every day
+- **Safety copies.** Once a day, at the first start and before anything changes, the app puts a copy of the progress into a second box of the browser (IndexedDB), and keeps the last seven days with work in them. Settings, Backup, "Safety copies on this device" lists them; "Bring back" joins the old day with what is there now, so it only adds. Nothing leaves the device.
+- If the progress is gone or cannot be read, the first screen says so and offers the newest copy with one tap. What could not be read is put aside, never overwritten (before, a new empty progress took its place).
+- The app asks the browser to keep its data for good (`navigator.storage.persist`). Safari grants that to an app on the Home Screen. In Safari itself, on an iPhone or iPad, the settings say that the app belongs on the Home Screen, because Safari can clear what a website saved after 7 days without a visit.
+- The topics of writing task 3 are called themes, and "Fewer flights" has a plane.
+- Test: `copies.mjs`.
+
+## v5.81.0 (2026-12-25): 22 new writing topics, and a way out when the app cannot open
+- **22 new writing topics**, so 82 now (26, 26 and 30): the themes that candidates report for December 2026 and that the app did not have, for example a sports partner, renting through an agency, a day of cleaning, an older neighbour, a doctor on a screen, success without a diploma, paper newspapers, children and television, plastic, the climate, nuclear power. Written for this app, never copied: each with a plan, a simple example with its English and a richer one. They are in "Write it back" too.
+- **The topics stand in groups.** 82 topics are only 14 kinds of text (invite, book or ask, say there is a problem, tell what happened, nature and energy ...). Each group says what such a text needs and gives three sentences for it; on the page of a topic the plus puts one into the text (`js/topickinds.js`).
+- **When the app cannot open**, it no longer stays on "Opening your lessons": a plain line says that the progress is safe, and a button gets the newest version (or loads all files again when there is no newer one). A repair that is already published starts by itself. When only one page has a fault, that page says so and everything else works. Saved progress and the saved voices are never touched.
+- "What NCLC 5 means" promises nothing any more when all is ticked: it leads to a mock test.
+- "Write it back": a green tick only when most of the words are there.
+- After a text for task 3, more ways to give an opinion count ("pour ma part", "à mon sens", "d'après moi" ...).
+- 119 more words show their meaning when you tap them, so every French word of the writing topics and examples has one.
+- Tests: `stuck.mjs` (faults made on purpose), and more in `write.mjs`, `writeback.mjs`, `ownwords.mjs`, `cando.mjs`.
+
+## v5.80.0 (2026-12-25): what NCLC 5 means
+- **New page "What NCLC 5 means"** (`#/cando`, from the exam page, Progress and the search): 16 things a person can do at level 5 and 16 at level 7, four for each part of the exam, in plain words, each with a French sentence of that level, its English and the page to practise it. The learner can tick what already works; the ticks are no score and change nothing else. Beside each part stands the number the TCF Canada asks for. Written in our own words after the overview of the Canadian levels by the Centre for Canadian Language Benchmarks.
+- "Write it back" says when a sentence comes once more.
+- Tests: `cando.mjs`; `veteran.mjs` opens every page as a learner who has done everything, today or last week, and the home screen on each day of the week.
+
+## v5.79.0 (2026-12-25): every text stays, and texts to write back
+- **The app kept only your newest 60 texts and showed the last five of each task.** Now every text stays, and "My texts" (Library, and under your saved texts) shows all of them by month, each with its typical mistakes, a button to copy it and the way back to its topic. A browser gives an app about 5 MB; the progress needs less than 1, so a few thousand texts fit. If something does not fit, a line on every page says so, nothing is deleted, and the draft stays. (Texts beyond 60 that an older version already dropped cannot come back.)
+- Restoring a backup no longer drops the texts written on this device, and a backup also holds what you have only begun. Two devices keep the texts of both. The account takes 1 MB: above that the oldest texts stay on the device, and Settings says how many.
+- The results of short practice were cut at 300, which would have taken the green marks from talks and question sets. Now 2,000 stay, and of the older ones the last of each set.
+- **The home screen of the exam plan could not open any more after your first finished role-play** (since 5.51.0). Repaired. A new test looks for this kind of fault, a name used but not imported, in the whole app.
+- **Type what you hear:** "bon journée" counted as heard right for "bonne journée". Now both sound lines must agree, the English one and the Devanagari one. That separates about 40 pairs (don and donne, son and sonne, patron and patronne), and also de and deux, je and jeu, que and queue, and in Canada pâte and patte, fête and faite. 1,500 pairs that count as the same were compared with a French dictionary of sounds.
+- **New: "Write it back"** (`#/writeback`), 60 short texts. You read four to eight sentences with their English, then only the English stays and you write the French. The example is shown beside yours, with the words that differ marked. Nothing is called wrong, because there are other right ways; only sure mistakes are named. Sentences that were far off come once more. On Tuesday and Thursday it stands in the plan in the place of "Better sentences", so the day gets no longer.
+- One question in "Better sentences" ticked off the text of the day. It no longer does.
+- "Les magasins ferment" is written with the sound of the verb now.
+- Tests: `mytexts.mjs`, `writeback.mjs`, `names.mjs`, and more pairs in `fair.mjs`.
+
+## v5.78.0 (2026-12-25): the longer sound wins
+Vowel chart and tricky-letters drill: the list of clips passed over (`SKIP` in `js/charts.js`) follows the new single sounds of 5.77.0. The woman's ou, i and u and the man's o, J and é are the long clips; seven of the woman's clips are no longer than the real person, so the real person says those.
+
 ## v5.77.0 (2026-12-25): the single sounds, checked sound by sound
 - New check, `heard()` in `tools/voices/clearer.py`: it writes down the single sounds of a clip without guessing the word. With it every single sound was checked again. It found clips that other checks had passed: the man's short "ou" was o, his "o" was empty, the woman's "hein" ended in m, both long "ku" were ki and ke. All of them are replaced or out.
 - New long sounds: woman ou, i, u, o, on, è, oi, ache, erre; man o, on, hein, è, gé, ji, erre. Every `~~` clip now gives the right sound in this check. Lesson 1: the woman's "an" is said by the man until she has a clear one.

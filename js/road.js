@@ -2,9 +2,9 @@
 // A lesson is a stop; the sentences, scenes and texts that use it are the stops right after it (their "after" in the data).
 // Home shows circles for the parts, one big post for the next stop, and what follows. After the beginner course the stops are
 // today's plan. The city (Progress, and after a lesson) has one window for every word of the course, lit when it was learned.
-import { state, today, dayRec } from './store.js';
+import { state, today, dayRec, save } from './store.js';
 import { C } from './content.js';
-import { $, esc, render } from './ui.js';
+import { $, esc, render, setCourse } from './ui.js';
 import { icon } from './icons.js';
 import { stopPicture, stopSpec, deckPicture } from './art.js';
 import { art, stopPic, mark, ring } from './social.js';
@@ -41,8 +41,9 @@ export function allStops() {
   return out;
 }
 // The next stop is the first one after the last finished one. It is only a suggestion: every stop opens at any time. Older stops that were skipped don't pull you back.
+const skipKey = s => s.kind + '-' + s.id, skipped = s => !!state.skips?.[skipKey(s)];
 export function nextStop(all = allStops()) {
-  const last = all.reduce((a, s, i) => (s.done ? i : a), -1);
+  const last = all.reduce((a, s, i) => (s.done || skipped(s) ? i : a), -1);
   return all.slice(last + 1).find(s => !s.done) || all.find(s => !s.done) || null;
 }
 let waiting = () => 0, waitingWords = () => [];          // how many word cards wait today, and which (app.js knows)
@@ -69,7 +70,7 @@ export function lights() {
 
 // ---------- After a lesson, scene or text: what was won, and where the path goes ----------
 export function finishHtml(newWords = 0) {
-  const all = allStops(), n = stopsToday(all), s = stage() === 0 && ahead(all).cur; const full = n === DAY;
+  const all = allStops(), n = stopsToday(all), A = stage() === 0 && ahead(all), i = placeOf(location.hash, all), after = i >= 0 && all.slice(i + 1).find(x => !x.done), s = A && (after && A.cur === A.at ? after : A.cur); const full = n === DAY;
   const go = s ? `<a class="btn wide ${full ? '' : 'primary startbtn'}" href="${s.href}">${full ? 'One more: ' : 'Next: '}${esc(s.title)}</a>` : '';
   const home = `<a class="btn wide ${full || !s ? 'primary startbtn' : ''}" href="#/today">Back to your path</a>`;
   return `${newWords ? cityHtml({ fresh: newWords }) : ''}<p class="won">${newWords ? `<span class="lit"><i></i>${newWords} new lights in your city</span>` : ''}<span>${full ? `That was stop ${DAY} of ${DAY}. Your day is complete.` : n < DAY ? `Stop ${n} of ${DAY} today` : `${n} stops today`}</span></p><div class="ends">${full ? home + go : go + home}</div>`;
@@ -157,3 +158,26 @@ export function screenWholeRoad() {
     <section class="line-map"><h3>The exam</h3><ol><li class="${st > 1 ? 'ok' : st === 1 ? 'nx' : ''}"><a href="#/road">${art('city', 'blue', mark(st > 1))}<span class="grow">First real practice</span></a></li><li class="${st > 1 ? 'nx' : ''}"><a href="#/road">${art('exam', 'sand')}<span class="grow">Full training and mock tests</span></a></li></ol></section>`, { back: '#/today', tab: 'today' });
   if (all.some(s => s.done)) document.querySelector('.line-map .nx')?.scrollIntoView({ block: 'center' });
 }
+
+// ---------- Forward and back, on every step of the course ----------
+// Owner, 2026-12-25: "do not lock anything. I should be able to go forward or back, based on what I like." So the line under the header is there from the
+// first second of a step, not only after its end. A step you go past stays open and is not counted as done; the path then suggests the one after it.
+// Going back takes that note away again, so the path suggests the step you went back to.
+const DAILY = ['#/words', '#/tricky'];
+const placeOf = (hash, all) => all.findIndex(s => hash === s.href || hash.startsWith(s.href + '/'));
+function courseBar(hash) {
+  if (!C.v2?.zero || stage() !== 0) return '';
+  const all = allStops(), i = placeOf(hash, all), daily = DAILY.includes(hash); if (i < 0 && !daily) return '';
+  const u = i < 0 ? [] : all.filter(s => s.unit === all[i].unit);
+  return `<button data-course="${i > 0 ? 'back' : 'path'}" aria-label="${i > 0 ? `Back to the step before: ${esc(all[i - 1].title)}` : 'Back to your path'}"><b aria-hidden="true">‹</b>${i > 0 ? 'Step back' : 'Your path'}</button>
+    <span>${daily ? 'Every day' : `Step ${u.indexOf(all[i]) + 1} of ${u.length}`}</span>${i === all.length - 1 ? '<i></i>' : `<button data-course="on" aria-label="${daily ? 'On to the next step' : `On to the next step: ${esc(all[i + 1].title)}`}">Next step<b aria-hidden="true">›</b></button>`}`;
+}
+setCourse(courseBar);
+document.addEventListener('click', e => {
+  const b = e.target.closest?.('[data-course]'); if (!b) return; e.preventDefault(); stop();
+  const all = allStops(), i = placeOf(location.hash, all), s = all[i], way = b.dataset.course; state.skips ||= {};
+  if (way === 'path') { location.hash = '#/today'; return; }
+  if (way === 'back') { const t = all[i - 1]; delete state.skips[skipKey(t)]; if (s) delete state.skips[skipKey(s)]; save(); location.hash = t.href; return; }
+  if (!s) { location.hash = (nextStop(all) || { href: '#/today' }).href; return; }
+  if (!s.done) state.skips[skipKey(s)] = { date: today() }; save(); location.hash = all[i + 1].href;
+});

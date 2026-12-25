@@ -323,14 +323,14 @@ export async function wireSimple() {
   const box = $('[data-simple]'); if (!box) return;
   try { simple ||= (await (await fetch('data/v2/writing-simple.json')).json()).texts; } catch { }
   const x = simple?.[box.dataset.simple]; if (!x) { (box.closest('details') || box).remove(); return; }
-  box.innerHTML = `<div class="mtext">${x.fr.map((p, i) => `<p class="tapfr" lang="fr">${esc(p)}</p>${x.en[i] === p ? '' : `<p class="small muted en">${esc(x.en[i])}</p>`}`).join('')}</div><button class="ghost" aria-pressed="false">Show English</button>`;
+  box.innerHTML = `<div class="mtext">${x.fr.map((p, i) => `<p class="tapfr" lang="fr">${esc(p)}</p>${x.en[i] === p ? '' : `<p class="small muted en">${esc(x.en[i])}</p>`}`).join('')}</div><button class="ghost" aria-pressed="false">Show English</button>${location.hash.startsWith('#/mock') ? '' : `<a class="fb-more wbto" href="#/writeback/${box.dataset.simple}">Write it back from the English</a>`}`;
   const b = box.querySelector('button'); b.onclick = () => { const off = box.classList.toggle('noen'); b.textContent = off ? 'Show English' : 'Hide English'; b.setAttribute('aria-pressed', !off); };
 }
-export function writingHelpHtml(taskId) {
-  const T = (C.v2['writing-templates']?.templates || []).filter(t => t.task === taskId);
+export function writingHelpHtml(taskId, best) {      // best: the title of the phrases that fit this topic, they come first
+  const T = (C.v2['writing-templates']?.templates || []).filter(t => t.task === taskId).sort((a, b) => (b.title === best) - (a.title === best));
   return `<div class="note" id="tuvous" hidden></div><div class="note" id="owncopy" hidden></div>
     <div id="ltOut" style="margin-top:10px"></div>
-    ${T.length ? `<div class="card" style="margin-top:10px"><b>Templates & useful phrases</b>${T.map(t => `<details style="margin-top:8px"><summary>${esc(t.title)}</summary>
+    ${T.length ? `<div class="card" style="margin-top:10px"><b>Templates & useful phrases</b>${T.map(t => `<details style="margin-top:8px"><summary>${esc(t.title)}${t.title === best ? '<span class="small muted"> fits this topic</span>' : ''}</summary>
       <ol class="small">${t.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
       <ul class="list">${t.phrases.map(([f, e]) => `<li class="spread"><span><span lang="fr" class="tapfr">${esc(f)}</span><div class="small muted">${esc(e)}</div></span><button class="ghost" data-ins="${esc(f)}" aria-label="Insert">＋</button></li>`).join('')}</ul>
       ${t.model ? `<details><summary class="small">Model text</summary><p lang="fr" class="tapfr small" style="white-space:pre-wrap">${esc(t.model)}</p></details>` : ''}</details>`).join('')}</div>` : ''}`;

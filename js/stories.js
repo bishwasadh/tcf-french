@@ -3,7 +3,7 @@
 import { state, save, today, dayRec, bump } from './store.js';
 import { C } from './content.js';
 import { stop, preloadLines } from './speech.js';
-import { $, esc, render, onLeave, shuffle } from './ui.js';
+import { $, esc, render, onLeave, shuffle, SKIP, onSkip } from './ui.js';
 import { speedHtml } from './say.js';
 import { ding, hush } from './ding.js';
 import { playAll, playOne, marker, middleDone, middleLessons } from './middle.js';
@@ -37,21 +37,22 @@ export function screenStories(id) {
       <div class="row"><button id="play">🔊 Listen to it all</button><button id="en">${en ? 'Hide' : 'Show'} English</button><button id="hd">${hide ? 'Show the text' : 'Hide the text'}</button></div>
       <button class="primary wide startbtn" id="nx">Next</button>`, opt);
     const mark = marker(); $('#play').onclick = () => { stop(); playAll(c, mark); };
-    $('#en').onclick = () => { stop(); en = !en; hide = false; read(); }; $('#hd').onclick = () => { stop(); hide = !hide; read(); }; $('#nx').onclick = () => { stop(); ask(0, 0); };
+    $('#en').onclick = () => { stop(); en = !en; hide = false; read(); }; $('#hd').onclick = () => { stop(); hide = !hide; read(); }; $('#nx').onclick = () => { stop(); skipped = 0; ask(0, 0); };
     document.querySelectorAll('#view [data-l]').forEach(b => { b.onclick = () => { stop(); playOne(c, +b.dataset.l, mark); }; b.onkeydown = e => { if (e.key === 'Enter') b.click(); }; });
   };
+  let skipped = 0;
   const ask = (k, right) => {
     const q = c.quiz[k]; if (!q) return end(right); const ch = shuffle(q.ch);
-    render(name, `<p class="small muted">Question ${k + 1} of ${c.quiz.length}</p><h2 class="zq">${esc(q.q)}</h2><div class="choices">${ch.map((x, j) => `<button class="choice" data-c="${j}">${esc(x)}</button>`).join('')}</div><button class="wide btn2" id="bk">Read it again</button>`, opt);
+    render(name, `<p class="small muted">Question ${k + 1} of ${c.quiz.length}</p><h2 class="zq">${esc(q.q)}</h2><div class="choices">${ch.map((x, j) => `<button class="choice" data-c="${j}">${esc(x)}</button>`).join('')}</div><button class="wide btn2" id="bk">Read it again</button>${SKIP}`, opt); onSkip(() => { skipped++; ask(k + 1, right); });
     $('#bk').onclick = read;
     document.querySelectorAll('#view [data-c]').forEach(b => b.onclick = () => {
       const ok = ch[+b.dataset.c] === q.ch[0]; ding(ok); document.querySelectorAll('#view [data-c]').forEach((x, j) => { x.disabled = true; if (ch[j] === q.ch[0]) x.classList.add('right'); else if (x === b) x.classList.add('wrong'); });
-      $('#bk').outerHTML = `<button class="primary wide startbtn" id="nx">${ok ? 'Correct, next' : 'Next'}</button>`; $('#nx').onclick = () => ask(k + 1, right + (ok ? 1 : 0));
+      $('#skq').remove(); $('#bk').outerHTML = `<button class="primary wide startbtn" id="nx">${ok ? 'Correct, next' : 'Next'}</button>`; $('#nx').onclick = () => ask(k + 1, right + (ok ? 1 : 0));
     });
   };
   const end = right => {
     hush(); state.zero[c.id] = { date: today(), right, of: c.quiz.length }; dayRec(); bump('story'); save(); const n = L[no];
-    render(name, `${fin({ stop: { kind: 'story', id: c.id }, right, of: c.quiz.length, title: n ? `Chapter ${no} of ${L.length} done` : 'You read a whole story in French', text: `${right} of ${c.quiz.length} questions right.` })}
+    render(name, `${fin({ stop: { kind: 'story', id: c.id }, right, of: c.quiz.length, skipped, title: n ? `Chapter ${no} of ${L.length} done` : 'You read a whole story in French', text: `${right} of ${c.quiz.length} questions right.` })}
       <div class="ends"><a class="btn wide primary startbtn" href="#/today">Back to your path</a>${n ? `<a class="btn wide" href="#/story/${n.id}">Next chapter: <span lang="fr">${esc(n.title)}</span></a>` : ''}</div>`, opt);
   };
   read();

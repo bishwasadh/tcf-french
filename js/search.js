@@ -3,7 +3,7 @@
 // The word list (data/v2/dict.json, made by tools/build_dict.py) is loaded the first time it is needed, so the app still opens fast.
 import { pageThumb, stopThumb, wordArt, wordThumb, wordPicture } from './art.js';
 import { stopPic } from './social.js';
-import { state, save, today } from './store.js';
+import { state, save, keepWord } from './store.js';
 import { C } from './content.js';
 import { speak, stop } from './speech.js';
 import { $, esc, render, toast, onLeave } from './ui.js';
@@ -51,6 +51,9 @@ const PAGES = [
   ['Listening, step by step', 'slow normal once only ladder exam tcf audio easy listening practice sunne सुन्ने परीक्षा', '#/ladder', '🎧', 'listening'],
   ['The French of the exam', 'instructions consignes screen buttons suivant valider question words examiner writing task what do they ask understand exam tcf nirdeshan निर्देशन परीक्षा', '#/examfr', '📝', 'reading'],
   ['Better sentences', 'join sentences linking words connectors connecteurs mots de liaison longer complex rephrase paraphrase own words reformuler task 3 synonyms copy writing jodne जोड्ने वाक्य लेख्ने परीक्षा', '#/join', '🔗', 'writing'],
+  ['What NCLC 5 means', 'level levels clb nclc 5 7 b1 b2 can do goal what do i need to know tick list checklist स्तर लक्ष्य परीक्षा', '#/cando', '🎯', 'mock'],
+  ['My texts', 'my saved writing old texts all history mero lekh मेरो लेख', '#/mytexts', '✉️', 'writing'],
+  ['Write it back', 'translate translation back into french reverse english to french rewrite again sentences text writing practice anubad अनुवाद लेख्ने परीक्षा', '#/writeback', '✍️', 'writing'],
   ['Typical mistakes', 'common errors repair correct fix sentence grammar writing je suis ans avoir être faux amis english speakers galti गल्ती सच्याउने लेख्ने परीक्षा', '#/repair', '✏️', 'writing'],
   ['The first listening questions', 'first questions exam tcf picture image four sentences spoken answers a b c d only hear listening easy handbook sunne सुन्ने परीक्षा चित्र', '#/firstear', '🎧', 'listening'],
   ['First listening questions, like in the exam', 'ten questions each plays once picture spoken answers round test listening', '#/firstear/exam', '🎧', 'listening'],
@@ -283,6 +286,6 @@ export async function screenWord(fr) {
     <p class="small muted">${w.wik ? 'Meaning from <a href="https://en.wiktionary.org/wiki/' + encodeURIComponent(w.fr) + '#French" target="_blank" rel="noopener">Wiktionary</a> (CC BY-SA 4.0).' + (w.ne ? ' The Nepali was written by AI. No person has checked it yet.' : '') : `The ${w.src ? 'meanings were' : 'Nepali was'} written by AI. No person has checked ${w.src ? 'them' : 'it'} yet.`}</p>`, { back });
   $('#hear').onclick = () => say(w.fr); $('#slow').onclick = () => say(w.fr, .55); if (rec) $('#real').onclick = () => { stop(); playRecording(rec, () => say(w.fr)); };
   $('#view').querySelectorAll('[data-hear]').forEach(b => b.onclick = () => say(b.dataset.hear)); wireWords($('#view'));
-  $('#sv').onclick = e => { state.myWords[id] = { id, fr: w.fr, form: w.fr, en: w.en + (w.ne ? ` · ${w.ne}` : ''), ex: S[0]?.fr || '', date: today() }; save(); toast('Added to your word cards ✓'); e.target.disabled = true; e.target.textContent = '✓ In your word cards'; };
+  $('#sv').onclick = e => { keepWord({ id, fr: w.fr, form: w.fr, en: w.en + (w.ne ? ` · ${w.ne}` : ''), ex: S[0]?.fr || '' }); save(); toast('Added to your word cards ✓'); e.target.disabled = true; e.target.textContent = '✓ In your word cards'; };
   onLeave(stop);
 }

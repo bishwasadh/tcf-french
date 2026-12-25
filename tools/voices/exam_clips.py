@@ -19,21 +19,24 @@ if A.do == 'pack':
     import hashlib, imageio_ffmpeg; FF = imageio_ffmpeg.get_ffmpeg_exe(); d = 'data/voice/exam/'; os.makedirs(os.path.join(R, d), exist_ok=True)
     old = os.path.join(R, 'data/v2/exam-voices.json'); have = json.load(open(old, encoding='utf-8'))['clips'] if os.path.exists(old) else {}
     rep = {}; [rep.update(json.load(open(f, encoding='utf-8'))) for f in glob.glob(os.path.join(A.work, 'exam-report-*.json'))]
-    clips = {k: n for k, n in have.items() if k in LINES}
+    clips = {k: n for k, n in have.items() if k in LINES and n not in open(os.path.join(H, 'exam-refuse.txt')).read()}
     CAP = {'A1': 14.5, 'A2': 15.5, 'B1': 16.5}; cap = {}                        # letters a second: the first questions of the exam are spoken slowly, and the man's voice tends to rush
     for x in items():
         for v, l in zip(cast(x), x['lines']): cap[key(v, l[1])] = min(cap.get(key(v, l[1]), 99), CAP.get(x['lvl'], 17.5))
     good = set(open(os.path.join(H, 'exam-accept.txt')).read().split())            # the recogniser wrote the same words another way (3,50 $), looked at by hand
+    refuse = set(open(os.path.join(H, 'exam-refuse.txt')).read().split())            # clips with a swallowed or wrong sound (sounds_check.py): never again, and the next take takes their place
     def fine(k):
         r = rep.get(k); return r and (r['ok'] or k in good or r['s'] >= .97 and r['lost'] <= 2 and r['gap'] <= 1 and r['rate'] > 18)      # right words, only too fast: slowed down below
     for k, (v, t) in LINES.items():
         if fine(k):
             a, sr = sf.read(os.path.join(A.work, k + '.wav')); f = max(.72, min(1, cap[k] / rep[k]['rate']))
             if f < .97 and len(t) >= 12: a = slower(a, sr, f, FF)
-            b = finish(a, sr, v, FF); n = hashlib.md5(b).hexdigest()[:10] + '.mp3'; clips[k] = n; open(os.path.join(R, d, n), 'wb').write(b)
+            b = finish(a, sr, v, FF); n = hashlib.md5(b).hexdigest()[:10] + '.mp3'
+            if n in refuse: continue
+            clips[k] = n; open(os.path.join(R, d, n), 'wb').write(b)
     for f in set(os.listdir(os.path.join(R, d))) - set(clips.values()): os.remove(os.path.join(R, d, f))   # only this tool writes here
     its = {x['id']: [clips.get(key(v, l[1])) for v, l in zip(cast(x), x['lines'])] for x in items()}
-    its = {i: c for i, c in its.items() if all(c)}                              # one missing line = the whole talk stays with the device voice, so the voices never change in the middle
+    its = {i: c for i, c in its.items() if all(c) and not re.search(r'-[wm]$', i)}                              # one missing line = the whole talk stays with the device voice, so the voices never change in the middle
     json.dump({'dir': d, 'clips': clips, 'items': its}, open(old, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     bad = [(k, LINES[k], rep.get(k)) for k in LINES if k not in clips]; print(len(clips), 'clips,', len(bad), 'missing'); [print(b) for b in bad]; sys.exit()
 
@@ -50,6 +53,7 @@ def hear(a):
     s = rec.create_stream(); s.accept_waveform(16000, x); rec.decode_stream(s); return s.result.text.strip()
 def norm(s):
     s = s.lower().replace('’', "'").replace('œ', 'oe'); s = re.sub(r'(\d+)\s*h\s*(\d+)', r'\1 heures \2', s); s = re.sub(r'(\d+)\s*h\b', r'\1 heures', s); s = re.sub(r'(\d)[ \u202f\xa0](\d{3})\b', r'\1\2', s).replace('%', ' pour cent ').replace('$', ' dollars ')
+    for x, y in ((r'\bm\.', 'monsieur'), (r'\bmme\b\.?', 'madame'), (r'\bdr\b\.?', 'docteur'), (r'(?<=\d) ?cm\b', ' centimetres'), (r'(?<=\d) ?km\b', ' kilometres')): s = re.sub(x, y, s)      # the recogniser shortens these words
     s = re.sub(r'\b1er\b', 'premier', s); s = re.sub(r'(\d+),(\d+)', r'\1 virgule \2', s); s = re.sub(r'\d+', lambda m: ' ' + num2words(int(m[0]), lang='fr') + ' ', s)
     s = ''.join(c for c in unicodedata.normalize('NFD', s) if not unicodedata.combining(c)); return re.findall(r'[a-z]+', s)
 def same(h, t):
@@ -60,6 +64,7 @@ def trim(a):
     f = SR // 100; e = 20 * np.log10(np.sqrt((a[:len(a) // f * f].reshape(-1, f) ** 2).mean(1) + 1e-12)); on = np.where(e > e.max() - 40)[0]
     gap = int(np.diff(on).max()) / 100 if len(on) > 1 else 9; tail = (len(e) - 1 - on[-1]) / 100
     a = a[max(0, (on[0] - 4) * f):(on[-1] + 10) * f].copy(); k = SR // 200; a[:k] *= np.linspace(0, 1, k); a[-6 * k:] *= np.linspace(1, 0, 6 * k); return a, gap, tail
+SAY = lambda t: t.replace('lgorithme', 'lgoritme').replace('Lionel-Groulx', 'Lionel-Grou')            # words it reads as English
 def say(v, t, seed):
     torch.manual_seed(seed); r = os.path.join(H, 'ref', v); pr = r + '.wav'
     if v == 'm':                                                                          # he rushes: a slowed copy of him as the prompt makes him speak calmly (tested in calm.py), nothing is stretched
@@ -71,7 +76,7 @@ for take in range(A.first, A.first + A.takes):
     for k in KEYS:
         if rep.get(k, {}).get('ok') and (take > A.first + 1 or rep[k]['s'] >= .985): continue     # a second take when the first was only good
         if time.time() - t0 > A.minutes * 60: sys.exit(print('time is up'))
-        v, t = LINES[k]; raw = say(v, t.replace('« ', '').replace(' »', '').replace('«', '').replace('»', ''), take * 1000 + 7); a, gap, tail = trim(raw); h = hear(a); s, lost = same(h, t); sec = len(a) / SR
+        v, t = LINES[k]; raw = say(v, SAY(t).replace('« ', '').replace(' »', '').replace('«', '').replace('»', ''), take * 1000 + 7); a, gap, tail = trim(raw); h = hear(a); s, lost = same(h, t); sec = len(a) / SR
         rate = len(re.sub(r'[^\w]', '', t)) / sec                                            # letters a second: natural speech is about 9 to 18
         ok = s >= .93 and lost <= 3 and gap <= 1.0 and (7 <= rate <= 19 or len(t) < 25 and 4 <= rate <= 20); r = {'ok': bool(ok), 's': round(s, 3), 'lost': lost, 'gap': gap, 'tail': tail, 'rate': round(rate, 1), 'sec': round(sec, 2), 'heard': h, 'take': take}
         if k not in rep or (r['ok'], r['s'] - max(0, gap - .6) * .1) > (rep[k]['ok'], rep[k]['s'] - max(0, rep[k]['gap'] - .6) * .1): rep[k] = r; sf.write(os.path.join(A.work, k + '.wav'), a, SR)
