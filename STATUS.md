@@ -1,5 +1,10 @@
 # TCF French — status (Dec 21, 2026)
 
+## v5.16.1 (2026-12-25): a short Library, small repairs
+- Library: one line for each part (`shelf()` in `screenPractice`, `js/app.js`). A tap opens it, one at a time; the open one is kept in sessionStorage `tcf-french-shelf`. New pages go in one of the lists in `R`. The page went from about 4,000 px to about 900 px for a finished learner.
+- The answer bar in full-screen lessons sits at the bottom edge on iPhones (`body.focus .fbar`).
+- Road: shorter plan labels (", extra time"), no still stars behind the words at the top.
+
 ## v5.16.0 (2026-12-25): the sound speed slider is everywhere
 Asked for by the owner: "there has to be the sound speed slider. Everywhere where the sound is."
 - One slider, always visible, on every screen that plays French (`speedHtml()` in `js/say.js`). The round part shows the speed; Slow and Fast move it one step; the small line is the normal speed. "Voice" next to it opens woman / man. When an answer is said out loud on a screen without a slider, the answer bar has one (`barSpeed()`).

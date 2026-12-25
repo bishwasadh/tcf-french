@@ -33,7 +33,7 @@ import { turnPage } from './motion.js';
 import { stage, fromZero, zeroLessons, zeroDone, nextZero, a1Done, NEED, practicePool } from './path.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.16.0';
+const VERSION = '5.16.1';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -133,7 +133,7 @@ function streak() {
 }
 function updateStreak() { const n = streak(); $('#streak').textContent = n ? `🔥 ${n}` : ''; $('#streak').title = n ? `${n} days in a row` : ''; }
 
-const meta = b => `${b.min} min${b.target ? `, ${Math.min(b.have, b.target)} of ${b.target} ${b.unit}` : b.id === 'words' ? `, ${wordQueueSize()} waiting` : ''}${b.weak ? ', extra time for your weakest skill' : ''}${b.catchUp ? ', with a little catch-up' : ''}`;
+const meta = b => `${b.min} min${b.target ? `, ${Math.min(b.have, b.target)} of ${b.target} ${b.unit}` : b.id === 'words' ? `, ${wordQueueSize()} waiting` : ''}${b.weak || b.catchUp ? ', extra time' : ''}`;
 function screenToday() {
   if (markBlocks()) save();
   const cp = V2.checkpoint(), st = stage(); let plan = [];
@@ -288,20 +288,40 @@ function screenPractice() {
   const group = (t, h) => (h ? `<section class="group"><h3>${t}</h3><ul class="rows">${h}</ul></section>` : '');
   const openOf = k => items[k].filter(x => x.open).map(x => x.html).join('');
   const later = Object.values(items).flat().filter(x => !x.open); const no = id => zeroLessons().findIndex(l => l.id === id) + 1;
-  const test = row('#/quicktest', '🎯', 'Short timed test', lastOf('test') || '12 questions in 15 minutes', 'mock') + row('#/mock', '📝', 'Full mock test', 'Real TCF Canada times, result as NCLC level', 'mock') + row('#/timed', '⏱', 'Timed writing and speaking', 'One task with the clock', 'writing') + row('#/exam', '💡', 'The exam in plain words', 'What happens, what to bring, the score you need', 'extra');
-  const charts = row('#/zero', '📍', 'The whole road', 'Every lesson, scene and game, in order', 'grammar') + (st > 0 && middleLessons().length ? row('#/middle', '🏙️', 'Everyday lessons', `${middleDone()} of ${middleLessons().length} done`, 'grammar') : '') + (st > 0 && chapters().length ? row('#/story', '📕', 'Stories', chaptersDone() ? `${chaptersDone()} of ${chapters().length} chapters done` : 'A story in short chapters, to read and hear', 'reading') : '') + row('#/charts', '🔤', 'Charts to tap and hear', 'Alphabet, vowels, small grammar tables', 'reading') + row('#/tricky', '🔁', 'Tricky letters', 'G and J, H, R, U, Q. Two minutes', 'speaking') + row('#/dictionary', '🔎', 'Dictionary', 'French, English and Nepali', 'words') + row('#/words', '🃏', 'Review my words', `${wordQueueSize()} waiting`, 'words');
-  const words = row('#/missed', '🔁', 'Words you miss', miss ? `${miss} to practise` : missedOpen().length ? 'Done for today' : 'Words you get wrong come here', 'words') + row('#/wordlist', '🃏', 'All words', `${C.words.length} words`, 'words');
-  const exam = group('Exam skills', row('#/listening', '🎧', 'Listening', `${doneL} of ${C.listening.length} done`, 'listening') + row('#/reading', '📖', 'Reading', `${doneR} of ${C.reading.length} done`, 'reading') + row('#/talk', '💬', 'Ask and get answers', talksDone() ? `${talksDone()} of ${talkCount()} talks done` : 'You ask, the app answers. Like speaking task 2', 'speaking') + row('#/questions', '🗣️', 'Speaking questions', 'Record your answer, tasks 1, 2 and 3', 'speaking') + row('#/writing', '✍️', 'Writing', 'Tasks 1, 2 and 3 with word counter', 'writing') + row('#/mistakes', '📒', 'Mistake notebook', `${Object.values(state.mistakes).filter(m => !m.fixed).length} to fix`, 'writing'))
-    + group('More practice', row('#/grammar', '📐', 'Grammar lessons', C.v2.grammar ? `${n('grammar')} of ${C.v2.grammar.lessons.length} done` : 'Coming soon', 'grammar') + row('#/drills', '🎯', 'Drills', 'Gender, verbs, numbers, linking words', 'grammar') + row('#/speaking', '💬', 'Speaking phrases', 'Useful sentences for the exam', 'speaking') + row('#/record', '🎙️', 'Weekly recording', 'A longer talk, once a week', 'speaking') + row('#/real', '📻', 'Real French', 'Free radio, TV, podcasts and practice sites', 'extra'));
+  const mid = st > 0;
+  const R = {
+    road: row('#/zero', '📍', 'The whole road', 'Every lesson, scene and game, in order', 'grammar') + (mid && middleLessons().length ? row('#/middle', '🏙️', 'Everyday lessons', `${middleDone()} of ${middleLessons().length} done`, 'grammar') : ''),
+    story: mid && chapters().length ? row('#/story', '📕', 'Stories', chaptersDone() ? `${chaptersDone()} of ${chapters().length} chapters done` : 'A story in short chapters, to read and hear', 'reading') : '',
+    look: row('#/dictionary', '🔎', 'Dictionary', 'French, English and Nepali', 'words') + row('#/charts', '🔤', 'Charts to tap and hear', 'Alphabet, vowels, small grammar tables', 'reading') + row('#/tricky', '🔁', 'Tricky letters', 'G and J, H, R, U, Q. Two minutes', 'speaking'),
+    words: row('#/words', '🃏', 'Review my words', `${wordQueueSize()} waiting`, 'words') + row('#/missed', '🔁', 'Words you miss', miss ? `${miss} to practise` : missedOpen().length ? 'Done for today' : 'Words you get wrong come here', 'words') + row('#/wordlist', '📒', 'All words', `${C.words.length} words`, 'words'),
+    grammar: row('#/grammar', '📐', 'Grammar lessons', C.v2.grammar ? `${n('grammar')} of ${C.v2.grammar.lessons.length} done` : 'Coming soon', 'grammar') + row('#/drills', '🎯', 'Drills', 'Gender, verbs, numbers, linking words', 'grammar'),
+    listen: row('#/listening', '🎧', 'Listening questions', `${doneL} of ${C.listening.length} done`, 'listening'),
+    read: row('#/reading', '📖', 'Reading questions', `${doneR} of ${C.reading.length} done`, 'reading'),
+    write: row('#/writing', '✍️', 'Exam writing', 'Tasks 1, 2 and 3 with word counter', 'writing') + row('#/mistakes', '📒', 'Mistake notebook', `${Object.values(state.mistakes).filter(m => !m.fixed).length} to fix`, 'writing'),
+    speak: row('#/talk', '💬', 'Ask and get answers', talksDone() ? `${talksDone()} of ${talkCount()} talks done` : 'You ask, the app answers. Like speaking task 2', 'speaking') + row('#/questions', '🗣️', 'Speaking questions', 'Record your answer, tasks 1, 2 and 3', 'speaking') + row('#/speaking', '💬', 'Speaking phrases', 'Useful sentences for the exam', 'speaking') + row('#/record', '🎙️', 'Weekly recording', 'A longer talk, once a week', 'speaking'),
+    real: row('#/real', '📻', 'Real French', 'Free radio, TV, podcasts and practice sites', 'extra'),
+    test: row('#/quicktest', '🎯', 'Short timed test', lastOf('test') || '12 questions in 15 minutes', 'mock') + row('#/mock', '📝', 'Full mock test', 'Real TCF Canada times, result as NCLC level', 'mock') + row('#/timed', '⏱', 'Timed writing and speaking', 'One task with the clock', 'mock') + row('#/exam', '💡', 'The exam in plain words', 'What happens, what to bring, the score you need', 'extra'),
+  };
+  // One line for each part; a tap opens it, and only one is open at a time. The open one is remembered until the app closes.
+  let was = ''; try { was = sessionStorage.getItem('tcf-french-shelf') || ''; } catch { }
+  const shelf = (id, ico, name, sub, k, h) => (h ? `<details class="shelf" name="shelf" data-shelf="${id}" data-k="${k}" ${was === id ? 'open' : ''}><summary><span class="ico">${ico}</span><span class="grow">${name}<span class="sub">${sub}</span></span></summary><ul class="rows">${h}</ul></details>` : '');
   // The next step: words you missed, or today's short practice, or the first lesson.
   const t = dailyTool(); const first = !t && nextZero();
   const now = miss >= 3 ? ['Words you miss', `${miss} words you got wrong are waiting. It takes a few minutes.`, '#/missed', 'Practise them'] : t ? [t.name, t.sub + '. About 5 minutes.', '#/' + t.id, 'Start'] : first ? ['Start with your first lesson', 'Practice opens after it, one part at a time.', '#/zero/' + first.id, 'Start the lesson'] : null;
-  const mine = group('Listen', openOf('listen')) + group('Write', openOf('write')) + group('Speak, if you want to', openOf('speak'));
   render('Library', `${miss >= 3 && now ? `<section class="now"><p class="when">Good to do now</p><h2>${now[0]}</h2><p>${now[1]}</p><a class="btn go" href="${now[2]}">${now[3]}</a></section>` : ''}
-    ${group('Look things up', charts + words)}
-    ${st === 0 ? mine : mine + exam}
-    ${later.length ? `<details class="later"><summary>Opens later (${later.length})</summary><ul class="rows">${later.map(x => `<li><div class="zrow off"><span class="znum">🔒</span><span class="grow">${esc(x.name)}<span class="small muted sub">After lesson ${no(x.after)}</span></span></div></li>`).join('')}</ul></details>` : ''}
-    ${st === 0 ? `<details class="later"><summary>For later: exam practice</summary><p class="small muted">Made for after the beginner course. Your plan opens these step by step.</p>${group('Test yourself', test)}${exam}</details>` : group('Test yourself', test)}`, { tab: 'practice' });
+    <div class="shelves">${shelf('road', '📍', mid ? 'Lessons and stories' : 'Lessons', mid ? 'In order, everyday life, a story' : 'All of them, in order', 'road', R.road + R.story)}
+    ${shelf('look', '🔎', 'Look things up', 'Dictionary, charts, tricky letters', 'reading', R.look)}
+    ${shelf('words', '🃏', 'My words', miss ? `${miss} to practise` : `${wordQueueSize()} waiting`, 'words', R.words)}
+    ${mid ? shelf('grammar', '📐', 'Grammar', 'Short lessons and drills', 'grammar', R.grammar) : ''}
+    ${shelf('listen', '🎧', mid ? 'Listen and read' : 'Listen', mid ? 'Questions, scenes, real French' : 'Short games and scenes', 'listening', openOf('listen') + (mid ? R.listen + R.read + R.real : ''))}
+    ${shelf('write', '✍️', 'Write', mid ? 'Sentences, texts, exam tasks' : 'Words, sentences, first texts', 'writing', openOf('write') + (mid ? R.write : ''))}
+    ${shelf('speak', '🎤', mid ? 'Speak' : 'Speak, if you want to', mid ? 'Repeat, answer, record yourself' : 'You can always skip it', 'speaking', openOf('speak') + (mid ? R.speak : ''))}
+    ${mid ? shelf('test', '⏱', 'Test yourself', 'Short test, full mock test', 'mock', R.test) : ''}</div>
+    ${later.length ? `<details class="later"><summary>Opens later (${later.length})</summary><ul class="rows list">${later.map(x => `<li><div class="zrow off"><span class="znum">🔒</span><span class="grow">${esc(x.name)}<span class="small muted sub">After lesson ${no(x.after)}</span></span></div></li>`).join('')}</ul></details>` : ''}
+    ${st === 0 ? `<details class="later"><summary>For later: exam practice</summary><p class="small muted">Made for after the beginner course. Your plan opens these step by step.</p>${group('Test yourself', R.test)}${group('Exam skills', R.listen + R.read + R.write + R.speak)}${group('More practice', R.grammar + R.real)}</details>` : ''}`, { tab: 'practice' });
+  document.querySelectorAll('.shelf').forEach(d => d.addEventListener('toggle', () => {
+    try { if (d.open) sessionStorage.setItem('tcf-french-shelf', d.dataset.shelf); else if (sessionStorage.getItem('tcf-french-shelf') === d.dataset.shelf) sessionStorage.removeItem('tcf-french-shelf'); } catch { }
+  }));
 }
 
 function nextItem(pool) {
