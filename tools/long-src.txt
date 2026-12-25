@@ -67,13 +67,13 @@ The people of the area gave about a hundred tools. Volunteers cleaned and repair
 On Saturday mornings, Marc also gives short classes. You learn how to put up a shelf or repair a chair. At first, he mostly expected young people who had just moved in. In the end, older people are the most numerous. "Some had never held a hammer," he says. "Now they repair everything at their neighbours'!"
 ---
 ? inference | Qu'est-ce qui a donné cette idée à Marc Gagné ? | What gave Marc Gagné this idea?
-= Chacun achetait des outils qu'il utilisait très peu. | Everyone bought tools that they hardly used. | Everyone had the same drill and used it "deux fois par an".
+= Les outils de chacun servaient trop peu. | Everyone's tools were hardly used. | Everyone had the same drill and used it "deux fois par an".
 - Il n'avait plus assez d'argent pour ses outils. | He no longer had enough money for his tools. | Word trap: "argent perdu" is everyone's wasted money.
 - La bibliothèque cherchait une activité pour les jeunes. | The library was looking for an activity for young people. | Not said.
 - Des voisins lui empruntaient toujours sa perceuse. | Neighbours were always borrowing his drill. | Opposite: everyone had their own.
 > tout le monde avait la même perceuse et s'en servait deux fois par an
 ? detail | Que se passe-t-il si on rend un outil en retard ? | What happens if you bring a tool back late?
-= On doit attendre un mois avant d'en emprunter un autre. | You have to wait a month before borrowing another one. | "On ne peut plus rien emprunter pendant un mois."
+= On n'emprunte plus rien pendant un mois. | You can't borrow anything for a month. | "On ne peut plus rien emprunter pendant un mois."
 - On paie une petite amende pour chaque jour. | You pay a small fine for each day. | Opposite: "on ne paie pas d'amende".
 - On perd sa carte de membre pour toujours. | You lose your membership card for good. | Too strong: only for a month.
 - On doit aider à réparer des outils. | You have to help repair tools. | Word trap: volunteers repair the tools.
@@ -116,7 +116,7 @@ To people who arrive in winter, I always give the same advice: don't wait for sp
 - Elle lui a présenté d'autres infirmières. | She introduced her to other nurses. | Not said.
 > elle est venue me chercher avec deux paires de raquettes
 ? gist | Quel conseil donne-t-elle ? | What advice does she give?
-= Sortir pendant la journée, même en hiver. | Go out during the day, even in winter. | "N'attendez pas le printemps pour sortir", and the light at noon.
+= Sortir le jour, même en hiver. | Go out in the daytime, even in winter. | "N'attendez pas le printemps pour sortir", and the light at noon.
 - Arriver dans la région au printemps. | Arrive in the area in spring. | Word trap: spring is what you should not wait for.
 - Choisir un très bon manteau avant le départ. | Choose a very good coat before leaving. | Opposite: light does more good than any coat.
 - Rester chez soi quand il neige beaucoup. | Stay home when it snows a lot. | Opposite: she goes out "même quand il neige".
@@ -145,10 +145,10 @@ Inès: What about the bus? It leaves almost every hour, even late in the evening
 Karim: Thanks, everyone! My schedule often changes at the last minute, so I think I'll start with Inès's solution. I'll tell you how it goes.
 ---
 ? detail | Quel problème Solène a-t-elle eu ? | What problem did Solène have?
-= Des conducteurs ont annulé juste avant le départ. | Drivers cancelled just before leaving. | "Si le conducteur annule la veille": three times in January.
+= Des conducteurs ont annulé très tard. | Drivers cancelled very late. | "Si le conducteur annule la veille": three times in January.
 - Les autres passagers n'étaient pas aimables. | The other passengers were not friendly. | Opposite: "des gens sympathiques".
 - Le voyage lui coûtait trop cher. | The trip cost her too much. | Opposite: "de loin le moins cher".
-- Elle est restée bloquée dans des bouchons. | She was stuck in traffic jams. | Wrong person: Inès talks about traffic jams.
+- Elle est souvent restée bloquée dans de longs bouchons. | She was often stuck in long traffic jams. | Wrong person: Inès talks about traffic jams.
 > si le conducteur annule la veille, il faut trouver une autre solution très vite. Ça m'est arrivé trois fois en janvier
 ? inference | Pourquoi Paul préfère-t-il le train ? | Why does Paul prefer the train?
 = Il peut utiliser le temps du voyage. | He can use the travel time. | He works during the trip, so the hours are not lost.
@@ -157,8 +157,8 @@ Karim: Thanks, everyone! My schedule often changes at the last minute, so I thin
 - Il y rencontre des gens sympathiques. | He meets nice people there. | Wrong person: Solène says that about carpooling.
 > je travaille pendant tout le voyage
 ? inference | Pourquoi Karim choisit-il l'autobus ? | Why does Karim choose the bus?
-= Il pourra changer l'heure de son billet. | He will be able to change the time of his ticket. | His schedule changes, and a bus ticket can be exchanged at no cost.
-- L'autobus est toujours à l'heure. | The bus is always on time. | Opposite: "pas toujours à l'heure".
+= Il pourra changer son billet. | He will be able to change his ticket. | His schedule changes, and a bus ticket can be exchanged at no cost.
+- L'autobus arrive toujours à l'heure, même en hiver. | The bus always arrives on time, even in winter. | Opposite: "pas toujours à l'heure".
 - C'est la solution la moins chère. | It's the cheapest solution. | Wrong person: carpooling is the cheapest.
 - Il veut travailler pendant le trajet. | He wants to work during the trip. | Wrong person: that is Paul.
 > Mes horaires changent souvent au dernier moment
@@ -202,15 +202,15 @@ Hélène Caron, director
 - Une place lui est réservée pour Noël. | A place is reserved for her at Christmas. | Too strong: "nous ne pouvons pas vous le promettre".
 > notre garderie n'a plus de place pour le mois de septembre
 ? detail | Pourquoi Mme Diallo devrait-elle appeler Mme Roy ? | Why should Ms. Diallo call Ms. Roy?
-= Pour trouver quelqu'un qui garde des enfants chez soi. | To find someone who looks after children at home. | Ms. Roy knows the people "qui gardent des enfants à la maison".
+= Pour trouver une personne qui garde des enfants. | To find a person who looks after children. | Ms. Roy knows the people "qui gardent des enfants à la maison".
 - Pour payer l'inscription de sa fille. | To pay for her daughter's registration. | Not said.
 - Pour visiter la garderie un samedi. | To visit the daycare on a Saturday. | Word trap: that is the open house, with the director.
-- Pour gagner des places sur la liste d'attente. | To move up on the waiting list. | Word trap: the list belongs to the daycare.
+- Pour gagner quelques places sur la liste d'attente. | To move up a few places on the waiting list. | Word trap: the list belongs to the daycare.
 > Elle connaît toutes les personnes du quartier qui gardent des enfants à la maison
 ? detail | Que demande la directrice à Mme Diallo ? | What does the director ask Ms. Diallo to do?
 = De lui dire si elle n'a plus besoin de la place. | To tell her if she no longer needs the place. | "Si vous trouvez une autre solution, merci de nous prévenir."
 - De téléphoner chaque mois à la garderie. | To phone the daycare every month. | Not said.
-- De venir obligatoirement le 6 juin. | To come on June 6 without fail. | Too strong: it's only an invitation.
+- De venir obligatoirement à la journée portes ouvertes. | To come to the open house without fail. | Too strong: it's only an invitation.
 - D'envoyer une nouvelle demande à l'automne. | To send a new request in the fall. | Word trap: in the fall two families move.
 > Si vous trouvez une autre solution, merci de nous prévenir
 
@@ -245,7 +245,7 @@ According to the teacher, the best result is not on the plates. "Students who di
 - À installer deux ruches. | To put in two beehives. | Word trap: the hives are a wish for next year.
 > l'argent paie les graines de l'année suivante
 ? gist | Pour Mme LeBlanc, quelle est la plus grande réussite ? | For Ms. LeBlanc, what is the greatest success?
-= Des élèves s'intéressent davantage aux sciences. | Some students are more interested in science. | The best result "n'est pas dans les assiettes": students now ask questions.
+= Plus d'élèves aiment les sciences. | More students like science. | The best result "n'est pas dans les assiettes": students now ask questions.
 - La cafétéria sert de meilleurs repas. | The cafeteria serves better meals. | Opposite: not what is on the plates.
 - La classe a récolté trois cents kilos de légumes. | The class harvested three hundred kilos of vegetables. | True, but not the question: it isn't what she calls the best result.
 - Les voisins ont accepté les ruches. | The neighbours have accepted the beehives. | Opposite: they still have to be convinced.
@@ -323,7 +323,7 @@ Today, his bakery employs four people, including that former classmate. He earns
 - Travailler le vendredi soir. | Working on Friday evenings. | Word trap: Friday is when a classmate helped him.
 > C'était d'écrire : il n'avait pas rédigé un seul texte en français depuis des années
 ? gist | Qu'a-t-il gagné en changeant de vie ? | What did he gain by changing his life?
-= Du temps avec ses enfants. | Time with his children. | He is home at three and picks them up from school.
+= Du temps en famille. | Time with his family. | He is home at three and picks them up from school.
 - Un meilleur salaire. | A better salary. | Opposite: "un peu moins qu'avant".
 - Des journées de travail plus courtes. | Shorter working days. | Opposite: "autant d'heures".
 - De plus longues vacances. | Longer holidays. | Not said.
@@ -354,13 +354,13 @@ The town is trying to correct the situation. It has bought three pieces of land 
 - Qu'une banque refuse de prêter de l'argent au village. | That a bank will refuse to lend the village money. | Word trap: the bank is an example of an employer.
 > leur employeur peut les rappeler au bureau du jour au lendemain
 ? inference | Que veut dire l'agricultrice par « J'aimerais savoir pour qui » ? | What does the farmer mean by "I'd like to know who for"?
-= Tous les gens du village ne profitent pas de ce succès. | Not everyone in the village benefits from this success. | Young people from the village can no longer find a home there.
+= Ce succès ne profite pas à tout le monde. | This success does not benefit everyone. | Young people from the village can no longer find a home there.
 - Elle ne connaît pas encore ses nouveaux voisins. | She doesn't know her new neighbours yet. | Word trap: "savoir pour qui" is a criticism, not a real question.
 - Elle ignore qui a acheté les trois terrains. | She doesn't know who bought the three pieces of land. | Word trap: the town bought them.
-- Le maire ne répond pas aux questions des habitants. | The mayor doesn't answer the residents' questions. | Not said.
+- Le maire ne répond jamais aux questions des habitants du village. | The mayor never answers the villagers' questions. | Not said.
 > Des jeunes nés ici, qui gagnent leur vie à la ferme ou à l'usine de bois, ne trouvent plus à se loger
 ? detail | Dans quel but la municipalité a-t-elle créé des bureaux partagés ? | Why did the town create shared offices?
-= Pour faire naître des emplois dans le village. | To create jobs in the village. | People should start businesses there; a local job stays.
+= Pour créer des emplois sur place. | To create jobs right there. | People should start businesses there; a local job stays.
 - Pour offrir aux télétravailleurs un endroit plus calme. | To give remote workers a quieter place. | Opposite: they work "très bien chez eux".
 - Pour loger les jeunes de la région. | To house young people from the area. | Word trap: the land is for housing, not the offices.
 - Pour rouvrir l'ancienne école. | To open the old school again. | Word trap: the building is an old school, but it now holds offices.
@@ -389,8 +389,8 @@ Does that mean we should go back to the ranking posted on the door, as in my chi
 The real problem was never the number at the top of the paper. It's what happens, or doesn't happen, afterwards.
 ---
 ? gist | Quelle est l'opinion de l'auteure sur les notes ? | What is the author's opinion about grades?
-= Il faut en donner moins et offrir une deuxième chance. | Give fewer of them and offer a second chance. | "Moins nombreuses, et permettre à l'élève de refaire un travail raté."
-- Il faut les remplacer par des commentaires. | Replace them with comments. | Word trap: other schools do that; she no longer agrees.
+= Il en faut moins, avec une deuxième chance. | There should be fewer, with a second chance. | "Moins nombreuses, et permettre à l'élève de refaire un travail raté."
+- Il faut les remplacer partout par des commentaires écrits. | Replace them everywhere with written comments. | Word trap: other schools do that; she no longer agrees.
 - Il faut revenir au classement de son enfance. | Go back to the ranking of her childhood. | Opposite: "Certainement pas".
 - Il faut en donner chaque semaine. | Give them every week. | Word trap: "chaque semaine" is about comments.
 > garder des notes, mais moins nombreuses, et permettre à l'élève de refaire un travail raté
@@ -401,7 +401,7 @@ The real problem was never the number at the top of the paper. It's what happens
 - Ils copient les phrases des professeurs. | They copy the teachers' sentences. | Wrong person: some teachers copy phrases.
 > « en progrès » devient vite, dans la cour, « pas bon »
 ? detail | Quel défaut trouve-t-elle aux commentaires ? | What fault does she find with comments?
-= Bien les écrire demande trop de temps. | Writing them well takes too much time. | "Un commentaire ne vaut que si on a le temps de l'écrire."
+= Bien les écrire prend du temps. | Writing them well takes time. | "Un commentaire ne vaut que si on a le temps de l'écrire."
 - Ils blessent davantage que les chiffres. | They hurt more than numbers. | Too strong: "la blessure est la même".
 - Les élèves refusent de les lire. | Students refuse to read them. | Not said.
 - Ils sont moins justes que les notes. | They are less fair than grades. | Not said.
@@ -438,9 +438,9 @@ I have no hard feelings towards this reader. I even invite him to come with me o
 Étienne Marois, Gatineau
 ---
 ? gist | Pourquoi Étienne Marois écrit-il au journal ? | Why is Étienne Marois writing to the newspaper?
-= Pour répondre à un lecteur qui critiquait la ville. | To answer a reader who criticized the city. | "Je me permets de lui répondre."
+= Pour répondre à un autre lecteur. | To answer another reader. | "Je me permets de lui répondre."
 - Pour demander la création de nouvelles pistes. | To ask for new bike paths. | Not said: he talks about clearing the ones there are.
-- Pour se plaindre du prix des transports. | To complain about the price of transit. | Word trap: the price is only one argument.
+- Pour se plaindre du prix des abonnements de transport. | To complain about the price of transit passes. | Word trap: the price is only one argument.
 - Pour annoncer une sortie à vélo en février. | To announce a bike ride in February. | Word trap: the invitation is a friendly joke at the end.
 > Étant l'un de ces fous, je me permets de lui répondre
 ? inference | Que veut-il montrer avec les quartiers où « la proportion double » ? | What does he want to show with the neighbourhoods where "the proportion doubles"?
@@ -452,7 +452,7 @@ I have no hard feelings towards this reader. I even invite him to come with me o
 ? detail | Selon lui, qui roule à vélo très tôt en hiver ? | According to him, who rides a bike very early in winter?
 = Des travailleurs et des étudiants aux moyens modestes. | Workers and students with little money. | For them a transit pass is "une vraie dépense".
 - Des sportifs bien équipés. | Well-equipped athletes. | Opposite: "Ce ne sont pas des sportifs".
-- Des automobilistes qui cherchent une place. | Drivers looking for a parking space. | Word trap: the parking space is for the angry reader.
+- Des automobilistes fatigués de chercher une place libre. | Drivers tired of looking for a free parking space. | Word trap: the parking space is for the angry reader.
 - Des employés chargés de déneiger les rues. | Workers who clear the streets. | Not said.
 > des employés d'hôpitaux, des cuisiniers, des étudiants, pour qui un abonnement de transport représente une vraie dépense
 
@@ -475,10 +475,10 @@ That doesn't mean everything is settled. Some employees find the days more inten
 Should everyone do the same? Sophie Lambert is careful not to give lessons. Every month she welcomes curious business leaders and tells them the same thing: the four-day week doesn't fix a badly organized company, it shows where the problems are. Many leave disappointed. A few come back.
 ---
 ? detail | Pourquoi la directrice a-t-elle choisi la semaine de quatre jours ? | Why did the director choose the four-day week?
-= Pour attirer des employés difficiles à trouver. | To attract employees who are hard to find. | She couldn't recruit welders any more.
+= Pour trouver enfin des employés. | To find employees at last. | She couldn't recruit welders any more.
 - Pour réduire le total des salaires. | To cut the total pay. | Opposite: "pour le même salaire".
 - Pour améliorer la santé de son équipe. | To improve her team's health. | Opposite: "aucune ambition sociale"; fewer absences came later.
-- Pour faire comme les grandes entreprises. | To do as the big companies do. | Opposite: she offered what they don't.
+- Pour faire comme les grandes entreprises de la région. | To do as the big companies in the area do. | Opposite: she offered what they don't.
 > elle n'arrivait tout simplement plus à recruter de soudeurs
 ? inference | De quoi se plaint l'employée du service à la clientèle ? | What does the customer service employee complain about?
 = De ne pas avoir tous ses vendredis libres. | Not having every Friday off. | On her Friday turn she feels "punie".
@@ -530,7 +530,7 @@ Anaïs Bélanger has been a pharmacist in Chibougamau for six years. She tells u
 - Elle devait trouver quelqu'un pour la remplacer. | She had to find someone to replace her. | Word trap: "plus personne" means the town would have nobody.
 > Si tu es toujours disponible, tu ne tiendras pas
 ? gist | Que conseille-t-elle à un étudiant ? | What does she advise a student to do?
-= D'essayer la vie locale avant de décider. | To try local life before deciding. | "Venir un été, en stage, et regarder s'il aime…"
+= D'essayer d'abord la vie locale. | To try local life first. | "Venir un été, en stage, et regarder s'il aime…"
 - De demander une meilleure prime. | To ask for a better bonus. | Word trap: the bonus is the wrong reason to come.
 - De commencer sa carrière en ville. | To start their career in the city. | Not said.
 - D'éviter ses patients en dehors du travail. | To avoid their patients outside work. | Opposite: you meet them at the grocery store.
@@ -567,12 +567,12 @@ Then there is the practical question. In three of the six schools, the routes of
 ? inference | Pourquoi les chercheurs restent-ils prudents ? | Why do the researchers remain careful?
 = Les écoles choisies avaient peut-être déjà un avantage. | The schools chosen perhaps already had an advantage. | "Peut-être déjà mieux organisées que les autres."
 - Trop peu d'élèves ont participé. | Too few students took part. | Not said: 3,200 students were followed.
-- Les notes ont baissé dans plusieurs matières. | Grades dropped in several subjects. | Too strong: elsewhere they simply didn't improve.
+- Les notes ont baissé dans toutes les matières sauf les sciences. | Grades dropped in every subject except science. | Opposite: they went up in two subjects and stayed the same elsewhere.
 - L'étude n'a duré que quelques mois. | The study lasted only a few months. | Opposite: two years.
 > les écoles volontaires étaient peut-être déjà mieux organisées que les autres
 ? gist | Que veut dire la chercheuse à la fin ? | What does the researcher mean at the end?
-= Chaque école doit comparer les avantages et les difficultés. | Each school has to compare the benefits and the difficulties. | "Ce qu'elles gagnent et ce que cela coûte."
-- Toutes les écoles devraient commencer à 9 h. | All schools should start at 9. | Opposite: the study "ne dit pas aux écoles ce qu'elles doivent faire".
+= Chaque école doit peser le pour et le contre. | Each school has to weigh the pros and cons. | "Ce qu'elles gagnent et ce que cela coûte."
+- Toutes les écoles du pays devraient commencer à 9 h. | All the schools in the country should start at 9. | Opposite: the study "ne dit pas aux écoles ce qu'elles doivent faire".
 - Cette solution coûte trop cher. | This solution is too expensive. | Word trap: "coûte" is about difficulties, and she gives no verdict.
 - Il faut refaire l'étude dans d'autres villes. | The study should be done again in other cities. | Not said.
 > Elle leur permet de savoir ce qu'elles gagnent et ce que cela coûte
@@ -637,10 +637,10 @@ There is a less brutal way. It consists of making people want to linger. Benches
 We have got into the habit of counting visitors. Let's count nights instead. A region is not a museum that you tour before closing time.
 ---
 ? inference | Que veut dire « une foule n'est pas une recette » ? | What does "a crowd is not an income" mean?
-= Beaucoup de visiteurs ne rapportent pas toujours beaucoup. | Many visitors don't always bring in much money. | Fifty people leave less money than one couple who stays.
+= Une foule rapporte parfois peu d'argent. | A crowd sometimes brings in little money. | Fifty people leave less money than one couple who stays.
 - Les touristes n'aiment pas la cuisine locale. | Tourists don't like the local cooking. | Word trap: "recette" also means recipe, but here it is money.
 - Les restaurants manquent de place en été. | Restaurants are short of space in summer. | Not said.
-- Aucune solution ne convient à toutes les régions. | No solution suits every region. | Word trap: "recette" is not a method here.
+- Aucune solution simple ne convient à toutes les régions du pays. | No simple solution suits every region of the country. | Word trap: "recette" is not a method here.
 > un groupe de cinquante personnes laisse en moyenne moins d'argent qu'un couple qui dort deux nuits à l'auberge
 ? detail | Que pense l'auteur d'un nombre maximal de visiteurs ? | What does the author think of a maximum number of visitors?
 = Il s'en méfie, car le choix serait injuste. | He distrusts it, because the choice would be unfair. | "L'idée me met mal à l'aise : qui déciderait… ?"
@@ -725,8 +725,8 @@ It would be convenient to conclude that a single measure, wages, birth rate or i
 - Des diplômés étrangers ont été recrutés. | Foreign graduates were recruited. | Word trap: they deliver meals; the hotels took their neighbours' staff.
 > Le trou s'est déplacé, il ne s'est pas comblé
 ? inference | Que critique l'auteur dans la reconnaissance des diplômes ? | What does the author criticize about the recognition of diplomas?
-= Une lenteur que la prudence ne justifie pas entièrement. | A slowness that caution doesn't fully justify. | "Entre la prudence et l'immobilité, la frontière est mince."
-- Un manque de protection pour le public. | A lack of protection for the public. | Opposite: protecting the public is their right concern.
+= Une lenteur difficile à justifier. | A slowness that is hard to justify. | "Entre la prudence et l'immobilité, la frontière est mince."
+- Un manque de protection pour les clients et pour les malades. | A lack of protection for customers and patients. | Opposite: protecting the public is their right concern.
 - Une préférence pour les ingénieurs. | A preference for engineers. | Word trap: the engineer is an example of someone who had to wait.
 - La publication de chiffres inexacts. | The publication of wrong figures. | Word trap: no figures are kept at all.
 > entre la prudence et l'immobilité, la frontière est mince
@@ -773,7 +773,7 @@ It remains to be seen whether her public will follow. The first weeks are not en
 > tient davantage de la caricature que du portrait
 ? gist | Quelle est l'opinion générale de la critique ? | What is the reviewer's general opinion?
 = Malgré ses défauts, ce livre révèle une vraie écrivaine. | In spite of its faults, this book reveals a real writer. | "On avait quitté une romancière habile ; on retrouve une écrivaine."
-- Le livre est bon, mais moins que les deux premiers. | The book is good, but not as good as the first two. | Opposite: she has grown from "habile" to a true writer.
+- Le livre est bon, mais nettement moins que les deux premiers. | The book is good, but clearly less so than the first two. | Opposite: she has grown from "habile" to a true writer.
 - Le livre plaira surtout aux amateurs d'enquêtes. | The book will mostly please fans of investigations. | Opposite: those readers may be disappointed.
 - Le livre répète ce qu'on a déjà lu ailleurs. | The book repeats what we have read elsewhere. | Word trap: that is only the first fear.
 > On avait quitté une romancière habile ; on retrouve une écrivaine
@@ -804,13 +804,13 @@ As for those who believe they have lost everything, the researchers give them a 
 = L'avantage de ces adultes apparaît après quelques séances. | These adults' advantage appears after a few sessions. | "L'écart n'est apparu qu'ensuite."
 - Ces adultes retrouvent tout de suite leurs mots. | These adults find their words again at once. | Opposite: the first results were just as weak.
 - Les vrais débutants progressent plus vite. | Real beginners make faster progress. | Opposite: they still mix up the sounds.
-- Les deux groupes restent toujours au même niveau. | The two groups always stay at the same level. | Too strong: only in the first tests.
+- Les deux groupes restent au même niveau jusqu'à la fin des tests. | The two groups stay at the same level until the end of the tests. | Too strong: only in the first tests.
 > L'écart n'est apparu qu'ensuite
 ? inference | Pourquoi l'auteur appelle-t-il à la prudence ? | Why does the author call for caution?
-= Les études portent sur peu de gens et surtout sur les sons. | The studies cover few people and mostly sounds. | "De petits groupes, et sur la perception des sons."
+= Les études portent sur peu de gens et sur les sons. | The studies cover few people, and sounds. | "De petits groupes, et sur la perception des sons."
 - Les chercheurs ne sont pas d'accord entre eux. | The researchers disagree with each other. | Not said.
 - Les participants manquaient de motivation. | The participants lacked motivation. | Word trap: motivation is hard to measure, not missing.
-- La grammaire revient plus vite que les sons. | Grammar comes back faster than sounds. | Not said: grammar was hardly studied.
+- La grammaire revient beaucoup plus vite que les sons. | Grammar comes back much faster than sounds. | Not said: grammar was hardly studied.
 > Ces études portent sur de petits groupes, et sur la perception des sons plus que sur la grammaire ou le vocabulaire
 ? inference | Que pense-t-il du conseil donné autrefois aux parents ? | What does he think of the advice once given to parents?
 = Il reposait sur une idée sans preuve. | It rested on an idea without proof. | "Elle n'a jamais été démontrée."
@@ -842,8 +842,8 @@ There is also what the quarter of an hour doesn't say. A care aide may have a ba
 Should we give up? That would be throwing out a good idea along with its faults. But measuring it by the number of trees planted or streets closed to cars is like judging a meal by the beauty of the plate. The only question worth asking is who still lives there ten years later.
 ---
 ? inference | Que critique surtout l'auteur ? | What does the author mainly criticize?
-= Les améliorations finissent par chasser les plus modestes. | The improvements end up driving out those with the least money. | They moved farther away when rents climbed.
-- Marcher un quart d'heure est trop long. | Walking for a quarter of an hour is too long. | Word trap: he has nothing against walking.
+= Les plus modestes finissent par partir. | Those with the least money end up leaving. | They moved farther away when rents climbed.
+- Marcher un quart d'heure est trop long pour beaucoup de gens. | Walking for a quarter of an hour is too long for many people. | Word trap: he has nothing against walking.
 - Les maires copient des idées étrangères. | Mayors copy foreign ideas. | Word trap: the idea has won over mayors everywhere; that isn't his criticism.
 - Les arbres coûtent trop cher aux villes. | Trees cost cities too much. | Not said.
 > Les habitants les plus modestes, ceux-là mêmes à qui la proximité rendrait le plus service, sont partis s'installer plus loin
@@ -890,7 +890,7 @@ That takes time, constancy and, to be frank, a little boredom: qualities that ar
 > Nul mot n'est plus galvaudé que celui d'authenticité
 ? inference | À quoi sert l'exemple du médecin ? | What is the example of the doctor for?
 = À montrer qu'un rôle peut être une marque de respect. | To show that a role can be a sign of respect. | He spares the patient his own worry.
-- À critiquer les médecins qui cachent la vérité. | To criticize doctors who hide the truth. | Opposite: the doctor "n'est pas un hypocrite".
+- À critiquer les médecins qui cachent la vérité aux malades. | To criticize doctors who hide the truth from patients. | Opposite: the doctor "n'est pas un hypocrite".
 - À prouver que jouer un rôle, c'est mentir. | To prove that playing a role is lying. | Opposite: roles do "not" mean that we lie.
 - À expliquer comment on devient sincère. | To explain how one becomes sincere. | Not said.
 > il fait à l'autre la politesse de ne pas lui imposer son inquiétude
@@ -965,8 +965,8 @@ And that is probably its least admitted virtue. A public servant told me that sh
 This should reconcile lovers of language and lovers of common sense. We believe that we think first and write afterwards. It happens, more often than we admit, that an honest sentence uncovers what the mind was working hard not to see.
 ---
 ? inference | Selon l'auteur, à quoi sert le style obscur de l'administration ? | According to the author, what is the administration's obscure style for?
-= À éviter d'avoir à répondre de ses décisions. | To avoid having to answer for its decisions. | "Celui qui décide" is erased, and jargon "protège".
-- À gagner du temps dans la rédaction. | To save time when writing. | Word trap: others blame laziness; he doesn't.
+= À cacher qui prend les décisions. | To hide who makes the decisions. | "Celui qui décide" is erased, and jargon "protège".
+- À gagner du temps dans la rédaction des lettres. | To save time when writing letters. | Word trap: others blame laziness; he doesn't.
 - À montrer du respect aux citoyens. | To show respect to citizens. | Opposite: the polite phrases are of no use to them.
 - À respecter une longue tradition. | To respect a long tradition. | Not said.
 > À qui écrit clairement, on peut demander des comptes
