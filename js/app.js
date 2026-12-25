@@ -41,7 +41,7 @@ import { hearSettings } from './feedback.js';
 import { screenHome, screenUnit, countWords, stopsOn, cityHtml, lights, DAY } from './road.js';
 import { ding } from './ding.js';
 import { turnPage, streakUp, swapLook } from './motion.js';
-import { picture, stopPicture, wordCard, wordArt, topicThumb, object, TINT } from './art.js';
+import { picture, deckPicture, stopPicture, wordCard, wordArt, topicThumb, object, TINT } from './art.js';
 import { art, nums, wordWall, wireWall, stopPic, pic, lazyArt, wordBar, fillBar } from './social.js';
 import { host } from './host.js';
 import { stage, fromZero, zeroLessons, zeroDone, nextZero, a1Done, NEED, practicePool } from './path.js';
@@ -200,7 +200,7 @@ function screenRoad() {
 // ico = [object, colour] of a picture in js/art.js.
 const row = (href, ico, name, sub, k = 'extra') => `<li data-k="${k}"><a class="zrow" href="${href}">${Array.isArray(ico) ? art(...ico) : `<span class="ico">${ico}</span>`}<span class="grow">${esc(name)}<span class="small muted sub">${sub}</span></span></a></li>`;
 // A picture with a name under it; two stand side by side.
-const cover = (href, spec, name, sub) => `<li><a href="${href}"><span class="cover">${picture(spec)}</span><b>${esc(name)}</b><small>${sub}</small></a></li>`;
+const cover = (href, spec, name, sub) => `<li><a href="${href}"><span class="cover">${typeof spec === 'string' ? spec : picture(spec)}</span><b>${esc(name)}</b><small>${sub}</small></a></li>`;
 
 // ---------------- Words (FSRS) ----------------
 function packOrder() { return C.packs.map(p => p.id); }
@@ -251,7 +251,7 @@ function screenWords(only) {
       rates = `<div class="rate">${opts.map(([r, n]) => `<button data-rate="${r}">${n}<small>${ivl(F.next(card, new Date(), r).card)}</small></button>`).join('')}</div>`;
     }
     render('Word cards', `
-      <div class="spread small muted" style="margin-bottom:8px"><span>${i + 1} / ${queue.length}${isNew ? ' · <b class="warn">new</b>' : ''}</span><span>${esc(pack?.name || '')}</span></div>
+      <div class="spread small muted" style="margin-bottom:8px"><span>${i + 1} of ${queue.length}${isNew ? ', <b class="warn">new</b>' : ''}</span><span>${esc(pack?.name || '')}</span></div>
       <div class="card flash center">
         ${wordCard(w, shown, queue[i + 1])}
         <div><button class="ghost" id="hear">🔊 Listen</button></div>${speedHtml()}
@@ -263,8 +263,8 @@ function screenWords(only) {
           ${w.ex ? `<div style="text-align:left;margin-top:6px"><button class="ghost" data-say="${esc(w.ex)}">🔊</button> <i lang="fr" class="tapfr">${esc(w.ex)}</i><div class="muted small">${esc(w.exEn)}</div></div>` : ''}
           <div style="text-align:left">${wordExtras(w)}</div>` : ''}
       </div>
-      ${shown ? rates : `<button class="primary wide" id="show">Show answer</button>`}<p class="small muted center keys">On a computer: Space = show · 1 2 3 4 = rate · P = play</p>
-      <p class="small muted center" style="margin-top:12px">${totalKnown} words learned so far · <a href="#/wordlist">browse</a></p>`, { back: '#/practice', tab: 'practice' });
+      ${shown ? rates : `<button class="primary wide" id="show">Show answer</button>`}<p class="small muted center keys">With a keyboard: Space shows the answer, 1 to 4 choose, P plays it.</p>
+      <p class="small muted center" style="margin-top:12px"><a href="#/wordlist">${totalKnown ? `See the ${totalKnown} words you know` : 'See all words'}</a></p>`, { back: '#/practice', tab: 'practice' });
     view.querySelectorAll('[data-say]').forEach(b => b.onclick = () => speak(b.dataset.say, { rate: state.settings.rate }));
     wireExtras(view, state.settings.rate, w);
     $('#hear').onclick = () => playWord(w, state.settings.rate);
@@ -340,7 +340,7 @@ function screenPractice() {
   // The small line says how much is inside.
   const texts = C.v2['first-texts']?.texts || [], N = k => (C.v2[k]?.[k] || []).length;
   render('Library', `${miss >= 3 ? `<section class="now">${art('again', 'teal')}<p class="when">Good to do now</p><h2>Words you miss</h2><p>${miss} words you got wrong are waiting. It takes a few minutes.</p><a class="btn go" href="#/missed">Practise them</a></section>` : ''}
-    <ul class="grid2">${cover('#/dictionary', [['flat', 'red'], ['books', 200, 152, 1.9]], 'Dictionary', 'French, English, Nepali')}${cover('#/charts', [['flat', 'blue'], ['aa', 200, 152, 1.9]], 'Charts to tap and hear', 'Alphabet, vowels, grammar')}${cover('#/tricky', [['flat', 'pink'], ['lips', 200, 152, 1.9]], 'Tricky letters', 'G and J, H, R, U. 2 min')}${cover('#/words', [['flat', 'sun'], ['cards', 200, 152, 1.9]], 'Review my words', `${wordQueueSize()} waiting`)}</ul>
+    <ul class="grid2">${cover('#/dictionary', [['flat', 'red'], ['books', 200, 152, 1.9]], 'Dictionary', 'French, English, Nepali')}${cover('#/charts', [['flat', 'blue'], ['aa', 200, 152, 1.9]], 'Charts to tap and hear', 'Alphabet, vowels, grammar')}${cover('#/tricky', [['flat', 'pink'], ['lips', 200, 152, 1.9]], 'Tricky letters', 'G and J, H, R, U. 2 min')}${cover('#/words', deckPicture(wordQueue()) || [['flat', 'sun'], ['cards', 200, 152, 1.9]], 'Review my words', `${wordQueueSize()} waiting`)}</ul>
     <div class="shelves">${shelf('road', ['road', 'leaf'], 'Lessons and stories', `${zeroLessons().length + middleLessons().length} lessons, ${chapters().length} story chapters`, R.road + R.story)}
     ${shelf('words', ['cards', 'teal'], 'My words', `${C.words.length} words, ${miss ? `${miss} to practise` : `${wordQueueSize()} waiting`}`, R.words)}
     ${shelf('grammar', ['blocks', 'leaf'], 'Grammar', `${C.v2.grammar?.lessons.length || 0} lessons, and drills`, R.grammar)}
@@ -485,7 +485,7 @@ function screenPool(skill, lvl) {
     const { item, recycled } = nextItem(pool);
     const note = recycled ? `<div class="note">You've done every ${skill} question in this batch. These are repeats (wrong ones first) until the next content batch is added.</div>` : '';
     const c = dayRec().counts[skill] || 0;
-    practiceItem(item, { title: `${skill === 'listening' ? 'Listening' : 'Reading'} · ${c} today`, back: '#/practice', onNext: go, note: tabs + note });
+    practiceItem(item, { title: `${skill === 'listening' ? 'Listening' : 'Reading'}, ${c} today`, back: '#/practice', onNext: go, note: tabs + note });
   };
   go();
 }
@@ -512,7 +512,7 @@ function screenFix(skill, type) {
   const go = () => {
     if (i >= list.length) { render('Mistakes', `<div class="card center"><div class="big">✓</div><p>Group finished.</p></div><a class="btn primary wide" href="#/mistakes">Back to notebook</a>`, { back: '#/mistakes' }); return; }
     const item = list[i++];
-    practiceItem(item, { title: `Fixing mistakes · ${i}/${list.length}`, back: '#/mistakes', onNext: go });
+    practiceItem(item, { title: `Mistake ${i} of ${list.length}`, back: '#/mistakes', onNext: go });
   };
   go();
 }
@@ -570,14 +570,14 @@ function screenWriting(taskId, promptId) {
     <div class="card" style="margin-top:10px"><b>Self-check</b>${C.writing.checklist[task.id].map((c, i) => `<label class="check"><input type="checkbox" data-c="${i}"> <span>${esc(c)}</span></label>`).join('')}</div>
     <button class="primary wide" id="save">Save this text</button>
     ${guideRows(task.id)}
-    ${state.writings.filter(w => w.task === task.id).length ? `<details style="margin-top:12px"><summary>My saved texts (${state.writings.filter(w => w.task === task.id).length})</summary>${state.writings.filter(w => w.task === task.id).slice(-5).reverse().map(w => `<div class="card small"><div class="muted">${w.date} · ${w.words} words${w.lvl ? ` · rough level ${esc(w.lvl)}` : ''}</div><div style="white-space:pre-wrap">${esc(w.text)}</div></div>`).join('')}</details>` : ''}
+    ${state.writings.filter(w => w.task === task.id).length ? `<details style="margin-top:12px"><summary>My saved texts (${state.writings.filter(w => w.task === task.id).length})</summary>${state.writings.filter(w => w.task === task.id).slice(-5).reverse().map(w => `<div class="card small"><div class="muted">${w.date}, ${w.words} words${w.lvl ? `, rough level ${esc(w.lvl)}` : ''}</div><div style="white-space:pre-wrap">${esc(w.text)}</div></div>`).join('')}</details>` : ''}
   `, { back: '#/practice', tab: 'practice' });
   view.querySelectorAll('[data-task]').forEach(b => b.onclick = () => { location.hash = '#/writing/' + b.dataset.task; });
   $('#topic').onchange = e => { location.hash = `#/writing/${task.id}/${e.target.value}`; };
   const ta = $('#txt'), cnt = $('#cnt');
   const upd = () => {
     const n = wc(ta.value);
-    cnt.textContent = `${n} words · aim for ${task.min}–${task.max}` + (n && n < task.min ? ` · ${task.min - n} more needed` : n > task.max ? ` · ${n - task.max} too many` : '');
+    cnt.textContent = `${n} words, aim for ${task.min} to ${task.max}` + (n && n < task.min ? `. ${task.min - n} more needed` : n > task.max ? `. ${n - task.max} too many` : '');
     fillBar(n); cnt.className = 'counter ' + (n < task.min ? 'low' : n > task.max ? 'high' : 'okc');
     localStorage.setItem(draftKey, ta.value);
   };
@@ -611,7 +611,7 @@ function screenPlacement() {
   const question = it => {
     let picked = null, played = false;
     const draw = () => {
-      render(`Placement · ${i + 1}/${items.length}`, `
+      render(`Question ${i + 1} of ${items.length}`, `
         <div class="row" style="margin-bottom:6px"><span class="chip">${it.skill === 'listening' ? '🎧 Listening' : '📖 Reading'}</span></div>
         ${it.skill === 'reading' ? `<div class="text">${esc(it.text)}</div>` : `${airHtml(it, { mode: 'one', heard: played, label: played ? 'Play again' : 'Play' })}`}
         ${it.skill === 'listening' && !played ? `<p class="center muted">${AFTER}</p>` : `<div class="card" style="margin-top:10px"><b>${esc(it.q)}</b><div class="choices">${it.ch.map((c, k) => `<button class="choice ${k === picked ? 'sel' : ''}" data-ch="${k}">${'ABCD'[k]}. ${esc(c)}</button>`).join('')}</div>
@@ -623,7 +623,7 @@ function screenPlacement() {
     draw();
   };
   const selfCheck = () => {
-    render('Placement · writing & speaking', `
+    render('Writing and speaking', `
       <div class="card"><b>Writing — can you already…</b>${P.selfWriting.map((q, k) => `<label class="check"><input type="checkbox" data-w="${k}"> <span>${esc(q)}</span></label>`).join('')}</div>
       <div class="card"><b>Speaking — can you already…</b>${P.selfSpeaking.map((q, k) => `<label class="check"><input type="checkbox" data-s="${k}"> <span>${esc(q)}</span></label>`).join('')}</div>
       <button class="primary wide" id="fin">See my starting level</button>`, { back: '#/today' });
@@ -673,7 +673,7 @@ function screenProgress() {
   const exam = `<div class="card"><h2>Goal: NCLC ${goal7 ? '7' : '5'} in all 4 skills</h2>${bars}
       <div class="small muted">Lines mark NCLC 5 and 7. Scores come from your latest mock, or from the last texts and answers that the app checked.</div></div>
     ${(() => { const cp = V2.checkpoint(); const w = V2.weakestSkill();
-      return `<div class="card"><h3 style="margin-top:0">📍 Month-3 checkpoint</h3>${cp.status === 'wait' ? `<p class="small">In ${cp.daysLeft} days (after week 12) a full mock decides whether your goal moves up to NCLC 7.</p>` : cp.status === 'due' ? `<p class="small">Due now: take one full mock (all 4 parts).</p><a class="btn primary" href="#/mock">Mock test</a>` : `<p class="small">Mock of ${esc(cp.mock.date)}: ${['listening', 'reading', 'writing', 'speaking'].map(k => `${k[0].toUpperCase()} N${nclcLabel(cp.levels[k])}`).join(' · ')}</p><p class="${cp.all5 ? 'ok' : ''}"><b>${cp.all5 ? 'On track: goal is now NCLC 7 ⭐' : 'Goal stays NCLC 5 for now. Keep going!'}</b></p>`}
+      return `<div class="card"><h3 style="margin-top:0">📍 Month-3 checkpoint</h3>${cp.status === 'wait' ? `<p class="small">In ${cp.daysLeft} days (after week 12) a full mock decides whether your goal moves up to NCLC 7.</p>` : cp.status === 'due' ? `<p class="small">Due now: take one full mock (all 4 parts).</p><a class="btn primary" href="#/mock">Mock test</a>` : `<p class="small">Mock of ${esc(cp.mock.date)}: ${['listening', 'reading', 'writing', 'speaking'].map(k => `${k[0].toUpperCase()} N${nclcLabel(cp.levels[k])}`).join(', ')}</p><p class="${cp.all5 ? 'ok' : ''}"><b>${cp.all5 ? 'On track: goal is now NCLC 7 ⭐' : 'Goal stays NCLC 5 for now. Keep going!'}</b></p>`}
         ${w ? `<p class="small muted">Weakest skill right now: <b>${w}</b> (gets +10 min in the daily plan).</p>` : ''}</div>`; })()}
     <a class="btn wide" href="#/mock">Mock tests</a>
     <p class="center small"><a href="#/placement">Retake placement test</a></p>`;
@@ -705,7 +705,7 @@ const monthThreeGoal = V2.monthThreeGoal;
 // ---------------- Settings ----------------
 const openMistakes = () => Object.values(state.mistakes).filter(m => !m.fixed).length;
 function screenSettings() {
-  const st = { off: 'Connecting…', 'signed-out': 'Signed out', 'signed-in': 'Signed in', syncing: 'Syncing…', synced: 'Synced ✓', offline: 'Offline — will sync when back online', error: 'Sync error' }[sync.status] || sync.status;
+  const st = { off: 'Connecting…', 'signed-out': 'Signed out', 'signed-in': 'Signed in', syncing: 'Syncing…', synced: 'Synced ✓', offline: 'Offline, saved when you are back online', error: 'Sync error' }[sync.status] || sync.status;
   const doneNow = zeroDone(), run = streak();
   render('Profile', `<section class="prof">${art(state.settings.teacher === 'm' ? 'p7' : 'p2', 'sun')}<div><h2>${doneNow ? `${doneNow} lesson${doneNow > 1 ? 's' : ''} done` : 'Welcome'}</h2><p>${sync.user ? `${esc(sync.user.email)}, ${esc(st).toLowerCase()}` : 'Saved on this device'}</p></div></section>
     ${nums([[run, run === 1 ? 'day in a row' : 'days in a row', '#/progress'], [Object.keys(state.cards).length, 'words', '#/wordlist'], [lights().on, 'lights in your city', '#/progress']])}
@@ -734,12 +734,12 @@ function screenSettings() {
       ${hasTeachers() ? `<label class="pref"><span>Who speaks</span><select id="teach"><option value="w">Woman (Canada)</option><option value="m">Man (Canada)</option><option value="device">This device's own voice</option></select></label>
       <p class="small muted">The woman and the man are computer voices. In exam listening both speak, one voice for each person.</p>` : ''}
       <label class="pref"><span>Main voice</span><select id="acc"><option value="qc">Canada (Quebec)</option><option value="fr">France</option></select></label>
-      <p class="small muted">If your device has no Quebec voice, you hear the French one. On this device: Quebec ${hasVoice('qc') ? '✓' : '✗ (download a French (Canada) voice)'} · France ${hasVoice('fr') ? '✓' : '✗'}</p>
+      <p class="small muted">If your device has no Quebec voice, you hear the French one. On this device: Quebec ${hasVoice('qc') ? '✓' : '✗ (download a French (Canada) voice)'}, France ${hasVoice('fr') ? '✓' : '✗'}</p>
       <label class="pref"><span>Sounds for right and wrong answers</span><select id="dings"><option value="on">On</option><option value="off">Off</option></select></label>
       <button class="wide" id="testv" style="margin-top:14px">🔊 Test voices</button></div>
     <div class="card"><h2>Speech checker</h2><div id="hearBox"></div></div>
     <div class="card"><ul class="rows"><li><a class="zrow" href="#/real">${art('radio', 'leaf')}<span class="grow">Real French and useful links</span></a></li><li><a class="zrow" href="#/credits">${art('heart', 'pink')}<span class="grow">Credits and licences</span></a></li></ul>
-      <button class="wide" id="upd" style="margin-top:8px">Check for update</button><p class="small muted">TCF French v${VERSION} · ${C.listening.length} listening, ${C.reading.length} reading practice questions, ${C.mocks.length} mock test${C.mocks.length === 1 ? '' : 's'}, ${C.words.length} words.</p></div>`, { tab: 'settings' });
+      <button class="wide" id="upd" style="margin-top:8px">Check for update</button><p class="small muted">TCF French v${VERSION}. ${C.listening.length} listening, ${C.reading.length} reading practice questions, ${C.mocks.length} mock test${C.mocks.length === 1 ? '' : 's'}, ${C.words.length} words.</p></div>`, { tab: 'settings' });
   $('#pathSel').value = state.path === 'some' ? 'some' : 'zero'; $('#pathSel').onchange = e => { state.path = e.target.value; save(); toast('Your plan was updated ✓'); };
   $('#enh').value = state.settings.enHelp || 'auto'; $('#enh').onchange = e => { state.settings.enHelp = e.target.value; save(); screenSettings(); };
   $('#theme').value = ['light', 'dark'].includes(state.settings.theme) ? state.settings.theme : 'auto'; $('#npd').value = String(state.settings.newPerDay);
@@ -804,7 +804,7 @@ async function boot() {
   try {
     await loadContent();
   } catch (e) { view.innerHTML = `<div class="card">Could not load the study content. Connect to the internet once, then reopen the app.<br><span class="small muted">${esc(e.message)}</span></div>`; return; }
-  countWords(wordQueueSize); addEventListener('hashchange', () => turnPage(route));
+  countWords(wordQueueSize, wordQueue); addEventListener('hashchange', () => turnPage(route));
   initMock({ recordAnswer }); initLadder({ recordAnswer }); initLong({ recordAnswer }); initRecordings({ recordAnswer }); initSets({ learn: learnSet }); initTap(); initIcons(); initSearch(); setMainAccent(state.settings.accent); setPace(state.settings.pace); setTeacher(state.settings.teacher);
   document.addEventListener('click', e => {
     const b = e.target.closest?.('[data-teacher]'); if (!b) return;
