@@ -2,6 +2,11 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.47.1 (2026-12-25): small look repairs: the answer bar, the calculator
+- **Listening and reading questions:** one sign in the answer bar. The text had its own cross or check next to the round one that look.css draws. New rule, tested in `pictures.mjs`: no ✓ or ✗ in the words of an answer bar.
+- **Reading, step by step, lesson 7:** the sum on the calculator fits its screen (same test).
+- The speed slider of the Feed lines up with "Hands-free" on a tablet too.
+
 ## v5.47.0 (2026-12-25): keys on a computer, and repairs at computer size
 - **Keys on a computer** (`js/keys.js`, test `keys.mjs`): 1 to 4 (or A to D) picks an answer, Enter checks or goes on, P plays the sound, the left arrow goes back one step, / opens the search. Each answer shows its number, but only where there is a mouse. Profile lists the keys. While you type, on the word cards and in the Feed (both have their own keys) and with Ctrl nothing happens; in a mock test the numbers choose and nothing else works. **A new question page gets the keys by itself** when its answers are `.choices > .choice` and its main button is `.navrow .primary`, `.fbar .primary` or `.startbtn`.
 - **Looked at every kind of page at 1440 x 900.** Repaired: the speed slider of the Feed stood behind the menu; the progress line of a lesson was wider than the lesson; wide, low pictures cut the drawing (`.airy` in js/art.js: the plain backdrop is now bigger than its frame, so the whole drawing fits); thin lines at the lower corners of pictures; the yellow box of the letter chart had no round corners; the button on the yellow "Next lesson" card touched its heading.
