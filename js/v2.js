@@ -206,7 +206,7 @@ export function screenQuestions(topicId, task) {
       <div class="tabs2"><button class="${task === 'task1' ? 'on' : ''}" data-task="task1">1. About you</button><button class="${task === 'task2' ? 'on' : ''}" data-task="task2">2. Ask</button><button class="${task === 'task3' ? 'on' : ''}" data-task="task3">3. Opinion</button></div>
       ${task === 'task1' ? '' : `<label class="small muted">Topic<select id="tp">${T.map(t => `<option value="${esc(t.id)}" ${t.id === topic.id ? 'selected' : ''}>${esc(t.topic)} · ${esc(t.en)}</option>`).join('')}</select></label>`}
       <section class="learncard" style="margin-top:12px"><p class="muted" style="margin:0 0 8px">${INFO[0]}</p><div class="zen tapfr" lang="fr"><b>${esc(q)}</b></div>${en ? `<p class="muted" style="margin:4px 0 0">${esc(en)}</p>` : ''}
-        <div class="row hearrow"><button id="hear">🔊 Listen</button><button id="tm">${end ? '■ Stop the timer' : '▶ Start the timer'}</button></div>
+        <div class="row hearrow"><button id="hear">🔊 Listen</button><button id="tm">${end ? '■ Stop the timer' : '▶ Start the timer'}</button></div>${speedHtml()}
         <p class="small muted"><span class="timer" id="clock">${fmtTime(end ? (end - Date.now()) / 1000 : limit)}</span> ${INFO[1]}</p><div id="rb"></div></section>${task === 'task2' && C.v2.talks ? '<a class="btn wide" href="#/talk">Practise with answers: you ask, the app replies</a>' : ''}
       <div class="navrow"><button id="cp" aria-label="Copy for a Claude voice call">📋 For Claude</button><button class="primary grow" id="nx">Next question</button></div>`, { back: '#/practice', tab: 'practice' });
     wireTabs(); off = recordBox($('#rb'), { kind: 'ask', prompt: q, max: limit, onSaved: () => { dayRec(); bump('speaking'); save(); } });
@@ -247,7 +247,7 @@ export async function screenRecord() {
         recorder ? `<div class="big bad" id="clock">● 0:00</div><button class="primary wide" id="stopr" style="margin-top:8px">■ Stop and save</button>` :
         `<button class="primary wide" id="rec">● Record ${mine.length ? 'again' : 'this week'}</button>`}
         ${err ? `<div class="note">${esc(err)}${isIOS && isStandalone ? ` <a href="${esc(safariUrl())}">Open in Safari</a> to use the mic there.` : ''}</div>` : ''}</div>
-      ${recs.length >= 2 ? `<div class="card"><b>Then and now</b>${weeksApart >= 8 ? ' <span class="chip">month 1 vs month 3</span>' : ` <span class="small muted">(after 3 months this compares month 1 with month 3)</span>`}
+      ${recs.length ? speedHtml({ voice: false }) : ''}${recs.length >= 2 ? `<div class="card"><b>Then and now</b>${weeksApart >= 8 ? ' <span class="chip">month 1 vs month 3</span>' : ` <span class="small muted">(after 3 months this compares month 1 with month 3)</span>`}
         <div class="small muted" style="margin-top:6px">First · ${esc(first.date)} · ${fmtTime(first.secs)}</div><audio controls preload="none" src="${url(first)}"></audio>
         <div class="small muted">Latest · ${esc(last.date)} · ${fmtTime(last.secs)}</div><audio controls preload="none" src="${url(last)}"></audio></div>` : ''}
       ${recs.length ? `<div class="card"><b>All recordings (${recs.length})</b><ul class="list">${recs.slice().reverse().map(r => `<li><div class="spread small"><span>${esc(r.date)} · ${fmtTime(r.secs)}</span><button class="ghost" data-del="${esc(r.id)}" aria-label="Delete">🗑</button></div><div class="small muted" lang="fr">${esc(r.prompt)}</div><audio controls preload="none" src="${url(r)}"></audio></li>`).join('')}</ul></div>` : ''}

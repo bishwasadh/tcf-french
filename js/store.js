@@ -48,11 +48,16 @@ function blank() {
   };
 }
 
+// Until v5.15 the listening questions had their own speed list (rate). Now one slider (pace) does it all: a speed chosen there moves to the slider, once.
+function oneSpeed(s) {
+  const t = s.settings; if (t && t.rate !== .9) { if (t.rate > 0) t.pace = Math.round(Math.max(.5, Math.min(1.3, (t.pace || 1) * t.rate / .9)) * 10) / 10; t.rate = .9; }
+  return s;
+}
 export let state = load();
 function load() {
   try {
     const s = JSON.parse(localStorage.getItem(KEY));
-    if (s && s.v === 1) return Object.assign(blank(), s);
+    if (s && s.v === 1) return oneSpeed(Object.assign(blank(), s));
   } catch (e) { /* ignore */ }
   return blank();
 }
@@ -77,7 +82,7 @@ export function addSeconds(n) {
   } catch (e) { console.warn(e); }
 }
 export function replaceState(s) {
-  state = Object.assign(blank(), s);
+  state = oneSpeed(Object.assign(blank(), s));
   save();
 }
 
@@ -203,7 +208,7 @@ export async function pullRemote() {
     const snap = await m.getDoc(m.doc(db, 'users', sync.user.uid));
     if (snap.exists()) {
       const remote = JSON.parse(snap.data().state);
-      state = merge(state, remote);
+      state = oneSpeed(merge(state, remote));
       localStorage.setItem(KEY, JSON.stringify(state));
       listeners.forEach(fn => fn());
     }

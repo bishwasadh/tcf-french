@@ -31,11 +31,11 @@
 @media (max-width:374px){.cbig{flex-basis:92px} .cbig b{font-size:3.2rem} .ctile b{font-size:1.5rem} .ctile .en{font-size:.76rem}}
 .cin{margin:0 0 6px;font-size:.95rem;font-weight:650;color:var(--muted)}
 /* The drill for tricky letters (js/tricky.js) */
-.dcard{overflow:hidden;text-align:center} body.focus .dcard>.dname{margin:0;font-size:1.05rem;color:var(--muted)} .dmid{margin:auto 0;padding:14px 0} .dmid h2{font-size:1.6rem;line-height:1.2;margin:14px 0 8px;text-wrap:balance} .dmid p{margin:0;font-size:1.15rem;color:var(--muted);text-wrap:balance}
+.dcard{overflow:hidden;text-align:center} body.focus .dcard{min-height:min(460px,57dvh)} body.focus .dcard>.dname{margin:0;font-size:1.05rem;color:var(--muted)} .dmid{margin:auto 0;padding:14px 0} .dmid h2{font-size:1.6rem;line-height:1.2;margin:14px 0 8px;text-wrap:balance} .dmid p{margin:0;font-size:1.15rem;color:var(--muted);text-wrap:balance}
 .dbig{font:750 clamp(3.4rem,17vw,5.4rem)/1.05 var(--head)} .dbig.beat{animation:dbeat .5s var(--spring)} @keyframes dbeat{from{transform:scale(.72)}to{transform:none}}
 .dmouth{width:128px;height:75px;margin:10px auto 0;display:block} .dmouth .lip{fill:#e0607a} .dmouth .gap{fill:#3a1030} .dmouth ellipse{transform-origin:60px 35px}
 .dmouth.round .lip{transform:scale(.46,1.25)} .dmouth.round .gap{transform:scale(.24,1.4)} .dmouth.close .lip{animation:dlip 2.4s .9s ease-in-out both} .dmouth.close .gap{animation:dgap 2.4s .9s ease-in-out both} @keyframes dlip{to{transform:scale(.46,1.25)}} @keyframes dgap{to{transform:scale(.24,1.4)}}
-.dset{display:flex;gap:10px;margin:0 0 12px} .dset .teacher{flex:1;margin:0;padding:3px;border-radius:14px} .dset .teacher button{padding:4px 2px;font-size:.98rem;border-radius:11px}
+.dset{display:flex;gap:10px;margin:0 0 12px} .dset{flex-wrap:wrap} .dset .speed{flex:1 0 100%;margin:0} .dset .teacher{flex:1;margin:0;padding:3px;border-radius:14px} .dset .teacher button{padding:4px 2px;font-size:.98rem;border-radius:11px}
 .dset .teacher button[aria-pressed=true]{background:var(--text);color:var(--card)}
 @media (max-height:700px){.dcard .dbig{font-size:3.2rem} body.focus .dcard{min-height:0;padding:12px 14px} .dmid{padding:6px 0} .dcard .dturn{min-height:46px} .dcard .dmouth{width:82px;height:48px;margin-top:4px} .dmid h2{font-size:1.25rem;margin:6px 0 2px} .dmid p{font-size:1rem} .dpick .pairbtn{min-height:112px} .hearbig{width:92px;height:92px;margin-bottom:18px}}
 .dask{text-align:center} .hearbig{width:112px;height:112px;border-radius:50%;border:0;margin:0 auto 26px;display:grid;place-items:center;background:#ff8f35;color:#1b1740} .hearbig svg{width:46px;height:46px}

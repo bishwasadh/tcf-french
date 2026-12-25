@@ -8,9 +8,20 @@ if (synth) { loadVoices(); synth.onvoiceschanged = loadVoices; }
 // The app teaches Canadian French: 'main' = the device's Canadian voice first (Settings can switch it to France).
 let mainAccent = 'qc'; let clips = {}; let clip = null;
 export const setMainAccent = a => { mainAccent = a === 'fr' ? 'fr' : 'qc'; };
-// The learner's own speed (the slider). It applies to the teaching voice, not to exam recordings with a set accent.
-let pace = 1;
-export const setPace = p => { pace = Math.max(.4, Math.min(1.4, Number(p) || 1)); };
+// The learner's own speed: one slider (speedHtml in say.js) for every sound in the app. Each sound has its usual speed, the slider multiplies it.
+// Only the tests leave it out (real: true), so they stay like the exam.
+let pace = 1, now = null, again = null, row = -1, last = null;   // now = the latest player, again = restarts the device voice, row = the token of several sounds in a row, last = the latest sound
+const paced = (base, real) => Math.max(.5, Math.min(1.4, base * (real ? 1 : pace)));
+// Every player gets its speed here, so the slider also changes a sound that is already playing. The voice does not get higher or lower.
+export function atPace(player, base = 1, real = false) { now = { player, base, real }; player.preservesPitch = player.webkitPreservesPitch = true; player.defaultPlaybackRate = player.playbackRate = paced(base, real); return player; }
+export function setPace(p) { pace = Math.max(.4, Math.min(1.4, Number(p) || 1)); if (now && !now.player.paused) atPace(now.player, now.base, now.real); }
+// The learner's own recordings use the browser's player.
+document.addEventListener('play', e => { if (e.target.matches?.('audio')) atPace(e.target); }, true);
+export const isSounding = () => !!(again || endPlay || (now && !now.player.paused));
+export const inRow = () => row === token;                       // also true in the short silence between two lines
+export const respeak = () => again?.();                         // the device voice cannot change its speed in the middle: it says the line once more
+export const heard = fn => { last = { fn, on: document.querySelector('[data-pace]') }; };
+export const lastHeard = slider => (last?.on === slider ? last.fn : null);      // only a sound of the screen the slider is on
 export const setClips = m => { clips = m || {}; };   // backup recordings for devices with no French voice at all
 export const hasClip = t => !!clips[t] || !!voiceUrl(t) || (t[0] === '~' && !!humanUrl(t.slice(1)));
 // A question where the sound is the only clue may only use a sound that was checked: our own clips, not the phone's voice (unless that is the chosen voice).
@@ -35,12 +46,12 @@ function voiceUrl(t) {
 }
 // One player for all clips: iPhones only let a player start by itself after it has once been started by a tap.
 const player = watch(new Audio()); player.preload = 'auto'; let endPlay = null;
-function playUrl(url, rate) {
+function playUrl(url, rate, real) {
   endPlay?.(false);
   return new Promise(res => {
     const fin = r => { if (endPlay === fin) { endPlay = null; player.onended = player.onerror = null; res(r); } };   // true = played, false = stopped, null = could not play
     endPlay = fin; player.onended = () => fin(true); player.onerror = () => fin(null);
-    player.src = url; player.preservesPitch = true; player.defaultPlaybackRate = player.playbackRate = Math.max(.5, Math.min(1.4, rate));
+    player.src = url; atPace(player, rate, real);
     player.play().catch(() => fin(null));
   });
 }
@@ -86,22 +97,25 @@ export function speakEn(text) {
 }
 
 let token = 0;
-export function stop() { token++; if (synth) synth.cancel(); try { clip?.pause(); player.pause(); } catch { } endPlay?.(false); }
+export function stop() { token++; again = null; if (synth) synth.cancel(); try { clip?.pause(); player.pause(); } catch { } endPlay?.(false); }
 
 // One sound or letter name, from our own long recordings, twice. Falls back to the device voice.
 export async function speakSound(t, rate = .85) {
+  stop(); const me = row = token; heard(() => speakSound(t, rate));
+  try { return await twice(t, rate, me); } finally { if (row === me) row = -1; }
+}
+async function twice(t, rate, me) {
   const own = humanUrl(t) || voiceUrl('~' + t);
   if (own) {
-    stop(); const me = token;
     for (let k = 0; k < 2; k++) {
-      const ok = await playUrl(own, rate * pace / .85); if (me !== token || ok === false) return false;
+      const ok = await playUrl(own, rate / .85); if (me !== token || ok === false) return false;
       if (ok === null) { if (k) return false; break; } if (k) return true;
       await new Promise(r => setTimeout(r, 600)); if (me !== token) return false;
     }
   }
   const f = clips['~' + t];
-  if (!f) { stop(); const me = token; for (let k = 0; k < 2; k++) { await speak(t, { rate: rate * .75 }); if (me !== token) return false; if (!k) await new Promise(r => setTimeout(r, 600)); if (me !== token) return false; } return true; }
-  stop(); const me = token; const a = clip = watch(new Audio('data/audio/' + f)); a.playbackRate = Math.max(.5, Math.min(1.4, rate * pace / .85));
+  if (!f) { for (let k = 0; k < 2; k++) { await speak(t, { rate: rate * .75 }); if (me !== token) return false; if (!k) await new Promise(r => setTimeout(r, 600)); if (me !== token) return false; } return true; }
+  const a = clip = atPace(watch(new Audio('data/audio/' + f)), rate / .85);
   for (let k = 0; k < 2; k++) {
     const ok = await new Promise(r => { a.onended = () => r(true); a.onerror = () => r(null); a.play().catch(() => r(null)); });
     if (me !== token) return false; if (ok === null) return k ? false : speak(t, { rate });
@@ -111,33 +125,39 @@ export async function speakSound(t, rate = .85) {
 }
 // For a question by ear: a single word is said once, then once more slowly. alive() says if the question is still open.
 export async function speakQuiz(text, rate, alive) {
-  if (await speak(text, { rate }) === false || text.trim().split(/\s+/).length > 2) return;
-  await new Promise(r => setTimeout(r, 700)); if (alive()) await speak(text, { rate: SLOW });
+  const me = row = token;
+  try {
+    if (await speak(text, { rate }) === false || text.trim().split(/\s+/).length > 2) return;
+    await new Promise(r => setTimeout(r, 700)); if (alive()) await speak(text, { rate: SLOW });
+  } finally { if (row === me) row = -1; }
 }
 export const SLOW = .6;   // about 0.7 of the normal speed; slower than that the phone smears the sound
-export async function speak(text, { accent = 'main', rate = 0.9 } = {}) {
+export async function speak(text, { accent = 'main', rate = 0.9, real = false } = {}) {
+  heard(() => speak(text, { accent, rate, real })); again = null;
   if (accent === 'main') {
-    accent = mainAccent; rate *= pace; const own = voiceUrl(text);
-    if (own) { if (synth) synth.cancel(); try { clip?.pause(); } catch { } const ok = await playUrl(own, rate / .85); if (ok !== null) return ok; }
+    accent = mainAccent; const own = voiceUrl(text);
+    if (own) { if (synth) synth.cancel(); try { clip?.pause(); } catch { } const ok = await playUrl(own, rate / .85, real); if (ok !== null) return ok; }
     else endPlay && (player.pause(), endPlay(false));
   }
   if (clips[text] && voiceStatus() !== 'ok') return new Promise(res => {
     try { clip?.pause(); } catch { }
-    clip = watch(new Audio('data/audio/' + clips[text])); clip.playbackRate = Math.max(.5, Math.min(1.4, rate / .85));
+    clip = atPace(watch(new Audio('data/audio/' + clips[text])), rate / .85, real);
     clip.onended = () => res(true); clip.onpause = () => res(false); clip.onerror = () => res(false); clip.play().catch(() => res(false));
   });
   return new Promise(resolve => {
     if (!synth) return resolve(false);
-    const u = new SpeechSynthesisUtterance(text);
-    const v = pickVoice(accent);
-    if (v) { u.voice = v; u.lang = v.lang; } else u.lang = accent === 'qc' ? 'fr-CA' : 'fr-FR';
-    u.rate = rate;
-    let done = false;
-    const fin = ok => { if (!done) { done = true; clearTimeout(guard); wave(false); resolve(ok); } };
-    u.onstart = () => { if (!done) wave(true); }; u.onend = () => fin(true); u.onerror = () => fin(false);
-    // Safety net: some browsers never fire onend.
-    const guard = setTimeout(() => fin(true), 1500 + text.length * 140 / rate);
-    synth.speak(u);
+    const v = pickVoice(accent); let u, guard, done = false;
+    const fin = ok => { if (!done) { done = true; if (again === redo) again = null; clearTimeout(guard); wave(false); resolve(ok); } };
+    const say = () => {
+      const mine = u = new SpeechSynthesisUtterance(text); const r = rate * (real ? 1 : pace);
+      if (v) { u.voice = v; u.lang = v.lang; } else u.lang = accent === 'qc' ? 'fr-CA' : 'fr-FR';
+      u.rate = r; u.onstart = () => { if (!done) wave(true); }; u.onend = () => { if (u === mine) fin(true); }; u.onerror = () => { if (u === mine) fin(false); };
+      // Safety net: some browsers never fire onend.
+      clearTimeout(guard); guard = setTimeout(() => fin(true), 1500 + text.length * 140 / r);
+      synth.speak(u);
+    };
+    const redo = () => { if (done || real) return; u = null; synth.cancel(); say(); };
+    again = redo; say();
   });
 }
 
@@ -155,19 +175,20 @@ export function accentFor(item, speaker) {
   if (a === 'mix') return speaker === 'A' ? 'qc' : 'fr';
   return a;
 }
-export async function playLines(item, from, to, { rate, onLine } = {}) {
-  const my = ++token;
+export async function playLines(item, from, to, { rate, onLine, real = false } = {}) {
+  const my = row = ++token;
   if (synth) synth.cancel();
   if (endPlay) { player.pause(); endPlay(false); }
   for (let i = from; i <= to && i < item.lines.length; i++) {
     if (my !== token) return false;
     onLine && onLine(i);
     const [sp, text] = item.lines[i];
-    const own = examUrl(item, i);
-    if (!own || await playUrl(own, rate || 1) === null) { if (my !== token) return false; await speak(text, { accent: accentFor(item, sp), rate }); }
+    const own = examUrl(item, i); heard(() => playLines(item, i, i, { rate, onLine, real }));
+    if (!own || await playUrl(own, rate || 1, real) === null) { if (my !== token) return false; await speak(text, { accent: accentFor(item, sp), rate, real }); }
     if (my !== token) return false;
     await new Promise(r => setTimeout(r, 350));
   }
+  if (row === my) row = -1;
   onLine && onLine(-1);
   return my === token;
 }

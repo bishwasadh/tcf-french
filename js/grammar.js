@@ -4,7 +4,7 @@ import { state, save, today, dayRec, bump } from './store.js';
 import { C } from './content.js';
 import { speak, stop, quizClip, speakQuiz, SLOW } from './speech.js';
 import { $, esc, render, onLeave, shuffle } from './ui.js';
-import { pronHtml, speedHtml, wordByWord, wireWords } from './say.js';
+import { pronHtml, speedHtml, barSpeed, wordByWord, wireWords } from './say.js';
 import { ding, hush } from './ding.js';
 import { finishHtml } from './road.js';
 import { icon } from './icons.js';
@@ -57,7 +57,7 @@ export function screenLesson(id) {
   const result = (ok, msg, body, say) => {
     halt(); const s = S[i]; if (ok && !s.again) right++; if (!ok && !s.again) S.push({ ...s, again: true, ch: s.ch && shuffle(s.ch) });
     const el = document.createElement('div'); el.className = 'fbar ' + (ok ? 'good' : 'badf'); el.setAttribute('role', 'status');
-    el.innerHTML = `<div class="in"><div class="msg">${msg}</div><div class="small fbit">${body}</div><div class="row"><button class="primary" id="next">${ok ? 'Next' : 'Got it, next'}</button></div></div>`;
+    el.innerHTML = `<div class="in"><div class="msg">${msg}</div><div class="small fbit">${body}</div>${say ? barSpeed() : ''}<div class="row"><button class="primary" id="next">${ok ? 'Next' : 'Got it, next'}</button></div></div>`;
     document.body.appendChild(el); document.body.classList.add('hasbar'); $('#next').onclick = next; $('#next').focus({ preventScroll: true }); ding(ok, say && (() => speak(say, { rate: rate() })));
   };
 

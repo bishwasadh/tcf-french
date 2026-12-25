@@ -5,7 +5,7 @@ import { state, save, today, dayRec, bump } from './store.js';
 import { C } from './content.js';
 import { speak, stop } from './speech.js';
 import { $, esc, render, onLeave, shuffle } from './ui.js';
-import { pronHtml, speedHtml } from './say.js';
+import { pronHtml, speedHtml, barSpeed } from './say.js';
 import { openBlocks, nextBlock, put, lessonDone } from './learn.js';
 import { zeroLessons } from './path.js';
 
@@ -72,7 +72,7 @@ export function screenBuild(id) {
       if (!ok) S.splice(Math.min(S.length, i + 3), 0, { ...s, again: true });
       view().querySelectorAll('.tiles button,.navrow button').forEach(x => { x.disabled = true; });
       const bar = document.createElement('div'); bar.className = 'fbar ' + (ok ? 'good' : 'badf'); bar.setAttribute('role', 'status');
-      bar.innerHTML = `<div class="in"><div class="msg">${ok ? 'Correct' : 'Almost. It is:'}</div><div class="fbit"><b lang="fr">${esc(full)}</b> = ${esc(en)}${pronHtml(full)}</div><div class="row"><button class="primary" id="next">${ok ? 'Next' : 'Got it, next'}</button></div></div>`;
+      bar.innerHTML = `<div class="in"><div class="msg">${ok ? 'Correct' : 'Almost. It is:'}</div><div class="fbit"><b lang="fr">${esc(full)}</b> = ${esc(en)}${pronHtml(full)}</div>${barSpeed()}<div class="row"><button class="primary" id="next">${ok ? 'Next' : 'Got it, next'}</button></div></div>`;
       document.body.appendChild(bar); document.body.classList.add('hasbar'); $('#next').onclick = next; $('#next').focus({ preventScroll: true }); ding(ok, () => speak(full, { rate: rate() }));
     };
   };
