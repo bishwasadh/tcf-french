@@ -29,6 +29,10 @@ def clean(f, least):
 def write(x, f): run('-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-c:a', 'libmp3lame', '-b:a', '96k', f, data=x.astype(np.float32).tobytes())
 # Parts of a letter's name for the daily drill (js/tricky.js), cut out of the finished clips: seconds from, to.
 PIECES = {'+zh': ('g', {'w': (.09, .42), 'm': (.11, .25)}), '+ay': ('g', {'w': (.48, .80), 'm': (.28, .43)}), '+sh': ('h', {'w': (.33, .68), 'm': (.19, .41)})}
+# Vowels said alone, for the vowel chart, and her long “sh” for the drill: the open end of one of the woman's words (seconds from, to, in the original file); é also from the man's P.
+# Cut points were chosen with a recogniser that writes down single sounds (Cnam-LMSSC/wav2vec2-french-phonemizer): each piece is nearest to its own vowel.
+VOWELS = {'+sh': ('cabbage', .20, .58), '+é': ('coffee', .63, .83), '+è': ('milk', .27, .47), '+ou': ('hole', .495, .62), '+eu': ('tail', .505, .66), '+oi': ('goose', .205, .52), '+an': ('glove', .39, .70), '+on': ('bridge', .555, .74), '+in': ('rabbit', .50, .70)}
+VOWEL_FILE = {'+sh': 'v-sh', '+é': 'v-e1', '+è': 'v-e2', '+ou': 'v-ou', '+eu': 'v-eu', '+oi': 'v-oi', '+an': 'v-an', '+on': 'v-on', '+in': 'v-in'}
 def piece(x, a, b, least=.34):
     x = x[int(a * SR):int(b * SR)].copy(); k = max((b - a) / least, 1 / 1.7)
     if k < 1: x = np.frombuffer(run('-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', f'rubberband=tempo={k:.3f}:formant=preserved', '-f', 'f32le', '-', data=x.tobytes()), np.float32).copy()
@@ -45,7 +49,9 @@ def main(gc, kl):
             files[s] = f'{chr(97 + i)}.mp3'; write(clean(src, .45), OUT + who + '/' + files[s])
         for name, (src, cut) in PIECES.items():
             files[name] = f'p-{name[1:]}.mp3'; write(piece(load(OUT + who + '/' + src + '.mp3'), *cut[who]), OUT + who + '/' + files[name])
+        if who == 'm': files['+é'] = 'v-e1.mp3'; write(piece(load(OUT + 'm/p.mp3'), .23, .37), OUT + 'm/v-e1.mp3')
         if who == 'w':
+            for name, (en, a, b) in VOWELS.items(): files[name] = VOWEL_FILE[name] + '.mp3'; write(piece(load(f'{gc}/fr/words/{en}.ogg'), a, b), OUT + 'w/' + files[name])
             for n, (fr, en) in enumerate(WORDS.items()):
                 files[fr] = f'w{n:02d}.mp3'; write(clean(f'{gc}/fr/words/{en}.ogg', .4), OUT + 'w/' + files[fr])
         res[who] = {'dir': f'data/voice/human/{who}/', 'files': files}

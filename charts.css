@@ -29,12 +29,16 @@
 .crow::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:#1b1740;transform:scaleX(0);transform-origin:left} .crow.turning::after{animation:cturn var(--ms) linear both}
 @media (min-width:760px){.cgrid{grid-template-columns:repeat(7,1fr)} .cgrid>.on{transform-origin:center!important} .cgrid.four{grid-template-columns:repeat(6,1fr)}}
 @media (max-width:374px){.cbig{flex-basis:92px} .cbig b{font-size:3.2rem} .ctile b{font-size:1.5rem} .ctile .en{font-size:.76rem}}
+.cin{margin:0 0 6px;font-size:.95rem;font-weight:650;color:var(--muted)}
 /* The drill for tricky letters (js/tricky.js) */
-.dline{list-style:none;display:flex;gap:8px;margin:0 0 16px;padding:0} .dline li{flex:1;min-height:36px;display:grid;place-items:center;border-radius:12px;background:var(--chip);color:var(--muted);font:650 1.05rem/1 var(--head)} .dline .ok{background:var(--ok-bg);color:var(--ok)} .dline .nx{background:#ff8f35;color:#1b1740}
-.dcard{overflow:hidden;text-align:center} #card{margin:auto 0;padding-bottom:28px} #card h2{font-size:1.5rem;line-height:1.2;margin:14px 0 8px} #card p{margin:0;font-size:1.1rem;color:var(--muted)}
+.dcard{overflow:hidden;text-align:center} body.focus .dcard>.dname{margin:0;font-size:1.05rem;color:var(--muted)} .dmid{margin:auto 0;padding:14px 0} .dmid h2{font-size:1.6rem;line-height:1.2;margin:14px 0 8px;text-wrap:balance} .dmid p{margin:0;font-size:1.15rem;color:var(--muted);text-wrap:balance}
 .dbig{font:750 clamp(3.4rem,17vw,5.4rem)/1.05 var(--head)} .dbig.beat{animation:dbeat .5s var(--spring)} @keyframes dbeat{from{transform:scale(.72)}to{transform:none}}
 .dmouth{width:128px;height:75px;margin:10px auto 0;display:block} .dmouth .lip{fill:#e0607a} .dmouth .gap{fill:#3a1030} .dmouth ellipse{transform-origin:60px 35px}
 .dmouth.round .lip{transform:scale(.46,1.25)} .dmouth.round .gap{transform:scale(.24,1.4)} .dmouth.close .lip{animation:dlip 2.4s .9s ease-in-out both} .dmouth.close .gap{animation:dgap 2.4s .9s ease-in-out both} @keyframes dlip{to{transform:scale(.46,1.25)}} @keyframes dgap{to{transform:scale(.24,1.4)}}
-#nav[hidden]{display:none} #nav button{flex:1;padding:8px 10px;font-size:1rem} .dset{display:grid;gap:8px;margin-bottom:14px}
+.dset{display:flex;gap:10px;margin:0 0 12px} .dset .teacher{flex:1;margin:0;padding:3px;border-radius:14px} .dset .teacher button{padding:4px 2px;font-size:.98rem;border-radius:11px}
+.dset .teacher button[aria-pressed=true]{background:var(--text);color:var(--card)}
+@media (max-height:700px){.dcard .dbig{font-size:3.2rem} body.focus .dcard{min-height:0;padding:12px 14px} .dmid{padding:6px 0} .dcard .dturn{min-height:46px} .dcard .dmouth{width:82px;height:48px;margin-top:4px} .dmid h2{font-size:1.25rem;margin:6px 0 2px} .dmid p{font-size:1rem} .dpick .pairbtn{min-height:112px} .hearbig{width:92px;height:92px;margin-bottom:18px}}
+.dask{text-align:center} .hearbig{width:112px;height:112px;border-radius:50%;border:0;margin:0 auto 26px;display:grid;place-items:center;background:#ff8f35;color:#1b1740} .hearbig svg{width:46px;height:46px}
+.dturn{position:relative;overflow:hidden;align-self:center;min-width:200px;min-height:52px;padding:0 24px;border:0;border-radius:26px;background:#1b1740cc;color:#fff;font-size:1.12rem;font-weight:700} .dturn span{position:relative;display:inline-flex;align-items:center;gap:8px} .dturn i{position:absolute;inset:0;background:#d9661a;transform:scaleX(0);transform-origin:left} .dturn.on i{animation:cturn var(--ms) linear both}
 .dpick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px} .dpick b{font-size:3.4rem}
-.dhard{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px 0} .dhard button{min-width:76px;font-size:1.15rem} .dhard [aria-pressed=true]{background:#ff8f35;color:#1b1740;border-color:#ff8f35}
+.dhard{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 14px} .dhard button{min-width:76px;font-size:1.15rem} .dhard [aria-pressed=true]{background:#ff8f35;color:#1b1740;border-color:#ff8f35}

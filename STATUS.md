@@ -1,5 +1,9 @@
 # TCF French — status (Dec 21, 2026)
 
+## v5.7.0 (2026-12-25): simpler tricky-letters drill, vowels say their own sound
+- Drill (`js/tricky.js`): one part per screen and one button, Next. The sound comes back by itself with time to say it. Voice and speed are on every letter screen; nothing to choose on the start page.
+- Vowel chart: a tap says the sound alone; the second button says a word with it. é è ou eu oi an on in are short pieces of the woman's real words (`VOWELS` in `tools/human/build_human.py`), chosen with a single-sound recogniser. Making them longer by repeating the steady part gave wrong sounds, so that was dropped; longer spoken clips are being made.
+
 ## v5.6.1 (2026-12-25)
 Tests closer to the real exam.
 - Answers: 348 of the 888 exam-type questions have new wording, so the right answer is no longer usually the longest one. `tools/check.py` now stops a batch where the length of the answers gives them away. Edit questions in `tools/*.py` and `tools/en-src`, then rebuild, never in `data/` only.
