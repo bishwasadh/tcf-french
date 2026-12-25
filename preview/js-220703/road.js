@@ -2,7 +2,7 @@
 // A lesson is a stop; the sentences, scenes and texts that use it are the stops right after it (their "after" in the data).
 // Home shows circles for the parts, one big post for the next stop, and what follows. After the beginner course the stops are
 // today's plan. The city (Progress, and after a lesson) has one window for every word of the course, lit when it was learned.
-import { state, today, dayRec, save } from './store.js';
+import { state, today, dayRec, save, daysBetween } from './store.js';
 import { C } from './content.js';
 import { $, esc, render, setCourse } from './ui.js';
 import { icon } from './icons.js';
@@ -10,14 +10,16 @@ import { stopPicture, stopSpec, deckPicture } from './art.js';
 import { art, stopPic, mark, ring } from './social.js';
 import { speak, stop } from './speech.js';
 import { zeroLessons, fromZero, stage } from './path.js';
-import { lessonDone, roundsOf } from './learn.js';
+import { lessonDone, roundsOf, wordLessons } from './learn.js';
 import { leftHalfway } from './zero.js';
 import { swipes } from './motion.js';
 import { trickyDone } from './tricky.js';
 import { middleLessons, middleParts } from './middle.js';
-import { inHours } from './dayplan.js';
+import { inHours, USUAL } from './dayplan.js';
 
-export const DAY = 3;                                     // stops that make a full day
+export const DAY = 3;                                     // stops that keep the row of days
+// Stops for today. With everything around it (hearing it again, words to review) a stop takes about ten minutes, so the time chosen in Profile decides: half an hour is 3 stops, two hours are 12.
+export const goal = () => Math.max(DAY, Math.round((state.settings.dayMin || USUAL) / 10));
 const KIND = { lesson: ['letters', 'Lesson, about 8 min'], words: ['cards', 'Your words, about 5 min'], build: ['pieces', 'Build sentences, 6 min'], scene: ['talk', 'A real scene, 6 min'], text: ['pen', 'Your own text, 5 min'], about: ['person', 'Your own answer, 10 min'], pairs: ['ear', 'Hear the difference, 3 min'], chart: ['sound', 'Hear a letter, tap it, 4 min'], tricky: ['loop', 'Daily drill, about 2 min'], listen: ['head', 'Listen in three steps, 5 min'], firstear: ['ear', 'First exam questions, 8 min'], reads: ['target', 'Read like in the exam, 6 min'], grammar: ['rule', 'Grammar, 6 min'], ask: ['mic', 'Ask out loud, 4 min'] };
 const UNIT = l => l.unit.replace(/^\d+\. /, '');
 
@@ -55,10 +57,13 @@ function ahead(all) {
   const daily = [];
   if (!wordsDone(waiting())) daily.push({ kind: 'words', title: 'Words to review', sub: `${waiting()} waiting`, href: '#/words' });
   if (lessonDone('z04') && C.v2.human && !trickyDone()) daily.push({ kind: 'tricky', title: 'Tricky letters', href: '#/tricky' });
-  return daily.length && stopsToday(all) ? { cur: daily[0], next: [...daily.slice(1), s, ...rest], at: s } : { cur: s, next: [...daily, ...rest], at: s };
+  const again = goal() >= 6 && !heardAgain() && againNow(); if (again) daily.push({ kind: 'ear', id: again.id, title: again.title, sub: 'Hear this lesson again, without looking, 5 min', href: '#/ear/' + again.id });
+  return daily.length && stopsToday(all) ? { cur: daily[0], next: [s, ...daily.slice(1), ...rest], at: s } : { cur: s, next: [...daily, ...rest], at: s };
 }
+// Once a day a lesson from before today comes back for the ears only (js/ear.js), the oldest one first.
+const againNow = () => wordLessons().find(l => state.zero[l.id] && state.zero[l.id].date < today() && !state.ear[l.id]), heardAgain = (day = today()) => Object.values(state.ear).some(e => e.date === day);
 const wordsDone = left => !left || (dayRec().counts.words || 0) >= 10;
-export const stopsOn = (day, all = allStops()) => all.filter(s => s.date === day).length + ((state.days[day]?.counts.words || 0) >= 10 ? 1 : 0) + (trickyDone(day) ? 1 : 0);
+export const stopsOn = (day, all = allStops()) => all.filter(s => s.date === day).length + ((state.days[day]?.counts.words || 0) >= 10 ? 1 : 0) + (trickyDone(day) ? 1 : 0) + (heardAgain(day) ? 1 : 0);
 export const stopsToday = all => stopsOn(today(), all);
 
 // ---------- Lights: one for every word ----------
@@ -71,10 +76,10 @@ export function lights() {
 
 // ---------- After a lesson, scene or text: what was won, and where the path goes ----------
 export function finishHtml(newWords = 0) {
-  const all = allStops(), n = stopsToday(all), A = stage() === 0 && ahead(all), i = placeOf(location.hash, all), after = i >= 0 && all.slice(i + 1).find(x => !x.done), s = A && (after && A.cur === A.at ? after : A.cur); const full = n === DAY;
+  const all = allStops(), n = stopsToday(all), A = stage() === 0 && ahead(all), i = placeOf(location.hash, all), after = i >= 0 && all.slice(i + 1).find(x => !x.done), s = A && (after && A.cur === A.at ? after : A.cur), of = goal(), full = n === of;
   const go = s ? `<a class="btn wide ${full ? '' : 'primary startbtn'}" href="${s.href}">${full ? 'One more: ' : 'Next: '}${esc(s.title)}</a>` : '';
   const home = `<a class="btn wide ${full || !s ? 'primary startbtn' : ''}" href="#/today">Back to your path</a>`;
-  return `${newWords ? cityHtml({ fresh: newWords }) : ''}<p class="won">${newWords ? `<span class="lit"><i></i>${newWords} new lights in your city</span>` : ''}<span>${full ? `That was stop ${DAY} of ${DAY}. Your day is complete.` : n < DAY ? `Stop ${n} of ${DAY} today` : `${n} stops today`}</span></p><div class="ends">${full ? home + go : go + home}</div>`;
+  return `${newWords ? cityHtml({ fresh: newWords }) : ''}<p class="won">${newWords ? `<span class="lit"><i></i>${newWords} new lights in your city</span>` : ''}<span>${full ? `That was stop ${of} of ${of}. Your day is complete.` : n < of ? `Stop ${n} of ${of} today${n === DAY ? '. This day already counts for your row of days.' : ''}` : `${n} stops today`}</span></p><div class="ends">${full ? home + go : go + home}</div>`;
 }
 
 // ---------- The city: one window for every word ----------
@@ -113,7 +118,7 @@ function stories(now, today, fresh) {
     ${M.length ? one('#/middle', ring(M.filter(l => state.zero[l.id]).length, M.length, fresh && st === 1), art('city', 'blue'), 'Everyday', st === 1) : ''}${C.v2.stories ? one('#/story', ring(C.v2.stories.chapters.filter(c => state.zero[c.id]).length, C.v2.stories.chapters.length), art('book', 'pink'), 'Stories') : ''}${one('#/tests', ring(0, 4), art('exam', 'sand'), 'The exam', st === 2)}</nav>`;
 }
 // Where a thing belongs: its part of the path, or "Every day" for the words and letters that come back. It stands over its own picture.
-const DAYFACE = { words: ['cards', 'sun', 'The words you have met', '#/wordlist'], tricky: ['lips', 'pink', 'Sounds that are hard at first', '#/charts'] };
+const DAYFACE = { words: ['cards', 'sun', 'The words you have met', '#/wordlist'], tricky: ['lips', 'pink', 'Sounds that are hard at first', '#/charts'], ear: ['head', 'teal', 'An older lesson, for your ears', '#/ear'] };
 function whereOf(s) {
   const D = DAYFACE[s.kind]; if (D) return { face: art(D[0], D[1]), name: 'Every day', sub: D[2], href: D[3] };
   const U = units().find(u => u.name === s.unit), k = U ? U.stops.findIndex(x => x.id === s.id && x.kind === s.kind) : -1; return U ? { face: art(...U.face), name: U.name, sub: `Stop ${k + 1} of ${U.stops.length}`, href: '#/unit/' + U.n } : { face: art('road', 'leaf'), name: 'Your path', sub: '', href: '#/zero' };
@@ -126,26 +131,31 @@ function slide(c, i, n, at, extra) {
       <div class="txt">${word ? `<b class="pword ${word.length > 12 ? 'long' : ''}" lang="fr">${esc(word)}</b>` : ''}<h2>${esc(c.title)}</h2><p>${esc(small)}</p></div>
       <div class="act"><a class="btn primary" ${i ? '' : 'id="goNow"'} href="${c.href}">${half ? 'Carry on' : c.kind === 'feed' ? 'Open the Feed' : 'Start'}</a>${word ? `<button ${i ? '' : 'id="hearWord"'} data-hearword="${esc(word)}" aria-label="Listen to ${esc(word)}">${icon('sound')}</button>` : ''}</div>${extra}</article>`;
 }
+// The first three days of a new part: what is different now, and what to do with it.
+function newPart(st) {
+  if (!st || !fromZero()) return ''; const from = st === 1 ? zeroLessons().map(l => state.zero[l.id]?.date || '').sort().at(-1) : state.stage2At; if (!from || daysBetween(from, today()) > 2) return '';
+  return `<div class="note newpart"><b>${st === 1 ? 'You finished the beginner course' : 'First practice is done'}</b><p>${st === 1 ? 'From now on your day is a list: one everyday lesson, your words, and a little of every part of the exam.' : 'Now the full training begins: longer texts, writing and speaking, and a full mock test every fourth weekend.'} Start at the top. When your time is over, stop. What is left comes back tomorrow.</p></div>`;
+}
 // plan = today's plan (only used after the beginner course), as [{ title, sub, icon, href, done, kind, id }].
 // A thing with more = true did not fit into the time of the day (dayplan.js); it waits under "If you have more time" and counts like any other when it is done.
 export function screenHome({ plan, length, firstTime, onKnow, notice }) {
-  const st = stage(); let cur, next, where, reel, today, key, more = [], minutes = 0;
+  const st = stage(); let cur, next, where, reel, today, key, more = [], minutes = 0, left3 = false;
   if (st === 0) {
     const all = allStops(), n = stopsToday(all), A = ahead(all); cur = A.cur; const U = units().find(u => u.name === A.at.unit);
     where = whereOf({ unit: U.name, id: A.at.id, kind: A.at.kind });
-    today = [n, DAY]; reel = [cur, ...A.next.slice(0, 2)]; next = A.next.slice(2, 8); key = all.filter(s => s.done).length;
+    today = [n, goal()]; reel = [cur, ...A.next.slice(0, 2)]; next = A.next.slice(2, 8); key = all.filter(s => s.done).length;
   } else {
-    const need = plan.filter(b => !b.more).length, ready = Math.min(need, plan.filter(b => b.done).length), full = ready >= need, left = full ? [] : plan.filter(b => !b.done && !b.more); cur = left[0] || { title: 'Done for today', sub: 'Relax with the Feed', kind: 'feed', href: '#/feed' }; reel = left.length ? left.slice(0, 3) : [cur];
-    where = { face: art(st === 1 ? 'city' : 'exam', st === 1 ? 'blue' : 'sand'), name: st === 1 ? 'First real practice' : 'The exam', sub: `${ready} of ${need} done today`, href: st === 1 ? '#/middle' : '#/tests' };
-    today = [ready, need]; next = [...left.slice(1), ...plan.filter(b => b.done)]; more = plan.filter(b => !b.done && (full || b.more)); minutes = left.reduce((a, b) => a + (b.min || 0), 0); key = today[0] + '-' + Object.keys(state.zero).length;
+    const need = plan.filter(b => !b.more).length, ready = Math.min(need, plan.filter(b => b.done).length), full = ready >= need, left = full ? [] : plan.filter(b => !b.done && !b.more); cur = left[0] || { title: 'Done for today', sub: 'Relax with the Feed', kind: 'feed', href: '#/feed' }; reel = left.length ? left.slice(0, 3) : [cur]; left3 = left.length > 3;
+    where = { face: art(st === 1 ? 'city' : 'exam', st === 1 ? 'blue' : 'sand'), name: st === 1 ? 'First real practice' : 'The exam', sub: `${ready} of ${need} done today${left.length ? `, about ${inHours(left.reduce((a, b) => a + (b.min || 0), 0))}` : ''}`, href: st === 1 ? '#/middle' : '#/tests' };
+    today = [ready, need]; next = [...left.slice(3), ...plan.filter(b => b.done)]; more = plan.filter(b => !b.done && (full || b.more)); minutes = left.slice(3).reduce((a, b) => a + (b.min || 0), 0); key = today[0] + '-' + Object.keys(state.zero).length;
   }
   // Was something finished since you were last here? Then the new piece of the ring is drawn.
   let was = null; try { was = localStorage.getItem('tcf-preview-ring'); localStorage.setItem('tcf-preview-ring', key); } catch { }
-  const full = st === 0 ? today[0] >= DAY : false;
+  const full = st === 0 ? today[0] >= today[1] : false;
   const item = s => `<li><a class="zrow ${s.done ? 'did' : ''}" href="${s.href}">${stopPic(s, mark(s.done))}<span class="grow">${esc(s.title)}<span class="small muted sub">${esc(s.done ? 'Done' : s.sub || KIND[s.kind]?.[1] || '')}</span></span></a></li>`;
-  render('TCF French', `<div class="home">${stories(where.name, today, was !== null && was !== String(key))}
-    <div class="lane"><div class="reel" ${reel.length > 1 ? 'tabindex="0" role="group" aria-label="What you can do now. Swipe for the next one"' : ''}>${reel.map((c, i) => slide(c, i, reel.length, st ? where : whereOf(c), i ? '' : `${firstTime ? '<p class="txt small"><a href="#" id="notZero">I already know some French</a></p>' : ''}${notice || ''}`)).join('')}</div>${reel.length > 1 ? `<div class="dots">${reel.map((c, i) => `<button data-slide="${i}" class="${i ? '' : 'on'}" aria-label="Show number ${i + 1}: ${esc(c.title)}"><i></i></button>`).join('')}</div>` : ''}</div>
-    <section class="group">${full ? `<div class="daydone">${art('medal', 'sun')}<span><b>Your ${DAY} stops for today are done</b>You can stop here, or do one more.</span></div>` : ''}${next.length ? `<h3>${st ? `Today${minutes ? ` <span class="muted">about ${inHours(minutes)}</span>` : ''}` : 'After that'}</h3><ul class="rows">${next.map(item).join('')}</ul>` : ''}${more.length ? `<h3>If you have more time</h3><ul class="rows" id="moreTime">${more.map(item).join('')}</ul><p class="small muted">Your day is set to ${esc(length || '2 hours')}. <a href="#/settings">Change it</a></p>` : ''}<a class="btn wide" href="#/zero">See the whole path</a></section></div>`, { tab: 'today' });
+  render('TCF French', `<div class="home">${stories(where.name, today, was !== null && was !== String(key))}${newPart(st)}
+    <div class="lane"><div class="reel" ${reel.length > 1 ? 'tabindex="0" role="group" aria-label="What you can do now. Swipe for the next one"' : ''}>${reel.map((c, i) => slide(c, i, reel.length, st && !DAYFACE[c.kind] ? where : whereOf(c), i ? '' : `${firstTime ? '<p class="txt small"><a href="#" id="notZero">I already know some French</a></p>' : ''}${notice || ''}`)).join('')}</div>${reel.length > 1 ? `<div class="dots">${reel.map((c, i) => `<button data-slide="${i}" class="${i ? '' : 'on'}" aria-label="Show number ${i + 1}: ${esc(c.title)}"><i></i></button>`).join('')}</div>` : ''}</div>
+    <section class="group">${full ? `<div class="daydone">${art('medal', 'sun')}<span><b>Your ${today[1]} stops for today are done</b>You can stop here, or do one more.</span></div>` : ''}${next.length ? `<h3>${st ? `${left3 ? 'After that' : 'Today'}${minutes ? ` <span class="muted">about ${inHours(minutes)}</span>` : ''}` : 'After that'}</h3><ul class="rows">${next.map(item).join('')}</ul>` : ''}${more.length ? `<h3>If you have more time</h3><ul class="rows" id="moreTime">${more.map(item).join('')}</ul><p class="small muted">Your day is set to ${esc(length || '2 hours')}. <a href="#/settings">Change it</a></p>` : ''}${st === 0 && !full ? `<p class="small muted">Your day is set to ${esc(length || '2 hours')}: ${today[1]} stops. <a href="#/settings">Change it</a></p>` : ''}<a class="btn wide" href="#/zero">See the whole path</a></section></div>`, { tab: 'today' });
   document.querySelectorAll('[data-hearword]').forEach(b => b.onclick = () => { stop(); speak(b.dataset.hearword, { rate: .85 }); }); swipes($('.reel'), $('.dots'));
   if ($('#notZero')) $('#notZero').onclick = e => { e.preventDefault(); onKnow(); };
 }
@@ -173,14 +183,16 @@ export function screenWholeRoad() {
 // Owner, 2026-12-25: "do not lock anything. I should be able to go forward or back, based on what I like." So the line under the header is there from the
 // first second of a step, not only after its end. A step you go past stays open and is not counted as done; the path then suggests the one after it.
 // Going back takes that note away again, so the path suggests the step you went back to.
-const DAILY = ['#/words', '#/tricky'];
+const DAILY = h => h === '#/words' || h === '#/tricky' || h.startsWith('#/ear/');
 const placeOf = (hash, all) => all.findIndex(s => hash === s.href || hash.startsWith(s.href + '/'));
 function courseBar(hash) {
   if (!C.v2?.zero || stage() !== 0) return '';
-  const all = allStops(), i = placeOf(hash, all), daily = DAILY.includes(hash); if (i < 0 && !daily) return '';
-  const u = i < 0 ? [] : all.filter(s => s.unit === all[i].unit);
-  return `<button data-course="${i > 0 ? 'back' : 'path'}" aria-label="${i > 0 ? `Back to the step before: ${esc(all[i - 1].title)}` : 'Back to your path'}"><b aria-hidden="true">‹</b>${i > 0 ? 'Step back' : 'Your path'}</button>
-    <span>${daily ? 'Every day' : `Step ${u.indexOf(all[i]) + 1} of ${u.length}`}</span>${i === all.length - 1 ? '<i></i>' : `<button data-course="on" aria-label="${daily ? 'On to the next step' : `On to the next step: ${esc(all[i + 1].title)}`}">Next step<b aria-hidden="true">›</b></button>`}`;
+  const all = allStops(), i = placeOf(hash, all), daily = DAILY(hash); if (i < 0 && !daily) return '';
+  const u = i < 0 ? [] : all.filter(s => s.unit === all[i].unit), chev = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+  // ‹ 16 of 32 › in the header, in the place of the flame. The number opens the list of this part, to jump anywhere. "Step back" and "Next step" stand beside the arrows where there is room.
+  return `${i > 0 ? `<button data-course="back" aria-label="Back to the step before: ${esc(all[i - 1].title)}" title="Step back">${chev('M14.5 6.5 9 12l5.5 5.5')}<span class="w">Step back</span></button>` : ''}
+    ${daily ? '<b class="n">Every day</b>' : `<a class="n" href="#/unit/${units().findIndex(x => x.stops.includes(all[i])) + 1 || 1}" title="All steps of this part"><span class="w">Step </span>${u.indexOf(all[i]) + 1} of ${u.length}</a>`}
+    ${i === all.length - 1 ? '' : `<button data-course="on" aria-label="${daily ? 'On to the next step' : `On to the next step: ${esc(all[i + 1].title)}`}" title="Next step"><span class="w">Next step</span>${chev('M9.5 6.5 15 12l-5.5 5.5')}</button>`}`;
 }
 setCourse(courseBar);
 document.addEventListener('click', e => {

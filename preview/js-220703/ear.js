@@ -8,6 +8,7 @@ import { pronHtml, speedHtml } from './say.js';
 import * as REC from './recorder.js';
 import { wordLessons, nextEar, lessonDone } from './learn.js';
 import { stage } from './path.js';
+import { finishHtml } from './road.js';
 import { stopPic, mark, fin, art } from './social.js';
 import { host } from './host.js';
 import { answerHtml, wireAnswers } from './v2.js';
@@ -47,7 +48,7 @@ export function screenEar(id) {
   const btn = () => { const b = $('#ePlay'); if (b) b.classList.toggle('playing', on), b.innerHTML = on ? '<svg class="i" viewBox="0 0 24 24"><path d="M8.5 5.5v13M15.5 5.5v13" stroke-width="3"/></svg> Pause' : '▶ Play'; };
   const done = () => {
     halt(); if (l.id !== 'mix') state.ear[l.id] = { date: today(), n: (state.ear[l.id]?.n || 0) + 1 }; dayRec(); bump('ear'); save(); const nx = nextEar();
-    render(l.title, `${fin({ stop: { kind: 'ear', id: l.id }, title: 'Finished', text: `You heard ${l.items.length} words, several times each.` })}${nx ? `<a class="btn primary wide startbtn" href="#/ear/${nx.id}">Next: ${esc(nx.title)}</a>` : ''}<a class="btn wide" style="margin-top:8px" href="#/today">Back to your path</a>`, { back: '#/ear', tab: 'practice' });
+    render(l.title, `${fin({ stop: { kind: 'ear', id: l.id }, title: 'Finished', text: `You heard ${l.items.length} words, several times each.` })}${stage() === 0 ? finishHtml() : `${nx ? `<a class="btn primary wide startbtn" href="#/ear/${nx.id}">Next: ${esc(nx.title)}</a>` : ''}<a class="btn wide" style="margin-top:8px" href="#/today">Back to your path</a>`}`, { back: '#/ear', tab: 'practice' });
   };
   render(l.title, `<div class="zbar"><i id="eBar" style="width:0"></i></div><section class="earcard"><p id="eSt" class="muted"></p><div class="zword" id="eFr" lang="fr">${esc(l.title)}</div><div class="zen" id="eEn">${l.items.length} words, about ${Math.max(3, Math.round(Q.length * 9 / 60))} minutes</div><div id="ePr"></div></section>
     <div class="earbtns"><button id="eBack" aria-label="Back one">⏮</button><button class="primary" id="ePlay">▶ Play</button><button id="eFwd" aria-label="Skip">⏭</button></div>${speedHtml()}
