@@ -2,6 +2,7 @@
 // An object is drawn around the point 0,0 and fits into 100 x 100. A picture puts objects on a backdrop of 400 x 300.
 // Colours that change between day and night are variables (--a-...) from look.css. The rest stay the same, like a photo.
 import { more, MORE_WORDS } from './art-more.js';
+import { forTalk, TALK_WORDS } from './art-talk.js';
 const K = { red: '#ef5b3c', deep: '#c23f25', yel: '#ffc93d', gold: '#e8a013', teal: '#0f8289', teald: '#0b5a60', mint: '#8edbe0', pale: '#d8f1f2', navy: '#173b52', leaf: '#54ad6b', leafd: '#2f7f49', pink: '#f6a3b8', rose: '#e0607a', cream: '#fff2d8', wood: '#c58350', woodd: '#8d5632', white: '#fff', ink: '#16262e', grey: '#a9bac2', blue: '#3f8fd8',
   sky: 'var(--a-sky)', sun: 'var(--a-sun)', hill: 'var(--a-hill)', far: 'var(--a-far)', roof: 'var(--a-roof)', tree: 'var(--a-tree)', snow: 'var(--a-snow)', lit: 'var(--a-lit)' };
 const p = (f, d) => `<path fill="${f}" d="${d}"/>`, c = (f, x, y, r) => `<circle fill="${f}" cx="${x}" cy="${y}" r="${r}"/>`, e = (f, x, y, a, b) => `<ellipse fill="${f}" cx="${x}" cy="${y}" rx="${a}" ry="${b}"/>`;
@@ -137,6 +138,7 @@ Object.assign(O, {
   butter: () => e(K.white, 0, 26, 47, 10) + p('#fff0ae', 'M-32-4l12-12h48l-10 12z') + r(K.yel, -32, -4, 50, 27, 2) + p(K.gold, 'M18-4l10-12v27l-10 12z'),
   shower: () => l(K.grey, 6, 'M-32 42v-66q0-16 16-16h20') + p(K.grey, 'M-12-28q0-14 18-14t18 14z') + l(K.blue, 4.5, 'M-8-18v11M6-18v11M20-18v11M-14 2v11M0 2v11M14 2v11M28 2v11M-6 22v11M8 22v11M22 22v11'),
 });
+for (const [n, f] of Object.entries(forTalk({ K, p, c, e, r, l, at, T, O, who }))) O[n] ||= f;      // words by theme, long texts, long recordings
 export const object = (n, o) => (O[n] || O.bubble)(o);
 
 // ---------- Backdrops, 400 x 300. The ground is about y = 236 ----------
@@ -208,7 +210,7 @@ const COVER = {
   '#/charts': [['flat', 'blue'], ['aa', 136, 146, 1.3], ['lips', 274, 150, 1.05]], '#/pairs': [['flat', 'sun'], ['ear', 138, 146, 1.25], ['lips', 270, 150, 1.05]], '#/theme': [['flat', 'pink'], ['cards', 138, 146, 1.3], ['bubble', 272, 146, 1.1]],
   '#/ear': [['flat', 'teal'], ['head', 138, 146, 1.3], ['mug', 270, 152, 1]], '#/ask': ['street', ['p4', 116, 236, 1.05], ['ask', 200, 178, .66], ['p7', 292, 238, 1]], '#/scene': ['cafe', ['p1', 116, 236, 1.05], ['talk', 204, 176, .66], ['p5', 292, 238, 1]],
   '#/talk': ['room', ['p8', 116, 236, 1.05], ['talk', 204, 176, .66], ['p3', 292, 238, 1]], '#/road': ['park', ['road', 200, 156, 1.3]],
-  '#/recordings': ['room', ['radio', 138, 160, 1.35], ['p3', 288, 236, 1.05]], '#/about': ['cafe', ['p2', 116, 236, 1.05], ['talk', 204, 176, .66], ['p6', 292, 238, 1]], '#/mistakes': ['desk', ['list', 136, 146, 1.3], ['look', 272, 152, 1.15]], '#/placement': ['hills', ['p1', 122, 234, 1.05], ['pin', 258, 196, .92]], '#/drills': [['flat', 'blue'], ['num', 136, 148, 1.15, { n: '1 2' }], ['blocks', 270, 150, 1.1]],
+  '#/recordings': ['room', ['radio', 138, 178, 1.2], ['p3', 288, 236, 1.05]], '#/about': ['cafe', ['p2', 116, 236, 1.05], ['talk', 204, 176, .66], ['p6', 292, 238, 1]], '#/mistakes': ['desk', ['list', 136, 146, 1.3], ['look', 272, 152, 1.15]], '#/placement': ['hills', ['p1', 122, 234, 1.05], ['pin', 258, 196, .92]], '#/drills': [['flat', 'blue'], ['num', 136, 148, 1.15, { n: '1 2' }], ['blocks', 270, 150, 1.1]],
   '#/shadow': [['flat', 'leaf'], ['radio', 138, 152, 1.25], ['bubble', 274, 146, 1.1]], '#/credits': [['flat', 'pink'], ['heart', 138, 148, 1.2], ['handshake', 272, 150, 1.05]],
   '#/sets': [['flat', 'leaf'], ['cards', 136, 146, 1.25], ['target', 270, 148, 1.1]], '#/real': ['room', ['tv', 142, 152, 1.25], ['radio', 286, 160, 1]], '#/wordlist': [['flat', 'sun'], ['cards', 136, 146, 1.25], ['list', 270, 150, 1.1]],
 };
@@ -268,7 +270,7 @@ for (const [w, f, t] of [['blanc / blanche', '#fff', 'teal'], ['noir / noire', '
 'lundi mardi mercredi jeudi vendredi samedi dimanche'.split(' ').forEach((d, i) => { M[d] = ['cal', TINTS[i % 5], { t: d.slice(0, 3).toUpperCase() }]; }); 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split(' ').forEach((m, i) => { M[m] = ['cal', ['blue', 'blue', 'leaf', 'leaf', 'pink', 'sun', 'sun', 'sun', 'red', 'red', 'sand', 'blue'][i], { t: MON[i] }]; }); add(['cal', 'pink', { t: '1 MAI' }], 'le premier mai|je suis né en mai'); add(['cal', 'teal'], 'quand ?|quel jour ?|un rendez-vous|aujourd\'hui');
 for (const [w, h, m] of [['quelle heure est-il ?', 10, 10], ['il est une heure', 1, 0], ['il est huit heures', 8, 0], ['huit heures et demie', 8, 30], ['neuf heures et quart', 9, 15], ['midi', 12, 0], ['quinze heures', 15, 0], ['dix-neuf heures trente', 19, 30]]) M[w] = ['clock', h > 12 ? 'navy' : 'sun', { h, m }];
 M.quatre = ['num', 'sun', { n: '4' }];
-for (const line of MORE_WORDS.split('\n')) { const [k, ...W] = line.split('|'), [o, t] = k.split(' '); W.forEach(w => { M[w] ||= [o, t]; }); }
+for (const line of (TALK_WORDS + '\n' + MORE_WORDS).split('\n')) { const [k, ...W] = line.split('|'), [o, t] = k.split(' '); W.forEach(w => { M[w] ||= [o, t]; }); }
 // Nouns alone, for the dictionary and "le or la?": 'object tint|noun|noun'. Only things that a picture shows without doubt.
 const NOUN = {}; for (const line of `desk sun|emploi
 money sand|salaire|paie|caution

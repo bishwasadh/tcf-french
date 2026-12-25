@@ -34,7 +34,7 @@ function screenList() {
   const L = longTexts(), n = nextLong(), some = longDone();
   const row = t => { const d = state.zero[t.id]; return `<li data-k="reading"><a class="zrow" href="#/long/${t.id}">${stopPic({ kind: 'long', id: t.id }, mark(d))}<span class="grow">${L.indexOf(t) + 1}. <span lang="fr">${esc(t.title)}</span><span class="small muted sub">${d ? `${d.right} of ${d.of} right` : `${esc(t.title_en)}${/[?!.]$/.test(t.title_en) ? '' : '.'} ${t.n} words`}</span></span></a></li>`; };
   render('Long texts', `<section class="lead"><h2>${some ? `${some} of ${L.length} read` : 'Texts as long as in the exam'}</h2><p>The exam starts with short signs and ends with long articles. Here you read one long text, answer three questions, and see the proof in the text.</p>${stage() < 2 ? '<p class="muted">Made for after the everyday lessons. The easiest ones come first.</p>' : ''}</section>
-    ${n ? `<a class="btn primary wide startbtn" href="#/long/${n.id}">${some ? 'Next' : 'Start'}: <span lang="fr">${esc(n.title)}</span></a>` : ''}
+    ${n ? `<a class="btn primary wide startbtn" href="#/long/${n.id}"><span>${some ? 'Next' : 'Start'}: <span lang="fr">${esc(n.title)}</span></span></a>` : ''}
     <details class="tip"><summary>How to read a long text in the exam</summary><p>Read the question first. Then look for the part of the text that answers it. You don't need every word.</p><p>The right answer often says it in other words. A wrong answer often borrows a word from the text.</p><p>You have about a minute and a half for each question. Be quick with the short texts at the start, and keep the time for the long ones at the end.</p></details>
     <details class="tip"><summary>Four traps in wrong answers</summary>${TRAPS.map(([a, b]) => `<p><b>${a}:</b> ${esc(b)}</p>`).join('')}</details>
     ${Object.keys(LEVEL).map(lv => { const M = L.filter(t => t.lvl === lv); return M.length ? `<section class="group"><h3>${LEVEL[lv]} <span class="muted">${lv}, ${M.filter(t => state.zero[t.id]).length} of ${M.length}</span></h3><ul class="rows list">${M.map(row).join('')}</ul></section>` : ''; }).join('')}
@@ -88,7 +88,7 @@ export function screenLong(id) {
       const n = nextLong();
       render('Text finished', `${fin({ stop: { kind: 'long', id: t.id }, right, of: all, title: `${right} of ${all} right`, text: `You read ${t.n} words in French.${sec && sec < 3600 ? ` It took ${fmtTime(sec)} to read and answer the first question. In the exam you have about 1:30 for one question.` : ''}` })}
         <h3>The three proofs</h3>${body(t.q.map(q => q.ev))}<div class="row">${enBtn()}</div>
-        <div class="ends"><a class="btn wide primary startbtn" href="#/today">Back to your path</a>${n ? `<a class="btn wide" href="#/long/${n.id}">Next text: <span lang="fr">${esc(n.title)}</span></a>` : ''}</div>`, opt);
+        <div class="ends"><a class="btn wide primary startbtn" href="#/today">Back to your path</a>${n ? `<a class="btn wide" href="#/long/${n.id}"><span>Next text: <span lang="fr">${esc(n.title)}</span></span></a>` : ''}</div>`, opt);
       wireEn(show);
     };
     show();
