@@ -226,5 +226,7 @@ export function letterPicture(fr, k = 0) {
   return picture([['flat', t], ...(up ? [['tile', 134, 128, 1.45, { t: fr, f: c[0], i: c[1] }], ['tile', 268, 146, 1.2, { t: fr.toLowerCase(), f: '#fff', i: K.teal }]] : [['tile', 200, 134, one > 2 ? 1.5 : 1.7, { t: fr, f: c[0], i: c[1] }]])], { foot: true });
 }
 export const wordThumb = (it, k = 0) => { const w = wordArt(it); return w ? thumb(w[0], w[1], w[2]) : ''; };
+// The same for a scene or a sentence game: what it is about.
+export const stopObject = s => { const n = s.kind === 'scene' ? SCENE[s.id] : about(s); return n ? `<svg viewBox="0 0 100 100" aria-hidden="true">${TALL.test(n) ? at(50, 56, .8, object(n)) : at(50, 50, .96, object(n))}</svg>` : ''; };
 // The thing alone, without a coloured ground (the Feed has its own).
 export const wordObject = it => { const w = wordArt(it); return w ? `<svg viewBox="0 0 100 100" aria-hidden="true">${TALL.test(w[0]) ? at(50, 56, .8, object(w[0], w[2])) : at(50, 50, .96, object(w[0], w[2]))}</svg>` : ''; };
