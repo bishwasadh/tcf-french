@@ -24,5 +24,8 @@ with sync_playwright() as pw:
     for n in (0,41):
         q=page(b,state(n) if n else None,ms=5,turn=True); q.goto(U); q.wait_for_selector('.stop.cur'); q.wait_for_timeout(500); er+=q.errs; ok(f'home after {n} lessons',True)
     q=page(b,state(12),ms=5,turn=True); q.emulate_media(reduced_motion='reduce'); q.goto(U); q.wait_for_selector('.stop.cur'); q.click('.stop.cur .dot'); q.wait_for_timeout(500); ok('works with less movement',q.locator('.guess').count()==1); er+=q.errs
+    q=page(b,state(41),ms=5); q.goto(U+'#/practice'); q.wait_for_selector('.shelf'); ok('Library fits about one screen',q.evaluate("document.documentElement.scrollHeight")<1000); ok('every part has something in it',q.evaluate("[...document.querySelectorAll('.shelf')].every(d=>d.querySelector('li a'))"))
+    q.click('[data-shelf=words] summary'); q.click('[data-shelf=speak] summary'); q.wait_for_timeout(500); ok('one part open at a time',q.locator('.shelf[open]').count()==1); q.click('[data-shelf=speak] li a'); q.wait_for_selector('.shelf',state='detached'); q.go_back(); q.wait_for_selector('.shelf'); ok('the open part stays open',q.locator('.shelf[open]').get_attribute('data-shelf')=='speak'); er+=q.errs
+    ok('answer bar at the bottom edge',q.evaluate("()=>{document.body.classList.add('focus');const d=document.createElement('div');d.className='fbar';document.body.append(d);const b=getComputedStyle(d).bottom;d.remove();return b}")=='0px')
     ok('no errors',not er+p.errs,str((er+p.errs)[:3]))
 print('PASS' if not bad else 'FAIL '+str(bad))

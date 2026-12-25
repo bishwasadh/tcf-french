@@ -123,7 +123,7 @@ export function screenDictation(mode) {
         const v = ty.value.trim(); if (!v) { toast('Type something first, or ask for a hint.'); return; }
         const ok = norm(v) === norm(right) || norm(v) === norm(s.it.en); const got = sameWords(v, right); const flat = x => toWords(x.toLowerCase().replace(/’/g, "'")).join(' ');
         const spelled = ok && flat(v) !== flat(right);
-        view().querySelectorAll('button,input').forEach(x => { if (!['hear', 'slow'].includes(x.id)) x.disabled = true; });
+        view().querySelectorAll('button,input').forEach(x => { if (!['hear', 'slow'].includes(x.id) && !x.closest('.speed,.teacher')) x.disabled = true; });
         if (!ok) markMissed(s.it);
         r.result(ok, { then: ok ? null : () => say(s.it, true), msg: ok ? (spelled ? 'Right. Look at how it is written' : 'Correct') : 'Almost. It is written:',
           body: `<div class="dict" lang="fr">${toWords(right).map((w, k) => (ok || got.has(k) ? esc(w) : `<mark>${esc(w)}</mark>`)).join(' ')}</div><div>${esc(s.it.en)}</div>${pronHtml(s.it.fr, s.it.pron)}` });
@@ -194,7 +194,7 @@ export function screenMissed() {
       if (i) { dayRec(); bump('prac'); save(); } const more = missedNow().length;
       render('Words you miss', `<section class="lead center"><div class="bigicon">${i ? '🎉' : '🃏'}</div><h2>${i ? `You knew ${knew} of ${i}` : all.length ? 'Done for today' : 'Nothing here right now'}</h2><p>${i || all.length ? 'A word leaves this list when you know it on two different days.' : 'When you get a word wrong in a lesson or in practice, it comes here, so you can meet it again.'}</p></section>
         ${more && i ? '<button class="primary wide startbtn" id="again">Go through the rest</button>' : ''}<a class="btn wide" style="margin-top:8px" href="#/practice">Back to practice</a>
-        ${all.length ? `<section class="group" style="margin-top:20px"><h3>On your list <span class="muted">${all.length}</span></h3><ul class="rows">${all.slice(0, 40).map(x => `<li><div class="zrow"><span class="grow"><b lang="fr">${esc(x.fr)}</b><span class="small muted sub">${esc(x.en)}${x.ok ? ', known once' : ''}</span></span><button class="ghost" data-h="${esc(x.fr)}" aria-label="Listen">🔊</button></div></li>`).join('')}</ul></section>` : ''}`, opt);
+        ${all.length ? `<section class="group" style="margin-top:20px"><h3>On your list <span class="muted">${all.length}</span></h3>${speedHtml()}<ul class="rows">${all.slice(0, 40).map(x => `<li><div class="zrow"><span class="grow"><b lang="fr">${esc(x.fr)}</b><span class="small muted sub">${esc(x.en)}${x.ok ? ', known once' : ''}</span></span><button class="ghost" data-h="${esc(x.fr)}" aria-label="Listen">🔊</button></div></li>`).join('')}</ul></section>` : ''}`, opt);
       if ($('#again')) $('#again').onclick = screenMissed; view().querySelectorAll('[data-h]').forEach(b => b.onclick = () => say(state.missed[b.dataset.h])); return;
     }
     const back = m.ok > 0;   // second time: from English to French
@@ -221,7 +221,7 @@ export function screenFirstText(id) {
   render(t.title, `<section class="lead"><h2>${esc(t.title)}</h2><p>${esc(t.en)}</p><p class="small muted" lang="fr">${esc(t.fr)}</p></section>
     <textarea id="txt" lang="fr" spellcheck="false" autocapitalize="sentences" placeholder="Écrivez ici…" aria-label="Your text">${esc(localStorage.getItem(dk) || '')}</textarea><div class="counter" id="cnt"></div>
     <div class="accents">${[...'éèêàçôîùœ'].map(c => `<button data-ac="${c}">${c}</button>`).join('')}</div>
-    <section class="group"><h3>Tap a sentence to use it</h3><ul class="rows">${t.use.map(([f, e]) => `<li><div class="zrow"><button class="ghost" data-h="${esc(f)}" aria-label="Listen">🔊</button><button class="zrow plain" data-ins="${esc(f)}"><span class="grow"><b lang="fr">${esc(f)}</b><span class="small muted sub">${esc(e)}</span></span></button></div></li>`).join('')}</ul></section>
+    <section class="group"><h3>Tap a sentence to use it</h3>${speedHtml()}<ul class="rows">${t.use.map(([f, e]) => `<li><div class="zrow"><button class="ghost" data-h="${esc(f)}" aria-label="Listen">🔊</button><button class="zrow plain" data-ins="${esc(f)}"><span class="grow"><b lang="fr">${esc(f)}</b><span class="small muted sub">${esc(e)}</span></span></button></div></li>`).join('')}</ul></section>
     <button class="primary wide startbtn" id="save">I am done, compare with an example</button>`, o);
   const ta = $('#txt'); const upd = () => { const n = wc(ta.value); $('#cnt').textContent = `${n} words, aim for about ${t.min}`; $('#cnt').className = 'counter ' + (n >= t.min ? 'okc' : ''); localStorage.setItem(dk, ta.value); };
   const ins = x => { const p = ta.selectionStart; const gap = p && !/\s$/.test(ta.value.slice(0, p)) && x.length > 1 ? ' ' : ''; ta.setRangeText(gap + x, p, ta.selectionEnd, 'end'); upd(); };
@@ -236,7 +236,7 @@ export function screenFirstText(id) {
     render(t.title, `<section class="lead"><h2>Your text is saved</h2><p>${n} words. Now check it yourself, one point at a time.</p></section>
       <div class="card">${t.check.map(c => `<label class="check"><input type="checkbox"> <span>${esc(c)}</span></label>`).join('')}</div>
       <section class="group"><h3>Your text</h3><textarea id="mine" lang="fr" spellcheck="false" style="min-height:110px" aria-label="Your text">${esc(text)}</textarea>${writingHelpHtml('first')}</section>
-      <section class="group"><h3>One way to write it</h3><div class="card"><p lang="fr" class="tapfr" style="margin-top:0">${esc(t.model)}</p><p class="small muted">${esc(t.modelEn)}</p><button id="hear">🔊 Listen</button></div></section>
+      <section class="group"><h3>One way to write it</h3><div class="card"><p lang="fr" class="tapfr" style="margin-top:0">${esc(t.model)}</p><p class="small muted">${esc(t.modelEn)}</p><button id="hear">🔊 Listen</button>${speedHtml()}</div></section>
       <button class="wide" id="cp">📋 Copy it, to ask Claude for corrections</button><a class="btn primary wide startbtn" href="#/firsttext">Done</a>`, o);
     wireWritingHelp($('#mine')); $('#hear').onclick = () => { stop(); speak(t.model, { rate: .75 }); };
     $('#cp').onclick = () => copy(`I am a beginner in French. Please correct my text in simple English. Show each mistake, the right form and one short reason.\n\nTask: ${t.en}\n\nMy text:\n${$('#mine').value}`);
@@ -269,7 +269,7 @@ export function screenQuickTest() {
       ${wait ? '<p class="center muted" id="after" style="margin-top:16px">The question comes after the recording, like in the computer exam.</p>' : ''}
       <div id="ask" ${wait ? 'hidden' : ''}><h2 class="zq" lang="fr" style="margin-top:16px">${esc(it.q)}</h2><div class="choices">${it.ch.map((c, k) => `<button class="choice" data-c="${k}" lang="fr">${esc(c)}</button>`).join('')}</div></div>
       <div class="navrow"><button id="skip">Skip</button><button class="primary grow" id="nx" disabled>Next question</button></div><p class="center small"><button class="ghost small" id="quit">Stop the test</button></p>`, { tab: 'practice' });
-    if (L) $('#play').onclick = async e => { run.played = true; keep(); const b = e.currentTarget; b.disabled = true; b.textContent = 'Playing…'; await playLines(it, 0, it.lines.length - 1, { rate: 1 }); if (b.isConnected) { b.textContent = 'Played once'; $('#after').hidden = true; $('#ask').hidden = false; } };
+    if (L) $('#play').onclick = async e => { run.played = true; keep(); const b = e.currentTarget; b.disabled = true; b.textContent = 'Playing…'; await playLines(it, 0, it.lines.length - 1, { rate: 1, real: true }); if (b.isConnected) { b.textContent = 'Played once'; $('#after').hidden = true; $('#ask').hidden = false; } };
     view().querySelectorAll('[data-c]').forEach(b => b.onclick = () => { picked = +b.dataset.c; view().querySelectorAll('[data-c]').forEach(x => x.classList.toggle('sel', x === b)); $('#nx').disabled = false; });
     const adv = v => { stop(); run.ans.push(v); run.played = false; keep(); draw(); const el = $('#timer'); if (el) el.textContent = fmtTime((run.end - Date.now()) / 1000); };
     $('#nx').onclick = () => adv(picked); $('#skip').onclick = () => adv(null);

@@ -6,7 +6,7 @@ import { C } from './content.js';
 import { speak, speakSound, stop } from './speech.js';
 import { $, esc, render, onLeave, shuffle, pick, toast } from './ui.js';
 import { sayText, recording, playRecording } from './tap.js';
-import { pronHtml } from './say.js';
+import { pronHtml, speedHtml } from './say.js';
 import { openBlocks, openScenes, wordLessons, lessonDone, put, markMissed } from './learn.js';
 import { zeroLessons, zeroDone, nextZero, fromZero } from './path.js';
 
@@ -47,7 +47,7 @@ export function screenFeed() {
     return wrap(`${head}<div class="ffr ${c.it.fr.length < 14 ? 'xl' : ''}" lang="fr">${esc(c.it.fr)}</div>${pronHtml(c.it.fr, c.it.pron)}<div class="fen hid">${esc(c.it.en)}</div>${c.it.note ? `<p class="fnote hid">${esc(c.it.note)}</p>` : ''}`);
   };
   document.body.classList.add('infeed');
-  render('Feed', `<div class="feed" id="feed" tabindex="0" aria-label="Swipe up for the next card"></div><button class="fauto" id="fauto" aria-pressed="false">▶ Hands-free</button>`, { tab: 'feed' });
+  render('Feed', `<div class="feed" id="feed" tabindex="0" aria-label="Swipe up for the next card"></div><button class="fauto" id="fauto" aria-pressed="false">▶ Hands-free</button>${P.length ? speedHtml({ voice: false }) : ''}`, { tab: 'feed' });
   const F = $('#feed'); if (!P.length) { F.innerHTML = '<section class="fcard ta"><div class="fin"><h2>Your Feed fills up as you learn</h2><a class="btn" href="#/today">Start a lesson</a></div></section>'; onLeave(() => document.body.classList.remove('infeed')); return; }
   const more = n => { for (let k = 0; k < n; k++) { const c = draw1(); cards.push(c); F.insertAdjacentHTML('beforeend', html(c, cards.length - 1)); io.observe(F.lastElementChild); } };
   const el = i => F.querySelector(`[data-i="${i}"]`);
