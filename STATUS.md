@@ -2,6 +2,11 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.46.1 (2026-12-25): three small look repairs
+- **Feed on a computer:** the speed slider stands beside the menu now, under "Hands-free", not half behind it (look.css). On a tablet it lines up with the button too.
+- **Listening and reading questions:** one sign in the answer bar. The text had its own cross or check next to the round one that look.css draws. New rule, tested in `pictures.mjs`: no ✓ or ✗ in the words of an answer bar.
+- **Reading, step by step, lesson 7:** the sum on the calculator fits its screen.
+
 ## v5.46.0 (2026-12-25): faster start, mixed grammar, grammar lessons read again
 
 ## v5.45.1 (2026-12-25): small spacing repairs
