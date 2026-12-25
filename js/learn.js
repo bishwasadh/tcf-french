@@ -44,6 +44,7 @@ export function knownItems() {
   const seen = new Set(); const out = [];
   const add = it => { const key = it.fr.toLowerCase().replace(/[\s?!.…]+$/, ''); if (seen.has(key)) return; seen.add(key); out.push({ ...it, n: it.fr.replace(/\(.*?\)/g, '').replace(/\s*[?!.…]+/g, ' ').trim().split(/\s+/).length }); };
   wordLessons().filter(l => lessonDone(l.id)).forEach(l => l.items.forEach(it => add({ ...it, lesson: l.id })));
+  (C.v2.middle?.lessons || []).filter(l => state.zero[l.id]).forEach(l => l.items.forEach(it => add({ ...it, lesson: l.id })));
   openBlocks().filter(b => !fromZero() || state.build[b.id]).forEach(b => b.f.forEach(f => b.p.forEach(p => add({ fr: put(f[0], p[0]), en: put(f[1], p[1]), ask: f[1], piece: p[1], pieces: b.p.map(x => x[1]) }))));
   openScenes().filter(s => !fromZero() || state.scenes[s.id]).forEach(s => s.lines.forEach(l => add({ fr: l.fr, en: l.en, pron: l.pron })));
   return out;

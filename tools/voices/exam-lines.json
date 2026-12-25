@@ -3986,5 +3986,3561 @@
 "ac5d44eba13b": [
 "w",
 "La mesure vise à briser l'isolement des aînés."
+],
+"d57272600e19": [
+"w",
+"Bibliothèque du quartier, bonjour !"
+],
+"ee76e3b8fc4f": [
+"m",
+"Bonjour ! Est-ce que vous êtes ouverts aujourd'hui ?"
+],
+"07703c577064": [
+"w",
+"Oui, monsieur, jusqu'à dix-sept heures."
+],
+"ef81b47cdcfb": [
+"m",
+"Et demain, dimanche ?"
+],
+"515f65cdf809": [
+"w",
+"Demain, c'est ouvert seulement l'après-midi, de treize heures à dix-sept heures."
+],
+"dada7b111a97": [
+"m",
+"Est-ce que la carte coûte quelque chose ?"
+],
+"a854054e53a6": [
+"w",
+"Non, c'est gratuit pour les gens de la ville."
+],
+"b7bc968a6236": [
+"w",
+"La piscine est fermée du 1er au 15 juin."
+],
+"9509b4bbe12f": [
+"w",
+"Pendant cette période, vous pouvez aller à la piscine du parc Jarry."
+],
+"e6a4b8ca8924": [
+"w",
+"Elle est ouverte tous les jours, de 10 h à 20 h."
+],
+"0742ad5a81db": [
+"w",
+"L'entrée est gratuite avant midi."
+],
+"ab0dda9ade53": [
+"w",
+"ouvert"
+],
+"1928aa6a9c31": [
+"w",
+"fermé"
+],
+"54d43b716f84": [
+"w",
+"le magasin"
+],
+"bf7d7cdafdde": [
+"w",
+"avant"
+],
+"721bdd4bdc31": [
+"w",
+"après"
+],
+"6f0e68bdd98a": [
+"w",
+"jusqu'à"
+],
+"39d5408aa1a3": [
+"w",
+"pendant"
+],
+"92ec066f5808": [
+"w",
+"seulement"
+],
+"c917c077ab51": [
+"w",
+"gratuit"
+],
+"05a1f93b1bb4": [
+"w",
+"Le magasin est ouvert jusqu'à neuf heures."
+],
+"9865e8edc4a4": [
+"w",
+"C'est fermé le dimanche."
+],
+"4675a87c444c": [
+"w",
+"L'entrée est gratuite."
+],
+"a781eb90b33c": [
+"m",
+"ouvert"
+],
+"09188828738e": [
+"m",
+"fermé"
+],
+"2f8dbbd349ab": [
+"m",
+"le magasin"
+],
+"d9300aa55e30": [
+"m",
+"avant"
+],
+"da1f29e0abbf": [
+"m",
+"après"
+],
+"0ba5a852f3aa": [
+"m",
+"jusqu'à"
+],
+"84d7662e8144": [
+"m",
+"pendant"
+],
+"40f1a90ca10b": [
+"m",
+"seulement"
+],
+"5eefaaa01f35": [
+"m",
+"gratuit"
+],
+"bb5f78f906ce": [
+"m",
+"Le magasin est ouvert jusqu'à neuf heures."
+],
+"4c4db1813d84": [
+"m",
+"C'est fermé le dimanche."
+],
+"e0da87eec6d7": [
+"m",
+"L'entrée est gratuite."
+],
+"c9d8c1cc7731": [
+"m",
+"Excusez-moi, est-ce que ce train va à Québec ?"
+],
+"f6356938eccb": [
+"w",
+"Non, ce train va à Ottawa. Le train pour Québec part du quai numéro cinq."
+],
+"18633e8be7ea": [
+"m",
+"À quelle heure est-ce qu'il part ?"
+],
+"73d20a235d98": [
+"w",
+"À dix heures, normalement. Mais aujourd'hui, il a vingt minutes de retard."
+],
+"a2a5519aa651": [
+"m",
+"Pourquoi ?"
+],
+"0d447034692f": [
+"w",
+"À cause de la tempête."
+],
+"695f0f6e2c43": [
+"m",
+"Bon, j'ai le temps de prendre un café, alors !"
+],
+"046c5e80dce0": [
+"m",
+"Attention, la ligne orange est arrêtée entre les stations Berri et Laurier."
+],
+"62913397ace5": [
+"m",
+"Le service va reprendre vers 18 h 30."
+],
+"e30885ff00fa": [
+"m",
+"Des autobus gratuits attendent les voyageurs devant les stations."
+],
+"0207a68afc26": [
+"m",
+"Pour un trajet plus rapide, prenez la ligne verte."
+],
+"2b8ec47219c1": [
+"w",
+"le train"
+],
+"da2c07131889": [
+"w",
+"la ligne"
+],
+"3fc7bff061b5": [
+"w",
+"le quai"
+],
+"6173b3c727d5": [
+"w",
+"le trajet"
+],
+"af1d6a97c471": [
+"w",
+"arriver"
+],
+"71d56bd7d000": [
+"w",
+"partir"
+],
+"766fe4c052c0": [
+"w",
+"changer"
+],
+"52fef0cb312f": [
+"w",
+"en retard"
+],
+"4dd671e17713": [
+"w",
+"à cause de"
+],
+"db6894ad48fa": [
+"w",
+"Le train part à huit heures."
+],
+"c7b633a9f7e6": [
+"w",
+"Je suis en retard à cause de la neige."
+],
+"9deb78dec7a6": [
+"w",
+"Il faut changer de ligne."
+],
+"e266e688e881": [
+"m",
+"le train"
+],
+"05c66e812d5b": [
+"m",
+"la ligne"
+],
+"736984a15ec3": [
+"m",
+"le quai"
+],
+"92b6a2b5a247": [
+"m",
+"le trajet"
+],
+"f4245b15914d": [
+"m",
+"arriver"
+],
+"7a7d3df3af55": [
+"m",
+"partir"
+],
+"4d2671a59477": [
+"m",
+"changer"
+],
+"4f57755cfeb1": [
+"m",
+"en retard"
+],
+"c119cd2d4f3f": [
+"m",
+"à cause de"
+],
+"bdb760e124bd": [
+"m",
+"Le train part à huit heures."
+],
+"e48f569fe98d": [
+"m",
+"Je suis en retard à cause de la neige."
+],
+"ba0b2734c1c0": [
+"m",
+"Il faut changer de ligne."
+],
+"50530dd95aa7": [
+"w",
+"Salut Karim ! Est-ce que tu es libre samedi après-midi ?"
+],
+"073632a85487": [
+"m",
+"Samedi après-midi, je travaille. Mais le soir, je suis libre."
+],
+"7bd84af84faa": [
+"w",
+"Parfait ! On va au cinéma ?"
+],
+"edb0b214c838": [
+"m",
+"Bonne idée ! À quelle heure est le film ?"
+],
+"5a6e8c63fbc5": [
+"w",
+"À dix-neuf heures. On se retrouve devant l'entrée à dix-huit heures trente ?"
+],
+"b06b69243b07": [
+"m",
+"D'accord. J'achète les billets en ligne, parce qu'il y a beaucoup de monde le samedi."
+],
+"0e667bf85b83": [
+"w",
+"Merci ! Et moi, j'achète le maïs soufflé."
+],
+"9e02d6a07ac2": [
+"w",
+"Salut ! On va au musée dimanche avec Léa et Thomas."
+],
+"ace5f7b98df7": [
+"w",
+"C'est gratuit le premier dimanche du mois."
+],
+"d5057476580d": [
+"w",
+"On se retrouve à 11 h devant la station de métro, et après, on mange ensemble."
+],
+"d7b0d6354b3e": [
+"w",
+"Il y a encore une place dans l'auto de Thomas pour rentrer."
+],
+"47ca978bf30b": [
+"w",
+"Tu viens ?"
+],
+"65643b8be0e9": [
+"w",
+"le cinéma"
+],
+"8dffaf616038": [
+"w",
+"le musée"
+],
+"c1b4725149a4": [
+"w",
+"la place"
+],
+"25fb21acb5d0": [
+"w",
+"se retrouver"
+],
+"2db6fcf31c7e": [
+"w",
+"un billet"
+],
+"1e9693916334": [
+"w",
+"ensemble"
+],
+"21e0500e63d8": [
+"w",
+"libre"
+],
+"a7a53b19e696": [
+"w",
+"déjà"
+],
+"813dae6abc5e": [
+"w",
+"bientôt"
+],
+"5ce0a9de2f14": [
+"w",
+"Est-ce que tu es libre samedi ?"
+],
+"9dd1127d3ad9": [
+"w",
+"On se retrouve devant le cinéma."
+],
+"b6df4b17e748": [
+"w",
+"Il n'y a plus de place."
+],
+"7085cfb301e2": [
+"m",
+"le cinéma"
+],
+"015c80c161a9": [
+"m",
+"le musée"
+],
+"2812ca68f3ec": [
+"m",
+"la place"
+],
+"fa824d5e72d7": [
+"m",
+"se retrouver"
+],
+"44ce126c714e": [
+"m",
+"un billet"
+],
+"e18efb4cc009": [
+"m",
+"ensemble"
+],
+"4d2d97ae9b87": [
+"m",
+"libre"
+],
+"b79f0437efe8": [
+"m",
+"déjà"
+],
+"b40fa3e9ec61": [
+"m",
+"bientôt"
+],
+"873fc53117d1": [
+"m",
+"Est-ce que tu es libre samedi ?"
+],
+"b1da7d6066a3": [
+"m",
+"On se retrouve devant le cinéma."
+],
+"c54a0723072c": [
+"m",
+"Il n'y a plus de place."
+],
+"a3328b9c3186": [
+"m",
+"Bonjour madame ! Qu'est-ce que je vous sers ?"
+],
+"ba9db6530a5b": [
+"w",
+"Bonjour ! Je voudrais deux kilos de pommes, s'il vous plaît."
+],
+"565bdd455903": [
+"m",
+"Les rouges ou les vertes ? Les rouges sont moins chères aujourd'hui."
+],
+"f40755c04372": [
+"w",
+"Les rouges, alors. Est-ce que vous avez des fraises ?"
+],
+"d6d823937cf8": [
+"m",
+"Non, pas avant le mois de juin. Mais j'ai de très bons bleuets congelés."
+],
+"d2de377e0887": [
+"w",
+"Non merci, je veux des fruits frais. Ça fait combien ?"
+],
+"79501311ffaa": [
+"m",
+"Six dollars, madame."
+],
+"f4e5ab9ebb56": [
+"m",
+"Cette semaine seulement !"
+],
+"28dc2bba850d": [
+"m",
+"Achetez deux boîtes de soupe et recevez une troisième boîte gratuite."
+],
+"14060ff3582e": [
+"m",
+"Tous les légumes du Québec sont à moitié prix jeudi et vendredi."
+],
+"1ba4f0709ed3": [
+"m",
+"Vous n'avez pas le temps de venir ?"
+],
+"122538c75595": [
+"m",
+"Commandez en ligne avant midi et nous livrons le soir même."
+],
+"f4030274b62c": [
+"w",
+"une bouteille"
+],
+"4f1b9585073d": [
+"w",
+"une boîte"
+],
+"2f4a5160974a": [
+"w",
+"un morceau"
+],
+"a7858e98bdc7": [
+"w",
+"la viande"
+],
+"e63553af79a3": [
+"w",
+"les légumes"
+],
+"fbc883455b86": [
+"w",
+"les fruits"
+],
+"f1dc6ee59a29": [
+"w",
+"frais"
+],
+"ff03b4844b81": [
+"w",
+"vendre"
+],
+"fd968ef2d3c8": [
+"w",
+"moins cher"
+],
+"b5ca7ab91e2b": [
+"w",
+"Je voudrais une bouteille d'huile."
+],
+"40c26e8af09d": [
+"w",
+"C'est moins cher au marché."
+],
+"5f7e7297802f": [
+"w",
+"Les légumes sont très frais."
+],
+"5a7dfc6dab70": [
+"m",
+"une bouteille"
+],
+"8bc84b348c4f": [
+"m",
+"une boîte"
+],
+"46d63ca1422a": [
+"m",
+"un morceau"
+],
+"854e9f5c302f": [
+"m",
+"la viande"
+],
+"86c9f652d92f": [
+"m",
+"les légumes"
+],
+"2d99c3667cc7": [
+"m",
+"les fruits"
+],
+"5578e2cbef52": [
+"m",
+"frais"
+],
+"05a08327fbf6": [
+"m",
+"vendre"
+],
+"d9eaa791a262": [
+"m",
+"moins cher"
+],
+"fb846812b622": [
+"m",
+"Je voudrais une bouteille d'huile."
+],
+"af57bdf0e799": [
+"m",
+"C'est moins cher au marché."
+],
+"0ba7c47c09bd": [
+"m",
+"Les légumes sont très frais."
+],
+"fecceab3fb82": [
+"w",
+"Bonsoir ! Vous êtes prêts à commander ?"
+],
+"784b735db7eb": [
+"m",
+"Oui. Je vais prendre le poisson, s'il vous plaît."
+],
+"5aed7b2ba1ed": [
+"w",
+"Désolée, il n'y a plus de poisson ce soir."
+],
+"2a07b7aac3b2": [
+"m",
+"Dommage. Qu'est-ce que vous me conseillez ?"
+],
+"a7aa206ddd36": [
+"w",
+"Le poulet avec des légumes. C'est notre plat du jour."
+],
+"95adc27da0df": [
+"m",
+"Très bien. Et pour boire, de l'eau, s'il vous plaît."
+],
+"d61f93d046ab": [
+"w",
+"Parfait, je reviens tout de suite."
+],
+"056b97eb1ede": [
+"w",
+"J'ai mangé dans ce restaurant samedi soir avec ma famille."
+],
+"0cc30a43746b": [
+"w",
+"Les plats sont très bons et pas trop chers."
+],
+"634019ff123b": [
+"w",
+"Mais on a attendu quarante minutes, et ma soupe était froide."
+],
+"819d02a44305": [
+"w",
+"Le serveur était gentil : il a apporté une autre soupe et un dessert gratuit."
+],
+"1a782f49a9a1": [
+"w",
+"Je vais revenir, mais un soir plus calme."
+],
+"56ec560f583a": [
+"w",
+"le repas"
+],
+"f1ba22b2d5a9": [
+"w",
+"un plat"
+],
+"0d65cee37681": [
+"w",
+"l'entrée"
+],
+"458b25c8db12": [
+"w",
+"boire"
+],
+"5203b0b8baab": [
+"w",
+"servir"
+],
+"ec5021e5696f": [
+"w",
+"commander"
+],
+"0294b91b3d7f": [
+"w",
+"chaud"
+],
+"5335a40039b1": [
+"w",
+"froid"
+],
+"1bed95e06fd0": [
+"w",
+"la facture"
+],
+"a4b12e34152a": [
+"w",
+"Vous avez choisi ?"
+],
+"fb04f4bf9650": [
+"w",
+"Ma soupe est froide."
+],
+"33495bec1f0b": [
+"w",
+"La facture, s'il vous plaît."
+],
+"12b360d2153c": [
+"m",
+"le repas"
+],
+"1ce4c3f7250b": [
+"m",
+"un plat"
+],
+"80a2975dd3fc": [
+"m",
+"l'entrée"
+],
+"2e1f6c23bb67": [
+"m",
+"boire"
+],
+"cdb562f46d49": [
+"m",
+"servir"
+],
+"410bdc627553": [
+"m",
+"commander"
+],
+"1889ff19a812": [
+"m",
+"chaud"
+],
+"274445c53e9f": [
+"m",
+"froid"
+],
+"e8e92bc3c432": [
+"m",
+"la facture"
+],
+"839eea263692": [
+"m",
+"Vous avez choisi ?"
+],
+"2ef4962c55f9": [
+"m",
+"Ma soupe est froide."
+],
+"84023fcb8d25": [
+"m",
+"La facture, s'il vous plaît."
+],
+"78ac5899c632": [
+"m",
+"Bonjour, je viens chercher un colis."
+],
+"0d7dbada673e": [
+"w",
+"Vous avez l'avis de livraison ?"
+],
+"0d4b8751685c": [
+"m",
+"Oui, le voilà."
+],
+"5e01dc63230f": [
+"w",
+"Merci. Et une pièce d'identité avec votre photo ?"
+],
+"a01cfffba6cd": [
+"m",
+"Oh non, j'ai oublié mon portefeuille à la maison !"
+],
+"2f1cbb02d363": [
+"w",
+"Ce n'est pas grave. On garde votre colis pendant quinze jours."
+],
+"a06dfb80d8cb": [
+"m",
+"Ouf ! Je reviens demain."
+],
+"f654f9a960d9": [
+"m",
+"Bonjour, nous sommes passés à 14 h, mais il n'y avait personne."
+],
+"21d0b852e4b6": [
+"m",
+"Votre colis vous attend au comptoir de la pharmacie, au 210, rue Principale."
+],
+"4c41d7e53c1e": [
+"m",
+"Vous pouvez le chercher à partir de demain, 13 h."
+],
+"732d3281a41f": [
+"m",
+"Apportez cet avis et une pièce d'identité."
+],
+"2b1306f0425f": [
+"w",
+"un colis"
+],
+"0951f52099cf": [
+"w",
+"une lettre"
+],
+"077dcd2bf871": [
+"w",
+"envoyer"
+],
+"a234342f6080": [
+"w",
+"recevoir"
+],
+"40e998ebe194": [
+"w",
+"apporter"
+],
+"3b1a61e1f872": [
+"w",
+"livrer"
+],
+"406a5c0b3301": [
+"w",
+"une pièce d'identité"
+],
+"b161a9f42975": [
+"w",
+"le comptoir"
+],
+"db7e926957a1": [
+"w",
+"oublier"
+],
+"8485c6700e56": [
+"w",
+"Je voudrais envoyer ce colis."
+],
+"1bf8f6f64a7a": [
+"w",
+"Je viens chercher un colis."
+],
+"f1b5c2f5a19a": [
+"w",
+"J'ai oublié ma carte."
+],
+"2b76ef2d3f4b": [
+"m",
+"un colis"
+],
+"45343f516f9a": [
+"m",
+"une lettre"
+],
+"eee5227babb7": [
+"m",
+"envoyer"
+],
+"b36fc103045c": [
+"m",
+"recevoir"
+],
+"c49a6bd7ae96": [
+"m",
+"apporter"
+],
+"2d3167f00b45": [
+"m",
+"livrer"
+],
+"55b3c44bc9ed": [
+"m",
+"une pièce d'identité"
+],
+"5968c77ad938": [
+"m",
+"le comptoir"
+],
+"68db25a39112": [
+"m",
+"oublier"
+],
+"6f4ad7eca6b6": [
+"m",
+"Je voudrais envoyer ce colis."
+],
+"e602d0a255a1": [
+"m",
+"Je viens chercher un colis."
+],
+"57d217a80a4d": [
+"m",
+"J'ai oublié ma carte."
+],
+"0b056908846a": [
+"w",
+"Allô ?"
+],
+"37ef9392a101": [
+"m",
+"Bonjour, j'appelle pour l'appartement de la rue Bélanger. Est-ce qu'il est toujours libre ?"
+],
+"975d20e5f208": [
+"w",
+"Oui, il est libre à partir du premier juillet."
+],
+"1e29889116c5": [
+"m",
+"Est-ce que le chauffage est compris dans le loyer ?"
+],
+"303cd9955a0a": [
+"w",
+"Le chauffage, oui, mais pas l'électricité."
+],
+"f106d7d587e3": [
+"m",
+"Et est-ce qu'il y a un ascenseur ?"
+],
+"3e719d4d15e0": [
+"w",
+"Non, mais c'est au premier étage. Voulez-vous visiter demain soir ?"
+],
+"547a6147fee4": [
+"m",
+"Oui, avec plaisir !"
+],
+"c61b411d803d": [
+"w",
+"À louer : beau 4 ½, rue Fleury, libre le 1er septembre."
+],
+"316a2a46c62c": [
+"w",
+"Deuxième étage, balcon, près du métro et d'un grand parc."
+],
+"7c3170d030ff": [
+"w",
+"Loyer : 1 250 $ par mois, chauffé, non meublé."
+],
+"7a1a83369d43": [
+"w",
+"Les chats sont acceptés, mais pas les chiens."
+],
+"dcfc6c69d20f": [
+"w",
+"Pour visiter, appelez Mme Roy après 18 h."
+],
+"b6ef263cc8b4": [
+"w",
+"un logement"
+],
+"d9d0eb89896c": [
+"w",
+"le chauffage"
+],
+"f39dd2afe293": [
+"w",
+"louer"
+],
+"e4517f7e12aa": [
+"w",
+"le bail"
+],
+"9fdeac8060bc": [
+"w",
+"meublé"
+],
+"dd288b8723d4": [
+"w",
+"chauffé"
+],
+"67833c9e3b37": [
+"w",
+"compris"
+],
+"bcf587e3543d": [
+"w",
+"l'ascenseur"
+],
+"2e0a5daac205": [
+"w",
+"tranquille"
+],
+"c8949e5bfc1f": [
+"w",
+"Le chauffage est compris."
+],
+"6433311ec75c": [
+"w",
+"Est-ce que je peux visiter ?"
+],
+"929bc415e7d8": [
+"w",
+"Le loyer est de neuf cents dollars."
+],
+"8e5ea7092657": [
+"m",
+"un logement"
+],
+"0cdd8af925d0": [
+"m",
+"le chauffage"
+],
+"f3579d5c9751": [
+"m",
+"louer"
+],
+"2f471a911fb0": [
+"m",
+"le bail"
+],
+"7056215ba9ce": [
+"m",
+"meublé"
+],
+"c9699a300641": [
+"m",
+"chauffé"
+],
+"2153066272b5": [
+"m",
+"compris"
+],
+"c0f63bc10e38": [
+"m",
+"l'ascenseur"
+],
+"3cd8a96cfcda": [
+"m",
+"tranquille"
+],
+"7305525901b5": [
+"m",
+"Le chauffage est compris."
+],
+"94ee78fda88d": [
+"m",
+"Est-ce que je peux visiter ?"
+],
+"1b56b900ffa7": [
+"m",
+"Le loyer est de neuf cents dollars."
+],
+"12a8c9aad278": [
+"w",
+"Bonjour, monsieur Gagnon, c'est madame Silva, du numéro huit."
+],
+"51088df54e6f": [
+"m",
+"Bonjour ! Qu'est-ce qui se passe ?"
+],
+"854a823a50a9": [
+"w",
+"Il y a de l'eau partout dans la cuisine. Je pense que c'est le lave-vaisselle."
+],
+"ee3c6ac795fc": [
+"m",
+"Avez-vous fermé l'eau ?"
+],
+"307611cd6495": [
+"w",
+"Oui, mais le voisin d'en bas a de l'eau au plafond."
+],
+"599db9e06eeb": [
+"m",
+"D'accord, j'appelle le plombier tout de suite. Il va passer avant midi."
+],
+"ca7961c71555": [
+"w",
+"Merci beaucoup. Je reste à la maison ce matin."
+],
+"a347fabe9e54": [
+"m",
+"Chers locataires, l'ascenseur est en panne depuis ce matin."
+],
+"60dccaa03f1f": [
+"m",
+"Le technicien attend une pièce et il va revenir mercredi."
+],
+"cc27a62840de": [
+"m",
+"Si vous avez besoin d'aide pour monter vos sacs, appelez Marc au numéro 4."
+],
+"9e2504ee0fc0": [
+"m",
+"Merci de votre patience."
+],
+"f25fc9225aeb": [
+"w",
+"le propriétaire"
+],
+"c6d20a57af2d": [
+"w",
+"le voisin"
+],
+"89873dc89b67": [
+"w",
+"une panne"
+],
+"ea70cd74ba7f": [
+"w",
+"une fuite"
+],
+"0b6ceaa963fb": [
+"w",
+"réparer"
+],
+"f0643e6ddb36": [
+"w",
+"marcher"
+],
+"2e68ccbc1192": [
+"w",
+"le bruit"
+],
+"eb4361a5aad5": [
+"w",
+"tout de suite"
+],
+"8978d155f338": [
+"w",
+"quelqu'un"
+],
+"bca95eba85b2": [
+"w",
+"Le chauffage ne marche pas."
+],
+"c7980250f7b1": [
+"w",
+"Il y a une fuite sous l'évier."
+],
+"aeb62cd6d54c": [
+"w",
+"Est-ce que quelqu'un peut venir ?"
+],
+"e3d43425dbcd": [
+"m",
+"le propriétaire"
+],
+"e69910c8eed9": [
+"m",
+"le voisin"
+],
+"3e1674b9856b": [
+"m",
+"une panne"
+],
+"ec22f070a6eb": [
+"m",
+"une fuite"
+],
+"312686228490": [
+"m",
+"réparer"
+],
+"c4a132010511": [
+"m",
+"marcher"
+],
+"ab7172ca11ae": [
+"m",
+"le bruit"
+],
+"7be770f54847": [
+"m",
+"tout de suite"
+],
+"d4e1bb55d64b": [
+"m",
+"quelqu'un"
+],
+"be48f03f470c": [
+"m",
+"Le chauffage ne marche pas."
+],
+"b29c7129ece8": [
+"m",
+"Il y a une fuite sous l'évier."
+],
+"a9944903d515": [
+"m",
+"Est-ce que quelqu'un peut venir ?"
+],
+"46156108ee89": [
+"m",
+"Ça sent bon ! Qu'est-ce que tu prépares ?"
+],
+"522dc5f61625": [
+"w",
+"Un pouding chômeur. C'est un vieux dessert québécois."
+],
+"6c3aeae58c55": [
+"m",
+"Est-ce que c'est difficile ?"
+],
+"62ebd6b14946": [
+"w",
+"Pas du tout ! Il faut de la farine, du beurre, du lait et du sirop d'érable."
+],
+"a11133b5246a": [
+"m",
+"Est-ce que je peux t'aider ?"
+],
+"f7dd0802b236": [
+"w",
+"Oui, mélange la farine et le beurre, s'il te plaît. Moi, je chauffe le sirop."
+],
+"3a93716e3bc1": [
+"m",
+"Et on mange ça quand ?"
+],
+"4472008da01c": [
+"w",
+"Dans une heure. Il reste quarante minutes au four."
+],
+"c0e125a8cc03": [
+"w",
+"Coupez six pommes et mettez-les dans un plat."
+],
+"8076bd34f9e3": [
+"w",
+"Dans un bol, mélangez une tasse de flocons d'avoine, une demi-tasse de sucre et le beurre."
+],
+"44395b674fac": [
+"w",
+"Mettez le mélange sur les pommes."
+],
+"7344d7843402": [
+"w",
+"Laissez au four pendant 40 minutes."
+],
+"4dfc0baaa5fb": [
+"w",
+"Servez chaud, avec de la crème glacée."
+],
+"6fcc98476bd5": [
+"w",
+"une recette"
+],
+"b685b94221c0": [
+"w",
+"préparer"
+],
+"87fe2626b1dc": [
+"w",
+"couper"
+],
+"6c1ddda320ab": [
+"w",
+"ajouter"
+],
+"76188850abd5": [
+"w",
+"mélanger"
+],
+"15116d520ea6": [
+"w",
+"le four"
+],
+"6bc50ab6197a": [
+"w",
+"une tasse"
+],
+"7fe65a8c5648": [
+"w",
+"le beurre"
+],
+"65e3914afe42": [
+"w",
+"le sucre"
+],
+"68d9e138e343": [
+"w",
+"Coupez les pommes en petits morceaux."
+],
+"7922df6fdb47": [
+"w",
+"Ajoutez une tasse de sucre."
+],
+"2dd9bb4f810f": [
+"w",
+"Mettez au four pendant trente minutes."
+],
+"666b2f8b41e3": [
+"m",
+"une recette"
+],
+"58d62c38f693": [
+"m",
+"préparer"
+],
+"dd3d19bef159": [
+"m",
+"couper"
+],
+"b565f28f8526": [
+"m",
+"ajouter"
+],
+"1e2cdd6e5c8a": [
+"m",
+"mélanger"
+],
+"267b62ea8cac": [
+"m",
+"le four"
+],
+"ee1bbb03c318": [
+"m",
+"une tasse"
+],
+"77a097fb0a8d": [
+"m",
+"le beurre"
+],
+"74d4a9b6c7a1": [
+"m",
+"le sucre"
+],
+"567820f17e3a": [
+"m",
+"Coupez les pommes en petits morceaux."
+],
+"2d23717b8fc9": [
+"m",
+"Ajoutez une tasse de sucre."
+],
+"b595798ae280": [
+"m",
+"Mettez au four pendant trente minutes."
+],
+"e432c9c4cdb2": [
+"w",
+"École Saint-Laurent, bonjour."
+],
+"be70d396fce5": [
+"m",
+"Bonjour, je suis le père de Sofia Mendez, en deuxième année."
+],
+"09f7c2a2698e": [
+"w",
+"Oui, bonjour, monsieur Mendez."
+],
+"feeb6c712a97": [
+"m",
+"Sofia est malade. Elle ne va pas à l'école aujourd'hui."
+],
+"8412e5311031": [
+"w",
+"D'accord, je le note. Est-ce qu'elle va revenir demain ?"
+],
+"16c78ba39833": [
+"m",
+"Je ne sais pas encore. Elle a de la fièvre."
+],
+"3310de1815ff": [
+"w",
+"Alors, gardez-la à la maison encore demain. Son amie peut apporter ses devoirs."
+],
+"639956501d9a": [
+"m",
+"C'est gentil, merci !"
+],
+"f14b412bbddd": [
+"m",
+"Chers parents, la réunion avec les professeurs a lieu jeudi à 18 h 30."
+],
+"c9c9cca8258e": [
+"m",
+"Vendredi est une journée pédagogique : il n'y a pas d'école pour les élèves."
+],
+"a3d9f9f9ca87": [
+"m",
+"Le service de garde est ouvert, mais il faut réserver une place avant mercredi."
+],
+"5c4104425a0d": [
+"m",
+"Pensez aussi à apporter des bottes et un pantalon de neige."
+],
+"3c8b6967d633": [
+"w",
+"une école"
+],
+"6126c5fbb2ed": [
+"w",
+"un élève"
+],
+"e84832bc7d49": [
+"w",
+"les devoirs"
+],
+"da829ed12013": [
+"w",
+"une réunion"
+],
+"9b3b18e60083": [
+"w",
+"absent"
+],
+"3cd925dba2ab": [
+"w",
+"garder"
+],
+"a80025762366": [
+"w",
+"finir"
+],
+"bd8b066747c7": [
+"w",
+"tôt"
+],
+"c1df510202b2": [
+"w",
+"tard"
+],
+"dcd87caf7491": [
+"w",
+"Mon fils est absent aujourd'hui."
+],
+"775146cba671": [
+"w",
+"L'école finit plus tôt vendredi."
+],
+"2f0264346395": [
+"w",
+"Qui garde les enfants ce soir ?"
+],
+"949bc68d4441": [
+"m",
+"une école"
+],
+"03864576ecfc": [
+"m",
+"un élève"
+],
+"1e0673ba73a1": [
+"m",
+"les devoirs"
+],
+"296dc0624a3f": [
+"m",
+"une réunion"
+],
+"639ddec7231f": [
+"m",
+"absent"
+],
+"4d9263244ecd": [
+"m",
+"garder"
+],
+"85c01fc2ee2f": [
+"m",
+"finir"
+],
+"39ac43380cbc": [
+"m",
+"tôt"
+],
+"af8d478ad4a6": [
+"m",
+"tard"
+],
+"e770cf10040c": [
+"m",
+"Mon fils est absent aujourd'hui."
+],
+"e0a43a1add87": [
+"m",
+"L'école finit plus tôt vendredi."
+],
+"dd2127d3af45": [
+"m",
+"Qui garde les enfants ce soir ?"
+],
+"f7aa64b9030f": [
+"m",
+"Salut Julie ! Samedi, c'est la fête de ma mère. Elle a soixante ans."
+],
+"3de08fd33628": [
+"w",
+"Oh, c'est beau ! Vous faites quelque chose ?"
+],
+"d2fbbf85e282": [
+"m",
+"Oui, un souper surprise chez ma sœur. Tu es invitée !"
+],
+"d0a10cf52c92": [
+"w",
+"Merci ! Malheureusement, je travaille jusqu'à dix-neuf heures."
+],
+"dc92e49a9b8a": [
+"m",
+"Pas de problème, viens après. On mange le gâteau vers vingt heures."
+],
+"5c506e6747b5": [
+"w",
+"Alors, oui, avec plaisir. Qu'est-ce que j'apporte ?"
+],
+"d7b2fbab33b8": [
+"m",
+"Rien du tout. Mais surtout, ne dis rien à ma mère !"
+],
+"1e2aa1e1236c": [
+"w",
+"Chers amis, nous sommes très heureux de vous annoncer une grande nouvelle."
+],
+"1fa417513e83": [
+"w",
+"Notre fille Rose est née le 3 mars, à Laval."
+],
+"bda461b3fce8": [
+"w",
+"La maman et le bébé vont très bien, mais le papa dort peu !"
+],
+"7893aa1775d3": [
+"w",
+"Venez voir Rose à la maison à partir d'avril."
+],
+"316b07b8325b": [
+"w",
+"une fête"
+],
+"61c187da07be": [
+"w",
+"un cadeau"
+],
+"2a18333ce24d": [
+"w",
+"inviter"
+],
+"ed3d3e62da60": [
+"w",
+"un gâteau"
+],
+"22e8e522be9b": [
+"w",
+"une surprise"
+],
+"d22c5bdab035": [
+"w",
+"malheureusement"
+],
+"9a35f8e9adea": [
+"w",
+"se marier"
+],
+"2b69d5cb1d91": [
+"w",
+"un bébé"
+],
+"4540a7649d89": [
+"w",
+"heureux"
+],
+"62264df2e5f3": [
+"w",
+"Je t'invite à ma fête samedi."
+],
+"7069f2d4f9c6": [
+"w",
+"Malheureusement, je ne peux pas venir."
+],
+"46b108afd1cd": [
+"w",
+"Félicitations pour le bébé !"
+],
+"be0c97351e4e": [
+"m",
+"une fête"
+],
+"afa7f6819ee2": [
+"m",
+"un cadeau"
+],
+"dbdd706d34ba": [
+"m",
+"inviter"
+],
+"75164c6042ff": [
+"m",
+"un gâteau"
+],
+"a449a6620c22": [
+"m",
+"une surprise"
+],
+"69c7c6e6d696": [
+"m",
+"malheureusement"
+],
+"bad5de61ace1": [
+"m",
+"se marier"
+],
+"a10c31489f1f": [
+"m",
+"un bébé"
+],
+"6f9fff6b7673": [
+"m",
+"heureux"
+],
+"4719c292f818": [
+"m",
+"Je t'invite à ma fête samedi."
+],
+"7f21be038456": [
+"m",
+"Malheureusement, je ne peux pas venir."
+],
+"3302138243c9": [
+"m",
+"Félicitations pour le bébé !"
+],
+"0d1e5e9dca79": [
+"w",
+"As-tu vu la météo ? On annonce trente centimètres de neige cette nuit !"
+],
+"3b118cf9d77c": [
+"m",
+"Trente ? Il faut déplacer l'auto, alors."
+],
+"3a3dfc84195d": [
+"w",
+"Oui, la ville va passer dans notre rue demain matin à sept heures."
+],
+"323020f4b43b": [
+"m",
+"Est-ce que les écoles vont fermer ?"
+],
+"d417d6c499ab": [
+"w",
+"On ne sait pas encore. Ils vont le dire à la radio vers six heures."
+],
+"3dd0700edf2e": [
+"m",
+"Bon, je sors la pelle et les mitaines."
+],
+"76c5867d2eae": [
+"w",
+"Et moi, je fais du chocolat chaud !"
+],
+"8356f444ca3f": [
+"m",
+"Avis de tempête pour la région de Québec."
+],
+"2eef18564653": [
+"m",
+"La neige va commencer ce soir et continuer jusqu'à demain midi."
+],
+"68416ef248f0": [
+"m",
+"Les vents vont être très forts et les routes, glissantes."
+],
+"40275f0043f9": [
+"m",
+"Si possible, restez à la maison."
+],
+"b69974973e89": [
+"m",
+"Si vous devez conduire, apportez une couverture et une pelle dans votre voiture."
+],
+"bc6caf9f2d43": [
+"w",
+"une tempête"
+],
+"7c21553a1d52": [
+"w",
+"la glace"
+],
+"717186eae500": [
+"w",
+"une pelle"
+],
+"1645ca34c8b4": [
+"w",
+"glissant"
+],
+"e1b2d4e877d2": [
+"w",
+"dehors"
+],
+"f9f882fa9498": [
+"w",
+"rester"
+],
+"66ab13560d3c": [
+"w",
+"le vent"
+],
+"1f52c18d3ab6": [
+"w",
+"des mitaines"
+],
+"62bb54427ff1": [
+"w",
+"attention"
+],
+"b7913c0b29a1": [
+"w",
+"Attention, le trottoir est glissant !"
+],
+"f9ce82039c33": [
+"w",
+"Il y a une tempête de neige demain."
+],
+"193373b0a021": [
+"w",
+"Reste à la maison, il fait trop froid dehors."
+],
+"95e3a3d90334": [
+"m",
+"une tempête"
+],
+"06707b7ef395": [
+"m",
+"la glace"
+],
+"9ec548c81539": [
+"m",
+"une pelle"
+],
+"5b0aa9d03600": [
+"m",
+"glissant"
+],
+"eae182e78d24": [
+"m",
+"dehors"
+],
+"4c12c0355a3d": [
+"m",
+"rester"
+],
+"f941cfd5a5b3": [
+"m",
+"le vent"
+],
+"c91afb301d0d": [
+"m",
+"des mitaines"
+],
+"57ac2a64b8fd": [
+"m",
+"attention"
+],
+"eca3ccb71765": [
+"m",
+"Attention, le trottoir est glissant !"
+],
+"667cf603a256": [
+"m",
+"Il y a une tempête de neige demain."
+],
+"2c553f12d21c": [
+"m",
+"Reste à la maison, il fait trop froid dehors."
+],
+"ec7fafe92802": [
+"w",
+"Bonjour, est-ce que je peux vous aider ?"
+],
+"e0bba5e26df6": [
+"m",
+"Oui, je tousse beaucoup, surtout la nuit."
+],
+"7a9477068012": [
+"w",
+"Depuis combien de temps ?"
+],
+"2475b8370566": [
+"m",
+"Depuis trois jours."
+],
+"7d6e15246586": [
+"w",
+"Avez-vous de la fièvre ?"
+],
+"855da2c29dd5": [
+"m",
+"Non, mais je suis très fatigué."
+],
+"3e0b247f2511": [
+"w",
+"Prenez ce sirop le soir, avant de dormir. Si vous toussez encore dans une semaine, voyez un médecin."
+],
+"75b85b571b73": [
+"w",
+"Prendre un comprimé le matin et un comprimé le soir, avec un grand verre d'eau."
+],
+"e3573386b151": [
+"w",
+"Ne pas prendre avec de l'alcool."
+],
+"95ad9f88dcb7": [
+"w",
+"Continuer pendant sept jours, même si vous allez mieux."
+],
+"95a79443f2b0": [
+"w",
+"Garder loin des enfants."
+],
+"5891e0a69cf4": [
+"w",
+"un médicament"
+],
+"51aa822848ea": [
+"w",
+"une ordonnance"
+],
+"2a666dfa522a": [
+"w",
+"un comprimé"
+],
+"683455c55add": [
+"w",
+"une fois"
+],
+"485eafec5fa0": [
+"w",
+"par jour"
+],
+"2c32e7e80573": [
+"w",
+"la gorge"
+],
+"9fa505b9b641": [
+"w",
+"tousser"
+],
+"866a9d0b39dd": [
+"w",
+"guérir"
+],
+"e6682a89b514": [
+"w",
+"pendant une semaine"
+],
+"764ffcab7727": [
+"w",
+"Prenez un comprimé trois fois par jour."
+],
+"378d9843b8c8": [
+"w",
+"J'ai mal à la gorge depuis lundi."
+],
+"075ce2bb14d5": [
+"w",
+"C'est à prendre après le repas."
+],
+"4e2db54e1464": [
+"m",
+"un médicament"
+],
+"7c98d50480ad": [
+"m",
+"une ordonnance"
+],
+"9b6d463fd5a6": [
+"m",
+"un comprimé"
+],
+"f2b782dfef6f": [
+"m",
+"une fois"
+],
+"bbc4914c0ea9": [
+"m",
+"par jour"
+],
+"c6ceb53f55c5": [
+"m",
+"la gorge"
+],
+"76edce1b23e8": [
+"m",
+"tousser"
+],
+"848445b44115": [
+"m",
+"guérir"
+],
+"164f10f12599": [
+"m",
+"pendant une semaine"
+],
+"6439cbc05368": [
+"m",
+"Prenez un comprimé trois fois par jour."
+],
+"e6a708bf2ccb": [
+"m",
+"J'ai mal à la gorge depuis lundi."
+],
+"73549a5182c1": [
+"m",
+"C'est à prendre après le repas."
+],
+"a250d6510024": [
+"m",
+"Bonjour, docteure. J'ai très mal au genou."
+],
+"b390e2e53703": [
+"w",
+"Qu'est-ce qui est arrivé ?"
+],
+"d636ce21b0cb": [
+"m",
+"Hier, je suis tombé dans l'escalier."
+],
+"0e45b200b0af": [
+"w",
+"Pouvez-vous marcher ?"
+],
+"2c54da9906ff": [
+"m",
+"Oui, mais lentement."
+],
+"a0a774704c43": [
+"w",
+"Bon, ce n'est pas cassé. Mettez de la glace et restez à la maison pendant trois jours."
+],
+"076f433b123d": [
+"m",
+"J'ai besoin d'un papier pour mon travail, s'il vous plaît."
+],
+"b309cad82708": [
+"w",
+"Bien sûr. Le voici."
+],
+"d5be2780af4d": [
+"m",
+"Bonjour, ceci est un rappel de votre rendez-vous avec la docteure Nguyen, le mardi 12 mai à 9 h 45."
+],
+"df6c58a3ea28": [
+"m",
+"Arrivez dix minutes à l'avance avec votre carte d'assurance maladie."
+],
+"3cef1f58c659": [
+"m",
+"Si vous ne pouvez pas venir, appelez-nous au moins 24 heures avant."
+],
+"f045c4fd243f": [
+"m",
+"Sinon, vous devrez payer 50 $."
+],
+"753bfbe3a0c5": [
+"w",
+"se reposer"
+],
+"52894bdbf4c1": [
+"w",
+"une clinique"
+],
+"6aa8445aa641": [
+"w",
+"la fièvre"
+],
+"e2dbed5711c1": [
+"w",
+"la douleur"
+],
+"2d09763a5ece": [
+"w",
+"blessé"
+],
+"edc26bae364c": [
+"w",
+"le genou"
+],
+"36b40d7dc8e5": [
+"w",
+"tomber"
+],
+"f83736c05e6c": [
+"w",
+"grave"
+],
+"b9495234e66a": [
+"w",
+"une urgence"
+],
+"c0dd863e9ca2": [
+"w",
+"Je suis tombé sur la glace."
+],
+"b945bd0b3955": [
+"w",
+"J'ai une douleur dans le dos."
+],
+"83b6ddaba3de": [
+"w",
+"Est-ce que c'est grave ?"
+],
+"99970d922492": [
+"m",
+"se reposer"
+],
+"a8205acc2c30": [
+"m",
+"une clinique"
+],
+"9e458bbbe16c": [
+"m",
+"la fièvre"
+],
+"77b46636259a": [
+"m",
+"la douleur"
+],
+"565431fa4f37": [
+"m",
+"blessé"
+],
+"dff30444472c": [
+"m",
+"le genou"
+],
+"609040ce0c57": [
+"m",
+"tomber"
+],
+"b8bad9170880": [
+"m",
+"grave"
+],
+"ce9030018778": [
+"m",
+"une urgence"
+],
+"518215e3ab67": [
+"m",
+"Je suis tombé sur la glace."
+],
+"393d2f0dd768": [
+"m",
+"J'ai une douleur dans le dos."
+],
+"a1a30f336b46": [
+"m",
+"Est-ce que c'est grave ?"
+],
+"3df4ab54fc5a": [
+"w",
+"Service à la clientèle, bonjour."
+],
+"cfe445a7f68e": [
+"m",
+"Bonjour, j'ai perdu ma carte de débit."
+],
+"d47fac0904db": [
+"w",
+"D'accord. Je bloque la carte tout de suite. Quel est votre nom ?"
+],
+"5ed2a4274da3": [
+"m",
+"Daniel Okafor. O, K, A, F, O, R."
+],
+"8b871ad2235c": [
+"w",
+"Merci. Quand est-ce que vous avez utilisé la carte pour la dernière fois ?"
+],
+"e0eac4e5510a": [
+"m",
+"Hier soir, au restaurant."
+],
+"30486a82d2d8": [
+"w",
+"Bien. Vous allez recevoir une nouvelle carte par la poste dans cinq jours."
+],
+"f136aa1e5d35": [
+"w",
+"Cher client, à partir du 1er octobre, notre succursale de la rue Laurier sera fermée le samedi."
+],
+"2eb2818f3bf0": [
+"w",
+"Les guichets automatiques restent ouverts jour et nuit."
+],
+"2017eeb65a37": [
+"w",
+"Nous ne demandons jamais votre code par téléphone ou par courriel."
+],
+"ecc7902f8022": [
+"w",
+"Si vous recevez un message comme cela, ne répondez pas."
+],
+"d475cd4b07b1": [
+"w",
+"un compte"
+],
+"50b45b35dac2": [
+"w",
+"l'argent"
+],
+"f6b616adf7c0": [
+"w",
+"une carte de débit"
+],
+"3d80d421e3ff": [
+"w",
+"un code"
+],
+"ee75881ba5e2": [
+"w",
+"payer"
+],
+"52c6320d24b4": [
+"w",
+"perdre"
+],
+"f08a0a1adf1c": [
+"w",
+"voler"
+],
+"de49cb31583e": [
+"w",
+"remplir"
+],
+"2b0bfe4d5107": [
+"w",
+"signer"
+],
+"452920a0c52d": [
+"w",
+"Je voudrais ouvrir un compte."
+],
+"f2033fe9a484": [
+"w",
+"J'ai perdu ma carte."
+],
+"e87102d3809c": [
+"w",
+"Remplissez ce formulaire et signez ici."
+],
+"63f13d0f6341": [
+"m",
+"un compte"
+],
+"d6752aae838e": [
+"m",
+"l'argent"
+],
+"4eab764da59d": [
+"m",
+"une carte de débit"
+],
+"dad4246e3e93": [
+"m",
+"un code"
+],
+"71bd9284cdd8": [
+"m",
+"payer"
+],
+"d62876337d5c": [
+"m",
+"perdre"
+],
+"b33a58270735": [
+"m",
+"voler"
+],
+"eb4c6424aa9f": [
+"m",
+"remplir"
+],
+"b9e02491d605": [
+"m",
+"signer"
+],
+"33663e182473": [
+"m",
+"Je voudrais ouvrir un compte."
+],
+"da64a3f0c751": [
+"m",
+"J'ai perdu ma carte."
+],
+"c2edb2073d65": [
+"m",
+"Remplissez ce formulaire et signez ici."
+],
+"d1e6532e5a31": [
+"w",
+"Numéro soixante-deux !"
+],
+"24edc66e4023": [
+"m",
+"C'est moi. Je viens renouveler mon permis de conduire."
+],
+"06c43099cb40": [
+"w",
+"Avez-vous rempli le formulaire ?"
+],
+"e9de65247986": [
+"w",
+"Il manque votre nouvelle adresse, juste ici."
+],
+"ee3bb4d31cc9": [
+"m",
+"Ah oui, j'ai déménagé le mois passé."
+],
+"48786425adb8": [
+"w",
+"Et il faut payer les frais. Vous pouvez payer par carte."
+],
+"977c1ecf0032": [
+"m",
+"Écrivez en lettres majuscules, avec un stylo noir ou bleu."
+],
+"c1f2b14efce7": [
+"m",
+"Les cases avec une étoile sont obligatoires."
+],
+"92360a11e1d4": [
+"m",
+"Joignez une photo récente et une copie de votre passeport."
+],
+"28f9844f4d78": [
+"m",
+"N'envoyez pas l'original."
+],
+"5d9f61ad74d2": [
+"m",
+"La réponse prend environ six semaines."
+],
+"457e6c548e41": [
+"w",
+"le prénom"
+],
+"dd73a6585ab8": [
+"w",
+"une adresse"
+],
+"cec204a906d1": [
+"w",
+"la date de naissance"
+],
+"db9cd00373ad": [
+"w",
+"un formulaire"
+],
+"bbbcd6052a1a": [
+"w",
+"un permis"
+],
+"c32623d0c5e1": [
+"w",
+"un document"
+],
+"00543a6e6da0": [
+"w",
+"manquer"
+],
+"041f0c2b0a16": [
+"w",
+"renouveler"
+],
+"9f4b2e74dfd3": [
+"w",
+"obligatoire"
+],
+"a0b784bf002b": [
+"w",
+"Il manque votre date de naissance."
+],
+"34bb7a4624f3": [
+"w",
+"Je dois renouveler mon permis."
+],
+"e90493136aba": [
+"w",
+"Quels documents est-ce que je dois apporter ?"
+],
+"c3cd406e2a08": [
+"m",
+"le prénom"
+],
+"722bb42b2a99": [
+"m",
+"une adresse"
+],
+"896ab8547822": [
+"m",
+"la date de naissance"
+],
+"e1935d802c0a": [
+"m",
+"un formulaire"
+],
+"92576fed141d": [
+"m",
+"un permis"
+],
+"8784c51f4292": [
+"m",
+"un document"
+],
+"515c4b85e5e5": [
+"m",
+"manquer"
+],
+"3fb892b6b132": [
+"m",
+"renouveler"
+],
+"4578a7247874": [
+"m",
+"obligatoire"
+],
+"939b032c916c": [
+"m",
+"Il manque votre date de naissance."
+],
+"084f7e2ea07c": [
+"m",
+"Je dois renouveler mon permis."
+],
+"ede449e8215a": [
+"m",
+"Quels documents est-ce que je dois apporter ?"
+],
+"8ea1426c63ec": [
+"m",
+"Alors, ta recherche d'emploi, ça avance ?"
+],
+"02e41e3cd331": [
+"w",
+"Oui ! J'ai envoyé mon CV à une boulangerie et ils ont répondu ce matin."
+],
+"c33787e01489": [
+"m",
+"Super ! C'est quel poste ?"
+],
+"168cceb2d5ce": [
+"w",
+"Vendeuse, à temps partiel, surtout la fin de semaine."
+],
+"3018f148bfea": [
+"m",
+"Et ton cours de français ?"
+],
+"f0f420cf8362": [
+"w",
+"Justement, c'est parfait : mes cours sont du lundi au jeudi."
+],
+"b09148bc8f4a": [
+"m",
+"Bonne chance pour l'entrevue !"
+],
+"61cefbd154ab": [
+"w",
+"Le café Le Moulin cherche une personne pour la cuisine."
+],
+"00b0deddaa71": [
+"w",
+"Poste à temps plein, du mardi au samedi, de 7 h à 15 h."
+],
+"b8e1fadebaf1": [
+"w",
+"Aucune expérience nécessaire : nous formons nos employés."
+],
+"1286011247e9": [
+"w",
+"Il faut parler un peu français et aimer travailler en équipe."
+],
+"7c005e307863": [
+"w",
+"Envoyez votre CV par courriel avant le 20 avril."
+],
+"69747f8aa5c1": [
+"w",
+"un emploi"
+],
+"a877ee330f4e": [
+"w",
+"un poste"
+],
+"a8645aaf5fbb": [
+"w",
+"une entreprise"
+],
+"a7baf01b40d7": [
+"w",
+"l'expérience"
+],
+"18175b71406c": [
+"w",
+"le salaire"
+],
+"632690258e93": [
+"w",
+"à temps plein"
+],
+"c63b945fe553": [
+"w",
+"à temps partiel"
+],
+"235233cade6e": [
+"w",
+"chercher du travail"
+],
+"fae8766055df": [
+"w",
+"une entrevue"
+],
+"b05d904460ec": [
+"w",
+"Je cherche un emploi à temps partiel."
+],
+"c78e2eb65457": [
+"w",
+"J'ai deux ans d'expérience."
+],
+"31fb2259217e": [
+"w",
+"J'ai une entrevue demain matin."
+],
+"ec45ca8dd17e": [
+"m",
+"un emploi"
+],
+"4c7fea163c53": [
+"m",
+"un poste"
+],
+"453cac00c415": [
+"m",
+"une entreprise"
+],
+"a4dcbff4127f": [
+"m",
+"l'expérience"
+],
+"4586298820b5": [
+"m",
+"le salaire"
+],
+"d131b8f2be4d": [
+"m",
+"à temps plein"
+],
+"8c0cb579b6fe": [
+"m",
+"à temps partiel"
+],
+"38131fbb5d7f": [
+"m",
+"chercher du travail"
+],
+"8531390b5540": [
+"m",
+"une entrevue"
+],
+"9bb03c2eba0e": [
+"m",
+"Je cherche un emploi à temps partiel."
+],
+"28c01877cc35": [
+"m",
+"J'ai deux ans d'expérience."
+],
+"2539e03f7cb9": [
+"m",
+"J'ai une entrevue demain matin."
+],
+"2a415cfaf728": [
+"w",
+"Bonjour, monsieur Rai. Parlez-moi de votre expérience."
+],
+"5a4ae9ab9315": [
+"m",
+"J'ai travaillé pendant quatre ans dans un hôtel. J'étais responsable de l'accueil."
+],
+"4457680aedce": [
+"w",
+"Pourquoi voulez-vous changer d'emploi ?"
+],
+"f60b8d3be36c": [
+"m",
+"J'aime le contact avec les clients, mais je voudrais un horaire de jour, parce que j'ai une petite fille."
+],
+"e18c71de7473": [
+"w",
+"Je comprends. Quelle est votre plus grande qualité ?"
+],
+"8383a1657fa6": [
+"m",
+"Je reste calme, même avec les clients difficiles."
+],
+"c803d002c78c": [
+"w",
+"Très bien. Quand pourriez-vous commencer ?"
+],
+"ba97a579bda4": [
+"m",
+"Dans deux semaines. Je dois prévenir mon patron."
+],
+"2cd19dd3ec45": [
+"m",
+"Avant l'entrevue, lisez le site de l'entreprise."
+],
+"bfbf369d1040": [
+"m",
+"Préparez deux ou trois exemples de votre expérience."
+],
+"e48f01def8d8": [
+"m",
+"Arrivez dix minutes à l'avance, mais pas plus."
+],
+"cbc0c5d33973": [
+"m",
+"À la fin, posez une question : cela montre que le poste vous intéresse."
+],
+"65ce0ecf1b51": [
+"m",
+"Le lendemain, envoyez un court courriel pour remercier la personne."
+],
+"b914b4c31afc": [
+"w",
+"responsable"
+],
+"ba8dcc5558ed": [
+"w",
+"une équipe"
+],
+"628239cc780a": [
+"w",
+"un client"
+],
+"2fe025b46a8b": [
+"w",
+"apprendre"
+],
+"61373289c2d2": [
+"w",
+"une qualité"
+],
+"3273daac5e5f": [
+"w",
+"organisé"
+],
+"92f10700d7b0": [
+"w",
+"ponctuel"
+],
+"41571d11ed5c": [
+"w",
+"disponible"
+],
+"7dac7741faad": [
+"w",
+"commencer"
+],
+"7b29078f7fcd": [
+"w",
+"Je suis disponible dès lundi."
+],
+"47bbb47c2a87": [
+"w",
+"J'ai travaillé dans un hôtel pendant trois ans."
+],
+"21460d6d2f25": [
+"w",
+"J'apprends vite et j'aime le travail d'équipe."
+],
+"16a0b684e500": [
+"m",
+"responsable"
+],
+"15c9ffa09e88": [
+"m",
+"une équipe"
+],
+"2e0e6e18a4f1": [
+"m",
+"un client"
+],
+"f11c194ebea8": [
+"m",
+"apprendre"
+],
+"5db785242f2b": [
+"m",
+"une qualité"
+],
+"3bac6a362157": [
+"m",
+"organisé"
+],
+"e2e2c083a4a9": [
+"m",
+"ponctuel"
+],
+"9dca12a339a3": [
+"m",
+"disponible"
+],
+"85e4a68e4035": [
+"m",
+"commencer"
+],
+"e45e7aa1949b": [
+"m",
+"Je suis disponible dès lundi."
+],
+"7b7573b1cbb7": [
+"m",
+"J'ai travaillé dans un hôtel pendant trois ans."
+],
+"c0334cbaace8": [
+"m",
+"J'apprends vite et j'aime le travail d'équipe."
+],
+"71eb8286b7ee": [
+"m",
+"Ça va, ta première journée ?"
+],
+"ac5c4f7fa9e2": [
+"w",
+"Oui, mais je ne comprends pas comment utiliser la caisse."
+],
+"3397b3b2fa9f": [
+"m",
+"Regarde : tu appuies ici, puis tu choisis le produit."
+],
+"4f092d98d66d": [
+"w",
+"Et si je fais une erreur ?"
+],
+"3c176a5268d9": [
+"m",
+"Ce n'est pas grave. Tu appuies sur le bouton rouge et tu recommences."
+],
+"79deffbc0cbc": [
+"w",
+"D'accord. Et ma pause, c'est à quelle heure ?"
+],
+"4bcbbde23c9e": [
+"m",
+"L'horaire est au mur, à côté de la porte. Vérifie-le chaque lundi, parce qu'il change."
+],
+"6e1447e70e01": [
+"w",
+"Bienvenue dans l'équipe !"
+],
+"71153364fe65": [
+"w",
+"Votre pause dure trente minutes et elle est payée."
+],
+"ecda1a0130ae": [
+"w",
+"Si vous êtes malade, appelez votre responsable au moins deux heures avant le début du travail."
+],
+"20213cea5e26": [
+"w",
+"Les téléphones sont interdits derrière le comptoir, sauf en cas d'urgence."
+],
+"2662d4e4f517": [
+"w",
+"Pour toute question, demandez à Nadia : elle est ici depuis dix ans."
+],
+"5d3f26431614": [
+"w",
+"un collègue"
+],
+"58cd8d1831e8": [
+"w",
+"le patron"
+],
+"36239601f16b": [
+"w",
+"un horaire"
+],
+"959229bb6931": [
+"w",
+"une pause"
+],
+"68e69510aafd": [
+"w",
+"utiliser"
+],
+"7f5b7b4f8560": [
+"w",
+"expliquer"
+],
+"49c9826138dc": [
+"w",
+"vérifier"
+],
+"bd9267b997d4": [
+"w",
+"une erreur"
+],
+"3d7bb4ae1a36": [
+"w",
+"essayer"
+],
+"7b0a670da822": [
+"w",
+"Est-ce que tu peux m'expliquer ?"
+],
+"ba264c6eff81": [
+"w",
+"J'ai fait une erreur."
+],
+"8c115825b3d5": [
+"w",
+"Il faut vérifier l'horaire."
+],
+"935bf2894131": [
+"m",
+"un collègue"
+],
+"d905be630a5a": [
+"m",
+"le patron"
+],
+"1a5f9afbd1fe": [
+"m",
+"un horaire"
+],
+"4742a39f75a9": [
+"m",
+"une pause"
+],
+"f1a9e9cf1002": [
+"m",
+"utiliser"
+],
+"a12c521a6acf": [
+"m",
+"expliquer"
+],
+"252b461cefab": [
+"m",
+"vérifier"
+],
+"ad8084ddd592": [
+"m",
+"une erreur"
+],
+"001c6f2f9707": [
+"m",
+"essayer"
+],
+"3a229684735a": [
+"m",
+"Est-ce que tu peux m'expliquer ?"
+],
+"73de4eedeb32": [
+"m",
+"J'ai fait une erreur."
+],
+"510a1623d899": [
+"m",
+"Il faut vérifier l'horaire."
+],
+"f40fbc9cb623": [
+"w",
+"Bonjour, vous avez joint la boîte vocale de Claire Bouchard. Laissez un message."
+],
+"8527f1b76887": [
+"m",
+"Bonjour, madame Bouchard, ici Amir, de la compagnie Boréal."
+],
+"4eee1af7baf3": [
+"m",
+"J'appelle au sujet de notre rencontre de mercredi."
+],
+"751683b6a188": [
+"m",
+"Malheureusement, mon collègue est malade, et je voudrais reporter la rencontre à la semaine prochaine."
+],
+"88141574d2dc": [
+"m",
+"Est-ce que mardi à dix heures vous convient ?"
+],
+"21670d1b6d0f": [
+"m",
+"Vous pouvez me rappeler au bureau avant dix-sept heures, ou répondre à mon courriel. Merci !"
+],
+"c8d4a6c66fd9": [
+"m",
+"Bonjour à tous,"
+],
+"adc5adb43855": [
+"m",
+"La réunion de demain est annulée, parce que la salle n'est pas disponible."
+],
+"62b31d35f2ca": [
+"m",
+"Je vous propose vendredi à 9 h, dans le bureau de Marie."
+],
+"758ca680086b": [
+"m",
+"Merci de me confirmer votre présence avant ce soir."
+],
+"00aaf8f6bdb9": [
+"m",
+"Si vous ne pouvez pas venir, envoyez-moi vos idées par écrit."
+],
+"09b0cf6e9094": [
+"m",
+"Bonne journée, Hugo"
+],
+"c73a305af562": [
+"w",
+"joindre"
+],
+"b3f862d28e8d": [
+"w",
+"un message"
+],
+"aaf8b2d7cd32": [
+"w",
+"répondre"
+],
+"cde70c3d6051": [
+"w",
+"rappeler"
+],
+"1734766e719e": [
+"w",
+"laisser"
+],
+"cd916e72edc5": [
+"w",
+"demander"
+],
+"6aede91b1b31": [
+"w",
+"annuler"
+],
+"d06908cfb39e": [
+"w",
+"reporter"
+],
+"e3a4517e41de": [
+"w",
+"confirmer"
+],
+"76da06e77a59": [
+"w",
+"Est-ce que je peux laisser un message ?"
+],
+"551ee2e0a5b2": [
+"w",
+"Pouvez-vous me rappeler ?"
+],
+"c26358e4abad": [
+"w",
+"La réunion est reportée à jeudi."
+],
+"a5df3d874af9": [
+"m",
+"joindre"
+],
+"9a3347dc811e": [
+"m",
+"un message"
+],
+"dae4dafc9348": [
+"m",
+"répondre"
+],
+"2b1946e20292": [
+"m",
+"rappeler"
+],
+"dcb6a83c80b6": [
+"m",
+"laisser"
+],
+"659617e2792e": [
+"m",
+"demander"
+],
+"4ebb403e4b4a": [
+"m",
+"annuler"
+],
+"657414fb9330": [
+"m",
+"reporter"
+],
+"ed17eaeb5ff4": [
+"m",
+"confirmer"
+],
+"7da49579e7bf": [
+"m",
+"Est-ce que je peux laisser un message ?"
+],
+"31c28de02094": [
+"m",
+"Pouvez-vous me rappeler ?"
+],
+"ed72568bfa80": [
+"m",
+"La réunion est reportée à jeudi."
+],
+"842765802e51": [
+"w",
+"Tu as l'air fatigué ! Qu'est-ce qui s'est passé ?"
+],
+"6e24d383597a": [
+"m",
+"Quelle soirée ! D'abord, j'ai manqué le dernier autobus."
+],
+"2c5ccd460298": [
+"w",
+"Oh non !"
+],
+"f122f6ea150e": [
+"m",
+"Ensuite, j'ai marché pendant une heure sous la pluie. Et devant ma porte, soudain, plus de clés !"
+],
+"087735fd20da": [
+"w",
+"Tu les avais perdues ?"
+],
+"f0cc42273748": [
+"m",
+"Non, elles étaient au bureau. Finalement, j'ai dormi chez mon voisin."
+],
+"a2334a58bbf9": [
+"w",
+"Pauvre toi ! Heureusement que tu as un bon voisin."
+],
+"ac96231bf2e8": [
+"w",
+"La semaine dernière, monsieur Côté, 82 ans, a perdu son chien dans le parc."
+],
+"8c821e787c5a": [
+"w",
+"Il a cherché tout l'après-midi, mais il ne l'a pas trouvé."
+],
+"9a4e6c116f2a": [
+"w",
+"Une élève a mis une photo du chien sur Internet, et le lendemain, une conductrice d'autobus a appelé."
+],
+"e79eb15b837a": [
+"w",
+"Le chien dormait au chaud, au fond de son autobus !"
+],
+"f1403ce39514": [
+"w",
+"d'abord"
+],
+"28983c701c9f": [
+"w",
+"ensuite"
+],
+"f16819bcd8dd": [
+"w",
+"finalement"
+],
+"6b9210a636d6": [
+"w",
+"soudain"
+],
+"0f2c2154f64b": [
+"w",
+"hier soir"
+],
+"8109ac7db90c": [
+"w",
+"la semaine dernière"
+],
+"7cda493a67dc": [
+"w",
+"se souvenir"
+],
+"d4f0d9ff8497": [
+"w",
+"trouver"
+],
+"44bdec70520e": [
+"w",
+"rentrer"
+],
+"32ccd66ac810": [
+"w",
+"Hier soir, je suis rentré très tard."
+],
+"582dc5160697": [
+"w",
+"D'abord, j'ai cherché mes clés."
+],
+"0b0a3ffd996e": [
+"w",
+"Finalement, un voisin a trouvé mon sac."
+],
+"aedf8490b7ce": [
+"m",
+"d'abord"
+],
+"b5273dbb2dcf": [
+"m",
+"ensuite"
+],
+"2d372e0862b7": [
+"m",
+"finalement"
+],
+"adb722a7b0ca": [
+"m",
+"soudain"
+],
+"bf77522276b6": [
+"m",
+"hier soir"
+],
+"dce59fd09e51": [
+"m",
+"la semaine dernière"
+],
+"33d43d727415": [
+"m",
+"se souvenir"
+],
+"5d749ff52bc6": [
+"m",
+"trouver"
+],
+"b3b8fdd2e11d": [
+"m",
+"rentrer"
+],
+"917c742848bc": [
+"m",
+"Hier soir, je suis rentré très tard."
+],
+"63dbcaace964": [
+"m",
+"D'abord, j'ai cherché mes clés."
+],
+"12c41b5705ec": [
+"m",
+"Finalement, un voisin a trouvé mon sac."
+],
+"30b812817038": [
+"w",
+"Il est midi, voici les nouvelles."
+],
+"2d2a24f00382": [
+"w",
+"La route 132 est fermée depuis ce matin près de Rimouski, à cause d'un accident entre deux camions."
+],
+"618a81c7d1b6": [
+"w",
+"Selon la police, personne n'est gravement blessé."
+],
+"72cefe54c687": [
+"w",
+"La route devrait ouvrir vers quinze heures."
+],
+"06bb845a814e": [
+"m",
+"À Montréal, la ville annonce cinquante nouveaux autobus électriques pour l'an prochain."
+],
+"dfa466a0748a": [
+"m",
+"Le prix du billet, lui, va augmenter de dix cents en janvier."
+],
+"e4b02f160c7e": [
+"m",
+"Une petite école de Gaspésie, qui devait fermer en juin, va rester ouverte."
+],
+"79459f9b50ec": [
+"m",
+"Elle n'avait plus que neuf élèves."
+],
+"ddfe15607e6e": [
+"m",
+"Mais plusieurs jeunes familles sont arrivées au village cette année, attirées par les maisons moins chères."
+],
+"eecd71e70145": [
+"m",
+"Selon la directrice, il y aura environ vingt-cinq enfants en septembre."
+],
+"e61c237a6b70": [
+"w",
+"une nouvelle"
+],
+"afbf02358d3e": [
+"w",
+"selon"
+],
+"e7e42ca4d325": [
+"w",
+"un accident"
+],
+"78d4fc998548": [
+"w",
+"une route"
+],
+"ac76d022227b": [
+"w",
+"annoncer"
+],
+"d15729fab29c": [
+"w",
+"plusieurs"
+],
+"76be861e5e6e": [
+"w",
+"environ"
+],
+"5201968e956a": [
+"w",
+"augmenter"
+],
+"8c3bc98b450f": [
+"w",
+"un habitant"
+],
+"2d4ecc572f5b": [
+"w",
+"Selon la police, il n'y a pas de blessés."
+],
+"d7c87783bd6a": [
+"w",
+"Le prix des billets va augmenter."
+],
+"41fe24b23b64": [
+"w",
+"Environ cent personnes attendaient dehors."
+],
+"e6de5aeb1852": [
+"m",
+"une nouvelle"
+],
+"b7ae4c9aaae6": [
+"m",
+"selon"
+],
+"8d138ad8d919": [
+"m",
+"un accident"
+],
+"9ff1dc7b2b55": [
+"m",
+"une route"
+],
+"15195b1d2666": [
+"m",
+"annoncer"
+],
+"263a0afa3ddd": [
+"m",
+"plusieurs"
+],
+"646739d44f15": [
+"m",
+"environ"
+],
+"ec532455c698": [
+"m",
+"augmenter"
+],
+"74bd6bc103fa": [
+"m",
+"un habitant"
+],
+"d91c1b707dc4": [
+"m",
+"Selon la police, il n'y a pas de blessés."
+],
+"1824ec4a3f31": [
+"m",
+"Le prix des billets va augmenter."
+],
+"c74e7f8b16ab": [
+"m",
+"Environ cent personnes attendaient dehors."
+],
+"fb3fa019171f": [
+"m",
+"Maman, on ne peut plus parler avec Léo. Il regarde son téléphone pendant tout le repas !"
+],
+"4830739c4b97": [
+"w",
+"Vous pouvez faire une règle simple : pas d'écran à table."
+],
+"01a1a3217da4": [
+"m",
+"On a essayé, mais il dit que c'est pour ses devoirs."
+],
+"c4b2f667e6d4": [
+"w",
+"Et toi, tu éteins ton téléphone quand tu manges ?"
+],
+"4d08572775cf": [
+"m",
+"Euh… pas toujours. Pour le travail, tu comprends…"
+],
+"c087c5c5c3ec": [
+"w",
+"Alors, commence par toi ! Les enfants font comme leurs parents."
+],
+"c0a118043fa9": [
+"w",
+"Beaucoup de gens regardent leur téléphone juste avant de dormir."
+],
+"b430c2a508d0": [
+"w",
+"Pourtant, la lumière de l'écran garde le cerveau réveillé."
+],
+"3179b2bb6ac0": [
+"w",
+"Des spécialistes conseillent d'éteindre tous les appareils une heure avant d'aller au lit."
+],
+"12f200861398": [
+"w",
+"Si votre téléphone vous sert de réveil, laissez-le dans une autre pièce : vous serez obligé de vous lever !"
+],
+"e993239bc1ac": [
+"w",
+"un ordinateur"
+],
+"0592ff9f7a93": [
+"w",
+"un écran"
+],
+"1b452e9e54c1": [
+"w",
+"une application"
+],
+"1ab28622764b": [
+"w",
+"en ligne"
+],
+"8538b09c40e7": [
+"w",
+"le mot de passe"
+],
+"b2e2cb6dab8f": [
+"w",
+"trop"
+],
+"51b87191021c": [
+"w",
+"assez"
+],
+"8d38c7cd881c": [
+"w",
+"éteindre"
+],
+"7cbed42a6892": [
+"w",
+"utile"
+],
+"733b0fcfdde3": [
+"w",
+"Je passe trop de temps devant mon écran."
+],
+"704efdfd6a9e": [
+"w",
+"Cette application est très utile."
+],
+"5186a303b5bd": [
+"w",
+"J'ai oublié mon mot de passe."
+],
+"998de24a102a": [
+"m",
+"un ordinateur"
+],
+"3bfc83ee8db0": [
+"m",
+"un écran"
+],
+"34a79adfa336": [
+"m",
+"une application"
+],
+"9e6cc0ac89bc": [
+"m",
+"en ligne"
+],
+"17b2ebc6478b": [
+"m",
+"le mot de passe"
+],
+"b197204e53d6": [
+"m",
+"trop"
+],
+"a0035f5299a8": [
+"m",
+"assez"
+],
+"54db31c96f08": [
+"m",
+"éteindre"
+],
+"3758b150e2e9": [
+"m",
+"utile"
+],
+"ea29526ac19b": [
+"m",
+"Je passe trop de temps devant mon écran."
+],
+"395f12ea20d1": [
+"m",
+"Cette application est très utile."
+],
+"2c8e8aacf482": [
+"m",
+"J'ai oublié mon mot de passe."
+],
+"7601eaee6453": [
+"w",
+"As-tu vu le projet de la ville pour notre rue ?"
+],
+"030c4a231bae": [
+"m",
+"Oui, ils veulent remplacer dix places de stationnement par des arbres."
+],
+"46ccc48d4e17": [
+"w",
+"Moi, je trouve ça très bien. Il fait tellement chaud ici l'été !"
+],
+"7f30db35a133": [
+"m",
+"Je suis d'accord pour les arbres, mais où vont se stationner les clients de la boulangerie ?"
+],
+"19f46cc43e1d": [
+"w",
+"Il y a un grand stationnement derrière l'école, vide le soir et la fin de semaine."
+],
+"eadf39f45747": [
+"m",
+"C'est vrai. Il faut en parler à la réunion de mardi."
+],
+"6bc88f4fdcec": [
+"m",
+"À partir du 5 mai, votre quartier aura un bac brun pour les restes de nourriture."
+],
+"9071875ccfb6": [
+"m",
+"Le camion passera chaque mercredi matin."
+],
+"5d28a548c42a": [
+"m",
+"Les déchets ordinaires, eux, seront ramassés seulement une semaine sur deux."
+],
+"e9e2a5dc3ea1": [
+"m",
+"Avec ce système, la ville espère réduire de moitié la quantité de déchets jetés."
+],
+"6b0f95f56a9d": [
+"w",
+"les déchets"
+],
+"9a5648bd95c6": [
+"w",
+"recycler"
+],
+"126604ebc48f": [
+"w",
+"jeter"
+],
+"4941067db8e5": [
+"w",
+"réduire"
+],
+"ed293af7e5be": [
+"w",
+"un quartier"
+],
+"9402c0b7f880": [
+"w",
+"un arbre"
+],
+"2128247cbcf8": [
+"w",
+"un projet"
+],
+"fcd27c859b6e": [
+"w",
+"remplacer"
+],
+"c9343e98b1dd": [
+"w",
+"propre"
+],
+"aabc5d4d2724": [
+"w",
+"La ville veut réduire les déchets."
+],
+"e9e9ccf3e6d3": [
+"w",
+"Ne jetez pas vos bouteilles."
+],
+"d0214316eee1": [
+"w",
+"On va planter des arbres dans le quartier."
+],
+"36db5f31a0c1": [
+"m",
+"les déchets"
+],
+"4ff3cad57623": [
+"m",
+"recycler"
+],
+"9a54972b6a7b": [
+"m",
+"jeter"
+],
+"7ce5f38a8899": [
+"m",
+"réduire"
+],
+"4e599aceb9f8": [
+"m",
+"un quartier"
+],
+"28a6589ab290": [
+"m",
+"un arbre"
+],
+"45bf15a1c550": [
+"m",
+"un projet"
+],
+"b7236c15b6d9": [
+"m",
+"remplacer"
+],
+"032bfd574d43": [
+"m",
+"propre"
+],
+"723470fcf873": [
+"m",
+"La ville veut réduire les déchets."
+],
+"fc718dca997c": [
+"m",
+"Ne jetez pas vos bouteilles."
+],
+"b994fa18089b": [
+"m",
+"On va planter des arbres dans le quartier."
+],
+"42c68d8e8851": [
+"m",
+"Toi, tu préfères travailler à la maison ou au bureau ?"
+],
+"1e0e79f2ca89": [
+"w",
+"À la maison, surtout l'hiver ! Je gagne deux heures par jour, parce que je ne prends pas le métro."
+],
+"b1650e99c962": [
+"m",
+"Je comprends, mais à mon avis, on travaille mieux ensemble."
+],
+"ae52225aeba5": [
+"w",
+"Pourtant, au bureau, tout le monde vient me parler et je ne finis jamais rien."
+],
+"46b31d48fa88": [
+"m",
+"C'est vrai. Mais moi, seul à la maison, je m'ennuie."
+],
+"303638f4087f": [
+"w",
+"Alors, le mieux, c'est peut-être de faire un peu des deux."
+],
+"b985e2af13d9": [
+"m",
+"Là, je suis d'accord avec toi !"
+],
+"624a3f95b7d1": [
+"w",
+"Faut-il vivre en ville ou à la campagne ?"
+],
+"cc70beb5f370": [
+"w",
+"Pendant dix ans, j'ai habité à Montréal, et j'aimais surtout les restaurants et les spectacles."
+],
+"c92cb547e6a0": [
+"w",
+"L'an dernier, nous avons déménagé dans un village."
+],
+"e12fcd85625f": [
+"w",
+"Le grand avantage, c'est le calme et la nature."
+],
+"b6875841c5fd": [
+"w",
+"L'inconvénient, c'est qu'il faut une voiture pour tout, même pour acheter du pain."
+],
+"a079bba430a9": [
+"w",
+"Pourtant, je ne reviendrais pas en ville !"
+],
+"99a551a8ffc5": [
+"w",
+"je pense que"
+],
+"616b09438395": [
+"w",
+"à mon avis"
+],
+"09ddad95bd3a": [
+"w",
+"être d'accord"
+],
+"76967e8be6d3": [
+"w",
+"par exemple"
+],
+"c71d89450203": [
+"w",
+"un avantage"
+],
+"7ac48c8d3955": [
+"w",
+"un inconvénient"
+],
+"9fe31ee0a072": [
+"w",
+"surtout"
+],
+"ca5ec9f89154": [
+"w",
+"pourtant"
+],
+"cd788c161294": [
+"w",
+"préférer"
+],
+"b968cc81bb6d": [
+"w",
+"À mon avis, c'est une bonne idée."
+],
+"652ef80725b5": [
+"w",
+"Je ne suis pas d'accord avec toi."
+],
+"487d173aa4e5": [
+"w",
+"Il y a des avantages et des inconvénients."
+],
+"14e7e83af498": [
+"m",
+"je pense que"
+],
+"c4e25467d502": [
+"m",
+"à mon avis"
+],
+"12e9b72d978a": [
+"m",
+"être d'accord"
+],
+"5e39c0bde59b": [
+"m",
+"par exemple"
+],
+"b84898513429": [
+"m",
+"un avantage"
+],
+"38b7bad5e08e": [
+"m",
+"un inconvénient"
+],
+"15db8258fb66": [
+"m",
+"surtout"
+],
+"df23739de954": [
+"m",
+"pourtant"
+],
+"3c3d336cdcda": [
+"m",
+"préférer"
+],
+"66293346056b": [
+"m",
+"À mon avis, c'est une bonne idée."
+],
+"79866c31efb5": [
+"m",
+"Je ne suis pas d'accord avec toi."
+],
+"5122effe8c35": [
+"m",
+"Il y a des avantages et des inconvénients."
 ]
 }

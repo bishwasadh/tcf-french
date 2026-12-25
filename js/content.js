@@ -43,14 +43,14 @@ async function loadV2(list) {
   // English help for practice questions (v2.1): data/v2/en-practice.json → item.en
   for (const [id, e] of Object.entries(C.v2['en-practice']?.items || {})) if (C.byId[id]) C.byId[id].en = e;
   // "Start from zero" words become word cards once their lesson is done (w.zl = lesson id).
-  const zl = (C.v2.zero?.lessons || []).filter(l => !['letter', 'dialog'].includes(l.kind));
+  const zl = [...(C.v2.zero?.lessons || []), ...(C.v2.middle?.lessons || []).map(l => ({ ...l, pack: 'middle', items: l.items.filter(it => !it.s) }))].filter(l => !['letter', 'dialog'].includes(l.kind));
   if (zl.length) {
-    C.packs.unshift({ id: 'zero', name: 'First words (from your lessons)' });
+    C.packs.unshift({ id: 'zero', name: 'First words (from your lessons)' }, { id: 'middle', name: 'Everyday words (from your lessons)' });
     const seen = new Map(C.words.map(w => [w.fr, w]));
     for (const l of zl) l.items.forEach((it, n) => {
       const w = seen.get(it.fr);
       if (w) { w.zl ||= l.id; return; }
-      const nw = { id: `${l.id}-${n + 1}`, pack: 'zero', fr: it.fr, en: it.en, pron: it.pron, note: it.note || '', qc: '', ex: '', exEn: '', zl: l.id, course: true };
+      const nw = { id: `${l.id}-${n + 1}`, pack: l.pack || 'zero', fr: it.fr, en: it.en, pron: it.pron || '', note: it.note || '', qc: '', ex: '', exEn: '', zl: l.id, course: true };
       seen.set(it.fr, nw); C.words.push(nw); C.byId[nw.id] = nw;
     });
   }
