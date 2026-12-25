@@ -4,7 +4,7 @@ export const canHear = typeof Worker !== 'undefined' && typeof WebAssembly !== '
 const BOX = 'tcf-preview-hear-1'; let worker = null, n = 0, rest; const open = new Map();
 function boss() {
   if (worker) return worker;
-  worker = new Worker('js-090209/hear-worker.js', { type: 'module' });
+  worker = new Worker('js-091609/hear-worker.js', { type: 'module' });
   worker.onmessage = ({ data: d }) => { const o = open.get(d.id ?? [...open.keys()][0]); if (!o) return; if (d.part != null) o.part?.(d.part); if (d.error) { open.delete(d.id); o.bad(new Error(d.error)); } else if (d.done) { open.delete(d.id); o.good(d); } };
   worker.onerror = e => { e.preventDefault?.(); for (const o of open.values()) o.bad(new Error('The speech checker did not start.')); open.clear(); worker = null; };
   return worker;

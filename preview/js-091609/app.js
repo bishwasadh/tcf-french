@@ -50,7 +50,7 @@ import { airHtml, airLine, airOn } from './onair.js';
 import { paperHtml } from './papers.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, TIPS, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.45.0';
+const VERSION = '5.46.0';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -455,7 +455,7 @@ function practiceItem(item, { title, back, onNext, note = '' }) {
       const ok = picked === item.a;
       const bar = document.createElement('div');
       bar.className = 'fbar ' + (ok ? 'good' : 'badf'); bar.setAttribute('role', 'status');
-      bar.innerHTML = `<div class="in"><div class="msg">${ok ? '✓ Correct!' : `✗ Not quite. The answer is ${'ABCD'[item.a]}.`}</div>${ok ? '' : '<div class="small" style="margin:-4px 0 8px">Saved in your mistake notebook to practise again.</div>'}<div class="row">${showWhy ? '' : '<button id="why">Why?</button>'}<button class="primary" id="next">Next ›</button></div></div>`;
+      bar.innerHTML = `<div class="in"><div class="msg">${ok ? 'Correct' : `Not quite. The answer is ${'ABCD'[item.a]}.`}</div>${ok ? '' : '<div class="small fbit">Saved in your mistake notebook to practise again.</div>'}<div class="row">${showWhy ? '' : '<button id="why">Why?</button>'}<button class="primary" id="next">Next</button></div></div>`;
       document.body.appendChild(bar); document.body.classList.add('hasbar');
       const r = view.querySelector('.choice.right'); if (r && r.getBoundingClientRect().bottom > innerHeight - bar.offsetHeight - 100) r.scrollIntoView({ block: 'center' });      // the bar must not hide the right answer
     }
@@ -629,7 +629,7 @@ function screenPlacement() {
         <div class="row" style="margin-bottom:6px"><span class="chip">${it.skill === 'listening' ? '🎧 Listening' : '📖 Reading'}</span></div>
         ${it.skill === 'reading' ? `<div class="text">${esc(it.text)}</div>` : `${airHtml(it, { mode: 'one', heard: played, label: played ? 'Play again' : 'Play' })}`}
         ${it.skill === 'listening' && !played ? `<p class="center muted">${AFTER}</p>` : `<div class="card" style="margin-top:10px"><b>${esc(it.q)}</b><div class="choices">${it.ch.map((c, k) => `<button class="choice ${k === picked ? 'sel' : ''}" data-ch="${k}">${'ABCD'[k]}. ${esc(c)}</button>`).join('')}</div>
-        <button class="primary wide" id="nx" ${picked == null ? 'disabled' : ''}>Next ›</button></div>`}`, { back: '#/today' });
+        <button class="primary wide" id="nx" ${picked == null ? 'disabled' : ''}>Next</button></div>`}`, { back: '#/today' });
       const pl = $('#play'); if (pl) pl.onclick = async () => { airOn(it, true); pl.disabled = true; const me = i; await playLines(it, 0, it.lines.length - 1, { rate: 0.9, real: true, onLine: k => { if (me === i) airLine(it, k, .9); } }); if (me === i && pl.isConnected) { played = true; draw(); } };
       view.querySelectorAll('[data-ch]').forEach(b => b.onclick = () => { picked = Number(b.dataset.ch); draw(); });
       const nx = $('#nx'); if (nx) nx.onclick = () => { stop(); res.push({ skill: it.skill, lvl: it.lvl, ok: picked === it.a }); step(); };
