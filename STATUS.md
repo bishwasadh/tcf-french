@@ -2,6 +2,14 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.53.0 (2026-12-25): the verbs you need most
+- **Verbs** (`#/verbs`, on the Grammar page, in the Library and in the search): 65 verbs in 10 groups, each in seven times (Now, Past, Used to, Going to, Will, Would, After que). A page shows one time: the six forms with their sound, the changing part in colour, which forms sound the same, how the time is made, and one sentence. Then eight short questions, first to choose, then to type. Before this the drill "Verbs" asked for typed forms that no page showed, and only of 20 verbs.
+- `js/verbs.js` (pages and questions), `js/verbforms.js` (all forms from the stems), source `tools/verbs-src.txt` with 455 sentences, tool `python3 tools/build_verbs.py`. `data/v2/verbs.json` is small and loaded at the start; the sentences and 889 new sound lines are in `verb-lines.json`, which is read when a verb is opened. Progress is in `state.zero` under `vb-<verb>-<time>`.
+- The drill (now "Mixed verbs") also has imparfait and futur simple, asks the verbs that were practised, brings back what went wrong and links to the six forms. Its old 20 verbs and their forms are the same. The dictionary page of a verb links to all its forms, and typing a form in the search (*voudrais*) finds its verb.
+- **Second reading of listening.** All 336 practice questions and the listening and reading parts of mock tests 1 to 4 (312) were read again by eye: every answer key is right. Four written lines were clumsy and are better now: the question of `L2-024`, a choice in `L4-036` ("des frais"), two choices in `L6-022` that did not fit the question, a choice in `M4-L-022`. No spoken line was changed, so `kept.mjs` names `L2-024` as gone and new.
+- The example on a word card stands straight under the word. "nous habitions" had the sound of a noun in its sound line; repaired.
+- Tests: `verbs.mjs` is new. The French and the Nepali were written by AI and not checked by a teacher.
+
 ## v5.52.0 (2026-12-25): the meaning in Nepali too
 - **Nepali beside English.** Lessons, word cards, sets of new words, the Feed and the list of all words show the meaning in Nepali under the English one (`neHtml` in js/say.js, `data/v2/nepali.json`, 2,076 cards). It is never inside a question, so nothing gets easier to guess. Profile > Learning > "Meanings of words in" turns it off (`state.settings.mean`).
 - The meanings come from `tools/nepali-cards-src.txt` (510 cards: phrases, and words where the card means one thing only, *le vol* = flight) and else from the dictionary. After a change in lessons, word lists or dictionary run `python3 tools/build_nepali.py`; the test `nepali.mjs` says when a card has none.
