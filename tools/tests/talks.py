@@ -15,5 +15,5 @@ with sync_playwright() as pw:
         for g in t['goals'][(2 if t is T[0] else 0):]: ask(g['q'])
         p.wait_for_selector('#skip'); ok(t['id']+' asks back',t['ask'][0][0] in p.inner_text('#log').replace('\xa0',' ').replace('\u202f',' ')); ask('Nous sommes deux.'); p.click('#skip'); p.click('#fin'); p.wait_for_selector('.ends')
         ok(t['id']+' result',('5 with your own questions, 1 with help' if t is T[0] else 'All with your own') in p.inner_text('#view'),p.inner_text('#view')[:200])
-    p.screenshot(path=S+'talk-end.png'); p.goto(U+'#/talk'); p.wait_for_selector('.zrow'); ok('kept',p.locator('.znum.ok').count()==len(T)); ok('no page errors',not p.errs,p.errs[:4])
+    p.screenshot(path=S+'talk-end.png'); p.goto(U+'#/talk'); p.wait_for_selector('.zrow'); ok('kept',p.locator('.thumb.ok').count()==len(T)); ok('no page errors',not p.errs,p.errs[:4])
 print('PASS' if not bad else 'PROBLEMS: '+', '.join(bad));sys.exit(1 if bad else 0)
