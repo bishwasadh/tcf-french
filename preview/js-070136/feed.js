@@ -9,7 +9,7 @@ import { sayText, recording, playRecording } from './tap.js';
 import { pronHtml, speedHtml } from './say.js';
 import { openBlocks, openScenes, wordLessons, lessonDone, put, markMissed } from './learn.js';
 import { zeroLessons, zeroDone, nextZero, fromZero } from './path.js';
-import { wordArt, wordObject } from './art.js';
+import { wordArt, wordObject, stopObject } from './art.js';
 
 const LIMIT = 15 * 60e3; let opened = 0;     // time in the feed during this visit to the app
 export function feedPool() {
@@ -22,8 +22,8 @@ export function feedPool() {
   if (words.length > 5) words.forEach(({ it, sound }) => { if (!sound) P.push({ k: 'q:' + it.fr, t: 'quiz', it, pool: words.map(x => x.it), w: 1.5 }); });
   if (!fromZero() || state.stage2At) C.words.filter(w => state.cards[w.id] && !w.zl).forEach(w => P.push({ k: 'w:' + w.fr, t: 'word', it: { fr: w.fr, en: w.en, pron: w.pron }, w: 1.5 }));
   Object.values(state.myWords).forEach(m => P.push({ k: 'w:' + m.fr, t: 'word', it: { fr: m.fr, en: m.en || '' }, w: 3 }));
-  openBlocks().forEach(b => b.f.forEach(f => b.p.forEach(p => P.push({ k: 'b:' + put(f[0], p[0]), t: 'build', f, p, w: 1 }))));
-  openScenes().forEach(s => s.lines.forEach((l, i) => P.push({ k: 's:' + l.fr, t: 'line', it: l, title: s.title, w: 1 })));
+  openBlocks().forEach(b => b.f.forEach(f => b.p.forEach(p => P.push({ k: 'b:' + put(f[0], p[0]), t: 'build', id: b.id, f, p, w: 1 }))));
+  openScenes().forEach(s => s.lines.forEach((l, i) => P.push({ k: 's:' + l.fr, t: 'line', id: s.id, it: l, title: s.title, w: 1 })));
   if (lessonDone('z09')) (C.v2.quebec?.words || []).forEach(x => P.push({ k: 'c:' + x.fr, t: 'qc', it: x, w: 1.6 }));
   return { P, nx };
 }
@@ -43,10 +43,10 @@ export function screenFeed() {
     const wrap = x => `<section class="fcard t${FIT[c.it && c.t !== 'letter' && wordArt(c.it)?.[1]] || TINT[i % 6]}" data-i="${i}"><div class="fin">${x}</div>${c.t === 'time' ? '' : `<div class="fside"><button data-act="again" aria-label="Play again">🔊</button><button data-act="slow" aria-label="Slower">🐢</button><button data-act="know" aria-label="I know this" aria-pressed="${!!state.feed[c.k]?.know}">✓</button></div>`}${i === 0 ? '<div class="fhint">Swipe up for the next one</div>' : ''}</section>`;
     if (c.t === 'time') return wrap(`<p class="fk">${Math.round(spent() / 60e3)} minutes in the Feed</p><h2>Good place to stop</h2><p>Your lesson teaches new words, and then they show up here. You can also keep swiping.</p><a class="btn" href="#/today">Go to today's plan</a>`);
     if (c.t === 'letter') return wrap(`<div class="fbig" lang="fr">${esc(c.it.fr)}</div>${pronHtml(c.it.fr, c.it.en)}<p>${esc(c.it.note)}</p>`);
-    if (c.t === 'build') return wrap(`<div class="fsum"><span lang="fr">${esc(c.f[0].replace(/\s*[.?!]$/, '').replace('{}', '…'))}</span><i>+</i><span lang="fr">${esc(c.p[0])}</span></div><div class="ffr" lang="fr">${esc(put(c.f[0], c.p[0]))}</div>${pronHtml(put(c.f[0], c.p[0]))}<div class="fen hid">${esc(put(c.f[1], c.p[1]))}</div>`);
+    if (c.t === 'build') return wrap(`<div class="fpic about">${stopObject({ kind: 'build', id: c.id })}</div><div class="fsum"><span lang="fr">${esc(c.f[0].replace(/\s*[.?!]$/, '').replace('{}', '…'))}</span><i>+</i><span lang="fr">${esc(c.p[0])}</span></div><div class="ffr" lang="fr">${esc(put(c.f[0], c.p[0]))}</div>${pronHtml(put(c.f[0], c.p[0]))}<div class="fen hid">${esc(put(c.f[1], c.p[1]))}</div>`);
     if (c.t === 'quiz') { const ch = shuffle([c.it.en, ...shuffle([...new Set(c.pool.map(x => x.en))].filter(e => e !== c.it.en)).slice(0, 2)]); const p = pic(c.it); return wrap(`${p ? `<div class="fbox"><i class="fq" aria-hidden="true">?</i>${p}</div>` : ''}<p class="fk">What does it mean?</p><div class="ffr" lang="fr">${esc(c.it.fr)}</div><div class="fch">${ch.map(x => `<button data-a="${x === c.it.en ? 1 : 0}">${esc(x)}</button>`).join('')}</div>`); }
     const head = c.t === 'qc' ? '<p class="fk">🍁 Heard in Canada</p>' : c.t === 'line' ? `<p class="fk">${esc(c.title)}</p>` : '';
-    return wrap(`${pic(c.it)}${head}<div class="ffr ${c.it.fr.length < 14 ? 'xl' : ''}" lang="fr">${esc(c.it.fr)}</div>${pronHtml(c.it.fr, c.it.pron)}<div class="fen hid">${esc(c.it.en)}</div>${c.it.note ? `<p class="fnote hid">${esc(c.it.note)}</p>` : ''}`);
+    return wrap(`${c.t === 'line' ? `<div class="fpic about">${stopObject({ kind: 'scene', id: c.id })}</div>` : pic(c.it)}${head}<div class="ffr ${c.it.fr.length < 14 ? 'xl' : ''}" lang="fr">${esc(c.it.fr)}</div>${pronHtml(c.it.fr, c.it.pron)}<div class="fen hid">${esc(c.it.en)}</div>${c.it.note ? `<p class="fnote hid">${esc(c.it.note)}</p>` : ''}`);
   };
   document.body.classList.add('infeed');
   render('Feed', `<div class="feed" id="feed" tabindex="0" aria-label="Swipe up for the next card"></div><button class="fauto" id="fauto" aria-pressed="false">▶ Hands-free</button>${P.length ? speedHtml({ voice: false }) : ''}`, { tab: 'feed' });
