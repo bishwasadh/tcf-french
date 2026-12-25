@@ -12,7 +12,7 @@ export function press(e) {
   if (n >= 0 && k.length === 1) { const L = answers(); return L.some(b => b.matches('.right,.wrong')) ? null : on(L[n]); }
   if (k === 'Enter') return exam || (t?.closest?.('button,a,summary') && !t.closest('.choice.sel')) ? null : first('.fbar .primary', '#view .navrow .primary', '#view .startbtn', '#view .choices ~ button.primary', '#view section.now .btn', '#view .btn.primary');
   if (k === 'p') return exam ? null : first('#view #hear', '#view #play', '#view [data-say]');
-  if (k === 'ArrowLeft') return first('#view .navrow #pv');
+  if (k === 'ArrowLeft') return exam ? null : first('#view .navrow #pv');
   if (k === 'ArrowRight') return exam ? null : first('.fbar .primary', '#view .navrow .primary', '#view button.startbtn');
   if (k === '/') return exam || document.body.classList.contains('focus') ? null : first('#findBtn');
   return null;

@@ -30,7 +30,7 @@ await p.go('#/feed'); ok(!key(p, 'Enter') && !key(p, '1'), 'the Feed has its own
 
 // 4. In a mock test the numbers choose, but nothing goes on or ends by a key
 await p.go('#/mock'); (p.$('#newMock') || p.$('a[href*="mockstart"]')).click(); await p.wait(30); await p.go(p.$$('a[href*="mockstart"]').find(a => /reading/.test(a.getAttribute('href'))).getAttribute('href')); p.$('#go,#start,#view .primary').click(); await p.wait(40);
-ok(p.W.document.body.dataset.mode === 'exam', 'a test is running', p.text().slice(0, 100)); key(p, '2'); ok(p.$('.choice.sel'), 'numbers choose in a test'); const m = p.text(); key(p, 'Enter'); key(p, 'ArrowRight'); key(p, 'p'); key(p, '/'); await p.wait(20); ok(p.text() === m && /mockrun/.test(p.W.location.hash), 'no key leaves the question', p.W.location.hash);
+ok(p.W.document.body.dataset.mode === 'exam', 'a test is running', p.text().slice(0, 100)); key(p, '2'); ok(p.$('.choice.sel'), 'numbers choose in a test'); p.click('#nx'); await p.wait(20); const m = p.text(); key(p, 'Enter'); key(p, 'ArrowRight'); key(p, 'ArrowLeft'); key(p, 'p'); key(p, '/'); await p.wait(20); ok(p.text() === m && /mockrun/.test(p.W.location.hash), 'no key leaves the question', p.W.location.hash);
 
 // 5. The Profile page says which keys there are, and a phone does not see it
 ok(!p.errs.length, 'no errors', p.errs[0]); p.close(); p = await boot({ st: state(3), hash: '#/settings' }); ok(p.$('.kbds') && p.$$('.kbds kbd').length === 6, 'the keys are listed'); p.close();

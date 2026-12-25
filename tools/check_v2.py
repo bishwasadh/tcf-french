@@ -150,11 +150,11 @@ if d:
 
 d = load('verbs.json')
 if d:
-    V = d['verbs']; count('verbs', V, 20)
-    for v in V:
-        need(v, ['id', 'inf', 'en', 'present', 'passe_compose', 'futur_proche', 'conditionnel'], f'verb {v.get("id")}')
-        for t in ['present', 'passe_compose', 'futur_proche', 'conditionnel']:
-            if len(v.get(t, [])) != 6: problems.append(f'verb {v.get("id")} {t}: needs 6 forms (je, tu, il/elle, nous, vous, ils/elles)')
+    V = d['verbs']; ids(V, 'verbs'); count('verbs', V, 65)
+    for v in V:                      # the stems; js/verbforms.js makes the forms, tools/tests/fast/verbs.mjs checks them
+        need(v, ['id', 'inf', 'en', 'ne', 'g', 'aux', 'pp', 'pres', 'imp', 'fut', 'subj', 'e'], f'verb {v.get("id")}')
+        for t, n in [('pres', 6), ('subj', 6), ('e', 7)]:
+            if len(v.get(t, [])) != n: problems.append(f'verb {v.get("id")} {t}: needs {n}')
 
 d = load('gender.json')
 if d:

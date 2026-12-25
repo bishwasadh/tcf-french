@@ -7,7 +7,7 @@ import { C } from './content.js';
 import { speak, stop, playLines, preloadLines, quizClip } from './speech.js';
 import { $, esc, render, onLeave, shuffle } from './ui.js';
 import { wordThumb } from './art.js';
-import { pronHtml, speedHtml } from './say.js';
+import { pronHtml, neHtml, speedHtml } from './say.js';
 import { enMode, enHtml } from './help.js';
 import { lessonDone } from './learn.js';
 import { fromZero, stage } from './path.js';
@@ -110,7 +110,7 @@ export function screenLadder(id) {
       <div class="choices">${ch.map((x, k) => `<button class="choice" data-c="${k}">${esc(x)}</button>`).join('')}</div>`, opt);
     $('#hear').onclick = say; say();
     view().querySelectorAll('[data-c]').forEach(b => b.onclick = () => { const ok = ch[+b.dataset.c] === w.en; view().querySelectorAll('[data-c]').forEach((x, k) => { x.disabled = true; if (ch[k] === w.en) x.classList.add('right'); else if (x === b) x.classList.add('wrong'); });
-      bar(ok, ok ? 'Correct' : 'Not quite', `<b lang="fr">${esc(w.fr)}</b> = ${esc(w.en)}${pronHtml(w.fr)}`); ding(ok); });
+      bar(ok, ok ? 'Correct' : 'Not quite', `<b lang="fr">${esc(w.fr)}</b> = ${esc(w.en)}${neHtml(w.fr, true)}${pronHtml(w.fr)}`); ding(ok); });
   };
   // One recording and its question. k: 0 slow, 1 normal, 2 once only.
   const TEXT = ['Read the question, then listen. As often as you like.', 'A new recording, at normal speed. You can still play it again.', 'It plays one time, then the question comes. Like in the exam.'];
