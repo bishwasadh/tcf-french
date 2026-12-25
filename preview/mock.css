@@ -14,7 +14,7 @@ textarea.tall{min-height:34dvh}
 .bylevel{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:26px 0 14px;text-align:center} .bylevel b{display:block;font-family:var(--head);font-size:1.15rem} .bylevel span{color:var(--muted);font-size:.9rem}
 .rvq{margin:14px 0 8px;font-size:1.1rem} .rv{scroll-margin-top:70px} .rv .lines{margin-top:12px} .rv .line{padding:4px 6px} .rv .row{margin-top:10px}
 .mineTag{margin-left:auto;padding-left:10px;opacity:.85}
-.row>.btn.grow{flex:1 1 140px;text-align:center}
+.row>.btn.grow,.row>button.grow{flex:1 1 140px;text-align:center}
 .timer:has(.ring){display:inline-flex;align-items:center;gap:8px} .ring{width:38px;height:38px;transform:rotate(-90deg);flex:none} #qt .ring{width:24px;height:24px}
 .ring circle{fill:none;stroke:color-mix(in srgb,currentColor 22%,transparent);stroke-width:5} .ring .go{stroke:var(--brand);stroke-dasharray:100;stroke-linecap:butt;transition:stroke-dashoffset .5s linear} #nx .ring .go,.timer.low .ring .go{stroke:currentColor}
 .gauge{position:relative;margin:4px auto 6px;max-width:320px;text-align:center} .gauge svg{display:block;width:100%;overflow:visible} .gauge path{fill:none;stroke-width:14}

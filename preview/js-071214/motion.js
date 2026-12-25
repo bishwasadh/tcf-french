@@ -53,7 +53,7 @@ export function swapLook(change) {
 const signature = v => ['h2', '.say', '.zword', '.zletter', '.big', '.askline'].map(s => v.querySelector(s)?.textContent || '').join('|');
 const barWidth = v => parseFloat(v.querySelector('.zbar i')?.style.width) || 0;
 export function animateRender(v, { back }) {
-  const now = { hash: location.hash || '#/today', back, sig: signature(v), bar: barWidth(v), card: v.querySelector('.flash'), open: !!v.querySelector('.flash~.rate,.flash .zen,[data-r]') }, was = last; last = now;
+  const now = { hash: location.hash || '#/today', back, sig: signature(v), bar: barWidth(v), card: v.querySelector('.flash'), open: !!v.querySelector('.flash~.rate,.flash .zen,[data-r]'), pic: v.querySelector('.wpic')?.innerHTML }, was = last; last = now;
   document.querySelectorAll('.fx.ghost').forEach(x => x.remove()); if (!v.animate) return;
   const same = was?.hash === now.hash; if (same && was.sig === now.sig && was.open === now.open) return fillBar(v, was, now);
   if (calm() || exam()) { if (was && !turning) v.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 140, easing: 'ease-out' }); return; }
@@ -63,7 +63,7 @@ export function animateRender(v, { back }) {
     if (now.card && was.card && was.sig === now.sig) return turnCard(was.card, now.card);
     if (v.querySelector('.finring,.bigicon') && !v.querySelector('.earbtns,#play')) return celebrate(v);
     if (now.card && was.card) return nextCard(was.card, now.card);
-    return arrive(v, now.bar < was.bar ? -1 : 1);
+    return arrive(v, now.bar < was.bar ? -1 : 1, now.pic !== was.pic);
   }
   if (!turning && was) go(v, now.hash === was.back ? from(-28) : back ? from(28) : from(0, 8), 280);       // browsers that can't slide the old screen out
   if (v.querySelector('.finring')) return celebrate(v);
@@ -76,10 +76,11 @@ function fillBar(v, was, now) { const i = v.querySelector('.zbar i'); if (!i || 
 
 // ---------- One step of a lesson ----------
 // It comes in piece by piece from the side you are going to: first what you read, then what you tap. The things in the picture jump up last.
-function arrive(v, dir = 1) {
-  const parts = [...v.children].filter(c => !c.matches('.zbar,.navrow,.examhead,.startbtn')).flatMap(c => (c.matches('.choices,.guess,.pairrow') ? [...c.children].flatMap(x => (x.matches('.bits') ? [...x.children] : [x])) : c.matches('.learncard') ? [...c.children].filter(x => !x.matches('.wpic')) : [c])).slice(0, 10);
+function arrive(v, dir = 1, fresh = true) {
+  const parts = [...v.children].filter(c => !c.matches('.zbar,.navrow,.examhead,.startbtn,.wpic')).flatMap(c => (c.matches('.choices,.guess,.pairrow') ? [...c.children].flatMap(x => (x.matches('.bits') ? [...x.children] : [x])) : c.matches('.learncard') ? [...c.children].filter(x => !x.matches('.wpic')) : [c])).slice(0, 10);
   parts.forEach((c, i) => go(c, c.matches('.choice') ? from(0, 14, .985) : from(18 * dir), 300, i * 30));
-  const p = v.querySelector('.wpic'); if (p) { go(p.querySelector('.art'), [{ opacity: 0, transform: 'scale(1.06)' }, { opacity: 1, transform: 'none' }], 420); standUp(p, 90); }
+  const p = fresh && v.querySelector('.wpic'); if (p) {      // the same picture as before stays where it is
+    go(p.querySelector('.art'), [{ opacity: 0, transform: 'scale(1.06)' }, { opacity: 1, transform: 'none' }], 420); standUp(p, 90); }
   letters(v.querySelector('.zword'), 40);
 }
 // Everything that stands in a picture jumps up from the ground, one after another.
@@ -99,15 +100,18 @@ export function layWords(line, parts, tile) {
 
 // ---------- Word cards ----------
 // The card you had is kept for a moment, so it can really turn over, or leave to the side.
-function ghostOf(old, now) { const r = now.getBoundingClientRect(), box = layer('ghost'); old.querySelectorAll('[id]').forEach(x => x.removeAttribute('id')); old.style.cssText = `position:absolute;margin:0;left:${r.x}px;top:${r.y}px;width:${r.width}px;height:${r.height}px;background:var(--bg)`; box.append(old); return box; }
-function turnCard(old, now) {
-  const box = ghostOf(old, now), p = 'perspective(900px) '; old.animate([{ transform: p + 'none' }, { transform: p + 'rotateY(-90deg)' }], { duration: 130, easing: 'ease-in', fill: 'forwards' }).onfinish = () => box.remove(); setTimeout(() => box.remove(), 400);
-  go(now, [{ transform: p + 'rotateY(90deg)' }, { transform: p + 'none' }], 341, 130, SOFT); standUp(now.querySelector('.wpic,.fpic'), 300);
+const faces = (old, now) => { const a = old.querySelector('.face'), b = now.querySelector('.face'); if (!a || !b) return null;
+  const r = b.getBoundingClientRect(), box = layer('ghost'), w = document.createElement('div'); w.className = 'flash'; w.style.cssText = `position:absolute;min-height:0;padding:0;margin:0;left:${r.x}px;top:${r.y}px;width:${r.width}px;height:${r.height}px`; a.style.height = '100%'; w.append(a); box.append(w); return [a, b, box]; };
+const under = (now, wait) => [...now.children].filter(c => !c.matches('.deck')).slice(0, 8).forEach((c, i) => go(c, from(0, 12), 300, wait + i * 28));
+function turnCard(old, now) {      // the coloured card turns over, the meaning comes in below it
+  const f = faces(old, now); if (!f) return; const [a, b, box] = f, p = 'perspective(1000px) ';
+  a.animate([{ transform: p + 'none' }, { transform: p + 'scale(1.03) rotateY(-90deg)' }], { duration: 150, easing: 'cubic-bezier(.5,0,.9,.5)', fill: 'forwards' }).onfinish = () => box.remove(); setTimeout(() => box.remove(), 420);
+  go(b, [{ transform: p + 'scale(1.03) rotateY(90deg)' }, { transform: p + 'none' }], 440, 150, SOFT); standUp(b, 280); under(now, 200);
 }
-function nextCard(old, now) {      // "Again" goes left, back into the pile; a word you knew goes right
-  const box = ghostOf(old, now), again = !!tap.el?.closest?.('[data-r="1"],.rate>:first-child'), d = again ? -1 : 1;
-  old.animate([{ transform: 'none', opacity: 1 }, { transform: `translateX(${d * Math.min(420, innerWidth)}px) rotate(${d * 7}deg)`, opacity: .2 }], { duration: 300, easing: 'cubic-bezier(.4,0,.7,.6)', fill: 'forwards' }).onfinish = () => box.remove(); setTimeout(() => box.remove(), 600);
-  go(now, [{ transform: 'translateY(10px) scale(.95)', opacity: .4 }, { transform: 'none', opacity: 1 }], 341, 40, SOFT); standUp(now.querySelector('.wpic'), 160);
+function nextCard(old, now) {      // "Again" goes left, back into the pile; a word you knew goes right. The card below it comes up.
+  const f = faces(old, now); if (!f) return; const [a, b, box] = f, again = !!tap.el?.closest?.('[data-r="1"],[data-rate="1"],.rate>:first-child'), d = again ? -1 : 1;
+  a.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${d * Math.min(420, innerWidth)}px,${again ? 24 : -18}px) rotate(${d * 9}deg)`, opacity: .3 }], { duration: 320, easing: 'cubic-bezier(.4,0,.7,.6)', fill: 'forwards' }).onfinish = () => box.remove(); setTimeout(() => box.remove(), 640);
+  go(b, [{ transform: 'translateY(-9px) scale(.91)' }, { transform: 'none' }], 420, 60, SOFT); const i = now.querySelector('.deck>i'); if (i) go(i, [{ opacity: 0, transform: 'translateY(9px)' }, { opacity: .55, transform: 'none' }], 300, 180); under(now, 80);
 }
 // A letter card turns over when it is tapped: its other side is teal and big, and stays up while the letter sounds.
 export function flip(el, open) {
@@ -123,7 +127,7 @@ document.addEventListener('answered', e => requestAnimationFrame(() => {
   const r = el.getBoundingClientRect(), near = ok && performance.now() - tap.t < 900 && tap.y > r.y - 8 && tap.y < r.bottom + 8, x = near ? tap.x - r.x : r.width / 2, y = near ? tap.y - r.y : r.height / 2, wait = ok ? 0 : 200;
   if (el.matches('.choice,.pairbtn')) {
     const c = getComputedStyle(el), w = document.createElement('i'); w.className = 'wash'; w.setAttribute('aria-hidden', 'true'); el.prepend(w); const root = getComputedStyle(document.documentElement), card = root.getPropertyValue('--card').trim(), text = root.getPropertyValue('--text').trim();
-    go(el, [{ backgroundColor: card, color: text, boxShadow: 'inset 0 0 0 1px ' + root.getPropertyValue('--line').trim() }, { backgroundColor: card, color: c.color, offset: .55 }, { backgroundColor: c.backgroundColor, color: c.color, boxShadow: 'none' }], 300, wait, 'linear');
+    go(el, [{ backgroundColor: card, color: text, boxShadow: 'inset 0 0 0 1px ' + root.getPropertyValue('--line').trim() }, { backgroundColor: card, color: c.color, offset: .25 }, { backgroundColor: c.backgroundColor, color: c.color, boxShadow: 'none' }], 300, wait, 'linear');
     go(w, [{ clipPath: `circle(0px at ${x}px ${y}px)` }, { clipPath: `circle(${Math.ceil(Math.hypot(r.width, r.height))}px at ${x}px ${y}px)` }], 420, wait).onfinish = () => w.remove();
   }
   if (!ok) return;

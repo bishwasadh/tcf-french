@@ -7,22 +7,20 @@ import { speak, stop, SLOW } from './speech.js';
 import { $, esc, render, onLeave, shuffle } from './ui.js';
 import { pronHtml, quebecHtml, speakPanel, speedHtml, barSpeed } from './say.js';
 import { lessonDone, saveRound, roundsOf } from './learn.js';
-import { zeroLessons } from './path.js';
 import { finishHtml } from './road.js';
 import { ding } from './ding.js';
 import { stopPic, mark, voiceMsg, fin } from './social.js';
 import { stopPicture } from './art.js';
 
 export const askSets = () => C.v2.ask?.sets || [];
-export const askOpen = () => askSets().filter(s => lessonDone(s.after));
 export const askDone = id => roundsOf('ask').filter(r => r.id === id).pop() || null;
 export const asked = () => askSets().filter(s => askDone(s.id)).length;
 // Three questions from sets that were done.
-const mixed = () => shuffle(askOpen().filter(s => askDone(s.id)).flatMap(s => s.q)).slice(0, 3);
+const mixed = () => shuffle(askSets().filter(s => askDone(s.id)).flatMap(s => s.q)).slice(0, 3);
 
 export function screenAsk(id) {
   const set = askSets().find(s => s.id === id), again = id === 'mix' ? mixed() : [];
-  if (set ? !lessonDone(set.after) : !again.length) return list();
+  if (!set && !again.length) return list();
   const title = set ? set.title : 'Ask again', opt = { back: '#/ask', tab: 'practice' }; let S = (set ? set.q : again).map(q => ({ q })), i = 0, right = 0, said = 0, off = null; const all = S.length;
   onLeave(() => { stop(); if (off) off(); });
   const top = part => `<div class="zbar" role="progressbar" aria-label="Progress" aria-valuenow="${i * 3 + part}" aria-valuemax="${S.length * 3}"><i style="width:${Math.round((i * 3 + part) / (S.length * 3) * 100)}%"></i></div>`;
@@ -41,7 +39,7 @@ export function screenAsk(id) {
     clear(); const { q } = S[i]; const say = slow => { stop(); return speak(q.fr, { rate: slow ? SLOW : .85 }); };
     render(title, `${top(1)}<section class="learncard"><div class="zword" lang="fr">${esc(q.fr)}</div><div class="zen">${esc(q.en)}</div>${pronHtml(q.fr, q.pron)}${quebecHtml(q.fr, q.pron)}
         <div class="row hearrow"><button class="primary" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button></div>${speedHtml()}<div id="sp"></div>
-        ${q.alt.length ? `<p class="small muted">You can also say</p><ul class="rows list">${q.alt.map((a, k) => `<li><button class="zrow plain" data-alt="${k}"><span class="ico">🔊</span><span class="grow"><b lang="fr">${esc(a)}</b></span></button></li>`).join('')}</ul>` : ''}</section>
+        ${q.alt.length ? `<details class="tip alts"><summary>${q.alt.length} other ways to ask it</summary><ul class="rows list">${q.alt.map((a, k) => `<li><button class="zrow plain" data-alt="${k}"><span class="ico">🔊</span><span class="grow"><b lang="fr">${esc(a)}</b></span></button></li>`).join('')}</ul></details>` : ''}</section>
       <div class="navrow"><button id="no">Not yet</button><button class="primary grow" id="yes">I asked it</button></div>`, opt);
     $('#hear').onclick = () => say(); $('#slow').onclick = () => say(true); off = speakPanel($('#sp'), { fr: q.fr, en: q.en, pron: q.pron }); say();
     document.querySelectorAll('#view [data-alt]').forEach(b => b.onclick = () => { stop(); speak(q.alt[+b.dataset.alt], { rate: .8 }); });
@@ -69,9 +67,9 @@ export function screenAsk(id) {
 }
 
 function list() {
-  const open = new Set(askOpen()), L = askSets(), next = L.find(s => open.has(s) && !askDone(s.id)), old = L.some(s => askDone(s.id)); const no = id => zeroLessons().findIndex(l => l.id === id) + 1;
+  const L = askSets(), next = L.find(s => lessonDone(s.after) && !askDone(s.id)) || L.find(s => !askDone(s.id)), old = L.some(s => askDone(s.id));
   render('Ask out loud', `<section class="lead"><h2>One situation, one question</h2><p>You ask, someone answers, and you say what they told you. In the speaking exam, task 2 is all about asking.</p>
       ${next ? `<a class="btn primary wide startbtn" href="#/ask/${next.id}">Start: ${esc(next.title)}</a>` : ''}${old ? `<a class="btn wide ${next ? 'btn2' : 'primary startbtn'}" href="#/ask/mix">Three questions from before</a>` : ''}</section>
-    <ul class="rows list">${L.map(s => { const d = askDone(s.id), ok = open.has(s); return `<li>${ok ? `<a class="zrow" href="#/ask/${s.id}">` : '<div class="zrow off">'}${stopPic({ kind: 'ask', id: s.id }, mark(d, ok))}<span class="grow">${esc(s.title)}<span class="small muted sub">${d ? `Understood ${d.r} of ${d.of}` : ok ? '3 questions, about 4 minutes' : `Opens after lesson ${no(s.after)}`}</span></span>${ok ? '</a>' : '</div>'}</li>`; }).join('')}</ul>
+    <ul class="rows list">${L.map(s => { const d = askDone(s.id); return `<li><a class="zrow" href="#/ask/${s.id}">${stopPic({ kind: 'ask', id: s.id }, mark(d))}<span class="grow">${esc(s.title)}<span class="small muted sub">${d ? `Understood ${d.r} of ${d.of}` : '3 questions, about 4 minutes'}</span></span></a></li>`; }).join('')}</ul>
     <p class="small muted">When these are easy, go on to <a href="#/talk">Ask and get answers</a>, where you ask six things in one talk.</p>`, { back: '#/practice', tab: 'practice' });
 }

@@ -23,6 +23,16 @@ FIX = {'personne': ('une personne', 'a person'), 'roman': ('un roman', 'a novel'
  'ouvrable': ('un jour ouvrable', 'a business day'), 'clientèle': ('la clientèle', 'the customers'), 'puis': ('puis', 'then'), 'moyen': ('un moyen', 'a way, a means'), 'connaître': ('connaître', 'to know (a person, a place)'), 'direction': ('une direction', 'a direction; also the management'),
  'accueil': ("l'accueil", 'the reception desk; also welcome'), 'bénévolat': ('le bénévolat', 'volunteering'), 'matériel': ('du matériel', 'equipment'), 'autonomie': ("l'autonomie", 'independence'), 'rapidité': ('la rapidité', 'speed'), 'madame': ('madame', "Mrs., ma'am"), 'monsieur': ('monsieur', 'Mr., sir'),
  'peur': ('la peur', 'fear; avoir peur = to be afraid'), 'impôt': ('les impôts', 'taxes (in Québec, income tax)'), 'émission': ('une émission', 'a TV or radio show'), 'automne': ("l'automne", 'fall, autumn'), 'course': ('une course', 'a race; faire des courses = to go shopping'), 'au-delà': ('au-delà de', 'beyond'), 'objet': ('un objet', 'an object; also the subject of an email')}
+# The question's example shows another meaning ("main-d'œuvre", "risque de" as a verb): an example of our own.
+OWN = {'arrivée': ('Appelez-moi à votre arrivée.', 'Call me when you arrive.'),
+ 'casque': ('Mets ton casque avant de prendre ton vélo.', 'Put on your helmet before you take your bike.'),
+ 'œuvre': ('Cette œuvre est au musée de Québec.', 'This work of art is in the museum in Québec City.'),
+ 'vide': ("Le frigo est vide, il faut faire l'épicerie.", 'The fridge is empty, we need to buy groceries.'),
+ 'risque': ('Il y a un risque de pluie ce soir.', 'There is a risk of rain tonight.'),
+ 'lieu': ("C'est un lieu calme pour étudier.", "It's a quiet place to study."),
+ 'court': ('Le film est court : une heure seulement.', 'The film is short: only one hour.'),
+ 'revenir': ('Je reviens dans dix minutes.', "I'll be back in ten minutes."),
+ 'consulter': ("Consultez l'horaire sur notre site.", 'Check the schedule on our website.')}
 # A noun that is a verb in the example ("je vous demande") is the wrong example.
 AS_VERB = r"""(?:\bje|\bj'|\btu|\bil|\belle|\bon|\bnous|\bvous|\bpropriétaire|\bqui|\bne|\bn')\s*(?:(?:vous|te|me|nous|lui|se|leur) )?%s\b"""
 ORDER = {'A1': 0, 'A2': 1, 'B1': 2, 'B2': 3}; C = collections.Counter(); first = {}; S = collections.defaultdict(list)
@@ -52,7 +62,7 @@ for w, n in C.most_common():
     if not E: continue
     if pos in ('m', 'f'): fr = {'m': 'un ', 'f': 'une '}[pos] + w
     elif pos == 'mf': fr = 'un ' + w
-    l, _, a, b, _ = min(E); f = FIX.get(w, (fr, r[1])); out.append({'fr': f[0], 'en': f[1], 'ne': r[2], 'n': n, 'ex': a, 'exEn': b, 'lvl': first[w], 'pos': pos})
+    l, _, a, b, _ = min(E); a, b = OWN.get(w, (a, b)); f = FIX.get(w, (fr, r[1])); out.append({'fr': f[0], 'en': f[1], 'ne': r[2], 'n': n, 'ex': a, 'exEn': b, 'lvl': first[w], 'pos': pos})
 out.sort(key=lambda x: (-x['n'] // 1 if x['lvl'] < 2 else -x['n'] * .6))
 # Cards keep their id for ever (the progress is saved under it), so the id is the word itself. Packs of about 100, the most useful words first.
 for i, x in enumerate(out): x['id'] = 'xw-' + re.sub(r"^(?:une?|les?|la|des|du|de l'|l'|se |s')\s*", '', x['fr']).replace(' ', '-'); x['pron'] = say(x['fr'])[0]; x['pack'] = f'exam{i * 4 // len(out) + 1}'

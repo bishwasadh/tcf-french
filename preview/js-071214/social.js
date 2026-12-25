@@ -6,11 +6,11 @@ import { esc } from './ui.js';
 import { speak, stop } from './speech.js';
 import { hop } from './motion.js';
 
-// A small picture. mark: 'ok' puts a tick on it, 'off' a lock.
+// A small picture. mark: 'ok' puts a tick on it.
 export const pic = (svg, cls = '') => `<span class="thumb ${cls}">${svg}</span>`;
 export const art = (name, tint, cls = '', o) => pic(thumb(name, tint, o), cls);
 export const stopPic = (s, cls = '') => pic(stopThumb(s), cls);
-export const mark = (done, open = true) => (done ? 'ok' : open ? '' : 'off');
+export const mark = done => (done ? 'ok' : '');
 
 // The ring: one piece for each stop. More than 14 stops share pieces, so they never get too thin to see.
 export function ring(done, of, fresh = false) {

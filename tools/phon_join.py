@@ -5,27 +5,37 @@ import json, os, re
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); F = os.path.join(R, 'data/v2/phon.json')
 SIGN = {'अ': '', 'आ': 'ा', 'इ': 'ि', 'ई': 'ी', 'उ': 'ु', 'ऊ': 'ू', 'ए': 'े', 'ऐ': 'ै', 'ओ': 'ो', 'औ': 'ौ'}
 CON = {"l": ('ल', 'l'), "d": ('द', 'd'), "j": ('झ़', 'zh'), "n": ('न', 'n'), "s": ('स', 's'), "c": ('स', 's'), "m": ('म', 'm'), "t": ('त', 't'), "qu": ('क', 'k')}
-LINK = {**dict.fromkeys('les des aux ses mes nous vous chers deux trois'.split(), 'ज़्'), **dict.fromkeys('un en on'.split(), 'न्'), 'est': 'त्'}      # the last letter is heard before a vowel
+LINK = {**dict.fromkeys('les des aux ces mes tes ses nos vos leurs nous vous ils elles chers deux trois dans sans chez très plus'.split(), 'ज़्'), **dict.fromkeys('un en on mon ton son'.split(), 'न्'), **dict.fromkeys('est quand'.split(), 'त्')}      # the last letter is heard before a vowel
+# Never linked: et, ou, onze, oui and words with an "aspirated" h; and some pairs. The same lists are in js/say.js.
+ALONE = re.compile(r"(?:et|ou|onze|onzième|oui|huit|huitième|hiérarchie|hasard|haricots?|héros|haut|haute|hauts|hautes|hauteur|hockey|hamburgers?|honte|hors|halls?|halte|handicap\w*|hausse|haine|harcèlement|homards?|housse|huées?|hublot|hibou|hâte|hollandais\w*|hongrois\w*|y(?!eux|vette|ves)\w+)\b")
+APART = re.compile(r"(?:nous|vous|ils|elles|un|on) (?:à|au|aux|en)\b|(?:ils|elles) aussi\b|plus (?:à|au|aux|il|elle|on|un|une)\b")
+def linked(rest):
+    "rest = the text from a word on. True when its last letter is heard in the next word: only a space between them, and a vowel next."
+    m = re.match(r"[^\W\d_]+ ([aeiouyhàâéèêëîïôûœ].*)", rest); return bool(m) and not ALONE.match(m[1]) and not APART.match(rest)
 MORE = {'brisé': ['bree-ZAY', 'ब्रिज़े'], 'climatique': ['klee-mah-TEEK', 'क्लिमातिक्'], 'malades': ['mah-LAHD', 'मालाद्'], 'occupés': ['oh-kü-PAY', 'ओक्युपे'], 'officielles': ['oh-fee-SYEHL', 'ओफिस्येल्'],
         'rangent': ['RAHNZH', 'राँझ़्'], 'sous-titres': ['soo-TEETR', 'सुतित्र्'], 'souvient': ['soo-VYAN', 'सुभ्येँ'], 'transporte': ['trahns-POHRT', 'त्राँस्पोर्‍त्']}             # words that neither list has: English style, Devanagari
 def glue(con, ne):
     "A consonant in front of a word: before a vowel it carries the vowel sign."
     return con + SIGN[ne[0]] + ne[1:] if ne and ne[0] in SIGN else con + '्' + ne if ne else con
 DICT = {}
-def words(t): return re.findall(r"[^\W\d_]+(?:-[^\W\d_]+)*['’]?", re.sub(r'\(.*?\)', '', t.replace('…', ' ')).lower())
+def words(t):
+    "Every word, and the text from it on."
+    t = re.sub(r'\(.*?\)', '', t.replace('…', ' ')).lower(); return [(m[0], t[m.start():]) for m in re.finditer(r"[^\W\d_]+(?:-[^\W\d_]+)*['’]?", t)]
 def load():
     ph = json.load(open(F, encoding='utf-8')); ph['w'].update({k: v for k, v in MORE.items() if k not in ph['w']}); DICT.update({r[0]: [r[4], r[5]] for r in json.load(open(os.path.join(R, 'data/v2/dict.json'), encoding='utf-8'))['rows']}); return ph
-SPECIAL = re.compile(r"\btous (?=les|ces|mes|tes|ses|nos|vos|leurs)|\ben plus\b|\b(?:six|dix) (?=[bcdfgjklmnpqrstvwxz])")
+SPECIAL = re.compile(r"\btous (?=les|ces|mes|tes|ses|nos|vos|leurs)|\bneuf (?=heures|ans)|\ben plus\b|\b(?:six|dix) (?=[bcdfgjklmnpqrstvwxz])")
 def beside(w, was, rest):
     "Words that sound different next to some other words. The same rule is in js/say.js. rest = the text from this word on."
     if w == 'tous' and re.match(r'tous (les|ces|mes|tes|ses|nos|vos|leurs)\b', rest): return 'तु'
     if w == 'plus' and was == 'en': return 'प्ल्युस्'
+    if w in ('neuf', 'dix-neuf') and re.match(r'\S+ (heures|ans)\b', rest): return 'नभ्' if w == 'neuf' else 'दिज़्नभ्'
+    if w in ('six', 'dix') and linked(rest): return 'सिज़्' if w == 'six' else 'दिज़्'
     if w in ('six', 'dix') and re.match(r'(six|dix) [bcdfgjklmnpqrstvwxz]', rest): return 'सि' if w == 'six' else 'दि'
     return ''
 def ne(t, ph, missing):
-    out, pre, link = [], '', ''; low, at, was = t.lower(), 0, ''
-    for w in words(t):
-        at = max(low.find(w, at), at); before, was = was, w; other = beside(w, before, low[at:])
+    out, pre, link = [], '', ''; was = ''
+    for w, rest in words(t):
+        before, was = was, w; other = beside(w, before, rest)
         if w[-1] in "'’":
             k = w[:-1]
             if k in CON: pre = CON[k][0]; continue
@@ -33,10 +43,9 @@ def ne(t, ph, missing):
         if w not in ph['w'] and w in DICT: ph['w'][w] = DICT[w]
         s = other or ph['w'].get(w, ['', ''])[1]
         if not s: missing.add(w); continue
-        vowel = s[0] in SIGN and not w.startswith(('y', 'oui', 'onz', 'huit', 'h'))
         if pre: s = glue(pre, s)
-        elif link and vowel: out[-1] += link
-        out.append(s); pre = ''; link = LINK.get(w, '')
+        elif link: out[-1] += link
+        out.append(s); pre = ''; link = LINK.get(w, '') if linked(rest) and not (w == 'plus' and before == 'en') else ''
     return ' '.join(out)
 def add(texts):
     ph = load(); missing, new = set(), 0

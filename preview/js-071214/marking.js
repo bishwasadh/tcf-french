@@ -17,7 +17,7 @@ const KINDS = [
   ['participle', /^(AUX_AVOIR|AUX_ETRE|R_VAVOIR|ETRE_VPPA|VPPA|AVOIR_VPPA|ACCORD_V_PPA|DU_VPPA)|PARTICIPE|_VPPA$(?<!FAIRE_VPPA)/, 'Past form', '', 'g33'],
   ['infinitive', /^(FAIRE_VPPA|CONF_N_V|A_INFINITIF|CONFUSION_PARLEZ_PARLER|POUR_INFINITIF|DE_INFINITIF|V_INF|SONT_INF)|INFINITI|_VINF/, 'Basic verb form', 'After another verb, and after à, de and pour, use the basic form: je veux manger, pour travailler.', 'g41'],
   ['verb', /^(ACCORD_R_PERS_VERBE|ACCORD_SUJET_VERBE|JE_VERBE|ACCORD_PLURIEL|QUI_ACCORD|ACCORD_.*VERBE|AGREEMENT_SUBJ|SUJET_AUXILIAIRE|PRONSUJ|ON_VERBE|TU_)|CONJUGAISON|_AS$/, 'Verb and person', 'The end of the verb changes with the person: je parle, nous parlons, ils parlent.', 'g10'],
-  ['subjunctive', /SUBJ/, 'After il faut que', 'After “il faut que” and “je veux que” the verb takes a special form: que j\'aille, que je sois.', 'g87'],
+  ['subjunctive', /SUBJ/, 'A special verb form', 'After “il faut que”, “je veux que” and feelings like “content que”, the verb takes a special form: que j\'aille, que tu sois.', 'g88'],
   ['si', /^SI$|SI_COND/, 'Sentences with si', 'After “si”, no -rais: si j\'avais le temps, je viendrais.', 'g86'],
   ['polite', /J_AIMERAI|VOUDRAI/, 'je voudrais', 'The polite form ends in -rais: je voudrais, j\'aimerais.', 'g40'],
   ['negation', /^P_V_PAS|NEGATION|^N_|_PAS$|^NE_|OWN_NE/, 'ne … pas', 'In writing, “not” has two parts around the verb: je ne mange pas.', 'g14'],
@@ -51,7 +51,7 @@ export function explain(m) {
     else if (/^AUX_AVOIR$/.test(rule)) { why = 'After avoir, the past word does not change: ils ont mangé, elle a mangé.'; }
     else why = `After ${/ETRE/.test(rule) ? 'être' : 'avoir'}, use the past form: j'ai mangé, je suis allé, j'ai fini.`;
   }
-  if (kind === 'verb' && good) { const v = bare(good); if (/^(suis|es|est|sommes|etes|sont)$/.test(g.at(-1)) || /\b(suis|es|est|sommes|etes|sont)\b/.test(v)) lesson = 'g05'; else if (/\b(ai|as|a|avons|avez|ont)\b/.test(v)) lesson = 'g07'; else if (/\b(peu[tx]|peuvent|pouv\w+|doi[st]|doivent|dev\w+)$/.test(v)) lesson = 'g41'; else if (/\b(vais|vas|va|vont)$/.test(v)) lesson = 'g38'; else if (/\b(fais|fait|font|faites)$/.test(v)) lesson = 'g71'; else if (/ons$|ez$|ent$/.test(v)) lesson = 'g11'; why = `The end of the verb changes with the person. Here: ${good}.`; }
+  if (kind === 'verb' && good) { const v = bare(good); if (/^(suis|es|est|sommes|etes|sont)$/.test(g.at(-1)) || /\b(suis|es|est|sommes|etes|sont)\b/.test(v)) lesson = 'g05'; else if (/\b(ai|as|a|avons|avez|ont)\b/.test(v)) lesson = 'g07'; else if (/\b(peu[tx]|peuvent|pouv\w+|doi[st]|doivent|dev\w+)$/.test(v)) lesson = 'g41'; else if (/\b(veu[tx]|veulent|voul\w+)$/.test(v)) lesson = 'g40'; else if (/\b(vais|vas|va|vont)$/.test(v)) lesson = 'g38'; else if (/\b(fais|fait|font|faites)$/.test(v)) lesson = 'g71'; else if (/ons$|ez$|ent$/.test(v)) lesson = 'g11'; else if (!/es?$/.test(v)) lesson = ''; why = `The end of the verb changes with the person. Here: ${good}.`; }
   if (kind === 'noun' && good && g.length > 1) {
     const d = g[0], n = g.slice(1).join(' ');
     if (d.toLowerCase() === b[0].toLowerCase()) { why = PLUR.test(d) ? `“${d}” means more than one, so the noun takes an ending: ${n}. You do not hear it.` : `The noun must fit “${d}”: ${n}.`; lesson = 'g04'; }
@@ -68,26 +68,28 @@ export function explain(m) {
 
 // ================= Our own rules =================
 // Only things that are wrong in nearly every case. Each: [rule, pattern, right form or function, reason, lesson].
-const L = '(?<![\\p{L}\'’-])', R = '(?![\\p{L}-])', VOW = '[aeiouyàâéèêëîïôûh]';
-const PP = 'mangé|parlé|travaillé|étudié|regardé|acheté|joué|visité|commencé|trouvé|aimé|habité|écouté|téléphoné|cuisiné|dormi|fini|choisi|vu|lu|bu|pris|appris|compris|fait|écrit|dit|eu|reçu';
+const L = '(?<![\\p{L}\'’-])', L2 = '(?<![\\p{L}-])', R = '(?![\\p{L}-])', VOW = '[aeiouyàâéèêëîïôûh]';
+const NOSUIS = 'mangé|parlé|travaillé|étudié|acheté|joué|visité|commencé|habité|téléphoné|cuisiné|dormi|bu|appris|eu';                      // never right after "je suis"
+const SUISOK = 'regardé|trouvé|aimé|écouté|fini|choisi|vu|lu|pris|compris|fait|écrit|dit|reçu';                                      // can be right (je suis pris ce soir), but not with a thing after it
 const own = [
-  ['OWN_HAVE', `${L}(j[e'’]?\\s*)suis\\s+(${PP})${R}`, m => `J'ai ${m[2]}`, 'Most verbs make their past with avoir: j\'ai mangé, j\'ai travaillé.', 'g33'],
+  ['OWN_ACCENT', `${L}(t)res${R}`, m => `${m[1]}rès`, '', ''],
+  ['OWN_HAVE', `${L}(j[e'’]?\\s*)suis\\s+(${NOSUIS}|(?:${SUISOK})(?=\\s+(?:mon|ma|mes|un|une)${R}|\\s+(?:le|la|les|cette?)\\s+(?!lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|matin|midi|soir|nuit|semaine|week-end|jour|mois|fin|même|plus)))${R}(?!\\s+par${R})`, m => `J'ai ${m[2]}`, 'Most verbs make their past with avoir: j\'ai mangé, j\'ai travaillé.', 'g33'],
   ['ELISION_NAME', `${L}(j)e\\s+(?:m['’]?|me\\s+)ap+el+e?${R}(?<!m['’]appelle)`, m => `${m[1]}e m'appelle`, 'My name is: je m\'appelle, with a small line before the vowel and two p, two l.', ''],
-  ['D_N', `${L}((?:apprendre|apprends|apprend|apprenons|étudie[rsz]?|étudions)\\s+)(français|anglais|espagnol|népalais|hindi)${R}`, m => `${m[1]}le ${m[2]}`, 'A language takes le after apprendre and étudier: apprendre le français. Only parler goes without: je parle français.', 'g03'],
-  ['FAIRE_VPPA', `${L}((?:pour|sans)\\s+)(travaill|mang|habit|étudi|achet|écout|cherch|trouv|commenc|invit|prépar|gagn|chang)(?:e|é|ée|ez)${R}`, m => `${m[1]}${m[2]}er`, '', 'g41'],
+  ['D_N', `${L2}((?:apprendre|apprends|apprend|apprenons|étudie[rsz]?|étudions)\\s+)(français|anglais|espagnol|népalais|hindi)${R}(?!\\s+et${R})`, m => `${m[1]}le ${m[2]}`, 'A language takes le after apprendre and étudier: apprendre le français. Only parler goes without: je parle français.', 'g03'],
+  ['FAIRE_VPPA', `${L}((?:pour|sans)\\s+)(travaill|mang|habit|étudi|achet|écout|cherch|trouv|commenc|prépar|gagn)(?:e|é|ée|ez)${R}`, m => `${m[1]}${m[2]}er`, '', 'g41'],
   ['ACCORD_SUJET_VERBE', `(?<=(?:^|[.!?;:,]\\s|\\n|${L}(?:et|que|car|mais|quand|si)\\s)\\s*)((?:les|mes|tes|ses|nos|vos|leurs|ces)\\s+\\p{L}+[sx]\\s+)(va|est|a|avait|était|peut|veut|doit|fait|aime|habite|travaille|mange|parle|joue)${R}`, m => m[1] + ({ va: 'vont', est: 'sont', a: 'ont', avait: 'avaient', était: 'étaient', peut: 'peuvent', veut: 'veulent', doit: 'doivent', fait: 'font' }[m[2].toLowerCase()] || m[2] + 'nt'), 'More than one person or thing, so the verb changes too: les enfants vont, les enfants jouent.', 'g11'],
-  ['OWN_QUANT', `${L}(beaucoup|trop|assez|un peu)\\s+(?:des|du|de les)\\s+(\\p{L}+)`, m => `${m[1]} ${new RegExp('^' + VOW, 'i').test(m[2]) ? "d'" : 'de '}${m[2]}`, '', 'g32'],
+  ['OWN_QUANT', `${L}(beaucoup|trop|assez|un peu)\\s+(?:des|du|de les)\\s+(?!deux|trois|autres|mêmes)(\\p{L}+)${R}(?!\\s+(?:\\p{L}+\\s+)?(?:de|du|des|d['’]|qui|que|qu['’]|dont|où))`, m => `${m[1]} ${new RegExp('^' + VOW, 'i').test(m[2]) ? "d'" : 'de '}${m[2]}`, '', 'g32'],
   ['OWN_PREP', `${L}besoin\\s+(un|une)${R}`, m => `besoin d'${m[1]}`, 'avoir besoin always comes with de: j\'ai besoin d\'un stylo.', ''],
-  ['OWN_PREP', `${L}en train\\s+(?=\\p{L}+(?:er|ir|re)${R})`, () => 'en train de ', '“en train de” needs its de: je suis en train de travailler.', '', true],
-  ['OWN_PREP', `${L}(cherche[sz]?|cherchent|cherchons|chercher|cherché)\\s+pour\\s+(?=(?:un|une|le|la|les|des|mon|ma|mes)${R})`, m => `${m[1]} `, 'chercher already means “to look for”, so no pour.', '', true],
-  ['OWN_PREP', `${L}(attend[sz]?|attendons|attendent|attendre|attendu)\\s+pour\\s+(?=(?:un|une|le|la|les|mon|ma|mes)${R})`, m => `${m[1]} `, 'attendre already means “to wait for”, so no pour.', '', true],
-  ['OWN_PREP', `${L}(regarde[sz]?|regardent|regardons|regarder|regardé|écoute[sz]?|écoutent|écoutons|écouter|écouté)\\s+(?:à\\s+la|au|à\\s+l['’])\\s*(télé|télévision|film|musique|radio|match|spectacle)${R}`, m => `${m[1]} ${/film|match|spectacle/i.test(m[2]) ? 'le' : 'la'} ${m[2]}`, 'regarder means “to look at” and écouter means “to listen to”, so no à.', ''],
+  ['OWN_PREP', `(?<=${L}(?:suis|es|est|sommes|êtes|sont|étais|était|étaient)\\s+)en train\\s+(?=\\p{L}+(?:er|ir|re)${R})`, () => 'en train de ', '“en train de” needs its de: je suis en train de travailler.', '', true],
+  ['OWN_PREP', `${L}(cherche[sz]?|cherchent|cherchons|chercher|cherché)\\s+pour\\s+(?=(?:(?:un|une|le|la|les|des|mon|ma|mes)\\s+|l['’])(?:nouvel(?:le)?\\s+|nouveau\\s+|autre\\s+|bon(?:ne)?\\s+|petite?\\s+)?(?:travail|emploi|boulot|job|appartement|logement|maison|chambre|colocataire|école|garderie|cours|livre|stylo|clés?|clefs?|téléphone|magasin|médecin|dentiste|gare|hôtel|restaurant|voiture|solution|adresse)${R})`, m => `${m[1]} `, 'chercher already means “to look for”, so no pour.', '', true],
+  ['OWN_PREP', `${L2}(attend[sz]?|attendons|attendent|attendre|attendu)\\s+pour\\s+(?=(?:(?:un|une|le|la|les|mon|ma|mes)\\s+|l['’])(?:bus|autobus|train|métro|taxi|avion|réponse|amie?s?|résultats?|médecin|colis|vacances)${R})`, m => `${m[1]} `, 'attendre already means “to wait for”, so no pour.', '', true],
+  ['OWN_PREP', `${L2}(regarde[sz]?|regardent|regardons|regarder|regardé|écoute[sz]?|écoutent|écoutons|écouter|écouté)\\s+(?:à\\s+la|au|à\\s+l['’])\\s*(télé|télévision|film|musique|radio|match|spectacle)${R}(?=\\s*(?:[.,!?;:]|$|et${R}|le (?:soir|matin|week-end)|tous|chaque|avec|avant|après|pendant))(?<!${L}(?:que|qu['’])[^.!?;\\n]*)`, m => `${m[1]} ${/film|match|spectacle/i.test(m[2]) ? 'le' : 'la'} ${m[2]}`, 'regarder means “to look at” and écouter means “to listen to”, so no à.', ''],
   ['OWN_PREP', `${L}(joue[sz]?|jouent|jouons|jouer|joué)\\s+(?:le\\s+|la\\s+)?(football|soccer|hockey|tennis|basket|volley|badminton|golf|cricket)${R}`, m => `${m[1]} au ${m[2]}`, 'You play a sport with à: jouer au soccer, jouer au hockey.', 'g71'],
-  ['OWN_PREP', `${L}(fait|faisait)\\s+du\\s+(froid|chaud)${R}`, m => `${m[1]} ${m[2]}`, 'The weather has no du here: il fait froid, il fait chaud.', 'g71'],
+  ['OWN_PREP', `${L}(fait|faisait)\\s+du\\s+(froid|chaud)${R}(?!\\s+et${R})`, m => `${m[1]} ${m[2]}`, 'The weather has no du here: il fait froid, il fait chaud.', 'g71'],
   ['D_N', `${L}(q)uelle\\s+(est|était)\\s+((?:ton|mon|son|votre|notre|leur|le)\\s+(?:nom|prénom|numéro|travail|métier|âge|problème|prix|jour|film|sport|plat))${R}`, m => `${m[1]}uel ${m[2]} ${m[3]}`, 'Quel fits the noun after it, and this noun is masculine.', ''],
   ['ACCORD_R_PERS_VERBE', `${L}(j)e\\s+travail${R}`, m => `${m[1]}e travaille`, 'The verb is je travaille. “Le travail” is the noun, the work.', 'g10'],
-  ['D_N', `${L}(mon|ton|son|le|un|ce|notre|votre)\\s+travaille${R}`, m => `${m[1]} travail`, 'The noun, the work, is le travail. “Je travaille” is the verb.', ''],
-  ['OWN_NE', `${L}(ne\\s+|n['’])(?!(?:pas|plus|jamais|rien|que|peux|sais|cesse|ose)${R})(\\p{L}+)(?!-)(?=\\s+(?:de|du|des|le|la|les|un|une|au|à|dans|viande|pain|lait|café|français|anglais|beaucoup|bien|mon|ma|mes)${R})(?![^.!?;\\n]*${L}(?:pas|plus|jamais|rien|personne|que|qu['’]|aucune?|ni|guère|point)${R})`, m => `${m[1]}${m[2]} pas${/^\s+(viande|pain|lait|café)/i.test(m.input.slice(m.index + m[0].length)) ? ' de' : ''}`, '', 'g14'],
+  ['D_N', `(?<!${L}(?:je|tu|il|elle|on|nous|vous|qui|ne)\\s+)${L}(mon|ton|son|le|un|ce|notre|votre)\\s+travaille${R}`, m => `${m[1]} travail`, 'The noun, the work, is le travail. “Je travaille” is the verb.', ''],
+  ['OWN_NE', `(?<=(?<!(?:que|si)\\s+|qu['’]|s['’])${L}(?:je|tu|il|elle|on|nous|vous|ils|elles)\\s+)(?<!${L}(?:personne|rien|aucune?|nul(?:le)?|jamais|ni|guère|point)${R}[^.!?;\\n]*)(ne\\s+|n['’])(?!(?:pas|plus|jamais|rien|que|peu[tx]|pouv\\p{L}*|pourr\\p{L}*|pu|sai[st]|sav\\p{L}*|saur\\p{L}*|os\\p{L}+|cess\\p{L}*)${R})(\\p{L}+)(?!-)(?=\\s+(?:de|du|des|le|la|les|un|une|au|à|dans|viande|pain|lait|café|français|anglais|beaucoup|bien|mon|ma|mes)${R})(?![^.!?;\\n]*${L}(?:pas|plus|jamais|rien|personne|que|qu['’]|aucune?|nul(?:le)?|nulle part|ni|guère|point)${R})`, m => `${m[1]}${m[2]} pas${/^\s+(viande|pain|lait|café)/i.test(m.input.slice(m.index + m[0].length)) ? ' de' : ''}`, '', 'g14'],
 ].map(([rule, re, fix, why, lesson, tail]) => ({ rule, re: new RegExp(re, 'giu'), fix, why, lesson, tail }));
 export function ownMistakes(text) {
   const out = [];
@@ -108,13 +110,23 @@ export async function askChecker(text, url = API) {
 const steps = (a, b) => { let p = Array.from({ length: b.length + 1 }, (_, j) => j); for (let i = 1; i <= a.length; i++) { const q = [i]; for (let j = 1; j <= b.length; j++) q[j] = Math.min(p[j] + 1, q[j - 1] + 1, p[j - 1] + (a[i - 1] !== b[j - 1])); p = q; } return p[b.length]; };
 // The suggestion closest to what was written: "Les maison" becomes "Les maisons", not "La maison".
 const closest = (bad, list, rule) => list.map((v, i) => [v, steps(bare(bad), bare(v)) * 2 + steps(bad, v) + i * .1 + (v.split(' ')[0].toLowerCase() === bad.split(' ')[0].toLowerCase() ? 0 : /^(ACCORD_R_PERS|A_INFINITIF)/.test(rule) ? 9 : .5)]).sort((x, y) => x[1] - y[1])[0]?.[0] ?? '';
+// "achete" can be achète or acheté. After avoir and être it is the past form, and "mon sport préféré" is one too. Everywhere else it is the verb.
+const AUX = /(?:^|[\s'’])(?:ai|as|a|avons|avez|ont|avait|avais|suis|es|est|sommes|êtes|sont|était|été|avoir|être)\s+(?:(?:pas|bien|déjà|beaucoup|aussi|toujours|jamais|vraiment|très|trop)\s+)?$/iu;
+function accented(text, at, bad, list) {
+  const same = list.filter(v => bare(v) === bare(bad)); if (same.length < 2) return '';
+  const after = text.slice(at + bad.length), past = AUX.test(text.slice(0, at)) || (/^pr[eé]f[eé]re$/i.test(bad) && /^\s*(?:est|sont|était|c['’]est|[,.:;!?]|$)/i.test(after));
+  return same.find(v => /é$/.test(v) === past) || '';
+}
 // These LanguageTool rules are often wrong in simple texts, or only about style.
 const SKIP = /^(SUJET_AUXILIAIRE|PRONSUJ_NONVERBE|VIRG_NON_TROUVEE|COND_VS_FUTUR|OU_LEQUEL|PLACE_ADJ|AIT_AIE_AIES_EST|REMERCIER_POUR|REP_.*|FRENCH_WORD_REPEAT.*)$/;
 // A word with a capital inside a sentence, or after "je m'appelle", is a name.
-const isName = (text, at, w) => /^\p{Lu}/u.test(w) && (/(?:appelle|suis|nom est|avec|Monsieur|Madame|Mme|M\.|cher|chère|bonjour|salut),?\s+$/iu.test(text.slice(0, at)) || !/(^|[.!?…:\n]\s*)$/u.test(text.slice(0, at)) || /^\s*(,|$|\n)/.test(text.slice(at + w.length)));
+const isName = (text, at, w) => /^\p{Lu}/u.test(w) && (/(?:appelle|suis|nom est|avec|Monsieur|Madame|Mme|M\.|cher|chère|bonjour|salut),?\s+$/iu.test(text.slice(0, at)) || !/(^|[.!?…:\n]\s*)$/u.test(text.slice(0, at)) || /^\s*(,|$|\n)|^(?:\s+\p{Lu}[\p{L}-]*)+\s*$/u.test(text.slice(at + w.length)));
+// "Premierement, ..." and "Malheureusment, ..." open a sentence: no names, although they have a capital and a comma.
+const OPENERS = /^(?:\p{L}+ment|bonjour|bonsoir|salut|merci|coucou|cependant|pourtant|ensuite|enfin|puis|alors|donc|après|avant|aujourd'hui|hier|demain|maintenant|parfois|souvent|quelquefois|toutefois|néanmoins|bref|désolée?|d'abord|peut-être)$/iu;
+const opener = (text, m) => m.bad.length > 3 && (bare(m.good) === bare(m.bad) || OPENERS.test(m.good)) && /(^|[.!?…:]\s+|\n\s*)$/u.test(text.slice(0, m.at)) && /^\s*,\s*\p{L}/u.test(text.slice(m.at + m.len));
 export function toMistakes(text, matches) {
-  const theirs = matches.map(m => { const bad = text.slice(m.offset, m.offset + m.length); return { at: m.offset, len: m.length, bad, good: closest(bad, (m.replacements || []).slice(0, 8).map(r => r.value), m.rule.id), rule: m.rule.id, cat: m.rule.category?.id || '', fr: m.message }; })
-    .filter(m => !(/SPELL|MORFOLOGIK/.test(m.rule) && isName(text, m.at, m.bad)) && !SKIP.test(m.rule));
+  const theirs = matches.map(m => { const bad = text.slice(m.offset, m.offset + m.length); return { at: m.offset, len: m.length, bad, good: accented(text, m.offset, bad, (m.replacements || []).slice(0, 8).map(r => r.value)) || (m.rule.id === 'FR_SPELLING_RULE' && /^\p{Lu}/u.test(bad) && (m.replacements || []).slice(0, 5).map(r => r.value).find(v => OPENERS.test(v))) || closest(bad, (m.replacements || []).slice(0, 8).map(r => r.value), m.rule.id), rule: m.rule.id, cat: m.rule.category?.id || '', fr: m.message }; })
+    .filter(m => !(/SPELL|MORFOLOGIK/.test(m.rule) && isName(text, m.at, m.bad) && !opener(text, m)) && !(m.rule === 'TRES' && /^très$/i.test(m.bad)) && !SKIP.test(m.rule));
   const mine = ownMistakes(text), hit = (a, b) => a.at < b.at + b.len && b.at < a.at + a.len;
   const all = [...mine, ...theirs.filter(t => !mine.some(o => hit(o, t)))].sort((a, b) => a.at - b.at || b.len - a.len); const out = [];
   for (const m of all) if (!out.length || m.at >= out[out.length - 1].at + out[out.length - 1].len) out.push({ ...m, ...explain(m) });
@@ -128,6 +140,8 @@ export async function markText(text, ask = askChecker, rounds = 3) {
   for (let k = 1, last = first; k < rounds && last.length && better !== text; k++) {
     let M; try { M = toMistakes(better, await ask(better)); } catch { offline = true; break; }
     const next = applyFixes(better, M); if (next === better) break;
+    // The second look changed a word that the first look had changed (tu veut, tu veux, que tu veuilles): show the last form and its reason.
+    for (const m of M) { const f = !m.small && m.good && better.split(m.bad).length === 2 && first.find(x => x.good === m.bad); if (f) Object.assign(f, { good: m.good, rule: m.rule, cat: m.cat }, explain({ ...m, bad: f.bad })); }
     later.push(...M.filter(m => !m.small && m.good && text.includes(m.bad) && !first.some(f => f.good && f.good.includes(m.bad)))); better = next; last = M;
   }
   return { mistakes: first, later, better, offline, level: writingLevel(text, first.length + later.length) };

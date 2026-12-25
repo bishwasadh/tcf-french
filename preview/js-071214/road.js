@@ -4,7 +4,7 @@
 // today's plan. The city (Progress, and after a lesson) has one window for every word of the course, lit when it was learned.
 import { state, today, dayRec } from './store.js';
 import { C } from './content.js';
-import { $, esc, render, toast } from './ui.js';
+import { $, esc, render } from './ui.js';
 import { icon } from './icons.js';
 import { stopPicture, stopSpec } from './art.js';
 import { art, stopPic, mark, ring } from './social.js';
@@ -21,7 +21,7 @@ const UNIT = l => l.unit.replace(/^\d+\. /, '');
 
 // ---------- The order ----------
 export function allStops() {
-  const out = []; const add = (kind, id, title, href, date, l) => out.push({ kind, id, title, href, date: date || '', done: !!date, after: l.id, unit: UNIT(l), open: kind === 'lesson' || lessonDone(l.id) });
+  const out = []; const add = (kind, id, title, href, date, l) => out.push({ kind, id, title, href, date: date || '', done: !!date, after: l.id, unit: UNIT(l) });
   const texts = Object.fromEntries(state.writings.filter(w => w.task === 'first').map(w => [w.prompt, w.date]));
   for (const l of zeroLessons()) {
     add('lesson', l.id, l.title, '#/zero/' + l.id, state.zero[l.id]?.date, l);
@@ -36,7 +36,7 @@ export function allStops() {
   }
   return out;
 }
-// The next stop is the first open one after the last finished one. Older stops that were skipped stay open, but don't pull you back.
+// The next stop is the first one after the last finished one. It is only a suggestion: every stop opens at any time. Older stops that were skipped don't pull you back.
 export function nextStop(all = allStops()) {
   const last = all.reduce((a, s, i) => (s.done ? i : a), -1);
   return all.slice(last + 1).find(s => !s.done) || all.find(s => !s.done) || null;
@@ -122,8 +122,7 @@ export function screenHome({ plan, firstTime, onKnow, notice }) {
   // Was something finished since you were last here? Then the new piece of the ring is drawn.
   let was = null; try { was = localStorage.getItem('tcf-preview-ring'); localStorage.setItem('tcf-preview-ring', key); } catch { }
   const word = wordOf(cur), spec = stopSpec(cur), full = st === 0 ? today[0] >= DAY : false;
-  const item = s => { const open = s.open !== false, sub = s.done ? 'Done' : s.sub || KIND[s.kind]?.[1] || ''; const inner = `${stopPic(s, mark(s.done, open))}<span class="grow">${esc(s.title)}<span class="small muted sub">${esc(sub)}</span></span>`;
-    return `<li>${open ? `<a class="zrow ${s.done ? 'did' : ''}" href="${s.href}">${inner}</a>` : `<button class="zrow plain off" data-shut="${s.after}">${inner}</button>`}</li>`; };
+  const item = s => `<li><a class="zrow ${s.done ? 'did' : ''}" href="${s.href}">${stopPic(s, mark(s.done))}<span class="grow">${esc(s.title)}<span class="small muted sub">${esc(s.done ? 'Done' : s.sub || KIND[s.kind]?.[1] || '')}</span></span></a></li>`;
   render('TCF French', `<div class="home">${stories(where.name, today, was !== null && was !== String(key))}
     <article class="post"><div class="who"><a class="thumb" href="${where.href}" aria-label="${esc(where.name)}">${where.face.replace(/^<span class="thumb ">|<\/span>$/g, '')}</a><div><b>${esc(where.name)}</b><small>${esc(where.sub)}</small></div><a class="more" href="${where.href}">See all</a></div>
       <a class="pic" id="goPic" href="${cur.href}" aria-label="${esc(cur.title)}">${stopPicture(cur, { foot: true })}${OUTSIDE.has(spec[0]) ? snowfall() : ''}</a>
@@ -131,14 +130,13 @@ export function screenHome({ plan, firstTime, onKnow, notice }) {
       <div class="act"><a class="btn primary" id="goNow" href="${cur.href}">${/^Carry on/.test(small) ? 'Carry on' : cur.kind === 'feed' ? 'Open the Feed' : 'Start'}</a>${word ? `<button id="hearWord" aria-label="Listen to ${esc(word)}">${icon('sound')}</button>` : ''}</div>
       ${firstTime ? '<p class="txt small"><a href="#" id="notZero">I already know some French</a></p>' : ''}${notice || ''}</article>
     <section class="group">${full ? `<div class="daydone">${art('medal', 'sun')}<span><b>Your ${DAY} stops for today are done</b>You can stop here, or do one more.</span></div>` : ''}${next.length ? `<h3>${st ? 'Today' : 'Next'}</h3><ul class="rows">${next.map(item).join('')}</ul>` : ''}<a class="btn wide" href="#/zero">See the whole path</a></section></div>`, { tab: 'today' });
-  document.querySelectorAll('#view [data-shut]').forEach(b => b.onclick = () => toast(`This opens after the lesson “${zeroLessons().find(l => l.id === b.dataset.shut)?.title}”.`));
   if ($('#hearWord')) $('#hearWord').onclick = () => { stop(); speak(word, { rate: .85 }); };
   if ($('#notZero')) $('#notZero').onclick = e => { e.preventDefault(); onKnow(); };
 }
 
 // ---------- One part, and the whole path as a list ----------
-const stopRow = (s, next) => { const nx = s === next, lesson = s.kind === 'lesson', d = lesson && state.zero[s.id]; const t = s.open ? 'a' : 'div';
-  return `<li class="${s.done ? 'ok' : nx ? 'nx' : ''} ${lesson ? '' : 'mini'}"><${t} ${s.open ? `href="${s.href}"` : ''} ${nx ? 'aria-current="step"' : ''}>${stopPic(s, mark(s.done, s.open))}<span class="grow">${esc(s.title)}<span class="small muted sub">${nx ? 'Your next stop' : d ? `${d.right} of ${d.of} right` : KIND[s.kind][1]}</span></span></${t}></li>`; };
+const stopRow = (s, next) => { const nx = s === next, lesson = s.kind === 'lesson', d = lesson && state.zero[s.id];
+  return `<li class="${s.done ? 'ok' : nx ? 'nx' : ''} ${lesson ? '' : 'mini'}"><a href="${s.href}" ${nx ? 'aria-current="step"' : ''}>${stopPic(s, mark(s.done))}<span class="grow">${esc(s.title)}<span class="small muted sub">${nx ? 'Your next stop' : d ? `${d.right} of ${d.of} right` : KIND[s.kind][1]}</span></span></a></li>`; };
 export function screenUnit(n) {
   const U = units(), u = U[n - 1]; if (!u) { screenWholeRoad(); return; } const all = allStops(), nx = stage() === 0 ? nextStop(all) : null, next = nx && u.stops.find(s => s.id === nx.id && s.kind === nx.kind);
   const lead = next || u.stops.find(s => s.kind === 'lesson');

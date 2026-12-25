@@ -1,0 +1,37 @@
+// Nothing in the app may be closed or hidden (owner, 2026-12-25: "do not keep any lesson hidden or locked").
+// Opens every lesson, scene, step, text, talk and test with no progress at all, and looks for locks and grey lines on every list.
+import { boot, state, ROOT } from './kit.mjs';
+import fs from 'node:fs';
+const J = f => JSON.parse(fs.readFileSync(`${ROOT}/data/v2/${f}.json`)); let n = 0, bad = 0; const ok = (x, what) => { n++; if (!x) { bad++; console.log('FAIL', what); } };
+const A = {                                              // what there is: list page and the address of each thing in it
+  '#/zero': J('zero').lessons.map(x => '#/zero/' + x.id), '#/build': J('blocks').blocks.map(x => '#/build/' + x.id), '#/scene': J('scenes').scenes.map(x => '#/scene/' + x.id),
+  '#/ladder': J('ladder').climbs.map(x => '#/ladder/' + x.id), '#/ask': J('ask').sets.map(x => '#/ask/' + x.id), '#/firsttext': J('first-texts').texts.map(x => '#/firsttext/' + x.id),
+  '#/grammar': J('grammar').lessons.map(x => '#/lesson/' + x.id), '#/middle': J('middle').lessons.map(x => '#/middle/' + x.id), '#/story': J('stories').chapters.map(x => '#/story/' + x.id),
+  '#/talk': J('talks').talks.map(x => '#/talk/' + x.id), '#/theme': J('themes').themes.map(x => '#/theme/' + x.id), '#/ear': J('zero').lessons.filter(l => l.kind !== 'letter').map(x => '#/ear/' + x.id),
+  '#/long': J('long').texts.map(x => '#/long/' + x.id), '#/pairs': ['first', 'e', 'u', 'eu', 'anon', 'anin', 'onin', 'end', 'rl'].map(x => '#/pairs/' + x),
+};
+const LIB = 'zero middle story dictionary charts tricky words missed wordlist grammar drills answer ladder pairs scene ear listening reading long real dictation build firsttext writing mistakes repeat ask challenge theme talk questions speaking record quicktest placement mock timed exam'.split(' ').map(x => '#/' + x);
+const LOCK = /opens? (later|after)|these open|this opens|for later:|unlock|locked/i;
+const shut = p => { const m = LOCK.exec(p.text()); return m ? m[0] : p.$('#view .zrow.off, #view [aria-disabled=true]') ? 'a grey line' : ''; };
+for (const [name, st] of [['new', null], ['five lessons', state(5)], ['course done', state(41)]]) {
+  const p = await boot({ st, local: { 'tcf-french-hello': '1' } });
+  await p.go('#/practice');
+  for (const h of LIB) ok(p.$(`#view a[href="${h}"]`), `${name}: Library has ${h}`);
+  ok(!shut(p), name + ': Library shows something closed');
+  for (const h of ['#/today', '#/settings', '#/progress', '#/road', ...LIB]) { await p.go(h); ok(!shut(p), `${name}: ${h} shows something closed: ${shut(p)}`); }
+  for (const h in A) { await p.go(h); for (const a of A[h]) ok(p.$(`#view a[href="${a}"]`), `${name}: ${h} has no link to ${a}`); }
+  // The way there is open too: each address shows its own page, not the list.
+  if (name === 'new') for (const h in A) {
+    await p.go(h); const page = () => p.text('#title') + p.text().slice(0, 60), list = page();
+    for (const a of A[h]) { await p.go(a); ok(p.W.location.hash === a && page() !== list && !shut(p), 'does not open: ' + a); }
+  }
+  for (const lv of ['A1', 'A2', 'B1', 'B2']) for (const k of ['listening', 'reading']) { await p.go(`#/${k}/${lv}`); ok(p.$('#view .chip')?.textContent === lv, `${name}: ${k} ${lv}`); }
+  await p.go('#/wordlist'); const packs = p.$$('#view a[href^="#/words/"]').map(a => a.getAttribute('href'));
+  ok(packs.length > 10, name + ': every word pack can be learned'); await p.go(packs.at(-1)); ok(p.$('.flash'), name + ': cards of the last pack open');
+  for (const w of ['Weather', 'apartment']) {
+    await p.go('#/search'); p.$('#sq').value = w; p.$('#sq').dispatchEvent(new p.W.Event('input', { bubbles: true })); await p.until('#view a.zrow', 4000).catch(() => { });      // a busy computer needs longer than a fixed wait
+    ok(!shut(p) && p.$('#view a.zrow'), `${name}: search for ${w}`);
+  }
+  ok(!p.errs.length, name + ': errors ' + p.errs[0]); p.close();
+}
+console.log(n, 'checks:', bad ? 'BAD ' + bad : 'PASS'); process.exit(bad ? 1 : 0);

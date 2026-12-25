@@ -2,13 +2,36 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.26.0 (2026-12-25): a mock test of real length
+## v5.28.0 (2026-12-25): a mock test of real length
 - "Mock test 5, full length" (`tools/mock5.py`, `data/mock-5.json`): 39 recordings and 39 texts written for this app, as long as the exam's clock asks for. Reading: B1 110 words, B2 154, C1 186, C2 194 (tests 1 to 4: 33 to 45). Listening: B1 68, B2 90, C1 115, C2 122 (tests 1 to 4: 24 to 45). Kinds that were missing: radio interview, news item with a reason, voicemail with a change of plan, a talk with an argument, irony. Writing task 3 has two real documents, with the word counts for both halves.
 - Long recordings need more of the 35 minutes, so this test has its own times to answer (`answer` in the file: 15 s after an A1 recording, up to 26 s at C1 and C2). `tools/mock5.py` checks that all of it stays inside the 35 minutes.
 - "Choose another test" on the mock page: every test can be opened at any time and in any order (rule 9). An unfinished test opens again where it was. A test counts as taken only when one part is finished. New field `at` in `state.mocks`.
 - 627 more words with a meaning for the tap dictionary: every word of the new test except names.
 - People, places and studies are invented, except the hills around Sudbury and the wild bees. No French teacher has read it yet. The recordings are said by the device voice until they are recorded (list in WORKING.md).
 - Test: `tools/tests/fast/mocktest.mjs`.
+
+## v5.27.0 (2026-12-25): every lesson is open
+The owner: "do not keep any lesson hidden or locked."
+- No gates any more: stops on the road, sentence sets, scenes, listening steps, "Ask out loud", first texts, sound pairs, ear lessons, the one-minute talk, "Repeat after me", search results. `lessonDone()` and `taughtBlocks()` / `taughtScenes()` in `js/learn.js` are only for suggestions (road, daily plan, Feed). Never use them to close something.
+- Practice rounds before the first lessons use the words of lessons 1 to 3 (`practiceItems()`).
+- Library: the same eight lines for everybody, each with how many are inside. "Opens later" and "For later: exam practice" are gone. The starting test is in it too.
+- Listening and reading questions: a choice of level on top (`#/listening/B1`); "My level" is the order from before.
+- Word cards: "Learn these as cards" at every pack in All words (`#/words/<pack>`, 20 new ones at a time). The daily cards still follow the lessons.
+- Test: `tools/tests/fast/open.mjs` opens everything with no progress and looks for locks. It has to stay PASS in every new look. New kinds of lessons go in its list `A`.
+
+## v5.26.1 (2026-12-25): right French stays right
+After the check of 5.25.1 by another helper: some of the app's own writing rules changed right French into wrong French.
+- "Personne ne parle anglais" got a "pas", "Je suis pris ce soir" became "J'ai pris". Every own rule in `js/marking.js` is now narrow: where it cannot be sure, it marks nothing. All 23,000 French sentences of the app pass through the rules without a change.
+- A misspelled first word before a comma ("Malheureusment,") is marked; names there are still left alone.
+- The speech checker loads in pieces of 3 MB (byte ranges, `piece()` in `js/hear-worker.js`): three tries for each piece, it goes on where it stopped, also after leaving the page. Files of 12 MB in one go did not arrive in our test browser on the live page.
+- An app update no longer restarts the page while someone writes, records or reads a result; it waits for the next page (`go()` in `js/app.js`).
+- Test: `tools/tests/fast/marking.mjs` has these sentences now, right ones and wrong ones.
+
+## v5.26.0 (2026-12-25): sound lines of words next to each other
+- "How to say it" now links words the way people say them: les amis = layz, quand on = kahnt, neuf heures = nuhv, dix heures = deez. Before, the English line never did, and 32 Devanagari lines missed it ("les habitants", "mon ami"). Nothing is linked over a comma, nor before et, ou, onze, huit or haut.
+- "vas-y" and "allons-y" ended in "GREHK" (y read as the name of the letter), "y" in the dictionary too. "dort-il", "court-il", "part-il", "sert-on", "sent-il", "vient-il" have their t.
+- The rule is in `js/say.js` (English) and `tools/phon_join.py` (Devanagari); the two lists must stay the same. Test: `tools/tests/fast/links.mjs`. Not checked by a French teacher.
+- Nine exam word cards have a new example, because the old one showed another meaning (casque, œuvre, arrivée, vide, risque, lieu, court, revenir, consulter). They are in `OWN` in `tools/build_exam_words.py`.
 
 ## v5.25.1 (2026-12-25): small repairs in the feedback
 After trying 5.23.0 on the live page with the real LanguageTool service.

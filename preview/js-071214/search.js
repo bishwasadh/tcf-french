@@ -8,7 +8,6 @@ import { speak, stop } from './speech.js';
 import { $, esc, render, toast, onLeave } from './ui.js';
 import { lookup, sayText, recording, playRecording } from './tap.js';
 import { pronHtml, speedHtml, wordByWord, wireWords } from './say.js';
-import { lessonDone } from './learn.js';
 import { zeroLessons } from './path.js';
 import { middleLessons } from './middle.js';
 
@@ -24,6 +23,7 @@ const PAGES = [
   ['Everyday lessons', 'middle lessons after the beginner course a2 b1 daily life work home shopping doctor apartment job quebec conversation reading', '#/middle', '🏙️', 'grammar'],
   ['Ask and get answers', 'talk conversation dialogue speaking task 2 two way role play question answer kurakani कुराकानी', '#/talk', '💬', 'speaking'],
   ['Stories', 'story read listen book chapters carnet rouge histoire lire katha कथा', '#/story', '📕', 'reading'],
+  ['Long texts', 'reading long article essay opinion exam b1 b2 c1 c2 proof traps comprehension ecrite lire texte padhnu पढ्नु', '#/long', '📝', 'reading'],
   ['Charts', 'tap hear table picture alphabet vowels grammar तालिका चार्ट', '#/charts', '🔤', 'grammar'],
   ['Alphabet chart', 'letters abc a to z names spell pronunciation real person varnamala वर्णमाला अक्षर उच्चारण', '#/charts/alphabet', '🔤', 'grammar'],
   ['Vowel chart', 'vowels sounds a é è e i o u ou eau oi an on in un nose swar स्वर उच्चारण', '#/charts/vowels', '🔊', 'listening'],
@@ -79,6 +79,7 @@ function appItems() {
   (C.v2.scenes?.scenes || []).forEach(s => add(s.title, s.where + ' ' + s.lines.map(l => `${l.fr} ${l.en}`).join(' '), '#/scene/' + s.id, '💬', 'listening', 'Scene', s.after));
   (C.v2.ladder?.climbs || []).forEach(c => add(c.title, c.fr + ' ' + c.words.map(w => w.join(' ')).join(' '), '#/ladder/' + c.id, '🎧', 'listening', 'Listening, step by step', c.after));
   (C.v2.themes?.themes || []).forEach(t => add('Words: ' + t.title, t.fr + ' ' + [...t.need, ...t.good, ...t.but].map(w => w.join(' ')).join(' '), '#/theme/' + t.id, '🃏', 'speaking', 'Words by theme'));
+  (C.v2.long?.texts || []).forEach(t => add(t.title_en, `${t.title} ${t.theme} ` + t.words.map(w => w.join(' ')).join(' '), '#/long/' + t.id, '📝', 'reading', `Long text, ${t.lvl}`));
   (C.v2.ask?.sets || []).forEach(s => add(s.title, s.q.map(q => `${q.fr} ${q.en} ${q.sit}`).join(' '), '#/ask/' + s.id, '🎤', 'speaking', 'Ask out loud', s.after));
   (C.v2['question-bank']?.topics || []).forEach(t => add(t.en, t.topic, `#/questions/${t.id}/task2`, '🗣️', 'speaking', 'Speaking questions'));
   (C.v2['first-texts']?.texts || []).forEach(t => add(t.title, t.en, '#/firsttext/' + t.id, '📝', 'writing', 'Your first texts', t.after));
@@ -154,9 +155,8 @@ const remember = q => { q = q.trim(); if (q.length < 2) return; try { localStora
 let typed = '', cameFrom = '#/today', scrollY0 = 0, inside = false;
 const TYPES = { m: 'masculine, le', f: 'feminine, la', mf: 'le or la', v: 'verb', adj: 'describing word', adv: 'adverb', prep: 'small linking word', conj: 'linking word', intj: 'exclamation', pron: 'pronoun' };
 const wordRow = ({ w, why }) => `<li class="wrow"><a href="#/word/${encodeURIComponent(w.fr)}"><span class="wfr" lang="fr">${esc(w.fr)}</span>${w.qc ? '<span class="qc">Quebec</span>' : ''}<span class="wen">${esc(w.en)}</span>${w.ne ? `<span class="wne" lang="ne">${esc(w.ne)}</span>` : ''}${why ? `<span class="small muted">${esc(why)}</span>` : ''}</a><button class="ghost" data-hear="${esc(w.fr)}" aria-label="Listen to ${esc(w.fr)}">🔊</button></li>`;
-const appRow = x => { const shut = x.after && !lessonDone(x.after);
-  const p = pageThumb(x.href?.replace(/\/$/, '') || ''), pic = p || (x.stop ? stopThumb(x.stop) : ''); const inner = `${pic ? `<span class="thumb ${shut ? 'off' : ''}">${pic}</span>` : `<span class="ico">${shut ? '🔒' : x.ico}</span>`}<span class="grow">${esc(x.name)}${x.sub || shut ? `<span class="small muted sub">${esc(x.sub)}${shut ? `, opens after lesson ${no(x.after)}` : ''}</span>` : ''}</span>`;
-  return `<li data-k="${x.k}">${shut ? `<div class="zrow off">${inner}</div>` : `<a class="zrow" href="${x.href}">${inner}</a>`}</li>`; };
+const appRow = x => { const pic = pageThumb(x.href.replace(/\/$/, '')) || (x.stop ? stopThumb(x.stop) : '');
+  return `<li data-k="${x.k}"><a class="zrow" href="${x.href}">${pic ? `<span class="thumb">${pic}</span>` : `<span class="ico">${x.ico}</span>`}<span class="grow">${esc(x.name)}${x.sub ? `<span class="small muted sub">${esc(x.sub)}</span>` : ''}</span></a></li>`; };
 const say = (t, r) => { stop(); const clean = sayText(t); return speak(clean, { rate: r || Math.min(state.settings.rate, .85) }); };
 
 // iPhones only open the keyboard when a box gets the focus during the tap itself. This box takes it until the real one is there.

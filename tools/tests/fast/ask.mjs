@@ -31,8 +31,8 @@ await p.go('#/ask'); ok(/Understood 2 of 3/.test(p.text()) && $('a[href="#/ask/m
 await p.go('#/ask/mix'); ok($('.guess h2'), 'three from before'); ok(!p.errs.length, 'no errors ' + (p.errs[0] || '')); p.close();
 
 const q = await boot({ st: state(9), local }); await q.go('#/practice');
-ok(!q.$('a[href="#/ask"]') && /Ask out loud/.test(q.text()), 'closed before lesson 10'); await q.go('#/ask/a01'); ok(/Opens after lesson/.test(q.text()), 'closed set shows the list'); q.close();
-const t = await boot({ st: state(11), local }); await t.go('#/practice'); ok(t.$('a[href="#/ask"]'), 'open after lesson z10');
+ok(q.$('a[href="#/ask"]'), 'open before lesson 10 too'); await q.go('#/ask/a01'); ok(q.$('.guess h2'), 'a set opens at any time'); q.close();
+const t = await boot({ st: state(11), local }); await t.go('#/practice'); ok(t.$('a[href="#/ask"]'), 'in the Library');
 await t.go('#/zero'); ok(t.$('.line-map a[href="#/ask/a01"]'), 'a stop on the road');
 await t.go('#/exam'); ok(t.$('a[href*="exemples-epreuves-tcf"][target=_blank]'), 'official samples on the exam page'); t.close();
 const u = await boot({ st: { v: 1, path: 'some' }, local }); await u.go('#/listening');

@@ -7,7 +7,6 @@ import { speak, stop } from './speech.js';
 import { $, esc, render, toast, onLeave } from './ui.js';
 import { lookup, sayText, recording, playRecording } from './tap.js';
 import { pronHtml, speedHtml, wordByWord, wireWords } from './say.js';
-import { lessonDone } from './learn.js';
 import { zeroLessons } from './path.js';
 import { middleLessons } from './middle.js';
 
@@ -154,9 +153,7 @@ const remember = q => { q = q.trim(); if (q.length < 2) return; try { localStora
 let typed = '', cameFrom = '#/today', scrollY0 = 0, inside = false;
 const TYPES = { m: 'masculine, le', f: 'feminine, la', mf: 'le or la', v: 'verb', adj: 'describing word', adv: 'adverb', prep: 'small linking word', conj: 'linking word', intj: 'exclamation', pron: 'pronoun' };
 const wordRow = ({ w, why }) => `<li class="wrow"><a href="#/word/${encodeURIComponent(w.fr)}"><span class="wfr" lang="fr">${esc(w.fr)}</span>${w.qc ? '<span class="qc">Quebec</span>' : ''}<span class="wen">${esc(w.en)}</span>${w.ne ? `<span class="wne" lang="ne">${esc(w.ne)}</span>` : ''}${why ? `<span class="small muted">${esc(why)}</span>` : ''}</a><button class="ghost" data-hear="${esc(w.fr)}" aria-label="Listen to ${esc(w.fr)}">🔊</button></li>`;
-const appRow = x => { const shut = x.after && !lessonDone(x.after);
-  const inner = `<span class="ico">${shut ? '🔒' : x.ico}</span><span class="grow">${esc(x.name)}${x.sub || shut ? `<span class="small muted sub">${esc(x.sub)}${shut ? `, opens after lesson ${no(x.after)}` : ''}</span>` : ''}</span>`;
-  return `<li data-k="${x.k}">${shut ? `<div class="zrow off">${inner}</div>` : `<a class="zrow" href="${x.href}">${inner}</a>`}</li>`; };
+const appRow = x => `<li data-k="${x.k}"><a class="zrow" href="${x.href}"><span class="ico">${x.ico}</span><span class="grow">${esc(x.name)}${x.sub ? `<span class="small muted sub">${esc(x.sub)}</span>` : ''}</span></a></li>`;
 const say = (t, r) => { stop(); const clean = sayText(t); return speak(clean, { rate: r || Math.min(state.settings.rate, .85) }); };
 
 // iPhones only open the keyboard when a box gets the focus during the tap itself. This box takes it until the real one is there.

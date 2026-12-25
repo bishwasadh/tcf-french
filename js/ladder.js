@@ -9,7 +9,7 @@ import { $, esc, render, onLeave, shuffle } from './ui.js';
 import { pronHtml, speedHtml } from './say.js';
 import { enMode, enHtml } from './help.js';
 import { lessonDone } from './learn.js';
-import { fromZero, stage, zeroLessons } from './path.js';
+import { fromZero, stage } from './path.js';
 import { finishHtml } from './road.js';
 import { icon } from './icons.js';
 import { ding, hush } from './ding.js';
@@ -20,10 +20,11 @@ let answered = () => { };                              // app.js: marks the ques
 export const initLadder = o => { answered = o.recordAnswer; };
 
 export const climbs = () => C.v2.ladder?.climbs || [];
-export const climbOpen = c => (c.after ? lessonDone(c.after) : stage() > 0);
+// Taught already? Then the road and the plan suggest it. Every climb can be opened at any time.
+const climbFits = c => (c.after ? lessonDone(c.after) : stage() > 0);
 export const climbsDone = () => climbs().filter(c => state.zero[c.id]).length;
 export const climbToday = () => climbs().some(c => state.zero[c.id]?.date === today());
-export const nextClimb = () => climbs().find(c => climbOpen(c) && !state.zero[c.id] && (fromZero() || c.lvl !== 'A1')) || null;
+export const nextClimb = () => climbs().find(c => climbFits(c) && !state.zero[c.id] && (fromZero() || c.lvl !== 'A1')) || null;
 
 // ---------- A list of words or sentences: tap one, or play all with time to repeat (also used by themes.js) ----------
 // rows = [[French, English], ...]
@@ -59,9 +60,9 @@ const rungs = at => `<ol class="rungs" aria-label="Step ${at + 1} of 3">${STEP.m
 // ---------- The list ----------
 const LEVEL = { A1: 'First steps', A2: 'Everyday life', B1: 'Longer talks', B2: 'News and opinions' };
 function screenList() {
-  const L = climbs(), n = nextClimb(); const no = id => zeroLessons().findIndex(l => l.id === id) + 1;
-  const row = c => { const d = state.zero[c.id], open = climbOpen(c), t = open ? 'a' : 'div';
-    return `<li data-k="listening"><${t} class="zrow ${open ? '' : 'off'}" ${open ? `href="#/ladder/${c.id}"` : ''}><span class="znum ${d ? 'ok' : c === n ? 'nx' : ''}">${d ? '✓' : open ? L.indexOf(c) + 1 : '🔒'}</span><span class="grow">${esc(c.title)}<span class="small muted sub">${d ? `${d.right} of ${d.of} right` : open ? `<span lang="fr">${esc(c.fr)}</span>` : c.after ? `Opens after lesson ${no(c.after)}` : 'Opens after the beginner course'}</span></span></${t}></li>`; };
+  const L = climbs(), n = nextClimb() || L.find(c => !state.zero[c.id]);
+  const row = c => { const d = state.zero[c.id];
+    return `<li data-k="listening"><a class="zrow" href="#/ladder/${c.id}"><span class="znum ${d ? 'ok' : c === n ? 'nx' : ''}">${d ? '✓' : L.indexOf(c) + 1}</span><span class="grow">${esc(c.title)}<span class="small muted sub">${d ? `${d.right} of ${d.of} right` : `<span lang="fr">${esc(c.fr)}</span>`}</span></span></a></li>`; };
   render('Listening, step by step', `<section class="lead"><h2>${climbsDone() ? `${climbsDone()} of ${L.length} done` : 'Slow, then normal, then once only'}</h2><p>In the exam you hear each recording one time. Here you get there in three steps, about 5 minutes at a time.</p></section>
     ${n ? `<a class="btn primary wide startbtn" href="#/ladder/${n.id}">${climbsDone() ? 'Next' : 'Start'}: ${esc(n.title)}</a>` : ''}
     ${Object.keys(LEVEL).map(lv => { const M = L.filter(c => c.lvl === lv); return M.length ? `<section class="group ladlist"><h3>${LEVEL[lv]} <span class="muted">${lv}, ${M.filter(c => state.zero[c.id]).length} of ${M.length}</span></h3><ul class="rows list">${M.map(row).join('')}</ul></section>` : ''; }).join('')}`, { back: '#/practice', tab: 'practice' });
@@ -69,7 +70,7 @@ function screenList() {
 
 // ---------- One climb ----------
 export function screenLadder(id) {
-  const c = climbs().find(x => x.id === id); if (!c || !climbOpen(c)) return screenList();
+  const c = climbs().find(x => x.id === id); if (!c) return screenList();
   const opt = { back: '#/ladder', tab: 'practice' }; const Q = i => C.byId[i];
   // The last recording is one the learner has not met yet, as long as there is one.
   const last = c.once.find(i => !state.done[i]) || c.once[(state.zero[c.id]?.n || 0) % c.once.length];
