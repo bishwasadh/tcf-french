@@ -582,7 +582,7 @@ x: Il est neuf heures et demie. | It's half past nine.
 x: J'ai rendez-vous à quatorze heures. | I have an appointment at 2 p.m.
 x: Le magasin est ouvert de neuf heures à dix-sept heures. | The store is open from nine to five.
 q: Le cours commence ___ neuf heures.~à~en~de
-q: Je travaille ___ huit à quatre heures.~de~à~en
+q: Je travaille ___ huit heures à quatre heures.~de~à~en
 q: Le rendez-vous est ___ dix heures.~à~en~au
 
 ## g69 | This, that: ce, cette, ces | Ce, cet, cette, ces | z38
@@ -650,7 +650,7 @@ q: Elle ___ lève tôt.~se~te~me
 q: Nous ___ levons tôt.~nous~se~vous
 
 ## g72 | Where things are: on, in, at somebody's | Sur, sous, dans, chez
-why: These small words say where. Two are different from English. *Chez* means "at the home or business of": *chez moi*, *chez le dentiste*. And before a place name, *dans* means "inside of": *dans la voiture*, *dans le métro*. When the word ends in *de*, it melts with *le*: *à côté du parc*.
+why: These small words say where. Two are different from English. *Chez* means "at the home or business of": *chez moi*, *chez le dentiste*. And before a place, *dans* means "inside of": *dans la voiture*, *dans le métro*. When the word ends in *de*, it melts with *le*: *à côté du parc*.
 t: sur la table | on the table
 t: sous la chaise | under the chair
 t: devant la porte | in front of the door
@@ -814,7 +814,7 @@ x: Elle marchait dans la rue quand elle a vu l'accident. | She was walking in th
 x: Quand je suis arrivé, il neigeait. | When I arrived, it was snowing.
 q: Je ___ la télé quand il est arrivé.~regardais~ai regardé~regarde
 q: Il neigeait, et soudain la voiture ___.~s'est arrêtée~s'arrêtait~s'arrête
-q: Hier, nous ___ un appartement.~avons visité~visitions~visitons
+q: Hier, nous ___ trois appartements.~avons visité~visitions~visitons
 q: Quand j'étais jeune, je ___ au soccer chaque samedi.~jouais~ai joué~joue
 q: Which one gives the background?~il faisait nuit~il est tombé~elle a crié
 
@@ -990,7 +990,7 @@ x: J'aime la ville, mais c'est cher. | I like the city, but it's expensive.
 x: On prend le métro ou on marche ? | Do we take the subway or walk?
 x: Il pleuvait, alors je suis resté chez moi. | It was raining, so I stayed home.
 q: Il pleut, ___ je prends le bus.~donc~mais~ou
-q: C'est petit, ___ c'est pratique.~mais~donc~car
+q: Il est malade, ___ il travaille.~mais~donc~ou
 q: Je rentre ___ je suis fatigué.~parce que~ou~mais
 
 ## g52 | Giving your opinion | Donner son avis
@@ -999,7 +999,7 @@ t: je pense que | I think that
 t: je trouve que | I find that
 t: à mon avis | in my opinion
 t: je suis d'accord | I agree
-x: À mon avis, le quartier est agréable. | In my opinion, the neighborhood is pleasant.
+x: À mon avis, le quartier est agréable. | In my opinion, the neighbourhood is pleasant.
 x: Je pense que c'est une bonne idée. | I think it's a good idea.
 x: Je trouve que les loyers sont trop chers. | I find that rents are too high.
 x: Je ne suis pas d'accord avec vous. | I don't agree with you.
@@ -1046,7 +1046,7 @@ x: Je pars tôt pour ne pas être en retard. | I leave early so as not to be lat
 x: C'est pour qui ? | Who is it for?
 q: Je viens ___ apprendre.~pour~donc~mais
 q: Elle économise pour ___ un vélo.~acheter~achète~acheté
-q: Choose to understand better.~pour mieux comprendre~mais comprendre~donc compris
+q: Choose "to understand better".~pour mieux comprendre~mais comprendre~donc compris
 
 ## g57 | First, then, finally | Organiser un récit
 why: Four words put a story in order: *d'abord* (first), *ensuite* or *puis* (then), *après* (after that), *enfin* (finally). Use them when you tell about your day, a trip or how to do something. They make a simple text sound organised.

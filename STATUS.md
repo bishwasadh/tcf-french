@@ -8,6 +8,11 @@
 - **All words** (`#/wordlist`) was one long page of closed lists. Now each list is a line with its picture, and opens as a picture book: tap a word, hear it, see the meaning in English and Nepali. "List" shows the same words as before, with the button to remove your own words.
 - Tests: `typing.mjs` is new; `open.mjs`, `people.mjs` and `sets.mjs` know the new word pages and count that no word is gone.
 
+## v5.55.0 (2026-12-25): own voices for the grammar lessons
+- Most of the 727 grammar words and sentences now play our own clips instead of the device voice: nearly all by the woman, about a third by the man. When the chosen person has no clip, the other one says it (that was already so).
+- Of the man's new clips most were left out on purpose: he spoke too fast for a beginner (over 17.5 letters a second). They can be recorded again with `tools/voices/calm.py`, like his other sentences.
+- Checked by two recognisers and by speed, not by a person. About 30 texts have no good clip yet; the device voice says them.
+- Second read of the grammar lessons: six small repairs in the questions and explanations, and the sound line of "Calgary".
 ## v5.54.0 (2026-12-25): pictures for about 540 more words
 - **Pictures.** The everyday lessons, the word cards, the words of the exam and the sets of new words had many words with no picture, also simple ones (*un chien*, *une bouteille*, *fermé*). 120 new drawings in `js/art-cards.js`, made like the others (shapes in code, no files). `CARD_WORDS` there says which word shows which picture. About 1,000 of the 1,540 word cards have one now. Words that nobody can draw (*alors*, *même*) keep the big letters: a wrong picture teaches a wrong meaning.
 - A card finds its picture however the word is written ("l'épicerie (f.)", "parler — je parle", "le voisin / la voisine", "avoir mal à…"): `bare` in `js/art.js`. `TWO` names words with a second meaning that must not show the picture (*la carte* = menu, *l'entrée* = entrance).
