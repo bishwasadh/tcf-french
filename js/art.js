@@ -219,7 +219,7 @@ export const pageThumb = h => { const p = PAGE[h]; return p ? thumb(p[0], p[1], 
 const LONG = 'house books snowman train mail veg list driver houses school bike cal pharm clock apple map seller worker key bulb city heart book bubble'.split(' ');
 const WRITE = 'veg cal cat bag leaf hotel car talk house phone coat city'.split(' ');
 const ABOUT = 'hello family worker soup clock book bike houses leaf film train mountain'.split(' ');
-const OPIN = 'cat clock phone book car key student hand cal bubble coins teacher'.split(' ');
+const OPIN = 'cat clock phone book car key student hand cal bubble coins teacher talk group worker road mail kids gamepad tv suitcase meat olds diploma'.split(' ');
 const RECS = 'teeth parcel snowman party mug table bed veg desk coins houses car bread plug school music tree studentm dove books'.split(' ');
 const nth = (L, id) => { const n = L[(+String(id || '').slice(1) || 0) - 1]; return n ? n.replace(/\d$/, '') : ''; };
 const about = s => (s.kind === 'listen' ? nth(HEAR, s.id) : s.kind === 'ask' ? nth(ASKS, s.id) : s.kind === 'theme' ? THEME[s.id] : s.kind === 'long' ? LONG[+String(s.id).slice(2) - 1] || 'news' : s.kind === 'write' ? WRITE[+String(s.id).slice(2) - 1] || 'pen' : s.kind === 'recording' ? RECS[+String(s.id).slice(2) - 1] || 'radio' : s.kind === 'opinion' ? OPIN[+String(s.id).slice(2) - 1] || 'bulb' : s.kind === 'about' ? ABOUT[+String(s.id).slice(2) - 1] || 'talk' : s.kind === 'build' ? nth(BUILD, s.id) : s.kind === 'text' ? nth(TEXT, s.id) : (GRAM[s.id] || '')[0] === '@' ? GRAM[s.id].slice(1) : '');

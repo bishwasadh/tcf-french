@@ -1,5 +1,6 @@
 // "Give your opinion" (speaking task 3): one question, two sides, and what the examiner can say against you.
 // Written for this app. No French teacher has checked it yet. After a change run: python3 tools/build_opinion.py
+// * the title of a group of questions on the list page
 // # id | French title | English title | what the question is about, in English (for the quiz)
 // ? the question | English
 // w a word to know first | English            (four)
@@ -11,6 +12,7 @@
 // ! the examiner is not convinced, or wants to know more | English | a possible answer | English      (two)
 // The place of a reason is saved with the learner's talk: never change the order.
 
+* Everyday life
 # op01 | Un animal à la maison | A pet at home | having a pet
 ? Est-ce une bonne idée d'avoir un animal à la maison ? | Is it a good idea to have a pet at home?
 w un animal | an animal, a pet
@@ -310,6 +312,309 @@ w encourager | to encourage
 . En conclusion, il faut utiliser les deux, mais garder le professeur. | In conclusion, we should use both, but keep the teacher.
 ! Mais il n'y a pas assez de professeurs partout, non ? | But there aren't enough teachers everywhere, are there? | C'est vrai, surtout dans les petits villages. Dans ce cas, une machine est mieux que rien. | That is true, especially in small villages. In that case, a machine is better than nothing.
 ! Utilisez-vous une application pour le français ? | Do you use an app for French? | Oui, tous les jours. Mais je parle aussi avec mes voisins, et c'est plus difficile. | Yes, every day. But I also talk with my neighbours, and that is harder.
+
+* Work, a new country, the internet
+// op13 to op24: the themes that candidates report most often in 2026 (the internet and phones, work, immigration and language, studies, media, travel).
+
+# op13 | La langue du pays | The language of the country | speaking the language of a new country
+? Faut-il parler la langue du pays pour bien s'intégrer ? | Do you need to speak the language of the country to fit in well?
+w la langue | the language
+w s'intégrer | to fit in, to become part of a country
+w un nouvel arrivant | a newcomer
+w se débrouiller | to manage, to get by
+@ yes | Oui, c'est essentiel | Yes, it is essential
+= À mon avis, il faut parler la langue du pays pour bien s'intégrer. | In my opinion, you need to speak the language of the country to fit in well.
+- on trouve un meilleur emploi. | you find a better job. || Par exemple, une amie infirmière a retrouvé son métier grâce au français. | For example, a friend who is a nurse got back into her profession thanks to French.
+- on peut parler avec ses voisins. | you can talk with your neighbours. || Par exemple, ma voisine m'invite à prendre un café depuis que je parle un peu français. | For example, my neighbour invites me for coffee now that I speak a little French.
+- on comprend mieux ses droits. | you understand your rights better. || Par exemple, on peut lire son bail et poser des questions au propriétaire. | For example, you can read your lease and ask the landlord questions.
+~ C'est vrai qu'on peut vivre sans la langue dans certains quartiers, mais on reste un peu à part. | It is true that you can live without the language in some neighbourhoods, but you stay a little apart.
+. Pour conclure, la langue ouvre beaucoup de portes. | To finish, the language opens many doors.
+! Et les personnes âgées qui arrivent dans un nouveau pays ? | And elderly people who arrive in a new country? | Pour elles, c'est plus difficile. Quelques phrases simples, c'est déjà un bon début. | For them it is more difficult. A few simple sentences are already a good start.
+! Combien de temps faut-il pour apprendre une langue ? | How long does it take to learn a language? | Ça dépend des gens. Pour la vie de tous les jours, je dirais un ou deux ans. | It depends on the people. For everyday life, I would say one or two years.
+@ no | Non, on peut s'intégrer sans bien parler | No, you can fit in without speaking well
+= Je pense qu'on peut s'intégrer sans bien parler la langue. | I think you can fit in without speaking the language well.
+- on peut travailler et aider les autres tout de suite. | you can work and help others right away. || Par exemple, mon oncle cuisine dans un restaurant et il parle très peu français. | For example, my uncle cooks in a restaurant and speaks very little French.
+- les gens voient d'abord comment on se comporte. | people first see how you behave. || Par exemple, un sourire et un petit service sont compris par tout le monde. | For example, a smile and a small favour are understood by everyone.
+- on apprend la langue petit à petit. | you learn the language little by little. || Par exemple, on apprend des mots au marché, au travail et à l'école des enfants. | For example, you learn words at the market, at work and at the children's school.
+~ Bien sûr, parler la langue aide beaucoup, mais ce n'est pas la première chose. | Of course, speaking the language helps a lot, but it is not the first thing.
+. En conclusion, il faut d'abord rencontrer les gens, et la langue vient après. | In conclusion, first you should meet people, and the language comes afterwards.
+! Mais comment faites-vous chez le médecin ? | But what do you do at the doctor's? | C'est vrai, c'est difficile. Je demande à un ami de venir avec moi. | That is true, it is difficult. I ask a friend to come with me.
+! Alors, pourquoi apprenez-vous le français ? | So why are you learning French? | Parce que je veux trouver un bon emploi et parler avec tout le monde. | Because I want to find a good job and talk with everyone.
+
+# op14 | Se faire des amis | Making friends | making friends in a new country
+? Est-il facile de se faire des amis dans un nouveau pays ? | Is it easy to make friends in a new country?
+w se faire des amis | to make friends
+w un nouveau pays | a new country
+w rencontrer | to meet
+w timide | shy
+@ yes | Oui, si on fait un effort | Yes, if you make an effort
+= Je crois que c'est facile, si on fait un petit effort. | I believe it is easy, if you make a small effort.
+- il y a beaucoup d'activités pour rencontrer des gens. | there are many activities to meet people. || Par exemple, j'ai rencontré deux amis dans un cours de danse. | For example, I met two friends in a dance class.
+- les autres nouveaux arrivants cherchent aussi des amis. | other newcomers are looking for friends too. || Par exemple, dans mon cours de français, nous mangeons ensemble chaque vendredi. | For example, in my French class, we eat together every Friday.
+- les gens aiment parler de leur pays. | people like to talk about their country. || Par exemple, mes collègues me posent des questions sur ma cuisine. | For example, my colleagues ask me questions about my cooking.
+~ C'est vrai qu'au début, on se sent seul, mais ça change après quelques mois. | It is true that at first you feel lonely, but it changes after a few months.
+. Pour conclure, il faut sortir de chez soi et dire bonjour. | To finish, you have to leave your home and say hello.
+! Et si on est très timide ? | And if you are very shy? | On peut commencer par une activité, comme le sport. On n'a pas besoin de beaucoup parler. | You can start with an activity, like sport. You don't need to talk a lot.
+! Où avez-vous rencontré votre meilleur ami ? | Where did you meet your best friend? | À l'école, quand j'avais dix ans. Nous nous parlons encore toutes les semaines. | At school, when I was ten. We still talk every week.
+@ no | Non, c'est difficile | No, it is difficult
+= À mon avis, c'est difficile de se faire de vrais amis dans un nouveau pays. | In my opinion, it is difficult to make real friends in a new country.
+- on ne parle pas encore bien la langue. | you don't speak the language well yet. || Par exemple, je ne comprends pas toujours les blagues de mes collègues. | For example, I don't always understand my colleagues' jokes.
+- les gens ont déjà leurs amis. | people already have their friends. || Par exemple, mes voisins sont gentils, mais ils sont très occupés. | For example, my neighbours are kind, but they are very busy.
+- une vraie amitié demande du temps. | a real friendship takes time. || Par exemple, je connais mon meilleur ami depuis quinze ans. | For example, I have known my best friend for fifteen years.
+~ Bien sûr, on rencontre des gens au travail, mais ce ne sont pas toujours des amis. | Of course, you meet people at work, but they are not always friends.
+. En conclusion, il faut de la patience et du courage. | In conclusion, you need patience and courage.
+! Qu'est-ce qui pourrait aider les nouveaux arrivants ? | What could help newcomers? | Les villes pourraient organiser plus de repas de quartier. La nourriture rapproche les gens. | Cities could organize more neighbourhood meals. Food brings people together.
+! Vos amis viennent-ils tous de votre pays ? | Do all your friends come from your country? | Presque tous, oui. Mais j'aimerais avoir plus d'amis d'ici. | Almost all, yes. But I would like to have more friends from here.
+
+# op15 | Aimer son travail | Loving your work | liking your job
+? Faut-il aimer son travail pour bien travailler ? | Do you need to like your job to work well?
+w aimer son travail | to like your job
+w un métier | a profession, a trade
+w l'ambiance | the atmosphere
+w s'ennuyer | to be bored
+@ yes | Oui, c'est important | Yes, it is important
+= Selon moi, il faut aimer son travail pour bien le faire. | In my view, you need to like your job to do it well.
+- on passe beaucoup d'heures au travail. | you spend many hours at work. || Par exemple, je passe plus de temps avec mes collègues qu'avec ma famille. | For example, I spend more time with my colleagues than with my family.
+- quand on aime, on apprend plus vite. | when you like it, you learn faster. || Par exemple, mon cousin adore les voitures, et il est devenu un très bon mécanicien. | For example, my cousin loves cars, and he became a very good mechanic.
+- les clients le voient tout de suite. | customers see it right away. || Par exemple, une serveuse qui s'ennuie ne sourit pas. | For example, a waitress who is bored doesn't smile.
+~ C'est vrai qu'on ne choisit pas toujours, mais on peut chercher autre chose. | It is true that you don't always choose, but you can look for something else.
+. Pour conclure, un travail qu'on aime donne de l'énergie. | To finish, a job you like gives you energy.
+! Et si ce travail est mal payé ? | And if that job is badly paid? | Il faut un salaire correct, bien sûr. Mais je préfère gagner un peu moins et aimer mes journées. | You need a decent salary, of course. But I prefer to earn a little less and like my days.
+! Quel serait votre travail idéal ? | What would be your ideal job? | J'aimerais travailler avec des enfants, parce qu'ils me donnent de l'énergie. | I would like to work with children, because they give me energy.
+@ no | Non, on peut bien travailler quand même | No, you can work well all the same
+= Je pense qu'on peut bien travailler sans adorer son travail. | I think you can work well without loving your job.
+- un travail sert d'abord à vivre. | a job is first of all for making a living. || Par exemple, mon père n'aimait pas l'usine, mais il était toujours à l'heure. | For example, my father didn't like the factory, but he was always on time.
+- une bonne ambiance est plus importante. | a good atmosphere is more important. || Par exemple, je fais des tâches ennuyeuses, mais avec des collègues drôles. | For example, I do boring tasks, but with funny colleagues.
+- on peut avoir une passion après le travail. | you can have a passion after work. || Par exemple, ma sœur travaille dans une banque et elle chante le soir. | For example, my sister works in a bank and sings in the evening.
+~ Bien sûr, c'est mieux d'aimer son travail, mais tout le monde n'a pas cette chance. | Of course, it is better to like your job, but not everyone is that lucky.
+. En conclusion, on peut être sérieux sans être passionné. | In conclusion, you can be serious without being passionate.
+! Pourriez-vous faire un travail ennuyeux pendant vingt ans ? | Could you do a boring job for twenty years? | Vingt ans, non. Mais pendant deux ou trois ans, oui, pour économiser. | Twenty years, no. But for two or three years, yes, to save money.
+! Qu'est-ce qui compte le plus pour vous au travail ? | What matters most to you at work? | Le respect. Quand mon patron me dit merci, je travaille mieux. | Respect. When my boss says thank you, I work better.
+
+# op16 | Changer d'emploi | Changing jobs | changing jobs often
+? Est-ce une bonne idée de changer souvent d'emploi ? | Is it a good idea to change jobs often?
+w changer d'emploi | to change jobs
+w un employeur | an employer
+w stable | stable
+w s'habituer à | to get used to
+@ yes | Oui, on apprend plus | Yes, you learn more
+= Je pense que c'est une bonne idée de changer d'emploi de temps en temps. | I think it is a good idea to change jobs from time to time.
+- on apprend de nouvelles choses. | you learn new things. || Par exemple, j'ai appris la vente, puis la comptabilité. | For example, I learned sales, and then accounting.
+- on peut gagner un meilleur salaire. | you can earn a better salary. || Par exemple, mon amie gagne cinq dollars de plus de l'heure depuis qu'elle a changé d'emploi. | For example, my friend earns five dollars more an hour since she changed jobs.
+- on rencontre d'autres personnes. | you meet other people. || Par exemple, j'ai gardé un ami de chaque entreprise. | For example, I have kept a friend from each company.
+~ C'est vrai que c'est stressant au début, mais on s'habitue vite. | It is true that it is stressful at first, but you get used to it quickly.
+. Pour conclure, changer d'emploi, c'est aussi grandir. | To finish, changing jobs is also growing.
+! Mais un employeur préfère quelqu'un de stable, non ? | But an employer prefers someone stable, right? | Oui, c'est vrai. Il faut rester au moins deux ans, à mon avis. | Yes, that is true. You should stay at least two years, in my opinion.
+! Combien d'emplois avez-vous eus ? | How many jobs have you had? | J'en ai eu trois. Le dernier était le plus intéressant. | I have had three. The last one was the most interesting.
+@ no | Non, il vaut mieux rester | No, it is better to stay
+= À mon avis, il vaut mieux garder un emploi stable. | In my opinion, it is better to keep a stable job.
+- on devient vraiment bon dans son métier. | you become really good at your job. || Par exemple, mon boulanger fait du pain depuis trente ans, et il est excellent. | For example, my baker has been making bread for thirty years, and it is excellent.
+- les employeurs nous font plus confiance. | employers trust you more. || Par exemple, on me donne des tâches importantes parce que je suis là depuis longtemps. | For example, I am given important tasks because I have been there for a long time.
+- on peut faire des projets. | you can make plans. || Par exemple, la banque prête plus facilement à une personne qui a un emploi stable. | For example, the bank lends more easily to a person who has a stable job.
+~ Bien sûr, il faut partir si l'ambiance est mauvaise, mais pas après trois mois. | Of course, you should leave if the atmosphere is bad, but not after three months.
+. En conclusion, je préfère évoluer dans la même entreprise. | In conclusion, I prefer to move up in the same company.
+! Et si on vous propose un salaire deux fois plus élevé ? | And if you are offered a salary twice as high? | Alors là, j'accepterais tout de suite ! Tout le monde a un prix. | In that case, I would accept right away! Everyone has a price.
+! Ne risque-t-on pas de s'ennuyer ? | Isn't there a risk of getting bored? | Un peu, oui. Dans ce cas, on peut demander de nouvelles tâches. | A little, yes. In that case, you can ask for new tasks.
+
+# op17 | Les messages du travail | Messages from work | work messages in the evening
+? Doit-on répondre aux messages du travail le soir ? | Should you answer work messages in the evening?
+w répondre | to answer
+w le soir | in the evening
+w la vie privée | private life
+w le lendemain | the next day
+@ yes | Oui, parfois | Yes, sometimes
+= Je crois qu'il faut répondre, mais seulement quand c'est urgent. | I believe you should answer, but only when it is urgent.
+- certains problèmes ne peuvent pas attendre. | some problems can't wait. || Par exemple, si un collègue est malade, il faut trouver quelqu'un pour le matin. | For example, if a colleague is ill, someone has to be found for the morning.
+- une réponse prend seulement une minute. | an answer takes only a minute. || Par exemple, j'écris « d'accord » et je retourne à mon film. | For example, I write "okay" and go back to my film.
+- en échange, on a des horaires plus souples. | in exchange, you have more flexible hours. || Par exemple, je peux partir à trois heures pour chercher mes enfants. | For example, I can leave at three to pick up my children.
+~ C'est vrai qu'on a besoin de repos, mais un message par semaine, ce n'est pas grave. | It is true that you need rest, but one message a week is not serious.
+. Pour conclure, il faut de la confiance des deux côtés. | To finish, trust is needed on both sides.
+! Et si votre patron vous écrit tous les soirs ? | And if your boss writes to you every evening? | Alors, je lui en parlerais. Tous les soirs, c'est trop. | Then I would talk to him about it. Every evening is too much.
+! Regardez-vous vos messages pendant les vacances ? | Do you look at your messages during the holidays? | Non, jamais. J'écris une réponse automatique et je pars l'esprit tranquille. | No, never. I write an automatic reply and leave with peace of mind.
+@ no | Non, le soir est pour la vie privée | No, evenings are for private life
+= À mon avis, on ne doit pas répondre aux messages du travail le soir. | In my opinion, you shouldn't answer work messages in the evening.
+- on a besoin de se reposer. | you need to rest. || Par exemple, quand je lis un message à dix heures, je dors mal. | For example, when I read a message at ten o'clock, I sleep badly.
+- le soir est pour la famille. | the evening is for the family. || Par exemple, mes enfants n'aiment pas me voir avec mon téléphone. | For example, my children don't like to see me with my phone.
+- presque tout peut attendre le lendemain. | almost everything can wait until the next day. || Par exemple, une question sur une réunion n'est jamais urgente. | For example, a question about a meeting is never urgent.
+~ Bien sûr, un médecin doit répondre, mais c'est son travail et il est payé pour ça. | Of course, a doctor must answer, but it is their job and they are paid for it.
+. En conclusion, une bonne journée de travail doit avoir une fin. | In conclusion, a good working day must have an end.
+! Mais vos collègues vont attendre votre réponse, non ? | But your colleagues will be waiting for your answer, won't they? | Oui, jusqu'à huit heures du matin. Je réponds toujours en arrivant. | Yes, until eight in the morning. I always answer when I arrive.
+! Faudrait-il une loi contre ces messages ? | Should there be a law against these messages? | Je n'ai jamais pensé à ça. Une règle dans chaque entreprise suffit, je crois. | I have never thought about that. A rule in each company is enough, I believe.
+
+# op18 | Le premier téléphone | The first phone | children and phones
+? Un enfant de dix ans devrait-il avoir un téléphone ? | Should a ten-year-old have a phone?
+w un enfant | a child
+w surveiller | to keep an eye on
+w un danger | a danger
+w une règle | a rule
+@ yes | Oui, avec des règles | Yes, with rules
+= Je pense qu'un enfant de dix ans peut avoir un téléphone, avec des règles. | I think a ten-year-old can have a phone, with rules.
+- les parents peuvent l'appeler. | the parents can call the child. || Par exemple, ma fille m'écrit quand elle arrive à l'école. | For example, my daughter writes to me when she arrives at school.
+- il apprend à utiliser cet outil. | the child learns to use this tool. || Par exemple, nous avons parlé ensemble des dangers d'Internet. | For example, we talked together about the dangers of the internet.
+- tous ses amis en ont un. | all the child's friends have one. || Par exemple, les enfants s'invitent par message, et on peut se sentir exclu. | For example, children invite each other by message, and you can feel left out.
+~ C'est vrai qu'il y a des dangers, mais les parents peuvent surveiller et mettre des limites. | It is true that there are dangers, but parents can keep an eye on it and set limits.
+. Pour conclure, un téléphone simple et une règle claire, c'est une bonne solution. | To finish, a simple phone and a clear rule are a good solution.
+! Quelle règle est-ce que vous choisiriez ? | Which rule would you choose? | Pas de téléphone à table ni dans la chambre la nuit. | No phone at the table or in the bedroom at night.
+! Et s'il perd son téléphone ? | And if the child loses the phone? | Alors, il attend six mois. C'est une bonne leçon ! | Then the child waits six months. It is a good lesson!
+@ no | Non, c'est trop tôt | No, it is too early
+= Selon moi, dix ans, c'est trop tôt pour avoir un téléphone. | In my view, ten is too early to have a phone.
+- un enfant doit jouer et bouger. | a child must play and move. || Par exemple, mon neveu ne sort plus depuis qu'il a un téléphone. | For example, my nephew no longer goes out since he got a phone.
+- Internet est dangereux à cet âge. | the internet is dangerous at that age. || Par exemple, un inconnu peut écrire à un enfant. | For example, a stranger can write to a child.
+- les écrans fatiguent les yeux et la tête. | screens tire the eyes and the head. || Par exemple, après deux heures d'écran, mon fils dort mal. | For example, after two hours of screen time, my son sleeps badly.
+~ Bien sûr, les parents veulent pouvoir l'appeler, mais l'école a aussi un téléphone. | Of course, parents want to be able to call, but the school has a phone too.
+. En conclusion, je préfère attendre l'âge de treize ans. | In conclusion, I prefer to wait until the age of thirteen.
+! Mais il sera le seul de sa classe sans téléphone, non ? | But he will be the only one in his class without a phone, won't he? | Peut-être. Mais si les parents parlent entre eux, ils peuvent décider ensemble. | Maybe. But if parents talk to each other, they can decide together.
+! À quel âge avez-vous eu votre premier téléphone ? | At what age did you get your first phone? | J'avais seize ans. Avant, on se donnait rendez-vous et on arrivait à l'heure ! | I was sixteen. Before that, we made plans and arrived on time!
+
+# op19 | Les jeux vidéo | Video games | video games and young people
+? Les jeux vidéo sont-ils mauvais pour les jeunes ? | Are video games bad for young people?
+w un jeu vidéo | a video game
+w les jeunes | young people
+w violent | violent
+w bouger | to move
+@ yes | Oui, souvent | Yes, often
+= À mon avis, les jeux vidéo sont souvent mauvais pour les jeunes. | In my opinion, video games are often bad for young people.
+- on n'arrive plus à s'arrêter. | you can no longer stop. || Par exemple, mon petit frère joue jusqu'à deux heures du matin. | For example, my little brother plays until two in the morning.
+- on ne bouge pas assez. | you don't move enough. || Par exemple, les jeunes passent la fin de semaine assis devant un écran. | For example, young people spend the weekend sitting in front of a screen.
+- certains jeux sont très violents. | some games are very violent. || Par exemple, dans beaucoup de jeux, il faut tuer pour gagner. | For example, in many games, you have to kill to win.
+~ C'est vrai que certains jeux sont intelligents, mais les jeunes ne choisissent pas toujours ceux-là. | It is true that some games are clever, but young people don't always choose those.
+. Pour conclure, une heure par jour, c'est assez. | To finish, one hour a day is enough.
+! Et les livres, on peut lire toute la nuit aussi, non ? | And books, you can read all night too, can't you? | Vous avez raison ! Mais un livre ne vous demande pas de revenir chaque jour. | You are right! But a book doesn't ask you to come back every day.
+! Que peuvent faire les parents ? | What can parents do? | Ils peuvent jouer avec leurs enfants et choisir les jeux ensemble. | They can play with their children and choose the games together.
+@ no | Non, pas toujours | No, not always
+= Je pense que les jeux vidéo ne sont pas mauvais, si on ne joue pas trop. | I think video games are not bad, if you don't play too much.
+- on apprend à réfléchir vite. | you learn to think fast. || Par exemple, dans un jeu de construction, il faut faire un plan. | For example, in a building game, you have to make a plan.
+- on joue avec des amis. | you play with friends. || Par exemple, mon neveu joue avec des jeunes de cinq pays, et il parle anglais avec eux. | For example, my nephew plays with young people from five countries, and speaks English with them.
+- c'est un loisir comme les autres. | it is a hobby like any other. || Par exemple, mon père regarde la télévision, et moi, je joue une heure. | For example, my father watches television, and I play for an hour.
+~ Bien sûr, certains jeunes jouent trop, mais le problème n'est pas le jeu. | Of course, some young people play too much, but the game is not the problem.
+. En conclusion, il faut un peu de tout : du sport, des amis et des jeux. | In conclusion, you need a bit of everything: sport, friends and games.
+! Et les jeux violents ? | And violent games? | Je n'aime pas ces jeux. Les parents doivent regarder l'âge écrit sur la boîte. | I don't like those games. Parents must look at the age written on the box.
+! Jouez-vous parfois ? | Do you play sometimes? | Oui, un peu, sur mon téléphone, quand j'attends l'autobus. | Yes, a little, on my phone, when I wait for the bus.
+
+# op20 | La télévision | Television | watching television
+? La télévision est-elle encore utile aujourd'hui ? | Is television still useful today?
+w la télévision | television
+w une émission | a programme, a show
+w les nouvelles | the news
+w une publicité | an advertisement
+@ yes | Oui, encore | Yes, still
+= Selon moi, la télévision est encore très utile. | In my view, television is still very useful.
+- on suit les nouvelles de son pays. | you follow the news of your country. || Par exemple, pendant une tempête de neige, je regarde les nouvelles locales. | For example, during a snowstorm, I watch the local news.
+- c'est un bon moyen d'apprendre une langue. | it is a good way to learn a language. || Par exemple, je regarde une émission de cuisine en français avec le texte en bas. | For example, I watch a cooking show in French with the text at the bottom.
+- on regarde la même chose ensemble. | you watch the same thing together. || Par exemple, toute ma famille regarde le hockey le samedi soir. | For example, my whole family watches hockey on Saturday evenings.
+~ C'est vrai qu'il y a trop de publicités, mais on peut choisir de bonnes émissions. | It is true that there are too many advertisements, but you can choose good shows.
+. Pour conclure, une télévision bien utilisée ouvre une fenêtre sur le monde. | To finish, a television that is used well opens a window on the world.
+! Mais les jeunes regardent tout sur Internet, non ? | But young people watch everything on the internet, don't they? | Oui, c'est vrai. Mais ce sont souvent les mêmes émissions, sur un autre écran. | Yes, that is true. But they are often the same shows, on another screen.
+! Quelle émission aimez-vous ? | Which show do you like? | J'aime les reportages sur la nature. J'apprends quelque chose et ça me repose. | I like nature documentaries. I learn something and it relaxes me.
+@ no | Non, plus vraiment | No, not really any more
+= Je crois que la télévision n'est plus vraiment utile. | I believe television is no longer really useful.
+- on trouve tout sur Internet. | you find everything on the internet. || Par exemple, je lis les nouvelles sur mon téléphone le matin. | For example, I read the news on my phone in the morning.
+- il y a trop de publicités. | there are too many advertisements. || Par exemple, un film de deux heures dure presque trois heures. | For example, a two-hour film lasts almost three hours.
+- on perd beaucoup de temps. | you waste a lot of time. || Par exemple, depuis que je n'ai plus de télévision, je lis un livre par mois. | For example, since I no longer have a television, I read a book a month.
+~ Bien sûr, les personnes âgées aiment la télévision, mais elles aiment surtout avoir de la compagnie. | Of course, elderly people like television, but above all they like company.
+. En conclusion, je préfère choisir moi-même ce que je regarde. | In conclusion, I prefer to choose for myself what I watch.
+! Et pour les gens qui n'ont pas Internet ? | And for people who don't have the internet? | Pour eux, la télévision et la radio restent importantes, c'est vrai. | For them, television and radio are still important, that is true.
+! Comment choisissez-vous une bonne source de nouvelles ? | How do you choose a good news source? | Je compare deux ou trois journaux. Si tout le monde dit la même chose, je le crois. | I compare two or three newspapers. If everyone says the same thing, I believe it.
+
+# op21 | Les touristes | Tourists | tourists in a town
+? Le tourisme est-il une bonne chose pour une ville ? | Is tourism a good thing for a town?
+w un touriste | a tourist
+w les habitants | the people who live there
+w le bruit | the noise
+w créer des emplois | to create jobs
+@ yes | Oui, c'est une bonne chose | Yes, it is a good thing
+= Je pense que le tourisme est une bonne chose pour une ville. | I think tourism is a good thing for a town.
+- il crée des emplois. | it creates jobs. || Par exemple, ma cousine travaille dans un hôtel tous les étés. | For example, my cousin works in a hotel every summer.
+- la ville devient plus belle. | the town becomes more beautiful. || Par exemple, on répare les vieilles maisons et on plante des fleurs. | For example, old houses are repaired and flowers are planted.
+- on découvre d'autres cultures. | you discover other cultures. || Par exemple, j'ai parlé avec des touristes du Japon au marché. | For example, I talked with tourists from Japan at the market.
+~ C'est vrai qu'il y a du bruit en été, mais le reste de l'année est calme. | It is true that there is noise in summer, but the rest of the year is quiet.
+. Pour conclure, les touristes font vivre beaucoup de familles. | To finish, tourists give many families a living.
+! Et les loyers qui augmentent ? | And the rents that go up? | C'est un vrai problème. La ville doit limiter les logements pour touristes. | That is a real problem. The town must limit tourist rentals.
+! Aimez-vous les endroits où il y a beaucoup de touristes ? | Do you like places with a lot of tourists? | Pas en juillet ! Je préfère y aller en automne, quand c'est plus calme. | Not in July! I prefer to go there in autumn, when it is quieter.
+@ no | Non, il y a trop de problèmes | No, there are too many problems
+= À mon avis, le tourisme apporte trop de problèmes. | In my opinion, tourism brings too many problems.
+- les loyers augmentent. | rents go up. || Par exemple, dans certains quartiers, les propriétaires louent seulement aux touristes. | For example, in some neighbourhoods, landlords rent only to tourists.
+- il y a trop de bruit et de déchets. | there is too much noise and waste. || Par exemple, après la fin de semaine, la plage est sale. | For example, after the weekend, the beach is dirty.
+- les magasins changent. | the shops change. || Par exemple, la boulangerie est devenue une boutique de souvenirs. | For example, the bakery became a souvenir shop.
+~ Bien sûr, le tourisme crée des emplois, mais souvent seulement pour l'été. | Of course, tourism creates jobs, but often only for the summer.
+. En conclusion, une ville doit d'abord penser à ses habitants. | In conclusion, a town must think of its inhabitants first.
+! Alors, il faut fermer la ville aux touristes ? | So the town should be closed to tourists? | Non, pas du tout. Mais on peut limiter le nombre de grands bateaux et d'hôtels. | No, not at all. But the number of big ships and hotels can be limited.
+! Et vous, quand vous voyagez, faites-vous attention ? | And you, are you careful when you travel? | J'essaie. Je dors chez l'habitant et j'achète au marché. | I try. I stay with local people and buy at the market.
+
+# op22 | Manger moins de viande | Eating less meat | eating meat
+? Faut-il manger moins de viande ? | Should we eat less meat?
+w la viande | meat
+w les légumes | vegetables
+w la planète | the planet
+w une habitude | a habit
+@ yes | Oui, un peu moins | Yes, a little less
+= Je crois qu'il faut manger un peu moins de viande. | I believe we should eat a little less meat.
+- c'est meilleur pour la santé. | it is better for your health. || Par exemple, mon médecin conseille du poisson et des légumes. | For example, my doctor recommends fish and vegetables.
+- la viande coûte cher. | meat is expensive. || Par exemple, un repas avec des lentilles coûte deux dollars. | For example, a meal with lentils costs two dollars.
+- c'est mieux pour la planète. | it is better for the planet. || Par exemple, il faut beaucoup d'eau pour produire un seul repas de bœuf. | For example, it takes a lot of water to produce a single beef meal.
+~ C'est vrai que la viande est une tradition, mais on peut en manger seulement le dimanche. | It is true that meat is a tradition, but you can eat it only on Sundays.
+. Pour conclure, je conseille d'essayer deux jours par semaine sans viande. | To finish, I recommend trying two days a week without meat.
+! Mais est-ce qu'on a assez de force sans viande ? | But are you strong enough without meat? | Oui. Les œufs, les haricots et les noix donnent aussi de la force. | Yes. Eggs, beans and nuts also give you strength.
+! Quel plat sans viande aimez-vous ? | Which meatless dish do you like? | J'adore le riz avec des lentilles. Ma mère le prépare tous les jours. | I love rice with lentils. My mother makes it every day.
+@ no | Non, chacun fait comme il veut | No, everyone does as they like
+= Selon moi, chacun peut manger ce qu'il veut. | In my view, everyone can eat what they like.
+- la viande donne de l'énergie. | meat gives you energy. || Par exemple, je travaille dehors, et j'ai besoin d'un bon repas. | For example, I work outside, and I need a good meal.
+- c'est une tradition dans ma famille. | it is a tradition in my family. || Par exemple, nous préparons un poulet chaque fois que des amis viennent. | For example, we cook a chicken every time friends come.
+- les fermiers ont besoin de vivre. | farmers need to make a living. || Par exemple, mon oncle élève des vaches près d'ici. | For example, my uncle raises cows near here.
+~ Bien sûr, il ne faut pas manger de la viande à chaque repas, mais on ne doit pas l'interdire. | Of course, you shouldn't eat meat at every meal, but it shouldn't be banned.
+. En conclusion, le plus important, c'est de bien cuisiner et de ne rien jeter. | In conclusion, the most important thing is to cook well and throw nothing away.
+! Et le bien-être des animaux ? | And the well-being of animals? | Vous avez raison, c'est important. J'achète chez un petit fermier que je connais. | You are right, it is important. I buy from a small farmer I know.
+! Faut-il un repas sans viande à la cantine de l'école ? | Should there be a meatless meal in the school cafeteria? | Oui, une fois par semaine, pourquoi pas. Les enfants découvrent d'autres goûts. | Yes, once a week, why not. The children discover other tastes.
+
+# op23 | Vivre avec les grands-parents | Living with grandparents | grandparents living with the family
+? Les grands-parents devraient-ils vivre avec leur famille ? | Should grandparents live with their family?
+w les grands-parents | grandparents
+w vieillir | to grow old
+w une maison de retraite | a retirement home
+w l'indépendance | independence
+@ yes | Oui, c'est mieux pour tous | Yes, it is better for everyone
+= À mon avis, les grands-parents devraient vivre avec leur famille. | In my opinion, grandparents should live with their family.
+- ils ne se sentent pas seuls. | they don't feel lonely. || Par exemple, ma grand-mère joue aux cartes avec mes enfants. | For example, my grandmother plays cards with my children.
+- ils peuvent aider les parents. | they can help the parents. || Par exemple, mon père va chercher les enfants à l'école. | For example, my father picks up the children from school.
+- les enfants apprennent beaucoup. | the children learn a lot. || Par exemple, ma fille parle la langue de ses grands-parents. | For example, my daughter speaks her grandparents' language.
+~ C'est vrai qu'il faut une grande maison, mais on peut trouver une solution. | It is true that you need a big house, but you can find a solution.
+. Pour conclure, une famille avec trois générations est plus forte. | To finish, a family with three generations is stronger.
+! Et si le grand-père est très malade ? | And if the grandfather is very ill? | Dans ce cas, il faut l'aide d'une infirmière. La famille ne peut pas tout faire. | In that case, you need the help of a nurse. The family can't do everything.
+! Comment ça se passe dans votre pays ? | What is it like in your country? | Chez nous, trois générations vivent souvent ensemble. C'est normal. | Where I come from, three generations often live together. It is normal.
+@ no | Non, chacun chez soi | No, everyone in their own home
+= Je pense que chacun a besoin de sa maison. | I think everyone needs their own home.
+- les personnes âgées aiment leur indépendance. | elderly people like their independence. || Par exemple, ma grand-mère a quatre-vingts ans et elle vit seule avec son jardin. | For example, my grandmother is eighty and lives alone with her garden.
+- les habitudes sont différentes. | habits are different. || Par exemple, mes grands-parents se couchent à huit heures, et nous mangeons à sept heures et demie. | For example, my grandparents go to bed at eight, and we eat at half past seven.
+- les logements sont trop petits. | homes are too small. || Par exemple, notre appartement a seulement deux chambres. | For example, our apartment has only two bedrooms.
+~ Bien sûr, il ne faut pas les oublier, mais on peut habiter tout près. | Of course, you shouldn't forget them, but you can live very close by.
+. En conclusion, je préfère habiter à dix minutes et venir tous les jours. | In conclusion, I prefer to live ten minutes away and come every day.
+! Une maison de retraite, est-ce une bonne solution ? | Is a retirement home a good solution? | Parfois, oui, quand il y a des amis et de bons soins. Mais il faut y aller souvent. | Sometimes, yes, when there are friends and good care. But you have to go there often.
+! Où aimeriez-vous vieillir ? | Where would you like to grow old? | Dans une petite maison près de mes enfants, avec un chat. | In a small house near my children, with a cat.
+
+# op24 | Les longues études | Many years of study | studying for many years
+? Faut-il faire de longues études pour réussir ? | Do you need to study for many years to succeed?
+w les études | studies
+w réussir | to succeed
+w un diplôme | a diploma, a degree
+w un métier manuel | a trade, work with your hands
+@ yes | Oui, un diplôme aide | Yes, a degree helps
+= Je crois que de longues études aident à réussir. | I believe many years of study help you succeed.
+- on a plus de choix. | you have more choices. || Par exemple, avec un diplôme, ma sœur peut travailler dans plusieurs pays. | For example, with a degree, my sister can work in several countries.
+- on gagne souvent plus d'argent. | you often earn more money. || Par exemple, un ingénieur gagne bien sa vie dès la première année. | For example, an engineer earns a good living from the first year.
+- on apprend à réfléchir. | you learn to think. || Par exemple, à l'université, j'ai appris à chercher et à comparer. | For example, at university, I learned to search and to compare.
+~ C'est vrai que les études coûtent cher, mais il existe des bourses et des prêts. | It is true that studies are expensive, but there are grants and loans.
+. Pour conclure, étudier longtemps, c'est investir dans son avenir. | To finish, studying for a long time is investing in your future.
+! Mais beaucoup de diplômés ne trouvent pas d'emploi, non ? | But many graduates don't find a job, do they? | C'est vrai. Il faut choisir un domaine où l'on cherche des gens. | That is true. You should choose a field where people are needed.
+! Voudriez-vous reprendre des études ? | Would you like to go back to school? | Oui, peut-être le soir. J'aimerais apprendre l'informatique. | Yes, maybe in the evening. I would like to learn computer science.
+@ no | Non, il y a d'autres chemins | No, there are other ways
+= Selon moi, on peut réussir sans longues études. | In my view, you can succeed without many years of study.
+- on a besoin de bons métiers manuels. | good tradespeople are needed. || Par exemple, un plombier a toujours du travail. | For example, a plumber always has work.
+- on apprend beaucoup au travail. | you learn a lot at work. || Par exemple, mon ami a commencé comme serveur, et il a maintenant son restaurant. | For example, my friend started as a waiter, and now he has his own restaurant.
+- on gagne sa vie plus tôt. | you earn your living earlier. || Par exemple, à vingt ans, mon frère payait déjà son loyer. | For example, at twenty, my brother was already paying his rent.
+~ Bien sûr, un médecin doit étudier longtemps, mais tout le monde ne veut pas être médecin. | Of course, a doctor must study for a long time, but not everyone wants to be a doctor.
+. En conclusion, il faut choisir ce qu'on aime et bien l'apprendre. | In conclusion, you should choose what you like and learn it well.
+! Que diriez-vous à un jeune qui veut quitter l'école ? | What would you say to a young person who wants to leave school? | Je lui dirais de finir ses études secondaires, puis d'essayer un métier. | I would tell that person to finish high school, and then to try a trade.
+! Qu'est-ce que réussir, pour vous ? | What does succeeding mean to you? | Pour moi, réussir, c'est aimer sa journée et dormir tranquille. | For me, succeeding means liking your day and sleeping peacefully.
 
 // Questions that fit every topic | English | how an answer can start | English
 # more

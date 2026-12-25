@@ -1,4 +1,4 @@
-// Give your opinion: all 12 questions on both sides, from the question to the saved talk, a draft that waits, three reasons, the exam round, the pages that lead there.
+// Give your opinion: all 24 questions on both sides, from the question to the saved talk, a draft that waits, three reasons, the exam round, the pages that lead there.
 import { boot, state, ROOT } from './kit.mjs';
 import fs from 'node:fs';
 let bad = 0;
@@ -47,15 +47,16 @@ async function topic(p, t, k, how) {
   return b;
 }
 const jobs = T.flatMap((t, i) => [[t, 0, ['', 'miss', 'three', 'other'][i % 4]], [t, 1, ['other', 'three', 'miss', ''][i % 4]]]);
-await Promise.all([0, 1, 2, 3].map(async l => {
+const lanes = 6, each = Math.ceil(jobs.length / lanes);
+await Promise.all(Array.from({ length: lanes }, async (_, l) => {
   const p = await boot({ st: st(), local });
-  for (const [t, k, how] of jobs.slice(l * 6, l * 6 + 6)) { const b = await topic(p, t, k, how).catch(e => [String(e.stack).slice(0, 400)]); ok(!b.length, `${t.id} ${k ? 'no' : 'yes'} ${how} ${b.join(' | ')}`); }
+  for (const [t, k, how] of jobs.slice(l * each, l * each + each)) { const b = await topic(p, t, k, how).catch(e => [String(e.stack).slice(0, 400)]); ok(!b.length, `${t.id} ${k ? 'no' : 'yes'} ${how} ${b.join(' | ')}`); }
   p.close();
 }));
 
 const ready = Object.fromEntries(T.map((t, i) => [t.id, { date: '2026-12-20', right: 9, of: 10, side: i % 2 ? 'no' : 'yes', r: [0, 2], both: i % 2 ? ['no'] : ['yes', 'no'], times: 1 }]));
 const p = await boot({ st: { ...st(), zero: { ...st().zero, ...ready } }, local }), { $, $$ } = p, french = () => $$('[data-r] b').map(e => flat(e.textContent)).join();
-await p.go('#/opinion'); ok(/12 of 12 talks ready/.test(p.text()) && !$('.startbtn') && $('a[href="#/opinion/debate"]') && /Both sides done/.test(p.text()) && /Your side: non/.test(flat(p.text())), 'the list when all are ready');
+await p.go('#/opinion'); ok(/24 of 24 talks ready/.test(p.text()) && $$('.group h3').length === 3 && !$('.startbtn') && $('a[href="#/opinion/debate"]') && /Both sides done/.test(p.text()) && /Your side: non/.test(flat(p.text())), 'the list when all are ready');
 await p.go('#/opinion/op02'); p.click('#bk'); ok(french() === talk(T[1].sides[1], [0, 2]).map(flat).join(), 'my talk is still there, with the reasons that were chosen');
 await p.go('#/opinion/op02/yes'); ok($('[data-side=yes][aria-pressed=true]') && flat($('.mysay b').textContent) === flat(T[1].sides[0].pos[0]), 'the other side opens at the choice');
 await p.go('#/opinion/debate'); p.click('#nx'); const box = $('#rb'); let k = 0;
@@ -64,7 +65,7 @@ ok(k === 5 && box && /5 questions answered/.test(p.text()) && Object.values(p.st
 await p.go('#/opinion/help'); ok($$('[data-r]').length === 8 && $$('.pron').every(x => x.textContent.trim()), 'eight sentences that help'); p.close();
 
 const q = await boot({ st: st(), local }); await q.go('#/opinion');
-ok(q.$('.startbtn')?.getAttribute('href') === '#/opinion/op01' && !q.$('a[href="#/opinion/debate"]') && q.$$('a[href^="#/opinion/op"]').length === 13, 'a new list: start with the first, all twelve open');
+ok(q.$('.startbtn')?.getAttribute('href') === '#/opinion/op01' && !q.$('a[href="#/opinion/debate"]') && q.$$('a[href^="#/opinion/op"]').length === 25, 'a new list: start with the first, all open');
 await q.go('#/opinion/debate'); ok(q.$('.startbtn')?.getAttribute('href') === '#/opinion/op01', 'the exam round without a talk shows the list');
 await q.go('#/opinion/op03'); q.click('#nx'); for (let i = 0; i < 3; i++) { q.$$('[data-c]')[0].click(); q.click('#next'); }
 q.$('[data-side=no]').click(); q.click('#nx'); q.$$('[data-r]')[2].click(); q.click('#nx'); await q.go('#/today'); await q.go('#/opinion/op03'); q.click('#bk');
