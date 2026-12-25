@@ -12,7 +12,8 @@ import * as V2 from './v2.js';
 import * as DR from './drills.js';
 import * as Z from './zero.js';
 import { leftHalfway } from './zero.js';
-import { screenTalks, talksDone, talkCount } from './talks.js';
+import { screenTalks, talksDone, talkCount, nextTalk, talkToday } from './talks.js';
+import { fitDay, inHours, LENGTHS, USUAL } from './dayplan.js';
 import { screenStories, chapters, chaptersDone, chapterDue, chapterToday } from './stories.js';
 import { screenMiddleList, nextMiddle, middleLessons, middleDone, middleToday } from './middle.js';
 import { screenBuild } from './build.js';
@@ -84,7 +85,9 @@ function planFor(day = today()) {
   // After the beginner course: one everyday lesson a day (middle.js) until all of them are done.
   const mid = () => { const m = nextMiddle(); if (fromZero() && (m || middleToday())) add('middle', '🏙️', m && !middleToday() ? 'Lesson: ' + m.title : 'Everyday lesson', 15, m && !middleToday() ? '#/middle/' + m.id : '#/middle', null, '', middleToday()); const s = fromZero() && !chapterToday() && chapterDue(); if (s || (fromZero() && chapterToday())) add('story', '📕', s ? 'Story: ' + s.title : 'Story', 8, s ? '#/story/' + s.id : '#/story', null, '', chapterToday()); };
   // Listening starts with one step-by-step set a day (ladder.js), as long as there are new ones; its three questions count.
-  const listenNow = (name, min = 20) => { const n = !climbToday() && nextClimb(); const r = !n && stage() === 2 && !recordingToday() && nextRecording(); return n ? ['Step by step: ' + n.title, min, '#/ladder/' + n.id] : r ? ['Long recording: ' + r.title_en, min, '#/recordings/' + r.id] : [name, min, '#/listening']; };      // then the long recordings (recordings.js)
+  const listenNow = name => { const n = !climbToday() && nextClimb(); const r = !n && stage() === 2 && !recordingToday() && nextRecording(); return n ? ['Step by step: ' + n.title, 10, '#/ladder/' + n.id] : r ? ['Long recording: ' + r.title_en, 12, '#/recordings/' + r.id] : [name, 15, '#/listening']; };      // then the long recordings (recordings.js)
+  const cards = () => add('words', '🃏', 'Word cards', Math.min(25, Math.max(5, Math.round(wordsLeft * .5))), '#/words', null, '', wordsLeft === 0);      // about half a minute for each card
+  const talkNow = lvl => { const t = !talkToday() && nextTalk(lvl); if (t || talkToday()) add('talk', '💬', t ? 'Ask and get answers: ' + t.title : 'Ask and get answers', 8, t ? '#/talk/' + t.id : '#/talk', null, '', talkToday()); };      // speaking task 2, one talk a day (talks.js)
   if (st < 2) {
     // Beginner steps (see path.js). Same plan every day, no tests, no catch-up pressure.
     if (st === 0) {
@@ -94,13 +97,14 @@ function planFor(day = today()) {
       extras();
     } else {
       mid();
-      add('words', '🃏', 'Word cards', 15, '#/words', null, '', wordsLeft === 0);
+      cards();
       add('listening', '🎧', ...listenNow('Listening (easy)'), 4, 'questions');
-      { const r = !readstepToday() && nextReadstep(); add('reading', '📖', r ? 'Step by step: ' + r.title : 'Reading (easy)', 15, r ? '#/reads/' + r.id : '#/reading', 3, 'questions'); }      // one way of reading a day (readsteps.js), as long as there are new ones; its four questions count
+      { const r = !readstepToday() && nextReadstep(); add('reading', '📖', r ? 'Step by step: ' + r.title : 'Reading (easy)', 8, r ? '#/reads/' + r.id : '#/reading', 3, 'questions'); }      // one way of reading a day (readsteps.js), as long as there are new ones; its four questions count
       if (C.v2.grammar) { const L = todaysLesson(); add('grammar', '📐', `Grammar: ${L.title_en || L.title}`, 10, '#/lesson/today', null, '', !!Object.values(state.grammar).find(g => g.date === day)); }
-      if (C.v2.repeat) add('repeat', '🗣️', 'Repeat after me', 10, '#/repeat/A1', 5, 'sentences');
+      if (C.v2.repeat) add('repeat', '🗣️', 'Repeat after me', 5, '#/repeat/A1', 5, 'sentences');
       const rb = blocks.find(b => b.id === 'repeat'); if (rb) rb.have = c.speaking || 0;
       { const a = !aboutToday() && nextAbout(); if (a || aboutToday()) add('about', '🗣️', a ? 'About you: ' + a.title_en : 'About you', 10, a ? '#/about/' + a.id : '#/about', null, '', aboutToday()); }      // the first two minutes of the speaking exam, one topic a day
+      talkNow('A2');
       extras();
     }
     blocks.missed = 0;
@@ -117,16 +121,17 @@ function planFor(day = today()) {
     add('listening', '🎧', 'Listening', 30, '#/listening', 5, 'questions');
   } else {
     mid();
-    add('words', '🃏', 'Word cards', 25, '#/words', null, '', wordsLeft === 0);
-    add('listening', '🎧', ...listenNow('Listening', 35), 6, 'questions');
-    { const t = dow % 2 && !longToday() && nextLong(), r = !t && !readstepToday() && nextReadstep(); add('reading', '📖', t ? 'Long text: ' + t.title_en : r ? 'Step by step: ' + r.title : 'Reading', 25, t ? '#/long/' + t.id : r ? '#/reads/' + r.id : '#/reading', 4, 'questions'); }      // Monday, Wednesday, Friday: one text as long as in the exam (long.js); its three questions count. The other days: how to read, step by step
+    cards();
+    add('listening', '🎧', ...listenNow('Listening'), 6, 'questions');
+    { const t = dow % 2 && !longToday() && nextLong(), r = !t && !readstepToday() && nextReadstep(); add('reading', '📖', t ? 'Long text: ' + t.title_en : r ? 'Step by step: ' + r.title : 'Reading', t ? 15 : 10, t ? '#/long/' + t.id : r ? '#/reads/' + r.id : '#/reading', 4, 'questions'); }      // Monday, Wednesday, Friday: one text as long as in the exam (long.js); its three questions count. The other days: how to read, step by step
     { const t = nextTheme(); if (weekday && (t || themeToday())) add('theme', '🗣️', t && !themeToday() ? 'Words by theme: ' + t.title : 'Words by theme', 8, t && !themeToday() ? '#/theme/' + t.id : '#/theme', null, '', themeToday()); }      // one theme a day, all 15 in three weeks
-    { const a = !aboutToday() && nextAbout(), o = !a && !aboutToday() && !opinionToday() && nextOpinion(); add('speaking', '🗣️', a ? 'About you: ' + a.title_en : o ? 'Your opinion: ' + o.title_en : 'Speaking phrases', 20, a ? '#/about/' + a.id : o ? '#/opinion/' + o.id : '#/speaking', 8, a || o ? 'sentences' : 'phrases'); }      // the 12 topics of speaking task 1 first (about.js), then the 24 questions of task 3 (opinion.js), then the phrases
+    { const a = !aboutToday() && nextAbout(), o = !a && !aboutToday() && !opinionToday() && nextOpinion(); add('speaking', '🗣️', a ? 'About you: ' + a.title_en : o ? 'Your opinion: ' + o.title_en : 'Speaking phrases', o ? 15 : 10, a ? '#/about/' + a.id : o ? '#/opinion/' + o.id : '#/speaking', 8, a || o ? 'sentences' : 'phrases'); }      // the 12 topics of speaking task 1 first (about.js), then the 24 questions of task 3 (opinion.js), then the phrases
+    talkNow();
     { const g = !guideToday() && nextGuide(); add('writing', '✍️', g ? 'Write: ' + g.title_en : 'Writing', 15, g ? '#/write/' + g.id : '#/writing', 1, 'text'); }      // the 12 guided texts first (write.js), then the exam topics
   }
   // Version 2 blocks (only when their content exists)
   if (weekday && C.v2.grammar) { const L = todaysLesson(); add('grammar', '📐', `Grammar: ${L.title_en || L.title}`, 10, '#/lesson/today', null, '', !!Object.values(state.grammar).find(g => g.date === day)); }
-  if (weekday && C.v2.shadowing) add('shadowing', '🗣️', 'Shadowing a real clip', 20, '#/shadow', null, '', (state.shadow[day]?.mins || 0) >= 15);
+  if (weekday && C.v2.shadowing) add('shadowing', '🗣️', 'Shadowing a real clip', 15, '#/shadow', null, '', (state.shadow[day]?.mins || 0) >= 15);
   // Weakest skill gets +10 min (nothing else is cut)
   const weak = V2.weakestSkill();
   const wb = blocks.find(b => b.id === weak);
@@ -161,13 +166,14 @@ function screenToday() {
   if (markBlocks()) save();
   const cp = V2.checkpoint(), st = stage(); let plan = [];
   if (st > 0) {
-    plan = planFor().map(b => ({ title: b.name, sub: meta(b), kind: PLAN_KIND[b.id] || b.id, id: b.href.split('/')[2], href: b.href, done: b.done }));
+    const since = id => { for (let k = 1; k < 9; k++) if (state.days[addDays(today(), -k)]?.blocks?.[id]) return k; return 9; };
+    plan = fitDay(planFor(), state.settings.dayMin || USUAL, since).map(b => ({ title: b.name, sub: meta(b), kind: PLAN_KIND[b.id] || b.id, id: b.href.split('/')[2], href: b.href, done: b.done, more: b.more, min: b.min }));
     if (cp.status === 'due') plan.unshift({ title: 'Month-3 checkpoint', sub: 'One full mock test this week. If every skill reaches NCLC 5, your goal moves up to NCLC 7', kind: 'mock', href: '#/mock', done: false });
     if (st === 2 && !state.placement) plan.unshift({ title: 'Find your starting level', sub: 'A short test, about 15 minutes', kind: 'placement', href: '#/placement', done: false });
   }
   const fresh = st === 0 && !zeroDone() && !leftHalfway(zeroLessons()[0]?.id); let met = false; try { met = !!localStorage.getItem('tcf-french-hello'); } catch { }
   if (fresh && !met) return screenHello();
-  screenHome({ plan, firstTime: st === 0 && !zeroDone(), onKnow: () => { if (!confirm('Skip the beginner course and open the full TCF plan? You can change this any time in Profile.')) return; state.path = 'some'; save(); screenToday(); } });
+  screenHome({ plan, length: LENGTHS.find(l => l[0] === (state.settings.dayMin || USUAL))?.[1] || '', firstTime: st === 0 && !zeroDone(), onKnow: () => { if (!confirm('Skip the beginner course and open the full TCF plan? You can change this any time in Profile.')) return; state.path = 'some'; save(); screenToday(); } });
 }
 // The very first time on a device: a picture, three lines, one word to hear, one button. Then the path.
 function screenHello() {
@@ -234,7 +240,7 @@ function learnSet(L, ok) {
 // #/words = today's cards · #/words/<pack> = the cards of one pack, from any level, 20 new ones at a time
 function screenWords(only) {
   const now = new Date(), mine = allWords().filter(w => w.pack === only);
-  let queue = mine.length ? [...mine.filter(w => state.cards[w.id] && new Date(state.cards[w.id].due) <= now), ...mine.filter(w => !state.cards[w.id]).slice(0, 20)] : wordQueue(); let i = 0; let shown = false;
+  let queue = mine.length ? [...mine.filter(w => state.cards[w.id] && new Date(state.cards[w.id].due) <= now), ...mine.filter(w => !state.cards[w.id]).slice(0, 20)] : wordQueue(); let i = 0; let shown = false; const seen = new Set();
   const totalKnown = Object.keys(state.cards).length;
   const draw = () => {
     if (i >= queue.length) {
@@ -244,16 +250,16 @@ function screenWords(only) {
       return;
     }
     const w = queue[i];
-    const isNew = !state.cards[w.id];
+    const isNew = !state.cards[w.id], first = isNew && !(w.zl && state.zero[w.zl]) && !seen.has(w.id); if (first) shown = true;      // a word you never met is shown first and asked a few cards later
     const pack = w.mine ? { name: 'My words' } : C.packs.find(p => p.id === w.pack);
     let rates = '';
-    if (shown) {
+    if (shown && !first) {
       const card = isNew ? createEmptyCard(new Date()) : reviveCard(state.cards[w.id]);
       const opts = [[Rating.Again, 'Again'], [Rating.Hard, 'Hard'], [Rating.Good, 'Good'], [Rating.Easy, 'Easy']];
       rates = `<div class="rate">${opts.map(([r, n]) => `<button data-rate="${r}">${n}<small>${ivl(F.next(card, new Date(), r).card)}</small></button>`).join('')}</div>`;
     }
     render('Word cards', `
-      <div class="spread small muted" style="margin-bottom:8px"><span>${i + 1} of ${queue.length}${isNew ? ', <b class="warn">new</b>' : ''}</span><span>${esc(pack?.name || '')}</span></div>
+      <div class="spread small muted" style="margin-bottom:8px"><span>${first ? '<b class="warn">New word</b>' : `${i + 1} of ${queue.length}`}</span><span>${esc(pack?.name || '')}</span></div>
       <div class="card flash center">
         ${wordCard(w, shown, queue[i + 1])}
         <div><button class="ghost" id="hear">🔊 Listen</button></div>${speedHtml()}
@@ -265,15 +271,16 @@ function screenWords(only) {
           ${w.ex ? `<div style="text-align:left;margin-top:6px"><button class="ghost" data-say="${esc(w.ex)}">🔊</button> <i lang="fr" class="tapfr">${esc(w.ex)}</i><div class="muted small">${esc(w.exEn)}</div></div>` : ''}
           <div style="text-align:left">${wordExtras(w)}</div>` : ''}
       </div>
-      ${shown ? rates : `<button class="primary wide" id="show">Show answer</button>`}<p class="small muted center keys">With a keyboard: Space shows the answer, 1 to 4 choose, P plays it.</p>
+      ${first ? `<button class="primary wide startbtn" id="got">Got it</button><p class="small muted center">A new word. In a few cards you will say what it means.</p>` : shown ? rates : `<button class="primary wide" id="show">Show answer</button>`}${first ? '' : '<p class="small muted center keys">With a keyboard: Space shows the answer, 1 to 4 choose, P plays it.</p>'}
       <p class="small muted center" style="margin-top:12px"><a href="#/wordlist">${totalKnown ? `See the ${totalKnown} words you know` : 'See all words'}</a></p>`, { back: '#/practice', tab: 'practice' });
     view.querySelectorAll('[data-say]').forEach(b => b.onclick = () => speak(b.dataset.say, { rate: state.settings.rate }));
     wireExtras(view, state.settings.rate, w);
     $('#hear').onclick = () => playWord(w, state.settings.rate);
     const s = $('#show'); if (s) view.querySelector('.face').onclick = () => s.click(); if (s) s.onclick = () => { shown = true; draw(); playWord(w, state.settings.rate); };
+    if (first) { playWord(w, state.settings.rate); $('#got').onclick = () => { seen.add(w.id); queue.splice(i, 1); queue.splice(Math.min(queue.length, i + 3), 0, w); shown = false; draw(); }; }
     // Keyboard on PC/laptop: Space = show answer, 1–4 = Again/Hard/Good/Easy, P = play.
     const key = e => { if (e.target.closest('input,textarea,select')) return;
-      if (e.code === 'Space' && $('#show')) { e.preventDefault(); $('#show').click(); }
+      if (e.code === 'Space' && $('#show,#got')) { e.preventDefault(); $('#show,#got').click(); }
       else if (/^[1-4]$/.test(e.key)) view.querySelector(`[data-rate="${e.key}"]`)?.click();
       else if (e.key === 'p') $('#hear')?.click(); };
     document.onkeydown = key; onLeave(() => { if (document.onkeydown === key) document.onkeydown = null; });
@@ -740,6 +747,8 @@ function screenSettings() {
       <p class="small muted">If you know some French, you get the full exam plan at once.</p>
       <label class="pref"><span>English help</span><select id="enh"><option value="auto">Auto (now: ${EN_LABEL[enMode()]})</option><option value="lots">Lots: English under every line</option><option value="some">Some: tap "Show English"</option><option value="none">None: French only</option></select></label>
       <p class="small muted">Auto gives you less English as your level goes up. Mock tests are always French only, like the real exam.</p>
+      <label class="pref"><span>Time for French each day</span><select id="dayMin">${LENGTHS.map(([m, n]) => `<option value="${m}">${n}</option>`).join('')}</select></label>
+      <p class="small muted">After the beginner course, the plan of each day fits this time.</p>
       <label class="pref"><span>New words per day</span><select id="npd">${[5, 8, 10, 12, 15, 20].map(r => `<option value="${r}">${r}</option>`).join('')}</select></label>
       <label class="pref"><span>Write how it sounds in</span><select id="pron"><option value="both">English and नेपाली</option><option value="ne">नेपाली only</option><option value="en">English only</option></select></label></div>
     <div class="card"><h2>Look</h2>
@@ -758,7 +767,7 @@ function screenSettings() {
       <button class="wide" id="upd" style="margin-top:8px">Check for update</button><p class="small muted">TCF French v${VERSION}. ${C.listening.length} listening, ${C.reading.length} reading practice questions, ${C.mocks.length} mock test${C.mocks.length === 1 ? '' : 's'}, ${C.words.length} words.</p></div>`, { tab: 'settings' });
   $('#pathSel').value = state.path === 'some' ? 'some' : 'zero'; $('#pathSel').onchange = e => { state.path = e.target.value; save(); toast('Your plan was updated ✓'); };
   $('#enh').value = state.settings.enHelp || 'auto'; $('#enh').onchange = e => { state.settings.enHelp = e.target.value; save(); screenSettings(); };
-  $('#theme').value = ['light', 'dark'].includes(state.settings.theme) ? state.settings.theme : 'auto'; $('#npd').value = String(state.settings.newPerDay);
+  $('#theme').value = ['light', 'dark'].includes(state.settings.theme) ? state.settings.theme : 'auto'; $('#npd').value = String(state.settings.newPerDay); $('#dayMin').value = String(state.settings.dayMin || USUAL);
   $('#pron').value = state.settings.pron || 'both'; $('#pron').onchange = e => { state.settings.pron = e.target.value; save(); };
   $('#acc').value = state.settings.accent || 'qc'; $('#acc').onchange = e => { state.settings.accent = e.target.value; setMainAccent(e.target.value); save(); screenSettings(); };
   if ($('#teach')) { $('#teach').value = state.settings.teacher || 'w'; $('#teach').onchange = e => { state.settings.teacher = e.target.value; setTeacher(e.target.value); save(); screenSettings(); }; }
@@ -767,6 +776,7 @@ function screenSettings() {
   $('#forClaude').onclick = () => copy(V2.forClaudeText());
   $('#theme').onchange = e => { state.settings.theme = e.target.value; swapLook(applyTheme); save(); };
   $('#npd').onchange = e => { state.settings.newPerDay = Number(e.target.value); save(); };
+  $('#dayMin').onchange = e => { state.settings.dayMin = Number(e.target.value); save(); };
   $('#testv').onclick = async () => { if (hasTeachers() && state.settings.teacher !== 'device') await speak('bonjour'); await speak('Bonjour, je suis la voix du Québec.', { accent: 'qc' }); await speak('Bonjour, je suis la voix de France.', { accent: 'fr' }); };
   $('#bk').onclick = exportBackup;
   $('#rs').onchange = async e => { const f = e.target.files[0]; if (!f) return; if (!confirm('Replace the progress on this device with this backup?')) return; try { await importBackup(f); toast('Restored ✓'); screenSettings(); } catch (err) { toast(err.message); } };

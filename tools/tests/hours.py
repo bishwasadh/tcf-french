@@ -9,8 +9,9 @@ with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path='/usr/bin/google-chrome'); p=page(b,state(99),ms=2); p.goto(U+'#/words'); p.wait_for_selector('#hear'); W=ids(p)
     ok('all exam words are cards',sum(w[1].startswith('exam') for w in W)==len(X['words'])); ok('no French word twice',len({w[2] for w in W})==len(W),[w for w in W if [v[2] for v in W].count(w[2])>1][:5]); ok('other cards come first','Exam words' not in p.inner_text('#view'))
     old={w[0]:DUE for w in W if not w[1].startswith('exam')}
-    q=page(b,state(99,cards=old),ms=2); q.goto(U+'#/words'); q.wait_for_selector('#hear'); ok('then the exam words','Exam words 1' in q.inner_text('#view') and X['words'][0]['fr'] in q.inner_text('#view'),q.inner_text('#view')); q.click('#show'); ok('with meaning and example',X['words'][0]['exEn'] in q.inner_text('#view')); q.wait_for_timeout(300); q.screenshot(path=S+'exam-word.png')
-    q.click('[data-rate="3"]'); ok('and the answer is saved',X['words'][0]['id'] in q.evaluate("()=>Object.keys(JSON.parse(localStorage.getItem('tcf-french-state-v1')).cards)"))
+    q=page(b,state(99,cards=old),ms=2); q.goto(U+'#/words'); q.wait_for_selector('#hear'); ok('then the exam words','Exam words 1' in q.inner_text('#view') and X['words'][0]['fr'] in q.inner_text('#view'),q.inner_text('#view')); ok('shown first, with meaning and example',X['words'][0]['exEn'] in q.inner_text('#view') and q.locator('#got').count()==1); q.wait_for_timeout(300); q.screenshot(path=S+'exam-word.png')
+    while q.locator('#got').count(): q.click('#got')
+    q.click('#show'); q.click('[data-rate="3"]'); ok('and the answer is saved',X['words'][0]['id'] in q.evaluate("()=>Object.keys(JSON.parse(localStorage.getItem('tcf-french-state-v1')).cards)"))
     z=page(b,state(8),ms=2); z.goto(U+'#/words'); z.wait_for_selector('#hear'); z.wait_for_timeout(100); ok('not during the beginner course','Exam words' not in z.inner_text('#view'))
     # The clock: counts while you use the app, stops two minutes after the last touch.
     c=page(b,state(99),ms=2); c.clock.install(); c.goto(U+'#/settings'); c.wait_for_selector('#view h2, #view h3'); c.mouse.click(5,5); c.clock.run_for(60000); a=c.evaluate(SEC); ok('one minute is counted',50<=a<=70,a)

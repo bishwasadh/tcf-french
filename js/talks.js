@@ -16,6 +16,9 @@ const SORRY = 10, MORE = 11;                             // places in t.lines (s
 const lastOf = id => roundsOf('talk').filter(r => r.id === id).pop();
 export const talksDone = () => talks().filter(t => lastOf(t.id)).length;
 export const talkCount = () => talks().length;
+export const talkToday = () => roundsOf('talk').some(r => r.date === today());
+// For the plan of the day: the next talk that was not done yet (of this level, if one is given). After all 24 the one that was done longest ago.
+export const nextTalk = lvl => { const T = talks().filter(t => !lvl || t.lvl === lvl); return T.find(t => !lastOf(t.id)) || (lvl ? null : T.slice().sort((a, b) => (lastOf(a.id).date < lastOf(b.id).date ? -1 : 1))[0] || null); };
 const PREP = 120, CLOCK = 210;                           // seconds, as in the exam: two minutes to prepare, three and a half to talk
 
 export function screenTalks(id) {

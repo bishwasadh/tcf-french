@@ -14,6 +14,7 @@ import { lessonDone, roundsOf } from './learn.js';
 import { leftHalfway } from './zero.js';
 import { trickyDone } from './tricky.js';
 import { middleLessons, middleParts } from './middle.js';
+import { inHours } from './dayplan.js';
 
 export const DAY = 3;                                     // stops that make a full day
 const KIND = { lesson: ['letters', 'Lesson, about 8 min'], words: ['cards', 'Your words, about 5 min'], build: ['pieces', 'Build sentences, 6 min'], scene: ['talk', 'A real scene, 6 min'], text: ['pen', 'Your own text, 5 min'], about: ['person', 'Your own answer, 10 min'], pairs: ['ear', 'Hear the difference, 3 min'], chart: ['sound', 'Hear a letter, tap it, 4 min'], tricky: ['loop', 'Daily drill, about 2 min'], listen: ['head', 'Listen in three steps, 5 min'], reads: ['target', 'Read like in the exam, 6 min'], grammar: ['rule', 'Grammar, 6 min'], ask: ['mic', 'Ask out loud, 4 min'] };
@@ -109,17 +110,18 @@ function stories(now, today, fresh) {
     ${M.length ? one('#/middle', ring(M.filter(l => state.zero[l.id]).length, M.length, fresh && st === 1), art('city', 'blue'), 'Everyday', st === 1) : ''}${C.v2.stories ? one('#/story', ring(C.v2.stories.chapters.filter(c => state.zero[c.id]).length, C.v2.stories.chapters.length), art('book', 'pink'), 'Stories') : ''}${one('#/tests', ring(0, 4), art('exam', 'sand'), 'The exam', st === 2)}</nav>`;
 }
 // plan = today's plan (only used after the beginner course), as [{ title, sub, icon, href, done, kind, id }].
-export function screenHome({ plan, firstTime, onKnow, notice }) {
-  const st = stage(); let cur, next, where, small, today, key;
+// A thing with more = true did not fit into the time of the day (dayplan.js); it waits under "If you have more time" and counts like any other when it is done.
+export function screenHome({ plan, length, firstTime, onKnow, notice }) {
+  const st = stage(); let cur, next, where, small, today, key, more = [], minutes = 0;
   if (st === 0) {
     const all = allStops(), n = stopsToday(all), A = ahead(all); cur = A.cur; const U = units().find(u => u.name === A.at.unit);
     where = { face: art(...U.face), name: U.name, sub: `Stop ${U.stops.findIndex(s => s.id === A.at.id && s.kind === A.at.kind) + 1} of ${U.stops.length}`, href: '#/unit/' + U.n };
     small = cur.sub || KIND[cur.kind][1]; if (cur.kind === 'lesson' && leftHalfway(cur.id)) small = 'Carry on where you stopped';
     today = [n, DAY]; next = A.next.slice(0, 6); key = all.filter(s => s.done).length;
   } else {
-    const left = plan.filter(b => !b.done); cur = left[0] || { title: 'Done for today', sub: 'Relax with the Feed', kind: 'feed', href: '#/feed' }; small = cur.sub;
-    where = { face: art(st === 1 ? 'city' : 'exam', st === 1 ? 'blue' : 'sand'), name: st === 1 ? 'First real practice' : 'The exam', sub: `${plan.length - left.length} of ${plan.length} done today`, href: st === 1 ? '#/middle' : '#/tests' };
-    today = [plan.length - left.length, plan.length]; next = [...left.slice(1), ...plan.filter(b => b.done)]; key = today[0] + '-' + Object.keys(state.zero).length;
+    const need = plan.filter(b => !b.more).length, ready = Math.min(need, plan.filter(b => b.done).length), full = ready >= need, left = full ? [] : plan.filter(b => !b.done && !b.more); cur = left[0] || { title: 'Done for today', sub: 'Relax with the Feed', kind: 'feed', href: '#/feed' }; small = cur.sub;
+    where = { face: art(st === 1 ? 'city' : 'exam', st === 1 ? 'blue' : 'sand'), name: st === 1 ? 'First real practice' : 'The exam', sub: `${ready} of ${need} done today`, href: st === 1 ? '#/middle' : '#/tests' };
+    today = [ready, need]; next = [...left.slice(1), ...plan.filter(b => b.done)]; more = plan.filter(b => !b.done && (full || b.more)); minutes = left.reduce((a, b) => a + (b.min || 0), 0); key = today[0] + '-' + Object.keys(state.zero).length;
   }
   // Was something finished since you were last here? Then the new piece of the ring is drawn.
   let was = null; try { was = localStorage.getItem('tcf-french-ring'); localStorage.setItem('tcf-french-ring', key); } catch { }
@@ -131,7 +133,7 @@ export function screenHome({ plan, firstTime, onKnow, notice }) {
       <div class="txt">${word ? `<b class="pword ${word.length > 12 ? 'long' : ''}" lang="fr">${esc(word)}</b>` : ''}<h2>${esc(cur.title)}</h2><p>${esc(small)}</p></div>
       <div class="act"><a class="btn primary" id="goNow" href="${cur.href}">${/^Carry on/.test(small) ? 'Carry on' : cur.kind === 'feed' ? 'Open the Feed' : 'Start'}</a>${word ? `<button id="hearWord" aria-label="Listen to ${esc(word)}">${icon('sound')}</button>` : ''}</div>
       ${firstTime ? '<p class="txt small"><a href="#" id="notZero">I already know some French</a></p>' : ''}${notice || ''}</article>
-    <section class="group">${full ? `<div class="daydone">${art('medal', 'sun')}<span><b>Your ${DAY} stops for today are done</b>You can stop here, or do one more.</span></div>` : ''}${next.length ? `<h3>${st ? 'Today' : 'Next'}</h3><ul class="rows">${next.map(item).join('')}</ul>` : ''}<a class="btn wide" href="#/zero">See the whole path</a></section></div>`, { tab: 'today' });
+    <section class="group">${full ? `<div class="daydone">${art('medal', 'sun')}<span><b>Your ${DAY} stops for today are done</b>You can stop here, or do one more.</span></div>` : ''}${next.length ? `<h3>${st ? `Today${minutes ? ` <span class="muted">about ${inHours(minutes)}</span>` : ''}` : 'Next'}</h3><ul class="rows">${next.map(item).join('')}</ul>` : ''}${more.length ? `<h3>If you have more time</h3><ul class="rows" id="moreTime">${more.map(item).join('')}</ul><p class="small muted">Your day is set to ${esc(length || '2 hours')}. <a href="#/settings">Change it</a></p>` : ''}<a class="btn wide" href="#/zero">See the whole path</a></section></div>`, { tab: 'today' });
   if ($('#hearWord')) $('#hearWord').onclick = () => { stop(); speak(word, { rate: .85 }); };
   if ($('#notZero')) $('#notZero').onclick = e => { e.preventDefault(); onKnow(); };
 }
