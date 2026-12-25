@@ -324,7 +324,7 @@ q: Elle habite ___ Montréal.~à~du~au
 q: Nous allons ___ Ottawa.~à~en~au
 
 ## g29 | From: de, du, des | De et les origines
-why: *De* means "from" and also "of". *Venir de* says where someone comes from. *Venir* is irregular: *je viens*, *tu viens*, *il vient*, *nous venons*, *vous venez*, *ils viennent*.
+why: *De* means "from" and also "of". With *le* it becomes *du*, with *les* it becomes *des*: *du marché*, *des États-Unis*. A city, or a country with *la*, takes only *de*: *de Vancouver*, *de France*. *Venir* is irregular: *je viens*, *tu viens*, *il vient*, *nous venons*, *vous venez*, *ils viennent*.
 t: je viens de | I come from
 t: vous venez de | you come from
 x: Je reviens du marché. | I am coming back from the market.
@@ -344,7 +344,7 @@ x: C'est près d'ici. | It's near here.
 x: Il vient d'Inde. | He comes from India.
 x: J'ai besoin d'un manteau. | I need a coat.
 q: Elle vient ___ Italie.~d'~de~du
-q: Il parle ___ école.~d'~de la~du
+q: Une bouteille ___ eau.~d'~de~du
 q: Je viens ___ Montréal.~de~du~d'
 
 @ 2 | Everyday sentences | A1
@@ -452,7 +452,7 @@ q: Je vais ___ banque.~à la~au~aux
 q: Nous sommes ___ hôtel.~à l'~au~à le
 
 ## g28 | In or to a country: en, au | En et au pour les pays
-why: Countries have a gender too. Most countries that end in e are feminine and take *en*: *en France*, *en Inde*. The others take *au*: *au Canada*, *au Népal*. Plural ones take *aux*: *aux États-Unis*. Provinces follow the same rule: *en Ontario*, *au Québec*.
+why: Countries have a gender too. Most countries that end in e are feminine and take *en*: *en France*, *en Inde*. The others take *au*: *au Canada*, *au Népal*. Plural ones take *aux*: *aux États-Unis*. If the name starts with a vowel, use *en* too: *en Iran*. Provinces follow the same rules: *en Ontario*, *en Alberta*, *au Québec*, *au Manitoba*.
 t: en France | in France
 t: au Canada | in Canada
 t: aux États-Unis | in the United States
@@ -746,7 +746,7 @@ x: Marie est née en 1990. | Marie was born in 1990.
 x: Les filles sont rentrées tard. | The girls came home late.
 q: Elles sont ___. (arriver)~arrivées~arrivé~arrivés
 q: Il est ___. (partir)~parti~parties~partie
-q: Elle est ___. (venue)~venue~venu~venus
+q: Elle est ___. (venir)~venue~venu~venus
 
 ## g37 | The past: I didn't… | La négation au passé
 why: The sandwich closes around the first piece, *avoir* or *être*. The action comes after: *je n'ai pas compris*. Learn *je n'ai pas* as one block and add the rest.
@@ -836,7 +836,7 @@ q: J'___ au Canada depuis 2024.~habite~ai habité~habitais
 
 @ 4 | Small words that replace long ones | A2
 ## g42 | It, him, her, them | Les pronoms compléments
-why: To avoid repeating a noun, French uses the same little words as "the": *le*, *la*, *les*. The surprise is the place: they go before the verb. *Je le vois* is word for word "I him see".
+why: To avoid repeating a noun, French uses the same little words as "the": *le*, *la*, *les*. The surprise is the place: they go before the verb. *Je le vois* is word for word "I him see". Before a vowel, *le* and *la* become *l'*: *je l'aime*.
 ne: The order is like Nepali: म उसलाई देख्छु, je le vois.
 t: je le vois | I see him, I see it (m.)
 t: je la vois | I see her, I see it (f.)
@@ -893,7 +893,7 @@ q: Elle habite à Toronto. Elle ___ habite.~y~la~en
 q: Nous allons à la gare. Nous ___ allons.~y~en~les
 
 ## g44 | Some of it: en | Le pronom en
-why: *En* stands for "some of it" or "of them". Use it when the noun had *du*, *de la*, *des* or a number in front. The number stays at the end: *j'en ai deux*, I have two of them.
+why: *En* stands for "some of it" or "of them". Use it when the noun had *du*, *de la*, *des* or a number in front. The number stays at the end: *j'en ai deux*, I have two of them. *En* also means "from there": *il revient de la gare*, *il en revient*.
 x: J'ai trois pommes. J'en ai trois. | I have three apples. I have three of them.
 x: Des enfants ? J'en ai deux. | Children? I have two.
 x: Du café ? Non merci, je n'en bois pas. | Coffee? No thanks, I don't drink any.
@@ -938,7 +938,7 @@ q: "Tell them"~Dites-leur~Leur dites~Dites-les
 
 @ 5 | Compare, explain, join ideas | A2
 ## g45 | Comparing: more, less, as | Les comparatifs
-why: Three words do all the comparing: *plus* (more), *moins* (less), *aussi* (as). Put *que* before the second thing. English changes big to bigger, French never does: *plus grand*.
+why: Three words do all the comparing: *plus* (more), *moins* (less), *aussi* (as). Put *que* before the second thing. English changes big to bigger, French keeps the word: *plus grand*. *Bon* is different: see the next lesson.
 ne: que is like भन्दा here.
 t: plus grand que | bigger than
 t: moins cher que | cheaper than

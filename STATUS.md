@@ -2,6 +2,12 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.45.0 (2026-12-25): faster start, mixed grammar, grammar lessons read again
+- **Faster start.** The app used to load its program first and only then the lessons (65 files). `index.html` now asks for both at the same time (`tcfEarly`; `js/content.js` picks the files up and still loads them itself if that fails), and names every file of the program, 32 were missing. The service worker looks for the exact address first. **A new js file needs a `modulepreload` line in `index.html`**; `tools/tests/fast/load.mjs` says so.
+- **Mixed grammar** (`#/drill/mix`, on top of the grammar page and in Drills): ten questions from ten lessons that are done, without saying which rule it is. What went wrong comes back first, then the oldest lessons. After each answer there is a link to the rule.
+- **All 96 grammar lessons were read a second time** (by Claude, not by a teacher). The French sentences are right, none was changed, so recorded clips stay valid. Changed explanations: `g28` said "Provinces follow the same rule: en Ontario" without the rule for vowels; `g29` asked for *du* and *des* without teaching them; `g42` now has *je l'aime*; `g44` asked for *il en revient* without teaching it; `g45`. Changed questions: `g30` ("une bouteille d'eau" instead of "il parle d'école") and `g58`, which gave its answer away.
+- Reading, step by step: French words in the explanations are bold, the English of an answer stands under it (also in Listening, step by step) and can be read on the right answer, more room between the lines you tap.
+
 ## v5.45.0 (2026-12-25): the three speaking tasks in exam order, more colour in the lists
 - **The three speaking tasks in the order of the exam.** On the Tests page, under Speaking: "Talk about yourself" (task 1), "Ask and get answers" (task 2), "Give your opinion" (task 3), then the questions, words by theme, phrases and the weekly recording. The first and the third were only in the Library before. The Library shows the same order with everything in it (`SP` in `lists()`, js/app.js).
 - **More colour in two lists.** The 24 talks and the 16 scenes each had one colour for all their small pictures. Now neighbours differ (`GROUND` in js/art.js: add a line there for a new talk or scene).

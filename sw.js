@@ -49,7 +49,7 @@ self.addEventListener('fetch', e => {
   if (url.pathname.includes('/data/hear/')) return;
   if (url.pathname.includes('/data/voice/')) { e.respondWith(voiceFile(e).catch(() => Response.error())); return; }
   e.respondWith((async () => {
-    const cache = await caches.open(CACHE); const saved = await cache.match(e.request, { ignoreSearch: true });
+    const cache = await caches.open(CACHE); const saved = await cache.match(e.request) || await cache.match(e.request, { ignoreSearch: true });      // the exact address is found faster
     if (saved && !e.request.headers.has('range')) return saved;                     // iPhones want sound files in parts: only the network can do that here
     try { const r = await fetch(e.request); if (r.status === 200) cache.put(e.request, r.clone()); return r; } catch { return saved || Response.error(); }
   })());

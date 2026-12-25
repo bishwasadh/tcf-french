@@ -10,6 +10,7 @@ import { enMode, enHtml } from './help.js';
 import { rowsHtml, wireRows } from './ladder.js';
 import { paperHtml } from './papers.js';
 import { lessonDone } from './learn.js';
+import { marked } from './grammar.js';
 import { fromZero, stage } from './path.js';
 import { finishHtml } from './road.js';
 import { icon } from './icons.js';
@@ -77,7 +78,7 @@ export function screenReadsteps(id) {
   const wireEn = on => { const b = $('#enT'), h = $('.reads'); if (!b) return; const set = v => { h.classList.toggle('noen', !v); b.textContent = v ? 'Hide English' : 'Show English'; b.setAttribute('aria-pressed', v); }; set(on); b.onclick = () => set(h.classList.contains('noen')); };
 
   const drawStart = () => {
-    render(s.title, `${top()}<div class="wpic low">${stopPicture({ kind: 'reads', id: s.id }, { foot: true })}</div><section class="lead"><h2>${esc(s.title)}</h2><p>${esc(s.tip)}</p></section>
+    render(s.title, `${top()}<div class="wpic low">${stopPicture({ kind: 'reads', id: s.id }, { foot: true })}</div><section class="lead"><h2>${esc(s.title)}</h2><p>${marked(s.tip)}</p></section>
       ${s.mix ? `<p class="muted">Five texts you have not seen here, from easy to hard. The clock only shows you the exam's speed. Nothing stops when it is over.</p><button class="primary wide startbtn" id="nx">Start</button>`
       : `<h3>Words that help</h3>${rowsHtml(s.words)}<button class="wide startbtn" id="nx">Next</button>`}`, opt);
     if (!s.mix) halt = wireRows(s.words); $('#nx').onclick = next;
@@ -91,8 +92,8 @@ export function screenReadsteps(id) {
     wireEn(mode === 'lots');
     $('#nx').onclick = () => {
       at++; if (at > 2) return next();
-      if (at === 1) { $('#pp').innerHTML = paper(it, proof(x.text, x.ev)); $('#more').innerHTML = `<p class="gne">${icon('search')}<span>${esc(x.look)}</span></p>`; $('#nx').textContent = 'And the answer?'; } else {
-        $('#more').innerHTML = `<div class="choices">${ch.map(c => `<button class="choice ${c === x.ch[0] ? 'right' : ''}" disabled><span lang="fr">${esc(c[0])}</span>${E(c[1])}</button>`).join('')}</div><p class="gne">${icon('bulb')}<span>${esc(x.why)}</span></p>`; $('#nx').textContent = 'Now you try';
+      if (at === 1) { $('#pp').innerHTML = paper(it, proof(x.text, x.ev)); $('#more').innerHTML = `<p class="gne">${icon('search')}<span>${marked(x.look)}</span></p>`; $('#nx').textContent = 'And the answer?'; } else {
+        $('#more').innerHTML = `<div class="choices">${ch.map(c => `<button class="choice ${c === x.ch[0] ? 'right' : ''}" disabled><span lang="fr">${esc(c[0])}</span>${E(c[1])}</button>`).join('')}</div><p class="gne">${icon('bulb')}<span>${marked(x.why)}</span></p>`; $('#nx').textContent = 'Now you try';
       }
       $('#more').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     };
@@ -104,7 +105,7 @@ export function screenReadsteps(id) {
     const P = pieces(it.text), from = it.text.indexOf(it.ev), to = from + it.ev.length, hit = n => P[n][0] < to && P[n][1] > from, all = SECS[it.lvl] || 90, nr = i - (s.mix ? 0 : 1);
     let at = 0, taps = P.map(([a, b], n) => { const h = `${esc(it.text.slice(at, a))}<span class="seg" role="button" tabindex="0" data-g="${n}">${esc(it.text.slice(a, b))}</span>`; at = b; return h; }).join('') + esc(it.text.slice(at));
     let done = false, tries = 0; const t0 = Date.now();
-    render(s.title, `${top()}${s.mix ? '' : rungs(k)}<div class="reads noen">${k === 2 ? `<div class="rclock" role="timer"><b>${fmtTime(all)}</b><span class="bar"><i></i></span></div><p class="muted" id="say">${s.mix ? `Text ${nr} of ${S.length - 1}. ` : ''}Take about ${all < 60 ? `${all} seconds` : all === 60 ? 'a minute' : all === 90 ? 'a minute and a half' : 'two minutes'} for this one.</p>` : `<p class="muted" id="say">${TEXT[k]}</p>`}
+    render(s.title, `${top()}${s.mix ? '' : rungs(k)}<div class="reads noen">${k === 2 ? `<div class="rclock" role="timer"><b>${fmtTime(all)}</b><span class="rbar"><i></i></span></div><p class="muted" id="say">${s.mix ? `Text ${nr} of ${S.length - 1}. ` : ''}Take about ${all < 60 ? `${all} seconds` : all === 60 ? 'a minute' : all === 90 ? 'a minute and a half' : 'two minutes'} for this one.</p>` : `<p class="muted" id="say">${TEXT[k]}</p>`}
       <h2 class="zq ladq" lang="fr">${esc(it.q)}${E(it.en?.q)}</h2><div id="pp">${k ? paper(it, esc(it.text)) : paper(it, taps).replace('class="text tapfr"', 'class="text taplines"')}</div>
       <div class="choices" ${k ? '' : 'hidden'}>${it.ch.map((x, j) => `<button class="choice" data-c="${j}"><span lang="fr">${esc(x)}</span>${E(it.en?.ch?.[j])}</button>`).join('')}</div>
       ${mode === 'none' ? '' : `<p class="center" id="enP" ${k === 2 ? 'hidden' : ''}>${enBtn}</p>`}</div>`, opt);

@@ -9,15 +9,15 @@ let p = await boot({ st: state(41) });
 const { $, $$ } = p;
 
 // 1. All five rounds: every question can be answered, says right or wrong, and the last page counts right
-for (const kind of ['gender', 'verbs', 'verbs/present', 'numbers', 'sounds', 'linking']) {
+for (const kind of ['mix', 'gender', 'verbs', 'verbs/present', 'numbers', 'sounds', 'linking']) {
   await p.go('#/drill/' + kind); let right = 0, n = 0; const b = [];
   for (; n < 12 && $('.zbar'); n++) {
-    if (!flat($('h2.zq')?.textContent)) b.push('no task'); if (!$('.host svg,.wpic svg,.vmsg')) b.push('no picture'); if (!$('#hear')) b.push('no sound');
+    if (!flat($('h2.zq')?.textContent)) b.push('no task'); if (!$('.host svg,.wpic svg,.vmsg')) b.push('no picture'); if (!$('#hear') && kind !== 'mix') b.push('no sound');
     if ($('#ans')) { $('#ans').value = n ? 'zzz' : ''; p.click('#check'); if (!n) { if ($('#next')) b.push('an empty answer counted'); $('#ans').value = 'zzz'; p.click('#check'); } }
     else p.click('[data-ch]');
     if ($('.goodnote.dans')) right++; else if (!$('.note.dans')) b.push('no answer shown');
     if ($('#ans') ? !$('#ans').disabled : $$('.choice.right').length !== 1) b.push('the right one is not shown');
-    if (kind === 'linking' && /Fill/.test($('h2.zq').textContent) && ($('.says').textContent.includes('__') || flat($('.says .filled').textContent) !== flat($('.choice.right span').textContent))) b.push('the gap is not filled');
+    if ((kind === 'linking' || kind === 'mix') && /Fill/.test($('h2.zq').textContent) && ($('.says').textContent.includes('__') || flat($('.says .filled').textContent) !== flat($('.choice.right span').textContent))) b.push('the gap is not filled');
     p.click('#next'); await p.wait(2);
   }
   ok(!b.length && n === 10 && $('.fin .finring') && $('#again'), kind + ', ten questions', [...new Set(b)].join(', ') + ' n=' + n);
@@ -25,6 +25,11 @@ for (const kind of ['gender', 'verbs', 'verbs/present', 'numbers', 'sounds', 'li
   p.click('#again'); ok($('.zbar') && $('h2.zq'), kind + ', another round starts');
 }
 ok(p.store().drills.gender.n === 10, 'answers are saved');
+{ // Mixed grammar: also for somebody who has done no lesson yet; what went wrong comes back first, with the way to its lesson
+  const q = await boot({ st: state(41) }), said = () => flat(q.$('.says')?.textContent); await q.go('#/drill/mix'); const miss = [];
+  for (let n = 0; n < 10; n++) { const s = said(); q.click('[data-ch]'); if (q.$('.note.dans')) miss.push(s); if (!q.$('.dans a[href^="#/lesson/g"]')) miss.push('no lesson'); q.click('#next'); }
+  q.click('#again'); const again = []; for (let n = 0; n < 10; n++) { again.push(said()); q.click('[data-ch]'); q.click('#next'); } ok(miss.length && miss.every(s => again.includes(s)), 'mixed grammar: what was wrong comes back in the next round', [miss, again]); q.close();
+}
 
 // 2. A word page: picture, meaning, sentences, its lessons with their pictures
 await p.go('#/word/pain'); await p.until('.wordcard', 6000, 'the word page');

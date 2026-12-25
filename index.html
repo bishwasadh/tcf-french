@@ -13,6 +13,13 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="preload" as="font" type="font/woff2" href="fonts/figtree-latin-wght-normal.woff2" crossorigin>
+<script>
+// The lessons start to load now, side by side with the program (js/content.js picks them up). If this fails, js/content.js loads them itself.
+(function () {
+  var M = window.tcfEarly = {}, get = function (u) { return M[u] = M[u] || fetch(u, { priority: 'low' }).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }, quiet = function () { };
+  get('data/manifest.json').then(function (m) { [m.words, m.placement, m.speaking, m.writing].concat(m.listening, m.reading, m.mocks, Object.keys(m.v2 || {}).map(function (k) { return m.v2[k]; })).forEach(function (u) { get(u).catch(quiet); }); }).catch(quiet);
+})();
+</script>
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="look.css">
 <link rel="stylesheet" href="charts.css">
@@ -49,6 +56,38 @@
 <link rel="modulepreload" href="js/search.js">
 <link rel="modulepreload" href="js/charts.js">
 <link rel="modulepreload" href="vendor/ts-fsrs.js">
+<link rel="modulepreload" href="js/grammar.js">
+<link rel="modulepreload" href="firebase-config.js">
+<link rel="modulepreload" href="js/art-more.js">
+<link rel="modulepreload" href="js/art-talk.js">
+<link rel="modulepreload" href="js/feedback.js">
+<link rel="modulepreload" href="js/marking.js">
+<link rel="modulepreload" href="js/sounds-like.js">
+<link rel="modulepreload" href="js/hear.js">
+<link rel="modulepreload" href="js/middle.js">
+<link rel="modulepreload" href="js/host.js">
+<link rel="modulepreload" href="js/tricky.js">
+<link rel="modulepreload" href="js/hours.js">
+<link rel="modulepreload" href="js/themes.js">
+<link rel="modulepreload" href="js/ladder.js">
+<link rel="modulepreload" href="js/onair.js">
+<link rel="modulepreload" href="js/cast.js">
+<link rel="modulepreload" href="js/talks.js">
+<link rel="modulepreload" href="js/asked.js">
+<link rel="modulepreload" href="js/stories.js">
+<link rel="modulepreload" href="js/owl.js">
+<link rel="modulepreload" href="js/mock.js">
+<link rel="modulepreload" href="js/exam.js">
+<link rel="modulepreload" href="js/ask.js">
+<link rel="modulepreload" href="js/readsteps.js">
+<link rel="modulepreload" href="js/papers.js">
+<link rel="modulepreload" href="js/long.js">
+<link rel="modulepreload" href="js/sets.js">
+<link rel="modulepreload" href="js/write.js">
+<link rel="modulepreload" href="js/recordings.js">
+<link rel="modulepreload" href="js/about.js">
+<link rel="modulepreload" href="js/aloud.js">
+<link rel="modulepreload" href="js/opinion.js">
 </head>
 <body>
 <header class="top">
