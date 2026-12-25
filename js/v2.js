@@ -5,7 +5,7 @@ import { state, save, today, addDays, daysBetween, dayRec, bump } from './store.
 import { C } from './content.js';
 import { speak, stop, isStandalone, isIOS, safariUrl } from './speech.js';
 import { nclc, nclcLabel, TARGET } from './scoring.js';
-import { $, esc, render, toast, copy, onLeave, fmtTime, pick, shuffle, block } from './ui.js';
+import { $, esc, render, toast, copy, onLeave, fmtTime, niceDay, pick, shuffle, block } from './ui.js';
 import * as REC from './recorder.js';
 import { recordBox } from './recbox.js';
 import { pronHtml, wordByWord, wireWords, speakPanel, speedHtml } from './say.js';
@@ -28,7 +28,7 @@ export function latest(skill) {
   // Newer than the last mock: the rough levels of the last texts or spoken answers that the app checked (js/feedback.js).
   const since = ms.length ? ms[0][skill + 'Date'] || ms[0].date : '', mine = (skill === 'writing' ? state.writings.filter(w => w.mark && w.date > since).map(w => w.mark) : skill === 'speaking' ? roundsOf('speak').filter(r => r.date > since).map(r => r.r) : []).slice(-3);
   if (mine.length > 1) return { score: Math.round(mine.reduce((a, b) => a + b, 0) / mine.length), src: skill === 'writing' ? `rough, from the last ${mine.length} texts the app checked` : `rough, from how smoothly you talked in ${mine.length} answers` };
-  if (ms.length) return { score: ms[0][skill], src: `mock, ${ms[0][skill + 'Date'] || ms[0].date}${ms[0][skill + 'By'] === 'app' ? ', rough level from the app' : ''}` };
+  if (ms.length) return { score: ms[0][skill], src: `mock test, ${niceDay(ms[0][skill + 'Date'] || ms[0].date)}${ms[0][skill + 'By'] === 'app' ? ', rough level from the app' : ''}` };
   if (state.placement) return { score: state.placement[skill], src: 'placement estimate' };
   return null;
 }
@@ -259,9 +259,9 @@ export async function screenRecord() {
         `<button class="recbtn" id="rec"><span class="dot"></span>Record ${mine.length ? 'again' : 'this week'}</button>`}
         ${err ? `<div class="note">${esc(err)}${isIOS && isStandalone ? ` <a href="${esc(safariUrl())}">Open in Safari</a> to use the mic there.` : ''}</div>` : ''}</div>
       ${recs.length ? speedHtml({ voice: false }) : ''}${recs.length >= 2 ? `<div class="card"><b>Then and now</b>${weeksApart >= 8 ? ' <span class="chip">month 1 vs month 3</span>' : ` <span class="small muted">(after 3 months this compares month 1 with month 3)</span>`}
-        <div class="small muted" style="margin-top:6px">First: ${esc(first.date)}, ${fmtTime(first.secs)}</div><audio controls preload="none" src="${url(first)}"></audio>
-        <div class="small muted">Latest: ${esc(last.date)}, ${fmtTime(last.secs)}</div><audio controls preload="none" src="${url(last)}"></audio></div>` : ''}
-      ${recs.length ? `<div class="card"><b>All recordings (${recs.length})</b><ul class="list">${recs.slice().reverse().map(r => `<li><div class="spread small"><span>${esc(r.date)}, ${fmtTime(r.secs)}</span><button class="ghost" data-del="${esc(r.id)}" aria-label="Delete">🗑</button></div><div class="small muted" lang="fr">${esc(r.prompt)}</div><audio controls preload="none" src="${url(r)}"></audio></li>`).join('')}</ul></div>` : ''}
+        <div class="small muted" style="margin-top:6px">First: ${niceDay(first.date)}, ${fmtTime(first.secs)}</div><audio controls preload="none" src="${url(first)}"></audio>
+        <div class="small muted">Latest: ${niceDay(last.date)}, ${fmtTime(last.secs)}</div><audio controls preload="none" src="${url(last)}"></audio></div>` : ''}
+      ${recs.length ? `<div class="card"><b>All recordings (${recs.length})</b><ul class="list">${recs.slice().reverse().map(r => `<li><div class="spread small"><span>${niceDay(r.date)}, ${fmtTime(r.secs)}</span><button class="ghost" data-del="${esc(r.id)}" aria-label="Delete">🗑</button></div><div class="small muted" lang="fr">${esc(r.prompt)}</div><audio controls preload="none" src="${url(r)}"></audio></li>`).join('')}</ul></div>` : ''}
       <p class="small muted">🔒 Recordings stay on this device only. They are not synced to your other devices and are not in backups.</p>`, { back: '#/practice', tab: 'practice' });
     wireTabs();
     const rb = $('#rec'); if (rb) rb.onclick = async () => {

@@ -2,12 +2,21 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.46.1 (2026-12-25): three small look repairs
-- **Feed on a computer:** the speed slider stands beside the menu now, under "Hands-free", not half behind it (look.css). On a tablet it lines up with the button too.
+## v5.47.1 (2026-12-25): small look repairs: the answer bar, the calculator
 - **Listening and reading questions:** one sign in the answer bar. The text had its own cross or check next to the round one that look.css draws. New rule, tested in `pictures.mjs`: no ✓ or ✗ in the words of an answer bar.
-- **Reading, step by step, lesson 7:** the sum on the calculator fits its screen.
+- **Reading, step by step, lesson 7:** the sum on the calculator fits its screen (same test).
+- The speed slider of the Feed lines up with "Hands-free" on a tablet too.
+
+## v5.47.0 (2026-12-25): keys on a computer, and repairs at computer size
+- **Keys on a computer** (`js/keys.js`, test `keys.mjs`): 1 to 4 (or A to D) picks an answer, Enter checks or goes on, P plays the sound, the left arrow goes back one step, / opens the search. Each answer shows its number, but only where there is a mouse. Profile lists the keys. While you type, on the word cards and in the Feed (both have their own keys) and with Ctrl nothing happens; in a mock test the numbers choose and nothing else works. **A new question page gets the keys by itself** when its answers are `.choices > .choice` and its main button is `.navrow .primary`, `.fbar .primary` or `.startbtn`.
+- **Looked at every kind of page at 1440 x 900.** Repaired: the speed slider of the Feed stood behind the menu; the progress line of a lesson was wider than the lesson; wide, low pictures cut the drawing (`.airy` in js/art.js: the plain backdrop is now bigger than its frame, so the whole drawing fits); thin lines at the lower corners of pictures; the yellow box of the letter chart had no round corners; the button on the yellow "Next lesson" card touched its heading.
+- Dates are written as "December 22", not "2026-12-22" (`niceDay` in js/ui.js), and an open mock test says until which day it stays open.
+- **Ask and get answers:** "Il y a combien d'enfants ?" got the price as its answer. "Combien de ..." now never counts for a price, a rent or a pay, in all 24 talks (`COUNTS` in js/asked.js and in tools/build_talks.py); "C'est combien ?" still does.
+- Two sentences were wrong and are repaired: "Je marche même si c'est loin." (it said "même si il") and "on ne peut pas poser de questions à un livre" (it said "des"). Neither had a recorded clip yet.
+- No lesson, page or saved progress was changed.
 
 ## v5.46.0 (2026-12-25): faster start, mixed grammar, grammar lessons read again
+- The same as "faster start" under 5.45.0 below. Two releases had taken the number 5.45.0 within three minutes, so this one was published again with its own number; otherwise phones that already had 5.45.0 would have kept the old files.
 
 ## v5.45.1 (2026-12-25): small spacing repairs
 - A little more room above "Listening and reading" on the Tests page, and less of a gap above "Words that help" in the step by step lessons. Only look.css.

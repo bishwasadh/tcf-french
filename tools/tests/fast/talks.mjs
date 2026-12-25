@@ -26,6 +26,12 @@ const SAID = {
 };
 let n = 0; const wrong = [];
 for (const [id, L] of Object.entries(SAID)) { const t = T.find(x => x.id === id), all = new Set([0, 1, 2, 3, 4, 5]); for (const [s, k] of L) { n++; const m = match(t, s, all); if (m !== k) wrong.push(`${id} "${s}" gives ${m < 0 ? 'nothing' : t.goals[m].want}`); } }
+// "Combien de ..." counts something. It must never bring the price, in any talk, and "combien" alone still must
+const MONEY = /^(prix|coute|tarif|loyer|salaire)$/, all = new Set([0, 1, 2, 3, 4, 5]), dear = [];
+for (const t of T) { const g = t.goals.findIndex(g => g.keys.some(a => MONEY.test(a[0]))); if (g < 0) continue;
+  for (const s of ['Il y a combien d\'enfants ?', 'Il y a combien de personnes ?', 'Combien de temps est-ce que ça prend ?', 'Vous avez combien de chambres ?', 'C\'est combien de jours ?', 'Combien d\'heures par jour ?', 'Combien de choses ?']) { const m = match(t, s, all); if (m === g && !/heure|jour/.test(String(t.goals[g].keys.filter(a => !a.includes('combien'))))) dear.push(`${t.id} "${s}"`); } }
+ok(!dear.length, '"combien de" is never the price', dear.join(' | '));
+for (const [id, s, k] of [['r24', 'Il y a combien d\'enfants ?', 4], ['r07', 'Il y a combien d\'enfants ?', 5], ['r14', 'Il y a combien de personnes ?', 1], ['r03', 'Combien de personnes ?', T.find(t => t.id === 'r03').goals.findIndex(g => /students/.test(g.want))], ['r16', 'Vous demandez combien de l\'heure ?', T.find(t => t.id === 'r16').goals.findIndex(g => /asks/.test(g.want))], ['r24', 'C\'est combien ?', 2], ['r24', 'Ça fait combien de dollars ?', 2], ['r14', 'C\'est combien par mois ?', 0]]) { n++; const m = match(T.find(t => t.id === id), s, all); if (m !== k) wrong.push(`${id} "${s}" gives ${m}`); }
 ok(!wrong.length, `${n} questions as a learner would type them`, wrong.join(' | '));
 ok(waysIn(['Où est-ce que tu habites ?', 'C\'est combien ?', 'Qu’est-ce que tu fais ?', 'un café ou un thé ?']).join() === 'combien,où,qu\'est-ce que,est-ce que' && !waysIn(['un café ou un thé ?']).length, 'the ways to ask are counted', waysIn(['Où est-ce que tu habites ?', 'C\'est combien ?', 'Qu’est-ce que tu fais ?']).join());
 
