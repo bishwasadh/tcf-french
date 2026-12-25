@@ -18,5 +18,5 @@ export function press(e) {
   return null;
 }
 export function initKeys() { document.addEventListener('keydown', e => { const b = press(e); if (b) { e.preventDefault(); b.click(); } }); }
-export const keysHelp = () => `<div class="card kbds"><h2>Keys on a computer</h2><ul class="rows">${[['1', '4', 'pick an answer'], ['Enter', '', 'go on'], ['P', '', 'play the sound'], ['←', '', 'go back one step'], ['/', '', 'search']]
-  .map(([a, b, t]) => `<li class="kbdrow"><span><kbd>${a}</kbd>${b ? ` to <kbd>${b}</kbd>` : ''}</span><span>${t}</span></li>`).join('')}</ul></div>`;
+export const keysHelp = () => `<ul class="rows">${[['1', '4', 'pick an answer'], ['Enter', '', 'go on'], ['P', '', 'play the sound'], ['←', '', 'go back one step'], ['/', '', 'search']]
+  .map(([a, b, t]) => `<li class="kbdrow"><span><kbd>${a}</kbd>${b ? ` to <kbd>${b}</kbd>` : ''}</span><span>${t}</span></li>`).join('')}</ul>`;

@@ -111,11 +111,12 @@ export function screenZeroLesson(id) {
     });
   };
   const drawTip = p => {
-    const from = S.findIndex(s => s.t === 'tip'), all = S.filter(s => s.t === 'tip').length;
-    render(l.title, `${top()}<div class="wpic low">${stopPicture(here, { foot: true })}</div><section class="guess onetip"><p class="small muted">${all > 1 ? `Tip ${i - from + 1} of ${all}` : 'One tip'}</p><p class="say ${p.length > 170 ? 'long' : ''}">${esc(p)}</p>${no === 1 && !mid && i === from && matchMedia('(pointer:coarse)').matches ? '<p class="small muted">No sound? Turn off silent mode and turn the volume up.</p>' : ''}</section>
+    const from = S.findIndex(s => s.t === 'tip'), all = S.filter(s => s.t === 'tip').length, H = (l.hear?.[l.intro.indexOf(p)] || []).filter(([f]) => tts() || hasClip(f));      // the French words of the tip, to tap and hear
+    render(l.title, `${top()}<div class="wpic low">${stopPicture(here, { foot: true })}</div><section class="guess onetip"><p class="small muted">${all > 1 ? `Tip ${i - from + 1} of ${all}` : 'One tip'}</p><p class="say ${p.length > 170 ? 'long' : ''}">${esc(p)}</p>${no === 1 && !mid && i === from && matchMedia('(pointer:coarse)').matches ? '<p class="small muted">No sound? Turn off silent mode and turn the volume up.</p>' : ''}
+      ${H.map(([f, e], k) => `<button class="exword" data-tw="${k}">🔊 <span><b lang="fr">${esc(f)}</b> = ${esc(e)}${pronHtml(f)}</span></button>`).join('')}${H.length ? speedHtml() : ''}</section>
       ${i === from && !tts() ? `<div class="note">This device has no French voice, so you'll hear a backup voice from France. For a Canadian one: ${esc(VOICE_HELP)}</div>` : ''}
       <button class="primary wide startbtn" id="nx">Next</button>`, opt);
-    $('#nx').onclick = next;
+    $('#nx').onclick = next; view().querySelectorAll('[data-tw]').forEach(b => b.onclick = () => { stop(); speak(H[+b.dataset.tw][0], { rate: Math.min(state.settings.rate, .85) }); });
   };
   const bar = (ok, msg, body, said = true, pic = '') => {      // said: the answer is also spoken
     const el = document.createElement('div'); el.className = 'fbar ' + (ok ? 'good' : 'badf'); el.setAttribute('role', 'status');
