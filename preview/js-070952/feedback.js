@@ -7,7 +7,7 @@ import { $, esc, toast } from './ui.js';
 import { markText, changes, goodThings, linksIn, syllables, textWords, LV } from './marking.js';
 import { compare, wordsOf, setHeardWords, hasHeardWords } from './sounds-like.js';
 import { barSpeed } from './say.js';
-import { canHear, hearReady, getHear, dropHear, hear, HEAR_MB } from './hear.js';
+import { canHear, hearReady, hearLoading, getHear, dropHear, hear, HEAR_MB } from './hear.js';
 
 const need = async () => { if (!hasHeardWords()) try { setHeardWords(await (await fetch('data/v2/heard.json')).json()); } catch { } };
 const lessonLink = id => { const g = id && C.v2.grammar?.lessons?.find(l => l.id === id); return g ? `<a class="fb-more" href="#/lesson/${id}">Lesson: <span lang="fr">${esc(g.title)}</span></a>` : ''; };
@@ -80,6 +80,7 @@ async function getReady(box, then, again) {
     try { await getHear(p => { bar.firstChild.style.width = Math.round(p * 100) + '%'; st.textContent = `Loading, ${Math.round(p * 100)}%. Keep the app open.`; }); if (box.isConnected) then(); else again?.(); }
     catch { busy = false; b.disabled = false; b.textContent = 'Go on loading'; st.textContent = navigator.onLine ? 'The download stopped. Tap to go on where it stopped.' : 'You are offline. Connect, then tap to go on.'; }
   };
+  if (hearLoading()) b.onclick();
 }
 const listenTo = async (box, blob) => {
   box.innerHTML = '<div class="fb-bar"><i></i></div><p class="fb-wait" role="status">Listening to your recording…</p>'; const i = box.querySelector('.fb-bar i');
