@@ -1,5 +1,15 @@
 # TCF French — status (Dec 21, 2026)
 
+## v5.11.0 (2026-12-25): the app moves
+Asked for by the owner with a video about animation tools (GSAP, Lenis, React Bits). None of them is used: the browser does the same without a download, and stays smooth on a phone.
+- The road can be dragged (`ride()` in `js/road.js`): `pos` is the stop in front of you, with decimals. `place()` puts stops, trees and labels along the curve. A finished stop starts a ride to the next one, and sparks fly to the new windows. The round arrow brings you back to your stop.
+- `js/motion.js`: `turnPage()` slides between screens with view transitions (iPhone 18 and newer; older ones slide only the new screen). `diveInto()` opens a stop from its button. Also: lessons arrive piece by piece, new words rise letter by letter, right answers throw sparks, "5 in a row". The chime climbs with each right answer in a row.
+- `js/wave.js`: the wave behind the listen button follows the players by itself. It shows that sound is playing; it does not measure it.
+- `js/owl.js`: `owlHtml()`, a snowy owl for a passed test only: short test from 70%, mock test when all four skills reach the goal.
+- Vibration works on Android only. Safari on iPhone has no way for it.
+- Phones set to "reduce motion" get no movement: always ask `calm()`.
+- Tests: `tools/tests/road.py`. The other tests switch the page changes off, because they start one frame later (`turn=True` in `page()` switches them on).
+
 ## v5.10.0 (2026-12-25): the mock test feels like the real one
 All of it is in `js/mock.js` and `mock.css` (moved out of `js/app.js`). Owner asked for: strict clocks, result as NCLC, review that plays missed clips, timed writing and speaking, and three moving parts (score counts up, gauge fills, timer ring shrinks).
 - Listening runs by itself: recording once, then the question, then 30 seconds to answer (our number, the exam's exact pace is not published). After the app was closed it waits for one tap, because phones block sound without a tap. The clock never waits.
