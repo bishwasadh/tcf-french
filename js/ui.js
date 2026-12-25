@@ -30,6 +30,7 @@ export function render(title, html, { back = null, tab = null } = {}) {
   document.body.classList.toggle('focus', focus); document.body.classList.toggle('sub', !!back); document.body.dataset.page = main ? now.slice(2) : back ? '' : tab || '';
   const subs = $('#subs'); if (subs) subs.hidden = !(main && ROOTS[now] === 'today');
   const pic = back && !focus && /^\s*<section class="lead">/.test(html) && pageCover(now); $('#view').innerHTML = pic ? `<div class="unitcover list">${pic}</div>${html}` : html;
+  const zb = $('#view .zbar'), steps = +zb?.getAttribute('aria-valuemax'); if (steps > 1 && steps < 25) zb.style.setProperty('--n', steps);      // the bar on top has one piece for each step
   const lit = main || ROOTS[root] || (EXAM.test(now) ? 'tests' : tab === 'settings' ? 'settings' : 'today');
   document.querySelectorAll('.tabs a').forEach(a => { const on = a.dataset.tab === lit; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   subs?.querySelectorAll('a').forEach(a => { const on = a.getAttribute('href') === now; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });

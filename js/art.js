@@ -3,6 +3,7 @@
 // Colours that change between day and night are variables (--a-...) from look.css. The rest stay the same, like a photo.
 import { more, MORE_WORDS } from './art-more.js';
 import { forTalk, TALK_WORDS } from './art-talk.js';
+import { forCards, CARD_WORDS } from './art-cards.js';
 const K = { red: '#ef5b3c', deep: '#c23f25', yel: '#ffc93d', gold: '#e8a013', teal: '#0f8289', teald: '#0b5a60', mint: '#8edbe0', pale: '#d8f1f2', navy: '#173b52', leaf: '#54ad6b', leafd: '#2f7f49', pink: '#f6a3b8', rose: '#e0607a', cream: '#fff2d8', wood: '#c58350', woodd: '#8d5632', white: '#fff', ink: '#16262e', grey: '#a9bac2', blue: '#3f8fd8',
   sky: 'var(--a-sky)', sun: 'var(--a-sun)', hill: 'var(--a-hill)', far: 'var(--a-far)', roof: 'var(--a-roof)', tree: 'var(--a-tree)', snow: 'var(--a-snow)', lit: 'var(--a-lit)' };
 const p = (f, d) => `<path fill="${f}" d="${d}"/>`, c = (f, x, y, r) => `<circle fill="${f}" cx="${x}" cy="${y}" r="${r}"/>`, e = (f, x, y, a, b) => `<ellipse fill="${f}" cx="${x}" cy="${y}" rx="${a}" ry="${b}"/>`;
@@ -139,6 +140,7 @@ Object.assign(O, {
   shower: () => l(K.grey, 6, 'M-32 42v-66q0-16 16-16h20') + p(K.grey, 'M-12-28q0-14 18-14t18 14z') + l(K.blue, 4.5, 'M-8-18v11M6-18v11M20-18v11M-14 2v11M0 2v11M14 2v11M28 2v11M-6 22v11M8 22v11M22 22v11'),
 });
 for (const [n, f] of Object.entries(forTalk({ K, p, c, e, r, l, at, T, O, who }))) O[n] ||= f;      // words by theme, long texts, long recordings
+for (const [n, f] of Object.entries(forCards({ K, p, c, e, r, l, at, T, O, who }))) O[n] ||= f;      // the everyday words, the word cards, the words of the exam
 export const object = (n, o) => (O[n] || O.bubble)(o);
 
 // ---------- Backdrops, 400 x 300. The ground is about y = 236 ----------
@@ -167,7 +169,7 @@ export function picture([bg, ...items], { foot = false, cls = '' } = {}) {
   const low = name !== 'flat' && items.some(x => TALL.test(x[0])), up = foot && name === 'flat' ? 18 : 0;      // over a bank of snow, things stand a little higher
   return `<svg class="art ${cls}${name === 'flat' ? ' airy' : ''}" viewBox="0 ${up} 400 300" preserveAspectRatio="xMidY${low ? 'Max' : 'Mid'} slice" aria-hidden="true">${B[name]({ c: TINT[opt] })}${pop}</svg>${foot ? bank : ''}`;
 }
-const TALL = /^(p\d|me|sad|bored|two|men|women|group|family|olds|cook|nurse|teacher|driver|worker|seller|student|studentm|doctor|tired|phoner|eater|ill|headache|dunno|toobig|bigs)$/;      // people are taller than things
+const TALL = /^(p\d|me|sad|bored|two|men|women|group|family|olds|cook|nurse|teacher|driver|worker|seller|student|studentm|doctor|tired|phoner|eater|ill|headache|dunno|toobig|bigs|boss|bald|thief|throat)$/;      // people are taller than things
 // A face for the listening pictures. The open mouth is drawn on top and only shows while this person speaks.
 export const talker = n => `<svg class="art mini" viewBox="0 0 100 100" aria-hidden="true">${at(50, 63, .64, object(n) + `<g class="mouth">${p('#7d2418', 'M-8-22h16q-1 11-8 11t-8-11z') + p(K.white, 'M-6-22h12v3H-6z')}</g>`)}</svg>`;
 // A small square picture for lists and circles: one object on one colour.
@@ -275,7 +277,7 @@ for (const [w, f, t] of [['blanc / blanche', '#fff', 'teal'], ['noir / noire', '
 'lundi mardi mercredi jeudi vendredi samedi dimanche'.split(' ').forEach((d, i) => { M[d] = ['cal', TINTS[i % 5], { t: d.slice(0, 3).toUpperCase() }]; }); 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split(' ').forEach((m, i) => { M[m] = ['cal', ['blue', 'blue', 'leaf', 'leaf', 'pink', 'sun', 'sun', 'sun', 'red', 'red', 'sand', 'blue'][i], { t: MON[i] }]; }); add(['cal', 'pink', { t: '1 MAI' }], 'le premier mai|je suis né en mai'); add(['cal', 'teal'], 'quand ?|quel jour ?|un rendez-vous|aujourd\'hui');
 for (const [w, h, m] of [['quelle heure est-il ?', 10, 10], ['il est une heure', 1, 0], ['il est huit heures', 8, 0], ['huit heures et demie', 8, 30], ['neuf heures et quart', 9, 15], ['midi', 12, 0], ['quinze heures', 15, 0], ['dix-neuf heures trente', 19, 30]]) M[w] = ['clock', h > 12 ? 'navy' : 'sun', { h, m }];
 M.quatre = ['num', 'sun', { n: '4' }];
-for (const line of (TALK_WORDS + '\n' + MORE_WORDS).split('\n')) { const [k, ...W] = line.split('|'), [o, t] = k.split(' '); W.forEach(w => { M[w] ||= [o, t]; }); }
+for (const line of (TALK_WORDS + '\n' + MORE_WORDS + '\n' + CARD_WORDS).split('\n')) { const [k, ...W] = line.split('|'), [o, t] = k.split(' '), [n, x] = o.split(':'); W.forEach(w => { M[w] ||= x ? [n, t, { n: x }] : [n, t]; }); }
 // Nouns alone, for the dictionary and "le or la?": 'object tint|noun|noun'. Only things that a picture shows without doubt.
 const NOUN = {}; for (const line of `desk sun|emploi
 money sand|salaire|paie|caution
@@ -393,10 +395,12 @@ cake teal|gâteau
 fire navy|feu`.split('\n')) { const [k, ...W] = line.split('|'); W.forEach(w => { NOUN[w] ||= k.split(' '); }); }
 // "la voiture" and "voiture" find the picture of "une voiture". le livre and la livre stay apart: g = m or f.
 const noun = (w, g) => (g !== 'f' && (M['un ' + w] || M['le ' + w] || M['du ' + w])) || (g !== 'm' && (M['une ' + w] || M['la ' + w] || M['de la ' + w])) || M["l'" + w] || M['des ' + w] || M['les ' + w] || NOUN[w] || M[w] || null;
-const TWO = { 'pêche': /peach/i, carte: /menu|card/i };      // the same word with another meaning: no picture
+const TWO = { 'pêche': /^(a )?peach/i, carte: /^(?!.*map).*(menu|card)/i, 'entrée': /entr(y|ance)/i, voler: /fly/i, partie: /game/i, glace: /cream/i };      // the same word with another meaning: no picture
+// A word as the cards write it, without its extras: "l'épicerie (f.)", "parler — je parle", "le voisin / la voisine", "avoir mal à…".
+const bare = s => s.replace(/\s*\([^)]*\)/g, '').split(/ — | \/ /)[0].replace(/^le\/la /, 'le ').replace(/…$/, '').trim();
 // it = { fr, en, g? }: the picture of its meaning, or null. g (m, f or mf) = fr is a noun alone, without its small word. A number shows its digits, a letter shows itself.
 export function wordArt(it) {
-  const fr = (it.fr || '').replace(/’/g, "'").trim(), two = TWO[fr.replace(/^(la|une) /, '')]; if (two?.test(it.en || '')) return null; if (M[fr]) return M[fr];
+  const raw = (it.fr || '').replace(/’/g, "'").trim(), fr = bare(raw), two = TWO[fr.replace(/^(la|une) |^l'/, '')]; if (two?.test(it.en || '')) return null; if (M[raw] || M[fr]) return M[raw] || M[fr];
   const n = /^(\d{1,4})\b(?!\s*(p\.m|a\.m))/.exec(it.en || ''); if (n && !/dollar|heure|ans/.test(fr)) return ['num', tintOf(fr), { n: n[1] }];
   const a = /^(?:(?:(un|le|du)|(une|la|de la)|des|les)\s+|l'|de l')(\S.*)$/.exec(fr); if (a) return noun(a[3], a[1] ? 'm' : a[2] ? 'f' : '');
   return it.g ? noun(fr, it.g) : null;

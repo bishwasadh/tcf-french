@@ -19,17 +19,19 @@ def play(p,l,wrong=0,shots=False,w=''):
             q=next((q for q in l['check'] if q['q']==t and set(q['ch'])==set(T)),None)
             if q:r=q['ch'][q['a']]
             else:
+                try:p.wait_for_function("()=>document.querySelector('.zword')||__said.length",timeout=4000)
+                except Exception:continue          # read in the middle of a page change: read the page again (a page that stays silent ends as 'never ends')
                 fr=p.evaluate("()=>document.querySelector('.zword')?.textContent||__said.at(-1)[1]");r=next(e[1] for e in l['examples'] if e[0]==fr)
             if first<wrong:first+=1;r=next(x for x in T if x!=r)
             c.nth(T.index(r)).click()
             need(p.locator('.choice.right').count()==1,l['id']+' no right answer shown')
             if shots:p.screenshot(path=S+f"g_{l['id']}_{n}b{w}.png")
-            p.click('#next')
+            p.evaluate('__said.length=0');p.click('#next')
         elif p.locator('.tiles').count():
             en=p.locator('.askline').text_content();fr=next(e[0] for e in l['examples'] if e[1]==en)
             for x in re.sub(r'\s*[.!?]+\s*$','',fr).split():p.locator('.tiles button:not([disabled])').get_by_text(x,exact=True).first.click()
             p.click('#ck');need(p.locator('.fbar.good').count()==1,l['id']+' order: '+fr);p.click('#next')
-        else:p.click('#nx')
+        else:p.evaluate('__said.length=0');p.click('#nx')
     need(False,l['id']+' never ends')
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path='/usr/bin/google-chrome');get=lambda p:json.loads(p.evaluate("localStorage['%s']"%KEY))
@@ -43,7 +45,7 @@ with sync_playwright() as pw:
     play(p,BY['g64'],wrong=1);g=get(p)['grammar']['g64'];need(g['right']==g['of']-1,'one mistake: '+str(g))
     p.goto(U+'#/lesson/g05');p.wait_for_selector('.gwhy');p.click('#nx');p.evaluate('__said.length=0');p.click('#play');p.wait_for_timeout(3200);n=p.evaluate('__said.length');need(2<=n<=3,f'play all said {n}');p.click('#play');p.wait_for_timeout(1700);need(p.evaluate('__said.length')==n,'stop does not stop')
     need(not p.errs,p.errs)
-    q=page(b,state(['n01','z02','z03','z04','z01','z05','z06','z07','z08']+['z%02d'%k for k in range(9,20)]),w=320,h=600);q.goto(U+'#/zero');q.wait_for_selector('.line-map');need(q.locator('a[href="#/lesson/g63"]').count()==1,'not on the road');play(q,BY['g63'],shots=True,w='_small');q.screenshot(path=S+'g_end_small.png');q.goto(U+'#/today');q.wait_for_timeout(500);q.screenshot(path=S+'g_road.png');need(not q.errs,q.errs)
-    r=page(b,state(41,settings={'theme':'light'}));play(r,BY['g15'],shots=True,w='_light');need(not r.errs,r.errs);b.close()
+    q=page(b,state(['n01','z02','z03','z04','z01','z05','z06','z07','z08']+['z%02d'%k for k in range(9,20)],settings={'teacher':'device'}),w=320,h=600);q.goto(U+'#/zero');q.wait_for_selector('.line-map');need(q.locator('a[href="#/lesson/g63"]').count()==1,'not on the road');play(q,BY['g63'],shots=True,w='_small');q.screenshot(path=S+'g_end_small.png');q.goto(U+'#/today');q.wait_for_timeout(500);q.screenshot(path=S+'g_road.png');need(not q.errs,q.errs)
+    r=page(b,state(41,settings={'theme':'light','teacher':'device'}));play(r,BY['g15'],shots=True,w='_light');need(not r.errs,r.errs);b.close()
 print('PASS' if not bad else ('PROBLEMS',len(bad)))
 raise SystemExit(bool(bad))
