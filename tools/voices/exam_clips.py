@@ -2,7 +2,7 @@
   python exam_clips.py make WORK --shard 1/18 --minutes 300 --asr DIR    VoxCPM2 says each line, Whisper checks it, the best take is kept
   python exam_clips.py pack WORK                                       writes data/voice/exam/*.mp3 and data/v2/exam-voices.json (needs finish.py)
 Runs on GitHub's free computers: .github/workflows/exam-voices.yml. Same model and speakers as make_clips.py."""
-import argparse, difflib, glob, json, os, re, sys, time, unicodedata
+import argparse, difflib, glob, json, os, re, subprocess, sys, time, unicodedata
 import numpy as np, soundfile as sf
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.dirname(os.path.dirname(H)); sys.path.insert(0, H)
 ap = argparse.ArgumentParser(); ap.add_argument('do'); ap.add_argument('work'); ap.add_argument('--shard', default='1/1'); ap.add_argument('--minutes', type=float, default=1e9); ap.add_argument('--takes', type=int, default=6); ap.add_argument('--first', type=int, default=1)
@@ -10,7 +10,6 @@ ap.add_argument('--asr', default=''); ap.add_argument('--only', default='', help
 LINES = json.load(open(os.path.join(H, 'exam-lines.json'), encoding='utf-8')); os.makedirs(A.work, exist_ok=True)
 
 if A.do == 'pack':
-    import subprocess
     def slower(a, sr, f, ff):
         "Same pitch, more time (WSOLA, made for speech)."
         o = subprocess.run([ff, '-loglevel', 'error', '-f', 'f32le', '-ar', str(sr), '-ac', '1', '-i', '-', '-af', f'atempo={f:.4f}', '-f', 'f32le', '-'], input=a.astype(np.float32).tobytes(), capture_output=True, check=True).stdout
@@ -62,8 +61,11 @@ def trim(a):
     gap = int(np.diff(on).max()) / 100 if len(on) > 1 else 9; tail = (len(e) - 1 - on[-1]) / 100
     a = a[max(0, (on[0] - 4) * f):(on[-1] + 10) * f].copy(); k = SR // 200; a[:k] *= np.linspace(0, 1, k); a[-6 * k:] *= np.linspace(1, 0, 6 * k); return a, gap, tail
 def say(v, t, seed):
-    torch.manual_seed(seed); r = os.path.join(H, 'ref', v)
-    return np.asarray(vox.generate(text=t, prompt_wav_path=r + '.wav', prompt_text=open(r + '.txt', encoding='utf-8').read(), reference_wav_path=r + '.wav', cfg_value=2.0, inference_timesteps=10), dtype=np.float64)
+    torch.manual_seed(seed); r = os.path.join(H, 'ref', v); pr = r + '.wav'
+    if v == 'm':                                                                          # he rushes: a slowed copy of him as the prompt makes him speak calmly (tested in calm.py), nothing is stretched
+        pr = os.path.join(A.work, 'slow-m-prompt.wav')
+        if not os.path.exists(pr): subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', r + '.wav', '-af', 'atempo=0.75', '-f', 'wav', pr], check=True)
+    return np.asarray(vox.generate(text=t, prompt_wav_path=pr, prompt_text=open(r + '.txt', encoding='utf-8').read(), reference_wav_path=r + '.wav', cfg_value=2.0, inference_timesteps=10), dtype=np.float64)
 t0 = time.time()
 for take in range(A.first, A.first + A.takes):
     for k in KEYS:
