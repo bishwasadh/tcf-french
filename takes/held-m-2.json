@@ -1,0 +1,110 @@
+{
+"è": [
+{
+"right": true,
+"margin": 0.58,
+"fit": -4.89,
+"near": "é",
+"sec": 0.96,
+"text": "Èèèè, èèèè...",
+"n": 33,
+"heard": "ɛ",
+"long": 0.79,
+"worth": 1.74,
+"file": "m_è_33_726866.wav"
+},
+{
+"right": true,
+"margin": 0.44,
+"fit": -6.15,
+"near": "é",
+"sec": 1.03,
+"text": "Èèèèèè...",
+"n": 25,
+"heard": "ɛɛ",
+"long": 1.02,
+"worth": 0.96,
+"file": "m_è_25_121871.wav"
+},
+{
+"right": true,
+"margin": 0.45,
+"fit": -7.63,
+"near": "é",
+"sec": 0.74,
+"text": "Êêêêê...",
+"n": 17,
+"heard": "ɛ",
+"long": 0.72,
+"worth": -0.4,
+"file": "m_è_17_9562670.wav"
+},
+{
+"right": true,
+"margin": 0.42,
+"fit": -9.93,
+"near": "é",
+"sec": 0.91,
+"text": "Êêêêê...",
+"n": 16,
+"heard": "ɛɛ",
+"long": 0.85,
+"worth": -0.94,
+"file": "m_è_16_9499584.wav"
+},
+{
+"right": true,
+"margin": 0.91,
+"fit": -12.11,
+"near": "hein",
+"sec": 1.33,
+"text": "Èèèèèè...",
+"n": 1,
+"heard": "ɛ",
+"long": 1.32,
+"worth": -1.49,
+"file": "m_è_1_8301934.wav"
+},
+{
+"right": true,
+"margin": 0.38,
+"fit": -10.51,
+"near": "é",
+"sec": 0.77,
+"text": "Èèèè, èèèè...",
+"n": 33,
+"heard": "ɛ",
+"long": 0.73,
+"worth": -1.79,
+"file": "m_è_33_727107.wav"
+}
+],
+"u": [
+{
+"right": true,
+"margin": 2.55,
+"fit": -1.19,
+"near": "i",
+"sec": 1.22,
+"text": "U... u...",
+"n": 35,
+"heard": "y",
+"long": 1.19,
+"worth": 5.55,
+"file": "m_u_35_913938.wav"
+},
+{
+"right": true,
+"margin": 2.86,
+"fit": -1.24,
+"near": "o",
+"sec": 0.71,
+"text": "Eu... eu...",
+"n": 31,
+"heard": "y",
+"long": 0.71,
+"worth": 5.08,
+"file": "m_u_31_599699.wav"
+}
+]
+}

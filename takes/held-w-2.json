@@ -1,0 +1,44 @@
+{
+"è": [],
+"u": [
+{
+"right": true,
+"margin": 2.66,
+"fit": -2.38,
+"near": "n",
+"sec": 1.0,
+"text": "Ûûûûû...",
+"n": 30,
+"heard": "y",
+"long": 0.94,
+"worth": 5.07,
+"file": "w_u_30_4054047.wav"
+},
+{
+"right": true,
+"margin": 0.57,
+"fit": 0.09,
+"near": "i",
+"sec": 1.31,
+"text": "Uuuuuu...",
+"n": 48,
+"heard": "y",
+"long": 1.27,
+"worth": 4.21,
+"file": "w_u_48_5038048.wav"
+},
+{
+"right": true,
+"margin": 1.34,
+"fit": -4.63,
+"near": "é",
+"sec": 0.92,
+"text": "U... u...",
+"n": 35,
+"heard": "y",
+"long": 0.87,
+"worth": 2.62,
+"file": "w_u_35_4328025.wav"
+}
+]
+}

@@ -1,0 +1,82 @@
+{
+"o": [
+{
+"right": true,
+"margin": 1.25,
+"fit": -7.31,
+"near": "ò",
+"sec": 1.49,
+"text": "Ôôôôôô...",
+"n": 96,
+"heard": "oo",
+"long": 1.41,
+"worth": 1.2,
+"file": "m_o_96_3731769.wav"
+},
+{
+"right": true,
+"margin": 2.8,
+"fit": -24.22,
+"near": "ò",
+"sec": 0.97,
+"text": "Ôôôôôô...",
+"n": 24,
+"heard": "ooo",
+"long": 0.66,
+"worth": 0.4,
+"file": "m_o_24_1741188.wav"
+},
+{
+"right": true,
+"margin": 2.51,
+"fit": -25.54,
+"near": "ò",
+"sec": 1.16,
+"text": "Ôôôô, ôôôô...",
+"n": 100,
+"heard": "ooo",
+"long": 1.08,
+"worth": 0.11,
+"file": "m_o_100_3817608.wav"
+},
+{
+"right": true,
+"margin": 0.5,
+"fit": -8.24,
+"near": "ò",
+"sec": 1.01,
+"text": "Ôôôôôô...",
+"n": 48,
+"heard": "oo",
+"long": 0.93,
+"worth": -0.02,
+"file": "m_o_48_2419137.wav"
+},
+{
+"right": true,
+"margin": 0.58,
+"fit": -8.8,
+"near": "ò",
+"sec": 0.89,
+"text": "Ôôôô, ôôôô...",
+"n": 12,
+"heard": "oo",
+"long": 0.88,
+"worth": -0.26,
+"file": "m_o_12_1443936.wav"
+},
+{
+"right": true,
+"margin": 2.04,
+"fit": -26.16,
+"near": "ò",
+"sec": 0.95,
+"text": "Ôôôôôô...",
+"n": 33,
+"heard": "oooo",
+"long": 0.87,
+"worth": -0.36,
+"file": "m_o_33_1995614.wav"
+}
+]
+}

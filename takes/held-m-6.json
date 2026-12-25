@@ -1,0 +1,82 @@
+{
+"oi": [
+{
+"right": true,
+"margin": 3.02,
+"fit": -1.32,
+"near": "a",
+"sec": 1.22,
+"text": "Ouaaaaah...",
+"n": 29,
+"heard": "wa",
+"long": 1.19,
+"worth": 5.96,
+"file": "m_oi_29_9203128.wav"
+},
+{
+"right": true,
+"margin": 3.31,
+"fit": -2.1,
+"near": "a",
+"sec": 1.17,
+"text": "Ouaaaaah...",
+"n": 0,
+"heard": "wa",
+"long": 1.13,
+"worth": 5.86,
+"file": "m_oi_0_8538689.wav"
+},
+{
+"right": true,
+"margin": 4.92,
+"fit": -5.53,
+"near": "a",
+"sec": 0.9,
+"text": "Ouaaaaah...",
+"n": 28,
+"heard": "wa",
+"long": 0.84,
+"worth": 5.75,
+"file": "m_oi_28_9178747.wav"
+},
+{
+"right": true,
+"margin": 2.4,
+"fit": -0.82,
+"near": "a",
+"sec": 1.2,
+"text": "Ouaaaaah...",
+"n": 13,
+"heard": "wa",
+"long": 1.19,
+"worth": 5.59,
+"file": "m_oi_13_8819804.wav"
+},
+{
+"right": true,
+"margin": 3.73,
+"fit": -3.73,
+"near": "a",
+"sec": 1.05,
+"text": "Ouaaaaah...",
+"n": 56,
+"heard": "wa",
+"long": 1.01,
+"worth": 5.46,
+"file": "m_oi_56_9928285.wav"
+},
+{
+"right": true,
+"margin": 2.69,
+"fit": -1.79,
+"near": "a",
+"sec": 1.25,
+"text": "Ouaaaaah...",
+"n": 60,
+"heard": "wa",
+"long": 1.2,
+"worth": 5.39,
+"file": "m_oi_60_29317.wav"
+}
+]
+}

@@ -1,0 +1,31 @@
+{
+"é": [
+{
+"right": true,
+"margin": 0.41,
+"fit": -2.62,
+"near": "è",
+"sec": 1.27,
+"text": "Éééééé...",
+"n": 30,
+"heard": "e",
+"long": 1.2,
+"worth": 2.7,
+"file": "w_é_30_4931712.wav"
+},
+{
+"right": true,
+"margin": 0.82,
+"fit": -5.6,
+"near": "è",
+"sec": 1.5,
+"text": "Hééééé...",
+"n": 4,
+"heard": "ee",
+"long": 0.75,
+"worth": 1.62,
+"file": "w_é_4_2767442.wav"
+}
+],
+"ou": []
+}

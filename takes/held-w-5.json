@@ -1,0 +1,32 @@
+{
+"on": [
+{
+"right": true,
+"margin": 1.4,
+"fit": -3.69,
+"near": "an",
+"sec": 0.74,
+"text": "Ont... ont...",
+"n": 15,
+"heard": "ɔ̃",
+"long": 0.67,
+"worth": 2.51,
+"file": "w_on_15_5107058.wav"
+}
+],
+"erre": [
+{
+"right": true,
+"margin": 2.87,
+"fit": -2.18,
+"near": "è",
+"sec": 0.86,
+"text": "Erre... erre...",
+"n": 15,
+"heard": "ɛʁ",
+"long": 0.71,
+"worth": 5.22,
+"file": "w_erre_15_5219616.wav"
+}
+]
+}

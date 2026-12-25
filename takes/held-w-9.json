@@ -1,0 +1,30 @@
+{
+"ku": [
+{
+"right": true,
+"margin": 3.58,
+"fit": -0.34,
+"near": "u",
+"sec": 0.74,
+"text": "Cûûûûû...",
+"n": 65,
+"heard": "ky",
+"long": 0.67,
+"worth": 6.37,
+"file": "w_ku_65_7293786.wav"
+},
+{
+"right": true,
+"margin": 3.8,
+"fit": -2.66,
+"near": "u",
+"sec": 1.52,
+"text": "Cûûûûû...",
+"n": 75,
+"heard": "ky",
+"long": 1.49,
+"worth": 6.07,
+"file": "w_ku_75_7614057.wav"
+}
+]
+}

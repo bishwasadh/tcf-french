@@ -1,0 +1,83 @@
+{
+"é": [
+{
+"right": true,
+"margin": 1.39,
+"fit": -0.5,
+"near": "è",
+"sec": 1.66,
+"text": "Ééééé, éééé...",
+"n": 9,
+"heard": "e",
+"long": 1.56,
+"worth": 4.74,
+"file": "m_é_9_6182311.wav"
+},
+{
+"right": true,
+"margin": 1.09,
+"fit": -1.82,
+"near": "è",
+"sec": 1.38,
+"text": "Éééééé...",
+"n": 31,
+"heard": "ee",
+"long": 1.29,
+"worth": 3.78,
+"file": "m_é_31_7350388.wav"
+},
+{
+"right": true,
+"margin": 0.42,
+"fit": -0.54,
+"near": "è",
+"sec": 1.66,
+"text": "Hééééé...",
+"n": 23,
+"heard": "e",
+"long": 1.62,
+"worth": 3.75,
+"file": "m_é_23_6938282.wav"
+},
+{
+"right": true,
+"margin": 0.44,
+"fit": -3.72,
+"near": "è",
+"sec": 1.53,
+"text": "Hééééé...",
+"n": 10,
+"heard": "e",
+"long": 1.41,
+"worth": 2.18,
+"file": "m_é_10_6234114.wav"
+},
+{
+"right": true,
+"margin": 1.15,
+"fit": -4.07,
+"near": "è",
+"sec": 0.76,
+"text": "Hééééé...",
+"n": 5,
+"heard": "e",
+"long": 0.69,
+"worth": 2.15,
+"file": "m_é_5_5857815.wav"
+},
+{
+"right": true,
+"margin": 0.38,
+"fit": -3.77,
+"near": "è",
+"sec": 1.18,
+"text": "Ééééé, éééé...",
+"n": 32,
+"heard": "ee",
+"long": 1.05,
+"worth": 2.1,
+"file": "m_é_32_7420498.wav"
+}
+],
+"ou": []
+}
