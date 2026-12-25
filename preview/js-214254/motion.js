@@ -184,7 +184,7 @@ function enterHome(v, first) {
 export function swipes(box, dots) {
   if (!box || !dots) return; const D = [...dots.children], cards = [...box.children]; let on = 0, asked = 0;
   const see = () => { asked = 0; const w = box.clientWidth; if (!w) return; const at = box.scrollLeft / w, i = Math.max(0, Math.min(D.length - 1, Math.round(at)));
-    if (!calm()) cards.forEach((c, k) => { if (Math.abs(k - at) < 1.2) c.style.setProperty('--dx', (Math.max(-1, Math.min(1, k - at)) * -34).toFixed(1) + 'px'); });
+    if (!calm()) cards.forEach((c, k) => { if (Math.abs(k - at) < 1.2) c.style.setProperty('--dx', (Math.max(-1, Math.min(1, k - at)) * -20).toFixed(1) + 'px'); });
     if (i !== on) { D[on].classList.remove('on'); D[on = i].classList.add('on'); standUp(cards[i].querySelector('.pic')); } };
   box.addEventListener('scroll', () => { asked ||= requestAnimationFrame(see); }, { passive: true });
   const to = i => box.scrollTo({ left: i * box.clientWidth, behavior: calm() ? 'auto' : 'smooth' });

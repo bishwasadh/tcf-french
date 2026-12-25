@@ -271,7 +271,7 @@ export function stopSpec(s) {
   if (s.kind === 'story') return ['park', [STORY[s.id] || 'book', 200, 150, 1.5]];
   const x = about(s); if (x && s.kind === 'ask') return [+s.id.slice(1) % 2 ? 'street' : 'cafe', ['p4', 112, 220, 1.25], [x, 210, TALL.test(x) ? 212 : 164, .72], ['p7', 306, 222, 1.2]];
   if (x && s.kind === 'about') return ['cafe', ['p2', 112, 220, 1.25], [x, 210, TALL.test(x) ? 212 : 164, .72], ['p6', 306, 222, 1.2]];
-  const w = word1(s); if (w) { const t = tintOf(s.kind + s.id), [a, b] = wordPlace(w, +String(s.id).replace(/\D/g, '') || hash(w)); return b ? [['flat', t], [a, 118, 206, 1.5], [b, 270, 118, 1.4, { t: w }]] : [['flat', t], [a, 200, a === 'wflags' ? 128 : a === 'tile' ? 150 : 140, a === 'wflags' ? 2.7 : a === 'tile' ? 1.45 : 1.72, { t: w, i: INK[t] }]]; }
+  const w = word1(s); if (w) { const t = tintOf(s.kind + s.id), [a, b] = wordPlace(w, +String(s.id).replace(/\D/g, '') || hash(w)); return b ? [['flat', t], [a, 118, 206, 1.5], [b, 270, 118, 1.4, { t: w }]] : [['flat', t], [a, 200, a === 'wflags' ? 128 : 150, a === 'wflags' ? 2.6 : a === 'tile' ? 1.45 : 1.62, { t: w, i: INK[t] }]]; }
   if (x) return [['flat', tintOf(s.kind + s.id)], TALL.test(x) ? [x, 200, 206, 1.7] : [x, 200, 148, 1.58]];
   const k = KIND[s.kind] || ['book']; return [BACK[s.kind] || ['flat', k[1]], [k[0], 200, 148, 1.6]];
 }
