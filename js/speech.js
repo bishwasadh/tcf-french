@@ -1,4 +1,5 @@
 // Phone voice (text-to-speech) and speech recognition helpers.
+import { watch, wave } from './wave.js';
 const synth = window.speechSynthesis;
 let voices = [];
 function loadVoices() { voices = synth ? synth.getVoices().filter(v => /^fr/i.test(v.lang)) : []; }
@@ -33,7 +34,7 @@ function voiceUrl(t) {
   return null;
 }
 // One player for all clips: iPhones only let a player start by itself after it has once been started by a tap.
-const player = new Audio(); player.preload = 'auto'; let endPlay = null;
+const player = watch(new Audio()); player.preload = 'auto'; let endPlay = null;
 function playUrl(url, rate) {
   endPlay?.(false);
   return new Promise(res => {
@@ -100,7 +101,7 @@ export async function speakSound(t, rate = .85) {
   }
   const f = clips['~' + t];
   if (!f) { stop(); const me = token; for (let k = 0; k < 2; k++) { await speak(t, { rate: rate * .75 }); if (me !== token) return false; if (!k) await new Promise(r => setTimeout(r, 600)); if (me !== token) return false; } return true; }
-  stop(); const me = token; const a = clip = new Audio('data/audio/' + f); a.playbackRate = Math.max(.5, Math.min(1.4, rate * pace / .85));
+  stop(); const me = token; const a = clip = watch(new Audio('data/audio/' + f)); a.playbackRate = Math.max(.5, Math.min(1.4, rate * pace / .85));
   for (let k = 0; k < 2; k++) {
     const ok = await new Promise(r => { a.onended = () => r(true); a.onerror = () => r(null); a.play().catch(() => r(null)); });
     if (me !== token) return false; if (ok === null) return k ? false : speak(t, { rate });
@@ -122,7 +123,7 @@ export async function speak(text, { accent = 'main', rate = 0.9 } = {}) {
   }
   if (clips[text] && voiceStatus() !== 'ok') return new Promise(res => {
     try { clip?.pause(); } catch { }
-    clip = new Audio('data/audio/' + clips[text]); clip.playbackRate = Math.max(.5, Math.min(1.4, rate / .85));
+    clip = watch(new Audio('data/audio/' + clips[text])); clip.playbackRate = Math.max(.5, Math.min(1.4, rate / .85));
     clip.onended = () => res(true); clip.onpause = () => res(false); clip.onerror = () => res(false); clip.play().catch(() => res(false));
   });
   return new Promise(resolve => {
@@ -132,8 +133,8 @@ export async function speak(text, { accent = 'main', rate = 0.9 } = {}) {
     if (v) { u.voice = v; u.lang = v.lang; } else u.lang = accent === 'qc' ? 'fr-CA' : 'fr-FR';
     u.rate = rate;
     let done = false;
-    const fin = ok => { if (!done) { done = true; clearTimeout(guard); resolve(ok); } };
-    u.onend = () => fin(true); u.onerror = () => fin(false);
+    const fin = ok => { if (!done) { done = true; clearTimeout(guard); wave(false); resolve(ok); } };
+    u.onstart = () => { if (!done) wave(true); }; u.onend = () => fin(true); u.onerror = () => fin(false);
     // Safety net: some browsers never fire onend.
     const guard = setTimeout(() => fin(true), 1500 + text.length * 140 / rate);
     synth.speak(u);

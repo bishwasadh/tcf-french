@@ -9,6 +9,8 @@ import { $, esc, render, onLeave, shuffle, toast } from './ui.js';
 import { icon } from './icons.js';
 import { speedHtml } from './say.js';
 import { ding } from './ding.js';
+import { watch } from './wave.js';
+import { flip } from './motion.js';
 import { saveRound } from './learn.js';
 
 // key, English hint, Nepali hint, the name in human.json, [word, the part that has the sound, meaning, English, Nepali], tip, second word
@@ -81,7 +83,7 @@ export const TABLES = [
 
 // ---------- Sound ----------
 // One player for the whole page: iPhones let it go on by itself after the first tap.
-const player = new Audio(); player.preload = 'auto'; let ended = null, token = 0;
+const player = watch(new Audio()); player.preload = 'auto'; let ended = null, token = 0;
 const human = () => C.v2.human || {};
 const who = () => (state.settings.teacher === 'm' ? 'm' : 'w');
 // A word has only the woman's recording, so the man's letters are followed by her words.
@@ -168,7 +170,7 @@ function letterChart({ title, items, game = false, families = false, vowels = fa
     $('#hear').onclick = () => { if (find) return; one(cur); };
     s.querySelectorAll('[data-word]').forEach(b => b.onclick = async () => { halt(); const me = token; b.classList.add('on'); await sound(b.dataset.word === '2' ? cur.word2.fr : cur.word.fr); if (me === token || b.isConnected) b.classList.remove('on'); });
   };
-  const light = (x, on) => { $('#grid')?.querySelectorAll('.on').forEach(b => b.classList.remove('on')); const b = on && [...document.querySelectorAll('[data-l]')].find(e => e.dataset.l === x.k); if (b) b.classList.add('on'); return b; };
+  const light = (x, on) => { $('#grid')?.querySelectorAll('.on').forEach(b => { b.classList.remove('on'); if (!on || b.dataset.l !== x.k) flip(b, false); }); const b = on && [...document.querySelectorAll('[data-l]')].find(e => e.dataset.l === x.k); if (b) { b.classList.add('on'); flip(b, true); } return b; };
   const lightWord = on => $('#stage')?.querySelector('[data-word="1"]')?.classList.toggle('on', on);
   // One item: the sound, then (when asked for) the word.
   const sayItem = async (x, withWord, me) => {

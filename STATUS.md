@@ -1,11 +1,21 @@
 # TCF French — status (Dec 21, 2026)
 
-## v5.11.1 (2026-12-25): cross-check of the whole app
+## v5.12.1 (2026-12-25): cross-check of the whole app
 - "How to say it" lines: the sound engine (espeak) read about 150 French words as English and `tools/phon.py` dropped the sounds it did not know ("dos" was "ds"). `RIGHT` in `phon.py` now holds the real sounds of these words, `RESPELL` stops wrong z sounds ("minutes à"), and `build_phon.py` and `build_dict.py` stop when a sound is unknown. `tools/check.py` refuses a line without a vowel. Checked against the free ipa-dict list; 553 rarer dictionary words are not in that list.
 - Letter names in lessons: Q is "kü" and U is "ü" (not "koo", "oo"), H is "ahsh", as on the charts.
 - The flame and the week on Progress now count a full day on the road (3 stops), also for past days. Before, the road said "complete" and the flame did not.
 - Reading and listening practice: after an answer the page moves so that the bar does not hide the right answer; the marked proof is readable in the evening look.
 - Inner pages light the Library tab.
+
+## v5.12.0 (2026-12-25): the app moves
+Asked for by the owner with a video about animation tools (GSAP, Lenis, React Bits). None of them is used: the browser does the same without a download, and stays smooth on a phone.
+- The road can be dragged (`ride()` in `js/road.js`): `pos` is the stop in front of you, with decimals. `place()` puts stops, trees and labels along the curve. A finished stop starts a ride to the next one, and sparks fly to the new windows. The round arrow brings you back to your stop.
+- `js/motion.js`: `turnPage()` slides between screens with view transitions (iPhone 18 and newer; older ones slide only the new screen). `diveInto()` opens a stop from its button. Also: lessons arrive piece by piece, new words rise letter by letter, right answers throw sparks, "5 in a row". The chime climbs with each right answer in a row.
+- `js/wave.js`: the wave behind the listen button follows the players by itself. It shows that sound is playing; it does not measure it.
+- `js/owl.js`: `owlHtml()`, a snowy owl for a passed test only: short test from 70%, mock test when all four skills reach the goal.
+- Vibration works on Android only. Safari on iPhone has no way for it.
+- Phones set to "reduce motion" get no movement: always ask `calm()`.
+- Tests: `tools/tests/road.py`. The other tests switch the page changes off, because they start one frame later (`turn=True` in `page()` switches them on).
 
 ## v5.11.0 (2026-12-25): own voices in the exam listening, and a story
 - 441 of 500 listening questions (practice, mock tests, starting test) play our own clips, one voice for each person: `data/voice/exam`, `data/v2/exam-voices.json`. The other 59 have a line that did not pass the check yet; they stay with the device voice as a whole, so a voice never changes in the middle of a talk. New takes: `tools/voices/exam-only.txt` + `exam-run.txt` on branch `exam-voices`, then `exam-collect.txt`.

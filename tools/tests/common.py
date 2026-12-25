@@ -7,9 +7,10 @@ Object.defineProperty(window,'speechSynthesis',{value:sy,configurable:true});win
 def state(n,**k):
     ids=[l['id'] for l in json.load(open(ROOT+'/data/v2/zero.json'))['lessons']]
     d={'v':1,'zero':{i:{'date':'2026-12-20','right':5,'of':5} for i in (ids[:n] if isinstance(n,int) else n)}};d.update(k);return d
-def page(b,st=None,dark=False,mock=True,w=390,h=844,ms=20):
+def page(b,st=None,dark=False,mock=True,w=390,h=844,ms=20,turn=False):      # turn=True: with the sliding page changes (they start one frame later, too late for the quick tests)
     c=b.new_context(viewport={'width':w,'height':h},color_scheme='dark' if dark else 'light',device_scale_factor=1,service_workers='block');p=c.new_page();p.errs=[]
     p.on('pageerror',lambda e:p.errs.append(str(e)));p.on('console',lambda m:p.errs.append(m.text) if m.type=='error' and 'upload.wikimedia' not in m.text and 'ERR_' not in m.text and '403' not in m.text else None)
+    if not turn:p.add_init_script('delete Document.prototype.startViewTransition')
     if mock:p.add_init_script(MOCK%ms)
     if st:p.add_init_script("if(!localStorage.getItem('tcf-french-state-v1'))localStorage.setItem('tcf-french-state-v1',%s)"%json.dumps(json.dumps(st)))
     return p
