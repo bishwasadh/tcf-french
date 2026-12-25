@@ -2,9 +2,15 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.56.0 (2026-12-25): "je paye" is right too
+## v5.57.0 (2026-12-25): "je paye" is right too
 - *Payer* has two right spellings, *je paie* and *je paye*, *je paierai* and *je payerai*. The verb questions and the drill "Mixed verbs" called the second one wrong; both count now, and the page of the verb says so (`twoWays` in js/verbforms.js).
 - Tests: `grammar.py` counts only lessons, because the grammar page has other rows too. Five browser tests (grammar, charts, road, tricky, speed) ended without an error code when they found a problem; now they give one.
+
+## v5.56.0 (2026-12-25): type like in the exam, and a picture book of all words
+- **Type like in the exam** (`#/typing`, Library > Write, Tests > Writing, "The exam in plain words", search): the writing part is typed, and Concordia in Montréal says that all its computers have a French Canadian keyboard and no other. Eight short lessons: é, è and à, the hat, ç, the apostrophe, signs and big letters, sentences, a whole message of 60 words with the clock. The page counts words a minute and says how much of the 60 minutes goes into typing.
+- It looks at the place of a key (`event.code`), not at what is printed on it, so an English keyboard behaves like the French Canadian one. Two layouts (`KEYS` in `js/typing.js`): A with keys for è, à, ç (CSA), B with keys for ^, `, ¸ (Canadian French). On a phone you tap the picture or use its own keyboard. "Use these keys in every writing box" (settings `keysOn`, off at the start) does the same in all French text boxes, only on a computer.
+- **All words** (`#/wordlist`) was one long page of closed lists. Now each list is a line with its picture, and opens as a picture book: tap a word, hear it, see the meaning in English and Nepali. "List" shows the same words as before, with the button to remove your own words.
+- Tests: `typing.mjs` is new; `open.mjs`, `people.mjs` and `sets.mjs` know the new word pages and count that no word is gone.
 
 ## v5.55.0 (2026-12-25): own voices for the grammar lessons
 - Most of the 727 grammar words and sentences now play our own clips instead of the device voice: nearly all by the woman, about a third by the man. When the chosen person has no clip, the other one says it (that was already so).

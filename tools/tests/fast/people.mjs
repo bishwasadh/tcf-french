@@ -60,7 +60,7 @@ ok(/3\s*to fix/.test(p.text()) && /1\s*fixed/.test(p.text()) && p.$$('.rows a[hr
 await p.go('#/dictionary'); await p.until('.wgrid a', 6000, 'the words of the day'); const L = p.$$('.wgrid a').map(a => a.getAttribute('href'));
 ok(L.length === 9 && new Set(L).size === 9 && p.$$('.wgrid svg').length === 9, 'nine different words with a picture', L.join(' ')); let open = 0;
 for (const h of L) { await p.go(h); await p.wait(15); if (p.text().includes(decodeURIComponent(h.split('/').pop()))) open++; } ok(open === 9, 'each opens its word', open);
-await p.go('#/wordlist'); await p.wait(60); ok(p.$$('.thumb.wt svg').length > 60, 'the word list draws its pictures', p.$$('.thumb.wt svg').length);
+await p.go('#/wordlist/zero'); await p.wait(60); ok(p.$$('.book .wt svg').length > 60, 'the word list draws its pictures', p.$$('.book .wt svg').length);
 
 // 7. The line under a text: grows, turns green at the right length, warns after it
 await p.go('#/writing/t1'); const ta = p.$('#txt'), type = n => { ta.value = 'mot '.repeat(n); ta.dispatchEvent(new p.W.Event('input')); return p.$('.wline').className; };

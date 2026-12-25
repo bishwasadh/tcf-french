@@ -43,7 +43,9 @@ const c1 = +/(\d+) of 100/.exec(p.text())[1]; ok(c1 > 0 && c1 < 95, `words you k
 await p.go('#/sets/exam1/1'); ok($$('.mword').length === 4, 'the exam words of before can be learned in sets too');
 await p.go('#/sets/verbs/1'); ok($$('.mword').length === 4 && $('.crow b').textContent === 'être', 'and the key verbs');
 await p.go('#/words/co05'); ok(p.$('#got') && /New word/.test(p.text()), 'a list as cards, a new word is shown first');
-await p.go('#/wordlist'); ok($$('details li').length > 2000, 'All words shows ' + $$('details li').length);
+await p.go('#/wordlist'); const books = $$('a[href^="#/wordlist/"]').map(a => a.getAttribute('href')); let shown = 0, listed = 0;
+for (const h of books) { await p.go(h); shown += $$('.book [data-word]').length; await p.go(h + '/list'); listed += $$('.wlist li').length; } ok(shown > 2000 && listed === shown, `All words shows ${shown} as pictures and ${listed} as a list`);
+await p.go('#/wordlist/housing'); const tile = $('.book [data-word]'); tile.click(); ok(tile.classList.contains('open') && tile.querySelector('.m').textContent.length > 3, 'a tap shows the meaning'); $$('.book [data-word]')[3].click(); ok($$('.book .open').length === 1, 'one at a time');
 ok(!p.errs.length, 'no errors ' + (p.errs[0] || '')); p.close();
 const q = await boot({ st: null, local }); await q.go('#/sets'); ok(/0 of 100/.test(q.text()) && q.$('.startbtn'), 'open on the first day too'); q.close();
 console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(0);
