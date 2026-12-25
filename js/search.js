@@ -50,6 +50,7 @@ const PAGES = [
   ['Words by theme', 'vocabulary themes speaking task 3 opinion long talk words travel family work housing health food sport technology environment school shopping canada culture बोल्ने शब्द परीक्षा', '#/theme', '🃏', 'speaking'],
   ['Speaking phrases', 'exam useful sentences opinion', '#/speaking', '💬', 'speaking'],
   ['Writing', 'exam tcf task text correction लेख्ने परीक्षा', '#/writing', '✍️', 'writing'],
+  ['Learn new words', 'vocabulary words nclc 5 b1 sets of eight lists cards coverage शब्द', '#/sets', '🃏', 'words'],
   ['Write step by step', 'exam tcf writing task 1 2 3 guided plan phrases how to start message article two opinions documents example examiners लेख्ने परीक्षा', '#/write', '✍️', 'writing'],
   ['Short timed test', 'exam quick test 15 minutes परीक्षा', '#/quicktest', '🎯', 'mock'],
   ['Full mock test', 'exam tcf canada score nclc clb परीक्षा', '#/mock', '📝', 'mock'],

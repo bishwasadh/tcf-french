@@ -11,6 +11,7 @@ import { finishHtml } from './road.js';
 import { ding } from './ding.js';
 import { stopPic, mark, voiceMsg, fin } from './social.js';
 import { stopPicture } from './art.js';
+import { host } from './host.js';
 
 export const askSets = () => C.v2.ask?.sets || [];
 export const askDone = id => roundsOf('ask').filter(r => r.id === id).pop() || null;
@@ -37,7 +38,7 @@ export function screenAsk(id) {
   // 2. A good question, its sound, other ways to ask, and recording for who wants it.
   const model = () => {
     clear(); const { q } = S[i]; const say = slow => { stop(); return speak(q.fr, { rate: slow ? SLOW : .85 }); };
-    render(title, `${top(1)}<section class="learncard"><div class="zword" lang="fr">${esc(q.fr)}</div><div class="zen">${esc(q.en)}</div>${pronHtml(q.fr, q.pron)}${quebecHtml(q.fr, q.pron)}
+    render(title, `${top(1)}${host(`<div class="zword" lang="fr">${esc(q.fr)}</div>`, { who: 'p1', tint: 'sun', long: q.fr.length > 38, mine: true })}<section class="learncard"><div class="zen">${esc(q.en)}</div>${pronHtml(q.fr, q.pron)}${quebecHtml(q.fr, q.pron)}
         <div class="row hearrow"><button class="primary" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button></div>${speedHtml()}<div id="sp"></div>
         ${q.alt.length ? `<details class="tip alts"><summary>${q.alt.length} other ways to ask it</summary><ul class="rows list">${q.alt.map((a, k) => `<li><button class="zrow plain" data-alt="${k}"><span class="ico">🔊</span><span class="grow"><b lang="fr">${esc(a)}</b></span></button></li>`).join('')}</ul></details>` : ''}</section>
       <div class="navrow"><button id="no">Not yet</button><button class="primary grow" id="yes">I asked it</button></div>`, opt);

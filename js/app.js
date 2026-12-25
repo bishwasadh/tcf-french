@@ -29,6 +29,7 @@ import { screenAsk, askSets, asked } from './ask.js';
 import { initLadder, screenLadder, climbs, climbsDone, climbToday, nextClimb, whoHtml, SLOW_STEP } from './ladder.js';
 import { screenTheme, themes, themesDone, nextTheme, themeToday } from './themes.js';
 import { initLong, screenLong, longTexts, longDone, nextLong, longToday } from './long.js';
+import { initSets, screenSets, setsDone, allSets, nextSet } from './sets.js';
 import { screenWrite, guides, guidesDone, nextGuide, guideToday, guideRows } from './write.js';
 import { initSearch, screenSearch, screenDictionary, screenWord } from './search.js';
 import { pronHtml, speedHtml, showPace, speakPanel, wordByWord, wireWords } from './say.js';
@@ -45,7 +46,7 @@ import { airHtml, airLine, airOn } from './onair.js';
 import { paperHtml } from './papers.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, TIPS, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.31.0';
+const VERSION = '5.33.0';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -218,6 +219,12 @@ function wordQueue() {
 const ivl = card => { const ms = new Date(card.due) - new Date(); const m = Math.round(ms / 60000); if (m < 60) return `${Math.max(1, m)} min`; const h = Math.round(m / 60); if (h < 24) return `${h} h`; const d = Math.round(h / 24); return d < 31 ? `${d} d` : `${Math.round(d / 30)} mo`; };
 function reviveCard(c) { return { ...c, due: new Date(c.due), last_review: c.last_review ? new Date(c.last_review) : undefined }; }
 
+// The words of a finished set (sets.js) become cards. Right the first time: back in about two days. The others wait in "Words you miss" at once (markMissed).
+function learnSet(L, ok) {
+  const now = new Date(); let n = 0;
+  for (const w of L) { if (state.cards[w.id]) continue; let c = createEmptyCard(now); for (const r of ok(w) ? [Rating.Good, Rating.Good] : [Rating.Again, Rating.Good, Rating.Good]) c = F.next(c, now, r).card; state.cards[w.id] = JSON.parse(JSON.stringify(c)); n++; if (ok(w)) markKnown(w.fr); else markMissed(w); }
+  state.newIntro[today()] = (state.newIntro[today()] || 0) + n; bump('words', L.length);
+}
 // #/words = today's cards · #/words/<pack> = the cards of one pack, from any level, 20 new ones at a time
 function screenWords(only) {
   const now = new Date(), mine = allWords().filter(w => w.pack === only);
@@ -227,7 +234,7 @@ function screenWords(only) {
     if (i >= queue.length) {
       markBlocks(); save();
       const none = !totalKnown && !i;
-      render('Word cards', `<div class="card center">${art(none ? 'cards' : 'medal', 'sun', 'huge')}<h2>${none ? 'Your words will appear here' : 'All caught up'}</h2><p class="muted">${none ? 'The words of each lesson you finish become cards, and the app shows each one again just before you would forget it.' : `You have ${Object.keys(state.cards).length} words in review. ${stage() === 0 ? 'New words come with your next lesson.' : 'New words come tomorrow.'}`}</p><p class="muted">You can also pick any words and learn them now.</p><a class="btn wide" href="#/wordlist">Pick words</a></div>${missedNow().length ? `<a class="btn wide" style="margin-bottom:8px" href="#/missed">Practise the words you miss (${missedNow().length})</a>` : ''}${none && nextZero() ? `<a class="btn primary wide startbtn" href="#/zero/${nextZero().id}">Start the first lesson</a>` : '<a class="btn primary wide" href="#/today">Back to the road</a>'}`, { back: '#/practice', tab: 'practice' });
+      render('Word cards', `<div class="card center">${art(none ? 'cards' : 'medal', 'sun', 'huge')}<h2>${none ? 'Your words will appear here' : 'All caught up'}</h2><p class="muted">${none ? 'The words of each lesson you finish become cards, and the app shows each one again just before you would forget it.' : `You have ${Object.keys(state.cards).length} words in review. ${stage() === 0 ? 'New words come with your next lesson.' : 'New words come tomorrow.'}`}</p><p class="muted">You can also learn eight new words now.</p><a class="btn wide" href="${nextSet() ? `#/sets/${nextSet().id}/${nextSet().n}` : '#/sets'}">Learn eight words</a><a class="btn wide" href="#/wordlist">Pick words</a></div>${missedNow().length ? `<a class="btn wide" style="margin-bottom:8px" href="#/missed">Practise the words you miss (${missedNow().length})</a>` : ''}${none && nextZero() ? `<a class="btn primary wide startbtn" href="#/zero/${nextZero().id}">Start the first lesson</a>` : '<a class="btn primary wide" href="#/today">Back to the road</a>'}`, { back: '#/practice', tab: 'practice' });
       return;
     }
     const w = queue[i];
@@ -284,7 +291,7 @@ function screenWordList() {
   const html = `<section class="lead"><h2>Every word in one place</h2><p>Tap any French word in the app to see its meaning and save it here.</p></section>${speedHtml({ stick: true })}` + packs.map(p => {
     const ws = allWords().filter(w => w.pack === p.id);
     const n = ws.filter(w => state.cards[w.id]).length;
-    return `<div class="card"><h2>${esc(p.name)} <span class="chip">${n}/${ws.length}</span></h2>${n < ws.length ? `<a class="btn wide" href="#/words/${esc(p.id)}">Learn these as cards</a>` : ''}<ul class="list">${ws.map(w => `<li><div class="spread">${wordArt(w) ? `<span class="thumb wt" data-art="${esc(w.fr)}" data-en="${esc(w.en)}"></span>` : ''}<span class="grow"><b lang="fr">${esc(w.fr)}</b> — ${esc(w.en)}</span><span>${w.mine ? `<button class="ghost" data-del="${esc(w.id)}" aria-label="Remove">🗑</button>` : ''}<button class="ghost" data-word="${esc(w.id)}" aria-label="Listen">🔊</button></span></div>${w.qc ? `<div class="small muted">🍁 ${esc(w.qc)}</div>` : ''}${w.mine && w.ex ? `<div class="small muted" lang="fr">${esc(w.ex)}</div>` : ''}</li>`).join('')}</ul></div>`;
+    return `<div class="card"><h2>${esc(p.name)} <span class="chip">${n}/${ws.length}</span></h2>${n < ws.length ? `<a class="btn wide" href="#/words/${esc(p.id)}">Learn these as cards</a>${ws.some(w => w.course || w.mine) ? '' : `<a class="btn wide" href="#/sets/${esc(p.id)}">Learn them eight at a time</a>`}` : ''}<details><summary>Show the ${ws.length} words</summary><ul class="list">${ws.map(w => `<li><div class="spread">${wordArt(w) ? `<span class="thumb wt" data-art="${esc(w.fr)}" data-en="${esc(w.en)}"></span>` : ''}<span class="grow"><b lang="fr">${esc(w.fr)}</b> — ${esc(w.en)}</span><span>${w.mine ? `<button class="ghost" data-del="${esc(w.id)}" aria-label="Remove">🗑</button>` : ''}<button class="ghost" data-word="${esc(w.id)}" aria-label="Listen">🔊</button></span></div>${w.qc ? `<div class="small muted">🍁 ${esc(w.qc)}</div>` : ''}${w.mine && w.ex ? `<div class="small muted" lang="fr">${esc(w.ex)}</div>` : ''}</li>`).join('')}</ul></details></div>`;
   }).join('');
   render('All words', html, { back: '#/practice', tab: 'practice' }); onLeave(lazyArt(view));
   view.querySelectorAll('[data-word]').forEach(b => b.onclick = () => playWord(allWords().find(w => w.id === b.dataset.word), state.settings.rate));
@@ -310,7 +317,7 @@ function lists() {
   const R = {
     road: row('#/zero', ['road', 'leaf'], 'The whole path', `${zeroDone()} of ${zeroLessons().length} beginner lessons done`, 'grammar') + (middleLessons().length ? row('#/middle', ['city', 'blue'], 'Everyday lessons', `${middleDone()} of ${middleLessons().length} done`, 'grammar') : ''),
     story: chapters().length ? row('#/story', ['book', 'red'], 'Stories', chaptersDone() ? `${chaptersDone()} of ${chapters().length} chapters done` : 'A story in short chapters, to read and hear', 'reading') : '',
-    words: row('#/words', ['cards', 'sun'], 'Review my words', `${wordQueueSize()} waiting`, 'words') + row('#/missed', ['again', 'teal'], 'Words you miss', miss ? `${miss} to practise` : missedOpen().length ? 'Done for today' : 'Words you get wrong come here', 'words') + row('#/wordlist', ['list', 'pink'], 'All words', `${C.words.length} words`, 'words'),
+    words: row('#/sets', ['cards', 'red'], 'Learn new words', `${setsDone()} of ${allSets().length} sets of eight done`, 'words') + row('#/words', ['cards', 'sun'], 'Review my words', `${wordQueueSize()} waiting`, 'words') + row('#/missed', ['again', 'teal'], 'Words you miss', miss ? `${miss} to practise` : missedOpen().length ? 'Done for today' : 'Words you get wrong come here', 'words') + row('#/wordlist', ['list', 'pink'], 'All words', `${C.words.length} words`, 'words'),
     grammar: row('#/grammar', ['blocks', 'leaf'], 'Grammar lessons', C.v2.grammar ? `${n('grammar')} of ${C.v2.grammar.lessons.length} done` : 'Coming soon', 'grammar') + row('#/drills', ['num', 'blue', '', { n: '1 2' }], 'Drills', 'Gender, verbs, numbers, linking words', 'grammar'),
     listen: row('#/listening', ['head', 'sun'], 'Listening questions', `${doneL} of ${C.listening.length} done`, 'listening'),
     read: row('#/reading', ['news', 'sand'], 'Reading questions', `${doneR} of ${C.reading.length} done`, 'reading') + row('#/long', ['look', 'teal'], 'Long texts', longDone() ? `${longDone()} of ${longTexts().length} read` : 'As long as in the exam, with the proof for each answer', 'reading'),
@@ -771,7 +778,7 @@ const routes = {
   answer: screenAnswer, dictation: screenDictation, pairs: screenPairs, missed: screenMissed, firsttext: screenFirstText, quicktest: screenQuickTest,
   search: screenSearch, dictionary: screenDictionary, word: screenWord,
   zero: id => (id ? Z.screenZeroLesson(id) : Z.screenZero()), middle: id => (id ? Z.screenZeroLesson(id) : screenMiddleList()), story: screenStories, talk: screenTalks,
-  exam: screenExam, ask: screenAsk, ladder: screenLadder, theme: screenTheme, long: screenLong, write: screenWrite, charts: screenCharts, tricky: screenTricky, grammar: screenGrammar, lesson: screenLesson, drills: DR.screenDrills, drill: DR.screenDrill,
+  exam: screenExam, ask: screenAsk, ladder: screenLadder, theme: screenTheme, long: screenLong, write: screenWrite, sets: screenSets, charts: screenCharts, tricky: screenTricky, grammar: screenGrammar, lesson: screenLesson, drills: DR.screenDrills, drill: DR.screenDrill,
   real: V2.screenReal, shadow: V2.screenShadow, repeat: V2.screenRepeat, questions: V2.screenQuestions, record: V2.screenRecord,
 };
 function route() {
@@ -789,7 +796,7 @@ async function boot() {
     await loadContent();
   } catch (e) { view.innerHTML = `<div class="card">Could not load the study content. Connect to the internet once, then reopen the app.<br><span class="small muted">${esc(e.message)}</span></div>`; return; }
   countWords(wordQueueSize); addEventListener('hashchange', () => turnPage(route));
-  initMock({ recordAnswer }); initLadder({ recordAnswer }); initLong({ recordAnswer }); initTap(); initIcons(); initSearch(); setMainAccent(state.settings.accent); setPace(state.settings.pace); setTeacher(state.settings.teacher);
+  initMock({ recordAnswer }); initLadder({ recordAnswer }); initLong({ recordAnswer }); initSets({ learn: learnSet }); initTap(); initIcons(); initSearch(); setMainAccent(state.settings.accent); setPace(state.settings.pace); setTeacher(state.settings.teacher);
   document.addEventListener('click', e => {
     const b = e.target.closest?.('[data-teacher]'); if (!b) return;
     state.settings.teacher = b.dataset.teacher; setTeacher(b.dataset.teacher); save(); stop();

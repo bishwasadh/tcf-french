@@ -4,8 +4,9 @@ Run again after a listening text changes: lines that stay the same keep their cl
 import glob, hashlib, json, os, re
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 FIRST_MAN = """L1-022 L1-028 L1-033 L2-019 L2-014 L3-009 L3-023 L4-009 L5-009 L5-017 L6-009 L7-017 M1-L-010 M1-L-011 M2-L-005 M2-L-009 M3-L-013 M4-L-005 M4-L-013 P-L-005
-M1-L-012 M1-L-030 M1-L-036 M3-L-036 L1-001 L1-002 L1-007 L1-013 L1-014 L1-017 L1-029 L2-020 M1-L-005 M1-L-021 M2-L-013 P-L-001""".split()   # the first speaker is a man (names, il / elle, or "he" in the explanation)
-FIRST_WOMAN = "L7-009 L1-009 L1-011 L1-023 L1-037 L6-022 M1-L-018 P-L-007".split()
+M1-L-012 M1-L-030 M1-L-036 M3-L-036 L1-001 L1-002 L1-007 L1-013 L1-014 L1-017 L1-029 L2-020 M1-L-005 M1-L-021 M2-L-013 P-L-001
+M5-L-012 M5-L-014 M5-L-020 M5-L-032 M5-L-033 M5-L-036 M5-L-037""".split()   # the first speaker is a man (names, il / elle, or "he" in the explanation)
+FIRST_WOMAN = "L7-009 L1-009 L1-011 L1-023 L1-037 L6-022 M1-L-018 P-L-007 M5-L-004 M5-L-013 M5-L-017 M5-L-027 M5-L-029 M5-L-031 M5-L-038".split()
 def items():
     for f in sorted(glob.glob(os.path.join(R, 'data/listening-*.json'))) + sorted(glob.glob(os.path.join(R, 'data/mock-*.json'))) + [os.path.join(R, 'data/placement.json')]:
         d = json.load(open(f, encoding='utf-8')); yield from d.get('items') or d['listening']

@@ -138,7 +138,7 @@ export const DRILLS = {
 const FACE = { gender: ['tile', 'pink', { t: 'le' }], verbs: ['blocks', 'leaf'], numbers: ['num', 'blue', { n: '1 2' }], sounds: ['ear', 'sun'], linking: ['tile', 'teal', { t: 'et' }] };
 export function screenDrills() {
   const st = k => { const d = state.drills[k]; return d ? `${d.ok}/${d.n} right so far` : 'not started'; };
-  const html = `<p class="small muted">Short rounds of ${ROUND}. Wrong answers come back more often.</p><ul class="rows">` + Object.entries(DRILLS).map(([k, d]) => {
+  const html = `<section class="lead"><h2>Quick rounds of ${ROUND}</h2><p>One thing at a time, until you don't have to think. Wrong answers come back more often.</p></section><ul class="rows">` + Object.entries(DRILLS).map(([k, d]) => {
     const ready = !d.need || C.v2[d.need];
     return ready ? `<li><a class="zrow" href="#/drill/${k}"><span class="thumb">${thumb(...FACE[k])}</span><span class="grow">${esc(d.name)}<span class="small muted sub">${st(k)}</span></span></a></li>` : `<div class="block done"><span class="ico">${d.ico}</span><span class="grow"><b>${esc(d.name)}</b><span class="small muted">Content coming soon</span></span></div>`;
   }).join('') + '</ul>';
