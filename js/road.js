@@ -17,7 +17,7 @@ import { middleLessons, middleParts } from './middle.js';
 import { inHours } from './dayplan.js';
 
 export const DAY = 3;                                     // stops that make a full day
-const KIND = { lesson: ['letters', 'Lesson, about 8 min'], words: ['cards', 'Your words, about 5 min'], build: ['pieces', 'Build sentences, 6 min'], scene: ['talk', 'A real scene, 6 min'], text: ['pen', 'Your own text, 5 min'], about: ['person', 'Your own answer, 10 min'], pairs: ['ear', 'Hear the difference, 3 min'], chart: ['sound', 'Hear a letter, tap it, 4 min'], tricky: ['loop', 'Daily drill, about 2 min'], listen: ['head', 'Listen in three steps, 5 min'], reads: ['target', 'Read like in the exam, 6 min'], grammar: ['rule', 'Grammar, 6 min'], ask: ['mic', 'Ask out loud, 4 min'] };
+const KIND = { lesson: ['letters', 'Lesson, about 8 min'], words: ['cards', 'Your words, about 5 min'], build: ['pieces', 'Build sentences, 6 min'], scene: ['talk', 'A real scene, 6 min'], text: ['pen', 'Your own text, 5 min'], about: ['person', 'Your own answer, 10 min'], pairs: ['ear', 'Hear the difference, 3 min'], chart: ['sound', 'Hear a letter, tap it, 4 min'], tricky: ['loop', 'Daily drill, about 2 min'], listen: ['head', 'Listen in three steps, 5 min'], firstear: ['ear', 'First exam questions, 8 min'], reads: ['target', 'Read like in the exam, 6 min'], grammar: ['rule', 'Grammar, 6 min'], ask: ['mic', 'Ask out loud, 4 min'] };
 const UNIT = l => l.unit.replace(/^\d+\. /, '');
 
 // ---------- The order ----------
@@ -31,6 +31,7 @@ export function allStops() {
     for (const b of C.v2.blocks?.blocks || []) if (b.after === l.id) add('build', b.id, b.title, '#/build/' + b.id, state.build[b.id]?.date, l);
     for (const g of C.v2.grammar?.lessons || []) if (g.after === l.id) add('grammar', g.id, g.title_en, '#/lesson/' + g.id, state.grammar[g.id]?.date, l);
     for (const c of C.v2.ladder?.climbs || []) if (c.after === l.id) add('listen', c.id, c.title, '#/ladder/' + c.id, state.zero[c.id]?.date, l);
+    for (const f of C.v2.firstear?.sets || []) if (f.after === l.id) add('firstear', f.id, f.title, '#/firstear/' + f.id, state.zero[f.id]?.date, l);
     for (const r of C.v2.readsteps?.steps || []) if (r.after === l.id) add('reads', r.id, r.title, '#/reads/' + r.id, state.zero[r.id]?.date, l);
     for (const s of C.v2.scenes?.scenes || []) if (s.after === l.id) add('scene', s.id, s.title, '#/scene/' + s.id, state.scenes[s.id]?.date, l);
     for (const a of C.v2.ask?.sets || []) if (a.after === l.id) add('ask', a.id, a.title, '#/ask/' + a.id, roundsOf('ask').filter(r => r.id === a.id).pop()?.date, l);

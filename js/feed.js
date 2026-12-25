@@ -5,7 +5,7 @@ import { state, save, today, dayRec, bump } from './store.js';
 import { C } from './content.js';
 import { speak, speakSound, stop } from './speech.js';
 import { $, esc, render, onLeave, shuffle, pick, toast } from './ui.js';
-import { sayText, recording, playRecording } from './tap.js';
+import { sayText, recording, playRecording, myWordList } from './tap.js';
 import { pronHtml, neHtml, speedHtml } from './say.js';
 import { taughtBlocks, taughtScenes, wordLessons, lessonDone, put, markMissed } from './learn.js';
 import { zeroLessons, zeroDone, nextZero, fromZero } from './path.js';
@@ -21,7 +21,7 @@ export function feedPool() {
   words.forEach(({ it }) => P.push({ k: 'w:' + it.fr, t: 'word', it, w: 2 }));
   if (words.length > 5) words.forEach(({ it, sound }) => { if (!sound) P.push({ k: 'q:' + it.fr, t: 'quiz', it, pool: words.map(x => x.it), w: 1.5 }); });
   if (!fromZero() || state.stage2At) C.words.filter(w => state.cards[w.id] && !w.zl).forEach(w => P.push({ k: 'w:' + w.fr, t: 'word', it: { fr: w.fr, en: w.en, pron: w.pron }, w: 1.5 }));
-  Object.values(state.myWords).forEach(m => P.push({ k: 'w:' + m.fr, t: 'word', it: { fr: m.fr, en: m.en || '' }, w: 3 }));
+  myWordList().forEach(m => P.push({ k: 'w:' + m.fr, t: 'word', it: { fr: m.fr, en: state.myWords[m.id].en ? m.en : '', ne: m.ne, ...(m.g ? { g: m.g } : {}) }, w: 3 }));
   taughtBlocks().forEach(b => b.f.forEach(f => b.p.forEach(p => P.push({ k: 'b:' + put(f[0], p[0]), t: 'build', id: b.id, f, p, w: 1 }))));
   taughtScenes().forEach(s => s.lines.forEach((l, i) => P.push({ k: 's:' + l.fr, t: 'line', id: s.id, it: l, title: s.title, w: 1 })));
   if (lessonDone('z09')) (C.v2.quebec?.words || []).forEach(x => P.push({ k: 'c:' + x.fr, t: 'qc', it: x, w: 1.6 }));
@@ -46,7 +46,7 @@ export function screenFeed() {
     if (c.t === 'build') return wrap(`<div class="fpic about">${stopObject({ kind: 'build', id: c.id })}</div><div class="fsum"><span lang="fr">${esc(c.f[0].replace(/\s*[.?!]$/, '').replace('{}', '…'))}</span><i>+</i><span lang="fr">${esc(c.p[0])}</span></div><div class="ffr" lang="fr">${esc(put(c.f[0], c.p[0]))}</div>${pronHtml(put(c.f[0], c.p[0]))}<div class="fen hid">${esc(put(c.f[1], c.p[1]))}</div>`);
     if (c.t === 'quiz') { const ch = shuffle([c.it.en, ...shuffle([...new Set(c.pool.map(x => x.en))].filter(e => e !== c.it.en)).slice(0, 2)]); const p = pic(c.it); return wrap(`${p ? `<div class="fbox"><i class="fq" aria-hidden="true">?</i>${p}</div>` : ''}<p class="fk">What does it mean?</p><div class="ffr" lang="fr">${esc(c.it.fr)}</div><div class="fch">${ch.map(x => `<button data-a="${x === c.it.en ? 1 : 0}">${esc(x)}</button>`).join('')}</div>`); }
     const head = c.t === 'qc' ? '<p class="fk">🍁 Heard in Canada</p>' : c.t === 'line' ? `<p class="fk">${esc(c.title)}</p>` : '';
-    return wrap(`${c.t === 'line' ? `<div class="fpic about">${stopObject({ kind: 'scene', id: c.id })}</div>` : pic(c.it)}${head}<div class="ffr ${c.it.fr.length < 14 ? 'xl' : ''}" lang="fr">${esc(c.it.fr)}</div>${pronHtml(c.it.fr, c.it.pron)}<div class="fen hid">${esc(c.it.en)}${neHtml(c.it.fr)}</div>${c.it.note ? `<p class="fnote hid">${esc(c.it.note)}</p>` : ''}`);
+    return wrap(`${c.t === 'line' ? `<div class="fpic about">${stopObject({ kind: 'scene', id: c.id })}</div>` : pic(c.it)}${head}<div class="ffr ${c.it.fr.length < 14 ? 'xl' : ''}" lang="fr">${esc(c.it.fr)}</div>${pronHtml(c.it.fr, c.it.pron)}<div class="fen hid">${esc(c.it.en)}${neHtml(c.it.fr, false, c.it.ne)}</div>${c.it.note ? `<p class="fnote hid">${esc(c.it.note)}</p>` : ''}`);
   };
   document.body.classList.add('infeed');
   render('Feed', `<div class="feed" id="feed" tabindex="0" aria-label="Swipe up for the next card"></div><button class="fauto" id="fauto" aria-pressed="false">▶ Hands-free</button>${P.length ? speedHtml({ voice: false }) : ''}`, { tab: 'feed' });
@@ -61,14 +61,14 @@ export function screenFeed() {
     const me = ++run; stop(); clearTimeout(revealT); active = i; const c = cards[i]; if (!c) return; if (i > cards.length - 4) more(4);
     if (c.t === 'time') return;
     const old = state.feed[c.k] || {}; state.feed[c.k] = { ...old, date: today(), n: (old.n || 0) + 1 }; dayRec(); bump('feed'); if (++count % 5 === 0) save();
-    revealT = setTimeout(() => show(i), 1700);           // think first, then see the meaning
+    if (c.t !== 'quiz') revealT = setTimeout(() => show(i), 1700);           // think first, then see the meaning. A question keeps its picture until it is answered
     await play(c); if (me !== run) return; await wait(900); if (me !== run) return; if (c.t !== 'quiz' || auto) await play(c, .62); if (me !== run || !auto) return;
-    if (c.t === 'quiz') el(i)?.querySelector('[data-a="1"]')?.classList.add('yes'); await wait(1400); if (me === run && auto) el(i + 1)?.scrollIntoView({ behavior: 'smooth' });
+    if (c.t === 'quiz') { show(i); el(i)?.querySelector('[data-a="1"]')?.classList.add('yes'); } await wait(1400); if (me === run && auto) el(i + 1)?.scrollIntoView({ behavior: 'smooth' });
   };
   const io = new IntersectionObserver(es => es.forEach(e => { const i = +e.target.dataset.i; if (e.isIntersecting && i !== active) start(i); }), { root: F, threshold: .65 });
   F.onclick = e => {
     const b = e.target.closest('button'); const i = +(e.target.closest('.fcard')?.dataset.i ?? -1); const c = cards[i]; if (!c || c.t === 'time') return;
-    if (!b) { if (!e.target.closest('a')) { stop(); show(i); play(c); } return; }
+    if (!b) { if (!e.target.closest('a')) { stop(); if (c.t !== 'quiz') show(i); play(c); } return; }
     if (b.dataset.act === 'again') { run++; stop(); play(c); } if (b.dataset.act === 'slow') { run++; stop(); play(c, .5); }
     if (b.dataset.act === 'know') { const s = state.feed[c.k]; s.know = !s.know; b.setAttribute('aria-pressed', s.know); save(); toast(s.know ? "OK, you'll see it less" : "OK, you'll see it more"); }
     if (b.dataset.a) { const ok = b.dataset.a === '1'; ding(ok); show(i); el(i).querySelectorAll('[data-a]').forEach(x => { x.disabled = true; if (x.dataset.a === '1') x.classList.add('yes'); else if (x === b) x.classList.add('no'); }); state.feed[c.k].know = ok && !!state.feed[c.k].right; state.feed[c.k].right = ok; if (!ok) { recent.splice(0, 5); markMissed(c.it); } }

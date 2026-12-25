@@ -18,6 +18,10 @@ def page(b,st=None,dark=False,mock=True,w=390,h=844,ms=20,turn=False):      # tu
     p.add_init_script("localStorage.setItem('tcf-french-hello','1')")      # past the hello page of a new device
     if st:p.add_init_script("if(!localStorage.getItem('tcf-french-state-v1'))localStorage.setItem('tcf-french-state-v1',%s)"%json.dumps(json.dumps(st)))
     return p
+def plain_mock(p):
+    "A new mock test starts with four questions whose answers are only heard (js/firstear.js, since 5.62.0). The tests of the recordings go on with a test that has none of them, like one from before."
+    p.evaluate("()=>{const k='tcf-french-state-v1',s=JSON.parse(localStorage.getItem(k));for(const m of Object.values(s.mocks||{}))m.first=null;localStorage.setItem(k,JSON.stringify(s))}")
+    p.reload(); p.wait_for_selector('[data-sec=listening]')
 def to_card(p):
     """From the start of a lesson, past its guesses and tips, to the first card to learn. Sounds before that card are forgotten."""
     for _ in range(12):

@@ -38,10 +38,11 @@ export const setVoiceSets = v => {
   for (const k of ['w', 'm']) { const f = v?.[k]?.files; if (!f) continue; const loose = {}; for (const t in f) loose[plain(t)] ||= f[t]; voiceSets[k] = { dir: v[k].dir, f, loose }; }
 };
 export const setTeacher = v => { teacher = ['w', 'm', 'device'].includes(v) ? v : 'w'; };
+export const ownClip = (t, who) => !!voiceUrl(t, who);
 export const hasTeachers = () => !!(voiceSets.w && voiceSets.m);
-function voiceUrl(t) {
+function voiceUrl(t, who = teacher) {      // who: this person first, for two people who talk to each other (firstear.js)
   if (!voiceSets[teacher] || mainAccent !== 'qc') return null;
-  for (const s of [voiceSets[teacher], voiceSets[teacher === 'w' ? 'm' : 'w']]) { const n = s && (s.f[t] || (t[0] === '~' ? null : s.loose[plain(t)])); if (n) return s.dir + n; }   // a clip of the other person is clearer than the phone's voice
+  for (const s of [voiceSets[who], voiceSets[who === 'w' ? 'm' : 'w']]) { const n = s && (s.f[t] || (t[0] === '~' ? null : s.loose[plain(t)])); if (n) return s.dir + n; }   // a clip of the other person is clearer than the phone's voice
   return null;
 }
 // One player for all clips: iPhones only let a player start by itself after it has once been started by a tap.
@@ -134,10 +135,10 @@ export async function speakQuiz(text, rate, alive) {
   } finally { if (row === me) row = -1; }
 }
 export const SLOW = .6;   // about 0.7 of the normal speed; slower than that the phone smears the sound
-export async function speak(text, { accent = 'main', rate = 0.9, real = false } = {}) {
-  heard(() => speak(text, { accent, rate, real })); again = null;
+export async function speak(text, { accent = 'main', rate = 0.9, real = false, who } = {}) {
+  heard(() => speak(text, { accent, rate, real, who })); again = null;
   if (accent === 'main') {
-    accent = mainAccent; const own = voiceUrl(text);
+    accent = mainAccent; const own = voiceUrl(text, who);
     if (own) { if (synth) synth.cancel(); try { clip?.pause(); } catch { } const ok = await playUrl(own, rate / .85, real); if (ok !== null) return ok; }
     else endPlay && (player.pause(), endPlay(false));
   }
@@ -161,6 +162,19 @@ export async function speak(text, { accent = 'main', rate = 0.9, real = false } 
     const redo = () => { if (done || real) return; u = null; synth.cancel(); say(); };
     again = redo; say();
   });
+}
+
+// Several short things in a row: [{ fr, who, k, gap }]. onItem(k) says which one is heard now, -1 = the end. true = heard to the end, false = stopped.
+export async function speakRow(list, { rate = .85, real = false, onItem } = {}) {
+  stop(); const me = row = token;
+  try {
+    for (const x of list) {
+      if (x.k !== undefined) onItem?.(x.k);
+      if (await speak(x.fr, { rate, real, who: x.who }) === false || me !== token) return false;
+      await new Promise(r => setTimeout(r, x.gap ?? 600)); if (me !== token) return false;
+    }
+    return true;
+  } finally { if (row === me) row = -1; if (me === token) onItem?.(-1); }
 }
 
 // Exam listening: every line has its own clip, with one voice for each person (data/v2/exam-voices.json).

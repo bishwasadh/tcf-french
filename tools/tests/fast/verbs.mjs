@@ -12,6 +12,8 @@ const strange = V.flatMap(x => T.flatMap(t => [0, 1, 2, 3, 4, 5].flatMap(p => F.
 const mute = [...new Set(V.flatMap(x => T.flatMap(t => [0, 1, 2, 3, 4, 5].flatMap(p => F.spell(x, t, p)[0].toLowerCase().match(/[\p{L}]{2,}/gu) || []))))].filter(w => !W[w]); ok(!mute.length, 'every form has a sound line', mute.join());
 const off = V.flatMap(x => X.lines[x.id].flatMap((s, k) => { const f = s[1][0].toLowerCase() + s[1].slice(1); return F.spell(x, T[k], s[4]).includes(f) && s[3] ? [] : [`${x.id} ${T[k]}: ${s.join('')}`]; })); ok(!off.length && V.every(x => X.lines[x.id].length === 7), 'each time has a sentence with a right form', off.join(' | '));
 
+ok(F.spell(v('payer'), 'present', 5).join() === 'paient,payent' && F.spell(v('payer'), 'futur', 0).join() === 'paierai,payerai' && F.spell(v('payer'), 'conditionnel', 5).join() === 'paieraient,payeraient' && F.spell(v('payer'), 'imparfait', 5).join() === 'payaient' && F.spell(v('payer'), 'subjonctif', 3).join() === 'payions', 'je paie and je paye are both right');
+
 // 2. The questions, in the page's own code
 const p = await boot({ st: state(6) }); for (const k of ['window', 'document', 'localStorage', 'matchMedia', 'speechSynthesis', 'Audio', 'location', 'addEventListener', 'Element', 'HTMLElement', 'CSS', 'MutationObserver', 'IntersectionObserver', 'requestAnimationFrame']) globalThis[k] ??= k === 'window' ? p.W : typeof p.W[k] === 'function' && !/^[A-Z]/.test(k) ? p.W[k].bind(p.W) : p.W[k];
 const B = await import(path.join(ROOT, 'js/verbs.js'));
@@ -30,6 +32,8 @@ await p.go('#/verb/parler/present'); ok(/same word with je, tu, il and ils/.test
 await p.go('#/verb/aller/passe_compose'); ok(/être in the present, then allé/.test(p.text()) && /elle est allée, ils sont allés/.test(p.text()) && p.$('.vtab .vend').textContent === 'suis', 'aller, past: with être'); await p.go('#/verb/s-inscrire/futur_proche'); ok(p.$('.vtab .vend').textContent === 'vais' && /m'inscrire/.test(p.text()), "s'inscrire, going to", p.$('.vtab').textContent);
 await p.go('#/verb/habiter/subjonctif'); ok(/que j'/.test(p.text()) && /il faut que/.test(p.text()), 'after que');
 const broken = []; for (const [i, x] of V.entries()) { const h = `#/verb/${x.id}/${T[i % 7]}`; await p.go(h); if (p.$$('.vtab li').length !== 6 || /undefined|null|NaN/.test(p.text()) || !p.$('.wex mark') || !p.$('.wpic svg')) broken.push(h); } ok(!broken.length, 'every verb opens', broken.join());
+
+await p.go('#/verb/payer/futur'); ok(/je payerai/.test(p.text()) && /Both are right/.test(p.text()), 'the page of payer says so'); await p.go('#/verb/payer/imparfait'); ok(!/Both are right/.test(p.text()), 'and not where there is only one');
 
 // 4. A round, all right; then one with mistakes
 const answer = good => { const q = p.$('#ans'), t = p.W.location.hash.split('/'), x = v(t[2]); if (q) { const big = p.$('.vask').textContent, k = [['je', 0], ["j'", 0], ['tu', 1], ['il', 2], ['nous', 3], ['vous', 4], ['ils', 5]].find(([w]) => new RegExp(`^(?:que |qu')?${w}(?:[^\\p{L}]|$)`, 'u').test(big.trim()))[1]; q.value = good ? F.spell(x, t[3], k)[0] : 'xx'; p.click('#check'); return; }

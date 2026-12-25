@@ -15,6 +15,9 @@ import { askEn, hasTheme } from './themes.js';
 import { host, examiner } from './host.js';
 import { art } from './social.js';
 import { writingPanel, answerPanel, newDraft, draftMark } from './feedback.js';
+import { rulesHtml, takenOver } from './ownwords.js';
+import { typicalHtml } from './repair.js';
+import { joinTip } from './join.js';
 export { draftMark };
 
 const SKILLS = ['listening', 'reading', 'writing', 'speaking'];
@@ -285,11 +288,23 @@ export async function screenRecord() {
 // ================= Writing help (C7) =================
 // A plan and a good example for every topic (data/v2/writing-examples.json).
 const example = id => C.v2['writing-examples']?.examples?.[id];
+export const topicName = p => example(p.id)?.title || p.en;
 export const planHtml = id => { const x = example(id); return x ? `<details class="card" style="margin-top:10px"><summary>A plan for this topic</summary><ol class="small">${x.plan.map(s => `<li>${esc(s)}</li>`).join('')}</ol></details>` : ''; };
 export const exampleHtml = id => { const x = example(id); return x ? `<div class="mtext" lang="fr">${x.text.split('\n').map(p => `<p class="tapfr">${esc(p)}</p>`).join('')}</div><b>Worth copying</b><ul class="small looks">${x.look.map(([f, e]) => `<li><b lang="fr">${esc(f)}</b><br>${esc(e)}</li>`).join('')}</ul>` : ''; };
+// The same topic in short sentences, with the English under each paragraph (data/v2/writing-simple.json, read when a page needs it).
+let simple = null;
+export const examplesOf = id => [example(id)?.text, simple?.[id]?.fr.join('\n')].filter(Boolean);
+export const simpleHtml = id => `<div class="noen" data-simple="${id}"></div>`;
+export async function wireSimple() {
+  const box = $('[data-simple]'); if (!box) return;
+  try { simple ||= (await (await fetch('data/v2/writing-simple.json')).json()).texts; } catch { }
+  const x = simple?.[box.dataset.simple]; if (!x) { (box.closest('details') || box).remove(); return; }
+  box.innerHTML = `<div class="mtext">${x.fr.map((p, i) => `<p class="tapfr" lang="fr">${esc(p)}</p>${x.en[i] === p ? '' : `<p class="small muted en">${esc(x.en[i])}</p>`}`).join('')}</div><button class="ghost" aria-pressed="false">Show English</button>`;
+  const b = box.querySelector('button'); b.onclick = () => { const off = box.classList.toggle('noen'); b.textContent = off ? 'Show English' : 'Hide English'; b.setAttribute('aria-pressed', !off); };
+}
 export function writingHelpHtml(taskId) {
   const T = (C.v2['writing-templates']?.templates || []).filter(t => t.task === taskId);
-  return `<div class="note" id="tuvous" hidden></div>
+  return `<div class="note" id="tuvous" hidden></div><div class="note" id="owncopy" hidden></div>
     <div id="ltOut" style="margin-top:10px"></div>
     ${T.length ? `<div class="card" style="margin-top:10px"><b>Templates & useful phrases</b>${T.map(t => `<details style="margin-top:8px"><summary>${esc(t.title)}</summary>
       <ol class="small">${t.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
@@ -304,12 +319,16 @@ export function tuVous(text) {
   const vous = count(/(?<![\p{L}])(?:vous|votre|vos|vôtre)(?![\p{L}])/gu);
   return { tu, vous, mixed: tu > 0 && vous > 0 };
 }
-export function wireWritingHelp(ta, taskId) {
+// The exam's rules about a finished text (ownwords.js), then the typical mistakes in it (repair.js), then a word on joining short sentences (join.js). p = the topic, or { fr } with the text of the task.
+export const rulesFor = (text, task, p, more = {}) => rulesHtml(text, task, { task: p?.fr || '', examples: p?.id ? examplesOf(p.id) : [], usesBoth: task.id !== 't3' && tuVous(text).mixed, ...more }) + typicalHtml(text) + joinTip(text);
+export function wireWritingHelp(ta, taskId, p = null) {
   newDraft();
   const flag = () => {
     const r = tuVous(ta.value), el = $('#tuvous'); if (!el) return;
     el.hidden = !r.mixed;
     el.textContent = r.mixed ? `⚠️ You mix tu (${r.tu}×) and vous (${r.vous}×). Pick one for this text (vous is fine if you write to several people).` : '';
+    const c = p && takenOver(ta.value, { task: p.fr, examples: examplesOf(p.id) }), o = $('#owncopy'); if (!o) return;
+    o.hidden = !c; o.innerHTML = c ? `<span lang="fr">« ${esc(c.part)} »</span> stands like this in the ${c.from}. Copied sentences do not count in the exam, so say it another way.` : '';
   };
   ta.addEventListener('input', flag); flag();
   view().querySelectorAll('[data-ins]').forEach(b => b.onclick = () => {

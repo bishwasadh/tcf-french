@@ -35,7 +35,7 @@
   "middle": "data/v2/middle.json",
   "talks": "data/v2/talks.json",
   "ask": "data/v2/ask.json", "long": "data/v2/long.json", "write": "data/v2/write.json", "about": "data/v2/about.json", "recordings": "data/v2/recordings.json", "opinion": "data/v2/opinion.json", "core-words": "data/v2/core-words.json",
-  "ladder": "data/v2/ladder.json", "readsteps": "data/v2/readsteps.json",
+  "ladder": "data/v2/ladder.json", "firstear": "data/v2/firstear.json", "examfr": "data/v2/examfr.json", "repair": "data/v2/repair.json", "join": "data/v2/join.json", "readsteps": "data/v2/readsteps.json",
   "themes": "data/v2/themes.json",
   "stories": "data/v2/stories.json",
   "guesses": "data/v2/guesses.json",
@@ -69,6 +69,7 @@
  "later": {
   "dict": "data/v2/dict.json",
   "heard": "data/v2/heard.json",
-  "verb-lines": "data/v2/verb-lines.json"
+  "verb-lines": "data/v2/verb-lines.json",
+    "writing-simple": "data/v2/writing-simple.json"
  }
 }

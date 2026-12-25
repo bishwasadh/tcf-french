@@ -9,16 +9,41 @@ import { canHear, hearReady } from './hear.js';
 import { lookup, sayText } from './tap.js';
 
 const phon = w => C.v2.phon?.w?.[w] || null;
-const nep = (fr, own) => C.v2.phon?.t?.[fr] || phon(fr.toLowerCase())?.[1] || nepBy(fr, own);
+// Numbers in words, 0 to 999,999. The drills use them, and a sentence with digits needs them for its sound line.
+export const U = ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix', 'onze', 'douze', 'treize', 'quatorze', 'quinze', 'seize', 'dix-sept', 'dix-huit', 'dix-neuf'];
+const T = { 2: 'vingt', 3: 'trente', 4: 'quarante', 5: 'cinquante', 6: 'soixante' };
+function below100(n) {
+  if (n < 20) return U[n];
+  const t = Math.floor(n / 10), u = n % 10;
+  if (t < 7) return T[t] + (u === 0 ? '' : u === 1 ? ' et un' : '-' + U[u]);
+  if (t === 7) return 'soixante' + (u === 1 ? ' et onze' : '-' + U[10 + u]);
+  if (t === 8) return u === 0 ? 'quatre-vingts' : 'quatre-vingt-' + U[u];
+  return 'quatre-vingt-' + U[10 + u];
+}
+export function numFr(n) {
+  if (n < 100) return below100(n);
+  if (n < 1000) {
+    const h = Math.floor(n / 100), r = n % 100;
+    const head = h === 1 ? 'cent' : U[h] + ' cent' + (r === 0 ? 's' : '');
+    return r ? head + ' ' + below100(r) : head;
+  }
+  const k = Math.floor(n / 1000), r = n % 1000;
+  const head = k === 1 ? 'mille' : numFr(k) + ' mille';
+  return r ? head + ' ' + numFr(r) : head;
+}
+// "J'ai 30 ans" sounds like "j'ai trente ans". A long number that the list of sounds does not have is read in two parts.
+const inWords = n => numFr(+n).split(' ').map(w => (phon(w) || !w.includes('-') ? w : w.replace(/^(vingt|trente|quarante|cinquante|soixante|quatre-vingt)-/, (_, t) => (t === 'quatre-vingt' ? 'quatre-vingts ' : t + ' ')))).join(' ');
+export const spelled = fr => (!/\d/.test(fr) ? fr : fr.replace(/\b1er\b/g, 'premier').replace(/\b(\d{1,2}) ?h(?: ?(\d{2}))?(?!\p{L})/gu, (_, h, m) => `${+h === 1 ? 'une heure' : inWords(h) + ' heures'}${+m ? ' ' + inWords(m) : ''}`).replace(/(\d) ?\$/g, '$1 dollars').replace(/(\d) ?%/g, '$1 pour cent').replace(/\d+/g, n => (n.length < 7 ? inWords(n) : n)));
+const nep = (fr, own) => (/\d/.test(fr) && nepBy(spelled(fr), own)) || C.v2.phon?.t?.[fr] || phon(fr.toLowerCase())?.[1] || nepBy(fr, own);
 // pron = the hand-written English style, if there is one. Settings: both (default) / en / ne.
 // own = the learner wrote a part of it: a word the app does not know, like a name, stays as it is.
 export function pronHtml(fr, pron, own = false) {
-  const m = state.settings.pron || 'both'; const en = pron || phon(String(fr).toLowerCase())?.[0] || byWord(String(fr), own); const ne = nep(String(fr), own);
+  const m = state.settings.pron || 'both'; const en = pron || phon(String(fr).toLowerCase())?.[0] || byWord(spelled(String(fr)), own); const ne = nep(String(fr), own);
   return `<div class="pron">${m !== 'ne' || !ne ? (en ? `<span>${esc(en)}</span>` : '') : ''}${m !== 'en' && ne ? `<span lang="ne">${esc(ne)}</span>` : ''}</div>`;
 }
 // The meaning in Nepali, under the English one, or behind it in a line of text (row). data/v2/nepali.json has every word card (tools/build_nepali.py). Profile > Meanings turns it off.
-export function neHtml(fr, row = false) {
-  const ne = state.settings.mean === 'en' ? '' : C.v2.nepali?.w?.[fr];
+export function neHtml(fr, row = false, own = '') {      // own = the meaning that a saved word brings along (tap.js)
+  const ne = state.settings.mean === 'en' ? '' : C.v2.nepali?.w?.[fr] || own;
   return ne ? `<span class="nemean${row ? ' inrow' : ''}" lang="ne">${esc(ne)}</span>` : '';
 }
 // In Québec, t and d change before the sounds "ee" and "ü": tu = tsü, midi = mee-DZEE. Shown on the card of a new word, unless the voice is set to France.
@@ -61,7 +86,7 @@ const EL = { j: 'zh', n: 'n', d: 'd', l: 'l', qu: 'k', s: 's', m: 'm', t: 't', j
 const wordEn = w => { const m = /^(j|n|d|l|qu|s|m|t|jusqu|lorsqu|puisqu)['’](.+)$/.exec(w); return phon(w)?.[0] || (m && phon(m[2]) ? EL[m[1]] + phon(m[2])[0] : null); };
 // Words that sound different next to some other words: tous les jours = too, en plus = plüs, dix minutes = dee, neuf heures = nuhv, les amis = layz. was, next: the words around it; next is empty after a comma.
 // The last letter is heard in front of a vowel, but never before et, ou, onze, oui or an "aspirated" h. The same lists are in tools/phon_join.py.
-const LINK = Object.fromEntries([['z', 'les des aux ces mes tes ses nos vos leurs nous vous ils elles chers deux trois dans sans chez très plus'], ['n', 'un en on mon ton son'], ['t', 'est quand']].flatMap(([c, L]) => L.split(' ').map(w => [w, c])));
+const LINK = Object.fromEntries([['z', 'les des aux ces mes tes ses nos vos leurs nous vous ils elles chers deux trois dans sans chez très plus'], ['n', 'un en on mon ton son'], ['t', 'est quand vingt cent']].flatMap(([c, L]) => L.split(' ').map(w => [w, c])));
 const ALONE = /^(?:(?:et|ou|onze|onzième|oui|huit|huitième|hiérarchie|hasard|haricots?|héros|haut|haute|hauts|hautes|hauteur|hockey|hamburgers?|honte|hors|halls?|halte|hausse|haine|harcèlement|homards?|housse|huées?|hublot|hibou|hâte)$|handicap|hollandais|hongrois|y(?!eux$|vette$|ves$)\p{L})/u;
 const APART = /^(?:(?:nous|vous|ils|elles|un|on) (?:à|au|aux|en)|(?:ils|elles) aussi|plus (?:à|au|aux|il|elle|on|un|une))$/;
 const linked = (w, next) => /^[aeiouyhàâéèêëîïôûœ]/.test(next) && !ALONE.test(next) && !APART.test(`${w} ${next}`);

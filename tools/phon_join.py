@@ -5,7 +5,7 @@ import json, os, re
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); F = os.path.join(R, 'data/v2/phon.json')
 SIGN = {'अ': '', 'आ': 'ा', 'इ': 'ि', 'ई': 'ी', 'उ': 'ु', 'ऊ': 'ू', 'ए': 'े', 'ऐ': 'ै', 'ओ': 'ो', 'औ': 'ौ'}
 CON = {"l": ('ल', 'l'), "d": ('द', 'd'), "j": ('झ़', 'zh'), "n": ('न', 'n'), "s": ('स', 's'), "c": ('स', 's'), "m": ('म', 'm'), "t": ('त', 't'), "qu": ('क', 'k')}
-LINK = {**dict.fromkeys('les des aux ces mes tes ses nos vos leurs nous vous ils elles chers deux trois dans sans chez très plus'.split(), 'ज़्'), **dict.fromkeys('un en on mon ton son'.split(), 'न्'), **dict.fromkeys('est quand'.split(), 'त्')}      # the last letter is heard before a vowel
+LINK = {**dict.fromkeys('les des aux ces mes tes ses nos vos leurs nous vous ils elles chers deux trois dans sans chez très plus'.split(), 'ज़्'), **dict.fromkeys('un en on mon ton son'.split(), 'न्'), **dict.fromkeys('est quand vingt cent'.split(), 'त्')}      # the last letter is heard before a vowel
 # Never linked: et, ou, onze, oui and words with an "aspirated" h; and some pairs. The same lists are in js/say.js.
 ALONE = re.compile(r"(?:et|ou|onze|onzième|oui|huit|huitième|hiérarchie|hasard|haricots?|héros|haut|haute|hauts|hautes|hauteur|hockey|hamburgers?|honte|hors|halls?|halte|handicap\w*|hausse|haine|harcèlement|homards?|housse|huées?|hublot|hibou|hâte|hollandais\w*|hongrois\w*|y(?!eux|vette|ves)\w+)\b")
 APART = re.compile(r"(?:nous|vous|ils|elles|un|on) (?:à|au|aux|en)\b|(?:ils|elles) aussi\b|plus (?:à|au|aux|il|elle|on|un|une)\b")

@@ -1,5 +1,5 @@
 // Write it step by step: all 12 texts from the task to the saved text, an empty part, a draft that waits, the example, the plan, the pages that lead there.
-import { boot, state, ROOT } from './kit.mjs';
+import { boot, state, day, ROOT } from './kit.mjs';
 import fs from 'node:fs';
 let bad = 0;
 const ok = (x, what) => { if (!x) bad++; console.log(x ? 'ok ' : 'BAD', what); };
@@ -44,7 +44,7 @@ for (const g of G) {
   if (p.W.localStorage.getItem('draft-' + g.id)) b.push('the draft is still there'); if (!/The right length/.test(p.text())) b.push('no word about the length');
   ok(!b.length, `${g.id} ${g.task} ${g.title_en} ${b.slice(0, 3).join('; ')}`);
 }
-await p.go('#/write'); ok(/12 of 12 written/.test(p.text()) && $$('.zrow').length === 12 && !$('.startbtn'), 'list when all are written');
+await p.go('#/write'); ok(/12 of 12 written/.test(p.text()) && $$('.zrow[href^="#/write/"]').length === 12 && !$('.startbtn'), 'list when all are written');
 ok(!p.errs.length, 'no errors ' + (p.errs[0] || '')); p.close();
 
 const q = await boot({ st: st(), local }), L = G.filter(g => g.task === 't2'); await q.go('#/writing/t2');
@@ -57,4 +57,21 @@ await q.go('#/today'); await q.go('#/write/' + L[0].id); ok(/Go on with my text/
 q.click('#skip'); ok(/Part 2/.test(q.$('#title').textContent), 'and goes on at the first empty part'); q.click('#bk'); ok(q.$('#txt').value.startsWith('Bonjour.'), 'with what was written');
 await q.go('#/search'); q.$('#sq').value = L[0].title_en; q.$('#sq').dispatchEvent(new q.W.Event('input', { bubbles: true }));
 ok(await q.until(`#view a[href="#/write/${L[0].id}"]`, 4000).catch(() => null), 'the search finds one'); ok(!q.errs.length, 'no errors ' + (q.errs[0] || '')); q.close();
+
+// The list of topics: 20 for each task, all with a name, a picture, a plan and a good example of the right length; the first topic of the day is one you never wrote.
+{ const X = JSON.parse(fs.readFileSync(ROOT + '/data/v2/writing-examples.json')), z = await boot({ st: state(41, { writings: Array.from({ length: 19 }, (_, i) => ({ id: 'w' + i, date: day(0), task: 't1', prompt: 't1-' + (i + 1), text: 'Bonjour à tous.', words: 3 })) }), local });
+  for (const t of ['t1', 't2', 't3']) {
+    await z.go('#/writing/' + t + '/all'); const R = [...z.$$('.rows a')]; ok(R.length === 20 && R.every(a => a.querySelector('svg') && !/undefined/.test(a.innerHTML)) && new Set(R.map(a => a.querySelector('.grow').firstChild.textContent)).size === 20, t + ' has 20 topics with a name', R.length);
+    for (const a of R) { const id = a.getAttribute('href').split('/').pop(); await z.go(a.getAttribute('href')); const s = z.text(); if (!z.$('#txt') || !s.includes(X.examples[id].plan[0]) || !s.includes(X.examples[id].text.split('\n')[1])) ok(false, id + ' opens with its plan and example'); }
+  }
+  await z.go('#/writing/t1/all'); ok(z.$$('.rows .thumb.ok').length === 19 && /19 of 20 written/.test(z.text()), 'the written ones have a mark', z.$$('.rows .thumb.ok').length);
+  await z.go('#/writing/t1'); ok(z.text().includes(X.topics.find(x => x.id === 't1-20').fr), 'the one you never wrote comes first'); ok(z.$('#topics').getAttribute('href') === '#/writing/t1/all', 'and the list is one tap away');
+  // The simple example: another text than the richer one, with its English under every paragraph, on the page, after saving and after a text with the clock.
+  const E = JSON.parse(fs.readFileSync(ROOT + '/data/v2/writing-simple.json')).texts; ok(Object.keys(E).length === 60 && Object.entries(E).every(([k, x]) => x.fr.length === x.en.length && x.fr.join('\n') !== X.examples[k].text), 'sixty simple examples');
+  const long = t => { const S = t.split(/[.!?:]\s+|\n/).filter(x => x.trim().includes(' ')).map(x => x.split(/\s+/).length); return S.reduce((a, b) => a + b, 0) / S.length; }, A = Object.entries(E).map(([k, x]) => [long(x.fr.join('\n')), long(X.examples[k].text), k]);
+  ok(A.every(([a]) => a < 11), 'their sentences are short', JSON.stringify(A.filter(([a]) => a >= 11))); console.log('ok  words in a sentence:', (A.reduce((a, b) => a + b[0], 0) / 60).toFixed(1), 'and', (A.reduce((a, b) => a + b[1], 0) / 60).toFixed(1), 'in the richer ones');
+  const shows = async (id, w) => { ok(await z.until('[data-simple] .mtext', 3000).catch(() => null), w + ': the simple example is there'); const B = z.$('[data-simple]'); ok(B.textContent.replace(/[\u00a0\u202f]/g, ' ').includes(E[id].fr[1].replace(/[\u00a0\u202f]/g, ' ')) && B.classList.contains('noen'), w + ': the English waits'); B.querySelector('button').click(); ok(!B.classList.contains('noen') && B.textContent.includes(E[id].en[1]), w + ': and comes when you want it'); };
+  await z.go('#/writing/t2/t2-19'); await shows('t2-19', 'writing page'); const f = z.$('#txt'); f.value = 'Bonjour à tous. Je viens du Népal et je veux parler de ma fête préférée.'; f.dispatchEvent(new z.W.Event('input')); z.click('#save'); await shows('t2-19', 'after saving');
+  await z.go('#/timed/w/t3'); const T = z.text(), id3 = X.topics.concat(JSON.parse(fs.readFileSync(ROOT + '/data/writing.json')).tasks[2].prompts).find(x => T.includes(x.fr)).id; z.click('#go'); const g = z.$('#txt'); g.value = 'Il y a deux opinions sur cette question. Moi, je suis pour.'; g.dispatchEvent(new z.W.Event('input')); z.click('#fin'); await shows(id3, 'after a text with the clock');
+  ok(!z.errs.length, 'no errors ' + (z.errs[0] || '')); z.close(); }
 console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(0);

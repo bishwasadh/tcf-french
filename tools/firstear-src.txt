@@ -1,0 +1,176 @@
+# "The first listening questions": the two kinds of question at the start of the listening part, where the answers are only heard (exam makers' handbook, September 2026).
+# Every French line here already has a clip of our own voices (data/v2/voices.json), so nothing new has to be recorded. tools/build_firstear.py checks that and writes data/v2/firstear.json.
+# ## id | title                       a set of eight: four pictures, then four questions
+# pic object tint | right sentence | wrong | wrong | wrong >> the word that decides
+# ask | question | right answer | wrong | wrong | wrong >> why
+# en: French = English                for a line whose English is not in the other lessons
+
+## fe01 | Food and drinks | z35
+pic bread sand | Je voudrais du pain frais. | Je prends un taxi. | Il fait froid. | J'ai perdu mes clés. >> "Pain" is bread.
+pic mug teal | Je voudrais un café. | Je voudrais un sac. | Je voudrais ouvrir un compte. | Je voudrais envoyer ce colis. >> All four begin the same. "Café" is coffee.
+pic tomato sun | Je coupe une tomate. | Je ferme la fenêtre. | Je loue un vélo. | Je prends l'autobus à huit heures. >> "Tomate" sounds a lot like tomato.
+pic icecream teal | Une crème glacée à la vanille, s'il vous plaît. | La facture, s'il vous plaît. | Un aller-retour pour Québec, s'il vous plaît. | Votre carte d'assurance maladie, s'il vous plaît. >> "Crème glacée" is ice cream in Québec.
+ask | Bonjour ! Qu'est-ce que je vous sers ? | Bonjour, je voudrais un café et un muffin. | Bonjour, je voudrais un rendez-vous, s'il vous plaît. | Bonjour ! Je viens chercher Léo. | Bonjour, est-ce que vous allez au centre-ville ? >> "Qu'est-ce que je vous sers ?" is what a server asks. So you order.
+ask | Pour ici ou pour emporter ? | Pour emporter. C'est combien ? | Tout droit, d'accord. | Vers six heures, chez nous. | Mille deux cents dollars par mois, chauffé. >> "Ici ou pour emporter" asks: here or to go?
+ask | Un petit café ou un grand ? | Un grand, s'il vous plaît. | À côté du fromage. | Un aller-retour pour Québec, s'il vous plaît. | Par carte, merci. >> A small one or a big one? "Un grand."
+ask | Quelle boisson voulez-vous ? | Pour moi, un thé, s'il vous plaît. | Pour moi, une poutine, s'il vous plaît. | Pour moi, un sac, s'il vous plaît. | Par carte, s'il vous plaît. >> "Boisson" is a drink. Only tea is one.
+
+## fe02 | Weather and clothes | z38
+pic snowman sky | Il neige ce matin. | Il faut payer maintenant. | Il fait chaud. | Il a perdu ses clés. >> "Il neige": it is snowing.
+pic sun sky | Il fait beau. | Il fait froid. | Il faut attendre. | Il tousse beaucoup la nuit. >> "Il fait beau": the weather is nice.
+pic tuque sand | Mettez votre tuque, il fait froid ! | Tournez à gauche au feu. | Payez à la caisse, s'il vous plaît. | Prenez un comprimé trois fois par jour. >> "Tuque" is a winter hat in Canada.
+pic shoes sand | Je cherche une paire de chaussures pour l’hiver. | Je cherche un logement près du métro. | Je cherche une épicerie. | Je cherche un stylo. >> "Chaussures" are shoes.
+ask | quel temps fait-il ? | Il fait froid. | Il vient d'Inde. | Il a mal au dos. | Il faut réserver. >> "Quel temps" asks about the weather, not the time.
+ask | Bonjour ! Vous cherchez quelque chose ? | Oui, je cherche un manteau chaud. | Oui, jeudi à quinze heures trente. | Non, je suis son oncle. | Oui, montez ! >> Are you looking for something? "Oui, je cherche…"
+ask | Quelle taille ? | Moyenne. Est-ce que vous avez du noir ? | Pour emporter. C'est combien ? | Oui, à dix heures, avec la docteure Roy. | Non, cinq minutes à pied. >> "Taille" is the size of clothes: small, medium, large.
+ask | D'accord. Où est mon uniforme ? | Il est dans le casier, derrière la porte. | Il est un peu trop petit. | Il faut porter l'uniforme. | Ce chandail est trop grand pour moi. >> "Où" asks for a place: in the locker, behind the door.
+
+## fe03 | Getting around | z40
+pic bus sun | Je vais au travail en bus. | Je vais à l'aéroport en taxi. | Je vais au cinéma avec un ami. | Je vais acheter les légumes au marché. >> The four begin with "Je vais". Wait for the end: "en bus".
+pic train sand | Le train est à quai. | Le vol part à midi. | Le dîner est à midi. | Le magasin est ouvert jusqu'à neuf heures. >> "Le train est à quai": the train is at the platform.
+pic bike teal | Je loue un vélo. | Je prends un taxi. | Je marche jusqu’au parc. | Je prends une salade. >> "Vélo" is a bicycle.
+pic lights sky | Arrêtez-vous au feu rouge. | Montrez votre passeport, s'il vous plaît. | Envoyez votre CV par courriel. | Mettez au four pendant trente minutes. >> "Feu rouge" is the red light.
+ask | Excusez-moi, où est la gare ? | Continuez tout droit. | Le train a vingt minutes de retard. | Je vais à Toronto. | J’ai un billet de train. >> "Où" asks for a place. The others only talk about trains and trips.
+ask | Est-ce que c'est loin ? | Non, cinq minutes à pied. | Oui, je cherche un manteau chaud. | Non, je suis son oncle. | Oui, voici ma carte. >> Is it far? No, five minutes on foot.
+ask | Combien coûte un billet ? | Onze dollars, s'il vous plaît. | Un aller-retour pour Québec, s'il vous plaît. | Le train est à quai. | J'ai un billet. >> "Combien" asks for a price: eleven dollars.
+ask | Bonjour, est-ce que vous allez au centre-ville ? | Oui, montez ! | Oui, j'ai mal à la gorge. | Oui, c'est tout. C'est combien ? | Non, aucun. >> A driver answers: yes, get on!
+
+## fe04 | At the doctor | z37
+pic headache sky | J'ai mal à la tête. | J'ai mal au dos. | J'ai mal à la gorge. | J'ai mal au ventre. >> "La tête" is the head.
+pic back sand | J'ai mal au dos. | J'ai mal à la tête. | J'ai mal au ventre. | J'ai perdu mes clés. >> "Le dos" is the back.
+pic pills sky | Prenez un comprimé trois fois par jour. | Arrêtez-vous au feu rouge. | Tournez à gauche au feu. | Envoyez votre CV par courriel. >> "Un comprimé" is a pill.
+pic tooth sand | J'ai un rendez-vous chez le dentiste. | J'ai une entrevue demain matin. | J'ai une pause de quinze minutes. | J'ai une réservation au nom de Martin. >> "Dentiste" sounds like dentist.
+ask | Avez-vous mal à la tête ? | Non, mais je tousse un peu. | Non, je suis son oncle. | Oui, jeudi à quinze heures trente. | Non, cinq minutes à pied. >> The doctor asks if your head hurts. "Je tousse": I cough.
+ask | Bonjour. Avez-vous un rendez-vous ? | Oui, à dix heures, avec la docteure Roy. | Oui, très froid ! | Oui, bonne idée ! À quelle heure ? | Oui, montez ! >> You have an appointment: at ten, with Dr. Roy.
+ask | Prenez-vous des médicaments ? | Non, aucun. | Oui, très froid ! | Non, je suis son oncle. | Oui, montez ! >> "Aucun" means none at all.
+ask | Êtes-vous malade ? | Je ne me sens pas bien. | Je me lève tôt le matin. | Je suis né au Népal. | Je note votre nom. >> "Je ne me sens pas bien": I don't feel well.
+
+## fe05 | At home
+pic bed navy | Je dors. | Je mange. | Je lis. | Je travaille. >> "Je dors": I sleep.
+pic cat sand | Le chat est sur le lit. | La tasse est sur la table. | Les clés sont sur la table. | Mon sac est sous la table. >> "Le chat" is the cat.
+pic washer sand | La laveuse est au sous-sol. | La pharmacie est ouverte jusqu'à minuit. | La réunion est reportée à jeudi. | La soupe est chaude. >> "La laveuse" is the washing machine in Québec.
+pic window sand | Il faut fermer cette fenêtre. | Il faut mettre de l'essence. | Il faut manger plus de légumes. | Il faut signer ici. >> "La fenêtre" is the window.
+ask | Tu habites où ? | J'habite à Oshawa. Et toi ? | Salut ! Je m'appelle Julie. Et toi ? | Ça va bien, et toi ? | Je me lève tôt le matin. >> "Où" asks for a place. Three answers end with "et toi", so listen to the start.
+ask | C'est grand ! Il y a combien de chambres ? | Deux chambres. La cuisine est ici. | Deux cafés, s’il vous plaît. | Je signe le bail pour un an. | Je cherche un studio meublé. >> How many bedrooms? Two.
+ask | Le loyer, c'est combien ? | Mille deux cents dollars par mois, chauffé. | L'appartement a deux chambres. | Nous déménageons le premier juillet. | Le quartier est calme et sécuritaire. >> "Le loyer" is the rent, and "combien" asks how much.
+ask | Merci. Et le lait ? | Le lait est dans le frigo. | Le fromage est bon. | Le jus est froid. | J'achète un billet. >> "Le lait" is milk. Only one answer talks about it.
+
+## fe06 | Work and study
+pic laptop sand | J’ai enregistré le travail sur mon ordinateur. | J’ai oublié mon ordonnance à la maison. | J’ai payé comptant cette fois-ci. | J'ai pris rendez-vous pour jeudi. >> "Ordinateur" is a computer.
+pic interview teal | J'ai une entrevue demain matin. | J'ai un rendez-vous chez le dentiste. | J'ai une allergie aux arachides. | J'ai encore mal au dos. >> "Une entrevue" is a job interview.
+pic books teal | Je vais à la bibliothèque. C'est quel arrêt ? | Je vais envoyer une photo à ma tante. | Je vais au dépanneur acheter du lait. | Je vais demander à mon oncle de venir. >> "La bibliothèque" is the library. (A bookstore is "une librairie".)
+pic pen sun | Je cherche un stylo. | Je cherche un stationnement. | Je cherche un guichet. | Je cherche la sortie. >> "Un stylo" is a pen.
+ask | Où est-ce que tu travailles ? | Je travaille dans un restaurant. | Je travaille le lundi. | Je travaille un peu. | Je travaille cinq jours par semaine. >> All four say "Je travaille". The question asks where, not when.
+ask | À quelle heure est la réunion ? | La réunion commence à dix heures. | J'ai beaucoup de tâches aujourd'hui. | Le patron est dans son bureau. | Ma collègue m'aide beaucoup. >> "À quelle heure" asks for a time.
+ask | À quelle heure est-ce que je finis ? | Tu finis à dix-sept heures. | Tu commences à neuf heures, et la pause est à midi. | Je travaille cinq jours par semaine. | Mon horaire change chaque semaine. >> One answer has two times in it, but it says when you start. "Finir" is to finish.
+ask | Quand est-ce que le cours commence ? | Le cours commence à midi. | Je pense que le cours est facile. | Mon fils commence un cours de natation. | J'apprends le français. >> "Quand" asks for a time. "Midi" is noon.
+
+## fe07 | Shopping
+pic shirt sky | Je voudrais essayer cette chemise. | Je voudrais prendre rendez-vous à la clinique. | Je voudrais une bouteille d'huile. | Je voudrais connaître les heures d’ouverture. >> "Une chemise" is a shirt.
+pic card teal | Est-ce que je peux payer par carte ? | Est-ce que je peux laisser un message ? | Est-ce que je peux visiter ? | Est-ce que je peux commencer ? >> "Payer par carte": pay by card.
+pic veg teal | Je vais acheter les légumes au marché. | Je vais au travail en bus. | Je vais vérifier mon calendrier numérique. | Je vais imprimer la première page. >> "Les légumes" are vegetables.
+pic toobig sand | C'est trop grand. | C'est trop chaud. | C'est trop froid. | C'est trop cher. >> "Trop grand": too big.
+ask | C'est combien ? | Sept dollars cinquante. | C'est loin. | C'est très chaud. | C'est facile. >> "Combien" asks for a price.
+ask | Vous payez par carte de débit ? | Oui, voici ma carte. | Oui, montez ! | Non, je suis son oncle. | Oui, très froid ! >> Yes, here is my card.
+ask | Excusez-moi, où est le pain ? | Le pain est au fond, à gauche. | Le fromage est bon. | Quatre dollars le sac. | Je voudrais du pain frais. >> "Où" asks for a place: at the back, on the left.
+ask | Combien coûtent les pommes ? | Quatre dollars le sac. | Tu aimes les pommes. | À côté du fromage. | Un grand, s'il vous plaît. >> A price again: four dollars a bag.
+
+## fe08 | Friends and free time
+pic cake pink | Nous célébrons son anniversaire dimanche. | Nous déménageons le premier juillet. | Nous attendons ici. | Nous parlons français ici. >> "Son anniversaire" is a birthday.
+pic dish red | Le souper est prêt ! | Le métro est rapide. | Le loyer est cher. | Le son est trop faible. >> "Le souper" is the evening meal in Québec.
+pic film sand | Je vais au cinéma avec un ami. | Je vais à l'aéroport en taxi. | Je vais acheter les légumes au marché. | Je vais rester à la maison. >> "Le cinéma" is the movie theatre.
+pic hockey sand | Aimez-vous le hockey ? | Aimez-vous lire ? | Aimez-vous le café ? | Aimez-vous marcher ? >> The French "hockey" has no h sound.
+ask | Bonjour, comment allez-vous ? | Très bien, merci. Il fait froid aujourd'hui ! | Je vais au travail en autobus. | Je vais partir. | Je m'appelle Sam. Enchanté ! >> "Comment allez-vous" asks how you are, not where you go.
+ask | comment vous appelez-vous ? | Je m'appelle Sam. Enchanté ! | J’ai appelé mon cousin hier soir. | Je vous rappelle tantôt. | Ma famille habite à Toronto. >> "S'appeler" is to be called. "Appeler" and "rappeler" are about the phone.
+ask | On soupe ensemble vendredi ? | Oui, bonne idée ! À quelle heure ? | Oui, voici ma carte. | Non, cinq minutes à pied. | Oui, très froid ! >> It is an invitation. "Bonne idée" says yes to it.
+ask | Salut ! T'as-tu passé une belle fin de semaine ? | Oui ! J'ai magasiné, pis j'ai regardé un film. | Oui, et mon gros manteau. | Oui, jeudi à quinze heures trente. | Non, cinq minutes à pied. >> In Québec, "t'as-tu" is "did you". You tell what you did.
+
+## fe09 | In the city
+pic bank teal | Je voudrais ouvrir un compte. | Je voudrais essayer cette chemise. | Je voudrais un café et un sandwich au fromage. | Je voudrais parler à une pharmacienne. >> You open "un compte", an account, at a bank.
+pic parcel sand | Je voudrais envoyer ce colis. | Je voudrais une poutine. | Je voudrais ouvrir un compte. | Je voudrais prendre rendez-vous à la clinique. >> "Un colis" is a parcel.
+pic parking sand | Je cherche un stationnement. | Je cherche du travail. | Je cherche mon téléphone. | Je cherche un studio meublé. >> "Un stationnement" is a place to park.
+pic gaspump sand | Il faut mettre de l'essence. | Il faut faire une réparation urgente. | Il faut fermer cette fenêtre. | Il faut une ordonnance pour ce médicament. >> "L'essence" is gas for the car.
+ask | Où est la pharmacie ? | C'est tout près. Allez tout droit. | Il faut une ordonnance pour ce médicament. | Je voudrais parler à une pharmacienne. | La pharmacie ferme à six heures. >> Two answers say "pharmacie" or "pharmacienne", and both are wrong. The question asks where.
+ask | Vous allez où ? | Je vais à la bibliothèque. C'est quel arrêt ? | Je vais étudier. | Je prends l'autobus à huit heures. | Je n'ai pas de voiture. >> Where are you going? To the library.
+ask | C'est à quel nom ? | J'ai une réservation au nom de Martin. | J'ai pris le bus. | J'habite au deuxième étage. | J'ai une pause de quinze minutes. >> "À quel nom" asks for the name of the booking.
+ask | Avez-vous une carte d'identité ? | Voici mon passeport. | Voici ma collègue Léa. | Voici la sortie. | Voici le livre que je lis. >> A passport is an ID too.
+
+## fe10 | Plans and trips
+pic clock teal | Quelle heure est-il ? | Quelle est votre adresse ? | Quel est votre nom ? | Quelle taille ? >> "Quelle heure": what time.
+pic suitcase sky | Ma valise est trop lourde. | Ma chambre est petite. | Ma collègue m'aide beaucoup. | Ma sœur étudie à Halifax. >> "Une valise" is a suitcase.
+pic beach teal | L'hôtel est près de la plage. | Le bureau est au centre-ville. | Le salon donne sur la rue. | Le dépanneur est au coin. >> "La plage" is the beach.
+pic boat sand | On prend le traversier pour Lévis. | On va planter des arbres dans le quartier. | On mange du blé d'Inde en août. | On va magasiner cet après-midi. >> "Le traversier" is a ferry in Québec.
+ask | C'est quand, le cours ? | Le cours est demain. | Je pense que le cours est facile. | Mon bureau est au deuxième étage. | C'est très grand. >> "Quand" asks for a day or a time.
+ask | Oui. Mardi à dix heures ? | Non, je travaille mardi. Jeudi, c'est possible ? | Non, je suis son oncle. | Moyenne. Est-ce que vous avez du noir ? | Non, cinq minutes à pied. >> Tuesday doesn't work, so another day is proposed.
+ask | Qu'est-ce que vous faites en fin de semaine ? | Je fais l'épicerie le samedi. | Je viens de Toronto. | J'ai trois ans d'expérience en vente. | J'habite dans un immeuble de six étages. >> "Fin de semaine" is the weekend in Québec, so Saturday fits.
+ask | Qu'est-ce que tu as fait hier ? | Hier, j'ai travaillé tard. | Je dois envoyer ce fichier ce soir. | Je vais acheter les légumes au marché. | Il faut payer maintenant. >> "Hier" is yesterday, so the answer is in the past: "j'ai travaillé".
+
+## fe11 | People
+pic nurse teal | Elle est infirmière. | Elle cherche une maison. | Elle est partie tôt. | Elle fait du sport. >> "Une infirmière" is a nurse.
+pic cook sand | Il est cuisinier. | Il travaille à l'aéroport. | Il regarde la télé. | Il est allé chez le médecin. >> "Un cuisinier" is a cook.
+pic baby teal | Elle vient d'avoir un bébé. | Elle va chez le dentiste. | Elle nous invite samedi. | Elle a acheté une voiture. >> "Elle vient d'avoir un bébé": she has just had a baby.
+pic coat sun | Elle porte un manteau rouge. | Elle mange de la soupe. | Elle a choisi la robe bleue. | Elle parle bien français. >> "Un manteau rouge" is a red coat.
+ask | Vous venez de quel pays ? | Je viens du Népal. | Je viens chercher un colis. | Je suis au Canada depuis un an. | Nous parlons français ici. >> "Je viens du" + a country says where you are from. "Je viens chercher" means "I've come to pick up".
+ask | Vous parlez français ? | Je parle un peu français. | Je travaille un peu. | Je suis né au Népal. | Je cherche un logement près du métro. >> Two answers end with "un peu", a little. Only one is about speaking.
+ask | Bonjour ! Vous venez chercher qui ? | Bonjour ! Je viens chercher Léo. | Je viens chercher un colis. | Je viens de Toronto. | Je vais envoyer une photo à ma tante. >> "Qui" asks for a person, not a thing.
+ask | Vous êtes son père ? | Non, je suis son oncle. | Non, cinq minutes à pied. | Non, mais je tousse un peu. | Non, aucun. >> His father? No, his uncle.
+
+## fe12 | Small traps
+pic plane sky | Le vol part à midi. | Le cours commence à midi. | Le dîner est à midi. | On se voit à midi. >> All four say "à midi". "Le vol" is the flight.
+pic cheese sand | J'aime le fromage du Québec. | J'aime le café. | J'aime la neige. | J'aime lire. >> "Le fromage" is cheese.
+pic corn teal | On mange du blé d'Inde en août. | On soupe ensemble vendredi ? | On se voit au café. | On a volé mon vélo. >> "Le blé d'Inde" is corn in Québec.
+pic truck sky | Nous déménageons le premier juillet. | Nous partons en vacances en juillet. | Nous cherchons un cadeau pour notre amie. | Nous avons une petite équipe. >> "Déménager" is to move to a new home. Many people in Québec do it on July 1.
+ask | Qu'est-ce que vous voudriez manger ? | Je prends le poulet avec des frites. | Je prends un taxi. | Je prends une pause à midi. | Je prends le métro pour aller au centre-ville. >> "Prendre" is used for food, buses and breaks. The question is about eating.
+ask | C'est quand, la réunion ? | La réunion est reportée à jeudi. | C'est difficile. | Mon bureau est au deuxième étage. | C'est le quatrième arrêt. >> "Quand" asks for a day or a time, "où" for a place. "Jeudi" is Thursday.
+ask | Depuis quand êtes-vous malade ? | J'ai mal à la gorge depuis lundi. | Je vois le médecin jeudi. | Nous avons appelé la clinique hier. | Il est au chômage depuis mars. >> "Depuis quand" asks since when. Two answers say "depuis", but only one is about being ill.
+ask | Où habitez-vous ? | J'habite dans cette rue. | Je travaille à Toronto. | Je suis né au Népal. | Je marche jusqu'au parc. >> "Habiter" is to live, "travailler" is to work. The question is where you live.
+
+# The English of the lines that the lessons put together from parts
+en: Aimez-vous le café ? = Do you like coffee?
+en: Aimez-vous le hockey ? = Do you like hockey?
+en: Aimez-vous lire ? = Do you like reading?
+en: Aimez-vous marcher ? = Do you like walking?
+en: Avez-vous mal à la tête ? = Do you have a headache?
+en: C'est facile. = It's easy.
+en: C'est loin. = It's far.
+en: C'est quand, le cours ? = When is the class?
+en: C'est trop chaud. = It's too hot.
+en: C'est trop froid. = It's too cold.
+en: C'est trop grand. = It's too big.
+en: C'est très chaud. = It's very hot.
+en: C'est très grand. = It's very big.
+en: Est-ce que je peux commencer ? = Can I start?
+en: Il faut attendre. = You have to wait.
+en: Il faut payer maintenant. = You have to pay now.
+en: Il faut réserver. = You have to book.
+en: Il faut signer ici. = You have to sign here.
+en: J'ai encore mal au dos. = My back still hurts.
+en: J'ai un billet. = I have a ticket.
+en: J'aime la neige. = I like snow.
+en: J'aime lire. = I like reading.
+en: Je cherche la sortie. = I'm looking for the exit.
+en: Je cherche un guichet. = I'm looking for an ATM.
+en: Je cherche un stationnement. = I'm looking for a parking lot.
+en: Je cherche une épicerie. = I'm looking for a grocery store.
+en: Je dors. = I'm sleeping.
+en: Je lis. = I'm reading.
+en: Je mange. = I'm eating.
+en: Je pense que le cours est facile. = I think the class is easy.
+en: Je travaille un peu. = I work a little.
+en: Je vais rester à la maison. = I'm going to stay home.
+en: Je vais à Toronto. = I'm going to Toronto.
+en: Je vais étudier. = I'm going to study.
+en: Je voudrais un sac. = I would like a bag.
+en: Je voudrais une poutine. = I would like a poutine.
+en: Le cours commence à midi. = The class starts at noon.
+en: On se voit à midi. = See you at noon.
+en: Où est la pharmacie ? = Where is the pharmacy?
+en: Pour moi, un sac, s'il vous plaît. = For me, a bag, please.
+en: Pour moi, un thé, s'il vous plaît. = For me, a tea, please.
+en: Pour moi, une poutine, s'il vous plaît. = For me, a poutine, please.
+en: Voici la sortie. = Here is the exit.
+en: À quelle heure est la réunion ? = What time is the meeting?
+en: Êtes-vous malade ? = Are you sick?
+en: C'est difficile. = It's difficult.
+en: C'est quand, la réunion ? = When is the meeting?
+en: Je travaille à Toronto. = I work in Toronto.

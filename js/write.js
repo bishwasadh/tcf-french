@@ -10,9 +10,12 @@ import { rowsHtml, wireRows } from './ladder.js';
 import { enMode } from './help.js';
 import { ding, hush } from './ding.js';
 import { writingPanel, newDraft, draftMark } from './feedback.js';
-import { tuVous } from './v2.js';
+import { tuVous, rulesFor } from './v2.js';
 import { stopPic, mark, fin, wordBar, fillBar } from './social.js';
 import { stopPicture } from './art.js';
+import { frRow } from './examfr.js';
+import { repairRow } from './repair.js';
+import { joinRow } from './join.js';
 
 export const guides = () => C.v2.write?.guides || [];
 export const guidesDone = () => guides().filter(g => state.zero[g.id]).length;
@@ -33,6 +36,7 @@ function screenList() {
     ${nx ? `<a class="btn primary wide startbtn" href="#/write/${nx.id}"><span>${some ? 'Next' : 'Start'}: <span lang="fr">${esc(nx.title)}</span></span></a>` : ''}
     <details class="tip"><summary>What the examiners look for</summary><p><b>Everything the task asks for.</b> If it says when, where and why, all three must be there.</p><p><b>The number of words.</b> A text that is too short, too long, missing or about something else can put the whole writing part below A1. So count, and never leave a task empty.</p><p><b>Joined ideas.</b> First, then, but, because, that is why.</p><p><b>Your own words.</b> In task 3 you may not copy the two documents.</p><p class="small muted">From the description of the test by the Université de Sherbrooke, a test centre.</p></details>
     <details class="tip"><summary>How to share the 60 minutes</summary><p>About 10 minutes for task 1, 20 for task 2 and 25 for task 3. Keep 5 minutes to read everything again: verbs, accents, le or la.</p></details>
+    ${frRow()}${joinRow()}${repairRow()}
     ${Object.entries(TASK).map(([t, [a, b]]) => { const M = L.filter(g => g.task === t), z = C.writing.tasks.find(x => x.id === t); return `<section class="group"><h3>${a}. ${b} <span class="muted">${z.min} to ${z.max} words</span></h3><ul class="rows list">${M.map(row).join('')}</ul></section>`; }).join('')}
     <p class="small muted">Written for this app. The people in the examples are invented. No French teacher has checked them yet.</p>`, { back: '#/writing', tab: 'practice' });
 }
@@ -130,7 +134,7 @@ export function screenWrite(id) {
   const end = (text, n) => {
     const nx = nextGuide(g.task) || nextGuide(), lvl = draftMark().lvl;
     render('Text saved', `${fin({ stop: { kind: 'write', id: g.id }, right: Math.min(n, task.min), of: task.min, title: `${n} words in French`, text: `${n < task.min ? `The exam wants at least ${task.min} for this task. Next time, add one more detail to each part.` : n > task.max ? `The exam wants ${task.max} at most for this task. Cut what the reader does not need.` : 'The right length for this task.'}${lvl ? ` Rough level: <b>${esc(lvl)}</b>.` : ''}` })}
-      <h3>Your text</h3><div class="mtext" lang="fr" style="white-space:pre-wrap">${esc(text)}</div><h3>The example</h3><div class="mtext" lang="fr">${P.map(p => `<p class="tapfr" style="white-space:pre-wrap">${esc(p.fr)}</p>`).join('')}</div><p class="small muted">Find one thing in the example that you want to use next time.</p>
+      <h3>Your text</h3><div class="mtext" lang="fr" style="white-space:pre-wrap">${esc(text)}</div>${rulesFor(text, { id: g.task }, { fr: [g.fr, ...g.docs.map(d => d[0])].join(' . ') }, { examples: [P.map(p => p.fr).join('\n')] })}<h3>The example</h3><div class="mtext" lang="fr">${P.map(p => `<p class="tapfr" style="white-space:pre-wrap">${esc(p.fr)}</p>`).join('')}</div><p class="small muted">Find one thing in the example that you want to use next time.</p>
       <div class="ends"><a class="btn wide primary startbtn" href="#/today">Back to your path</a>${nx ? `<a class="btn wide" href="#/write/${nx.id}"><span>Next: <span lang="fr">${esc(nx.title)}</span></span></a>` : ''}<a class="btn wide" href="#/timed/w/${g.task}">Now with the clock</a></div>`, opt);
   };
   intro();

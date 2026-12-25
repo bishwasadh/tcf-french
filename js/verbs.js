@@ -7,7 +7,7 @@ import { C } from './content.js';
 import { speak, stop, hasClip, norm } from './speech.js';
 import { $, esc, render, onLeave, shuffle, pick, toast } from './ui.js';
 import { pronHtml, speedHtml, barSpeed } from './say.js';
-import { TIMES, ENDS, SUBJ, core, spell, shown, withSubj, english } from './verbforms.js';
+import { TIMES, ENDS, SUBJ, core, spell, twoWays, shown, withSubj, english } from './verbforms.js';
 import { wordThumb, wordPicture, wordArt, picture, thumb } from './art.js';
 import { mark, fin, pic } from './social.js';
 import { ding, hush } from './ding.js';
@@ -21,6 +21,9 @@ const plain = t => TIMES.find(x => x[0] === t);
 // What comes next: "Now" of the first verbs, then their past, then more verbs. Everything can be opened at any time.
 const WAIT = { present: 0, passe_compose: 2.5, futur_proche: 3.5, imparfait: 4.5, conditionnel: 5.5, futur: 7, subjonctif: 9 };
 export const nextVerb = () => verbs().flatMap((v, i) => TIMES.map(([t]) => ({ v, t, at: groups().findIndex(g => g.id === v.g) + WAIT[t] + i / 1e3 }))).filter(x => !verbTime(x.v.id, x.t)).sort((a, b) => a.at - b.at)[0] || null;
+
+export const verbToday = () => Object.entries(state.zero).some(([k, z]) => k.startsWith('vb-') && z.date === today());
+export const verbTitle = n => `${n.v.inf}, ${plain(n.t)[1]}`;
 
 // The sentences, and the sound of the forms that no other page uses, are read when they are needed.
 let lines = null;
@@ -85,7 +88,7 @@ function screenVerb(v, t) {
     <h2 class="zq">${name} <span class="muted small" lang="fr">${fr}</span></h2><p class="muted">${WHEN[t]}</p>
     <ul class="vtab">${ROWS.map((w, p) => `<li><button data-p="${p}"><span class="vwho" lang="fr">${esc(subj(v, t, p))}</span><span class="vform" lang="fr">${formHtml(v, t, p)}</span>${pronHtml(spell(v, t, p)[0])}</button></li>`).join('')}</ul>
     ${speedHtml({ replay: '.vtab button' })}${same(v, t)}
-    <div class="note vhow">${how(v, t)} <a href="#/lesson/${rule}">Read the rule</a></div>
+    <div class="note vhow">${how(v, t)}${twoWays(v, t) ? ` You also see ${b(said(v, t, 0).replace('aie', 'aye'))}. Both are right.` : ''} <a href="#/lesson/${rule}">Read the rule</a></div>
     <div class="wex"><button class="ghost" id="ex" aria-label="Listen to the sentence">🔊</button><div><span lang="fr" class="tapfr">${esc(S[0])}<mark class="ev">${esc(S[1])}</mark>${esc(S[2])}</span><div class="muted small">${esc(S[3])}</div></div></div>
     <div class="navrow"><a class="btn primary grow startbtn" href="#/verb/${v.id}/${t}/go">Practise ${esc(name === 'After que' ? 'it' : `“${name}”`)}</a></div>`, { back: '#/verbs', tab: 'practice' });
   onLeave(stop); document.querySelectorAll('#view [data-p]').forEach(x => x.onclick = () => { stop(); speak(said(v, t, +x.dataset.p), { rate: .8 }); }); $('#ex').onclick = () => { stop(); speak(sentence(S), { rate: .85 }); };

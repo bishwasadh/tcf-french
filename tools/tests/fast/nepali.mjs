@@ -24,4 +24,11 @@ for (let i = 0; i < 60; i++) {
 ok(seen > 1 && !leak, 'in a lesson: with the word, never in a question', `${seen} ${leak}`);
 await p.go('#/settings'); const s = p.$('#mean'); ok(s && s.value === 'both', 'Profile has the choice');
 s.value = 'en'; s.dispatchEvent(new p.W.Event('change', { bubbles: true })); await p.go('#/words/co05'); ok(p.$('.zen') && !p.$('.nemean'), 'English only: gone'); ok(p.$('.pron [lang="ne"]'), 'and how it sounds in Nepali letters stays');
-ok(!p.errs.length, 'no errors', p.errs[0]); p.close(); console.log(bad ? `BAD ${bad}` : 'PASS'); process.exit(bad ? 1 : 0);
+ok(!p.errs.length, 'no errors', p.errs[0]); p.close();
+// A word saved by tapping has no small word ("chien"): it borrows the picture and the Nepali of the card "un chien", but only when both mean the same.
+const own = (fr, en) => ({ id: 'my-' + fr, fr, form: fr, en, ex: '', date: '2026-12-20' }), my = [own('chien', 'dog'), own('pomme', 'apple · स्याउ'), own('livre', 'pound'), own('zzz', '')];
+const q = await boot({ st: state(41, { settings: { theme: 'auto', rate: .9 }, myWords: Object.fromEntries(my.map(m => [m.id, m])) }) }); await q.go('#/wordlist/mine');
+const row = id => q.$(`[data-word="my-${id}"]`)?.closest('li, .book > *') || null, ne = id => flat(row(id)?.querySelector('.nemean')?.textContent), art = id => !!row(id)?.querySelector('[data-art], svg');
+ok(row('chien') && ne('chien') === N['un chien'] && art('chien'), 'a saved word borrows the Nepali and the picture', ne('chien')); ok(ne('pomme') === N['une pomme'] || ne('pomme') === 'स्याउ', 'a word from the dictionary keeps its own', ne('pomme')); ok((flat(row('pomme')?.textContent).match(/स्याउ/g) || []).length === 1, 'and shows it once');
+ok(row('livre') && !ne('livre') && !art('livre'), 'a pound is not a book', ne('livre')); ok(/add a meaning/.test(row('zzz')?.textContent || ''), 'a word with no meaning asks for one'); ok(q.store().myWords['my-pomme'].en === 'apple · स्याउ', 'what was saved stays as it was');
+ok(!q.errs.length, 'no errors with saved words', q.errs[0]); q.close(); console.log(bad ? `BAD ${bad}` : 'PASS'); process.exit(bad ? 1 : 0);

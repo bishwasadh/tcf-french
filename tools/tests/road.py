@@ -22,3 +22,4 @@ with sync_playwright() as pw:
     ok('answer bar at the bottom edge',q.evaluate("()=>{document.body.classList.add('focus');const d=document.createElement('div');d.className='fbar';document.body.append(d);const b=getComputedStyle(d).bottom;d.remove();return b}")=='0px')
     ok('no errors',not er+p.errs,str((er+p.errs)[:3]))
 print('PASS' if not bad else 'FAIL '+str(bad))
+raise SystemExit(bool(bad))

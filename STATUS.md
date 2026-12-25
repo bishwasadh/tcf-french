@@ -2,6 +2,82 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.68.0 (2026-12-25): small repairs
+- "Better sentences" and the answers of "Typical mistakes": the small lines stand on lines of their own ("Two sentences" had stuck to the sentence).
+- The old letters (Atkinson Hyperlegible) are not loaded any more: every page uses Figtree. Each update is 53 KB smaller.
+
+## v5.67.0 (2026-12-25): better sentences
+- **"Better sentences"** (`#/join`, lessons `#/join/jn01` to `jn20` and `#/join/sy01` to `sy10`, `#/join/mix`). Part 1 joins two short sentences into one, each lesson with one linking word (mais, parce que, qui, où, même si, dont, en + -ant and so on). Part 2 says one idea in other words, because the exam wants the two documents of writing task 3 reworded and does not count copied sentences. A lesson shows one example and the reason, then asks five short questions: choose the word, put the pieces in order, find the right one, write it. Joining sentences like this is a well-studied way to better writing (LINCS, the adult education service of the US Department of Education). Source `tools/join-src.txt`, builder `tools/build_join.py`, test `join.mjs`. Progress in `state.zero`.
+- What you write yourself counts when nearly every word is there and the linking word too; the page then says "Nearly the same as yours" and shows the difference.
+- After a text of short sentences with hardly a linking word, a tip leads to the lessons. In the plan of the day: one lesson on weekdays, six minutes.
+- The line that says how a sentence sounds left numbers out ("J'ai 30 ans" was "zhay ahn"). Now it reads them, times, dollars and percent too.
+- "Typical mistakes": more air over "In your own texts".
+
+## v5.66.0 (2026-12-25): typical mistakes
+- **"Typical mistakes"** (`#/repair`, lessons `#/repair/tm01` to `tm30`, `#/repair/mix`): the 30 things that teachers of English speakers correct most ("je suis 30 ans", "je visite mes amis", "si j'aurais"). A lesson shows the mistake beside the right sentence, says why (and what Nepali does), then asks six short questions: which one is right, is this right, tap the mistake, write it right. One sentence of the six is always right as it stands, so you also learn where the mistake is none. The mixed round takes ten sentences from what you did. Source `tools/repair-src.txt`, builder `tools/build_repair.py`. Progress in `state.zero.tm01` to `tm30`.
+- **After each text** a box names the typical mistakes in it, with the repair and the lesson for each. This runs on the device, without the internet (`js/typical.js`, used by `ownMistakes` in `js/marking.js`, so "Check my text" shows them too). It finds 167 of 180 wrong sentences and marks none of the 7,146 right French texts of the app (`tools/tests/fast/typical.mjs`). It is not a full check: a text without this box can still have mistakes.
+- What stands in your last twelve texts comes first in the list and in the plan of the day (one lesson a day, five minutes).
+- The choice of mistakes follows Queen's University, Alliance Française Ottawa, Berlitz (TEF Canada) and a study of beginners' sentences. The sentences are ours; no French teacher has read them yet.
+- Feed in the dark look: the Nepali meaning was too pale on the coloured cards.
+
+## v5.65.0 (2026-12-25): small repairs after a walk through the practice screens
+- **Feed:** a question showed its picture after a moment, and the picture is the answer. Now it comes when you have answered (or in "Hands-free", together with the answer). A tap beside the answers only plays the word again. `tools/tests/fast/feed.mjs`.
+- **Words you saved by tapping** ("chien") had no picture and no Nepali meaning. They borrow both from the card of the same thing ("un chien") when both mean the same in English; "une livre" (a pound) does not get the book. What is saved stays as it was. A word saved in the dictionary shows its own Nepali once (`twin`, `myWordList` in `js/tap.js`).
+- Tricky letters: the button "Woman" was white on white when chosen. "Words you miss" and "Try saying it": the picture touched the question. Dictation: the accent keys touched the text field. "Practise with the clock": a writing task starts with the picture of its topic instead of an empty space. Writing page: the tip in "The exam's rules" stood too far to the right, and "Save this text" touched the next heading. The pictures over "Alphabet and sounds" and "Daily life" were cut at the top. `write.mjs` failed now and then (a no-break space before "?"); it is steady now.
+
+## v5.64.0 (2026-12-25): "Build sentences" repaired, and the exam's writing rules after each text
+- **"Build sentences" was covered by one green piece** on every phone since 5.29.0: the class `fx` meant "first piece" and, in the new look, "layer over the whole screen". The piece has a name of its own now. The small face in the guesses of the first lessons was a dot for the same kind of reason, and a guess no longer jumps up when you answer. `tools/tests/fast/classes.mjs` watches such names from now on.
+- After each text the app shows "The exam's rules" (`js/ownwords.js`): is the length right, are eight or more words in a row taken from the task (or nine from the example), are tu and vous mixed, is there a greeting and a goodbye in task 1, both sides and an opinion in task 3. The exam makers' handbook says that such things can put the whole writing part below A1. It stands on the writing page after saving, in "Write step by step", in the timed task and in the mock test. While you write, a note only appears for copied words. Everything happens on the device; nothing is marked with points.
+- None of the 120 examples breaks a rule (`tools/tests/fast/ownwords.mjs`). One simple example (t3-9) had ten words from its task and was changed: "Pour certains magasins, c'est trop difficile de fermer le vendredi." It is only read, so no clip is lost.
+- The words on a green answer turn white at once.
+
+## v5.63.0 (2026-12-25): the French of the exam
+- In the exam every instruction is in French, and nothing in the app taught that French. "The French of the exam" (`#/examfr`, lessons `#/examfr/xf1` to `xf4`) has four short lessons: on the screen and in the room, what the question asks, the writing tasks, what the examiner says. Each one shows ten lines with sound, English and Nepali, asks four questions about them, and does that twice. The questions show an instruction in French and ask what you have to do.
+- The French is ours, written after the kinds of instructions in the exam makers' handbook of September 2026; nothing is copied from their tests. Source `tools/examfr-src.txt`, builder `tools/build_examfr.py`.
+- A line to it stands on the exam page, in "Reading, step by step" and on the writing page. In the plan of the day a lesson comes after every third reading step until all four are done. Progress is in `state.zero.xf1` to `xf4`, like every other lesson.
+- Mock test, listening: while a recording plays you now see the people who speak and a bar for each sentence, like in the listening practice, instead of a dark box with the word "Listen". Nothing else about the test changed.
+- The green or red bar under a question is now one function, `answerBar` in `js/ui.js`, used by this page and by "The first listening questions".
+
+## v5.62.0 (2026-12-25): a mock test starts like the exam
+- The first four listening questions of a new mock test are now the kind whose answers are only heard: two pictures, two spoken questions, taken by chance from "The first listening questions". You can pick a letter while you listen, and then have 8 seconds. `m.first` in `state.mocks` keeps which ones they are ("fe03-1:2031w" = set, question, order of the sentences, voice), so they come back after a break and in the review, with picture, all sentences, sound and reason. The next test takes others.
+- A test begun or finished before this version keeps its own first four questions. Nothing is gone: those 20 questions (four from each of the five tests) are now in "Listening questions", level A1.
+- For the browser tests: `plain_mock(p)` in `tools/tests/common.py` takes the four questions out of a new test, and `mock.py` and `exam.py` use it, because they look at the recordings of `mock-1.json`. Not run in a real browser yet; the same is tested in `tools/tests/fast/mocktest.mjs`.
+- "The first listening questions": after an answer the page moves so that all four sentences stand over the bar. 33 words had no sound line in English style (comprimé, cherchez, montez ...), also in stories, grammar and talks; they have one now.
+
+## v5.61.0 (2026-12-25): the first listening questions of the exam
+- The exam makers' handbook ("Manuel du candidat", version Q, September 2026) shows that the listening part starts with two kinds of questions whose answers are only heard: a picture with four spoken sentences, and a spoken question with four spoken answers. The app had neither, because all its listening questions have written answers.
+- **`#/firstear`** (`js/firstear.js`): 12 sets of eight. First the sentences with sound and meaning, then four pictures, then the questions, then four of them to answer. You see only A, B, C and D; after the answer all four sentences are written, with sound line and English. **Like in the exam** (`#/firstear/exam`): ten mixed questions, each once, at normal speed, with all answers at the end.
+- All 329 sentences come from the lessons and already have clips, so nothing has to be recorded. `tools/build_firstear.py` checks that, and that one person says the four answers and the other one asks. Source: `tools/firstear-src.txt`.
+- New in `js/speech.js`: `speakRow` (several short things in a row) and `who` in `speak` (which of the two people says it).
+- You find it on "Listening, step by step", on "Listening questions", on the exam page, on the road (four sets) and in the plan of the day, after every second listening step.
+- The exam page has the rules of that handbook in plain words: too many words also counts as "A1 not reached", no sentences copied from the task, no text learned by heart, nobody leaves during the listening part, two people mark your texts.
+
+## v5.60.0 (2026-12-25): a simple example for each of the 60 writing topics
+- The good examples are B1 to B2, too hard for somebody whose first goal is NCLC 5. Now every topic also has **a simple example**: the same task in short sentences (8 words each on average, 11 in the richer ones), long enough for the exam, with the English under every paragraph when you ask for it. Source: `tools/writing-simple-src.txt`, built by `tools/build_writing.py` into `data/v2/writing-simple.json`, which is read only when a page needs it.
+- It shows on the writing page, after saving a text, and after a text with the clock (`#/timed/w/...`), where no example of the same topic was shown before. The old example is there too, as "A richer example".
+- No French teacher has read these texts.
+
+## v5.59.0 (2026-12-25): 60 writing topics, each with a plan and a good example
+- 30 more topics for the writing part, 20 for each task now, on the themes that came up most in 2026 (housing, invitations, courses, festivals, city life, school, food, travel). Topics and texts are our own (`tools/writing-src.txt`, built by `tools/build_writing.py`, which checks the number of words). No French teacher has read them.
+- `#/writing/t1/all` (t2, t3) is new: all topics of a task with a picture and a short name (`title:` in the source). A green mark shows the ones with a saved text. "Choose another topic" on the writing page opens it; before it was a long drop-down.
+- The topic of the day is one you never wrote, as long as there is one.
+- Two new drawings in `js/art-cards.js`: circus, kite.
+
+## v5.58.0 (2026-12-25): "je paye" is right too
+- *Payer* has two right spellings, *je paie* and *je paye*, *je paierai* and *je payerai*. The verb questions and the drill "Mixed verbs" called the second one wrong; both count now, and the page of the verb says so (`twoWays` in js/verbforms.js).
+- Tests: `grammar.py` counts only lessons, because the grammar page has other rows too. Five browser tests (grammar, charts, road, tricky, speed) ended without an error code when they found a problem; now they give one.
+
+## v5.57.0 (2026-12-25): the line to type shows again, and one verb a day
+- Repaired: in "Type like in the exam" the line you have to type did not show, and the running time bar in the speaking screens was too thick, because both used the class `tline`. The typing page uses `tword` now. Before you give a class a base rule in `look.css`, search the file for its name.
+- The plan of the day brings **one verb in one time** (4 minutes, `verbNow` in `planFor`): every day in the beginner's plan, on weekdays in the full plan. It opens the next one that is not learned yet (`nextVerb` in `js/verbs.js`), and it is done when a verb round was finished today.
+- The buttons above a picture book of words fit on one line.
+
+## v5.56.0 (2026-12-25): type like in the exam, and a picture book of all words
+- **Type like in the exam** (`#/typing`, Library > Write, Tests > Writing, "The exam in plain words", search): the writing part is typed, and Concordia in Montréal says that all its computers have a French Canadian keyboard and no other. Eight short lessons: é, è and à, the hat, ç, the apostrophe, signs and big letters, sentences, a whole message of 60 words with the clock. The page counts words a minute and says how much of the 60 minutes goes into typing.
+- It looks at the place of a key (`event.code`), not at what is printed on it, so an English keyboard behaves like the French Canadian one. Two layouts (`KEYS` in `js/typing.js`): A with keys for è, à, ç (CSA), B with keys for ^, `, ¸ (Canadian French). On a phone you tap the picture or use its own keyboard. "Use these keys in every writing box" (settings `keysOn`, off at the start) does the same in all French text boxes, only on a computer.
+- **All words** (`#/wordlist`) was one long page of closed lists. Now each list is a line with its picture, and opens as a picture book: tap a word, hear it, see the meaning in English and Nepali. "List" shows the same words as before, with the button to remove your own words.
+- Tests: `typing.mjs` is new; `open.mjs`, `people.mjs` and `sets.mjs` know the new word pages and count that no word is gone.
+
 ## v5.55.0 (2026-12-25): own voices for the grammar lessons
 - Most of the 727 grammar words and sentences now play our own clips instead of the device voice: nearly all by the woman, about a third by the man. When the chosen person has no clip, the other one says it (that was already so).
 - Of the man's new clips most were left out on purpose: he spoke too fast for a beginner (over 17.5 letters a second). They can be recorded again with `tools/voices/calm.py`, like his other sentences.

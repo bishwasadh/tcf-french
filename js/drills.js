@@ -7,31 +7,10 @@ import { state, save, today, bump } from './store.js';
 import { C } from './content.js';
 import { speak, stop, norm } from './speech.js';
 import { $, esc, render, toast, shuffle, pick, onLeave, block } from './ui.js';
-import { speedHtml } from './say.js';
-import { TIMES } from './verbforms.js';
+import { speedHtml, numFr, U } from './say.js';
+import { TIMES, spell } from './verbforms.js';
 
 // ---------- French numbers in words (0–9999), for the number drill ----------
-const U = ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix', 'onze', 'douze', 'treize', 'quatorze', 'quinze', 'seize', 'dix-sept', 'dix-huit', 'dix-neuf'];
-const T = { 2: 'vingt', 3: 'trente', 4: 'quarante', 5: 'cinquante', 6: 'soixante' };
-function below100(n) {
-  if (n < 20) return U[n];
-  const t = Math.floor(n / 10), u = n % 10;
-  if (t < 7) return T[t] + (u === 0 ? '' : u === 1 ? ' et un' : '-' + U[u]);
-  if (t === 7) return 'soixante' + (u === 1 ? ' et onze' : '-' + U[10 + u]);
-  if (t === 8) return u === 0 ? 'quatre-vingts' : 'quatre-vingt-' + U[u];
-  return 'quatre-vingt-' + U[10 + u];
-}
-export function numFr(n) {
-  if (n < 100) return below100(n);
-  if (n < 1000) {
-    const h = Math.floor(n / 100), r = n % 100;
-    const head = h === 1 ? 'cent' : U[h] + ' cent' + (r === 0 ? 's' : '');
-    return r ? head + ' ' + below100(r) : head;
-  }
-  const k = Math.floor(n / 1000), r = n % 1000;
-  const head = k === 1 ? 'mille' : numFr(k) + ' mille';
-  return r ? head + ' ' + numFr(r) : head;
-}
 const MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const DAYS_IN = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
@@ -99,11 +78,11 @@ function verbRound(tense) {
   const back = shuffle(V.flatMap(v => T(v).filter(t => wrongW(`v:${v.id}:${t}`) && (!tense || tense === 'all' || t === tense)).map(t => [v, t]))).slice(0, 2);
   return Array.from({ length: ROUND }, (_, k) => {
     const [v, t] = back[k - 4] || (x => [x, tense && tense !== 'all' ? tense : pick(T(x))])(pick(V)), p = rnd(0, 5);
-    const form = v[t][p];
+    const form = v[t][p], every = () => [...alts(form), ...spell(v, t, p)];
     return { key: `v:${v.id}:${t}`, title: 'Put the verb in the right form', who: ['p1', 'p4', 'p7', 'p8', 'p5', 'p3'][p], tint: VT[t], prompt: `<small>${esc(TENSES[t])}</small><div class="zword" lang="fr">${esc(PRON[p])} · ${esc(v.inf)}</div><p>${esc(v.en)}</p>`, tell: true,
       hint: 'With or without the pronoun',
-      ok: x => alts(form).some(f => stripPron(x) === stripPron(f) || norm(x) === norm(f)),
-      exact: x => alts(form).some(f => exactStrip(x) === exactStrip(f)),
+      ok: x => every().some(f => stripPron(x) === stripPron(f) || norm(x) === norm(f)),
+      exact: x => every().some(f => exactStrip(x) === exactStrip(f)),
       say: form, reveal: `<b lang="fr">${esc(form)}</b>${v.note ? `<div class="small muted">${esc(v.note)}</div>` : ''}<div class="small"><a href="#/verb/${v.id}/${t}">See the six forms</a></div>` };
   });
 }
