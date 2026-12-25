@@ -22,6 +22,7 @@ async function theme(p, t, wrong) {
 let p = await boot({ st: state(41), ms: 0 }); for (const [k, t] of T.entries()) await theme(p, t, k % 2 === 0);
 let st = p.store(); ok(T.every(t => st.zero['t-' + t.id]?.used === 4 && st.zero['t-' + t.id].talk), T.length + ' themes from start to end, all saved'); ok(st.zero['t-' + T[0].id].right === 5 && st.zero['t-' + T[1].id].right === 6, 'right answers are counted', st.zero['t-' + T[0].id]); ok(Object.keys(state(41).zero).every(i => st.zero[i]), 'earlier lessons stay done');
 await p.go('#/theme'); ok(/15 of 15 themes done/.test(p.text()), 'the list shows it'); await p.go('#/theme/' + T[0].id); ok(p.$('#talk') && p.$('#words'), 'coming back: the talk or the words'); p.click('#talk'); ok(/A talk with these words/.test(p.text()), 'straight to the talk');
+ok(/ahn plüs/.test(p.text()) && /too lay zhoor/.test(p.text()) && !/toos lay/.test(p.text()), 'sound lines: en plus, tous les jours');
 await p.go('#/theme/' + T[0].id); await p.go('#/today'); ok(!p.$('.fbar') && !p.errs.length, 'no errors', p.errs[0]); p.close();
 
 // The words are kept when the learner leaves before the talk; they become word cards only when their theme is done
