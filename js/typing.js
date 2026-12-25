@@ -105,7 +105,7 @@ function screenType(n) {
   const intro = () => {
     const hot = [...X.keys].flatMap(c => (way(c) || []).slice(0, X.keys.length > 1 && way(c).length > 1 ? 1 : 2));
     render(X.name, `<section class="learncard typo"><h2>${esc(X.name)}</h2>${X.keys ? `<div class="kbig" lang="fr">${[...X.keys].map(c => `<span>${esc(c)}</span>`).join('')}</div>` : art(X.clock ? 'stopw' : 'bubble', 'sun', 'big')}<p>${esc(tipOf(X))}</p>${board(undefined, hot)}
-      <p class="small muted phoneonly">Best on a computer. On a phone, tap the keys of the picture, or use your own keyboard and hold down e to get é.</p></section><div class="navrow"><button class="primary" id="go">Type them</button></div>`, opt);
+      <p class="small muted phoneonly">Best on a computer. On a phone, tap the keys of the picture, or use your own keyboard and hold down e to get é.</p></section><div class="navrow"><button class="primary wide" id="go">Type them</button></div>`, opt);
     $('#go').onclick = () => { k = 0; item(); };
   };
   // The next key lights up: at once in the first lessons, later only when you stop for a moment.
@@ -120,7 +120,7 @@ function screenType(n) {
   const item = () => {
     at = 0; my.dead = ''; t0 = 0; busy = false;
     render(X.name, `<div class="zbar" role="progressbar" aria-label="Line ${k + 1} of ${X.items.length}" aria-valuenow="${k + 1}" aria-valuemax="${X.items.length}"><i style="width:${Math.round(k / X.items.length * 100)}%"></i></div>
-      <div class="tline ${X.items[k][0].length > 14 ? 'long' : ''}" id="tt" lang="fr" aria-label="${esc(X.items[k][0])}"></div><p class="muted tmean">${esc(X.items[k][1])}</p><p class="small tnote" id="wait" role="status"></p>
+      <div class="tword ${X.items[k][0].length > 14 ? 'long' : ''}" id="tt" lang="fr" aria-label="${esc(X.items[k][0])}"></div><p class="muted tmean">${esc(X.items[k][1])}</p><p class="small tnote" id="wait" role="status"></p>
       ${own ? '' : board()}<div class="tfoot"><span class="muted small">${ms ? `${speed()} words a minute` : 'Type what you see'}</span><button class="ghost phoneonly" id="mine">${own ? 'Tap the picture instead' : 'Use my own keyboard'}</button></div><input id="own" class="ownkeys" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Type here">`, opt);
     show(); const O = $('#own'); if (own) O.focus({ preventScroll: true });
     O.oninput = () => { const v = O.value; O.value = ''; [...v].forEach(c => feed(c.replace(/[’‘]/, "'").replace(/\u00a0/, ' '))); };

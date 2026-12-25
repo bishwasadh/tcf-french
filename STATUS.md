@@ -2,6 +2,11 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.57.0 (2026-12-25): the line to type shows again, and one verb a day
+- Repaired: in "Type like in the exam" the line you have to type did not show, and the running time bar in the speaking screens was too thick, because both used the class `tline`. The typing page uses `tword` now. Before you give a class a base rule in `look.css`, search the file for its name.
+- The plan of the day brings **one verb in one time** (4 minutes, `verbNow` in `planFor`): every day in the beginner's plan, on weekdays in the full plan. It opens the next one that is not learned yet (`nextVerb` in `js/verbs.js`), and it is done when a verb round was finished today.
+- The buttons above a picture book of words fit on one line.
+
 ## v5.56.0 (2026-12-25): type like in the exam, and a picture book of all words
 - **Type like in the exam** (`#/typing`, Library > Write, Tests > Writing, "The exam in plain words", search): the writing part is typed, and Concordia in Montréal says that all its computers have a French Canadian keyboard and no other. Eight short lessons: é, è and à, the hat, ç, the apostrophe, signs and big letters, sentences, a whole message of 60 words with the clock. The page counts words a minute and says how much of the 60 minutes goes into typing.
 - It looks at the place of a key (`event.code`), not at what is printed on it, so an English keyboard behaves like the French Canadian one. Two layouts (`KEYS` in `js/typing.js`): A with keys for è, à, ç (CSA), B with keys for ^, `, ¸ (Canadian French). On a phone you tap the picture or use its own keyboard. "Use these keys in every writing box" (settings `keysOn`, off at the start) does the same in all French text boxes, only on a computer.

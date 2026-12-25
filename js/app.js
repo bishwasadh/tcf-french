@@ -54,7 +54,7 @@ import { airHtml, airLine, airOn } from './onair.js';
 import { paperHtml } from './papers.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, TIPS, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.56.0';
+const VERSION = '5.57.0';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -322,7 +322,7 @@ function screenWordBook(P, L, how) {
   const book = () => `<div class="wgrid book" lang="fr">${[...L].sort((a, b) => !wordArt(a) - !wordArt(b)).map(w => `<button data-word="${esc(w.id)}">${wordArt(w) ? `<span class="wt" data-art="${esc(w.fr)}" data-en="${esc(w.en)}"></span><span class="w">${esc(head(w))}<span class="m" lang="en">${esc(w.en)}${neHtml(w.fr)}</span></span>` : `<span class="noart"><span>${esc(head(w))}<span class="m" lang="en">${esc(w.en)}${neHtml(w.fr)}</span></span></span>`}</button>`).join('')}</div>`;
   const rows = () => `<ul class="list wlist">${L.map(w => `<li><div class="spread">${wordArt(w) ? `<span class="thumb wt" data-art="${esc(w.fr)}" data-en="${esc(w.en)}"></span>` : ''}<span class="grow"><b lang="fr">${esc(w.fr)}</b> — ${esc(w.en)}${neHtml(w.fr)}</span><span>${w.mine ? `<button class="ghost" data-del="${esc(w.id)}" aria-label="Remove">🗑</button>` : ''}<button class="ghost" data-word="${esc(w.id)}" aria-label="Listen">🔊</button></span></div>${more(w)}</li>`).join('')}</ul>`;
   render(P.name.replace(/ \(.*/, ''), `<section class="lead plain"><h2>${esc(P.name)}</h2><p>${L.length === 1 ? '1 word' : `${L.length} words`}, ${n} in your cards. ${list ? '' : 'Tap a word to hear it and see what it means.'}</p></section>
-    <div class="row wbuttons">${n < L.length && !L.some(w => w.course || w.mine) ? `<a class="btn primary" href="#/sets/${esc(P.id)}">Learn them eight at a time</a>` : ''}<a class="btn" href="#/words/${esc(P.id)}">${n < L.length ? 'Learn these as cards' : 'Practise the cards'}</a></div>
+    <div class="row wbuttons">${n < L.length && !L.some(w => w.course || w.mine) ? `<a class="btn primary" href="#/sets/${esc(P.id)}">Learn eight at a time</a>` : ''}<a class="btn" href="#/words/${esc(P.id)}">${n < L.length ? 'Learn as cards' : 'Practise the cards'}</a></div>
     <nav class="tabs2" aria-label="How the words are shown"><a class="${list ? '' : 'on'}" ${list ? '' : 'aria-current="true"'} href="${href}">Pictures</a><a class="${list ? 'on' : ''}" ${list ? 'aria-current="true"' : ''} href="${href}/list">List</a></nav>${speedHtml({ stick: true })}${list || !drawn && P.id === 'mine' ? rows() : book()}`, { back: '#/wordlist', tab: 'practice' }); onLeave(lazyArt(view));
   view.querySelectorAll('[data-word]').forEach(b => b.onclick = () => { if (!list) { view.querySelectorAll('.book .open').forEach(x => x !== b && x.classList.remove('open')); b.classList.toggle('open'); } playWord(L.find(w => w.id === b.dataset.word), state.settings.rate); });
   view.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { if (!confirm('Remove this word from My words?')) return; delete state.myWords[b.dataset.del]; delete state.cards[b.dataset.del]; save(); if (Object.keys(state.myWords).length) screenWordList('mine', how); else location.hash = '#/wordlist'; });
