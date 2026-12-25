@@ -250,7 +250,7 @@ export function screenQuickTest() {
   const keep = () => localStorage.setItem(QK, JSON.stringify(run)); let tick; onLeave(() => { clearInterval(tick); stop(); document.body.dataset.mode = ''; });
   const intro = () => {
     const last = roundsOf('test').pop();
-    render('Short timed test', `<section class="lead"><h2>A small taste of the exam</h2><p>6 listening and 6 reading questions in ${MIN} minutes. That is about the same time per question as the real TCF Canada.</p><p>Like the real one, it is all in French, each recording plays once, and you can't go back.</p>
+    render('Short timed test', `<section class="lead"><h2>A small taste of the exam</h2><p>6 listening and 6 reading questions in ${MIN} minutes. That is about the same time per question as the real TCF Canada.</p><p>Like the real one, it is all in French and each recording plays once. This short test always goes forward. In the real reading part you can go back and change an answer.</p>
       ${stage() === 0 ? '<div class="note">You are still in the beginner course, so most of it will be too hard for now. That is normal. Try it to see what the exam looks like, or come back after your lessons.</div>' : ''}${last ? `<p class="muted">Last time: ${last.r} of ${last.of} right.</p>` : ''}</section>
       <button class="primary wide startbtn" id="go">Start the ${MIN} minutes</button><a class="btn wide" style="margin-top:8px" href="#/mock">See the full mock test</a>`, opt);
     $('#go').onclick = () => { run = { ids: pickTest(), ans: [], end: Date.now() + MIN * 60e3, played: false }; keep(); start(); };

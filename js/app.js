@@ -28,6 +28,7 @@ import { screenExam, sampleLinks } from './exam.js';
 import { screenAsk, askSets, asked } from './ask.js';
 import { initLadder, screenLadder, climbs, climbsDone, climbToday, nextClimb, whoHtml, SLOW_STEP } from './ladder.js';
 import { screenTheme, themes, themesDone, nextTheme, themeToday } from './themes.js';
+import { initLong, screenLong, longTexts, longDone, nextLong, longToday } from './long.js';
 import { initSearch, screenSearch, screenDictionary, screenWord } from './search.js';
 import { pronHtml, speedHtml, showPace, speakPanel, wordByWord, wireWords } from './say.js';
 import { initIcons } from './icons.js';
@@ -38,7 +39,7 @@ import { turnPage } from './motion.js';
 import { stage, fromZero, zeroLessons, zeroDone, nextZero, a1Done, NEED, practicePool } from './path.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.23.0';
+const VERSION = '5.26.0';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -105,7 +106,7 @@ function planFor(day = today()) {
     mid();
     add('words', '🃏', 'Word cards', 25, '#/words', null, '', wordsLeft === 0);
     add('listening', '🎧', ...listenNow('Listening', 35), 6, 'questions');
-    add('reading', '📖', 'Reading', 25, '#/reading', 4, 'questions');
+    { const t = dow % 2 && !longToday() && nextLong(); add('reading', '📖', t ? 'Long text: ' + t.title_en : 'Reading', 25, t ? '#/long/' + t.id : '#/reading', 4, 'questions'); }      // Monday, Wednesday, Friday: one text as long as in the exam (long.js); its three questions count
     { const t = nextTheme(); if (weekday && (t || themeToday())) add('theme', '🗣️', t && !themeToday() ? 'Words by theme: ' + t.title : 'Words by theme', 8, t && !themeToday() ? '#/theme/' + t.id : '#/theme', null, '', themeToday()); }      // one theme a day, all 15 in three weeks
     add('speaking', '🗣️', 'Speaking phrases', 20, '#/speaking', 8, 'phrases');
     add('writing', '✍️', 'Writing', 15, '#/writing', 1, 'text');
@@ -296,7 +297,7 @@ function screenPractice() {
     words: row('#/words', '🃏', 'Review my words', `${wordQueueSize()} waiting`, 'words') + row('#/missed', '🔁', 'Words you miss', miss ? `${miss} to practise` : missedOpen().length ? 'Done for today' : 'Words you get wrong come here', 'words') + row('#/wordlist', '📒', 'All words', `${C.words.length} words`, 'words'),
     grammar: row('#/grammar', '📐', 'Grammar lessons', C.v2.grammar ? `${n('grammar')} of ${C.v2.grammar.lessons.length} done` : 'Coming soon', 'grammar') + row('#/drills', '🎯', 'Drills', 'Gender, verbs, numbers, linking words', 'grammar'),
     listen: tool('answer') + row('#/ladder', '🎧', 'Listening, step by step', `${climbsDone()} of ${climbs().length} done`, 'listening') + tool('pairs') + row('#/scene', '💬', 'Scenes in Canada', `${n('scenes')} of ${S.length} done`, 'listening') + row('#/ear', '🎧', 'Listen without looking', 'For walking, cooking or the bus', 'listening') + row('#/listening', '🎧', 'Listening questions', `${doneL} of ${C.listening.length} done`, 'listening'),
-    read: row('#/reading', '📖', 'Reading questions', `${doneR} of ${C.reading.length} done`, 'reading'),
+    read: row('#/reading', '📖', 'Reading questions', `${doneR} of ${C.reading.length} done`, 'reading') + row('#/long', '📝', 'Long texts', `${longDone()} of ${longTexts().length} read`, 'reading'),
     write: tool('dictation') + row('#/build', '🔗', 'Build sentences', `${n('build')} of ${B.length} done`, 'grammar') + tool('firsttext') + row('#/writing', '✍️', 'Exam writing', 'Tasks 1, 2 and 3 with word counter', 'writing') + row('#/mistakes', '📒', 'Mistake notebook', `${Object.values(state.mistakes).filter(m => !m.fixed).length} to fix`, 'writing'),
     speak: tool('repeat') + row('#/ask', '🎤', 'Ask out loud', `${asked()} of ${askSets().length} done`, 'speaking') + row('#/challenge', '🎤', 'One minute of talking', 'A new topic every day', 'speaking') + row('#/theme', '🃏', 'Words by theme', `${themesDone()} of ${themes().length} themes done`, 'speaking') + row('#/talk', '💬', 'Ask and get answers', `${talksDone()} of ${talkCount()} talks done`, 'speaking') + row('#/questions', '🗣️', 'Speaking questions', 'Record your answer, tasks 1, 2 and 3', 'speaking') + row('#/speaking', '💬', 'Speaking phrases', 'Useful sentences for the exam', 'speaking') + row('#/record', '🎙️', 'Weekly recording', 'A longer talk, once a week', 'speaking'),
     real: row('#/real', '📻', 'Real French', 'Free radio, TV, podcasts and practice sites', 'extra'),
@@ -312,7 +313,7 @@ function screenPractice() {
     ${shelf('look', '🔎', 'Look things up', 'Dictionary, charts, tricky letters', 'reading', R.look)}
     ${shelf('words', '🃏', 'My words', `${C.words.length} words, ${miss ? `${miss} to practise` : `${wordQueueSize()} waiting`}`, 'words', R.words)}
     ${shelf('grammar', '📐', 'Grammar', `${C.v2.grammar?.lessons.length || 0} lessons, and drills`, 'grammar', R.grammar)}
-    ${shelf('listen', '🎧', 'Listen and read', `${climbs().length + S.length} lessons, ${C.listening.length + C.reading.length} questions`, 'listening', R.listen + R.read + R.real)}
+    ${shelf('listen', '🎧', 'Listen and read', `${climbs().length + S.length + longTexts().length} lessons, ${C.listening.length + C.reading.length} questions`, 'listening', R.listen + R.read + R.real)}
     ${shelf('write', '✍️', 'Write', `${B.length} sentence lessons, ${texts.length + C.writing.tasks.reduce((a, t) => a + t.prompts.length, 0)} texts`, 'writing', R.write)}
     ${shelf('speak', '🎤', 'Speak', `${askSets().length + themes().length + talkCount()} lessons, all when you want to`, 'speaking', R.speak)}
     ${shelf('test', '⏱', 'Test yourself', `${C.mocks.length} full mock tests, short tests`, 'mock', R.test)}</div>`, { tab: 'practice' });
@@ -389,6 +390,7 @@ function practiceItem(item, { title, back, onNext, note = '' }) {
       ${answered ? '' : `<button class="primary wide" id="check" ${picked == null ? 'disabled' : ''}>Check answer</button>`}
       </div>
       ${isL && !once() ? `<div class="transcript ${answered ? '' : 'blur'}" id="tr"><div class="lines tapfr" lang="fr">${lines}</div><div class="cover">Tap to show the words (transcript)</div></div>` : ''}
+      ${!isL && !item.long && ['B1', 'B2', 'C1', 'C2'].includes(item.lvl) && longTexts().length ? '<p class="small muted center">Texts get much longer in the exam. Try the <a href="#/long">long texts</a></p>' : ''}
       ${isL && !once() && sampleLinks()[0] ? `<p class="small muted center">Want the exam makers' own recordings? <a href="${esc(sampleLinks()[0].url)}" target="_blank" rel="noopener">Official samples</a> (needs internet)</p>` : ''}
     `, { back });
     if (answered) {
@@ -722,7 +724,7 @@ const routes = {
   answer: screenAnswer, dictation: screenDictation, pairs: screenPairs, missed: screenMissed, firsttext: screenFirstText, quicktest: screenQuickTest,
   search: screenSearch, dictionary: screenDictionary, word: screenWord,
   zero: id => (id ? Z.screenZeroLesson(id) : Z.screenZero()), middle: id => (id ? Z.screenZeroLesson(id) : screenMiddleList()), story: screenStories, talk: screenTalks,
-  exam: screenExam, ask: screenAsk, ladder: screenLadder, theme: screenTheme, charts: screenCharts, tricky: screenTricky, grammar: screenGrammar, lesson: screenLesson, drills: DR.screenDrills, drill: DR.screenDrill,
+  exam: screenExam, ask: screenAsk, ladder: screenLadder, theme: screenTheme, long: screenLong, charts: screenCharts, tricky: screenTricky, grammar: screenGrammar, lesson: screenLesson, drills: DR.screenDrills, drill: DR.screenDrill,
   real: V2.screenReal, shadow: V2.screenShadow, repeat: V2.screenRepeat, questions: V2.screenQuestions, record: V2.screenRecord,
 };
 function route() {
@@ -740,7 +742,7 @@ async function boot() {
     await loadContent();
   } catch (e) { view.innerHTML = `<div class="card">Could not load the study content. Connect to the internet once, then reopen the app.<br><span class="small muted">${esc(e.message)}</span></div>`; return; }
   countWords(wordQueueSize); addEventListener('hashchange', () => turnPage(route));
-  initMock({ recordAnswer }); initLadder({ recordAnswer }); initTap(); initIcons(); initSearch(); setMainAccent(state.settings.accent); setPace(state.settings.pace); setTeacher(state.settings.teacher);
+  initMock({ recordAnswer }); initLadder({ recordAnswer }); initLong({ recordAnswer }); initTap(); initIcons(); initSearch(); setMainAccent(state.settings.accent); setPace(state.settings.pace); setTeacher(state.settings.teacher);
   document.addEventListener('click', e => {
     const b = e.target.closest?.('[data-teacher]'); if (!b) return;
     state.settings.teacher = b.dataset.teacher; setTeacher(b.dataset.teacher); save(); stop();
