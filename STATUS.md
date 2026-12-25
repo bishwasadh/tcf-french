@@ -2,6 +2,12 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.71.0 (2026-12-25): the man speaks slower
+- 569 sentences of the man and 152 of the woman were spoken again at a calmer pace. Middle speed of the man's sentences: 22 letters a second before, 16 now, the same as the woman. Nothing is stretched: the model hears a slowed copy of the speaker first and follows that pace (`tools/voices/calm.py`, `pack_calm.py`).
+- Most of the 39 clips that a speech recogniser had heard wrong are among them. Kept as they were, because the old clip was right after all or the new take was not better: woman "ça va ?", "Elle a la grippe.", "la carte d'assurance maladie"; man "Et l'électricité ?", "Mon sac est lourd.", "Voulez-vous votre reçu ?", "avoir mal à", "Mes parents habitent à".
+- A new take went in only when the right words were heard, the single sounds were about as good as before, and noise and pitch were normal. About 110 of the man's sentences are still quick (69 over 20 letters a second).
+- Checked by computer only. No French person has listened.
+
 ## v5.70.0 (2026-12-25): possible answers after the mock tests
 - After a mock test, each of the three writing and three speaking tasks has "One possible answer": 30 of them for the five tests, in easy French, with the length that the task asks for. The English is one tap away, and the spoken ones can be heard. "Test with the clock" has them too: the eight role-plays (nine or ten questions each), your opinion and "talk about yourself".
 - Written task 3 keeps to the exam's shape: 40 to 60 words on the two opinions, then 80 to 120 words of your own. `tools/build_answers.py` counts them, and `ownwords.mjs` checks them with the same rules as the learner's texts.
