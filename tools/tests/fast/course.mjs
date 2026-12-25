@@ -12,6 +12,7 @@ const local = { 'tcf-french-hello': '1' }, keep = s => JSON.stringify("zero roun
     if (!B('on')) break; B('on').click(); await p.wait(4); if (p.W.location.hash === h) { wrong.push('stuck at ' + h); break; } await p.until(() => $('#course').innerHTML, 500).catch(() => wrong.push('no line at ' + p.W.location.hash));
   }
   ok(seen.length > 130 && new Set(seen).size === seen.length && !wrong.length, `on through all ${seen.length} steps, ${kinds.size} kinds: ${[...kinds].join(' ')}`, wrong.slice(0, 5));
+  { const at = p.W.location.hash, n = $('#course a.n'); ok(/^#\/unit\/[2-9]$/.test(n.getAttribute('href')), 'the number opens the part you are in', n.getAttribute('href')); await p.go(n.getAttribute('href')); ok($(`#view a[href="${at}"]`), 'and this step is in its list', at); await p.go(at); }
   ok(keep(p.store()) === before, 'going past a step counts nothing as done', keep(p.store()) + " " + before); ok(!p.errs.length, 'no errors on the way', p.errs[0]);
   const back = []; for (let n = 0; n < 400 && B('back'); n++) { B('back').click(); await p.wait(3); back.push(p.W.location.hash); }
   ok(back.length === seen.length - 1 && back.reverse().every((h, k) => h === seen[k]), 'and back through all of them', back.length); ok(!Object.keys(p.store().skips).length, 'back at the first step, nothing is marked'); ok(!p.errs.length, 'no errors on the way back', p.errs[0]); p.close();

@@ -144,7 +144,8 @@ export function screenHome({ plan, length, firstTime, onKnow, notice }) {
   if (st === 0) {
     const all = allStops(), n = stopsToday(all), A = ahead(all); cur = A.cur; const U = units().find(u => u.name === A.at.unit);
     where = whereOf({ unit: U.name, id: A.at.id, kind: A.at.kind });
-    today = [n, goal()]; reel = [cur, ...A.next.slice(0, 2)]; next = A.next.slice(2, 8); key = all.filter(s => s.done).length;
+    // The next new thing is always the first card, so you see how to go forward. What comes back every day stands beside it.
+    const line = [...new Set([A.at, cur, ...A.next])]; today = [n, goal()]; reel = line.slice(0, 3); next = line.slice(3, 9); key = all.filter(s => s.done).length;
   } else {
     const need = plan.filter(b => !b.more).length, ready = Math.min(need, plan.filter(b => b.done).length), full = ready >= need, left = full ? [] : plan.filter(b => !b.done && !b.more); cur = left[0] || { title: 'Done for today', sub: 'Relax with the Feed', kind: 'feed', href: '#/feed' }; reel = left.length ? left.slice(0, 3) : [cur]; left3 = left.length > 3;
     where = { face: art(st === 1 ? 'city' : 'exam', st === 1 ? 'blue' : 'sand'), name: st === 1 ? 'First real practice' : 'The exam', sub: `${ready} of ${need} done today${left.length ? `, about ${inHours(left.reduce((a, b) => a + (b.min || 0), 0))}` : ''}`, href: st === 1 ? '#/middle' : '#/tests' };
@@ -192,7 +193,7 @@ function courseBar(hash) {
   const u = i < 0 ? [] : all.filter(s => s.unit === all[i].unit), chev = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
   // ‹ 16 of 32 › in the header, in the place of the flame. The number opens the list of this part, to jump anywhere. "Step back" and "Next step" stand beside the arrows where there is room.
   return `${i > 0 ? `<button data-course="back" aria-label="Back to the step before: ${esc(all[i - 1].title)}" title="Step back">${chev('M14.5 6.5 9 12l5.5 5.5')}<span class="w">Step back</span></button>` : ''}
-    ${daily ? '<b class="n">Every day</b>' : `<a class="n" href="#/unit/${units().findIndex(x => x.stops.includes(all[i])) + 1 || 1}" title="All steps of this part"><span class="w">Step </span>${u.indexOf(all[i]) + 1} of ${u.length}</a>`}
+    ${daily ? '<b class="n">Every day</b>' : `<a class="n" href="#/unit/${units().findIndex(x => x.name === all[i].unit) + 1}" title="All steps of this part"><span class="w">Step </span>${u.indexOf(all[i]) + 1} of ${u.length}</a>`}
     ${i === all.length - 1 ? '' : `<button data-course="on" aria-label="${daily ? 'On to the next step' : `On to the next step: ${esc(all[i + 1].title)}`}" title="Next step"><span class="w">Next step</span>${chev('M9.5 6.5 15 12l-5.5 5.5')}</button>`}`;
 }
 setCourse(courseBar);
