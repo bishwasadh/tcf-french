@@ -35,3 +35,4 @@ with sync_playwright() as pw:
         else: q.locator('.dpick button').first.click(); q.wait_for_function("!document.querySelector('.dpick button:disabled')",timeout=9000)
     ok('fits a small phone',max(over)<=0,str(over)); ok('no errors',p.errs==q.errs==[],str((p.errs+q.errs)[:3]))
 print('PASS' if not bad else 'FAIL '+str(bad))
+raise SystemExit(bool(bad))

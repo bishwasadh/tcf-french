@@ -8,11 +8,14 @@ const VOW = /^[aeiouyhàâéèêëîïôûœ]/i, me = (p, f) => (SE[p].length ==
 const imp = (stem, end) => (end[0] === 'i' ? stem.replace(/ge$/, 'g').replace(/ç$/, 'c') : stem) + end;      // mangeais but mangions
 const AGREE = [['', 'e'], ['', 'e'], ['', 'e'], ['s', 'es'], ['', 'e', 's', 'es'], ['s', 'es']], SHOW = ['(e)', '(e)', '(e)', '(e)s', '(e)(s)', '(e)s'];
 export const core = v => v.inf.replace(/^(?:se |s')/, '');
+// Verbs in -ayer have two right spellings: je paie and je paye, je paierai and je payerai. The first one is shown, both count.
+export const twoWays = (v, t) => core(v).endsWith('ayer') && ['present', 'futur', 'conditionnel', 'subjonctif'].includes(t);
 // The form for one person without je, tu ...: every right spelling. The first one is for a man, or for men.
 export function spell(v, t, p) {
   if (t === 'passe_compose' && v.aux === 'a') return [`${AV[p]} ${v.pp}`];
   if (t === 'futur_proche') return [`${AL[p]} ${v.se ? me(p, core(v)) : v.inf}`];
   const F = t === 'passe_compose' ? AGREE[p].map(e => `${ET[p]} ${v.pp}${e}`) : [t === 'present' ? v.pres[p] : t === 'subjonctif' ? v.subj[p] : t === 'imparfait' ? imp(v.imp, ENDS[t][p]) : v.fut + ENDS[t][p]];
+  if (twoWays(v, t) && F[0].includes('aie')) F.push(F[0].replace('aie', 'aye'));
   return v.se ? F.map(f => me(p, f)) : F;
 }
 // How a table shows it: allé(e), allé(e)s.
