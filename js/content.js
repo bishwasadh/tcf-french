@@ -54,6 +54,9 @@ async function loadV2(list) {
       seen.set(it.fr, nw); C.words.push(nw); C.byId[nw.id] = nw;
     });
   }
+  // Words by theme (themes.js) become cards when their theme is done. A word that is taught somewhere else stays as it is.
+  const have = new Set(C.words.map(w => w.fr)); C.packs.push({ id: 'theme', name: 'Words by theme (for speaking)' });
+  for (const t of C.v2.themes?.themes || []) [...t.need, ...t.good, ...t.but].forEach(([fr, en], n) => { if (have.has(fr)) return; const w = { id: `t-${t.id}-${n + 1}`, pack: 'theme', fr, en, pron: '', note: '', qc: '', ex: '', exEn: '', zl: 't-' + t.id, course: true }; C.words.push(w); C.byId[w.id] = w; });
   for (const x of C.v2['writing-examples']?.topics || []) C.writing.tasks.find(t => t.id === x.id.split('-')[0])?.prompts.push(x);   // more topics (tools/writing-src.txt)
   const g = C.v2.glossary?.entries || {};
   C.gloss = g;
