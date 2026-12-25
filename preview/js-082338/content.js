@@ -65,6 +65,8 @@ async function loadV2(list) {
   for (const t of C.v2.themes?.themes || []) [...t.need, ...t.good, ...t.but].forEach(([fr, en], n) => { if (have.has(fr)) return; const w = { id: `t-${t.id}-${n + 1}`, pack: 'theme', fr, en, pron: '', note: '', qc: '', ex: '', exEn: '', zl: 't-' + t.id, course: true }; C.words.push(w); C.byId[w.id] = w; });
   // Questions about the long texts (long.js), so that the mistake notebook can ask them again.
   for (const t of C.v2.long?.texts || []) for (const q of t.q) C.byId[q.id] = { ...q, skill: 'reading', lvl: t.lvl, kind: t.kind, title: t.title, text: t.fr.join('\n\n'), long: t.id, en: { q: q.q_en, ch: q.en, title: t.title_en, text: t.en.join('\n\n') } };
+  // The same for the long recordings (recordings.js): three ordinary listening questions about one recording. rec = where the voice clips are.
+  for (const t of C.v2.recordings?.items || []) for (const q of t.q) C.byId[q.id] = { ...q, skill: 'listening', lvl: t.lvl, acc: t.acc, lines: t.lines, rec: t.id, man: t.man, en: { q: q.q_en, ch: q.en, lines: t.en } };
   for (const x of C.v2['writing-examples']?.topics || []) C.writing.tasks.find(t => t.id === x.id.split('-')[0])?.prompts.push(x);   // more topics (tools/writing-src.txt)
   const g = C.v2.glossary?.entries || {};
   C.gloss = g;
