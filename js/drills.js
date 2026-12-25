@@ -1,4 +1,5 @@
 // Drills: le/la gender, verbs × 4 tenses, numbers (generated here), hard sounds (minimal pairs), linking words.
+import { thumb } from './art.js';
 import { ding } from './ding.js';
 import { state, save, today, bump } from './store.js';
 import { C } from './content.js';
@@ -134,12 +135,13 @@ export const DRILLS = {
   linking: { short: 'Linking words', name: 'Linking words', ico: '🔗', make: linkingRound, need: 'linking' },
 };
 
+const FACE = { gender: ['tile', 'pink', { t: 'le' }], verbs: ['blocks', 'leaf'], numbers: ['num', 'blue', { n: '1 2' }], sounds: ['ear', 'sun'], linking: ['tile', 'teal', { t: 'et' }] };
 export function screenDrills() {
   const st = k => { const d = state.drills[k]; return d ? `${d.ok}/${d.n} right so far` : 'not started'; };
-  const html = `<p class="small muted">Short rounds of ${ROUND}. Wrong answers come back more often.</p>` + Object.entries(DRILLS).map(([k, d]) => {
+  const html = `<p class="small muted">Short rounds of ${ROUND}. Wrong answers come back more often.</p><ul class="rows">` + Object.entries(DRILLS).map(([k, d]) => {
     const ready = !d.need || C.v2[d.need];
-    return ready ? block(`#/drill/${k}`, d.ico, d.name, st(k)) : `<div class="block done"><span class="ico">${d.ico}</span><span class="grow"><b>${esc(d.name)}</b><span class="small muted">Content coming soon</span></span></div>`;
-  }).join('');
+    return ready ? `<li><a class="zrow" href="#/drill/${k}"><span class="thumb">${thumb(...FACE[k])}</span><span class="grow">${esc(d.name)}<span class="small muted sub">${st(k)}</span></span></a></li>` : `<div class="block done"><span class="ico">${d.ico}</span><span class="grow"><b>${esc(d.name)}</b><span class="small muted">Content coming soon</span></span></div>`;
+  }).join('') + '</ul>';
   render('Drills', html, { back: '#/practice', tab: 'practice' });
 }
 

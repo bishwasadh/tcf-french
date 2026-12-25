@@ -1,6 +1,7 @@
 // The full mock test: strict clock for each part, results as NCLC levels, a review that plays the missed clips again,
 // and timed practice of one writing or speaking task. The app never grades writing or speaking.
 // Times: listening 35 min, reading 60 min (39 questions each), writing 60 min, speaking 2 + 5:30 (2 to prepare) + 4:30 = 12 min.
+import { thumb } from './art.js';
 import { state, save, today, daysBetween, dayRec, bump } from './store.js';
 import { C } from './content.js';
 import { speak, stop, playLines, preloadLines, unlock } from './speech.js';
@@ -19,10 +20,10 @@ const each = (s, f) => view().querySelectorAll(s).forEach(f);
 const NOBACK = { back: null }, HUB = { back: '#/mock' };
 const ORDER = ['listening', 'reading', 'writing', 'speaking'];
 const PART = {
-  listening: { name: 'Listening', ico: '🎧', mins: 35, what: '39 questions' },
-  reading: { name: 'Reading', ico: '📖', mins: 60, what: '39 questions' },
-  writing: { name: 'Writing', ico: '✍️', mins: 60, what: '3 texts' },
-  speaking: { name: 'Speaking', ico: '🗣️', mins: 12, what: '3 tasks' },
+  listening: { name: 'Listening', pic: ['head', 'sun'], ico: '🎧', mins: 35, what: '39 questions' },
+  reading: { name: 'Reading', pic: ['news', 'sand'], ico: '📖', mins: 60, what: '39 questions' },
+  writing: { name: 'Writing', pic: ['pen', 'blue'], ico: '✍️', mins: 60, what: '3 texts' },
+  speaking: { name: 'Speaking', pic: ['mic', 'pink'], ico: '🗣️', mins: 12, what: '3 tasks' },
 };
 const ANSWER_SECS = 30;   // time to answer after each recording. 39 recordings + 39 x 30 s stay inside the 35 minutes.
 const mockOf = m => C.mocks.find(x => x.id === m?.mockId);
@@ -68,7 +69,7 @@ const partHref = (aid, m, k) => (!isDone(m, k) ? `#/mockstart/${aid}/${k}` : k =
 function partRows(aid, m) {
   return `<ul class="rows list">${ORDER.map(k => { const p = PART[k], d = isDone(m, k);
     const sub = !d ? `${p.what}, ${p.mins} minutes` : m[k] != null ? `${m[k]} of ${MAX[k]}` : 'Finished. Look at it and add a mark';
-    return `<li data-k="${k}"><a class="zrow" data-sec="${k}" href="${partHref(aid, m, k)}"><span class="ico">${p.ico}</span><span class="grow">${p.name}<span class="small muted sub">${sub}</span></span><b class="lv ${d ? '' : 'todo'}">${d ? levelText(m, k) : 'Start'}</b></a></li>`; }).join('')}</ul>`;
+    return `<li data-k="${k}"><a class="zrow" data-sec="${k}" href="${partHref(aid, m, k)}"><span class="thumb">${thumb(...p.pic)}</span><span class="grow">${p.name}<span class="small muted sub">${sub}</span></span><b class="lv ${d ? '' : 'todo'}">${d ? levelText(m, k) : 'Start'}</b></a></li>`; }).join('')}</ul>`;
 }
 export function screenMock() {
   if (state.activeMock) { location.hash = '#/mockrun'; return; }
@@ -87,7 +88,7 @@ export function screenMock() {
   }
   render('Mock test', `${top}
     <section class="group" style="margin-top:28px"><h3>Practise one task with the clock</h3>${timedRows()}</section>
-    ${past.length ? `<section class="group"><h3>Past mocks</h3><ul class="rows list">${past.map(([id, m]) => `<li data-k="mock"><a class="zrow" href="#/mockresult/${id}"><span class="ico">📝</span><span class="grow">${esc(mockOf(m).name)}, ${m.date}<span class="small muted sub">${ORDER.map(k => `${PART[k].name} ${m[k] != null ? nclcLabel(level(m, k)) : 'none'}`).join(', ')}</span></span></a></li>`).join('')}</ul></section>` : ''}`, { back: '#/practice', tab: 'practice' });
+    ${past.length ? `<section class="group"><h3>Past mocks</h3><ul class="rows list">${past.map(([id, m]) => `<li data-k="mock"><a class="zrow" href="#/mockresult/${id}"><span class="thumb">${thumb('exam', 'red')}</span><span class="grow">${esc(mockOf(m).name)}, ${m.date}<span class="small muted sub">${ORDER.map(k => `${PART[k].name} ${m[k] != null ? nclcLabel(level(m, k)) : 'none'}`).join(', ')}</span></span></a></li>`).join('')}</ul></section>` : ''}`, { back: '#/practice', tab: 'practice' });
   const begin = whole => { const { mock } = pickMock(), id = 'A' + Date.now().toString(36); state.mocks[id] = { mockId: mock.id, date: today() }; if (whole) state.mocks[id].whole = true; save(); return id; };
   if ($('#newMock')) $('#newMock').onclick = () => { begin(false); screenMock(); };
   if ($('#whole')) $('#whole').onclick = () => { location.hash = `#/mockstart/${begin(true)}/listening`; };
@@ -393,8 +394,8 @@ const ROLE = [   // situations for speaking task 2, so practice does not use up 
 ];
 const SPK = { 1: ['Talk about yourself', '2 minutes', [PHASES[0]]], 2: ['Ask questions', '2 minutes to prepare, then 3 min 30 s', [PHASES[1], PHASES[2]]], 3: ['Give your opinion', '4 min 30 s', [PHASES[3]]] };
 function timedRows() {
-  const r = (h, ico, a, b, k) => `<li data-k="${k}"><a class="zrow" href="${h}"><span class="ico">${ico}</span><span class="grow">${a}<span class="small muted sub">${b}</span></span></a></li>`;
-  return `<ul class="rows list">${C.writing.tasks.map((t, i) => r('#/timed/w/' + t.id, '✍️', `Writing ${i + 1}, ${['short message', 'article or story', 'two opinions'][i]}`, `${t.min} to ${t.max} words in ${WRITE_MIN[t.id]} minutes`, 'writing')).join('')}${[1, 2, 3].map(n => r('#/timed/s/' + n, '🗣️', `Speaking ${n}, ${SPK[n][0].toLowerCase()}`, SPK[n][1], 'speaking')).join('')}</ul>`;
+  const r = (h, ico, a, b, k) => `<li data-k="${k}"><a class="zrow" href="${h}"><span class="thumb">${thumb(...ico)}</span><span class="grow">${a}<span class="small muted sub">${b}</span></span></a></li>`;
+  return `<ul class="rows list">${C.writing.tasks.map((t, i) => r('#/timed/w/' + t.id, ['pen', ['blue', 'teal', 'leaf'][i]], `Writing ${i + 1}, ${['short message', 'article or story', 'two opinions'][i]}`, `${t.min} to ${t.max} words in ${WRITE_MIN[t.id]} minutes`, 'writing')).join('')}${[1, 2, 3].map(n => r('#/timed/s/' + n, ['mic', ['pink', 'red', 'sun'][n - 1]], `Speaking ${n}, ${SPK[n][0].toLowerCase()}`, SPK[n][1], 'speaking')).join('')}</ul>`;
 }
 const TK = 'timed-writing';
 const exam = on => { document.body.dataset.mode = on ? 'exam' : ''; };
