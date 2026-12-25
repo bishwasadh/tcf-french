@@ -396,3 +396,6 @@ body[data-page=practice] .shelf .rows:not(.list) .zrow .ico,.shelf .rows:not(.li
 .themeplan li{padding-bottom:8px} #mean{min-height:1.5em} .grows .crow>small{display:block;color:var(--muted);font-size:.9rem;font-weight:600}
 /* Long texts (js/long.js): a page to read, not a box to fill. */
 .longtext{white-space:normal;font-size:1.08rem;line-height:1.65;padding:16px 18px;border-radius:18px;margin-top:12px} .longtext p{margin:0 0 .9em;white-space:pre-line} .longtext p:last-child{margin-bottom:0} .longtext .en{margin-top:-.5em;font-style:normal}
+/* Write it step by step (js/write.js): the starts of a sentence to tap, the points of the task, the plan */
+.startchips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px} .startchips button{min-height:44px;padding:8px 16px;border-radius:22px;font-weight:600;white-space:normal;text-align:left}
+.need,.plan{margin:0 0 16px;padding-left:1.4em;line-height:1.5} .need li,.plan li{margin:0 0 8px}

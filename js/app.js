@@ -29,6 +29,7 @@ import { screenAsk, askSets, asked } from './ask.js';
 import { initLadder, screenLadder, climbs, climbsDone, climbToday, nextClimb, whoHtml, SLOW_STEP } from './ladder.js';
 import { screenTheme, themes, themesDone, nextTheme, themeToday } from './themes.js';
 import { initLong, screenLong, longTexts, longDone, nextLong, longToday } from './long.js';
+import { screenWrite, guides, guidesDone, nextGuide, guideToday, guideRows } from './write.js';
 import { initSearch, screenSearch, screenDictionary, screenWord } from './search.js';
 import { pronHtml, speedHtml, showPace, speakPanel, wordByWord, wireWords } from './say.js';
 import { initIcons } from './icons.js';
@@ -109,7 +110,7 @@ function planFor(day = today()) {
     { const t = dow % 2 && !longToday() && nextLong(); add('reading', '📖', t ? 'Long text: ' + t.title_en : 'Reading', 25, t ? '#/long/' + t.id : '#/reading', 4, 'questions'); }      // Monday, Wednesday, Friday: one text as long as in the exam (long.js); its three questions count
     { const t = nextTheme(); if (weekday && (t || themeToday())) add('theme', '🗣️', t && !themeToday() ? 'Words by theme: ' + t.title : 'Words by theme', 8, t && !themeToday() ? '#/theme/' + t.id : '#/theme', null, '', themeToday()); }      // one theme a day, all 15 in three weeks
     add('speaking', '🗣️', 'Speaking phrases', 20, '#/speaking', 8, 'phrases');
-    add('writing', '✍️', 'Writing', 15, '#/writing', 1, 'text');
+    { const g = !guideToday() && nextGuide(); add('writing', '✍️', g ? 'Write: ' + g.title_en : 'Writing', 15, g ? '#/write/' + g.id : '#/writing', 1, 'text'); }      // the 12 guided texts first (write.js), then the exam topics
   }
   // Version 2 blocks (only when their content exists)
   if (weekday && C.v2.grammar) { const L = todaysLesson(); add('grammar', '📐', `Grammar: ${L.title_en || L.title}`, 10, '#/lesson/today', null, '', !!Object.values(state.grammar).find(g => g.date === day)); }
@@ -298,7 +299,7 @@ function screenPractice() {
     grammar: row('#/grammar', '📐', 'Grammar lessons', C.v2.grammar ? `${n('grammar')} of ${C.v2.grammar.lessons.length} done` : 'Coming soon', 'grammar') + row('#/drills', '🎯', 'Drills', 'Gender, verbs, numbers, linking words', 'grammar'),
     listen: tool('answer') + row('#/ladder', '🎧', 'Listening, step by step', `${climbsDone()} of ${climbs().length} done`, 'listening') + tool('pairs') + row('#/scene', '💬', 'Scenes in Canada', `${n('scenes')} of ${S.length} done`, 'listening') + row('#/ear', '🎧', 'Listen without looking', 'For walking, cooking or the bus', 'listening') + row('#/listening', '🎧', 'Listening questions', `${doneL} of ${C.listening.length} done`, 'listening'),
     read: row('#/reading', '📖', 'Reading questions', `${doneR} of ${C.reading.length} done`, 'reading') + row('#/long', '📝', 'Long texts', `${longDone()} of ${longTexts().length} read`, 'reading'),
-    write: tool('dictation') + row('#/build', '🔗', 'Build sentences', `${n('build')} of ${B.length} done`, 'grammar') + tool('firsttext') + row('#/writing', '✍️', 'Exam writing', 'Tasks 1, 2 and 3 with word counter', 'writing') + row('#/mistakes', '📒', 'Mistake notebook', `${Object.values(state.mistakes).filter(m => !m.fixed).length} to fix`, 'writing'),
+    write: tool('dictation') + row('#/build', '🔗', 'Build sentences', `${n('build')} of ${B.length} done`, 'grammar') + tool('firsttext') + row('#/writing', '✍️', 'Exam writing', `${guidesDone()} of ${guides().length} texts written step by step`, 'writing') + row('#/mistakes', '📒', 'Mistake notebook', `${Object.values(state.mistakes).filter(m => !m.fixed).length} to fix`, 'writing'),
     speak: tool('repeat') + row('#/ask', '🎤', 'Ask out loud', `${asked()} of ${askSets().length} done`, 'speaking') + row('#/challenge', '🎤', 'One minute of talking', 'A new topic every day', 'speaking') + row('#/theme', '🃏', 'Words by theme', `${themesDone()} of ${themes().length} themes done`, 'speaking') + row('#/talk', '💬', 'Ask and get answers', `${talksDone()} of ${talkCount()} talks done`, 'speaking') + row('#/questions', '🗣️', 'Speaking questions', 'Record your answer, tasks 1, 2 and 3', 'speaking') + row('#/speaking', '💬', 'Speaking phrases', 'Useful sentences for the exam', 'speaking') + row('#/record', '🎙️', 'Weekly recording', 'A longer talk, once a week', 'speaking'),
     real: row('#/real', '📻', 'Real French', 'Free radio, TV, podcasts and practice sites', 'extra'),
     test: row('#/quicktest', '🎯', 'Short timed test', lastOf('test') || '12 questions in 15 minutes', 'mock') + row('#/placement', '📍', 'Find your starting level', 'About 15 minutes', 'mock') + row('#/mock', '📝', 'Full mock test', 'Real TCF Canada times, result as NCLC level', 'mock') + row('#/timed', '⏱', 'Timed writing and speaking', 'One task with the clock', 'mock') + row('#/exam', '💡', 'The exam in plain words', 'What happens, what to bring, the score you need', 'extra'),
@@ -314,7 +315,7 @@ function screenPractice() {
     ${shelf('words', '🃏', 'My words', `${C.words.length} words, ${miss ? `${miss} to practise` : `${wordQueueSize()} waiting`}`, 'words', R.words)}
     ${shelf('grammar', '📐', 'Grammar', `${C.v2.grammar?.lessons.length || 0} lessons, and drills`, 'grammar', R.grammar)}
     ${shelf('listen', '🎧', 'Listen and read', `${climbs().length + S.length + longTexts().length} lessons, ${C.listening.length + C.reading.length} questions`, 'listening', R.listen + R.read + R.real)}
-    ${shelf('write', '✍️', 'Write', `${B.length} sentence lessons, ${texts.length + C.writing.tasks.reduce((a, t) => a + t.prompts.length, 0)} texts`, 'writing', R.write)}
+    ${shelf('write', '✍️', 'Write', `${B.length} sentence lessons, ${texts.length + guides().length + C.writing.tasks.reduce((a, t) => a + t.prompts.length, 0)} texts`, 'writing', R.write)}
     ${shelf('speak', '🎤', 'Speak', `${askSets().length + themes().length + talkCount()} lessons, all when you want to`, 'speaking', R.speak)}
     ${shelf('test', '⏱', 'Test yourself', `${C.mocks.length} full mock tests, short tests`, 'mock', R.test)}</div>`, { tab: 'practice' });
   document.querySelectorAll('.shelf').forEach(d => d.addEventListener('toggle', () => {
@@ -510,6 +511,7 @@ function screenWriting(taskId, promptId) {
   const draft = localStorage.getItem(draftKey) || '';
   render('Writing', `
     <div class="tabs2">${tasks.map(t => `<button class="${t.id === task.id ? 'on' : ''}" data-task="${t.id}">${esc(t.short)}</button>`).join('')}</div>
+    ${nextGuide(task.id) ? `<ul class="rows list" style="margin-bottom:14px"><li data-k="writing"><a class="zrow" href="#/write/${nextGuide(task.id).id}"><span class="ico">✍️</span><span class="grow">New to this task? Write one step by step<span class="small muted sub">Six phrases, a plan, then one small part at a time</span></span></a></li></ul>` : ''}
     <div class="card"><b>${esc(task.name)}</b> <span class="chip">${task.min}–${task.max} words</span>
       <p style="margin:8px 0 0" lang="fr" class="tapfr">${esc(prompt.fr)}</p><p class="small muted" style="margin:4px 0 0">${esc(prompt.en)}</p>
       <label class="small muted" style="display:block;margin-top:10px">Choose another topic<select id="topic">${task.prompts.map((p, i) => `<option value="${p.id}" ${p === prompt ? 'selected' : ''}>${i + 1}. ${esc(p.en)}</option>`).join('')}</select></label></div>
@@ -520,6 +522,7 @@ function screenWriting(taskId, promptId) {
     ${V2.exampleHtml(prompt.id) ? `<details class="card" style="margin-top:10px"><summary>A good example</summary><p class="small muted">Write your own text first. You learn more that way.</p>${V2.exampleHtml(prompt.id)}</details>` : ''}
     <div class="card" style="margin-top:10px"><b>Self-check</b>${C.writing.checklist[task.id].map((c, i) => `<label class="check"><input type="checkbox" data-c="${i}"> <span>${esc(c)}</span></label>`).join('')}</div>
     <button class="primary wide" id="save">Save this text</button>
+    ${guideRows(task.id)}
     ${state.writings.filter(w => w.task === task.id).length ? `<details style="margin-top:12px"><summary>My saved texts (${state.writings.filter(w => w.task === task.id).length})</summary>${state.writings.filter(w => w.task === task.id).slice(-5).reverse().map(w => `<div class="card small"><div class="muted">${w.date} · ${w.words} words${w.lvl ? ` · rough level ${esc(w.lvl)}` : ''}</div><div style="white-space:pre-wrap">${esc(w.text)}</div></div>`).join('')}</details>` : ''}
   `, { back: '#/practice', tab: 'practice' });
   view.querySelectorAll('[data-task]').forEach(b => b.onclick = () => { location.hash = '#/writing/' + b.dataset.task; });
@@ -724,7 +727,7 @@ const routes = {
   answer: screenAnswer, dictation: screenDictation, pairs: screenPairs, missed: screenMissed, firsttext: screenFirstText, quicktest: screenQuickTest,
   search: screenSearch, dictionary: screenDictionary, word: screenWord,
   zero: id => (id ? Z.screenZeroLesson(id) : Z.screenZero()), middle: id => (id ? Z.screenZeroLesson(id) : screenMiddleList()), story: screenStories, talk: screenTalks,
-  exam: screenExam, ask: screenAsk, ladder: screenLadder, theme: screenTheme, long: screenLong, charts: screenCharts, tricky: screenTricky, grammar: screenGrammar, lesson: screenLesson, drills: DR.screenDrills, drill: DR.screenDrill,
+  exam: screenExam, ask: screenAsk, ladder: screenLadder, theme: screenTheme, long: screenLong, write: screenWrite, charts: screenCharts, tricky: screenTricky, grammar: screenGrammar, lesson: screenLesson, drills: DR.screenDrills, drill: DR.screenDrill,
   real: V2.screenReal, shadow: V2.screenShadow, repeat: V2.screenRepeat, questions: V2.screenQuestions, record: V2.screenRecord,
 };
 function route() {

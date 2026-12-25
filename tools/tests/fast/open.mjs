@@ -8,7 +8,7 @@ const A = {                                              // what there is: list 
   '#/ladder': J('ladder').climbs.map(x => '#/ladder/' + x.id), '#/ask': J('ask').sets.map(x => '#/ask/' + x.id), '#/firsttext': J('first-texts').texts.map(x => '#/firsttext/' + x.id),
   '#/grammar': J('grammar').lessons.map(x => '#/lesson/' + x.id), '#/middle': J('middle').lessons.map(x => '#/middle/' + x.id), '#/story': J('stories').chapters.map(x => '#/story/' + x.id),
   '#/talk': J('talks').talks.map(x => '#/talk/' + x.id), '#/theme': J('themes').themes.map(x => '#/theme/' + x.id), '#/ear': J('zero').lessons.filter(l => l.kind !== 'letter').map(x => '#/ear/' + x.id),
-  '#/long': J('long').texts.map(x => '#/long/' + x.id), '#/pairs': ['first', 'e', 'u', 'eu', 'anon', 'anin', 'onin', 'end', 'rl'].map(x => '#/pairs/' + x),
+  '#/long': J('long').texts.map(x => '#/long/' + x.id), '#/write': J('write').guides.map(x => '#/write/' + x.id), '#/pairs': ['first', 'e', 'u', 'eu', 'anon', 'anin', 'onin', 'end', 'rl'].map(x => '#/pairs/' + x),
 };
 const LIB = 'zero middle story dictionary charts tricky words missed wordlist grammar drills answer ladder pairs scene ear listening reading long real dictation build firsttext writing mistakes repeat ask challenge theme talk questions speaking record quicktest placement mock timed exam'.split(' ').map(x => '#/' + x);
 const LOCK = /opens? (later|after)|these open|this opens|for later:|unlock|locked/i;

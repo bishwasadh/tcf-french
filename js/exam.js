@@ -15,7 +15,7 @@ const PARTS = [
 const LISTS = [
   ['Points you can win without more French', [
     'Answer every question. A wrong answer costs nothing.',
-    'Stay inside the number of words in each writing task. Count while you write.',
+    'Write all three texts, and stay inside the number of words. One text that is too short, missing or about something else can put your whole writing part below A1.',
     'Ask your centre which keyboard it has. Some have an English one, some a French Canadian one. Practise typing é, è, ç and à on it before the day.',
     'Missed a recording? Pick an answer and let it go. The next one starts in a moment.',
   ]],
