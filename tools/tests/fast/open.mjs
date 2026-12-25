@@ -29,7 +29,7 @@ for (const [name, st] of [['new', null], ['five lessons', state(5)], ['course do
   await p.go('#/wordlist'); const packs = p.$$('#view a[href^="#/words/"]').map(a => a.getAttribute('href'));
   ok(packs.length > 10, name + ': every word pack can be learned'); await p.go(packs.at(-1)); ok(p.$('.flash'), name + ': cards of the last pack open');
   for (const w of ['Weather', 'apartment']) {
-    await p.go('#/search'); p.$('#sq').value = w; p.$('#sq').dispatchEvent(new p.W.Event('input', { bubbles: true })); await p.wait(250);
+    await p.go('#/search'); p.$('#sq').value = w; p.$('#sq').dispatchEvent(new p.W.Event('input', { bubbles: true })); await p.until('#view a.zrow', 4000).catch(() => { });      // a busy computer needs longer than a fixed wait
     ok(!shut(p) && p.$('#view a.zrow'), `${name}: search for ${w}`);
   }
   ok(!p.errs.length, name + ': errors ' + p.errs[0]); p.close();
