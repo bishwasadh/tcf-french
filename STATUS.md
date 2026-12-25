@@ -6,6 +6,8 @@
 - Voices: the sentences are in the list of `tools/voices/make_clips.py`. Until that runs again, sentences without a clip use the device voice.
 - Links to the exam makers' own samples on the exam page, in Real French and under the listening practice (`sampleLinks()` in `js/exam.js`). Links only: the recordings belong to France Éducation international, nothing is copied. Claude could not open the two pages (a check against automatic visitors, and a closed site), so please tap them once.
 - The exam page now says that a few centres use paper (Université de Sherbrooke) and what kinds of recordings there are.
+- Every lesson teaches before it asks. The first word opens the lesson with its sound and meaning, then the tips, then the other words. The guesses from small pieces are all still there, but each comes after the cards of its words (`buildSteps()`, `js/zero.js`). Lesson 1 keeps its tips first, because they say what will happen. `tools/tests/fast/lessons.mjs` fails if a guess comes before its card.
+- Exam page corrected after the check of all tasks: marking again is only paused (sessions from September 2026, back in autumn 2027: Concordia, Alliance Française de Delhi), and the keyboard depends on the centre (Concordia has a French Canadian one).
 - Tests: `tools/tests/fast/ask.mjs`, `kept.mjs`.
 
 ## v5.16.1 (2026-12-25): a short Library, small repairs
@@ -28,7 +30,7 @@ The hello page lay under the title on a new device: `data-page=today` is only fo
 
 ## v5.15.0 (2026-12-25): a better first day
 From the research "TCF French app: what to change first" (14 ranked changes): numbers 2, 4 (first step), 5, 9 and 13.
-- Lesson 1 explains before it asks. In the first lesson every guess now waits for its card (`open` in `buildSteps()`, `js/zero.js`); the other lessons still open with a guess.
+- Lesson 1 explains before it asks. In the first lesson every guess now waits for its card (`open` in `buildSteps()`, `js/zero.js`). The other lessons since v5.17.0.
 - The four letter lessons each end with two real words to use the same day: bonjour, merci, ça va, oui, non, s'il vous plaît, au revoir. Source: lines with `+` in `tools/zero-src.txt` (`phrases` in `zero.json`). They light windows in the city. They are taught again in z01, z09 and z10, and only there do they become word cards.
 - Québec sound of t and d: `quebecHtml()` in `js/say.js` writes "In Québec you often hear puh-TSEE" on the card of a new word, made by a rule from the English line. Not shown when the voice is set to France. The tip is in the lesson with tu (z13), no longer only in lesson 40.
 - `js/exam.js`, `#/exam`, "The exam in plain words": parts, scores needed, price, 20 days between tries, what to bring, results. Facts checked on 2026-12-25, sources at the top of the file. Check them again now and then.

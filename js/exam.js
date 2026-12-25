@@ -1,6 +1,6 @@
 // "The exam in plain words" (#/exam): what happens, what you need, what to do before, on the day and after.
 // Facts checked on 2026-12-25: canada.ca (score table, two years), Alliance Française Toronto and Calgary, Ashton Testing (price, 20 days,
-// keyboard, ID, no new marking), Université de Sherbrooke (paper there; each recording once, the question only after it, easy to hard). They change, so the page says so and links to the official pages.
+// keyboard, ID), Concordia (French Canadian keyboard, no new marking until autumn 2027), Université de Sherbrooke (paper there; each recording once, the question only after it, easy to hard). They change, so the page says so and links to the official pages.
 import { esc, render } from './ui.js';
 import { TARGET } from './scoring.js';
 import { monthThreeGoal } from './v2.js';
@@ -16,7 +16,7 @@ const LISTS = [
   ['Points you can win without more French', [
     'Answer every question. A wrong answer costs nothing.',
     'Stay inside the number of words in each writing task. Count while you write.',
-    'Expect an English keyboard (QWERTY). Practise typing é, è, ç and à before the day.',
+    'Ask your centre which keyboard it has. Some have an English one, some a French Canadian one. Practise typing é, è, ç and à on it before the day.',
     'Missed a recording? Pick an answer and let it go. The next one starts in a moment.',
   ]],
   ['Before you book', [
@@ -34,7 +34,7 @@ const LISTS = [
   ['After the test', [
     'Results take about 2 to 6 weeks, depending on the centre.',
     'For immigration they count for 2 years. They must still be valid on the day you apply.',
-    'Since September 2026 you cannot ask for your test to be marked again.',
+    'Asking for your test to be marked again is stopped for now, for tests since September 2026. It should come back in autumn 2027.',
   ]],
 ];
 
