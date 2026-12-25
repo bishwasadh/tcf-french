@@ -765,7 +765,7 @@ function screenSettings() {
 }
 
 function screenCredits() {
-  render('Credits & licences', `<div class="card small">${C.credits || ''}${V2.creditsV2()}</div>`, { back: '#/settings', tab: 'settings' });
+  render('Credits & licences', `<section class="lead"><h2>Thank you</h2><p>Who and what this app is built with, and the licence of each part.</p></section><div class="card small">${C.credits || ''}${V2.creditsV2()}</div>`, { back: '#/settings', tab: 'settings' });
 }
 
 function applyTheme() {
