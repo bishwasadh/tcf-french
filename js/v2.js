@@ -135,13 +135,11 @@ export function screenShadow() {
   const persist = () => localStorage.setItem(key, JSON.stringify(run));
   const draw = () => {
     const done = state.shadow[today()];
-    render('Shadowing', `<div class="card"><div class="row"><span class="chip">${esc(it.source)}</span><span class="chip">${{ fr: '🇫🇷 France', qc: '🍁 Quebec', af: '🌍 Africa' }[it.accent] || esc(it.accent)}</span><span class="chip">clip ${esc(it.minutes)} min</span></div>
-        <h3 style="margin:8px 0">${esc(it.title)}</h3>
-        <a class="btn primary wide" href="${esc(it.url)}" target="_blank" rel="noopener">Open the episode ↗</a>
-        <p class="small muted">Opens on the broadcaster's site (needs internet). Use its transcript there. Come back here to tick the steps.</p></div>
-      <div class="card center"><div class="big" id="clock">${fmtTime(secs())}</div><div class="small muted">aim for 20–30 min</div>
-        <div class="row" style="justify-content:center;margin-top:8px"><button id="tm" class="${run.at ? '' : 'primary'}">${run.at ? '⏸ Pause' : secs() ? '▶ Continue' : '▶ Start timer'}</button></div></div>
-      <div class="card"><b>Steps</b>${STEPS.map((s, i) => `<label class="check"><input type="checkbox" data-st="${i}" ${run.steps[i] ? 'checked' : ''}> <span>${esc(s)}</span></label>`).join('')}</div>
+    render('Shadowing', `<section class="lead"><h2>${esc(it.title)}</h2><p>${esc(it.source)}, ${{ fr: 'France', qc: 'Quebec', af: 'Africa' }[it.accent] || esc(it.accent)}. The clip is ${esc(it.minutes)} minutes long.</p>
+        <a class="btn primary wide" href="${esc(it.url)}" target="_blank" rel="noopener">Open the episode ↗</a></section>
+      <p class="small muted">It opens on the broadcaster's site and needs internet. Use the text there, then come back here to tick the steps.</p>
+      <div class="shclock ${run.at ? 'on' : ''}"><span><b id="clock">${fmtTime(secs())}</b><small>Aim for 20 to 30 minutes</small></span><button id="tm" class="${run.at ? '' : 'primary'}">${run.at ? '⏸ Pause' : secs() ? '▶ Continue' : '▶ Start timer'}</button><i id="shbar" style="transform:scaleX(${Math.min(1, secs() / target).toFixed(3)})"></i></div>
+      <section class="group"><h3>Steps</h3>${STEPS.map((s, i) => `<label class="check"><input type="checkbox" data-st="${i}" ${run.steps[i] ? 'checked' : ''}> <span>${esc(s)}</span></label>`).join('')}</section>
       ${done ? `<div class="goodnote">Done for today: ${done.mins} min ✓</div>` : `<button class="primary wide" id="fin">Finish shadowing</button>`}`, { back: '#/real', tab: 'practice' });
     $('#tm').onclick = () => { if (run.at) { run.secs = secs(); run.at = null; } else run.at = Date.now(); persist(); draw(); };
     view().querySelectorAll('[data-st]').forEach(c => c.onchange = () => { run.steps[c.dataset.st] = c.checked; persist(); });
@@ -153,7 +151,7 @@ export function screenShadow() {
       if (mins >= 15) dayRec().blocks.shadowing = true;
       bump('shadowing'); save(); toast('Saved ✓'); draw();
     };
-    clearInterval(tick); tick = setInterval(() => { const c = $('#clock'); if (c) c.textContent = fmtTime(secs()); if (secs() >= target && run.at && !run.beeped) { run.beeped = true; persist(); toast('20 minutes done. Keep going to 30 if you can.'); } }, 1000);
+    clearInterval(tick); tick = setInterval(() => { const c = $('#clock'); if (c) { c.textContent = fmtTime(secs()); $('#shbar').style.transform = `scaleX(${Math.min(1, secs() / target).toFixed(3)})`; } if (secs() >= target && run.at && !run.beeped) { run.beeped = true; persist(); toast('20 minutes done. Keep going to 30 if you can.'); } }, 1000);
   };
   onLeave(() => { clearInterval(tick); });
   draw();
