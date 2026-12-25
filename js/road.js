@@ -98,7 +98,8 @@ const shape = (W, H) => {
 function scene({ W, H, k, cx, hw }, { top, on, all, fresh }) {
   const ribbon = (a, b) => { let L = '', R = ''; for (let y = a; y >= b; y -= .005) { L += `${L ? 'L' : 'M'}${(cx(y) - hw(y)).toFixed(1)} ${(y * H).toFixed(1)}`; R = `L${(cx(y) + hw(y)).toFixed(1)} ${(y * H).toFixed(1)}` + R; } return L + R + 'z'; };
   const base = TOP * H, h = new Date().getHours(), night = h >= 20 || h < 5; const g = (id, s) => `<linearGradient id="${id}" x2="0" y2="1">${s.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient>`;
-  const stars = Array.from({ length: Math.round(W / 24) }, (_, i) => `<circle cx="${(at(i, 3) * W).toFixed(0)}" cy="${(at(i, 8) * base * .75).toFixed(0)}" r="${i % 4 ? .8 : 1.3}"/>`).join('');
+  const x0 = Math.max(0, W / 2 - 350);   // no star behind the words at the top
+  const stars = Array.from({ length: Math.round(W / 16) }, (_, i) => [at(i, 3) * W, at(i, 8) * base * .75, i % 4 ? .8 : 1.3]).filter(([x, y]) => x < x0 || x > x0 + 320 || y > 175).map(([x, y, r]) => `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r}"/>`).join('');
   const snow = Array.from({ length: 16 }, (_, i) => `<i style="left:${Math.round(at(i, 5) * 100)}%;--d:${(11 + at(i, 2) * 9).toFixed(1)}s;--w:-${(at(i, 9) * 20).toFixed(1)}s;--s:${i % 3 ? 3 : 5}px"></i>`).join('');
   const svg = (cls, body) => `<svg class="${cls}" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">${body}</svg>`;
   return svg('land', `<defs>${g('rs', night ? [[0, '#12143c'], [.2, '#3c2f7a'], [.31, '#a2508a']] : [[0, '#2a2560'], [.2, '#7a3f86'], [.31, '#ff9d6b']])}${g('rg', [[0, '#8d78c4'], [.25, '#5d4f9e'], [1, '#312f70']])}${g('rr', [[0, '#e9e2ff'], [1, '#a99fdc']])}</defs>
