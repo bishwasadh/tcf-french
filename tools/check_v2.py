@@ -75,6 +75,13 @@ if d:
         for q in x['q']:
             for t in [q['fr'], q['a']['fr']]:
                 if t not in PH['t']: problems.append(f'ask {x["id"]}: no Devanagari line for {t}')
+d = load('exam-words.json')
+if d:
+    count('exam words', d['words'], 400); ids(d['words'], 'exam words'); P = {p['id'] for p in d['packs']}
+    for x in d['words']:
+        need(x, ['fr', 'en', 'pron', 'ex', 'exEn', 'pack'], f'exam word {x.get("id")}')
+        if x['pack'] not in P: problems.append(f'exam word {x["id"]}: unknown pack')
+        if not PH['t'].get(x['fr']): problems.append(f'exam word {x["id"]}: no Nepali')
 d = load('blocks.json')
 if d:
     count('sentence blocks', d['blocks'], 19); ids(d['blocks'], 'blocks')

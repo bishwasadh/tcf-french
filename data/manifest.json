@@ -59,7 +59,8 @@
   "quebec": "data/v2/quebec.json",
   "voices": "data/v2/voices.json",
   "exam-voices": "data/v2/exam-voices.json",
-  "human": "data/v2/human.json"
+  "human": "data/v2/human.json",
+  "exam-words": "data/v2/exam-words.json"
  },
  "later": {
   "dict": "data/v2/dict.json"

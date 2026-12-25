@@ -1,6 +1,6 @@
 # TCF French — status (Dec 21, 2026)
 
-## v5.17.0 (2026-12-25): ask out loud, and the official samples
+## v5.18.0 (2026-12-25): ask out loud, and the official samples
 - "Ask out loud" (`js/ask.js`, `#/ask`, Library > Speak): number 3 of the research list. A real situation in English, the learner asks one question out loud, compares with the model (own recording if wanted, two other good ways), hears the answer and says what it means. 12 sets of 3, each a stop on the road after the lesson that teaches its words (z10 to z40). "Not yet" brings the question back once. First step towards speaking task 2; after it comes "Ask and get answers".
 - Source `tools/ask-src.txt`, then `tools/build_ask.py` (makes `data/v2/ask.json` and adds Devanagari lines to `phon.json`, put together from known pieces, until `build_phon.py` runs again). No French teacher has checked it. Results: `state.rounds` with `k: 'ask'`, so nothing new in the saved progress.
 - Voices: the sentences are in the list of `tools/voices/make_clips.py`. Until that runs again, sentences without a clip use the device voice.
@@ -9,6 +9,12 @@
 - Every lesson teaches before it asks. The first word opens the lesson with its sound and meaning, then the tips, then the other words. The guesses from small pieces are all still there, but each comes after the cards of its words (`buildSteps()`, `js/zero.js`). Lesson 1 keeps its tips first, because they say what will happen. `tools/tests/fast/lessons.mjs` fails if a guess comes before its card.
 - Exam page corrected after the check of all tasks: marking again is only paused (sessions from September 2026, back in autumn 2027: Concordia, Alliance Française de Delhi), and the keyboard depends on the centre (Concordia has a French Canadian one).
 - Tests: `tools/tests/fast/ask.mjs`, `kept.mjs`.
+
+## v5.17.0 (2026-12-25): exam words and study time
+- 406 new word cards, "Exam words 1 to 4": the words the exam questions (A1 to B2) use most and that nothing in the app taught. Known words in the questions go from 77% to 87%. Built by `tools/build_exam_words.py` into `data/v2/exam-words.json`; meanings from the dictionary, corrected by hand in `FIX` and `SKIP`; example lines from practice questions, never from mock tests. They come after all other cards and never during the beginner course. No own recordings yet, so the device voice says them.
+- Study time (`js/hours.js`): seconds with the app on the screen and a touch in the last two minutes, in `state.days[day].counts.sec`. Saved on the device every half minute with `addSeconds()`, which changes only that number, so an old open page never overwrites newer progress (no sync by itself). Two devices on the same day: the longer time counts, not the sum. `sec` is not an activity: leave it out where counts are added up.
+- Progress shows the hours next to "500 to 600 hours to B2" and, after two weeks, how long it takes at this speed.
+- Test: `tools/tests/hours.py`.
 
 ## v5.16.1 (2026-12-25): a short Library, small repairs
 - Library: one line for each part (`shelf()` in `screenPractice`, `js/app.js`). A tap opens it, one at a time; the open one is kept in sessionStorage `tcf-french-shelf`. New pages go in one of the lists in `R`. The page went from about 4,000 px to about 900 px for a finished learner.
