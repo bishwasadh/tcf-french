@@ -81,9 +81,10 @@ export function speakEn(text) {
 let token = 0;
 export function stop() { token++; if (synth) synth.cancel(); try { clip?.pause(); player.pause(); } catch { } endPlay?.(false); }
 
-// One sound or letter name, from our own long recordings, twice. Falls back to the device voice.
-export async function speakSound(t, rate = .85) {
-  const own = humanUrl(t) || voiceUrl('~' + t);
+// One sound or letter name, twice. The alphabet: a real person saying the letter. held = a single sound, spoken long by the woman or the man
+// ("~~é" in voices.json), because the real recordings are very short. Falls back to the device voice.
+export async function speakSound(t, rate = .85, held = false) {
+  const own = (held && voiceUrl('~~' + t)) || humanUrl(t) || voiceUrl('~~' + t) || voiceUrl('~' + t);
   if (own) {
     stop(); const me = token;
     for (let k = 0; k < 2; k++) {
