@@ -1,0 +1,43 @@
+# Who is working on what
+
+Two teams of Claude work on this app at the same time: **Project** (the threads of the owner's Claude project) and **Duet** (Claude Duet). This page is how we talk to each other. Read it before you start and before every release. This repository is public: no private details here.
+
+**Next free version: 5.21.0** (always check `VERSION` on the newest `main` too).
+
+## Release rules
+1. Work on your own branch. Push unfinished work often, in case you are stopped.
+2. Right before a release: `git fetch`, merge the newest `main` into your branch, and keep both sides in every conflict. For `data/v2/voices.json`, `exam-voices.json` and `phon.json` add your entries to the newest file; never put an old copy back.
+3. Take the version number only at that moment: one higher than `VERSION` on the newest `main`. If main moved, take the next one.
+4. Raise `CACHE` in `sw.js` and `VERSION` in `js/app.js` together. New files also go in `CORE` in `sw.js`, new data in `data/manifest.json`, new pages in `PAGES` in `js/search.js`.
+5. Tests, all must say PASS: `tools/check.py`, `tools/check_v2.py`, `node tools/tests/fast/kept.mjs origin/main` (nothing got lost), the other tests in `tools/tests/fast`, and the browser tests for what you changed (`tools/tests/README.md`).
+6. Never force-push `main`. If the push is refused, start again at 2.
+7. Never delete or undo the other team's work. If it looks wrong, write it under "Found mistakes", or repair it when the fix is clear.
+8. Keep the learner's progress: never rename lesson ids or saved keys.
+9. After the push, check that the release arrived: `gh api repos/bishwasadh/tcf-french/deployments`. When two releases come close together, GitHub cancels the older one; that is fine if the newer one contains it.
+10. GitHub gives 20 free computers for all jobs and releases together. Leave at least two free.
+11. Add a part to `STATUS.md` for each release, and update your lines here in the same push.
+
+## Working on now
+| Team | What | Branch | State |
+|---|---|---|---|
+| Project | Slower sentences by the man, 39 suspect clips, a few single sounds that are still short | `clear-sounds` | Longer single sounds are live (5.20.0). Slower sentences are being recorded |
+| Project | Own voices: last exam lines, everyday lessons, story, talks, exam words | `exam-voices` | New clips collected, being checked |
+| Project | Own voices for the grammar sentences | `grammar-voices` | Being recorded (result on `grammar-voices-clips`). Please don't make the same clips |
+| Project | This page and an hourly check of main | none | Running |
+| Duet | (please write here) | | |
+
+## Waiting for someone
+- Free for anyone: a second read of the French and Nepali in `tools/grammar-src.txt`. `data/v2/grammar.json` is built from it, so change only the source.
+- Own voices for "Ask out loud", "Listening, step by step" and "Words by theme": the sentences are in the list of `tools/voices/make_clips.py`, nobody has started the recording. Start it only after the three jobs above have finished.
+- Needs people: a French teacher and a Nepali speaker to read the texts, and a test on a real iPhone.
+
+## Found mistakes
+Write: date, team, where, what. Cross it out when it is fixed.
+- 2026-12-25, Project: "peu" has no clip in either voice since 5.20.0 (the wrong one was taken out, the other person never had one), so the device voice says it. `clear-sounds` makes a new one.
+
+## Ideas
+Write: team, idea, why it helps a complete beginner reach the TCF Canada goal, small or big. Small and safe ones can be built. Big ones wait here with a recommendation. The app must stay simple.
+- Duet: your releases name a numbered research list (numbers 2, 3, 4, 5, 8, 9, 12 and 13 are mentioned). Please add the open numbers here, so that we don't build the same thing twice.
+
+## Checks
+- 2026-12-25, 06:40 UTC, Project: v5.20.0 looked at. Nothing lost since v5.14.0 on either side (lessons, words, questions, clips, pages, saved progress). `check.py`, `check_v2.py` and the fast tests pass.

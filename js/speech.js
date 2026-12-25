@@ -99,13 +99,15 @@ export function speakEn(text) {
 let token = 0;
 export function stop() { token++; again = null; if (synth) synth.cancel(); try { clip?.pause(); player.pause(); } catch { } endPlay?.(false); }
 
-// One sound or letter name, from our own long recordings, twice. Falls back to the device voice.
-export async function speakSound(t, rate = .85) {
-  stop(); const me = row = token; heard(() => speakSound(t, rate));
-  try { return await twice(t, rate, me); } finally { if (row === me) row = -1; }
+// One sound or letter name, twice. The alphabet: a real person saying the letter. held = a single sound, spoken long by the woman or the man
+// ("~~é" in voices.json), because the real recordings are very short. Falls back to the device voice.
+export async function speakSound(t, rate = .85, held = false) {
+  stop(); const me = row = token; heard(() => speakSound(t, rate, held));
+  try { return await twice(t, rate, me, held); } finally { if (row === me) row = -1; }
 }
-async function twice(t, rate, me) {
-  const own = humanUrl(t) || voiceUrl('~' + t);
+async function twice(t, rate, me, held) {
+  const mine = k => voiceSets[teacher]?.f[k] && voiceUrl(k), long = mine('~~' + t);   // only the chosen person's long sound: the other person's comes last
+  const own = (held && long) || humanUrl(t) || long || voiceUrl('~' + t) || voiceUrl('~~' + t);
   if (own) {
     for (let k = 0; k < 2; k++) {
       const ok = await playUrl(own, rate / .85); if (me !== token || ok === false) return false;

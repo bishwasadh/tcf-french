@@ -1,5 +1,14 @@
 # TCF French — status (Dec 21, 2026)
 
+**Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
+
+## v5.20.0 (2026-12-25): longer single sounds
+- Lesson 1 (a, é, i, an, on, in) and the ear practice for letters now play sounds that were spoken long, 0.5 to 1.6 seconds, by the woman or the man. Before they were about 0.2 to 0.4 s. Keys `~~é` in `data/v2/voices.json`; `speakSound(t, rate, held)` in `js/speech.js`. The alphabet still uses real people.
+- Made with `tools/voices/held.py` (never stretched), chosen with `check.py`, resonances, pitch and noise; put in the app by `pick_held.py`. 15 sounds for the man, 12 for the woman. No good long take yet for: o and eu (both), ou (both), u (man), i, an, on (woman). They keep the short clip.
+- "tu" has a clip in both voices, "nain" in the man's. Three word clips that held the wrong word are gone (peu, parlez, loup in one voice); the other person says them.
+- Slower takes of the lesson sentences (the man speaks too fast) are being made: `tools/voices/calm.py`, branch `calm-takes`.
+- No French person has listened to these clips yet.
+
 ## v5.19.0 (2026-12-25): listening step by step, and words by theme
 Numbers 8 and 12 of the research list.
 - "Listening, step by step" (`js/ladder.js`, `#/ladder`, Library > Listen): 38 sets from A1 to B2. In each one: 4 or 5 words of the recordings, two quick checks that do not count, then three recordings about the same thing. Slow (0.75, the slider makes it slower or faster), normal, once only. After each answer the learner reads what was said and hears it again. Once only is like the exam: one play, no slider, and the question comes after it. Doing a set again brings another last recording.
