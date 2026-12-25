@@ -13,6 +13,12 @@ export function pronHtml(fr, pron) {
   const m = state.settings.pron || 'both'; const en = pron || phon(String(fr).toLowerCase())?.[0] || byWord(String(fr)); const ne = nep(fr);
   return `<div class="pron">${m !== 'ne' || !ne ? (en ? `<span>${esc(en)}</span>` : '') : ''}${m !== 'en' && ne ? `<span lang="ne">${esc(ne)}</span>` : ''}</div>`;
 }
+// In Québec, t and d change before the sounds "ee" and "ü": tu = tsü, midi = mee-DZEE. Shown on the card of a new word, unless the voice is set to France.
+export function quebecHtml(fr, pron) {
+  if (state.settings.accent === 'fr' || !pron || !/[td][iuyîû]/i.test(fr)) return '';
+  const qc = pron.replace(/[td](?=ee|ü|y)/gi, c => c + (c === c.toLowerCase() ? (c === 't' ? 's' : 'z') : c === 'T' ? 'S' : 'Z'));
+  return qc === pron ? '' : `<p class="small muted qcsay">🍁 In Québec you often hear <b>${esc(qc)}</b></p>`;
+}
 // Woman or man. One listener in app.js handles every pair of buttons (data-teacher).
 const teacherHtml = () => !hasTeachers() || state.settings.accent === 'fr' ? '' : `<div class="teacher" role="group" aria-label="Voice">${[['w', 'Woman'], ['m', 'Man']].map(([k, n]) => `<button data-teacher="${k}" aria-pressed="${(state.settings.teacher || 'w') === k}">${n}</button>`).join('')}</div>`;
 // "Slow ——o—— Fast". One listener in app.js handles every slider (data-pace).

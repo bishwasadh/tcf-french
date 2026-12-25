@@ -8,3 +8,7 @@ Browser tests (Playwright + Chrome). From the repo root:
 6. `python3 exam.py` and `python3 mock.py` (sound in the exam parts; the whole mock test with a fast clock; good result: PASS)
 7. `python3 tricky.py` (daily letter drill in real time, about 3 minutes; good result: PASS)
 Pictures go to /tmp/tcf-shots. "device voice used: 0" in sounds.py means single sounds play from our own clips.
+
+Without a browser (about a minute, no layout and no real sound): `mkdir ../testkit && cd ../testkit && npm i jsdom esbuild`, then from the repo
+`node tools/tests/fast/first.mjs`, `lessons.mjs` (every lesson to its end), `screens.mjs` (every address in six states: errors, empty pages, dead links, buttons without a name).
+Good result: PASS. `KIT=<folder>` if the testkit is somewhere else.
