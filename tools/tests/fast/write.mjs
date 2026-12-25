@@ -1,5 +1,5 @@
 // Write it step by step: all 12 texts from the task to the saved text, an empty part, a draft that waits, the example, the plan, the pages that lead there.
-import { boot, state, ROOT } from './kit.mjs';
+import { boot, state, day, ROOT } from './kit.mjs';
 import fs from 'node:fs';
 let bad = 0;
 const ok = (x, what) => { if (!x) bad++; console.log(x ? 'ok ' : 'BAD', what); };
@@ -57,4 +57,14 @@ await q.go('#/today'); await q.go('#/write/' + L[0].id); ok(/Go on with my text/
 q.click('#skip'); ok(/Part 2/.test(q.$('#title').textContent), 'and goes on at the first empty part'); q.click('#bk'); ok(q.$('#txt').value.startsWith('Bonjour.'), 'with what was written');
 await q.go('#/search'); q.$('#sq').value = L[0].title_en; q.$('#sq').dispatchEvent(new q.W.Event('input', { bubbles: true }));
 ok(await q.until(`#view a[href="#/write/${L[0].id}"]`, 4000).catch(() => null), 'the search finds one'); ok(!q.errs.length, 'no errors ' + (q.errs[0] || '')); q.close();
+
+// The list of topics: 20 for each task, all with a name, a picture, a plan and a good example of the right length; the first topic of the day is one you never wrote.
+{ const X = JSON.parse(fs.readFileSync(ROOT + '/data/v2/writing-examples.json')), z = await boot({ st: state(41, { writings: Array.from({ length: 19 }, (_, i) => ({ id: 'w' + i, date: day(0), task: 't1', prompt: 't1-' + (i + 1), text: 'Bonjour à tous.', words: 3 })) }), local });
+  for (const t of ['t1', 't2', 't3']) {
+    await z.go('#/writing/' + t + '/all'); const R = [...z.$$('.rows a')]; ok(R.length === 20 && R.every(a => a.querySelector('svg') && !/undefined/.test(a.innerHTML)) && new Set(R.map(a => a.querySelector('.grow').firstChild.textContent)).size === 20, t + ' has 20 topics with a name', R.length);
+    for (const a of R) { const id = a.getAttribute('href').split('/').pop(); await z.go(a.getAttribute('href')); const s = z.text(); if (!z.$('#txt') || !s.includes(X.examples[id].plan[0]) || !s.includes(X.examples[id].text.split('\n')[1])) ok(false, id + ' opens with its plan and example'); }
+  }
+  await z.go('#/writing/t1/all'); ok(z.$$('.rows .thumb.ok').length === 19 && /19 of 20 written/.test(z.text()), 'the written ones have a mark', z.$$('.rows .thumb.ok').length);
+  await z.go('#/writing/t1'); ok(z.text().includes(X.topics.find(x => x.id === 't1-20').fr), 'the one you never wrote comes first'); ok(z.$('#topics').getAttribute('href') === '#/writing/t1/all', 'and the list is one tap away');
+  ok(!z.errs.length, 'no errors ' + (z.errs[0] || '')); z.close(); }
 console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(0);

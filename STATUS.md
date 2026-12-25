@@ -2,6 +2,12 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.59.0 (2026-12-25): 60 writing topics, each with a plan and a good example
+- 30 more topics for the writing part, 20 for each task now, on the themes that came up most in 2026 (housing, invitations, courses, festivals, city life, school, food, travel). Topics and texts are our own (`tools/writing-src.txt`, built by `tools/build_writing.py`, which checks the number of words). No French teacher has read them.
+- `#/writing/t1/all` (t2, t3) is new: all topics of a task with a picture and a short name (`title:` in the source). A green mark shows the ones with a saved text. "Choose another topic" on the writing page opens it; before it was a long drop-down.
+- The topic of the day is one you never wrote, as long as there is one.
+- Two new drawings in `js/art-cards.js`: circus, kite.
+
 ## v5.58.0 (2026-12-25): "je paye" is right too
 - *Payer* has two right spellings, *je paie* and *je paye*, *je paierai* and *je payerai*. The verb questions and the drill "Mixed verbs" called the second one wrong; both count now, and the page of the verb says so (`twoWays` in js/verbforms.js).
 - Tests: `grammar.py` counts only lessons, because the grammar page has other rows too. Five browser tests (grammar, charts, road, tricky, speed) ended without an error code when they found a problem; now they give one.

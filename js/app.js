@@ -54,7 +54,7 @@ import { airHtml, airLine, airOn } from './onair.js';
 import { paperHtml } from './papers.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, TIPS, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.58.0';
+const VERSION = '5.59.0';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -588,19 +588,30 @@ function screenSpeaking(taskId) {
 }
 
 // ---------------- Writing ----------------
+const taskTabs = (task, end = '') => `<div class="tabs2">${C.writing.tasks.map(t => `<button class="${t.id === task.id ? 'on' : ''}" data-task="${t.id + end}">${esc(t.short)}</button>`).join('')}</div>`;
+const wireTabs = () => view.querySelectorAll('[data-task]').forEach(b => b.onclick = () => { location.hash = '#/writing/' + b.dataset.task; });
+// All topics of one task. The green mark means that a text for it is saved.
+function screenTopics(task) {
+  const did = new Set(state.writings.map(w => w.prompt)), n = task.prompts.filter(p => did.has(p.id)).length;
+  render('All topics', `${taskTabs(task, '/all')}
+    <section class="lead"><h2>${esc(task.name)}</h2><p>${n ? `${n} of ${task.prompts.length} written` : `${task.prompts.length} topics`}, ${task.min} to ${task.max} words each. Every topic has a plan and a good example.</p></section>
+    <ul class="rows list">${task.prompts.map(p => `<li data-k="writing"><a class="zrow" href="#/writing/${task.id}/${p.id}">${pic(topicThumb(p.id), mark(did.has(p.id)))}<span class="grow">${esc(V2.topicName(p))}<span class="small muted sub">${esc(p.en)}</span></span></a></li>`).join('')}</ul>
+    <p class="small muted">Written for this app, on the themes that come up most. They are not real exam questions.</p>`, { back: '#/writing/' + task.id, tab: 'practice' });
+  wireTabs();
+}
 function screenWriting(taskId, promptId) {
-  const tasks = C.writing.tasks;
-  const task = tasks.find(t => t.id === taskId) || tasks[0];
-  const k = (daysBetween(state.createdAt, today()) + 0) % task.prompts.length;
-  const prompt = task.prompts.find(p => p.id === promptId) || task.prompts[Math.abs(k)];
+  const task = C.writing.tasks.find(t => t.id === taskId) || C.writing.tasks[0];
+  if (promptId === 'all') return screenTopics(task);
+  const did = new Set(state.writings.map(w => w.prompt)), fresh = task.prompts.filter(p => !did.has(p.id)), pool = fresh.length ? fresh : task.prompts;      // another topic every day, first the ones you never wrote
+  const prompt = task.prompts.find(p => p.id === promptId) || pool[Math.abs(daysBetween(state.createdAt, today())) % pool.length];
   const draftKey = 'draft-' + task.id + '-' + prompt.id;
   const draft = localStorage.getItem(draftKey) || '';
   render('Writing', `
-    <div class="tabs2">${tasks.map(t => `<button class="${t.id === task.id ? 'on' : ''}" data-task="${t.id}">${esc(t.short)}</button>`).join('')}</div>
+    ${taskTabs(task)}
     ${nextGuide(task.id) ? `<ul class="rows list" style="margin-bottom:14px"><li data-k="writing"><a class="zrow" href="#/write/${nextGuide(task.id).id}">${stopPic({ kind: 'write', id: nextGuide(task.id).id })}<span class="grow">New to this task? Write one step by step<span class="small muted sub">Six phrases, a plan, then one small part at a time</span></span></a></li></ul>` : ''}
     <div class="card"><div class="taskhead">${pic(topicThumb(prompt.id))}<span class="grow"><b>${esc(task.name)}</b><span class="small muted sub">${task.min} to ${task.max} words</span></span></div>
       <p style="margin:12px 0 0" lang="fr" class="tapfr">${esc(prompt.fr)}</p><p class="small muted" style="margin:4px 0 0">${esc(prompt.en)}</p>
-      <label class="small muted" style="display:block;margin-top:10px">Choose another topic<select id="topic">${task.prompts.map((p, i) => `<option value="${p.id}" ${p === prompt ? 'selected' : ''}>${i + 1}. ${esc(p.en)}</option>`).join('')}</select></label></div>
+      <a class="btn wide" id="topics" style="margin-top:14px" href="#/writing/${task.id}/all">Choose another topic, ${task.prompts.length} in all</a></div>
     ${V2.planHtml(prompt.id)}
     <textarea id="txt" lang="fr" spellcheck="false" autocapitalize="sentences" placeholder="Écrivez ici…">${esc(draft)}</textarea>
     ${wordBar(task.min, task.max)}<div class="counter" id="cnt"></div>
@@ -611,8 +622,7 @@ function screenWriting(taskId, promptId) {
     ${guideRows(task.id)}
     ${state.writings.filter(w => w.task === task.id).length ? `<details style="margin-top:12px"><summary>My saved texts (${state.writings.filter(w => w.task === task.id).length})</summary>${state.writings.filter(w => w.task === task.id).slice(-5).reverse().map(w => `<div class="card small"><div class="muted">${niceDay(w.date)}, ${w.words} words${w.lvl ? `, rough level ${esc(w.lvl)}` : ''}</div><div style="white-space:pre-wrap">${esc(w.text)}</div></div>`).join('')}</details>` : ''}
   `, { back: '#/practice', tab: 'practice' });
-  view.querySelectorAll('[data-task]').forEach(b => b.onclick = () => { location.hash = '#/writing/' + b.dataset.task; });
-  $('#topic').onchange = e => { location.hash = `#/writing/${task.id}/${e.target.value}`; };
+  wireTabs();
   const ta = $('#txt'), cnt = $('#cnt');
   const upd = () => {
     const n = wc(ta.value);

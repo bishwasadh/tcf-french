@@ -4,7 +4,7 @@ X=json.load(open(ROOT+'/data/v2/writing-examples.json')); bad=[]
 def ok(n,c,x=''): print('ok  ' if c else 'FAIL',n,x if not c else ''); c or bad.append(n)
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path='/usr/bin/google-chrome'); p=page(b,state(99),ms=2); p.emulate_media(reduced_motion='reduce'); p.goto(U+'#/writing/t1/t1-8'); p.wait_for_selector('#txt')
-    ok('new topic opens',X['topics'][1]['fr'] in p.inner_text('#view')); ok('ten topics',p.locator('#topic option').count()==10); p.wait_for_timeout(300); p.screenshot(path=S+'writing.png',full_page=True)
+    ok('new topic opens',X['topics'][1]['fr'] in p.inner_text('#view')); ok('twenty topics',p.locator('#topics').inner_text().endswith('20 in all')); p.wait_for_timeout(300); p.screenshot(path=S+'writing.png',full_page=True)
     p.fill('#txt','Bonjour, je ne peux pas venir au cours de lundi parce que je travaille tard ce soir.'); p.click('#save'); p.wait_for_selector('.ends'); ok('example after saving',X['examples']['t1-8']['text'].split('\n')[0] in p.inner_text('#view') and 'je travaille tard' in p.inner_text('#view')); p.wait_for_timeout(300); p.screenshot(path=S+'writing-after.png',full_page=True)
     ok('text is kept',p.evaluate("()=>JSON.parse(localStorage.getItem('tcf-french-state-v1')).writings.at(-1).prompt")=='t1-8')
     for i in X['examples']:
