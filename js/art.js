@@ -61,7 +61,7 @@ const O = {
   bike: () => l(K.ink, 5, 'M-44 18a18 18 0 1 0 36 0 18 18 0 1 0-36 0M8 18a18 18 0 1 0 36 0 18 18 0 1 0-36 0') + l(K.red, 6, 'M-26 18l14-32H16l10 32M-12-14L2 18h-28M2 18l14-32M16-14l-4-12h12') + l(K.ink, 6, 'M-18-22h14'),
   clock: (o = {}) => c(o.m24 ? K.navy : K.red, 0, 0, 44) + c(K.white, 0, 0, 36) + Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6; return c(K.grey, +(Math.sin(a) * 30).toFixed(1), +(Math.cos(a) * 30).toFixed(1), i % 3 ? 1.6 : 2.8); }).join('') + hands(o.h ?? 10, o.m ?? 10),
   cal: (o = {}) => r(K.white, -40, -36, 80, 78, 10) + p(K.red, 'M-40-12v-14q0-10 10-10h60q10 0 10 10v14z') + l(K.ink, 6, 'M-20-44v14M20-44v14') + T(K.ink, 0, o.t ? 25 : 28, o.t?.length > 4 ? 19 : o.t?.length > 3 ? 23 : o.t ? 28 : 38, o.t || '7', 700, 'lang="fr"'),
-  num: (o = {}) => { const s = String(o.n); return at(0, 0, 1, r(K.white, -46, -40, 92, 80, 18) + T(K.teal, 0, s.length > 3 ? 14 : 21, [0, 60, 58, 46, 36][s.length] || 30, s)); },
+  num: (o = {}) => { const s = String(o.n ?? '1 2 3'); return at(0, 0, 1, r(K.white, -46, -40, 92, 80, 18) + T(K.teal, 0, s.length > 3 ? 14 : 21, [0, 60, 58, 46, 36][s.length] || 30, s)); },
   bread: () => at(0, 0, 1, p(K.gold, 'M-44 10c-4-14 6-24 20-26C-10-26 16-32 34-26c14 4 16 20 6 28-14 12-34 14-50 18-16 4-30 2-34-10z') + l('#fbd98d', 6, 'M-24-6l8 12M-6-14l8 14M14-20l8 14'), -8),
   cheese: () => p(K.yel, 'M-44 6 30-30q14 8 14 36z') + p(K.gold, 'M-44 6h88v26h-88z') + c('#fff0b8', -14, 20, 6) + c('#fff0b8', 16, 18, 4) + c(K.gold, 18, -8, 5), meat: () => p('#b23a3a', 'M-36 10c-10-26 10-44 38-40s42 24 28 44-54 24-66-4z') + p('#e88a7d', 'M-24 6c-6-16 8-28 26-26s28 16 20 28-38 16-46-2z') + c(K.cream, 6, -6, 8),
   hen: () => p(K.gold, 'M-34-4c0-22 20-34 38-28 16 4 24 22 16 38-6 14-24 20-36 14-10-4-18-12-18-24z') + l(K.cream, 9, 'M18 16l16 16') + c(K.cream, 38, 30, 6) + c(K.cream, 32, 38, 6) + l('#fbd98d', 5, 'M-20-8q4-12 16-14'),
@@ -183,7 +183,9 @@ const COVER = {
   '#/write': ['desk', ['list', 142, 146, 1.3], ['pen', 270, 150, 1.15]], '#/long': ['desk', ['news', 148, 148, 1.4], ['mug', 276, 162, .9]], '#/firsttext': ['desk', ['pen', 144, 148, 1.3], ['mail', 272, 152, 1.1]], '#/build': [['flat', 'red'], ['puzzle', 138, 144, 1.3], ['blocks', 270, 150, 1.1]],
   '#/charts': [['flat', 'blue'], ['aa', 136, 146, 1.3], ['lips', 274, 150, 1.05]], '#/pairs': [['flat', 'sun'], ['ear', 138, 146, 1.25], ['lips', 270, 150, 1.05]], '#/theme': [['flat', 'pink'], ['cards', 138, 146, 1.3], ['bubble', 272, 146, 1.1]],
   '#/ear': [['flat', 'teal'], ['head', 138, 146, 1.3], ['mug', 270, 152, 1]], '#/ask': ['street', ['p4', 116, 236, 1.05], ['ask', 200, 178, .66], ['p7', 292, 238, 1]], '#/scene': ['cafe', ['p1', 116, 236, 1.05], ['talk', 204, 176, .66], ['p5', 292, 238, 1]],
-  '#/about': ['cafe', ['p2', 116, 236, 1.05], ['talk', 204, 176, .66], ['p6', 292, 238, 1]], '#/talk': ['room', ['p8', 116, 236, 1.05], ['talk', 204, 176, .66], ['p3', 292, 238, 1]], '#/road': ['park', ['road', 200, 156, 1.3]],
+  '#/talk': ['room', ['p8', 116, 236, 1.05], ['talk', 204, 176, .66], ['p3', 292, 238, 1]], '#/road': ['park', ['road', 200, 156, 1.3]],
+  '#/about': ['cafe', ['p2', 116, 236, 1.05], ['talk', 204, 176, .66], ['p6', 292, 238, 1]], '#/mistakes': ['desk', ['list', 136, 146, 1.3], ['look', 272, 152, 1.15]], '#/placement': ['hills', ['p1', 122, 234, 1.05], ['pin', 258, 196, .92]], '#/drills': [['flat', 'blue'], ['num', 136, 148, 1.15, { n: '1 2' }], ['blocks', 270, 150, 1.1]],
+  '#/sets': [['flat', 'leaf'], ['cards', 136, 146, 1.25], ['target', 270, 148, 1.1]], '#/real': ['room', ['tv', 142, 152, 1.25], ['radio', 286, 160, 1]], '#/wordlist': [['flat', 'sun'], ['cards', 136, 146, 1.25], ['list', 270, 150, 1.1]],
 };
 export const pageCover = h => (COVER[h] ? picture(COVER[h], { foot: true }) : '');
 export const pageThumb = h => { const p = PAGE[h]; return p ? thumb(p[0], p[1], p[2]) : ''; };
@@ -192,6 +194,12 @@ const WRITE = 'veg cal cat bag leaf hotel car talk house phone coat city'.split(
 const ABOUT = 'hello family worker soup clock book bike houses leaf film train mountain'.split(' ');
 const nth = (L, id) => { const n = L[(+String(id || '').slice(1) || 0) - 1]; return n ? n.replace(/\d$/, '') : ''; };
 const about = s => (s.kind === 'listen' ? nth(HEAR, s.id) : s.kind === 'ask' ? nth(ASKS, s.id) : s.kind === 'theme' ? THEME[s.id] : s.kind === 'long' ? LONG[+String(s.id).slice(2) - 1] || 'news' : s.kind === 'write' ? WRITE[+String(s.id).slice(2) - 1] || 'pen' : s.kind === 'about' ? ABOUT[+String(s.id).slice(2) - 1] || 'talk' : s.kind === 'build' ? nth(BUILD, s.id) : s.kind === 'text' ? nth(TEXT, s.id) : (GRAM[s.id] || '')[0] === '@' ? GRAM[s.id].slice(1) : '');
+// The person you talk to in a two-way talk. The face fits the recorded voice (data/v2/talks.json, who).
+const TALKER = { r01: 'p8', r02: 'p7', r03: 'p5', r04: 'p1', r05: 'p2', r06: 'p6', r07: 'p8', r08: 'p3', r09: 'p4', r10: 'p7' }, PLACE = { r01: 'room', r02: 'street', r03: 'desk', r04: 'park', r05: 'hills', r06: 'desk', r07: 'park', r08: 'cafe', r09: 'street', r10: 'cafe' };
+// Every topic for writing has its picture (data/writing.json, data/v2/writing-examples.json).
+const TOPIC = { 't1-1': 'ill', 't1-2': 'party', 't1-3': 'teacher', 't1-4': 'map', 't1-5': 'house', 't1-6': 'gift', 't1-7': 'bus', 't1-8': 'cal', 't1-9': 'bags', 't1-10': 'cat', 't2-1': 'city', 't2-2': 'music', 't2-3': 'mountain', 't2-4': 'phoner', 't2-5': 'book', 't2-6': 'handshake', 't2-7': 'rain', 't2-8': 'hand', 't2-9': 'tuque', 't2-10': 'tree', 't3-1': 'phone', 't3-2': 'houses', 't3-3': 'key', 't3-4': 'hotel', 't3-5': 'desk', 't3-6': 'kids', 't3-7': 'train', 't3-8': 'shop', 't3-9': 'worker', 't3-10': 'tv' };
+export const topicThumb = id => thumb(TOPIC[id] || 'pen', tintOf('w' + id));
+export const talkFace = id => TALKER[id] || 'p2';
 const word1 = s => (s.kind === 'pairs' ? PAIR[s.id] || '' : s.kind === 'grammar' && GRAM[s.id]?.[0] !== '@' ? GRAM[s.id] || '' : '');
 const KIND = { about: ['wave', 'teal'], listen: ['up', 'leaf'], ask: ['ask', 'sun'], theme: ['cards', 'pink'], words: ['cards', 'sun'], build: ['puzzle', 'red'], scene: ['mask', 'teal'], text: ['pen', 'pink'], pairs: ['ear', 'sun'], chart: ['aa', 'blue'], tricky: ['lips', 'pink'], grammar: ['blocks', 'leaf'], middle: ['city', 'teal'], story: ['book', 'red'], listening: ['head', 'sun'], reading: ['news', 'sand'], speaking: ['mic', 'pink'], writing: ['pen', 'blue'], mock: ['exam', 'teal'], prac: ['ear', 'leaf'], ear: ['head', 'teal'], shadowing: ['radio', 'sand'], repeat: ['mic', 'pink'], placement: ['pin', 'red'], feed: ['swipe', 'red'] };
 // stop = a stop of the path ({ kind, id }) or a thing from the daily plan ({ kind }).
@@ -204,10 +212,11 @@ export function stopThumb(s) {
 const BACK = { about: 'cafe', listen: ['flat', 'leaf'], ask: ['flat', 'sun'], theme: ['flat', 'pink'], scene: 'cafe', story: 'park', build: ['flat', 'red'], text: 'desk', pairs: ['flat', 'sun'], chart: ['flat', 'blue'], tricky: ['flat', 'pink'], grammar: ['flat', 'leaf'], words: ['flat', 'sun'], mock: 'desk', listening: 'metro', reading: 'desk', speaking: 'cafe', writing: 'desk' };
 export function stopSpec(s) {
   const L = LES[s.id]; if (L && (s.kind === 'lesson' || s.kind === 'middle')) return L[2];
-  if (s.kind === 'scene') return [SPOT[s.id] || 'cafe', ['p1', 112, 220, 1.25], [SCENE[s.id] || 'talk', 214, 120, .9], ['p5', 306, 222, 1.2]];
+  if (s.kind === 'scene') return [SPOT[s.id] || 'cafe', ['p1', 112, 220, 1.25], [SCENE[s.id] || 'talk', 210, TALL.test(SCENE[s.id]) ? 212 : 164, .72], ['p5', 306, 222, 1.2]];
+  if (s.kind === 'talk') { const x = s.id === 'r06' ? 'parcel' : TALK[s.id] || 'talk'; return [PLACE[s.id] || 'cafe', [talkFace(s.id), 124, 230, 1.25], TALL.test(x) ? [x, 284, 222, 1.3] : [x, 284, 180, 1.15]]; }
   if (s.kind === 'story') return ['park', [STORY[s.id] || 'book', 200, 150, 1.5]];
-  const x = about(s); if (x && s.kind === 'ask') return [+s.id.slice(1) % 2 ? 'street' : 'cafe', ['p4', 112, 220, 1.25], [x, 214, 116, .9], ['p7', 306, 222, 1.2]];
-  if (x && s.kind === 'about') return ['cafe', ['p2', 112, 220, 1.25], [x, 214, 116, .9], ['p6', 306, 222, 1.2]];
+  const x = about(s); if (x && s.kind === 'ask') return [+s.id.slice(1) % 2 ? 'street' : 'cafe', ['p4', 112, 220, 1.25], [x, 210, TALL.test(x) ? 212 : 164, .72], ['p7', 306, 222, 1.2]];
+  if (x && s.kind === 'about') return ['cafe', ['p2', 112, 220, 1.25], [x, 210, TALL.test(x) ? 212 : 164, .72], ['p6', 306, 222, 1.2]];
   const w = word1(s); if (w) { const t = tintOf(s.kind + s.id); return [['flat', t], ['tile', 200, 146, 1.7, { t: w, i: INK[t] }]]; }
   if (x) return [['flat', tintOf(s.kind + s.id)], TALL.test(x) ? [x, 200, 206, 1.7] : [x, 200, 144, 1.72]];
   const k = KIND[s.kind] || ['book']; return [BACK[s.kind] || ['flat', k[1]], [k[0], 200, 144, 1.72]];

@@ -39,7 +39,7 @@ async function topic(t, how) {
     if (flat($('.mysay b').textContent) !== flat(fill(x, last)) || $$('[data-o][aria-pressed=true]').length !== x.s.length) b.push('the choice is not taken ' + i);
     want.push(fill(x, last)); click('#nx');
   }
-  const got = $$('.mysays [data-r] b').map(e => flat(e.textContent));
+  const got = $$('.mines [data-r] b').map(e => flat(e.textContent));
   if (JSON.stringify(got) !== JSON.stringify(want.map(flat))) b.push('the answer: ' + got.join(' / ').slice(0, 200));
   if ((how === 'out') !== /Left out/.test(p.text())) b.push('left out');
   click('#nx');
@@ -64,9 +64,9 @@ ok(/12 of 12 answers ready/.test(p.text()) && !$('.startbtn') && $('a[href="#/ab
 await p.go('#/about/mine'); const n = $$('[data-r]').length;
 ok(n === 12 * 7 - 1 && /Zoubida/.test(p.text()) && $$('a[href^="#/about/ab"]').length === 12, 'all my answers: ' + n);
 await p.go('#/about/ab01'); click('#bk');
-ok($$('.mysays .minerow').length === 7 && /Zoubida/.test(p.text()), 'an old answer can be opened and changed');
+ok($$('.mines .minerow').length === 7 && /Zoubida/.test(p.text()), 'an old answer can be opened and changed');
 $$('[data-e]')[1].click(); $$('[data-o]')[0].click(); click('#nx');
-ok($$('.mysays .minerow').length === 7 && flat(p.text()).includes(flat(fill(T[0].lines[1], [0]))), 'one sentence changed, back at the answer');
+ok($$('.mines .minerow').length === 7 && flat(p.text()).includes(flat(fill(T[0].lines[1], [0]))), 'one sentence changed, back at the answer');
 await p.go('#/about/interview'); click('#nx'); const box = $('#rb'); let k = 0;
 for (; $('#qq') && k < 9; k++) { if ($('#rb') !== box || !$('#qq #hear') || $('#qq details').open) break; click('#nx'); }
 ok(k === 5 && /5 questions answered/.test(p.text()) && Object.values(p.store().rounds).some(r => r.k === 'about'), 'the interview: five questions, one recording ' + k);

@@ -15,6 +15,7 @@ import { ding, hush } from './ding.js';
 import { stopPic, mark, voiceMsg, fin, art } from './social.js';
 import { stopPicture } from './art.js';
 import { icon } from './icons.js';
+import { host, examiner } from './host.js';
 
 export const abouts = () => C.v2.about?.topics || [];
 export const aboutsDone = () => abouts().filter(t => state.zero[t.id]).length;
@@ -22,6 +23,7 @@ export const nextAbout = () => abouts().find(t => !state.zero[t.id]) || null;
 export const aboutToday = () => abouts().some(t => state.zero[t.id]?.date === today());
 const helps = () => C.v2.about?.help || [];
 const LIST = { back: '#/about', tab: 'practice' }, say = (fr, rate = .8) => { stop(); return speak(fr.replace(/…/g, '').replace(/\s+([?!:])/g, ' $1').trim(), { rate }); };
+const LISTEN = '<div class="row hearrow"><button class="primary" id="hear">🔊 Listen again</button><button id="slow">🐢 Slower</button></div>';
 const all = s => document.querySelectorAll('#view ' + s);
 
 // ---------- The learner's own sentences ----------
@@ -150,7 +152,7 @@ export function screenAbout(id) {
   // 6. The examiner asks: the big question, then two more that often follow.
   const exam = k => {
     clear(); const M = mineOf(t, own), first = k === 0, [fr, en, a, aEn] = first ? [...shuffle(t.ask)[0], '', ''] : t.more[k - 1];
-    render('The examiner asks', `${top(5 + N)}<p class="small muted">Question ${k + 1} of ${1 + t.more.length}</p><h2 class="zq">${first ? 'Answer with your sentences' : 'And one more. Answer in your own words'}</h2>${voiceMsg()}${speedHtml()}
+    render('The examiner asks', `${top(5 + N)}${host(`<b class="small">Question ${k + 1} of ${1 + t.more.length}</b><p>${first ? 'Listen, then answer with your sentences.' : 'One more. Answer in your own words.'}</p>`, { who: examiner(), tint: 'teal' })}${LISTEN}${speedHtml()}
       <details class="tip" id="q"><summary>Read the question</summary><p lang="fr" class="tapfr"><b>${esc(fr)}</b></p><p class="small muted">${esc(en)}</p></details>
       <details class="tip"><summary>${first ? 'Look at my answer' : 'A possible answer'}</summary>${first ? M.map(m => `<p lang="fr" class="tapfr" style="margin:0 0 6px">${esc(m.fr)}</p>`).join('') : `<p lang="fr" class="tapfr"><b>${esc(a)}</b></p>${pronHtml(a)}<p class="small muted">${esc(aEn)}</p><button class="small" id="ha">🔊 Hear it</button>`}</details>
       <div id="rb"></div><div class="navrow"><button class="primary grow" id="nx">I answered</button></div>`, LIST);
@@ -181,7 +183,7 @@ function interview() {
     t0 = Date.now(); tick = setInterval(() => { const c = $('#ck'); if (c) c.textContent = fmtTime((Date.now() - t0) / 1000); }, 500); off = recordBox($('#rb'), { kind: 'ask', prompt: S.map(s => s.q[0]).join(' '), max: 300 });
     const draw = () => {
       const s = S[i], M = s.more ? [] : mineOf(s.t, state.zero[s.t.id].say || {});
-      $('#qq').innerHTML = `<h2 class="zq">Question ${i + 1} of ${S.length}</h2>${voiceMsg()}<details class="tip"><summary>Read the question</summary><p lang="fr" class="tapfr"><b>${esc(s.q[0])}</b></p><p class="small muted">${esc(s.q[1])}</p></details><details class="tip"><summary>${s.more ? 'A possible answer' : 'Look at my answer'}</summary>${s.more ? `<p lang="fr" class="tapfr">${esc(s.q[2])}</p>` : M.map(m => `<p lang="fr" class="tapfr" style="margin:0 0 6px">${esc(m.fr)}</p>`).join('')}</details>`;
+      $('#qq').innerHTML = `${host(`<b class="small">Question ${i + 1} of ${S.length}</b><p>${i ? 'And this one?' : 'Listen, then answer out loud.'}</p>`, { who: examiner(), tint: 'teal' })}${LISTEN}<details class="tip"><summary>Read the question</summary><p lang="fr" class="tapfr"><b>${esc(s.q[0])}</b></p><p class="small muted">${esc(s.q[1])}</p></details><details class="tip"><summary>${s.more ? 'A possible answer' : 'Look at my answer'}</summary>${s.more ? `<p lang="fr" class="tapfr">${esc(s.q[2])}</p>` : M.map(m => `<p lang="fr" class="tapfr" style="margin:0 0 6px">${esc(m.fr)}</p>`).join('')}</details>`;
       $('#nx').textContent = i + 1 < S.length ? 'Next question' : 'Finish'; $('#hear').onclick = () => say(s.q[0], .95); $('#slow').onclick = () => say(s.q[0], .7); say(s.q[0], .95);
       $('#nx').onclick = () => { stop(); i++; if (i < S.length) draw(); else done(); };
     };

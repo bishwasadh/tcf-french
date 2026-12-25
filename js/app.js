@@ -39,14 +39,15 @@ import { hearSettings } from './feedback.js';
 import { screenHome, screenUnit, countWords, stopsOn, cityHtml, lights, DAY } from './road.js';
 import { ding } from './ding.js';
 import { turnPage, streakUp, swapLook } from './motion.js';
-import { picture, stopPicture, wordCard, object, TINT } from './art.js';
-import { art, nums, wordWall, wireWall, stopPic } from './social.js';
+import { picture, stopPicture, wordCard, wordArt, topicThumb, object, TINT } from './art.js';
+import { art, nums, wordWall, wireWall, stopPic, pic, lazyArt, wordBar, fillBar } from './social.js';
+import { host } from './host.js';
 import { stage, fromZero, zeroLessons, zeroDone, nextZero, a1Done, NEED, practicePool } from './path.js';
 import { airHtml, airLine, airOn } from './onair.js';
 import { paperHtml } from './papers.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, TIPS, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.33.0';
+const VERSION = '5.35.0';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -289,12 +290,12 @@ function screenWords(only) {
 
 function screenWordList() {
   const packs = [...(Object.keys(state.myWords).length ? [{ id: 'mine', name: 'My words (saved by tapping)' }] : []), ...C.packs];
-  const html = `<p class="small muted">Tip: tap any French word in the app to see its meaning and save it here.</p>${speedHtml({ stick: true })}` + packs.map(p => {
+  const html = `<section class="lead"><h2>Every word in one place</h2><p>Tap any French word in the app to see its meaning and save it here.</p></section>${speedHtml({ stick: true })}` + packs.map(p => {
     const ws = allWords().filter(w => w.pack === p.id);
     const n = ws.filter(w => state.cards[w.id]).length;
-    return `<div class="card"><h2>${esc(p.name)} <span class="chip">${n}/${ws.length}</span></h2>${n < ws.length ? `<a class="btn wide" href="#/words/${esc(p.id)}">Learn these as cards</a>${ws.some(w => w.course || w.mine) ? '' : `<a class="btn wide" href="#/sets/${esc(p.id)}">Learn them eight at a time</a>`}` : ''}<details><summary>Show the ${ws.length} words</summary><ul class="list">${ws.map(w => `<li><div class="spread"><span><b lang="fr">${esc(w.fr)}</b> — ${esc(w.en)}</span><span>${w.mine ? `<button class="ghost" data-del="${esc(w.id)}" aria-label="Remove">🗑</button>` : ''}<button class="ghost" data-word="${esc(w.id)}" aria-label="Listen">🔊</button></span></div>${w.qc ? `<div class="small muted">🍁 ${esc(w.qc)}</div>` : ''}${w.mine && w.ex ? `<div class="small muted" lang="fr">${esc(w.ex)}</div>` : ''}</li>`).join('')}</ul></details></div>`;
+    return `<div class="card"><h2>${esc(p.name)} <span class="chip">${n}/${ws.length}</span></h2>${n < ws.length ? `<a class="btn wide" href="#/words/${esc(p.id)}">Learn these as cards</a>${ws.some(w => w.course || w.mine) ? '' : `<a class="btn wide" href="#/sets/${esc(p.id)}">Learn them eight at a time</a>`}` : ''}<details><summary>Show the ${ws.length} words</summary><ul class="list">${ws.map(w => `<li><div class="spread">${wordArt(w) ? `<span class="thumb wt" data-art="${esc(w.fr)}" data-en="${esc(w.en)}"></span>` : ''}<span class="grow"><b lang="fr">${esc(w.fr)}</b> — ${esc(w.en)}</span><span>${w.mine ? `<button class="ghost" data-del="${esc(w.id)}" aria-label="Remove">🗑</button>` : ''}<button class="ghost" data-word="${esc(w.id)}" aria-label="Listen">🔊</button></span></div>${w.qc ? `<div class="small muted">🍁 ${esc(w.qc)}</div>` : ''}${w.mine && w.ex ? `<div class="small muted" lang="fr">${esc(w.ex)}</div>` : ''}</li>`).join('')}</ul></details></div>`;
   }).join('');
-  render('All words', html, { back: '#/practice', tab: 'practice' });
+  render('All words', html, { back: '#/practice', tab: 'practice' }); onLeave(lazyArt(view));
   view.querySelectorAll('[data-word]').forEach(b => b.onclick = () => playWord(allWords().find(w => w.id === b.dataset.word), state.settings.rate));
   view.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { if (!confirm('Remove this word from My words?')) return; delete state.myWords[b.dataset.del]; delete state.cards[b.dataset.del]; save(); screenWordList(); });
 }
@@ -493,13 +494,12 @@ function screenMistakes() {
   const groups = {};
   for (const m of open) { const k = m.skill + '|' + m.type; (groups[k] ||= []).push(m); }
   const sorted = Object.entries(groups).sort((a, b) => b[1].length - a[1].length);
-  let html = `<div class="card"><div class="spread"><div><b>${open.length}</b> to fix</div><div class="ok"><b>${fixed}</b> fixed</div></div><p class="small muted" style="margin:6px 0 0">A mistake is marked fixed when you answer it right later. Start with the biggest group.</p></div>`;
-  if (!sorted.length) html += `<div class="card center muted">No open mistakes. 🎉</div>`;
+  let html = `<section class="lead"><h2>${sorted.length ? 'Turn mistakes into points' : 'No open mistakes'}</h2><p>${sorted.length ? 'A mistake is marked fixed when you answer it right later. Start with the biggest group.' : 'When you miss a listening or reading question, it waits here until you get it right.'}</p>${nums([[open.length, 'to fix'], [fixed, 'fixed']])}${sorted.length ? `<a class="btn primary wide startbtn" href="#/fix/${sorted[0][0].replace('|', '/')}">Fix the biggest group</a>` : ''}</section><ul class="rows">`;
   sorted.forEach(([k, list], idx) => {
     const [skill, type] = k.split('|');
-    html += `<div class="card"><div class="spread"><div><b>${skill === 'listening' ? '🎧' : '📖'} ${esc(TAGS[type] || type)}</b><div class="small muted">${list.length} question${list.length > 1 ? 's' : ''}${idx === 0 ? ' · biggest group, fix first' : ''}</div></div><a class="btn ${idx === 0 ? 'primary' : ''}" href="#/fix/${skill}/${type}">Practise</a></div></div>`;
+    html += `<li><a class="zrow" href="#/fix/${skill}/${type}">${art(skill === 'listening' ? 'head' : 'news', skill === 'listening' ? 'sun' : 'sand')}<span class="grow">${esc(TAGS[type] || type)}<span class="small muted sub">${list.length} ${skill} question${list.length > 1 ? 's' : ''}${idx === 0 ? ', the biggest group' : ''}</span></span></a></li>`;
   });
-  html += `<a class="btn wide" href="#/fix/all/all">Practise only my mistakes (all)</a>`;
+  html += `</ul>${sorted.length ? `<a class="btn wide" href="#/fix/all/all">Practise all my mistakes (${open.length})</a>` : '<div class="ends"><a class="btn wide primary" href="#/listening">Listening questions</a><a class="btn wide" href="#/reading">Reading questions</a></div>'}`;
   render('Mistake notebook', html, { back: '#/practice', tab: 'practice' });
 }
 function screenFix(skill, type) {
@@ -524,13 +524,14 @@ function screenSpeaking(taskId) {
     const p = order[i % order.length]; const c = dayRec().counts.speaking || 0; if (off) off();
     render('Speaking phrases', `${V2.speakTabs('speaking')}
       <div class="tabs2">${tasks.map(t => `<button class="${t.id === task.id ? 'on' : ''}" data-task="${t.id}">${esc(t.short)}</button>`).join('')}</div>
-      <div class="card"><b>${esc(task.name)}</b><div class="small muted">${esc(task.info)}</div>
-        ${task.model ? `<details style="margin-top:8px"><summary>Model answer</summary><p><button class="ghost" data-say="${esc(task.model.fr)}">🔊</button> <span lang="fr" class="tapfr">${esc(task.model.fr)}</span></p><p class="small muted">${esc(task.model.en)}</p></details>` : ''}
-      </div>
-      <section class="learncard"><div class="zword tapfr" lang="fr">${esc(p.fr)}</div><div class="zen">${esc(p.en)}</div>${pronHtml(p.fr)}
+      ${host(`<div class="zword tapfr" lang="fr">${esc(p.fr)}</div>`, { tint: 'sun', long: p.fr.length > 38 })}
+      <section class="learncard"><div class="zen">${esc(p.en)}</div>${pronHtml(p.fr)}
         <div class="row hearrow"><button class="primary" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button></div>${speedHtml()}<div id="sp"></div>${wordByWord(p.fr)}</section>
       <div class="row"><button class="grow" id="again">↻ Again later</button><button class="primary grow" id="ok">✓ Got it</button></div>
-      <p class="center small muted">${c} practised today, phrase ${(i % order.length) + 1} of ${order.length}</p>`, { back: '#/practice', tab: 'practice' });
+      <p class="center small muted">${c} practised today, phrase ${(i % order.length) + 1} of ${order.length}</p>
+      <div class="card"><b>${esc(task.name)}</b><div class="small muted">${esc(task.info)}</div>
+        ${task.model ? `<details style="margin-top:8px"><summary>Model answer</summary><p><button class="ghost" data-say="${esc(task.model.fr)}">🔊</button> <span lang="fr" class="tapfr">${esc(task.model.fr)}</span></p><p class="small muted">${esc(task.model.en)}</p></details>` : ''}
+      </div>`, { back: '#/practice', tab: 'practice' });
     const say = (t, r) => { stop(); speak(t, { rate: r }); };
     view.querySelectorAll('[data-say]').forEach(b => b.onclick = () => say(b.dataset.say, state.settings.rate));
     $('#hear').onclick = () => say(p.fr, state.settings.rate); $('#slow').onclick = () => say(p.fr, .6);
@@ -555,12 +556,12 @@ function screenWriting(taskId, promptId) {
   render('Writing', `
     <div class="tabs2">${tasks.map(t => `<button class="${t.id === task.id ? 'on' : ''}" data-task="${t.id}">${esc(t.short)}</button>`).join('')}</div>
     ${nextGuide(task.id) ? `<ul class="rows list" style="margin-bottom:14px"><li data-k="writing"><a class="zrow" href="#/write/${nextGuide(task.id).id}">${stopPic({ kind: 'write', id: nextGuide(task.id).id })}<span class="grow">New to this task? Write one step by step<span class="small muted sub">Six phrases, a plan, then one small part at a time</span></span></a></li></ul>` : ''}
-    <div class="card"><b>${esc(task.name)}</b> <span class="chip">${task.min}–${task.max} words</span>
-      <p style="margin:8px 0 0" lang="fr" class="tapfr">${esc(prompt.fr)}</p><p class="small muted" style="margin:4px 0 0">${esc(prompt.en)}</p>
+    <div class="card"><div class="taskhead">${pic(topicThumb(prompt.id))}<span class="grow"><b>${esc(task.name)}</b><span class="small muted sub">${task.min} to ${task.max} words</span></span></div>
+      <p style="margin:12px 0 0" lang="fr" class="tapfr">${esc(prompt.fr)}</p><p class="small muted" style="margin:4px 0 0">${esc(prompt.en)}</p>
       <label class="small muted" style="display:block;margin-top:10px">Choose another topic<select id="topic">${task.prompts.map((p, i) => `<option value="${p.id}" ${p === prompt ? 'selected' : ''}>${i + 1}. ${esc(p.en)}</option>`).join('')}</select></label></div>
     ${V2.planHtml(prompt.id)}
     <textarea id="txt" lang="fr" spellcheck="false" autocapitalize="sentences" placeholder="Écrivez ici…">${esc(draft)}</textarea>
-    <div class="counter" id="cnt"></div>
+    ${wordBar(task.min, task.max)}<div class="counter" id="cnt"></div>
     ${V2.writingHelpHtml(task.id)}
     ${V2.exampleHtml(prompt.id) ? `<details class="card" style="margin-top:10px"><summary>A good example</summary><p class="small muted">Write your own text first. You learn more that way.</p>${V2.exampleHtml(prompt.id)}</details>` : ''}
     <div class="card" style="margin-top:10px"><b>Self-check</b>${C.writing.checklist[task.id].map((c, i) => `<label class="check"><input type="checkbox" data-c="${i}"> <span>${esc(c)}</span></label>`).join('')}</div>
@@ -574,7 +575,7 @@ function screenWriting(taskId, promptId) {
   const upd = () => {
     const n = wc(ta.value);
     cnt.textContent = `${n} words · aim for ${task.min}–${task.max}` + (n && n < task.min ? ` · ${task.min - n} more needed` : n > task.max ? ` · ${n - task.max} too many` : '');
-    cnt.className = 'counter ' + (n < task.min ? 'low' : n > task.max ? 'high' : 'okc');
+    fillBar(n); cnt.className = 'counter ' + (n < task.min ? 'low' : n > task.max ? 'high' : 'okc');
     localStorage.setItem(draftKey, ta.value);
   };
   ta.oninput = upd; upd();
@@ -603,16 +604,16 @@ function screenPlacement() {
     if (i < items.length) return question(items[i]);
     if (i === items.length) return selfCheck();
   };
-  const intro = () => render('Placement test', `<div class="card"><h2>About 15 minutes</h2><p>${P.listening.length} listening and ${P.reading.length} reading questions, from easy to harder, then a few yes/no questions about writing and speaking.</p><p class="muted small">No explanations until the end. It's fine to guess. This only sets your starting point.</p><button class="primary wide" id="go">Start</button></div>`, { back: '#/today' });
+  const intro = () => render('Placement test', `<section class="lead"><h2>Find where to start</h2><p>About 15 minutes: ${P.listening.length} listening and ${P.reading.length} reading questions, from easy to harder, then a few yes/no questions about writing and speaking.</p><p>No explanations until the end. It's fine to guess. This only sets your starting point.</p><button class="primary wide startbtn" id="go">Start</button></section>`, { back: '#/today' });
   const question = it => {
     let picked = null, played = false;
     const draw = () => {
       render(`Placement · ${i + 1}/${items.length}`, `
         <div class="row" style="margin-bottom:6px"><span class="chip">${it.skill === 'listening' ? '🎧 Listening' : '📖 Reading'}</span></div>
-        ${it.skill === 'reading' ? `<div class="text">${esc(it.text)}</div>` : `<button class="primary wide" id="play">${played ? '🔁 Play again' : '▶ Play'}</button>`}
+        ${it.skill === 'reading' ? `<div class="text">${esc(it.text)}</div>` : `${airHtml(it, { mode: 'one', heard: played, label: played ? 'Play again' : 'Play' })}`}
         ${it.skill === 'listening' && !played ? `<p class="center muted">${AFTER}</p>` : `<div class="card" style="margin-top:10px"><b>${esc(it.q)}</b><div class="choices">${it.ch.map((c, k) => `<button class="choice ${k === picked ? 'sel' : ''}" data-ch="${k}">${'ABCD'[k]}. ${esc(c)}</button>`).join('')}</div>
         <button class="primary wide" id="nx" ${picked == null ? 'disabled' : ''}>Next ›</button></div>`}`, { back: '#/today' });
-      const pl = $('#play'); if (pl) pl.onclick = async () => { pl.textContent = '🔊 Playing…'; pl.disabled = true; const me = i; await playLines(it, 0, it.lines.length - 1, { rate: 0.9, real: true }); if (me === i && pl.isConnected) { played = true; draw(); } };
+      const pl = $('#play'); if (pl) pl.onclick = async () => { airOn(it, true); pl.disabled = true; const me = i; await playLines(it, 0, it.lines.length - 1, { rate: 0.9, real: true, onLine: k => { if (me === i) airLine(it, k, .9); } }); if (me === i && pl.isConnected) { played = true; draw(); } };
       view.querySelectorAll('[data-ch]').forEach(b => b.onclick = () => { picked = Number(b.dataset.ch); draw(); });
       const nx = $('#nx'); if (nx) nx.onclick = () => { stop(); res.push({ skill: it.skill, lvl: it.lvl, ok: picked === it.a }); step(); };
     };
@@ -811,6 +812,6 @@ async function boot() {
   initSync();
   fetch('data/credits.html').then(r => r.text()).then(t => { C.credits = t; if (location.hash === '#/credits') screenCredits(); }).catch(() => { });      // nobody waits for the licences
   // A new version starts by itself, but not while someone is in a test or a lesson, writes, records or reads a result: then at the next page.
-  if ('serviceWorker' in navigator) { const had = !!navigator.serviceWorker.controller; navigator.serviceWorker.register('sw.js').catch(() => {}); navigator.serviceWorker.addEventListener('controllerchange', () => { if (!had) return; const go = () => { if (!state.activeMock && !document.body.classList.contains('focus') && !document.querySelector('#view .fb, #view .fb-wait, #view .fb-bar:not([hidden]), #view [data-chk], #view .reclive, #view textarea:focus')) location.reload(); }; addEventListener('hashchange', () => setTimeout(go, 700)); go(); }); }
+  if ('serviceWorker' in navigator) { const had = !!navigator.serviceWorker.controller; navigator.serviceWorker.register('sw.js').catch(() => {}); navigator.serviceWorker.addEventListener('controllerchange', () => { if (!had) return; const go = () => { if (!state.activeMock && !document.body.classList.contains('focus') && !document.querySelector('#view .fb, #view .fb-wait, #view .fb-bar:not([hidden]), #view [data-chk], #view .reclive, #view .live, #view textarea:focus')) location.reload(); }; addEventListener('hashchange', () => setTimeout(go, 700)); go(); }); }
 }
 boot();

@@ -50,6 +50,7 @@ const PAGES = [
   ['Words by theme', 'vocabulary themes speaking task 3 opinion long talk words travel family work housing health food sport technology environment school shopping canada culture बोल्ने शब्द परीक्षा', '#/theme', '🃏', 'speaking'],
   ['Speaking phrases', 'exam useful sentences opinion', '#/speaking', '💬', 'speaking'],
   ['Writing', 'exam tcf task text correction लेख्ने परीक्षा', '#/writing', '✍️', 'writing'],
+  ['Learn new words', 'vocabulary words nclc 5 b1 sets of eight lists cards coverage शब्द', '#/sets', '🃏', 'words'],
   ['Write step by step', 'exam tcf writing task 1 2 3 guided plan phrases how to start message article two opinions documents example examiners लेख्ने परीक्षा', '#/write', '✍️', 'writing'],
   ['Short timed test', 'exam quick test 15 minutes परीक्षा', '#/quicktest', '🎯', 'mock'],
   ['Full mock test', 'exam tcf canada score nclc clb परीक्षा', '#/mock', '📝', 'mock'],
@@ -205,9 +206,10 @@ function box(only) {
 // Nine words with a picture, other ones every day. A tap opens the word.
 function wall() {
   if (!D) return ''; const seen = new Set(), day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
-  const L = zeroLessons().filter(l => l.kind !== 'letter').flatMap(l => l.items).filter(wordArt).map(i => ({ i, w: dictRow(sayText(i.fr).toLowerCase().replace(ART, '')) })).filter(x => x.w && !seen.has(x.w.fr) && seen.add(x.w.fr));
-  const n = Math.min(9, L.length - L.length % 3), seg = Math.floor(L.length / Math.max(1, n));      // one from each ninth of the course, so the nine are different things
-  return n ? `<section class="group"><h3>Nine words for today</h3><div class="wgrid" lang="fr">${Array.from({ length: n }, (_, k) => L[k * seg + (day + k * 3) % seg]).map(x => `<a href="#/word/${encodeURIComponent(x.w.fr)}">${wordThumb(x.i)}<span class="w">${esc(x.w.fr)}</span></a>`).join('')}</div></section>` : '';
+  const L = zeroLessons().filter(l => l.kind !== 'letter').flatMap(l => l.items).filter(i => wordArt(i) && wordArt(i)[0] !== 'num').map(i => ({ i, w: dictRow(sayText(i.fr).toLowerCase().replace(ART, '')) })).filter(x => x.w && !seen.has(x.w.fr) && seen.add(x.w.fr));
+  const n = Math.min(9, L.length - L.length % 3), seg = Math.floor(L.length / Math.max(1, n));      // one from each ninth of the course, and never the same picture twice
+  const used = new Set(), nine = Array.from({ length: n }, (_, k) => { const S = Array.from({ length: seg }, (_, j) => L[k * seg + (day + k * 3 + j) % seg]), x = S.find(y => !used.has(wordArt(y.i)[0])) || S[0]; used.add(wordArt(x.i)[0]); return x; });
+  return n ? `<section class="group"><h3>Nine words for today</h3><div class="wgrid" lang="fr">${nine.map(x => `<a href="#/word/${encodeURIComponent(x.w.fr)}">${wordThumb(x.i)}<span class="w">${esc(x.w.fr)}</span></a>`).join('')}</div></section>` : '';
 }
 function empty(only) {
   const r = recent(); const chip = t => `<button data-try="${esc(t)}"${isNe(t) ? ' lang="ne"' : ''}>${esc(t)}</button>`;

@@ -38,7 +38,7 @@ export function coverage() {
   for (const l of have) n += X.n[l] || 0; return Math.floor(n / X.total * 100);
 }
 
-const bar = p => `<div class="cover"><div class="cbarline" role="img" aria-label="${p} of 100 words"><i style="width:${p}%"></i><b style="left:95%"></b></div><p><b>${p} of 100</b> words in the practice exams are words you have learned. With about 95 you can follow a text without a dictionary.</p></div>`;
+const bar = p => `<div class="wcover"><div class="cbarline" role="img" aria-label="${p} of 100 words"><i style="width:${p}%"></i><b style="left:95%"></b></div><p><b>${p} of 100</b> words in the practice exams are words you have learned. With about 95 you can follow a text without a dictionary.</p></div>`;
 function screenLists() {
   const nx = nextSet(), p = coverage(), row = x => { const S = setsOf(x.id), d = S.filter((L, i) => setDone(x.id, i + 1, L)).length; if (!S.length) return ''; return `<li><a class="zrow" href="#/sets/${x.id}">${art(...face(x.id), mark(d === S.length))}<span class="grow">${esc(x.name)}<span class="small muted sub">${d ? `${d} of ${S.length} sets done` : esc(x.can || `${wordsOf(x.id).length} words`)}</span></span></a></li>`; };
   render('Learn new words', `<section class="lead"><h2>Eight words at a time</h2><p>First you hear and see each word. Then short questions, then the word in a sentence. About five minutes for one set.</p></section>${p === null ? '' : bar(p)}

@@ -1,7 +1,7 @@
 // The search button: finds pages, lessons and words from one box, and the dictionary (French, English, Nepali).
 // #/search = everything, #/dictionary = words only, #/word/<french> = one word. Works offline.
 // The word list (data/v2/dict.json, made by tools/build_dict.py) is loaded the first time it is needed, so the app still opens fast.
-import { pageThumb, stopThumb } from './art.js';
+import { pageThumb, stopThumb, wordArt, wordThumb } from './art.js';
 import { state, save, today } from './store.js';
 import { C } from './content.js';
 import { speak, stop } from './speech.js';
@@ -206,12 +206,20 @@ function box(only) {
   if (wanted || (!typed && matchMedia('(pointer:fine)').matches)) inp.focus({ preventScroll: true });
   loadDict().then(draw).catch(() => { if (out.isConnected) out.innerHTML = '<div class="note">The dictionary could not be opened. Connect to the internet once and try again.</div>'; });
 }
+// Nine words with a picture, other ones every day. A tap opens the word.
+function wall() {
+  if (!D) return ''; const seen = new Set(), day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
+  const L = zeroLessons().filter(l => l.kind !== 'letter').flatMap(l => l.items).filter(i => wordArt(i) && wordArt(i)[0] !== 'num').map(i => ({ i, w: dictRow(sayText(i.fr).toLowerCase().replace(ART, '')) })).filter(x => x.w && !seen.has(x.w.fr) && seen.add(x.w.fr));
+  const n = Math.min(9, L.length - L.length % 3), seg = Math.floor(L.length / Math.max(1, n));      // one from each ninth of the course, and never the same picture twice
+  const used = new Set(), nine = Array.from({ length: n }, (_, k) => { const S = Array.from({ length: seg }, (_, j) => L[k * seg + (day + k * 3 + j) % seg]), x = S.find(y => !used.has(wordArt(y.i)[0])) || S[0]; used.add(wordArt(x.i)[0]); return x; });
+  return n ? `<section class="group"><h3>Nine words for today</h3><div class="wgrid" lang="fr">${nine.map(x => `<a href="#/word/${encodeURIComponent(x.w.fr)}">${wordThumb(x.i)}<span class="w">${esc(x.w.fr)}</span></a>`).join('')}</div></section>` : '';
+}
 function empty(only) {
   const r = recent(); const chip = t => `<button data-try="${esc(t)}"${isNe(t) ? ' lang="ne"' : ''}>${esc(t)}</button>`;
   return `${r.length ? `<section class="group"><h3>Last searches</h3><div class="chips">${r.map(chip).join('')}</div><button class="ghost small" id="clr">Clear the list</button></section>` : ''}
     <section class="group"><h3>Try one</h3><div class="chips">${(only ? ['bonjour', 'water', 'पानी', 'pani', 'dépanneur'] : ['bonjour', 'water', 'पानी', 'numbers', 'grammar', 'settings']).map(chip).join('')}</div></section>
     <p class="muted">Type in French, English or Nepali. You can leave out the accents, and you can write Nepali with English letters.</p>
-    ${only ? '' : `<section class="group"><h3>Go to</h3><ul class="rows list">${appItems().filter(x => ['#/dictionary', '#/zero', '#/grammar', '#/mock', '#/progress'].includes(x.href)).map(appRow).join('')}</ul></section>`}`;
+    ${only ? wall() : `<section class="group"><h3>Go to</h3><ul class="rows list">${appItems().filter(x => ['#/dictionary', '#/zero', '#/grammar', '#/mock', '#/progress'].includes(x.href)).map(appRow).join('')}</ul></section>`}`;
 }
 
 // ---------- One word ----------
