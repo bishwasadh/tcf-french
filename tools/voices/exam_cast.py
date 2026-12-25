@@ -1,0 +1,25 @@
+"""Who says each line of the exam listening (practice, mock tests, starting test): the woman (w) or the man (m).
+Two people in one conversation always get two different voices. Writes tools/voices/exam-lines.json, which exam_clips.py reads.
+Run again after a listening text changes: lines that stay the same keep their clip."""
+import glob, hashlib, json, os, re
+R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+FIRST_MAN = """L1-022 L1-028 L1-033 L2-019 L2-014 L3-009 L3-023 L4-009 L5-009 L5-017 L6-009 L7-017 M1-L-010 M1-L-011 M2-L-005 M2-L-009 M3-L-013 M4-L-005 M4-L-013 P-L-005
+M1-L-012 M1-L-030 M1-L-036 M3-L-036 L1-001 L1-002 L1-007 L1-013 L1-014 L1-017 L1-029 L2-020 M1-L-005 M1-L-021 M2-L-013 P-L-001""".split()   # the first speaker is a man (names, il / elle, or "he" in the explanation)
+FIRST_WOMAN = "L7-009 L1-009 L1-011 L1-023 L1-037 L6-022 M1-L-018 P-L-007".split()
+def items():
+    for f in sorted(glob.glob(os.path.join(R, 'data/listening-*.json'))) + sorted(glob.glob(os.path.join(R, 'data/mock-*.json'))) + [os.path.join(R, 'data/placement.json')]:
+        d = json.load(open(f, encoding='utf-8')); yield from d.get('items') or d['listening']
+def first(x):
+    if x['id'] in FIRST_MAN: return 'm'
+    if x['id'] in FIRST_WOMAN: return 'w'
+    if x['lines'][0][0] == 'A' and (re.search(r'\bB\b.*-(t-)?il\b', x['q']) or re.search(r'\b(he|his|him)\b', ' '.join(x['why']), re.I)): return 'w'   # B is a man
+    return 'wm'[int(hashlib.md5(x['id'].encode()).hexdigest(), 16) % 2]
+def cast(x):
+    a = first(x); b = 'm' if a == 'w' else 'w'; one = x['lines'][0][0]
+    return [a if sp == one else b for sp, _ in x['lines']]
+key = lambda v, t: hashlib.md5((v + '|' + t).encode()).hexdigest()[:12]
+if __name__ == '__main__':
+    L = {}
+    for x in items():
+        for v, (_, t) in zip(cast(x), x['lines']): L[key(v, t)] = [v, t]
+    json.dump(L, open(os.path.join(R, 'tools/voices/exam-lines.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0); print(len(L), 'lines', sum(v == 'w' for v, _ in L.values()), 'woman')
