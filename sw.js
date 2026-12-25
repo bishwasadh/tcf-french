@@ -1,6 +1,6 @@
 // Offline support. The saved copy is used first, so the app opens at once, also with a weak signal or none.
 // New files arrive ONLY when CACHE changes: raise it here and VERSION in js/app.js together (tools/check.py compares them).
-const CACHE = 'tcf-french-v5.39.0';
+const CACHE = 'tcf-french-v5.40.0';
 // Voice clips stay saved when the app updates. A changed clip gets a new file name.
 const VOICE = 'tcf-voice';
 // The speech checker (59 MB) has its own box too. js/hear-worker.js fills it, only when the learner asks for it.
@@ -14,7 +14,7 @@ async function voiceFile(e) {
   return new Response(b.slice(a, z + 1), { status: 206, headers: { 'Content-Type': 'audio/mpeg', 'Content-Length': String(z - a + 1), 'Content-Range': `bytes ${a}-${z}/${b.byteLength}`, 'Accept-Ranges': 'bytes' } });
 }
 const CORE = ['./', 'index.html', 'styles.css', 'look.css', 'charts.css', 'search.css', 'mock.css', 'feedback.css', 'manifest.webmanifest', 'firebase-config.js',
-  'js/app.js', 'js/art-talk.js', 'js/cast.js', 'js/onair.js', 'js/host.js', 'js/papers.js', 'js/store.js', 'js/content.js', 'js/speech.js', 'js/scoring.js', 'js/ui.js', 'js/art.js', 'js/social.js', 'js/motion.js', 'js/road.js', 'js/ding.js', 'js/wave.js', 'js/owl.js', 'js/tap.js', 'js/v2.js', 'js/drills.js', 'js/recorder.js', 'js/help.js', 'js/path.js', 'js/zero.js', 'js/middle.js', 'js/hours.js', 'js/stories.js', 'js/talks.js', 'js/exam.js', 'js/ladder.js', 'js/themes.js', 'js/icons.js', 'js/say.js', 'js/learn.js', 'js/build.js', 'js/scenes.js', 'js/ear.js', 'js/feed.js', 'js/practice.js', 'js/recbox.js', 'js/search.js', 'js/charts.js', 'js/tricky.js', 'js/grammar.js', 'js/mock.js', 'js/ask.js', 'js/feedback.js', 'js/marking.js', 'js/sounds-like.js', 'js/hear.js', 'js/hear-worker.js', 'js/long.js', 'js/write.js', 'js/about.js', 'js/opinion.js', 'js/aloud.js', 'js/recordings.js', 'js/art-more.js', 'js/sets.js',
+  'js/app.js', 'js/art-talk.js', 'js/cast.js', 'js/onair.js', 'js/host.js', 'js/papers.js', 'js/store.js', 'js/content.js', 'js/speech.js', 'js/scoring.js', 'js/ui.js', 'js/art.js', 'js/social.js', 'js/motion.js', 'js/road.js', 'js/ding.js', 'js/wave.js', 'js/owl.js', 'js/tap.js', 'js/v2.js', 'js/drills.js', 'js/recorder.js', 'js/help.js', 'js/path.js', 'js/zero.js', 'js/middle.js', 'js/hours.js', 'js/stories.js', 'js/talks.js', 'js/exam.js', 'js/ladder.js', 'js/themes.js', 'js/icons.js', 'js/say.js', 'js/learn.js', 'js/build.js', 'js/scenes.js', 'js/ear.js', 'js/feed.js', 'js/practice.js', 'js/recbox.js', 'js/search.js', 'js/charts.js', 'js/tricky.js', 'js/grammar.js', 'js/mock.js', 'js/ask.js', 'js/feedback.js', 'js/marking.js', 'js/sounds-like.js', 'js/hear.js', 'js/hear-worker.js', 'js/long.js', 'js/write.js', 'js/about.js', 'js/opinion.js', 'js/aloud.js', 'js/recordings.js', 'js/art-more.js', 'js/sets.js', 'js/asked.js',
   'fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2', 'fonts/atkinson-hyperlegible-next-latin-ext-wght-normal.woff2',
   'fonts/figtree-latin-wght-normal.woff2', 'fonts/figtree-latin-ext-wght-normal.woff2',
   'vendor/ts-fsrs.js', 'vendor/firebase.js', 'vendor/ort.wasm.bundle.min.mjs', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',

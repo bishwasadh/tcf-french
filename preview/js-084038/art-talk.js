@@ -21,6 +21,7 @@ export const forTalk = ({ K, p, c, e, r, l, at, T, O, who }) => ({
   frame: () => r(K.gold, -45, -36, 90, 72, 3) + r(K.woodd, -38, -29, 76, 58) + r('#1d5f86', -35, -26, 70, 52) + c(K.yel, 17, -11, 9) + p(K.leafd, 'M-35 26V8q18-18 34-2t36-6v26z') + l(K.white, 2.5, 'M-28-16q9-7 16 0t15-2M-22-5q8-6 14 0'),
   board: () => r(K.woodd, -46, -36, 92, 64, 4) + r(K.leafd, -40, -30, 80, 52, 2) + T(K.white, 0, 5, 27, 'a é i', 600) + r(K.wood, -46, 26, 92, 7, 2) + r(K.white, 14, 23, 16, 4, 1),
   tray: () => r(K.ink, -44, -30, 88, 62, 9) + r('#3a4a52', -38, -24, 42, 50, 6) + r('#3a4a52', 9, -24, 29, 23, 5) + r('#3a4a52', 9, 4, 29, 22, 5) + e(K.gold, -17, -5, 15, 10) + e(K.red, -17, 13, 15, 8) + c(K.leaf, 18, -13, 6) + c(K.leaf, 28, -11, 6) + c('#f28a2e', 18, 15, 5) + c('#f28a2e', 29, 15, 5),
+  shovel: () => at(0, 0, 1, r(K.woodd, -4, -46, 8, 58, 3) + r(K.woodd, -13, -48, 26, 8, 4) + p(K.red, 'M-20 8h40v24q0 12-20 14-20-2-20-14z') + p(K.white, 'M-17 34q17-14 34-2l-2 6q-7 7-15 8-14-1-17-12z'), 28) + c(K.white, -30, 32, 6) + c(K.white, -20, 41, 5),
   weights: () => r(K.grey, -40, -4, 80, 8, 3) + r(K.navy, -36, -24, 12, 48, 5) + r(K.navy, 24, -24, 12, 48, 5) + r(K.red, -46, -16, 10, 32, 4) + r(K.red, 36, -16, 10, 32, 4),
   rackets: () => [-20, 20].map(x => at(x, 0, 1, e(K.wood, 0, -8, 17, 32) + e(K.cream, 0, -8, 12, 27) + l(K.wood, 2, 'M-11-18h22M-12-6h24M-10 6h20M-4-32v48M4-32v48') + l(K.wood, 6, 'M0 24v20'), x / 2.4)).join(''),
   jam3: () => at(-20, -18, .56, O.car()) + at(20, 2, .56, O.bus()) + at(-20, 24, .56, O.car()),
@@ -118,6 +119,7 @@ greentree blue|protéger la nature
 nose teal|respirer
 recycle leaf|réutiliser|de seconde main
 tap sand|un geste simple
+tap blue|une fuite|une fuite d'eau
 jam3 sand|les embouteillages|un bouchon
 hot navy|le changement climatique|la chaleur|étouffant
 books sun|une matière
@@ -151,14 +153,14 @@ broken teal|un défaut|brisé
 bill sun|les frais|une facture|un reçu|la facture d'électricité
 cal red|un jour férié
 party sun|fêter
-lights navy|une tradition
+tree leaf|une tradition
 plane sun|changer d'air
 tent leaf|en plein air
 women leaf|passer du temps avec
 guitar sun|un bon moment
-leaf sand|une province
-langs sun|parler plusieurs langues
-flag blue|les deux langues officielles
+map sand|une province
+talk sun|parler plusieurs langues
+langs blue|les deux langues officielles
 kids leaf|la diversité
 cold teal|le froid
 mountain sun|un défi|grimper
@@ -167,7 +169,6 @@ mask pink|un spectacle
 palette teal|un artiste
 ticketbox teal|le prix d'entrée|un billet
 dunno leaf|difficile à suivre|hésiter|douter
-drop sand|une fuite|une fuite d'eau
 tools sun|un outil|réparer
 worker sand|un atelier
 bill teal|une amende
@@ -195,7 +196,7 @@ mail teal|le destinataire|envoyer|par la poste
 parcel leaf|une boîte
 houses teal|déménager
 truck sun|le camion|un camion
-broom blue|le déneigement
+shovel blue|le déneigement|déneiger
 ring pink|se marier
 sun sand|tôt|le matin
 door teal|un invité
@@ -217,7 +218,6 @@ driver teal|un chauffeur
 gift blue|l'anniversaire
 cal leaf|prendre rendez-vous|quel jour
 timer red|la date limite
-mug red|le comptoir|un comptoir
 cat sand|les animaux
 passport sun|une pièce d'identité
 list sand|un bail
@@ -225,9 +225,8 @@ wallet teal|un portefeuille
 stamp sun|un timbre
 lift blue|un ascenseur
 window blue|la vue
-lamp navy|sombre
 sun red|lumineux
-moon navy|hier soir
+moon navy|hier soir|sombre
 money sun|rembourser
 coins teal|un remboursement
 desk teal|un poste
@@ -241,4 +240,28 @@ glass sun|boire
 station sun|le quai
 train teal|la voie
 stopw sun|une course|rapide
-chair sun|la salle d'attente|de la place`;
+chair sun|la salle d'attente|de la place
+cat teal|un animal
+heart pink|s'occuper de|rapprocher
+sun pink|se lever tôt|le temps libre
+bed blue|se coucher tard
+cal teal|la journée
+tired teal|être fatigué
+no pink|interdire
+warn sand|une urgence
+p7 sun|tout seul
+eraser teal|une erreur
+again leaf|pratiquer|remplacer
+bus teal|les transports en commun
+pie teal|partager
+broom teal|le ménage
+books teal|les études
+money pink|gagner de l'argent
+help leaf|le bénévolat
+sofa blue|se reposer
+mail sand|donner des nouvelles
+two sun|en personne
+p4 sun|être heureux
+heart leaf|le bonheur
+headache leaf|s'inquiéter
+printer sun|une machine`;
