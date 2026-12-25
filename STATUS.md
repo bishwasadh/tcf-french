@@ -2,13 +2,20 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.89.0 (2026-12-25): progress syncs by itself
+## v5.90.0 (2026-12-25): progress syncs by itself
 - The owner: "I don't have to press sync every time." Signed in, the app now syncs without a button: a moment after a change (at most every 15 seconds while you work), when you leave the app, when you come back to it, when the internet is back, and every five minutes while it is open. "Sync now" is still there.
 - **A device with old progress can't write over newer progress any more.** Until now a change was sent without looking at what the account had. Now every sync reads the account first, joins both, and writes only when the account lacks something. Progress in the account that can't be read is never written over.
 - What comes from another device goes into the app only on a main page, never into an open lesson, a test or a text. The voice and the look chosen on the other device come with it.
 - The Profile page says it plainly: signed out means that the progress is only on this device, and that it takes one sign-in on each device.
 - Repaired: since 5.87.0 the big letters on the alphabet page were small, and lines that should stay under the header did not, because a height and the font of the titles had the same name in the styles. `course.mjs` finds this kind of clash now.
 - Test `sync.mjs`: made-up devices with a made-up account, one old, one offline, one in the middle of a lesson, a server that is down, an account that can't be read. The real account was not touched.
+
+## v5.89.0 (2026-12-25): own voices for the story, talks and long recordings
+- Our own clips now play in 493 of 500 listening questions (463 before), 47 of the 50 conversations and texts of the everyday lessons, 10 of 12 story chapters, 19 of 24 talks and 14 of 20 long recordings. What is left has a line that did not pass the check; it stays with the device voice as a whole, so a voice never changes in the middle.
+- About 200 more words and sentences of the everyday lessons, woman and man.
+- New check `tools/voices/sounds_check.py`: writes down the single sounds of every clip and shows where three or more in a row are missing or different. 27 single words were unclear or began with an extra sound; they are out (`exam-refuse.txt`) and are made again.
+- `exam_clips.py`: the recogniser's short forms (M., Dr, cm, km) count as right; the man hears a slowed copy of himself first, so he speaks calmly (from `calm.py`); "algorithme" and "Groulx" are written so that they are not read as English.
+- "Mock test 5", the exam word cards, themes, "Give your opinion" and the 960 words still use the device voice.
 
 ## v5.88.0 (2026-12-25): the steps of the course look right again
 - 5.87.0 was live for about four minutes with a broken layout on every step of the course: the page and the new line had the same class name. Repaired, and `course.mjs` now looks for a page class that has a layout of its own.
