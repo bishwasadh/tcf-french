@@ -1,15 +1,15 @@
-// What the learner already knows. Feed, sentence building, scenes, listening lessons and the daily minute all draw from here,
-// so nothing shows up before it was taught.
+// What the learner already knows. The road, the daily plan, the Feed and the practice rounds use this to suggest things that fit.
+// It never closes anything: every lesson can be opened at any time (owner, 2026-12-25). tools/tests/fast/open.mjs guards that.
 import { state, today } from './store.js';
 import { C } from './content.js';
 import { zeroLessons, fromZero } from './path.js';
 
 export const lessonDone = id => !fromZero() || !!state.zero[id];
 export const wordLessons = () => zeroLessons().filter(l => l.kind !== 'letter');
-export const openBlocks = () => (C.v2.blocks?.blocks || []).filter(b => lessonDone(b.after));
-export const openScenes = () => (C.v2.scenes?.scenes || []).filter(s => lessonDone(s.after));
-export const nextBlock = () => openBlocks().find(b => !state.build[b.id]);
-export const nextScene = () => openScenes().find(s => !state.scenes[s.id]);
+export const taughtBlocks = () => (C.v2.blocks?.blocks || []).filter(b => lessonDone(b.after));
+export const taughtScenes = () => (C.v2.scenes?.scenes || []).filter(s => lessonDone(s.after));
+export const nextBlock = () => taughtBlocks().find(b => !state.build[b.id]);
+export const nextScene = () => taughtScenes().find(s => !state.scenes[s.id]);
 export const nextEar = () => wordLessons().filter(l => lessonDone(l.id)).find(l => !state.ear[l.id]);
 export const put = (tpl, x) => tpl.replace('{}', x);
 
@@ -45,7 +45,13 @@ export function knownItems() {
   const add = it => { const key = it.fr.toLowerCase().replace(/[\s?!.…]+$/, ''); if (seen.has(key)) return; seen.add(key); out.push({ ...it, n: it.fr.replace(/\(.*?\)/g, '').replace(/\s*[?!.…]+/g, ' ').trim().split(/\s+/).length }); };
   wordLessons().filter(l => lessonDone(l.id)).forEach(l => l.items.forEach(it => add({ ...it, lesson: l.id })));
   (C.v2.middle?.lessons || []).filter(l => state.zero[l.id]).forEach(l => l.items.forEach(it => add({ ...it, lesson: l.id })));
-  openBlocks().filter(b => !fromZero() || state.build[b.id]).forEach(b => b.f.forEach(f => b.p.forEach(p => add({ fr: put(f[0], p[0]), en: put(f[1], p[1]), ask: f[1], piece: p[1], pieces: b.p.map(x => x[1]) }))));
-  openScenes().filter(s => !fromZero() || state.scenes[s.id]).forEach(s => s.lines.forEach(l => add({ fr: l.fr, en: l.en, pron: l.pron })));
+  (C.v2.blocks?.blocks || []).filter(b => !fromZero() || state.build[b.id]).forEach(b => b.f.forEach(f => b.p.forEach(p => add({ fr: put(f[0], p[0]), en: put(f[1], p[1]), ask: f[1], piece: p[1], pieces: b.p.map(x => x[1]) }))));
+  (C.v2.scenes?.scenes || []).filter(s => !fromZero() || state.scenes[s.id]).forEach(s => s.lines.forEach(l => add({ fr: l.fr, en: l.en, pron: l.pron })));
   return out;
+}
+// For the practice rounds: before the first lessons there is too little to ask about, so they use the words of the first three.
+export function practiceItems(fits = () => true) {
+  const known = knownItems().filter(fits); if (known.length >= 8) return known;
+  const have = new Set(known.map(x => x.fr));
+  return [...known, ...wordLessons().slice(0, 3).flatMap(l => l.items.map(it => ({ ...it, lesson: l.id, n: it.fr.trim().split(/\s+/).length }))).filter(it => !have.has(it.fr) && fits(it))];
 }
