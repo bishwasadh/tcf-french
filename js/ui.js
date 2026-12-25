@@ -30,7 +30,7 @@ export function render(title, html, { back = null, tab = null } = {}) {
   const up = back && ROOTS[back] ? root || (EXAM.test(now) ? '#/tests' : back) : back, to = back && (ROOTS[from] || from.startsWith('#/unit/')) ? from : up;
   b.onclick = () => { location.hash = to; };
   document.body.classList.toggle('focus', focus); document.body.classList.toggle('sub', !!back); document.body.dataset.page = main ? now.slice(2) : back ? '' : tab || '';
-  const cb = $('#course'), steps0 = cb ? courseBar(now) : ''; if (cb) { if (cb.innerHTML !== steps0) cb.innerHTML = steps0; cb.hidden = !steps0; } document.body.classList.toggle('course', !!steps0);
+  const cb = $('#course'), steps0 = cb ? courseBar(now) : ''; if (cb) { if (cb.innerHTML !== steps0) cb.innerHTML = steps0; cb.hidden = !steps0; } document.body.classList.toggle('onstep', !!steps0);
   const subs = $('#subs'); if (subs) subs.hidden = !(main && ROOTS[now] === 'today');
   const pic = back && !focus && /^\s*<section class="lead">/.test(html) && pageCover(now); $('#view').innerHTML = pic ? `<div class="unitcover list">${pic}</div>${html}` : html;
   const zb = $('#view .zbar'), steps = +zb?.getAttribute('aria-valuemax'); if (steps > 1 && steps < 25) zb.style.setProperty('--n', steps);      // the bar on top has one piece for each step

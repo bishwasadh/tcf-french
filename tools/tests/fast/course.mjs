@@ -30,4 +30,8 @@ const local = { 'tcf-french-hello': '1' }, keep = s => JSON.stringify("zero roun
   await p.go('#/today'); ok($('#course').hidden, 'no line on the path itself'); await p.go('#/listening'); ok($('#course').hidden, 'none on other pages'); p.close();
   const q = await boot({ st: state(41, { path: 'some' }), local }); await q.go('#/zero/z05'); ok(q.$('#course').hidden, 'none after the course'); ok(!q.errs.length, 'no errors', q.errs[0]); q.close();
 }
+{ // 4. The page itself must never carry a class that has a layout of its own (5.87.0: body and the new line were both called "course", and the whole page fell apart)
+  const fs = await import('node:fs'), { ROOT } = await import('./kit.mjs'), css = ['styles.css', 'look.css', 'mock.css', 'charts.css', 'feedback.css', 'search.css'].map(f => fs.readFileSync(ROOT + '/' + f, 'utf8')).join('\n'), js = fs.readdirSync(ROOT + '/js').map(f => fs.readFileSync(ROOT + '/js/' + f, 'utf8')).join('\n');
+  const names = [...new Set([...js.matchAll(/body\.classList\.(?:toggle|add)\('([\w-]+)'/g)].map(m => m[1]))], own = names.filter(n => n !== 'sub' && new RegExp(`(^|[},\\s])\\.${n}(?=[{,\\s:.])[^{}]*\\{[^}]*(display|position|height|grid|flex)`, 'm').test(css.replace(/body(:not\([^)]*\))?\.[\w-]+/g, 'body')));
+  ok(names.length > 3 && !own.length, `the ${names.length} classes of the page have no layout of their own (.sub is only display:block, like the page)`, own); }
 console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(0);

@@ -1,5 +1,5 @@
 {
-"v": "5.87.0",
+"v": "5.88.0",
 "f": {
 "charts.css": "95f01ebe8706",
 "data/credits.html": "ea8422b45634",
@@ -90,7 +90,7 @@
 "index.html": "fbb108f805eb",
 "js/about.js": "eccab87eecb7",
 "js/aloud.js": "3d3a1532b0b2",
-"js/app.js": "416c61fe5b59",
+"js/app.js": "110d81819236",
 "js/art-cards.js": "7668bd4279e5",
 "js/art-more.js": "145253117731",
 "js/art-talk.js": "7b677a9e9b05",
@@ -161,7 +161,7 @@
 "js/tricky.js": "52076c2d78b7",
 "js/typical.js": "930c7897e058",
 "js/typing.js": "d2bcc5e0dd29",
-"js/ui.js": "b64fe531c3f2",
+"js/ui.js": "a76e3145ef57",
 "js/v2.js": "006be9b498b8",
 "js/verbforms.js": "c635aa969e75",
 "js/verbs.js": "9b5cbfce5932",
@@ -169,7 +169,7 @@
 "js/write.js": "1b0bad4045c6",
 "js/writeback.js": "117a7f43e024",
 "js/zero.js": "94864f4a0304",
-"look.css": "342b1dff4f70",
+"look.css": "89e87d2d2eab",
 "manifest.webmanifest": "f47c765c3b3e",
 "mock.css": "3f5ca9638978",
 "search.css": "7050ea2501dc",

@@ -2,6 +2,9 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.88.0 (2026-12-25): the steps of the course look right again
+- 5.87.0 was live for about four minutes with a broken layout on every step of the course: the page and the new line had the same class name. Repaired, and `course.mjs` now looks for a page class that has a layout of its own.
+
 ## v5.87.0 (2026-12-25): forward and back on every step of the course
 - The owner was stuck on the alphabet (step 6 of the first part): the page counted only the game "Find it", nothing said so, and there was no button to go on.
 - **Every step of the course now has a line under the header: "Step back", "Step 6 of 11", "Next step"**, from its first second, finished or not. Nothing is locked. A step you go past stays open and is not counted as done; the path then suggests the one after it, and going back makes it suggest the earlier one again (`state.skips`, also in backups and sync).
