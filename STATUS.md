@@ -2,6 +2,10 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.49.0 (2026-12-25): one sound repaired
+- The man's long "i" (lesson 1) could be heard as u, so it is out. The real person says it until a clearer one is made.
+- `tools/check.py` now also checks that every clip in `voices.json` is there.
+
 ## v5.48.0 (2026-12-25): "tu" or "vous" in speaking task 2
 - **The app said "always say vous". That is wrong when the examiner plays a friend.** Now every one of the 24 talks says which one to use before it starts, the exam round asks the learner to decide it first, and the last page says if they mixed the two ("You said tu in ... To the owner of the apartment, say vous."). `manner`, `saysTu`, `saysVous` in js/asked.js; the Québec question word in "C'est-tu loin ?" does not count as *tu*. Seven talks are with somebody who says *tu* (r04, r12, r13, r14, r20, r22, r23); `talks.mjs` checks that nobody in a talk mixes them.
 - The same advice is corrected in the phrases for task 2, on the first page of the timed task, in the list after a mock test and on the page "The exam in plain words".
@@ -263,7 +267,7 @@ Small repairs after looking at 5.19.0 in the live app.
 ## v5.20.0 (2026-12-25): longer single sounds
 - Lesson 1 (a, é, i, an, on, in) and the ear practice for letters now play sounds that were spoken long, 0.5 to 1.6 seconds, by the woman or the man. Before they were about 0.2 to 0.4 s. Keys `~~é` in `data/v2/voices.json`; `speakSound(t, rate, held)` in `js/speech.js`. The alphabet still uses real people.
 - Made with `tools/voices/held.py` (never stretched), chosen with `check.py`, resonances, pitch and noise; put in the app by `pick_held.py`. 15 sounds for the man, 12 for the woman. No good long take yet for: o and eu (both), ou (both), u (man), i, an, on (woman). They keep the short clip.
-- "tu" has a clip in both voices, "nain" in the man's. Three word clips that held the wrong word are gone (peu, parlez, loup in one voice); the other person says them.
+- "tu" has a clip in both voices, "nain" in the man's. Three word clips that held the wrong word are gone (parlez and loup: the other person says them; peu has no clip now, so the phone's voice says it until a new one is made).
 - Slower takes of the lesson sentences (the man speaks too fast) are being made: `tools/voices/calm.py`, branch `calm-takes`.
 - No French person has listened to these clips yet.
 

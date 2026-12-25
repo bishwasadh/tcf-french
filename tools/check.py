@@ -66,6 +66,10 @@ for sec in ['listening', 'reading']:
     its = [it for f in man[sec] for it in load(f)['items']]; s = by_length(its, lambda it: 100 / len(its))
     if max(s) > 33: problems.append(f'{sec} practice: answers can be guessed by length: {[round(x) for x in s]} %')
 
+# The woman's and the man's clips: a listed clip without its file is silent in the app.
+for who, x in load('data/v2/voices.json').items():
+    if who in 'wm': problems += [f'voices.json: no file for {who} {k}' for k, n in x['files'].items() if not os.path.exists(os.path.join(ROOT, x['dir'], n))]
+
 # The app opens from its saved copy: both version numbers must change together, and every file the page asks for must be saved.
 import re
 def text(p): return open(os.path.join(ROOT, p), encoding='utf-8').read()
