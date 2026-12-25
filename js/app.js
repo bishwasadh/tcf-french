@@ -9,6 +9,7 @@ import { initTap, playWord, wordExtras, wireExtras, recordingCredit, myWordList 
 import * as V2 from './v2.js';
 import * as DR from './drills.js';
 import * as Z from './zero.js';
+import { screenStories, chapters, chaptersDone, chapterDue, chapterToday } from './stories.js';
 import { screenMiddleList, nextMiddle, middleLessons, middleDone, middleToday } from './middle.js';
 import { screenBuild } from './build.js';
 import { screenScene } from './scenes.js';
@@ -28,7 +29,7 @@ import { turnPage } from './motion.js';
 import { stage, fromZero, zeroLessons, zeroDone, nextZero, a1Done, NEED, practicePool } from './path.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.11.0';
+const VERSION = '5.12.0';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -59,7 +60,7 @@ function planFor(day = today()) {
     if (st === 0 && (e || c.ear)) add('ear', '🎧', 'Listen without looking', 6, e ? '#/ear/' + e.id : '#/ear', null, '', (c.ear || 0) > 0);
   };
   // After the beginner course: one everyday lesson a day (middle.js) until all of them are done.
-  const mid = () => { const m = nextMiddle(); if (fromZero() && (m || middleToday())) add('middle', '🏙️', m && !middleToday() ? 'Lesson: ' + m.title : 'Everyday lesson', 15, m && !middleToday() ? '#/middle/' + m.id : '#/middle', null, '', middleToday()); };
+  const mid = () => { const m = nextMiddle(); if (fromZero() && (m || middleToday())) add('middle', '🏙️', m && !middleToday() ? 'Lesson: ' + m.title : 'Everyday lesson', 15, m && !middleToday() ? '#/middle/' + m.id : '#/middle', null, '', middleToday()); const s = fromZero() && !chapterToday() && chapterDue(); if (s || (fromZero() && chapterToday())) add('story', '📕', s ? 'Story: ' + s.title : 'Story', 8, s ? '#/story/' + s.id : '#/story', null, '', chapterToday()); };
   if (st < 2) {
     // Beginner steps (see path.js). Same plan every day, no tests, no catch-up pressure.
     if (st === 0) {
@@ -139,7 +140,7 @@ function screenToday() {
   }
   screenHome({ plan, firstTime: st === 0 && !zeroDone(), onKnow: () => { if (!confirm('Skip the beginner course and open the full TCF plan? You can change this any time in Me › Settings.')) return; state.path = 'some'; save(); screenToday(); } });
 }
-const PLAN_ICON = { middle: 'letters', words: 'cards', listening: 'head', reading: 'book', speaking: 'talk', writing: 'pen', grammar: 'rule', repeat: 'loop', build: 'pieces', scenes: 'talk', prac: 'ear', ear: 'head', shadowing: 'mic', mockLR: 'paper', mockWS: 'paper' };
+const PLAN_ICON = { middle: 'letters', story: 'book', words: 'cards', listening: 'head', reading: 'book', speaking: 'talk', writing: 'pen', grammar: 'rule', repeat: 'loop', build: 'pieces', scenes: 'talk', prac: 'ear', ear: 'head', shadowing: 'mic', mockLR: 'paper', mockWS: 'paper' };
 // The three steps from zero to the full TCF plan.
 function pathCard(st) {
   const L = zeroLessons().length;
@@ -270,7 +271,7 @@ function screenPractice() {
   const openOf = k => items[k].filter(x => x.open).map(x => x.html).join('');
   const later = Object.values(items).flat().filter(x => !x.open); const no = id => zeroLessons().findIndex(l => l.id === id) + 1;
   const test = row('#/quicktest', '🎯', 'Short timed test', lastOf('test') || '12 questions in 15 minutes', 'mock') + row('#/mock', '📝', 'Full mock test', 'Real TCF Canada times, result as NCLC level', 'mock') + row('#/timed', '⏱', 'Timed writing and speaking', 'One task with the clock', 'writing');
-  const charts = row('#/zero', '📍', 'The whole road', 'Every lesson, scene and game, in order', 'grammar') + (st > 0 && middleLessons().length ? row('#/middle', '🏙️', 'Everyday lessons', `${middleDone()} of ${middleLessons().length} done`, 'grammar') : '') + row('#/charts', '🔤', 'Charts to tap and hear', 'Alphabet, vowels, small grammar tables', 'reading') + row('#/tricky', '🔁', 'Tricky letters', 'G and J, H, R, U, Q. Two minutes', 'speaking') + row('#/dictionary', '🔎', 'Dictionary', 'French, English and Nepali', 'words') + row('#/words', '🃏', 'Review my words', `${wordQueueSize()} waiting`, 'words');
+  const charts = row('#/zero', '📍', 'The whole road', 'Every lesson, scene and game, in order', 'grammar') + (st > 0 && middleLessons().length ? row('#/middle', '🏙️', 'Everyday lessons', `${middleDone()} of ${middleLessons().length} done`, 'grammar') : '') + (st > 0 && chapters().length ? row('#/story', '📕', 'Stories', chaptersDone() ? `${chaptersDone()} of ${chapters().length} chapters done` : 'A story in short chapters, to read and hear', 'reading') : '') + row('#/charts', '🔤', 'Charts to tap and hear', 'Alphabet, vowels, small grammar tables', 'reading') + row('#/tricky', '🔁', 'Tricky letters', 'G and J, H, R, U, Q. Two minutes', 'speaking') + row('#/dictionary', '🔎', 'Dictionary', 'French, English and Nepali', 'words') + row('#/words', '🃏', 'Review my words', `${wordQueueSize()} waiting`, 'words');
   const words = row('#/missed', '🔁', 'Words you miss', miss ? `${miss} to practise` : missedOpen().length ? 'Done for today' : 'Words you get wrong come here', 'words') + row('#/wordlist', '🃏', 'All words', `${C.words.length} words`, 'words');
   const exam = group('Exam skills', row('#/listening', '🎧', 'Listening', `${doneL} of ${C.listening.length} done`, 'listening') + row('#/reading', '📖', 'Reading', `${doneR} of ${C.reading.length} done`, 'reading') + row('#/questions', '🗣️', 'Speaking questions', 'Record your answer, tasks 1, 2 and 3', 'speaking') + row('#/writing', '✍️', 'Writing', 'Tasks 1, 2 and 3 with word counter', 'writing') + row('#/mistakes', '📒', 'Mistake notebook', `${Object.values(state.mistakes).filter(m => !m.fixed).length} to fix`, 'writing'))
     + group('More practice', row('#/grammar', '📐', 'Grammar lessons', C.v2.grammar ? `${n('grammar')} of ${C.v2.grammar.lessons.length} done` : 'Coming soon', 'grammar') + row('#/drills', '🎯', 'Drills', 'Gender, verbs, numbers, linking words', 'grammar') + row('#/speaking', '💬', 'Speaking phrases', 'Useful sentences for the exam', 'speaking') + row('#/record', '🎙️', 'Weekly recording', 'A longer talk, once a week', 'speaking') + row('#/real', '📻', 'Real French', 'Free radio, TV, podcasts and practice sites', 'extra'));
@@ -620,7 +621,7 @@ function screenSettings() {
       <label style="display:block;margin-top:8px">New words per day<select id="npd">${[5, 8, 10, 12, 15, 20].map(r => `<option value="${r}">${r}</option>`).join('')}</select></label>
       <label style="display:block;margin-top:8px">Show how to say a word in<select id="pron"><option value="both">English letters and Nepali (नेपाली)</option><option value="ne">Nepali (नेपाली) only</option><option value="en">English letters only</option></select></label>
       ${hasTeachers() ? `<label style="display:block;margin-top:8px">Who speaks<select id="teach"><option value="w">Woman (Canada)</option><option value="m">Man (Canada)</option><option value="device">This device's own voice</option></select></label>
-      <p class="small muted" style="margin:4px 0 0">The woman and the man are computer voices.</p>` : ''}
+      <p class="small muted" style="margin:4px 0 0">The woman and the man are computer voices. In exam listening both speak, one voice for each person.</p>` : ''}
       <label style="display:block;margin-top:8px">Main voice<select id="acc"><option value="qc">Canada (Quebec), France if missing</option><option value="fr">France</option></select></label>
       <p class="small muted">Voices: Quebec ${hasVoice('qc') ? '✓' : '✗ (download a French (Canada) voice)'} · France ${hasVoice('fr') ? '✓' : '✗'}</p>
       <button class="ghost" id="testv">🔊 Test voices</button></div>
@@ -668,7 +669,7 @@ const routes = {
   feed: screenFeed, build: screenBuild, scene: screenScene, ear: screenEar, challenge: screenChallenge, road: screenRoad,
   answer: screenAnswer, dictation: screenDictation, pairs: screenPairs, missed: screenMissed, firsttext: screenFirstText, quicktest: screenQuickTest,
   search: screenSearch, dictionary: screenDictionary, word: screenWord,
-  zero: id => (id ? Z.screenZeroLesson(id) : Z.screenZero()), middle: id => (id ? Z.screenZeroLesson(id) : screenMiddleList()),
+  zero: id => (id ? Z.screenZeroLesson(id) : Z.screenZero()), middle: id => (id ? Z.screenZeroLesson(id) : screenMiddleList()), story: screenStories,
   charts: screenCharts, tricky: screenTricky, grammar: V2.screenGrammar, lesson: V2.screenLesson, drills: DR.screenDrills, drill: DR.screenDrill,
   real: V2.screenReal, shadow: V2.screenShadow, repeat: V2.screenRepeat, questions: V2.screenQuestions, record: V2.screenRecord,
 };

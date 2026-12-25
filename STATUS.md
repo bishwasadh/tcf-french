@@ -1,6 +1,6 @@
 # TCF French — status (Dec 21, 2026)
 
-## v5.11.0 (2026-12-25): the app moves
+## v5.12.0 (2026-12-25): the app moves
 Asked for by the owner with a video about animation tools (GSAP, Lenis, React Bits). None of them is used: the browser does the same without a download, and stays smooth on a phone.
 - The road can be dragged (`ride()` in `js/road.js`): `pos` is the stop in front of you, with decimals. `place()` puts stops, trees and labels along the curve. A finished stop starts a ride to the next one, and sparks fly to the new windows. The round arrow brings you back to your stop.
 - `js/motion.js`: `turnPage()` slides between screens with view transitions (iPhone 18 and newer; older ones slide only the new screen). `diveInto()` opens a stop from its button. Also: lessons arrive piece by piece, new words rise letter by letter, right answers throw sparks, "5 in a row". The chime climbs with each right answer in a row.
@@ -9,6 +9,12 @@ Asked for by the owner with a video about animation tools (GSAP, Lenis, React Bi
 - Vibration works on Android only. Safari on iPhone has no way for it.
 - Phones set to "reduce motion" get no movement: always ask `calm()`.
 - Tests: `tools/tests/road.py`. The other tests switch the page changes off, because they start one frame later (`turn=True` in `page()` switches them on).
+
+## v5.11.0 (2026-12-25): own voices in the exam listening, and a story
+- 441 of 500 listening questions (practice, mock tests, starting test) play our own clips, one voice for each person: `data/voice/exam`, `data/v2/exam-voices.json`. The other 59 have a line that did not pass the check yet; they stay with the device voice as a whole, so a voice never changes in the middle of a talk. New takes: `tools/voices/exam-only.txt` + `exam-run.txt` on branch `exam-voices`, then `exam-collect.txt`.
+- Lines are slowed down by level when the voice rushed (A1 14.5 letters a second, up to 17.5 for B2 and above). Each line was checked by a speech recogniser, not by a person.
+- "Le carnet rouge", a story in 12 short chapters (A2 to B1): `tools/stories-src.txt`, `tools/build_stories.py`, `js/stories.js`, address `#/story`. Progress in `state.zero` under s01 to s12. In the plan a chapter follows every two everyday lessons; in the Library all are open.
+- Tests: `tools/tests/exam.py`, `tools/tests/middle.py`.
 
 ## v5.10.0 (2026-12-25): the mock test feels like the real one
 All of it is in `js/mock.js` and `mock.css` (moved out of `js/app.js`). Owner asked for: strict clocks, result as NCLC, review that plays missed clips, timed writing and speaking, and three moving parts (score counts up, gauge fills, timer ring shrinks).

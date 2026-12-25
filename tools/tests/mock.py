@@ -1,5 +1,8 @@
 """The full mock test: strict clocks, hands-free listening, free order in reading, speaking phases with recording, NCLC results, review with sound, timed practice, merge of two devices."""
 from common import *
+import common
+def page(*a,**k):
+    p=common.page(*a,**k); p.route('**/exam-voices.json*',lambda r:r.fulfill(json={})); return p   # the device voice says which line it reads; the clips are tested in exam.py
 import time
 bad=[]
 def ok(n,c,x=''): print('ok  ' if c else 'FAIL',n,'' if c else x); c or bad.append(n)

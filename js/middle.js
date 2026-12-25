@@ -18,9 +18,9 @@ export function middleSteps(l) {
   const ask = (q, ctx) => ({ t: 'q', q: { q: q.q, right: q.ch[0], ch: q.ch.slice().sort(() => Math.random() - .5), ctx } });
   return [{ t: 'talk' }, ...l.talk.quiz.map(q => ask(q, 'talk')), { t: 'talk', open: true }, { t: 'text' }, ...l.text.quiz.map(q => ask(q, 'text'))];
 }
-const playAll = (part, mark = () => { }) => playLines(part, 0, part.lines.length - 1, { rate: hasExamVoices(part) ? rate() : Math.min(.9, state.settings.rate), onLine: mark });
-const playOne = (part, k, mark = () => { }) => playLines(part, k, k, { rate: hasExamVoices(part) ? .8 * rate() : .7, onLine: j => mark(j < 0 ? -1 : k) });
-const marker = () => k => document.querySelectorAll('#view [data-l]').forEach(b => b.classList.toggle('now', +b.dataset.l === k));
+export const playAll = (part, mark = () => { }) => playLines(part, 0, part.lines.length - 1, { rate: hasExamVoices(part) ? rate() : Math.min(.9, state.settings.rate), onLine: mark });
+export const playOne = (part, k, mark = () => { }) => playLines(part, k, k, { rate: hasExamVoices(part) ? .8 * rate() : .7, onLine: j => mark(j < 0 ? -1 : k) });
+export const marker = () => k => document.querySelectorAll('#view [data-l]').forEach(b => b.classList.toggle('now', +b.dataset.l === k));
 
 // First time: only the sound. After the questions: the same conversation with its words and the English.
 export function drawTalk(l, s, { top, opt, next }) {
