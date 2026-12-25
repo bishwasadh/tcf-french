@@ -2,13 +2,19 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.99.0 (2026-12-25): right French stays right
+## v5.26.1 (2026-12-25): right French stays right
 After the check of 5.25.1 by another helper: some of the app's own writing rules changed right French into wrong French.
 - "Personne ne parle anglais" got a "pas", "Je suis pris ce soir" became "J'ai pris". Every own rule in `js/marking.js` is now narrow: where it cannot be sure, it marks nothing. All 23,000 French sentences of the app pass through the rules without a change.
 - A misspelled first word before a comma ("Malheureusment,") is marked; names there are still left alone.
 - The speech checker loads in pieces of 3 MB (byte ranges, `piece()` in `js/hear-worker.js`): three tries for each piece, it goes on where it stopped, also after leaving the page. Files of 12 MB in one go did not arrive in our test browser on the live page.
 - An app update no longer restarts the page while someone writes, records or reads a result; it waits for the next page (`go()` in `js/app.js`).
 - Test: `tools/tests/fast/marking.mjs` has these sentences now, right ones and wrong ones.
+
+## v5.26.0 (2026-12-25): sound lines of words next to each other
+- "How to say it" now links words the way people say them: les amis = layz, quand on = kahnt, neuf heures = nuhv, dix heures = deez. Before, the English line never did, and 32 Devanagari lines missed it ("les habitants", "mon ami"). Nothing is linked over a comma, nor before et, ou, onze, huit or haut.
+- "vas-y" and "allons-y" ended in "GREHK" (y read as the name of the letter), "y" in the dictionary too. "dort-il", "court-il", "part-il", "sert-on", "sent-il", "vient-il" have their t.
+- The rule is in `js/say.js` (English) and `tools/phon_join.py` (Devanagari); the two lists must stay the same. Test: `tools/tests/fast/links.mjs`. Not checked by a French teacher.
+- Nine exam word cards have a new example, because the old one showed another meaning (casque, œuvre, arrivée, vide, risque, lieu, court, revenir, consulter). They are in `OWN` in `tools/build_exam_words.py`.
 
 ## v5.25.1 (2026-12-25): small repairs in the feedback
 After trying 5.23.0 on the live page with the real LanguageTool service.
