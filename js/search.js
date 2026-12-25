@@ -44,6 +44,7 @@ const PAGES = [
   ['Repeat after me', 'speaking record pronunciation say बोल्ने उच्चारण', '#/repeat', '🔁', 'speaking'],
   ['One minute of talking', 'speaking record challenge बोल्ने', '#/challenge', '🎤', 'speaking'],
   ['Grammar lessons', 'rules verbs articles le la un une व्याकरण', '#/grammar', '📐', 'grammar'],
+  ['Verbs', 'conjugation conjugate tense tenses forms present past future conditionnel subjonctif imparfait futur etre avoir aller faire table kriyapad क्रियापद काल', '#/verbs', '🔤', 'grammar'],
   ['Drills', 'practice exercises gender verbs numbers linking', '#/drills', '🎯', 'grammar'],
   ['Mixed grammar', 'review repeat rules mix ten questions practice grammar lessons done test vyakaran व्याकरण', '#/drill/mix', '🧩', 'grammar'],
   ['Listening practice', 'exam tcf questions audio सुन्ने परीक्षा', '#/listening', '🎧', 'listening'],
@@ -85,6 +86,7 @@ function appItems() {
   zeroLessons().forEach((l, i) => add(l.title, l.items.map(x => `${x.fr} ${x.en}`).join(' '), '#/zero/' + l.id, '🔤', 'grammar', `Beginner course, lesson ${i + 1}`));
   middleLessons().forEach((l, i) => add(l.title, `${l.can} ` + l.items.map(x => `${x.fr} ${x.en}`).join(' '), '#/middle/' + l.id, '🏙️', 'grammar', `Everyday lesson ${i + 1}`));
   (C.v2.grammar?.lessons || []).forEach(l => add(l.title_en || l.title, `${l.title} ${l.explain.replace(/\*/g, '')}`, '#/lesson/' + l.id, '📐', 'grammar', `Grammar lesson, ${l.lvl}`));
+  (C.v2.verbs?.verbs || []).forEach(x => { add(`${x.inf}: all forms`, `${x.en} ${x.ne} ${['present', 'passe_compose', 'imparfait', 'futur', 'conditionnel', 'subjonctif'].map(t => x[t]?.join(' ')).join(' ')}`, '#/verb/' + x.id, '🔤', 'grammar', 'Verbs'); out.at(-1).forms = new Set(['present', 'imparfait', 'futur', 'conditionnel', 'subjonctif'].flatMap(t => (x[t] || []).map(f => norm(f).split(/[ ']/).at(-1)))); });      // voudrais finds vouloir
   (C.v2.blocks?.blocks || []).forEach(b => add(b.title, b.f.map(f => f.join(' ')).join(' ') + ' ' + b.p.map(p => p.join(' ')).join(' '), '#/build/' + b.id, '🔗', 'grammar', 'Build sentences', b.after));
   (C.v2.scenes?.scenes || []).forEach(s => add(s.title, s.where + ' ' + s.lines.map(l => `${l.fr} ${l.en}`).join(' '), '#/scene/' + s.id, '💬', 'listening', 'Scene', s.after));
   (C.v2.ladder?.climbs || []).forEach(c => add(c.title, c.fr + ' ' + c.words.map(w => w.join(' ')).join(' '), '#/ladder/' + c.id, '🎧', 'listening', 'Listening, step by step', c.after));
@@ -159,7 +161,7 @@ function findApp(raw) {
   const q = isNe(raw) ? raw.trim() : norm(raw).replace(ART, ''); if (q.length < 2) return [];
   const words = q.split(' ').filter(Boolean);
   return appItems().map(x => {
-    let s = x.n === q ? 30 : x.n.startsWith(q) ? 20 : words.every(w => (' ' + x.n).includes(' ' + w)) ? 15 : words.every(w => (' ' + x.n + x.m).includes(' ' + w)) ? 6 : 0;
+    let s = x.n === q ? 30 : x.n.startsWith(q) ? 20 : x.forms?.has(q) ? 18 : words.every(w => (' ' + x.n).includes(' ' + w)) ? 15 : words.every(w => (' ' + x.n + x.m).includes(' ' + w)) ? 6 : 0;
     if (s && x.page) s += 4; return { x, s };
   }).filter(h => h.s).sort((a, b) => b.s - a.s).map(h => h.x);
 }
@@ -265,7 +267,7 @@ export async function screenWord(fr) {
     <button class="wide primary startbtn" id="sv" ${has() ? 'disabled' : ''}>${has() ? '✓ In your word cards' : 'Add to my word cards'}</button>
     ${quebec ? `<div class="note" style="margin-top:14px">🍁 ${esc(quebec.note)}</div>` : ''}
     ${S.length ? `<section class="group" style="margin-top:26px"><h3>In a sentence</h3><ul class="rows list">${S.map(s => `<li class="srow"><button class="ghost" data-hear="${esc(s.fr)}" aria-label="Listen">🔊</button><span><span lang="fr" class="tapfr">${esc(s.fr)}</span><span class="muted">${esc(s.en)}</span></span></li>`).join('')}</ul></section>` : ''}
-    ${verb ? `<section class="group"><h3>Now (present tense)</h3><ul class="rows list">${verb.present.map(p => `<li class="srow"><button class="ghost" data-hear="${esc(p.replace(/^(ils?)\/elles?/, '$1'))}" aria-label="Listen">🔊</button><span lang="fr">${esc(p)}</span></li>`).join('')}</ul></section>` : ''}
+    ${verb ? `<section class="group"><h3>Now (present tense)</h3><ul class="rows list">${verb.present.map(p => `<li class="srow"><button class="ghost" data-hear="${esc(p.replace(/^(ils?)\/elles?/, '$1'))}" aria-label="Listen">🔊</button><span lang="fr">${esc(p)}</span></li>`).join('')}</ul><a class="btn wide" href="#/verb/${verb.id}">Past, future and all other forms</a></section>` : ''}
     ${phrase ? wordByWord(w.fr) : ''}
     ${inL.length ? `<section class="group"><h3>You learn it in</h3><ul class="rows list">${inL.map(l => `<li data-k="grammar"><a class="zrow" href="#/zero/${l.id}">${stopPic({ kind: 'lesson', id: l.id })}<span class="grow">${esc(l.title)}<span class="small muted sub">Lesson ${no(l.id)}</span></span></a></li>`).join('')}</ul></section>` : ''}
     <p class="small muted">${w.wik ? 'Meaning from <a href="https://en.wiktionary.org/wiki/' + encodeURIComponent(w.fr) + '#French" target="_blank" rel="noopener">Wiktionary</a> (CC BY-SA 4.0).' + (w.ne ? ' The Nepali was written by AI. No person has checked it yet.' : '') : `The ${w.src ? 'meanings were' : 'Nepali was'} written by AI. No person has checked ${w.src ? 'them' : 'it'} yet.`}</p>`, { back });

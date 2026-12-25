@@ -24,7 +24,7 @@ swing swiŋ;bunker bunkɛʁ;discount diskawnt;méthane metan;cherry ʃɛʁi;ketc
 scotch skɔtʃ;crowdfunding kʁawdfœndiŋ;oued wɛd;pressing pʁesiŋ;freelance fʁilɑ̃s;shooting ʃutiŋ;brunch bʁœnʃ;goal ɡol;plug plœɡ;smiley smajlɛ;grill ɡʁil;hobby ɔbi;wilaya vilaja;calife kalif;freestyle fʁistajl
 pontife pɔ̃tif;winchester winʃɛstɛʁ;root ʁut;thrace tʁas;snowboard snobɔʁd;pitbull pitbul;boomerang bumʁɑ̃ɡ;dumping dœmpiŋ;follow fɔlo;mammouth mamut;éther etɛʁ;dancing dɑ̃siŋ;funky fœnki;rock'n'roll ʁɔkɛnʁɔl
 récup ʁekyp;smoking smɔkiŋ;won wɔn;scrabble skʁabœl;groove ɡʁuv;liner lajnœʁ;tory tɔʁi;toast tost;karting kaʁtiŋ;kidnapping kidnapiŋ;piercing piʁsiŋ;sponsoring spɔ̃sɔʁiŋ;insipide ɛ̃sipid;dressing dʁɛsiŋ
-maghrébin maɡʁebɛ̃;éthanol etanɔl;curling kœʁliŋ
+maghrébin maɡʁebɛ̃;éthanol etanɔl;curling kœʁliŋ;habitions abitjɔ̃
 laid lɛ;tofu tofu;goyave ɡojav;jean dʒin;jeans dʒin;badminton badmintɔn;single siŋɡœl;derby dɛʁbi;cocktail kɔktɛl;barbecue baʁbəkju;mas ma;designer dizajnœʁ;scooter skutœʁ;bacon bekɔn;spencer spɛnsœʁ;handball ɑ̃dbal
 chut ʃyt;dilemme dilɛm;suspens syspɑ̃;ace ɛs;hit it;mile majl;tempo tɛmpo;chantilly ʃɑ̃tiji;gentleman dʒɛntlœman;ciao tʃao;skate skɛt;djihad dʒiad;fœtus fetys;joug ʒu;haïtien aisjɛ̃;beurk bœʁk;ouïe wi;barman baʁman
 millet mijɛ;raz ʁa;capillaire kapilɛʁ;libyen libjɛ̃;psyché psiʃe;cognitif kɔɡnitif;summum sɔmɔm;skipper skipœʁ;yin jin;dual dɥal;hardware aʁdwɛʁ;dandy dɑ̃di;kiwi kiwi;flamenco flamɛnko;prouesse pʁuɛs;waters watɛʁ

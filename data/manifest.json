@@ -68,6 +68,7 @@
  },
  "later": {
   "dict": "data/v2/dict.json",
-  "heard": "data/v2/heard.json"
+  "heard": "data/v2/heard.json",
+  "verb-lines": "data/v2/verb-lines.json"
  }
 }
