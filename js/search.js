@@ -170,7 +170,7 @@ function box(only) {
     if (!out.isConnected) return; const q = inp.value; typed = q; $('#sx').hidden = !q;
     if (!q.trim()) { out.innerHTML = empty(only); wire(); return; }
     const W = D ? findWords(q) : null, A = only ? [] : findApp(q);
-    const words = W === null ? '<p class="muted center">Opening the dictionary…</p>' : W.length ? `<section class="group"><h3>Words</h3><ul class="rows list words">${W.slice(0, more).map(wordRow).join('')}</ul>${W.length > more ? `<button class="wide" id="mw">More words (${W.length - more})</button>` : ''}</section>` : '';
+    const words = W === null ? '<p class="muted center">Opening the dictionary…</p>' : W.length ? `<section class="group"><h3>Words</h3>${speedHtml()}<ul class="rows list words">${W.slice(0, more).map(wordRow).join('')}</ul>${W.length > more ? `<button class="wide" id="mw">More words (${W.length - more})</button>` : ''}</section>` : '';
     const lim = all ? 60 : 5, app = A.length ? `<section class="group"><h3>In the app</h3><ul class="rows list">${A.slice(0, lim).map(appRow).join('')}</ul>${A.length > lim && !all ? `<button class="wide" id="ma">More from the app (${Math.min(60, A.length) - lim})</button>` : ''}</section>` : '';
     // a page whose name fits comes first, otherwise the words
     const pageFirst = A[0] && norm(A[0].name).startsWith(norm(q)) && !(W?.[0]?.s >= 38);

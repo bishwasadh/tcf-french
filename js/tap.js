@@ -3,9 +3,9 @@
 // Also: real recordings (Lingua Libre) and Tatoeba sentences on word cards.
 import { state, save, today } from './store.js';
 import { C } from './content.js';
-import { speak, stop, voiceStatus } from './speech.js';
+import { speak, stop, voiceStatus, atPace, heard } from './speech.js';
 import { esc, toast } from './ui.js';
-import { pronHtml } from './say.js';
+import { pronHtml, speedHtml } from './say.js';
 
 const ELISION = /^(?:l|d|j|m|t|s|n|c|qu|jusqu|lorsqu|puisqu|quoiqu)['’]/i;
 const clean = w => w.toLowerCase().replace(/’/g, "'").replace(/^[^\p{L}]+|[^\p{L}'-]+$/gu, '');
@@ -55,7 +55,7 @@ function show(word, sentence) {
     ${L.en ? `<div style="font-size:1.1rem;margin:4px 0">${esc(L.en)}</div>` : `<div class="muted small">Not in the word list yet. You can still save it and type the meaning.</div><input type="text" id="tapEn" placeholder="Meaning in English (optional)" style="margin-top:6px">`}
     <div data-ne></div>
     ${sentence ? `<div class="small muted" style="margin-top:6px" lang="fr">“${esc(sentence)}”</div>` : ''}
-    <div class="row" style="margin-top:10px"><button data-say>🔊 Hear it</button><button class="primary grow" data-save ${saved ? 'disabled' : ''}>${saved ? '✓ In My words' : '＋ Save to My words'}</button></div>
+    <div class="row" style="margin-top:10px"><button data-say>🔊 Hear it</button><button class="primary grow" data-save ${saved ? 'disabled' : ''}>${saved ? '✓ In My words' : '＋ Save to My words'}</button></div>${speedHtml({ voice: false })}
 `;
   document.body.appendChild(sheet);
   // Nepali, and words the lessons don't have, come from the dictionary (js/search.js), loaded on the first tap
@@ -102,7 +102,7 @@ export function recording(t) { return C.v2.lingualibre?.audio?.[bare(t)] || null
 let cur;
 export function playRecording(a, fallback) {
   try { cur?.pause(); } catch { }
-  cur = new Audio(a.url); let failed = false;
+  cur = atPace(new Audio(a.url)); heard(() => playRecording(a, fallback)); let failed = false;
   const fail = () => { if (!failed) { failed = true; fallback?.(); } };
   cur.onerror = fail; cur.play().catch(fail);
 }
@@ -129,7 +129,7 @@ export function wireExtras(root, rate, w) {
   const rb = root.querySelector('[data-rec]'); if (rb) rb.onclick = () => { stop(); playRecording(recording(w.fr)); };
   root.querySelectorAll('[data-tat]').forEach(b => b.onclick = () => {
     try { cur?.pause(); } catch { }
-    cur = new Audio(b.dataset.tat);
+    cur = atPace(new Audio(b.dataset.tat)); heard(() => b.click());
     cur.onerror = () => speak(b.dataset.txt, { rate });
     cur.play().catch(() => speak(b.dataset.txt, { rate }));
   });

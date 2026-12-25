@@ -11,6 +11,7 @@ import { TASK1, monthThreeGoal } from './v2.js';
 import { owlHtml } from './owl.js';
 import { fanfare } from './ding.js';
 import * as REC from './recorder.js';
+import { speedHtml } from './say.js';
 
 const view = () => $('#view');
 const each = (s, f) => view().querySelectorAll(s).forEach(f);
@@ -105,7 +106,7 @@ export function screenMockStart(aid, sec) {
     ${sec === 'listening' ? '<button class="wide" id="snd">🔊 Check the sound first</button><p class="small muted center">Take headphones if you can. On an iPhone, turn silent mode off.</p>' : ''}
     ${sec === 'speaking' ? `<button class="wide" id="cp">📋 Do it with Claude instead</button><p class="small muted center">This copies the three tasks. Paste them in a voice chat and Claude plays the examiner.</p>` : ''}
     <button class="primary wide startbtn" id="go">Start the ${p.mins} minutes</button>`, HUB);
-  if ($('#snd')) $('#snd').onclick = () => { stop(); speak('Bonjour', { rate: .9 }); };
+  if ($('#snd')) $('#snd').onclick = () => { stop(); speak('Bonjour', { rate: .9, real: true }); };
   if ($('#cp')) $('#cp').onclick = () => { const S = mock.speaking; copy(`TCF Canada speaking mock. Please be my examiner (serious mode) and mark me out of 20 at the end.\n\nTask 1 (2 min, no prep): ${S[0].fr}\nTask 2 (5 min 30 s incl. 2 min prep, role-play): ${S[1].fr}\nTask 3 (4 min 30 s, no prep, opinion): ${S[2].fr}`); };
   $('#go').onclick = async e => {
     e.currentTarget.disabled = true; stop(); unlock(); live = true;
@@ -160,7 +161,7 @@ function runListening(mock) {
       render('Listening', `${h}<section class="learncard center" id="now"><div class="big" id="st">${live ? 'Get ready' : 'The test is waiting'}</div><p class="muted">The question comes after the recording.</p>${live ? '' : '<button class="primary wide" id="play">▶ Go on</button>'}</section>${endLink}`, NOBACK);
       const go = async () => {
         const B = run(); if (!B || B.idx !== n || over) return; live = true; B.played = true; save(); if ($('#st')) { $('#st').textContent = 'Listen'; $('#now').classList.add('on'); } if ($('#play')) $('#play').remove();
-        if (await playLines(it, 0, it.lines.length - 1, { rate: 1 }) === false) return;
+        if (await playLines(it, 0, it.lines.length - 1, { rate: 1, real: true }) === false) return;
         const D = run(); if (!D || D.idx !== n || over || !$('#now')) return; D.qEnd = Date.now() + ANSWER_SECS * 1000; save(); draw();
       };
       if (live) wait = setTimeout(go, 1800); else $('#play').onclick = () => { unlock(); go(); };
@@ -247,11 +248,11 @@ function speakRun({ title, phases, tasks, kind, english, more = false, pos, move
     const ph = pos().ph, P = phases[ph], t = tasks[P.task];
     render(title, `${head(P.name)}<section class="learncard"><p class="muted" style="margin:0 0 8px">${P.tip}</p><p class="spq" lang="fr" id="spq">${esc(t.fr)}</p>
         ${english && t.en ? `<details class="small"><summary>What does it mean?</summary><p>${esc(t.en)}</p></details>` : ''}
-        <div class="row hearrow"><button id="hear">🔊 Hear it</button>${more && P.task === 0 && !P.prep ? '<button id="more">Next question</button>' : ''}</div><p class="small muted" id="rs" role="status"></p></section>
+        <div class="row hearrow"><button id="hear">🔊 Hear it</button>${more && P.task === 0 && !P.prep ? '<button id="more">Next question</button>' : ''}</div>${english ? speedHtml() : ''}<p class="small muted" id="rs" role="status"></p></section>
       <button class="primary wide startbtn" id="nx">${P.prep ? 'I am ready to talk' : ph === phases.length - 1 ? 'I have finished' : 'Go to the next task'}</button>${foot}`, NOBACK);
     let cur = t.fr;
-    $('#hear').onclick = () => { stop(); speak(cur, { rate: .9 }); };
-    if ($('#more')) $('#more').onclick = () => { cur = TASK1[1 + q1++ % (TASK1.length - 1)][0]; $('#spq').textContent = cur; stop(); speak(cur, { rate: .9 }); };
+    $('#hear').onclick = () => { stop(); speak(cur, { rate: .9, real: !english }); };      // the mock test plays at exam speed, one practised task follows the slider
+    if ($('#more')) $('#more').onclick = () => { cur = TASK1[1 + q1++ % (TASK1.length - 1)][0]; $('#spq').textContent = cur; stop(); speak(cur, { rate: .9, real: !english }); };
     $('#nx').onclick = next; if ($('#end')) $('#end').onclick = () => { if (confirm('End the speaking part now?')) finish(); };
     if ($('#quit')) $('#quit').onclick = () => { over = true; endRec(false); closeMic(); location.hash = '#/mock'; };
     T.now(); if (over || pos()?.ph !== ph) return;
@@ -318,7 +319,7 @@ export function screenMockReview(aid, sec) {
   const byLevel = LEVELS.map(l => { const I = items.map((it, k) => [it, k]).filter(([it]) => it.lvl === l); return `<div><b>${I.filter(([, k]) => ok(k)).length}/${I.length}</b><span>${l}</span></div>`; }).join('');
   const redraw = k => { const el = view().querySelector(`[data-card="${k}"]`); if (el) { el.outerHTML = card(k); wire(view().querySelector(`[data-card="${k}"]`)); } };
   const mark = (k, i) => each('[data-ln]', el => el.classList.toggle('now', el.dataset.ln === `${k}.${i}`));
-  const label = () => { each('[data-play]', b => { const on = +b.dataset.play === playing; b.textContent = on ? '■ Stop' : '▶ Listen again'; }); const b = $('#chain'); if (b) b.textContent = chain ? '■ Stop' : '▶ Play all the ones I missed'; };
+  const label = () => { each('[data-play]', b => { const on = +b.dataset.play === playing; b.textContent = on ? '■ Stop' : '▶ Listen again'; }); const b = $('#chain'); if (b) b.classList.toggle('playing', chain), b.textContent = chain ? '■ Stop' : '▶ Play all the ones I missed'; };
   const play = async (k, rate = 1, from = 0, to = 99) => { playing = k; label(); const r = await playLines(items[k], from, Math.min(to, items[k].lines.length - 1), { rate, onLine: i => mark(k, i) }); if (r !== false) { playing = -1; label(); } return r; };
   const halt = () => { chain = false; stop(); playing = -1; mark(-1, -1); label(); };
   const wire = root => {
@@ -333,7 +334,7 @@ export function screenMockReview(aid, sec) {
     <p class="small muted">The level is an estimate. The real exam does not say how many points each question gives.</p>
     <div class="row">${nx ? `<a class="btn grow" href="#/mockstart/${aid}/${nx}">Next part: ${PART[nx].name}</a>` : ''}<a class="btn grow" href="#/mockresult/${aid}">All my levels</a></div>
     <section class="group" style="margin-top:26px"><h3>${miss.length ? (L ? 'Hear the ones you missed again' : 'Read the ones you missed again') : 'Everything right'}</h3>
-      ${miss.length ? `<p class="muted">Try each one again before you look at the answer.</p>${L ? '<button class="wide" id="chain">▶ Play all the ones I missed</button>' : ''}<div class="tabs2" style="margin-top:10px"><button data-all="0">Missed (${miss.length})</button><button data-all="1">All 39</button></div>` : ''}<div id="cards"></div></section>`, HUB);
+      ${miss.length ? `<p class="muted">Try each one again before you look at the answer.</p>${L ? '<button class="wide" id="chain">▶ Play all the ones I missed</button>' : ''}<div class="tabs2" style="margin-top:10px"><button data-all="0">Missed (${miss.length})</button><button data-all="1">All 39</button></div>` : ''}${L ? speedHtml({ voice: false, stick: true }) : ''}<div id="cards"></div></section>`, HUB);
   onLeave(() => { chain = false; stop(); }); fillGauges(); list();
   each('[data-all]', b => b.onclick = () => { halt(); all = b.dataset.all === '1'; list(); });
   if ($('#chain')) $('#chain').onclick = async () => {
@@ -359,7 +360,7 @@ async function fillRecordings() {
 export function screenMockScore(aid, sec) {
   const m = state.mocks[aid], mock = mockOf(m); if (!mock || !['writing', 'speaking'].includes(sec) || !isDone(m, sec)) { location.hash = '#/mock'; return; }
   const W = sec === 'writing', T = mock[sec], nx = nextPart(m), texts = m.wTexts || ['', '', ''];
-  render(`${PART[sec].name} result`, `<section class="lead"><h2>${W ? 'Read your texts again' : 'Listen to yourself'}</h2><p>The app does not grade ${W ? 'writing' : 'speaking'}. Check your work with the lists, then ask a teacher or Claude for a mark.</p></section>
+  render(`${PART[sec].name} result`, `<section class="lead"><h2>${W ? 'Read your texts again' : 'Listen to yourself'}</h2><p>The app does not grade ${W ? 'writing' : 'speaking'}. Check your work with the lists, then ask a teacher or Claude for a mark.</p>${W ? '' : speedHtml({ voice: false })}</section>
     ${T.map((t, k) => `<section class="card"><b>Task ${k + 1}</b>${W ? ` <span class="chip">${t.min} to ${t.max} words</span>` : ''}<p style="margin:6px 0" class="tapfr" lang="fr">${esc(t.fr)}</p><p class="small muted">${esc(t.en)}</p>
       ${W ? `<div class="text tapfr" lang="fr" style="white-space:pre-wrap">${esc(texts[k]) || '<span lang="en" class="muted">You wrote nothing here.</span>'}</div><div class="${wordCls(wc(texts[k]), t)}">${words(wc(texts[k]), t)}</div>` : `<div data-rec="${esc(m.sRecs?.[k] || '')}"></div>`}
       <details class="small" style="margin-top:8px"><summary>Check it yourself</summary>${checks(W ? C.writing.checklist[t.task] : SPEAK_CHECK[k])}</details></section>`).join('')}
@@ -442,7 +443,7 @@ function timedSpeaking(n) {
   let t = pick(bank), p = null, recId = '';
   const intro = () => {
     render(`Speaking ${n}`, `<section class="lead"><h2>${SPK[n][0]}</h2><p>${SPK[n][1]}. Your answer is recorded and stays on this device.</p></section>
-      <section class="learncard"><p class="spq tapfr" lang="fr">${esc(t.fr)}</p><details class="small"><summary>What does it mean?</summary><p>${esc(t.en)}</p></details><div class="row hearrow"><button id="hear">🔊 Hear it</button></div></section>
+      <section class="learncard"><p class="spq tapfr" lang="fr">${esc(t.fr)}</p><details class="small"><summary>What does it mean?</summary><p>${esc(t.en)}</p></details><div class="row hearrow"><button id="hear">🔊 Hear it</button></div>${speedHtml()}</section>
       <div class="navrow">${bank.length > 1 ? '<button id="ot">Another one</button>' : ''}<button class="primary grow" id="go">Start the clock</button></div>`, HUB);
     $('#hear').onclick = () => { stop(); speak(t.fr, { rate: .9 }); }; if ($('#ot')) $('#ot').onclick = () => { stop(); let x; do x = pick(bank); while (x === t); t = x; intro(); };
     const at = location.hash;
@@ -451,7 +452,7 @@ function timedSpeaking(n) {
   };
   const after = () => {
     exam(false); bump('speaking'); dayRec(); save();
-    render(`Speaking ${n}`, `<section class="lead"><h2>Listen to yourself</h2><p>The app does not grade speaking. Listen once, then check the list.</p></section><section class="card"><p class="tapfr" lang="fr">${esc(t.fr)}</p><div data-rec="${esc(recId)}"></div></section>
+    render(`Speaking ${n}`, `<section class="lead"><h2>Listen to yourself</h2><p>The app does not grade speaking. Listen once, then check the list.</p></section><section class="card"><p class="tapfr" lang="fr">${esc(t.fr)}</p><div data-rec="${esc(recId)}"></div>${speedHtml({ voice: false })}</section>
       <section class="card"><b>Check it yourself</b>${checks(SPEAK_CHECK[n - 1])}</section><div class="navrow"><button id="again">Try again</button><a class="btn primary grow" href="#/mock">Finish</a></div>`, HUB);
     fillRecordings(); $('#again').onclick = intro;
   };

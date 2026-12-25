@@ -31,8 +31,8 @@ export function screenStories(id) {
   onLeave(() => { hush(); stop(); }); preloadLines(c);
   const read = () => {
     render(name, `<h2 class="zq" lang="fr">${esc(c.title)}</h2><p class="muted">${hide ? 'Just listen. The words come back when you want them.' : 'Read, listen, or both. Tap a sentence to hear it slowly.'}</p>
-      ${c.words.length && !hide ? `<p class="small storywords">${c.words.map(([f, e]) => `<span><b lang="fr">${esc(f)}</b> ${esc(e)}</span>`).join('')}</p>` : ''}${hide ? '<div class="center bigicon">🎧</div>' : prose(c, en)}
-      <div class="row"><button id="play">🔊 Listen to it all</button><button id="en">${en ? 'Hide' : 'Show'} English</button><button id="hd">${hide ? 'Show the text' : 'Hide the text'}</button></div>${speedHtml()}
+      ${c.words.length && !hide ? `<p class="small storywords">${c.words.map(([f, e]) => `<span><b lang="fr">${esc(f)}</b> ${esc(e)}</span>`).join('')}</p>` : ''}${speedHtml({ stick: true })}${hide ? '<div class="center bigicon">🎧</div>' : prose(c, en)}
+      <div class="row"><button id="play">🔊 Listen to it all</button><button id="en">${en ? 'Hide' : 'Show'} English</button><button id="hd">${hide ? 'Show the text' : 'Hide the text'}</button></div>
       <button class="primary wide startbtn" id="nx">Next</button>`, opt);
     const mark = marker(); $('#play').onclick = () => { stop(); playAll(c, mark); };
     $('#en').onclick = () => { stop(); en = !en; hide = false; read(); }; $('#hd').onclick = () => { stop(); hide = !hide; read(); }; $('#nx').onclick = () => { stop(); ask(0, 0); };

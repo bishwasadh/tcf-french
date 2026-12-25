@@ -1,7 +1,7 @@
 // How to say it (English style + Devanagari), word-by-word help, and the optional "Try saying it" panel.
-import { state } from './store.js';
+import { state, save } from './store.js';
 import { C } from './content.js';
-import { speak, stop, hasTeachers, listen, srAvailable, isStandalone, isIOS, safariUrl, similarity, norm } from './speech.js';
+import { speak, stop, hasTeachers, listen, srAvailable, isStandalone, isIOS, safariUrl, similarity, norm, setPace, atPace, isSounding, inRow, respeak, lastHeard } from './speech.js';
 import { $, esc } from './ui.js';
 import * as REC from './recorder.js';
 import { lookup, sayText } from './tap.js';
@@ -14,12 +14,34 @@ export function pronHtml(fr, pron) {
   return `<div class="pron">${m !== 'ne' || !ne ? (en ? `<span>${esc(en)}</span>` : '') : ''}${m !== 'en' && ne ? `<span lang="ne">${esc(ne)}</span>` : ''}</div>`;
 }
 // Woman or man. One listener in app.js handles every pair of buttons (data-teacher).
-const teacherHtml = () => !hasTeachers() || state.settings.accent === 'fr' ? '' : `<div class="teacher" role="group" aria-label="Voice">${[['w', 'Woman'], ['m', 'Man']].map(([k, n]) => `<button data-teacher="${k}" aria-pressed="${(state.settings.teacher || 'w') === k}">${n}</button>`).join('')}</div>`;
-// "Slow ——o—— Fast". One listener in app.js handles every slider (data-pace).
+const teacherHtml = open => !hasTeachers() || state.settings.accent === 'fr' ? '' : `<div class="teacher" role="group" aria-label="Voice" ${open ? '' : 'hidden'}>${[['w', 'Woman'], ['m', 'Man']].map(([k, n]) => `<button data-teacher="${k}" aria-pressed="${(state.settings.teacher || 'w') === k}">${n}</button>`).join('')}</div>`;
+// "Slow ——o—— Fast", on every screen with sound (owner, 2026-12-25). It is one setting for the whole app: state.settings.pace. The tests have none, so they stay like the exam.
+//   voice: false = no button for woman / man · open: true = woman / man always visible · stick: true = stays at the top of a long page
+//   replay: what to press when the slider was let go and nothing is playing (without it: #hear, then the last sound of this screen, then "bonjour")
+const LOW = .5, HIGH = 1.3, spot = v => ((v - LOW) / (HIGH - LOW)).toFixed(3), paceNow = () => state.settings.pace || 1;
 let voiceOpen = false;         // stays open or closed while you go through a lesson
-const speedRow = () => `<label class="speed"><span>Slow</span><input type="range" data-pace min="0.5" max="1.3" step="0.1" value="${state.settings.pace || 1}" aria-label="Voice speed"><span>Fast</span></label>${teacherHtml()}`;
-export const speedHtml = plain => plain ? speedRow() : `<details class="voice" ${voiceOpen ? 'open' : ''}><summary>${hasTeachers() && state.settings.accent !== 'fr' ? 'Speed and voice' : 'Speed'}</summary>${speedRow()}</details>`;
-document.addEventListener('toggle', e => { if (e.target.matches?.('.voice')) voiceOpen = e.target.open; }, true);
+export function speedHtml({ voice = true, open = false, stick = false, replay = '' } = {}) {
+  const v = paceNow(), who = voice ? teacherHtml(open || voiceOpen) : '';
+  return `<div class="speed ${stick ? 'stick' : ''}" role="group" aria-label="Sound speed"><button type="button" data-step="-0.1" aria-label="Slower sound">Slow</button><span class="slide" style="--p:${spot(v)}"><input type="range" data-pace min="${LOW}" max="${HIGH}" step="0.1" value="${v}" ${replay ? `data-replay="${replay}"` : ''} aria-label="Sound speed" aria-valuetext="${v} times"><output aria-hidden="true">${v}×</output></span><button type="button" data-step="0.1" aria-label="Faster sound">Fast</button>${who && !open ? `<button type="button" class="vbtn" data-voices aria-expanded="${voiceOpen}">Voice</button>` : ''}</div>${who}`;
+}
+// For the bar with the right answer, when the answer is said out loud and the screen has no slider yet.
+export const barSpeed = () => (document.querySelector('#view [data-pace]') ? '' : speedHtml());
+export function showPace() { const v = paceNow(); document.querySelectorAll('[data-pace]').forEach(s => { s.value = v; s.setAttribute('aria-valuetext', `${v} times`); s.parentNode.style.setProperty('--p', spot(v)); s.nextElementSibling.textContent = v + '×'; }); }
+function setSpeed(v) { state.settings.pace = Math.round(Math.max(LOW, Math.min(HIGH, v)) * 10) / 10; setPace(state.settings.pace); showPace(); }
+// Let go of the slider: you always hear the new speed. A clip that is playing changed with it already, a list that plays by itself goes on with it.
+const RUNNING = '.playing,.turning,.bub.now,.dturn.on,#fauto[aria-pressed=true]';
+function hearSpeed(s) {
+  save(); if (isSounding()) return respeak(); if (document.querySelector(RUNNING)) return;
+  const b = s.closest('.sheet')?.querySelector('[data-say]') || document.querySelector(s.dataset.replay || '#hear');
+  if (b && !b.disabled) return b.click(); if (inRow()) return;
+  const again = lastHeard(s); if (again) again(); else speak('bonjour', { rate: .85 });
+}
+document.addEventListener('input', e => { if (e.target.matches?.('[data-pace]')) setSpeed(Number(e.target.value)); });
+document.addEventListener('change', e => { const s = e.target; if (!s.matches?.('[data-pace]')) return; setSpeed(Number(s.value)); if (!s.matches(':focus-visible')) s.blur(); hearSpeed(s); });      // blur: the keys of the page (Space, 1 to 4) work again
+document.addEventListener('click', e => {
+  const b = e.target.closest?.('[data-step]'); if (b) { const was = paceNow(); setSpeed(was + Number(b.dataset.step)); return hearSpeed(b.parentNode.querySelector('[data-pace]')); }
+  const o = e.target.closest?.('[data-voices]'); if (o) { voiceOpen = !voiceOpen; document.querySelectorAll('[data-voices]').forEach(x => { x.setAttribute('aria-expanded', voiceOpen); const t = x.parentNode.nextElementSibling; if (t?.matches('.teacher')) t.hidden = !voiceOpen; }); }
+});
 const tokens = fr => fr.split(/\s+/).map(w => w.replace(/^[«"(]+|[»".,!?:;)]+$/g, '')).filter(w => /\p{L}/u.test(w));
 const EL = { j: 'zh', n: 'n', d: 'd', l: 'l', qu: 'k', s: 's', m: 'm', t: 't' };   // j'habite = zh + habite
 const wordEn = w => { const m = /^(j|n|d|l|qu|s|m|t)['’](.+)$/.exec(w); return phon(w)?.[0] || (m && phon(m[2]) ? EL[m[1]] + phon(m[2])[0] : null); };
@@ -40,7 +62,7 @@ export function understood(heard, it) {
 // The panel: record yourself, play yourself next to the model, or see what the phone hears. No score.
 export function speakPanel(box, it, { slow = .8 } = {}) {
   let rec = null, url = null, busy = '', msg = '', timer; const model = () => speak(it.say || sayText(it.fr), { rate: slow });
-  const me = () => new Promise(r => { const a = new Audio(url); a.onended = r; a.onerror = r; a.play().catch(r); });
+  const me = () => new Promise(r => { const a = atPace(new Audio(url)); a.onended = r; a.onerror = r; a.play().catch(r); });
   const micNote = isIOS && isStandalone ? ` <a href="${esc(safariUrl())}">Open in Safari</a> to use the microphone.` : '';
   const draw = () => {
     if (!box.isConnected) return;
