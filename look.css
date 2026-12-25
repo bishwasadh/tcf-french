@@ -243,7 +243,7 @@ section.fin{margin:12px 0 0;text-align:center} .finring{position:relative;width:
 /* ---------- Progress and Profile ---------- */
 .hours .n{font-size:1.6rem;letter-spacing:-.02em}
 .week{margin:12px 0} .week i{width:40px;height:40px;background:var(--chip);font-weight:600} .week .on i{background:var(--brand);color:var(--brand-ink)} .week .some i{color:var(--brand);box-shadow:inset 0 0 0 2px var(--brand)}
-.tiles4{gap:8px} .tile{border-radius:12px;padding:14px 16px;background:var(--chip)} .tile b{font-size:1.6rem;font-weight:600;letter-spacing:-.02em}
+.tiles4{gap:8px} .tile{position:relative;overflow:hidden;min-height:104px;border-radius:12px;padding:14px 16px;color:#111b21} .tile :is(small,span){color:#111b21;opacity:.82} .tile span{display:block;max-width:70%;line-height:1.3} .tile svg{position:absolute;right:-10px;bottom:-12px;width:84px;height:84px;transform:rotate(-8deg)} .tile b{font-size:1.6rem;font-weight:600;letter-spacing:-.02em}
 .prof{display:flex;align-items:center;gap:16px;margin:8px 0 20px} .prof .thumb{width:80px;height:80px} .prof .thumb,.prof .thumb .art{border-radius:50%} .prof h2{font-size:1.4rem;font-weight:600;margin:0 0 2px} .prof p{margin:0;color:var(--muted);font-size:.95rem;overflow-wrap:anywhere}
 .set{display:grid;gap:14px} .set label{display:block;font-weight:500} .set select{margin-top:6px} .set .speed{margin:4px 0 0}
 .bar{height:8px;background:var(--line)} .bar .mk{top:-5px;height:18px}
@@ -277,7 +277,7 @@ section.fin{margin:12px 0 0;text-align:center} .finring{position:relative;width:
 .bars .full::after{transform:none;transition:transform .2s} .bars .run::after{animation:segrun var(--d,2s) linear var(--o,0s) both} @keyframes segrun{to{transform:translateX(-4%)}}
 .air.once,.air:has(.cap){padding-bottom:20px} .air .cap{margin:10px 0 4px;text-align:center;font-weight:600} .air.once .segs{margin-top:12px}
 .air.fresh .spk{animation:popin .5s var(--lively) backwards} .air.fresh .spk:last-child{animation-delay:.09s} .air.fresh .disc{animation:popin .46s var(--lively) .05s backwards} @keyframes popin{from{opacity:0;transform:scale(.6)}}
-.air+.speed{margin-top:14px} @media (min-width:700px){.air{border-radius:16px;margin-left:0;margin-right:0;padding-left:28px;padding-right:28px}}
+.air+.speed{margin-top:14px} @media (max-width:350px){.face{width:66px;height:66px} .disc{width:64px;height:64px;min-height:64px}} @media (min-width:700px){.air{border-radius:16px;margin-left:0;margin-right:0;padding-left:28px;padding-right:28px}}
 
 /* ---------- Reading: the text looks like the real thing (js/papers.js) ---------- */
 .paper{position:relative;margin:14px 0 0;padding:18px;border-radius:12px;background:var(--bg);box-shadow:0 0 0 1px var(--line)} .paper .text{padding:0;border-radius:0;background:none;font-size:1.08rem;line-height:1.55} .paper .ttl{display:block;font-weight:600;font-size:1.3rem;line-height:1.25;letter-spacing:-.01em;margin-bottom:8px} .paper .sig{display:block;margin-top:8px;text-align:right;font-weight:600}

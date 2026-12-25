@@ -27,6 +27,7 @@ ok(marks > 150, 'the proof is still marked', marks);
 ok(!plainOnes, 'each kind of text has its own look', plainOnes);
 
 // Two people in a recording are a woman and a man, each with a letter; one voice that only informs is a radio
+Object.assign(globalThis, { document: doc, window: doc.defaultView, matchMedia: () => ({ matches: true, addEventListener() { } }), addEventListener() { }, localStorage: { getItem: () => null, setItem() { } }, location: { hash: '' } });
 const { airHtml } = await import(ROOT + '/js/onair.js'), W = /^p[2458]$/;
 const { object } = await import(ROOT + '/js/art.js');
 const faces = Object.fromEntries([1, 2, 3, 4, 5, 6, 7, 8].map(n => ['p' + n, object('p' + n)]));
