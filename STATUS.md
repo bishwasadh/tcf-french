@@ -2,6 +2,13 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.41.0 (2026-12-25): twice as many questions for speaking task 3
+- **Why:** two lists of topics that candidates reported in 2026 show what comes up in the last speaking task: first the internet and phones, then work, then immigration and language, then studies, media, city life and travel.
+- **"Give your opinion"** has 24 questions now. The new ones (`op13` to `op24`): speaking the language of the country, making friends in a new country, liking your job, changing jobs, work messages in the evening, a phone at ten, video games, television, tourists, eating less meat, living with grandparents, many years of study. Both sides, three reasons and an examiner who asks back, like before. The list has two groups (`* title` in the source).
+- "How to say it" now also works for jusqu'à, lorsqu'il, puisqu'on and the like.
+- New picture: `gamepad`.
+- Source `tools/opinion-src.txt`. No French teacher has read it yet.
+
 ## v5.40.0 (2026-12-25): more talks for speaking task 2, and a round like in the exam
 - **Why:** candidates who report their exam topics in 2026 name travel, going out, housing, moving, courses, children and services most often for the second speaking task. The app had ten talks where you ask and it answers; most of these themes were missing.
 - **"Ask and get answers"** has 24 talks now (`r11` to `r24`): a week in the sun, a music festival, a friend's new town, a room to rent, a cooking class, a babysitter, the library, a rented car, a dentist, the train across Canada, adopting a cat, the street party, college, a summer camp. In six of them you talk with somebody you say "tu" to. The list has two groups, A2 and B1; everything is open.
