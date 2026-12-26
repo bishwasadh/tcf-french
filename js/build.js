@@ -1,7 +1,7 @@
 // Sentence building: small pieces you can say (c'est + facile = c'est facile), then swap one piece at a time.
 import { finishHtml } from './road.js';
 import { ding, hush } from './ding.js';
-import { state, save, today, dayRec, bump } from './store.js';
+import { state, save, today, dayRec, bump, keepBest } from './store.js';
 import { C } from './content.js';
 import { speak, stop } from './speech.js';
 import { $, esc, render, onLeave, shuffle, SKIP, onSkip, onBack } from './ui.js';
@@ -42,7 +42,7 @@ export function screenBuild(id) {
   const draw = () => {
     const s = S[i];
     if (!s) {
-      state.build[b.id] = { date: today(), right, of }; dayRec(); bump('build'); save();
+      state.build[b.id] = { date: today(), ...keepBest(state.build[b.id], right, of, skipped) }; dayRec(); bump('build'); save();
       render(b.title, `${fin({ stop: { kind: 'build', id: b.id }, right, of, skipped, title: `You can now say ${b.f.length * b.p.length} sentences`, text: esc(b.title), n: [[right, `of ${of} right the first time`], [b.f.length, 'sentence starts'], [b.p.length, 'words to put in']] })}
         <ul class="rows">${b.f.map(f => `<li class="zrow"><span class="grow"><b lang="fr">${esc(f[0].replace('{}', '…'))}</b><span class="small muted sub">${esc(f[1].replace('{}', '…'))}</span></span></li>`).join('')}</ul>
         ${finishHtml()}`, opt); return;

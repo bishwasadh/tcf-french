@@ -2,7 +2,7 @@
 // One climb = a few words first, then three different recordings about the same thing. After each answer the learner reads what was said and hears it again.
 // The recordings are the app's own exam questions with our own voices, so an answer here also counts in Listening questions.
 // Progress is kept in state.zero under the climb's id (c01 ...), like the everyday lessons, so it syncs.
-import { state, save, today, dayRec, bump } from './store.js';
+import { state, save, today, dayRec, bump, keepBest } from './store.js';
 import { C } from './content.js';
 import { speak, stop, playLines, preloadLines, quizClip } from './speech.js';
 import { $, esc, render, onLeave, shuffle, SKIP, onSkip, onBack } from './ui.js';
@@ -148,7 +148,7 @@ export function screenLadder(id) {
     view().querySelectorAll('[data-l]').forEach(b => b.onclick = () => { stop(); playLines(it, +b.dataset.l, +b.dataset.l, { rate: SLOW_STEP, onLine: mark }); });
   };
   const finish = () => {
-    const right = res.filter(Boolean).length, old = state.zero[c.id]; state.zero[c.id] = { date: today(), right, of: 3, n: (old?.n || 0) + 1 }; dayRec(); save();
+    const right = res.filter(Boolean).length, old = state.zero[c.id]; state.zero[c.id] = { date: today(), ...keepBest(old, right, 3, skipped), n: (old?.n || 0) + 1 }; dayRec(); save();
     const n = nextClimb(), more = c.once.some(x => !state.done[x]);
     const word = res[2] ? 'You understood a new recording the first time you heard it. That is what the exam asks.' : right ? 'Once only is the hard part. It gets easier with every one you do.' : 'These were hard ones. Do the same one again tomorrow and you will hear much more.';
     render(c.title, `${fin({ stop: { kind: 'listen', id: c.id }, right, of: 3, skipped, title: `${right} of 3 right`, text: word })}<section><ol class="rungs end">${STEP.map((s, k) => `<li class="${res[k] ? 'ok' : 'no'}">${s}<span class="vh">${res[k] ? ', right' : ', not yet'}</span></li>`).join('')}</ol></section>

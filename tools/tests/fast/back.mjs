@@ -4,7 +4,7 @@ import { boot, state } from './kit.mjs';
 let bad = 0, n = 0; const ok = (c, w, x = '') => { n++; if (!c) { bad++; console.log('BAD', w, x); } };
 const local = { 'tcf-french-hello': '1' };
 const run = async (hash, L) => {
-  const p = await boot({ st: state(L), local }), { $ } = p, at = () => +$('.zbar')?.getAttribute('aria-valuenow'), kinds = new Set(); await p.go(hash);
+  const was = state(L).zero[hash.split('/')[2]], p = await boot({ st: state(L), local }), { $ } = p, at = () => +$('.zbar')?.getAttribute('aria-valuenow'), kinds = new Set(); await p.go(hash);
   const kind = () => ($('.guess .bits') ? 'guess' : $('.onetip') ? 'tip' : $('#ty') ? 'type' : $('.tiles') ? 'tiles' : $('.choice') ? 'question' : $('.chat') ? 'talk' : $('.mtext') ? 'text' : $('#sp') ? 'try' : 'card');
   for (let k = 0; k < 160 && $('.zbar'); k++) {
     const i = at(), here = kind(), pv = $('#pv'); kinds.add(here); ok(pv && (i === 1 || !pv.disabled), `${hash} step ${i}, ${here}: a way back`, $('#view').textContent.slice(0, 80));
@@ -14,7 +14,7 @@ const run = async (hash, L) => {
     }
     ($('#skq') || $('#nx')).click(); await p.wait(2);
   }
-  ok($('.fin'), hash + ' comes to its end'); const z = p.store().zero[hash.split('/')[2]]; ok(z && z.right === 0, 'nothing was answered, so nothing counts as right', JSON.stringify(z));
+  ok($('.fin'), hash + ' comes to its end'); const z = p.store().zero[hash.split('/')[2]]; ok(z && z.right === (was?.right || 0), was ? 'nothing was answered, so the result from before stays' : 'nothing was answered, so nothing counts as right', JSON.stringify(z));
   ok(!p.errs.length, 'no errors', p.errs[0]); p.close(); return [...kinds];
 };
 const seen = new Set([...(await run('#/zero/z05', 6)), ...(await run('#/zero/z13', 13)), ...(await run('#/zero/z24', 24)), ...(await run('#/middle/m01', 41))]);

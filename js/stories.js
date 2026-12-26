@@ -1,6 +1,6 @@
 // A story in chapters (data/v2/stories.json): read and listen for pleasure, two easy questions, on to the next chapter.
 // Progress is kept in state.zero under the chapter's id (s01 ...), like the everyday lessons, so it syncs.
-import { state, save, today, dayRec, bump } from './store.js';
+import { state, save, today, dayRec, bump, keepBest } from './store.js';
 import { C } from './content.js';
 import { stop, preloadLines } from './speech.js';
 import { $, esc, render, onLeave, shuffle, SKIP, onSkip, onBack } from './ui.js';
@@ -52,7 +52,7 @@ export function screenStories(id) {
   };
   const end = () => {
     const right = count(true), skipped = count(null);
-    hush(); state.zero[c.id] = { date: today(), right, of: c.quiz.length }; dayRec(); bump('story'); save(); const n = L[no];
+    hush(); state.zero[c.id] = { date: today(), ...keepBest(state.zero[c.id], right, c.quiz.length, skipped) }; dayRec(); bump('story'); save(); const n = L[no];
     render(name, `${fin({ stop: { kind: 'story', id: c.id }, right, of: c.quiz.length, skipped, title: n ? `Chapter ${no} of ${L.length} done` : 'You read a whole story in French', text: `${right} of ${c.quiz.length} questions right.` })}
       <div class="ends"><a class="btn wide primary startbtn" href="#/today">Back to your path</a>${n ? `<a class="btn wide" href="#/story/${n.id}">Next chapter: <span lang="fr">${esc(n.title)}</span></a>` : ''}</div>`, opt);
   };

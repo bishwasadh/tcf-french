@@ -1,7 +1,7 @@
 // Words by theme, then the long talk (speaking task 3). Text: tools/themes-src.txt, made by tools/build_themes.py. Same 15 themes as the question bank.
 // One theme: 12 words in three small groups, a model talk made with them, then your own talk without a clock. The clock comes after that (#/timed/s/3/<theme>).
 // Finished words are kept in state.zero under 't-<theme>' and become word cards (content.js). Nobody marks the talk: the learner ticks the words they used.
-import { state, save, today, dayRec, bump } from './store.js';
+import { state, save, today, dayRec, bump, keepBest } from './store.js';
 import { C } from './content.js';
 import { speak, stop, quizClip } from './speech.js';
 import { $, esc, render, onLeave, shuffle, SKIP, onSkip } from './ui.js';
@@ -39,12 +39,12 @@ export function screenTheme(id, part) {
   const opt = { back: '#/theme', tab: 'practice' }; const old = state.zero[key(t.id)], W = all(t), en = Object.fromEntries(W);
   const S = GROUPS.flatMap(([g, title]) => [{ t: 'words', g, title }, ...shuffle(t[g]).slice(0, 2).map(w => ({ t: 'check', w, g }))]); S.push({ t: 'model' }, { t: 'talk' }, { t: 'used' });
   const of = S.filter(s => s.t === 'check').length;
-  let i = part === 'talk' ? S.findIndex(s => s.t === 'model') : 0, right = 0, halt = stop, off = null, ask = t.ask[1], used = new Set();
+  let i = part === 'talk' ? S.findIndex(s => s.t === 'model') : 0, right = 0, skipped = 0, halt = stop, off = null, ask = t.ask[1], used = new Set();
   onLeave(() => { hush(); halt(); stop(); off?.(); });
   const top = () => `<div class="zbar" role="progressbar" aria-label="Progress" aria-valuenow="${i + 1}" aria-valuemax="${S.length}"><i style="width:${Math.round((i + 1) / S.length * 100)}%"></i></div>`;
   const next = () => { hush(); halt(); halt = stop; stop(); off?.(); off = null; i++; if (S[i]?.t === 'model') keepWords(); draw(); };
   // The words are safe as soon as all three groups were heard, also when the talk is left for another day.
-  const keepWords = () => { const z = state.zero[key(t.id)]; state.zero[key(t.id)] = { ...z, date: today(), right, of }; dayRec(); bump('theme'); save(); };
+  const keepWords = () => { const z = state.zero[key(t.id)]; state.zero[key(t.id)] = { ...z, date: today(), ...keepBest(z, right, of, skipped) }; dayRec(); bump('theme'); save(); };
 
   const drawWords = s => {
     render(t.title, `${top()}${i ? '' : `<div class="wpic low">${stopPicture({ kind: 'theme', id: t.id }, { foot: true })}</div>`}<h2 class="zq">${s.title}</h2>${rowsHtml(t[s.g])}<button class="wide startbtn" id="nx">Next</button>`, opt);
@@ -53,7 +53,7 @@ export function screenTheme(id, part) {
   const drawCheck = ({ w: [fr, mean], g, again }) => {
     const ear = quizClip(fr), ch = shuffle([mean, ...shuffle(t[g].filter(x => x[0] !== fr)).slice(0, 2).map(x => x[1])]);
     render(t.title, `${top()}<h2 class="zq">${ear ? 'Listen. What does it mean?' : 'What does this mean?'}</h2>${ear ? '' : `<div class="zword" lang="fr">${esc(fr)}</div>`}<div class="row hearrow"><button class="primary" id="hear">🔊 Listen</button></div>${speedHtml()}
-      <div class="choices">${ch.map((x, k) => `<button class="choice" data-c="${k}">${esc(x)}</button>`).join('')}</div>${SKIP}`, opt); onSkip(next);
+      <div class="choices">${ch.map((x, k) => `<button class="choice" data-c="${k}">${esc(x)}</button>`).join('')}</div>${SKIP}`, opt); onSkip(() => { skipped++; next(); });
     $('#hear').onclick = () => say(fr); say(fr);
     view().querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
       const ok = ch[+b.dataset.c] === mean; if (ok && !again) right++; if (!ok && !again) S.splice(i + 2, 0, { t: 'check', w: [fr, mean], g, again: true });      // comes back once

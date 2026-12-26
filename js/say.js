@@ -35,11 +35,22 @@ export function numFr(n) {
 const inWords = n => numFr(+n).split(' ').map(w => (phon(w) || !w.includes('-') ? w : w.replace(/^(vingt|trente|quarante|cinquante|soixante|quatre-vingt)-/, (_, t) => (t === 'quatre-vingt' ? 'quatre-vingts ' : t + ' ')))).join(' ');
 export const spelled = fr => (!/\d/.test(fr) ? fr : fr.replace(/\b1er\b/g, 'premier').replace(/\b(\d{1,2}) ?h(?: ?(\d{2}))?(?!\p{L})/gu, (_, h, m) => `${+h === 1 ? 'une heure' : inWords(h) + ' heures'}${+m ? ' ' + inWords(m) : ''}`).replace(/(\d) ?\$/g, '$1 dollars').replace(/(\d) ?%/g, '$1 pour cent').replace(/\d+/g, n => (n.length < 7 ? inWords(n) : n)));
 const nep = (fr, own) => (/\d/.test(fr) && nepBy(spelled(fr), own)) || C.v2.phon?.t?.[fr] || phon(fr.toLowerCase())?.[1] || nepBy(fr, own);
+// "bon" and "bonne" both read BOHN. The n of a nose sound is written small now, a small raised n, and an n that is said stays big. The line in Devanagari knows which is which (ँ or न): both have their n's in the same order.
+// Without that line, or when it has another number of them: the last n of "ahn", "ohn", "uhn", "an".
+export function nosed(en, ne = '') {
+  const at = [...en.replace(/\([^)]*\)/g, m => ' '.repeat(m.length)).matchAll(/n/gi)].map(m => m.index), t = ne.match(/[ँंङनञण]/g) || [], sure = t.length === at.length, small = new Set(at.filter((i, k) => (sure ? /[ँं]/.test(t[k]) : /[A-ZÜ]{2}|-/.test(en) && /(ah|oh|uh|(^|[^aeou])a)$/i.test(en.slice(0, i)) && !/^[aeiouüy]/i.test(en.slice(i + 1)))));
+  let out = '', from = 0; for (const i of small) { out += esc(en.slice(from, i)) + `<sup>${en[i]}</sup>`; from = i + 1; } return out + esc(en.slice(from));
+}
+// One plain line about it, on the first screens that show such an n.
+export function noseHint(L) {
+  if ((state.settings.pron || 'both') === 'ne' || !L.some(([fr, pron]) => pronHtml(fr, pron).includes('<sup>'))) return ''; let n = 0; try { n = +localStorage.getItem('tcf-french-nose') || 0; if (n < 4) localStorage.setItem('tcf-french-nose', n + 1); } catch { }
+  return n < 4 ? '<p class="small muted nosehint">A small raised <b>n</b>: the sound goes through your nose, and you don\'t say the n.</p>' : '';
+}
 // pron = the hand-written English style, if there is one. Settings: both (default) / en / ne.
 // own = the learner wrote a part of it: a word the app does not know, like a name, stays as it is.
 export function pronHtml(fr, pron, own = false) {
   const m = state.settings.pron || 'both'; const en = pron || phon(String(fr).toLowerCase())?.[0] || byWord(spelled(String(fr)), own); const ne = nep(String(fr), own);
-  return `<div class="pron">${m !== 'ne' || !ne ? (en ? `<span>${esc(en)}</span>` : '') : ''}${m !== 'en' && ne ? `<span lang="ne">${esc(ne)}</span>` : ''}</div>`;
+  return `<div class="pron">${m !== 'ne' || !ne ? (en ? `<span>${nosed(en, ne)}</span>` : '') : ''}${m !== 'en' && ne ? `<span lang="ne">${esc(ne)}</span>` : ''}</div>`;
 }
 // The meaning in Nepali, under the English one, or behind it in a line of text (row). data/v2/nepali.json has every word card (tools/build_nepali.py). Profile > Meanings turns it off.
 export function neHtml(fr, row = false, own = '') {      // own = the meaning that a saved word brings along (tap.js)
@@ -50,7 +61,7 @@ export function neHtml(fr, row = false, own = '') {      // own = the meaning th
 export function quebecHtml(fr, pron) {
   if (state.settings.accent === 'fr' || !pron || !/[td][iuyîû]/i.test(fr)) return '';
   const qc = pron.replace(/[td](?=ee|ü|y)/gi, c => c + (c === c.toLowerCase() ? (c === 't' ? 's' : 'z') : c === 'T' ? 'S' : 'Z'));
-  return qc === pron ? '' : `<p class="small muted qcsay">🍁 In Québec you often hear <b>${esc(qc)}</b></p>`;
+  return qc === pron ? '' : `<p class="small muted qcsay">🍁 In Québec you often hear <b>${nosed(qc, nep(fr))}</b></p>`;
 }
 // Woman or man. One listener in app.js handles every pair of buttons (data-teacher).
 const teacherHtml = open => !hasTeachers() || state.settings.accent === 'fr' ? '' : `<div class="teacher" role="group" aria-label="Voice" ${open ? '' : 'hidden'}>${[['w', 'Woman'], ['m', 'Man']].map(([k, n]) => `<button data-teacher="${k}" aria-pressed="${(state.settings.teacher || 'w') === k}">${n}</button>`).join('')}</div>`;

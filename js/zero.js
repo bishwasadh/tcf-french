@@ -2,12 +2,12 @@
 //   tip in English → meet 3-4 words (listen, meaning, sound) → quick check → … → mixed quiz → optional "try saying it".
 // Nothing asks the learner to speak before the word is understood, and speaking can always be skipped.
 // Words from finished lessons become word cards (see content.js: w.zl = lesson id).
-import { state, save, today, dayRec, bump } from './store.js';
+import { state, save, today, dayRec, bump, keepBest } from './store.js';
 import { C } from './content.js';
 import { speak, stop, voiceStatus, VOICE_HELP, hasClip, norm, speakSound, speakQuiz, quizClip, SLOW } from './speech.js';
 import { $, esc, render, onLeave, shuffle, SKIP } from './ui.js';
 import { recording, playRecording, sayText } from './tap.js';
-import { pronHtml, neHtml, quebecHtml, wordByWord, wireWords, speakPanel, speedHtml, barSpeed, typedFit, soundsClose } from './say.js';
+import { pronHtml, noseHint, neHtml, quebecHtml, wordByWord, wireWords, speakPanel, speedHtml, barSpeed, typedFit, soundsClose } from './say.js';
 import { zeroLessons } from './path.js';
 import { markMissed } from './learn.js';
 import { screenWholeRoad, finishHtml, lights } from './road.js';
@@ -132,7 +132,7 @@ export function screenZeroLesson(id) {
     const letter = abc(it), rec = letter ? null : recording(it.fr);
     render(l.title, `${top()}<section class="learncard">${wpic(it)}${!i && S[1]?.t === 'tip' ? '<p class="small muted">First, just listen</p>' : ''}${it.use ? '<p class="small muted usetoday">You can use this one today</p>' : ''}
         <div class="${letter ? 'zletter' : 'zword'}" lang="fr">${esc(it.fr)}${letter && it.fr === it.fr.toUpperCase() ? ` <span>${esc(it.fr.toLowerCase())}</span>` : ''}</div>
-        ${letter ? `${pronHtml(it.fr, it.en)}<p>${esc(it.note)}</p>` : `<div class="zen">${esc(it.en)}${neHtml(it.fr)}</div>${pronHtml(it.fr, it.pron)}${quebecHtml(it.fr, it.pron)}${it.note ? `<p class="muted">${esc(it.note)}</p>` : ''}`}
+        ${letter ? `${pronHtml(it.fr, it.en)}${noseHint([[it.fr, it.en]])}<p>${esc(it.note)}</p>` : `<div class="zen">${esc(it.en)}${neHtml(it.fr)}</div>${pronHtml(it.fr, it.pron)}${noseHint([[it.fr, it.pron]])}${quebecHtml(it.fr, it.pron)}${it.note ? `<p class="muted">${esc(it.note)}</p>` : ''}`}
         <div class="row hearrow">${canHear(it) ? '<button class="primary" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button>' : ''}${rec && tts() ? '<button id="real">👤 Real person</button>' : ''}</div>
         ${it.ex ? `<button class="exword" id="ex">🔊 <span><span class="small muted sub">Now hear it inside a whole word</span><b lang="fr">${esc(it.ex[0]).split(it.fr).join(`<mark>${esc(it.fr)}</mark>`)}</b> = ${esc(it.ex[1])}${pronHtml(it.ex[0])}${it.ex[2] ? `<span class="small muted sub">${esc(it.ex[2])}</span>` : ''}</span></button>` : ''}
         ${speedHtml()}${showWords ? wordByWord(it.fr) : ''}</section>
@@ -185,7 +185,7 @@ export function screenZeroLesson(id) {
   };
   const finish = () => {
     stop(); if (off) { off(); off = null; }
-    const isNew = !state.zero[l.id], before = lights().on; state.zero[l.id] = { date: today(), right, of: first }; dayRec(); bump(mid ? 'middle' : 'zero'); save();
+    const isNew = !state.zero[l.id], before = lights().on; state.zero[l.id] = { date: today(), ...keepBest(state.zero[l.id], right, first, skipped) }; dayRec(); bump(mid ? 'middle' : 'zero'); save();
     const passed = skipped ? [[skipped, 'skipped']] : [];
     if (mid) return render(l.title, `${fin({ stop: here, right, of: first, title: `Lesson ${no} of ${L.length} done`, text: esc(l.title), n: [[right, `of ${first} right the first time`], ...passed, [l.items.length, 'words and sentences']] })}${wordWall(l.items.slice(0, 9))}${middleEnd(l)}`, opt), wall(l.items);
     const words = isNew ? lights().on - before : 0;

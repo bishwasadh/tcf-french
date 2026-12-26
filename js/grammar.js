@@ -1,6 +1,6 @@
 // Grammar lessons. One lesson = why it works (simple words, sometimes the same idea in Nepali), small pieces to tap,
 // examples to hear and repeat, then a few questions, one per screen. Text: tools/grammar-src.txt, made by tools/build_grammar.py.
-import { state, save, today, dayRec, bump } from './store.js';
+import { state, save, today, dayRec, bump, keepBest } from './store.js';
 import { C } from './content.js';
 import { speak, stop, quizClip, speakQuiz, SLOW } from './speech.js';
 import { $, esc, render, onLeave, shuffle, SKIP, onSkip, onBack } from './ui.js';
@@ -130,7 +130,7 @@ export function screenLesson(id) {
   const draw = () => {
     const s = S[i];
     if (s) { ({ why: drawWhy, hear: drawHear, pick: drawPick, order: drawOrder })[s.t](s); back(); return; }
-    state.grammar[x.id] = { date: today(), right, of }; dayRec().blocks.grammar = true; bump('grammar'); save();
+    state.grammar[x.id] = { date: today(), ...keepBest(state.grammar[x.id], right, of, skipped) }; dayRec().blocks.grammar = true; bump('grammar'); save();
     const L = all(), nx = L.slice(L.indexOf(x) + 1).find(y => !state.grammar[y.id]);
     render(x.title_en, `${fin({ stop: { kind: 'grammar', id: x.id }, right, of, skipped, title: 'Lesson finished', text: `${right} of ${of} right on the first try.${right < of - 1 ? ' You can do it again tomorrow.' : ''}` })}${finishHtml()}
       ${nx ? `<a class="btn wide" href="#/lesson/${nx.id}" style="margin-top:9px">Next in grammar: ${esc(nx.title_en)}</a>` : ''}`, opt);

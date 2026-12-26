@@ -2,7 +2,7 @@
 // A lesson shows one mistake beside the right sentence and says why; then six short questions: which one is right, is this right, tap the mistake, write it right.
 // One of the six is always right as it stands, so you learn where the "mistake" is none. A mixed round brings back what you did.
 // What stands in your own saved texts comes first (js/marking.js finds it on the device). Progress is kept in state.zero under tm01 to tm30, so it syncs.
-import { state, save, today, dayRec, bump } from './store.js';
+import { state, save, today, dayRec, bump, keepBest } from './store.js';
 import { C } from './content.js';
 import { speak, stop } from './speech.js';
 import { $, esc, render, onLeave, shuffle, pick, toast, answerBar, SKIP, onSkip } from './ui.js';
@@ -100,12 +100,12 @@ function run(title, Q, opt, end) {
 }
 
 const again = miss => { const L = [...new Set(miss)]; return L.length ? `<section class="group"><h3>Look at these again</h3><ul class="rows list">${L.map(x => row(x, `<span lang="fr">${esc(x.right)}</span>`)).join('')}</ul></section>` : ''; };
-const keep = (id, right, of) => { const old = state.zero[id]; state.zero[id] = { date: today(), right, of, n: (old?.n || 0) + 1 }; dayRec(); save(); };
+const keep = (id, right, of, skipped) => { const old = state.zero[id]; state.zero[id] = { date: today(), ...keepBest(old, right, of, skipped), n: (old?.n || 0) + 1 }; dayRec(); save(); };
 
 function screenMix() {
   const opt = { back: '#/repair', tab: 'tests' }, Q = mixed();
   run('Mixed round', Q, opt, (right, miss, skipped) => {
-    keep('tmmix', right, Q.length); const n = nextRepair();
+    keep('tmmix', right, Q.length, skipped); const n = nextRepair();
     render('Mixed round', `${fin({ stop: { kind: 'repair', id: 'mix' }, right, of: Q.length, skipped, title: `${right} of ${Q.length} right`, text: right >= 9 ? 'You see these mistakes at once. Read your next text the same way.' : 'A mistake that you find yourself does not cost you points. Try another round tomorrow.' })}
       <div class="ends">${n ? `<a class="btn wide primary startbtn" href="#/repair/${n.id}">Next: ${esc(n.title)}</a>` : '<a class="btn wide primary startbtn" href="#/writing">Write a text</a>'}<button class="wide" id="again">Another round</button><a class="btn wide" href="#/repair">All typical mistakes</a></div>${again(miss)}`, opt);
     $('#again').onclick = screenMix;
@@ -125,7 +125,7 @@ export function screenRepair(id) {
     ${speedHtml({ replay: '#hear' })}<button class="primary wide startbtn" id="nx">Six short questions</button>`, opt);
   $('#hear').onclick = () => { stop(); speak(x.right, { rate: .85 }); };
   $('#nx').onclick = () => { stop(); const Q = lesson(x); run(x.title, Q, opt, (right, miss, skipped) => {
-    keep(x.id, right, Q.length); const n = nextRepair();
+    keep(x.id, right, Q.length, skipped); const n = nextRepair();
     render(x.title, `${fin({ stop: { kind: 'repair', id: x.id }, right, of: Q.length, skipped, title: `${right} of ${Q.length} right`, text: right === Q.length ? 'You find it and you can repair it. Look for it in your next text.' : 'Read the right sentence aloud three times, then try once more.' })}
       <p class="center"><b lang="fr">${esc(x.right)}</b></p>
       <div class="ends"><a class="btn wide primary startbtn" href="#/repair/${n ? n.id : 'mix'}">${n ? `Next: ${esc(n.title)}` : 'Mixed round: ten sentences'}</a><button class="wide" id="again">Do it again</button>${g ? `<a class="btn wide" href="#/lesson/${g.id}">Grammar lesson: ${esc(g.title_en)}</a>` : ''}<a class="btn wide" href="#/repair">All typical mistakes</a></div>`, opt);

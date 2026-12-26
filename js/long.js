@@ -2,7 +2,7 @@
 // One text = six words first, then the question, then the text, then four answers. Three questions for each text.
 // After an answer every choice says why it is right or wrong, and the proof is marked in the text.
 // Progress is kept in state.zero under the text's id (lr01 ...), like the everyday lessons, so it syncs. A wrong answer also goes to the mistake notebook.
-import { state, save, today, dayRec, bump } from './store.js';
+import { state, save, today, dayRec, bump, keepBest } from './store.js';
 import { C } from './content.js';
 import { stop } from './speech.js';
 import { $, esc, render, onLeave, fmtTime, SKIP, onSkip } from './ui.js';
@@ -83,7 +83,7 @@ export function screenLong(id) {
     draw();
   };
   const end = () => {
-    const old = state.zero[t.id]; state.zero[t.id] = { date: today(), right, of: all, sec, n: (old?.n || 0) + 1 }; dayRec(); save();
+    const old = state.zero[t.id]; state.zero[t.id] = { date: today(), ...keepBest(old, right, all, skipped), sec: sec || old?.sec || 0, n: (old?.n || 0) + 1 }; dayRec(); save();
     const show = () => {
       const n = nextLong();
       render('Text finished', `${fin({ stop: { kind: 'long', id: t.id }, right, of: all, skipped, title: `${right} of ${all} right`, text: `You read ${t.n} words in French.${sec && sec < 3600 ? ` It took ${fmtTime(sec)} to read and answer the first question. In the exam you have about 1:30 for one question.` : ''}` })}

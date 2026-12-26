@@ -70,8 +70,9 @@ export function screenFeed() {
     const b = e.target.closest('button'); const i = +(e.target.closest('.fcard')?.dataset.i ?? -1); const c = cards[i]; if (!c || c.t === 'time') return;
     if (!b) { if (!e.target.closest('a')) { stop(); if (c.t !== 'quiz') show(i); play(c); } return; }
     if (b.dataset.act === 'again') { run++; stop(); play(c); } if (b.dataset.act === 'slow') { run++; stop(); play(c, .5); }
-    if (b.dataset.act === 'know') { const s = state.feed[c.k]; s.know = !s.know; b.setAttribute('aria-pressed', s.know); save(); toast(s.know ? "OK, you'll see it less" : "OK, you'll see it more"); }
-    if (b.dataset.a) { const ok = b.dataset.a === '1'; ding(ok); show(i); el(i).querySelectorAll('[data-a]').forEach(x => { x.disabled = true; if (x.dataset.a === '1') x.classList.add('yes'); else if (x === b) x.classList.add('no'); }); state.feed[c.k].know = ok && !!state.feed[c.k].right; state.feed[c.k].right = ok; if (!ok) { recent.splice(0, 5); markMissed(c.it); } }
+    const rec = () => (state.feed[c.k] ||= { date: today(), n: 1 });      // tapped before the card has come to rest, or the sync has brought another copy of the progress
+    if (b.dataset.act === 'know') { const s = rec(); s.know = !s.know; b.setAttribute('aria-pressed', s.know); save(); toast(s.know ? "OK, you'll see it less" : "OK, you'll see it more"); }
+    if (b.dataset.a) { const ok = b.dataset.a === '1'; ding(ok); show(i); el(i).querySelectorAll('[data-a]').forEach(x => { x.disabled = true; if (x.dataset.a === '1') x.classList.add('yes'); else if (x === b) x.classList.add('no'); }); const s = rec(); s.know = ok && !!s.right; s.right = ok; if (!ok) { recent.splice(0, 5); markMissed(c.it); } }
   };
   F.onkeydown = e => { const d = { ArrowDown: 1, ArrowUp: -1, ' ': 1, PageDown: 1, PageUp: -1 }[e.key]; if (d && !e.target.closest('button')) { e.preventDefault(); el(active + d)?.scrollIntoView({ behavior: 'smooth' }); } };
   $('#fauto').onclick = () => { auto = !auto; $('#fauto').setAttribute('aria-pressed', auto); $('#fauto').textContent = auto ? '■ Stop' : '▶ Hands-free'; if (auto) start(active); };

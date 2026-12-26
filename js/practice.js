@@ -51,8 +51,8 @@ function round({ kind, title, back, steps, draw, again, more, before }) {      /
     return bar;
   };
   const finish = () => {
-    const old = roundsOf(kind).filter(x => x.g === more?.g).pop(); saveRound(kind, right, of, more); dayRec(); bump('prac'); save(); const m = missedNow().length;
-    render(title, `${fin({ stop: { kind: FINPIC[kind] || kind }, right, of, skipped, title: `${right} of ${of} right`, text: `${right === of ? 'All of them. Well done!' : right >= of * .6 ? 'Good work.' : 'These were hard ones. They get easier each time you hear them.'}${old ? ` Last time: ${old.r} of ${old.of}.` : ''}` })}
+    const old = roundsOf(kind).filter(x => x.g === more?.g).pop(), did = of - skipped; saveRound(kind, right, of, { ...more, skipped }); dayRec(); bump('prac'); save(); const m = missedNow().length;
+    render(title, `${fin({ stop: { kind: FINPIC[kind] || kind }, right, of, skipped, title: `${right} of ${of} right`, text: `${right === of ? 'All of them. Well done!' : right >= did * .6 ? 'Good work.' : 'These were hard ones. They get easier each time you hear them.'}${old ? ` Last time: ${old.r} of ${old.of}.` : ''}` })}
       <button class="primary wide startbtn" id="again">Another round</button>${m ? `<a class="btn wide" style="margin-top:8px" href="#/missed">Practise the words you missed (${m})</a>` : ''}<a class="btn wide" style="margin-top:8px" href="#/today">Back to your path</a>`, o);
     $('#again').onclick = again;
   };

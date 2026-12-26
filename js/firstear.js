@@ -3,7 +3,7 @@
 // a picture with four spoken sentences, and a spoken question with four spoken answers. The other listening questions of the app have written answers.
 // A set = sentences to learn first, four pictures, the questions to learn, four questions. "Like in the exam" = ten of them, each heard once, and all answers at the end.
 // Every sentence is one of the lessons that our own voices already say. Progress is kept in state.zero under fe01 to fe12, like the lessons, so it syncs.
-import { state, save, today, dayRec, bump } from './store.js';
+import { state, save, today, dayRec, bump, keepBest } from './store.js';
 import { C } from './content.js';
 import { speak, speakRow, stop, unlock, ownClip } from './speech.js';
 import { $, esc, render, onLeave, shuffle, answerBar, SKIP, onSkip, onBack } from './ui.js';
@@ -114,7 +114,7 @@ export function screenFirstear(id) {
     start();
   };
   const finish = () => {
-    const right = res.filter(Boolean).length, of = P.length + A.length, old = state.zero[s.id]; state.zero[s.id] = { date: today(), right, of, n: (old?.n || 0) + 1 }; dayRec(); save();
+    const right = res.filter(Boolean).length, of = P.length + A.length, old = state.zero[s.id]; state.zero[s.id] = { date: today(), ...keepBest(old, right, of, skipped), n: (old?.n || 0) + 1 }; dayRec(); save();
     const miss = [...P, ...A].filter((q, k) => !res[k]).flatMap(q => [...(q.ask ? [q.ask] : []), q.s[0]]).map(pair), n = nextFirst();
     render(s.title, `${fin({ stop: { kind: 'firstear', id: s.id }, right, of, skipped, title: `${right} of ${of} right`, text: right === of ? 'You understood every sentence without reading a word.' : 'Questions like these come first in the exam, so every one you learn here is an early point.' })}
       ${stage() === 0 ? finishHtml() : `<div class="ends"><a class="btn wide primary startbtn" href="#/today">Back to your path</a>${n ? `<a class="btn wide" href="#/firstear/${n.id}">One more: ${esc(n.title)}</a>` : ''}</div>`}

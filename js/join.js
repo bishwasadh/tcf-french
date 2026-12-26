@@ -2,7 +2,7 @@
 // Part 1, jn01 to jn20: two short sentences become one, each lesson with one linking word. Part 2, sy01 to sy10: the same idea in other words, because the
 // exam's writing task 3 may not copy its documents. A lesson = one example with the reason, then five short questions. All of it is read and written, nothing has to be heard.
 // Progress is kept in state.zero under the id of the lesson, so it syncs.
-import { state, save, today, dayRec, bump } from './store.js';
+import { state, save, today, dayRec, bump, keepBest } from './store.js';
 import { C } from './content.js';
 import { speak, stop } from './speech.js';
 import { $, esc, render, onLeave, shuffle, toast, answerBar, wc, SKIP, onSkip } from './ui.js';
@@ -84,7 +84,7 @@ function run(title, Q, opt, end) {
   draw();
 }
 
-const keep = (id, right, of) => { const old = state.zero[id]; state.zero[id] = { date: today(), right, of, n: (old?.n || 0) + 1 }; dayRec(); save(); };
+const keep = (id, right, of, skipped) => { const old = state.zero[id]; state.zero[id] = { date: today(), ...keepBest(old, right, of, skipped), n: (old?.n || 0) + 1 }; dayRec(); save(); };
 const again = miss => { const L = [...new Set(miss)]; return L.length ? `<section class="group"><h3>Look at these again</h3><ul class="rows list">${L.map(row).join('')}</ul></section>` : ''; };
 
 function screenMix() {
@@ -92,7 +92,7 @@ function screenMix() {
   for (const kinds of [['gap', 'same'], ['order'], ['pick', 'same'], ['write'], ['gap', 'same'], ['order'], ['pick', 'same'], ['write'], ['order'], ['gap', 'same']]) { const L = shuffle(all.filter(o => kinds.includes(o.q.t) && !Q.includes(o))); const o = L.find(a => !Q.some(b => b.x === a.x)) || L[0] || all.find(a => !Q.includes(a)); if (o) Q.push(o); }
   const opt = { back: '#/join', tab: 'tests' };
   run('Mixed round', Q, opt, (right, miss, skipped) => {
-    keep('jnmix', right, Q.length); const n = nextJoin();
+    keep('jnmix', right, Q.length, skipped); const n = nextJoin();
     render('Mixed round', `${fin({ stop: { kind: 'join', id: 'mix' }, right, of: Q.length, skipped, title: `${right} of ${Q.length} right`, text: 'Use two of these in your next text. One good link is worth more than five short sentences.' })}
       <div class="ends">${n ? `<a class="btn wide primary startbtn" href="#/join/${n.id}">Next: ${esc(n.title)}</a>` : '<a class="btn wide primary startbtn" href="#/writing">Write a text</a>'}<button class="wide" id="again">Another round</button><a class="btn wide" href="#/join">All lessons</a></div>${again(miss)}`, opt);
     $('#again').onclick = screenMix;
@@ -112,7 +112,7 @@ export function screenJoin(id) {
     ${speedHtml({ replay: '#hear' })}<button class="primary wide startbtn" id="nx">Five short questions</button>`, opt);
   $('#hear').onclick = () => { stop(); speak(one, { rate: .85 }); };
   $('#nx').onclick = () => { stop(); run(x.title, x.q.map(q => ({ x, q })), opt, (right, miss, skipped) => {
-    keep(x.id, right, x.q.length); const n = nextJoin();
+    keep(x.id, right, x.q.length, skipped); const n = nextJoin();
     render(x.title, `${fin({ stop: { kind: 'join', id: x.id }, right, of: x.q.length, skipped, title: `${right} of ${x.q.length} right`, text: right === x.q.length ? 'Use it once in the next text you write.' : 'Read the example once more, then try again. The second time is much easier.' })}
       <p class="center" lang="fr">${bold(x.one)}</p>
       <div class="ends"><a class="btn wide primary startbtn" href="#/join/${n ? n.id : 'mix'}">${n ? `Next: ${esc(n.title)}` : 'Mixed round: ten questions'}</a><button class="wide" id="again">Do it again</button>${g ? `<a class="btn wide" href="#/lesson/${g.id}">Grammar lesson: ${esc(g.title_en)}</a>` : ''}<a class="btn wide" href="#/join">All lessons</a></div>`, opt);

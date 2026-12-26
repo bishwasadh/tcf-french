@@ -1,5 +1,5 @@
 // Small UI helpers shared by app.js and the Version 2 screens.
-import { animateRender, moveTab } from './motion.js';
+import { animateRender, moveTab, makeRoom } from './motion.js';
 import { pageCover } from './art.js';
 export const $ = s => document.querySelector(s);
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -63,10 +63,11 @@ if (window.MutationObserver) new window.MutationObserver(L => {
   const bar = L.flatMap(m => [...m.addedNodes]).find(n => n.classList?.contains('fbar')); if (!bar) return;
   const high = bar.offsetHeight + (parseFloat(window.getComputedStyle(bar).bottom) || 0);      // on some pages it stands on the tabs
   document.body.style.setProperty('--fbar-h', high + 'px');      // look.css leaves this much room under the page
-  requestAnimationFrame(() => {
+  const asks = document.querySelector('#view .asks'), see = f => (asks ? f() : requestAnimationFrame(f));      // with a picture that makes room, first measure, then move
+  see(() => {
     const r = bar.isConnected && [...document.querySelectorAll('#view .choice.right, #view .pairbtn.right')].at(-1); if (!r) return;
     const by = r.getBoundingClientRect().bottom - (window.innerHeight - high - 14); if (by > 0) window.scrollBy({ top: by, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  });
+  }); if (asks) makeRoom(asks);
 }).observe(document.body, { childList: true });
 // A date for people: "December 22", with the year only when it is not this one.
 // The French letters, for keyboards that don't show them. They go into the field with this id, at the cursor, and the keyboard stays open.

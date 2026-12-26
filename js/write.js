@@ -2,7 +2,7 @@
 // One text = the task, six phrases, five short questions, the plan in the right order, then the learner's own text, one part at a time.
 // Every part says what to write, gives the start of a sentence to tap, and shows how the example says it. At the end the whole text can be checked (feedback.js).
 // Progress is kept in state.zero under the text's id (wr01 ...), the text itself in state.writings like every other text. What is not finished waits in localStorage.
-import { state, save, today, dayRec, bump, keepText, put } from './store.js';
+import { state, save, today, dayRec, bump, keepText, put, keepBest } from './store.js';
 import { C } from './content.js';
 import { stop } from './speech.js';
 import { $, esc, render, onLeave, wc, shuffle, toast, accentBar, SKIP, onSkip } from './ui.js';
@@ -45,7 +45,7 @@ function screenList() {
 export function screenWrite(id) {
   const g = guides().find(x => x.id === id); if (!g) return screenList();
   const task = sizeOf(g), opt = { back: '#/write', tab: 'practice' }, en = enMode() !== 'none', KEY = 'draft-' + g.id, P = g.parts, all = 3 + g.q.length + 2 + P.length + 1;
-  let halt = null, right = 0, asked = 0; onLeave(() => { hush(); if (halt) halt(); stop(); });
+  let halt = null, right = 0, asked = 0, skipped = 0; onLeave(() => { hush(); if (halt) halt(); stop(); });
   const top = n => `<div class="zbar" role="progressbar" aria-label="Progress" aria-valuenow="${n}" aria-valuemax="${all}"><i style="width:${Math.round(n / all * 100)}%"></i></div>`;
   let mine = []; try { mine = JSON.parse(localStorage.getItem(KEY)) || []; } catch { } if (!Array.isArray(mine)) mine = [];
   const keep = () => { try { mine.some(x => x?.trim()) ? put(KEY, JSON.stringify(mine)) : localStorage.removeItem(KEY); } catch { } };
@@ -79,7 +79,7 @@ export function screenWrite(id) {
     const q = Q[k]; let pick = -1;
     const draw = () => {
       const done = pick >= 0;
-      render('Which one?', `${top(2 + k)}${q.sub ? `<p class="small muted">${q.sub}</p><h2 class="zq tapfr" lang="fr">${esc(q.q)}</h2>` : `<h2 class="zq">${esc(q.q)}</h2>`}<div class="choices">${q.ch.map((c, i) => `<button class="choice ${done ? (i === q.a ? 'right' : i === pick ? 'wrong' : '') : ''}" data-i="${i}" ${q.sub || q.en ? '' : 'lang="fr"'} ${done ? 'disabled' : ''}><span>${esc(c)}</span></button>`).join('')}</div>${done ? '' : SKIP}`, opt); onSkip(() => { asked++; hush(); quiz(k + 1); });
+      render('Which one?', `${top(2 + k)}${q.sub ? `<p class="small muted">${q.sub}</p><h2 class="zq tapfr" lang="fr">${esc(q.q)}</h2>` : `<h2 class="zq">${esc(q.q)}</h2>`}<div class="choices">${q.ch.map((c, i) => `<button class="choice ${done ? (i === q.a ? 'right' : i === pick ? 'wrong' : '') : ''}" data-i="${i}" ${q.sub || q.en ? '' : 'lang="fr"'} ${done ? 'disabled' : ''}><span>${esc(c)}</span></button>`).join('')}</div>${done ? '' : SKIP}`, opt); onSkip(() => { asked++; skipped++; hush(); quiz(k + 1); });
       if (!done) document.querySelectorAll('#view [data-i]').forEach(b => b.onclick = () => { pick = +b.dataset.i; asked++; if (pick === q.a) right++; draw(); ding(pick === q.a); bar(pick === q.a, pick === q.a ? 'Right' : 'Not quite', q.why, 'Next', () => quiz(k + 1)); });
     };
     draw();
@@ -128,7 +128,7 @@ export function screenWrite(id) {
     $('#save').onclick = () => {
       const n = wc(ta.value); if (n < 10) { toast('Write a bit more first.'); return; }
       keepText({ task: g.task, prompt: g.id, text: ta.value, words: n, ...draftMark() });
-      state.zero[g.id] = { date: today(), right: right || state.zero[g.id]?.right || 0, of: asked || state.zero[g.id]?.of || 0, words: n, n: (state.zero[g.id]?.n || 0) + 1 };
+      state.zero[g.id] = { date: today(), ...(asked ? keepBest(state.zero[g.id], right, asked, skipped) : { right: state.zero[g.id]?.right || 0, of: state.zero[g.id]?.of || 0 }), words: n, n: (state.zero[g.id]?.n || 0) + 1 };
       bump('writing'); dayRec(); if (save()) localStorage.removeItem(KEY); mine = []; end(ta.value, n);
     };
   };

@@ -2,7 +2,7 @@
 // Twelve topics. One topic = three ways the examiner may ask, then your own answer built sentence by sentence, then saying it without reading, then the examiner asks.
 // The answer is made of whole sentences with choices, so it is right French from the start; a choice can also be typed. Nobody marks it.
 // Finished topics are kept in state.zero under the topic's id (ab01 ...) with the learner's own choices (say), so they sync. What is not finished waits in localStorage.
-import { state, save, today, dayRec, bump } from './store.js';
+import { state, save, today, dayRec, bump, keepBest } from './store.js';
 import { C } from './content.js';
 import { stop, quizClip } from './speech.js';
 import { $, esc, render, onLeave, shuffle, toast, fmtTime, SKIP, onSkip } from './ui.js';
@@ -75,7 +75,7 @@ function screenMine() {
 export function screenAbout(id) {
   if (id === 'help') return screenHelp(); if (id === 'mine') return screenMine(); if (id === 'interview' && aboutsDone()) return interview();
   const t = abouts().find(x => x.id === id); if (!t) return screenList();
-  const old = state.zero[t.id], title = t.title_en, N = t.lines.length, STEPS = 1 + 2 + N + 3; let own = ownOf(t), halt = null, off = null, right = 0, asked = 0;
+  const old = state.zero[t.id], title = t.title_en, N = t.lines.length, STEPS = 1 + 2 + N + 3; let own = ownOf(t), halt = null, off = null, right = 0, asked = 0, skipped = 0;
   onLeave(() => { hush(); if (halt) halt(); if (off) off(); stop(); });
   const clear = () => { hush(); if (halt) halt(); halt = null; if (off) off(); off = null; stop(); };
   const top = n => `<div class="zbar" role="progressbar" aria-label="Progress" aria-valuenow="${n}" aria-valuemax="${STEPS}"><i style="width:${Math.round(n / STEPS * 100)}%"></i></div>`;
@@ -93,7 +93,7 @@ export function screenAbout(id) {
   const quiz = k => {
     if (k >= Q.length) return build(0);
     const [of, [fr, en]] = Q[k], ear = quizClip(fr), ch = shuffle([of.want, ...shuffle([...new Set([t.want, ...other.map(x => x.want)])].filter(w => w !== of.want)).slice(0, 2)]);
-    render(title, `${top(1 + k)}<h2 class="zq">What does the examiner want to know?</h2>${host(ear ? '<p>Listen to my question.</p>' : `<div class="zword" lang="fr">${esc(fr)}</div>`, { who: examiner(), tint: 'teal', long: fr.length > 38 })}${LISTEN}${speedHtml()}<div class="choices">${ch.map((c, i) => `<button class="choice" data-c="${i}"><span>${esc(c[0].toUpperCase() + c.slice(1))}</span></button>`).join('')}</div>${SKIP}`, LIST); onSkip(() => { asked++; clear(); quiz(k + 1); });
+    render(title, `${top(1 + k)}<h2 class="zq">What does the examiner want to know?</h2>${host(ear ? '<p>Listen to my question.</p>' : `<div class="zword" lang="fr">${esc(fr)}</div>`, { who: examiner(), tint: 'teal', long: fr.length > 38 })}${LISTEN}${speedHtml()}<div class="choices">${ch.map((c, i) => `<button class="choice" data-c="${i}"><span>${esc(c[0].toUpperCase() + c.slice(1))}</span></button>`).join('')}</div>${SKIP}`, LIST); onSkip(() => { asked++; skipped++; clear(); quiz(k + 1); });
     $('#hear').onclick = () => say(fr); if ($('#slow')) $('#slow').onclick = () => say(fr, .6); say(fr);
     all('[data-c]').forEach(b => b.onclick = () => {
       const ok = ch[+b.dataset.c] === of.want; asked++; if (ok) right++; all('[data-c]').forEach((x, i) => { x.disabled = true; if (ch[i] === of.want) x.classList.add('right'); else if (x === b) x.classList.add('wrong'); });
@@ -145,7 +145,7 @@ export function screenAbout(id) {
     nav(() => (k < t.more.length ? exam(k + 1) : end()));
   };
   const end = () => {
-    const n = mineOf(t, own).length, was = state.zero[t.id]; state.zero[t.id] = { date: today(), right, of: asked, n, say: own, times: (was?.times || 0) + 1 }; bump('speaking', n + t.more.length); dayRec(); save(); try { localStorage.removeItem(KEY(t.id)); } catch { }
+    const n = mineOf(t, own).length, was = state.zero[t.id]; state.zero[t.id] = { date: today(), ...keepBest(was, right, asked, skipped), n, say: own, times: (was?.times || 0) + 1 }; bump('speaking', n + t.more.length); dayRec(); save(); try { localStorage.removeItem(KEY(t.id)); } catch { }
     const nx = nextAbout(), d = aboutsDone();
     render(title, `${fin({ stop: { kind: 'about', id: t.id }, right: 1, of: 1, title: was ? 'You said it once more' : 'Your answer is ready', text: `${n} sentences about ${esc(t.title_en.toLowerCase().replace(/^your /, 'your '))}. ${d < abouts().length ? `${d} of ${abouts().length} topics done.` : 'All twelve topics are done.'} Say it again tomorrow, without looking first.` })}
       <div class="ends"><a class="btn wide primary startbtn" href="#/today">Back to your path</a><a class="btn wide" href="#/about/interview">The interview</a>${nx ? `<a class="btn wide" href="#/about/${nx.id}">Next: ${esc(nx.title_en)}</a>` : ''}</div>`, LIST);

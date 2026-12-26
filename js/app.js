@@ -48,7 +48,7 @@ import { screenOpinion, opinions, opinionsDone, nextOpinion, opinionToday } from
 import { screenVerbs, verbs, verbsStarted, nextVerb, verbToday, verbTitle } from './verbs.js';
 import { screenTyping, initTyping, typingDone, LESSONS as TYPING } from './typing.js';
 import { initSearch, screenSearch, screenDictionary, screenWord } from './search.js';
-import { pronHtml, neHtml, speedHtml, showPace, speakPanel, wordByWord, wireWords } from './say.js';
+import { pronHtml, noseHint, neHtml, speedHtml, showPace, speakPanel, wordByWord, wireWords } from './say.js';
 import { initIcons } from './icons.js';
 import { hearSettings } from './feedback.js';
 import { screenHome, screenUnit, countWords, stopsOn, cityHtml, lights, DAY, finishHtml } from './road.js';
@@ -64,7 +64,7 @@ import { airHtml, airLine, airOn } from './onair.js';
 import { paperHtml } from './papers.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, TIPS, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.101.0';
+const VERSION = '5.102.0';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -286,7 +286,7 @@ function screenWords(only) {
         ${wordCard(w, shown, queue[i + 1])}
         <div><button class="ghost" id="hear">🔊 Listen</button></div>${speedHtml()}
         ${shown ? `<div class="zen">${esc(w.en)}${neHtml(w.fr, false, w.ne)}</div>
-          ${pronHtml(w.fr, w.pron)}
+          ${pronHtml(w.fr, w.pron)}${noseHint([[w.fr, w.pron]])}
           ${w.note ? `<div class="muted small">${esc(w.note)}</div>` : ''}
           ${recordingCredit(w)}
           ${w.qc ? `<div class="note" style="text-align:left">🍁 <b>Quebec:</b> ${esc(w.qc)}</div>` : ''}
@@ -794,7 +794,8 @@ const PANE = {
 };
 const pane = (id, face, name, h, more = '') => `<details class="shelf pane ${more}" data-pane="${id}" ${panes.has(id) ? 'open' : ''}><summary>${art(...face)}<span class="grow">${name}<span class="sub">${esc(PANE[id]())}</span></span></summary><div class="pbody">${h}</div></details>`;
 const syncWords = () => ({ off: 'Connecting', 'signed-out': 'Signed out', 'signed-in': 'Signed in', syncing: 'Syncing…', synced: `Synced ✓${sync.lastSync ? ' at ' + sync.lastSync.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : ''}`, offline: 'Offline. Everything is saved here and syncs when you are back online.', error: 'Sync did not work just now. It tries again by itself.' })[sync.status] || sync.status;
-function screenSettings() {
+function screenSettings(what) {      // #/settings/time = straight to the study time, from "Change it" on the home page
+  if (what === 'time') panes.add('learn');
   if (sync.status === 'signed-out' && !panes.size) panes.add('account');
   const st = { off: 'Connecting', 'signed-out': 'Signed out', 'signed-in': 'Signed in', syncing: 'Syncing…', synced: 'Synced ✓', offline: 'Offline, saved when you are back online', error: 'Sync error' }[sync.status] || sync.status;
   const doneNow = zeroDone(), run = streak();
@@ -851,6 +852,7 @@ function screenSettings() {
   $('#theme').onchange = e => { state.settings.theme = e.target.value; swapLook(applyTheme); save(); };
   $('#npd').onchange = e => { state.settings.newPerDay = Number(e.target.value); save(); };
   $('#dayMin').onchange = e => { state.settings.dayMin = Number(e.target.value); save(); };
+  if (what === 'time') setTimeout(() => { const s = $('#dayMin'); s?.scrollIntoView?.({ block: 'center' }); s?.focus({ preventScroll: true }); }, 60);
   $('#testv').onclick = async () => { if (hasTeachers() && state.settings.teacher !== 'device') await speak('bonjour'); await speak('Bonjour, je suis la voix du Québec.', { accent: 'qc' }); await speak('Bonjour, je suis la voix de France.', { accent: 'fr' }); };
   $('#bk').onclick = exportBackup; copiesBox($('#copies'), screenSettings);
   $('#rs').onchange = async e => { const f = e.target.files[0]; if (!f) return; if (!confirm('Replace the progress on this device with this backup? The texts you have written here stay.')) return; try { await importBackup(f); toast('Restored ✓'); screenSettings(); } catch (err) { toast(err.message); } };
