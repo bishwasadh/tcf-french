@@ -31,7 +31,7 @@ export function dress(root, who) {
 const FRIENDS = ['p1', 'p4', 'p8', 'p3', 'p6', 'p5'];
 export const askScene = (says, { voice = false, key = '', mood = '', still = false } = {}) => {
   const who = voice ? teacher() : FRIENDS[hash(key) % FRIENDS.length], tint = tintOf('q' + key);
-  return `<div class="asks ${mood} ${still || mood ? '' : 'fresh'}">${place(tint, key)}${asker(who, mood)}<div class="says ${voice ? 'snd' : says.length > 60 ? 'long' : ''}">${says}</div></div>`;
+  return `<div class="asks ${mood} ${still || mood ? '' : 'fresh'}">${place(tint, key)}${asker(who, mood)}<div class="says ${voice ? 'aud' : says.length > 60 ? 'long' : ''}">${says}</div></div>`;
 };
 export const sayBubble = () => `<button class="primary" id="hear" aria-label="Listen again"><span class="play">${icon('play')}</span>${waves()}</button><button id="slow">Slower</button>`;
 // "Which one means “I am”?" becomes a bubble with "I am" and the task "Which one means this?"
