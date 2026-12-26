@@ -6,7 +6,7 @@
 import { state, save, today, dayRec, bump, keepBest } from './store.js';
 import { C } from './content.js';
 import { speak, speakRow, stop, unlock, ownClip } from './speech.js';
-import { $, esc, render, onLeave, shuffle, answerBar, SKIP, onSkip } from './ui.js';
+import { $, esc, render, onLeave, shuffle, answerBar, SKIP, onSkip, onBack } from './ui.js';
 import { pronHtml, speedHtml } from './say.js';
 import { rowsHtml, wireRows } from './ladder.js';
 import { lessonDone, saveRound, roundsOf } from './learn.js';
@@ -90,7 +90,7 @@ export function screenFirstear(id) {
   // First the sentences: the four that fit the pictures, and four that don't, so that the question stays a question.
   const learn = [shuffle(P.flatMap((q, k) => [q.s[0], q.s[1 + k % 3]]).filter((x, i, L) => L.indexOf(x) === i)).map(pair), A.map(q => pair(q.ask))];
   const S = [{ t: 'learn', k: 0 }, ...P.map((q, k) => ({ t: 'ask', q, k })), { t: 'learn', k: 1 }, ...A.map((q, k) => ({ t: 'ask', q, k: k + 4 }))];
-  let i = 0, halt = stop, gone = false, skipped = 0; const res = [];
+  let i = 0, halt = stop, gone = false, skipped = 0; const res = [], past = [];      // the answers, and the questions passed
   onLeave(() => { gone = true; hush(); halt(); stop(); });
   const top = () => `<div class="zbar" role="progressbar" aria-label="Progress" aria-valuenow="${i + 1}" aria-valuemax="${S.length}"><i style="width:${Math.round((i + 1) / S.length * 100)}%"></i></div>`;
   const next = () => { hush(); halt(); halt = stop; turn++; on = false; stop(); i++; draw(); };
@@ -102,12 +102,12 @@ export function screenFirstear(id) {
   };
   const drawAsk = ({ q, k }) => {
     const x = deal(q, `${s.id}-${k}`, k); let done = false;
-    render(s.title, `${top()}${topHtml(x)}${askHtml(x)}${k % 4 ? '' : '<p class="muted">Listen to all four, then tap a letter. As often as you like.</p>'}${speedHtml({ voice: false, replay: '#play' })}<div class="choices spoken">${[0, 1, 2, 3].map(j => rowHtml(j, true)).join('')}</div>${SKIP}`, opt); onSkip(() => { skipped++; next(); });
+    render(s.title, `${top()}${topHtml(x)}${askHtml(x)}${k % 4 ? '' : '<p class="muted">Listen to all four, then tap a letter. As often as you like.</p>'}${speedHtml({ voice: false, replay: '#play' })}<div class="choices spoken">${[0, 1, 2, 3].map(j => rowHtml(j, true)).join('')}</div>${SKIP}`, opt); onSkip(() => { if (res[k] === undefined && !past[k]) { skipped++; past[k] = true; } next(); });
     const start = () => { quiet(x); hear(x); };
     $('#play').onclick = () => (on ? quiet(x) : start());
     view().querySelectorAll('[data-h]').forEach(b => b.onclick = async () => { quiet(x); const r = b.closest('.arow'); r.classList.add('now'); await speak(x.S[+b.dataset.h], { rate: .85, who: x.who }); if (!on) r.classList.remove('now'); });
     view().querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
-      if (done) return; done = true; quiet(x); const j = +b.dataset.c, ok = j === x.a; res[k] = ok; ding(ok); bump('listening'); save();
+      if (done) return; done = true; quiet(x); const j = +b.dataset.c, ok = j === x.a; if (past[k]) { skipped--; past[k] = false; } if (res[k] === undefined) { res[k] = ok; bump('listening'); } ding(ok); save();
       reveal(x, j); setTimeout(() => view().querySelector('.arow.open')?.parentNode.scrollIntoView({ block: 'end', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }), 60);      // all four stand over the bar
       answerBar(ok, ok ? 'Correct' : `The answer is ${ABC[x.a]}`, `${q.ask ? `<b lang="fr">${esc(q.ask)}</b> ${esc(en(q.ask))}<br>` : ''}${esc(q.why)}`, next);
     });
@@ -122,7 +122,7 @@ export function screenFirstear(id) {
       ${miss.length ? `<section class="group"><h3>Hear these once more</h3>${rowsHtml(miss, { one: true })}</section>` : ''}`, opt);
     if (miss.length) halt = wireRows(miss); $('#again').onclick = () => { gone = true; halt(); screenFirstear(s.id); };
   };
-  const draw = () => { if (gone) return; const x = S[i]; if (!x) return finish(); (x.t === 'learn' ? drawLearn : drawAsk)(x); };
+  const draw = () => { if (gone) return; const x = S[i]; if (!x) return finish(); (x.t === 'learn' ? drawLearn : drawAsk)(x); onBack(i ? () => { hush(); halt(); halt = stop; turn++; on = false; stop(); i--; draw(); } : null); };
   draw();
 }
 

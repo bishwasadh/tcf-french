@@ -3,7 +3,7 @@
 import { state, save, today, dayRec, bump, keepBest } from './store.js';
 import { C } from './content.js';
 import { speak, stop, quizClip, speakQuiz, SLOW } from './speech.js';
-import { $, esc, render, onLeave, shuffle, SKIP, onSkip } from './ui.js';
+import { $, esc, render, onLeave, shuffle, SKIP, onSkip, onBack } from './ui.js';
 import { pronHtml, speedHtml, barSpeed, wordByWord, wireWords } from './say.js';
 import { ding, hush } from './ding.js';
 import { finishHtml } from './road.js';
@@ -63,13 +63,13 @@ export function screenLesson(id) {
   if (!x) { location.hash = '#/grammar'; return; }
   const S = buildSteps(x), of = S.filter(s => s.t === 'pick' || s.t === 'order').length; let i = 0, right = 0, run = 0, skipped = 0;
   const halt = () => { run++; stop(); }; onLeave(() => { hush(); halt(); });
-  const show = html => render(x.title_en, `<div class="zbar" role="progressbar" aria-label="Lesson progress" aria-valuenow="${i + 1}" aria-valuemax="${S.length}"><i style="width:${Math.round((i + 1) / S.length * 100)}%"></i></div>${html}`, opt);
-  const next = () => { hush(); halt(); i++; draw(); }, pass = () => { if (!S[i].again) skipped++; next(); };
+  const show = html => render(x.title_en, `<div class="zbar" role="progressbar" aria-label="Lesson progress" aria-valuenow="${i + 1}" aria-valuemax="${S.length}"><i style="width:${Math.round((i + 1) / S.length * 100)}%"></i></div>${html}`, opt), back = () => onBack(i ? () => { hush(); halt(); i--; draw(); } : null);
+  const next = () => { hush(); halt(); i++; draw(); }, pass = () => { const s = S[i]; if (!s.again && !s.met && !s.gone) { skipped++; s.gone = true; } next(); };
   const line = (fr, en) => `<b lang="fr">${esc(fr)}</b> = ${esc(en)}${pronHtml(fr)}`;
 
   // One answer, then a bar with the right one. A wrong one comes back once at the end.
   const result = (ok, msg, body, say) => {
-    halt(); const s = S[i]; if (ok && !s.again) right++; if (!ok && !s.again) S.push({ ...s, again: true, ch: s.ch && shuffle(s.ch) });
+    halt(); const s = S[i]; if (s.gone) { skipped--; s.gone = false; } if (ok && !s.again && !s.met) right++; if (!ok && !s.again && !s.met) S.push({ ...s, again: true, ch: s.ch && shuffle(s.ch) }); s.met = true;
     const el = document.createElement('div'); el.className = 'fbar ' + (ok ? 'good' : 'badf'); el.setAttribute('role', 'status');
     el.innerHTML = `<div class="in"><div class="msg">${msg}</div><div class="small fbit">${body}</div>${say ? barSpeed() : ''}<div class="row"><button class="primary" id="next">${ok ? 'Next' : 'Got it, next'}</button></div></div>`;
     document.body.appendChild(el); document.body.classList.add('hasbar'); $('#next').onclick = next; $('#next').focus({ preventScroll: true }); ding(ok, say && (() => speak(say, { rate: rate() })));
@@ -129,7 +129,7 @@ export function screenLesson(id) {
 
   const draw = () => {
     const s = S[i];
-    if (s) { ({ why: drawWhy, hear: drawHear, pick: drawPick, order: drawOrder })[s.t](s); return; }
+    if (s) { ({ why: drawWhy, hear: drawHear, pick: drawPick, order: drawOrder })[s.t](s); back(); return; }
     state.grammar[x.id] = { date: today(), ...keepBest(state.grammar[x.id], right, of, skipped) }; dayRec().blocks.grammar = true; bump('grammar'); save();
     const L = all(), nx = L.slice(L.indexOf(x) + 1).find(y => !state.grammar[y.id]);
     render(x.title_en, `${fin({ stop: { kind: 'grammar', id: x.id }, right, of, skipped, title: 'Lesson finished', text: `${right} of ${of} right on the first try.${right < of - 1 ? ' You can do it again tomorrow.' : ''}` })}${finishHtml()}

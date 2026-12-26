@@ -5,7 +5,7 @@
 import { state, save, today, dayRec, bump, keepBest } from './store.js';
 import { C } from './content.js';
 import { stop } from './speech.js';
-import { $, esc, render, onLeave, shuffle, fmtTime, SKIP, onSkip } from './ui.js';
+import { $, esc, render, onLeave, shuffle, fmtTime, SKIP, onSkip, onBack } from './ui.js';
 import { enMode, enHtml } from './help.js';
 import { rowsHtml, wireRows } from './ladder.js';
 import { paperHtml } from './papers.js';
@@ -111,7 +111,8 @@ export function screenReadsteps(id) {
     render(s.title, `${top()}${s.mix ? '' : rungs(k)}<div class="reads noen">${k === 2 ? `<div class="rclock" role="timer"><b>${fmtTime(all)}</b><span class="rbar"><i></i></span></div><p class="muted" id="say">${s.mix ? `Text ${nr} of ${S.length - 1}. ` : ''}Take about ${all < 60 ? `${all} seconds` : all === 60 ? 'a minute' : all === 90 ? 'a minute and a half' : 'two minutes'} for this one.</p>` : `<p class="muted" id="say">${TEXT[k]}</p>`}
       <h2 class="zq ladq" lang="fr">${esc(it.q)}${E(it.en?.q)}</h2><div id="pp">${k ? paper(it, esc(it.text)) : paper(it, taps).replace('class="text tapfr"', 'class="text taplines"')}</div>
       <div class="choices" ${k ? '' : 'hidden'}>${it.ch.map((x, j) => `<button class="choice" data-c="${j}"><span lang="fr">${esc(x)}</span>${E(it.en?.ch?.[j])}</button>`).join('')}</div>
-      ${mode === 'none' ? '' : `<p class="center" id="enP" ${k === 2 ? 'hidden' : ''}>${enBtn}</p>`}${SKIP}</div>`, opt); onSkip(() => { skipped++; res.push({ ok: false, k }); next(); });
+      ${mode === 'none' ? '' : `<p class="center" id="enP" ${k === 2 ? 'hidden' : ''}>${enBtn}</p>`}${SKIP}</div>`, opt); const nth = S.slice(0, i).filter(x => x.t === 'q').length;      // which question this is: the first answer counts
+    onSkip(() => { if (!res[nth]) { skipped++; res[nth] = { ok: false, k, past: true }; } next(); });
     wireEn(mode === 'lots' && k < 2);
 
     // The line first. A wrong tap says so; after the second one the line is shown.
@@ -131,7 +132,7 @@ export function screenReadsteps(id) {
     }, 250);
 
     view().querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
-      if (done) return; done = true; clearInterval(timer); const j = +b.dataset.c, ok = j === it.a; res.push({ ok, k }); sec += (Date.now() - t0) / 1000;
+      if (done) return; done = true; clearInterval(timer); const j = +b.dataset.c, ok = j === it.a; if (res[nth]?.past) skipped--; if (!res[nth] || res[nth].past) { res[nth] = { ok, k }; sec += (Date.now() - t0) / 1000; }
       answered(it, ok); bump('reading'); dayRec(); save();
       view().querySelectorAll('[data-c]').forEach((x, n) => { x.disabled = true; if (n === it.a) x.classList.add('right'); else if (n === j) x.classList.add('wrong'); });
       $('#pp').innerHTML = paper(it, proof(it.text, it.ev)); if ($('#enP')) $('#enP').hidden = false; if ($('#say')) $('#say').textContent = 'The place that proves it is marked in the text.';
@@ -153,6 +154,6 @@ export function screenReadsteps(id) {
       <button class="wide" id="again" style="margin-top:9px">${s.mix ? 'Five new texts' : s.clock.some(x => !state.done[x]) ? 'Again, with a new last text' : 'Do it again'}</button>`, opt);
     $('#again').onclick = () => { quiet(); screenReadsteps(s.id); };
   };
-  const draw = () => { const x = S[i]; if (!x) return finish(); ({ start: drawStart, show: drawShow, q: drawQ })[x.t](x); };
+  const draw = () => { const x = S[i]; if (!x) return finish(); ({ start: drawStart, show: drawShow, q: drawQ })[x.t](x); onBack(i ? () => { quiet(); i--; draw(); } : null); };
   draw();
 }

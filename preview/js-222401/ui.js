@@ -13,7 +13,7 @@ export async function copy(text, msg = 'Copied. Paste it into your Claude chat.'
   catch { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast('Copied.'); }
 }
 // Screens where one lesson or talk fills the phone: the tab bar is hidden (see body.focus in look.css).
-const FOCUS = /^#\/(mockrun|(zero|middle|story|ladder|firstear|examfr|repair|join|writeback|reads|theme|long|recordings|write|typing|about|opinion|ask|talk|timed|build|lesson|scene|ear|pairs|firsttext|dictation|mockstart)\/.|(answer|missed|repeat|tricky)\b|sets\/\w+\/\d)/;
+const FOCUS = /^#\/(mockrun|(zero|middle|story|ladder|firstear|examfr|almost|repair|join|writeback|reads|theme|long|recordings|write|typing|about|opinion|ask|talk|timed|build|lesson|scene|ear|pairs|firsttext|dictation|mockstart)\/.|(answer|missed|repeat|tricky)\b|sets\/\w+\/\d)/;
 // The addresses with their own place in the tabs. Path, Library and Feed stand side by side under Practice.
 export const ROOTS = { '#/today': 'today', '#/practice': 'today', '#/feed': 'today', '#/tests': 'tests', '#/progress': 'progress', '#/settings': 'settings' };
 const EXAM = /^#\/(mock\w*|timed|quicktest|exam|examfr|repair|join|writeback|mytexts|cando|placement|listening|reading|writing|write|questions|speaking|record|recordings|talk|theme|opinion|long|mistakes|fix)\b/;      // opened directly, these belong to Tests
@@ -43,6 +43,15 @@ export function render(title, html, { back = null, tab = null } = {}) {
 // "Skip": every question outside a test can be passed. No mark, no mistake, and it is not asked again. SKIP goes under the question, onSkip(f) after render(); look.css hides it as soon as the answer bar is there.
 export const SKIP = '<button class="ghost skipq" id="skq">Skip</button>';
 export const onSkip = f => { const b = $('#skq'); if (b) b.onclick = f; };
+// "Back": every screen of a lesson can go to the one before it, too. onBack(f) after render() puts the button where the hand is: in the row at the bottom, or beside Skip.
+// f = null on the first screen. The answer given first is the one that counts, so going back changes no result.
+export function onBack(f) {
+  if (!f) return; const v = $('#view'), b = document.createElement('button'), row = [...v.querySelectorAll('.navrow')].at(-1), skip = $('#skq'), next = v.querySelector('.startbtn#nx'); b.id = 'pv'; b.onclick = f; b.setAttribute('aria-label', 'Back to the step before');
+  if (row) { b.textContent = '‹'; row.prepend(b); if (skip && row.contains(skip)) row.after(skip); return; }
+  const box = document.createElement('div');
+  if (skip) { b.className = 'ghost skipq'; b.textContent = 'Back'; box.className = 'pass'; skip.replaceWith(box); box.append(b, skip); return; }
+  if (next) { b.textContent = '‹'; box.className = 'navrow'; next.replaceWith(box); next.classList.remove('wide', 'startbtn'); next.classList.add('grow'); box.append(b, next); }
+}
 // The bar at the bottom after an answer: right (true), not (false) or neither (null: no tick, no cross), one reason, and the button that goes on. body = html, already safe.
 export function answerBar(ok, msg, body, next) {
   const el = document.createElement('div'); el.className = 'fbar ' + (ok === null ? 'plain' : ok ? 'good' : 'badf'); el.setAttribute('role', 'status');

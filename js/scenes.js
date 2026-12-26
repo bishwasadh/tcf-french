@@ -4,7 +4,7 @@ import { ding } from './ding.js';
 import { state, save, today, dayRec, bump, keepBest } from './store.js';
 import { C } from './content.js';
 import { speak, stop } from './speech.js';
-import { $, esc, render, onLeave, shuffle, SKIP, onSkip } from './ui.js';
+import { $, esc, render, onLeave, shuffle, SKIP, onSkip, onBack } from './ui.js';
 import { pronHtml, wordByWord, wireWords, speakPanel, speedHtml } from './say.js';
 import { nextScene } from './learn.js';
 import { stopPic, mark, fin } from './social.js';
@@ -29,30 +29,32 @@ export function screenScene(id) {
     $('#en').onclick = () => { run++; stop(); en = !en; listenStep(); };
     $('#play').onclick = async () => { const me = ++run; stop(); for (let k = 0; k < s.lines.length; k++) { if (me !== run) return; mark(k); view().querySelectorAll('.bub')[k]?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); await speak(s.lines[k].fr, { rate: rate() }); await new Promise(r => setTimeout(r, 450)); } if (me === run) mark(-1); };
     view().querySelectorAll('[data-l]').forEach(b => b.onclick = () => { run++; stop(); mark(+b.dataset.l); speak(s.lines[+b.dataset.l].fr, { rate: .7 }).then(() => b.classList.remove('now')); });
-    $('#nx').onclick = () => { run++; stop(); skipped = 0; quiz(0, 0); };
+    $('#nx').onclick = () => { run++; stop(); quiz(0); };
   };
-  let skipped = 0;
-  const quiz = (k, right) => {
-    const q = s.quiz[k]; if (!q) return play(0, right);
+  // The first answer to each question counts, also when you come back to it. null: passed.
+  const ans = [], count = v => ans.filter(x => x === v).length;
+  const quiz = k => {
+    const q = s.quiz[k]; if (!q) return play(0);
     const ch = shuffle(q.ch);
-    render(s.title, `<h2 class="zq">${esc(q.q)}</h2><div class="choices">${ch.map((c, j) => `<button class="choice" data-c="${j}">${esc(c)}</button>`).join('')}</div>${SKIP}`, opt); onSkip(() => { skipped++; quiz(k + 1, right); });
+    render(s.title, `<h2 class="zq">${esc(q.q)}</h2><div class="choices">${ch.map((c, j) => `<button class="choice" data-c="${j}">${esc(c)}</button>`).join('')}</div>${SKIP}`, opt); onSkip(() => { ans[k] ??= null; quiz(k + 1); }); onBack(() => (k ? quiz(k - 1) : listenStep()));
     view().querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
-      const ok = ch[+b.dataset.c] === q.ch[0]; ding(ok); view().querySelectorAll('[data-c]').forEach((x, j) => { x.disabled = true; if (ch[j] === q.ch[0]) x.classList.add('right'); else if (x === b) x.classList.add('wrong'); });
-      $('#skq').remove(); view().insertAdjacentHTML('beforeend', `<button class="primary wide startbtn" id="nx">${ok ? 'Correct, next' : 'Next'}</button>`); $('#nx').onclick = () => quiz(k + 1, right + (ok ? 1 : 0));
+      const ok = ch[+b.dataset.c] === q.ch[0]; ans[k] ??= ok; ding(ok); view().querySelectorAll('[data-c]').forEach((x, j) => { x.disabled = true; if (ch[j] === q.ch[0]) x.classList.add('right'); else if (x === b) x.classList.add('wrong'); });
+      $('.pass').remove(); view().insertAdjacentHTML('beforeend', `<button class="primary wide startbtn" id="nx">${ok ? 'Correct, next' : 'Next'}</button>`); $('#nx').onclick = () => quiz(k + 1);
     });
   };
-  const play = (k, right) => {
+  const play = k => {
     if (off) { off(); off = null; }
-    const l = s.lines[k]; if (!l) return done(right, true);
+    const l = s.lines[k]; if (!l) return done(true);
     const mine = l.who === 'S';
     render(s.title, `${host(`<div class="zword" lang="fr">${esc(l.fr)}</div>`, { who: mine ? 'p1' : examiner(), tint: mine ? 'teal' : 'sun', long: l.fr.length > 38, mine })}<section class="learncard"><p class="muted">${mine ? 'Your turn. Say this line, or just listen.' : 'They say this to you.'}</p><div class="zen">${esc(l.en)}</div>${pronHtml(l.fr, l.pron)}
       <div class="row hearrow"><button class="${mine ? '' : 'primary'}" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button></div>${speedHtml()}${mine ? '<div id="sp"></div>' : ''}${wordByWord(l.fr)}</section>
       <div class="navrow"><button id="sk">Finish here</button><button class="primary grow" id="nx">Next line</button></div>`, opt);
     $('#hear').onclick = () => speak(l.fr, { rate: rate() }); $('#slow').onclick = () => speak(l.fr, { rate: .6 }); wireWords(view());
     if (mine) off = speakPanel($('#sp'), l); else speak(l.fr, { rate: rate() });
-    $('#nx').onclick = () => { stop(); play(k + 1, right); }; $('#sk').onclick = () => done(right, false);
+    $('#nx').onclick = () => { stop(); play(k + 1); }; $('#sk').onclick = () => done(false); onBack(() => { stop(); if (k) play(k - 1); else { if (off) { off(); off = null; } quiz(s.quiz.length - 1); } });
   };
-  const done = (right, role) => {
+  const done = role => {
+    const right = count(true), skipped = count(null);
     stop(); if (off) { off(); off = null; }
     state.scenes[s.id] = { date: today(), ...keepBest(state.scenes[s.id], right, s.quiz.length, skipped), role: role || !!state.scenes[s.id]?.role }; dayRec(); bump('scenes'); if (role) bump('speaking'); save();
     render(s.title, `${fin({ stop: { kind: 'scene', id: s.id }, right, of: s.quiz.length, skipped, title: 'Scene finished', text: `${right} of ${s.quiz.length} questions right.` })}${finishHtml()}`, opt);

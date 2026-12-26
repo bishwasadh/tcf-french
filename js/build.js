@@ -4,7 +4,7 @@ import { ding, hush } from './ding.js';
 import { state, save, today, dayRec, bump, keepBest } from './store.js';
 import { C } from './content.js';
 import { speak, stop } from './speech.js';
-import { $, esc, render, onLeave, shuffle, SKIP, onSkip } from './ui.js';
+import { $, esc, render, onLeave, shuffle, SKIP, onSkip, onBack } from './ui.js';
 import { pronHtml, speedHtml, barSpeed } from './say.js';
 import { nextBlock, put } from './learn.js';
 import { stopPic, mark, fin } from './social.js';
@@ -38,7 +38,7 @@ export function screenBuild(id) {
   const of = S.filter(s => s.t === 'do').length; let i = 0, right = 0, skipped = 0;
   onLeave(stop);
   const top = () => `<div class="zbar"><i style="width:${Math.round((i + 1) / S.length * 100)}%"></i></div>`;
-  const next = () => { hush(); stop(); i++; draw(); };
+  const next = () => { hush(); stop(); i++; draw(); }, back = () => (i ? () => { hush(); stop(); i--; draw(); } : null);
   const draw = () => {
     const s = S[i];
     if (!s) {
@@ -56,7 +56,7 @@ export function screenBuild(id) {
         <div class="row hearrow"><button class="primary" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button></div>${speedHtml()}</section>
         <button class="primary wide startbtn" id="nx">Next</button>`, opt);
       view().querySelectorAll('.piece')[1].onclick = () => speak(s.p[0], { rate: .7 }); view().querySelectorAll('.piece')[0].onclick = () => speak(full, { rate: .6 });
-      $('#hear').onclick = () => speak(full, { rate: rate() }); $('#slow').onclick = () => speak(full, { rate: .6 }); $('#nx').onclick = next; speak(full, { rate: rate() }); return;
+      $('#hear').onclick = () => speak(full, { rate: rate() }); $('#slow').onclick = () => speak(full, { rate: .6 }); $('#nx').onclick = next; onBack(back()); speak(full, { rate: rate() }); return;
     }
     // do: tap the pieces in order
     const cut = f => { const [a, z] = sides(f); return [a, sameEnd(z)].filter(Boolean); };
@@ -64,13 +64,13 @@ export function screenBuild(id) {
     const tiles = shuffle([...new Set([...want, ...shuffle(s.frames.filter(f => f !== s.f)).slice(0, 2).flatMap(cut), ...shuffle(b.p.filter(p => p !== s.p)).slice(0, 2).map(p => p[0])])]);
     const got = [];
     render(b.title, `${top()}<h2 class="zq">Put it together in French</h2><div class="zen askline">${esc(en)}</div><div class="answerline" id="al" lang="fr"></div>
-      <div class="tiles" lang="fr">${tiles.map((t, k) => `<button data-t="${k}">${esc(t)}</button>`).join('')}</div><div class="navrow"><button id="cl">Clear</button>${SKIP}<button class="primary grow" id="ck" disabled>Check</button></div>`, opt); onSkip(() => { if (!s.again) skipped++; next(); });
+      <div class="tiles" lang="fr">${tiles.map((t, k) => `<button data-t="${k}">${esc(t)}</button>`).join('')}</div><div class="navrow"><button id="cl">Clear</button>${SKIP}<button class="primary grow" id="ck" disabled>Check</button></div>`, opt); onSkip(() => { if (!s.again && !s.met && !s.gone) { skipped++; s.gone = true; } next(); }); onBack(back());
     const upd = b => { layWords($('#al'), got.map(k => tiles[k]), b); view().querySelectorAll('[data-t]').forEach(x => { x.disabled = got.includes(+x.dataset.t); }); $('#ck').disabled = got.length < 2; };
     view().querySelectorAll('[data-t]').forEach(x => x.onclick = () => { got.push(+x.dataset.t); upd(x); });
     $('#cl').onclick = () => { got.length = 0; upd(); };
     $('#ck').onclick = () => {
-      const ok = got.map(k => tiles[k]).join('|') === want.join('|'); if (ok && !s.again) right++;
-      if (!ok) S.splice(Math.min(S.length, i + 3), 0, { ...s, again: true });
+      const ok = got.map(k => tiles[k]).join('|') === want.join('|'); if (s.gone) { skipped--; s.gone = false; } if (ok && !s.again && !s.met) right++;
+      if (!ok && !s.met) S.splice(Math.min(S.length, i + 3), 0, { ...s, again: true, met: false }); s.met = true;
       view().querySelectorAll('.tiles button,.navrow button').forEach(x => { x.disabled = true; });
       const bar = document.createElement('div'); bar.className = 'fbar ' + (ok ? 'good' : 'badf'); bar.setAttribute('role', 'status');
       bar.innerHTML = `<div class="in"><div class="msg">${ok ? 'Correct' : 'Almost. It is:'}</div><div class="fbit"><b lang="fr">${esc(full)}</b> = ${esc(en)}${pronHtml(full)}</div>${barSpeed()}<div class="row"><button class="primary" id="next">${ok ? 'Next' : 'Got it, next'}</button></div></div>`;

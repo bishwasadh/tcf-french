@@ -2,6 +2,25 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.102.0 (2026-12-26): skipping takes nothing away, 40 new reading questions, a small n for nose sounds
+- **Skip never lowers a result.** A lesson done before and then skipped through got 0 written over its old result. Now a round with skipped questions keeps the better result from before, on all 32 kinds of practice (`keepBest` in `js/store.js`, also for rounds in `saveRound`). When everything was skipped, the last page says so and does not call the questions "hard".
+- **A skipped word is not learned.** In the word sets a skipped word became a card that is due in two days. Now only words that were answered become cards; what was a card before stays as it is.
+- **40 new reading questions** (`data/reading-10.json`, 16 at A2, 24 at B1, texts as long as in the exam). Made with `python3 tools/reading9.py 10`. A made-up learner played 130 days of the plan: new reading questions were the first thing to run out. 120 new words have a meaning and a sound line.
+- **"bon" and "bonne" look different.** The n of a nose sound is a small raised n now, everywhere the line "how to say it" stands (`nosed` in `js/say.js`; the line in Devanagari says which n it is). The first four screens with such an n explain it in one line.
+- "l'est" (the east) says "lehst". "Le personnel" is out of the false friends, because it can mean "personal", too; "un médecin" is in.
+- "Change it" beside the study time opens the setting itself (`#/settings/time`).
+- The Feed no longer fails when a card is tapped before it has come to rest.
+- Tests: `nose.mjs`; `back.mjs` knows that an older result stays; `skip_practice.mjs` skips everything twice, the second time over a good result; `tools/tests/taps.mjs` is an impatient learner who taps at random (about 1,300 taps in 45 seconds; 27,000 so far).
+
+## v5.101.0 (2026-12-25): one clear next in the lessons, a way back on every screen
+- **One clear "next" in every step of the course.** Under the header there was a second line, "Step back / Step 16 of 32 / Next step", so a lesson had two kinds of next. It is now one small thing in the header, in the place of the flame: ‹ 16 of 32 ›. The arrows go to the step before and after at any time, finished or not, and the number opens the list of this part, to jump anywhere. On a computer the words "Step back" and "Next step" stand beside the arrows. A cross closes the step. The page has 44 px more room.
+- **A way back on every screen of a lesson.** Before, a question had only Skip. Now Back stands beside it, or as ‹ in the row at the bottom, in the lessons, the everyday lessons, "build sentences", grammar, listening step by step, the first exam questions, reading step by step, scenes, asking, stories, sound pairs and dictation (`onBack()` in `js/ui.js`). The first answer to a question is the one that counts; a question that was passed and is answered after going back counts as answered.
+- **Home:** the first card is always the next new lesson. After the first stop of the day all three cards were repetition, and the lesson stood only in the list.
+- **Pictures of words:** the name stands under the picture and no longer covers it ("soixante-neuf" lay over the 69). Everywhere: end of a lesson, Progress, Dictionary, All words.
+- The first page of a step (few words, one button): the picture takes the room that was empty.
+- One small arrow for everything that opens, not the triangle of the browser. The columns on Progress grow when you scroll to them, and a day without study has a low mark.
+- Tests: new `back.mjs` and `back_steps.mjs` (every screen, back and on again), more in `looks.mjs`; `course.mjs` knows the new place of the arrows.
+
 ## v5.100.0 (2026-12-25): words you almost know, and right sound lines
 - **New: "Words you almost know"** (`#/almost`, `js/almost.js`, `data/v2/almost.json`, made by `tools/build_almost.py` from `tools/almost-src.txt`). Ten short lessons: words that English took from French or that look alike (-tion, -té, -ment, the "s" that went away: hôpital, forêt; and the false friends). Each has eight words with both voices, then nine questions: hear a word, meet a new one in a sentence, choose its meaning. They are stops of the beginner course (one after each of z15, z18, z20, z24, z27, z28, z31, z33, z37, z39), come into the plan of the day later, and stand under "Reading, step by step", "Learn new words" and in the search. Why: lessons and cards teach 93 of 100 words of our practice exams; about half of the rest look like English, and nothing taught how to use that.
 - **Sound lines: the cut between syllables.** "panier" was written "pahn-YAY", which reads as a nasal "an" in this app; now "pah-NYAY". The same for "emploi" (ahn-PLWAH, was ahnpl-WAH), "expérience", "dernier", "ingénieur": about 700 lines in `phon.json`, `dict.json`, `verb-lines.json` and `exam-words.json`. The rule is in `tools/phon.py` (`english`). Letters and Devanagari are the same as before, only the hyphen moved.
