@@ -2,6 +2,15 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.103.0 (2026-12-26): a question is asked by somebody
+- **A question of a lesson is asked by somebody** (`askScene` in `js/host.js`, `asker` and `place` in `js/art.js`). Before, a question stood in the upper half of the screen and the lower half was empty. Now a person stands in one of the eight places and has the question in a speech bubble: the voice with its button and "Slower", the French word, or what it means in English. "Which one means “I am”?" became a bubble with "I am" and the task "Which one means this?"; the whole question is in `data-q`. The one you hear is the voice you chose, and the mouth moves. The others are always the same person for the same question.
+- The picture takes the room that is left, so the answers are always under the thumb. After the answer the person is glad (a small jump, laughing eyes) or sorry, and the picture gets lower at the same speed as the bar with the answer comes up (`makeRoom` in `js/motion.js`); the answers slide with it, and nothing lies under the bar.
+- It is in all questions of the beginner course and in the word questions of the everyday lessons. Questions about a talk or a text keep the talk or the text above them.
+- After an answer there is one line for the speed, in the bar, not two.
+- The numbers 100 and 1000 no longer touch the edge of their tile.
+- Test: new `asks.mjs` (1,400 checks: somebody asks, nothing of the question is lost, glad or sorry). Not tried on a real iPhone.
+- The owner asked on 2026-12-26 to finish and stop, so the design work stops with this version. Left for later, only an idea: the same people in the questions of grammar, listening step by step and words by theme, and small living movement in the pictures (steam, snow).
+
 ## v5.102.0 (2026-12-26): skipping takes nothing away, 40 new reading questions, a small n for nose sounds
 - **Skip never lowers a result.** A lesson done before and then skipped through got 0 written over its old result. Now a round with skipped questions keeps the better result from before, on all 32 kinds of practice (`keepBest` in `js/store.js`, also for rounds in `saveRound`). When everything was skipped, the last page says so and does not call the questions "hard".
 - **A skipped word is not learned.** In the word sets a skipped word became a card that is due in two days. Now only words that were answered become cards; what was a card before stays as it is.
