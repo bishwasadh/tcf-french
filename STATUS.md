@@ -2,6 +2,13 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.999.0 (2026-12-26): own voices for the 960 words
+- About 1,700 new clips, woman and man, mostly the 960 words for NCLC 5: the woman says 842 of them and the man 856. The other words keep the device voice.
+- Unclear lines were made again: 18 more talks, stories, recordings and exam questions have own voices now (498 of the 500 listening questions, 23 of 24 talks, all 12 story chapters, 18 of 20 long recordings). Two listening questions went back to the device voice, because one word in each was wrong: L1-032 ("aux bornes" sounded like "aux bandes") and M1-L-021 ("Docteure" was spelled out).
+- The seven bad words that Duet found: five were made again and are clean (se retrouver, apprendre, réduire twice, recevoir). "Glissant" and "voler" of the woman were wrong again and are taken out; `kept.mjs` lists them once for that reason.
+- Every clip was written down sound by sound by the computer (`sounds_check.py`); about 60 new ones were left out. Nobody has listened to all of them.
+- Not started, waiting for the owner: the example sentences of the 960 words (`exam-next.txt`), "Give your opinion", the words before the long texts, mock test 5 (`exam-mock5.txt`).
+
 ## v5.105.0 (2026-12-26): a way back in every kind of practice, and joined sounds
 - **Back in eight more kinds of practice:** words that look like English, the French of the exam, word sets, verbs, better sentences, typical mistakes, long texts and long recordings had Skip but no Back. The first answer to a question counts, also when you come back to it; a question that was passed can still get one (`tally()` in `js/ui.js`). In long texts "Look at the text again" is the way back from a question.
 - **Joined sounds in the line "how to say it":** "petit appartement" left out the t that is heard between the words. Petit, bon, premier, dernier, prochain, plein and ancien are now written like petite, bonne, première before a vowel (puh-TEET ah-...), "grand" and words like "petits", "nouveaux" and "plusieurs" get their t or z. Not before small words: "petit à petit", "bon en maths". The same lists are in `js/say.js` and `tools/phon_join.py`; `node tools/tests/fast/linked.mjs list` prints every such pair of the app.
