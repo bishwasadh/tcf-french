@@ -2,7 +2,7 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.999.0 (2026-12-26): own voices for the 960 words
+## v5.106.0 (2026-12-26): own voices for the 960 words
 - About 1,700 new clips, woman and man, mostly the 960 words for NCLC 5: the woman says 842 of them and the man 856. The other words keep the device voice.
 - Unclear lines were made again: 18 more talks, stories, recordings and exam questions have own voices now (498 of the 500 listening questions, 23 of 24 talks, all 12 story chapters, 18 of 20 long recordings). Two listening questions went back to the device voice, because one word in each was wrong: L1-032 ("aux bornes" sounded like "aux bandes") and M1-L-021 ("Docteure" was spelled out).
 - The seven bad words that Duet found: five were made again and are clean (se retrouver, apprendre, réduire twice, recevoir). "Glissant" and "voler" of the woman were wrong again and are taken out; `kept.mjs` lists them once for that reason.
