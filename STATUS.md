@@ -2,6 +2,10 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.104.0 (2026-12-26): two explanations in "Words you almost know"
+- The "t" is heard after every s ("question", "gestion"), not only in "question". And nearly all words in -ence take "la", but not "le silence". No French word, question or answer changed.
+- Tests: `hours.py` opens the new fold "How far is that?"; `readable.py` waits until the first picture has come in. `walk_everything.py` reads the question where 5.103.0 puts it.
+
 ## v5.103.0 (2026-12-26): a question is asked by somebody
 - **A question of a lesson is asked by somebody** (`askScene` in `js/host.js`, `asker` and `place` in `js/art.js`). Before, a question stood in the upper half of the screen and the lower half was empty. Now a person stands in one of the eight places and has the question in a speech bubble: the voice with its button and "Slower", the French word, or what it means in English. "Which one means “I am”?" became a bubble with "I am" and the task "Which one means this?"; the whole question is in `data-q`. The one you hear is the voice you chose, and the mouth moves. The others are always the same person for the same question.
 - The picture takes the room that is left, so the answers are always under the thumb. After the answer the person is glad (a small jump, laughing eyes) or sorry, and the picture gets lower at the same speed as the bar with the answer comes up (`makeRoom` in `js/motion.js`); the answers slide with it, and nothing lies under the bar.

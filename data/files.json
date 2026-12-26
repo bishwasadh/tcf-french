@@ -1,5 +1,5 @@
 {
-"v": "5.103.0",
+"v": "5.104.0",
 "f": {
 "charts.css": "ec58428fb4ba",
 "data/credits.html": "ea8422b45634",
@@ -30,7 +30,7 @@
 "data/reading-9.json": "26494ea14f5a",
 "data/speaking.json": "b6daf1c36226",
 "data/v2/about.json": "79edd6370043",
-"data/v2/almost.json": "77c28b42c2d9",
+"data/v2/almost.json": "49ebfe3ee416",
 "data/v2/answers.json": "e1b8513567f0",
 "data/v2/ask.json": "8d5f4123c007",
 "data/v2/blocks.json": "25b8f4081188",
@@ -93,7 +93,7 @@
 "js/about.js": "f84caa548c88",
 "js/almost.js": "bdcbfeedcd2f",
 "js/aloud.js": "3d3a1532b0b2",
-"js/app.js": "104f237ff9e6",
+"js/app.js": "8a2a16edd009",
 "js/art-cards.js": "7668bd4279e5",
 "js/art-more.js": "145253117731",
 "js/art-sets.js": "62d469b6c4c0",

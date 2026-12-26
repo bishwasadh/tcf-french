@@ -6,7 +6,7 @@
 # n French with the [new word] | right | wrong | wrong >> why
 # w English | right | wrong | wrong >> why                      which one is the French word?
 
-## kn01 | Words in -tion | station | une station | z15 | You know these words already, because English took them from French. Only the sound is new: the end is never "shun". It is "syohn", through the nose (only "question" keeps its t: "kes-tyohn"). And nearly all of them take "une".
+## kn01 | Words in -tion | station | une station | z15 | You know these words already, because English took them from French. Only the sound is new: the end is never "shun". It is "syohn", through the nose (after an s the t stays: "question" is "kes-tyohn"). And nearly all of them take "une".
 une question = a question = प्रश्न
 une direction = a direction = दिशा
 une tradition = a tradition = परम्परा
@@ -136,7 +136,7 @@ n Désolé, c'est [impossible] aujourd'hui. | it can't be done | it's easy | it'
 n un lit très [confortable] | comfortable | cheap | cold >> English "comfortable", with an n in French.
 n Il y a une grande [différence] de prix. | difference | distance | list >> The same word, with an é.
 n la [distance] entre les deux villes | how far it is | how long ago it was | how big they are >> "Distance" is the same word.
-w patience | la patience | le patience | la patiens >> The same letters. Words in -ence take "la" or "une".
+w patience | la patience | le patience | la patiens >> The same letters. Nearly all words in -ence take "la" or "une"; "le silence" does not.
 w terrible | terrible | terribel | terriblé >> The same letters as in English.
 
 ## kn08 | Verbs in -er | prepare, use | préparer, utiliser | z33 | Take -er away from a new verb and look at what is left: préparer, prepare; installer, install. Most French verbs end in -er, and hundreds of them have a twin in English.

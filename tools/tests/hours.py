@@ -19,7 +19,7 @@ with sync_playwright() as pw:
     c.evaluate("()=>{const k='tcf-french-state-v1',s=JSON.parse(localStorage[k]);s.zero.other={date:'2026-12-24',right:1,of:1};localStorage[k]=JSON.stringify(s)}"); c.clock.run_for(60000)
     ok('never writes over another page',c.evaluate("()=>!!JSON.parse(localStorage['tcf-french-state-v1']).zero.other"))
     days={f'2026-11-{d:02d}':{'blocks':{},'counts':{'sec':3600}} for d in range(1,29)}
-    h=page(b,state(99,days=days,createdAt='2026-11-01'),ms=2); h.goto(U+'#/progress'); h.wait_for_selector('.hours'); t=h.inner_text('.hours').replace('\xa0',' '); ok('hours shown','28 h' in t and '500 to 600' in t and 'more month' in t,t); h.locator('.hours').scroll_into_view_if_needed(); h.wait_for_timeout(300); h.screenshot(path=S+'hours.png')
+    h=page(b,state(99,days=days,createdAt='2026-11-01'),ms=2); h.goto(U+'#/progress'); h.wait_for_selector('.hours'); h.click('.hours summary'); h.wait_for_timeout(400); t=h.inner_text('.hours').replace('\xa0',' '); ok('hours shown','28 h' in t and '500 to 600' in t and 'more month' in t,t); h.locator('.hours').scroll_into_view_if_needed(); h.wait_for_timeout(300); h.screenshot(path=S+'hours.png')
     days={__import__('datetime').date.today().isoformat():{'blocks':{},'counts':{'sec':600}}}
     n=page(b,state(99,days=days),ms=2); n.goto(U+'#/progress'); n.wait_for_selector('.hours'); ok('time alone is not practice',n.locator('.week .some').count()==0 and '10 min' in n.inner_text('.hours')); ok('no page errors',not (p.errs+q.errs+c.errs+h.errs+n.errs),(p.errs+q.errs+c.errs+h.errs+n.errs)[:3])
 print('PASS' if not bad else 'PROBLEMS: '+', '.join(bad));sys.exit(1 if bad else 0)

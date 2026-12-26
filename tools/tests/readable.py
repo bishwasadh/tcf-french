@@ -32,7 +32,7 @@ full = len(sys.argv) > 1; found = {}; n = 0; errs = []
 with sync_playwright() as pw:
     b = pw.chromium.launch(executable_path='/usr/bin/google-chrome')
     for w, dark in ((320, False), (390, True)):
-        p = page(b, state(41), ms=5, w=w, h=640, dark=dark); todo = list(START); did = set(); p.goto(U + '#/today'); p.wait_for_timeout(900)
+        p = page(b, state(41), ms=5, w=w, h=640, dark=dark); todo = list(START); did = set(); p.goto(U + '#/today'); p.wait_for_timeout(2500)      # the first picture comes in slowly
         while todo:
             h = todo.pop(0); k = h if h in START else KIND(h)
             if k in did: continue
