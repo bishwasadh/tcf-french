@@ -64,7 +64,7 @@ import { airHtml, airLine, airOn } from './onair.js';
 import { paperHtml } from './papers.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, TIPS, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.104.0';
+const VERSION = '5.105.0';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -816,7 +816,7 @@ function screenSettings(what) {      // #/settings/time = straight to the study 
       <label class="pref"><span>English help</span><select id="enh"><option value="auto">Auto (now: ${EN_LABEL[enMode()]})</option><option value="lots">Lots: English under every line</option><option value="some">Some: tap "Show English"</option><option value="none">None: French only</option></select></label>
       <p class="small muted">Auto gives you less English as your level goes up. Mock tests are always French only, like the real exam.</p>
       <label class="pref"><span>Time for French each day</span><select id="dayMin">${LENGTHS.map(([m, n]) => `<option value="${m}">${n}</option>`).join('')}</select></label>
-      <p class="small muted">After the beginner course, the plan of each day fits this time.</p>
+      <p class="small muted">This sets how many stops your day has.</p>
       <label class="pref"><span>New words per day</span><select id="npd">${[5, 8, 10, 12, 15, 20].map(r => `<option value="${r}">${r}</option>`).join('')}</select></label>
       <label class="pref"><span>Write how it sounds in</span><select id="pron"><option value="both">English and नेपाली</option><option value="ne">नेपाली only</option><option value="en">English only</option></select></label>
       <label class="pref"><span>Meanings of words in</span><select id="mean"><option value="both">English and नेपाली</option><option value="en">English only</option></select></label>`)}

@@ -5,7 +5,7 @@
 import { state, save, today, dayRec, bump, keepBest } from './store.js';
 import { C } from './content.js';
 import { speak, stop } from './speech.js';
-import { $, esc, render, onLeave, shuffle, toast, answerBar, wc, SKIP, onSkip } from './ui.js';
+import { $, esc, render, onLeave, shuffle, toast, answerBar, wc, SKIP, onSkip, onBack, tally } from './ui.js';
 import { pronHtml, speedHtml } from './say.js';
 import { stopPic, mark, fin, art } from './social.js';
 import { stopPicture } from './art.js';
@@ -52,12 +52,13 @@ export function judge(typed, q) {
   return { ok: hit && link(q).every(l => bare(typed).includes(bare(l).replace(/e$/, ''))), near: hit };
 }
 
-function run(title, Q, opt, end) {
-  let i = 0, right = 0, skipped = 0; const miss = [];
+// before: the page that the questions start from. marks and miss live there, so that going back to it and on again changes no answer.
+function run(title, Q, opt, end, before, marks = tally(), miss = []) {
+  let i = 0;
   onLeave(() => { hush(); stop(); });
   const next = () => { hush(); stop(); i++; draw(); };
   const draw = () => {
-    if (i >= Q.length) return end(right, miss, skipped); const { x, q } = Q[i]; let done = false;
+    if (i >= Q.length) { const s = marks.sum(); return end(s.right, miss, s.skipped); } const { x, q } = Q[i]; let done = false;
     const two = `<div class="twos" lang="fr">${q.two.map(t => `<span>${esc(t)}</span>`).join('')}</div>`, en = `<p class="muted">${esc(q.en)}</p>`;
     const ch = q.t === 'gap' ? shuffle([q.one.match(/\*(.+?)\*/)[1], ...q.no]) : q.t === 'pick' || q.t === 'same' ? shuffle([plain(q.one), ...q.no]) : null, T = q.p && shuffle(q.p), got = [];
     render(title, `<div class="zbar" role="progressbar" aria-label="Question ${i + 1} of ${Q.length}" aria-valuenow="${i + 1}" aria-valuemax="${Q.length}"><i style="width:${Math.round((i + .3) / Q.length * 100)}%"></i></div>
@@ -65,9 +66,9 @@ function run(title, Q, opt, end) {
       ${q.t === 'gap' ? `<h2 class="zq gapq" lang="fr">${esc(q.one).replace(/\*.+?\*/, '<span class="blank">&nbsp;</span>')}</h2>` : ''}${en}
       ${ch ? `<div class="choices">${ch.map((c, k) => `<button class="choice" data-c="${k}" lang="fr"><span>${esc(c)}</span></button>`).join('')}</div>${SKIP}`
         : T ? `<div class="answerline" id="al" lang="fr"></div><div class="tiles" lang="fr">${T.map((w, k) => `<button data-t="${k}">${esc(w)}</button>`).join('')}</div><div class="navrow"><button id="cl">Clear</button>${SKIP}<button class="primary grow" id="ck" disabled>Check</button></div>`
-          : `<textarea id="ans" lang="fr" rows="2" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" aria-label="Your sentence"></textarea><div class="accents">${[...'éèêàçôîùœ'].map(c => `<button data-ac="${c}">${c}</button>`).join('')}</div><button class="primary wide" id="check" style="margin-top:10px">Check</button>${SKIP}`}`, opt); onSkip(() => { skipped++; next(); });
+          : `<textarea id="ans" lang="fr" rows="2" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" aria-label="Your sentence"></textarea><div class="accents">${[...'éèêàçôîùœ'].map(c => `<button data-ac="${c}">${c}</button>`).join('')}</div><button class="primary wide" id="check" style="margin-top:10px">Check</button>${SKIP}`}`, opt); onSkip(() => { marks.pass(Q[i]); next(); }); onBack(i ? () => { hush(); stop(); i--; draw(); } : before);
     const answer = (ok, note = '') => {
-      done = true; if (ok) right++; else miss.push(x); ding(ok); bump('drills'); save();
+      done = true; if (marks.first(Q[i], ok)) { if (!ok) miss.push(x); bump('drills'); save(); } ding(ok);
       answerBar(ok, ok ? 'Right' : 'Not quite', `<span class="fixed" lang="fr">${bold(q.one)}</span>${note ? `<span class="sub">${note}</span>` : ''}${ok ? '' : `<span class="sub">${esc(x.why)}</span>`}`, next);
     };
     if (ch) view().querySelectorAll('[data-c]').forEach(b => b.onclick = () => { if (done) return; const k = +b.dataset.c, r = ch.findIndex(c => c === (q.t === 'gap' ? q.one.match(/\*(.+?)\*/)[1] : plain(q.one))); if (q.t === 'gap') view().querySelector('.blank').outerHTML = `<span class="blank full">${esc(ch[r])}</span>`; view().querySelectorAll('[data-c]').forEach((y, j) => { y.disabled = true; if (j === r) y.classList.add('right'); else if (j === k) y.classList.add('wrong'); }); answer(k === r); });
@@ -104,18 +105,21 @@ export function screenJoin(id) {
   if (id === 'mix') return screenMix();
   const x = joins().find(j => j.id === id); if (!x) return screenList();
   const opt = { back: '#/join', tab: 'tests' }, g = x.g && C.v2.grammar?.lessons.find(l => l.id === x.g), one = plain(x.one);
-  onLeave(() => { hush(); stop(); });
-  render(x.title, `<div class="wpic low">${stopPicture({ kind: 'join', id: x.id }, { foot: true })}</div><section class="lead"><h2>${esc(x.title)}</h2></section>
-    <div class="mends fromto"><p><span><span class="small muted sub">${same(x) ? 'In the document' : 'Two sentences'}</span><span lang="fr">${x.two.map(esc).join(' ')}</span></span></p>
-      <button class="mok" id="hear"><span><span class="small muted sub">${same(x) ? 'In your words' : 'One sentence'}</span><span lang="fr">${bold(x.one)}</span>${pronHtml(one)}<span class="small muted sub">${esc(x.en)}</span></span></button></div>
-    <p>${esc(x.why)}</p>${x.ne && state.settings.mean !== 'en' ? `<p class="gne">${icon('letters')}<span>${esc(x.ne)}</span></p>` : ''}
-    ${speedHtml({ replay: '#hear' })}<button class="primary wide startbtn" id="nx">Five short questions</button>`, opt);
-  $('#hear').onclick = () => { stop(); speak(one, { rate: .85 }); };
-  $('#nx').onclick = () => { stop(); run(x.title, x.q.map(q => ({ x, q })), opt, (right, miss, skipped) => {
-    keep(x.id, right, x.q.length, skipped); const n = nextJoin();
-    render(x.title, `${fin({ stop: { kind: 'join', id: x.id }, right, of: x.q.length, skipped, title: `${right} of ${x.q.length} right`, text: right === x.q.length ? 'Use it once in the next text you write.' : 'Read the example once more, then try again. The second time is much easier.' })}
-      <p class="center" lang="fr">${bold(x.one)}</p>
-      <div class="ends"><a class="btn wide primary startbtn" href="#/join/${n ? n.id : 'mix'}">${n ? `Next: ${esc(n.title)}` : 'Mixed round: ten questions'}</a><button class="wide" id="again">Do it again</button>${g ? `<a class="btn wide" href="#/lesson/${g.id}">Grammar lesson: ${esc(g.title_en)}</a>` : ''}<a class="btn wide" href="#/join">All lessons</a></div>`, opt);
-    $('#again').onclick = () => screenJoin(x.id);
-  }); };
+  onLeave(() => { hush(); stop(); }); const Q = x.q.map(q => ({ x, q })), marks = tally(), miss = [];
+  const intro = () => {
+    render(x.title, `<div class="wpic low">${stopPicture({ kind: 'join', id: x.id }, { foot: true })}</div><section class="lead"><h2>${esc(x.title)}</h2></section>
+      <div class="mends fromto"><p><span><span class="small muted sub">${same(x) ? 'In the document' : 'Two sentences'}</span><span lang="fr">${x.two.map(esc).join(' ')}</span></span></p>
+        <button class="mok" id="hear"><span><span class="small muted sub">${same(x) ? 'In your words' : 'One sentence'}</span><span lang="fr">${bold(x.one)}</span>${pronHtml(one)}<span class="small muted sub">${esc(x.en)}</span></span></button></div>
+      <p>${esc(x.why)}</p>${x.ne && state.settings.mean !== 'en' ? `<p class="gne">${icon('letters')}<span>${esc(x.ne)}</span></p>` : ''}
+      ${speedHtml({ replay: '#hear' })}<button class="primary wide startbtn" id="nx">Five short questions</button>`, opt);
+    $('#hear').onclick = () => { stop(); speak(one, { rate: .85 }); };
+    $('#nx').onclick = () => { stop(); run(x.title, Q, opt, (right, _, skipped) => {
+      keep(x.id, right, x.q.length, skipped); const n = nextJoin();
+      render(x.title, `${fin({ stop: { kind: 'join', id: x.id }, right, of: x.q.length, skipped, title: `${right} of ${x.q.length} right`, text: right === x.q.length ? 'Use it once in the next text you write.' : 'Read the example once more, then try again. The second time is much easier.' })}
+        <p class="center" lang="fr">${bold(x.one)}</p>
+        <div class="ends"><a class="btn wide primary startbtn" href="#/join/${n ? n.id : 'mix'}">${n ? `Next: ${esc(n.title)}` : 'Mixed round: ten questions'}</a><button class="wide" id="again">Do it again</button>${g ? `<a class="btn wide" href="#/lesson/${g.id}">Grammar lesson: ${esc(g.title_en)}</a>` : ''}<a class="btn wide" href="#/join">All lessons</a></div>`, opt);
+      $('#again').onclick = () => screenJoin(x.id);
+    }, () => { hush(); stop(); intro(); }, marks, miss); };
+  };
+  intro();
 }

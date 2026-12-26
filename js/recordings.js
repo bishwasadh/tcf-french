@@ -6,7 +6,7 @@
 import { state, save, today, dayRec, bump, keepBest } from './store.js';
 import { C } from './content.js';
 import { stop, playLines, preloadLines } from './speech.js';
-import { $, esc, render, onLeave, SKIP, onSkip } from './ui.js';
+import { $, esc, render, onLeave, SKIP, onSkip, onBack, tally } from './ui.js';
 import { speedHtml } from './say.js';
 import { rowsHtml, wireRows } from './ladder.js';
 import { enMode } from './help.js';
@@ -41,7 +41,7 @@ function screenList() {
 export function screenRecordings(id) {
   const t = recordings().find(x => x.id === id); if (!t) return screenList();
   const opt = { back: '#/recordings', tab: 'practice' }, mode = enMode(), all = t.q.length, it = { ...t, en: null }; preloadLines(it);
-  let k = 0, right = 0, skipped = 0, exam = false, en = mode === 'lots', halt = null, turn = 0, on = false, cur = -1, gone = false;
+  const T = tally(); let k = 0, last = null, exam = false, en = mode === 'lots', halt = null, turn = 0, on = false, cur = -1, gone = false;
   const quiet = () => { turn++; on = false; stop(); airOn(it, false); };
   onLeave(() => { gone = true; turn++; hush(); if (halt) halt(); stop(); });
   const STEPS = 1 + all * 2 + 1, top = n => `<div class="zbar" role="progressbar" aria-label="Progress" aria-valuenow="${n}" aria-valuemax="${STEPS}"><i style="width:${Math.round(n / STEPS * 100)}%"></i></div>`;
@@ -61,8 +61,8 @@ export function screenRecordings(id) {
   // 1. Six words, and how to listen.
   const words = () => {
     render(t.lvl + ' recording', `${top(0)}<div class="wpic low">${stopPicture({ kind: 'recording', id: t.id }, { foot: true })}</div><section class="lead"><p class="small muted">${esc((KIND[t.kind] || t.kind)[0].toUpperCase() + (KIND[t.kind] || t.kind).slice(1))}, about ${secs(t)} seconds</p><h2 lang="fr">${esc(t.title)}</h2><p>${esc(t.title_en)}</p></section><h3>Six words to know first</h3>${rowsHtml(t.words)}
-      <div class="navrow"><button id="once">Like in the exam</button><button class="primary grow" id="nx">Step by step</button></div>`, opt);
-    halt = wireRows(t.words); const go = x => { halt(); halt = null; stop(); exam = x; k = 0; right = skipped = 0; if (exam) once(() => ask()); else hear(); }; $('#nx').onclick = () => go(false); $('#once').onclick = () => go(true);
+      <div class="navrow">${T.any() ? '' : '<button id="once">Like in the exam</button>'}<button class="primary grow" id="nx">Step by step</button></div>`, opt);
+    halt = wireRows(t.words); const go = x => { halt(); halt = null; stop(); exam = x; k = 0; if (exam) once(() => ask()); else hear(); }; $('#nx').onclick = () => go(false); if ($('#once')) $('#once').onclick = () => go(true);
   };
   // 2. Step by step: the question first, then the recording. The third time it plays once only, and the question comes after it.
   const TASK = [['First, the main idea', 'Read the question, then listen to the whole recording.'], ['Now a detail', 'The same recording. This time you know what it is about.'], ['One time only', 'It plays once. Then the question comes, like in the exam.']];
@@ -70,22 +70,24 @@ export function screenRecordings(id) {
     const q = t.q[k]; cur = -1; if (k === 2) return once(() => ask());
     render(`Question ${k + 1} of ${all}`, `${top(1 + k * 2)}<p class="small muted">${TASK[k][0]}. ${TASK[k][1]}</p><h2 class="zq tapfr" lang="fr">${esc(q.q)}${en ? E(q.q_en) : ''}</h2>${airHtml(it, {})}${speedHtml({ voice: false, replay: '#again' })}
       <p class="small muted">The small buttons go back one sentence, say it again, or go on.</p><div class="navrow">${mode === 'none' ? '' : `<button id="enT">${en ? 'Hide English' : 'Show English'}</button>`}<button class="primary grow" id="nx">Answer</button></div>`, opt);
-    wireAir(); if ($('#enT')) $('#enT').onclick = () => { quiet(); en = !en; hear(); }; $('#nx').onclick = () => { quiet(); ask(); };
+    wireAir(); if ($('#enT')) $('#enT').onclick = () => { quiet(); en = !en; hear(); }; $('#nx').onclick = () => { quiet(); ask(); }; onBack(back);
   };
+  const back = () => { hush(); quiet(); if (k) { k--; ask(); } else words(); };
   // It plays one time. A phone call or another sound may stop it: then it can start again.
   const once = then => {
-    render(exam ? 'Like in the exam' : `Question ${k + 1} of ${all}`, `${top(exam ? 1 : 1 + k * 2)}<p class="muted">${exam ? 'It plays one time. Then three questions come.' : `${TASK[2][0]}. ${TASK[2][1]}`}</p>${airHtml(it, { mode: 'once' })}${exam ? '' : SKIP}`, opt); onSkip(() => { skipped++; quiet(); k++; read(); });
+    last = hear;
+    render(exam ? 'Like in the exam' : `Question ${k + 1} of ${all}`, `${top(exam ? 1 : 1 + k * 2)}<p class="muted">${exam ? 'It plays one time. Then three questions come.' : `${TASK[2][0]}. ${TASK[2][1]}`}</p>${airHtml(it, { mode: 'once' })}${exam ? '' : SKIP}`, opt); onSkip(() => { T.pass(t.q[k]); quiet(); k++; read(); }); if (!exam) onBack(back);
     $('#play').onclick = async () => { const b = $('#play'); b.disabled = true; const ok = await play(0, undefined, { real: true }); if (gone || !b.isConnected) return; if (ok === false) { b.disabled = false; return; } then(); };
   };
   // 3. Four answers. Each one says why after the choice, with the sentences that prove it.
   const ask = () => {
-    const q = t.q[k]; let pick = -1;
+    const q = t.q[k]; let pick = -1; last = ask;
     const go = () => { hush(); quiet(); k++; if (k >= all) read(); else if (exam) ask(); else hear(); };
     const proof = () => `<div class="chat">${q.ev.map(i => bub(i)).join('')}</div>`;
     const draw = () => {
       const done = pick >= 0;
       render(`Question ${k + 1} of ${all}`, `${top(2 + k * 2)}<h2 class="zq tapfr" lang="fr">${esc(q.q)}${done && mode !== 'none' || en ? E(q.q_en) : ''}</h2><div class="choices">${q.ch.map((c, i) => `<button class="choice ${done ? (i === q.a ? 'right' : i === pick ? 'wrong' : '') : ''}" data-i="${i}" lang="fr" ${done ? 'disabled' : ''}><span>${esc(c)}${done || en ? E(q.en[i]) : ''}</span></button>${done ? `<div class="why">${i === q.a ? '<b>✓ Right.</b> ' : ''}${esc(q.why[i])}</div>` : ''}`).join('')}</div>
-        ${done ? `<p class="small muted" style="margin:16px 0 6px">They said it here. Tap to hear it again.</p>${speedHtml({ voice: false })}${proof()}` : exam ? '' : k === 2 ? SKIP : `<div class="navrow"><button class="grow" id="bk">Listen again</button>${SKIP}</div>`}`, opt); onSkip(() => { skipped++; go(); });
+        ${done ? `<p class="small muted" style="margin:16px 0 6px">They said it here. Tap to hear it again.</p>${speedHtml({ voice: false })}${proof()}` : exam ? '' : k === 2 ? SKIP : `<div class="navrow"><button class="grow" id="bk">Listen again</button>${SKIP}</div>`}`, opt); onSkip(() => { T.pass(q); go(); }); if (!done && !exam && k === 2) onBack(() => { quiet(); hear(); });
       if (!done) { if ($('#bk')) $('#bk').onclick = hear; document.querySelectorAll('#view [data-i]').forEach(b => b.onclick = () => { pick = +b.dataset.i; check(); }); return; }
       dress(document.querySelector('#view'), firstFace(it)); wireLines();
       const ok = pick === q.a, el = document.createElement('div'); el.className = 'fbar ' + (ok ? 'good' : 'badf'); el.setAttribute('role', 'status');
@@ -93,7 +95,7 @@ export function screenRecordings(id) {
       document.body.appendChild(el); document.body.classList.add('hasbar'); $('#next').onclick = go; $('#next').focus({ preventScroll: true });
       const r = document.querySelector('#view .choice.right'); if (r && r.getBoundingClientRect().bottom > innerHeight - el.offsetHeight - 60) r.scrollIntoView({ block: 'center' });      // the bar must not hide the right answer
     };
-    const check = () => { const ok = pick === q.a; if (ok) right++; answered(C.byId[q.id], ok); bump('listening'); dayRec(); save(); draw(); ding(ok); };
+    const check = () => { const ok = pick === q.a; if (T.first(q, ok)) { answered(C.byId[q.id], ok); bump('listening'); dayRec(); save(); } draw(); ding(ok); };
     draw();
   };
   const bub = i => { const [w, fr] = t.lines[i]; return `<button class="bub ${w === t.lines[0][0] ? '' : 'me'}" data-l="${i}"><b lang="fr">${esc(fr)}</b>${mode === 'none' ? '' : `<span>${esc(t.en[i])}</span>`}</button>`; };
@@ -102,10 +104,10 @@ export function screenRecordings(id) {
   const read = () => {
     render('What they said', `${top(STEPS - 1)}<h2 class="zq">Read it while you listen</h2><p class="muted">Tap a sentence to hear it slowly.</p>${speedHtml({ voice: false, stick: true, replay: '#play' })}<div class="chat">${t.lines.map((_, i) => bub(i)).join('')}</div>
       <div class="navrow"><button id="play">🔊 Play all</button><button class="primary grow" id="nx">Finish</button></div>`, opt);
-    dress(document.querySelector('#view'), firstFace(it)); wireLines(); $('#play').onclick = () => (on ? quiet() : play()); $('#nx').onclick = () => { quiet(); end(); };
+    dress(document.querySelector('#view'), firstFace(it)); wireLines(); $('#play').onclick = () => (on ? quiet() : play()); $('#nx').onclick = () => { quiet(); end(); }; if (!exam) onBack(() => { quiet(); k = all - 1; last(); });      // last: the question, or the recording if it was passed unheard
   };
   const end = () => {
-    const old = state.zero[t.id]; state.zero[t.id] = { date: today(), ...keepBest(old, right, all, skipped), n: (old?.n || 0) + 1, ...(exam ? { exam: 1 } : {}) }; dayRec(); save(); const n = nextRecording();
+    const { right, skipped } = T.sum(), old = state.zero[t.id]; state.zero[t.id] = { date: today(), ...keepBest(old, right, all, skipped), n: (old?.n || 0) + 1, ...(exam ? { exam: 1 } : {}) }; dayRec(); save(); const n = nextRecording();
     const word = right === all ? (exam ? 'All three after hearing it one time. That is what the exam asks.' : 'You stayed with it from start to end. Next time, try it like in the exam.') : right ? 'Long recordings get easier with each one. Hear this one again tomorrow.' : 'This was a hard one. Read the words once more, then listen again tomorrow.';
     render('Recording finished', `${fin({ stop: { kind: 'recording', id: t.id }, right, of: all, skipped, title: `${right} of ${all} right`, text: word })}
       <div class="ends"><a class="btn wide primary startbtn" href="#/today">Back to your path</a>${n ? `<a class="btn wide" href="#/recordings/${n.id}"><span>Next: <span lang="fr">${esc(n.title)}</span></span></a>` : ''}<button class="wide" id="re">Hear it again</button></div>`, opt);

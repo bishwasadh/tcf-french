@@ -70,7 +70,7 @@ export function buildSteps(l, canHear = () => true) {
 
 // ---------- One lesson ----------
 const PLACE = 'tcf-french-place';                       // where a lesson was left, on this device only
-const place = id => { try { const p = JSON.parse(localStorage.getItem(PLACE)); return p?.id === id && p.i > 0 && p.S?.[p.i]?.t ? p : null; } catch { return null; } };
+const place = id => { try { const p = JSON.parse(localStorage.getItem(PLACE)); return p?.id === id && p.i > 0 && p.S?.[p.i]?.t && !(state.zero[id] && p.i === p.S.length - 1) ? p : null; } catch { return null; } };
 export const leftHalfway = id => !!place(id);
 export function screenZeroLesson(id) {
   const mid = !!middleLessons().find(x => x.id === id); const L = mid ? middleLessons() : zeroLessons(); const l = L.find(x => x.id === id);   // the middle lessons (middle.js) use the same steps
@@ -184,7 +184,7 @@ export function screenZeroLesson(id) {
     $('#sk').onclick = finish; $('#pv').onclick = () => { if (!ti) return goBack(); stop(); ti--; drawTry(items); }; $('#nx').onclick = () => { stop(); if (++ti < items.length) drawTry(items); else finish(); };
   };
   const finish = () => {
-    stop(); if (off) { off(); off = null; }
+    stop(); if (off) { off(); off = null; } try { localStorage.removeItem(PLACE); } catch { }      // it also ends from the last step (say it aloud), and a finished lesson was not left halfway
     const isNew = !state.zero[l.id], before = lights().on; state.zero[l.id] = { date: today(), ...keepBest(state.zero[l.id], right, first, skipped) }; dayRec(); bump(mid ? 'middle' : 'zero'); save();
     const passed = skipped ? [[skipped, 'skipped']] : [];
     if (mid) return render(l.title, `${fin({ stop: here, right, of: first, title: `Lesson ${no} of ${L.length} done`, text: esc(l.title), n: [[right, `of ${first} right the first time`], ...passed, [l.items.length, 'words and sentences']] })}${wordWall(l.items.slice(0, 9))}${middleEnd(l)}`, opt), wall(l.items);

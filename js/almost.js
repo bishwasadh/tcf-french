@@ -4,7 +4,7 @@
 import { state, save, today, dayRec, bump, keepBest } from './store.js';
 import { C } from './content.js';
 import { speak, stop } from './speech.js';
-import { $, esc, render, onLeave, shuffle, answerBar, SKIP, onSkip } from './ui.js';
+import { $, esc, render, onLeave, shuffle, answerBar, SKIP, onSkip, onBack, tally } from './ui.js';
 import { pronHtml, noseHint, speedHtml } from './say.js';
 import { stage } from './path.js';
 import { finishHtml } from './road.js';
@@ -31,7 +31,7 @@ function screenList() {
 export function screenAlmost(id) {
   const l = almosts().find(x => x.id === id); if (!l) return screenList();
   const opt = { back: stage() === 0 ? '#/today' : '#/almost', tab: stage() === 0 ? 'today' : 'practice' }, H = l.ask.filter(q => q.k === 'h'), rest = l.ask.filter(q => q.k !== 'h');
-  const S = [{ rows: l.words.slice(0, 4) }, { rows: l.words.slice(4), more: true }, ...H.map(q => ({ q })), ...rest.map(q => ({ q }))], of = l.ask.length; let i = 0, right = 0, skipped = 0; const miss = [];
+  const S = [{ rows: l.words.slice(0, 4) }, { rows: l.words.slice(4), more: true }, ...H.map(q => ({ q })), ...rest.map(q => ({ q }))], of = l.ask.length; let i = 0; const miss = [], T = tally();
   onLeave(() => { hush(); stop(); });
   const top = () => `<div class="zbar" role="progressbar" aria-label="Progress" aria-valuenow="${i + 1}" aria-valuemax="${S.length}"><i style="width:${Math.round((i + 1) / S.length * 100)}%"></i></div>`;
   const next = () => { hush(); stop(); i++; draw(); }, say = (fr, rate = .85) => speak(fr, { rate });
@@ -48,22 +48,22 @@ export function screenAlmost(id) {
   const drawAsk = ({ q }) => {
     const at = shuffle([0, 1, 2]), plain = q.q.replace(/[[\]]/g, ''); let over = false;
     const shown = q.k === 'n' ? `<div class="text" lang="fr">${esc(q.q).replace(/\[(.+)\]/, '<mark class="ev">$1</mark>')}</div>` : q.k === 'h' ? `<div class="row hearrow"><button class="primary" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button></div>${speedHtml({ replay: '#hear' })}` : '';
-    render(l.title, `${top()}<h2 class="zq">${esc(ASK[q.k](q))}</h2>${shown}<div class="choices">${at.map((x, k) => `<button class="choice" data-c="${k}"${q.k === 'w' ? ' lang="fr"' : ''}>${esc(q.ch[x])}</button>`).join('')}</div>${SKIP}`, opt); onSkip(() => { skipped++; next(); });
+    render(l.title, `${top()}<h2 class="zq">${esc(ASK[q.k](q))}</h2>${shown}<div class="choices">${at.map((x, k) => `<button class="choice" data-c="${k}"${q.k === 'w' ? ' lang="fr"' : ''}>${esc(q.ch[x])}</button>`).join('')}</div>${SKIP}`, opt); onSkip(() => { T.pass(q); next(); });
     if (q.k === 'h') { $('#hear').onclick = () => { stop(); say(q.q); }; $('#slow').onclick = () => { stop(); say(q.q, .55); }; const me = i; setTimeout(() => { if (!over && i === me && $('#hear')) say(q.q); }, 350); }
     view().querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
-      if (over) return; over = true; stop(); const ok = at[+b.dataset.c] === 0; if (ok) right++; else miss.push(q); ding(ok); bump('reading'); save();
+      if (over) return; over = true; stop(); const ok = at[+b.dataset.c] === 0; if (T.first(q, ok)) { if (!ok) miss.push(q); bump('reading'); save(); } ding(ok);
       view().querySelectorAll('[data-c]').forEach((x, k) => { x.disabled = true; if (at[k] === 0) x.classList.add('right'); else if (x === b) x.classList.add('wrong'); });
       const fr = q.k === 'w' ? q.ch[0] : plain;
       answerBar(ok, ok ? 'Correct' : 'Not quite', `<b lang="fr">${esc(fr)}</b>${pronHtml(fr)}<span class="sub">${esc(q.why)}</span>`, next);
     });
   };
   const finish = () => {
-    const old = state.zero[l.id]; state.zero[l.id] = { date: today(), ...keepBest(old, right, of, skipped), n: (old?.n || 0) + 1 }; dayRec(); save(); const n = nextOne();
+    const { right, skipped } = T.sum(), old = state.zero[l.id]; state.zero[l.id] = { date: today(), ...keepBest(old, right, of, skipped), n: (old?.n || 0) + 1 }; dayRec(); save(); const n = nextOne();
     render(l.title, `${fin({ stop: { kind: 'almost', id: l.id }, right, of, skipped, title: `${right} of ${of} right`, text: 'You read words today that nobody taught you. Look for this ending in every text.' })}
       ${stage() === 0 ? finishHtml() : `<div class="ends"><a class="btn wide primary startbtn" href="#/today">Back to your path</a>${n ? `<a class="btn wide" href="#/almost/${n.id}">One more: ${esc(n.title)}</a>` : ''}</div>`}<button class="wide" id="again" style="margin-top:8px">Do it again</button>
       ${miss.length ? `<section class="group"><h3>Look at these again</h3><ul class="rows long">${miss.map(q => `<li class="xfm"><b lang="fr">${esc(q.k === 'w' ? q.ch[0] : q.q.replace(/[[\]]/g, ''))}</b><span class="small muted">${esc(q.why)}</span></li>`).join('')}</ul></section>` : ''}`, opt);
     $('#again').onclick = () => screenAlmost(l.id);
   };
-  const draw = () => { const s = S[i]; if (!s) return finish(); (s.q ? drawAsk : drawRows)(s); };
+  const draw = () => { const s = S[i]; if (!s) return finish(); (s.q ? drawAsk : drawRows)(s); onBack(i ? () => { hush(); stop(); i--; draw(); } : null); };
   draw();
 }

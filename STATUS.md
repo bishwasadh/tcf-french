@@ -2,6 +2,13 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.105.0 (2026-12-26): a way back in every kind of practice, and joined sounds
+- **Back in eight more kinds of practice:** words that look like English, the French of the exam, word sets, verbs, better sentences, typical mistakes, long texts and long recordings had Skip but no Back. The first answer to a question counts, also when you come back to it; a question that was passed can still get one (`tally()` in `js/ui.js`). In long texts "Look at the text again" is the way back from a question.
+- **Joined sounds in the line "how to say it":** "petit appartement" left out the t that is heard between the words. Petit, bon, premier, dernier, prochain, plein and ancien are now written like petite, bonne, première before a vowel (puh-TEET ah-...), "grand" and words like "petits", "nouveaux" and "plusieurs" get their t or z. Not before small words: "petit à petit", "bon en maths". The same lists are in `js/say.js` and `tools/phon_join.py`; `node tools/tests/fast/linked.mjs list` prints every such pair of the app.
+- A finished lesson no longer says "You stopped at step 33 of 33" when it is opened again.
+- The line under the study time says what it does now: it sets how many stops your day has, from the first lesson on.
+- Tests: `back_counts.mjs` (answers every question, goes back and answers it the other way round: the first answer stands), `linked.mjs`, eight more kinds in `back_steps.mjs`.
+
 ## v5.104.0 (2026-12-26): two explanations in "Words you almost know"
 - The "t" is heard after every s ("question", "gestion"), not only in "question". And nearly all words in -ence take "la", but not "le silence". No French word, question or answer changed.
 - Tests: `hours.py` opens the new fold "How far is that?"; `readable.py` waits until the first picture has come in. `walk_everything.py` reads the question where 5.103.0 puts it.

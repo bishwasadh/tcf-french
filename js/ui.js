@@ -52,6 +52,11 @@ export function onBack(f) {
   if (skip) { b.className = 'ghost skipq'; b.textContent = 'Back'; box.className = 'pass'; skip.replaceWith(box); box.append(b, skip); return; }
   if (next) { b.textContent = '‹'; box.className = 'navrow'; next.replaceWith(box); next.classList.remove('wide', 'startbtn'); next.classList.add('grow'); box.append(b, next); }
 }
+// The answers of one round, for pages where you can go back. The first answer to a question counts; a question that was passed can still get one.
+export const tally = () => {
+  const M = new Map(), n = v => [...M.values()].filter(x => x === v).length;
+  return { pass: q => { if (!M.has(q)) M.set(q, null); }, first: (q, ok) => { if (M.get(q) != null) return false; M.set(q, !!ok); return true; }, any: () => M.size > 0, sum: () => ({ right: n(true), skipped: n(null) }) };
+};
 // The bar at the bottom after an answer: right (true), not (false) or neither (null: no tick, no cross), one reason, and the button that goes on. body = html, already safe.
 export function answerBar(ok, msg, body, next) {
   const el = document.createElement('div'); el.className = 'fbar ' + (ok === null ? 'plain' : ok ? 'good' : 'badf'); el.setAttribute('role', 'status');

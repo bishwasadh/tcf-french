@@ -5,7 +5,7 @@
 import { state, save, today, dayRec, bump, keepBest } from './store.js';
 import { C } from './content.js';
 import { speak, stop } from './speech.js';
-import { $, esc, render, onLeave, shuffle, pick, toast, answerBar, SKIP, onSkip } from './ui.js';
+import { $, esc, render, onLeave, shuffle, pick, toast, answerBar, SKIP, onSkip, onBack, tally } from './ui.js';
 import { pronHtml, speedHtml } from './say.js';
 import { stopPic, mark, fin, art } from './social.js';
 import { stopPicture } from './art.js';
@@ -71,20 +71,21 @@ export function check(typed, s) {
   return { ok: bare(whole(s)) !== bare(whole(s, 'w')) && all.some(r => bare(r) === bare(typed)), exact: false };
 }
 
-function run(title, Q, opt, end) {
-  let i = 0, right = 0, skipped = 0; const miss = [];
+// before: the page that the questions start from. T and miss live there, so that going back to it and on again changes no answer.
+function run(title, Q, opt, end, before, T = tally(), miss = []) {
+  let i = 0;
   onLeave(() => { hush(); stop(); });
   const next = () => { hush(); stop(); i++; draw(); };
   const draw = () => {
-    if (i >= Q.length) return end(right, miss, skipped); const q = Q[i], { s, x } = q; let done = false;
+    if (i >= Q.length) { const s = T.sum(); return end(s.right, miss, s.skipped); } const q = Q[i], { s, x } = q; let done = false;
     render(title, `<div class="zbar" role="progressbar" aria-label="Question ${i + 1} of ${Q.length}" aria-valuenow="${i + 1}" aria-valuemax="${Q.length}"><i style="width:${Math.round((i + .3) / Q.length * 100)}%"></i></div>
       <p class="small muted">${q.small}</p>
       ${q.kind === 'tap' ? `<div class="tapline" lang="fr">${q.W.map((w, k) => `<button data-w="${k}">${esc(w.t)}</button>`).join(' ')}</div><p class="muted">${esc(s.en)}</p>`
         : `${q.big ? `<h2 class="zq gapq" lang="fr">${esc(q.big)}</h2><p class="muted">${esc(s.en)}</p>` : `<h2 class="zq gapq">${esc(s.en)}</h2>`}
       ${q.kind === 'type' ? `<input type="text" id="ans" lang="fr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Write the right sentence"><div class="accents">${[...'éèêàçôîùœ'].map(c => `<button data-ac="${c}">${c}</button>`).join('')}</div><button class="primary wide" id="check" style="margin-top:10px">Check</button>${SKIP}`
-        : `<div class="choices">${q.ch.map((c, k) => `<button class="choice" data-c="${k}" ${q.fr ? 'lang="fr"' : ''}><span>${esc(c)}</span></button>`).join('')}</div>${SKIP}`}`}${q.kind === 'tap' ? SKIP : ''}`, opt); onSkip(() => { skipped++; next(); });
+        : `<div class="choices">${q.ch.map((c, k) => `<button class="choice" data-c="${k}" ${q.fr ? 'lang="fr"' : ''}><span>${esc(c)}</span></button>`).join('')}</div>${SKIP}`}`}${q.kind === 'tap' ? SKIP : ''}`, opt); onSkip(() => { T.pass(Q[i]); next(); }); onBack(i ? () => { hush(); stop(); i--; draw(); } : before);
     const answer = (ok, note = '') => {
-      done = true; if (ok) right++; else miss.push(x); ding(ok); bump('drills'); save();
+      done = true; if (T.first(Q[i], ok)) { if (!ok) miss.push(x); bump('drills'); save(); } ding(ok);
       const trap = q.kind === 'judge' && !q.wrong;
       answerBar(ok, ok ? 'Right' : 'Not quite', `${trap ? 'Nothing to repair here: ' : ''}<span class="fixed" lang="fr">${html(s)}</span>${note ? ` <span class="sub">${note}</span>` : ''}${ok ? '' : `<span class="sub">${esc(x.why)}</span>`}`, next);
     };
@@ -117,18 +118,21 @@ export function screenRepair(id) {
   if (id === 'mix') return screenMix();
   const x = repairs().find(r => r.id === id); if (!x) return screenList();
   const opt = { back: '#/repair', tab: 'tests' }, g = x.g && C.v2.grammar?.lessons.find(l => l.id === x.g);
-  onLeave(() => { hush(); stop(); });
-  render(x.title, `<div class="wpic low">${stopPicture({ kind: 'repair', id: x.id }, { foot: true })}</div><section class="lead"><h2>${esc(x.title)}</h2></section>
-    <div class="mends"><p class="mno">${icon('cross')}<span><span class="vh">Wrong: </span><s lang="fr">${esc(x.wrong)}</s></span></p>
-      <button class="mok" id="hear">${icon('check')}<span><span class="vh">Right: </span><b lang="fr">${esc(x.right)}</b>${pronHtml(x.right)}<span class="small muted sub">${esc(x.en)}</span></span></button></div>
-    <p>${esc(x.why)}</p>${x.ne && state.settings.mean !== 'en' ? `<p class="gne">${icon('letters')}<span>${esc(x.ne)}</span></p>` : ''}
-    ${speedHtml({ replay: '#hear' })}<button class="primary wide startbtn" id="nx">Six short questions</button>`, opt);
-  $('#hear').onclick = () => { stop(); speak(x.right, { rate: .85 }); };
-  $('#nx').onclick = () => { stop(); const Q = lesson(x); run(x.title, Q, opt, (right, miss, skipped) => {
-    keep(x.id, right, Q.length, skipped); const n = nextRepair();
-    render(x.title, `${fin({ stop: { kind: 'repair', id: x.id }, right, of: Q.length, skipped, title: `${right} of ${Q.length} right`, text: right === Q.length ? 'You find it and you can repair it. Look for it in your next text.' : 'Read the right sentence aloud three times, then try once more.' })}
-      <p class="center"><b lang="fr">${esc(x.right)}</b></p>
-      <div class="ends"><a class="btn wide primary startbtn" href="#/repair/${n ? n.id : 'mix'}">${n ? `Next: ${esc(n.title)}` : 'Mixed round: ten sentences'}</a><button class="wide" id="again">Do it again</button>${g ? `<a class="btn wide" href="#/lesson/${g.id}">Grammar lesson: ${esc(g.title_en)}</a>` : ''}<a class="btn wide" href="#/repair">All typical mistakes</a></div>`, opt);
-    $('#again').onclick = () => screenRepair(x.id);
-  }); };
+  onLeave(() => { hush(); stop(); }); const Q = lesson(x), T = tally(), miss = [];
+  const intro = () => {
+    render(x.title, `<div class="wpic low">${stopPicture({ kind: 'repair', id: x.id }, { foot: true })}</div><section class="lead"><h2>${esc(x.title)}</h2></section>
+      <div class="mends"><p class="mno">${icon('cross')}<span><span class="vh">Wrong: </span><s lang="fr">${esc(x.wrong)}</s></span></p>
+        <button class="mok" id="hear">${icon('check')}<span><span class="vh">Right: </span><b lang="fr">${esc(x.right)}</b>${pronHtml(x.right)}<span class="small muted sub">${esc(x.en)}</span></span></button></div>
+      <p>${esc(x.why)}</p>${x.ne && state.settings.mean !== 'en' ? `<p class="gne">${icon('letters')}<span>${esc(x.ne)}</span></p>` : ''}
+      ${speedHtml({ replay: '#hear' })}<button class="primary wide startbtn" id="nx">Six short questions</button>`, opt);
+    $('#hear').onclick = () => { stop(); speak(x.right, { rate: .85 }); };
+    $('#nx').onclick = () => { stop(); run(x.title, Q, opt, (right, _, skipped) => {
+      keep(x.id, right, Q.length, skipped); const n = nextRepair();
+      render(x.title, `${fin({ stop: { kind: 'repair', id: x.id }, right, of: Q.length, skipped, title: `${right} of ${Q.length} right`, text: right === Q.length ? 'You find it and you can repair it. Look for it in your next text.' : 'Read the right sentence aloud three times, then try once more.' })}
+        <p class="center"><b lang="fr">${esc(x.right)}</b></p>
+        <div class="ends"><a class="btn wide primary startbtn" href="#/repair/${n ? n.id : 'mix'}">${n ? `Next: ${esc(n.title)}` : 'Mixed round: ten sentences'}</a><button class="wide" id="again">Do it again</button>${g ? `<a class="btn wide" href="#/lesson/${g.id}">Grammar lesson: ${esc(g.title_en)}</a>` : ''}<a class="btn wide" href="#/repair">All typical mistakes</a></div>`, opt);
+      $('#again').onclick = () => screenRepair(x.id);
+    }, () => { hush(); stop(); intro(); }, T, miss); };
+  };
+  intro();
 }

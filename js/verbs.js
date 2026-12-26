@@ -5,7 +5,7 @@
 import { state, save, today, dayRec, bump, keepBest } from './store.js';
 import { C } from './content.js';
 import { speak, stop, hasClip, norm } from './speech.js';
-import { $, esc, render, onLeave, shuffle, pick, toast, accentBar, SKIP, onSkip } from './ui.js';
+import { $, esc, render, onLeave, shuffle, pick, toast, accentBar, SKIP, onSkip, onBack, tally } from './ui.js';
 import { pronHtml, speedHtml, barSpeed } from './say.js';
 import { TIMES, ENDS, SUBJ, core, spell, twoWays, shown, withSubj, english } from './verbforms.js';
 import { wordThumb, wordPicture, wordArt, picture, thumb } from './art.js';
@@ -130,7 +130,7 @@ const cut = (s, L) => { const x = bareOf(s); return L.some(f => x === f || norm(
 export const check = (s, L) => { const x = cut(s, L); return { ok: L.some(f => norm(x) === norm(f)), exact: L.includes(x) }; };
 
 function screenGo(v, t) {
-  const S = lines[v.id][TIMES.findIndex(x => x[0] === t)], Q = questions(v, t, S), opt = { back: `#/verb/${v.id}/${t}`, tab: 'practice' }, name = plain(t)[1]; let i = 0, right = 0, skipped = 0;
+  const S = lines[v.id][TIMES.findIndex(x => x[0] === t)], Q = questions(v, t, S), opt = { back: `#/verb/${v.id}/${t}`, tab: 'practice' }, name = plain(t)[1]; let i = 0; const T = tally();
   onLeave(() => { hush(); stop(); });
   const draw = (picked = null, typed = '') => {
     if (i >= Q.length) return end(); const q = Q[i], done = picked !== null;
@@ -140,11 +140,10 @@ function screenGo(v, t) {
       <p class="small muted">${q.small}</p><h2 class="zq ${q.long ? 'gapq' : 'vask'}">${big}</h2>${q.sub ? `<p class="muted">${esc(q.sub)}</p>` : ''}
       ${q.hear ? listen : ''}
       ${q.type ? `<input type="text" id="ans" lang="fr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your answer" value="${esc(typed)}" ${done ? 'disabled' : ''}>${done ? '' : accentBar('ans') + '<button class="primary wide" id="check" style="margin-top:10px">Check</button>'}`
-        : `<div class="choices">${q.ch.map((c, k) => `<button class="choice ${done ? (c === q.right ? 'right' : k === picked ? 'wrong' : '') : ''}" data-i="${k}" ${q.fr ? 'lang="fr"' : ''} ${done ? 'disabled' : ''}><span>${esc(c)}</span></button>`).join('')}</div>`}${q.hear ? '' : listen}${done ? '' : SKIP}`, opt); onSkip(() => { skipped++; hush(); stop(); i++; draw(); });
+        : `<div class="choices">${q.ch.map((c, k) => `<button class="choice ${done ? (c === q.right ? 'right' : k === picked ? 'wrong' : '') : ''}" data-i="${k}" ${q.fr ? 'lang="fr"' : ''} ${done ? 'disabled' : ''}><span>${esc(c)}</span></button>`).join('')}</div>`}${q.hear ? '' : listen}${done ? '' : SKIP}`, opt); onSkip(() => { T.pass(q); hush(); stop(); i++; draw(); }); if (!done) onBack(i ? () => { hush(); stop(); i--; draw(); } : null);
     const say = () => { stop(); speak(q.say, { rate: .85 }); }; $('#hear').onclick = say; if (done) return;
     const answer = (ok, k, text = '', note = '') => {
-      if (ok) right++;
-      bump('drills'); save(); draw(k, text); ding(ok); if (hasClip(q.say)) setTimeout(() => document.querySelector('.fbar') && say(), 350);
+      if (T.first(q, ok)) { bump('drills'); save(); } draw(k, text); ding(ok); if (hasClip(q.say)) setTimeout(() => document.querySelector('.fbar') && say(), 350);
       const el = document.createElement('div'); el.className = 'fbar ' + (ok ? 'good' : 'badf'); el.setAttribute('role', 'status');
       el.innerHTML = `<div class="in"><div class="msg">${ok ? 'Right' : 'Not quite'}</div><p class="small">${note}${q.full}</p>${hasClip(q.say) ? barSpeed() : ''}<div class="row"><button class="primary" id="next">${i + 1 < Q.length ? 'Next' : 'See how it went'}</button></div></div>`;
       document.body.appendChild(el); document.body.classList.add('hasbar'); $('#next').onclick = () => { hush(); stop(); i++; draw(); }; $('#next').focus({ preventScroll: true });
@@ -155,7 +154,7 @@ function screenGo(v, t) {
     } else document.querySelectorAll('#view [data-i]').forEach(x => x.onclick = () => { stop(); answer(q.ch[+x.dataset.i] === q.right, +x.dataset.i); });
   };
   const end = () => {
-    const k = key(v.id, t), old = state.zero[k], W = state.drills.wrong ||= {}, w = `v:${v.id}:${t}`;      // what went wrong comes back in the drill
+    const { right, skipped } = T.sum(), k = key(v.id, t), old = state.zero[k], W = state.drills.wrong ||= {}, w = `v:${v.id}:${t}`;      // what went wrong comes back in the drill
     if (right + skipped < Q.length) W[w] = Math.min(3, (W[w] || 0) + 1); else if (W[w] && !skipped && !--W[w]) delete W[w];
     state.zero[k] = { date: today(), ...keepBest(old, right, Q.length, skipped), n: (old?.n || 0) + 1 }; dayRec(); save(); const n = nextVerb();
     render('Verb practised', `${fin({ stop: { kind: 'words' }, right, of: Q.length, skipped, title: right === Q.length ? 'All right!' : `${right} of ${Q.length} right`, text: right > 5 ? 'The drill Mixed verbs brings this one back now and then.' : 'Look at the six forms once more, then try again. The second time is much easier.' })}

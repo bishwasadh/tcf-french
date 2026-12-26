@@ -14,7 +14,7 @@ const run = async (hash, L) => {
     }
     ($('#skq') || $('#nx')).click(); await p.wait(2);
   }
-  ok($('.fin'), hash + ' comes to its end'); const z = p.store().zero[hash.split('/')[2]]; ok(z && z.right === (was?.right || 0), was ? 'nothing was answered, so the result from before stays' : 'nothing was answered, so nothing counts as right', JSON.stringify(z));
+  ok($('.fin'), hash + ' comes to its end'); const z = p.store().zero[hash.split('/')[2]]; ok(z && z.right === (was?.right || 0), was ? 'nothing was answered, so the result from before stays' : 'nothing was answered, so nothing counts as right', JSON.stringify(z)); await p.go('#/today'); await p.go(hash); ok(!/You stopped at step/.test(p.text()), hash + ': a finished lesson starts at its beginning', p.text().slice(0, 90));
   ok(!p.errs.length, 'no errors', p.errs[0]); p.close(); return [...kinds];
 };
 const seen = new Set([...(await run('#/zero/z05', 6)), ...(await run('#/zero/z13', 13)), ...(await run('#/zero/z24', 24)), ...(await run('#/middle/m01', 41))]);

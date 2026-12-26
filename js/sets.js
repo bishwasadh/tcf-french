@@ -5,7 +5,7 @@ import { almostRow } from './almost.js';
 import { state, save, today, dayRec, keepBest } from './store.js';
 import { C } from './content.js';
 import { speak, stop } from './speech.js';
-import { $, esc, render, onLeave, shuffle, SKIP, onSkip } from './ui.js';
+import { $, esc, render, onLeave, shuffle, SKIP, onSkip, onBack, tally } from './ui.js';
 import { pronHtml, noseHint, neHtml, speedHtml, barSpeed } from './say.js';
 import { wireRows } from './ladder.js';
 import { wordThumb } from './art.js';
@@ -74,7 +74,9 @@ const asGap = w => { const g = gapOf(w); return g && g[0].toLowerCase() + g.slic
 export function screenSets(id, num) {
   if (!id) return screenLists(); const S = setsOf(id), n = +num, L = S[n - 1]; if (!L) return screenList(id);
   const all = wordsOf(id), opt = { back: '#/sets/' + id, tab: 'practice' }, title = [...coreLists(), ...otherLists()].find(p => p.id === id).name, halves = L.length > 5 ? [L.slice(0, Math.ceil(L.length / 2)), L.slice(Math.ceil(L.length / 2))] : [L];
-  const gaps = L.filter(w => gapOf(w)), steps = halves.length + L.length + gaps.length; let at = 0, halt = null, right = 0, of = 0, skipped = 0; const wrong = new Set(), tried = new Set();
+  const gaps = L.filter(w => gapOf(w)), steps = halves.length + L.length + gaps.length, of = L.length + gaps.length, T = tally(), wrong = new Set(), missed = new Set(), tried = new Set();
+  // Everything in order: four words, their questions, four more, their questions, then the gaps. What went wrong is added at the end.
+  const Q = [...halves.flatMap((H, h) => [{ h }, ...shuffle(H).map(w => ({ w, kind: 'mean' }))]), ...shuffle(gaps).map(w => ({ w, kind: 'gap' }))]; let i = 0, at = 0, halt = null, round = 0;
   onLeave(() => { hush(); if (halt) halt(); stop(); });
   const top = () => `<div class="zbar" role="progressbar" aria-label="Progress" aria-valuenow="${Math.min(at, steps)}" aria-valuemax="${steps}"><i style="width:${Math.min(100, Math.round(at / steps * 100))}%"></i></div>`;
   const fbar = (ok, w, go) => {
@@ -83,40 +85,45 @@ export function screenSets(id, num) {
     document.body.appendChild(el); document.body.classList.add('hasbar'); $('#next').onclick = () => { hush(); stop(); go(); }; $('#next').focus({ preventScroll: true });
   };
   // 1. Four words: picture, sound, meaning, and one sentence.
+  const quiet = () => { hush(); if (halt) halt(); halt = null; stop(); }, next = () => { quiet(); i++; draw(); }, back = () => onBack(i ? () => { quiet(); i--; draw(); } : null);
   const meet = h => {
     const H = halves[h], rows = H.map(w => [head(w), w.en]);
     render(title, `${top()}<section class="lead"><h2>${h ? 'Four more' : `${H.length === 4 ? 'Four' : H.length} new words`}</h2><p>Tap a word to hear it. Say it out loud.</p>${noseHint(H.map(w => [head(w), w.pron]))}</section><div class="cbar"><button class="primary" id="play"></button></div>${speedHtml()}
       <div class="crows grows meet">${H.map((w, k) => { const t = wordThumb(w); return `<div class="mword ${t ? '' : 'noart'}"><button class="crow one" data-r="${k}">${t ? pic(t) : ''}<span><b lang="fr">${esc(head(w))}</b>${pronHtml(head(w), w.pron)}<span class="mean">${esc(w.en)}${neHtml(w.fr)}</span></span></button>${w.ex ? `<p class="mex"><button class="ghost" data-ex="${k}" aria-label="Hear the sentence">🔊</button><span><span class="tapfr" lang="fr">${esc(w.ex)}</span><span class="small muted">${esc(w.exEn)}</span></span></p>` : ''}${w.note ? `<p class="small muted mnote">${esc(w.note)}</p>` : ''}</div>`; }).join('')}</div>
       <div class="navrow"><button class="primary grow" id="nx">Try them</button></div>`, opt);
     halt = wireRows(rows); document.querySelectorAll('#view [data-ex]').forEach(b => b.onclick = () => { halt(); speak(H[+b.dataset.ex].ex, { rate: .85 }); });
-    $('#nx').onclick = () => { halt(); halt = null; stop(); at++; ask(shuffle(H).map(w => ({ w, kind: 'mean' })), () => (h + 1 < halves.length ? meet(h + 1) : ask(shuffle(gaps).map(w => ({ w, kind: 'gap' })), again))); };
+    $('#nx').onclick = next;
   };
   // 2. Questions: what the word means, or which word fits in the sentence. The English under the sentence makes sure that only one fits.
-  const ask = (Q, then, back = false) => {
-    const go = k => {
-      if (k >= Q.length) return then(); const { w, kind } = Q[k], gap = kind === 'gap', key = gap ? asGap : x => first(x.en), like = P => (gap ? P.filter(x => x.pos === w.pos) : P), O = shuffle([w, ...others(w, like(L), [like(all), like(C.words.filter(x => x.gap || !w.gap)), all], key)]); let pick = null;
-      const draw = () => {
-        const done = pick !== null, g = gap ? w.ex.indexOf(gapOf(w)) : 0, listen = `<div class="row"><button class="ghost" id="hear" ${gap && !done ? 'hidden' : ''}>🔊 Listen</button></div>`;
-        render(title, `${top()}${back ? '<p class="small muted">Once more</p>' : ''}${gap ? `<p class="small muted">Which word is missing?</p><h2 class="zq gapq" lang="fr">${esc(w.ex.slice(0, g))}<span class="blank ${done ? 'full' : ''}">${done ? esc(gapOf(w)) : '&nbsp;'}</span>${esc(w.ex.slice(g + gapOf(w).length))}</h2><p class="muted">${esc(w.exEn)}</p>` : `<p class="small muted">What does it mean?</p><h2 class="zq" lang="fr">${esc(head(w))}</h2>`}
-          ${gap ? '' : listen + speedHtml()}
-          <div class="choices">${O.map((x, i) => `<button class="choice ${done ? (x === w ? 'right' : x === pick ? 'wrong' : '') : ''}" data-i="${i}" ${gap ? 'lang="fr"' : ''} ${done ? 'disabled' : ''}><span>${esc(key(x))}</span></button>`).join('')}</div>${gap ? listen : ''}${done ? '' : SKIP}`, opt); onSkip(() => { hush(); stop(); if (!back) { of++; at++; skipped++; } go(k + 1); });
-        const say = () => speak(gap ? w.ex : head(w), { rate: .85 }); $('#hear').onclick = say;
-        if (!done) { if (!gap) say(); document.querySelectorAll('#view [data-i]').forEach(b => b.onclick = () => { stop(); pick = O[+b.dataset.i]; const ok = pick === w; tried.add(w); if (!back) { of++; at++; if (ok) right++; } if (ok) { if (back) wrong.delete(w); } else wrong.add(w); draw(); ding(ok); if (gap) setTimeout(() => $('#hear')?.isConnected && document.querySelector('.fbar') && say(), 350); fbar(ok, w, () => go(k + 1)); }); }
-      };
-      draw();
+  const ask = s => {
+    const { w, kind, again } = s, gap = kind === 'gap', key = gap ? asGap : x => first(x.en), like = P => (gap ? P.filter(x => x.pos === w.pos) : P), O = shuffle([w, ...others(w, like(L), [like(all), like(C.words.filter(x => x.gap || !w.gap)), all], key)]); let pick = null;
+    const show = () => {
+      const done = pick !== null, g = gap ? w.ex.indexOf(gapOf(w)) : 0, listen = `<div class="row"><button class="ghost" id="hear" ${gap && !done ? 'hidden' : ''}>🔊 Listen</button></div>`; at = i + (done ? 1 : 0);
+      render(title, `${top()}${again ? '<p class="small muted">Once more</p>' : ''}${gap ? `<p class="small muted">Which word is missing?</p><h2 class="zq gapq" lang="fr">${esc(w.ex.slice(0, g))}<span class="blank ${done ? 'full' : ''}">${done ? esc(gapOf(w)) : '&nbsp;'}</span>${esc(w.ex.slice(g + gapOf(w).length))}</h2><p class="muted">${esc(w.exEn)}</p>` : `<p class="small muted">What does it mean?</p><h2 class="zq" lang="fr">${esc(head(w))}</h2>`}
+        ${gap ? '' : listen + speedHtml()}
+        <div class="choices">${O.map((x, k) => `<button class="choice ${done ? (x === w ? 'right' : x === pick ? 'wrong' : '') : ''}" data-i="${k}" ${gap ? 'lang="fr"' : ''} ${done ? 'disabled' : ''}><span>${esc(key(x))}</span></button>`).join('')}</div>${gap ? listen : ''}${done ? '' : SKIP}`, opt);
+      const say = () => speak(gap ? w.ex : head(w), { rate: .85 }); $('#hear').onclick = say; if (done) return;
+      onSkip(() => { if (!again) T.pass(s); next(); }); back(); if (!gap) say();
+      document.querySelectorAll('#view [data-i]').forEach(b => b.onclick = () => {
+        stop(); pick = O[+b.dataset.i]; const ok = pick === w; tried.add(w);
+        if (again) { if (ok) wrong.delete(w); else wrong.add(w); } else if (T.first(s, ok) && !ok) { wrong.add(w); missed.add(w); }
+        show(); ding(ok); if (gap) setTimeout(() => $('#hear')?.isConnected && document.querySelector('.fbar') && say(), 350); fbar(ok, w, next);
+      });
     };
-    go(0);
+    show();
   };
   // 3. What went wrong comes back, at most twice. Then the words become cards.
-  const missed = new Set(); let round = 0;
-  const again = () => { if (!round) wrong.forEach(w => missed.add(w)); return wrong.size && round < 2 ? (round++, ask(shuffle([...wrong]).map(w => ({ w, kind: 'mean' })), again, true)) : end(); };
+  const draw = () => {
+    if (i >= Q.length && wrong.size && round < 2) { round++; Q.push(...shuffle([...wrong]).map(w => ({ w, kind: 'mean', again: true }))); }
+    const s = Q[i]; if (!s) return end(); at = i; if (s.w) ask(s); else { meet(s.h); back(); }
+  };
   const end = () => {
-    const old = state.zero[setKey(id, n)]; state.zero[setKey(id, n)] = { date: today(), ...keepBest(old, right, of, skipped), n: (old?.n || 0) + 1 }; const met = L.filter(w => tried.has(w)); learn(met, w => !missed.has(w));      // a word that was only skipped does not become a card, and one that is a card already stays as it is
+    const { right, skipped } = T.sum(), old = state.zero[setKey(id, n)]; state.zero[setKey(id, n)] = { date: today(), ...keepBest(old, right, of, skipped), n: (old?.n || 0) + 1 }; const met = L.filter(w => tried.has(w)); learn(met, w => !missed.has(w));      // a word that was only skipped does not become a card, and one that is a card already stays as it is
     dayRec(); save(); const nx = nextSet(), more = S[n] ? { id, n: n + 1 } : nx;
     render('Set finished', `${fin({ stop: { kind: 'words' }, right, of, skipped, title: `${met.length} word${met.length === 1 ? '' : 's'} learned`, text: `${right} of ${of} right the first time. ${met.length < L.length ? `The ${met.length ? 'others' : 'words'} that you skipped wait here until you want them.` : 'They are word cards now, and the app shows them again before you forget them.'}` })}${speedHtml()}
       <div class="crows grows">${L.map((w, k) => `<button class="crow" data-r="${k}"><span><b lang="fr">${esc(head(w))}</b></span><span>${missed.has(w) ? '<b class="badtxt">Comes back today.</b> ' : ''}${esc(w.en)}${neHtml(w.fr)}</span></button>`).join('')}</div>
       <div class="ends"><a class="btn wide primary startbtn" href="#/today">Back to your path</a>${more ? `<a class="btn wide" href="#/sets/${more.id}/${more.n}">Next set</a>` : ''}</div>`, opt);
     document.querySelectorAll('#view [data-r]').forEach(b => b.onclick = () => { stop(); speak(head(L[+b.dataset.r]), { rate: .85 }); });
   };
-  meet(0);
+  draw();
 }

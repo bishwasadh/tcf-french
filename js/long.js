@@ -5,7 +5,7 @@
 import { state, save, today, dayRec, bump, keepBest } from './store.js';
 import { C } from './content.js';
 import { stop } from './speech.js';
-import { $, esc, render, onLeave, fmtTime, SKIP, onSkip } from './ui.js';
+import { $, esc, render, onLeave, fmtTime, SKIP, onSkip, onBack, tally } from './ui.js';
 import { rowsHtml, wireRows } from './ladder.js';
 import { enMode, KIND_EN } from './help.js';
 import { stage } from './path.js';
@@ -43,7 +43,7 @@ function screenList() {
 
 export function screenLong(id) {
   const t = longTexts().find(x => x.id === id); if (!t) return screenList();
-  const opt = { back: '#/long', tab: 'practice' }, mode = enMode(), all = t.q.length; let k = 0, right = 0, skipped = 0, en = false, t0 = 0, sec = 0, halt = null;
+  const opt = { back: '#/long', tab: 'practice' }, mode = enMode(), all = t.q.length; const T = tally(); let k = 0, en = false, t0 = 0, sec = 0, halt = null;
   onLeave(() => { hush(); if (halt) halt(); stop(); });
   const top = n => `<div class="zbar" role="progressbar" aria-label="Progress" aria-valuenow="${n}" aria-valuemax="${all * 2 + 1}"><i style="width:${Math.round(n / (all * 2 + 1) * 100)}%"></i></div>`;
   const E = s => `<span class="en" lang="en">${esc(s)}</span>`;
@@ -64,7 +64,7 @@ export function screenLong(id) {
     const q = t.q[k]; if (!t0) t0 = Date.now();
     render(`Question ${k + 1} of ${all}`, `${top(k * 2 + 1)}<p class="small muted">Read to find this</p>${question(q)}${body()}
       <div class="navrow">${enBtn()}<button class="primary grow" id="nx">Answer</button></div>`, opt);
-    wireEn(read); $('#nx').onclick = ask;
+    wireEn(read); $('#nx').onclick = ask; onBack(() => { hush(); stop(); if (k) { k--; ask(); } else { if (!sec) t0 = 0; words(); } });
   };
   // 3. Four answers. Each one says why after the choice.
   const ask = () => {
@@ -72,18 +72,18 @@ export function screenLong(id) {
     const draw = () => {
       const done = pick >= 0;
       render(`Question ${k + 1} of ${all}`, `${top(k * 2 + 2)}${question(q)}<div class="choices">${q.ch.map((c, i) => `<button class="choice ${done ? (i === q.a ? 'right' : i === pick ? 'wrong' : '') : ''}" data-i="${i}" lang="fr" ${done ? 'disabled' : ''}><span>${esc(c)}${done || en ? E(q.en[i]) : ''}</span></button>${done ? `<div class="why">${i === q.a ? '<b>✓ Right.</b> ' : ''}${esc(q.why[i])}</div>` : ''}`).join('')}</div>
-        ${done ? `<p class="small muted" style="margin:16px 0 6px">The proof in the text</p>${body([q.ev])}` : `<div class="navrow"><button class="grow" id="bk">Look at the text again</button>${SKIP}</div>`}`, opt); onSkip(() => { skipped++; if (!sec) t0 = 0; go(); });      // the time counts from the first question that gets an answer
-      if (!done) { $('#bk').onclick = read; document.querySelectorAll('#view [data-i]').forEach(b => b.onclick = () => { pick = +b.dataset.i; if (!sec) sec = Math.round((Date.now() - t0) / 1000); check(); }); return; }
+        ${done ? `<p class="small muted" style="margin:16px 0 6px">The proof in the text</p>${body([q.ev])}` : `<div class="navrow"><button class="grow" id="bk">Look at the text again</button>${SKIP}</div>`}`, opt); onSkip(() => { T.pass(q); if (!sec) t0 = 0; go(); });      // the time counts from the first question that gets an answer
+      if (!done) { $('#bk').onclick = read; document.querySelectorAll('#view [data-i]').forEach(b => b.onclick = () => { pick = +b.dataset.i; if (!sec) sec = Math.round((Date.now() - (t0 || Date.now())) / 1000); check(); }); return; }
       const ok = pick === q.a, el = document.createElement('div'); el.className = 'fbar ' + (ok ? 'good' : 'badf'); el.setAttribute('role', 'status');
       el.innerHTML = `<div class="in"><div class="msg">${ok ? 'You found it' : 'Not quite. Look at the reasons'}</div><div class="row"><button class="primary" id="next">${k + 1 < all ? 'Next question' : 'Finish'}</button></div></div>`;
       document.body.appendChild(el); document.body.classList.add('hasbar'); $('#next').onclick = go; $('#next').focus({ preventScroll: true });
       const r = document.querySelector('#view .choice.right'); if (r && r.getBoundingClientRect().bottom > innerHeight - el.offsetHeight - 60) r.scrollIntoView({ block: 'center' });      // the bar must not hide the right answer
     };
-    const check = () => { const ok = pick === q.a; if (ok) right++; answered(C.byId[q.id], ok); bump('reading'); dayRec(); save(); draw(); ding(ok); };
+    const check = () => { const ok = pick === q.a; if (T.first(q, ok)) { answered(C.byId[q.id], ok); bump('reading'); dayRec(); save(); } draw(); ding(ok); };
     draw();
   };
   const end = () => {
-    const old = state.zero[t.id]; state.zero[t.id] = { date: today(), ...keepBest(old, right, all, skipped), sec: sec || old?.sec || 0, n: (old?.n || 0) + 1 }; dayRec(); save();
+    const { right, skipped } = T.sum(), old = state.zero[t.id]; state.zero[t.id] = { date: today(), ...keepBest(old, right, all, skipped), sec: sec || old?.sec || 0, n: (old?.n || 0) + 1 }; dayRec(); save();
     const show = () => {
       const n = nextLong();
       render('Text finished', `${fin({ stop: { kind: 'long', id: t.id }, right, of: all, skipped, title: `${right} of ${all} right`, text: `You read ${t.n} words in French.${sec && sec < 3600 ? ` It took ${fmtTime(sec)} to read and answer the first question. In the exam you have about 1:30 for one question.` : ''}` })}

@@ -5,13 +5,16 @@ import json, os, re
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); F = os.path.join(R, 'data/v2/phon.json')
 SIGN = {'अ': '', 'आ': 'ा', 'इ': 'ि', 'ई': 'ी', 'उ': 'ु', 'ऊ': 'ू', 'ए': 'े', 'ऐ': 'ै', 'ओ': 'ो', 'औ': 'ौ'}
 CON = {"l": ('ल', 'l'), "d": ('द', 'd'), "j": ('झ़', 'zh'), "n": ('न', 'n'), "s": ('स', 's'), "c": ('स', 's'), "m": ('म', 'm'), "t": ('त', 't'), "qu": ('क', 'k')}
-LINK = {**dict.fromkeys('les des aux ces mes tes ses nos vos leurs nous vous ils elles chers deux trois dans sans chez très plus'.split(), 'ज़्'), **dict.fromkeys('un en on mon ton son'.split(), 'न्'), **dict.fromkeys('est quand vingt cent'.split(), 'त्')}      # the last letter is heard before a vowel
+LINK = {**dict.fromkeys('les des aux ces mes tes ses nos vos leurs nous vous ils elles chers deux trois dans sans chez très plus'.split(), 'ज़्'), **dict.fromkeys('un en on mon ton son'.split(), 'न्'), **dict.fromkeys('est quand vingt cent grand'.split(), 'त्'), **dict.fromkeys('petits grands gros bons beaux nouveaux vieux mauvais premiers derniers prochains anciens plusieurs'.split(), 'ज़्')}      # the last letter is heard before a vowel
 # Never linked: et, ou, onze, oui and words with an "aspirated" h; and some pairs. The same lists are in js/say.js.
 ALONE = re.compile(r"(?:et|ou|onze|onzième|oui|huit|huitième|hiérarchie|hasard|haricots?|héros|haut|haute|hauts|hautes|hauteur|hockey|hamburgers?|honte|hors|halls?|halte|handicap\w*|hausse|haine|harcèlement|homards?|housse|huées?|hublot|hibou|hâte|hollandais\w*|hongrois\w*|y(?!eux|vette|ves)\w+)\b")
 APART = re.compile(r"(?:nous|vous|ils|elles|un|on) (?:à|au|aux|en)\b|(?:ils|elles) aussi\b|plus (?:à|au|aux|il|elle|on|un|une)\b")
+# Before a noun these are said like the word for "she": un petit appartement = petite, le premier étage = première. Not before small words.
+SHE = {'petit': 'petite', 'bon': 'bonne', 'premier': 'première', 'dernier': 'dernière', 'prochain': 'prochaine', 'plein': 'pleine', 'ancien': 'ancienne'}
+SMALL = re.compile(r"(?:petit|bon|premier|dernier|prochain|plein|ancien|grand|petits|grands|gros|bons|beaux|nouveaux|vieux|mauvais|premiers|derniers|prochains|anciens|plusieurs) (?:à|au|aux|en|avec|est|était|étaient|ont|a|ai|as|avait|avaient|aura|il|ils|elle|elles|on|un|une|après|avant|aussi|alors|ici|encore|entre|assez|y|où|août|avril|octobre)\b")
 def linked(rest):
     "rest = the text from a word on. True when its last letter is heard in the next word: only a space between them, and a vowel next."
-    m = re.match(r"[^\W\d_]+ ([aeiouyhàâéèêëîïôûœ].*)", rest); return bool(m) and not ALONE.match(m[1]) and not APART.match(rest)
+    m = re.match(r"[^\W\d_]+ ([aeiouyhàâéèêëîïôûœ].*)", rest); return bool(m) and not SMALL.match(rest) and not ALONE.match(m[1]) and not APART.match(rest)
 MORE = {'brisé': ['bree-ZAY', 'ब्रिज़े'], 'climatique': ['klee-mah-TEEK', 'क्लिमातिक्'], 'malades': ['mah-LAHD', 'मालाद्'], 'occupés': ['oh-kü-PAY', 'ओक्युपे'], 'officielles': ['oh-fee-SYEHL', 'ओफिस्येल्'],
         'rangent': ['RAHNZH', 'राँझ़्'], 'sous-titres': ['soo-TEETR', 'सुतित्र्'], 'souvient': ['soo-VYAN', 'सुभ्येँ'], 'm': ['EHM', 'एम्'], 's': ['EHS', 'एस्'], 'tcf': ['tay-say-EHF', 'तेसेएफ्'], 'transporte': ['trahns-POHRT', 'त्राँस्पोर्‍त्']}             # words that neither list has: English style, Devanagari
 def glue(con, ne):
@@ -41,6 +44,7 @@ def ne(t, ph, missing):
             if k in CON: pre = CON[k][0]; continue
             w = k + 'e' if k + 'e' in ph['w'] else k
         if w not in ph['w'] and w in DICT: ph['w'][w] = DICT[w]
+        if w in SHE and linked(rest): w = SHE[w]
         s = other or ph['w'].get(w, ['', ''])[1]
         if not s: missing.add(w); continue
         if pre: s = glue(pre, s)
