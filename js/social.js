@@ -25,7 +25,8 @@ export function ring(done, of, fresh = false) {
 
 // A question by ear looks like a voice message from the person who speaks. The ids are the ones every screen already uses.
 const BARS = [8, 16, 24, 30, 20, 12, 18, 28, 22, 14, 26, 16, 8];
-export const voiceMsg = () => `<div class="row hearrow vmsg">${art(state.settings.teacher === 'm' ? 'p7' : 'p2', state.settings.teacher === 'm' ? 'sun' : 'red')}<div class="bubble"><button class="primary" id="hear" aria-label="Listen again"><span class="play">${icon('play')}</span><span class="wv" aria-hidden="true">${BARS.map((h, k) => `<i style="--h:${h};--k:${k}"></i>`).join('')}</span></button><button id="slow">Slower</button></div></div>`;
+export const waves = () => `<span class="wv" aria-hidden="true">${BARS.map((h, k) => `<i style="--h:${h};--k:${k}"></i>`).join('')}</span>`;
+export const voiceMsg = () => `<div class="row hearrow vmsg">${art(state.settings.teacher === 'm' ? 'p7' : 'p2', state.settings.teacher === 'm' ? 'sun' : 'red')}<div class="bubble"><button class="primary" id="hear" aria-label="Listen again"><span class="play">${icon('play')}</span>${waves()}</button><button id="slow">Slower</button></div></div>`;
 
 // The top of a finished page: the picture in a ring that fills up to your score.
 export function finTop({ picture = '', right = 1, of = 1, title, text = '' }) {
