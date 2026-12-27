@@ -2,7 +2,7 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.999.0 (2026-12-27): own voices for opinions, long texts and mock test 5
+## v5.115.0 (2026-12-27): own voices for opinions, long texts and mock test 5
 - About 1,800 new clips. "Give your opinion" (all 30 topics): one person says a whole talk, woman and man take turns by topic, and the other one is the examiner. Also the words before the long texts, mock test 5 (38 of its 39 recordings), the role-plays r25 to r28, and more of the words that failed before (the 960 words: woman 896, man 884).
 - The listening of the exam part is nearly complete. Only these still use the device voice: L1-032, M1-L-021, M5-L-007, the text of lesson m07, the talk of m09 and the long recording lh16.
 - Listening question L6-040 says something sensible now: people who *would like to* repair their appliances give up. Text, English and clip changed together.
