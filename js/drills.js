@@ -172,7 +172,7 @@ export function screenDrill(kind, opt) {
         let cls = answered ? (k === q.a ? 'right' : k === picked ? 'wrong' : '') : '';
         return `<button class="choice ${cls}" data-ch="${k}" ${answered ? 'disabled' : ''}><span ${q.chLang ? `lang="${q.chLang}"` : ''}>${esc(c)}</span>${q.under ? `<small>${q.under[k]}</small>` : ''}</button>`;
       }).join('')}</div>`
-      : `<input type="text" id="ans" lang="fr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${esc(q.hint || '')}" value="${esc(val)}" ${answered ? 'disabled' : ''}>
+      : `<input type="text" id="ans" enterkeyhint="go" lang="fr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${esc(q.hint || '')}" value="${esc(val)}" ${answered ? 'disabled' : ''}>
          ${answered ? '' : `${q.exact ? accentBar('ans') : ''}<button class="primary wide" id="check" style="margin-top:8px">Check</button>`}`}
       ${answered ? `<div class="${good ? 'goodnote' : 'note'} dans">${good ? '✓ Right. ' : '✗ '}${note}${q.reveal}</div><button class="primary wide" id="next">${i + 1 < qs.length ? 'Next' : 'See how it went'}</button>` : SKIP}${q.autoplay ? '' : hear}`, { back: '#/drills', tab: 'practice' });
     view().querySelectorAll('[data-tense]').forEach(b => b.onclick = () => { location.hash = '#/drill/verbs/' + b.dataset.tense; });

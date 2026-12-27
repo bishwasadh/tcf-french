@@ -82,7 +82,7 @@ function run(title, Q, opt, end, before, T = tally(), miss = []) {
       <p class="small muted">${q.small}</p>
       ${q.kind === 'tap' ? `<div class="tapline" lang="fr">${q.W.map((w, k) => `<button data-w="${k}">${esc(w.t)}</button>`).join(' ')}</div><p class="muted">${esc(s.en)}</p>`
         : `${q.big ? `<h2 class="zq gapq" lang="fr">${esc(q.big)}</h2><p class="muted">${esc(s.en)}</p>` : `<h2 class="zq gapq">${esc(s.en)}</h2>`}
-      ${q.kind === 'type' ? `<input type="text" id="ans" lang="fr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Write the right sentence"><div class="accents">${[...'éèêàçôîùœ'].map(c => `<button data-ac="${c}">${c}</button>`).join('')}</div><button class="primary wide" id="check" style="margin-top:10px">Check</button>${SKIP}`
+      ${q.kind === 'type' ? `<input type="text" id="ans" enterkeyhint="go" lang="fr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Write the right sentence"><div class="accents">${[...'éèêàçôîùœ'].map(c => `<button data-ac="${c}">${c}</button>`).join('')}</div><button class="primary wide" id="check" style="margin-top:10px">Check</button>${SKIP}`
         : `<div class="choices">${q.ch.map((c, k) => `<button class="choice" data-c="${k}" ${q.fr ? 'lang="fr"' : ''}><span>${esc(c)}</span></button>`).join('')}</div>${SKIP}`}`}${q.kind === 'tap' ? SKIP : ''}`, opt); onSkip(() => { T.pass(Q[i]); next(); }); onBack(i ? () => { hush(); stop(); i--; draw(); } : before);
     const answer = (ok, note = '') => {
       done = true; if (T.first(Q[i], ok)) { if (!ok) miss.push(x); bump('drills'); save(); } ding(ok);

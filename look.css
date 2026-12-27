@@ -470,3 +470,14 @@ body.onstep :is(.streak,.find){display:none} .back .x{display:none} body.onstep 
 .cstep{margin:0 0 12px;line-height:1.45}
 /* The n of a nose sound in the line "how to say it": small and raised, because it is not said. */
 .pron sup,.qcsay sup,.en sup{font-size:max(.7em,11px);line-height:0;vertical-align:.45em;text-transform:lowercase}
+
+/* ---------- Under the finger (js/touch.js) ---------- */
+/* A long press on a button or a row is a press: it doesn't mark its words or open the phone's own menu. Texts to read can still be marked and copied. */
+button,.btn,summary,.tabs a,.subs a,a.zrow,.stry,.pic,.grid2 a,.line-map a{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.feed{overscroll-behavior-y:contain}
+/* The panel with a word's meaning has a handle and can be pulled down */
+.sheet{padding-top:26px} .sheet::before{content:"";position:absolute;left:50%;top:9px;width:36px;height:5px;margin-left:-18px;border-radius:3px;background:var(--line)} .sheet>:not(.speed){touch-action:none} .sheet [data-x]{margin-right:-12px}
+/* An open word card can be thrown */
+.flash:has(~.rate) .deck{touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none} .throw{position:absolute;z-index:2;top:14px;padding:6px 14px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none} .throw.yes{left:14px;background:var(--brand);color:var(--brand-ink)} .throw.no{right:14px;background:var(--bad-bg);color:var(--bad)}
+/* The unseen switch of the light tap (iPhone, only when it is switched on) */
+.buzz{position:absolute;z-index:3;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:inherit;-webkit-appearance:switch;appearance:auto;touch-action:manipulation} button:disabled .buzz{pointer-events:none}
