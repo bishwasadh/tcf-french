@@ -110,7 +110,7 @@ export function screenDictation(mode) {
       const right = textOf(s.it).trim();
       r.show(`${short.length >= 3 && long.length >= 3 ? `<div class="tabs2">${[['words', 'Words'], ['sentences', 'Sentences']].map(([m, n]) => `<button class="${m === mode ? 'on' : ''}" data-m="${m}">${n}</button>`).join('')}</div>` : ''}
         <h2 class="zq">Listen and type what you hear</h2>${voiceMsg()}${speedHtml()}
-        <input type="text" id="ty" lang="fr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Type what you hear">
+        <input type="text" id="ty" enterkeyhint="go" lang="fr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Type what you hear">
         <div class="accents">${[...'éèêàçôîùœ'].map(c => `<button data-ac="${c}">${c}</button>`).join('')}</div>
         <div id="hint"></div><div class="navrow"><button id="hb">Hint</button>${SKIP}<button class="primary grow" id="ck">Check</button></div>`);
       const ty = $('#ty'); wireHear(slow => say(s.it, slow)); ask(s.it);

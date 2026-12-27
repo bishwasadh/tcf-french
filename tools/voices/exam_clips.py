@@ -20,7 +20,7 @@ if A.do == 'pack':
     old = os.path.join(R, 'data/v2/exam-voices.json'); have = json.load(open(old, encoding='utf-8'))['clips'] if os.path.exists(old) else {}
     rep = {}; [rep.update(json.load(open(f, encoding='utf-8'))) for f in glob.glob(os.path.join(A.work, 'exam-report-*.json'))]
     refuse = set(open(os.path.join(H, 'exam-refuse.txt')).read().split())            # key:take of clips with a swallowed or wrong sound (sounds_check.py): never again; the next good take takes their place
-    no = {x.split(':')[0] for x in refuse}; clips = {k: n for k, n in have.items() if k in LINES and k not in no}
+    clips = {k: n for k, n in have.items() if k in LINES}            # clips that are live stay: a bad one is taken out of exam-voices.json when it is found, and a later good take has the same key
     CAP = {'A1': 14.5, 'A2': 15.5, 'B1': 16.5}; cap = {}                        # letters a second: the first questions of the exam are spoken slowly, and the man's voice tends to rush
     for x in items():
         for v, l in zip(cast(x), x['lines']): cap[key(v, l[1])] = min(cap.get(key(v, l[1]), 99), CAP.get(x['lvl'], 17.5))

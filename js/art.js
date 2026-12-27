@@ -236,7 +236,7 @@ const COVER = {
 };
 export const pageCover = h => (COVER[h] ? picture(COVER[h], { foot: true }) : '');
 export const pageThumb = h => { const p = PAGE[h]; return p ? thumb(p[0], p[1], p[2]) : ''; };
-const LONG = 'house books snowman train mail veg list driver houses school bike cal pharm clock apple map seller worker key bulb city heart book bubble'.split(' ');
+const LONG = 'house books snowman train mail veg list driver houses school bike cal pharm clock apple map seller worker key bulb city heart book bubble tools steth bored greentree'.split(' ');
 const WRITE = 'veg cal cat bag leaf hotel car talk house phone coat city'.split(' ');
 const ABOUT = 'hello family worker soup clock book bike houses leaf film train mountain'.split(' ');
 const OPIN = 'cat clock phone book car key student hand cal bubble coins teacher talk group worker road mail kids gamepad tv suitcase meat olds diploma swap family laptop timer bear baby'.split(' ');
@@ -258,7 +258,7 @@ export const topicThumb = id => thumb(TOPIC[id] || 'pen', tintOf('w' + id));
 export const topicPicture = id => { const n = TOPIC[id] || 'pen'; return picture([['flat', tintOf('w' + id)], TALL.test(n) ? [n, 200, 206, 1.7] : [n, 200, 148, 1.58]], { foot: true }); };
 export const talkFace = id => TALKER[id] || 'p2';
 const word1 = s => (s.kind === 'pairs' ? PAIR[s.id] || '' : s.kind === 'grammar' && GRAM[s.id]?.[0] !== '@' ? GRAM[s.id] || '' : '');
-const KIND = { about: ['wave', 'teal'], opinion: ['bulb', 'blue'], recording: ['radio', 'blue'], firstear: ['ear', 'pink'], examfr: ['exam', 'sun'], almost: ['key', 'sun'], repair: ['trap', 'red'], join: ['blocks', 'blue'], listen: ['up', 'leaf'], mix: ['puzzle', 'red'], reads: ['target', 'leaf'], ask: ['ask', 'sun'], theme: ['cards', 'leaf'], words: ['cards', 'sun'], build: ['puzzle', 'red'], scene: ['mask', 'teal'], text: ['pen', 'pink'], pairs: ['ear', 'sun'], chart: ['aa', 'blue'], tricky: ['lips', 'pink'], grammar: ['blocks', 'leaf'], verb: ['blocks', 'sun'], middle: ['city', 'teal'], story: ['book', 'red'], listening: ['head', 'sun'], reading: ['news', 'sand'], speaking: ['mic', 'pink'], writing: ['pen', 'blue'], mock: ['exam', 'teal'], prac: ['ear', 'leaf'], ear: ['head', 'teal'], shadowing: ['radio', 'sand'], repeat: ['mic', 'pink'], placement: ['pin', 'red'], feed: ['swipe', 'red'] };
+const KIND = { change: ['again', 'teal'], about: ['wave', 'teal'], opinion: ['bulb', 'blue'], recording: ['radio', 'blue'], firstear: ['ear', 'pink'], examfr: ['exam', 'sun'], almost: ['key', 'sun'], repair: ['trap', 'red'], join: ['blocks', 'blue'], listen: ['up', 'leaf'], mix: ['puzzle', 'red'], reads: ['target', 'leaf'], ask: ['ask', 'sun'], theme: ['cards', 'leaf'], words: ['cards', 'sun'], build: ['puzzle', 'red'], scene: ['mask', 'teal'], text: ['pen', 'pink'], pairs: ['ear', 'sun'], chart: ['aa', 'blue'], tricky: ['lips', 'pink'], grammar: ['blocks', 'leaf'], verb: ['blocks', 'sun'], middle: ['city', 'teal'], story: ['book', 'red'], listening: ['head', 'sun'], reading: ['news', 'sand'], speaking: ['mic', 'pink'], writing: ['pen', 'blue'], mock: ['exam', 'teal'], prac: ['ear', 'leaf'], ear: ['head', 'teal'], shadowing: ['radio', 'sand'], repeat: ['mic', 'pink'], placement: ['pin', 'red'], feed: ['swipe', 'red'] };
 // stop = a stop of the path ({ kind, id }) or a thing from the daily plan ({ kind }).
 export function stopThumb(s) {
   const L = LES[s.id]; if (L && (s.kind === 'lesson' || s.kind === 'middle')) return thumb(L[0], L[1], L[3]);

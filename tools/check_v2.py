@@ -76,7 +76,7 @@ if d:
     if any(len(a) != 5 for a in A): problems.append('answers: five lines each')
 d = load('long.json')
 if d:
-    count('long texts', d['texts'], 24); ids(d['texts'], 'long')
+    count('long texts', d['texts'], 28); ids(d['texts'], 'long')
     for x in d['texts']:
         whole = '\n'.join(x['fr'])
         if len(x['fr']) != len(x['en']) or len(x['words']) != 6 or len(x['q']) != 3: problems.append(f'long {x["id"]}: paragraphs, words or questions are missing')
@@ -109,6 +109,9 @@ if d:
     I = [x for g in d['groups'] for x in g['items']]; count('typical mistakes', I, 30); ids(I, 'repair')
     for x in I:
         if ['w' in s for s in x['s']] != [True, True, True, False, True, True] or not all(x.get(k) for k in ('title', 'wrong', 'right', 'en', 'why')) or any(s.get('w') == s.get('r', 0) for s in x['s']): problems.append(f'repair {x["id"]}: a sentence is not complete')
+d = load('change.json')
+if d:
+    count('sentences to change', d['items'], 33); ids(d['items'], 'change')
 d = load('join.json')
 if d:
     I = [x for p in d['parts'] for x in p['items']]; count('better sentences', I, 30); ids(I, 'join')

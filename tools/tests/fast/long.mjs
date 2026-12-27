@@ -24,11 +24,11 @@ async function read(t, wrong = -1) {
 for (const t of D) { const b = await read(t); ok(!b.length && /3 of 3 right/.test(text()), `${t.id} ${t.lvl} ${t.title} ${b.slice(0, 3).join('; ')}`); }
 const b = await read(D[2], 1); let S = p.store(); ok(!b.length && /2 of 3 right/.test(text()), 'a wrong answer ' + b.join('; '));
 ok(S.mistakes[D[2].id + '-2']?.type === D[2].q[1].tag && !S.mistakes[D[2].id + '-2'].fixed, 'goes to the mistake notebook'); ok(S.zero[D[2].id].right === 2 && S.zero[D[2].id].n === 2, 'saved');
-ok(Object.values(S.days).at(-1).counts.reading === 75, 'counts as reading: ' + Object.values(S.days).at(-1).counts.reading);
+ok(Object.values(S.days).at(-1).counts.reading === 87, 'counts as reading: ' + Object.values(S.days).at(-1).counts.reading);
 await p.go('#/fix/all/all'); ok(flat($('.text').textContent).includes(flat(D[2].fr[1])), 'the notebook shows the whole text again'); $$('[data-ch]')[D[2].q[1].a].click(); click('#check'); ok(p.store().mistakes[D[2].id + '-2'].fixed, 'and it can be fixed there');
-await p.go('#/long'); ok(/24 of 24 read/.test(text()) && $$('.zrow').length === 24 && !$('.startbtn'), 'list when all are read'); ok(!p.errs.length, 'no errors ' + (p.errs[0] || '')); p.close();
+await p.go('#/long'); ok(/28 of 28 read/.test(text()) && $$('.zrow').length === 28 && !$('.startbtn'), 'list when all are read'); ok(!p.errs.length, 'no errors ' + (p.errs[0] || '')); p.close();
 
 const q = await boot({ st: { v: 1, path: 'some', settings }, local });
-await q.go('#/practice'); ok(q.$('a[href="#/long"]'), 'in the Library'); await q.go('#/long'); ok(q.$('.startbtn').getAttribute('href') === '#/long/lr01', 'starts with the first'); await q.go('#/long/nothing'); ok(q.$$('.zrow').length === 24, 'unknown text shows the list');
+await q.go('#/practice'); ok(q.$('a[href="#/long"]'), 'in the Library'); await q.go('#/long'); ok(q.$('.startbtn').getAttribute('href') === '#/long/lr01', 'starts with the first'); await q.go('#/long/nothing'); ok(q.$$('.zrow').length === 28, 'unknown text shows the list');
 ok(!q.errs.length, 'no errors ' + (q.errs[0] || '')); q.close();
 console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(0);

@@ -46,6 +46,7 @@ const PAGES = [
   ['Grammar lessons', 'rules verbs articles le la un une व्याकरण', '#/grammar', '📐', 'grammar'],
   ['Verbs', 'conjugation conjugate tense tenses forms present past future conditionnel subjonctif imparfait futur etre avoir aller faire table kriyapad क्रियापद काल', '#/verbs', '🔤', 'grammar'],
   ['Drills', 'practice exercises gender verbs numbers linking', '#/drills', '🎯', 'grammar'],
+  ['Change the sentence', 'transform sentence out loud speaking pattern drill fsi negative question past future conditional subjunctive pronouns say it another way वाक्य बदल्ने बोल्ने', '#/drill/change', '🔄', 'grammar'],
   ['Mixed grammar', 'review repeat rules mix ten questions practice grammar lessons done test vyakaran व्याकरण', '#/drill/mix', '🧩', 'grammar'],
   ['Listening practice', 'exam tcf questions audio सुन्ने परीक्षा', '#/listening', '🎧', 'listening'],
   ['Listening, step by step', 'slow normal once only ladder exam tcf audio easy listening practice sunne सुन्ने परीक्षा', '#/ladder', '🎧', 'listening'],

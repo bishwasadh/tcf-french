@@ -97,6 +97,7 @@ function drillLabel(k) {
   if (t === 'v') { const v = (C.v2.verbs?.verbs || []).find(v => v.id === id); return v && `${v.inf} (${x.replace('_', ' ')})`; }
   if (t === 's') { const p = (C.v2.sounds?.pairs || []).find(p => p.id === id); return p && `hearing ${p.a} vs ${p.b}`; }
   if (t === 'm') { const g = (C.v2.grammar?.lessons || []).find(g => g.id === id), q = g?.check[x]; return q && `grammar "${q.q}" (${g.title_en})`; }
+  if (t === 'c') { const s = (C.v2.change?.items || []).find(s => s.id === id), c = s?.to.find(c => c[0] === x); return c && `changing "${s.fr}" to "${c[1]}"`; }
   if (t === 'l') return `linking word "${id}"`;
   return null;
 }
@@ -379,7 +380,7 @@ export function creditsV2() {
   }
   if (C.v2.human) parts.push(`<h3>Real people in the charts</h3><p>${esc(C.v2.human.credit)} <a href="data/voice/human/README.txt" target="_blank" rel="noopener">Sources and licence</a></p>`);
   if (C.v2.voices) parts.push(`<h3>The woman and the man</h3><p>${esc(C.v2.voices.credit)}</p>`);
-  parts.push(`<h3>Backup voice</h3><p>Recordings for devices without a French voice were made with the Piper voice <b>fr_FR-siwis-medium</b> (CC BY 4.0), trained on the <a href="https://datashare.is.ed.ac.uk/handle/10283/2353" target="_blank" rel="noopener">SIWIS French speech database</a>, University of Edinburgh.</p><h3>Letters and icons</h3><p>Typeface: Figtree by Erik Kennedy (SIL Open Font License 1.1). The pictures, the people and the icons were drawn for this app.</p><h3>How to say it</h3><p>The Nepali spelling of French sounds is made by rules (espeak-ng) and is a guide, not an exact match. The recording is always the best model.</p>`);
+  parts.push(`<h3>Backup voice</h3><p>Recordings for devices without a French voice were made with the Piper voice <b>fr_FR-siwis-medium</b> (CC BY 4.0), trained on the <a href="https://datashare.is.ed.ac.uk/handle/10283/2353" target="_blank" rel="noopener">SIWIS French speech database</a>, University of Edinburgh.</p><h3>Touch</h3><p>Pulling, throwing and the light tap follow ideas from the open-source projects <b>emilkowalski/skills</b> and <b>howdoiusekeyboard/haptics</b> (both MIT licence).</p><h3>Letters and icons</h3><p>Typeface: Figtree by Erik Kennedy (SIL Open Font License 1.1). The pictures, the people and the icons were drawn for this app.</p><h3>How to say it</h3><p>The Nepali spelling of French sounds is made by rules (espeak-ng) and is a guide, not an exact match. The recording is always the best model.</p>`);
   if (C.v2.glossary) parts.push(`<h3>Tap-a-word meanings</h3><p>${esc(C.v2.glossary.source || 'Written for this app')}.</p>`);
   parts.push(`<h3>Dictionary</h3><p>The Nepali meanings were written by AI for this app. No person has checked them yet. The rarer words, and le or la for many words, come from <b>Wiktionary</b> (en.wiktionary.org, CC BY-SA 4.0), read with wiktextract; that part of the word list keeps the same licence. How to say each word was worked out by a program.</p>`);
   if (C.v2.links || C.v2.shadowing) parts.push(`<h3>Real French and shadowing</h3><p>Links only. The episodes and pages belong to their publishers (RFI, Radio-Canada and others) and open on their own sites. Nothing from them is stored in this app.</p>`);

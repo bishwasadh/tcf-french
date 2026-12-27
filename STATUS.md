@@ -2,6 +2,44 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.113.0 (2026-12-27): own voices for the example sentences
+- **935 of the 952 example sentences** of the 960 words have an own voice now, the woman and the man take turns. With the few that were there before, 943 of 960 examples have one. They are heard in the word sets and on the word cards.
+- Left out: 7 that failed the check while recording, and 10 in which a small word was swallowed or could be heard as another one ("Un café ?", "Vide la poubelle"). These use the device voice; the 10 takes are in `exam-refuse.txt`.
+- Each sentence was compared with its text by a speech recogniser, and sound by sound, while it was recorded; differences were read again by script. Nobody has listened to all of them.
+- Only clips were added; no text, id or saved key changed.
+
+## v5.112.0 (2026-12-27): a way back in the last practice pages
+- **Back is now also in** "Give your opinion", "Talk about yourself", the themes, the guided writing, the single listening and reading questions, and the mistake notebook. The mock test stays as it is, because there the exam's own rules count.
+- The first answer counts, so going back changes no result. In the exam questions, a question you come back to still shows your answer; one you skipped can be answered.
+- In the guided writing, Back on the first part goes to your plan when you came from there (before, it went to the very start).
+- Tests: `back_steps.mjs` walks through the four guided pages too, new `back_exam.mjs` for the exam questions.
+
+## v5.111.0 (2026-12-27): a way back in the drills, too
+- **Every drill has Back now** (change the sentence, mixed grammar, le or la, verbs, numbers, hard sounds, linking words). The first answer counts, so going back changes no result (`tally()` in `js/ui.js`).
+- "Read the rule" under "Change the sentence" opens the lesson about the word that was used: y, en, lui and leur have their own lessons, and so has the past with être (before, always "It, him, her, them" and the past with avoir).
+- Tests: `back_steps.mjs` walks through the drills, `change.mjs` checks that a second answer counts for nothing.
+
+## v5.110.0 (2026-12-27): old grammar comes back, and sentences to change
+- **A finished grammar lesson comes back by itself.** Before, it returned only when all 96 were done. Now a grammar lesson starts with up to three quick questions from earlier ones, once a day: after 2, 7, 21 and then every 60 days, the ones that wait longest first. A wrong answer starts the gaps again and comes sooner in "Mixed grammar". The result of the new lesson and of the old one does not change; Skip leaves it waiting. Kept in `state.zero` under `gr-<lesson>`, so it syncs (`js/grammar.js`). The idea (spaced practice, short retrieval at the start of a lesson) is from GarethManning/education-agent-skills; no text was copied.
+- **New: "Change the sentence"** (`#/drill/change`), after the pattern drills of the FSI courses (idea: phunterlau/fsi, MIT). You see a sentence and say it another way, out loud: no, a question, we, yesterday, a small word for "le film", il faut que. Then you look, hear it, and say if you had it. 33 sentences, 129 changes, three levels, all open. In Drills, Grammar, the search, and the plan on Monday and Thursday. The device voice says them. No French teacher has read them.
+- 11 new words have a meaning and a sound line.
+- "Light tap you can feel" works on a real iPhone (tried on 2026-12-27), so it is no longer called a try-out. It stays off until it is switched on.
+- Tests: new `comeback.mjs` and `change.mjs`.
+
+## v5.109.0 (2026-12-27): four more long reading texts
+- **"Long texts" has 28 texts now (24 before):** four new ones at level B2, each with six words, three questions and a reason for every answer: repairing instead of throwing away, a nurse from Kathmandu who starts again in Sherbrooke, children who may be bored, trees against the heat (`tools/long-src.txt`, `lr25` to `lr28`). People and places in them are invented. No French teacher has read them.
+- 43 words of these texts got a meaning when tapped.
+- Repaired: the panel with a word's meaning could still be pressed while it was going away, and it moved also with "Reduce Motion" (since 5.108.0).
+
+## v5.108.0 (2026-12-27): things you can hold with your finger
+The owner chose open-source skills for "feel like a real app". Read and used here: mobile-native, apple-design and review-animations (emilkowalski/skills, MIT), better-ui (jakubkrehel/skills, MIT), haptics (howdoiusekeyboard/haptics, MIT). They are guides for us; no code of theirs is in the app. Most of what they ask for was there already.
+- **An open word card can be thrown:** to the right is Good, to the left is Again. It stays under the finger, a quick flick is enough, a short pull falls back, and it flies on as fast as the finger was. The four buttons do the same as before (`js/touch.js`, `throwCard` in `js/motion.js`).
+- **The panel with a word's meaning can be pulled down.** It has a small handle on top. A pull that starts on a button does not press it.
+- **A long press on a button or a row** no longer marks its words or opens the phone's own menu. Texts to read can still be marked.
+- **The return key of the phone says "go"** where it checks a typed answer. The Feed no longer pulls the page behind it.
+- **A try-out for iPhones, off at first:** "Light tap you can feel" in Profile, Sound and voices. An unseen switch lies on the answers, because a switch is the one thing on a page that an iPhone answers with a tap. It is felt with every press, so it can't tell right from wrong. It was only tested on a made-up iPhone; nobody has felt it yet.
+- Test: new `tools/tests/touch.py`, with real touches in Chrome. Not tried on a real iPhone.
+
 ## v5.107.0 (2026-12-27): six more topics for "Give your opinion"
 - **Speaking task 3 has 30 topics now (24 before)**, each with two sides, reasons, examples and questions of the examiner: a new phone every year, strict parents, screens before the age of six, stress, animals in danger, daycare or home. They are the themes from Duet's idea list that had no topic yet. No French teacher has read them; the device voice says them until they are recorded.
 - 14 words got a meaning when tapped, and four verb forms (remettent, soignent, veulent-ils, montrent-ils) a right sound line: the rule had read their silent "-ent" aloud (`ODD` in `tools/phon_rules.py`). All other words on "-ent" were looked at: right.
