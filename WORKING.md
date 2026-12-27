@@ -29,7 +29,7 @@ Two teams of Claude work on this app at the same time: **Project** (the threads 
 | Team | What | Branch | State |
 |---|---|---|---|
 | Project | Lesson voices: single sounds and calmer sentences | `clear-sounds` | All live. Nothing is being recorded; the next step waits for the owner's ears |
-| Project | Own voices: the 960 words, then their example sentences, "Give your opinion", the words before the long texts, mock test 5 | `exam-voices` | List B is live since 5.95.0. The 960 words are live since 5.106.0. Nothing is being recorded; the next lists are ready and wait until the owner says go on |
+| Project | Own voices: the 960 words, then their example sentences, "Give your opinion", the words before the long texts, mock test 5 | `exam-voices` | List B is live since 5.95.0. The 960 words are live since 5.106.0. **Since 2026-12-27 a third chat ("Chat") records the 952 example sentences of the 960 words (`exam-next.txt`), on the owner's word. Please start no other recording on this branch until this line changes.** The other lists still wait for the owner |
 | Project | Own voices for the grammar sentences | `grammar-voices` | Live since 5.55.0: nearly all by the woman, about a third by the man. Left: slower takes of the man's sentences and 26 texts without a clip. Nothing is being recorded now |
 | Project | This page and an hourly check of main | none | Running |
 | Duet | "Listening, step by step" and "Words by theme" (numbers 8 and 12 of the research list) | `ladder-themes` | Live since 5.19.0, small repairs in 5.21.0. Nothing half done |
