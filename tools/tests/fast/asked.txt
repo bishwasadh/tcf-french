@@ -144,3 +144,27 @@ r24 3: Combien coûte une semaine ? | Quel est le prix ? | C'est cher ?
 r24 4: Est-ce que le dîner est compris ? | Je dois faire un lunch ? | Les enfants mangent où ?
 r24 5: Il y a combien d'enfants par groupe ? | Les groupes sont grands ? | Il y a combien de moniteurs ?
 r24 6: Qu'est-ce qu'il faut apporter ? | Qu'est-ce que je mets dans le sac ? | Il a besoin d'un maillot ?
+r25 1: Vous gardez les chiens où ? | Il va rester chez vous ? | Est-ce que vous venez chez moi ? | Il dort où ?
+r25 2: C'est combien ? | Quel est votre prix ? | Vous demandez combien par jour ? | C'est cher ?
+r25 3: Vous sortez avec lui ? | Il peut aller dehors ? | Est-ce que vous faites des promenades ? | Combien de fois est-ce qu'il sort ?
+r25 4: Vous avez un chat ? | Il va être seul ? | Vous avez combien de chiens ? | Il y a d'autres chiens ?
+r25 5: J'apporte sa nourriture ? | De quoi est-ce que vous avez besoin ? | Est-ce que je dois donner ses jouets ?
+r25 6: Et s'il est malade ? | Qu'est-ce que vous faites en cas d'urgence ? | Vous connaissez un vétérinaire ?
+r26 1: C'est combien ? | Quel est le prix de ce téléphone ? | Il est cher ?
+r26 2: Il est garanti combien de temps ? | Et s'il ne marche plus ? | Je peux le rapporter s'il y a un problème ? | Vous remboursez ?
+r26 3: La batterie est bonne ? | Il faut le recharger souvent ? | La batterie est neuve ?
+r26 4: Vous réparez aussi les téléphones ? | Mon écran est cassé, qu'est-ce que je fais ? | Est-ce que mon vieux téléphone est fini ?
+r26 5: Et mes photos ? | Est-ce que je perds mes contacts ? | Vous pouvez transférer mes numéros ?
+r26 6: Vous recyclez les téléphones ? | Vous jetez les vieux téléphones ? | C'est bon pour l'environnement ?
+r27 1: Comment est-ce que tu as fait ? | Tu as changé quelque chose ? | C'est quoi, ta solution ? | Tu fais du yoga ?
+r27 2: C'est où ? | C'est quel jour ? | Le cours est à quelle heure ? | C'est loin ? Quelle est l'adresse ?
+r27 3: C'est combien ? | C'est cher ? | Tu paies combien ?
+r27 4: C'est difficile ? | Je suis débutant, c'est possible ? | Je n'ai jamais fait de yoga. Ça va ?
+r27 5: Ça prend combien de temps ? | Tu as vu une différence ? | C'est long avant d'avoir un résultat ? Combien de semaines ?
+r27 6: Tu dors bien maintenant ? | À quelle heure est-ce que tu vas te coucher ? | Comment est-ce que tu fais pour dormir ?
+r28 1: C'est loin ? | Tu es allé en voiture ? | Il y a un autobus ? | Comment est-ce qu'on y va ?
+r28 2: Il faut y aller quand ? | C'est quoi le meilleur mois ? | On peut les voir en été ?
+r28 3: C'est combien ? | Le billet de bateau est cher ? | Tu as payé combien ?
+r28 4: Il fait froid ? | Je dois apporter un manteau ? | Quels vêtements est-ce qu'il faut ?
+r28 5: C'est mauvais pour les baleines ? | Les baleines ont peur ? | Est-ce qu'on respecte les animaux ? | Le bruit, c'est un problème ?
+r28 6: Tu as trouvé un hôtel ? | Il y a un camping ? | Tu as passé la nuit où ?
