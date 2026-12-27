@@ -20,7 +20,9 @@ function hold(e, el, along, { begin, move, end }) {
     P.push([v.timeStamp, d]); while (P.length > 2 && v.timeStamp - P[0][0] > 90) P.shift(); move(d - from); };
   const up = v => { if (v.pointerId !== id) return; off(); if (!on) return; const d = at(v) - a, p = P[0], ms = v.timeStamp - (p?.[0] ?? v.timeStamp), lost = v.type === 'pointercancel';
     eat = 0; end(d - from, ms > 8 ? (d - p[1]) / ms * 1000 : 0, lost); if (!lost) eat = performance.now() + 60; };
-  const off = () => { removeEventListener('pointermove', go); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); };
+  // The page has no part in a pull. Without this Chrome still thinks of a scroll and swallows the next tap.
+  const mine = v => { if (on && v.cancelable) v.preventDefault(); }; el.addEventListener('touchmove', mine, { passive: false });
+  const off = () => { el.removeEventListener('touchmove', mine); removeEventListener('pointermove', go); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); };
   addEventListener('pointermove', go); addEventListener('pointerup', up); addEventListener('pointercancel', up);
 }
 let busy = false;
