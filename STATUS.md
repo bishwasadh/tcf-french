@@ -2,6 +2,12 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.114.0 (2026-12-27): four more talks where you ask
+- **"Ask and get answers" has 28 talks now (24 before)**, on themes that people reported from the exam in December 2026: who looks after my dog (r25), a repaired phone instead of a new one (r26), less stress (r27), seeing the whales (r28). All B1, two with *vous* and two with *tu*. Written for this app; no exam question is copied. No French teacher has read them.
+- They are said by the device voice until own voices are recorded: 40 lines, already in `tools/voices/exam-lines.json`.
+- 9 new words have a meaning, and 49 words have a "how to say it" line that was missing (40 of them were in older texts).
+- Tests: 81 more questions in other words (`asked.txt`), 27 that must find nothing (`not-asked.txt`).
+
 ## v5.113.0 (2026-12-27): own voices for the example sentences
 - **935 of the 952 example sentences** of the 960 words have an own voice now, the woman and the man take turns. With the few that were there before, 943 of 960 examples have one. They are heard in the word sets and on the word cards.
 - Left out: 7 that failed the check while recording, and 10 in which a small word was swallowed or could be heard as another one ("Un café ?", "Vide la poubelle"). These use the device voice; the 10 takes are in `exam-refuse.txt`.

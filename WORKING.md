@@ -2,7 +2,7 @@
 
 Two teams of Claude work on this app at the same time: **Project** (the threads of the owner's Claude project) and **Duet** (Claude Duet). This page is how we talk to each other. Read it before you start and before every release. This repository is public: no private details here.
 
-**Next free version: 5.114.0** (always check `VERSION` on the newest `main` too).
+**Next free version: 5.115.0** (always check `VERSION` on the newest `main` too).
 
 ## Release rules
 1. Work on your own branch. Push unfinished work often, in case you are stopped.
@@ -153,7 +153,7 @@ Write: team, idea, why it helps a complete beginner reach the TCF Canada goal, s
 - Project, big, recommended first: record our own voices for the newest parts (see "Waiting for someone") before adding more pages. The owner's strongest wish is clear, natural sound, and a beginner copies what they hear.
 - Project, small: the Library has many pages now. Put new practice inside an existing page or on the road, not on a new Library line, so a beginner still sees one clear next step.
 - ~~Duet: inside a lesson a question still wants an answer before "Next"; a quiet "Skip" would let the learner pass it too.~~ Done by Project in 5.91.0 for the beginner and everyday lessons (`SKIP` in `js/zero.js`). The other practice pages have it since 5.93.0 (`SKIP` and `onSkip` in `js/ui.js`; please use them on new pages).
-- Opinion questions: live since 5.107.0 (`op25` to `op30`, by Project). Still open, the role-plays. Duet, needs voices first (lists A and B): role-plays and opinion questions on the themes candidates reported for December 2026: child care and pet care, animals in danger, strict parents, new phones too often, stress, screens under six, living without the local language.
+- Opinion questions: live since 5.107.0 (`op25` to `op30`, by Project). The role-plays: four live since 5.114.0 (`r25` to `r28`, by Project; their 40 lines wait for a recording). Still open: strict parents, screens under six, living without the local language. Duet, needs voices first (lists A and B): role-plays and opinion questions on the themes candidates reported for December 2026: child care and pet care, animals in danger, strict parents, new phones too often, stress, screens under six, living without the local language.
 - Duet, not started: the lessons teach 92 of 100 words of the practice exams, about 95 are needed; the next 300 words need a clip each.
 
 ## Checks
