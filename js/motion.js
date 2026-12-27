@@ -115,9 +115,11 @@ function turnCard(old, now) {      // the coloured card turns over, the meaning 
   a.animate([{ transform: p + 'none' }, { transform: p + 'scale(1.03) rotateY(-90deg)' }], { duration: 150, easing: 'cubic-bezier(.5,0,.9,.5)', fill: 'forwards' }).onfinish = () => box.remove(); setTimeout(() => box.remove(), 420);
   go(b, [{ transform: p + 'scale(1.03) rotateY(90deg)' }, { transform: p + 'none' }], 440, 150, SOFT); standUp(b, 280); under(now, 200);
 }
+// A card the finger has thrown (js/touch.js) goes on from where it was let go, as fast as it was going.
+let thrown = null; export const throwCard = t => { thrown = t; };
 function nextCard(old, now) {      // "Again" goes left, back into the pile; a word you knew goes right. The card below it comes up.
-  const f = faces(old, now); if (!f) return; const [a, b, box] = f, again = !!tap.el?.closest?.('[data-r="1"],[data-rate="1"],.rate>:first-child'), d = again ? -1 : 1;
-  a.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${d * Math.min(420, innerWidth)}px,${again ? 24 : -18}px) rotate(${d * 9}deg)`, opacity: .3 }], { duration: 320, easing: 'cubic-bezier(.4,0,.7,.6)', fill: 'forwards' }).onfinish = () => box.remove(); setTimeout(() => box.remove(), 640);
+  const f = faces(old, now); if (!f) return; const [a, b, box] = f, T = thrown, again = T ? T.x < 0 : !!tap.el?.closest?.('[data-r="1"],[data-rate="1"],.rate>:first-child'), d = again ? -1 : 1, far = Math.min(420, innerWidth);
+  a.animate([{ transform: T ? `translate(${T.x}px,0) rotate(${T.turn}deg)` : 'none', opacity: 1 }, { transform: `translate(${d * far}px,${again ? 24 : -18}px) rotate(${d * 9}deg)`, opacity: .3 }], { duration: T ? Math.max(120, Math.min(280, (far - Math.abs(T.x)) / Math.max(1, Math.abs(T.v)) * 1000)) : 320, easing: T ? 'cubic-bezier(.3,.5,.6,1)' : 'cubic-bezier(.4,0,.7,.6)', fill: 'forwards' }).onfinish = () => box.remove(); setTimeout(() => box.remove(), 640);
   go(b, [{ transform: 'translateY(-9px) scale(.91)' }, { transform: 'none' }], 420, 60, SOFT); const i = now.querySelector('.deck>i'); if (i) go(i, [{ opacity: 0, transform: 'translateY(9px)' }, { opacity: .55, transform: 'none' }], 300, 180); under(now, 80);
 }
 // A letter card turns over when it is tapped: its other side is teal and big, and stays up while the letter sounds.
@@ -226,8 +228,8 @@ document.addEventListener('click', e => {
 }, true);
 // A panel from below goes back down before it is gone.
 export function dropSheet(el) {
-  if (!el) return; if (!el.animate || calm()) return el.remove(); el.className = 'fx sheetbye'; el.inert = true; el.querySelectorAll('[id]').forEach(x => x.removeAttribute('id'));
-  el.animate([{ transform: 'translate(-50%,0)', opacity: 1 }, { transform: 'translate(-50%,48px)', opacity: 0 }], { duration: 180, easing: 'cubic-bezier(.4,0,1,.6)', fill: 'forwards' }).onfinish = () => el.remove(); setTimeout(() => el.remove(), 400);
+  if (!el) return; const y = +el.dataset.y || 0, v = +el.dataset.v || 0, to = y ? el.offsetHeight + 120 : 48; el.style.transform = '';      // y, v: pulled down by a finger, how far and how fast if (!el.animate || calm()) return el.remove(); el.className = 'fx sheetbye'; el.inert = true; el.querySelectorAll('[id]').forEach(x => x.removeAttribute('id'));
+  el.animate([{ transform: `translate(-50%,${y}px)`, opacity: 1 }, { transform: `translate(-50%,${to}px)`, opacity: y ? 1 : 0 }], { duration: y ? Math.max(130, Math.min(260, (to - y) / Math.max(1, v) * 1000)) : 180, easing: y ? 'cubic-bezier(.3,.5,.6,1)' : OUT, fill: 'forwards' }).onfinish = () => el.remove(); setTimeout(() => el.remove(), 400);
 }
 // Lines that appear after a tap rise a little, one after another.
 export const rise = L => [...L].slice(0, 9).forEach((li, i) => go(li, from(0, 12), 320, i * 26));

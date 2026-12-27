@@ -68,7 +68,7 @@ function write(p, title, P, at, opt) {
     render(title, `<div class="zbar" role="progressbar" aria-label="Sentence ${i + 1} of ${Q.length}" aria-valuenow="${i + 1}" aria-valuemax="${Q.length}"><i style="width:${Math.round((i + .3) / Q.length * 100)}%"></i></div>
       <p class="small muted">${again ? 'Once more, now that you have seen it' : 'Write it in French'}</p><h2 class="zq">${esc(s.en)}</h2>
       <p class="wbhint" id="hint" lang="fr" hidden></p>
-      <textarea id="ans" lang="fr" rows="2" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" aria-label="Your French sentence"></textarea>${accentBar('ans', true)}
+      <textarea id="ans" enterkeyhint="go" lang="fr" rows="2" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" aria-label="Your French sentence"></textarea>${accentBar('ans', true)}
       <div class="navrow"><button id="word">Give me a word</button><button class="primary grow" id="check">Check</button></div>`, opt);
     const f = $('#ans'), h = $('#hint');
     const next = () => { hush(); i++; draw(); };

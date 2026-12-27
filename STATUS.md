@@ -2,6 +2,15 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.108.0 (2026-12-27): things you can hold with your finger
+The owner chose open-source skills for "feel like a real app". Read and used here: mobile-native, apple-design and review-animations (emilkowalski/skills, MIT), better-ui (jakubkrehel/skills, MIT), haptics (howdoiusekeyboard/haptics, MIT). They are guides for us; no code of theirs is in the app. Most of what they ask for was there already.
+- **An open word card can be thrown:** to the right is Good, to the left is Again. It stays under the finger, a quick flick is enough, a short pull falls back, and it flies on as fast as the finger was. The four buttons do the same as before (`js/touch.js`, `throwCard` in `js/motion.js`).
+- **The panel with a word's meaning can be pulled down.** It has a small handle on top. A pull that starts on a button does not press it.
+- **A long press on a button or a row** no longer marks its words or opens the phone's own menu. Texts to read can still be marked.
+- **The return key of the phone says "go"** where it checks a typed answer. The Feed no longer pulls the page behind it.
+- **A try-out for iPhones, off at first:** "Light tap you can feel" in Profile, Sound and voices. An unseen switch lies on the answers, because a switch is the one thing on a page that an iPhone answers with a tap. It is felt with every press, so it can't tell right from wrong. It was only tested on a made-up iPhone; nobody has felt it yet.
+- Test: new `tools/tests/touch.py`, with real touches in Chrome. Not tried on a real iPhone.
+
 ## v5.107.0 (2026-12-27): six more topics for "Give your opinion"
 - **Speaking task 3 has 30 topics now (24 before)**, each with two sides, reasons, examples and questions of the examiner: a new phone every year, strict parents, screens before the age of six, stress, animals in danger, daycare or home. They are the themes from Duet's idea list that had no topic yet. No French teacher has read them; the device voice says them until they are recorded.
 - 14 words got a meaning when tapped, and four verb forms (remettent, soignent, veulent-ils, montrent-ils) a right sound line: the rule had read their silent "-ent" aloud (`ODD` in `tools/phon_rules.py`). All other words on "-ent" were looked at: right.
