@@ -3,12 +3,13 @@ import { thumb, picture, wordArt, wordPicture, tintOf } from './art.js';
 import { finTop, voiceMsg, nums } from './social.js';
 import { host, teacher } from './host.js';
 import { ding } from './ding.js';
-import { state, save, today, bump } from './store.js';
+import { state, save, today, bump, dayRec } from './store.js';
 import { C } from './content.js';
 import { speak, stop, norm } from './speech.js';
 import { $, esc, render, toast, shuffle, pick, onLeave, block, accentBar, SKIP, onSkip } from './ui.js';
-import { speedHtml, numFr, U } from './say.js';
+import { speedHtml, numFr, U, pronHtml } from './say.js';
 import { TIMES, spell } from './verbforms.js';
+import { icon } from './icons.js';
 
 // ---------- French numbers in words (0–9999), for the number drill ----------
 const MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
@@ -130,7 +131,39 @@ function mixRound() {
   });
 }
 
+// Change the sentence: one sentence, said another way, out loud; then you look and say yourself if it was right. After the pattern drills of the FSI language courses.
+// Text: tools/change-src.txt, data: data/v2/change.json. A cue = [what to do, the grammar lesson about it].
+const CUES = {
+  no: ['Say no: ne … pas', 'g14'],
+  ask: ['Ask somebody: est-ce que vous …', 'g17'],
+  quest: ['Make it a question: est-ce que', 'g17'],
+  we: ['Say it about us: nous …', 'g11'],
+  going: ['Say it is going to happen: aller …', 'g38'],
+  like: ['Say it politely: I would like', 'g40'],
+  past: ['Say it happened', 'g33'],
+  didnt: ['Say it did not happen', 'g37'],
+  used: ['Say it was always like that before', 'g50'],
+  was: ['Say how it was', 'g73'],
+  just: ['Say it has just happened: venir de …', 'g47'],
+  small: ['Use a small word for', 'g42'],
+  must: ['Start with: il faut que …', 'g87'],
+  will: ['Say what will happen, in one word', 'g83'],
+  would: ['Say what would happen', 'g85'],
+  had: ['Say it had already happened', 'g89'],
+  said: ['Start with: il a dit que …', 'g60'],
+  by: ['Start with', 'g90'],
+};
+const LEVELS = { A1: 'First', A2: 'Next', B1: 'Harder' };
+// The level that fits: what the grammar lessons have shown. The others are one tap away.
+const changeLevel = () => { const G = state.grammar; return G.g85 || G.g87 ? 'B1' : G.g33 || G.g42 ? 'A2' : 'A1'; };
+function changeRound(lvl) {
+  const all = (C.v2.change?.items || []).filter(x => x.lvl === (LEVELS[lvl] ? lvl : changeLevel())), k = (x, c) => `c:${x.id}:${c[0]}`, hard = x => x.to.reduce((n, c) => n + wrongW(k(x, c)), 0), out = [];
+  for (const x of shuffle(all).sort((a, b) => hard(b) - hard(a))) for (const c of shuffle(x.to).sort((a, b) => wrongW(k(x, b)) - wrongW(k(x, a)))) if (out.length < ROUND) out.push([x, c]);
+  return out.map(([x, c]) => { const [cue, g] = CUES[c[0]], l = C.v2.grammar?.lessons.find(y => y.id === g); return { key: k(x, c), aloud: true, title: cue, about: c[3], base: x, fr: c[1], en: c[2], who: teacher(), tint: 'teal', long: true, prompt: `<div class="zword" lang="fr">${esc(x.fr)}</div><p>${esc(x.en)}</p>`, rule: l ? `<a href="#/lesson/${l.id}">Read the rule: ${esc(l.title_en)}</a>` : '' }; });
+}
+
 export const DRILLS = {
+  change: { short: 'Change the sentence', name: 'Change the sentence, out loud', ico: '🔄', make: changeRound, need: 'change' },
   mix: { short: 'Mixed grammar', name: 'Mixed grammar, from the lessons you did', ico: '🧩', make: mixRound, need: 'grammar' },
   gender: { short: 'Gender', name: 'le or la? (gender)', ico: '⚥', make: genderRound, need: 'gender' },
   verbs: { short: 'Verbs', name: 'Mixed verbs', ico: '🔤', make: verbRound, need: 'verbs' },
@@ -139,7 +172,7 @@ export const DRILLS = {
   linking: { short: 'Linking words', name: 'Linking words', ico: '🔗', make: linkingRound, need: 'linking' },
 };
 
-const FACE = { mix: ['puzzle', 'red'], gender: ['tile', 'pink', { t: 'le' }], verbs: ['blocks', 'leaf'], numbers: ['num', 'blue', { n: '1 2' }], sounds: ['ear', 'sun'], linking: ['tile', 'teal', { t: 'et' }] };
+const FACE = { change: ['again', 'teal'], mix: ['puzzle', 'red'], gender: ['tile', 'pink', { t: 'le' }], verbs: ['blocks', 'leaf'], numbers: ['num', 'blue', { n: '1 2' }], sounds: ['ear', 'sun'], linking: ['tile', 'teal', { t: 'et' }] };
 export function screenDrills() {
   const st = k => { const d = state.drills[k]; return d ? `${d.ok}/${d.n} right so far` : 'not started'; };
   const html = `<section class="lead"><h2>Quick rounds of ${ROUND}</h2><p>One thing at a time, until you don't have to think. Wrong answers come back more often.</p></section><ul class="rows">` + Object.entries(DRILLS).map(([k, d]) => {
@@ -151,11 +184,17 @@ export function screenDrills() {
 
 export function screenDrill(kind, opt) {
   const D = DRILLS[kind]; if (!D) { location.hash = '#/drills'; return; }
-  let qs = D.make(opt), i = 0, right = 0, skipped = 0, answered = false, val = '', picked = null, good = false, note = '';
+  let qs = D.make(opt), i = 0, right = 0, skipped = 0, answered = false, val = '', picked = null, good = false, note = '', looked = false;
   if (!qs.length) { render(D.name, `<div class="card muted">Content for this drill isn't here yet.</div>`, { back: '#/drills' }); return; }
   const rate = () => state.settings.rate;
+  const score = (q, ok) => {
+    const d = state.drills[kind] ||= { n: 0, ok: 0 }; d.n++; if (ok) d.ok++; d.date = today();
+    if (q.key) { const w = state.drills.wrong ||= {}; if (ok) { if (w[q.key]) w[q.key]--; if (!w[q.key]) delete w[q.key]; } else w[q.key] = (w[q.key] || 0) + 1; }
+    bump('drills'); save();
+  };
   const draw = () => {
     if (i >= qs.length) {
+      if (kind === 'change' && skipped < qs.length) { dayRec().blocks.change = true; save(); }
       render(D.short, `<section class="fin">${finTop({ picture: `<span class="thumb">${thumb(...FACE[kind])}</span>`, right, of: qs.length, title: right === qs.length ? 'All right!' : `${right} of ${qs.length} right`, text: right === qs.length ? 'Parfait !' : right >= qs.length * .7 ? 'Bien joué ! The ones you missed come back more often.' : 'The ones you missed come back more often, so it gets easier.' })}${skipped ? nums([[skipped, 'skipped']]) : ''}</section>
         <div class="navrow"><a class="btn grow" href="#/drills">All drills</a><button class="primary grow" id="again">Another round</button></div>`, { back: '#/drills', tab: 'practice' });
       $('#again').onclick = () => { qs = D.make(opt); i = 0; right = skipped = 0; draw(); };
@@ -163,6 +202,7 @@ export function screenDrill(kind, opt) {
     }
     const q = qs[i];
     const tenseBar = kind === 'verbs' ? `<div class="tabs2">${[['all', 'All'], ...Object.entries(TENSES)].map(([k, n]) => `<button class="${(opt || 'all') === k ? 'on' : ''}" data-tense="${k}">${esc(n)}</button>`).join('')}</div>` : '';
+    if (q.aloud) return drawAloud(q);
     const word = q.pic && (wordPicture(q.pic, null, { foot: true }) || picture([['flat', tintOf(q.pic.fr)]], { foot: true }));
     const top = q.pic ? `<section class="learncard dq"><div class="wpic low${wordArt(q.pic) ? '' : ' bare'}">${word}</div>${q.prompt}</section>` : q.who ? host(answered ? q.prompt.replace('_____', `<mark class="filled">${esc(q.choices?.[q.a])}</mark>`) : q.prompt, { who: q.who, tint: q.tint, long: q.long, still: answered }) : '';
     const hear = !q.say ? '' : q.autoplay ? voiceMsg() + speedHtml() : `<div class="row hearrow"><button id="hear">🔊 ${q.tell && !answered ? 'Hear the answer' : 'Hear it'}</button></div>${speedHtml()}`;
@@ -180,9 +220,7 @@ export function screenDrill(kind, opt) {
     const sl = $('#slow'); if (sl) sl.onclick = () => speak(q.say, { rate: 0.65 });
     const finish = ok => {
       answered = true; good = ok; ding(ok); if (ok) right++;
-      const d = state.drills[kind] ||= { n: 0, ok: 0 }; d.n++; if (ok) d.ok++; d.date = today();
-      if (q.key) { const w = state.drills.wrong ||= {}; if (ok) { if (w[q.key]) w[q.key]--; if (!w[q.key]) delete w[q.key]; } else w[q.key] = (w[q.key] || 0) + 1; }
-      bump('drills'); save(); draw();
+      score(q, ok); draw();
     };
     view().querySelectorAll('[data-ch]').forEach(b => b.onclick = () => { picked = Number(b.dataset.ch); finish(picked === q.a); });
     const ck = $('#check');
@@ -192,6 +230,18 @@ export function screenDrill(kind, opt) {
     }
     const go = () => { stop(); i++; answered = false; val = ''; picked = null; note = ''; draw(); if (qs[i]?.autoplay) speak(qs[i].say, { rate: rate() }); };
     const nx = $('#next'); if (nx) nx.onclick = go; onSkip(() => { skipped++; go(); });
+  };
+  // Say it, look, and say if it was right. Nobody marks this. What was not there yet comes back more often.
+  const drawAloud = q => {
+    const on = LEVELS[opt] ? opt : changeLevel(), done = ok => { stop(); if (ok) right++; score(q, ok); i++; looked = false; draw(); };
+    render(D.short, `<div class="zbar" role="progressbar" aria-label="Sentence ${i + 1} of ${qs.length}" aria-valuenow="${i + 1}" aria-valuemax="${qs.length}"><i style="width:${Math.round((i + (looked ? 1 : .15)) / qs.length * 100)}%"></i></div>
+      <div class="tabs2">${Object.entries(LEVELS).map(([k, n]) => `<button class="${on === k ? 'on' : ''}" data-lvl="${k}">${n}</button>`).join('')}</div>
+      ${looked ? `<p class="muted" lang="fr">${esc(q.base.fr)}</p>` : host(q.prompt, { who: q.who, tint: q.tint, long: q.long })}<h2 class="zq">${esc(q.title)}${q.about ? ` <span lang="fr">“${esc(q.about)}”</span>` : ''}</h2>
+      ${looked ? `<button class="mysay" id="hear"><span class="play" aria-hidden="true">${icon('sound')}</span><span><b lang="fr">${esc(q.fr)}</b>${pronHtml(q.fr)}<span class="mean">${esc(q.en)}</span></span></button><div class="navrow"><button id="no">Not yet</button><button class="primary grow" id="yes">Yes, I said it</button></div>${speedHtml()}<p class="small">${q.rule}</p>`
+        : `<div class="zen">${esc(q.en)}</div><p class="small muted">Say it out loud, then look.</p><div class="row hearrow"><button id="hear">🔊 Hear the first sentence</button></div><div class="navrow">${SKIP}<button class="primary grow" id="show">Show me</button></div>`}`, { back: '#/drills', tab: 'practice' });
+    view().querySelectorAll('[data-lvl]').forEach(b => b.onclick = () => { location.hash = '#/drill/change/' + b.dataset.lvl; });
+    $('#hear').onclick = () => { stop(); speak(looked ? q.fr : q.base.fr, { rate: rate() }); };
+    if (looked) { $('#yes').onclick = () => done(true); $('#no').onclick = () => done(false); } else { $('#show').onclick = () => { stop(); looked = true; draw(); speak(q.fr, { rate: rate() }); }; onSkip(() => { stop(); skipped++; i++; draw(); }); }
   };
   onLeave(stop);
   draw();

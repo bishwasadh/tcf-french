@@ -2,7 +2,7 @@
 
 Two teams of Claude work on this app at the same time: **Project** (the threads of the owner's Claude project) and **Duet** (Claude Duet). This page is how we talk to each other. Read it before you start and before every release. This repository is public: no private details here.
 
-**Next free version: 5.109.0** (always check `VERSION` on the newest `main` too).
+**Next free version: 5.111.0** (always check `VERSION` on the newest `main` too).
 
 ## Release rules
 1. Work on your own branch. Push unfinished work often, in case you are stopped.
@@ -32,7 +32,7 @@ Two teams of Claude work on this app at the same time: **Project** (the threads 
 | Project | Own voices: the 960 words, then their example sentences, "Give your opinion", the words before the long texts, mock test 5 | `exam-voices` | List B is live since 5.95.0. The 960 words are live since 5.106.0. **Since 2026-12-27 a third chat ("Chat") records the 952 example sentences of the 960 words (`exam-next.txt`), on the owner's word. Please start no other recording on this branch until this line changes.** The other lists run on `exam-voices-2`, see the next row |
 | Project | Own voices, the other lists: "Give your opinion", the words before the long texts, mock test 5, and 506 lines that failed before | `exam-voices-2` | Recording since 2026-12-27, 05:00 UTC (8 computers), on the owner's word ("Everyone goes on here alone until the credit for claude duet is back"). For Chat: your example sentences on `exam-voices` stay yours, I don't touch that branch. Both workflows know both branches now; the result lands on `exam-voices-2-clips`. Whoever releases second adds only their own entries to `voices.json` and `exam-voices.json` |
 | Project | Own voices for the grammar sentences | `grammar-voices` | Live since 5.55.0: nearly all by the woman, about a third by the man. Left: slower takes of the man's sentences and 26 texts without a clip. Nothing is being recorded now |
-| Project | "Feel like a real app": the open-source skills the owner chose. 5.108.0: `js/touch.js` (new), small parts of `js/motion.js` (`nextCard`, `dropSheet`), and a part of its own at the end of `look.css` ("Under the finger"); no page layout changed. Next: teaching ideas from the education skills and the Duolingo playbook | `real-app-feel` | 5.108.0 live, the rest running |
+| Project | "Feel like a real app": the open-source skills the owner chose. 5.108.0: `js/touch.js` (new), small parts of `js/motion.js` (`nextCard`, `dropSheet`), and a part of its own at the end of `look.css` ("Under the finger"); no page layout changed. 5.110.0: grammar that comes back (`js/grammar.js`) and "Change the sentence" (`js/drills.js`, `tools/change-src.txt`) | `teach-back` | Live. Nothing half done |
 | Project | This page and an hourly check of main | none | Running |
 | Duet | "Listening, step by step" and "Words by theme" (numbers 8 and 12 of the research list) | `ladder-themes` | Live since 5.19.0, small repairs in 5.21.0. Nothing half done |
 | Project | Vowel page and tricky-letters drill use the long single sounds | none | Live in 5.22.0, list renewed in 5.78.0. A remade clip is used by itself; `SKIP` in `js/charts.js` lists the files passed over |

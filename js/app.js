@@ -65,7 +65,7 @@ import { airHtml, airLine, airOn } from './onair.js';
 import { paperHtml } from './papers.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, TIPS, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.108.0';
+const VERSION = '5.110.0';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -107,6 +107,7 @@ function planFor(day = today()) {
   const talkNow = lvl => { const t = !talkToday() && nextTalk(lvl); if (t || talkToday()) add('talk', '💬', t ? 'Ask and get answers: ' + t.title : 'Ask and get answers', 8, t ? '#/talk/' + t.id : '#/talk', null, '', talkToday()); };      // speaking task 2, one talk a day (talks.js)
   const verbNow = () => { const n = !verbToday() && nextVerb(); if (verbs().length && (n || verbToday())) add('verb', '📐', n ? `Verb: ${verbTitle(n)}` : 'Verbs', 4, n ? `#/verb/${n.v.id}/${n.t}` : '#/verbs', null, '', verbToday()); };      // one verb in one time a day (verbs.js)
   const repairNow = () => { const n = !repairToday() && nextRepair(); if (repairs().length) add('repair', '✏️', n ? `Typical mistake: ${n.title}` : 'Typical mistakes', 5, n ? `#/repair/${n.id}` : repairToday() ? '#/repair' : '#/repair/mix', null, '', repairToday()); };      // one typical mistake a day, the ones from your own texts first, then mixed rounds (repair.js)
+  const changeNow = () => { if (C.v2.change && dow % 3 === 1) add('change', '🔄', 'Change the sentence', 4, '#/drill/change', null, '', false); };      // Monday, Thursday: one sentence said in other ways, out loud (drills.js)
   if (st < 2) {
     // Beginner steps (see path.js). Same plan every day, no tests, no catch-up pressure.
     if (st === 0) {
@@ -120,7 +121,7 @@ function planFor(day = today()) {
       add('listening', '🎧', ...listenNow('Listening (easy)'), 4, 'questions');
       { const x = examFr(), a = !x && dow % 2 && nextAlmost(), r = !x && !a && !readstepToday() && !frToday() && nextReadstep(); add('reading', '📖', x ? 'Exam French: ' + x.title : a ? 'Almost English: ' + a.title : r ? 'Reading: ' + r.title : 'Reading (easy)', 8, x ? '#/examfr/' + x.id : a ? '#/almost/' + a.id : r ? '#/reads/' + r.id : '#/reading', 3, 'questions'); }      // one way of reading a day (readsteps.js), as long as there are new ones; its four questions count
       if (C.v2.grammar) { const L = todaysLesson(); add('grammar', '📐', `Grammar: ${L.title_en || L.title}`, 10, '#/lesson/today', null, '', !!Object.values(state.grammar).find(g => g.date === day)); }
-      verbNow(); repairNow();
+      verbNow(); repairNow(); changeNow();
       if (C.v2.repeat) add('repeat', '🗣️', 'Repeat after me', 5, '#/repeat/A1', 5, 'sentences');
       const rb = blocks.find(b => b.id === 'repeat'); if (rb) rb.have = c.speaking || 0;
       { const a = !aboutToday() && nextAbout(); if (a || aboutToday()) add('about', '🗣️', a ? 'About you: ' + a.title_en : 'About you', 10, a ? '#/about/' + a.id : '#/about', null, '', aboutToday()); }      // the first two minutes of the speaking exam, one topic a day
@@ -152,7 +153,7 @@ function planFor(day = today()) {
   }
   // Version 2 blocks (only when their content exists)
   if (study && C.v2.grammar) { const L = todaysLesson(); add('grammar', '📐', `Grammar: ${L.title_en || L.title}`, 10, '#/lesson/today', null, '', !!Object.values(state.grammar).find(g => g.date === day)); }
-  if (study) { verbNow(); repairNow(); const wb = nextBack(); if (dow % 2 === 0 && (wb || backToday())) add('writeback', '✍️', wb && !backToday() ? `Write it back: ${backTitle(wb)}` : 'Write it back', 8, wb && !backToday() ? '#/writeback/' + wb.id : '#/writeback', null, '', backToday()); else { const n = !joinToday() && nextJoin(); if (joins().length) add('join', '🔗', n ? `Better sentences: ${n.title}` : 'Better sentences', 6, n ? '#/join/' + n.id : joinToday() ? '#/join' : '#/join/mix', null, '', joinToday()); } }      // Monday, Wednesday, Friday: joining sentences or saying them another way (join.js). Tuesday, Thursday: a short text written back from its English (writeback.js)
+  if (study) { verbNow(); repairNow(); changeNow(); const wb = nextBack(); if (dow % 2 === 0 && (wb || backToday())) add('writeback', '✍️', wb && !backToday() ? `Write it back: ${backTitle(wb)}` : 'Write it back', 8, wb && !backToday() ? '#/writeback/' + wb.id : '#/writeback', null, '', backToday()); else { const n = !joinToday() && nextJoin(); if (joins().length) add('join', '🔗', n ? `Better sentences: ${n.title}` : 'Better sentences', 6, n ? '#/join/' + n.id : joinToday() ? '#/join' : '#/join/mix', null, '', joinToday()); } }      // Monday, Wednesday, Friday: joining sentences or saying them another way (join.js). Tuesday, Thursday: a short text written back from its English (writeback.js)
   if (study && C.v2.shadowing) add('shadowing', '🗣️', 'Shadowing a real clip', 15, '#/shadow', null, '', (state.shadow[day]?.mins || 0) >= 15);
   // Weakest skill gets +10 min (nothing else is cut)
   const weak = V2.weakestSkill();
@@ -382,7 +383,7 @@ function lists() {
     road: row('#/zero', ['road', 'leaf'], 'The whole path', `${zeroDone()} of ${zeroLessons().length} beginner lessons done`, 'grammar') + (middleLessons().length ? row('#/middle', ['city', 'blue'], 'Everyday lessons', `${middleDone()} of ${middleLessons().length} done`, 'grammar') : ''),
     story: chapters().length ? row('#/story', ['book', 'red'], 'Stories', chaptersDone() ? `${chaptersDone()} of ${chapters().length} chapters done` : 'A story in short chapters, to read and hear', 'reading') : '',
     words: row('#/sets', ['cards', 'red'], 'Learn new words', `${setsDone()} of ${allSets().length} sets of eight done`, 'words') + row('#/words', ['cards', 'sun'], 'Review my words', `${wordQueueSize()} waiting`, 'words') + row('#/missed', ['again', 'teal'], 'Words you miss', miss ? `${miss} to practise` : missedOpen().length ? 'Done for today' : 'Words you get wrong come here', 'words') + row('#/wordlist', ['list', 'pink'], 'All words', `${C.words.length} words`, 'words'),
-    grammar: row('#/grammar', ['blocks', 'leaf'], 'Grammar lessons', C.v2.grammar ? `${n('grammar')} of ${C.v2.grammar.lessons.length} done` : 'Coming soon', 'grammar') + (verbs().length ? row('#/verbs', ['blocks', 'sun'], 'Verbs', verbsStarted() ? `${verbsStarted()} of ${verbs().length} started` : `${verbs().length} verbs, seven times each`, 'grammar') : '') + row('#/drills', ['num', 'blue', '', { n: '1 2' }], 'Drills', 'Gender, verbs, numbers, linking words', 'grammar'),
+    grammar: row('#/grammar', ['blocks', 'leaf'], 'Grammar lessons', C.v2.grammar ? `${n('grammar')} of ${C.v2.grammar.lessons.length} done` : 'Coming soon', 'grammar') + (verbs().length ? row('#/verbs', ['blocks', 'sun'], 'Verbs', verbsStarted() ? `${verbsStarted()} of ${verbs().length} started` : `${verbs().length} verbs, seven times each`, 'grammar') : '') + row('#/drills', ['num', 'blue', '', { n: '1 2' }], 'Drills', 'Change a sentence, gender, verbs, numbers', 'grammar'),
     listen: row('#/listening', ['head', 'sun'], 'Listening questions', `${doneL} of ${C.listening.length} done`, 'listening') + row('#/recordings', ['radio', 'blue'], 'Long recordings', recordingsDone() ? `${recordingsDone()} of ${recordings().length} done` : 'As long as in the exam: 40 to 80 seconds', 'listening'),
     read: row('#/reads', ['target', 'leaf'], 'Reading, step by step', readstepsDone() ? `${readstepsDone()} of ${readsteps().length} done` : 'How to find the answer without knowing every word', 'reading') + row('#/reading', ['news', 'sand'], 'Reading questions', `${doneR} of ${C.reading.length} done`, 'reading') + row('#/long', ['look', 'teal'], 'Long texts', longDone() ? `${longDone()} of ${longTexts().length} read` : 'As long as in the exam, with the proof for each answer', 'reading'),
     write: row('#/writing', ['pen', 'blue'], 'Exam writing', `The three tasks. ${guidesDone()} of ${guides().length} written step by step`, 'writing') + row('#/typing', ['keys', 'teal'], 'Type like in the exam', typingDone() ? `${typingDone()} of ${TYPING.length} lessons done` : 'The French Canadian keyboard, and how fast you are', 'writing') + row('#/repair', ['trap', 'red'], 'Typical mistakes', repairsDone() ? `${repairsDone()} of ${repairs().length} done` : 'Find them and repair them, before the exam does', 'writing') + row('#/join', ['blocks', 'blue'], 'Better sentences', joinsDone() ? `${joinsDone()} of ${joins().length} done` : 'Join two short ones, or say one another way', 'writing') + row('#/writeback', ['again', 'leaf'], 'Write it back', backsDone() ? `${backsDone()} of 60 texts done` : 'Read a short text, then write it again from the English', 'writing') + row('#/mytexts', ['mail', 'teal'], 'My texts', textsLine(), 'writing') + row('#/mistakes', ['look', 'pink'], 'Mistake notebook', `${openMistakes()} to fix`, 'writing'),
@@ -828,7 +829,7 @@ function screenSettings(what) {      // #/settings/time = straight to the study 
       <label class="pref"><span>Main voice</span><select id="acc"><option value="qc">Canada (Quebec)</option><option value="fr">France</option></select></label>
       <p class="small muted">If your device has no Quebec voice, you hear the French one. On this device: Quebec ${hasVoice('qc') ? '✓' : '✗ (download a French (Canada) voice)'}, France ${hasVoice('fr') ? '✓' : '✗'}</p>
       <label class="pref"><span>Sounds for right and wrong answers</span><select id="dings"><option value="on">On</option><option value="off">Off</option></select></label>
-      ${canBuzz() ? `<label class="pref"><span>Light tap you can feel (try-out)</span><select id="buzz"><option value="off">Off</option><option value="on">On</option></select></label>
+      ${canBuzz() ? `<label class="pref"><span>Light tap you can feel</span><select id="buzz"><option value="off">Off</option><option value="on">On</option></select></label>
       <p class="small muted">Your iPhone taps your finger softly when you press an answer. If answers stop working, switch it off here.</p><button class="wide" id="buzzTry">Try the light tap</button>` : ''}
       <button class="wide" id="testv" style="margin-top:14px">🔊 Test voices</button>`)}
     ${pane('look', ['moon', 'blue'], 'Light or dark', `

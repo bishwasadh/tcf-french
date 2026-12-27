@@ -2,6 +2,13 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.110.0 (2026-12-27): old grammar comes back, and sentences to change
+- **A finished grammar lesson comes back by itself.** Before, it returned only when all 96 were done. Now a grammar lesson starts with up to three quick questions from earlier ones, once a day: after 2, 7, 21 and then every 60 days, the ones that wait longest first. A wrong answer starts the gaps again and comes sooner in "Mixed grammar". The result of the new lesson and of the old one does not change; Skip leaves it waiting. Kept in `state.zero` under `gr-<lesson>`, so it syncs (`js/grammar.js`). The idea (spaced practice, short retrieval at the start of a lesson) is from GarethManning/education-agent-skills; no text was copied.
+- **New: "Change the sentence"** (`#/drill/change`), after the pattern drills of the FSI courses (idea: phunterlau/fsi, MIT). You see a sentence and say it another way, out loud: no, a question, we, yesterday, a small word for "le film", il faut que. Then you look, hear it, and say if you had it. 33 sentences, 129 changes, three levels, all open. In Drills, Grammar, the search, and the plan on Monday and Thursday. The device voice says them. No French teacher has read them.
+- 11 new words have a meaning and a sound line.
+- "Light tap you can feel" works on a real iPhone (tried on 2026-12-27), so it is no longer called a try-out. It stays off until it is switched on.
+- Tests: new `comeback.mjs` and `change.mjs`.
+
 ## v5.108.0 (2026-12-27): things you can hold with your finger
 The owner chose open-source skills for "feel like a real app". Read and used here: mobile-native, apple-design and review-animations (emilkowalski/skills, MIT), better-ui (jakubkrehel/skills, MIT), haptics (howdoiusekeyboard/haptics, MIT). They are guides for us; no code of theirs is in the app. Most of what they ask for was there already.
 - **An open word card can be thrown:** to the right is Good, to the left is Again. It stays under the finger, a quick flick is enough, a short pull falls back, and it flies on as fast as the finger was. The four buttons do the same as before (`js/touch.js`, `throwCard` in `js/motion.js`).

@@ -97,6 +97,7 @@ function drillLabel(k) {
   if (t === 'v') { const v = (C.v2.verbs?.verbs || []).find(v => v.id === id); return v && `${v.inf} (${x.replace('_', ' ')})`; }
   if (t === 's') { const p = (C.v2.sounds?.pairs || []).find(p => p.id === id); return p && `hearing ${p.a} vs ${p.b}`; }
   if (t === 'm') { const g = (C.v2.grammar?.lessons || []).find(g => g.id === id), q = g?.check[x]; return q && `grammar "${q.q}" (${g.title_en})`; }
+  if (t === 'c') { const s = (C.v2.change?.items || []).find(s => s.id === id), c = s?.to.find(c => c[0] === x); return c && `changing "${s.fr}" to "${c[1]}"`; }
   if (t === 'l') return `linking word "${id}"`;
   return null;
 }

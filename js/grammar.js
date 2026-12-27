@@ -1,6 +1,6 @@
 // Grammar lessons. One lesson = why it works (simple words, sometimes the same idea in Nepali), small pieces to tap,
 // examples to hear and repeat, then a few questions, one per screen. Text: tools/grammar-src.txt, made by tools/build_grammar.py.
-import { state, save, today, dayRec, bump, keepBest } from './store.js';
+import { state, save, today, dayRec, bump, keepBest, daysBetween } from './store.js';
 import { C } from './content.js';
 import { speak, stop, quizClip, speakQuiz, SLOW } from './speech.js';
 import { $, esc, render, onLeave, shuffle, SKIP, onSkip, onBack } from './ui.js';
@@ -43,7 +43,7 @@ export function screenGrammar() {
   const t = nextNew(L) || todaysLesson(); const G = state.grammar;
   const row = x => { const g = G[x.id]; return `<li data-k="grammar"><a class="zrow" href="#/lesson/${esc(x.id)}">${stopPic({ kind: 'grammar', id: x.id }, mark(g))}<span class="grow">${L.indexOf(x) + 1}. ${esc(x.title_en)}${g ? `<span class="small muted sub">${g.right} of ${g.of} right</span>` : ''}</span></a></li>`; };
   render('Grammar', `<section class="now">${stopPic({ kind: 'grammar', id: t.id })}<p>${G[t.id] ? 'Good to repeat' : 'Next lesson'}</p><h2>${esc(t.title_en)}</h2><a class="btn go" href="#/lesson/${esc(t.id)}">Start, about 6 min</a></section>
-    <ul class="rows list"><li data-k="grammar"><a class="zrow" href="#/drill/mix">${stopPic({ kind: 'mix' }, '')}<span class="grow">Mixed questions<span class="small muted sub">Ten from the lessons you did, 3 minutes</span></span></a></li><li data-k="grammar"><a class="zrow" href="#/verbs">${art('blocks', 'sun')}<span class="grow">Verbs<span class="small muted sub">All forms of the 65 you need most, one at a time</span></span></a></li></ul>
+    <ul class="rows list"><li data-k="grammar"><a class="zrow" href="#/drill/mix">${stopPic({ kind: 'mix' }, '')}<span class="grow">Mixed questions<span class="small muted sub">Ten from the lessons you did, 3 minutes</span></span></a></li>${C.v2.change ? `<li data-k="grammar"><a class="zrow" href="#/drill/change">${art('again', 'teal')}<span class="grow">Change the sentence<span class="small muted sub">Say it another way, out loud</span></span></a></li>` : ''}<li data-k="grammar"><a class="zrow" href="#/verbs">${art('blocks', 'sun')}<span class="grow">Verbs<span class="small muted sub">All forms of the 65 you need most, one at a time</span></span></a></li></ul>
     ${[...new Set(L.map(x => x.part))].map(p => { const M = L.filter(x => x.part === p); return `<section class="group"><h3>${esc(p)} <span class="small muted">${M.filter(x => G[x.id]).length} of ${M.length}</span></h3><ul class="rows list">${M.map(row).join('')}</ul></section>`; }).join('')}`, { back: '#/practice', tab: 'practice' });
 }
 
@@ -58,18 +58,35 @@ export function buildSteps(x) {
   return [...S, ...Q.slice(0, 2), ...T.slice(0, 1), mean, ...Q.slice(2), ...T.slice(1)];
 }
 
+// ---------- What was learned comes back ----------
+// A lesson that is done returns after 2, 7, 21 and then every 60 days, with one question at the start of another grammar lesson: up to three a day, the ones that wait longest first.
+// Right: the next gap is longer. Wrong: it starts again with 2 days. Kept in state.zero under "gr-<lesson>" ({ date, s: how many gaps are behind it }), so it syncs. The result of the lesson itself stays.
+export const GAPS = [2, 7, 21, 60];
+let warmed = '';      // the day they were shown: once a day is enough, also when they were skipped
+const seenOf = id => { const g = state.grammar[id]?.date || '', k = state.zero['gr-' + id]?.date || ''; return g > k ? g : k; };
+const gapOf = id => GAPS[Math.min(state.zero['gr-' + id]?.s || 0, GAPS.length - 1)];
+export const dueLessons = (not = '') => all().filter(x => x.id !== not && state.grammar[x.id] && x.check.length).map(x => [x, daysBetween(seenOf(x.id), today()) / gapOf(x.id)]).filter(([, w]) => w >= 1).sort((a, b) => b[1] - a[1]).map(([x]) => x);
+function warmUp(not) {
+  if (warmed === today() || all().some(x => state.zero['gr-' + x.id]?.date === today())) return [];
+  return dueLessons(not).slice(0, 3).map(x => { const k = Math.floor(Math.random() * x.check.length), q = x.check[k]; return { t: 'pick', q: q.q, fr: true, ch: shuffle(q.ch), right: q.ch[q.a], old: x, key: `m:${x.id}:${k}` }; });
+}
+function keepOld(s, ok) {
+  const id = 'gr-' + s.old.id, W = state.drills.wrong ||= {}; state.zero[id] = { date: today(), s: ok ? Math.min((state.zero[id]?.s || 0) + 1, GAPS.length - 1) : 0 };
+  if (!ok) W[s.key] = (W[s.key] || 0) + 1; save();      // a wrong one comes sooner in the drill "Mixed grammar", too
+}
+
 export function screenLesson(id) {
   const x = id === 'today' ? todaysLesson() : all().find(l => l.id === id);
   if (!x) { location.hash = '#/grammar'; return; }
-  const S = buildSteps(x), of = S.filter(s => s.t === 'pick' || s.t === 'order').length; let i = 0, right = 0, run = 0, skipped = 0;
+  const old = warmUp(x.id), S = [...old, ...buildSteps(x)], of = S.filter(s => !s.old && (s.t === 'pick' || s.t === 'order')).length; if (old.length) warmed = today(); let i = 0, right = 0, run = 0, skipped = 0;
   const halt = () => { run++; stop(); }; onLeave(() => { hush(); halt(); });
   const show = html => render(x.title_en, `<div class="zbar" role="progressbar" aria-label="Lesson progress" aria-valuenow="${i + 1}" aria-valuemax="${S.length}"><i style="width:${Math.round((i + 1) / S.length * 100)}%"></i></div>${html}`, opt), back = () => onBack(i ? () => { hush(); halt(); i--; draw(); } : null);
-  const next = () => { hush(); halt(); i++; draw(); }, pass = () => { const s = S[i]; if (!s.again && !s.met && !s.gone) { skipped++; s.gone = true; } next(); };
+  const next = () => { hush(); halt(); i++; draw(); }, pass = () => { const s = S[i]; if (!s.old && !s.again && !s.met && !s.gone) { skipped++; s.gone = true; } next(); };
   const line = (fr, en) => `<b lang="fr">${esc(fr)}</b> = ${esc(en)}${pronHtml(fr)}`;
 
   // One answer, then a bar with the right one. A wrong one comes back once at the end.
   const result = (ok, msg, body, say) => {
-    halt(); const s = S[i]; if (s.gone) { skipped--; s.gone = false; } if (ok && !s.again && !s.met) right++; if (!ok && !s.again && !s.met) S.push({ ...s, again: true, ch: s.ch && shuffle(s.ch) }); s.met = true;
+    halt(); const s = S[i]; if (s.gone) { skipped--; s.gone = false; } if (s.old && !s.again && !s.met) keepOld(s, ok); if (ok && !s.old && !s.again && !s.met) right++; if (!ok && !s.again && !s.met) S.push({ ...s, again: true, ch: s.ch && shuffle(s.ch) }); s.met = true;
     const el = document.createElement('div'); el.className = 'fbar ' + (ok ? 'good' : 'badf'); el.setAttribute('role', 'status');
     el.innerHTML = `<div class="in"><div class="msg">${msg}</div><div class="small fbit">${body}</div>${say ? barSpeed() : ''}<div class="row"><button class="primary" id="next">${ok ? 'Next' : 'Got it, next'}</button></div></div>`;
     document.body.appendChild(el); document.body.classList.add('hasbar'); $('#next').onclick = next; $('#next').focus({ preventScroll: true }); ding(ok, say && (() => speak(say, { rate: rate() })));
@@ -108,13 +125,13 @@ export function screenLesson(id) {
 
   const drawPick = s => {
     const ear = s.ear && quizClip(s.ear);
-    show(`<h2 class="zq">${esc(s.q)}</h2>${ear ? `${voiceMsg()}${speedHtml()}` : s.ear ? `<div class="zword" lang="fr">${esc(s.ear)}</div>` : ''}
+    show(`${s.old ? `<p class="small muted">${s.again ? 'Once more, from an earlier lesson' : `From your earlier lessons, ${i + 1} of ${old.length}`}</p>` : ''}<h2 class="zq">${esc(s.q)}</h2>${ear ? `${voiceMsg()}${speedHtml()}` : s.ear ? `<div class="zword" lang="fr">${esc(s.ear)}</div>` : ''}
       <div class="choices">${s.ch.map((c, k) => `<button class="choice" data-c="${k}" ${s.fr ? 'lang="fr"' : ''}>${esc(c)}</button>`).join('')}</div>${SKIP}`); onSkip(pass);
     if (ear) { const me = run; $('#hear').onclick = () => { halt(); speak(s.ear, { rate: rate() }); }; $('#slow').onclick = () => { halt(); speak(s.ear, { rate: SLOW }); }; speakQuiz(s.ear, rate(), () => run === me); }
     view().querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
       const ok = s.ch[+b.dataset.c] === s.right; view().querySelectorAll('[data-c]').forEach((y, k) => { y.disabled = true; if (s.ch[k] === s.right) y.classList.add('right'); else if (y === b) y.classList.add('wrong'); });
       const full = s.fr && s.q.includes('___') ? s.q.replace(/\s*\([^)]*\)/g, '').replace(/___\s?/, () => s.right + (/['’]$/.test(s.right) ? '' : ' ')).replace(/\s+([,.])/g, '$1').trim() : '';
-      result(ok, ok ? 'Correct' : `It is: ${esc(s.right)}`, s.show ? line(...s.show) : full ? `<b lang="fr">${esc(full)}</b>` : '', s.show ? (ok ? null : s.ear) : null);
+      result(ok, ok ? 'Correct' : `It is: ${esc(s.right)}`, s.show ? line(...s.show) : `${full ? `<b lang="fr">${esc(full)}</b>` : ''}${s.old ? `<div class="small muted">From the lesson: ${esc(s.old.title_en)}</div>` : ''}`, s.show ? (ok ? null : s.ear) : null);
     });
   };
 

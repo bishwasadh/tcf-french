@@ -11,7 +11,7 @@ function note(f, t, len, type, vol) {
 // then = what comes after the sound, usually saying the word. It is dropped if the learner has already gone on.
 export function ding(ok, then) {
   clearTimeout(timer); run = ok ? run + 1 : 0; document.dispatchEvent(new CustomEvent('answered', { detail: { ok, run } })); const up = 2 ** ([0, 0, 2, 4, 7, 9][Math.min(5, run)] / 12), on = state.settings.dings !== false;
-  if (on) try { navigator.vibrate?.(ok ? 15 : [35, 45, 35]); } catch { }          // Android only: iPhones don't let web apps vibrate (a try-out for them: setBuzz in js/touch.js)
+  if (on) try { navigator.vibrate?.(ok ? 15 : [35, 45, 35]); } catch { }          // Android only: iPhones don't let web apps vibrate (for them: setBuzz in js/touch.js)
   if (on) try {
     ctx ||= new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state !== 'running') ctx.resume();
     const t = ctx.currentTime + .01;

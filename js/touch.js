@@ -1,5 +1,5 @@
 // What the finger holds: the panel with a word's meaning can be pulled down, a turned word card can be thrown to the right (Good) or to the left (Again),
-// and, as a try-out, a light tap you can feel on an iPhone. The buttons do the same as before; nothing here is the only way.
+// and a light tap you can feel on an iPhone. The buttons do the same as before; nothing here is the only way.
 // Rules (after the skills "apple-design" and "mobile-native" by Emil Kowalski, MIT): the thing stays under the finger, a quick flick is enough,
 // a flick back takes it back, and where there is nothing more it gives way softly.
 import { calm, throwCard } from './motion.js';
@@ -60,7 +60,7 @@ function throwable(e, deck) {
   });
 }
 
-// ---------- A light tap on an iPhone (try-out, off until it is switched on in Settings) ----------
+// ---------- A light tap on an iPhone (works on the owner's iPhone since 5.108.0; off until it is switched on in Settings) ----------
 // iPhones don't let web pages vibrate, but a real switch gives a small tap when a finger flips it. So an answer gets an unseen switch on top: the finger
 // flips it, and the answer is pressed. After "haptics" by howdoiusekeyboard (MIT). Only right under the finger, so it can't tell right from wrong.
 export const canBuzz = () => typeof navigator.vibrate !== 'function' && 'switch' in HTMLInputElement.prototype && navigator.maxTouchPoints > 0;

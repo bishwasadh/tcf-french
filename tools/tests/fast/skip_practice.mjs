@@ -6,7 +6,7 @@ const asked = $ => $('.choices:not([hidden]) .choice:not(:disabled)') || $('.pai
 const GO = ['#next', '#nx', '#sh', '#yes', '#go', '#sk'];      // what goes on when nothing is asked
 // [list, start of the address, does it go on with things to say or write after its questions?, end of the address]
 const PAGES = [['#/zero', '#/zero/z0'], ['#/middle', '#/middle/'], ['#/grammar', '#/lesson/'], ['#/repair', '#/repair/'], ['#/join', '#/join/'], ['#/reads', '#/reads/'], ['#/firstear', '#/firstear/'], ['#/examfr', '#/examfr/'], ['#/almost', '#/almost/'], ['#/build', '#/build/'], ['#/ladder', '#/ladder/'], ['#/ask', '#/ask/'], ['#/recordings', '#/recordings/'], ['#/long', '#/long/'], ['#/story', '#/story/'], ['#/scene', '#/scene/'], ['#/pairs', '#/pairs/'], ['#/sets', '#/sets/'],
-  '#/repair/mix', '#/join/mix', '#/answer', '#/dictation', ...['mix', 'gender', 'verbs', 'numbers', 'sounds', 'linking'].map(k => '#/drill/' + k), ['#/theme', '#/theme/', true], ['#/opinion', '#/opinion/', true], ['#/about', '#/about/', true], ['#/write', '#/write/', true], ['#/verbs', '#/verb/', false, '/go']];
+  '#/repair/mix', '#/join/mix', '#/answer', '#/dictation', ...['change', 'mix', 'gender', 'verbs', 'numbers', 'sounds', 'linking'].map(k => '#/drill/' + k), ['#/theme', '#/theme/', true], ['#/opinion', '#/opinion/', true], ['#/about', '#/about/', true], ['#/write', '#/write/', true], ['#/verbs', '#/verb/', false, '/go']];
 for (const P of PAGES) {
   const p = await boot({ st: { v: 1 } }), { $, $$ } = p; let url = P, more = false;
   if (Array.isArray(P)) {
