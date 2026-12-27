@@ -37,6 +37,18 @@ def items():
     for v in 'WM': yield {'id': f'op-{v.lower()}', 'lvl': 'B1', 'lines': [[v, clean(t)] for t in dict.fromkeys(say[v])]}
     # the six words before each long text, in both voices
     for v in 'WM': yield {'id': f'lw-{v.lower()}', 'lvl': 'A2', 'lines': [[v, t] for t in dict.fromkeys(clean(w) for t in J('long.json')['texts'] for w, _ in t['words'])]}
+    # Lines the learner says and then compares with. One voice for each line, woman and man take turns: "Change the sentence" (by sentence), the right sentences of "Typical mistakes" and
+    # "Better sentences", "Ask out loud" (the other person answers), the present of the first three groups of verbs, and the example sentences of all verbs.
+    S = {i: {'W': [], 'M': []} for i in ('ch', 'tm', 'js', 'ao', 'vb', 'vl')}; two = lambda n: 'WM' if n % 2 == 0 else 'MW'
+    for n, x in enumerate(J('change.json')['items']): S['ch'][two(n)[0]] += [x['fr']] + [t[1] for t in x['to']]
+    for n, x in enumerate(x for g in J('repair.json')['groups'] for x in g['items']): S['tm'][two(n)[0]].append(x['right'])
+    for n, x in enumerate(x for g in J('join.json')['parts'] for x in g['items']): S['js'][two(n)[1]].append(x['one'].replace('*', ''))
+    for n, q in enumerate(q for g in J('ask.json')['sets'] for q in g['q']): S['ao'][two(n)[0]] += [q['fr'], *q['alt']]; S['ao'][two(n)[1]].append(q['a']['fr'])
+    VB = J('verbs.json'); G = [g['id'] for g in VB['groups'][:3]]
+    for n, x in enumerate(x for x in VB['verbs'] if x['g'] in G): S['vb'][two(n)[0]] += [("j'" if w == 'je' and re.match('[aeiouyhàâéèêëîïôûœ]', f) else w + ' ') + f for w, f in zip(('je', 'tu', 'il', 'nous', 'vous', 'ils'), x['pres'])]
+    for n, x in enumerate(J('verb-lines.json')['lines'].values()): S['vl'][two(n)[1]] += [''.join(l[:3]) for l in x]
+    for i, T in S.items():
+        for v in 'WM': yield {'id': f'{i}-{v.lower()}', 'lvl': 'A2', 'lines': [[v, clean(t)] for t in dict.fromkeys(T[v])]}
     # "Long recordings": A is a woman, B a man, N a radio voice (the one who does not speak otherwise; alone, woman and man take turns)
     for n, x in enumerate(J('recordings.json')['items']):
         who = {l[0] for l in x['lines']}; N = 'W' if 'B' in who else 'M' if 'A' in who else 'WM'[n % 2]
