@@ -1,5 +1,5 @@
 // Give your opinion (data/v2/opinion.json, source tools/opinion-src.txt): speaking task 3, up to four and a half minutes without time to prepare.
-// 24 questions in two groups; the second has the themes that candidates report most often in 2026. One question = four words, one side (yes or no), two or three reasons that each bring an example, the other side, an end: a whole talk made of right sentences.
+// 30 questions in two groups; the second has the themes that candidates report most often in 2026. One question = four words, one side (yes or no), two or three reasons that each bring an example, the other side, an end: a whole talk made of right sentences.
 // Then what each kind of sentence is for, the talk without reading, the talk with only its first words, and an examiner who is not convinced. Nobody marks it.
 // Kept in state.zero under the question's id (op01 ...): side, r = the chosen reasons, both = the sides that were done. What is not finished waits in localStorage.
 import { state, save, today, dayRec, bump, keepBest } from './store.js';

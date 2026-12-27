@@ -48,7 +48,7 @@ for t in T:
 say += [y for m in more for y in (m[0], m[2])] + [h for h, _ in helps]
 for x in say:
     if re.search(r"’|  |[a-zé][?!:;]", x): bad.append('sign or space: ' + x)
-if len({t['id'] for t in T}) != 24 or len(T) != 24 or len({t['about'] for t in T}) != 24 or not all(t['g'] for t in T) or len(more) != 5 or len(helps) != 8: bad.append('24 questions in groups, 5 that fit every topic, 8 sentences that help')
+if len({t['id'] for t in T}) != 30 or len(T) != 30 or len({t['about'] for t in T}) != 30 or not all(t['g'] for t in T) or len(more) != 5 or len(helps) != 8: bad.append('30 questions in groups, 5 that fit every topic, 8 sentences that help')
 if bad: print('PROBLEMS:\n' + '\n'.join(bad)); sys.exit(1)
 json.dump({'topics': T, 'more': more, 'help': helps}, open(os.path.join(R, 'data/v2/opinion.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print(f"PASS opinion.json: {len(T)} questions, {sum(len(t['sides']) for t in T)} sides, {len(set(say))} sentences to say")

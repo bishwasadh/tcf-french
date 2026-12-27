@@ -239,7 +239,7 @@ export const pageThumb = h => { const p = PAGE[h]; return p ? thumb(p[0], p[1], 
 const LONG = 'house books snowman train mail veg list driver houses school bike cal pharm clock apple map seller worker key bulb city heart book bubble'.split(' ');
 const WRITE = 'veg cal cat bag leaf hotel car talk house phone coat city'.split(' ');
 const ABOUT = 'hello family worker soup clock book bike houses leaf film train mountain'.split(' ');
-const OPIN = 'cat clock phone book car key student hand cal bubble coins teacher talk group worker road mail kids gamepad tv suitcase meat olds diploma'.split(' ');
+const OPIN = 'cat clock phone book car key student hand cal bubble coins teacher talk group worker road mail kids gamepad tv suitcase meat olds diploma swap family laptop timer bear baby'.split(' ');
 const READS = 'shop coins tag phoner signs mail calc mask turn trap puzzle key bulb pen stopw'.split(' ');
 const RECS = 'teeth parcel snowman party mug table bed veg desk coins houses car bread plug school music tree studentm dove books'.split(' ');
 const EXFR = 'laptop dunno pen talk'.split(' '), ALMOST = 'station plug school mail cake teacher armchair worker teeth books'.split(' ');
