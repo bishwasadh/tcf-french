@@ -5,7 +5,7 @@
 import { state, save, today, dayRec, bump, keepBest } from './store.js';
 import { C } from './content.js';
 import { stop, quizClip } from './speech.js';
-import { $, esc, render, onLeave, shuffle, toast, fmtTime, SKIP, onSkip } from './ui.js';
+import { $, esc, render, onLeave, shuffle, toast, fmtTime, SKIP, onSkip, onBack, tally } from './ui.js';
 import { pronHtml, speedHtml } from './say.js';
 import { rowsHtml, wireRows } from './ladder.js';
 import { recordBox } from './recbox.js';
@@ -75,11 +75,12 @@ function screenMine() {
 export function screenAbout(id) {
   if (id === 'help') return screenHelp(); if (id === 'mine') return screenMine(); if (id === 'interview' && aboutsDone()) return interview();
   const t = abouts().find(x => x.id === id); if (!t) return screenList();
-  const old = state.zero[t.id], title = t.title_en, N = t.lines.length, STEPS = 1 + 2 + N + 3; let own = ownOf(t), halt = null, off = null, right = 0, asked = 0, skipped = 0;
+  const old = state.zero[t.id], title = t.title_en, N = t.lines.length, STEPS = 1 + 2 + N + 3; let own = ownOf(t), halt = null, off = null, read = [0, 0]; const T = tally();      // read: how many sentences were there without reading, of how many
   onLeave(() => { hush(); if (halt) halt(); if (off) off(); stop(); });
   const clear = () => { hush(); if (halt) halt(); halt = null; if (off) off(); off = null; stop(); };
   const top = n => `<div class="zbar" role="progressbar" aria-label="Progress" aria-valuenow="${n}" aria-valuemax="${STEPS}"><i style="width:${Math.round(n / STEPS * 100)}%"></i></div>`;
   const keep = () => { try { localStorage.setItem(KEY(t.id), JSON.stringify(own)); } catch { } };
+  const before = f => onBack(() => { clear(); f(); });
   const nav = (go, label, back) => { $('#nx').onclick = () => { clear(); go(); }; if ($('#bk')) $('#bk').onclick = () => { clear(); back(); }; };
 
   // 1. Three ways the examiner may ask.
@@ -93,10 +94,10 @@ export function screenAbout(id) {
   const quiz = k => {
     if (k >= Q.length) return build(0);
     const [of, [fr, en]] = Q[k], ear = quizClip(fr), ch = shuffle([of.want, ...shuffle([...new Set([t.want, ...other.map(x => x.want)])].filter(w => w !== of.want)).slice(0, 2)]);
-    render(title, `${top(1 + k)}<h2 class="zq">What does the examiner want to know?</h2>${host(ear ? '<p>Listen to my question.</p>' : `<div class="zword" lang="fr">${esc(fr)}</div>`, { who: examiner(), tint: 'teal', long: fr.length > 38 })}${LISTEN}${speedHtml()}<div class="choices">${ch.map((c, i) => `<button class="choice" data-c="${i}"><span>${esc(c[0].toUpperCase() + c.slice(1))}</span></button>`).join('')}</div>${SKIP}`, LIST); onSkip(() => { asked++; skipped++; clear(); quiz(k + 1); });
+    render(title, `${top(1 + k)}<h2 class="zq">What does the examiner want to know?</h2>${host(ear ? '<p>Listen to my question.</p>' : `<div class="zword" lang="fr">${esc(fr)}</div>`, { who: examiner(), tint: 'teal', long: fr.length > 38 })}${LISTEN}${speedHtml()}<div class="choices">${ch.map((c, i) => `<button class="choice" data-c="${i}"><span>${esc(c[0].toUpperCase() + c.slice(1))}</span></button>`).join('')}</div>${SKIP}`, LIST); onSkip(() => { T.pass(Q[k]); clear(); quiz(k + 1); }); before(() => (k ? quiz(k - 1) : intro()));
     $('#hear').onclick = () => say(fr); if ($('#slow')) $('#slow').onclick = () => say(fr, .6); say(fr);
     all('[data-c]').forEach(b => b.onclick = () => {
-      const ok = ch[+b.dataset.c] === of.want; asked++; if (ok) right++; all('[data-c]').forEach((x, i) => { x.disabled = true; if (ch[i] === of.want) x.classList.add('right'); else if (x === b) x.classList.add('wrong'); });
+      const ok = ch[+b.dataset.c] === of.want; T.first(Q[k], ok); all('[data-c]').forEach((x, i) => { x.disabled = true; if (ch[i] === of.want) x.classList.add('right'); else if (x === b) x.classList.add('wrong'); });
       const el = document.createElement('div'); el.className = 'fbar ' + (ok ? 'good' : 'badf'); el.setAttribute('role', 'status');
       el.innerHTML = `<div class="in"><div class="msg">${ok ? 'You understood' : 'Not quite'}</div><div class="small fbit"><b lang="fr">${esc(fr)}</b> = ${esc(en)}${pronHtml(fr)}</div><div class="row"><button class="primary" id="next">Next</button></div></div>`;
       document.body.appendChild(el); document.body.classList.add('hasbar'); $('#next').onclick = () => { clear(); quiz(k + 1); }; $('#next').focus({ preventScroll: true }); ding(ok);
@@ -112,7 +113,7 @@ export function screenAbout(id) {
         <button class="mysay" id="hear"><span class="play" aria-hidden="true">${icon('sound')}</span><span><b lang="fr">${parts}</b>${pronHtml(fr, '', typed(m))}<span class="mean">${esc(en)}</span></span></button>${speedHtml()}
         ${x.s.map((S, k) => { const v = m?.p?.[k] ?? 0, mine = Array.isArray(v); return `<div class="pickchips" role="group" aria-label="Choose">${S.map((o, j) => `<button data-s="${k}" data-o="${j}" aria-pressed="${v === j}"><b lang="fr">${esc(o[0])}</b>${o[1] !== o[0] ? `<span>${esc(o[1])}</span>` : ''}</button>`).join('')}<button data-s="${k}" data-own aria-pressed="${mine}" aria-expanded="${open === k}">${mine ? `<b lang="fr">${esc(v[0])}</b>` : 'Something else'}</button></div>
           ${open === k ? `<div class="ownbox"><label class="small muted" for="own">Type it in French, or an English word to look for</label><input id="own" enterkeyhint="go" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="60" placeholder="${esc(S[0][0])}" value="${mine ? esc(v[0]) : ''}"><div class="pickchips" id="hits"></div><button id="use" class="small">Use what I typed</button></div>` : ''}`; }).join('')}
-        <div class="navrow"><button id="no">Leave it out</button><button class="primary grow" id="nx">${one ? 'Done' : 'I say it like this'}</button></div>`, LIST);
+        <div class="navrow"><button id="no">Leave it out</button><button class="primary grow" id="nx">${one ? 'Done' : 'I say it like this'}</button></div>`, LIST); before(() => (one ? answer() : i ? build(i - 1) : quiz(Q.length - 1)));
       $('#hear').onclick = () => say(fr); if (loud) say(fr);
       all('[data-o]').forEach(b => b.onclick = () => { open = -1; set(+b.dataset.s, +b.dataset.o); draw(); $(`[data-s="${b.dataset.s}"][data-o="${b.dataset.o}"]`)?.focus({ preventScroll: true }); });
       all('[data-own]').forEach(b => b.onclick = () => { open = open === +b.dataset.s ? -1 : +b.dataset.s; draw(false); $('#own')?.focus(); });
@@ -134,18 +135,18 @@ export function screenAbout(id) {
       <div class="crows grows mines">${M.map((m, k) => `<div class="minerow"><button class="crow one" data-r="${k}"><span><b lang="fr">${esc(m.fr)}</b>${pronHtml(m.fr, '', m.own)}</span><span>${esc(m.en)}</span></button><button class="ghost" data-e="${m.i}" aria-label="Change this sentence">${icon('pen')}</button></div>`).join('')}</div>
       ${out.length ? `<p class="small muted">Left out: ${out.map(o => `<button class="ghost small" data-e="${o.i}">${esc(o.x.goal)}</button>`).join(' ')}</p>` : ''}
       <div class="navrow"><button class="primary grow" id="nx">Say it without reading</button></div>`, LIST);
-    halt = wireRows(rows); all('[data-e]').forEach(b => b.onclick = () => { clear(); const i = +b.dataset.e; if (own[i]) delete own[i].off; build(i, true); }); nav(() => heart());
+    halt = wireRows(rows); all('[data-e]').forEach(b => b.onclick = () => { clear(); const i = +b.dataset.e; if (own[i]) delete own[i].off; build(i, true); }); nav(() => heart()); before(() => build(N - 1));
   };
   // 5. Without reading: the English and the first word, then look.
-  const heart = () => withoutReading(mineOf(t, own), { bar: top(4 + N), page: LIST, done: (knew, of) => { right += knew; asked += of; exam(0); } });
+  let again = null; const heart = () => { again = withoutReading(mineOf(t, own), { bar: top(4 + N), page: LIST, back: () => answer(), done: (knew, of) => { read = [knew, of]; exam(0); } }); };
   // 6. The examiner asks: the big question, then two more that often follow.
   const exam = k => {
     clear(); const first = k === 0, q = first ? shuffle(t.ask)[0] : t.more[k - 1];
-    off = examinerAsks(q, { bar: top(5 + N), page: LIST, head: `Question ${k + 1} of ${1 + t.more.length}`, text: first ? 'Listen, then answer with your sentences.' : 'One more. Answer in your own words.', answer: first ? { title: 'Look at my answer', html: mineHtml(mineOf(t, own)) } : possible(q[2], q[3]) });
+    off = examinerAsks(q, { bar: top(5 + N), page: LIST, head: `Question ${k + 1} of ${1 + t.more.length}`, text: first ? 'Listen, then answer with your sentences.' : 'One more. Answer in your own words.', answer: first ? { title: 'Look at my answer', html: mineHtml(mineOf(t, own)) } : possible(q[2], q[3]), back: () => { clear(); if (k) exam(k - 1); else again(); } });
     nav(() => (k < t.more.length ? exam(k + 1) : end()));
   };
   const end = () => {
-    const n = mineOf(t, own).length, was = state.zero[t.id]; state.zero[t.id] = { date: today(), ...keepBest(was, right, asked, skipped), n, say: own, times: (was?.times || 0) + 1 }; bump('speaking', n + t.more.length); dayRec(); save(); try { localStorage.removeItem(KEY(t.id)); } catch { }
+    const n = mineOf(t, own).length, was = state.zero[t.id], { right, asked, skipped } = T.sum(); state.zero[t.id] = { date: today(), ...keepBest(was, right + read[0], asked + read[1], skipped), n, say: own, times: (was?.times || 0) + 1 }; bump('speaking', n + t.more.length); dayRec(); save(); try { localStorage.removeItem(KEY(t.id)); } catch { }
     const nx = nextAbout(), d = aboutsDone();
     render(title, `${fin({ stop: { kind: 'about', id: t.id }, right: 1, of: 1, title: was ? 'You said it once more' : 'Your answer is ready', text: `${n} sentences about ${esc(t.title_en.toLowerCase().replace(/^your /, 'your '))}. ${d < abouts().length ? `${d} of ${abouts().length} topics done.` : 'All twelve topics are done.'} Say it again tomorrow, without looking first.` })}
       <div class="ends"><a class="btn wide primary startbtn" href="#/today">Back to your path</a><a class="btn wide" href="#/about/interview">The interview</a>${nx ? `<a class="btn wide" href="#/about/${nx.id}">Next: ${esc(nx.title_en)}</a>` : ''}</div>`, LIST);

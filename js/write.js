@@ -5,7 +5,7 @@
 import { state, save, today, dayRec, bump, keepText, put, keepBest } from './store.js';
 import { C } from './content.js';
 import { stop } from './speech.js';
-import { $, esc, render, onLeave, wc, shuffle, toast, accentBar, SKIP, onSkip } from './ui.js';
+import { $, esc, render, onLeave, wc, shuffle, toast, accentBar, SKIP, onSkip, onBack, tally } from './ui.js';
 import { rowsHtml, wireRows } from './ladder.js';
 import { enMode } from './help.js';
 import { ding, hush } from './ding.js';
@@ -45,7 +45,7 @@ function screenList() {
 export function screenWrite(id) {
   const g = guides().find(x => x.id === id); if (!g) return screenList();
   const task = sizeOf(g), opt = { back: '#/write', tab: 'practice' }, en = enMode() !== 'none', KEY = 'draft-' + g.id, P = g.parts, all = 3 + g.q.length + 2 + P.length + 1;
-  let halt = null, right = 0, asked = 0, skipped = 0; onLeave(() => { hush(); if (halt) halt(); stop(); });
+  const T = tally(); let halt = null; onLeave(() => { hush(); if (halt) halt(); stop(); });
   const top = n => `<div class="zbar" role="progressbar" aria-label="Progress" aria-valuenow="${n}" aria-valuemax="${all}"><i style="width:${Math.round(n / all * 100)}%"></i></div>`;
   let mine = []; try { mine = JSON.parse(localStorage.getItem(KEY)) || []; } catch { } if (!Array.isArray(mine)) mine = [];
   const keep = () => { try { mine.some(x => x?.trim()) ? put(KEY, JSON.stringify(mine)) : localStorage.removeItem(KEY); } catch { } };
@@ -70,7 +70,7 @@ export function screenWrite(id) {
   // 2. Six phrases with their sound.
   const words = () => {
     render('Six phrases', `${top(1)}<section class="lead"><h2>Six phrases for this text</h2><p>Listen, and say each one out loud.</p></section>${rowsHtml(g.words)}<div class="navrow"><button class="primary grow" id="nx">Try them</button></div>`, opt);
-    halt = wireRows(g.words); $('#nx').onclick = () => { halt(); halt = null; stop(); quiz(0); };
+    halt = wireRows(g.words); const go = f => () => { halt(); halt = null; stop(); f(); }; $('#nx').onclick = go(() => quiz(0)); onBack(go(intro));
   };
   // 3. Two questions about the phrases, then the three of this text.
   const W = shuffle(g.words), Q = [...W.slice(0, 2).map(w => { const ch = shuffle([w, ...W.filter(x => x !== w).slice(0, 2)]); return { q: w[0], sub: 'What does it mean?', ch: ch.map(x => x[1]), a: ch.indexOf(w), why: '' }; }), ...g.q];
@@ -79,20 +79,21 @@ export function screenWrite(id) {
     const q = Q[k]; let pick = -1;
     const draw = () => {
       const done = pick >= 0;
-      render('Which one?', `${top(2 + k)}${q.sub ? `<p class="small muted">${q.sub}</p><h2 class="zq tapfr" lang="fr">${esc(q.q)}</h2>` : `<h2 class="zq">${esc(q.q)}</h2>`}<div class="choices">${q.ch.map((c, i) => `<button class="choice ${done ? (i === q.a ? 'right' : i === pick ? 'wrong' : '') : ''}" data-i="${i}" ${q.sub || q.en ? '' : 'lang="fr"'} ${done ? 'disabled' : ''}><span>${esc(c)}</span></button>`).join('')}</div>${done ? '' : SKIP}`, opt); onSkip(() => { asked++; skipped++; hush(); quiz(k + 1); });
-      if (!done) document.querySelectorAll('#view [data-i]').forEach(b => b.onclick = () => { pick = +b.dataset.i; asked++; if (pick === q.a) right++; draw(); ding(pick === q.a); bar(pick === q.a, pick === q.a ? 'Right' : 'Not quite', q.why, 'Next', () => quiz(k + 1)); });
+      render('Which one?', `${top(2 + k)}${q.sub ? `<p class="small muted">${q.sub}</p><h2 class="zq tapfr" lang="fr">${esc(q.q)}</h2>` : `<h2 class="zq">${esc(q.q)}</h2>`}<div class="choices">${q.ch.map((c, i) => `<button class="choice ${done ? (i === q.a ? 'right' : i === pick ? 'wrong' : '') : ''}" data-i="${i}" ${q.sub || q.en ? '' : 'lang="fr"'} ${done ? 'disabled' : ''}><span>${esc(c)}</span></button>`).join('')}</div>${done ? '' : SKIP}`, opt); onSkip(() => { T.pass(q); hush(); quiz(k + 1); }); if (!done) onBack(() => { hush(); if (k) quiz(k - 1); else words(); });
+      if (!done) document.querySelectorAll('#view [data-i]').forEach(b => b.onclick = () => { pick = +b.dataset.i; T.first(q, pick === q.a); draw(); ding(pick === q.a); bar(pick === q.a, pick === q.a ? 'Right' : 'Not quite', q.why, 'Next', () => quiz(k + 1)); });
     };
     draw();
   };
   // 4. The plan: tap the parts in the right order, then see them in the example.
+  let planned = false;      // the plan was made in this round, so the first part goes back to it
   const plan = () => {
-    const L = shuffle(P.map((_, i) => i)); let at = 0, miss = false;
+    const L = shuffle(P.map((_, i) => i)); let at = planned ? P.length : 0, miss = false;
     if (L.every((x, i) => x === i)) L.reverse();
     const draw = () => {
       render('The plan', `${top(2 + Q.length)}<section class="lead"><h2>${at < P.length ? (at ? 'What comes next?' : 'What comes first?') : 'This is your plan'}</h2></section>${at ? `<ol class="plan">${P.slice(0, at).map(p => `<li><b>${esc(p.l)}</b> <span class="small muted">${esc(p.do)}</span></li>`).join('')}</ol>` : ''}
         ${at < P.length ? `<div class="choices">${L.filter(i => i >= at).map(i => `<button class="choice" data-p="${i}"><span>${esc(P[i].l)}</span></button>`).join('')}</div>` : '<div class="navrow"><button class="primary grow" id="nx">Write my text</button></div>'}`, opt);
       document.querySelectorAll('#view [data-p]').forEach(b => b.onclick = () => { if (+b.dataset.p === at) { at++; if (P.length - at === 1) at = P.length; if (at === P.length) ding(!miss); draw(); } else { miss = true; b.classList.add('wrong'); b.disabled = true; } });
-      if ($('#nx')) $('#nx').onclick = () => { hush(); part(0); };
+      if ($('#nx')) $('#nx').onclick = () => { hush(); planned = true; part(0); }; onBack(() => { hush(); if (!at) return quiz(Q.length - 1); at = at === P.length ? at - 2 : at - 1; draw(); });
     };
     draw();
   };
@@ -110,7 +111,7 @@ export function screenWrite(id) {
     const ta = $('#txt'), upd = () => { mine[k] = ta.value; keep(); fillBar(sofar()); $('#cnt').textContent = `${sofar()} words so far, ${task.min} to ${task.max} in the end`; };
     ta.oninput = upd; upd();
     document.querySelectorAll('#view [data-s]').forEach(b => b.onclick = () => { const s = startOf(p.start[+b.dataset.s]), a = ta.selectionStart ?? ta.value.length, z = ta.selectionEnd ?? a, pre = ta.value.slice(0, a); const gap = pre && !/\s$/.test(pre) && !/^,/.test(s) ? ' ' : ''; ta.value = pre + gap + s + ta.value.slice(z); const at = a + gap.length + s.length; ta.focus(); ta.setSelectionRange(at, at); upd(); });
-    $('#bk').onclick = () => (k ? part(k - 1) : intro());
+    $('#bk').onclick = () => (k ? part(k - 1) : planned ? plan() : intro());
     $('#nx').onclick = () => { if (!ta.value.trim() && !ta.dataset.warned) { ta.dataset.warned = 1; toast('This part is still empty. Tap again to leave it out.'); return; } part(k + 1); };
   };
   // 6. The whole text: count, check, compare, save.
@@ -128,7 +129,7 @@ export function screenWrite(id) {
     $('#save').onclick = () => {
       const n = wc(ta.value); if (n < 10) { toast('Write a bit more first.'); return; }
       keepText({ task: g.task, prompt: g.id, text: ta.value, words: n, ...draftMark() });
-      state.zero[g.id] = { date: today(), ...(asked ? keepBest(state.zero[g.id], right, asked, skipped) : { right: state.zero[g.id]?.right || 0, of: state.zero[g.id]?.of || 0 }), words: n, n: (state.zero[g.id]?.n || 0) + 1 };
+      const { right, skipped, asked } = T.sum(); state.zero[g.id] = { date: today(), ...(asked ? keepBest(state.zero[g.id], right, asked, skipped) : { right: state.zero[g.id]?.right || 0, of: state.zero[g.id]?.of || 0 }), words: n, n: (state.zero[g.id]?.n || 0) + 1 };
       bump('writing'); dayRec(); if (save()) localStorage.removeItem(KEY); mine = []; end(ta.value, n);
     };
   };

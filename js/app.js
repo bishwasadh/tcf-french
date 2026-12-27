@@ -6,7 +6,7 @@ import { C, loadContent, TAGS } from './content.js';
 import { speak, stop, playLines, hasVoice, voiceStatus, VOICE_HELP, setMainAccent, setPace, setTeacher, hasTeachers, hasExamVoices } from './speech.js';
 import { nclc, nclcLabel, TARGET, MAX, estimateFromLevels } from './scoring.js';
 import { fsrs, generatorParameters, createEmptyCard, Rating } from '../vendor/ts-fsrs.js';
-import { $, esc, onLeave, runCleanup, toast, copy, render, fmtTime, niceDay, wc, fr, block, accentBar, SKIP, onSkip } from './ui.js';
+import { $, esc, onLeave, runCleanup, toast, copy, render, fmtTime, niceDay, wc, fr, block, accentBar, SKIP, onSkip, onBack } from './ui.js';
 import { initTap, playWord, wordExtras, wireExtras, recordingCredit, myWordList } from './tap.js';
 import * as V2 from './v2.js';
 import * as DR from './drills.js';
@@ -65,7 +65,7 @@ import { airHtml, airLine, airOn } from './onair.js';
 import { paperHtml } from './papers.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, TIPS, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.111.0';
+const VERSION = '5.112.0';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -462,8 +462,9 @@ function recordAnswer(item, ok, src = 'practice') {
 
 const HEAR = [['slow', 'Slow'], ['normal', 'Normal'], ['once', 'Once only']];
 // One listening or reading question in practice mode (explanations, replay, transcript).
-function practiceItem(item, { title, back, onNext, onPass, note = '' }) {
-  let picked = null, answered = false, cur = -1, playing = false;
+// was = what was done with this question before (picked), so that it opens with its answer when you come back to it. before = to the question before it.
+function practiceItem(item, { title, back, onNext, onPass, note = '', was = {}, before = null }) {
+  let picked = was.picked ?? null, answered = picked != null, cur = -1, playing = false;
   const isL = item.skill === 'listening';
   const mode = enMode(); const en = item.en || null;
   let showEn = mode === 'lots', showWhy = mode === 'lots';
@@ -509,7 +510,7 @@ function practiceItem(item, { title, back, onNext, onPass, note = '' }) {
       const ok = picked === item.a;
       const bar = document.createElement('div');
       bar.className = 'fbar ' + (ok ? 'good' : 'badf'); bar.setAttribute('role', 'status');
-      bar.innerHTML = `<div class="in"><div class="msg">${ok ? 'Correct' : `Not quite. The answer is ${'ABCD'[item.a]}.`}</div>${ok ? '' : '<div class="small fbit">Saved in your mistake notebook to practise again.</div>'}<div class="row">${showWhy ? '' : '<button id="why">Why?</button>'}<button class="primary" id="next">Next</button></div></div>`;
+      bar.innerHTML = `<div class="in"><div class="msg">${ok ? 'Correct' : `Not quite. The answer is ${'ABCD'[item.a]}.`}</div>${ok ? '' : '<div class="small fbit">Saved in your mistake notebook to practise again.</div>'}<div class="row">${showWhy ? '' : '<button id="why">Why?</button>'}${before ? '<button id="pv" aria-label="Back to the question before">Back</button>' : ''}<button class="primary" id="next">Next</button></div></div>`;
       document.body.appendChild(bar); document.body.classList.add('hasbar');
       const r = view.querySelector('.choice.right'); if (r && r.getBoundingClientRect().bottom > innerHeight - bar.offsetHeight - 100) r.scrollIntoView({ block: 'center' });      // the bar must not hide the right answer
     }
@@ -527,8 +528,9 @@ function practiceItem(item, { title, back, onNext, onPass, note = '' }) {
   const inPlace = fn => { const top = () => view.querySelector('.choices')?.getBoundingClientRect().top || 0, was = top(); fn(); const d = top() - was, right = view.querySelector('.choice.right'); window.scrollTo(0, (window.scrollY || 0) + d); const bar = $('.fbar'), r = right?.getBoundingClientRect(); if (bar && r && (r.bottom > innerHeight - bar.offsetHeight - 12 || r.top < 64)) right.scrollIntoView({ block: 'center' }); };
   const wire = () => {
     view.querySelectorAll('[data-ch]').forEach(b => b.onclick = () => { if (answered) return; picked = Number(b.dataset.ch); view.querySelectorAll('[data-ch]').forEach(x => x.classList.toggle('sel', x === b)); $('#check').disabled = false; });
-    const ck = $('#check'); if (ck) ck.onclick = () => { if (picked == null || answered) return; answered = true; turn++; stop(); ding(picked === item.a); playing = false; recordAnswer(item, picked === item.a); bump(item.skill); markBlocks(); save(); inPlace(draw); };
+    const ck = $('#check'); if (ck) ck.onclick = () => { if (picked == null || answered) return; answered = true; was.picked = picked; turn++; stop(); ding(picked === item.a); playing = false; recordAnswer(item, picked === item.a); bump(item.skill); markBlocks(); save(); inPlace(draw); };
     const nx = $('#next'); if (nx) nx.onclick = () => { stop(); onNext(); }; onSkip(() => { turn++; stop(); (onPass || onNext)(); });
+    const pv = before && (() => { turn++; stop(); before(); }); if (!answered) onBack(pv); else if (pv) $('#pv').onclick = pv;
     const wy = $('#why'); if (wy) wy.onclick = () => { showWhy = true; draw(); view.querySelector('.choice.right')?.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
     const et = $('#enT'); if (et) et.onclick = () => { showEn = !showEn; inPlace(draw); };
     if (!isL) return;
@@ -544,18 +546,25 @@ function practiceItem(item, { title, back, onNext, onPass, note = '' }) {
   draw();
 }
 
+// The questions of this visit: again() shows the one you are at, next() goes on (to one you came back from, or to a new one).
+function trail(fresh, show) {
+  const L = []; let at = -1;
+  const again = () => show(L[at].item, { was: L[at].was, before: at ? () => { at--; again(); } : null });
+  return () => { if (at + 1 >= L.length) { const item = fresh(); if (!item) return; L.push({ item, was: {} }); } at++; again(); };
+}
+
 // Every level is open. "My level" is the order that fits the learner; #/listening/B1 is one level.
 function screenPool(skill, lvl) {
   const all = skill === 'listening' ? C.listening : C.reading, L = ['A1', 'A2', 'B1', 'B2'].filter(v => all.some(x => x.lvl === v)); if (!L.includes(lvl)) lvl = '';
   const pool = lvl ? all.filter(x => x.lvl === lvl) : practicePool(all);
   const tabs = `<nav class="tabs2" aria-label="Level">${['', ...L].map(v => `<a class="${v === lvl ? 'on' : ''}" ${v === lvl ? 'aria-current="true"' : ''} href="#/${skill}${v ? '/' + v : ''}">${v || 'My level'}</a>`).join('')}</nav>`;
   const passed = new Set();      // passed with Skip: not again as long as this page is open and other questions are left
-  const go = () => {
-    const rest = pool.filter(x => !passed.has(x.id)), { item, recycled } = nextItem(rest.length ? rest : pool);
+  let recycled = false;
+  const go = trail(() => { const rest = pool.filter(x => !passed.has(x.id)), n = nextItem(rest.length ? rest : pool); recycled = n.recycled; return n.item; }, (item, way) => {
     const note = recycled ? `<div class="note">You've done every ${skill} question in this batch. These are repeats (wrong ones first) until the next content batch is added.</div>` : '';
     const c = dayRec().counts[skill] || 0;
-    practiceItem(item, { title: `${skill === 'listening' ? 'Listening' : 'Reading'}, ${c} today`, back: '#/practice', onNext: go, onPass: () => { passed.add(item.id); go(); }, note: tabs + note + (skill === 'listening' && !c && (!lvl || lvl === 'A1') ? firstRow() : '') });
-  };
+    practiceItem(item, { ...way, title: `${skill === 'listening' ? 'Listening' : 'Reading'}, ${c} today`, back: '#/practice', onNext: go, onPass: () => { passed.add(item.id); go(); }, note: tabs + note + (skill === 'listening' && !c && (!lvl || lvl === 'A1') ? firstRow() : '') });
+  });
   go();
 }
 
@@ -578,11 +587,10 @@ function screenFix(skill, type) {
   const list = Object.values(state.mistakes).filter(m => !m.fixed && C.byId[m.itemId] && (skill === 'all' || (m.skill === skill && m.type === type)))
     .sort((a, b) => (a.date < b.date ? -1 : 1)).map(m => C.byId[m.itemId]);
   let i = 0;
-  const go = () => {
-    if (i >= list.length) { render('Mistakes', `<div class="card center"><div class="big">✓</div><p>Group finished.</p></div><a class="btn primary wide" href="#/mistakes">Back to notebook</a>`, { back: '#/mistakes' }); return; }
-    const item = list[i++];
-    practiceItem(item, { title: `Mistake ${i} of ${list.length}`, back: '#/mistakes', onNext: go });
-  };
+  const go = trail(() => {
+    if (i >= list.length) { render('Mistakes', `<div class="card center"><div class="big">✓</div><p>Group finished.</p></div><a class="btn primary wide" href="#/mistakes">Back to notebook</a>`, { back: '#/mistakes' }); return null; }
+    return list[i++];
+  }, (item, way) => practiceItem(item, { ...way, title: `Mistake ${list.indexOf(item) + 1} of ${list.length}`, back: '#/mistakes', onNext: () => go() }));
   go();
 }
 

@@ -2,6 +2,12 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.112.0 (2026-12-27): a way back in the last practice pages
+- **Back is now also in** "Give your opinion", "Talk about yourself", the themes, the guided writing, the single listening and reading questions, and the mistake notebook. The mock test stays as it is, because there the exam's own rules count.
+- The first answer counts, so going back changes no result. In the exam questions, a question you come back to still shows your answer; one you skipped can be answered.
+- In the guided writing, Back on the first part goes to your plan when you came from there (before, it went to the very start).
+- Tests: `back_steps.mjs` walks through the four guided pages too, new `back_exam.mjs` for the exam questions.
+
 ## v5.111.0 (2026-12-27): a way back in the drills, too
 - **Every drill has Back now** (change the sentence, mixed grammar, le or la, verbs, numbers, hard sounds, linking words). The first answer counts, so going back changes no result (`tally()` in `js/ui.js`).
 - "Read the rule" under "Change the sentence" opens the lesson about the word that was used: y, en, lui and leur have their own lessons, and so has the past with être (before, always "It, him, her, them" and the past with avoir).
