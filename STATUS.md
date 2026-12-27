@@ -2,6 +2,13 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.999.0 (2026-12-27): own voices for opinions, long texts and mock test 5
+- About 1,800 new clips. "Give your opinion" (all 30 topics): one person says a whole talk, woman and man take turns by topic, and the other one is the examiner. Also the words before the long texts, mock test 5 (38 of its 39 recordings), the role-plays r25 to r28, and more of the words that failed before (the 960 words: woman 896, man 884).
+- The listening of the exam part is nearly complete. Only these still use the device voice: L1-032, M1-L-021, M5-L-007, the text of lesson m07, the talk of m09 and the long recording lh16.
+- Listening question L6-040 says something sensible now: people who *would like to* repair their appliances give up. Text, English and clip changed together.
+- Checked sound by sound by the computer; 22 clips were left out. Nobody has listened to all of them.
+- `exam_clips.py pack` no longer takes out a live clip because an older take of it was refused.
+
 ## v5.114.0 (2026-12-27): four more talks where you ask
 - **"Ask and get answers" has 28 talks now (24 before)**, on themes that people reported from the exam in December 2026: who looks after my dog (r25), a repaired phone instead of a new one (r26), less stress (r27), seeing the whales (r28). All B1, two with *vous* and two with *tu*. Written for this app; no exam question is copied. No French teacher has read them.
 - They are said by the device voice until own voices are recorded: 40 lines, already in `tools/voices/exam-lines.json`.
