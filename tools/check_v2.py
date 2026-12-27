@@ -129,7 +129,7 @@ if d:
         if not x['tip'] or not 4 <= len(x['words']) <= 6 or x['ex']['ev'] not in x['ex']['text'] or len(x['ex']['ch']) != 3 or len(x['find']) != 2 or len(x['clock']) != 3: problems.append(f'readsteps {x["id"]}: a part of the lesson is missing')
 d = load('opinion.json')
 if d:
-    count('give your opinion', d['topics'], 24); ids(d['topics'], 'opinion')
+    count('give your opinion', d['topics'], 30); ids(d['topics'], 'opinion')
     for x in d['topics']:
         if len(x['q']) != 2 or len(x['words']) != 4 or not x['about'] or [s['k'] for s in x['sides']] != ['yes', 'no']: problems.append(f'opinion {x["id"]}: question, words or sides are missing')
         for s in x['sides']:

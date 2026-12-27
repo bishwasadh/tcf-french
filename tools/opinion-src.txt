@@ -616,6 +616,156 @@ w un métier manuel | a trade, work with your hands
 ! Que diriez-vous à un jeune qui veut quitter l'école ? | What would you say to a young person who wants to leave school? | Je lui dirais de finir ses études secondaires, puis d'essayer un métier. | I would tell that person to finish high school, and then to try a trade.
 ! Qu'est-ce que réussir, pour vous ? | What does succeeding mean to you? | Pour moi, réussir, c'est aimer sa journée et dormir tranquille. | For me, succeeding means liking your day and sleeping peacefully.
 
+# op25 | Un nouveau téléphone chaque année | A new phone every year | buying new phones too often
+? Est-ce qu'on change trop souvent de téléphone ? | Do we change phones too often?
+w changer de téléphone | to change phones
+w réparer | to repair
+w jeter | to throw away
+w fonctionner | to work (for a machine)
+@ yes | Oui, on change trop souvent | Yes, we change too often
+= Je trouve qu'on change trop souvent de téléphone. | I find that we change phones too often.
+- un vieux téléphone fonctionne encore très bien. | an old phone still works very well. || Par exemple, j'ai le même téléphone depuis cinq ans. | For example, I have had the same phone for five years.
+- on peut souvent le réparer. | you can often repair it. || Par exemple, ma sœur a payé soixante dollars pour changer la batterie. | For example, my sister paid sixty dollars to change the battery.
+- ça fait beaucoup de déchets. | it makes a lot of waste. || Par exemple, il y a trois vieux téléphones dans mon tiroir. | For example, there are three old phones in my drawer.
+~ C'est vrai que les nouveaux modèles sont plus rapides, mais je n'en ai pas vraiment besoin. | It is true that the new models are faster, but I don't really need them.
+. Pour conclure, il vaut mieux garder son téléphone et le réparer. | To finish, it is better to keep your phone and repair it.
+! Mais si la réparation coûte aussi cher qu'un téléphone neuf ? | But what if the repair costs as much as a new phone? | Dans ce cas, j'achèterais un téléphone d'occasion. C'est moins cher et c'est mieux pour la planète. | In that case, I would buy a second-hand phone. It is cheaper and better for the planet.
+! Pourquoi les gens veulent-ils toujours le dernier modèle ? | Why do people always want the latest model? | À cause de la publicité, je crois. Et on veut parfois faire comme ses amis. | Because of advertising, I think. And sometimes people want to do the same as their friends.
+@ no | Non, c'est souvent utile | No, it is often useful
+= Selon moi, il est normal de changer de téléphone assez souvent. | In my view, it is normal to change phones fairly often.
+- on fait tout avec son téléphone. | you do everything with your phone. || Par exemple, je travaille, je paie et j'étudie avec mon téléphone. | For example, I work, pay and study with my phone.
+- un vieux téléphone est moins sûr. | an old phone is less safe. || Par exemple, l'application de ma banque ne marche plus sur mon ancien téléphone. | For example, my bank's app no longer works on my old phone.
+- on peut donner ou vendre l'ancien. | you can give away or sell the old one. || Par exemple, j'ai donné mon ancien téléphone à ma mère. | For example, I gave my old phone to my mother.
+~ C'est vrai que ça coûte cher, mais on peut payer un peu chaque mois. | It is true that it is expensive, but you can pay a little every month.
+. En conclusion, un bon téléphone est un outil important, et il doit bien marcher. | In conclusion, a good phone is an important tool, and it has to work well.
+! Et les déchets, vous y pensez ? | And do you think about the waste? | Oui, bien sûr. C'est pourquoi il faut rapporter les vieux appareils au magasin. | Yes, of course. That is why you should take old devices back to the store.
+! Pourriez-vous vivre une semaine sans téléphone ? | Could you live for a week without a phone? | Ce serait difficile pour le travail, mais en vacances, j'aimerais bien essayer. | It would be difficult for work, but on vacation I would like to try.
+
+# op26 | Des parents sévères | Strict parents | parents who are strict
+? Les parents devraient-ils être plus sévères avec leurs enfants ? | Should parents be stricter with their children?
+w sévère | strict
+w obéir | to obey
+w punir | to punish
+w faire confiance à | to trust
+@ yes | Oui, un peu plus | Yes, a little more
+= À mon avis, les parents devraient être un peu plus sévères. | In my opinion, parents should be a little stricter.
+- un enfant a besoin de règles claires. | a child needs clear rules. || Par exemple, chez nous, on finit ses devoirs avant de jouer. | For example, in our home, you finish your homework before you play.
+- il apprend à respecter les autres. | the child learns to respect others. || Par exemple, un enfant qui dit bonjour et merci a de bons rapports avec ses professeurs. | For example, a child who says hello and thank you gets on well with the teachers.
+- les règles le protègent. | the rules protect the child. || Par exemple, mes parents voulaient toujours savoir où j'étais le soir. | For example, my parents always wanted to know where I was in the evening.
+~ C'est vrai qu'un enfant doit aussi être libre, mais il ne peut pas tout décider. | It is true that a child must also be free, but a child can't decide everything.
+. Pour conclure, on peut être sévère et aimer beaucoup ses enfants. | To finish, you can be strict and love your children very much.
+! Faut-il punir un enfant qui n'obéit pas ? | Should you punish a child who doesn't obey? | Oui, mais calmement. On peut lui enlever sa tablette pendant une soirée, par exemple. | Yes, but calmly. You can take the tablet away for an evening, for example.
+! Est-ce que vos parents étaient sévères ? | Were your parents strict? | Oui, surtout pour l'école. À quinze ans, je n'aimais pas ça, mais aujourd'hui, je les remercie. | Yes, especially about school. At fifteen I didn't like it, but today I thank them.
+@ no | Non, il vaut mieux parler | No, it is better to talk
+= Selon moi, il vaut mieux parler avec un enfant que d'être sévère. | In my view, it is better to talk with a child than to be strict.
+- un enfant qui a peur ne dit pas la vérité. | a child who is afraid doesn't tell the truth. || Par exemple, mon cousin cachait toujours ses mauvaises notes. | For example, my cousin always hid his bad grades.
+- il comprend mieux quand on lui explique. | the child understands better when you explain. || Par exemple, je dis à ma fille pourquoi elle doit dormir tôt. | For example, I tell my daughter why she has to sleep early.
+- il apprend à décider tout seul. | the child learns to decide alone. || Par exemple, mon fils choisit lui-même quand il fait ses devoirs. | For example, my son chooses himself when he does his homework.
+~ Bien sûr, il faut quelques règles, mais trop de règles, ça ne marche pas. | Of course, a few rules are needed, but too many rules don't work.
+. En conclusion, il faut écouter ses enfants et leur faire confiance. | In conclusion, you should listen to your children and trust them.
+! Et si l'enfant ne veut rien écouter ? | And what if the child won't listen to anything? | Alors, j'attends qu'il soit calme, et nous en parlons plus tard, tous les deux. | Then I wait until the child is calm, and we talk about it later, the two of us.
+! Les parents étaient-ils plus sévères autrefois ? | Were parents stricter in the past? | Oui, je crois. Mon grand-père ne parlait presque jamais à table quand il était petit. | Yes, I think so. My grandfather hardly ever spoke at the table when he was little.
+
+# op27 | Les petits et les écrans | Little ones and screens | screens for very young children
+? Faut-il interdire les écrans aux enfants de moins de six ans ? | Should screens be banned for children under six?
+w un écran | a screen
+w interdire | to ban, to forbid
+w un dessin animé | a cartoon
+w calme | calm, quiet
+@ yes | Oui, il faut les interdire | Yes, they should be banned
+= Je pense qu'il faut interdire les écrans avant six ans. | I think screens should be banned before the age of six.
+- un petit enfant apprend avec ses mains. | a small child learns with the hands. || Par exemple, il découvre les formes et les couleurs avec des blocs de bois. | For example, a child discovers shapes and colours with wooden blocks.
+- il apprend à parler avec des personnes. | a child learns to talk with people. || Par exemple, ma nièce a appris beaucoup de mots avec sa grand-mère. | For example, my niece learned many words with her grandmother.
+- il dort mieux sans écran. | a child sleeps better without a screen. || Par exemple, le soir, nous lisons un livre, et mon fils s'endort vite. | For example, in the evening we read a book, and my son falls asleep quickly.
+~ C'est vrai que les parents sont fatigués le soir, mais on peut aussi écouter une histoire ensemble. | It is true that parents are tired in the evening, but you can also listen to a story together.
+. Pour conclure, les petits ont besoin de jouer, de bouger et de parler. | To finish, little ones need to play, to move and to talk.
+! Et pour parler avec les grands-parents à l'étranger ? | And to talk with grandparents abroad? | Ça, c'est différent. Un appel vidéo en famille est une bonne chose. | That is different. A video call with the family is a good thing.
+! Que font les parents quand ils préparent le repas ? | What do parents do while they make the meal? | L'enfant peut aider. Il peut laver les légumes ou mettre la table, par exemple. | The child can help. The child can wash the vegetables or set the table, for example.
+@ no | Non, un peu, c'est possible | No, a little is possible
+= À mon avis, il ne faut pas tout interdire, mais il faut choisir. | In my opinion, not everything should be banned, but you have to choose.
+- il y a de bons programmes pour les petits. | there are good programs for little ones. || Par exemple, ma fille a appris les chiffres en français avec un dessin animé. | For example, my daughter learned the numbers in French with a cartoon.
+- on peut regarder ensemble. | you can watch together. || Par exemple, nous regardons un petit film le dimanche, et nous en parlons après. | For example, we watch a short film on Sundays, and we talk about it afterwards.
+- les écrans sont partout. | screens are everywhere. || Par exemple, il y en a dans l'autobus, au restaurant et chez le médecin. | For example, there are some on the bus, at the restaurant and at the doctor's.
+~ Bien sûr, trop d'écrans, c'est mauvais, mais vingt minutes par jour, ce n'est pas grave. | Of course, too much screen time is bad, but twenty minutes a day is not serious.
+. En conclusion, il faut une limite claire, et un adulte à côté de l'enfant. | In conclusion, there should be a clear limit, and an adult next to the child.
+! Comment arrêter sans que l'enfant pleure ? | How do you stop without the child crying? | On le prévient avant. Je dis toujours : encore un dessin animé, et c'est fini. | You warn the child first. I always say: one more cartoon, and that's it.
+! Et les parents, montrent-ils le bon exemple ? | And do parents set a good example? | Pas toujours. Moi aussi, je regarde trop mon téléphone devant mes enfants. | Not always. I also look at my phone too much in front of my children.
+
+# op28 | Le stress | Stress | stress in our lives today
+? La vie est-elle plus stressante aujourd'hui qu'autrefois ? | Is life more stressful today than in the past?
+w stressant | stressful
+w autrefois | in the past
+w se détendre | to relax
+w être pressé | to be in a hurry
+@ yes | Oui, elle est plus stressante | Yes, it is more stressful
+= Je crois que la vie est plus stressante aujourd'hui. | I believe life is more stressful today.
+- tout va trop vite. | everything goes too fast. || Par exemple, on attend une réponse à chaque message en cinq minutes. | For example, people expect an answer to every message within five minutes.
+- la vie coûte de plus en plus cher. | life is getting more and more expensive. || Par exemple, mon loyer augmente chaque année, et mon salaire presque pas. | For example, my rent goes up every year, and my pay hardly does.
+- on n'a plus le temps de se détendre. | people no longer have time to relax. || Par exemple, ma voisine a deux emplois et elle dort six heures. | For example, my neighbour has two jobs and sleeps six hours.
+~ C'est vrai que les machines nous aident, mais elles ne nous donnent pas plus de temps libre. | It is true that machines help us, but they don't give us more free time.
+. Pour conclure, il faut apprendre à ralentir un peu chaque jour. | To finish, we have to learn to slow down a little every day.
+! Et vous, que faites-vous contre le stress ? | And what do you do against stress? | Je marche une demi-heure après le travail, sans téléphone. Ça me fait beaucoup de bien. | I walk for half an hour after work, without a phone. It does me a lot of good.
+! Est-ce que les employeurs peuvent aider ? | Can employers help? | Oui. Ils peuvent donner des horaires plus souples et ne pas écrire le soir. | Yes. They can give more flexible hours and not write in the evening.
+@ no | Non, elle était plus dure avant | No, it was harder before
+= Selon moi, la vie était plus difficile autrefois. | In my view, life was more difficult in the past.
+- on travaillait plus longtemps. | people worked longer. || Par exemple, mon grand-père travaillait six jours par semaine à la ferme. | For example, my grandfather worked six days a week on the farm.
+- on se soignait moins bien. | medical care was not as good. || Par exemple, une simple grippe pouvait être très grave. | For example, a simple flu could be very serious.
+- on a maintenant beaucoup d'aide à la maison. | we now have a lot of help at home. || Par exemple, ma grand-mère lavait tout à la main, et moi, j'ai une machine. | For example, my grandmother washed everything by hand, and I have a machine.
+~ C'est vrai qu'on est souvent pressé aujourd'hui, mais on peut choisir de faire moins de choses. | It is true that people are often in a hurry today, but you can choose to do fewer things.
+. En conclusion, je préfère vivre aujourd'hui, même avec un peu de stress. | In conclusion, I prefer to live today, even with a little stress.
+! Pourquoi parle-t-on si souvent du stress, alors ? | Then why do people talk about stress so often? | Parce qu'on ose enfin en parler. Autrefois, on ne disait rien. | Because people finally dare to talk about it. In the past, nobody said anything.
+! Un peu de stress, est-ce que ça peut être utile ? | Can a little stress be useful? | Oui, avant un examen, par exemple. Ça m'aide à bien me préparer. | Yes, before an exam, for example. It helps me to prepare well.
+
+# op29 | Les animaux en danger | Animals in danger | protecting wild animals
+? Est-ce que chacun de nous peut protéger les animaux en danger ? | Can each of us protect animals in danger?
+w protéger | to protect
+w un animal sauvage | a wild animal
+w disparaître | to disappear
+w la nature | nature
+@ yes | Oui, chacun peut aider | Yes, everyone can help
+= À mon avis, chacun peut faire quelque chose pour les animaux. | In my opinion, everyone can do something for animals.
+- on peut faire attention à ce qu'on achète. | you can be careful about what you buy. || Par exemple, je choisis du papier recyclé, parce que les animaux ont besoin des forêts. | For example, I choose recycled paper, because animals need the forests.
+- on peut garder la nature propre. | you can keep nature clean. || Par exemple, un oiseau peut mourir à cause d'un sac en plastique. | For example, a bird can die because of a plastic bag.
+- on peut aider une association. | you can help an organization. || Par exemple, mon amie compte les oiseaux dans un parc une fois par mois. | For example, my friend counts the birds in a park once a month.
+~ C'est vrai qu'une personne seule change peu de choses, mais nous sommes des millions. | It is true that one person alone changes little, but there are millions of us.
+. Pour conclure, de petits gestes peuvent sauver des animaux. | To finish, small actions can save animals.
+! Pourquoi est-ce important de protéger les abeilles, par exemple ? | Why is it important to protect bees, for example? | Parce que sans elles, nous aurions beaucoup moins de fruits et de légumes. | Because without them, we would have far fewer fruits and vegetables.
+! Quel animal aimeriez-vous protéger en premier ? | Which animal would you like to protect first? | Le caribou, parce qu'il vit au Canada et qu'il y en a de moins en moins. | The caribou, because it lives in Canada and there are fewer and fewer of them.
+@ no | Non, c'est surtout le travail de l'État | No, it is mostly the job of the government
+= Je pense que c'est surtout le travail des gouvernements. | I think it is mostly the job of governments.
+- il faut des lois pour protéger les forêts. | laws are needed to protect the forests. || Par exemple, dans un parc national, on ne peut pas couper les arbres. | For example, in a national park, you can't cut down the trees.
+- les grandes entreprises polluent plus que nous. | big companies pollute more than we do. || Par exemple, une usine peut salir toute une rivière en une journée. | For example, a factory can make a whole river dirty in one day.
+- les gens n'ont pas toujours le choix. | people don't always have a choice. || Par exemple, les produits écologiques sont souvent trop chers pour une famille. | For example, green products are often too expensive for a family.
+~ Bien sûr, chacun peut aider un peu, mais sans lois, ça ne suffit pas. | Of course, everyone can help a little, but without laws, it is not enough.
+. En conclusion, il faut des lois sévères et des pays qui travaillent ensemble. | In conclusion, we need strict laws and countries that work together.
+! Alors, vous ne faites rien pour la nature ? | So you do nothing for nature? | Si, je recycle et je prends l'autobus. Mais je sais que ça ne suffit pas. | Yes, I do: I recycle and take the bus. But I know that it is not enough.
+! Et les zoos, est-ce qu'ils sont utiles ? | And are zoos useful? | Parfois. Certains zoos soignent des animaux et les remettent ensuite dans la nature. | Sometimes. Some zoos care for animals and then put them back in nature.
+
+# op30 | La garderie ou la maison | Daycare or home | who looks after small children
+? Est-ce mieux pour un petit enfant d'aller à la garderie ? | Is it better for a small child to go to daycare?
+w la garderie | the daycare
+w garder un enfant | to look after a child
+w un congé | time off, leave
+w retourner au travail | to go back to work
+@ yes | Oui, la garderie est une bonne chose | Yes, daycare is a good thing
+= Selon moi, la garderie est une bonne chose pour un petit enfant. | In my view, daycare is a good thing for a small child.
+- il joue avec d'autres enfants. | the child plays with other children. || Par exemple, mon fils a appris à partager ses jouets à la garderie. | For example, my son learned to share his toys at daycare.
+- il apprend la langue du pays. | the child learns the language of the country. || Par exemple, la fille de mes voisins parlait français après six mois. | For example, my neighbours' daughter spoke French after six months.
+- les parents peuvent retourner au travail. | the parents can go back to work. || Par exemple, ma femme a pu finir sa formation d'infirmière. | For example, my wife was able to finish her nursing training.
+~ C'est vrai qu'il est souvent malade la première année, mais ça ne dure pas. | It is true that the child is often sick in the first year, but that doesn't last.
+. Pour conclure, c'est bon pour l'enfant et pour toute la famille. | To finish, it is good for the child and for the whole family.
+! Et si on ne trouve pas de place ? | And what if you can't find a place? | C'est un vrai problème. Il faut s'inscrire très tôt, et demander aussi aux garderies familiales. | That is a real problem. You have to sign up very early, and also ask home daycares.
+! À quel âge un enfant peut-il commencer ? | At what age can a child start? | Vers un an, je dirais. Et au début, seulement quelques heures par jour. | Around the age of one, I would say. And at first, only a few hours a day.
+@ no | Non, il est mieux à la maison | No, the child is better off at home
+= Je crois qu'un petit enfant est mieux à la maison. | I believe a small child is better off at home.
+- il a besoin de calme et de temps. | the child needs quiet and time. || Par exemple, à la maison, ma fille dort quand elle est fatiguée. | For example, at home, my daughter sleeps when she is tired.
+- la famille lui apprend sa langue et sa culture. | the family teaches the child its language and culture. || Par exemple, ma mère chante des chansons de notre pays à mon fils. | For example, my mother sings songs from our country to my son.
+- les premières années passent très vite. | the first years go by very quickly. || Par exemple, mon frère était au travail quand son fils a commencé à marcher. | For example, my brother was at work when his son started to walk.
+~ C'est vrai que beaucoup de parents doivent travailler, mais les grands-parents peuvent parfois aider. | It is true that many parents have to work, but grandparents can sometimes help.
+. En conclusion, je garderais mon enfant à la maison jusqu'à deux ou trois ans. | In conclusion, I would keep my child at home until the age of two or three.
+! Mais votre enfant ne va-t-il pas s'ennuyer sans amis ? | But won't your child be bored without friends? | Non, parce qu'on peut aller au parc et à la bibliothèque tous les jours. | No, because you can go to the park and the library every day.
+! Et qui doit rester à la maison, la mère ou le père ? | And who should stay at home, the mother or the father? | Les deux, chacun son tour. Au Canada, un père peut aussi prendre un congé. | Both, each in turn. In Canada, a father can also take leave.
+
 // Questions that fit every topic | English | how an answer can start | English
 # more
 Pouvez-vous me donner un autre exemple ? | Can you give me another example? | Oui, bien sûr. Dans ma famille, par exemple… | Yes, of course. In my family, for example…

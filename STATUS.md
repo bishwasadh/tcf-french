@@ -2,6 +2,11 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.107.0 (2026-12-27): six more topics for "Give your opinion"
+- **Speaking task 3 has 30 topics now (24 before)**, each with two sides, reasons, examples and questions of the examiner: a new phone every year, strict parents, screens before the age of six, stress, animals in danger, daycare or home. They are the themes from Duet's idea list that had no topic yet. No French teacher has read them; the device voice says them until they are recorded.
+- 14 words got a meaning when tapped, and four verb forms (remettent, soignent, veulent-ils, montrent-ils) a right sound line: the rule had read their silent "-ent" aloud (`ODD` in `tools/phon_rules.py`). All other words on "-ent" were looked at: right.
+- The last 16 of the new reading questions were read with all answers: nothing to correct.
+
 ## v5.106.0 (2026-12-26): own voices for the 960 words
 - About 1,700 new clips, woman and man, mostly the 960 words for NCLC 5: the woman says 842 of them and the man 856. The other words keep the device voice.
 - Unclear lines were made again: 18 more talks, stories, recordings and exam questions have own voices now (498 of the 500 listening questions, 23 of 24 talks, all 12 story chapters, 18 of 20 long recordings). Two listening questions went back to the device voice, because one word in each was wrong: L1-032 ("aux bornes" sounded like "aux bandes") and M1-L-021 ("Docteure" was spelled out).
