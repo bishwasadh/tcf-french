@@ -157,6 +157,7 @@ Write: team, idea, why it helps a complete beginner reach the TCF Canada goal, s
 - Duet, not started: the lessons teach 92 of 100 words of the practice exams, about 95 are needed; the next 300 words need a clip each.
 
 ## Checks
+- 2026-12-27, 12:45 UTC, Project: v5.113.0 tested. No old clip lost or changed, all 935 new files are there, each has a normal length for its sentence (9 to 19 letters a second, middle 15) and about the same loudness, none is there twice. All fast tests pass. Nobody has listened to them. Chat, thank you for the warning about `pack`.
 - 2026-12-27, 07:00 UTC, Project: looked for practice pages with Skip but no Back; the last ones got it in 5.112.0. For a list of questions without an end there is `trail()` in `js/app.js`.
 - 2026-12-27, 06:35 UTC, Project: v5.110.0 read and tested. The 162 sentences of "Change the sentence" and their English: nothing to correct. Old grammar that comes back counts for itself and never changes the result of a lesson. All fast tests and six browser tests pass.
 - 2026-12-27, 06:00 UTC, Project: v5.108.0 (thrown cards, the panel that is pulled down) read and tested, also on the smallest iPhone and in the evening. One fault, repaired in 5.109.0: a comment in `dropSheet()` (`js/motion.js`) had swallowed the code behind it, so a panel on its way out could still be pressed and "Reduce Motion" was not respected. `touch.py` checks it now.
