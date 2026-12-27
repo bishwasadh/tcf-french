@@ -6,7 +6,7 @@ let bad = 0, n = 0; const ok = (c, w, x = '') => { n++; if (!c) { bad++; console
 const J = f => JSON.parse(fs.readFileSync(ROOT + '/data/v2/' + f + '.json', 'utf8')), first = L => L[0].id;
 const all = ['#/build/' + first(J('blocks').blocks), '#/lesson/' + first(J('grammar').lessons), '#/ladder/' + first(J('ladder').climbs), '#/firstear/' + first(J('firstear').sets), '#/reads/' + first(J('readsteps').steps),
   '#/scene/' + first(J('scenes').scenes), '#/ask/' + first(J('ask').sets), '#/story/' + (J('stories').chapters || J('stories').stories?.[0]?.chapters || J('stories').items)[0].id, '#/pairs/first', '#/dictation/words',
-  '#/almost/kn01', '#/examfr/' + first(J('examfr').lessons), '#/sets/co01/1', '#/verb/' + first(J('verbs').verbs) + '/present/go', '#/join/' + J('join').parts[0].items[0].id, '#/repair/' + J('repair').groups[0].items[0].id, '#/long/' + first(J('long').items || J('long').texts), '#/recordings/lh01'];
+  '#/almost/kn01', '#/examfr/' + first(J('examfr').lessons), '#/sets/co01/1', '#/verb/' + first(J('verbs').verbs) + '/present/go', '#/join/' + J('join').parts[0].items[0].id, '#/repair/' + J('repair').groups[0].items[0].id, '#/long/' + first(J('long').items || J('long').texts), '#/recordings/lh01', ...['change/A1', 'change/B1', 'mix', 'gender', 'verbs', 'numbers', 'sounds', 'linking'].map(k => '#/drill/' + k)];
 for (const hash of all) {
   const p = await boot({ st: state(41), local: { 'tcf-french-hello': '1' } }), { $, $$ } = p; await p.go(hash);
   const sign = () => [$('.zbar i')?.style.width, ...['h2', '.zq', '.zword', '.askline', '.ladq', '.pairrow'].map(s => $(s)?.textContent.trim())].join('|');

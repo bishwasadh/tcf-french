@@ -2,6 +2,11 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.111.0 (2026-12-27): a way back in the drills, too
+- **Every drill has Back now** (change the sentence, mixed grammar, le or la, verbs, numbers, hard sounds, linking words). The first answer counts, so going back changes no result (`tally()` in `js/ui.js`).
+- "Read the rule" under "Change the sentence" opens the lesson about the word that was used: y, en, lui and leur have their own lessons, and so has the past with être (before, always "It, him, her, them" and the past with avoir).
+- Tests: `back_steps.mjs` walks through the drills, `change.mjs` checks that a second answer counts for nothing.
+
 ## v5.110.0 (2026-12-27): old grammar comes back, and sentences to change
 - **A finished grammar lesson comes back by itself.** Before, it returned only when all 96 were done. Now a grammar lesson starts with up to three quick questions from earlier ones, once a day: after 2, 7, 21 and then every 60 days, the ones that wait longest first. A wrong answer starts the gaps again and comes sooner in "Mixed grammar". The result of the new lesson and of the old one does not change; Skip leaves it waiting. Kept in `state.zero` under `gr-<lesson>`, so it syncs (`js/grammar.js`). The idea (spaced practice, short retrieval at the start of a lesson) is from GarethManning/education-agent-skills; no text was copied.
 - **New: "Change the sentence"** (`#/drill/change`), after the pattern drills of the FSI courses (idea: phunterlau/fsi, MIT). You see a sentence and say it another way, out loud: no, a question, we, yesterday, a small word for "le film", il faut que. Then you look, hear it, and say if you had it. 33 sentences, 129 changes, three levels, all open. In Drills, Grammar, the search, and the plan on Monday and Thursday. The device voice says them. No French teacher has read them.
