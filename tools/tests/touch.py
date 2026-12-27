@@ -56,6 +56,6 @@ with sync_playwright() as pw:
         p = phone(b, state(12, settings={'buzz': True} if on else {}), True); p.goto(U + '#/settings'); p.wait_for_selector('#buzz', state='attached'); ok(f'the switch in Settings says {"on" if on else "off"}', p.evaluate("document.querySelector('#buzz').value") == ('on' if on else 'off'))
         p.evaluate("location.hash='#/listening'"); time.sleep(.8)
         p.wait_for_selector('.choice'); ok('answers have a switch' if on else 'no switch when off', (p.locator('.choice .buzz').count() == p.locator('.choice').count()) if on else p.locator('.buzz').count() == 0)
-        p.evaluate("()=>{window.__c=0;document.querySelector('.choice').addEventListener('click',()=>__c++)}"); p.locator('.choice').first.tap(force=True); time.sleep(.3); ok('one tap is one press', p.evaluate('__c') == 1); ok('no errors', not p.errs); print(p.errs)
+        p.evaluate("()=>{window.__c=0;const c=document.querySelector('.choice');c.scrollIntoView({block:'center'});c.addEventListener('click',()=>__c++)}"); time.sleep(.3); p.locator('.choice').first.tap(force=True); time.sleep(.3); ok('one tap is one press', p.evaluate('__c') == 1); ok('no errors', not p.errs); print(p.errs)
     b.close()
 print('PASS' if not bad else 'FAIL ' + ', '.join(bad))
