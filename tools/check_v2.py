@@ -76,7 +76,7 @@ if d:
     if any(len(a) != 5 for a in A): problems.append('answers: five lines each')
 d = load('long.json')
 if d:
-    count('long texts', d['texts'], 24); ids(d['texts'], 'long')
+    count('long texts', d['texts'], 28); ids(d['texts'], 'long')
     for x in d['texts']:
         whole = '\n'.join(x['fr'])
         if len(x['fr']) != len(x['en']) or len(x['words']) != 6 or len(x['q']) != 3: problems.append(f'long {x["id"]}: paragraphs, words or questions are missing')

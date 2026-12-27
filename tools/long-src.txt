@@ -655,6 +655,158 @@ We have got into the habit of counting visitors. Let's count nights instead. A r
 - Attirer le plus de monde possible en été. | Attract as many people as possible in summer. | Opposite: fewer people, longer stays.
 > Elle consiste à donner envie de s'attarder
 
+# lr25 | B2 | article | Consumption | Réparer plutôt que jeter | Repair instead of throwing away
+w: une panne = a breakdown ; un bénévole = a volunteer ; une pièce = a part (of a machine) ; jeter = to throw away ; un outil = a tool ; valoir la peine = to be worth it
+Le deuxième samedi du mois, le sous-sol de l'église Sainte-Marthe ressemble à un atelier. Sur de longues tables, on trouve des grille-pain ouverts, des lampes sans ampoule et une machine à coudre de 1974. Personne ne vend rien. Des bénévoles réparent gratuitement ce que les gens du quartier leur apportent, à une seule condition : le propriétaire de l'objet doit rester à côté et participer.
+
+« Si je répare votre aspirateur pendant que vous buvez un café, vous reviendrez à la prochaine panne, explique Denis Hamel, électricien à la retraite. Si vous tenez le tournevis, vous n'aurez peut-être plus besoin de moi. » C'est pour lui le vrai but de ces rencontres. Les objets sauvés sont importants, mais les gens qui n'ont plus peur d'ouvrir une machine le sont encore plus.
+
+Tout ne se répare pas, pourtant. Sur dix appareils apportés, trois environ repartent dans le même état. Les bénévoles ont les outils et le temps ; ce qui leur manque, ce sont les pièces. Certains fabricants ne les vendent pas, d'autres collent leurs appareils au lieu de les visser, de sorte qu'on ne peut pas les ouvrir sans les casser. Denis note chaque échec dans un cahier, avec la marque et le modèle. Il envoie ensuite la liste à une association de consommateurs, qui la publie.
+
+Aïcha, venue pour une bouilloire, admet qu'elle en aurait trouvé une neuve à vingt-cinq dollars. « Ça ne valait sans doute pas la peine, si on compte les heures, dit-elle en riant. Mais j'ai compris comment elle fonctionne, et j'ai rencontré ma voisine du troisième. Ça, on ne le trouve pas en magasin. »
+---
+On the second Saturday of the month, the basement of Sainte-Marthe Church looks like a workshop. On long tables there are open toasters, lamps without a bulb and a sewing machine from 1974. Nobody is selling anything. Volunteers repair, free of charge, what the people of the neighbourhood bring them, on one condition only: the owner of the object has to stay beside them and take part.
+
+"If I repair your vacuum cleaner while you drink a coffee, you will come back at the next breakdown," explains Denis Hamel, a retired electrician. "If you hold the screwdriver, you may not need me any more." For him, that is the real goal of these meetings. The objects that are saved matter, but the people who are no longer afraid to open a machine matter even more.
+
+Not everything can be repaired, though. Out of ten devices that people bring, about three leave in the same state. The volunteers have the tools and the time; what they lack is the parts. Some manufacturers don't sell them, others glue their devices together instead of screwing them, so that they can't be opened without breaking them. Denis writes down each failure in a notebook, with the make and the model. Then he sends the list to a consumer association, which publishes it.
+
+Aïcha, who came for a kettle, admits that she could have found a new one for twenty-five dollars. "It was probably not worth it, if you count the hours," she says with a laugh. "But I understood how it works, and I met my neighbour from the third floor. You can't find that in a store."
+---
+? inference | Pourquoi le propriétaire de l'objet doit-il participer ? | Why does the owner of the object have to take part?
+= Pour apprendre à se débrouiller sans aide. | To learn to manage without help. | "Vous n'aurez peut-être plus besoin de moi": that is the real goal.
+- Parce que les bénévoles sont trop peu nombreux. | Because there are too few volunteers. | Not said: they have the time.
+- Pour payer une partie du travail. | To pay for part of the work. | Opposite: it is free.
+- Parce que certains outils sont dangereux. | Because some tools are dangerous. | Word trap: the tools are named, but no danger.
+> Si vous tenez le tournevis, vous n'aurez peut-être plus besoin de moi
+? detail | Qu'est-ce qui empêche le plus souvent une réparation ? | What most often prevents a repair?
+= Les pièces sont introuvables. | The parts can't be found. | "Ce qui leur manque, ce sont les pièces."
+- Les outils de l'atelier sont trop anciens. | The tools of the workshop are too old. | Wrong thing: the sewing machine is old; they have the tools.
+- Les bénévoles ne connaissent pas les appareils récents. | The volunteers don't know recent devices. | Not said.
+- Les gens repartent avant la fin. | People leave before the end. | Word trap: it is the devices that "repartent" in the same state.
+> ce qui leur manque, ce sont les pièces
+? inference | Que pense Aïcha de sa matinée ? | What does Aïcha think of her morning?
+= Elle y a gagné autre chose que de l'argent. | She gained something other than money. | It was not worth the hours, but she learned something and met her neighbour.
+- Elle regrette de ne pas avoir acheté une bouilloire neuve. | She is sorry that she did not buy a new kettle. | Too strong: she compares the price, but she is laughing and glad.
+- Elle a fait une très bonne affaire. | She got a very good deal. | Opposite: "Ça ne valait sans doute pas la peine", in hours.
+- Elle voudrait devenir bénévole à son tour. | She would like to become a volunteer herself. | Not said.
+> Mais j'ai compris comment elle fonctionne, et j'ai rencontré ma voisine du troisième
+
+# lr26 | B2 | témoignage | Work | Infirmière, deuxième début | Nurse, a second beginning
+w: un diplôme = a degree ; reconnaître = to recognize ; un stage = a work placement ; une équipe = a team ; la fierté = pride ; soigner = to treat, to care for
+À Katmandou, j'ai été infirmière pendant onze ans. À Sherbrooke, on m'a d'abord demandé de servir des repas. Je ne raconte pas cela pour me plaindre : le travail était honnête et mes collègues, charmants. Mais quand un patient toussait d'une certaine façon, je savais ce qu'il avait, et je n'avais pas le droit de le dire. C'était cela, le plus difficile.
+
+Faire reconnaître mon diplôme a pris deux ans et demi. Il a fallu réunir des documents, les faire traduire, attendre, puis suivre une formation de plusieurs mois et réussir un examen. On m'avait prévenue que la langue serait mon plus grand obstacle. En réalité, j'avais appris les mots de la médecine assez vite, parce qu'ils se ressemblent partout. Ce sont les petits mots qui m'ont fait souffrir. Un monsieur m'a dit un jour qu'il « filait un mauvais coton ». J'ai cherché du coton dans toute la chambre.
+
+Pendant mon stage, j'ai aussi découvert une autre manière de travailler. Chez nous, l'infirmière exécute ce que le médecin décide. Ici, on m'a demandé mon avis dès la première semaine, et mon silence a surpris tout le monde. On l'a pris pour de l'ignorance, alors que c'était de la politesse. Une collègue, Josée, l'a compris avant les autres. Elle m'a simplement dit : « Chez nous, se taire, c'est priver l'équipe de ce que tu sais. »
+
+Je travaille maintenant de nuit, au quatrième étage. Le mois dernier, une nouvelle est arrivée du Cameroun. Pendant la réunion, elle ne disait rien. Je me suis assise à côté d'elle, et je lui ai répété la phrase de Josée.
+---
+In Kathmandu, I was a nurse for eleven years. In Sherbrooke, I was first asked to serve meals. I am not telling this to complain: the work was honest and my colleagues were charming. But when a patient coughed in a certain way, I knew what was wrong, and I had no right to say so. That was the hardest part.
+
+Getting my degree recognized took two and a half years. I had to gather documents, have them translated, wait, then take a training course of several months and pass an exam. People had warned me that the language would be my biggest obstacle. In reality, I had learned the words of medicine fairly quickly, because they are similar everywhere. It was the little words that made me suffer. One day a gentleman told me that he "filait un mauvais coton" (he was in a bad way; word for word: he was spinning bad cotton). I looked for cotton all over the room.
+
+During my placement, I also discovered another way of working. Where I come from, the nurse carries out what the doctor decides. Here, I was asked for my opinion from the first week, and my silence surprised everybody. They took it for ignorance, while it was politeness. One colleague, Josée, understood this before the others. She simply told me: "Here, keeping quiet means depriving the team of what you know."
+
+I now work nights, on the fourth floor. Last month, a new nurse arrived from Cameroon. During the meeting, she said nothing. I sat down next to her, and I repeated Josée's sentence to her.
+---
+? detail | Qu'est-ce qui était le plus dur dans son premier emploi au Québec ? | What was the hardest thing about her first job in Quebec?
+= Devoir garder pour elle ce qu'elle savait. | Having to keep what she knew to herself. | She knew what the patient had, "et je n'avais pas le droit de le dire".
+- Travailler avec des collègues peu aimables. | Working with unfriendly colleagues. | Opposite: they were charming.
+- Servir des repas lourds toute la journée. | Serving heavy meals all day. | Word trap: she served meals, but calls the work honest.
+- Ne pas comprendre de quoi souffraient les patients. | Not understanding what the patients suffered from. | Opposite: she understood it by the cough.
+> je savais ce qu'il avait, et je n'avais pas le droit de le dire
+? inference | Pourquoi parle-t-elle du coton ? | Why does she talk about the cotton?
+= Pour montrer que les expressions courantes sont un piège. | To show that everyday expressions are a trap. | "Ce sont les petits mots qui m'ont fait souffrir": she took an idiom word for word.
+- Pour expliquer comment on soigne une blessure. | To explain how a wound is treated. | Word trap: cotton is used for wounds, but not here.
+- Parce que l'hôpital manquait de matériel. | Because the hospital was short of supplies. | Not said.
+- Parce que le vocabulaire médical était trop difficile. | Because the medical vocabulary was too hard. | Opposite: she learned it fairly quickly.
+> Ce sont les petits mots qui m'ont fait souffrir
+? inference | Que fait-elle pour la nouvelle infirmière ? | What does she do for the new nurse?
+= Elle l'encourage à donner son avis. | She encourages her to give her opinion. | Josée's sentence says that keeping quiet deprives the team.
+- Elle lui conseille de rester discrète au début. | She advises her to stay discreet at first. | Opposite of Josée's sentence.
+- Elle parle à sa place pendant la réunion. | She speaks for her during the meeting. | Wrong person: she speaks to her, not for her.
+- Elle lui traduit ce que disent les médecins. | She translates for her what the doctors say. | Not said.
+> je lui ai répété la phrase de Josée
+
+# lr27 | B2 | opinion | Society | Laissez-les s'ennuyer | Let them be bored
+w: s'ennuyer = to be bored ; un horaire = a schedule ; inventer = to invent ; une crainte = a fear ; remplir = to fill ; un vide = an empty space
+Lundi, natation. Mardi, piano. Mercredi, anglais. Jeudi, soccer. L'horaire de ma nièce, neuf ans, est plus chargé que le mien, et ses parents en sont fiers. Quand je leur ai demandé à quel moment elle ne faisait rien, ils ont cru que je plaisantais.
+
+Je ne veux pas faire le procès des activités. Beaucoup d'enfants en profitent, et certains y découvrent une passion. Je constate seulement que nous avons peur du vide. Dès qu'un enfant soupire « Je ne sais pas quoi faire », nous courons chercher une solution : un cours, une sortie ou, plus souvent, un écran. Nous traitons l'ennui comme une maladie.
+
+Or, l'ennui est un commencement. Un enfant qui n'a rien à faire tourne d'abord en rond, puis il se plaint, et c'est là que la plupart des adultes cèdent. S'ils attendaient dix minutes de plus, ils verraient une boîte devenir un bateau. Personne n'a jamais inventé d'histoire entre deux rendez-vous.
+
+On me répondra que ce discours est facile pour ceux qui ont du temps et un jardin. L'objection est sérieuse. Des parents qui rentrent à dix-neuf heures ne choisissent pas toujours, et une activité après l'école leur sert aussi de garderie. Je ne leur demande donc pas de tout annuler. Je propose une chose modeste, qui ne coûte rien : une demi-journée par semaine sans programme, sans écran et sans culpabilité.
+
+J'ai essayé avec ma nièce, un dimanche de pluie. Pendant une heure, elle m'a détesté. Ensuite, elle a construit un hôtel pour fourmis avec mes vieux dictionnaires. Le soir, elle a demandé si on pouvait « refaire rien » la semaine suivante.
+---
+Monday, swimming. Tuesday, piano. Wednesday, English. Thursday, soccer. The schedule of my niece, who is nine, is fuller than mine, and her parents are proud of it. When I asked them at what moment she did nothing, they thought that I was joking.
+
+I don't want to put activities on trial. Many children benefit from them, and some discover a passion there. I only notice that we are afraid of empty space. As soon as a child sighs "I don't know what to do", we run to find a solution: a class, an outing or, more often, a screen. We treat boredom like an illness.
+
+But boredom is a beginning. A child who has nothing to do first goes round in circles, then complains, and that is when most adults give in. If they waited ten more minutes, they would see a box turn into a boat. Nobody has ever invented a story between two appointments.
+
+People will answer that this is easy to say for those who have time and a garden. The objection is a serious one. Parents who get home at seven in the evening don't always have a choice, and an activity after school also serves them as daycare. So I am not asking them to cancel everything. I suggest something modest, which costs nothing: half a day a week without a program, without a screen and without guilt.
+
+I tried it with my niece, on a rainy Sunday. For an hour, she hated me. Then she built a hotel for ants with my old dictionaries. In the evening, she asked whether we could "do nothing again" the following week.
+---
+? gist | Quelle idée l'auteur défend-il ? | What idea does the author defend?
+= L'ennui aide les enfants à imaginer. | Boredom helps children to imagine. | "L'ennui est un commencement": a box becomes a boat.
+- Les activités après l'école sont inutiles. | After-school activities are useless. | Too strong: many children benefit from them.
+- Les parents d'aujourd'hui travaillent trop. | Today's parents work too much. | True for some, but not the idea of the text.
+- Les enfants devraient choisir leurs cours eux-mêmes. | Children should choose their classes themselves. | Not said.
+> Or, l'ennui est un commencement
+? detail | Comment l'auteur répond-il à la critique ? | How does the author answer the criticism?
+= Il l'accepte et propose un petit changement. | He accepts it and suggests a small change. | "L'objection est sérieuse", then "une chose modeste": half a day a week.
+- Il dit que tout le monde a assez de temps. | He says that everybody has enough time. | Opposite: some parents get home at seven.
+- Il demande aux parents d'arrêter toutes les activités. | He asks parents to stop all activities. | Opposite: he does not ask them to cancel everything.
+- Il pense que la garderie devrait être gratuite. | He thinks that daycare should be free. | Word trap: "garderie" and "ne coûte rien" are about other things.
+> L'objection est sérieuse
+? inference | Que montre la question de la nièce, le soir ? | What does the niece's question in the evening show?
+= Elle a finalement aimé cette journée. | In the end, she liked that day. | She wants to "refaire rien", although she hated it for an hour.
+- Elle n'a pas compris ce que voulait l'auteur. | She did not understand what the author wanted. | The words are funny, but she understood very well.
+- Elle préfère les jours où elle a un cours. | She prefers the days when she has a class. | Opposite: she asks for another day without anything.
+- Elle veut lire les vieux dictionnaires. | She wants to read the old dictionaries. | Word trap: she built with them.
+> elle a demandé si on pouvait « refaire rien » la semaine suivante
+
+# lr28 | B2 | article | City | Des arbres contre la chaleur | Trees against the heat
+w: la chaleur = heat ; l'ombre = shade ; une rue étroite = a narrow street ; planter = to plant ; un trottoir = a sidewalk ; entretenir = to maintain, to look after
+Au mois de juillet, une équipe d'étudiantes a parcouru la ville de Belvoir à vélo, un thermomètre fixé au guidon. Le résultat tient sur une carte. Entre le quartier des Érables, plein de grands arbres, et le secteur de l'ancienne gare, couvert d'asphalte, il y a jusqu'à sept degrés de différence, à la même heure et à trois kilomètres de distance.
+
+La carte raconte aussi autre chose. Les rues les plus chaudes sont celles où les loyers sont les plus bas, où l'on trouve le moins de climatiseurs et le plus de personnes âgées vivant seules. « On parle de la canicule comme si elle touchait tout le monde de la même façon, note Inès Caron, qui a dirigé le projet. C'est faux. Elle choisit les adresses. »
+
+La mairie a réagi vite : elle a promis deux mille arbres en trois ans. L'annonce a été applaudie, mais les spécialistes sont prudents. Un jeune arbre donne très peu d'ombre avant une quinzaine d'années, et beaucoup meurent avant, faute d'eau. « Planter fait une belle photo, résume un jardinier municipal. Arroser, personne ne vient le photographier. » Il aurait préféré mille arbres et une équipe pour les entretenir.
+
+En attendant l'ombre, les habitants de la rue de la Gare ont pris les devants. Ils ont demandé, et obtenu, qu'on enlève une partie de l'asphalte devant chez eux pour y mettre des plantes grimpantes, qui poussent en deux étés. Chaque famille arrose son bout de trottoir. Les étudiantes repasseront l'an prochain avec leurs thermomètres. Elles n'attendent pas de miracle, mais elles seraient déjà contentes si la rue avait un degré de moins.
+---
+In July, a team of students rode through the city of Belvoir by bike, with a thermometer fixed to the handlebars. The result fits on one map. Between the Érables neighbourhood, full of tall trees, and the area of the old station, covered with asphalt, there is a difference of up to seven degrees, at the same time of day and three kilometres apart.
+
+The map also tells something else. The hottest streets are those where rents are lowest, where there are the fewest air conditioners and the most elderly people living alone. "People talk about heat waves as if they affected everyone in the same way," notes Inès Caron, who led the project. "That is wrong. The heat chooses its addresses."
+
+The city hall reacted quickly: it promised two thousand trees in three years. The announcement was applauded, but the specialists are cautious. A young tree gives very little shade for the first fifteen years or so, and many die before that, for lack of water. "Planting makes a nice photo," a city gardener sums up. "Nobody comes to photograph watering." He would have preferred a thousand trees and a team to look after them.
+
+While they wait for shade, the people of Rue de la Gare have taken the lead. They asked for part of the asphalt in front of their homes to be removed, and got it, to put in climbing plants, which grow in two summers. Each family waters its piece of sidewalk. The students will come by again next year with their thermometers. They don't expect a miracle, but they would already be happy if the street were one degree cooler.
+---
+? inference | Que veut dire Inès Caron par « Elle choisit les adresses » ? | What does Inès Caron mean by "The heat chooses its addresses"?
+= Les quartiers pauvres souffrent davantage. | Poor neighbourhoods suffer more. | The hottest streets have the lowest rents and the fewest air conditioners.
+- La canicule change de quartier chaque été. | The heat wave moves to another neighbourhood each summer. | Word trap: "choisit" is a picture; nothing moves.
+- Les étudiantes ont mal choisi leurs rues. | The students chose their streets badly. | Wrong person: it is the heat that "chooses".
+- Les gens riches quittent la ville en juillet. | Rich people leave the city in July. | Not said.
+> Les rues les plus chaudes sont celles où les loyers sont les plus bas
+? detail | Que reproche le jardinier au plan de la mairie ? | What does the gardener criticize about the city's plan?
+= On a oublié les soins après la plantation. | The care after planting was forgotten. | He would have liked fewer trees and a team to look after them.
+- Deux mille arbres, ce n'est pas assez. | Two thousand trees are not enough. | Opposite: he would have preferred a thousand.
+- Les photos coûtent trop cher à la ville. | The photos cost the city too much. | Word trap: the photo is a picture for easy success.
+- Les arbres seront plantés au mauvais endroit. | The trees will be planted in the wrong place. | Not said.
+> Il aurait préféré mille arbres et une équipe pour les entretenir
+? detail | Pourquoi les habitants ont-ils choisi des plantes grimpantes ? | Why did the residents choose climbing plants?
+= Elles donnent un résultat bien plus rapide. | They give a much faster result. | Two summers, while a tree needs about fifteen years.
+- Elles n'ont pas besoin d'eau. | They don't need water. | Opposite: each family waters its piece.
+- La mairie les a offertes à chaque famille. | The city gave them to each family. | Not said: they got the asphalt removed.
+- Elles poussent directement sur l'asphalte. | They grow directly on the asphalt. | Opposite: part of the asphalt was taken away.
+> des plantes grimpantes, qui poussent en deux étés
+
 # lr17 | C1 | essai | Society | Ce que savait la caissière | What the cashier knew
 w: une caisse = a checkout ; de guerre lasse = tired of resisting ; usant = wearing, tiring ; à la moindre erreur = at the slightest mistake ; veiller sur = to look after ; une objection = an objection
 Il est des disparitions qui ne font pas de bruit. Dans le supermarché où je fais mes courses depuis vingt ans, les caisses automatiques ont d'abord été présentées comme un service de plus, destiné aux gens pressés. Puis on a réduit le nombre de caisses ordinaires, la file s'y est allongée, et les clients, de guerre lasse, se sont tournés vers les machines. Le magasin peut désormais affirmer, chiffres à l'appui, que le public les préfère. Rarement un choix aura été aussi bien orienté.
