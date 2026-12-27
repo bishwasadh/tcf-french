@@ -1,9 +1,9 @@
-# Turns the raw exam clips of finished runs into the app's clips, on branch exam-voices-clips. Nothing goes live by itself.
+# Turns the raw exam clips of finished runs into the app's clips, on branch exam-voices-clips (or exam-voices-2-clips). Nothing goes live by itself.
 # Runs only when tools/voices/exam-collect.txt changes on the exam-voices branch: one run number of "exam voices" per line, oldest first.
 name: exam collect
 on:
   push:
-    branches: [exam-voices]
+    branches: [exam-voices, exam-voices-2]  # two lists at the same time: one branch for each
     paths: [tools/voices/exam-collect.txt]
 permissions:
   contents: write
@@ -31,4 +31,4 @@ jobs:
             for f in "$RUNNER_TEMP/$run"/exam-report-*.json; do cp "$f" "tools/voices/exam-last/$run-$(basename "$f")"; done
           done
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -B exam-voices-clips; git add -A data/voice/exam data/v2/exam-voices.json tools/voices/exam-last; git commit -qm "Exam clips from runs $(tr '\n' ' ' < tools/voices/exam-collect.txt)"; git push -f origin exam-voices-clips
+          git checkout -B ${{ github.ref_name }}-clips; git add -A data/voice/exam data/v2/exam-voices.json tools/voices/exam-last; git commit -qm "Exam clips from runs $(tr '\n' ' ' < tools/voices/exam-collect.txt)"; git push -f origin ${{ github.ref_name }}-clips
