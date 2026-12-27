@@ -43,6 +43,7 @@ with sync_playwright() as pw:
     p.evaluate("location.hash='#/story/'+'%s'" % json.load(open(ROOT + '/data/v2/stories.json'))['chapters'][0]['id']); time.sleep(.8)
     p.evaluate("()=>{const d=document.createElement('p');d.className='tapfr';d.lang='fr';d.id='T';d.textContent='bonjour maison';document.querySelector('#view').prepend(d);scrollTo(0,0)}")
     def panel(): p.tap('#T', position={'x': 20, 'y': 12}); p.wait_for_selector('.sheet'); time.sleep(.6); r = p.locator('.sheet').bounding_box(); return r['x'] + 60, r['y'] + 30, r
+    panel(); ok('while it goes away it is no panel any more, and cannot be pressed', p.evaluate("()=>{document.querySelector('.sheet [data-x]').click();const b=document.querySelector('.sheetbye');return !document.querySelector('.sheet')&&(!b||b.inert&&!b.querySelector('[id]'))}")); time.sleep(.5)
     x, y, r = panel(); p.screenshot(path=S + 'touch-panel.png'); q = drag(p, x, y, 0, 50, hold=.2, look="()=>document.querySelector('.sheet').getBoundingClientRect().y"); time.sleep(.5)
     ok('the panel follows the finger', abs(q - r['y'] - 40) < 4); ok('a short pull goes back', p.locator('.sheet').count() == 1 and abs(p.locator('.sheet').bounding_box()['y'] - r['y']) < 1)
     q = drag(p, x, y, 0, -150, hold=.2, look="()=>document.querySelector('.sheet').getBoundingClientRect().y"); time.sleep(.5); ok('upwards it gives way only a little', 0 < r['y'] - q < 75 and p.locator('.sheet').count() == 1)

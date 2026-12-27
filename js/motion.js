@@ -228,7 +228,8 @@ document.addEventListener('click', e => {
 }, true);
 // A panel from below goes back down before it is gone.
 export function dropSheet(el) {
-  if (!el) return; const y = +el.dataset.y || 0, v = +el.dataset.v || 0, to = y ? el.offsetHeight + 120 : 48; el.style.transform = '';      // y, v: pulled down by a finger, how far and how fast if (!el.animate || calm()) return el.remove(); el.className = 'fx sheetbye'; el.inert = true; el.querySelectorAll('[id]').forEach(x => x.removeAttribute('id'));
+  if (!el) return; const y = +el.dataset.y || 0, v = +el.dataset.v || 0, to = y ? el.offsetHeight + 120 : 48; el.style.transform = '';      // y, v: pulled down by a finger, how far and how fast
+  if (!el.animate || calm()) return el.remove(); el.className = 'fx sheetbye'; el.inert = true; el.querySelectorAll('[id]').forEach(x => x.removeAttribute('id'));
   el.animate([{ transform: `translate(-50%,${y}px)`, opacity: 1 }, { transform: `translate(-50%,${to}px)`, opacity: y ? 1 : 0 }], { duration: y ? Math.max(130, Math.min(260, (to - y) / Math.max(1, v) * 1000)) : 180, easing: y ? 'cubic-bezier(.3,.5,.6,1)' : OUT, fill: 'forwards' }).onfinish = () => el.remove(); setTimeout(() => el.remove(), 400);
 }
 // Lines that appear after a tap rise a little, one after another.

@@ -2,6 +2,11 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.109.0 (2026-12-27): four more long reading texts
+- **"Long texts" has 28 texts now (24 before):** four new ones at level B2, each with six words, three questions and a reason for every answer: repairing instead of throwing away, a nurse from Kathmandu who starts again in Sherbrooke, children who may be bored, trees against the heat (`tools/long-src.txt`, `lr25` to `lr28`). People and places in them are invented. No French teacher has read them.
+- 43 words of these texts got a meaning when tapped.
+- Repaired: the panel with a word's meaning could still be pressed while it was going away, and it moved also with "Reduce Motion" (since 5.108.0).
+
 ## v5.108.0 (2026-12-27): things you can hold with your finger
 The owner chose open-source skills for "feel like a real app". Read and used here: mobile-native, apple-design and review-animations (emilkowalski/skills, MIT), better-ui (jakubkrehel/skills, MIT), haptics (howdoiusekeyboard/haptics, MIT). They are guides for us; no code of theirs is in the app. Most of what they ask for was there already.
 - **An open word card can be thrown:** to the right is Good, to the left is Again. It stays under the finger, a quick flick is enough, a short pull falls back, and it flies on as fast as the finger was. The four buttons do the same as before (`js/touch.js`, `throwCard` in `js/motion.js`).
