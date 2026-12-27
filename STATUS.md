@@ -2,6 +2,12 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.113.0 (2026-12-27): own voices for the example sentences
+- **935 of the 952 example sentences** of the 960 words have an own voice now, the woman and the man take turns. With the few that were there before, 943 of 960 examples have one. They are heard in the word sets and on the word cards.
+- Left out: 7 that failed the check while recording, and 10 in which a small word was swallowed or could be heard as another one ("Un café ?", "Vide la poubelle"). These use the device voice; the 10 takes are in `exam-refuse.txt`.
+- Each sentence was compared with its text by a speech recogniser, and sound by sound, while it was recorded; differences were read again by script. Nobody has listened to all of them.
+- Only clips were added; no text, id or saved key changed.
+
 ## v5.112.0 (2026-12-27): a way back in the last practice pages
 - **Back is now also in** "Give your opinion", "Talk about yourself", the themes, the guided writing, the single listening and reading questions, and the mistake notebook. The mock test stays as it is, because there the exam's own rules count.
 - The first answer counts, so going back changes no result. In the exam questions, a question you come back to still shows your answer; one you skipped can be answered.
