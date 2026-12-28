@@ -2,7 +2,7 @@
 // New content batches are added by dropping new files into data/ and listing them in the manifest.
 import { fill } from './verbforms.js';
 import { setPhotos } from './photos.js';
-import { setClips, setVoiceSets, setHuman, setExamVoices } from './speech.js';
+import { setClips, setVoiceSets, setHuman, setReal, setExamVoices } from './speech.js';
 export const C = { words: [], packs: [], listening: [], reading: [], mocks: [], placement: null, speaking: null, writing: null, byId: {}, v2: {} };
 
 async function get(path) {
@@ -76,7 +76,7 @@ async function loadV2(list) {
   for (const x of C.v2['writing-examples']?.topics || []) C.writing.tasks.find(t => t.id === x.id.split('-')[0])?.prompts.push(x);   // more topics (tools/writing-src.txt)
   const g = C.v2.glossary?.entries || {};
   C.gloss = g;
-  setClips(C.v2.clips?.files); setVoiceSets(C.v2.voices); setHuman(C.v2.human); setExamVoices(C.v2['exam-voices']);
+  setClips(C.v2.clips?.files); setVoiceSets(C.v2.voices); setHuman(C.v2.human); setReal(C.v2.lingualibre?.audio); setExamVoices(C.v2['exam-voices']);
   for (const w of C.words) {
     const head = w.fr.split('—')[0].trim().toLowerCase();
     if (!head.includes(' ') && !g[head]) g[head] = { lemma: head, en: w.en.split('—')[0].trim() };

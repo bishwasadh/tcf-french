@@ -2,6 +2,10 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.999.0 (2026-12-28): A real person for hard words
+- **33 more words with a recording of a real person** (Lingua Libre, speaker DenisdeShawi, CC BY-SA 4.0), among them "quétaine", "tanné", "niaiser", "écœurant", "eux autres". Word cards have the button for it.
+- Where a word has no clip of our own voices, that recording is heard now instead of the voice of the device (`realUrl()` in `js/speech.js`). It is played from Wikimedia Commons; without internet, or when it does not load, the device says the word as before. Nobody has listened to these 33 for the app yet.
+
 ## v5.153.0 (2026-12-28): 100 more own voices
 - **About 100 words and sentences that had failed before** are said by our own voices now, among them grammar sentences and some of the Québec words that were left (computer voices, checked by computer, nobody has listened). About 170 texts still have no clip at all, mostly single words that never came out clearly; there the device says them.
 
