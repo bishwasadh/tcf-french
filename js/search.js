@@ -1,6 +1,7 @@
 // The search button: finds pages, lessons and words from one box, and the dictionary (French, English, Nepali).
 // #/search = everything, #/dictionary = words only, #/word/<french> = one word. Works offline.
 // The word list (data/v2/dict.json, made by tools/build_dict.py) is loaded the first time it is needed, so the app still opens fast.
+import { loopBtn } from './loop.js';
 import { pageThumb, stopThumb, wordArt, wordThumb, wordPicture } from './art.js';
 import { stopPic } from './social.js';
 import { state, save, keepWord } from './store.js';
@@ -9,6 +10,7 @@ import { speak, stop } from './speech.js';
 import { $, esc, render, toast, onLeave } from './ui.js';
 import { lookup, sayText, recording, playRecording } from './tap.js';
 import { pronHtml, nosed, speedHtml, wordByWord, wireWords } from './say.js';
+import { piecesHtml } from './pieces.js';
 import { zeroLessons } from './path.js';
 import { middleLessons } from './middle.js';
 
@@ -279,7 +281,7 @@ export async function screenWord(fr) {
   render('Dictionary', `<section class="learncard wordcard">${pic ? `<div class="wpic low">${pic}</div>` : ''}<div class="zword" lang="fr">${esc(w.fr)}</div>${pron}
       ${W.map(x => `<div class="mean"><span class="lang">English</span><div class="zen">${esc(x.en)}</div><span class="lang">Nepali</span><div class="zen" ${x.ne ? 'lang="ne"' : ''}>${x.ne ? esc(x.ne) : '<span class="muted small">Not in the list yet</span>'}</div></div>`).join('')}
       <p class="small muted">${[type && type, w.qc && 'used in Quebec'].filter(Boolean).map(esc).join(', ')}</p>
-      <div class="row hearrow"><button class="primary" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button>${rec ? '<button id="real">🎙 Real person</button>' : ''}</div>${speedHtml()}</section>
+      ${piecesHtml(w.fr)}<div class="row hearrow"><button class="primary" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button>${loopBtn()}${rec ? '<button id="real">🎙 Real person</button>' : ''}</div>${speedHtml()}</section>
     <button class="wide primary startbtn" id="sv" ${has() ? 'disabled' : ''}>${has() ? '✓ In your word cards' : 'Add to my word cards'}</button>
     ${quebec ? `<div class="note" style="margin-top:14px">🍁 ${esc(quebec.note)}</div>` : ''}
     ${S.length ? `<section class="group" style="margin-top:26px"><h3>In a sentence</h3><ul class="rows list">${S.map(s => `<li class="srow"><button class="ghost" data-hear="${esc(s.fr)}" aria-label="Listen">🔊</button><span><span lang="fr" class="tapfr">${esc(s.fr)}</span><span class="muted">${esc(s.en)}</span></span></li>`).join('')}</ul></section>` : ''}

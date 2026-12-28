@@ -1,4 +1,5 @@
 // Everyday scenes in Canada. Listen with the English → two quick questions → play your part (speaking is optional).
+import { loopBtn } from './loop.js';
 import { finishHtml } from './road.js';
 import { ding } from './ding.js';
 import { state, save, today, dayRec, bump, keepBest } from './store.js';
@@ -51,7 +52,7 @@ export function screenScene(id) {
     const l = s.lines[k]; if (!l) return done(true);
     const mine = l.who === 'S';
     render(s.title, `${live ? `<div class="wpic low real">${stopPicture({ kind: 'scene', id: s.id })}${liveHtml(s.id, { focus: mine ? 0 : 1 })}</div><div class="zword said ${mine ? 'mine' : ''}" lang="fr">${esc(l.fr)}</div>` : host(`<div class="zword" lang="fr">${esc(l.fr)}</div>`, { who: mine ? 'p1' : examiner(), tint: mine ? 'teal' : 'sun', long: l.fr.length > 38, mine })}<section class="learncard"><p class="muted">${mine ? 'Your turn. Say this line, or just listen.' : 'They say this to you.'}</p><div class="zen">${esc(l.en)}</div>${pronHtml(l.fr, l.pron)}
-      <div class="row hearrow"><button class="${mine ? '' : 'primary'}" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button></div>${speedHtml()}${mine ? '<div id="sp"></div>' : ''}${wordByWord(l.fr)}</section>
+      <div class="row hearrow"><button class="${mine ? '' : 'primary'}" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button>${loopBtn()}</div>${speedHtml()}${mine ? '<div id="sp"></div>' : ''}${wordByWord(l.fr)}</section>
       <div class="navrow"><button id="sk">Finish here</button><button class="primary grow" id="nx">Next line</button></div>`, opt);
     $('#hear').onclick = () => say(l, rate()); $('#slow').onclick = () => say(l, .6); wireWords(view());
     if (mine) off = speakPanel($('#sp'), l); else say(l, rate());

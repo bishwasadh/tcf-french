@@ -40,7 +40,7 @@
   "ladder": "data/v2/ladder.json", "firstear": "data/v2/firstear.json", "examfr": "data/v2/examfr.json", "almost": "data/v2/almost.json", "repair": "data/v2/repair.json", "join": "data/v2/join.json", "change": "data/v2/change.json", "readsteps": "data/v2/readsteps.json",
   "themes": "data/v2/themes.json",
   "stories": "data/v2/stories.json",
-  "guesses": "data/v2/guesses.json",
+  "guesses": "data/v2/guesses.json", "pieces": "data/v2/pieces.json",
   "grammar": "data/v2/grammar.json",
   "verbs": "data/v2/verbs.json",
   "gender": "data/v2/gender.json",

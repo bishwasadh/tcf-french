@@ -174,6 +174,10 @@ body.focus main>.learncard+.navrow,body.focus main>.learncard+.startbtn:not(#pla
 /* The buttons for sound: three in a row between two thin lines */
 .hearrow{position:relative;isolation:isolate;display:flex;flex-wrap:nowrap;gap:0;margin:16px calc(var(--pad)*-1) 0;border:solid var(--line);border-width:1px 0} .hearrow button{flex:1;min-width:0;min-height:80px;padding:10px 4px;flex-direction:column;gap:6px;border-radius:0;background:none!important;color:var(--text);font-size:.92rem;font-weight:600;line-height:1.15} .hearrow button .i{width:28px;height:28px} .hearrow .primary{color:var(--brand)} .hearrow .primary .i{width:32px;height:32px}
 .hearrow button:active:not(:disabled){transform:scale(.9)}
+/* Keep saying it: while it is on, the line under it is the time to repeat */
+#loop{position:relative} #loop[aria-pressed=true]{color:var(--brand)} #loop.gap::after{content:"";position:absolute;left:14%;right:14%;bottom:4px;height:4px;border-radius:2px;background:var(--brand);transform-origin:left;animation:looptime var(--ms) linear both} @keyframes looptime{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+/* The small pieces of a word */
+.pieces{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:10px 0 0;line-height:1.4} .pieces b{font-weight:600;color:var(--c-grammar)} .center .pieces{justify-content:center} .mword .pieces{margin:-4px 14px 12px 54px}
 .center .hearrow,.learncard.center .pron{justify-content:center}
 /* A question by ear is a voice message */
 .vmsg{display:flex;align-items:flex-end;gap:8px;margin:8px 0 4px;border:0} .vmsg .thumb{width:36px;height:36px} .vmsg .thumb,.vmsg .thumb .art{border-radius:50%} .vmsg .bubble{position:relative;display:flex;align-items:center;gap:4px;padding:8px;border-radius:26px 26px 26px 6px;background:var(--chip);overflow:hidden}
