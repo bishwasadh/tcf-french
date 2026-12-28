@@ -10,7 +10,8 @@ import { speedHtml } from './say.js';
 import { stopPic, mark, fin } from './social.js';
 import { stopPicture, talkFace } from './art.js';
 import { dress } from './host.js';
-import { hasLive, liveHtml, faceOf, speaks } from './people.js';
+import { hasLive } from './photos.js';
+import { liveHtml, faceOf, speaks } from './people.js';
 import { hear, waysIn, WAYS, manner, saysTu, saysVous } from './asked.js';
 const talks = () => C.v2.talks?.talks || [];
 const SORRY = 10, MORE = 11;                             // places in t.lines (see tools/build_talks.py)

@@ -15,7 +15,7 @@ async function answer(p, x, q, wrong = false) {
 let p = await boot({ st: state(41) }); const { $, $$ } = p;
 await p.go('#/join'); ok($$('.ladlist, .group').length >= 2 && $$('a[href^="#/join/jn"],a[href^="#/join/sy"]').length === J.length + 1, 'the list has both parts and a start');
 for (const [n, x] of J.entries()) {
-  await p.go('#/join/' + x.id); const t = p.text(); ok([x.title, ...x.two, plain(x.one), x.en, x.why].every(y => has(t, y)) && $('.mok .pron') && $('[data-pace]') && $('.wpic svg'), x.id + ' shows two, one, why, the sound and a picture', flat(t));
+  await p.go('#/join/' + x.id); const t = p.text(); ok([x.title, ...x.two, plain(x.one), x.en, x.why].every(y => has(t, y)) && $('.mok .pron') && $('[data-pace]') && $('.wpic :is(svg,img.art)'), x.id + ' shows two, one, why, the sound and a picture', flat(t));
   $('#nx').click(); for (const [k, q] of x.q.entries()) await answer(p, x, q, n % 5 === k);
   ok($('.fin') && has(p.text(), '4 of 5 right'), x.id + ' has an end', flat(p.text()).slice(0, 90)); ok(!x.g || $(`.ends a[href="#/lesson/${x.g}"]`), x.id + ' leads to its grammar lesson');
 }

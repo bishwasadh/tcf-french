@@ -1,7 +1,7 @@
 // All pictures of the app, drawn here with a few shapes: no image files, nothing to download, sharp at every size.
 // An object is drawn around the point 0,0 and fits into 100 x 100. A picture puts objects on a backdrop of 400 x 300.
 // Colours that change between day and night are variables (--a-...) from look.css. The rest stay the same, like a photo.
-import { stillOf, thumbOf, photoOf, photoSrc, hasPhoto } from './people.js';
+import { stillOf, thumbOf, photoOf, photoSrc, hasPhoto, hasLive } from './photos.js';
 import { more, MORE_WORDS } from './art-more.js';
 import { forTalk, TALK_WORDS } from './art-talk.js';
 import { forCards, CARD_WORDS } from './art-cards.js';
@@ -169,9 +169,13 @@ const TINTS = Object.keys(TINT); export const hash = s => { let h = 7; for (cons
 export const tintOf = s => TINTS[hash(s) % TINTS.length];
 
 // One picture. spec = [backdrop, [object, x, y, size, options] ...]. foot: the picture ends in a bank of snow in the colour of the page.
-export function picture(spec, o = {}) {      // one thing alone on a colour is shown as a photo, if there is one
-  const [bg, a, b] = spec; return a && !b && bg[0] === 'flat' && !a[4] ? photoOf(a[0], drawing(spec, o), false, o.cls) : drawing(spec, o);
+// Shown as a photo when there is one: of the first thing in it, or, when it is about people, of two real-looking people in such a place (js/people.js).
+export function picture(spec, o = {}) {
+  const [bg, ...I] = spec, name = Array.isArray(bg) ? bg[0] : bg, thing = I.find(x => hasPhoto(x[0])), d = drawing(spec, o); if (!I.length || I.some(x => x[4])) return d;
+  if (thing) return photoOf(thing[0], d, false, o.cls);
+  const L = I.some(x => TALL.test(x[0]) || x[0] === 'talk') && I.length > 1 ? (WHERE[name] || []).filter(hasLive) : []; return L.length ? stillOf(L[hash(I.map(x => x[0]).join('')) % L.length], d) : d;
 }
+const WHERE = { cafe: ['s06', 'r08', 'r27'], street: ['s02', 's08', 'r25'], park: ['r25', 'r23'], room: ['s10', 'r01', 'r14'], desk: ['s03', 's01'], hills: ['s16', 'r05'], metro: ['s09'], flat: ['s02', 'r05'] };
 function drawing([bg, ...items], { foot = false, cls = '' } = {}) {
   const [name, opt] = Array.isArray(bg) ? bg : [bg], hangs = items.some(x => !TALL.test(x[0]) && x[2] + 45 * (x[3] || 1) < 197); const pop = items.map(([n, x, y, s = 1, o]) => (name === 'flat' && !TALL.test(n) ? SETS.shade(x, y, s, hangs) : '') + at(x, y, s, `<g class="pop">${object(n, o)}</g>`)).join('');
   const low = name !== 'flat' && items.some(x => TALL.test(x[0])), up = foot && name === 'flat' ? 18 : 0;      // over a bank of snow, things stand a little higher
@@ -288,7 +292,7 @@ export function stopSpec(s) {
   const k = KIND[s.kind] || ['book']; return [BACK[s.kind] || ['flat', k[1]], [k[0], 200, 148, 1.6]];
 }
 const SPOT = { s01: 'street', s02: 'street', s03: 'desk', s04: 'park', s05: 'room', s08: 'street', s09: 'street', s10: 'room', s12: 'room', s13: 'room', s14: 'room', s15: 'room', s16: 'park', s07: 'room' };
-export const stopPicture = (s, o) => (LIVE.has(s.kind) ? stillOf(s.id, picture(stopSpec(s), o)) : picture(stopSpec(s), o));
+export const stopPicture = (s, o) => ((s.kind === 'lesson' || s.kind === 'middle') && hasPhoto(LES[s.id]?.[0]) ? photoOf(LES[s.id][0], picture(stopSpec(s), o)) : LIVE.has(s.kind) ? stillOf(s.id, picture(stopSpec(s), o)) : picture(stopSpec(s), o));
 
 // Words: the picture on a word card shows what the word means. Words without one get the picture of the lesson.
 const MON = ['JANV', 'FÉVR', 'MARS', 'AVRIL', 'MAI', 'JUIN', 'JUIL', 'AOÛT', 'SEPT', 'OCT', 'NOV', 'DÉC'];

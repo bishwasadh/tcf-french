@@ -55,7 +55,7 @@ import { screenHome, screenUnit, countWords, stopsOn, cityHtml, lights, DAY, fin
 import { ding } from './ding.js';
 import { turnPage, streakUp, swapLook, rise } from './motion.js';
 import { canBuzz, setBuzz } from './touch.js';
-import { savePictures } from './people.js';
+import { savePictures, stillOf } from './photos.js';
 import { picture, deckPicture, stopPicture, wordCard, wordArt, topicThumb, object, TINT } from './art.js';
 import { byKind, kindHtml, kindSentences, checksOf, fitOf } from './topickinds.js';
 import { initCopies, offerCopy, copiesBox } from './copies.js';
@@ -203,7 +203,7 @@ function screenToday() {
 // The very first time on a device: a picture, three lines, one word to hear, one button. Then the path.
 function screenHello() {
   const met = () => { try { localStorage.setItem('tcf-french-hello', '1'); } catch { } };
-  render('Bonjour !', `<div class="hellopic">${stopPicture({ kind: 'lesson', id: 'n01' }, { foot: true })}</div><section class="lead hello"><h2>French from zero, one small step at a time</h2><p>You need nothing to start. A lesson takes about 8 minutes.</p>
+  render('Bonjour !', `<div class="hellopic">${stillOf('s16', stopPicture({ kind: 'lesson', id: 'n01' }, { foot: true }))}</div><section class="lead hello"><h2>French from zero, one small step at a time</h2><p>You need nothing to start. A lesson takes about 8 minutes.</p>
       <ol class="steps"><li><b>Listen</b><span>Clear Canadian voices, as slow as you like</span></li><li><b>Understand</b><span>What it means, in English and with Nepali sounds</span></li><li><b>Say it</b><span>Only when you want to. Nobody is marking you</span></li></ol></section>
     <button class="wide btn2" id="hiHear">🔊 Hear your first word: <b lang="fr">bonjour</b></button>${speedHtml({ voice: false, replay: '#hiHear' })}
     <a class="btn primary wide startbtn" id="hiGo" href="#/zero/${zeroLessons()[0].id}">Start lesson 1</a>

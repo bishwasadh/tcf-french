@@ -44,13 +44,15 @@ done={};L={'dir':'data/pic/live/','people':{},'places':{}}
 def who(n):
     if n not in done:done[n]=person(n);L['people'][n]=done[n][0]
     return done[n]
+def near(im,q):      # for the lists: the head and shoulders of the other person
+    r=int(q['u']*4);x,y=int(q['head'][0]),int(q['lip'][1]+q['u']*.7);l=max(0,min(W-2*r,x-r));t=max(0,min(H-2*r,y-r));return im.crop((l,t,l+2*r,t+2*r))
 photos={}
 for name,(ph,pp) in PLACES.items():
     pp=pp.split()
     if not all(os.path.exists(f'{PEOPLE}/{n}/info.json') for n in pp):print('not yet',name,pp);continue
     bg,photos[name]=photo(ph,name);full=bg.convert('RGBA')
     for n in pp:full.alpha_composite(who(n)[1])
-    L['places'][name]={'bg':save(bg,name+'-bg',70,True),'who':pp,'still':save(full,name,76,True),'thumb':save(full.crop((120,0,840,720)).resize((168,168),3),name+'-t',78,True)}
+    L['places'][name]={'bg':save(bg,name+'-bg',70,True),'who':pp,'still':save(full,name,76,True),'thumb':save(near(full,done[pp[-1]][2]).resize((168,168),3),name+'-t',78,True)}
     for n in pp:      # the round face beside what somebody says
         if 'face' in done[n][0]:continue
         q=done[n][2];r=int(q['u']*2.5);cx,cy=int(q['head'][0]),int(q['lip'][1]-q['u']*.65);x0,y0=max(0,min(W-2*r,cx-r)),max(0,min(H-2*r,cy-r));done[n][0]['face']=save(full.crop((x0,y0,x0+2*r,y0+2*r)).resize((144,144),3),n+'-f',80,True)

@@ -10,7 +10,8 @@ import { nextScene } from './learn.js';
 import { stopPic, mark, fin } from './social.js';
 import { stopPicture } from './art.js';
 import { dress, examiner, host } from './host.js';
-import { hasLive, faceOf, sexOf, liveHtml, speaks } from './people.js';
+import { hasLive } from './photos.js';
+import { faceOf, sexOf, liveHtml, speaks } from './people.js';
 
 const view = () => $('#view'); const opt = { back: '#/scene', tab: 'practice' };
 export function screenScene(id) {

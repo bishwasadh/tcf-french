@@ -13,7 +13,7 @@ const SAYS = { reason: 'gives a reason', example: 'an example', side: 'other sid
 // how: miss = one wrong answer and one sentence not known, three = all three reasons, other = the second and the third, else the first two
 async function topic(p, t, k, how) {
   const { $, $$ } = p, click = s => p.click(s), b = [], s = t.sides[k]; let want = [0, 1], right = 0, of = 0;
-  await p.go('#/opinion'); await p.go('#/opinion/' + t.id); if ($$('[data-r]').length !== 5 || !flat(p.text()).includes(flat(t.q[0])) || !$('[data-pace]') || !$('.wpic svg')) b.push('the question and four words');
+  await p.go('#/opinion'); await p.go('#/opinion/' + t.id); if ($$('[data-r]').length !== 5 || !flat(p.text()).includes(flat(t.q[0])) || !$('[data-pace]') || !$('.wpic :is(svg,img.art)')) b.push('the question and four words');
   click('#nx');
   const answer = (good, wrong) => {
     const ch = $$('[data-c]'), at = ch.findIndex(c => good(flat(c.textContent))); if (ch.length !== 3 || at < 0) return b.push('answers: ' + ch.map(c => c.textContent));

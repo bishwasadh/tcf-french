@@ -4,7 +4,7 @@ let bad = 0; const ok = (x, what) => { if (!x) bad++; console.log(x ? 'ok ' : 'B
 const flag = { 'tcf-french-hello': '1' };
 
 let p = await boot({});
-ok(p.$('#hiGo') && p.$('.hellopic svg') && !p.$('.post'), 'a new device starts with the hello page, with a picture'); p.click('#hiHear'); await p.wait(10);
+ok(p.$('#hiGo') && p.$('.hellopic :is(svg,img.art)') && !p.$('.post'), 'a new device starts with the hello page, with a picture'); p.click('#hiHear'); await p.wait(10);
 ok(p.W.__p.some(x => /voice\//.test(x[0])), 'bonjour plays with our own clip'); p.click('#hiGo'); await p.wait(40); await p.until('.onetip').catch(() => 0);
 ok(p.$('.onetip'), 'lesson 1 opens with a tip, not with a question');
 let seen = '', heard = false, asked = 0;
