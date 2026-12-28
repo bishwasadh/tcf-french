@@ -1,7 +1,7 @@
 // All pictures of the app, drawn here with a few shapes: no image files, nothing to download, sharp at every size.
 // An object is drawn around the point 0,0 and fits into 100 x 100. A picture puts objects on a backdrop of 400 x 300.
 // Colours that change between day and night are variables (--a-...) from look.css. The rest stay the same, like a photo.
-import { stillOf, thumbOf, photoOf, photoSrc, hasPhoto, hasLive, soloHtml, roomOf } from './photos.js';
+import { stillOf, thumbOf, photoOf, photoSrc, hasPhoto, hasLive, soloHtml, roomOf, signOf, keepDrawn } from './photos.js';
 import { more, MORE_WORDS } from './art-more.js';
 import { forTalk, TALK_WORDS } from './art-talk.js';
 import { forCards, CARD_WORDS } from './art-cards.js';
@@ -171,11 +171,25 @@ export const tintOf = s => TINTS[hash(s) % TINTS.length];
 // One picture. spec = [backdrop, [object, x, y, size, options] ...]. foot: the picture ends in a bank of snow in the colour of the page.
 // Shown as a photo when there is one: of the first thing in it, or, when it is about people, of two real-looking people in such a place (js/people.js).
 export function picture(spec, o = {}) {
-  const [bg, ...I] = spec, name = Array.isArray(bg) ? bg[0] : bg, d = drawing(spec, o); if (!I.length || I.some(x => x[4])) return d;
+  const [bg, ...I] = spec, name = Array.isArray(bg) ? bg[0] : bg, d = drawing(spec, o); if (I.some(x => x[4])) return onSign(I, d, o.cls); if (!I.length) return d;
   const who = I.filter(x => TALL.test(x[0]) || x[0] === 'talk'), thing = I.find(x => !who.includes(x) && hasPhoto(x[0])), L = who.length && I.length > 1 ? (WHERE[name] || []).filter(hasLive) : [];
   if (L.length && (who.length > 1 || !thing)) return stillOf(L[hash(I.map(x => x[0]).join('')) % L.length], d);
   const one = thing || who.find(x => hasPhoto(x[0])); return one ? photoOf(one[0], d, false, o.cls) : d;
 }
+// A word, a letter or a number stands on a real thing: the words of the drawn things (I = [object, x, y, size, { t or n }] ...) on their photos. d = the drawing.
+const INKS = { wsign: ['#fff'], wboard: ['#f4f4ec'], wcine: ['#17130f'], wbus: ['#ffb63d'], num: ['#fff'], cal: ['#1c262c'], tile1: ['#0d3f8a'], tile2: ['#a3160f', '#0d3f8a'], tile3: ['#a3160f', '#0d3f8a', '#12602a'] };
+function onSign(I, d, cls = '', mini = false) {
+  const W = I.filter(x => x[4]?.t != null || x[4]?.n != null).map(x => [x[0], String(x[4].t ?? x[4].n)]); if (!W.length) return d;
+  let k = W[0][0], L = W.map(x => x[1]); const n = s => [...s].length;
+  if (k === 'wsay') { const who = I.find(x => /^p\d$/.test(x[0]))?.[0]; if (!who || !hasPhoto(who)) return d; const key = keepDrawn(who + L[0] + mini, d);
+    return `<svg class="art ${cls}" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image data-sign="${esc(key)}" href="${photoSrc(who)}" x="-66" width="${66 + 400}" height="350" preserveAspectRatio="xMinYMin slice"/>${at(292, 118, 1.5, object('wsay', { t: L[0] }))}</svg>`; }
+  if (k === 'wflags') { L = n(L[0]) < 4 ? [...L[0]] : L; k = 'tile'; }
+  if (k === 'tile') k = L.length > 3 || L.some(x => n(x) > 3) ? 'wboard' : 'tile' + L.length;
+  const S = signOf(k); if (!S || S.at.length !== L.length) return d;
+  const key = keepDrawn(k + L.join(' ') + mini, d), x0 = Math.min(...S.at.map(a => a[0] - a[2] / 2)) * 400, x1 = Math.max(...S.at.map(a => a[0] + a[2] / 2)) * 400, y = S.at[0][1] * 300, side = Math.min(300, Math.max(150, (x1 - x0) * 1.2)), box = mini ? `${(x0 + x1 - side) / 2} ${Math.max(0, Math.min(300 - side, y - side / 2))} ${side} ${side}` : '0 0 400 300';
+  return `<svg class="art ${mini ? 'mini ' : ''}${cls}" viewBox="${box}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image data-sign="${esc(key)}" href="${S.src}" width="400" height="300" preserveAspectRatio="none"/>${S.at.map(([x, y, w, h], i) => { const f = Math.min(h * 300 * .92, w * 400 / (Math.max(1, n(L[i])) * .6)); return T(INKS[k][i], +(x * 400).toFixed(1), +(y * 300 + f * .35).toFixed(1), +f.toFixed(1), esc(L[i]), 700, 'lang="fr"'); }).join('')}</svg>`;
+}
+const esc = s => s.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
 const WHERE = { cafe: ['s06', 'r08', 'r27'], street: ['s02', 's08', 'r25'], park: ['r25', 'r23'], room: ['s10', 'r01', 'r14'], desk: ['s03', 's01'], hills: ['s16', 'r05'], metro: ['s09'], flat: ['s02', 'r05'] };
 function drawing([bg, ...items], { foot = false, cls = '' } = {}) {
   const [name, opt] = Array.isArray(bg) ? bg : [bg], hangs = items.some(x => !TALL.test(x[0]) && x[2] + 45 * (x[3] || 1) < 197); const pop = items.map(([n, x, y, s = 1, o]) => (name === 'flat' && !TALL.test(n) ? SETS.shade(x, y, s, hangs) : '') + at(x, y, s, `<g class="pop">${object(n, o)}</g>`)).join('');
@@ -197,7 +211,7 @@ const drawnPlace = (tint, key) => `<svg class="art" viewBox="0 0 400 300" preser
 export const standing = n => `<svg class="art mini" viewBox="0 0 100 100" aria-hidden="true">${at(50, 62, .84, object(n))}</svg>`;
 // A small square picture for lists and circles: one object on one colour.
 // A small picture: the real photo when there is one. With letters or a number on it (o) it is drawn.
-export const thumb = (n, tint = 'teal', o) => (o?.t || o?.n ? inkThumb(n, tint, o) : photoOf(n, inkThumb(n, tint, o), true));
+export const thumb = (n, tint = 'teal', o) => (o?.t || o?.n ? onSign([[n, 0, 0, 1, o]], inkThumb(n, tint, o), '', true) : photoOf(n, inkThumb(n, tint, o), true));
 const inkThumb = (n, tint = 'teal', o) => `<svg class="art mini" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SETS.small(TINT[tint], hash(n + tint + (o?.t || '')), TALL.test(n))}${TALL.test(n) ? at(50, 63, .64, object(n, o)) : '<ellipse cx="50" cy="86" rx="29" ry="4" fill-opacity=".15"/>' + at(50, 50, .76, object(n, o))}</svg>`;
 
 // The same with a real photo, for words and lessons. The buttons of the pages keep the drawings.

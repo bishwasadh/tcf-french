@@ -105,6 +105,8 @@ function realCity(C, L, fresh) {
   const old = Math.max(0, L.on - fresh), pic = (f, more) => `<image href="data/pic/live/${f}" width="${C.w}" height="${C.h}" ${more}/>`;
   return `<defs><clipPath id="litOld"><path d="${d(0, at(old))}"/></clipPath><clipPath id="litNew"><path d="${d(at(old), at(L.on))}"/></clipPath><clipPath id="litRiver"><path d="M0 ${RIVER}h${C.w}v${C.h}H0z"/></clipPath></defs>${pic(C.off, 'data-city')}${all && !fresh ? pic(C.on, '') : `${pic(C.on, `clip-path="url(#litRiver)" opacity="${(L.on / L.all).toFixed(3)}"`)}${pic(C.on, 'clip-path="url(#litOld)"')}${fresh ? `<g class="litnew">${pic(C.on, 'clip-path="url(#litNew)"')}</g>` : ''}`}`;
 }
+// Not there (offline, never loaded before): the drawn city.
+globalThis.document?.addEventListener('error', e => { const i = e.target; if (!i.matches?.('image[data-city]')) return; C.v2.city = null; const b = i.closest('.citybox'); if (b) b.outerHTML = cityHtml({ tall: true }); }, true);
 // The picture of your city. fresh = how many windows light up now.
 export function cityHtml({ fresh = 0, tall = false } = {}) {
   const wide = innerWidth >= 700, W = wide ? 640 : innerWidth, H = tall ? Math.round(Math.min(230, W * .5)) : 150, L = lights(), base = H - 18, R = C.v2.city, label = `role="img" aria-label="Your city: ${L.on} of ${L.all} words learned, every word lights windows"`;
