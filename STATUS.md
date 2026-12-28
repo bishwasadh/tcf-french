@@ -2,6 +2,9 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.130.0 (2026-12-28): a pull to the side never leaves the app
+- Now and then, mostly on a busy device, Chrome took a sideways pull on a word card for "go back" and left the page. `overscroll-behavior-x:none` in `look.css` stops that everywhere. Test in `tools/tests/touch.py`. Safari on an iPhone has its own swipe from the edge; that one can't be switched off by a page.
+
 ## v5.129.0 (2026-12-28): almost no drawn word picture left
 - **Only 11 of 2,341 words still have a drawing.** New real-looking things: Eiffel Tower, broom, star, batteries, magnet, chain, folder, eraser, maple syrup, soap, radiator, plaster, ID card and more (`tools/pictures/signs.py`), and calendar pages for tomorrow, yesterday and the weekend (`write` in `pack.py`).
 - **Repaired**: on the Progress page the pictures of "Your newest words" were pressed flat (a style of the search page met the same class name). Two small list pictures fell back to an empty speech bubble. The four number tiles on the Progress page have photos.
