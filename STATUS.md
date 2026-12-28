@@ -2,6 +2,12 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.999.0 (2026-12-28): voices for the longer questions, and useful sentences for the ears
+- **19 of the 20 longer listening questions** (`listening-9.json`) are said by our own voices, and all 12 newest long recordings now. One question still waits for one sentence (`L9-019`).
+- **16 of the 30 short words that were wrong are made again**, and 11 words whose old clip was not clear have a better one. The rest is said by the other voice or the voice of the device.
+- **"Listen without looking" has 23 more lessons**: the 204 sentences of "Repeat after me" by topic (work, food, housing, life in Canada and more), with the phone locked too.
+- **Lips follow the voice in many more places**: about 7,000 words and sentences had their lip movements ready, but the app looked for them in the wrong folder of the list (`mouths.json`) and only guessed. Fixed, also in `tools/mouths/mouths.py`, and the newest clips are added.
+
 ## v5.131.0 (2026-12-28): 24 long reading questions for level B2
 - **Between the short B2 questions and the long texts there was almost nothing:** only 8 questions had a text as long as in the exam. Now there are **24 more** (`data/reading-11.json`, about 105 to 145 words each): articles, letters, emails, true stories, rules and a film review, with questions about the main idea, the opinion, a detail, a sum and the meaning of an expression ("faire un malheur", "porter ses fruits"). Every wrong answer says why it is wrong. Source `tools/reading11-src.txt`, built by `python3 tools/reading9.py 11`. All people, places and studies are made up. No French teacher has read them yet.
 - 128 more words have a meaning and a sound line when they are tapped.
