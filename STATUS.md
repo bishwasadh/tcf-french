@@ -2,7 +2,7 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.999.0 (2026-12-28): own voices for the sentences you say yourself
+## v5.116.0 (2026-12-28): own voices for the sentences you say yourself
 - About 884 new clips: "Change the sentence", the right sentences of "Typical mistakes" and "Better sentences", "Ask out loud" (one asks, the other answers), the present of the first 18 verbs and the example sentences of all 65 verbs. One voice for each line, woman and man take turns.
 - More of the words that failed before, two more listening questions and the talk of m09. Only these still use the device voice in the listening: M1-L-021 ("Docteure" is swallowed each time), the text of m07 and the long recording lh16.
 - Checked sound by sound by the computer, unclear ones left out. Nobody has listened to all of them.
