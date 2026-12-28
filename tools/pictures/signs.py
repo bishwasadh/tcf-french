@@ -320,6 +320,211 @@ def x_tower():      # the Eiffel Tower, built of rods
         for (a,b),(c,d) in zip(A,A[1:]):
             e=.40*s;rod(m,(a,e,Z+.06+b),(c,e,Z+.06+d),.011);rod(m,(e,a,Z+.06+b),(e,c,Z+.06+d),.011);rod(m,(a*1.12,e,Z+.06+b*1.12),(c*1.12,e,Z+.06+d*1.12),.008);rod(m,(a,e,Z+.06+b),(c*1.12,e,Z+.06+d*1.12),.005)
     rod(m,(0,0,Z+.90*H),(0,0,Z+1.0*H),.012);box(m,0,0,Z+.94*H,.045,.045,.05,.004);end(S,'x_tower',[])
+def x_gum():      # sticks of chewing gum, one of them open
+    S=start(.2,cz=0,tilt=34);table(-.5,(.62,.52,.42));g=mat('gum',(.80,.52,.58),.6,0,9,.04,.1);f=mat('foil',(.75,.77,.80),.28,1,14,.1,.5);p=mat('paper',(.02,.30,.34),.5,0,6,.05,coat=.2);w=mat('white',(.88,.90,.88),.5)
+    for i,(x,y,t) in enumerate(((-.10,.42,6),(-.16,.14,-5))):box(p,x,y,-.47,1.30,.22,.035,.006,(0,0,t));o=box(f,x+.60*math.cos(math.radians(t)),y+.60*math.sin(math.radians(t)),-.469,.14,.215,.037,.004,(0,0,t));o=box(w,x-.1,y,-.4515,.60,.05,.002,.0,(0,0,t))
+    t=16;c,s_=math.cos(math.radians(t)),math.sin(math.radians(t));box(f,.02,-.34,-.492,1.36,.36,.006,.002,(0,0,t));box(g,.04,-.33,-.472,1.22,.19,.03,.006,(0,0,t))
+    for i in range(16):u=-.57+i*.076;box(g,.04+u*c,-.33+u*s_,-.456,.012,.185,.008,.003,(0,0,t+18))
+    end(S,'x_gum',[])
+def x_mop():
+    S=start(.2,cz=.12,tilt=8);table(-.95,(.62,.52,.42));wd=mat('stick',(.62,.40,.20),.45,0,3,.3,.2,(9,9,1),coat=.3);st=mat('yarn',(.82,.80,.74),.9,0,30,.12,.6);r2=mat('clip',(.02,.22,.45),.35,coat=.4);T=math.radians(-20);o0=Vector((-.40,0,-.90));U=Vector((-math.sin(T),0,math.cos(T)));A=Vector((math.cos(T),0,math.sin(T)));Y=Vector((0,1,0));R=random.Random(2);at=lambda a,b,h:o0+A*a+Y*b+U*h
+    rod(wd,at(0,0,.55),at(0,0,2.5),.036);rod(r2,at(-.17,0,.60),at(.17,0,.60),.05);rod(r2,at(0,0,.58),at(0,0,.78),.055)
+    for i in range(230):      # every string: from the clip down to the floor and a little along it
+        a=R.uniform(-1,1);b=R.choice((-1,1))*R.uniform(.2,1);e=Vector((-.40+a*.50+R.uniform(-.05,.05)+.10,b*.34-.02,-.93+R.uniform(0,.03)));p0=at(a*.16,b*.03,.60);p1=at(a*.25,b*.13,.40);p2=Vector((e.x*.85+p1.x*.15,e.y*.85,-.80));P=[p0,p1,p2,e]
+        q=[((1-t)**3)*P[0]+3*t*(1-t)**2*P[1]+3*t*t*(1-t)*P[2]+t**3*P[3] for t in [j/7 for j in range(8)]]
+        for x,y in zip(q,q[1:]):rod(st,x,y,.017)
+    end(S,'x_mop',[])
+def x_pacifier():
+    S=start(.2,cz=0,tilt=24);S.cycles.max_bounces=12;S.cycles.transmission_bounces=8;table(-.5,(.62,.52,.42));b=mat('blue',(.03,.32,.55),.25,coat=.6);w=mat('white',(.90,.90,.88),.3,coat=.4);n=mat('nipple',(.82,.52,.22),.15,coat=.7);n.node_tree.nodes['Principled BSDF'].inputs['Transmission Weight'].default_value=.55
+    import mathutils;M=mathutils.Matrix.Translation((0,0,-.12))@mathutils.Matrix.Rotation(math.radians(-58),4,'Z')@mathutils.Matrix.Rotation(math.radians(76),4,'Y')
+    o=lathe(b,[(0,.0),(.42,.02),(.47,.05),(.46,.09),(.40,.075),(0,.05)]);o.data.transform(mathutils.Matrix.Diagonal((.78,1.12,1,1)));o.matrix_world=M
+    o=lathe(n,[(.13,.06),(.11,.12),(.10,.22),(.13,.33),(.17,.43),(.165,.53),(.10,.61),(0,.63)]);o.matrix_world=M
+    o=lathe(w,[(0,-.09),(.15,-.085),(.17,-.05),(.17,.01)]);o.matrix_world=M;k=64;m=16;B=bmesh.new();V=[]
+    for i in range(k):
+        a=2*math.pi*i/k;V.append([B.verts.new(((.235+.035*math.cos(2*math.pi*j/m))*math.cos(a),(.235+.035*math.cos(2*math.pi*j/m))*math.sin(a),.035*math.sin(2*math.pi*j/m))) for j in range(m)])
+    for i in range(k):
+        for j in range(m):B.faces.new((V[i][j],V[(i+1)%k][j],V[(i+1)%k][(j+1)%m],V[i][(j+1)%m]))
+    bmesh.ops.recalc_face_normals(B,faces=B.faces);me=bpy.data.meshes.new('ring');B.to_mesh(me);o=add(me,'ring',w,smooth=True);o.matrix_world=M@mathutils.Matrix.Translation((.17,0,-.09))@mathutils.Matrix.Rotation(math.radians(-62),4,'Y')@mathutils.Matrix.Translation((.10,0,0));end(S,'x_pacifier',[])
+def x_bsugar():      # brown sugar in a white bowl
+    S=start(.2,cz=0,tilt=24);table(-.55,(.30,.17,.09));w=mat('bowl',(.88,.88,.86),.2,coat=.6);m=mat('sugar',(.40,.19,.06),.85,0,40,.25,.9);z=-.55;lathe(w,[(0,0),(.28,0),(.30,.03),(.50,.20),(.62,.44),(.635,.46),(.62,.46),(.48,.22),(.28,.06),(0,.05)],0,.1,z);lathe(m,[(.585,.38),(.45,.45),(.28,.55),(.12,.62),(0,.635)],0,.1,z);R=random.Random(5);ms=[mat(f'g{i}',c,.6) for i,c in enumerate(((.42,.20,.06),(.52,.28,.10),(.30,.13,.04)))]
+    for i in range(2600):
+        d=.58*math.sqrt(R.random());a=R.uniform(0,6.283);h=.635-.25*(d/.585)**1.35;s=R.uniform(.010,.024);box(ms[i%3],d*math.cos(a),.1+d*math.sin(a),z+h+s*.2,s,s,s,0,(R.uniform(0,90),R.uniform(0,90),R.uniform(0,90)))
+    for i in range(160):s=R.uniform(.010,.018);box(ms[i%3],.72+R.gauss(0,.10),-.42+R.gauss(0,.07),z+s*.5,s,s,s,0,(R.uniform(0,90),0,R.uniform(0,90)))
+    end(S,'x_bsugar',[])
+def x_scraper():      # for the ice on the windows of a car
+    S=start(.2,cz=0,tilt=30);table(-.5,(.55,.62,.68));r=mat('red',(.60,.03,.02),.3,coat=.5);b=mat('blade',(.62,.78,.86),.15,coat=.6);k=mat('foam',(.015,.015,.017),.85,0,30,.2,.4);t=math.radians(22);R=random.Random(3);w=mat('snow',(.86,.89,.92),.8)
+    at=lambda u,v=0,z=-.42:(u*math.cos(t)-v*math.sin(t),u*math.sin(t)+v*math.cos(t),z);rod(r,at(-.95),at(.45),.045);rod(k,at(-1.0),at(-.40),.075);o=flat(b,[(.0,-.10),(.50,-.24),(.54,-.24),(.54,.24),(.50,.24),(.0,.10)],*at(.38,0,-.44),1,.03);o.rotation_euler=(math.radians(-90),0,t);o.data.transform(__import__('mathutils').Matrix.Diagonal((1,1,-1,1)))
+    for i in range(700):s=R.uniform(.010,.035);p=at(.98+abs(R.gauss(0,.12)),R.gauss(0,.22),-.5+s*.4);ball(w,*p,s) if i<160 else box(w,*p,s,s,s,0,(R.uniform(0,90),R.uniform(0,90),0))
+    end(S,'x_scraper',[])
+def x_pothole():
+    S=start(.2,cz=0,tilt=34);a=mat('asphalt',(.10,.10,.105),.85,0,60,.6,.9);g=mat('gravel',(.16,.14,.12),.9,0,20,.5,.6);y=mat('line',(.80,.55,.08),.7,0,14,.3,.3);water=mat('water',(.03,.04,.05),.03,coat=1);R=random.Random(8);b=bmesh.new();n=120;m=26;V=[];ph=[R.uniform(0,6.28) for _ in range(5)]
+    edge=lambda t:.62*(1+.10*math.sin(3*t+ph[0])+.07*math.sin(5*t+ph[1])+.05*math.sin(9*t+ph[2])+.03*math.sin(17*t+ph[3]))
+    for j in range(m):
+        k=j/(m-1);row=[]
+        for i in range(n):
+            t=2*math.pi*i/n;e=edge(t)
+            if k<.5:d=e*k*2;z=-.17+.03*math.sin(d*17+t*3)+(.06*(k*2)**4)
+            else:d=e+(6-e)*((k-.5)*2)**2.4;z=0
+            if .5<=k<.56:z=-.0
+            row.append(b.verts.new((d*math.cos(t),d*math.sin(t)*.72,-.5+z+R.uniform(-.006,.006)*(k<.5))))
+        V.append(row)
+    for p,q in zip(V,V[1:]):
+        for i in range(n):b.faces.new((p[i],p[(i+1)%n],q[(i+1)%n],q[i]))
+    bmesh.ops.recalc_face_normals(b,faces=b.faces);me=bpy.data.meshes.new('road');b.to_mesh(me);add(me,'road',a,smooth=False);disc(water,0,0,0,.50);o=bpy.context.scene.collection.objects[-1];o.rotation_quaternion=(1,0,0,0);o.location=(.02,-.03,-.625);o.scale=(1,.66,.2)
+    for i in range(260):t=R.uniform(0,6.28);d=edge(t)*R.gauss(1.02,.13);s=R.uniform(.012,.05);z=-.5 if d>edge(t) else -.60;box(g if i%3 else a,d*math.cos(t),d*math.sin(t)*.72,z+s*.3,s,s*1.2,s*.8,s*.2,(R.uniform(0,90),R.uniform(0,90),R.uniform(0,90)))
+    box(y,0,1.45,-.497,9,.13,.004,.0);box(y,0,1.72,-.497,9,.13,.004,.0);end(S,'x_pothole',[])
+def x_vacuum():      # a vacuum cleaner with a hose
+    S=start(.2,cz=.02,tilt=12);table(-.80,(.52,.40,.30));r=mat('red',(.55,.02,.02),.2,coat=.8);k=mat('black',(.015,.015,.017),.4,coat=.2);st=mat('steel',(.70,.71,.73),.2,1);z=-.80;x=.42
+    o=lathe(r,[(0,-.62),(.20,-.60),(.31,-.48),(.35,-.25),(.35,.20),(.32,.42),(.20,.56),(0,.60)]);o.rotation_euler=(0,math.radians(90),math.radians(-14));o.location=(x,.1,z+.42);lathe(k,[(.352,-.10),(.360,-.09),(.360,-.02),(.352,-.01)]).matrix_world=o.matrix_world.copy();q=bpy.context.scene.collection.objects[-1];q.rotation_euler=o.rotation_euler;q.location=o.location
+    for dx,dy in((-.30,-.24),(.34,-.30),(-.22,.42)):w=disc(k,x+dx,.0+dy,z+.15,.15,.07)
+    rod(k,(x-.25,.12,z+.86),(x+.25,.0,z+.86),.03);rod(k,(x-.25,.12,z+.86),(x-.27,.12,z+.74),.03);rod(k,(x+.25,0,z+.86),(x+.27,0,z+.74),.03);P=[Vector(p) for p in((x-.60,.24,z+.45),(-.45,.30,z+.62),(-.62,.35,z+1.55),(-1.02,.20,z+1.62),(-.96,.0,z+1.22))]
+    C=lambda t:sum((Vector(p)*(math.comb(4,i)*t**i*(1-t)**(4-i)) for i,p in enumerate(P)),Vector());N=70
+    for i in range(N):rod(k,C(i/N),C((i+.62)/N),.052);rod(k,C(i/N),C((i+1)/N),.043)
+    rod(st,(-.96,.0,z+1.24),(-.62,-.45,z+.10),.036);box(k,-.60,-.52,z+.055,.62,.20,.09,.03,(0,0,-14));end(S,'x_vacuum',[])
+def x_tempo():      # a car shelter for the winter, as Québec knows it: a white tent over the driveway
+    S=start(-.15,cz=.32,tilt=9,dist=14.5);t=math.radians(-34);R=random.Random(4);w=mat('sheet',(.74,.77,.80),.42,0,2,.05,.25,coat=.15);sn=mat('snow',(.86,.89,.94),.8,0,5,.06,.6);g=mat('zip',(.30,.32,.35),.5);n=48;L=3.6;z=-.95
+    def arch(k,sag=0):      # half of the outline, from the ground on the left over the top to the right
+        u=2*k/n-1;a=abs(u);sx=1 if u>0 else -1
+        if a>.62:x,h=1.12-.02*(1-(a-.62)/.38),1.18*(1-(a-.62)/.38)
+        else:b=a/.62;x,h=1.10*math.sin(b*math.pi/2)**1.12,1.18+.92*math.cos(b*math.pi/2)**.92
+        return sx*(x-sag),h-sag*.8
+    at=lambda x,y,h:(x*math.cos(t)-(y)*math.sin(t)-.10,x*math.sin(t)+y*math.cos(t),z+h);b=bmesh.new();V=[];m=90
+    for i in range(m+1):
+        q=i/m;sag=.045*abs(math.sin(q*math.pi*5))**.6;V.append([b.verts.new(at(arch(k,sag)[0],(q-.5)*L,arch(k,sag)[1])) for k in range(n+1)])
+    for p,q in zip(V,V[1:]):
+        for k in range(n):b.faces.new((p[k],p[k+1],q[k+1],q[k]))
+    bmesh.ops.recalc_face_normals(b,faces=b.faces);me=bpy.data.meshes.new('t');b.to_mesh(me);add(me,'t',w,smooth=True)
+    b=bmesh.new();c=[[b.verts.new(at(arch(k)[0]*r,-L/2-.02+.035*math.sin(r*7)*math.sin(k*.9),arch(k)[1]*r if r else 0)) for k in range(n+1)] for r in(1,.9,.75,.6,.45,.3,.15,.02)]
+    for p,q in zip(c,c[1:]):
+        for k in range(n):b.faces.new((p[k],p[k+1],q[k+1],q[k]))
+    bmesh.ops.recalc_face_normals(b,faces=b.faces);me=bpy.data.meshes.new('f');b.to_mesh(me);add(me,'f',w,smooth=True)
+    for x,h in((-.80,1.50),(.80,1.50)):rod(g,at(x,-L/2-.05,0),at(x,-L/2-.05,h),.014)
+    rod(g,at(-.80,-L/2-.05,1.50),at(.80,-L/2-.05,1.50),.014);o=box(mat('window',(.55,.63,.70),.08,coat=.8),*at(0,-L/2-.045,1.72),.52,.01,.22,.01,(0,0,math.degrees(t)))
+    for i in range(6):
+        P=[at(arch(k)[0]*1.004,(i/5-.5)*L,arch(k)[1]*1.003) for k in range(n+1)]
+        for p,q in zip(P,P[1:]):rod(w,p,q,.022)
+    b=bmesh.new();N=110;G=[[b.verts.new(((i/N-.5)*13,(j/N-.42)*13,z-.02+.03*math.sin(i*.33+j*.11)+.025*math.sin(j*.41-i*.2)+R.uniform(-.004,.004))) for j in range(N+1)] for i in range(N+1)]
+    for i in range(N):
+        for j in range(N):b.faces.new((G[i][j],G[i+1][j],G[i+1][j+1],G[i][j+1]))
+    me=bpy.data.meshes.new('g');b.to_mesh(me);add(me,'g',sn,smooth=True)
+    for x,y,a,s in((1.32,-.2,1.9,1),(1.42,1.0,1.5,2),(-1.35,-.3,1.6,3)):o=heap(sn,*at(x,y,-.03),a,.7,.17,s);o.rotation_euler=(0,0,t+math.pi/2)
+    end(S,'x_tempo',[])
+def x_pate():      # a piece of pâté chinois: meat, corn, mashed potatoes
+    S=start(.25,cz=.02,tilt=21);table(-.55,(.20,.11,.06));w=mat('plate',(.86,.86,.84),.18,coat=.7);z=-.55;lathe(w,[(0,0),(.62,0),(.70,.03),(1.12,.11),(1.13,.125),(1.11,.13),(.70,.055),(.60,.04),(0,.04)],0,0,z);R=random.Random(7);t=math.radians(27);X,Y=.56,.42;z+=.04
+    at=lambda x,y:(x*math.cos(t)-y*math.sin(t),x*math.sin(t)+y*math.cos(t));M=[mat(f'm{i}',c,.6,0,22,.6,1,coat=.1) for i,c in enumerate(((.17,.078,.040),(.22,.105,.055),(.12,.052,.027)))];K=[mat(f'k{i}',c,.22,0,5,.15,.1,coat=.6) for i,c in enumerate(((.86,.50,.03),(.80,.42,.02),(.90,.60,.08)))]
+    box(M[2],*at(0,0),z+.10,2*X-.10,2*Y-.10,.20,.03,(0,0,27))
+    def lump(m,x,y,h,r,f):o=ball(m,*at(x,y),h,r);o.scale=(R.uniform(.8,1.3),R.uniform(.7,1.1),f);o.rotation_euler=(R.uniform(0,3),R.uniform(0,3),R.uniform(0,6))
+    def rim():      # a point near one of the sides of the piece
+        a=R.random()
+        return (R.uniform(-X,X),-Y+R.uniform(-.02,.06)) if a<.5 else ((R.choice((-1,1))*(X-R.uniform(-.02,.06)),R.uniform(-Y,Y)) if a<.95 else (R.uniform(-X,X),Y))
+    for i in range(2600):x,y=rim();s=R.uniform(.018,.055);box(M[i%3],*at(x,y),z+R.uniform(.01,.21),s,s*R.uniform(.5,1),s*R.uniform(.4,.9),s*.16,[R.uniform(0,90) for _ in'xyz'])
+    for i in range(560):x,y=rim();lump(K[i%3],x*1.01,y*1.01,z+R.uniform(.215,.31),R.uniform(.030,.038),.6)
+    box(K[1],*at(0,0),z+.26,2*X-.10,2*Y-.10,.12,.03,(0,0,27))
+    for i in range(26):x,y=R.uniform(-.9,.9),-Y-R.uniform(.05,.22);lump((K+M)[i%6],x*.8,y,z+.03,R.uniform(.026,.04),.75)
+    p=mat('mash',(.80,.60,.27),.55,0,7,.45,.9);b=bmesh.new();n=70;ph=[R.uniform(0,6) for _ in range(8)];F=lambda x,y:.022*math.sin(5*x+ph[0]+3*y)+.018*math.sin(7*y+ph[1]+4*x)+.012*math.sin(17*x+ph[2]-9*y)+.010*math.sin(21*y+ph[3]+13*x)+.006*math.sin(41*x+29*y+ph[4])+.005*math.sin(47*y-33*x+ph[5])+R.uniform(-.003,.003)
+    top=[[None]*(n+1) for _ in range(n+1)]
+    for i in range(n+1):
+        for j in range(n+1):
+            x,y=2*i/n-1,2*j/n-1;e=max(abs(x),abs(y));r=max(0,(e-.80)/.20);top[i][j]=b.verts.new((*at(x*X*(1.02+.010*math.sin(5*y+1)+.006*math.sin(13*y)),y*Y*(1.02+.012*math.sin(4*x+2)+.007*math.sin(15*x))),z+.32+(.20+F(x*X*2,y*Y*2))*(1-r**2.6)**.6+R.uniform(-.010,.010)*(r>0)-.012*(r>.99)))
+    for i in range(n):
+        for j in range(n):b.faces.new((top[i][j],top[i+1][j],top[i+1][j+1],top[i][j+1]))
+    me=bpy.data.meshes.new('mash');b.to_mesh(me);add(me,'mash',p,smooth=True);c=[mat('pap',(.42,.075,.012),.7),mat('pars',(.05,.16,.02),.6)]
+    for i in range(900):
+        x,y=max(-.8,min(.8,R.gauss(0,.42))),max(-.8,min(.8,R.gauss(0,.42)));q=me.vertices[int((x+1)/2*n)*(n+1)+int((y+1)/2*n)].co;s=R.uniform(.003,.008) if i%9 else R.uniform(.010,.022);box(c[i%9==0],q.x,q.y,q.z+.002,s,s*R.uniform(.6,1.4),.003,0,(R.uniform(-20,20),R.uniform(-20,20),R.uniform(0,90)))
+    end(S,'x_pate',[])
+def radio():      # an old portable radio, cut out: it stands in front of a room beside a recording (standing in js/art.js)
+    S=start(.25,cz=.09,tilt=7,dist=7.9);r=mat('red',(.50,.045,.025),.32,0,3,.06,coat=.5);k=mat('black',(.018,.018,.02),.45);st=mat('steel',(.72,.72,.74),.22,1);cr=mat('cream',(.80,.72,.56),.35,coat=.4);g=mat('grille',(.30,.29,.27),.35,.8);t=math.radians(-20);R=(0,0,-20)
+    at=lambda x,y,z:(x*math.cos(t)-y*math.sin(t),x*math.sin(t)+y*math.cos(t),z-.12);B=lambda m,x,y,z,w,d,h,b=.01:box(m,*at(x,y,z),w,d,h,b,R)
+    B(r,0,0,0,1.90,.50,1.16,.13);B(cr,0,-.225,0,1.70,.09,.97,.05);B(st,0,-.245,0,1.74,.05,1.01,.05)
+    for a,z in((-.36,.02),):
+        rod(k,at(a,-.262,z),at(a,-.285,z),.40);rod(st,at(a,-.262,z),at(a,-.292,z),.415);rod(k,at(a,-.27,z),at(a,-.296,z),.385)
+        for i in range(-19,20):
+            for j in range(-19,20):
+                x,y=i*.0195,j*.0195
+                if x*x+y*y<.368**2 and (i+j)%2:ball(g,*at(a+x,-.297,z+y),.0098)
+    B(k,.44,-.285,.26,.66,.03,.30,.03);B(mat('dial',(.86,.74,.44),.3,glow=.35),.44,-.296,.26,.60,.02,.24,.02)
+    for i in range(25):B(k,.165+i*.023,-.309,.30-(.012 if i%4 else 0),.0045,.004,.045+(.03 if i%4==0 else 0),0)
+    B(mat('needle',(.75,.03,.02),.4),.52,-.312,.26,.012,.006,.21,0)
+    for x in(.24,.64):
+        rod(k,at(x,-.28,-.20),at(x,-.33,-.20),.135);rod(st,at(x,-.30,-.20),at(x,-.40,-.20),.115);rod(cr,at(x,-.38,-.20),at(x,-.405,-.20),.095);B(k,x+.03,-.41,-.15,.014,.006,.07,0)
+    for i in range(4):B(st if i!=1 else k,.20+i*.16,-.285,-.40,.12,.05,.055,.012)
+    P=[at(-.80,0,.52),at(-.80,0,.80),at(.80,0,.80),at(.80,0,.52)]
+    for p,q in zip(P,P[1:]):rod(st,p,q,.028)
+    for p in P[1:3]:ball(st,*p,.030)
+    rod(k,at(-.42,0,.80),at(.42,0,.80),.050);a,b=at(.70,.16,.58),at(1.08,.20,1.12);rod(st,a,b,.013);ball(st,*b,.026);ball(st,*a,.035)
+    for x in(-.7,.7):B(k,x,-.05,-.60,.18,.30,.06,.02)
+    end(S,'radio',[])
+def dull():      # no lamp mirrored in the table when it is seen from above
+    I=bpy.context.scene.collection.objects[-1].data.materials[0].node_tree.nodes['Principled BSDF'].inputs;I['Coat Weight'].default_value=0;I['Roughness'].default_value=.75;I['Specular IOR Level'].default_value=.2
+def x_butter():      # a piece of butter on a dish, one slice cut off
+    S=start(.2,cz=-.12,tilt=24);table(-.55,(.24,.14,.08));dull();w=mat('dish',(.86,.87,.86),.16,coat=.8);m=mat('butter',(.90,.66,.22),.38,0,4,.05,.12,coat=.25);m.node_tree.nodes['Principled BSDF'].inputs['Subsurface Weight'].default_value=.35;m.node_tree.nodes['Principled BSDF'].inputs['Subsurface Radius'].default_value=(.25,.15,.05);st=mat('steel',(.72,.72,.74),.16,1);t=math.radians(16);at=lambda x,y,z:(x*math.cos(t)-y*math.sin(t),x*math.sin(t)+y*math.cos(t),z);z=-.55
+    o=lathe(w,[(0,0),(.70,0),(.80,.03),(1.05,.09),(1.06,.105),(1.04,.11),(.80,.055),(.70,.04),(0,.04)],0,0,z);o.scale=(1.12,.74,1);o.rotation_euler=(0,0,t)
+    box(m,*at(.17,0,z+.255),1.02,.50,.42,.022,(0,0,16));o=box(m,*at(-.47,-.03,z+.098),.42,.50,.11,.018,(0,0,24));o=box(m,*at(-.55,.02,z+.205),.42,.49,.09,.018,(3,-4,9))
+    b=bmesh.new();P=[(-.62,.0),(-.60,.075),(-.45,.10),(.02,.10),(.05,.03),(.05,-.03),(-.52,-.045)];v=[b.verts.new((x,y,0)) for x,y in P];f=b.faces.new(v);r=bmesh.ops.extrude_face_region(b,geom=[f]);bmesh.ops.translate(b,vec=(0,0,.012),verts=[g for g in r['geom'] if isinstance(g,bmesh.types.BMVert)]);bmesh.ops.recalc_face_normals(b,faces=b.faces);me=bpy.data.meshes.new('blade');b.to_mesh(me);add(me,'blade',st,(.30,-.76,z+.012),(0,0,8),.004);o=box(mat('grip',(.10,.045,.02),.4,0,4,.3,.2,(1,9,9),coat=.3),0.70,-.695,z+.03,.78,.10,.045,.02,(0,0,8));end(S,'x_butter',[])
+def x_key():      # two house keys on a ring
+    S=start(.25,cz=-.38,tilt=50,dist=4.1);table(-.5,(.20,.115,.065));dull();R=random.Random(2);br=mat('brass',(.80,.55,.20),.24,1,6,.12,.05);st=mat('steel',(.70,.71,.73),.22,1,6,.1,.05);z=-.485
+    def key(m,x,y,a,h,cuts):
+        b=bmesh.new();n=40;O=[]
+        for i in range(n+1):q=math.radians(22+316*i/n);O.append((.30*math.cos(q)*.95,.33*math.sin(q)))
+        low=[(.36,-.105),(.42,-.105),(.44,-.085)]+[(p,-.085+c) for p,c in cuts]+[(1.22,-.03),(1.27,.02),(1.22,.075),(.44,.085),(.42,.105),(.36,.105)];O=O+low
+        v=[b.verts.new((p,q,0)) for p,q in O];H=[b.verts.new((-.15+.075*math.cos(-2*math.pi*i/28),.075*math.sin(-2*math.pi*i/28),0)) for i in range(28)];E=[b.edges.new((L[i],L[(i+1)%len(L)])) for L in(v,H) for i in range(len(L))];bmesh.ops.triangle_fill(b,use_beauty=True,use_dissolve=False,edges=E)
+        r=bmesh.ops.extrude_face_region(b,geom=list(b.faces));bmesh.ops.translate(b,vec=(0,0,.035),verts=[g for g in r['geom'] if isinstance(g,bmesh.types.BMVert)]);bmesh.ops.recalc_face_normals(b,faces=b.faces);me=bpy.data.meshes.new('key');b.to_mesh(me);add(me,'key',m,(x,y,h),(0,1.5 if h>z else 0,a),.006)
+        c,s_=math.cos(math.radians(a)),math.sin(math.radians(a))
+        for w_ in(.022,-.030):box(mat('groove',(.10,.07,.03) if m is br else (.12,.12,.13),.5,.8),x+.80*c-w_*s_,y+.80*s_+w_*c,h+.0345+(.80*-.026 if h>z else 0),.72,.014,.004,0,(0,1.5 if h>z else 0,a))
+    C=[(.52,.0),(.58,.055),(.64,.055),(.70,.0),(.76,.03),(.82,.03),(.88,.075),(.94,.075),(1.0,.015),(1.08,.05),(1.14,.05)];D=[(.52,.04),(.60,.04),(.66,.0),(.72,.07),(.80,.07),(.86,.02),(.93,.02),(.99,.06),(1.08,.0),(1.14,.04)]
+    key(br,-.42,.08,-24,z,C);key(st,-.40,.28,12,z+.04,D);n=90
+    for k in range(2):
+        P=[(-.72+.30*math.cos(2*math.pi*i/n),.26+.30*math.sin(2*math.pi*i/n),z+.05+.022*k+.03*math.sin(2*math.pi*i/n)) for i in range(n+1)]
+        for p,q in zip(P,P[1:]):rod(st,p,q,.014)
+    end(S,'x_key',[])
+def x_shovel():      # a snow shovel that stands in the snow
+    S=start(.0,cz=.12,tilt=8,dist=7.5);sn=mat('snow',(.86,.89,.94),.8,0,5,.06,.6);b_=mat('blade',(.015,.10,.38),.35,0,4,.08,.05,coat=.3);wd=mat('wood',*WOOD);st=mat('steel',(.70,.71,.73),.25,1);k=mat('black',(.02,.02,.022),.5);R=random.Random(6);b=bmesh.new();n,m=40,30;V=[]
+    M=__import__('mathutils').Matrix.Rotation(math.radians(-13),4,'Y')@__import__('mathutils').Matrix.Rotation(math.radians(-10),4,'X')
+    for i in range(n+1):
+        u=2*i/n-1;V.append([b.verts.new(M@Vector((u*(.50-.05*(j/m)**6),.16*u*u*(.6+.4*j/m)-.10*(j/m)**2+.02*math.cos(u*5*math.pi)*(j/m<.93),-.95+.88*j/m-.03*abs(u)**5*(j/m)))) for j in range(m+1)])
+    for i in range(n):
+        for j in range(m):b.faces.new((V[i][j],V[i+1][j],V[i+1][j+1],V[i][j+1]))
+    me=bpy.data.meshes.new('b');b.to_mesh(me);o=add(me,'b',b_,smooth=True);q=o.modifiers.new('s','SOLIDIFY');q.thickness=.022
+    p=lambda *a:tuple(M@Vector(a));rod(wd,p(0,-.05,-.35),p(0,-.02,1.02),.036);rod(b_,p(0,-.055,-.42),p(0,-.045,-.02),.055);rod(k,p(-.15,-.02,1.20),p(.15,-.02,1.20),.034);rod(k,p(-.15,-.02,1.20),p(0,-.02,1.0),.026);rod(k,p(.15,-.02,1.20),p(0,-.02,1.0),.026)
+    for x in(-.15,.15):ball(k,*p(x,-.02,1.20),.034)
+    b=bmesh.new();N=120;G=[[b.verts.new(((i/N-.5)*9,(j/N-.35)*9,-.78+.05*math.sin(i*.21+j*.09)+.04*math.sin(j*.27-i*.13)+.16*math.exp(-(((i/N-.5)*9-.1)**2+((j/N-.35)*9+.02)**2)*2.4)+R.uniform(-.006,.006))) for j in range(N+1)] for i in range(N+1)]
+    for i in range(N):
+        for j in range(N):b.faces.new((G[i][j],G[i+1][j],G[i+1][j+1],G[i][j+1]))
+    me=bpy.data.meshes.new('g');b.to_mesh(me);add(me,'g',sn,smooth=True)
+    for i in range(160):s=R.uniform(.012,.05);x=R.gauss(.1,.42);y=-abs(R.gauss(.1,.35));box(sn,x,y,-.76+.13*math.exp(-(x*x+y*y)*2.4)+s*.3,s,s*1.2,s*.8,s*.25,[R.uniform(0,90) for _ in'xyz'])
+    end(S,'x_shovel',[])
+def page():      # the front page of a newspaper that does not exist
+    from PIL import Image,ImageDraw,ImageFont
+    F='/usr/share/fonts/truetype/';f=lambda n,s:ImageFont.truetype(F+n,s);W_,H_=1500,1080;I=Image.new('RGB',(W_,H_),(226,221,208));d=ImageDraw.Draw(I);T='dejavu/DejaVuSerif-Bold.ttf';N_='dejavu/DejaVuSerif.ttf';ink=(28,27,26)
+    d.text((W_/2,92),'LES NOUVELLES',fill=ink,font=f(T,128),anchor='mm');d.line((50,172,1450,172),fill=ink,width=4);d.text((60,182),'Lundi 28 décembre',fill=ink,font=f(N_,26));d.text((1440,182),'2 $',fill=ink,font=f(N_,26),anchor='ra');d.line((50,222,1450,222),fill=ink,width=2)
+    d.text((60,240),'La première neige arrive',fill=ink,font=f(T,84));words='La ville se réveille sous une belle neige blanche. Les enfants jouent dehors et les autobus roulent plus lentement. Une dame sourit : « Enfin, c\'est l\'hiver ! » Les écoles restent ouvertes. Le marché ouvre à neuf heures. Demain, il fera plus froid, mais le soleil revient mercredi. Le métro circule comme d\'habitude.'.split();g=f(N_,23)
+    im=Image.open(os.environ.get('NEWSPHOTO','/tmp/photos/a1ef191eb6a6d6fe.jpg')).convert('L');im=im.crop((0,int(im.height*.08),im.width,int(im.height*.92)));im=im.resize((700,int(700*im.height/im.width)));im=im.crop((0,0,700,min(im.height,470)));I.paste(Image.merge('RGB',[im.point(lambda v,q=q:int(q*(.10+.88*v/255))) for q in(226,221,208)]),(60,370));k=0
+    d.text((60,380+im.height),'Le matin, au centre-ville',fill=ink,font=f(N_,22))
+    for x,y0,y1 in((60,885,1060),(415,885,1060),(790,370,1060),(1125,370,1060)):
+        y=y0;L=''
+        while y<y1:
+            a=words[k%len(words)]
+            if g.getlength(L+' '+a)>318:d.text((x,y),L.strip(),fill=ink,font=g);y+=31;L=a
+            else:L+=' '+a
+            k+=1
+    p=OUT+'/page.png';I.save(p);return p
+def x_news():
+    S=start(.15,cz=-.47,tilt=44,dist=4.9);table(-.5,(.23,.13,.075));dull();pg=page();t=math.radians(-11);pa=mat('paper',(.72,.69,.62),.8);m=bpy.data.materials.new('front');m.use_nodes=True;n=m.node_tree;B=n.nodes['Principled BSDF'];B.inputs['Roughness'].default_value=.8;i=n.nodes.new('ShaderNodeTexImage');i.image=bpy.data.images.load(pg);n.links.new(i.outputs[0],B.inputs['Base Color'])
+    def sheet(mt,h,dx,dy,k):
+        b=bmesh.new();uv=b.loops.layers.uv.new('u');N,Q=60,40;V=[]
+        for a in range(N+1):
+            row=[]
+            for c in range(Q+1):
+                u,v=a/N,c/Q;x,y=(u-.5)*2.02+dx,(v-.5)*1.45+dy;z=-.497+h+.055*max(0,1-v/.16)**2*(0)+.030*math.sin(u*3.1+k)*(1-v)**1.5+.075*max(0,(u-.72)/.28)**2*max(0,1-v*1.6)+h*.8*max(0,(v-.90)/.10)
+                row.append((b.verts.new((x*math.cos(t)-y*math.sin(t),x*math.sin(t)+y*math.cos(t),z)),u,v))
+            V.append(row)
+        for a in range(N):
+            for c in range(Q):
+                q=(V[a][c],V[a+1][c],V[a+1][c+1],V[a][c+1]);f=b.faces.new([w[0] for w in q])
+                for l,w in zip(f.loops,q):l[uv].uv=(w[1],w[2])
+        me=bpy.data.meshes.new('s');b.to_mesh(me);o=add(me,'s',mt,smooth=True);q=o.modifiers.new('s','SOLIDIFY');q.thickness=.0035
+    for k in range(9):sheet(pa,.004+k*.0062,.006*math.sin(k*2.3),.008*math.cos(k*1.7),0)
+    sheet(m,.066,0,0,0);end(S,'x_news',[])
 COLOURS={'red':(.58,.015,.012),'blue':(.012,.10,.50),'green':(.02,.30,.06),'yellow':(.88,.52,.01),'white':(.88,.88,.87),'black':(.008,.008,.009),'brown':(.16,.060,.022),'grey':(.24,.25,.26)}
 def tin(name,col):      # an open tin of paint, and a line of the same paint
     S=start(.15,cz=-.05,tilt=33);table(-.62,(.62,.52,.42) if name!='white' else (.28,.17,.10));st=mat('tin',(.62,.63,.65),.3,.95,5,.08);p=mat('paint',col,.12,0,1.5,.04,coat=.9);x,y,z=-.12,.05,-.62
@@ -335,5 +540,5 @@ def tin(name,col):      # an open tin of paint, and a line of the same paint
     for i in range(80):a=2*math.pi*i/80;q=1+.10*math.sin(3*a+1)+.06*math.sin(5*a);v.append(b.verts.new((.34*q*math.cos(a),.24*q*math.sin(a),0)))
     f=b.faces.new(v);r=bmesh.ops.extrude_face_region(b,geom=[f]);bmesh.ops.translate(b,vec=(0,0,.03),verts=[g for g in r['geom'] if isinstance(g,bmesh.types.BMVert)]);bmesh.ops.recalc_face_normals(b,faces=b.faces);me=bpy.data.meshes.new('drop');b.to_mesh(me);add(me,'drop',p,(.74,-.62,z),bevel=.024,seg=5);end(S,'x_c_'+name,[])
 for _k,_c in COLOURS.items():globals()['x_c_'+_k]=lambda k=_k,c=_c:tin(k,c)
-ALL='x_detour x_hush x_broom x_plaster x_star x_battery x_magnet x_chain x_folder x_eraser x_syrup x_drop x_soap x_radiator x_square x_idcard x_tower x_glass x_salt x_pepper x_scales x_arrowdown wsign wboard wcine wbus num cal tile1 tile2 tile3 pricetag door x_up x_left x_right x_yes x_no x_again x_warn x_card x_beside x_onb x_under x_inb x_behind x_front x_play x_swap x_vote'.split()+['x_c_'+k for k in COLOURS]
+ALL='x_butter x_key x_shovel x_news radio x_tempo x_pate x_gum x_mop x_pacifier x_bsugar x_scraper x_pothole x_vacuum x_detour x_hush x_broom x_plaster x_star x_battery x_magnet x_chain x_folder x_eraser x_syrup x_drop x_soap x_radiator x_square x_idcard x_tower x_glass x_salt x_pepper x_scales x_arrowdown wsign wboard wcine wbus num cal tile1 tile2 tile3 pricetag door x_up x_left x_right x_yes x_no x_again x_warn x_card x_beside x_onb x_under x_inb x_behind x_front x_play x_swap x_vote'.split()+['x_c_'+k for k in COLOURS]
 for n in NAMES or ALL:globals()[n]()

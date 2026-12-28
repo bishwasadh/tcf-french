@@ -2,6 +2,60 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.142.0 (2026-12-28): Own voices for the speaking exam
+- **About 950 more texts are said by our own voices** (computer voices, checked by computer, nobody has listened): the phrases for the three speaking tasks, the answers in "Talk about yourself", the exam's own words, and more lines that had failed before. 11 clips that sounded doubtful were left out.
+- **"Listen without looking" has a seventh group: "Phrases for the speaking exam".** A lesson goes on with the phone locked where every line of it has a clip.
+- Last parts of this round and the 64 Québec words come with the next version.
+
+## v5.141.0 (2026-12-28): three exam word cards corrected
+- **"se promener" has a sentence that shows it**: "Nous aimons nous promener au bord du fleuve." Before it was "promener les chiens" (to walk the dogs), another meaning.
+- "extérieur" is now "outdoor, outside" and "inutile" is "useless, unnecessary", as in their sentences. The English voice of the lessons for the ears was made again for these two lists.
+- All 406 example sentences are read again with this. To record: "Nous aimons nous promener au bord du fleuve."
+
+## v5.140.0 (2026-12-28): "le or la?" with your own words
+- **Half of each round are nouns from the learner's own word cards** (about 900 can come, before only the 252 of a fixed list), the ones that were wrong first. "Hear it" says them with un or une.
+- **Repaired: words that can be both are not asked any more.** "collègue", "élève" and "dentiste" had one right answer, but un and une are both right for them.
+- After the answer a hint from the end of the word, when there is one: "Nouns ending in -ment are nearly always masculine", or "Careful: ... but not this one" (une page). Test: `tools/tests/fast/gender.mjs`.
+
+## v5.139.0 (2026-12-28): "Write it back" has its own voices
+- **1,080 sentences of "Write it back"** are said by our own voices, the woman and the man in turns by text (computer voices, checked by computer, nobody has listened). 144 sentences still use the voice of the device; the last ones are being made.
+- Being recorded now: the phrases for the speaking exam, the answers in "Talk about yourself", the exam's own words, and the 64 Québec words.
+
+## v5.138.0 (2026-12-28): whole pictures, and nine better ones
+- **Repaired**: on the role-plays, "Build it" and "Tricky letters" the top 12 points of the picture were hidden behind the title line, so hair was cut off (`main>.wpic:first-child` in `look.css`). In a flat scene the heads stay whole too (`target` in `js/people.js`).
+- Two people beside a recording are not cut off at the shoulders any more, and the rooms behind the speakers show the room instead of the ceiling (`img.art.room`).
+- **Nine better pictures** after a look at all 407: butter, keys, a snow shovel and a French newspaper (`signs.py`), and photos for swimming, tablet, Canada goose, bill and money.
+
+## v5.137.0 (2026-12-28): Québec words in the Feed
+- "Heard in Canada" in the Feed shows the 64 new Québec words too, each one as soon as it has our own voice (by itself, nothing to change when the clips arrive).
+- Seven Québec words had no line in English letters that says how they sound (barrer, frette, chum, un bec, dispendieux, achaler, jasette); "chum" was also written with the wrong first sound in Nepali letters. All cards have both lines now.
+
+## v5.136.0 (2026-12-28): the last drawings are gone
+- **A real snowy owl** opens its wings when all four levels are reached (`js/owl.js`), instead of the drawn one.
+- **Real-looking pictures for the last words**: leg, dirty, smoke (photos), bald, thief, throat (people, `hair.bald` and `hair.mask` in `tools/pictures/hair.py`), "un abri d'auto" and "le pâté chinois" (`signs.py`).
+- **A real-looking radio** stands beside recordings where nobody is seen, in place of the drawn one (`radio` in `signs.py`, `cutOf` in `js/photos.js`).
+- **The front of a word card** shows the word in front of a real room out of focus, not on stripes. It is never a picture of the word, so nothing gives the answer away.
+
+## v5.135.0 (2026-12-28): hear your own words with the phone locked
+- **"Listen without looking" has two lists of your own**: the word cards that wait for a review (up to 16), and the words you got wrong. They play like the other lessons, with the phone locked. Hearing them changes no card, because a review needs an answer; answering is faster afterwards. The two lines are there only when something waits.
+- The meaning of a word is found in every list of the English voice now, so a word from any part of the app can be heard this way.
+
+## v5.134.0 (2026-12-28): people with real hair, and pictures for the words of Québec
+- **The people look much more real**: up to 60,000 single hairs grow on each head, in the colour and direction of the painted ones (`tools/pictures/hair.py`), and an open mouth is not black inside any more (`hum.py`). All 80 people are drawn again.
+- **60 words of the two Québec lists have a picture**: 25 real photos, and a mop, chewing gum, a pothole, a vacuum cleaner and more made with Blender (`QC_WORDS` in `js/art.js`). "une gomme" shows chewing gum, not an eraser.
+- **Repaired**: with the phone held sideways, the heads in the scenes and talks were cut off (`target` in `js/people.js`).
+
+## v5.133.0 (2026-12-28): voices for the longer questions, and useful sentences for the ears
+- **19 of the 20 longer listening questions** (`listening-9.json`) are said by our own voices, and all 12 newest long recordings now. One question still waits for one sentence (`L9-019`).
+- **16 of the 30 short words that were wrong are made again**, and 11 words whose old clip was not clear have a better one. The rest is said by the other voice or the voice of the device.
+- **"Listen without looking" has 23 more lessons**: the 204 sentences of "Repeat after me" by topic (work, food, housing, life in Canada and more), with the phone locked too.
+- **Lips follow the voice in many more places**: about 7,000 words and sentences had their lip movements ready, but the app looked for them in the wrong folder of the list (`mouths.json`) and only guessed. Fixed, also in `tools/mouths/mouths.py`, and the newest clips are added.
+
+## v5.132.0 (2026-12-28): 64 words you hear in Québec
+- **Two new word lists, "Québec: food, home and winter" and "Québec: people, town and talk"** (`co36`, `co37`, 1,184 words now). Until now the app had 23 such words, and only in the Feed. Each word has an example, a Nepali meaning and mostly a note: what people say in France, and when a word is only for everyday talk and not for a letter ("une job", "plate", "une piastre"). No listener from Québec has checked them yet.
+- 58 more words have a meaning when they are tapped. The lessons for the ears have the new lists too: `tools/voices/english.py <model> --only co36,co37` makes the English voice of single lists without touching the others.
+- The French clips of the 64 words and examples are not recorded yet, the phone's voice says them until then. Most of these words have no photo yet.
+
 ## v5.131.0 (2026-12-28): 24 long reading questions for level B2
 - **Between the short B2 questions and the long texts there was almost nothing:** only 8 questions had a text as long as in the exam. Now there are **24 more** (`data/reading-11.json`, about 105 to 145 words each): articles, letters, emails, true stories, rules and a film review, with questions about the main idea, the opinion, a detail, a sum and the meaning of an expression ("faire un malheur", "porter ses fruits"). Every wrong answer says why it is wrong. Source `tools/reading11-src.txt`, built by `python3 tools/reading9.py 11`. All people, places and studies are made up. No French teacher has read them yet.
 - 128 more words have a meaning and a sound line when they are tapped.

@@ -22487,6 +22487,262 @@
 "w",
 "la consommation"
 ],
+"0805a5d9ff92": [
+"w",
+"un abri d'auto"
+],
+"65f362dd4f1a": [
+"w",
+"une espadrille"
+],
+"336b68861e02": [
+"w",
+"une sacoche"
+],
+"9163f41c27e0": [
+"w",
+"une bordée"
+],
+"fedbdeb8cca6": [
+"w",
+"une souffleuse"
+],
+"d1f8643f59bb": [
+"w",
+"un grattoir"
+],
+"3e93df2c8b18": [
+"w",
+"le dégel"
+],
+"315fea444bff": [
+"w",
+"un nid-de-poule"
+],
+"f01c4d1a0e9d": [
+"w",
+"une cabane à sucre"
+],
+"a6e8a36045ce": [
+"w",
+"la tire"
+],
+"b80e5ee81bce": [
+"w",
+"une fève"
+],
+"977dbd513571": [
+"w",
+"une patate"
+],
+"410590e2ca22": [
+"w",
+"un bleuet"
+],
+"ef9c97937018": [
+"w",
+"une canneberge"
+],
+"56a29e2bbb81": [
+"w",
+"une boisson gazeuse"
+],
+"b952adf5afed": [
+"w",
+"une croustille"
+],
+"873190c22b7b": [
+"w",
+"un beigne"
+],
+"402bf3cf8fd9": [
+"w",
+"une gomme"
+],
+"4b7c4a768263": [
+"w",
+"une arachide"
+],
+"8efc07632d50": [
+"w",
+"un melon d'eau"
+],
+"d2ce00d3864e": [
+"w",
+"la cassonade"
+],
+"2f24bf9ea4a0": [
+"w",
+"le pâté chinois"
+],
+"91919fe1fd4e": [
+"w",
+"une tourtière"
+],
+"6ab3c7908cda": [
+"w",
+"une circulaire"
+],
+"06518e6a2f71": [
+"w",
+"une fournaise"
+],
+"c73388921180": [
+"w",
+"une chaufferette"
+],
+"496b55cd2748": [
+"w",
+"une balayeuse"
+],
+"8e8c05682c4a": [
+"w",
+"une vadrouille"
+],
+"977a735c0f62": [
+"w",
+"une débarbouillette"
+],
+"e59d665156e5": [
+"w",
+"une suce"
+],
+"ae3c232be9f8": [
+"w",
+"une couche"
+],
+"dfd6db9cf807": [
+"w",
+"un linge à vaisselle"
+],
+"69fd6acdcaaa": [
+"w",
+"une fin de semaine"
+],
+"21cb1e78bbdb": [
+"w",
+"une job"
+],
+"99e63fc6b73e": [
+"w",
+"un coloc"
+],
+"f4008cfb8aa6": [
+"w",
+"un condo"
+],
+"4714dee75870": [
+"w",
+"clavarder"
+],
+"582f09da749d": [
+"w",
+"un pourriel"
+],
+"e75a3632e530": [
+"w",
+"une infolettre"
+],
+"fa965425ea58": [
+"w",
+"une session"
+],
+"41678f080ea4": [
+"w",
+"la carte soleil"
+],
+"2b2429b5c182": [
+"w",
+"une prescription"
+],
+"326310a346ae": [
+"w",
+"débarquer"
+],
+"f81e9ab6e649": [
+"w",
+"présentement"
+],
+"2514a2bc30cc": [
+"w",
+"tanné"
+],
+"7ae04d4ab926": [
+"w",
+"plate"
+],
+"59252952f262": [
+"w",
+"écœurant"
+],
+"3ce25d389411": [
+"w",
+"niaiser"
+],
+"9cccc3788a0d": [
+"w",
+"placoter"
+],
+"f7fdcc913605": [
+"w",
+"la chicane"
+],
+"bf9c32f9b39b": [
+"w",
+"une gang"
+],
+"d3149c7c8b5c": [
+"w",
+"quétaine"
+],
+"fd15266fb440": [
+"w",
+"un itinérant"
+],
+"89fb72cfc59c": [
+"w",
+"un aréna"
+],
+"0a8b04d0be21": [
+"w",
+"une motoneige"
+],
+"071b8d016f77": [
+"w",
+"un centre d'achats"
+],
+"6de2072ee837": [
+"w",
+"à la prochaine"
+],
+"5e47f477d29e": [
+"w",
+"un maringouin"
+],
+"e9d2950f6e4d": [
+"w",
+"une outarde"
+],
+"986beafc97bc": [
+"w",
+"un chevreuil"
+],
+"2829e8a72471": [
+"w",
+"une moufette"
+],
+"b8fff31b43a4": [
+"w",
+"avoir hâte"
+],
+"4a89b995f44c": [
+"w",
+"faire du pouce"
+],
+"ef9d040be625": [
+"w",
+"une piastre"
+],
 "df4b6aecbaf3": [
 "w",
 "Je veux venir, mais je travaille."
@@ -24726,6 +24982,134 @@
 "3a7daef5089b": [
 "w",
 "Cet hôtel offre tout le confort."
+],
+"72c94dcd0852": [
+"w",
+"L'hiver, sa voiture est sous un abri d'auto."
+],
+"fb426f5ee6f5": [
+"w",
+"Mes clés sont dans ma sacoche."
+],
+"9757dfa60c55": [
+"w",
+"La souffleuse passe dans la rue à six heures."
+],
+"83b579a0e531": [
+"w",
+"Au printemps, le dégel abîme les routes."
+],
+"04088cefd844": [
+"w",
+"En mars, on mange à la cabane à sucre."
+],
+"c0b2f0a48287": [
+"w",
+"Le matin, il mange des fèves au lard."
+],
+"932534a56efb": [
+"w",
+"Je mets des bleuets dans mon yogourt."
+],
+"51274924c0d9": [
+"w",
+"Une boisson gazeuse a beaucoup de sucre."
+],
+"69ebeda8e062": [
+"w",
+"Un café et un beigne, s'il vous plaît."
+],
+"ef186d7b4367": [
+"w",
+"Mon fils ne peut pas manger d'arachides."
+],
+"393dadea8e2e": [
+"w",
+"On met de la cassonade dans le gâteau."
+],
+"1f5ae0db2c63": [
+"w",
+"À Noël, on mange de la tourtière."
+],
+"26a8b8332cce": [
+"w",
+"La fournaise ne marche plus et il fait froid."
+],
+"89dedc9eb249": [
+"w",
+"Je passe la balayeuse le samedi."
+],
+"1efda6a1dae9": [
+"w",
+"Lave ton visage avec la débarbouillette."
+],
+"9522d3c38712": [
+"w",
+"Il faut changer la couche du bébé."
+],
+"2422550d5a7a": [
+"w",
+"Je travaille une fin de semaine sur deux."
+],
+"1d178fa99791": [
+"w",
+"Mon coloc ne fait jamais la vaisselle."
+],
+"5dee92649369": [
+"w",
+"Je clavarde avec ma sœur le soir."
+],
+"2a194ec70621": [
+"w",
+"Je reçois l'infolettre de la bibliothèque."
+],
+"5e426612f661": [
+"w",
+"Apportez votre carte soleil à la clinique."
+],
+"22391147e1e1": [
+"w",
+"Je débarque au prochain arrêt."
+],
+"10f8f83de992": [
+"w",
+"Je suis tanné de la neige !"
+],
+"73e7da134f04": [
+"w",
+"Ton gâteau est écœurant !"
+],
+"ba24c79c6c91": [
+"w",
+"Ils placotent devant l'école."
+],
+"536254958518": [
+"w",
+"On y va toute la gang !"
+],
+"5e71facfddf1": [
+"w",
+"Un itinérant dort dans le métro."
+],
+"35641acba8a8": [
+"w",
+"L'hiver, il va au village en motoneige."
+],
+"6b71953508ba": [
+"w",
+"Merci et à la prochaine !"
+],
+"91e72b24f058": [
+"w",
+"Les outardes partent vers le sud."
+],
+"c98c863dd94b": [
+"w",
+"Ça sent la moufette dans le jardin."
+],
+"25ca0fd8927b": [
+"w",
+"Il fait du pouce jusqu'à Québec."
 ],
 "3ee08139d2fb": [
 "m",
@@ -29151,6 +29535,262 @@
 "m",
 "la consommation"
 ],
+"35cda3191d94": [
+"m",
+"un abri d'auto"
+],
+"8cec14a4453a": [
+"m",
+"une espadrille"
+],
+"06490582d034": [
+"m",
+"une sacoche"
+],
+"46418ebc763c": [
+"m",
+"une bordée"
+],
+"bd2ae284c559": [
+"m",
+"une souffleuse"
+],
+"503e9cc3e41a": [
+"m",
+"un grattoir"
+],
+"d72e18b042d7": [
+"m",
+"le dégel"
+],
+"94173443a76f": [
+"m",
+"un nid-de-poule"
+],
+"5ab0f8346669": [
+"m",
+"une cabane à sucre"
+],
+"0c54cf28a3d2": [
+"m",
+"la tire"
+],
+"7c95e327acd9": [
+"m",
+"une fève"
+],
+"63db356ac525": [
+"m",
+"une patate"
+],
+"56d17aa4cb6b": [
+"m",
+"un bleuet"
+],
+"1725e1c0ce8f": [
+"m",
+"une canneberge"
+],
+"fd37a75f1f72": [
+"m",
+"une boisson gazeuse"
+],
+"d611b3ec2e78": [
+"m",
+"une croustille"
+],
+"993fe73ebae9": [
+"m",
+"un beigne"
+],
+"bcaa16bbc7aa": [
+"m",
+"une gomme"
+],
+"e4cdefc58dd7": [
+"m",
+"une arachide"
+],
+"a8efa355e6ca": [
+"m",
+"un melon d'eau"
+],
+"fe449b9c95a1": [
+"m",
+"la cassonade"
+],
+"c7504a83a87a": [
+"m",
+"le pâté chinois"
+],
+"b887937921b1": [
+"m",
+"une tourtière"
+],
+"803c40e39ac3": [
+"m",
+"une circulaire"
+],
+"a010d6571976": [
+"m",
+"une fournaise"
+],
+"7cb05ae68dcc": [
+"m",
+"une chaufferette"
+],
+"dfa7293028d8": [
+"m",
+"une balayeuse"
+],
+"4a0f4fb167fc": [
+"m",
+"une vadrouille"
+],
+"3d768681f7ce": [
+"m",
+"une débarbouillette"
+],
+"9dfec42982ec": [
+"m",
+"une suce"
+],
+"b36ea6c4c42d": [
+"m",
+"une couche"
+],
+"0453cc0d797a": [
+"m",
+"un linge à vaisselle"
+],
+"81d299ab00c8": [
+"m",
+"une fin de semaine"
+],
+"68624e64b696": [
+"m",
+"une job"
+],
+"26dad3442cd8": [
+"m",
+"un coloc"
+],
+"43c2e08c2188": [
+"m",
+"un condo"
+],
+"657a4c2e379c": [
+"m",
+"clavarder"
+],
+"6b858d2640ae": [
+"m",
+"un pourriel"
+],
+"6a13208a7710": [
+"m",
+"une infolettre"
+],
+"a04d8508a7eb": [
+"m",
+"une session"
+],
+"e79a9ab0de02": [
+"m",
+"la carte soleil"
+],
+"808a8facd634": [
+"m",
+"une prescription"
+],
+"205f16c361b7": [
+"m",
+"débarquer"
+],
+"6820e5e9cc79": [
+"m",
+"présentement"
+],
+"c8901f32e8f5": [
+"m",
+"tanné"
+],
+"821775c89926": [
+"m",
+"plate"
+],
+"5e39789c5904": [
+"m",
+"écœurant"
+],
+"43f7f718106d": [
+"m",
+"niaiser"
+],
+"ddc3324afacf": [
+"m",
+"placoter"
+],
+"0062e38e0fd4": [
+"m",
+"la chicane"
+],
+"6246f867f95f": [
+"m",
+"une gang"
+],
+"c8685c07c3e6": [
+"m",
+"quétaine"
+],
+"5168710896be": [
+"m",
+"un itinérant"
+],
+"6d66e678eca6": [
+"m",
+"un aréna"
+],
+"fc01a589f79b": [
+"m",
+"une motoneige"
+],
+"72f76b36e125": [
+"m",
+"un centre d'achats"
+],
+"d08e4737744c": [
+"m",
+"à la prochaine"
+],
+"178231f4c2fb": [
+"m",
+"un maringouin"
+],
+"3140ad36dd81": [
+"m",
+"une outarde"
+],
+"f5acdd522caf": [
+"m",
+"un chevreuil"
+],
+"895a0daddbe3": [
+"m",
+"une moufette"
+],
+"6548bf829396": [
+"m",
+"avoir hâte"
+],
+"519d2e3e1c31": [
+"m",
+"faire du pouce"
+],
+"bb4dba7f953f": [
+"m",
+"une piastre"
+],
 "25e1a6985c67": [
 "m",
 "Je reste ici parce que je suis malade."
@@ -31386,6 +32026,134 @@
 "4a2bc9c381e2": [
 "m",
 "Il faut réduire notre consommation d'eau."
+],
+"7fabdf70b19e": [
+"m",
+"Mets tes espadrilles pour courir."
+],
+"2309576494b3": [
+"m",
+"On attend une grosse bordée de neige ce soir."
+],
+"6316ee2e0536": [
+"m",
+"Prends le grattoir, il y a de la glace sur l'auto."
+],
+"8427195fb82f": [
+"m",
+"Attention au nid-de-poule devant toi !"
+],
+"caf44ffa46b0": [
+"m",
+"Les enfants mangent de la tire sur la neige."
+],
+"0c0c9e8a380e": [
+"m",
+"Je mets des patates dans la soupe."
+],
+"7c78f95648f4": [
+"m",
+"Tu veux du jus de canneberge ?"
+],
+"e57c2fe5e5a7": [
+"m",
+"Il mange des croustilles devant la télé."
+],
+"e2500965a583": [
+"m",
+"Jette ta gomme avant d'entrer."
+],
+"173abf968196": [
+"m",
+"On coupe le melon d'eau pour le dessert."
+],
+"c848ed833496": [
+"m",
+"Ma mère fait un bon pâté chinois."
+],
+"fa2a1e55c169": [
+"m",
+"Regarde les prix dans la circulaire."
+],
+"d40717771a66": [
+"m",
+"Il y a une chaufferette dans la chambre."
+],
+"84ad6f97291e": [
+"m",
+"La vadrouille est à côté du balai."
+],
+"ce2a8111d4f3": [
+"m",
+"Le bébé pleure, il veut sa suce."
+],
+"6d2e0199cc37": [
+"m",
+"Prends le linge à vaisselle et aide-moi."
+],
+"644d793f8194": [
+"m",
+"Elle a trouvé une bonne job."
+],
+"ac318c84c189": [
+"m",
+"Ils ont acheté un condo à Laval."
+],
+"0d38dabe58dc": [
+"m",
+"N'ouvre pas ce message, c'est un pourriel."
+],
+"3dc8a064878b": [
+"m",
+"La session d'hiver commence en janvier."
+],
+"ba35de69b4f4": [
+"m",
+"Le médecin me donne une prescription."
+],
+"d04f5727db21": [
+"m",
+"Je suis présentement en réunion."
+],
+"690bd67383f4": [
+"m",
+"Ce film est vraiment plate."
+],
+"1bcc1e32d5ae": [
+"m",
+"Arrête de me niaiser !"
+],
+"8ad5863b073f": [
+"m",
+"Pas de chicane à table, s'il vous plaît."
+],
+"9c0a02dcb61d": [
+"m",
+"J'aime cette chanson, même si elle est quétaine."
+],
+"a1155dd89343": [
+"m",
+"Le match commence à 19 h à l'aréna."
+],
+"e87bf005efb7": [
+"m",
+"On va au centre d'achats quand il pleut."
+],
+"570271c6ba6e": [
+"m",
+"Il y a trop de maringouins près du lac."
+],
+"ab84870df8d6": [
+"m",
+"Un chevreuil traverse la route."
+],
+"04deea491a2c": [
+"m",
+"J'ai hâte à l'été !"
+],
+"9b4b1c086522": [
+"m",
+"Ça coûte dix piastres."
 ],
 "5dc198ee0a47": [
 "w",
@@ -36723,6 +37491,190 @@
 "m",
 "s'apercevoir de"
 ],
+"5aeef0f85e86": [
+"w",
+"Vous êtes prêts ?"
+],
+"b6e3d4d4f373": [
+"w",
+"il a, elle a"
+],
+"189e22d8247c": [
+"w",
+"Nous avons assez de temps."
+],
+"b4ea0a2ee607": [
+"w",
+"ton, ta, tes"
+],
+"65998571cd29": [
+"w",
+"votre, vos"
+],
+"efc7707fa2ec": [
+"w",
+"Nous n'avons pas le temps."
+],
+"153020df5be9": [
+"w",
+"Nous cherchons un appartement."
+],
+"8388e26b6cf4": [
+"w",
+"Comment allez-vous ?"
+],
+"3efa88543cfc": [
+"w",
+"Qu'est-ce que vous allez faire ?"
+],
+"f39d9c38ec0d": [
+"w",
+"on est"
+],
+"773d77caf068": [
+"w",
+"Qu'est-ce que vous faites ?"
+],
+"b6a898fe3638": [
+"w",
+"eu"
+],
+"ce6b66c87428": [
+"w",
+"J'aimerais travailler dans un hôpital."
+],
+"e5f5e00a9017": [
+"w",
+"J'aimerais que tu fasses attention."
+],
+"f7f0f082d87d": [
+"w",
+"pour que"
+],
+"43dbe1559f33": [
+"w",
+"ceux, celles"
+],
+"f4dc7ea3598f": [
+"w",
+"T'es où ?"
+],
+"3d1915d9a822": [
+"w",
+"J'ai pas le temps."
+],
+"cf868b586ffd": [
+"w",
+"Chu en retard."
+],
+"8bd155d1ff8f": [
+"w",
+"Chais pas."
+],
+"2c79c29081a3": [
+"w",
+"nous autres"
+],
+"881f3edad9a4": [
+"w",
+"eux autres"
+],
+"0c0ba53cd386": [
+"w",
+"m'as"
+],
+"1606371dfb50": [
+"m",
+"Vous êtes prêts ?"
+],
+"49b74e63703e": [
+"m",
+"il a, elle a"
+],
+"98546a343aea": [
+"m",
+"Nous avons assez de temps."
+],
+"0aace095f39f": [
+"m",
+"ton, ta, tes"
+],
+"268b7f448b34": [
+"m",
+"votre, vos"
+],
+"f561a06ffa23": [
+"m",
+"Nous n'avons pas le temps."
+],
+"43717464bf29": [
+"m",
+"Nous cherchons un appartement."
+],
+"4d737b7a4710": [
+"m",
+"Comment allez-vous ?"
+],
+"53dd405700f2": [
+"m",
+"Qu'est-ce que vous allez faire ?"
+],
+"ff691f0da043": [
+"m",
+"on est"
+],
+"ae1638f9be75": [
+"m",
+"Qu'est-ce que vous faites ?"
+],
+"fb31d8842e6e": [
+"m",
+"eu"
+],
+"dca2020edba3": [
+"m",
+"J'aimerais travailler dans un hôpital."
+],
+"ad9c5dd13fe8": [
+"m",
+"J'aimerais que tu fasses attention."
+],
+"091a5ec0f997": [
+"m",
+"pour que"
+],
+"0ca7c2864181": [
+"m",
+"ceux, celles"
+],
+"642bed9c268b": [
+"m",
+"T'es où ?"
+],
+"2c4506ddc638": [
+"m",
+"J'ai pas le temps."
+],
+"ef9fba1495bb": [
+"m",
+"Chu en retard."
+],
+"d04cf9a7c5bc": [
+"m",
+"Chais pas."
+],
+"a46936c4f77d": [
+"m",
+"nous autres"
+],
+"6cd6b8142cd2": [
+"m",
+"eux autres"
+],
+"110b3916bd6b": [
+"m",
+"m'as"
+],
 "123b7e0a26c4": [
 "w",
 "Je travaille à la maison."
@@ -40779,9 +41731,9 @@
 "w",
 "À réchauffer 5 minutes au micro-ondes ou 10 minutes à la casserole."
 ],
-"5854d638c443": [
+"d71b51c31dde": [
 "w",
-"Oui, j'y vais tous les samedis matin pour promener les chiens et nettoyer les enclos."
+"Nous aimons nous promener au bord du fleuve."
 ],
 "ec0d604124e8": [
 "w",

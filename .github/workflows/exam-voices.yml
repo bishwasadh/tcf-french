@@ -13,9 +13,9 @@ jobs:
     timeout-minutes: 350
     strategy:
       fail-fast: false
-      max-parallel: ${{ github.ref_name == 'exam-voices-2' && 10 || 6 }}        # 20 free computers in all: a release of the app needs one too
+      max-parallel: 16        # only while nothing else records: 20 free computers in all, a release of the app needs two
       matrix:
-        part: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+        part: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
     steps:
       - uses: actions/checkout@v4
         with: { persist-credentials: false }
@@ -28,7 +28,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/asr" && curl -sfL https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-turbo.tar.bz2 | tar xj --strip-components 1 -C "$RUNNER_TEMP/asr"
       - run: |
           read -r MINUTES TAKES FIRST < tools/voices/exam-run.txt; ONLY=""; [ -f tools/voices/exam-only.txt ] && ONLY="--only tools/voices/exam-only.txt"
-          python -W ignore tools/voices/exam_clips.py make work --shard ${{ matrix.part }}/18 --minutes "$MINUTES" --takes "$TAKES" --first "$FIRST" $ONLY --asr "$RUNNER_TEMP/asr" 2>&1 | grep -vE 'it/s|%\|'
+          python -W ignore tools/voices/exam_clips.py make work --shard ${{ matrix.part }}/16 --minutes "$MINUTES" --takes "$TAKES" --first "$FIRST" $ONLY --asr "$RUNNER_TEMP/asr" 2>&1 | grep -vE 'it/s|%\|'
         shell: bash
       - uses: actions/upload-artifact@v4
         if: always()

@@ -6,6 +6,7 @@ LIGHTS={'in':{'exposure':.38,'world':(.55,.46,.40),'ambient':.30,'lamps':_in},'o
 F,M,P='Adults/Female_Adult_','Adults/Male_Adult_','Professions/'
 WOMEN={'nina':F+'01','carole':F+'02','lea':F+'03','sophie':F+'04','anne':F+'05','samira':F+'06','claire':F+'07','julie':F+'08','eve':F+'12','lise':F+'13','barista':F+'14','diane':F+'15','clerk':F+'17','nadia':F+'11','driver':P+'Business_Female_01','tremblay':P+'Business_Female_02','owner':P+'Business_Female_03','agent':P+'Business_Female_04','cook':P+'Chef_Female_01','nurse':P+'Medical_Female_01','pharmacist':P+'Medical_Female_02'}
 MEN={'paul':M+'02','henri':M+'03','sam':M+'04','luc':M+'05','eric':M+'06','david':M+'07','marc':M+'08','moussa':M+'12','gilles':M+'13','roger':M+'14','tom':M+'16','karim':M+'17','boss':P+'Wood_Male_01','manager':P+'Business_Male_05','guy':P+'Business_Male_07','doctor':P+'Medical_Male_03'}
+HAIR={w:{'back':1,'length':.045,'lift':.003} for w in [F+n for n in('01','04','07','11','12','17')]+[P+'Business_Female_04',P+'Medical_Female_01',P+'Medical_Female_02']}      # hair that is tied back (hair.py)
 OUTSIDE='julie sophie diane lea henri sam paul tom'.split()
 CAST={'you':{'who':M+'10','side':'left'},'you-out':{'who':M+'10','side':'left','light':'out'}}
 for k,w in {**WOMEN,**MEN}.items():CAST[k]={'who':w,'side':'right'}
@@ -20,5 +21,8 @@ WORDS={'nurse':(P+'Medical_Female_01',''),'cook':(P+'Chef_Female_01',''),'doctor
  'student':(F+'08',''),'studentm':(M+'04',''),'sad':(F+'03','sad'),'angry':(M+'05','angry'),'tired':(M+'02','tired'),'bored':(F+'01','bored'),'scared':(F+'07','scared'),'worried':(P+'Business_Female_03','worried'),'proud':(M+'13','proud'),
  'cry':(F+'08','cry'),'headache':(F+'02','pain'),'ill':(M+'16','ill'),'dunno':(M+'07','unsure'),'hello':(P+'Medical_Female_02','happy'),'laugh':(M+'17','laugh'),'think':(M+'03','think'),}
 WORDS.update(boy=('Children/Male_Child_01','happy'),girl=('Children/Female_Child_01','happy'))
+WORDS.update(bald=(M+'14','happy'),thief=(M+'13','stern'))
 for k,(w,m) in WORDS.items():CAST['w-'+k]={'who':w,'side':'front','feel':m,'one':True}
 CAST['w-studentm']['up']=.045
+WORDS['throat']=(M+'16','');CAST['w-throat']={'who':M+'16','side':'front','feel':'','one':True,'lens':300,'up':-.062,'tilt':-10}
+CAST['w-bald']['head']='bald';CAST['w-thief']['head']='mask'

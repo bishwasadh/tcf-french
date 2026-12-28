@@ -26,6 +26,12 @@ def load(a,name):
             mr=N.new('ShaderNodeMapRange');mr.inputs['To Min'].default_value=.72;mr.inputs['To Max'].default_value=.33;L.new(spe.outputs[0],mr.inputs[0]);L.new(mr.outputs[0],b.inputs['Roughness'])
         if k=='head':
             b.inputs['Subsurface Weight'].default_value=.12;b.inputs['Subsurface Radius'].default_value=(1,.35,.2);b.inputs['Subsurface Scale'].default_value=.012
+            # Light in an open mouth: the tongue and the inside glow a little in their own colour. They are in the lower left corner of the painted head.
+            t=N.new('ShaderNodeTexCoord');xy=N.new('ShaderNodeSeparateXYZ');L.new(t.outputs['UV'],xy.inputs[0]);I=[]
+            for ax,v in((0,.205),(1,.41)):
+                q=N.new('ShaderNodeMath');q.operation='LESS_THAN';q.inputs[1].default_value=v;L.new(xy.outputs[ax],q.inputs[0]);I.append(q)
+            q=N.new('ShaderNodeMath');q.operation='MULTIPLY';L.new(I[0].outputs[0],q.inputs[0]);L.new(I[1].outputs[0],q.inputs[1]);q2=N.new('ShaderNodeMath');q2.operation='MULTIPLY';q2.inputs[1].default_value=float(os.environ.get('MOUTH','1.2'));L.new(q.outputs[0],q2.inputs[0])
+            L.new(q2.outputs[0],b.inputs['Emission Strength']);L.new(col.outputs[0],b.inputs['Emission Color'])
     arm=next(o for o in new if o.type=='ARMATURE');me=[o for o in new if o.type=='MESH']
     if arm.animation_data:arm.animation_data_clear()
     for o in me:

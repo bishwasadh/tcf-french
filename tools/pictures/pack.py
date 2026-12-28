@@ -67,11 +67,12 @@ for n in [k for k,v in CAST.items() if v['side']=='front']:      # people alone:
     if CAST[n].get('one'):im=grade(Image.open(f'{PEOPLE}/{n}/all.png'))
     else:L['solo'][n],im,q=person(n)
     full=photo(BEHIND.get(k,BEHIND['']),n)[0].convert('RGBA');full.alpha_composite(im);r=int(q['u']*2.4);cx,cy=int(q['pivot'][0]),int(q['lip'][1]-q['u']*.55);r=min(r,cx,W-cx);t=max(0,cy-r)
+    if 'lens' in CAST[n]:cx,r,t=W//2,H//2,0      # not the face: the middle of the picture
     L['faces'][k]=[save(full.resize((640,480),3),n+'-w',78,True),save(full.crop((cx-r,t,cx+r,t+2*r)).resize((168,168),3),n+'-wt',78,True)]
 # Things that carry a word (signs.py), with something out of focus behind them
 FONT='/usr/share/fonts/opentype/inter/Inter-Bold.otf'      # any bold font
 SIGNS={'wsign':'4ca716','wboard':'03cb58dfb0ecb4fd','wcine':'4f3ba5fd9898461a','wbus':'4f3ba5fd9898461a','num':'4ca716','cal':'cafe-montreal.jpg','tile1':'cafe-montreal.jpg','tile2':'cafe-montreal.jpg','tile3':'03cb58dfb0ecb4fd'};L['signs']={}
-X={'pricetag':'2fb758af358ea115','door':'cafe-montreal.jpg',**{'x_'+k:'270a75' for k in'up arrowdown left right yes no again warn card play swap detour hush'.split()},'x_tower':'270a75',**{'x_'+k:'cafe-montreal.jpg' for k in'glass salt pepper scales broom plaster star battery magnet chain folder eraser syrup drop soap radiator square idcard beside onb under inb behind front vote c_red c_blue c_green c_yellow c_white c_black c_brown c_grey'.split()}}
+X={'x_tempo':'a1ef191eb6a6d6fe','x_shovel':'a1ef191eb6a6d6fe',**{'x_'+k:'cafe-montreal.jpg' for k in'pate butter key news'.split()},'pricetag':'2fb758af358ea115','door':'cafe-montreal.jpg',**{'x_'+k:'270a75' for k in'up arrowdown left right yes no again warn card play swap detour hush'.split()},'x_tower':'270a75',**{'x_'+k:'cafe-montreal.jpg' for k in'gum mop pacifier bsugar scraper pothole vacuum glass salt pepper scales broom plaster star battery magnet chain folder eraser syrup drop soap radiator square idcard beside onb under inb behind front vote c_red c_blue c_green c_yellow c_white c_black c_brown c_grey'.split()}}
 for n,ph in {**SIGNS,**X}.items():
     p=os.environ.get('SIGNS','')+'/'+n
     if not os.path.exists(p+'.json'):print('no sign',n);continue
@@ -85,6 +86,8 @@ for n,ph in {**SIGNS,**X}.items():
             L['faces'][k]=[save(q.resize((640,480),3),k+'-w',80,True),save((q.crop((int(W/2-H*.44),0,int(W/2+H*.44),int(H*.88))) if n[:2]=='x_' and ph=='270a75' and n!='x_tower' else q.crop((120,0,840,720))).resize((168,168),3),k+'-wt',80,True)]
         continue
     L['signs'][n]=[save(o.resize((800,600),3),'sign-'+n,80,True),json.load(open(p+'.json'))]
+if os.path.exists(os.environ.get('SIGNS','')+'/radio.png'):      # cut out: beside a recording where nobody is seen
+    q=Image.open(os.environ['SIGNS']+'/radio.png').convert('RGBA');x0,y0,x1,y1=q.getbbox();k=max(x1-x0,y1-y0);o=Image.new('RGBA',(k,k));o.paste(q.crop((x0,y0,x1,y1)),((k-x1+x0)//2,k-y1+y0));L['cut']={'radio':save(o.resize((320,320),3),'radio-cut',84)}
 def write(face,sign,text):      # the same short text on one of the things, as a picture of a word
     if sign not in L['signs']:return
     q=Image.open(DIR+L['signs'][sign][0]).convert('RGB').resize((W,H),3);x,y,w,h=L['signs'][sign][1][0];f=ImageFont.truetype(FONT,200);z=min(h*H*.80/200,w*W*.92/f.getlength(text));ImageDraw.Draw(q).text((x*W,y*H),text,fill='#1c262c' if sign=='cal' else '#f4f4ec',font=ImageFont.truetype(FONT,int(200*z)),anchor='mm')

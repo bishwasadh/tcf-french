@@ -51,7 +51,8 @@ def look(o):
         for v in o:look(v)
 for f in sorted(glob.glob(ROOT+'/data/*.json')+glob.glob(V+'*.json')):look(json.load(open(f)))
 first={l['fr'] for s in json.load(open(V+'scenes.json'))['scenes'] for l in s['lines']}
-jobs=[(k,t,n) for k in 'wm' for t,n in voices[k]['files'].items() if t[0]!='~' and n[:-4] not in old[k]];
+place=lambda k,n:('exam',n.split('/')[-1]) if '/' in n else (k,n)      # a word that lies in the folder of the exam clips is looked up there (js/people.js)
+jobs=[(*place(k,n),t) for k in 'wm' for t,n in voices[k]['files'].items() if t[0]!='~'];jobs=[(k,t,n) for k,n,t in jobs if n[:-4] not in old.get(k,{})];
 for k in ('exam',):new_=old.setdefault(k,{});jobs+=[(k,l[1],n) for t,L in lines.items() if len(L)==len(exam['items'][t]) for l,n in zip(L,exam['items'][t]) if n and n[:-4] not in new_]
 jobs.sort(key=lambda j:(j[1] not in first,j[0]!='exam'));jobs=jobs[part::parts]
 new=old if parts==1 else {'step':40,'w':{},'m':{},'exam':{}}

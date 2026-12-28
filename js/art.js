@@ -1,7 +1,7 @@
 // All pictures of the app, drawn here with a few shapes: no image files, nothing to download, sharp at every size.
 // An object is drawn around the point 0,0 and fits into 100 x 100. A picture puts objects on a backdrop of 400 x 300.
 // Colours that change between day and night are variables (--a-...) from look.css. The rest stay the same, like a photo.
-import { stillOf, thumbOf, photoOf, photoSrc, hasPhoto, hasLive, soloHtml, roomOf, signOf, keepDrawn } from './photos.js';
+import { stillOf, thumbOf, photoOf, photoSrc, hasPhoto, hasLive, soloHtml, roomOf, signOf, keepDrawn, cutOf } from './photos.js';
 import { more, MORE_WORDS } from './art-more.js';
 import { forTalk, TALK_WORDS } from './art-talk.js';
 import { forCards, CARD_WORDS } from './art-cards.js';
@@ -208,7 +208,7 @@ export const roomFor = key => roomOf(hash('room' + key), '').replace('class="art
 export const place = (tint, key) => roomOf(hash('room' + key), drawnPlace(tint, key));
 const drawnPlace = (tint, key) => `<svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${SETS.big(TINT[tint], hash(tint + key), 'p2')}</svg>`;
 // A thing alone that stands on whatever is under it (the radio in the listening picture).
-export const standing = n => `<svg class="art mini" viewBox="0 0 100 100" aria-hidden="true">${at(50, 62, .84, object(n))}</svg>`;
+export const standing = n => cutOf(n, `<svg class="art mini" viewBox="0 0 100 100" aria-hidden="true">${at(50, 62, .84, object(n))}</svg>`);
 // A small square picture for lists and circles: one object on one colour.
 // A small picture: the real photo when there is one. With letters or a number on it (o) it is drawn.
 export const thumb = (n, tint = 'teal', o) => (o?.t || o?.n || Array.isArray(o) ? onSign([[n, 0, 0, 1, o]], inkThumb(n, tint, o), '', true) : photoOf(n, inkThumb(n, tint, o), true));
@@ -334,7 +334,70 @@ for (const [w, n, f, t] of [['blanc / blanche', 'white', '#fff', 'teal'], ['noir
 'lundi mardi mercredi jeudi vendredi samedi dimanche'.split(' ').forEach((d, i) => { M[d] = ['cal', TINTS[i % 5], { t: d.slice(0, 3).toUpperCase() }]; }); 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split(' ').forEach((m, i) => { M[m] = ['cal', ['blue', 'blue', 'leaf', 'leaf', 'pink', 'sun', 'sun', 'sun', 'red', 'red', 'sand', 'blue'][i], { t: MON[i] }]; }); add(['cal', 'pink', { t: '1 MAI' }], 'le premier mai|je suis né en mai'); add(['cal', 'teal'], 'quand ?|quel jour ?|un rendez-vous|aujourd\'hui');
 for (const [w, h, m] of [['quelle heure est-il ?', 10, 10], ['il est une heure', 1, 0], ['il est huit heures', 8, 0], ['huit heures et demie', 8, 30], ['neuf heures et quart', 9, 15], ['midi', 12, 0], ['quinze heures', 15, 0], ['dix-neuf heures trente', 19, 30]]) M[w] = ['clock', h > 12 ? 'navy' : 'sun', { h, m }];
 M.quatre = ['num', 'sun', { n: '4' }];
-for (const line of (TALK_WORDS + '\n' + MORE_WORDS + '\n' + CARD_WORDS).split('\n')) { const [k, ...W] = line.split('|'), [o, t] = k.split(' '), [n, x] = o.split(':'); W.forEach(w => { M[w] ||= x ? [n, t, { n: x }] : [n, t]; }); }
+// The words of Québec (co36 and co37 in core-words.json).
+const QC_WORDS = `tempo blue|un abri d'auto
+pate sand|le pâté chinois
+sneaker teal|une espadrille
+handbag pink|une sacoche
+snowfall blue|une bordée
+snowblower red|une souffleuse
+scraper blue|un grattoir
+thaw blue|le dégel
+pothole sand|un nid-de-poule
+shack sand|une cabane à sucre
+syrup sun|la tire
+bean sand|une fève
+potato leaf|une patate
+blueberry blue|un bleuet
+cranberry red|une canneberge
+soda red|une boisson gazeuse
+chips sun|une croustille
+donut pink|un beigne
+gum teal|une gomme|gomme
+peanut sand|une arachide
+watermelon leaf|un melon d'eau
+bsugar sand|la cassonade
+meatpie sun|une tourtière
+flyer blue|une circulaire
+furnace red|une fournaise
+radiator teal|une chaufferette
+vacuum red|une balayeuse
+mop teal|une vadrouille
+washcloth pink|une débarbouillette
+pacifier pink|une suce
+diaper blue|une couche
+dishtowel sand|un linge à vaisselle
+weekend sun|une fin de semaine
+desk blue|une job
+two teal|un coloc
+building blue|un condo
+laptop teal|clavarder
+mail red|un pourriel
+news sand|une infolettre
+school leaf|une session
+idcard blue|la carte soleil
+pills teal|une prescription
+bus blue|débarquer
+clock sun|présentement
+bored sand|tanné
+bored blue|plate
+thumbup sun|écœurant
+laugh sun|niaiser
+talk teal|placoter
+angry red|la chicane
+group leaf|une gang
+rink blue|un aréna
+snowmobile sun|une motoneige
+bags pink|un centre d'achats
+wave teal|à la prochaine
+mosquito sand|un maringouin
+goose blue|une outarde
+deer leaf|un chevreuil
+skunk leaf|une moufette
+hello sun|avoir hâte
+thumbup leaf|faire du pouce
+coins sun|une piastre`;
+for (const line of (QC_WORDS + '\n' + TALK_WORDS + '\n' + MORE_WORDS + '\n' + CARD_WORDS).split('\n')) { const [k, ...W] = line.split('|'), [o, t] = k.split(' '), [n, x] = o.split(':'); W.forEach(w => { M[w] ||= x ? [n, t, { n: x }] : [n, t]; }); }
 // Nouns alone, for the dictionary and "le or la?": 'object tint|noun|noun'. Only things that a picture shows without doubt.
 const NOUN = {}; for (const line of `desk sun|emploi
 money sand|salaire|paie|caution
@@ -479,10 +542,10 @@ export function letterPicture(fr, k = 0) {
   const C = [['#fff', K.teal], [K.yel, K.ink], [K.teal, '#fff'], [K.ink, '#fff']], t = TINTS[k % 5], c = C[t === 'sun' ? 2 : k % 4], up = fr === fr.toUpperCase() && fr !== fr.toLowerCase(), one = [...fr].length;
   return picture([['flat', t], ...(up ? [['tile', 134, 128, 1.45, { t: fr, f: c[0], i: c[1] }], ['tile', 268, 146, 1.2, { t: fr.toLowerCase(), f: '#fff', i: K.teal }]] : [['tile', 200, 142, one > 2 ? 1.45 : 1.6, { t: fr, f: c[0], i: c[1] }]])], { foot: true });
 }
-// The front of a word card: the word alone on the colour that its picture stands on. next = the card under it in the pile.
+// The front of a word card: the word alone, in front of a room out of focus (so that nothing gives the answer away); without photos on the colour that its picture stands on. next = the card under it in the pile.
 export function wordCard(it, open, next) {
-  const w = wordArt(it), t = w?.[1] || tintOf(it.fr), pic = open && w, n = Math.max(...it.fr.split(/[\s-]+/).map(x => x.length), it.fr.length / 2.6, 4);
-  return `<div class="deck">${next ? `<i style="background:${TINT[wordArt(next)?.[1] || tintOf(next.fr)][0]}"></i>` : ''}<div class="wpic face">${pic ? wordPicture(it) : picture([['flat', t]])}${pic ? '' : `<div class="big${t === 'navy' ? ' pale' : ''}" lang="fr" style="--n:${n.toFixed(1)}">${it.fr.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`)}</div>`}</div></div>${pic ? `<div class="big" lang="fr">${it.fr.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`)}</div>` : ''}`;
+  const w = wordArt(it), t = w?.[1] || tintOf(it.fr), pic = open && w, n = Math.max(...it.fr.split(/[\s-]+/).map(x => x.length), it.fr.length / 2.6, 4), flat = picture([['flat', t]]), room = pic ? '' : roomOf(hash('room' + it.fr), flat);
+  return `<div class="deck">${next ? `<i style="background:${TINT[wordArt(next)?.[1] || tintOf(next.fr)][0]}"></i>` : ''}<div class="wpic face">${pic ? wordPicture(it) : room}${pic ? '' : `<div class="big${room !== flat ? ' lit' : t === 'navy' ? ' pale' : ''}" lang="fr" style="--n:${n.toFixed(1)}">${it.fr.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`)}</div>`}</div></div>${pic ? `<div class="big" lang="fr">${it.fr.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`)}</div>` : ''}`;
 }
 export const wordThumb = (it, k = 0) => { const w = wordArt(it); return w ? small(w[0], w[1], w[2]) : ''; };
 // The same for a scene or a sentence game: what it is about.
