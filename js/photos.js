@@ -1,7 +1,7 @@
 // The real-looking pictures that stand still: photos of things and places, and the pictures of js/people.js without movement. No drawing is lost: it stands under every picture and is shown when a file can't be loaded.
 // Knows nothing about the page, so that js/art.js can use it anywhere. js/content.js says which pictures there are.
-let live = null, photos = null;
-export const setPhotos = (l, p) => { live = l; photos = p; };
+let live = null, photos = null, city = null;
+export const setPhotos = (l, p, c) => { live = l; photos = p; city = c; };
 const place = id => live?.places?.[id], at = f => live.dir + f;
 export const hasLive = id => !!place(id);
 // The same picture without movement, for covers and lists. drawn = what is shown when the file can't be loaded.
@@ -27,5 +27,5 @@ export async function savePictures() {
   const L = [...Object.values(live.places).flatMap(p => [p.thumb, p.still, p.bg]), ...Object.values(live.people).flatMap(q => [q.face, q.body[0], q.head[0], q.mouth[0], q.eyes[0]]), ...Object.values(live.solo || {}).flatMap(q => [q.body[0], q.head[0], q.mouth[0], q.eyes[0], q.moods[0]]), ...Object.values(live.faces || {}).flat()].filter(f => f && !have.has(f));
   const T = Object.values(photos?.of || {}), things = [...T.map(x => x[1]), ...T.map(x => x[0])].filter(f => !have.has(f)).map(f => photos.dir + f);
   const sounds = ['talk', 'hall', 'bus', 'metro', 'street', 'park', 'kitchen', 'sea', 'wind'].filter(n => !have.has(n + '.mp3')).map(n => `data/pic/sound/${n}.mp3`);
-  for (const f of [...L.map(at), ...things, ...sounds]) { try { await fetch(f); } catch { return; } await new Promise(r => setTimeout(r, 250)); }
+  for (const f of [...L.map(at), ...['off', 'on'].filter(k => city && !have.has(city[k])).map(k => at(city[k])), ...things, ...sounds]) { try { await fetch(f); } catch { return; } await new Promise(r => setTimeout(r, 250)); }
 }
