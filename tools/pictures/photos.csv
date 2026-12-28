@@ -42,7 +42,6 @@ place:r25,270a754a2c6c78c0,train,abdallahh,https://www.flickr.com/photos/hussein
 place:r26,e1cd3f6c8713b840,test,hu album,https://www.flickr.com/photos/hualbum2012/9022572453,Campus scape autumn 2008
 place:r27,5f11abd0046f9775,train,Savoir-faire Linux,https://www.flickr.com/photos/savoirfairelinux/17292220843,Salle de formation - Montréal
 place:r28,78ff483a860e8708,train,Mélanie Plante,https://www.flickr.com/photos/melouplante/4128009200,Gaspésie
-word:aa,64a315e8b5fb323c,validation,Antonio  Valente,https://www.flickr.com/photos/45901002@N07/14878444338,01 copertina agenda LHYRA
 word:ambulance,8e72808537176248,validation,Avrillon,https://www.flickr.com/photos/nicolas_avrillon/9334361691,Plan rouge Bretigny
 word:apple,8b8e4fd1f51c249d,test,Étienne Pouvreau,https://www.flickr.com/photos/etiennepouvreau/15524416922,Couleurs d'automne
 word:arm,7fc0230d52501fb8,test,Dan Zen,https://www.flickr.com/photos/danzen/549956475,Hand of Delphine
@@ -90,11 +89,12 @@ word:building,84f3e59c0ad02586,test,xiquinhosilva,https://www.flickr.com/photos/
 word:bulb,7b8a74d6f2dad295,validation,Ramunas Geciauskas,https://www.flickr.com/photos/qisur/4351196974,Idea Bulb
 word:bus,78a4ef6aef4ae9de,test,Greg Gjerdingen,https://www.flickr.com/photos/greggjerdingen/15265478877,1946 Chevrolet School Bus  &quot;SoKool Bus&quot;
 word:busstop,49434e5d97c0d2d4,train,Payton Chung,https://www.flickr.com/photos/paytonc/4832518391,Smart bus shelter 2
-word:butter,2b933f17c4a392e8,test,Bob Peters,https://www.flickr.com/photos/22179048@N05/5144040332,7512
+word:butter,6614ea3963a34cb6,validation,jibunkaiwai,https://www.flickr.com/photos/97493971@N04/14903536851,DSC_2398
 word:button,6a85b95762445a98,validation,Sivam Krish,https://www.flickr.com/photos/onejustone/8026369717,Alloy Wheel Collection
 word:cabin,ec1417e0baf957e6,test,Jim Kravitz,https://www.flickr.com/photos/jimmypk/2290836028,McNamara Hutte
 word:cake,b3b2c362b381229e,test,Truth 4 all,https://www.flickr.com/photos/45639276@N05/17270929091,Tea and cake
 word:cal,5d31c8b084562a09,validation,trenttsd,https://www.flickr.com/photos/84335369@N00/7980713197,Raise Your Credit Score (263/365)
+word:calc,06e4a536f657f9ae,test,Justus Blümer,https://www.flickr.com/photos/justusbluemer/6044933517,TAN Generator
 word:camera,32713a818daa6988,test,HiggySTFC,https://www.flickr.com/photos/higgystfc/1106931026,My Nikon D40
 word:canyon,1ba45cbad0da6136,validation,travelmag.com,https://www.flickr.com/photos/113306963@N05/13806793503,"Canyon, Toro Toro National Park, Bolivia"
 word:car,7cc6e9cf16b63ec3,validation,pyntofmyld,https://www.flickr.com/photos/pyntofmyld/14969638429,Volvo Amazon
@@ -102,9 +102,10 @@ word:carrot,1f478ca86790836d,test,François  Philipp,https://www.flickr.com/phot
 word:cart,5fa734f3cc9ebb83,test,Creative Tools,https://www.flickr.com/photos/creative_tools/4292682561,CreativeTools.se - PackshotCreator - Miniature shopping cart
 word:cat,e87f996758d38b3d,test,Nick Hubbard,https://www.flickr.com/photos/nickhubbard/5294252859,Ivington-10
 word:chair,bb6354d5a56debd5,test,RJ,https://www.flickr.com/photos/62821779@N05/8394111515,chiavari chair
+word:chart,831782b1d2e832b8,validation,DigitalRalph,https://www.flickr.com/photos/ralphpaglia/13024705534,DealerELITE Internet Trainer Survey Bar Graph
 word:cheese,2b8f5adbf64c1d1f,test,opacity,https://www.flickr.com/photos/opacity/8669831713,cheese 2 - Cabot Creamery - Baconfest 2013.jpg
 word:cherry,bf812405296c685c,validation,Steve Johnson,https://www.flickr.com/photos/artbystevejohnson/5512650527,pink cherries
-word:chili,d86ba16eff9a723a,test,Dan,https://www.flickr.com/photos/newslighter/512651,Pepper
+word:chili,f58a2f90811a02a4,test,J P Davidson,https://www.flickr.com/photos/jpdavidsonimages/4752642640,Red Peppers
 word:chocolate,d0cd94ba42557b82,test,jules,https://www.flickr.com/photos/stone-soup/3866423477,chocolate-2
 word:church,b002c353c37aa7f6,test,George Iordanou,https://www.flickr.com/photos/iordanou/3807424486,Traditional church near the sea
 word:circus,fb0224876c9a0168,validation,Brian Holland,https://www.flickr.com/photos/bholl7510/9305452135,Busch Gardens Williamsburg - Entwined
@@ -114,7 +115,7 @@ word:cloud,5a8cd4e7ae2b6084,test,Patrick Denker,https://www.flickr.com/photos/pd
 word:cmouse,f4581c5e117f45dd,test,jamal idris,https://www.flickr.com/photos/126009213@N08/14973933862,IMG_1409
 word:coat,85d8345415f6871f,test,jarito,https://www.flickr.com/photos/seno/3225903637,northface hyvent - L
 word:coffeemaker,140bcbf466ec81ba,test,Jackie Waters,https://www.flickr.com/photos/quotablekidney/4464946411,Bunn Coffee Maker
-word:coins,d021acbed98d62f6,validation,Chris Gladis,https://www.flickr.com/photos/mshades/411772113,10 yen
+word:coins,73aaae090a2f2416,test,Creative Tools,https://www.flickr.com/photos/creative_tools/5078505486,CreativeTools.se - PackshotCreator - Canada Dollar
 word:cold,ed53e8a904237c5a,test,George M. Groutas,https://www.flickr.com/photos/jorge-11/4358302423,Baneasa Airport
 word:coldc,836dfe1dd59fa42a,test,mike,https://www.flickr.com/photos/mikeyboydotcom/12643880825,bus
 word:compassN,cf1c8014f2efec4c,test,tom_bullock,https://www.flickr.com/photos/tombullock/18242390624,Exploring
@@ -125,7 +126,7 @@ word:cookie,e32f3f8c65a968fe,test,Fermented Thoughts,https://www.flickr.com/phot
 word:corn,128d2f7b9eed698c,test,liz west,https://www.flickr.com/photos/calliope/7564086796,corn
 word:court,3ccaf258f76698cc,test,Andrew Deacon,https://www.flickr.com/photos/aedeacon/1463428304,Jameson Hall
 word:cow,57711acbb13dc757,validation,docentjoyce,https://www.flickr.com/photos/docentjoyce/773578293/,Pecho Ranch Day 2007
-word:crepes,9387ea8ca00b49fa,test,Watershed Post,https://www.flickr.com/photos/watershedpost/10414177263,"Sunday breakfast at my home, by Stefanie Blanchard"
+word:crepes,7828457c3b20308d,test,Jan-Willem Reusink,https://www.flickr.com/photos/jimmybenson/9900835874,Ice & Pancake :)
 word:croissant,3ad02019ef9f66b7,test,Faruk Ateş,https://www.flickr.com/photos/kurafire/8231372179,Almond croissant
 word:crosswalk,e1a67941e8500704,test,Helena,https://www.flickr.com/photos/heleenmeijer/6886702365,Zebra to ????
 word:crowd,fe2235d59ab4cf42,validation,The Conmunity -  Pop Culture Geek,https://www.flickr.com/photos/popculturegeek/4836634211,Anime Expo 2010 - LA
@@ -148,6 +149,7 @@ word:ear,f5b75e5fa2892a75,test,IvanWalsh.com,https://www.flickr.com/photos/ivanw
 word:eater,87e5e47fef6de6d4,validation,Shuichi Aizawa,https://www.flickr.com/photos/shuichi/3183509325,Untitled
 word:eggs,838080dd2c93d1b3,validation,soapydishwater,https://www.flickr.com/photos/soapy/5443357800,Mixed Browns
 word:elephant,c6cc72bb6764b835,validation,Charles Barilleaux,https://www.flickr.com/photos/bontempscharly/3436782360,DSC_0065.JPG
+word:empty,17a655217a0e43f9,validation,jlggb,https://www.flickr.com/photos/jlggb/8249469965,deux-verres-kassel
 word:escalator,c64c2511495292dd,test,Blondinrikard Fröberg,https://www.flickr.com/photos/blondinrikard/18824317755,Down the rabbit hole
 word:exam,751dbc7a476477d8,test,Bo-Yi Wu,https://www.flickr.com/photos/appleboy/2133551880,PC241319
 word:eyes,67a423fd89d2bd8e,test,Quinlan Pfiffer,https://www.flickr.com/photos/104820964@N07/16941897023,eye
@@ -157,6 +159,7 @@ word:feather,8a49a4b9ff70b72d,test,Mary Clark,https://www.flickr.com/photos/mary
 word:fence,71673ca58a26e5c5,test,Ariana Rose Taylor-Stanley,https://www.flickr.com/photos/arts/18078845,Bainbridge
 word:field,4b1c6cb7b27ffa28,test,Stuart Caie,https://www.flickr.com/photos/kyz/3565873025,Furrowed bend
 word:film,fdc4f759d37c7041,test,Hirotomo.SABETTO,https://www.flickr.com/photos/hsabetto/8391967750,Vacant hall
+word:finish,f8147eb749b0c878,validation,Ludovic Bertron,https://www.flickr.com/photos/23912576@N05/3025279606,Feminine Strength
 word:fire,0b5a656f7b0eed2f,test,Thiago A.,https://www.flickr.com/photos/thiago_avancini/5870605479,Fire!
 word:firetruck,645b5ca371bc5d8f,test,J Wynia,https://www.flickr.com/photos/jwynia/173271670,Earl Brown Days Parade 2006 011
 word:fish,19cf275288c73c5b,validation,Peter Linehan,https://www.flickr.com/photos/p_linehan/5231925452,P1090470
@@ -180,7 +183,6 @@ word:gauge,a08cfd07ad688a82,test,Taiyo FUJII,https://www.flickr.com/photos/t_tra
 word:gear,b7b4991192d15d49,test,Emmanuel Gilloz,https://www.flickr.com/photos/watsdesign/5878076189,DSCF6603
 word:gift,009a31d9b7ed7f33,test,Tradlands,https://www.flickr.com/photos/tradlands/18891374042,"After 2 days of cancelled flights and tearful airport goodbyes with my family I arrived to the ⚡️BEST⚡️ package of goodies from @thepoorporker. Campfire coffee, a selvage patch, and enamel mugs! THANK YOU, Robyn! ❤️"
 word:giraffe,0d55f26eeb3c8f6d,test,Brian Ralphs,https://www.flickr.com/photos/birdbrian/3568157891,2009-03-19 Kalahara Maa Maas 198
-word:glass,17a655217a0e43f9,validation,jlggb,https://www.flickr.com/photos/jlggb/8249469965,deux-verres-kassel
 word:gloves,20c330a140128d67,test,Aur-yr,https://www.flickr.com/photos/17899271@N04/2002436229,Angora gloves
 word:grandp,e98703889080e4bc,test,Imágenes Gratis Online,https://www.flickr.com/photos/130481724@N06/15937574733,Family outdoors taking self portrait
 word:grapes,a2668ed9ff2657c9,test,Waiting For The Word,https://www.flickr.com/photos/waitingfortheword/8617703623,The True Vine
@@ -225,7 +227,7 @@ word:ladder,117e1bc184d38694,test,Steven Groves,https://www.flickr.com/photos/st
 word:lamp,f8657f315807b98f,test,www.homejobsbymom.com,https://www.flickr.com/photos/76588981@N02/16993554482,pSMTNA-54268255_999_main_t360x450
 word:laptop,8b031007bf62947a,validation,Dudu Pontes,https://www.flickr.com/photos/dudup/2606652998,MacBook Air
 word:laundry,80a17b76041f644e,validation,jwalsh,https://www.flickr.com/photos/jwalsh_/2547917821,Vešeraj  express laundry  EUNEXT Beograd
-word:leaf,0e9a3f95f19d2aaa,test,wisegie,https://www.flickr.com/photos/whizzer/6078031187,Canadian flag
+word:leaf,d8a7a9282348fd90,validation,Andrea Pokrzywinski,https://www.flickr.com/photos/andreagp/8907077256,DSC_1364.jpg
 word:leafs,0413829b526e69cc,test,Richard Martin,https://www.flickr.com/photos/bevrichardmartin/10600197756/,High Bridge Trail Ride 017
 word:leather,15182348c2e822a3,test,ebiggs vancouver,https://www.flickr.com/photos/ee_biggs/16902062160,1989 Strout
 word:lift,75b58881d868d7db,train,Metropolitan Transportation Authority of the State of New York,https://www.flickr.com/photos/mtaphotos/13960625990,Forest Hills-71st Av. ADA Elevators
@@ -262,7 +264,7 @@ word:mushroom,b6b06efa5a5021cc,validation,Keith McDuffee,https://www.flickr.com/
 word:music,9bb6720c02bb72af,validation,Pat (Cletch) Williams,https://www.flickr.com/photos/cletch/5313271004,Holiday Collage Concert
 word:narrow,09c51578bda20b16,test,Anna-Maria Oléhn,https://www.flickr.com/photos/agrajag42/16583051821,Cardiff Castle
 word:news,ba8409388a3d694e,validation,Kevin Marks,https://www.flickr.com/photos/kevinmarks/3045584579,Mimi Ito headlines the Mercury News
-word:nose,b578aa44d293f98e,test,watchsmart,https://www.flickr.com/photos/watchsmart/7767617274/,IMG_5074
+word:nose,8dad8383febfece2,test,Reindertot,https://www.flickr.com/photos/reindertot/2409932985,Cumple Nata 23
 word:notes,6a8cd9833dbddde2,test,TheArches,https://www.flickr.com/photos/thearches/5184906992,Words Per Minute
 word:oil,f3810091b3aae3b7,test,italiagermaniablog,https://www.flickr.com/photos/76764873@N03/11099131276,Sardinien der Sinne - Inaugurazione
 word:olds,10f8edae04861e4a,test,David Lisbona,https://www.flickr.com/photos/dlisbona/1051984778/,Albert and Marion
@@ -282,7 +284,6 @@ word:pastry,8d40ec8009fb8c94,validation,Rebecca Siegel,https://www.flickr.com/ph
 word:pear,053f36af5398b259,test,Delaney Turner,https://www.flickr.com/photos/claydevoute/4991964324,DSC_0135_2
 word:pen,7a8dc12ccec45d77,test,Matt Seppings,https://www.flickr.com/photos/chumpolo/5326919558,Special Pen!
 word:pencil,2e610c3dfb4bb02f,validation,photosteve101,https://www.flickr.com/photos/42931449@N07/5418395236,Pencil's nib / pencil close up / macro / with with cross-section paper
-word:pepper,82cb2a0da16335a3,test,Elizabeth McClay,https://www.flickr.com/photos/emcclay/4596620023,"Pepper, Salt."
 word:pharm,cde903c976f2975f,validation,Prefeitura Municipal Itanhaém,https://www.flickr.com/photos/governomunicipaldeitanhaem/8076689260,Medicamentos gratuitos nas unidades de saúde
 word:phone,661c1e47fc85b584,test,Kevin Marsh,https://www.flickr.com/photos/kevinmarsh/2433111380,iPhone on CSI: Miami
 word:phoner,1358c04ed69c772c,test,Lars K Jensen,https://www.flickr.com/photos/larskjensen/3039765111/,Old school phone
@@ -321,10 +322,8 @@ word:rug,3da8fe05d89063cb,test,Herry Lawford,https://www.flickr.com/photos/herry
 word:ruler,7c00650766183548,test,eurok,https://www.flickr.com/photos/21025851@N00/2169212178,Drum Sticks 1
 word:run,e4af06d7c8b74d86,test,Oklahoma River Events,https://www.flickr.com/photos/oklahomariverevents/15478811272,GRR_ICFChamp-PanAm_9.27.14_D7100-1593
 word:salad,359ded78c488dbe2,test,Laura,https://www.flickr.com/photos/tigergirl/7145564897,Stacy & Jay's Wedding Reception
-word:salt,82cb2a0da16335a3,test,Elizabeth McClay,https://www.flickr.com/photos/emcclay/4596620023,"Pepper, Salt."
 word:sand,6e5f2a7471dfa47f,validation,[Alexandre],https://www.flickr.com/photos/alexandredebie/15280382385,Valle de Dali
 word:sauce,409e6e7b3650d7e3,test,Naotake Murayama,https://www.flickr.com/photos/naotakem/6154424451,Easy Bolognese Sauce
-word:scales,9e5910be48010369,validation,brittgow,https://www.flickr.com/photos/brittgow/4781928289,Egg osmosis experiment
 word:scarf,845bc101bab91ea8,validation,Martha W McQuade,https://www.flickr.com/photos/uniform-studio/3231281499,readymade plaid scarf
 word:school,384c40047ff7c36f,validation,Luigi Mengato,https://www.flickr.com/photos/luigimengato/4987649510,IMG_2626
 word:scissors,8ad7adb76cab5eea,test,Jūlija Mazhora,https://www.flickr.com/photos/109927353@N07/11984147425,IMG_7683
@@ -378,6 +377,7 @@ word:tap,cbdc8e992e9100d9,test,David Metzener,https://www.flickr.com/photos/vesp
 word:target,8bb6f3d311a725f8,test,Yuichiro Haga,https://www.flickr.com/photos/infinity-d/5693032701,イケメン達にまじってダーツなう
 word:teacup,e6697a9f8ec12c82,validation,KARL-SEBASTIAN SCHULTE,https://www.flickr.com/photos/karlsebastianschulte/15833536048,Tea for one
 word:teapot,138c39c208ae5c0a,test,Melissa Bridgman,https://www.flickr.com/photos/bridgmanpottery/157341809,White sea urchin-inspired teapot
+word:teeth,2d30942904300348,test,jackhorsfield,https://www.flickr.com/photos/56832294@N03/5646083299,Rocky Horror Pic Show Lips
 word:tent,ecd4936663b81f2c,validation,Jelle Vandebeeck,https://www.flickr.com/photos/jellevandebeeck/697126180,Untitled
 word:terrace,bdb4b28fc086bb53,test,scott feldstein,https://www.flickr.com/photos/scottfeldstein/3569574687,stained!
 word:thumbup,a3741c76ff39cc5a,test,Ministerio TIC Colombia,https://www.flickr.com/photos/ministerio_tic/6803411519,Trámites y servicios
@@ -386,7 +386,6 @@ word:toaster,87a6437eb03c0dfc,test,Patrick Mueller,https://www.flickr.com/photos
 word:tomato,b05c738c595a0f28,test,Audrey,https://www.flickr.com/photos/audreyjm529/225570639,Tomato Straight Off The Vine
 word:tooth,e15271ec1fe6f02d,test,torbakhopper,https://www.flickr.com/photos/gazeronly/4882792196,teeth whitening
 word:towel,4c2aa06343311226,test,Gabrielle,https://www.flickr.com/photos/gabby-girl/5565758504,Fabrics for Mini Quadrilateral Quilt
-word:tower,1b9988ad53a4d63c,test,Zach Chisholm,https://www.flickr.com/photos/artifishall/4768112976,Space Needle
 word:tractor,c62f895dfceb1d9d,test,Joseph SARDIN,https://www.flickr.com/photos/14328577@N08/6318895687,Burn After Driving
 word:trail,c288b628fb00ac02,test,benet2006,https://www.flickr.com/photos/benetd/14524480437,"Above Pictured Rock Cave, Wyalusing State Park"
 word:train,63448ea5140d5c67,test,www.GlynLowe.com,https://www.flickr.com/photos/glynlowe/20603668889,German high speed train Intercity Express ICE Hamburg Germany
@@ -398,7 +397,7 @@ word:tv,8d9b602f440109a0,test,yana.o,https://www.flickr.com/photos/yanaofrasio/5
 word:umbrella,bc93c64026b69daf,test,Wendy Berry,https://www.flickr.com/photos/twodolla/6015973372/,Amelia wants this for our patio furniture. She is so gay.
 word:veg,5df03b895388d46e,train,Mah Ta,https://www.flickr.com/photos/mah-ta/8612896910,Vegetables
 word:walk,5038a8326e39b682,test,zack Mccarthy,https://www.flickr.com/photos/zack-attack/289014756,dunny 2
-word:wall,7a14c1c24dfa870b,test,Les Chatfield,https://www.flickr.com/photos/elsie/191121583,In case of fire.
+word:wall,dd6147c2f575b4d6,test,Steven Damron,https://www.flickr.com/photos/sadsnaps/4638642673,rock wall with snake head
 word:wallet,db8c37105e01e1ba,validation,gcg2009,https://www.flickr.com/photos/51219817@N04/4777334202,Leather Asus Mouse Pad
 word:warehouse,53d674784ad6e307,test,U.S. Department of Agriculture,https://www.flickr.com/photos/usdagov/11325441234,20131121-OC-RAE-0125
 word:washer,7a5b91070a0d7929,validation,BuzzFarmers,https://www.flickr.com/photos/buzzfarmers/7318168486,Laundromat.

@@ -19,7 +19,7 @@ import { screenStories, chapters, chaptersDone, chapterDue, chapterToday } from 
 import { screenMiddleList, nextMiddle, middleLessons, middleDone, middleToday } from './middle.js';
 import { screenBuild } from './build.js';
 import { screenScene } from './scenes.js';
-import { screenEar, screenChallenge } from './ear.js';
+import { screenEar, screenChallenge, nextEars } from './ear.js';
 import { screenFeed } from './feed.js';
 import { nextBlock, nextScene, nextEar, markMissed, markKnown, missedNow, missedOpen, roundsOf } from './learn.js';
 import { TOOLS, dailyTool, screenAnswer, screenDictation, screenPairs, screenMissed, screenFirstText, screenQuickTest } from './practice.js';
@@ -68,7 +68,7 @@ import { airHtml, airLine, airOn } from './onair.js';
 import { paperHtml } from './papers.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, TIPS, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.125.0';
+const VERSION = '5.128.0';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -100,7 +100,10 @@ function planFor(day = today()) {
     else if (s || c.scenes) add('scenes', '💬', s ? 'Scene: ' + s.title : 'Scene', 8, s ? '#/scene/' + s.id : '#/scene', null, '', (c.scenes || 0) > 0);
     const t = dailyTool(); if (t) add('prac', t.ico, t.name, 5, '#/' + t.id, null, '', (c.prac || 0) > 0);
     if (st === 0 && (e || c.ear)) add('ear', '🎧', 'Listen without looking', 6, e ? '#/ear/' + e.id : '#/ear', null, '', (c.ear || 0) > 0);
+    if (st > 0) earsNow();
   };
+  // After the beginner course: words to hear on the way, with the phone in the pocket (ear.js).
+  const earsNow = () => { const e = nextEars(); if (e || c.ear) add('ear', '🎧', e && !c.ear ? 'On the way: ' + e.title : 'Listen without looking', 10, e && !c.ear ? '#/ear/' + e.id : '#/ear', null, '', (c.ear || 0) > 0); };
   // After the beginner course: one everyday lesson a day (middle.js) until all of them are done.
   const mid = () => { const m = nextMiddle(); if (fromZero() && (m || middleToday())) add('middle', '🏙️', m && !middleToday() ? 'Lesson: ' + m.title : 'Everyday lesson', 15, m && !middleToday() ? '#/middle/' + m.id : '#/middle', null, '', middleToday()); const s = fromZero() && !chapterToday() && chapterDue(); if (s || (fromZero() && chapterToday())) add('story', '📕', s ? 'Story: ' + s.title : 'Story', 8, s ? '#/story/' + s.id : '#/story', null, '', chapterToday()); };
   // Listening starts with one step-by-step set a day (ladder.js), as long as there are new ones; its three questions count. Every third day it is a set of the first questions of the exam (firstear.js).
@@ -157,6 +160,7 @@ function planFor(day = today()) {
   // Version 2 blocks (only when their content exists)
   if (study && C.v2.grammar) { const L = todaysLesson(); add('grammar', '📐', `Grammar: ${L.title_en || L.title}`, 10, '#/lesson/today', null, '', !!Object.values(state.grammar).find(g => g.date === day)); }
   if (study) { verbNow(); repairNow(); changeNow(); const wb = nextBack(); if (dow % 2 === 0 && (wb || backToday())) add('writeback', '✍️', wb && !backToday() ? `Write it back: ${backTitle(wb)}` : 'Write it back', 8, wb && !backToday() ? '#/writeback/' + wb.id : '#/writeback', null, '', backToday()); else { const n = !joinToday() && nextJoin(); if (joins().length) add('join', '🔗', n ? `Better sentences: ${n.title}` : 'Better sentences', 6, n ? '#/join/' + n.id : joinToday() ? '#/join' : '#/join/mix', null, '', joinToday()); } }      // Monday, Wednesday, Friday: joining sentences or saying them another way (join.js). Tuesday, Thursday: a short text written back from its English (writeback.js)
+  if (study) earsNow();
   if (study && C.v2.shadowing) add('shadowing', '🗣️', 'Shadowing a real clip', 15, '#/shadow', null, '', (state.shadow[day]?.mins || 0) >= 15);
   // Weakest skill gets +10 min (nothing else is cut)
   const weak = V2.weakestSkill();
@@ -768,7 +772,7 @@ function screenProgress() {
     <p class="center small"><a href="#/placement">Retake placement test</a></p>`;
   // The words you learned last, as a wall of pictures. Tap one to hear it.
   const seen = new Map(); for (const l of zeroLessons()) if (state.zero[l.id]) for (const it of l.kind === 'letter' ? l.phrases || [] : l.items) if (it.fr.length < 24) seen.set(it.fr, it); const wall = [...seen.values()].slice(-18).reverse(), L = lights();
-  render('Progress', `${cityHtml({ tall: true })}<p class="won"><span class="lit"><i></i>${L.on} of ${L.all} windows lit. Every word you learn lights one.</span></p>
+  render('Progress', `${cityHtml({ tall: true })}<p class="won"><span class="lit"><i></i>${L.on} of ${L.all} words. Every new word lights up your city.</span></p>
     <section class="lead"><h2>${run ? `${run} day${run > 1 ? 's' : ''} in a row` : 'Your week'}</h2>
       <div class="week">${week.map(d => { const on = dayCounts(d), some = inDay(d) > 0; return `<div class="${on ? 'on' : some ? 'some' : ''}"><i>${on ? '✓' : some ? '•' : ''}</i><span>${new Date(d + 'T12:00').toLocaleDateString('en-CA', { weekday: 'short' })}</span><span class="vh">${on ? 'done' : some ? 'started' : 'no practice'}</span></div>`; }).join('')}</div>
       <p class="small muted">${stage() === 0 ? `A day gets a check when you finish ${DAY} stops.` : 'A day gets a check when you finish 2 things from your plan.'} A missed day takes nothing away.</p></section>

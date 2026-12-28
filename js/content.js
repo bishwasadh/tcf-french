@@ -43,7 +43,7 @@ async function loadV2(list) {
   const names = Object.keys(list);
   const res = await Promise.allSettled(names.map(n => get(list[n])));
   names.forEach((n, i) => { C.v2[n] = res[i].status === 'fulfilled' ? res[i].value : null; });
-  setPhotos(C.v2.live, C.v2.photos);
+  setPhotos(C.v2.live, C.v2.photos, C.v2.city);
   try { (C.v2.verbs?.verbs || []).forEach(fill); } catch { C.v2.verbs = null; }      // the forms of every verb, from its stems
   // Glossary: also index the 175 word cards themselves, so tapping a card word always works.
   // English help for practice questions (v2.1): data/v2/en-practice.json → item.en
