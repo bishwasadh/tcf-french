@@ -2,6 +2,12 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.125.0 (2026-12-28): real faces for jobs and feelings, all 45 places
+- **Word cards for people show a real-looking person**: nurse, cook, doctor, worker, seller, boss, teacher, student, and sad, angry, tired, bored, scared, worried, proud, ill and more.
+- **All 45 scenes and talks** now have two people in a real place (the last ones: `s11`, `r15`, `r29`).
+- **45 more real photos (371)**; 59 words that had no picture before now have one: pizza, toaster, mattress, laundry, harbour, dam... A thing may now have a photo and no drawing: then the tile stays empty when the photo can't be loaded (`object` in `js/art.js`).
+- On phones up to 760 px high the person who asks is a little smaller, so that no answer sits under the button (`#/about/ab01`).
+
 ## v5.124.0 (2026-12-28): one listening question repaired
 - In the question about the red mittens (`listening-9.json`) one voice was the child and then the mother. Now the father says that Léa can't find them. All 20 long questions and the 12 long recordings were read again: nothing else found. In all other listening questions no voice changes its person either (checked by script).
 - Measured: the app opens in about 0.6 seconds from the saved copy on a phone four times slower than this computer, the same as before the real pictures; the very first opening loads 2.4 MB.
