@@ -61,7 +61,7 @@ ok(await q.until(`#view a[href="#/write/${L[0].id}"]`, 4000).catch(() => null), 
 // The list of topics: 26 for tasks 1 and 2, 30 for task 3, all with a name, a picture, a plan and a good example of the right length; the first topic of the day is one you never wrote.
 { const X = JSON.parse(fs.readFileSync(ROOT + '/data/v2/writing-examples.json')), z = await boot({ st: state(41, { writings: Array.from({ length: 25 }, (_, i) => ({ id: 'w' + i, date: day(0), task: 't1', prompt: 't1-' + (i + 1), text: 'Bonjour à tous.', words: 3 })) }), local });
   for (const t of ['t1', 't2', 't3']) {
-    await z.go('#/writing/' + t + '/all'); const R = [...z.$$('.rows a')]; const n = t === 't3' ? 30 : 26; ok(R.length === n && R.every(a => a.querySelector('svg') && !/undefined/.test(a.innerHTML)) && new Set(R.map(a => a.querySelector('.grow').firstChild.textContent)).size === n, t + ' has ' + n + ' topics with a name', R.length);
+    await z.go('#/writing/' + t + '/all'); const R = [...z.$$('.rows a')]; const n = t === 't3' ? 30 : 26; ok(R.length === n && R.every(a => a.querySelector('svg,img.art') && !/undefined/.test(a.innerHTML)) && new Set(R.map(a => a.querySelector('.grow').firstChild.textContent)).size === n, t + ' has ' + n + ' topics with a name', R.length);
     for (const a of R) { const id = a.getAttribute('href').split('/').pop(); await z.go(a.getAttribute('href')); const s = z.text(); if (!z.$('#txt') || !s.includes(X.examples[id].plan[0]) || !s.includes(X.examples[id].text.split('\n')[1])) ok(false, id + ' opens with its plan and example'); }
   }
   // The groups: every topic stands in exactly one, each has three beginnings with their English, and on the page of a topic the plus puts one into the text.

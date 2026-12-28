@@ -10,6 +10,8 @@ import { speedHtml } from './say.js';
 import { stopPic, mark, fin } from './social.js';
 import { stopPicture, talkFace } from './art.js';
 import { dress } from './host.js';
+import { hasLive } from './photos.js';
+import { liveHtml, faceOf, speaks } from './people.js';
 import { hear, waysIn, WAYS, manner, saysTu, saysVous } from './asked.js';
 const talks = () => C.v2.talks?.talks || [];
 const SORRY = 10, MORE = 11;                             // places in t.lines (see tools/build_talks.py)
@@ -37,8 +39,9 @@ export function screenTalks(id) {
   const app = (...L) => { L.forEach(k => log.push({ k })); draw(); say(...L); };
   preloadLines(t); onLeave(() => { gone = true; clearInterval(tick); stop(); });
 
+  const live = hasLive(t.id); if (live) speaks(t.id, 1);      // the other person speaks; you write or speak yourself
   const intro = () => {
-    render(t.title, `<div class="wpic low">${stopPicture({ kind: 'talk', id: t.id }, { foot: true })}</div><section class="lead"><p class="small muted">You talk with ${esc(t.role)}, so say <b lang="fr">${manner(t)}</b>.</p><h2>${esc(t.sit)}</h2><p>Find out these six things. Ask in any order, in your own words.</p></section>
+    render(t.title, `<div class="wpic low ${live ? 'real' : ''}">${stopPicture({ kind: 'talk', id: t.id }, { foot: true })}${liveHtml(t.id)}</div><section class="lead"><p class="small muted">You talk with ${esc(t.role)}, so say <b lang="fr">${manner(t)}</b>.</p><h2>${esc(t.sit)}</h2><p>Find out these six things. Ask in any order, in your own words.</p></section>
       <ul class="finds">${t.goals.map(g => `<li>${esc(g.want)}</li>`).join('')}</ul><div class="navrow"><button id="ex">Like in the exam</button><button class="primary grow" id="go">Start</button></div>`, opt);
     $('#go').onclick = () => { phase = 'ask'; app(0); }; $('#ex').onclick = prepare;
   };
@@ -56,14 +59,14 @@ export function screenTalks(id) {
   const bubble = (x, i) => (x.me ? `<div class="bub me"><b lang="fr">${esc(x.me)}</b></div>` : `<button class="bub" data-l="${i}"><b lang="fr">${esc(t.lines[x.k][1])}</b>${en ? `<span>${esc(english(x.k))}</span>` : ''}</button>`);
   const draw = () => {
     if (gone) return; const g = t.goals[help];
-    render(t.title, `${exam ? `<p class="small muted"><span class="timer" id="ck">${fmtTime(Math.max(0, (end - Date.now()) / 1000))}</span> ${open.size < 6 ? `You found out ${6 - open.size} thing${open.size === 5 ? '' : 's'}` : 'Ask your first question'}</p>${notes ? `<details class="tip" open><summary>Your notes</summary><p style="white-space:pre-line">${esc(notes)}</p></details>` : ''}` : `<ul class="finds chips">${t.goals.map((x, k) => `<li class="${open.has(k) ? '' : 'got'}">${esc(x.want)}</li>`).join('')}</ul>`}
+    render(t.title, `${live ? `<div class="wpic low real">${stopPicture({ kind: 'talk', id: t.id })}${liveHtml(t.id, { quiet: exam })}</div>` : ''}${exam ? `<p class="small muted"><span class="timer" id="ck">${fmtTime(Math.max(0, (end - Date.now()) / 1000))}</span> ${open.size < 6 ? `You found out ${6 - open.size} thing${open.size === 5 ? '' : 's'}` : 'Ask your first question'}</p>${notes ? `<details class="tip" open><summary>Your notes</summary><p style="white-space:pre-line">${esc(notes)}</p></details>` : ''}` : `<ul class="finds chips">${t.goals.map((x, k) => `<li class="${open.has(k) ? '' : 'got'}">${esc(x.want)}</li>`).join('')}</ul>`}
       <div class="chat" id="log">${log.map(bubble).join('')}</div>${speedHtml({ voice: false })}
       ${phase === 'over' ? '<button class="primary wide startbtn" id="fin">Finish</button>' : `
       ${g ? `<div class="note"><span class="small muted">${meant ? 'Did you mean this?' : 'You could ask:'}</span><br><b lang="fr">${esc(g.q)}</b><br><span class="small">${esc(g.qEn)}</span><div class="row"><button class="small" id="hq">🔊 Listen</button><button class="small" id="uq">${meant ? 'Yes, that' : 'Ask this'}</button></div></div>` : ''}
       <form id="f" class="asker"><input id="say" type="text" lang="fr" autocorrect="off" spellcheck="false" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" placeholder="${phase === 'back' ? 'Answer in French' : 'Ask in French'}" value="${esc(draft)}">${srAvailable ? `<button type="button" id="mic" aria-label="Speak" ${busy ? 'disabled' : ''}>${busy ? '…' : '🎤'}</button>` : ''}<button class="primary" id="send">Send</button></form>
       <div class="row">${phase === 'ask' ? (exam ? '' : `<button class="small" id="hp">Help me ask</button>`) : '<button class="small" id="skip">Skip</button>'}<button class="small" id="en">${en ? 'Hide' : 'Show'} English</button>${phase === 'ask' && open.size < 6 ? '<button class="small" id="enough">That is all</button>' : ''}</div>
       ${log.length < 3 ? `<p class="small muted">${srAvailable ? 'Tap 🎤 and speak, or type.' : 'Type your question. You can also tap the microphone on your phone\'s keyboard and speak, if the keyboard is set to French.'} Tap a line to hear it slowly.</p>` : ''}`}`, opt);
-    dress($('#view'), talkFace(t.id)); fresh();
+    dress($('#view'), talkFace(t.id), live && (d => faceOf(t.id, 1, d))); fresh();
     document.querySelectorAll('#view [data-l]').forEach(b => b.onclick = () => { stop(); playLines(t, log[b.dataset.l].k, log[b.dataset.l].k, { rate: rate(true) }); });
     const on = (s, f) => { const b = $(s); if (b) b.onclick = f; };
     on('#fin', finish); on('#en', () => { keep(); en = !en; draw(); }); on('#skip', () => { stop(); goOn(); }); on('#enough', () => { stop(); askBack(); });

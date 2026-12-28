@@ -67,13 +67,15 @@ export function answerBar(ok, msg, body, next) {
 // The bar must not hide the right answer (small phones): whatever page puts the bar there, the page moves up just enough. Pages that show more than that do it themselves before.
 if (window.MutationObserver) new window.MutationObserver(L => {
   const bar = L.flatMap(m => [...m.addedNodes]).find(n => n.classList?.contains('fbar')); if (!bar) return;
-  const high = bar.offsetHeight + (parseFloat(window.getComputedStyle(bar).bottom) || 0);      // on some pages it stands on the tabs
-  document.body.style.setProperty('--fbar-h', high + 'px');      // look.css leaves this much room under the page
+  let high = 0; const room = () => { high = bar.offsetHeight + (parseFloat(window.getComputedStyle(bar).bottom) || 0); document.body.style.setProperty('--fbar-h', high + 'px'); };      // on some pages it stands on the tabs; look.css leaves this much room under the page
+  room();
   const asks = document.querySelector('#view .asks'), see = f => (asks ? f() : requestAnimationFrame(f));      // with a picture that makes room, first measure, then move
-  see(() => {
+  const move = () => {
     const r = bar.isConnected && [...document.querySelectorAll('#view .choice.right, #view .pairbtn.right')].at(-1); if (!r) return;
     const by = r.getBoundingClientRect().bottom - (window.innerHeight - high - 14); if (by > 0) window.scrollBy({ top: by, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  }); if (asks) makeRoom(asks);
+  }; see(move); if (asks) makeRoom(asks);
+  // A font that comes a moment later can make the bar one line higher: then the page moves again.
+  if (window.ResizeObserver) { const w = new window.ResizeObserver(() => { if (!bar.isConnected) return w.disconnect(); if (Math.abs(bar.offsetHeight + (parseFloat(window.getComputedStyle(bar).bottom) || 0) - high) > 2) { room(); move(); } }); w.observe(bar); }
 }).observe(document.body, { childList: true });
 // A date for people: "December 22", with the year only when it is not this one.
 // The French letters, for keyboards that don't show them. They go into the field with this id, at the cursor, and the keyboard stays open.

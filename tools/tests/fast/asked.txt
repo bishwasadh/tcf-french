@@ -168,3 +168,9 @@ r28 3: C'est combien ? | Le billet de bateau est cher ? | Tu as payé combien ?
 r28 4: Il fait froid ? | Je dois apporter un manteau ? | Quels vêtements est-ce qu'il faut ?
 r28 5: C'est mauvais pour les baleines ? | Les baleines ont peur ? | Est-ce qu'on respecte les animaux ? | Le bruit, c'est un problème ?
 r28 6: Tu as trouvé un hôtel ? | Il y a un camping ? | Tu as passé la nuit où ?
+r29 1: Tu y es allée pour ton travail ou pour les études ? | C'était pour quelle raison ? | Pourquoi Berlin ?
+r29 2: Tu parlais anglais ? | Comment est-ce que tu as communiqué ? | Les gens te comprenaient ?
+r29 3: C'était difficile ? | C'était quoi le problème ? | C'était dur au travail ?
+r29 4: Tu as suivi un cours ? | Tu as appris l'allemand comment ? | Tu es allée à l'école ?
+r29 5: Ça a pris combien de mois ? | C'était long ? Combien de temps ? | Tu as parlé vite ?
+r29 6: Tu avais des amis ? | Tu étais seule ? | Tu as rencontré des gens ?

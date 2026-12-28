@@ -1,0 +1,843 @@
+{
+ "batch": 9,
+ "items": [
+  {
+   "id": "L9-001",
+   "lvl": "B1",
+   "acc": "qc",
+   "tag": "detail",
+   "lines": [
+    [
+     "N",
+     "Bonjour à tous. La piscine Laurier sera fermée du dix au vingt-quatre janvier pour des réparations."
+    ],
+    [
+     "N",
+     "Pendant cette période, vos cours de natation auront lieu à la piscine Saint-Denis, aux mêmes heures. Votre carte de membre y sera acceptée."
+    ],
+    [
+     "N",
+     "Attention, il n'y a pas de cadenas à louer là-bas. Pensez donc à apporter le vôtre."
+    ]
+   ],
+   "q": "Que doivent faire les personnes inscrites aux cours ?",
+   "ch": [
+    "Aller dans une autre piscine avec leur cadenas.",
+    "Attendre la fin des travaux pour nager.",
+    "Venir à une heure différente.",
+    "Acheter une nouvelle carte de membre."
+   ],
+   "a": 0,
+   "ev": [
+    1,
+    2
+   ],
+   "why": [
+    "Lessons are at Saint-Denis, and \"pensez à apporter le vôtre\".",
+    "Opposite: the lessons go on elsewhere.",
+    "Opposite: \"aux mêmes heures\".",
+    "Opposite: their card is accepted."
+   ]
+  },
+  {
+   "id": "L9-002",
+   "lvl": "B1",
+   "acc": "qc",
+   "tag": "inference",
+   "lines": [
+    [
+     "A",
+     "Alors, cette entrevue ?"
+    ],
+    [
+     "B",
+     "Bizarre. J'avais préparé toutes les questions classiques : mes qualités, mes défauts, mes projets. Ils ne m'en ont posé aucune."
+    ],
+    [
+     "A",
+     "Vous avez parlé de quoi, alors ?"
+    ],
+    [
+     "B",
+     "De hockey ! Pendant vingt minutes. Ensuite, la directrice m'a montré mon bureau et elle m'a demandé si je pouvais commencer le quinze."
+    ],
+    [
+     "A",
+     "Et tu trouves ça bizarre ? Moi, je trouve ça plutôt clair !"
+    ]
+   ],
+   "q": "Que comprend-on ?",
+   "ch": [
+    "L'entrevue s'est mal passée.",
+    "Il doit revenir répondre aux questions le quinze.",
+    "Il a refusé le poste à cause de l'horaire.",
+    "Il a probablement obtenu l'emploi."
+   ],
+   "a": 3,
+   "ev": [
+    3,
+    4
+   ],
+   "why": [
+    "Opposite: it was unusual, but it went well.",
+    "Word trap: the fifteenth is the first day of work.",
+    "Not said.",
+    "She showed him \"mon bureau\" and asked when he can start."
+   ]
+  },
+  {
+   "id": "L9-003",
+   "lvl": "B1",
+   "acc": "fr",
+   "tag": "gist",
+   "lines": [
+    [
+     "A",
+     "Bonjour, c'est Nadia, du troisième. Je vous laisse un message parce que je n'ai pas réussi à vous croiser dans l'escalier."
+    ],
+    [
+     "A",
+     "Samedi soir, je fête mes quarante ans à la maison. Il y aura une vingtaine de personnes, un peu de musique, et sûrement beaucoup de bruit."
+    ],
+    [
+     "A",
+     "Si c'est trop fort, montez me le dire, je baisserai tout de suite. Et si vous n'avez rien de prévu, montez quand même : il y aura du gâteau."
+    ]
+   ],
+   "q": "Pourquoi Nadia laisse-t-elle ce message ?",
+   "ch": [
+    "Pour prévenir son voisin et l'inviter.",
+    "Pour s'excuser d'une fête trop bruyante.",
+    "Pour demander de l'aide avec le gâteau.",
+    "Pour se plaindre du bruit dans l'escalier."
+   ],
+   "a": 0,
+   "ev": [
+    1,
+    2
+   ],
+   "why": [
+    "\"Sûrement beaucoup de bruit\", then \"montez quand même\".",
+    "The party is still to come.",
+    "Not said.",
+    "Wrong person: she will be the one making noise."
+   ]
+  },
+  {
+   "id": "L9-004",
+   "lvl": "B1",
+   "acc": "qc",
+   "tag": "detail",
+   "lines": [
+    [
+     "B",
+     "Excusez-moi, j'ai acheté cette lampe hier, et elle ne s'allume pas."
+    ],
+    [
+     "A",
+     "Avez-vous essayé une autre ampoule ?"
+    ],
+    [
+     "B",
+     "Oui, deux. J'ai aussi changé de prise."
+    ],
+    [
+     "A",
+     "Je vois. Je peux vous l'échanger, ou vous rembourser si vous avez la facture."
+    ],
+    [
+     "B",
+     "Je l'ai laissée à la maison. Mais j'aime bien ce modèle."
+    ],
+    [
+     "A",
+     "Alors, prenez celle-ci. On va la brancher ici, avant que vous partiez."
+    ]
+   ],
+   "q": "Comment le problème est-il réglé ?",
+   "ch": [
+    "Le client repart avec une lampe pareille.",
+    "Le client doit revenir demain avec la facture.",
+    "La vendeuse change l'ampoule.",
+    "Le client récupère son argent."
+   ],
+   "a": 0,
+   "ev": [
+    4,
+    5
+   ],
+   "why": [
+    "He likes the model: \"prenez celle-ci\".",
+    "The exchange happens at once.",
+    "He had already tried two.",
+    "He has no receipt with him."
+   ]
+  },
+  {
+   "id": "L9-005",
+   "lvl": "B1",
+   "acc": "qc",
+   "tag": "inference",
+   "lines": [
+    [
+     "A",
+     "Tu ne prends plus ta voiture pour aller au bureau ?"
+    ],
+    [
+     "B",
+     "Non, je l'ai laissée tout l'hiver devant la maison. Au début, c'était à cause du prix de l'essence."
+    ],
+    [
+     "A",
+     "Et maintenant que l'essence a baissé ?"
+    ],
+    [
+     "B",
+     "J'ai gardé l'autobus. J'ai lu onze livres depuis novembre ! En voiture, la seule chose que je lisais, c'étaient les plaques des autres."
+    ]
+   ],
+   "q": "Pourquoi continue-t-il à prendre l'autobus ?",
+   "ch": [
+    "Sa voiture est tombée en panne cet hiver.",
+    "L'autobus est plus rapide que la voiture.",
+    "Il profite du trajet pour lire.",
+    "L'essence coûte encore trop cher."
+   ],
+   "a": 2,
+   "ev": [
+    3
+   ],
+   "why": [
+    "Not said: he left it at home by choice.",
+    "Not said.",
+    "\"J'ai lu onze livres depuis novembre !\"",
+    "That was the reason at first; it has gone down."
+   ]
+  },
+  {
+   "id": "L9-006",
+   "lvl": "B1",
+   "acc": "qc",
+   "tag": "number",
+   "lines": [
+    [
+     "N",
+     "La collecte des sapins de Noël commence mardi prochain."
+    ],
+    [
+     "N",
+     "Déposez votre arbre devant chez vous avant sept heures du matin, sans décorations et sans sac en plastique. Le camion passera deux fois : le sept et le quatorze janvier."
+    ],
+    [
+     "N",
+     "Après cette date, vous devrez l'apporter vous-même à l'écocentre. L'an dernier, trois mille sapins ont été transformés en copeaux pour les parcs."
+    ]
+   ],
+   "q": "Quel est le dernier jour où le camion passe ?",
+   "ch": [
+    "Le 14 janvier.",
+    "Le 17 janvier.",
+    "Le 3 janvier.",
+    "Le 7 janvier."
+   ],
+   "a": 0,
+   "ev": [
+    1
+   ],
+   "why": [
+    "\"Deux fois : le sept et le quatorze janvier.\"",
+    "Sound trap: sept, quatorze.",
+    "Word trap: three thousand trees.",
+    "That is the first time."
+   ]
+  },
+  {
+   "id": "L9-007",
+   "lvl": "B1",
+   "acc": "fr",
+   "tag": "detail",
+   "lines": [
+    [
+     "B",
+     "Aujourd'hui dans « Bien manger », une soupe pour les soirs où l'on n'a pas le temps."
+    ],
+    [
+     "B",
+     "Faites revenir un oignon, ajoutez trois carottes coupées, un verre de lentilles rouges et un litre d'eau. Ces lentilles n'ont pas besoin de tremper, c'est leur grand avantage."
+    ],
+    [
+     "B",
+     "Vingt minutes plus tard, c'est prêt. Surtout, ne salez qu'à la fin, sinon les lentilles restent dures."
+    ]
+   ],
+   "q": "Quel conseil donne-t-il ?",
+   "ch": [
+    "Faire cuire la soupe pendant plus d'une heure.",
+    "Laisser les lentilles dans l'eau la veille.",
+    "Mettre le sel au dernier moment.",
+    "Remplacer les carottes."
+   ],
+   "a": 2,
+   "ev": [
+    2
+   ],
+   "why": [
+    "Opposite: twenty minutes.",
+    "Opposite: they don't need to soak.",
+    "\"Ne salez qu'à la fin.\"",
+    "Not said."
+   ]
+  },
+  {
+   "id": "L9-008",
+   "lvl": "B1",
+   "acc": "qc",
+   "tag": "inference",
+   "lines": [
+    [
+     "B",
+     "Léa ne trouve plus ses mitaines rouges."
+    ],
+    [
+     "A",
+     "Encore ? C'est la troisième paire depuis novembre ! As-tu regardé dans la boîte des objets perdus de l'école ?"
+    ],
+    [
+     "B",
+     "J'y suis allé avec elle ce matin. Il y avait onze mitaines rouges, et pas deux pareilles."
+    ],
+    [
+     "A",
+     "Bon. Cette fois, je couds son nom à l'intérieur, et j'attache les deux avec un fil."
+    ],
+    [
+     "B",
+     "À son âge, elle ne voudra jamais !"
+    ],
+    [
+     "A",
+     "Alors, elle les cherchera elle-même."
+    ]
+   ],
+   "q": "Que veut faire la mère ?",
+   "ch": [
+    "Trouver un moyen pour que sa fille ne les perde plus.",
+    "Acheter des mitaines d'une autre couleur.",
+    "Prendre une paire dans la boîte de l'école.",
+    "Punir sa fille pour les mitaines."
+   ],
+   "a": 0,
+   "ev": [
+    3,
+    5
+   ],
+   "why": [
+    "The name inside and the string.",
+    "Not said.",
+    "No two there were alike.",
+    "Not said."
+   ]
+  },
+  {
+   "id": "L9-009",
+   "lvl": "B1",
+   "acc": "fr",
+   "tag": "detail",
+   "lines": [
+    [
+     "N",
+     "Vous écoutez Radio Rivage. Notre invitée de ce matin a traversé le Canada à vélo, seule, de Vancouver à Halifax."
+    ],
+    [
+     "A",
+     "Oui, en quatre-vingt-deux jours. Les gens me parlent toujours des montagnes. Mais le plus dur, c'était le vent des Prairies."
+    ],
+    [
+     "A",
+     "Dans une montagne, on finit par arriver en haut. Contre le vent, on pédale toute la journée, et le village est toujours aussi loin."
+    ]
+   ],
+   "q": "Qu'est-ce qui a été le plus difficile pour elle ?",
+   "ch": [
+    "Monter les montagnes de l'Ouest.",
+    "Dormir loin des villages.",
+    "Voyager seule pendant presque trois mois.",
+    "Avancer contre le vent."
+   ],
+   "a": 3,
+   "ev": [
+    1,
+    2
+   ],
+   "why": [
+    "That is what people think.",
+    "Not said.",
+    "True that she was alone, but not what she found hardest.",
+    "\"Le plus dur, c'était le vent des Prairies.\""
+   ]
+  },
+  {
+   "id": "L9-010",
+   "lvl": "B1",
+   "acc": "qc",
+   "tag": "gist",
+   "lines": [
+    [
+     "B",
+     "Service à la clientèle, bonjour."
+    ],
+    [
+     "A",
+     "Bonjour. J'ai reçu une facture de cent quarante dollars pour mon téléphone. D'habitude, je paie quarante-cinq dollars."
+    ],
+    [
+     "B",
+     "Je regarde. Vous avez utilisé votre téléphone aux États-Unis du trois au cinq ?"
+    ],
+    [
+     "A",
+     "Oui, mais j'avais acheté le forfait voyage avant de partir !"
+    ],
+    [
+     "B",
+     "En effet, je le vois. Il n'a pas été activé, c'est notre erreur. J'enlève les frais, et vous recevrez une nouvelle facture demain."
+    ]
+   ],
+   "q": "Que se passe-t-il à la fin de l'appel ?",
+   "ch": [
+    "L'employé vend un forfait voyage à la cliente.",
+    "La cliente change de compagnie.",
+    "La compagnie corrige sa faute.",
+    "La cliente accepte de payer la différence."
+   ],
+   "a": 2,
+   "ev": [
+    4
+   ],
+   "why": [
+    "She had already bought it.",
+    "Not said.",
+    "\"C'est notre erreur. J'enlève les frais.\"",
+    "Opposite: the charges are removed."
+   ]
+  },
+  {
+   "id": "L9-011",
+   "lvl": "B1",
+   "acc": "qc",
+   "tag": "vocab",
+   "lines": [
+    [
+     "A",
+     "Tu viens au chalet en fin de semaine ?"
+    ],
+    [
+     "B",
+     "J'aimerais ça, mais je suis à sec. J'ai dû changer les quatre pneus de l'auto, et le loyer est passé hier."
+    ],
+    [
+     "A",
+     "Voyons, tu n'as rien à payer ! Le chalet est à ma sœur. On apporte juste de quoi manger."
+    ],
+    [
+     "B",
+     "Dans ce cas, je fais une grosse sauce à spaghetti, et j'embarque avec vous."
+    ]
+   ],
+   "q": "Que veut dire l'homme par « je suis à sec » ?",
+   "ch": [
+    "Il n'a plus d'argent.",
+    "Il n'a pas de vêtements chauds.",
+    "Il a très soif.",
+    "Il doit réparer sa voiture samedi."
+   ],
+   "a": 0,
+   "ev": [
+    1,
+    2
+   ],
+   "why": [
+    "The tires and the rent: he can't pay for a weekend.",
+    "Not said.",
+    "Word trap: \"sec\" means dry.",
+    "The tires are already changed."
+   ]
+  },
+  {
+   "id": "L9-012",
+   "lvl": "B1",
+   "acc": "mix",
+   "tag": "detail",
+   "lines": [
+    [
+     "A",
+     "Bonjour et bienvenue au musée. Avant de commencer, quelques petites choses."
+    ],
+    [
+     "A",
+     "Vous pouvez prendre des photos, mais sans flash, sauf dans la salle bleue, où elles sont interdites : les dessins y sont trop fragiles."
+    ],
+    [
+     "A",
+     "La visite dure cinquante minutes. Si vous vous perdez, retrouvez-nous au pied du grand escalier. Et les sacs à dos, s'il vous plaît, se portent devant, pas dans le dos."
+    ]
+   ],
+   "q": "Qu'est-ce qui est interdit dans la salle bleue ?",
+   "ch": [
+    "Les sacs à dos.",
+    "Seulement les photos avec flash.",
+    "Les visites de plus de cinquante minutes.",
+    "Toutes les photos."
+   ],
+   "a": 3,
+   "ev": [
+    1
+   ],
+   "why": [
+    "They are worn in front, everywhere.",
+    "That is the rule for the other rooms.",
+    "Word trap: the tour lasts fifty minutes.",
+    "\"Sauf dans la salle bleue, où elles sont interdites.\""
+   ]
+  },
+  {
+   "id": "L9-013",
+   "lvl": "B2",
+   "acc": "qc",
+   "tag": "gist",
+   "lines": [
+    [
+     "A",
+     "Vous avez été livreur à vélo pendant un an, et vous en avez fait un livre. Que vouliez-vous montrer ?"
+    ],
+    [
+     "B",
+     "D'abord, ce que l'on ne voit pas quand on ouvre sa porte. Pour le client, je suis un point qui avance sur une carte. Il sait où je suis à dix mètres près, mais il ne sait pas mon nom."
+    ],
+    [
+     "A",
+     "Et du côté de l'application ?"
+    ],
+    [
+     "B",
+     "L'application, elle, ne me dit jamais non. Elle me dit simplement que, ce soir, il y a moins de commandes pour moi. J'ai mis des semaines à comprendre que c'était parce que j'avais refusé une course sous la pluie."
+    ]
+   ],
+   "q": "Que dénonce l'auteur ?",
+   "ch": [
+    "Les livres sur ce métier se vendent mal.",
+    "Les clients donnent de fausses adresses.",
+    "Le vélo est trop dangereux sous la pluie.",
+    "On traite le livreur comme s'il n'était pas une personne."
+   ],
+   "a": 3,
+   "ev": [
+    1,
+    3
+   ],
+   "why": [
+    "Not said.",
+    "Not said.",
+    "Word trap: the rain only explains why he refused.",
+    "\"Un point sur une carte\"; an app that punishes without saying so."
+   ]
+  },
+  {
+   "id": "L9-014",
+   "lvl": "B2",
+   "acc": "qc",
+   "tag": "inference",
+   "lines": [
+    [
+     "N",
+     "Depuis septembre, l'école secondaire des Érables commence à neuf heures et quart au lieu de huit heures."
+    ],
+    [
+     "N",
+     "L'idée vient des médecins : à l'adolescence, le corps s'endort plus tard, et l'envoyer en classe à huit heures revient à réveiller un adulte à cinq heures du matin."
+    ],
+    [
+     "N",
+     "Trois mois plus tard, les retards ont diminué de moitié et les professeurs parlent de classes « plus vivantes »."
+    ],
+    [
+     "N",
+     "Restent les parents. Ceux qui travaillent tôt ne peuvent plus déposer leur enfant, et l'équipe de soccer s'entraîne désormais dans le noir."
+    ]
+   ],
+   "q": "Que pense-t-on de ce nouvel horaire ?",
+   "ch": [
+    "Il convient à tout le monde.",
+    "Il aide les élèves, mais il complique la vie des familles.",
+    "Il fatigue davantage les professeurs que les élèves.",
+    "Il a été abandonné après trois mois."
+   ],
+   "a": 1,
+   "ev": [
+    2,
+    3
+   ],
+   "why": [
+    "Too strong: \"restent les parents\".",
+    "Fewer late arrivals, but parents can't drop their child off.",
+    "Not said.",
+    "Word trap: three months is when the results came."
+   ]
+  },
+  {
+   "id": "L9-015",
+   "lvl": "B2",
+   "acc": "fr",
+   "tag": "inference",
+   "lines": [
+    [
+     "A",
+     "Je lis partout qu'il faut boire deux litres d'eau par jour. C'est vrai, docteur ?"
+    ],
+    [
+     "B",
+     "C'est une de ces phrases que tout le monde répète et que personne n'a vérifiées. Vos besoins dépendent de votre taille, du temps qu'il fait, et de ce que vous mangez : une soupe, une orange, c'est aussi de l'eau."
+    ],
+    [
+     "A",
+     "Alors, comment savoir ?"
+    ],
+    [
+     "B",
+     "Il existe un appareil formidable, gratuit, que vous portez toujours sur vous : la soif. Je me méfie seulement chez les personnes âgées, car avec le temps, cet appareil se dérègle. Celles-là, il faut leur proposer un verre avant qu'elles le demandent."
+    ]
+   ],
+   "q": "Que conseille le médecin à la plupart des gens ?",
+   "ch": [
+    "De remplacer l'eau par des soupes et des fruits.",
+    "De boire au moins deux litres.",
+    "De boire quand ils ont soif.",
+    "D'acheter un appareil qui mesure l'eau du corps."
+   ],
+   "a": 2,
+   "ev": [
+    1,
+    3
+   ],
+   "why": [
+    "Too strong: these count too, but they don't replace it.",
+    "Opposite: nobody has checked that number.",
+    "\"Un appareil formidable : la soif.\"",
+    "Word trap: the \"appareil\" is thirst."
+   ]
+  },
+  {
+   "id": "L9-016",
+   "lvl": "B2",
+   "acc": "qc",
+   "tag": "detail",
+   "lines": [
+    [
+     "N",
+     "Que deviennent les livres que les bibliothèques ne gardent pas ? À Trois-Rivières, une équipe de bénévoles leur cherche une deuxième vie."
+    ],
+    [
+     "N",
+     "Chaque semaine, ils reçoivent environ six cents livres. Les plus récents sont vendus deux dollars, et cet argent paie des ateliers de lecture pour les nouveaux arrivants."
+    ],
+    [
+     "N",
+     "Les livres pour enfants, eux, ne sont jamais vendus : on les offre aux garderies et aux salles d'attente des cliniques."
+    ],
+    [
+     "N",
+     "Quant aux encyclopédies, personne n'en veut plus. Une artiste du quartier en fait des lampes."
+    ]
+   ],
+   "q": "À quoi sert l'argent des ventes ?",
+   "ch": [
+    "À fabriquer des lampes avec une artiste du quartier.",
+    "À payer les bénévoles.",
+    "À acheter des livres neufs pour les garderies.",
+    "À financer des ateliers pour des immigrants."
+   ],
+   "a": 3,
+   "ev": [
+    1
+   ],
+   "why": [
+    "Word trap: she uses the encyclopedias.",
+    "Volunteers are not paid.",
+    "Word trap: the daycares are given used children's books.",
+    "\"Des ateliers de lecture pour les nouveaux arrivants.\""
+   ]
+  },
+  {
+   "id": "L9-017",
+   "lvl": "B2",
+   "acc": "qc",
+   "tag": "inference",
+   "lines": [
+    [
+     "A",
+     "Tu es d'accord, toi, avec le nouveau règlement sur le gazon ?"
+    ],
+    [
+     "B",
+     "Celui qui permet de ne plus le tondre en mai, pour les abeilles ? Sur papier, oui. Mais regarde chez Paul : ça lui arrive au genou."
+    ],
+    [
+     "A",
+     "Et alors ? Il y a des fleurs partout, c'est magnifique !"
+    ],
+    [
+     "B",
+     "C'est magnifique en mai. En juin, il a dû louer une machine de ferme pour en venir à bout. J'ai une meilleure idée : j'ai gardé un petit coin sauvage au fond, et je tonds le reste."
+    ],
+    [
+     "A",
+     "En somme, tu fais plaisir aux abeilles et aux voisins."
+    ]
+   ],
+   "q": "Quelle est la position de l'homme ?",
+   "ch": [
+    "Il faut interdire les herbes hautes en ville.",
+    "Paul a raison de tout laisser pousser.",
+    "Le règlement ne sert à rien pour les abeilles.",
+    "L'idée est bonne, à condition de rester raisonnable."
+   ],
+   "a": 3,
+   "ev": [
+    1,
+    3
+   ],
+   "why": [
+    "Too strong: he keeps some himself.",
+    "Opposite: he had to rent a farm machine.",
+    "Not said.",
+    "\"Sur papier, oui\"; he keeps a small wild corner."
+   ]
+  },
+  {
+   "id": "L9-018",
+   "lvl": "B2",
+   "acc": "fr",
+   "tag": "gist",
+   "lines": [
+    [
+     "A",
+     "On croit souvent que la mémoire est une armoire : on y range un souvenir, et on le retrouve intact dix ans plus tard."
+    ],
+    [
+     "A",
+     "C'est tout le contraire. Chaque fois que nous racontons un souvenir, nous le reconstruisons, un peu comme un cuisinier qui refait un plat sans la recette. Il manque du sel ? On en ajoute. Et la fois suivante, c'est cette version-là que l'on se rappelle."
+    ],
+    [
+     "A",
+     "Voilà pourquoi deux sœurs peuvent se disputer pendant des heures à propos du même Noël, et être toutes les deux parfaitement sincères."
+    ]
+   ],
+   "q": "Quelle idée cette femme explique-t-elle ?",
+   "ch": [
+    "Cuisiner aide à garder une bonne mémoire.",
+    "Les gens mentent beaucoup sur leur enfance.",
+    "Nos souvenirs changent quand nous les racontons.",
+    "Une bonne mémoire est comme une armoire bien rangée."
+   ],
+   "a": 2,
+   "ev": [
+    1,
+    2
+   ],
+   "why": [
+    "Word trap: the cook is only a comparison.",
+    "Opposite: \"parfaitement sincères\".",
+    "\"Nous le reconstruisons\", each time.",
+    "Opposite: \"c'est tout le contraire\"."
+   ]
+  },
+  {
+   "id": "L9-019",
+   "lvl": "B2",
+   "acc": "qc",
+   "tag": "detail",
+   "lines": [
+    [
+     "B",
+     "Madame Tremblay, votre boulangerie ne jette presque plus rien. Comment avez-vous fait ?"
+    ],
+    [
+     "A",
+     "J'ai commencé par compter. Pendant un mois, j'ai pesé ce que nous mettions à la poubelle : quarante kilos par semaine, surtout le lundi."
+    ],
+    [
+     "B",
+     "Pourquoi le lundi ?"
+    ],
+    [
+     "A",
+     "Parce que je faisais autant de pain que le samedi, par habitude. J'ai réduit d'un tiers ce jour-là. Le pain qui reste devient des croûtons, et le vrai déchet nourrit les poules d'un voisin, qui me paie en œufs."
+    ],
+    [
+     "B",
+     "Et les clients n'ont pas protesté ?"
+    ],
+    [
+     "A",
+     "Deux ou trois, au début. Je leur ai dit de commander la veille. Ils le font."
+    ]
+   ],
+   "q": "Quelle erreur faisait-elle avant ?",
+   "ch": [
+    "Elle produisait trop le lundi.",
+    "Elle vendait du pain de la veille.",
+    "Elle payait trop cher les œufs de son voisin.",
+    "Elle ne pesait pas bien ses ingrédients."
+   ],
+   "a": 0,
+   "ev": [
+    1,
+    3
+   ],
+   "why": [
+    "\"Autant de pain que le samedi, par habitude.\"",
+    "Word trap: \"la veille\" is when customers order.",
+    "Opposite: he gives her eggs for the waste.",
+    "Word trap: she weighed the garbage."
+   ]
+  },
+  {
+   "id": "L9-020",
+   "lvl": "B2",
+   "acc": "mix",
+   "tag": "inference",
+   "lines": [
+    [
+     "N",
+     "Le conseil municipal de Rimouski a voté hier soir : le vieux pont de bois ne sera pas démoli."
+    ],
+    [
+     "N",
+     "Il ne laissera pourtant plus passer aucune voiture. Trop fragile, il sera réservé aux piétons et aux cyclistes, et un nouveau pont sera construit cinq cents mètres plus loin."
+    ],
+    [
+     "N",
+     "Pour le comité qui défendait le pont, c'est une demi-victoire. « Nous l'avons sauvé, dit sa présidente, mais mon épicerie est de l'autre côté de la rivière. Pendant deux ans, mes clients feront un détour de douze kilomètres. »"
+    ]
+   ],
+   "q": "Pourquoi la présidente n'est-elle pas entièrement contente ?",
+   "ch": [
+    "Le nouveau pont coûtera trop cher à la ville.",
+    "Son commerce risque de souffrir pendant les travaux.",
+    "Le pont sera quand même détruit dans deux ans.",
+    "Les cyclistes ne pourront plus passer."
+   ],
+   "a": 1,
+   "ev": [
+    1,
+    2
+   ],
+   "why": [
+    "Not said.",
+    "\"Mes clients feront un détour de douze kilomètres.\"",
+    "Opposite: it will not be torn down.",
+    "Opposite: the old bridge is for them."
+   ]
+  }
+ ]
+}

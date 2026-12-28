@@ -30,7 +30,7 @@ let p = await boot({ st: state(41) }); const { $, $$ } = p, seen = {};
 await p.go('#/repair'); ok($$('a[href^="#/repair/tm"]').length === R.length + 1 && p.text().includes('Repair them before the exam'), 'the list has all of them, and a start');
 for (const [n, x] of R.entries()) {
   await p.go('#/repair/' + x.id); const t = flat(p.text()); ok([x.title, x.wrong, x.right, x.en, x.why, x.ne].filter(Boolean).every(y => nospace(t).includes(nospace(y))), x.id + ' shows the mistake, the right sentence and why', t);
-  ok($('.mok .pron') && $('[data-pace]') && $('#view svg'), x.id + ' sound line, speed and a picture'); p.W.__p.length = p.W.__said.length = 0; $('#hear').click(); await p.wait(10); ok(p.W.__p.length + p.W.__said.length === 1, x.id + ' a tap says it');
+  ok($('.mok .pron') && $('[data-pace]') && $('#view :is(svg,img.art)'), x.id + ' sound line, speed and a picture'); p.W.__p.length = p.W.__said.length = 0; $('#hear').click(); await p.wait(10); ok(p.W.__p.length + p.W.__said.length === 1, x.id + ' a tap says it');
   $('#nx').click(); let trap = 0; for (let k = 0; k < 6; k++) { ok($('.zbar').getAttribute('aria-valuemax') === '6', x.id + ' six questions'); if (/^Yes/.test(flat($('[data-c]')?.textContent))) trap++; const kind = await answer(p, x, n === 2 && k === 2); seen[kind] = (seen[kind] || 0) + 1; }
   ok(trap === 2, x.id + ' two to judge'); ok($('.fin') && flat(p.text()).includes(n === 2 ? '5 of 6 right' : '6 of 6 right'), x.id + ' has an end', flat(p.text()).slice(0, 90));
   ok($(`.ends .startbtn`)?.getAttribute('href') === (R[n + 1] ? '#/repair/' + R[n + 1].id : '#/repair/mix'), x.id + ' leads to the next one'); ok(!x.g || $(`.ends a[href="#/lesson/${x.g}"]`), x.id + ' leads to its grammar lesson');

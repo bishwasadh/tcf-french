@@ -9,7 +9,8 @@ import { $, esc, render, onLeave, shuffle, SKIP, onSkip, onBack, tally } from '.
 import { pronHtml, noseHint, neHtml, speedHtml, barSpeed } from './say.js';
 import { piecesHtml, bitsHtml } from './pieces.js';
 import { wireRows } from './ladder.js';
-import { wordThumb } from './art.js';
+import { wordThumb, wordArt } from './art.js';
+import { hasPhoto } from './photos.js';
 import { art, mark, fin, pic } from './social.js';
 import { ding, hush } from './ding.js';
 
@@ -17,6 +18,8 @@ let learn = () => { };                                   // app.js: makes word c
 export const initSets = o => { learn = o.learn; };
 export const SIZE = 8;
 const FACE = { co01: ['talk', 'leaf'], co02: ['clock', 'sun'], co03: ['steth', 'teal'], co04: ['heart', 'pink'], co05: ['family', 'sun'], co06: ['armchair', 'blue'], co07: ['soup', 'red'], co08: ['dress', 'sun'], co09: ['forest', 'sand'], co10: ['cow', 'leaf'], co11: ['city', 'sun'], co12: ['plane', 'blue'], co13: ['worker', 'blue'], co14: ['money', 'sand'], co15: ['school', 'sun'], co16: ['laptop', 'pink'], co17: ['guitar', 'teal'], co18: ['vote', 'leaf'], co19: ['planet', 'sand'], co20: ['bubble', 'blue'], co21: ['hand', 'teal'], co22: ['target', 'leaf'], co23: ['look', 'sun'], co24: ['ruler', 'blue'], co25: ['cone', 'sand'], co26: ['news', 'sand'], co27: ['women', 'teal'], co28: ['look', 'pink'], co29: ['list', 'blue'], co30: ['news', 'leaf'], co31: ['armchair', 'sand'], co32: ['city', 'teal'], co33: ['hand', 'pink'], co34: ['ruler', 'sun'], co35: ['bubble', 'leaf'], verbs: ['talk', 'teal'], basics: ['wave', 'sun'], daily: ['bags', 'teal'], work: ['worker', 'teal'], housing: ['key', 'teal'], health: ['pharm', 'leaf'], travel: ['bus', 'teal'] };
+// The picture of one set: a word of its own, and no picture twice in a list.
+const faces = (id, S) => { const seen = new Set(); return S.map(L => { const w = L.map(wordArt).find(a => a && !a[2] && hasPhoto(a[0]) && !seen.has(a[0])) || face(id); seen.add(w[0]); return w; }); };
 const face = id => FACE[id] || ['exam', 'teal'];
 export { face as listFace };
 export const coreLists = () => C.v2['core-words']?.packs || [];
@@ -51,9 +54,9 @@ function screenLists() {
     <p class="small muted">The number is counted in the app's own practice questions, mock tests and long texts. The 95 comes from studies about reading in a second language.</p>`, { back: '#/practice', tab: 'practice' });
 }
 function screenList(id) {
-  const x = [...coreLists(), ...otherLists()].find(p => p.id === id), S = setsOf(id); if (!x || !S.length) return screenLists(); const nx = S.findIndex((L, i) => !setDone(id, i + 1, L));
+  const x = [...coreLists(), ...otherLists()].find(p => p.id === id), S = setsOf(id); if (!x || !S.length) return screenLists(); const nx = S.findIndex((L, i) => !setDone(id, i + 1, L)), own = faces(id, S);
   render(x.name, `<section class="lead"><h2>${esc(x.name)}</h2><p>${esc(x.can ? x.can + '.' : `${wordsOf(id).length} words.`)}</p></section><a class="btn primary wide startbtn" href="#/sets/${id}/${nx < 0 ? 1 : nx + 1}">${nx < 0 ? 'Practise set 1 again' : `Start set ${nx + 1}`}</a>
-    <ul class="rows list">${S.map((L, i) => { const d = state.zero[setKey(id, i + 1)]; return `<li><a class="zrow" href="#/sets/${id}/${i + 1}">${art(...face(id), mark(setDone(id, i + 1, L)))}<span class="grow">Set ${i + 1}<span class="small muted sub">${d ? `${d.right} of ${d.of} right. ` : ''}<span lang="fr">${L.slice(0, 4).map(w => esc(head(w))).join(', ')}…</span></span></span></a></li>`; }).join('')}</ul>
+    <ul class="rows list">${S.map((L, i) => { const F = own[i], d = state.zero[setKey(id, i + 1)]; return `<li><a class="zrow" href="#/sets/${id}/${i + 1}">${art(F[0], F[1], mark(setDone(id, i + 1, L)))}<span class="grow">Set ${i + 1}<span class="small muted sub">${d ? `${d.right} of ${d.of} right. ` : ''}<span lang="fr">${L.slice(0, 4).map(w => esc(head(w))).join(', ')}…</span></span></span></a></li>`; }).join('')}</ul>
     <a class="btn wide" href="#/words/${id}">Learn all of them as word cards</a>`, { back: '#/sets', tab: 'practice' });
 }
 const head = w => w.fr.split(' — ')[0];

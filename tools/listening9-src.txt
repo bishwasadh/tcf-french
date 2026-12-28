@@ -1,0 +1,245 @@
+// Listening questions as long as in the exam: B1 (55 to 95 words) and B2 (80 to 130). Built by tools/build_listening9.py into data/listening-9.json and tools/en-src/listening-9.json.
+// # level | accent | kind of question        A is the woman, B the man, N a radio voice (as in tools/hear-src.txt)
+// A: French | English       ? question | English       = right | English | why      - wrong | English | why       > lines that prove it
+// Written for this app, places and people are invented. No teacher has read them. Don't change the order: it gives the ids.
+
+# B1 | qc | detail
+N: Bonjour à tous. La piscine Laurier sera fermée du dix au vingt-quatre janvier pour des réparations. | Hello everyone. The Laurier pool will be closed from the tenth to the twenty-fourth of January for repairs.
+N: Pendant cette période, vos cours de natation auront lieu à la piscine Saint-Denis, aux mêmes heures. Votre carte de membre y sera acceptée. | During this time, your swimming lessons will take place at the Saint-Denis pool, at the same times. Your membership card will be accepted there.
+N: Attention, il n'y a pas de cadenas à louer là-bas. Pensez donc à apporter le vôtre. | Careful, there are no padlocks to rent there. So remember to bring your own.
+? Que doivent faire les personnes inscrites aux cours ? | What do the people signed up for lessons have to do?
+= Aller dans une autre piscine avec leur cadenas. | Go to another pool with their padlock. | Lessons are at Saint-Denis, and "pensez à apporter le vôtre".
+- Acheter une nouvelle carte de membre. | Buy a new membership card. | Opposite: their card is accepted.
+- Attendre la fin des travaux pour nager. | Wait for the end of the work to swim. | Opposite: the lessons go on elsewhere.
+- Venir à une heure différente. | Come at a different time. | Opposite: "aux mêmes heures".
+> 2 3
+
+# B1 | qc | inference
+A: Alors, cette entrevue ? | So, that interview?
+B: Bizarre. J'avais préparé toutes les questions classiques : mes qualités, mes défauts, mes projets. Ils ne m'en ont posé aucune. | Strange. I had prepared all the classic questions: my strengths, my weaknesses, my plans. They didn't ask me a single one.
+A: Vous avez parlé de quoi, alors ? | So what did you talk about?
+B: De hockey ! Pendant vingt minutes. Ensuite, la directrice m'a montré mon bureau et elle m'a demandé si je pouvais commencer le quinze. | Hockey! For twenty minutes. Then the director showed me my desk and asked me if I could start on the fifteenth.
+A: Et tu trouves ça bizarre ? Moi, je trouve ça plutôt clair ! | And you find that strange? I find it rather clear!
+? Que comprend-on ? | What do we understand?
+= Il a probablement obtenu l'emploi. | He probably got the job. | She showed him "mon bureau" and asked when he can start.
+- L'entrevue s'est mal passée. | The interview went badly. | Opposite: it was unusual, but it went well.
+- Il a refusé le poste à cause de l'horaire. | He turned down the position because of the hours. | Not said.
+- Il doit revenir répondre aux questions le quinze. | He has to come back and answer questions on the fifteenth. | Word trap: the fifteenth is the first day of work.
+> 4 5
+
+# B1 | fr | gist
+A: Bonjour, c'est Nadia, du troisième. Je vous laisse un message parce que je n'ai pas réussi à vous croiser dans l'escalier. | Hello, this is Nadia, from the third floor. I'm leaving you a message because I didn't manage to run into you on the stairs.
+A: Samedi soir, je fête mes quarante ans à la maison. Il y aura une vingtaine de personnes, un peu de musique, et sûrement beaucoup de bruit. | On Saturday evening I'm celebrating my fortieth birthday at home. There will be about twenty people, some music, and surely a lot of noise.
+A: Si c'est trop fort, montez me le dire, je baisserai tout de suite. Et si vous n'avez rien de prévu, montez quand même : il y aura du gâteau. | If it's too loud, come up and tell me, I'll turn it down right away. And if you have no plans, come up anyway: there will be cake.
+? Pourquoi Nadia laisse-t-elle ce message ? | Why is Nadia leaving this message?
+= Pour prévenir son voisin et l'inviter. | To warn her neighbour and invite him. | "Sûrement beaucoup de bruit", then "montez quand même".
+- Pour s'excuser d'une fête trop bruyante. | To apologise for a party that was too noisy. | The party is still to come.
+- Pour se plaindre du bruit dans l'escalier. | To complain about noise on the stairs. | Wrong person: she will be the one making noise.
+- Pour demander de l'aide avec le gâteau. | To ask for help with the cake. | Not said.
+> 2 3
+
+# B1 | qc | detail
+B: Excusez-moi, j'ai acheté cette lampe hier, et elle ne s'allume pas. | Excuse me, I bought this lamp yesterday, and it doesn't turn on.
+A: Avez-vous essayé une autre ampoule ? | Have you tried another bulb?
+B: Oui, deux. J'ai aussi changé de prise. | Yes, two. I tried another outlet too.
+A: Je vois. Je peux vous l'échanger, ou vous rembourser si vous avez la facture. | I see. I can exchange it, or give you your money back if you have the receipt.
+B: Je l'ai laissée à la maison. Mais j'aime bien ce modèle. | I left it at home. But I do like this model.
+A: Alors, prenez celle-ci. On va la brancher ici, avant que vous partiez. | Then take this one. We'll plug it in here, before you leave.
+? Comment le problème est-il réglé ? | How is the problem solved?
+= Le client repart avec une lampe pareille. | The customer leaves with a lamp of the same kind. | He likes the model: "prenez celle-ci".
+- Le client récupère son argent. | The customer gets his money back. | He has no receipt with him.
+- La vendeuse change l'ampoule. | The shop assistant changes the bulb. | He had already tried two.
+- Le client doit revenir demain avec la facture. | The customer has to come back tomorrow with the receipt. | The exchange happens at once.
+> 5 6
+
+# B1 | qc | inference
+A: Tu ne prends plus ta voiture pour aller au bureau ? | You don't take your car to the office any more?
+B: Non, je l'ai laissée tout l'hiver devant la maison. Au début, c'était à cause du prix de l'essence. | No, I left it in front of the house all winter. At first it was because of the price of gas.
+A: Et maintenant que l'essence a baissé ? | And now that gas has gone down?
+B: J'ai gardé l'autobus. J'ai lu onze livres depuis novembre ! En voiture, la seule chose que je lisais, c'étaient les plaques des autres. | I kept taking the bus. I have read eleven books since November! In the car, the only thing I read was other people's licence plates.
+? Pourquoi continue-t-il à prendre l'autobus ? | Why does he keep taking the bus?
+= Il profite du trajet pour lire. | He uses the trip to read. | "J'ai lu onze livres depuis novembre !"
+- L'essence coûte encore trop cher. | Gas is still too expensive. | That was the reason at first; it has gone down.
+- Sa voiture est tombée en panne cet hiver. | His car broke down this winter. | Not said: he left it at home by choice.
+- L'autobus est plus rapide que la voiture. | The bus is faster than the car. | Not said.
+> 4
+
+# B1 | qc | number
+N: La collecte des sapins de Noël commence mardi prochain. | The collection of Christmas trees starts next Tuesday.
+N: Déposez votre arbre devant chez vous avant sept heures du matin, sans décorations et sans sac en plastique. Le camion passera deux fois : le sept et le quatorze janvier. | Put your tree in front of your home before seven in the morning, without decorations and without a plastic bag. The truck will come by twice: on the seventh and the fourteenth of January.
+N: Après cette date, vous devrez l'apporter vous-même à l'écocentre. L'an dernier, trois mille sapins ont été transformés en copeaux pour les parcs. | After that date, you will have to take it to the recycling centre yourself. Last year, three thousand trees were turned into wood chips for the parks.
+? Quel est le dernier jour où le camion passe ? | What is the last day the truck comes by?
+= Le 14 janvier. | January 14. | "Deux fois : le sept et le quatorze janvier."
+- Le 7 janvier. | January 7. | That is the first time.
+- Le 3 janvier. | January 3. | Word trap: three thousand trees.
+- Le 17 janvier. | January 17. | Sound trap: sept, quatorze.
+> 2
+
+# B1 | fr | detail
+B: Aujourd'hui dans « Bien manger », une soupe pour les soirs où l'on n'a pas le temps. | Today in "Eating well", a soup for the evenings when you have no time.
+B: Faites revenir un oignon, ajoutez trois carottes coupées, un verre de lentilles rouges et un litre d'eau. Ces lentilles n'ont pas besoin de tremper, c'est leur grand avantage. | Fry an onion, add three cut-up carrots, a glass of red lentils and a litre of water. These lentils don't need to soak, that is their great advantage.
+B: Vingt minutes plus tard, c'est prêt. Surtout, ne salez qu'à la fin, sinon les lentilles restent dures. | Twenty minutes later, it's ready. Above all, only add salt at the end, otherwise the lentils stay hard.
+? Quel conseil donne-t-il ? | What advice does he give?
+= Mettre le sel au dernier moment. | Add the salt at the last moment. | "Ne salez qu'à la fin."
+- Laisser les lentilles dans l'eau la veille. | Leave the lentils in water the day before. | Opposite: they don't need to soak.
+- Faire cuire la soupe pendant plus d'une heure. | Cook the soup for more than an hour. | Opposite: twenty minutes.
+- Remplacer les carottes. | Replace the carrots. | Not said.
+> 3
+
+# B1 | qc | inference
+B: Léa ne trouve plus ses mitaines rouges. | Léa can't find her red mittens any more.
+A: Encore ? C'est la troisième paire depuis novembre ! As-tu regardé dans la boîte des objets perdus de l'école ? | Again? That's the third pair since November! Did you look in the lost and found box at school?
+B: J'y suis allé avec elle ce matin. Il y avait onze mitaines rouges, et pas deux pareilles. | I went there with her this morning. There were eleven red mittens, and no two alike.
+A: Bon. Cette fois, je couds son nom à l'intérieur, et j'attache les deux avec un fil. | All right. This time I'm sewing her name inside, and I'm tying the two together with a string.
+B: À son âge, elle ne voudra jamais ! | At her age, she'll never want that!
+A: Alors, elle les cherchera elle-même. | Then she can look for them herself.
+? Que veut faire la mère ? | What does the mother want to do?
+= Trouver un moyen pour que sa fille ne les perde plus. | Find a way for her daughter not to lose them any more. | The name inside and the string.
+- Prendre une paire dans la boîte de l'école. | Take a pair from the box at school. | No two there were alike.
+- Acheter des mitaines d'une autre couleur. | Buy mittens in another colour. | Not said.
+- Punir sa fille pour les mitaines. | Punish her daughter for the mittens. | Not said.
+> 4 6
+
+# B1 | fr | detail
+N: Vous écoutez Radio Rivage. Notre invitée de ce matin a traversé le Canada à vélo, seule, de Vancouver à Halifax. | You are listening to Radio Rivage. Our guest this morning crossed Canada by bike, alone, from Vancouver to Halifax.
+A: Oui, en quatre-vingt-deux jours. Les gens me parlent toujours des montagnes. Mais le plus dur, c'était le vent des Prairies. | Yes, in eighty-two days. People always talk to me about the mountains. But the hardest part was the wind on the Prairies.
+A: Dans une montagne, on finit par arriver en haut. Contre le vent, on pédale toute la journée, et le village est toujours aussi loin. | On a mountain, you do get to the top in the end. Against the wind, you pedal all day, and the village is still just as far away.
+? Qu'est-ce qui a été le plus difficile pour elle ? | What was hardest for her?
+= Avancer contre le vent. | Moving forward against the wind. | "Le plus dur, c'était le vent des Prairies."
+- Monter les montagnes de l'Ouest. | Climbing the western mountains. | That is what people think.
+- Dormir loin des villages. | Sleeping far from the villages. | Not said.
+- Voyager seule pendant presque trois mois. | Travelling alone for almost three months. | True that she was alone, but not what she found hardest.
+> 2 3
+
+# B1 | qc | gist
+B: Service à la clientèle, bonjour. | Customer service, hello.
+A: Bonjour. J'ai reçu une facture de cent quarante dollars pour mon téléphone. D'habitude, je paie quarante-cinq dollars. | Hello. I received a bill of a hundred and forty dollars for my phone. I usually pay forty-five dollars.
+B: Je regarde. Vous avez utilisé votre téléphone aux États-Unis du trois au cinq ? | Let me look. Did you use your phone in the United States from the third to the fifth?
+A: Oui, mais j'avais acheté le forfait voyage avant de partir ! | Yes, but I had bought the travel plan before leaving!
+B: En effet, je le vois. Il n'a pas été activé, c'est notre erreur. J'enlève les frais, et vous recevrez une nouvelle facture demain. | Indeed, I see it. It wasn't activated, that's our mistake. I'm removing the charges, and you will receive a new bill tomorrow.
+? Que se passe-t-il à la fin de l'appel ? | What happens at the end of the call?
+= La compagnie corrige sa faute. | The company corrects its mistake. | "C'est notre erreur. J'enlève les frais."
+- La cliente accepte de payer la différence. | The customer agrees to pay the difference. | Opposite: the charges are removed.
+- La cliente change de compagnie. | The customer changes companies. | Not said.
+- L'employé vend un forfait voyage à la cliente. | The employee sells the customer a travel plan. | She had already bought it.
+> 5
+
+# B1 | qc | vocab
+A: Tu viens au chalet en fin de semaine ? | Are you coming to the cottage this weekend?
+B: J'aimerais ça, mais je suis à sec. J'ai dû changer les quatre pneus de l'auto, et le loyer est passé hier. | I'd like to, but I'm broke. I had to change all four tires on the car, and the rent went through yesterday.
+A: Voyons, tu n'as rien à payer ! Le chalet est à ma sœur. On apporte juste de quoi manger. | Come on, you don't have to pay anything! The cottage is my sister's. We just bring something to eat.
+B: Dans ce cas, je fais une grosse sauce à spaghetti, et j'embarque avec vous. | In that case, I'll make a big spaghetti sauce, and I'm coming along with you.
+? Que veut dire l'homme par « je suis à sec » ? | What does the man mean by "je suis à sec"?
+= Il n'a plus d'argent. | He has no money left. | The tires and the rent: he can't pay for a weekend.
+- Il a très soif. | He is very thirsty. | Word trap: "sec" means dry.
+- Il n'a pas de vêtements chauds. | He has no warm clothes. | Not said.
+- Il doit réparer sa voiture samedi. | He has to repair his car on Saturday. | The tires are already changed.
+> 2 3
+
+# B1 | mix | detail
+A: Bonjour et bienvenue au musée. Avant de commencer, quelques petites choses. | Hello and welcome to the museum. Before we start, a few small things.
+A: Vous pouvez prendre des photos, mais sans flash, sauf dans la salle bleue, où elles sont interdites : les dessins y sont trop fragiles. | You can take photos, but without flash, except in the blue room, where they are forbidden: the drawings there are too fragile.
+A: La visite dure cinquante minutes. Si vous vous perdez, retrouvez-nous au pied du grand escalier. Et les sacs à dos, s'il vous plaît, se portent devant, pas dans le dos. | The tour lasts fifty minutes. If you get lost, meet us at the foot of the big staircase. And backpacks, please, are worn in front, not on your back.
+? Qu'est-ce qui est interdit dans la salle bleue ? | What is forbidden in the blue room?
+= Toutes les photos. | All photos. | "Sauf dans la salle bleue, où elles sont interdites."
+- Seulement les photos avec flash. | Only photos with flash. | That is the rule for the other rooms.
+- Les sacs à dos. | Backpacks. | They are worn in front, everywhere.
+- Les visites de plus de cinquante minutes. | Visits of more than fifty minutes. | Word trap: the tour lasts fifty minutes.
+> 2
+
+# B2 | qc | gist
+A: Vous avez été livreur à vélo pendant un an, et vous en avez fait un livre. Que vouliez-vous montrer ? | You were a bike courier for a year, and you made a book out of it. What did you want to show?
+B: D'abord, ce que l'on ne voit pas quand on ouvre sa porte. Pour le client, je suis un point qui avance sur une carte. Il sait où je suis à dix mètres près, mais il ne sait pas mon nom. | First, what you don't see when you open your door. For the customer, I'm a dot moving on a map. They know where I am to within ten metres, but they don't know my name.
+A: Et du côté de l'application ? | And on the app's side?
+B: L'application, elle, ne me dit jamais non. Elle me dit simplement que, ce soir, il y a moins de commandes pour moi. J'ai mis des semaines à comprendre que c'était parce que j'avais refusé une course sous la pluie. | The app never says no to me. It simply tells me that tonight there are fewer orders for me. It took me weeks to understand that this was because I had refused a delivery in the rain.
+? Que dénonce l'auteur ? | What does the author criticise?
+= On traite le livreur comme s'il n'était pas une personne. | The courier is treated as if he were not a person. | "Un point sur une carte"; an app that punishes without saying so.
+- Les clients donnent de fausses adresses. | Customers give wrong addresses. | Not said.
+- Le vélo est trop dangereux sous la pluie. | Cycling is too dangerous in the rain. | Word trap: the rain only explains why he refused.
+- Les livres sur ce métier se vendent mal. | Books about this job sell badly. | Not said.
+> 2 4
+
+# B2 | qc | inference
+N: Depuis septembre, l'école secondaire des Érables commence à neuf heures et quart au lieu de huit heures. | Since September, the Érables high school has started at a quarter past nine instead of eight.
+N: L'idée vient des médecins : à l'adolescence, le corps s'endort plus tard, et l'envoyer en classe à huit heures revient à réveiller un adulte à cinq heures du matin. | The idea comes from doctors: in the teenage years the body falls asleep later, and sending it to class at eight is like waking an adult at five in the morning.
+N: Trois mois plus tard, les retards ont diminué de moitié et les professeurs parlent de classes « plus vivantes ». | Three months later, late arrivals have been cut in half, and the teachers speak of "livelier" classes.
+N: Restent les parents. Ceux qui travaillent tôt ne peuvent plus déposer leur enfant, et l'équipe de soccer s'entraîne désormais dans le noir. | That leaves the parents. Those who work early can no longer drop off their child, and the soccer team now trains in the dark.
+? Que pense-t-on de ce nouvel horaire ? | What do people think of this new schedule?
+= Il aide les élèves, mais il complique la vie des familles. | It helps the pupils, but it makes life harder for families. | Fewer late arrivals, but parents can't drop their child off.
+- Il a été abandonné après trois mois. | It was dropped after three months. | Word trap: three months is when the results came.
+- Il convient à tout le monde. | It suits everybody. | Too strong: "restent les parents".
+- Il fatigue davantage les professeurs que les élèves. | It tires the teachers more than the pupils. | Not said.
+> 3 4
+
+# B2 | fr | inference
+A: Je lis partout qu'il faut boire deux litres d'eau par jour. C'est vrai, docteur ? | I read everywhere that you have to drink two litres of water a day. Is it true, doctor?
+B: C'est une de ces phrases que tout le monde répète et que personne n'a vérifiées. Vos besoins dépendent de votre taille, du temps qu'il fait, et de ce que vous mangez : une soupe, une orange, c'est aussi de l'eau. | It's one of those sentences that everyone repeats and no one has checked. Your needs depend on your size, the weather, and what you eat: a soup, an orange, that is water too.
+A: Alors, comment savoir ? | So how do you know?
+B: Il existe un appareil formidable, gratuit, que vous portez toujours sur vous : la soif. Je me méfie seulement chez les personnes âgées, car avec le temps, cet appareil se dérègle. Celles-là, il faut leur proposer un verre avant qu'elles le demandent. | There is a wonderful device, free, that you always carry with you: thirst. I'm only careful with older people, because with time this device stops working properly. Those people have to be offered a glass before they ask for it.
+? Que conseille le médecin à la plupart des gens ? | What does the doctor advise most people?
+= De boire quand ils ont soif. | To drink when they are thirsty. | "Un appareil formidable : la soif."
+- De boire au moins deux litres. | To drink at least two litres. | Opposite: nobody has checked that number.
+- D'acheter un appareil qui mesure l'eau du corps. | To buy a device that measures the body's water. | Word trap: the "appareil" is thirst.
+- De remplacer l'eau par des soupes et des fruits. | To replace water with soups and fruit. | Too strong: these count too, but they don't replace it.
+> 2 4
+
+# B2 | qc | detail
+N: Que deviennent les livres que les bibliothèques ne gardent pas ? À Trois-Rivières, une équipe de bénévoles leur cherche une deuxième vie. | What becomes of the books that libraries don't keep? In Trois-Rivières, a team of volunteers looks for a second life for them.
+N: Chaque semaine, ils reçoivent environ six cents livres. Les plus récents sont vendus deux dollars, et cet argent paie des ateliers de lecture pour les nouveaux arrivants. | Every week they receive about six hundred books. The most recent ones are sold for two dollars, and that money pays for reading workshops for newcomers.
+N: Les livres pour enfants, eux, ne sont jamais vendus : on les offre aux garderies et aux salles d'attente des cliniques. | Children's books are never sold: they are given to daycares and to clinic waiting rooms.
+N: Quant aux encyclopédies, personne n'en veut plus. Une artiste du quartier en fait des lampes. | As for encyclopedias, nobody wants them any more. A local artist makes lamps out of them.
+? À quoi sert l'argent des ventes ? | What is the money from the sales used for?
+= À financer des ateliers pour des immigrants. | To pay for workshops for immigrants. | "Des ateliers de lecture pour les nouveaux arrivants."
+- À acheter des livres neufs pour les garderies. | To buy new books for daycares. | Word trap: the daycares are given used children's books.
+- À payer les bénévoles. | To pay the volunteers. | Volunteers are not paid.
+- À fabriquer des lampes avec une artiste du quartier. | To make lamps with a local artist. | Word trap: she uses the encyclopedias.
+> 2
+
+# B2 | qc | inference
+A: Tu es d'accord, toi, avec le nouveau règlement sur le gazon ? | Do you agree with the new rule about lawns?
+B: Celui qui permet de ne plus le tondre en mai, pour les abeilles ? Sur papier, oui. Mais regarde chez Paul : ça lui arrive au genou. | The one that lets you stop mowing in May, for the bees? On paper, yes. But look at Paul's place: it's up to his knees.
+A: Et alors ? Il y a des fleurs partout, c'est magnifique ! | So what? There are flowers everywhere, it's beautiful!
+B: C'est magnifique en mai. En juin, il a dû louer une machine de ferme pour en venir à bout. J'ai une meilleure idée : j'ai gardé un petit coin sauvage au fond, et je tonds le reste. | It's beautiful in May. In June he had to rent a farm machine to deal with it. I have a better idea: I've kept a small wild corner at the back, and I mow the rest.
+A: En somme, tu fais plaisir aux abeilles et aux voisins. | In short, you please the bees and the neighbours.
+? Quelle est la position de l'homme ? | What is the man's position?
+= L'idée est bonne, à condition de rester raisonnable. | The idea is good, as long as you stay reasonable. | "Sur papier, oui"; he keeps a small wild corner.
+- Il faut interdire les herbes hautes en ville. | Tall grass should be forbidden in the city. | Too strong: he keeps some himself.
+- Le règlement ne sert à rien pour les abeilles. | The rule is useless for the bees. | Not said.
+- Paul a raison de tout laisser pousser. | Paul is right to let everything grow. | Opposite: he had to rent a farm machine.
+> 2 4
+
+# B2 | fr | gist
+A: On croit souvent que la mémoire est une armoire : on y range un souvenir, et on le retrouve intact dix ans plus tard. | People often think that memory is a cupboard: you put a memory away in it, and find it intact ten years later.
+A: C'est tout le contraire. Chaque fois que nous racontons un souvenir, nous le reconstruisons, un peu comme un cuisinier qui refait un plat sans la recette. Il manque du sel ? On en ajoute. Et la fois suivante, c'est cette version-là que l'on se rappelle. | It is quite the opposite. Every time we tell a memory, we rebuild it, a bit like a cook who makes a dish again without the recipe. Is there salt missing? We add some. And the next time, it is that version we remember.
+A: Voilà pourquoi deux sœurs peuvent se disputer pendant des heures à propos du même Noël, et être toutes les deux parfaitement sincères. | That is why two sisters can argue for hours about the same Christmas, and both be perfectly sincere.
+? Quelle idée cette femme explique-t-elle ? | What idea is this woman explaining?
+= Nos souvenirs changent quand nous les racontons. | Our memories change when we tell them. | "Nous le reconstruisons", each time.
+- Les gens mentent beaucoup sur leur enfance. | People lie a lot about their childhood. | Opposite: "parfaitement sincères".
+- Cuisiner aide à garder une bonne mémoire. | Cooking helps to keep a good memory. | Word trap: the cook is only a comparison.
+- Une bonne mémoire est comme une armoire bien rangée. | A good memory is like a tidy cupboard. | Opposite: "c'est tout le contraire".
+> 2 3
+
+# B2 | qc | detail
+B: Madame Tremblay, votre boulangerie ne jette presque plus rien. Comment avez-vous fait ? | Ms. Tremblay, your bakery throws away almost nothing now. How did you do it?
+A: J'ai commencé par compter. Pendant un mois, j'ai pesé ce que nous mettions à la poubelle : quarante kilos par semaine, surtout le lundi. | I started by counting. For a month, I weighed what we put in the garbage: forty kilos a week, mostly on Mondays.
+B: Pourquoi le lundi ? | Why Mondays?
+A: Parce que je faisais autant de pain que le samedi, par habitude. J'ai réduit d'un tiers ce jour-là. Le pain qui reste devient des croûtons, et le vrai déchet nourrit les poules d'un voisin, qui me paie en œufs. | Because I made as much bread as on Saturday, out of habit. I cut it by a third on that day. The bread that is left becomes croutons, and the real waste feeds a neighbour's chickens, and he pays me in eggs.
+B: Et les clients n'ont pas protesté ? | And the customers didn't protest?
+A: Deux ou trois, au début. Je leur ai dit de commander la veille. Ils le font. | Two or three, at first. I told them to order the day before. They do.
+? Quelle erreur faisait-elle avant ? | What mistake was she making before?
+= Elle produisait trop le lundi. | She produced too much on Mondays. | "Autant de pain que le samedi, par habitude."
+- Elle vendait du pain de la veille. | She sold bread from the day before. | Word trap: "la veille" is when customers order.
+- Elle payait trop cher les œufs de son voisin. | She paid too much for her neighbour's eggs. | Opposite: he gives her eggs for the waste.
+- Elle ne pesait pas bien ses ingrédients. | She didn't weigh her ingredients well. | Word trap: she weighed the garbage.
+> 2 4
+
+# B2 | mix | inference
+N: Le conseil municipal de Rimouski a voté hier soir : le vieux pont de bois ne sera pas démoli. | The Rimouski city council voted last night: the old wooden bridge will not be torn down.
+N: Il ne laissera pourtant plus passer aucune voiture. Trop fragile, il sera réservé aux piétons et aux cyclistes, et un nouveau pont sera construit cinq cents mètres plus loin. | It will no longer let any cars through, however. Too fragile, it will be reserved for pedestrians and cyclists, and a new bridge will be built five hundred metres further on.
+N: Pour le comité qui défendait le pont, c'est une demi-victoire. « Nous l'avons sauvé, dit sa présidente, mais mon épicerie est de l'autre côté de la rivière. Pendant deux ans, mes clients feront un détour de douze kilomètres. » | For the committee that defended the bridge, it is half a victory. "We saved it," says its president, "but my grocery store is on the other side of the river. For two years, my customers will make a twelve-kilometre detour."
+? Pourquoi la présidente n'est-elle pas entièrement contente ? | Why is the president not entirely happy?
+= Son commerce risque de souffrir pendant les travaux. | Her shop may suffer during the work. | "Mes clients feront un détour de douze kilomètres."
+- Le pont sera quand même détruit dans deux ans. | The bridge will be destroyed in two years anyway. | Opposite: it will not be torn down.
+- Le nouveau pont coûtera trop cher à la ville. | The new bridge will cost the city too much. | Not said.
+- Les cyclistes ne pourront plus passer. | Cyclists will no longer be able to cross. | Opposite: the old bridge is for them.
+> 2 3

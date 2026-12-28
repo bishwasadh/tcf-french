@@ -57,6 +57,7 @@ import { screenHome, screenUnit, countWords, stopsOn, cityHtml, lights, DAY, fin
 import { ding } from './ding.js';
 import { turnPage, streakUp, swapLook, rise } from './motion.js';
 import { canBuzz, setBuzz } from './touch.js';
+import { savePictures, stillOf } from './photos.js';
 import { picture, deckPicture, stopPicture, wordCard, wordArt, topicThumb, object, TINT } from './art.js';
 import { byKind, kindHtml, kindSentences, checksOf, fitOf } from './topickinds.js';
 import { initCopies, offerCopy, copiesBox } from './copies.js';
@@ -67,7 +68,7 @@ import { airHtml, airLine, airOn } from './onair.js';
 import { paperHtml } from './papers.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, TIPS, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.119.0';
+const VERSION = '5.125.0';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -204,7 +205,7 @@ function screenToday() {
 // The very first time on a device: a picture, three lines, one word to hear, one button. Then the path.
 function screenHello() {
   const met = () => { try { localStorage.setItem('tcf-french-hello', '1'); } catch { } };
-  render('Bonjour !', `<div class="hellopic">${stopPicture({ kind: 'lesson', id: 'n01' }, { foot: true })}</div><section class="lead hello"><h2>French from zero, one small step at a time</h2><p>You need nothing to start. A lesson takes about 8 minutes.</p>
+  render('Bonjour !', `<div class="hellopic">${stillOf('s16', stopPicture({ kind: 'lesson', id: 'n01' }, { foot: true }))}</div><section class="lead hello"><h2>French from zero, one small step at a time</h2><p>You need nothing to start. A lesson takes about 8 minutes.</p>
       <ol class="steps"><li><b>Listen</b><span>Clear Canadian voices, as slow as you like</span></li><li><b>Understand</b><span>What it means, in English and with Nepali sounds</span></li><li><b>Say it</b><span>Only when you want to. Nobody is marking you</span></li></ol></section>
     <button class="wide btn2" id="hiHear">🔊 Hear your first word: <b lang="fr">bonjour</b></button>${speedHtml({ voice: false, replay: '#hiHear' })}
     <a class="btn primary wide startbtn" id="hiGo" href="#/zero/${zeroLessons()[0].id}">Start lesson 1</a>
@@ -839,6 +840,7 @@ function screenSettings(what) {      // #/settings/time = straight to the study 
       <label class="pref"><span>Main voice</span><select id="acc"><option value="qc">Canada (Quebec)</option><option value="fr">France</option></select></label>
       <p class="small muted">If your device has no Quebec voice, you hear the French one. On this device: Quebec ${hasVoice('qc') ? '✓' : '✗ (download a French (Canada) voice)'}, France ${hasVoice('fr') ? '✓' : '✗'}</p>
       <label class="pref"><span>Sounds for right and wrong answers</span><select id="dings"><option value="on">On</option><option value="off">Off</option></select></label>
+      <label class="pref"><span>Quiet sounds of the place</span><select id="around"><option value="on">On</option><option value="off">Off</option></select></label><p class="small muted">In scenes and talks you softly hear the café, the bus or the street. Never in a test.</p>
       ${canBuzz() ? `<label class="pref"><span>Light tap you can feel</span><select id="buzz"><option value="off">Off</option><option value="on">On</option></select></label>
       <p class="small muted">Your iPhone taps your finger softly when you press an answer. If answers stop working, switch it off here.</p><button class="wide" id="buzzTry">Try the light tap</button>` : ''}
       <button class="wide" id="testv" style="margin-top:14px">🔊 Test voices</button>`)}
@@ -847,8 +849,12 @@ function screenSettings(what) {      // #/settings/time = straight to the study 
     ${pane('hear', ['mic', 'pink'], 'Speech checker', '<div id="hearBox"></div>')}
     ${pane('backup', ['suitcase', 'sand'], 'Backup', `<div class="row"><button class="grow" id="bk" aria-label="Download backup">⬇︎ Download</button><label class="btn grow">⬆︎ Restore<input type="file" id="rs" accept="application/json,.json" hidden></label></div><div id="copies"></div>`)}
     ${pane('keys', ['keys', 'teal'], 'Keys on a computer', keysHelp(), 'kbds')}</div>
-    <div class="card"><ul class="rows"><li><a class="zrow" href="#/real">${art('radio', 'leaf')}<span class="grow">Real French and useful links</span></a></li><li><a class="zrow" href="#/credits">${art('heart', 'pink')}<span class="grow">Credits and licences</span></a></li></ul>
+    <div class="card"><ul class="rows"><li><a class="zrow" href="#/real">${art('radio', 'leaf')}<span class="grow">Real French and useful links</span></a></li><li><button class="zrow plain" id="askHelp">${art('group', 'sun')}<span class="grow">Ask somebody to check the app<span class="small muted sub">Send a page to a person who speaks French or Nepali: 20 taps, 3 minutes</span></span></button></li><li><a class="zrow" href="#/credits">${art('heart', 'pink')}<span class="grow">Credits and licences</span></a></li></ul>
       <button class="wide" id="upd" style="margin-top:8px">Check for update</button><p class="small muted">TCF French v${VERSION}. ${C.listening.length} listening, ${C.reading.length} reading practice questions, ${C.mocks.length} mock test${C.mocks.length === 1 ? '' : 's'}, ${C.words.length} words.</p></div>`, { tab: 'settings' });
+  $('#askHelp').onclick = async () => {      // check.html: the person hears or reads 20 things and sends the result back as a text
+    const url = new URL('check.html', location.href.split('#')[0]).href;
+    try { if (navigator.share) { await navigator.share({ title: 'TCF French', url }); return; } } catch (e) { if (e.name === 'AbortError') return; } copy(url, 'Link copied. Send it in a message.');
+  };
   $('#pathSel').value = state.path === 'some' ? 'some' : 'zero'; $('#pathSel').onchange = e => { state.path = e.target.value; save(); toast('Your plan was updated ✓'); };
   $('#enh').value = state.settings.enHelp || 'auto'; $('#enh').onchange = e => { state.settings.enHelp = e.target.value; save(); screenSettings(); };
   $('#theme').value = ['light', 'dark'].includes(state.settings.theme) ? state.settings.theme : 'auto'; $('#npd').value = String(state.settings.newPerDay); $('#dayMin').value = String(state.settings.dayMin || USUAL);
@@ -857,6 +863,7 @@ function screenSettings(what) {      // #/settings/time = straight to the study 
   $('#acc').value = state.settings.accent || 'qc'; $('#acc').onchange = e => { state.settings.accent = e.target.value; setMainAccent(e.target.value); save(); screenSettings(); };
   if ($('#teach')) { $('#teach').value = state.settings.teacher || 'w'; $('#teach').onchange = e => { state.settings.teacher = e.target.value; setTeacher(e.target.value); save(); screenSettings(); }; }
   $('#dings').value = state.settings.dings === false ? 'off' : 'on'; $('#dings').onchange = e => { state.settings.dings = e.target.value === 'on'; save(); ding(true); };
+  $('#around').value = state.settings.around === false ? 'off' : 'on'; $('#around').onchange = e => { state.settings.around = e.target.value === 'on'; save(); };
   if ($('#buzz')) { $('#buzz').value = state.settings.buzz === true ? 'on' : 'off'; $('#buzz').onchange = e => { state.settings.buzz = e.target.value === 'on'; save(); setBuzz(); }; $('#buzzTry').onclick = () => toast(state.settings.buzz === true ? 'Did you feel a light tap?' : 'Switch it on first, then press again.'); }
   hearSettings($('#hearBox')).then(() => { const b = $('#hearBox'); if (b && !b.innerHTML) b.closest('.pane').remove(); });      // a device that can't do it shows no empty line
   view.querySelectorAll(".pane").forEach(d => {
@@ -952,6 +959,7 @@ async function boot() {
   route();
   initSync();
   fetch('data/credits.html').then(r => r.text()).then(t => { C.credits = t; if (location.hash === '#/credits') screenCredits(); }).catch(() => { });      // nobody waits for the licences
+  setTimeout(savePictures, 90000);      // the pictures for later, without internet
   // A new version starts by itself, but not while someone is in a test or a lesson, writes, records or reads a result: then at the next page.
   if ('serviceWorker' in navigator) { const had = !!navigator.serviceWorker.controller; navigator.serviceWorker.register('sw.js').catch(() => {}); navigator.serviceWorker.addEventListener('controllerchange', () => { if (!had) return; const go = () => { if (!state.activeMock && !document.body.classList.contains('focus') && !document.querySelector('#view .fb, #view .fb-wait, #view .fb-bar:not([hidden]), #view [data-chk], #view .reclive, #view .live, #view textarea:focus')) location.reload(); }; addEventListener('hashchange', () => setTimeout(go, 700)); go(); }); }
 }

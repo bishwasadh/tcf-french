@@ -178,7 +178,7 @@ export function countUp(el, ms = 700, wait = 0) {
 }
 // The day count at the top: the flame flares and the new number rolls in from below.
 export function streakUp(el) {
-  if (!el?.animate || calm()) return; go(el.querySelector('svg'), [{ transform: 'none' }, { transform: 'scale(1.45) rotate(-7deg)', offset: .3 }, { transform: 'scale(.94) rotate(4deg)', offset: .62 }, { transform: 'none' }], 760, 200, 'ease-out');
+  if (!el?.animate || calm()) return; go(el.querySelector('svg,img.art'), [{ transform: 'none' }, { transform: 'scale(1.45) rotate(-7deg)', offset: .3 }, { transform: 'scale(.94) rotate(4deg)', offset: .62 }, { transform: 'none' }], 760, 200, 'ease-out');
   go(el.querySelector('b'), [{ transform: 'translateY(90%)', opacity: 0 }, { transform: 'none', opacity: 1 }], 564, 260, LIVELY);
 }
 

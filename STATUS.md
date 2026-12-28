@@ -2,6 +2,41 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.125.0 (2026-12-28): real faces for jobs and feelings, all 45 places
+- **Word cards for people show a real-looking person**: nurse, cook, doctor, worker, seller, boss, teacher, student, and sad, angry, tired, bored, scared, worried, proud, ill and more.
+- **All 45 scenes and talks** now have two people in a real place (the last ones: `s11`, `r15`, `r29`).
+- **50 more real photos (376)**; 59 words that had no picture before now have one: pizza, toaster, mattress, laundry, harbour, dam... A thing may now have a photo and no drawing: then the tile stays empty when the photo can't be loaded (`object` in `js/art.js`). The letters on "Charts to tap and hear" no longer spell HELP.
+- **Every set of words has a picture of its own** in the list of its sets (`faces` in `js/sets.js`), not the same one four times.
+- **Lips that follow the voice** also in the listening questions and mock tests with our own voices (`exam` in `data/v2/mouths.json`, 1,974 sentences).
+- The answer bar measures again when a font that loads later makes it one line higher (`js/ui.js`): the right answer stayed 11 px under it now and then on small phones. On phones up to 760 px high the person who asks is also a little smaller.
+
+## v5.124.0 (2026-12-28): one listening question repaired
+- In the question about the red mittens (`listening-9.json`) one voice was the child and then the mother. Now the father says that Léa can't find them. All 20 long questions and the 12 long recordings were read again: nothing else found. In all other listening questions no voice changes its person either (checked by script).
+- Measured: the app opens in about 0.6 seconds from the saved copy on a phone four times slower than this computer, the same as before the real pictures; the very first opening loads 2.4 MB.
+
+## v5.123.0 (2026-12-28): real people ask the questions, and you hear the place
+- **The teacher is a real-looking person.** In the lesson questions, on the speaking pages and in every recording there are now people who look at you, move their lips with the voice, and are glad or sorry after your answer. Behind them is a real room, out of focus. The drawing is only the reserve (offline, never loaded before).
+- **More talks with two people in a real place** (js/people.js), now also `r29`.
+- **Quiet sounds of the place** in scenes and talks: a café, a bus, a street, birds in a park. Far below the voice, only while somebody speaks, never in a test or in "Like in the exam". Switch: Profile, Sound and voices. New file `js/around.js`, sounds in `data/pic/sound/` (all CC0, made by `tools/sounds/places.sh`).
+- **More real photos**: also in the Library, on the Tests page, on list covers and in the menus. "Tricky letters" shows our own speaker's mouth. Heads are no longer cut off on the start page and on covers.
+- How it is made: `tools/pictures/pack.py` writes `solo` (people alone, p1 to p8, with a glad and a sorry face) and `faces` (one picture of a person for a word) into `data/v2/live.json`.
+
+## v5.122.0 (2026-12-28): one more talk where you ask
+- **"Ask and get answers" has 29 talks now.** New: "Vivre sans parler la langue" (r29, B1, *tu*): a friend lived in Berlin without speaking German, and you ask how. With it, all themes that people reported from the exam in December 2026 are covered. The device voice says it until own voices are recorded (10 lines). No French teacher has read it.
+- Two word pieces repaired: "la lessive" does not come from "laver" (line taken out), and "déjeuner" is lunch in France but breakfast in Québec.
+
+## v5.121.0 (2026-12-28): a page for people who can check the app
+- **`check.html`, a page for a person who speaks French or Nepali.** They hear 20 words and sentences of the first lessons, or read 20 French sentences or 20 Nepali meanings, and tap "natural", "strange" or "wrong". At the end they send the result back as a text. The page saves and sends nothing by itself. In the app: Profile, "Ask somebody to check the app". No person has checked the voices or the texts yet, so this is the shortest way to a first answer. Test `tools/tests/check_page.py`.
+- **20 listening questions as long as in the exam are written** (`tools/listening9-src.txt`, B1 and B2, 74 words on average; the others have 28 to 39). They are not in the app yet: they come with their own voices.
+
+## v5.120.0 (2026-12-28): real-looking pictures
+- **The scenes and the talks show two real-looking people in a real place, and their lips move with the French voice.** Asked by the owner ("use everything real"). The people breathe, look and blink; the mouth takes one of eleven shapes for every 40 ms of a clip (`data/v2/mouths.json`, made by listening to each clip: `tools/mouths/mouths.py`). In "play your part" the camera goes to the person who speaks. 24 of the 44 pictures are ready; the others keep their drawing until the next release.
+- **301 real photos** in place of the drawings of things: word cards, word lists, dictionary, lessons, stories, the feed. Signs, numbers, letters and words for ideas keep their drawing. The drawing stays under every photo and comes back when a file can't be loaded.
+- The start page and the top of many lists show real people and photos too. With "Reduce Motion" the people stand still.
+- The people are not real: Microsoft Rocketbox figures (MIT), drawn with Blender (`tools/pictures/`). The photos are from Flickr (CC BY 2.0, found with Open Images); every photographer is named in `data/credits-photos.html`, linked from "Credits".
+- Pictures are kept for use without internet: at once when they were seen, the rest quietly after the app has been open for a minute and a half (about 11 MB, once; not when the phone saves data). New files `js/people.js`, `js/photos.js`.
+- Not tried on a real iPhone yet. The mouths were checked by reading the shapes of some sentences, not of every clip.
+
 ## v5.119.0 (2026-12-28): 12 more long recordings, and "Write it back" can be heard
 - **"Long recordings" has 32 now (20 before), as long as in the exam:** four everyday ones (B1), four interviews and reports (B2), four talks and debates (C1), each with six words, three questions and a reason for every answer. Life here: heating that fails, a word from the daycare, the metro that closes, apple picking, a nurse's degree, Friday off, a tool library, a food bank, an accent, a village with too many visitors. Source `tools/hear-src.txt`. Written by AI and read by the grammar checker, no teacher has read them. The device voice says them until they are recorded.
 - **"Write it back": "Listen to it" on the reading page, and after each sentence you hear the right one.** Own voices for these sentences come in a later round.

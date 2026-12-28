@@ -83,7 +83,55 @@ export const forCards = ({ K, p, c, e, r, l, at, T, O, who }) => {
     briefcase: () => l(K.woodd, 7, 'M-16-22v-10q0-6 6-6h20q6 0 6 6v10') + r(K.wood, -44, -24, 88, 62, 9) + p(K.woodd, 'M-44-15q0-9 9-9h70q9 0 9 9v15q-22 12-44 12T-44 0z') + r(K.yel, -8, 4, 16, 13, 3), backpack: () => l(K.navy, 6, 'M-12-34q0-12 12-12t12 12') + p(K.red, 'M-32-6q0-30 32-30t32 30v40q0 10-10 10h-44q-10 0-10-10z') + p(K.deep, 'M-24 14h48v20q0 6-6 6h-36q-6 0-6-6z') + r(K.yel, -6, 11, 12, 8, 2) + l(K.deep, 4, 'M-22-8h44') + r(K.leaf, -40, 6, 10, 28, 5) + r(K.leaf, 30, 6, 10, 28, 5), pocket: () => r(K.blue, -46, -46, 92, 92, 6) + p('#2f73b5', 'M-28-18h56v42L0 40l-28-16z') + l(K.yel, 2.6, 'M-23-12h46v33L0 34l-23-13z') + r(K.leaf, -12, -34, 26, 20, 2) + l(K.yel, 2.6, 'M-46-34h92'), magnet: () => p(K.red, 'M-38-38h24v38q0 14 14 14t14-14v-38h24V2q-2 36-38 38Q-36 38-38 2z') + r(K.white, -38, -42, 24, 15, 1) + r(K.white, 14, -42, 24, 15, 1), snowshoe: () => [-19, 19].map(x => at(x, 0, 1, p(K.wood, 'M0-46q16 2 16 30 0 34-12 52l-4 10-4-10q-12-18-12-52 0-28 16-30z') + p(K.cream, 'M0-39q10 3 10 23 0 26-10 42-10-16-10-42 0-20 10-23z') + l(K.wood, 2, 'M-9-22L9-6M9-22L-9-6M-9-2L8 14M9-2L-8 14') + r(K.deep, -9, -8, 18, 9, 3), x / 3)).join(''), compost: () => p(K.leafd, 'M-34-20h68l-7 60q-1 5-6 5h-42q-5 0-6-5z') + r(K.leaf, -39, -30, 78, 12, 5) + c(K.white, 0, 13, 17) + leafOf(-3, 12, .75, -18) + leafOf(6, 18, .5, 40) + l(OR, 5, 'M-22-34q10-10 22-4') + c(K.red, 14, -36, 8), dirty: () => O.shirt() + [[-10, 4, 9], [12, 18, 7], [6, -4, 5], [-6, 24, 5]].map(([x, y, q]) => c('#7a4a26', x, y, q)).join(''), charger: () => r(K.white, -36, -44, 46, 88, 7) + r(K.navy, -28, -36, 30, 20, 3) + p(K.yel, 'M-10-8l-14 24h10l-4 18 16-26h-10z') + l(K.ink, 5, 'M10 4h8q8 0 8 9v12q0 8 7 8t7-8V-2') + r(K.ink, 33, -20, 14, 18, 4) + r(K.ink, 35, -27, 3, 8) + r(K.ink, 42, -27, 3, 8), locker: () => [-31, 0, 31].map((x, i) => r([K.blue, K.red, K.blue][i], x - 14, -46, 28, 92, 3) + l(K.white, 2.4, `M${x - 7}-34h14M${x - 7}-28h14M${x - 7}-22h14`) + c(K.white, x + 7, 2, 2.6)).join(''),
   };
 };
-export const CARD_WORDS = `opensign sand|ouvert|ouvrir|une ouverture|une réouverture
+export const CARD_WORDS = `toaster sand|un grille-pain
+coffeemaker sand|une cafetière
+cookie sand|un biscuit
+mushroom leaf|un champignon
+pizza sun|une pizza
+pastry sand|une pâtisserie
+drawer sand|un tiroir
+tablet blue|une tablette
+ladder sand|une échelle
+jar teal|un bocal|un pot
+breakfast sun|un petit-déjeuner
+menu sand|un menu
+mattress blue|un matelas
+laundry blue|le linge|la lessive
+harbour blue|un port
+fountain blue|une fontaine
+terrace leaf|une terrasse
+mechanic sand|un mécanicien
+gardener leaf|un jardinier
+sauce sun|une sauce
+leather sand|le cuir
+elephant leaf|énorme|gros
+canyon sand|profond
+escalator sand|un escalator
+warehouse sand|un entrepôt
+dam blue|un barrage
+sewing sand|coudre
+plastic blue|le plastique
+pillow blue|mou
+court sand|un tribunal
+soldier sand|une guerre
+sofa sand|un canapé
+corn sun|du maïs
+locker sand|un casier
+clock sand|une horloge
+frame sand|un cadre
+parcel sand|un carton
+tower blue|haut
+stone sand|dur
+fruits leaf|un aliment|alimentaire
+salad leaf|sain|un régime
+sock teal|une paire
+factory sand|fabriquer|produire
+armchair sand|confortable|le confort
+stamp sand|collectionner
+recycle leaf|recycler
+slow leaf|la lenteur
+tv sand|une émission
+opensign sand|ouvert|ouvrir|une ouverture|une réouverture
 closedsign sand|fermé|fermer|une fermeture
 rentsign blue|à louer|louer
 stopsign sand|arrêter|cesser|s'arrêter
