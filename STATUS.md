@@ -2,6 +2,9 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.999.0 (2026-12-28): 100 more own voices
+- **About 100 words and sentences that had failed before** are said by our own voices now, among them grammar sentences and some of the Québec words that were left (computer voices, checked by computer, nobody has listened). About 170 texts still have no clip at all, mostly single words that never came out clearly; there the device says them.
+
 ## v5.151.0 (2026-12-28): a lesson that you leave halfway goes on where you stopped
 - **Grammar lessons and word sets keep their place**, also when the phone closed the app: "You stopped at step 6 of 18", then "Carry on" or "Start again". The lists show it too. The beginner lessons could do this already; a word set has 18 steps and began from the start every time.
 - The result is the same as without the break: every answer counts once. Code: `js/halfway.js` (kept on the device only, the newest six). Test: `tools/tests/fast/halfway.mjs`.
