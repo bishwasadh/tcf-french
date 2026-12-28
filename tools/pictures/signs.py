@@ -432,6 +432,28 @@ def x_pate():      # a piece of pâté chinois: meat, corn, mashed potatoes
     for i in range(900):
         x,y=max(-.8,min(.8,R.gauss(0,.42))),max(-.8,min(.8,R.gauss(0,.42)));q=me.vertices[int((x+1)/2*n)*(n+1)+int((y+1)/2*n)].co;s=R.uniform(.003,.008) if i%9 else R.uniform(.010,.022);box(c[i%9==0],q.x,q.y,q.z+.002,s,s*R.uniform(.6,1.4),.003,0,(R.uniform(-20,20),R.uniform(-20,20),R.uniform(0,90)))
     end(S,'x_pate',[])
+def radio():      # an old portable radio, cut out: it stands in front of a room beside a recording (standing in js/art.js)
+    S=start(.25,cz=.09,tilt=7,dist=7.9);r=mat('red',(.50,.045,.025),.32,0,3,.06,coat=.5);k=mat('black',(.018,.018,.02),.45);st=mat('steel',(.72,.72,.74),.22,1);cr=mat('cream',(.80,.72,.56),.35,coat=.4);g=mat('grille',(.30,.29,.27),.35,.8);t=math.radians(-20);R=(0,0,-20)
+    at=lambda x,y,z:(x*math.cos(t)-y*math.sin(t),x*math.sin(t)+y*math.cos(t),z-.12);B=lambda m,x,y,z,w,d,h,b=.01:box(m,*at(x,y,z),w,d,h,b,R)
+    B(r,0,0,0,1.90,.50,1.16,.13);B(cr,0,-.225,0,1.70,.09,.97,.05);B(st,0,-.245,0,1.74,.05,1.01,.05)
+    for a,z in((-.36,.02),):
+        rod(k,at(a,-.262,z),at(a,-.285,z),.40);rod(st,at(a,-.262,z),at(a,-.292,z),.415);rod(k,at(a,-.27,z),at(a,-.296,z),.385)
+        for i in range(-19,20):
+            for j in range(-19,20):
+                x,y=i*.0195,j*.0195
+                if x*x+y*y<.368**2 and (i+j)%2:ball(g,*at(a+x,-.297,z+y),.0098)
+    B(k,.44,-.285,.26,.66,.03,.30,.03);B(mat('dial',(.86,.74,.44),.3,glow=.35),.44,-.296,.26,.60,.02,.24,.02)
+    for i in range(25):B(k,.165+i*.023,-.309,.30-(.012 if i%4 else 0),.0045,.004,.045+(.03 if i%4==0 else 0),0)
+    B(mat('needle',(.75,.03,.02),.4),.52,-.312,.26,.012,.006,.21,0)
+    for x in(.24,.64):
+        rod(k,at(x,-.28,-.20),at(x,-.33,-.20),.135);rod(st,at(x,-.30,-.20),at(x,-.40,-.20),.115);rod(cr,at(x,-.38,-.20),at(x,-.405,-.20),.095);B(k,x+.03,-.41,-.15,.014,.006,.07,0)
+    for i in range(4):B(st if i!=1 else k,.20+i*.16,-.285,-.40,.12,.05,.055,.012)
+    P=[at(-.80,0,.52),at(-.80,0,.80),at(.80,0,.80),at(.80,0,.52)]
+    for p,q in zip(P,P[1:]):rod(st,p,q,.028)
+    for p in P[1:3]:ball(st,*p,.030)
+    rod(k,at(-.42,0,.80),at(.42,0,.80),.050);a,b=at(.70,.16,.58),at(1.08,.20,1.12);rod(st,a,b,.013);ball(st,*b,.026);ball(st,*a,.035)
+    for x in(-.7,.7):B(k,x,-.05,-.60,.18,.30,.06,.02)
+    end(S,'radio',[])
 COLOURS={'red':(.58,.015,.012),'blue':(.012,.10,.50),'green':(.02,.30,.06),'yellow':(.88,.52,.01),'white':(.88,.88,.87),'black':(.008,.008,.009),'brown':(.16,.060,.022),'grey':(.24,.25,.26)}
 def tin(name,col):      # an open tin of paint, and a line of the same paint
     S=start(.15,cz=-.05,tilt=33);table(-.62,(.62,.52,.42) if name!='white' else (.28,.17,.10));st=mat('tin',(.62,.63,.65),.3,.95,5,.08);p=mat('paint',col,.12,0,1.5,.04,coat=.9);x,y,z=-.12,.05,-.62
@@ -447,5 +469,5 @@ def tin(name,col):      # an open tin of paint, and a line of the same paint
     for i in range(80):a=2*math.pi*i/80;q=1+.10*math.sin(3*a+1)+.06*math.sin(5*a);v.append(b.verts.new((.34*q*math.cos(a),.24*q*math.sin(a),0)))
     f=b.faces.new(v);r=bmesh.ops.extrude_face_region(b,geom=[f]);bmesh.ops.translate(b,vec=(0,0,.03),verts=[g for g in r['geom'] if isinstance(g,bmesh.types.BMVert)]);bmesh.ops.recalc_face_normals(b,faces=b.faces);me=bpy.data.meshes.new('drop');b.to_mesh(me);add(me,'drop',p,(.74,-.62,z),bevel=.024,seg=5);end(S,'x_c_'+name,[])
 for _k,_c in COLOURS.items():globals()['x_c_'+_k]=lambda k=_k,c=_c:tin(k,c)
-ALL='x_tempo x_pate x_gum x_mop x_pacifier x_bsugar x_scraper x_pothole x_vacuum x_detour x_hush x_broom x_plaster x_star x_battery x_magnet x_chain x_folder x_eraser x_syrup x_drop x_soap x_radiator x_square x_idcard x_tower x_glass x_salt x_pepper x_scales x_arrowdown wsign wboard wcine wbus num cal tile1 tile2 tile3 pricetag door x_up x_left x_right x_yes x_no x_again x_warn x_card x_beside x_onb x_under x_inb x_behind x_front x_play x_swap x_vote'.split()+['x_c_'+k for k in COLOURS]
+ALL='radio x_tempo x_pate x_gum x_mop x_pacifier x_bsugar x_scraper x_pothole x_vacuum x_detour x_hush x_broom x_plaster x_star x_battery x_magnet x_chain x_folder x_eraser x_syrup x_drop x_soap x_radiator x_square x_idcard x_tower x_glass x_salt x_pepper x_scales x_arrowdown wsign wboard wcine wbus num cal tile1 tile2 tile3 pricetag door x_up x_left x_right x_yes x_no x_again x_warn x_card x_beside x_onb x_under x_inb x_behind x_front x_play x_swap x_vote'.split()+['x_c_'+k for k in COLOURS]
 for n in NAMES or ALL:globals()[n]()

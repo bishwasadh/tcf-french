@@ -16,6 +16,8 @@ const own = n => !!(photos?.of[n] || live?.faces?.[n]), real = n => (own(n) ? n 
 export const hasPhoto = n => own(n) || own(SAME[n]);
 export const photoSrc = (n0, small, n = real(n0)) => (photos?.of[n] ? photos.dir + photos.of[n][small ? 1 : 0] : at(live.faces[n][small ? 1 : 0]));      // things, or people with a job or a feeling (live.faces)
 export const photoOf = (n, drawn, small, cls = '') => (hasPhoto(n) ? photo(photoSrc(n, small), drawn, `${photos?.of[real(n)] ? 'thing ' : ''}${small ? 'mini ' : ''}${cls}`) : drawn);
+// Things without anything behind them, to stand in front of a room: the radio of a recording.
+export const cutOf = (n, drawn) => (live?.cut?.[n] ? photo(at(live.cut[n]), drawn, 'mini cut') : drawn);
 // The rooms behind a person who asks something, out of focus like everything behind people here.
 const ROOMS = ['s03', 's06', 's10', 's13', 's15', 'r03', 'r07', 'r01', 's01', 'r19'];
 export const roomOf = (k, drawn) => { const L = ROOMS.filter(hasLive); return live?.solo && L.length ? photo(at(place(L[k % L.length]).bg), drawn) : drawn; };
@@ -30,7 +32,7 @@ globalThis.document?.addEventListener('error', e => { const i = e.target; if (i.
 export async function savePictures() {
   if (!navigator.serviceWorker?.controller || navigator.connection?.saveData || !live) return;
   const box = await caches.open('tcf-pic'), have = new Set((await box.keys()).map(r => new URL(r.url).pathname.split('/').pop()));
-  const L = [...Object.values(live.places).flatMap(p => [p.thumb, p.still, p.bg]), ...Object.values(live.signs || {}).map(x => x[0]), ...Object.values(live.people).flatMap(q => [q.face, q.body[0], q.head[0], q.mouth[0], q.eyes[0]]), ...Object.values(live.solo || {}).flatMap(q => [q.body[0], q.head[0], q.mouth[0], q.eyes[0], q.moods[0]]), ...Object.values(live.faces || {}).flat()].filter(f => f && !have.has(f));
+  const L = [...Object.values(live.places).flatMap(p => [p.thumb, p.still, p.bg]), ...Object.values(live.cut || {}), ...Object.values(live.signs || {}).map(x => x[0]), ...Object.values(live.people).flatMap(q => [q.face, q.body[0], q.head[0], q.mouth[0], q.eyes[0]]), ...Object.values(live.solo || {}).flatMap(q => [q.body[0], q.head[0], q.mouth[0], q.eyes[0], q.moods[0]]), ...Object.values(live.faces || {}).flat()].filter(f => f && !have.has(f));
   const T = Object.values(photos?.of || {}), things = [...T.map(x => x[1]), ...T.map(x => x[0])].filter(f => !have.has(f)).map(f => photos.dir + f);
   const sounds = ['talk', 'hall', 'bus', 'metro', 'street', 'park', 'kitchen', 'sea', 'wind'].filter(n => !have.has(n + '.mp3')).map(n => `data/pic/sound/${n}.mp3`);
   for (const f of [...L.map(at), ...['off', 'on'].filter(k => city && !have.has(city[k])).map(k => at(city[k])), ...things, ...sounds]) { try { await fetch(f); } catch { return; } await new Promise(r => setTimeout(r, 250)); }

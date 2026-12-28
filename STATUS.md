@@ -5,6 +5,7 @@
 ## v5.135.0 (2026-12-28): the last drawings are gone
 - **A real snowy owl** opens its wings when all four levels are reached (`js/owl.js`), instead of the drawn one.
 - **Real-looking pictures for the last words**: leg, dirty, smoke (photos), bald, thief, throat (people, `hair.bald` and `hair.mask` in `tools/pictures/hair.py`), "un abri d'auto" and "le pâté chinois" (`signs.py`).
+- **A real-looking radio** stands beside recordings where nobody is seen, in place of the drawn one (`radio` in `signs.py`, `cutOf` in `js/photos.js`).
 - **The front of a word card** shows the word in front of a real room out of focus, not on stripes. It is never a picture of the word, so nothing gives the answer away.
 
 ## v5.134.0 (2026-12-28): people with real hair, and pictures for the words of Québec

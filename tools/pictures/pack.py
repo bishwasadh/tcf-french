@@ -86,6 +86,8 @@ for n,ph in {**SIGNS,**X}.items():
             L['faces'][k]=[save(q.resize((640,480),3),k+'-w',80,True),save((q.crop((int(W/2-H*.44),0,int(W/2+H*.44),int(H*.88))) if n[:2]=='x_' and ph=='270a75' and n!='x_tower' else q.crop((120,0,840,720))).resize((168,168),3),k+'-wt',80,True)]
         continue
     L['signs'][n]=[save(o.resize((800,600),3),'sign-'+n,80,True),json.load(open(p+'.json'))]
+if os.path.exists(os.environ.get('SIGNS','')+'/radio.png'):      # cut out: beside a recording where nobody is seen
+    q=Image.open(os.environ['SIGNS']+'/radio.png').convert('RGBA');x0,y0,x1,y1=q.getbbox();k=max(x1-x0,y1-y0);o=Image.new('RGBA',(k,k));o.paste(q.crop((x0,y0,x1,y1)),((k-x1+x0)//2,k-y1+y0));L['cut']={'radio':save(o.resize((320,320),3),'radio-cut',84)}
 def write(face,sign,text):      # the same short text on one of the things, as a picture of a word
     if sign not in L['signs']:return
     q=Image.open(DIR+L['signs'][sign][0]).convert('RGB').resize((W,H),3);x,y,w,h=L['signs'][sign][1][0];f=ImageFont.truetype(FONT,200);z=min(h*H*.80/200,w*W*.92/f.getlength(text));ImageDraw.Draw(q).text((x*W,y*H),text,fill='#1c262c' if sign=='cal' else '#f4f4ec',font=ImageFont.truetype(FONT,int(200*z)),anchor='mm')

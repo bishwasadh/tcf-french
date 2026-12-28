@@ -1,7 +1,7 @@
 // All pictures of the app, drawn here with a few shapes: no image files, nothing to download, sharp at every size.
 // An object is drawn around the point 0,0 and fits into 100 x 100. A picture puts objects on a backdrop of 400 x 300.
 // Colours that change between day and night are variables (--a-...) from look.css. The rest stay the same, like a photo.
-import { stillOf, thumbOf, photoOf, photoSrc, hasPhoto, hasLive, soloHtml, roomOf, signOf, keepDrawn } from './photos.js';
+import { stillOf, thumbOf, photoOf, photoSrc, hasPhoto, hasLive, soloHtml, roomOf, signOf, keepDrawn, cutOf } from './photos.js';
 import { more, MORE_WORDS } from './art-more.js';
 import { forTalk, TALK_WORDS } from './art-talk.js';
 import { forCards, CARD_WORDS } from './art-cards.js';
@@ -208,7 +208,7 @@ export const roomFor = key => roomOf(hash('room' + key), '').replace('class="art
 export const place = (tint, key) => roomOf(hash('room' + key), drawnPlace(tint, key));
 const drawnPlace = (tint, key) => `<svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${SETS.big(TINT[tint], hash(tint + key), 'p2')}</svg>`;
 // A thing alone that stands on whatever is under it (the radio in the listening picture).
-export const standing = n => `<svg class="art mini" viewBox="0 0 100 100" aria-hidden="true">${at(50, 62, .84, object(n))}</svg>`;
+export const standing = n => cutOf(n, `<svg class="art mini" viewBox="0 0 100 100" aria-hidden="true">${at(50, 62, .84, object(n))}</svg>`);
 // A small square picture for lists and circles: one object on one colour.
 // A small picture: the real photo when there is one. With letters or a number on it (o) it is drawn.
 export const thumb = (n, tint = 'teal', o) => (o?.t || o?.n || Array.isArray(o) ? onSign([[n, 0, 0, 1, o]], inkThumb(n, tint, o), '', true) : photoOf(n, inkThumb(n, tint, o), true));
