@@ -2,6 +2,9 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.155.0 (2026-12-28): no line through the notes in the Feed
+- On a small phone the moving sound wave of the Feed ran through the note of a word ("Everyday talk only ..."). Cards with a note have no wave now.
+
 ## v5.154.0 (2026-12-28): living eyes, and true photos for 20 more things
 - **All 83 people were drawn again.** Their eyes were pale and glassy, with a window painted into them; now they have a dark pupil, an iris with a dark edge, and are wet, with the light of the room in them. The skin has fine pores and is not all one colour. Made by `eyes` in `tools/pictures/hair.py`. A grey, plastic-looking band in the hair of three women (seven pictures) is gone: single hairs grow in a low fringe too.
 - **True photos instead of computer-made things**: vacuum cleaner, radiator, soap, Eiffel tower, plaster, chain, pothole, glass of water, folder.
