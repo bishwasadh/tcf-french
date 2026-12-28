@@ -1,7 +1,7 @@
 // All pictures of the app, drawn here with a few shapes: no image files, nothing to download, sharp at every size.
 // An object is drawn around the point 0,0 and fits into 100 x 100. A picture puts objects on a backdrop of 400 x 300.
 // Colours that change between day and night are variables (--a-...) from look.css. The rest stay the same, like a photo.
-import { stillOf, thumbOf } from './people.js';
+import { stillOf, thumbOf, photoOf, photoSrc, hasPhoto } from './people.js';
 import { more, MORE_WORDS } from './art-more.js';
 import { forTalk, TALK_WORDS } from './art-talk.js';
 import { forCards, CARD_WORDS } from './art-cards.js';
@@ -169,7 +169,10 @@ const TINTS = Object.keys(TINT); export const hash = s => { let h = 7; for (cons
 export const tintOf = s => TINTS[hash(s) % TINTS.length];
 
 // One picture. spec = [backdrop, [object, x, y, size, options] ...]. foot: the picture ends in a bank of snow in the colour of the page.
-export function picture([bg, ...items], { foot = false, cls = '' } = {}) {
+export function picture(spec, o = {}) {      // one thing alone on a colour is shown as a photo, if there is one
+  const [bg, a, b] = spec; return a && !b && bg[0] === 'flat' && !a[4] ? photoOf(a[0], drawing(spec, o), false, o.cls) : drawing(spec, o);
+}
+function drawing([bg, ...items], { foot = false, cls = '' } = {}) {
   const [name, opt] = Array.isArray(bg) ? bg : [bg], hangs = items.some(x => !TALL.test(x[0]) && x[2] + 45 * (x[3] || 1) < 197); const pop = items.map(([n, x, y, s = 1, o]) => (name === 'flat' && !TALL.test(n) ? SETS.shade(x, y, s, hangs) : '') + at(x, y, s, `<g class="pop">${object(n, o)}</g>`)).join('');
   const low = name !== 'flat' && items.some(x => TALL.test(x[0])), up = foot && name === 'flat' ? 18 : 0;      // over a bank of snow, things stand a little higher
   return `<svg class="art ${cls}${name === 'flat' ? ' airy' : ''}" viewBox="0 ${up} 400 300" preserveAspectRatio="xMidY${low ? 'Max' : 'Mid'} slice" aria-hidden="true">${B[name]({ c: TINT[opt], k: hash(opt + items.map(x => x[0] + (x[4]?.t || '')).join('')), n: items[0]?.[0], cold: /teal|blue|navy/.test(opt) })}${pop}</svg>${foot ? bank : ''}`;
@@ -184,6 +187,9 @@ export const place = (tint, key) => `<svg class="art" viewBox="0 0 400 300" pres
 export const standing = n => `<svg class="art mini" viewBox="0 0 100 100" aria-hidden="true">${at(50, 62, .84, object(n))}</svg>`;
 // A small square picture for lists and circles: one object on one colour.
 export const thumb = (n, tint = 'teal', o) => `<svg class="art mini" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SETS.small(TINT[tint], hash(n + tint + (o?.t || '')), TALL.test(n))}${TALL.test(n) ? at(50, 63, .64, object(n, o)) : '<ellipse cx="50" cy="86" rx="29" ry="4" fill-opacity=".15"/>' + at(50, 50, .76, object(n, o))}</svg>`;
+
+// The same with a real photo, for words and lessons. The buttons of the pages keep the drawings.
+const small = (n, tint, o) => { const d = thumb(n, tint, o); return o ? d : photoOf(n, d, true); };
 
 // ---------- Which picture belongs to what ----------
 // Lessons: [object and colour for the small picture, the big picture]
@@ -255,7 +261,7 @@ const TALKER = { r01: 'p8', r02: 'p7', r03: 'p5', r04: 'p1', r05: 'p2', r06: 'p6
 const TOPIC = { 't1-1': 'ill', 't1-2': 'party', 't1-3': 'teacher', 't1-4': 'map', 't1-5': 'house', 't1-6': 'gift', 't1-7': 'bus', 't1-8': 'cal', 't1-9': 'bags', 't1-10': 'cat', 't2-1': 'city', 't2-2': 'music', 't2-3': 'mountain', 't2-4': 'phoner', 't2-5': 'book', 't2-6': 'handshake', 't2-7': 'rain', 't2-8': 'hand', 't2-9': 'tuque', 't2-10': 'recycle', 't3-1': 'phone', 't3-2': 'houses', 't3-3': 'key', 't3-4': 'plane', 't3-5': 'desk', 't3-6': 'kids', 't3-7': 'train', 't3-8': 'shop', 't3-9': 'worker', 't3-10': 'tv',
   't1-11': 'bed', 't1-12': 'parcel', 't1-13': 'houses', 't1-14': 'swim', 't1-15': 'cake', 't1-16': 'cabin', 't1-17': 'books', 't1-18': 'station', 't1-19': 'snowman', 't1-20': 'bike', 't2-11': 'circus', 't2-12': 'cow', 't2-13': 'cook', 't2-14': 'student', 't2-15': 'crosswalk', 't2-16': 'family', 't2-17': 'sofa', 't2-18': 'bread', 't2-19': 'kite', 't2-20': 'pocket', 't3-11': 'shirt', 't3-12': 'moon', 't3-13': 'giraffe', 't3-14': 'eyes', 't3-15': 'palette', 't3-16': 'pen', 't3-17': 'soup', 't3-18': 'car', 't3-19': 'interview', 't3-20': 'backpack',
   't1-21': 'rackets', 't1-22': 'picnic', 't1-23': 'building', 't1-24': 'group', 't1-25': 'flower', 't1-26': 'hotel', 't2-21': 'plaster', 't2-22': 'plane', 't2-23': 'gloves', 't2-24': 'teacup', 't2-25': 'tv', 't2-26': 'books', 't3-21': 'doctor', 't3-22': 'diploma', 't3-23': 'laptop', 't3-24': 'lock', 't3-25': 'bottle', 't3-26': 'armchair', 't3-27': 'news', 't3-28': 'sofa', 't3-29': 'planet', 't3-30': 'bulb' };
-export const topicThumb = id => thumb(TOPIC[id] || 'pen', tintOf('w' + id));
+export const topicThumb = id => small(TOPIC[id] || 'pen', tintOf('w' + id));
 export const topicPicture = id => { const n = TOPIC[id] || 'pen'; return picture([['flat', tintOf('w' + id)], TALL.test(n) ? [n, 200, 206, 1.7] : [n, 200, 148, 1.58]], { foot: true }); };
 export const talkFace = id => TALKER[id] || 'p2';
 const word1 = s => (s.kind === 'pairs' ? PAIR[s.id] || '' : s.kind === 'grammar' && GRAM[s.id]?.[0] !== '@' ? GRAM[s.id] || '' : '');
@@ -264,10 +270,10 @@ const KIND = { change: ['again', 'teal'], about: ['wave', 'teal'], opinion: ['bu
 export const stopThumb = s => (LIVE.has(s.kind) ? thumbOf(s.id, drawnThumb(s)) : drawnThumb(s));
 const LIVE = new Set(['scene', 'talk']);      // these have a real-looking picture (js/people.js); the drawing is shown when it can't be loaded
 function drawnThumb(s) {
-  const L = LES[s.id]; if (L && (s.kind === 'lesson' || s.kind === 'middle')) return thumb(L[0], L[1], L[3]);
-  if (s.kind === 'scene' && SCENE[s.id]) return thumb(SCENE[s.id], GROUND[s.id] || 'teal'); if (s.kind === 'story' && STORY[s.id]) return thumb(STORY[s.id], ['red', 'blue', 'sun', 'teal', 'pink', 'leaf'][(+s.id.slice(1) - 1) % 6]); if (s.kind === 'talk') return thumb(TALK[s.id] || 'talk', GROUND[s.id] || 'pink');
-  const x = about(s), t = tintOf(s.kind + s.id), w = word1(s); if (x) return thumb(x, t); if (w) return thumb(...tileOn(w, t));
-  const k = KIND[s.kind] || ['book', 'teal']; return thumb(k[0], k[1]);
+  const L = LES[s.id]; if (L && (s.kind === 'lesson' || s.kind === 'middle')) return small(L[0], L[1], L[3]);
+  if (s.kind === 'scene' && SCENE[s.id]) return small(SCENE[s.id], GROUND[s.id] || 'teal'); if (s.kind === 'story' && STORY[s.id]) return small(STORY[s.id], ['red', 'blue', 'sun', 'teal', 'pink', 'leaf'][(+s.id.slice(1) - 1) % 6]); if (s.kind === 'talk') return small(TALK[s.id] || 'talk', GROUND[s.id] || 'pink');
+  const x = about(s), t = tintOf(s.kind + s.id), w = word1(s); if (x) return small(x, t); if (w) return small(...tileOn(w, t));
+  const k = KIND[s.kind] || ['book', 'teal']; return small(k[0], k[1]);
 }
 const BACK = { about: 'cafe', opinion: 'cafe', listen: ['flat', 'leaf'], ask: ['flat', 'sun'], theme: ['flat', 'pink'], scene: 'cafe', story: 'park', build: ['flat', 'red'], text: 'desk', pairs: ['flat', 'sun'], chart: ['flat', 'blue'], tricky: ['flat', 'pink'], grammar: ['flat', 'leaf'], words: ['flat', 'sun'], mock: 'desk', listening: 'metro', reading: 'desk', speaking: 'cafe', writing: 'desk' };
 export function stopSpec(s) {
@@ -439,7 +445,7 @@ export function wordPicture(it, stop, o = {}) {
 export function deckPicture(its, { foot = false } = {}) {
   const A = [], late = []; for (const it of its) { const w = wordArt(it); if (!w || TALL.test(w[0]) || /^(yes|no|blob|tile)$/.test(w[0]) || [...A, ...late].some(a => a[0] === w[0])) continue; (/^(num|cal|clock|wave|again|up|left|right|arrow\w+)$/.test(w[0]) ? late : A).push(w); if (A.length === 3) break; }
   const [a, b, d] = [...A, ...late]; if (!d) return '';
-  const card = (w, x, y, turn, s) => at(x, y, s, `<g class="pop">${r('#fff', -46, -58, 92, 116, 13) + r(TINT[w[1]][0], -38, -50, 76, 78, 8) + at(0, -11, .7, object(w[0], w[2])) + r('#ccd8dc', -24, 38, 48, 7, 3.5)}</g>`, turn);
+  const card = (w, x, y, turn, s) => at(x, y, s, `<g class="pop">${r('#fff', -46, -58, 92, 116, 13) + r(TINT[w[1]][0], -38, -50, 76, 78, 8) + (hasPhoto(w[0]) && !w[2] ? `<image href="${photoSrc(w[0], true)}" x="-38" y="-50" width="76" height="78" preserveAspectRatio="xMidYMid slice"/>` : at(0, -11, .7, object(w[0], w[2]))) + r('#ccd8dc', -24, 38, 48, 7, 3.5)}</g>`, turn);
   return `<svg class="art" viewBox="0 ${foot ? 18 : 0} 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${B.flat({ c: TINT.leaf })}${card(b, 106, 158, -13, 1.12)}${card(d, 294, 158, 13, 1.12)}${card(a, 200, 146, 0, 1.4)}</svg>${foot ? bank : ''}`;
 }
 // A letter or a sound of the first lessons: on wooden-toy tiles, the capital and the small one.
@@ -452,8 +458,8 @@ export function wordCard(it, open, next) {
   const w = wordArt(it), t = w?.[1] || tintOf(it.fr), pic = open && w, n = Math.max(...it.fr.split(/[\s-]+/).map(x => x.length), it.fr.length / 2.6, 4);
   return `<div class="deck">${next ? `<i style="background:${TINT[wordArt(next)?.[1] || tintOf(next.fr)][0]}"></i>` : ''}<div class="wpic face">${pic ? wordPicture(it) : picture([['flat', t]])}${pic ? '' : `<div class="big${t === 'navy' ? ' pale' : ''}" lang="fr" style="--n:${n.toFixed(1)}">${it.fr.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`)}</div>`}</div></div>${pic ? `<div class="big" lang="fr">${it.fr.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`)}</div>` : ''}`;
 }
-export const wordThumb = (it, k = 0) => { const w = wordArt(it); return w ? thumb(w[0], w[1], w[2]) : ''; };
+export const wordThumb = (it, k = 0) => { const w = wordArt(it); return w ? small(w[0], w[1], w[2]) : ''; };
 // The same for a scene or a sentence game: what it is about.
-export const stopObject = s => { const n = s.kind === 'scene' ? SCENE[s.id] : about(s); return n ? `<svg viewBox="0 0 100 100" aria-hidden="true">${TALL.test(n) ? at(50, 56, .8, object(n)) : at(50, 50, .96, object(n))}</svg>` : ''; };
+export const stopObject = s => { const n = s.kind === 'scene' ? SCENE[s.id] : about(s); return n ? photoOf(n, `<svg viewBox="0 0 100 100" aria-hidden="true">${TALL.test(n) ? at(50, 56, .8, object(n)) : at(50, 50, .96, object(n))}</svg>`) : ''; };
 // The thing alone, without a coloured ground (the Feed has its own).
-export const wordObject = it => { const w = wordArt(it); return w ? `<svg viewBox="0 0 100 100" aria-hidden="true">${TALL.test(w[0]) ? at(50, 56, .8, object(w[0], w[2])) : at(50, 50, .96, object(w[0], w[2]))}</svg>` : ''; };
+export const wordObject = it => { const w = wordArt(it); if (!w) return ''; const d = `<svg viewBox="0 0 100 100" aria-hidden="true">${TALL.test(w[0]) ? at(50, 56, .8, object(w[0], w[2])) : at(50, 50, .96, object(w[0], w[2]))}</svg>`; return w[2] ? d : photoOf(w[0], d); };

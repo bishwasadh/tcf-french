@@ -55,6 +55,7 @@ import { screenHome, screenUnit, countWords, stopsOn, cityHtml, lights, DAY, fin
 import { ding } from './ding.js';
 import { turnPage, streakUp, swapLook, rise } from './motion.js';
 import { canBuzz, setBuzz } from './touch.js';
+import { savePictures } from './people.js';
 import { picture, deckPicture, stopPicture, wordCard, wordArt, topicThumb, object, TINT } from './art.js';
 import { byKind, kindHtml, kindSentences, checksOf, fitOf } from './topickinds.js';
 import { initCopies, offerCopy, copiesBox } from './copies.js';
@@ -950,6 +951,7 @@ async function boot() {
   route();
   initSync();
   fetch('data/credits.html').then(r => r.text()).then(t => { C.credits = t; if (location.hash === '#/credits') screenCredits(); }).catch(() => { });      // nobody waits for the licences
+  setTimeout(savePictures, 90000);      // the pictures for later, without internet
   // A new version starts by itself, but not while someone is in a test or a lesson, writes, records or reads a result: then at the next page.
   if ('serviceWorker' in navigator) { const had = !!navigator.serviceWorker.controller; navigator.serviceWorker.register('sw.js').catch(() => {}); navigator.serviceWorker.addEventListener('controllerchange', () => { if (!had) return; const go = () => { if (!state.activeMock && !document.body.classList.contains('focus') && !document.querySelector('#view .fb, #view .fb-wait, #view .fb-bar:not([hidden]), #view [data-chk], #view .reclive, #view .live, #view textarea:focus')) location.reload(); }; addEventListener('hashchange', () => setTimeout(go, 700)); go(); }); }
 }

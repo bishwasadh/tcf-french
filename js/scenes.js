@@ -10,7 +10,7 @@ import { nextScene } from './learn.js';
 import { stopPic, mark, fin } from './social.js';
 import { stopPicture } from './art.js';
 import { dress, examiner, host } from './host.js';
-import { hasLive, faceOf, liveHtml, speaks } from './people.js';
+import { hasLive, faceOf, sexOf, liveHtml, speaks } from './people.js';
 
 const view = () => $('#view'); const opt = { back: '#/scene', tab: 'practice' };
 export function screenScene(id) {
@@ -23,7 +23,7 @@ export function screenScene(id) {
   let run = 0, off = null, en = true; const rate = () => Math.min(state.settings.rate, .9);
   onLeave(() => { run++; stop(); if (off) off(); });
   // The two people of the picture: you (a man's voice) and the other person (a woman's voice), as in the picture.
-  const live = hasLive(s.id), say = (l, rate) => { if (live) speaks(s.id, l.who === 'S' ? 0 : 1); return speak(l.fr, live ? { rate, who: C.v2.live.places[s.id].people[l.who === 'S' ? 0 : 1].sex } : { rate }); };
+  const live = hasLive(s.id), say = (l, rate) => { if (live) speaks(s.id, l.who === 'S' ? 0 : 1); return speak(l.fr, live ? { rate, who: sexOf(s.id, l.who === 'S' ? 0 : 1) } : { rate }); };
   const listenStep = () => {
     render(s.title, `<div class="wpic low ${live ? 'real' : ''}">${stopPicture({ kind: 'scene', id: s.id }, { foot: true })}${liveHtml(s.id)}</div><section class="lead"><p>${esc(s.where)}</p><div class="row"><button class="primary grow" id="play">▶ Play the talk</button><button id="en">${en ? 'Hide' : 'Show'} English</button></div></section>${speedHtml({ stick: true })}
       <div class="chat">${s.lines.map((l, k) => `<button class="bub ${l.who === 'S' ? 'me' : ''}" data-l="${k}"><b lang="fr">${esc(l.fr)}</b>${en ? `<span>${esc(l.en)}</span>` : ''}${pronHtml(l.fr, l.pron)}</button>`).join('')}</div>

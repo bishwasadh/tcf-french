@@ -42,13 +42,16 @@ def mouth(f,ipa):
     return re.sub('_+$','',''.join(out))
 voices=json.load(open(V+'voices.json'));E=EspeakBackend('fr-fr',preserve_punctuation=False,with_stress=False)
 old=json.load(open(V+'mouths.json')) if os.path.exists(V+'mouths.json') else {'step':40,'w':{},'m':{}}
+talks=json.load(open(V+'talks.json'))['talks'];exam=json.load(open(V+'exam-voices.json'))      # the recorded lines of the two-way talks
 first={l['fr'] for s in json.load(open(V+'scenes.json'))['scenes'] for l in s['lines']}
-jobs=[(k,t,n) for k in 'wm' for t,n in voices[k]['files'].items() if t[0]!='~' and n[:-4] not in old[k]];jobs.sort(key=lambda j:(j[1] not in first));jobs=jobs[part::parts]
-new=old if parts==1 else {'step':40,'w':{},'m':{}}
+jobs=[(k,t,n) for k in 'wm' for t,n in voices[k]['files'].items() if t[0]!='~' and n[:-4] not in old[k]];
+for k in ('exam',):new_=old.setdefault(k,{});jobs+=[(k,t['lines'][i][1],n) for t in talks for i,n in enumerate(exam['items'].get(t['id'],[])) if n and n[:-4] not in new_]
+jobs.sort(key=lambda j:(j[1] not in first,j[0]!='exam'));jobs=jobs[part::parts]
+new=old if parts==1 else {'step':40,'w':{},'m':{},'exam':{}}
 def keep():json.dump(new,open(OUT,'w'),separators=(',',':'),sort_keys=True)
 for a in range(0,len(jobs),100):
     B=jobs[a:a+100];I=E.phonemize([t for _,t,_ in B],strip=True)
     for (k,t,n),ipa in zip(B,I):
-        m=mouth(voices[k]['dir'] and ROOT+'/'+voices[k]['dir']+n,ipa)
+        m=mouth(ROOT+'/'+(exam if k=='exam' else voices[k])['dir']+n,ipa)
         if m:new[k][n[:-4]]=m
     keep();print(a+len(B),'of',len(jobs),flush=True)
