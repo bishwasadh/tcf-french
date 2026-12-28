@@ -26,6 +26,7 @@ export async function boot({ st = null, hash = '', w = 390, h = 844, dark = true
   if (!W.PointerEvent) W.PointerEvent = class extends W.MouseEvent { };
   W.HTMLCanvasElement.prototype.getContext = () => null; W.navigator.vibrate = () => true;
   W.addEventListener('unhandledrejection', e => errs.push('rejection: ' + e.reason)); W.addEventListener('error', e => errs.push('error: ' + (e.error?.stack || e.message).split('\n').slice(0, 4).join('\n')));
+  W.URL.createObjectURL ||= () => 'blob:http://localhost:8000/x'; W.URL.revokeObjectURL ||= () => { }; W.Audio.prototype.removeAttribute = function () { this.src = ''; };
   if (idb) W.indexedDB = idb; Object.assign(W, globals);
   if (early) W.eval(/<script>([\s\S]*?)<\/script>/.exec(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'))[1]);      // the lines in index.html that ask for the lessons before the program is there
   W.eval(js);

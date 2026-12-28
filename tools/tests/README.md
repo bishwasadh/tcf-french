@@ -5,6 +5,7 @@ Browser tests (Playwright + Chrome). From the repo root:
 4. `python3 touch.py` (word cards thrown with a finger, the word panel pulled down, the light tap on a made-up iPhone; good result: PASS)
 4. `python3 offline_novoice_mic.py` and `python3 sounds.py` and `python3 two_voices.py` (woman / man choice; good result: PASS), and `python3 place_sound.py` (the quiet sounds of the places)
 5. `python3 charts.py` (alphabet, vowels and grammar charts; good result: PASS)
+5. `python3 ear.py` (the lessons for the ears as one long recording, with real sound, in Chrome; good result: PASS)
 5. `python3 search.py` (search and dictionary; good result: PASS)
 6. `python3 exam.py` and `python3 mock.py` (sound in the exam parts; the whole mock test with a fast clock; good result: PASS)
 6. `python3 hours.py` (exam word cards and the study clock; good result: PASS)
@@ -19,5 +20,6 @@ Pictures go to /tmp/tcf-shots. "device voice used: 0" in sounds.py means single 
 
 Without a browser (about a minute, no layout and no real sound): `mkdir ../testkit && cd ../testkit && npm i jsdom esbuild fake-indexeddb`, then from the repo
 `node tools/tests/fast/first.mjs`, `lessons.mjs` (every lesson to its end), `marking.mjs` (which corrections the writing check chooses, and the rough level), `screens.mjs` (every address in six states: errors, empty pages, dead links, buttons without a name), `ladder.mjs` (Listening, step by step: every set, its three speeds, once only), `links.mjs` (how to say words next to each other: les amis, neuf heures), `themes.mjs` (Words by theme: every theme to the end of the talk, cards, links).
+`ears.mjs` puts every lesson for the ears together. After a change of an English meaning run `tools/voices/english.py`.
 `open.mjs` opens everything with no progress at all: nothing may be locked, grey or hidden (the owner's rule).
 Good result: PASS. `KIT=<folder>` if the testkit is somewhere else.
