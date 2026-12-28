@@ -399,6 +399,12 @@ thumbup leaf|faire du pouce
 coins sun|une piastre`;
 // Words that no drawing was ever made for: a photo of something that shows the meaning, or a typical case of it (a labyrinth for "compliqué").
 const SHOWN = `hair pink|un cheveu
+bucket sand|un seau
+lamb leaf|nourrir
+ceiling sand|un plafond
+hose sun|un tuyau
+corridor sand|un couloir
+footsteps sand|une trace
 gnome pink|quétaine
 bench sand|un itinérant
 trophy sun|la réussite

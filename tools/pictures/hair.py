@@ -8,20 +8,20 @@ def blur(a,r):      # a soft average over r points, in both directions
     for ax in(0,1):
         k=np.ones(2*r+1)/(2*r+1);p=np.pad(a,[(r+1,r) if i==ax else (0,0) for i in range(a.ndim)],mode='edge');c=np.cumsum(p,axis=ax);a=(np.take(c,range(2*r+1,p.shape[ax]),axis=ax)-np.take(c,range(0,p.shape[ax]-2*r-1),axis=ax))/(2*r+1)
     return a
-def paint(im):      # the painted head: colour, how much a point is hair (0 to 1), and which way the hair runs
+def paint(im,fringe=.835,low=False):      # the painted head: colour, how much a point is hair (0 to 1), and which way the hair runs
     w,h=im.size;a=np.empty(w*h*4,np.float32);im.pixels.foreach_get(a);a=a.reshape(h,w,4)[:,:,:3];k=max(1,w//1024);a=a[::k,::k];n=a.shape[0]      # row 0 is the bottom, like v
     U,V=np.meshgrid((np.arange(n)+.5)/n,(np.arange(n)+.5)/n);at=lambda u0,u1,v0,v1:a[int(v0*n):int(v1*n),int(u0*n):int(u1*n)].reshape(-1,3)
     skin=np.median(np.vstack([at(.36,.44,.62,.68),at(.56,.64,.62,.68),at(.46,.54,.80,.86)]),0);tuft=np.vstack([at(.10,.22,.70,.84),at(.78,.90,.70,.84)]);hair=np.median(tuft[tuft.sum(1)>.02],0)
     s=blur(a,3);d=hair-skin;t=((s-skin)@d)/max(1e-6,d@d);is_=np.clip((t-.45)/.25,0,1)
-    is_[(U>.335)&(U<.665)&(V<.835)&(V>.3)]=0;is_[V<.50]=0;is_[a.sum(2)<.006]=0      # no hair out of the eyebrows, nor below the neck, nor out of the empty corners
+    is_[(U>.335)&(U<.665)&(V<fringe)&(V>.3)]=0;is_[(V<.50)&(not low or U<.36)]=0;is_[a.sum(2)<.006]=0      # no hair out of the eyebrows, nor below the neck, nor out of the empty corners
     g=a.mean(2);gy,gx=np.gradient(g);J=[blur(x,5) for x in(gx*gx,gy*gy,gx*gy)];th=.5*np.arctan2(2*J[2],J[0]-J[1])+math.pi/2      # along the painted lines
     c2,s2=blur(np.cos(2*th),6),blur(np.sin(2*th),6);return a,is_,.5*np.arctan2(s2,c2),float(np.linalg.norm(d))
-def grow(arm,me,length=.022,lift=.0035,count=60000,steps=7,clump=1500,thick=.00008,seed=1,shine=.5,back=0):
+def grow(arm,me,length=.022,lift=.0035,count=60000,steps=7,clump=1500,thick=.00008,seed=1,shine=.5,back=0,fringe=.835,low=False,card=1):      # fringe: how low the painted hair comes over the forehead; low: some of the hair is painted in the lower half of the picture; card: how dark the loose locks are made
     dg=bpy.context.evaluated_depsgraph_get();R=np.random.default_rng(seed);made=[]
     for o in me:
         S=[i for i,m in enumerate(o.data.materials) if m and 'head' in m.name]
         if not S:continue
-        im=next(n.image for n in o.data.materials[S[0]].node_tree.nodes if n.type=='TEX_IMAGE' and '_color' in n.image.filepath);col,is_,th,far=paint(im);n=col.shape[0]
+        im=next(n.image for n in o.data.materials[S[0]].node_tree.nodes if n.type=='TEX_IMAGE' and '_color' in n.image.filepath);col,is_,th,far=paint(im,fringe,low);n=col.shape[0]
         if far<.10:return None      # no hair, or a scarf
         E=o.evaluated_get(dg);m=E.to_mesh();m.calc_loop_triangles();M=np.array(o.matrix_world);T=[t for t in m.loop_triangles if t.material_index in S];uv=m.uv_layers.active.data
         P=np.array([[tuple(m.vertices[i].co) for i in t.vertices] for t in T]);P=P@M[:3,:3].T+M[:3,3];Q=np.array([[tuple(uv[i].uv) for i in t.loops] for t in T]);E.to_mesh_clear()
@@ -57,6 +57,7 @@ def grow(arm,me,length=.022,lift=.0035,count=60000,steps=7,clump=1500,thick=.000
                 b=next(n for n in m2.node_tree.nodes if n.type=='BSDF_PRINCIPLED')
                 for l in list(b.inputs['Roughness'].links):m2.node_tree.links.remove(l)
                 b.inputs['Roughness'].default_value=.62;b.inputs['Specular IOR Level'].default_value=.12
+                if card<1:N,L=m2.node_tree.nodes,m2.node_tree.links;x=N.new('ShaderNodeMix');x.data_type='RGBA';x.blend_type='MULTIPLY';x.inputs[0].default_value=1;x.inputs[7].default_value=(card,card,card,1);L.new(b.inputs['Base Color'].links[0].from_socket,x.inputs[6]);L.new(x.outputs[2],b.inputs['Base Color'])
     return made
 def head_images(me,what):      # the picture files of the painted head: what = 'color', 'normal'
     return {n.image for o in me for m in o.data.materials if m and 'head' in m.name for n in m.node_tree.nodes if n.type=='TEX_IMAGE' and '_'+what in n.image.filepath}
@@ -82,3 +83,25 @@ def mask(me):      # a black woollen mask, open only at the eyes
         r=p.inputs['Roughness'];y=N.new('ShaderNodeMath');y.operation='MAXIMUM';
         if r.links:L.new(r.links[0].from_socket,y.inputs[0])
         z=N.new('ShaderNodeMath');z.operation='MULTIPLY';z.inputs[1].default_value=.95;L.new(s.outputs[1],z.inputs[0]);L.new(z.outputs[0],y.inputs[1]);L.new(y.outputs[0],r)
+def eyes(me):      # living eyes: no painted window in them, a darker iris with a dark edge, wet, with the real lamps in them; and skin that is not all one colour
+    X,Y,SKIN=(.1893,.2831,.33) if any(i.filepath.split('/')[-1][:4] in('m022','m110') for i in head_images(me,'color')) else (.2632,.0672,.42)      # where the eye is painted; the two men with a cap have it somewhere else
+    for im in head_images(me,'color'):
+        if im.get('eyes'):continue
+        im['eyes']=1;a,U,V=full(im);e=np.hypot((U-X)/.0178,(V-Y)/.0178);box=np.flatnonzero((e<1.3).ravel());E=e.ravel()[box];c=a.reshape(-1,4)[box,:3];lum=c.mean(1);new=c.copy();k=np.minimum((E*16).astype(int),20)
+        for r in range(21):
+            i=np.flatnonzero(k==r)
+            if len(i):
+                m=np.median(c[i],0);l=m.mean();q=(lum[i]>l*1.55)|(lum[i]<l*.5) if r<15 else np.zeros(len(i),bool);new[i[q]]=m*np.random.default_rng(r).uniform(.85,1.15,q.sum())[:,None]
+        ramp=np.interp(E,[0,.40,.47,.62,.84,.95,1.04,1.2],[.01,.01,.58,.80,.62,.25,.70,.85]);new*=ramp[:,None];A=a.reshape(-1,4);far=np.flatnonzero((e.ravel()>=1.3)&(U.ravel()>X-.058)&(U.ravel()<X+.07)&(e.ravel()<6)&(np.abs(V.ravel()-Y)<.063));A[far,:3]*=np.interp(e.ravel()[far],[1.3,5,6],[.86,.86,1])[:,None];A[box,:3]=new;im.pixels.foreach_set(A.ravel());im.update()
+    for t,p in head_node(me,'BSDF_PRINCIPLED'):
+        if t.nodes.get('eyes'):continue
+        N,L=t.nodes,t.links;u=N.new('ShaderNodeTexCoord');u.name='eyes';d=N.new('ShaderNodeVectorMath');d.operation='DISTANCE';d.inputs[1].default_value=(X,Y,0);L.new(u.outputs['UV'],d.inputs[0]);m=N.new('ShaderNodeMapRange');m.inputs['From Min'].default_value=.060;m.inputs['From Max'].default_value=.066;m.inputs['To Max'].default_value=0;L.new(d.outputs['Value'],m.inputs[0]);m.inputs['To Min'].default_value=.22;L.new(m.outputs[0],p.inputs['Coat Weight']);f=N.new('ShaderNodeMapRange');f.inputs['From Max'].default_value=.22;f.inputs['To Min'].default_value=p.inputs['Specular IOR Level'].default_value;f.inputs['To Max'].default_value=.02;L.new(m.outputs[0],f.inputs[0]);L.new(f.outputs[0],p.inputs['Specular IOR Level']);p.inputs['Coat Roughness'].default_value=.03;p.inputs['Coat IOR'].default_value=1.45
+        x=N.new('ShaderNodeSeparateXYZ');L.new(u.outputs['UV'],x.inputs[0]);g=N.new('ShaderNodeMath');g.operation='GREATER_THAN';g.inputs[1].default_value=SKIN;L.new(x.outputs[1],g.inputs[0])      # only the skin
+        src=p.inputs['Base Color'].links[0].from_socket;last=src
+        for scale,amount,col in((55,.11,(1.10,.88,.86,1)),(190,.10,(.86,.78,.74,1))):
+            n=N.new('ShaderNodeTexNoise');n.inputs['Scale'].default_value=scale;n.inputs['Detail'].default_value=4;L.new(u.outputs['Object'],n.inputs['Vector']);r=N.new('ShaderNodeMapRange');r.inputs['From Min'].default_value=.42;r.inputs['From Max'].default_value=.68;r.inputs['To Max'].default_value=amount*4;L.new(n.outputs['Fac'],r.inputs[0]);w=N.new('ShaderNodeMath');w.operation='MULTIPLY';L.new(r.outputs[0],w.inputs[0]);L.new(g.outputs[0],w.inputs[1])
+            y=N.new('ShaderNodeMix');y.data_type='RGBA';y.blend_type='MULTIPLY';y.inputs[7].default_value=col;L.new(w.outputs[0],y.inputs[0]);L.new(last,y.inputs[6]);last=y.outputs[2]
+        L.new(last,p.inputs['Base Color'])
+        n=N.new('ShaderNodeTexNoise');n.inputs['Scale'].default_value=420;n.inputs['Detail'].default_value=3;L.new(u.outputs['Object'],n.inputs['Vector']);b=N.new('ShaderNodeBump');b.inputs['Distance'].default_value=.0005;w=N.new('ShaderNodeMath');w.operation='MULTIPLY';w.inputs[1].default_value=.55;L.new(g.outputs[0],w.inputs[0]);L.new(w.outputs[0],b.inputs['Strength']);L.new(n.outputs['Fac'],b.inputs['Height'])
+        if p.inputs['Normal'].links:L.new(p.inputs['Normal'].links[0].from_socket,b.inputs['Normal'])
+        L.new(b.outputs[0],p.inputs['Normal'])

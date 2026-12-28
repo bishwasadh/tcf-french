@@ -2,9 +2,15 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.999.0 (2026-12-28): A real person for hard words
+## v5.155.0 (2026-12-28): A real person for hard words
 - **33 more words with a recording of a real person** (Lingua Libre, speaker DenisdeShawi, CC BY-SA 4.0), among them "quétaine", "tanné", "niaiser", "écœurant", "eux autres". Word cards have the button for it.
 - Where a word has no clip of our own voices, that recording is heard now instead of the voice of the device (`realUrl()` in `js/speech.js`). It is played from Wikimedia Commons; without internet, or when it does not load, the device says the word as before. Nobody has listened to these 33 for the app yet.
+
+## v5.154.0 (2026-12-28): living eyes, and true photos for 20 more things
+- **All 83 people were drawn again.** Their eyes were pale and glassy, with a window painted into them; now they have a dark pupil, an iris with a dark edge, and are wet, with the light of the room in them. The skin has fine pores and is not all one colour. Made by `eyes` in `tools/pictures/hair.py`. A grey, plastic-looking band in the hair of three women (seven pictures) is gone: single hairs grow in a low fringe too.
+- **True photos instead of computer-made things**: vacuum cleaner, radiator, soap, Eiffel tower, plaster, chain, pothole, glass of water, folder.
+- **Own photos for words that borrowed another picture**: handshake (promettre, négocier), form (remplir), spray bottle (nettoyer), toolbox (réparer), scale (peser), ticket machine (une borne).
+- Six more words have a picture: ceiling, hose, corridor, footprints, bucket, to feed. "La réussite" shows a medal (its trophy looked like a lamp). 439 photos now.
 
 ## v5.153.0 (2026-12-28): 100 more own voices
 - **About 100 words and sentences that had failed before** are said by our own voices now, among them grammar sentences and some of the Québec words that were left (computer voices, checked by computer, nobody has listened). About 170 texts still have no clip at all, mostly single words that never came out clearly; there the device says them.

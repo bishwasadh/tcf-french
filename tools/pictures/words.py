@@ -16,11 +16,12 @@ def save(im,part,q):
     if not os.path.exists(DIR+n):open(DIR+n,'wb').write(b)
     return n
 # Only a part of the photo: from the left, from the top, to the right, to the bottom, from 0 to 1.
-PART={'bill':(.08,.42,1,.93),'leg':(0,.17,1,.83),'cigarette':(.18,0,1,1),'dirty':(.13,.46,.79,.83),'owl':(.08,0,.98,1)}      # name: (left, top, right, bottom), from 0 to 1
+PART={'bill':(.08,.42,1,.93),'leg':(0,.17,1,.83),'cigarette':(.18,0,1,1),'dirty':(.13,.46,.79,.83),'owl':(.08,0,.98,1),'glass':(.38,0,1,.95),'handshake':(.27,.62,.71,1),'form':(.33,0,1,.62),'spray':(0,.14,1,.71),'charger':(.04,.02,.96,.68),'plaster':(.05,.30,.75,.88),'pothole':(.15,.12,1,1),'radiator':(0,.22,1,.98),'trophy':(0,.24,1,.71),'bucket':(0,.04,1,.62)}      # name: (left, top, right, bottom), from 0 to 1
 def one(r):
     name,i,part=r[0].split(':')[1],r[1],r[2];p=f'{BIG}/{i}.jpg'
     if not os.path.exists(p):subprocess.run(['curl','-sf','-m','60','-o',p,f'https://open-images-dataset.s3.amazonaws.com/{part}/{i}.jpg'],check=True)
     im=ImageOps.exif_transpose(Image.open(p)).convert('RGB');x=PART.get(name)
+    if name=='bucket':im=im.rotate(-90,expand=True)      # the photo lies on its side
     if x:im=im.crop((int(x[0]*im.width),int(x[1]*im.height),int(x[2]*im.width),int(x[3]*im.height)))
     b=cut(im,W,H,name);return name,save(b,name,74),save(ImageOps.fit(b,(168,168),3),name+'-t',76)
 if __name__=='__main__':
