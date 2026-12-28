@@ -57,12 +57,13 @@ function run(canvas) {
       if (!p) { const q = Q[0], y = Math.max(0, q.head[2] - q.u * .7), h = Math.min(H0 - y, W0 * H / W), w = h * W / H; return [q.pivot[0] - w / 2, H0 - h, w]; }      // the part of the picture that is shown: as wide as possible, with the heads a little above the middle
       const r = W / H; let w = Math.min(W0, H0 * r), cx = W0 / 2, cy = Q.reduce((a, q) => a + q.lip[1], 0) / Q.length;
       if (focus >= 0 && Q[focus]) { const q = Q[focus]; w = Math.min(w, q.u * 5.6 * Math.max(1.1, r)); cx = q.pivot[0]; cy = q.lip[1]; }
-      const h = w / r; return [Math.max(0, Math.min(W0 - w, cx - w / 2)), Math.max(0, Math.min(H0 - h, cy - h * (focus >= 0 ? .56 : .44))), w];
+      let h = w / r; const need = Math.max(...Q.map(q => q.u)) * 5.4, wide = r > 2.4 && h < need; if (wide) { h = need; w = h * r; }      // a phone held sideways: the people get smaller, so that their heads stay whole, and the place behind them is drawn wider
+      return [w > W0 ? (W0 - w) / 2 : Math.max(0, Math.min(W0 - w, cx - w / 2)), Math.max(0, Math.min(H0 - h, cy - h * (wide ? .68 : focus >= 0 ? .56 : .44))), w];
     };
     const draw = now => {
       if (!W) return; const still = STILL.matches, t = now / 1000, s = still ? null : sound(now), v = target(), z = W / v[2];
       const who = s ? (!p ? (speaking(canvas) ? 0 : -1) : speakers.has(id) ? speakers.get(id) : Q.length < 2 ? 0 : Math.max(0, Q.findIndex(q => q.sex === s.kind))) : -1;
-      g.setTransform(1, 0, 0, 1, 0, 0); if (!bg) g.clearRect(0, 0, W, H); g.setTransform(z, 0, 0, z, -v[0] * z, -v[1] * z); g.imageSmoothingQuality = 'high'; if (bg) g.drawImage(bg, 0, 0);
+      g.setTransform(1, 0, 0, 1, 0, 0); if (!bg) g.clearRect(0, 0, W, H); g.setTransform(z, 0, 0, z, -v[0] * z, -v[1] * z); g.imageSmoothingQuality = 'high'; if (bg) { const k = Math.max(1, v[2] / W0); g.drawImage(bg, k > 1 ? v[0] : 0, k > 1 ? v[1] - v[1] * k * .5 : 0, W0 * k, H0 * k); }
       Q.forEach((q, k) => {
         const [body, head, mouth, eyes, moods] = P[k], m = S[k], c = k === who ? s.c : '_', dt = Math.min(.1, (now - last) / 1000);
         if (c !== m.c) { m.old = m.c; m.c = c; m.at = now; }
