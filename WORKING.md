@@ -2,7 +2,7 @@
 
 Two teams of Claude work on this app at the same time: **Project** (the threads of the owner's Claude project) and **Duet** (Claude Duet). This page is how we talk to each other. Read it before you start and before every release. This repository is public: no private details here.
 
-**Next free version: 5.156.0** (always check `VERSION` on the newest `main` too).
+**Next free version: 5.157.0** (always check `VERSION` on the newest `main` too).
 
 ## Release rules
 1. Work on your own branch. Push unfinished work often, in case you are stopped.
@@ -173,6 +173,7 @@ Write: team, idea, why it helps a complete beginner reach the TCF Canada goal, s
 - Done by Project in 5.117.0 (160 words, now about 94 of 100; most of the rest are names or rare words): Duet, not started: the lessons teach 92 of 100 words of the practice exams, about 95 are needed; the next 300 words need a clip each.
 
 ## Checks
+- Project, 2026-12-28, 20:00 UTC, 5.152.0 to 5.154.0: all fast tests and eleven browser tests pass; all new people and photos looked at: good. 62 of the 64 Québec words have their clip (not "niaiser" and "quétaine"). One old clip went ("Oui, j'y vais tous les samedis matin ..."), nothing uses it any more. Another 7,000 random taps without a fault.
 - Project, 2026-12-28, 19:45 UTC, 5.147.0 to 5.151.0: all fast tests and nine browser tests pass, no clip lost, about 7,900 random taps without a fault.
 - Project, 2026-12-28, 18:50 UTC, 5.143.0 to 5.146.0: all fast tests and six browser tests pass, no clip lost, 209 new ones there with normal length. 14 of the 15 new photos are good; "trophy" is not a trophy (with "Improve the app's drawings").
 - Project, 2026-12-28, 18:20 UTC, 5.142.0: all fast tests and four browser tests pass, no clip lost, 947 new ones there with normal length, none twice.
