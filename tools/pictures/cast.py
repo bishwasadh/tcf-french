@@ -11,4 +11,11 @@ CAST={'you':{'who':M+'10','side':'left'},'you-out':{'who':M+'10','side':'left','
 for k,w in {**WOMEN,**MEN}.items():CAST[k]={'who':w,'side':'right'}
 for k in OUTSIDE:CAST[k+'-out']={'who':{**WOMEN,**MEN}[k],'side':'right','light':'out'}
 CAST['nurse']['z']=-.05      # her arms end where the picture ends
-CAST['teacher-w']={'who':F+'09','side':'front'};CAST['teacher-m']={'who':M+'08','side':'front'}
+# The people of the lessons and questions (p1 to p8 in js/art.js): alone, and they look at you. p1 is the learner; p2 and p7 are the woman and the man whose voices are heard most.
+FRONT={'p1':M+'10','p2':F+'15','p3':M+'12','p4':F+'06','p5':P+'Business_Female_04','p6':P+'Business_Male_07','p7':M+'08','p8':F+'13'}
+for k,w in FRONT.items():CAST[k]={'who':w,'side':'front'}
+# People with a job or a feeling, for the word cards: one picture each. feel = a face of MOODS in layers.py
+WORDS={'nurse':(P+'Medical_Female_01',''),'cook':(P+'Chef_Female_01',''),'doctor':(P+'Medical_Male_03',''),'worker':(P+'Wood_Male_01',''),'seller':(F+'17',''),'boss':(P+'Business_Male_05',''),'teacher':(P+'Business_Female_02',''),
+ 'student':(F+'08',''),'studentm':(M+'04',''),'sad':(F+'03','sad'),'angry':(M+'05','angry'),'tired':(M+'02','tired'),'bored':(F+'01','bored'),'scared':(F+'07','scared'),'worried':(P+'Business_Female_03','worried'),'proud':(M+'13','proud'),
+ 'cry':(F+'08','cry'),'headache':(F+'02','pain'),'ill':(M+'16','ill'),'dunno':(M+'07','unsure'),'hello':(P+'Medical_Female_02','happy'),'laugh':(M+'17','laugh'),'think':(M+'03','think'),'hush':(F+'14','hush')}
+for k,(w,m) in WORDS.items():CAST['w-'+k]={'who':w,'side':'front','feel':m,'one':True}

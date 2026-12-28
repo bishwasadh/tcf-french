@@ -2,8 +2,9 @@
 // While a voice clip plays, the mouth takes the shape of the sound that is heard now (data/v2/mouths.json: one letter for every 40 ms of a clip, made by tools/mouths/mouths.py).
 // Without the picture files (offline, never opened before) the drawing that was there before stays.
 import { C } from './content.js';
-import { photo } from './photos.js';
+import { photo, alone } from './photos.js';
 import { voiceNow } from './speech.js';
+import { around } from './around.js';
 
 const SHAPES = 'PFSTJKAEIOU', STILL = matchMedia('(prefers-reduced-motion:reduce)');
 let mouths = null, asked = null;
@@ -13,15 +14,19 @@ const place = id => C.v2.live?.places?.[id], folk = p => p.who.map(n => C.v2.liv
 const at = f => C.v2.live.dir + f;
 export const sexOf = (id, k) => folk(place(id))[k]?.sex;
 export const faceOf = (id, k, drawn = '') => (place(id)?.who[k] ? photo(at(folk(place(id))[k].face), drawn) : drawn);
-// Goes over the drawing (or alone) in a .wpic. focus: the camera goes near one person (0 or 1).
-export const liveHtml = (id, { focus = -1 } = {}) => (place(id) ? `<canvas class="live" data-live="${id}" data-focus="${focus}" aria-hidden="true"></canvas>` : '');
+// Goes over the drawing (or alone) in a .wpic. focus: the camera goes near one person (0 or 1). quiet: no sound of the place, as in a test.
+export const liveHtml = (id, { focus = -1, quiet = false } = {}) => (place(id) ? `<canvas class="acts" data-live="${id}"${quiet ? ' data-quiet' : ''} data-focus="${focus}" aria-hidden="true"></canvas>` : '');
+
+// Does this one speak? In a recording the one whose circle is open, elsewhere everybody but the learner.
+const speaking = c => { const s = c.closest('.spk'); return s ? s.classList.contains('on') : !c.closest('.mine, .me'); };
 
 const store = new Map();
 function images(id) {
   if (store.has(id)) return store.get(id);
-  const p = place(id), one = f => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.decoding = 'async'; i.src = at(f); });
-  const all = Promise.all([one(p.bg), ...folk(p).map(q => Promise.all(['body', 'head', 'mouth', 'eyes'].map(k => one(q[k][0]))))]);
-  store.set(id, all); all.catch(() => store.delete(id)); if (store.size > 4) store.delete(store.keys().next().value);
+  const one = f => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.decoding = 'async'; i.src = at(f); });
+  const p = place(id), Q = p ? folk(p) : [C.v2.live.solo[id]];
+  const all = Promise.all([p && one(p.bg), ...Q.map(q => Promise.all(['body', 'head', 'mouth', 'eyes', 'moods'].map(k => q[k] && one(q[k][0]))))]);
+  store.set(id, all); all.catch(() => store.delete(id)); if (store.size > 8) store.delete(store.keys().next().value);
   return all;
 }
 const speakers = new Map();      // who speaks in a picture, when the voice alone does not tell it
@@ -40,7 +45,7 @@ function sound(now) {
 
 const wave = (t, a, b, c) => Math.sin(t * a + c) * .6 + Math.sin(t * b + c * 2.3) * .4, ease = x => x * x * (3 - 2 * x);
 function run(canvas) {
-  const id = canvas.dataset.live, p = place(id); if (!p || canvas.dataset.on) return; const Q = folk(p); canvas.dataset.on = 1; loadMouths();
+  const { live, solo, mood } = canvas.dataset, id = live || solo, p = place(live), Q = p ? folk(p) : [C.v2.live?.solo?.[solo]]; if (!Q[0] || canvas.dataset.on) return; canvas.dataset.on = 1; loadMouths();
   const began = performance.now(); images(id).then(([bg, ...P]) => {
     if (!canvas.isConnected) return;
     const g = canvas.getContext('2d'), S = Q.map((q, k) => ({ c: '_', old: '_', at: 0, talk: 0, blink: 1500 + 1900 * k + Math.random() * 1500, turn: 0 })), focus = +canvas.dataset.focus;
@@ -48,23 +53,25 @@ function run(canvas) {
     const size = () => { const r = canvas.getBoundingClientRect(), d = Math.min(3, devicePixelRatio || 1), w = Math.min(1290, Math.round(r.width * d)); if (!r.width) return; W = canvas.width = w; H = canvas.height = Math.round(w * r.height / r.width); draw(performance.now()); };
     const eye = new IntersectionObserver(e => { seen = e.at(-1).isIntersecting; }); eye.observe(canvas);
     const grow = new ResizeObserver(size); grow.observe(canvas);
-    const target = () => {      // the part of the picture that is shown: as wide as possible, with the heads a little above the middle
+    const target = () => {
+      if (!p) { const q = Q[0], y = Math.max(0, q.head[2] - q.u * .7), h = Math.min(H0 - y, W0 * H / W), w = h * W / H; return [q.pivot[0] - w / 2, H0 - h, w]; }      // the part of the picture that is shown: as wide as possible, with the heads a little above the middle
       const r = W / H; let w = Math.min(W0, H0 * r), cx = W0 / 2, cy = Q.reduce((a, q) => a + q.lip[1], 0) / Q.length;
       if (focus >= 0 && Q[focus]) { const q = Q[focus]; w = Math.min(w, q.u * 5.6 * Math.max(1.1, r)); cx = q.pivot[0]; cy = q.lip[1]; }
       const h = w / r; return [Math.max(0, Math.min(W0 - w, cx - w / 2)), Math.max(0, Math.min(H0 - h, cy - h * (focus >= 0 ? .56 : .44))), w];
     };
     const draw = now => {
       if (!W) return; const still = STILL.matches, t = now / 1000, s = still ? null : sound(now), v = target(), z = W / v[2];
-      const who = s ? (speakers.has(id) ? speakers.get(id) : Q.length < 2 ? 0 : Math.max(0, Q.findIndex(q => q.sex === s.kind))) : -1;
-      g.setTransform(z, 0, 0, z, -v[0] * z, -v[1] * z); g.imageSmoothingQuality = 'high'; g.drawImage(bg, 0, 0);
+      const who = s ? (!p ? (speaking(canvas) ? 0 : -1) : speakers.has(id) ? speakers.get(id) : Q.length < 2 ? 0 : Math.max(0, Q.findIndex(q => q.sex === s.kind))) : -1;
+      g.setTransform(1, 0, 0, 1, 0, 0); if (!bg) g.clearRect(0, 0, W, H); g.setTransform(z, 0, 0, z, -v[0] * z, -v[1] * z); g.imageSmoothingQuality = 'high'; if (bg) g.drawImage(bg, 0, 0);
       Q.forEach((q, k) => {
-        const [body, head, mouth, eyes] = P[k], m = S[k], c = k === who ? s.c : '_', dt = Math.min(.1, (now - last) / 1000);
+        const [body, head, mouth, eyes, moods] = P[k], m = S[k], c = k === who ? s.c : '_', dt = Math.min(.1, (now - last) / 1000);
         if (c !== m.c) { m.old = m.c; m.c = c; m.at = now; }
         m.talk += ((k === who ? 1 : 0) - m.talk) * Math.min(1, dt * 4);
         const up = still ? 0 : Math.sin(t * 1.5 + k * 2) * 1.1, a = still ? 0 : (wave(t, .53, .9, k * 3 + 1) * .9 + wave(t, 1.9, 3.1, k * 5) * 1.3 * m.talk) * Math.PI / 180;
         g.drawImage(body, q.body[1], q.body[2] + up);
         g.save(); g.translate(q.pivot[0], q.pivot[1] + up * .8); g.rotate(a); g.translate(-q.pivot[0], -q.pivot[1] + (still ? 0 : wave(t, 2.3, 3.7, k) * .9 * m.talk));
         g.drawImage(head, q.head[1], q.head[2]);
+        if (mood && moods) { const [, x, y, w, h] = q.moods; g.globalAlpha = still ? 1 : ease(Math.min(1, (now - began) / 260)); g.drawImage(moods, mood === 'joy' ? 0 : w, 0, w, h, x, y, w, h); g.globalAlpha = 1; }
         const lips = (n, o) => { const i = SHAPES.indexOf(n), [, x, y, w, h] = q.mouth; if (i < 0 || o <= 0) return; g.globalAlpha = o; g.drawImage(mouth, i % 4 * w, (i >> 2) * h, w, h, x, y, w, h); g.globalAlpha = 1; };
         const f = ease(Math.min(1, (now - m.at) / 75)); if (m.c === '_') lips(m.old, 1 - f); else { if (f < 1) lips(m.old, 1); lips(m.c, f); }
         if (!still) { if (m.from === undefined) m.from = now; const e = now - m.from - m.blink, i = e < 0 ? -1 : e < 50 ? 0 : e < 120 ? 1 : e < 180 ? 0 : -1; if (e > 180) { m.from = now; m.blink = 1800 + Math.random() * 3800; } if (i >= 0) { const [, x, y, w, h] = q.eyes; g.drawImage(eyes, i * w, 0, w, h, x, y, w, h); } }
@@ -76,10 +83,11 @@ function run(canvas) {
     const tick = now => {
       if (!canvas.isConnected) { eye.disconnect(); grow.disconnect(); return; }
       if (seen && !document.hidden && !STILL.matches && now - last > 30) draw(now);
+      if (live && canvas.dataset.quiet === undefined && voiceNow().on) around(live);
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
-  }).catch(() => { canvas.remove(); });
+  }).catch(() => { if (solo) canvas.outerHTML = alone.get(solo + mood) || ''; else canvas.remove(); });
 }
 // Every picture of this kind starts by itself as soon as it is on the page.
-new MutationObserver(() => document.querySelectorAll('canvas.live:not([data-on])').forEach(run)).observe(document.documentElement, { childList: true, subtree: true });
+new MutationObserver(() => document.querySelectorAll('canvas.acts:not([data-on])').forEach(run)).observe(document.documentElement, { childList: true, subtree: true });

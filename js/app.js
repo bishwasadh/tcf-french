@@ -840,6 +840,7 @@ function screenSettings(what) {      // #/settings/time = straight to the study 
       <label class="pref"><span>Main voice</span><select id="acc"><option value="qc">Canada (Quebec)</option><option value="fr">France</option></select></label>
       <p class="small muted">If your device has no Quebec voice, you hear the French one. On this device: Quebec ${hasVoice('qc') ? '✓' : '✗ (download a French (Canada) voice)'}, France ${hasVoice('fr') ? '✓' : '✗'}</p>
       <label class="pref"><span>Sounds for right and wrong answers</span><select id="dings"><option value="on">On</option><option value="off">Off</option></select></label>
+      <label class="pref"><span>Quiet sounds of the place</span><select id="around"><option value="on">On</option><option value="off">Off</option></select></label><p class="small muted">In scenes and talks you softly hear the café, the bus or the street. Never in a test.</p>
       ${canBuzz() ? `<label class="pref"><span>Light tap you can feel</span><select id="buzz"><option value="off">Off</option><option value="on">On</option></select></label>
       <p class="small muted">Your iPhone taps your finger softly when you press an answer. If answers stop working, switch it off here.</p><button class="wide" id="buzzTry">Try the light tap</button>` : ''}
       <button class="wide" id="testv" style="margin-top:14px">🔊 Test voices</button>`)}
@@ -858,6 +859,7 @@ function screenSettings(what) {      // #/settings/time = straight to the study 
   $('#acc').value = state.settings.accent || 'qc'; $('#acc').onchange = e => { state.settings.accent = e.target.value; setMainAccent(e.target.value); save(); screenSettings(); };
   if ($('#teach')) { $('#teach').value = state.settings.teacher || 'w'; $('#teach').onchange = e => { state.settings.teacher = e.target.value; setTeacher(e.target.value); save(); screenSettings(); }; }
   $('#dings').value = state.settings.dings === false ? 'off' : 'on'; $('#dings').onchange = e => { state.settings.dings = e.target.value === 'on'; save(); ding(true); };
+  $('#around').value = state.settings.around === false ? 'off' : 'on'; $('#around').onchange = e => { state.settings.around = e.target.value === 'on'; save(); };
   if ($('#buzz')) { $('#buzz').value = state.settings.buzz === true ? 'on' : 'off'; $('#buzz').onchange = e => { state.settings.buzz = e.target.value === 'on'; save(); setBuzz(); }; $('#buzzTry').onclick = () => toast(state.settings.buzz === true ? 'Did you feel a light tap?' : 'Switch it on first, then press again.'); }
   hearSettings($('#hearBox')).then(() => { const b = $('#hearBox'); if (b && !b.innerHTML) b.closest('.pane').remove(); });      // a device that can't do it shows no empty line
   view.querySelectorAll(".pane").forEach(d => {

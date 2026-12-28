@@ -4,7 +4,8 @@ import sys,os,json,hashlib,glob
 import numpy as np
 from PIL import Image,ImageFilter,ImageOps
 HERE=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,HERE)
-from places import PLACES,AT
+from places import PLACES,AT,BEHIND
+from cast import CAST
 ROOT=os.path.dirname(os.path.dirname(HERE));DIR=ROOT+'/data/pic/live/';LIST=ROOT+'/data/v2/live.json'
 PEOPLE,PHOTOS=sys.argv[1:3];os.makedirs(DIR,exist_ok=True);W,H=960,720;SH='PFSTJKAEIOU';used=set()
 def grade(im):
@@ -33,6 +34,10 @@ def person(name):
     d['mouth']=[save(s,name+'-m',84),x0,y0,w,h];x0,y0,x1,y1=q['eyes'];w,h=x1-x0,y1-y0;s=Image.new('RGBA',(w*2,h))
     for i,c in enumerate(('half','blink')):s.paste(mul(fit(grade(Image.open(f'{src}{c}.png'))),soft(w,h,7)),(i*w,0))
     d['eyes']=[save(s,name+'-e',84),x0,y0,w,h]
+    if 'whole' in q:      # the glad and the sorry face
+        x0,y0,x1,y1=q['whole'];w,h=x1-x0,y1-y0;s=Image.new('RGBA',(w*2,h))
+        for i,c in enumerate(('glad','sorry')):c=mul(fit(grade(Image.open(f'{src}{c}.png'))),soft(w,h,12));c=mul(c,1-ramp(h,chin+u*.12-y0,max(chin+u*.4,neck)-y0));s.paste(c,(i*w,0))
+        d['moods']=[save(s,name+'-g',84),x0,y0,w,h]
     return d,im,q
 def photo(name,place):      # out of focus, as behind people who are near; neither too dark nor too bright for them
     f=(glob.glob(f'{HERE}/bg/{name}*')+glob.glob(f'{PHOTOS}/{name}*'))[0];im=ImageOps.exif_transpose(Image.open(f)).convert('RGB');w,h=im.size
@@ -40,7 +45,7 @@ def photo(name,place):      # out of focus, as behind people who are near; neith
     im=im.crop((int(l),int(t),int(l+k),int(t+kh))).resize((W,H),3).filter(ImageFilter.GaussianBlur(7))
     a=np.asarray(im).astype('float32')/255;m=a.mean();g=np.clip(np.log(.52)/np.log(max(.05,m)),.55,1.25);a=a**g;a=a*.92+.05
     return Image.fromarray((np.clip(a,0,1)*255).astype('uint8')),os.path.basename(f)
-done={};L={'dir':'data/pic/live/','people':{},'places':{}}
+done={};L={'dir':'data/pic/live/','people':{},'places':{},'solo':{},'faces':{}}
 def who(n):
     if n not in done:done[n]=person(n);L['people'][n]=done[n][0]
     return done[n]
@@ -56,6 +61,13 @@ for name,(ph,pp) in PLACES.items():
     for n in pp:      # the round face beside what somebody says
         if 'face' in done[n][0]:continue
         q=done[n][2];r=int(q['u']*2.5);cx,cy=int(q['head'][0]),int(q['lip'][1]-q['u']*.65);x0,y0=max(0,min(W-2*r,cx-r)),max(0,min(H-2*r,cy-r));done[n][0]['face']=save(full.crop((x0,y0,x0+2*r,y0+2*r)).resize((144,144),3),n+'-f',80,True)
+for n in [k for k,v in CAST.items() if v['side']=='front']:      # people alone: p1 to p8 move, the others are one picture for a word
+    if not os.path.exists(f'{PEOPLE}/{n}/info.json'):print('not yet',n);continue
+    q=json.load(open(f'{PEOPLE}/{n}/info.json'));k=n.replace('w-','')
+    if CAST[n].get('one'):im=grade(Image.open(f'{PEOPLE}/{n}/all.png'))
+    else:L['solo'][n],im,q=person(n)
+    full=photo(BEHIND.get(k,BEHIND['']),n)[0].convert('RGBA');full.alpha_composite(im);r=int(q['u']*2.4);cx,cy=int(q['pivot'][0]),int(q['lip'][1]-q['u']*.55);r=min(r,cx,W-cx);t=max(0,cy-r)
+    L['faces'][k]=[save(full.resize((640,480),3),n+'-w',78,True),save(full.crop((cx-r,t,cx+r,t+2*r)).resize((168,168),3),n+'-wt',78,True)]
 for f in glob.glob(DIR+'*.webp'):
     if os.path.basename(f) not in used:os.remove(f)
 json.dump(L,open(LIST,'w'),ensure_ascii=False,separators=(',',':'));json.dump(photos,open(PHOTOS+'/used.json','w'))
