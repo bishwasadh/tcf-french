@@ -3,7 +3,7 @@
 import { state } from './store.js';
 const OF = {
   s02: 'street', s03: 'talk', s06: 'talk', s07: 'hall', s08: 'wind', s09: 'bus', s11: 'kitchen', s14: 'hall', s15: 'hall', s16: 'park',
-  r02: 'hall', r04: 'park', r05: 'street', r08: 'talk', r10: 'talk', r12: 'hall', r13: 'street', r15: 'kitchen', r17: 'talk', r18: 'street', r20: 'metro', r22: 'park', r23: 'park', r24: 'park', r25: 'park', r27: 'talk', r28: 'sea',
+  r02: 'hall', r04: 'park', r05: 'street', r08: 'talk', r10: 'talk', r12: 'hall', r13: 'street', r15: 'kitchen', r17: 'talk', r18: 'street', r20: 'metro', r22: 'park', r23: 'park', r24: 'park', r25: 'park', r27: 'talk', r28: 'sea', r29: 'talk',
 };
 const LOUD = .55, files = new Map();
 let ctx = null, now = null, last = 0, timer = 0;

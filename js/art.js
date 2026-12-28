@@ -1,8 +1,7 @@
 // All pictures of the app, drawn here with a few shapes: no image files, nothing to download, sharp at every size.
 // An object is drawn around the point 0,0 and fits into 100 x 100. A picture puts objects on a backdrop of 400 x 300.
 // Colours that change between day and night are variables (--a-...) from look.css. The rest stay the same, like a photo.
-import { stillOf, thumbOf, photoOf, photoSrc, hasPhoto, hasLive } from './photos.js';
-import { soloHtml } from './photos.js';
+import { stillOf, thumbOf, photoOf, photoSrc, hasPhoto, hasLive, soloHtml, roomOf } from './photos.js';
 import { more, MORE_WORDS } from './art-more.js';
 import { forTalk, TALK_WORDS } from './art-talk.js';
 import { forCards, CARD_WORDS } from './art-cards.js';
@@ -189,11 +188,16 @@ const drawnTalker = n => `<svg class="art mini" viewBox="0 0 100 100" aria-hidde
 // Somebody who asks (js/host.js, asks): the person alone, big, with the mouth that opens while a voice is heard; and the place behind, without anybody in it.
 export const asker = (n, mood = '') => soloHtml(n, drawnAsker(n, mood), { mood, cls: 'pp pop' });
 const drawnAsker = (n, mood) => `<svg class="pp" viewBox="-62 -88 124 148" aria-hidden="true"><g class="pop">${object(n, mood ? { [mood]: 1 } : {})}${mood ? '' : `<g class="mouth">${p('#7d2418', 'M-8-22h16q-1 11-8 11t-8-11z') + p(K.white, 'M-6-22h12v3H-6z')}</g>`}</g></svg>`;
-export const place = (tint, key) => `<svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${SETS.big(TINT[tint], hash(tint + key), 'p2')}</svg>`;
+// A real room behind a person who talks (js/host.js, js/onair.js), or nothing.
+export const roomFor = key => roomOf(hash('room' + key), '').replace('class="art ', 'class="art room ');
+export const place = (tint, key) => roomOf(hash('room' + key), drawnPlace(tint, key));
+const drawnPlace = (tint, key) => `<svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${SETS.big(TINT[tint], hash(tint + key), 'p2')}</svg>`;
 // A thing alone that stands on whatever is under it (the radio in the listening picture).
 export const standing = n => `<svg class="art mini" viewBox="0 0 100 100" aria-hidden="true">${at(50, 62, .84, object(n))}</svg>`;
 // A small square picture for lists and circles: one object on one colour.
-export const thumb = (n, tint = 'teal', o) => `<svg class="art mini" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SETS.small(TINT[tint], hash(n + tint + (o?.t || '')), TALL.test(n))}${TALL.test(n) ? at(50, 63, .64, object(n, o)) : '<ellipse cx="50" cy="86" rx="29" ry="4" fill-opacity=".15"/>' + at(50, 50, .76, object(n, o))}</svg>`;
+// A small picture: the real photo when there is one. With letters or a number on it (o) it is drawn.
+export const thumb = (n, tint = 'teal', o) => (o?.t || o?.n ? inkThumb(n, tint, o) : photoOf(n, inkThumb(n, tint, o), true));
+const inkThumb = (n, tint = 'teal', o) => `<svg class="art mini" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SETS.small(TINT[tint], hash(n + tint + (o?.t || '')), TALL.test(n))}${TALL.test(n) ? at(50, 63, .64, object(n, o)) : '<ellipse cx="50" cy="86" rx="29" ry="4" fill-opacity=".15"/>' + at(50, 50, .76, object(n, o))}</svg>`;
 
 // The same with a real photo, for words and lessons. The buttons of the pages keep the drawings.
 const small = (n, tint, o) => { const d = thumb(n, tint, o); return o ? d : photoOf(n, d, true); };

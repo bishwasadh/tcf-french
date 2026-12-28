@@ -15,10 +15,14 @@ def save(im,part,q):
     f=io.BytesIO();im.save(f,'webp',quality=q,method=6);b=f.getvalue();n=f'{part}-{hashlib.sha256(b).hexdigest()[:6]}.webp'
     if not os.path.exists(DIR+n):open(DIR+n,'wb').write(b)
     return n
+# Only a part of the photo: from the left, from the top, to the right, to the bottom, from 0 to 1.
+PART={'aa':(.16,.05,.84,.8)}
 def one(r):
     name,i,part=r[0].split(':')[1],r[1],r[2];p=f'{BIG}/{i}.jpg'
     if not os.path.exists(p):subprocess.run(['curl','-sf','-m','60','-o',p,f'https://open-images-dataset.s3.amazonaws.com/{part}/{i}.jpg'],check=True)
-    im=ImageOps.exif_transpose(Image.open(p)).convert('RGB');b=cut(im,W,H,name);return name,save(b,name,74),save(ImageOps.fit(b,(168,168),3),name+'-t',76)
+    im=ImageOps.exif_transpose(Image.open(p)).convert('RGB');x=PART.get(name)
+    if x:im=im.crop((int(x[0]*im.width),int(x[1]*im.height),int(x[2]*im.width),int(x[3]*im.height)))
+    b=cut(im,W,H,name);return name,save(b,name,74),save(ImageOps.fit(b,(168,168),3),name+'-t',76)
 if __name__=='__main__':
     os.makedirs(DIR,exist_ok=True);os.makedirs(BIG,exist_ok=True);R=list(csv.reader(open(HERE+'/photos.csv')))[1:]
     with ProcessPoolExecutor(4) as p:L=list(p.map(one,[r for r in R if r[0].startswith('word:')]))

@@ -13,6 +13,9 @@ export const thumbOf = (id, drawn) => (place(id) ? photo(at(place(id).thumb), dr
 export const hasPhoto = n => !!(photos?.of[n] || live?.faces?.[n]);
 export const photoSrc = (n, small) => (photos?.of[n] ? photos.dir + photos.of[n][small ? 1 : 0] : at(live.faces[n][small ? 1 : 0]));      // things, or people with a job or a feeling (live.faces)
 export const photoOf = (n, drawn, small, cls = '') => (hasPhoto(n) ? photo(photoSrc(n, small), drawn, `thing ${small ? 'mini ' : ''}${cls}`) : drawn);
+// The rooms behind a person who asks something, out of focus like everything behind people here.
+const ROOMS = ['s03', 's06', 's10', 's13', 's15', 'r03', 'r07', 'r01', 's01', 'r19'];
+export const roomOf = (k, drawn) => { const L = ROOMS.filter(hasLive); return live?.solo && L.length ? photo(at(place(L[k % L.length]).bg), drawn) : drawn; };
 // One person alone, without a place: the teacher, the examiner, the people of a recording (talker and asker in js/art.js give the name and the drawing). mood: '' · 'joy' · 'sad'
 export const alone = new Map();
 export const soloHtml = (n, drawn, { mood = '', cls = '' } = {}) => { if (!live?.solo?.[n]) return drawn; alone.set(n + mood, drawn); return `<canvas class="acts solo ${cls}" data-solo="${n}" data-mood="${mood}" aria-hidden="true"></canvas>`; };
