@@ -54,7 +54,7 @@ function run(canvas) {
     const eye = new IntersectionObserver(e => { seen = e.at(-1).isIntersecting; }); eye.observe(canvas);
     const grow = new ResizeObserver(size); grow.observe(canvas);
     const target = () => {
-      if (!p) { const q = Q[0], y = Math.max(0, q.head[2] - q.u * .7), h = Math.min(H0 - y, W0 * H / W), w = h * W / H; return [q.pivot[0] - w / 2, H0 - h, w]; }      // the part of the picture that is shown: as wide as possible, with the heads a little above the middle
+      if (!p) { const q = Q[0], y = Math.max(0, q.head[2] - q.u * .7), h = Math.min(H0 - y, W0 * H / W), w = Math.max(h * W / H, Math.min(W0, 2 * (q.pivot[0] - q.body[1]) + 6)); return [q.pivot[0] - w / 2, H0 - w * H / W, w]; }      // the part of the picture that is shown: the whole person from one arm to the other
       const r = W / H; let w = Math.min(W0, H0 * r), cx = W0 / 2, cy = Q.reduce((a, q) => a + q.lip[1], 0) / Q.length;
       if (focus >= 0 && Q[focus]) { const q = Q[focus]; w = Math.min(w, q.u * 5.6 * Math.max(1.1, r)); cx = q.pivot[0]; cy = q.lip[1]; }
       let h = w / r; const need = Math.max(...Q.map(q => q.u)) * 5.4, wide = r > 2.4 && h < need; if (wide) { h = need; w = h * r; }      // a phone held sideways: the people get smaller, so that their heads stay whole, and the place behind them is drawn wider

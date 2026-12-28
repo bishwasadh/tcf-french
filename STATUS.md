@@ -4,6 +4,7 @@
 
 ## v5.137.0 (2026-12-28): whole pictures, and nine better ones
 - **Repaired**: on the role-plays, "Build it" and "Tricky letters" the top 12 points of the picture were hidden behind the title line, so hair was cut off (`main>.wpic:first-child` in `look.css`). In a flat scene the heads stay whole too (`target` in `js/people.js`).
+- Two people beside a recording are not cut off at the shoulders any more, and the rooms behind the speakers show the room instead of the ceiling (`img.art.room`).
 - **Nine better pictures** after a look at all 407: butter, keys, a snow shovel and a French newspaper (`signs.py`), and photos for swimming, tablet, Canada goose, bill and money.
 
 ## v5.136.0 (2026-12-28): the last drawings are gone
