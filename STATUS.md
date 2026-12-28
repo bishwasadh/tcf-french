@@ -2,7 +2,7 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.999.0 (2026-12-28): Grammar for the ears
+## v5.149.0 (2026-12-28): Grammar for the ears
 - **The example sentences of all 96 grammar lessons are lessons for the ears** (group "Grammar in sentences"): five sentences with one rule, first with their meaning, later only the English and time to say them. The day plan offers one after its grammar lesson is done. With this there are about 400 lessons in "Listen without looking".
 - After a change of the English of a grammar example, run `tools/voices/english.py`.
 
