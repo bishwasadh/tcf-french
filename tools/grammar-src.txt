@@ -1341,7 +1341,7 @@ x: Il a dit qu'il avait perdu ses papiers. | He said that he had lost his papers
 q: Quand j'ai appelé, elle ___ déjà sortie.~était~est~avait
 q: J'étais fatigué parce que j'___ mal dormi.~avais~ai~aurais
 q: Which happened first? "Il avait fini quand je suis venu."~he finished~I came~both together
-q: Nous ___ réservé, donc nous avions une table.~avions~avons~aurions
+q: Nous ___ réservé, donc nous avions une table. (we had booked)~avions~avons~aurions
 
 ## g60 | He said that… | Le discours rapporté simple
 why: To repeat what somebody says, use *il dit que* and change the person: "*Je suis malade*" becomes *il dit qu'il est malade*. For a yes or no question use *si*: *il demande si tu viens*. If the start is in the past, *il a dit que*, the present usually becomes the imparfait.
