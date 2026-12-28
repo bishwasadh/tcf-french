@@ -2,11 +2,27 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.147.0 (2026-12-28): living eyes, and true photos for 20 more things
-- **All 83 people were drawn again.** Their eyes were pale and glassy, with a window painted into them; now they have a dark pupil, an iris with a dark edge, and are wet, with the light of the room in them. The skin has fine pores and is not all one colour. Made by `eyes` in `tools/pictures/hair.py`.
+## v5.151.0 (2026-12-28): living eyes, and true photos for 20 more things
+- **All 83 people were drawn again.** Their eyes were pale and glassy, with a window painted into them; now they have a dark pupil, an iris with a dark edge, and are wet, with the light of the room in them. The skin has fine pores and is not all one colour. Made by `eyes` in `tools/pictures/hair.py`. A grey, plastic-looking band in the hair of three women (seven pictures) is gone: single hairs grow in a low fringe too.
 - **True photos instead of computer-made things**: vacuum cleaner, radiator, soap, Eiffel tower, plaster, chain, pothole, glass of water, folder.
 - **Own photos for words that borrowed another picture**: handshake (promettre, négocier), form (remplir), spray bottle (nettoyer), toolbox (réparer), scale (peser), ticket machine (une borne).
 - Six more words have a picture: ceiling, hose, corridor, footprints, bucket, to feed. "La réussite" shows a medal (its trophy looked like a lamp). 439 photos now.
+
+## v5.150.0 (2026-12-28): Grammar for the ears
+- **The example sentences of all 96 grammar lessons are lessons for the ears** (group "Grammar in sentences"): five sentences with one rule, first with their meaning, later only the English and time to say them. The day plan offers one after its grammar lesson is done. With this there are about 400 lessons in "Listen without looking".
+- After a change of the English of a grammar example, run `tools/voices/english.py`.
+
+## v5.149.0 (2026-12-28): the short timed test keeps your answers
+- **Repaired: when the 15 minutes ran out while the app was closed, everything you had answered was gone** and the start page came back. Now the result shows, with the questions that had no time as "none". The full mock test and the timed writing did this right already. Found because `practice.py` failed now and then on a slow computer; it tests both cases now.
+
+## v5.148.0 (2026-12-28): First conversations with the phone locked
+- **The 16 "Scenes in Canada" are lessons for the ears, too** (group "First conversations"): the whole conversation, then sentence by sentence with the English, then the whole again. Two voices, the same as in the scene. The day plan offers one as soon as its beginner lesson is done.
+- The last page of a long recording has "Hear it on the way, with the English".
+
+## v5.147.0 (2026-12-28): Conversations and long recordings with the phone locked
+- **82 more lessons in "Listen without looking":** the 50 conversations and short texts of the everyday lessons, and the 32 long recordings (B1 first, then B2 and C1). Each one is heard once as a whole, then sentence by sentence with the English, then once more as a whole. A lesson goes on with the phone locked where every line has a clip (`lh16` waits for one).
+- The day plan offers the conversation of an everyday lesson after the lesson itself, and the long recordings later.
+- The English is the computer voice of 5.128.0. After a change of the English in `middle` or `recordings`, run `tools/voices/english.py`, too.
 
 ## v5.146.0 (2026-12-28): linking words in more than one sentence
 - **The drill "linking words" has 50 more sentences for 25 of its 30 words**, all of them from other places in the app and already said by our own voices. Before, each word always came with the same sentence, so the sentence was learned and not the word. (`more` in `data/v2/linking.json`; `check_v2.py` looks that the word is in each sentence once.)

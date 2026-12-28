@@ -289,5 +289,6 @@ export function screenQuickTest() {
       <a class="btn primary wide startbtn" href="#/practice">Back to practice</a>`, opt);
     run = null;
   };
-  if (run && run.end > Date.now()) start(); else { localStorage.removeItem(QK); intro(); }
+  // The time ran out while the app was closed: what was answered still counts.
+  if (run && run.end > Date.now()) start(); else if (run?.ans.some(a => a != null)) finish(); else { localStorage.removeItem(QK); intro(); }
 }
