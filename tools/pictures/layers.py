@@ -3,8 +3,9 @@ python layers.py <out folder> <name>...      the names stand in cast.py
 Out, for each person, in a folder of their own: all.png, <shape>.png (only the face), and info.json (where things are)."""
 import sys,os,json;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from things import *
+import hair
 from bpy_extras.object_utils import world_to_camera_view as wcv
-from cast import CAST,LIGHTS,SIDES
+from cast import CAST,HAIR,LIGHTS,SIDES
 W,H=960,720
 LOOK=.046
 B={'AK_44_MouthSmileLeft':.8,'AK_45_MouthSmileRight':.8,'AU_12_LipCornerPuller':.6,'AU_06_CheekRaiser':.5,'AK_03_BrowInnerUp':.12,'AK_19_EyeSquintLeft':.1,'AK_20_EyeSquintRight':.1}
@@ -37,6 +38,7 @@ def one(name,out):
     c=cam((0,-2.30,1.56),(0,0,1.49),112,2.8,(0,-.12,1.5)) if q['side']=='front' else cam((0,-2.30,1.52),(0,0,1.40),66,2.6,(0,-.12,1.5));bpy.context.view_layer.update()
     if q['side']=='front':      # everybody as high in the picture as everybody else
         h=arm.matrix_world@arm.pose.bones['Bip01 Head'].matrix.translation;c.location.z=h.z+LOOK+q.get('up',0);bpy.context.view_layer.update()
+    hair.grow(arm,me,**HAIR.get(q['who'],{}))
     def shot(f,box=None):
         r=s.render;r.use_border=r.use_crop_to_border=bool(box)
         if box:r.border_min_x,r.border_max_x,r.border_min_y,r.border_max_y=(box[0]+.3)/W,(box[2]+.3)/W,(H-box[3]+.3)/H,(H-box[1]+.3)/H

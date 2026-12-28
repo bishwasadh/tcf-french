@@ -1,0 +1,49 @@
+"""Real single hairs on the people of layers.py. In Rocketbox the hair is only painted on the head: a smooth cap. Here thousands of thin hairs grow out of the painted ones,
+in the colour and in the direction of the paint."""
+import bpy,math
+import numpy as np
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+def blur(a,r):      # a soft average over r points, in both directions
+    for ax in(0,1):
+        k=np.ones(2*r+1)/(2*r+1);p=np.pad(a,[(r+1,r) if i==ax else (0,0) for i in range(a.ndim)],mode='edge');c=np.cumsum(p,axis=ax);a=(np.take(c,range(2*r+1,p.shape[ax]),axis=ax)-np.take(c,range(0,p.shape[ax]-2*r-1),axis=ax))/(2*r+1)
+    return a
+def paint(im):      # the painted head: colour, how much a point is hair (0 to 1), and which way the hair runs
+    w,h=im.size;a=np.empty(w*h*4,np.float32);im.pixels.foreach_get(a);a=a.reshape(h,w,4)[:,:,:3];k=max(1,w//1024);a=a[::k,::k];n=a.shape[0]      # row 0 is the bottom, like v
+    U,V=np.meshgrid((np.arange(n)+.5)/n,(np.arange(n)+.5)/n);at=lambda u0,u1,v0,v1:a[int(v0*n):int(v1*n),int(u0*n):int(u1*n)].reshape(-1,3)
+    skin=np.median(np.vstack([at(.36,.44,.62,.68),at(.56,.64,.62,.68),at(.46,.54,.80,.86)]),0);tuft=np.vstack([at(.10,.22,.70,.84),at(.78,.90,.70,.84)]);hair=np.median(tuft[tuft.sum(1)>.02],0)
+    s=blur(a,3);d=hair-skin;t=((s-skin)@d)/max(1e-6,d@d);is_=np.clip((t-.45)/.25,0,1)
+    is_[(U>.335)&(U<.665)&(V<.835)&(V>.3)]=0;is_[V<.50]=0;is_[a.sum(2)<.006]=0      # no hair out of the eyebrows, nor below the neck, nor out of the empty corners
+    g=a.mean(2);gy,gx=np.gradient(g);J=[blur(x,5) for x in(gx*gx,gy*gy,gx*gy)];th=.5*np.arctan2(2*J[2],J[0]-J[1])+math.pi/2      # along the painted lines
+    c2,s2=blur(np.cos(2*th),6),blur(np.sin(2*th),6);return a,is_,.5*np.arctan2(s2,c2),float(np.linalg.norm(d))
+def grow(arm,me,length=.022,lift=.0035,count=42000,steps=7,thick=.00006,seed=1,shine=.42,back=0):
+    dg=bpy.context.evaluated_depsgraph_get();R=np.random.default_rng(seed);made=[]
+    for o in me:
+        S=[i for i,m in enumerate(o.data.materials) if m and 'head' in m.name]
+        if not S:continue
+        im=next(n.image for n in o.data.materials[S[0]].node_tree.nodes if n.type=='TEX_IMAGE' and '_color' in n.image.filepath);col,is_,th,far=paint(im);n=col.shape[0]
+        if far<.10:return None      # no hair, or a scarf
+        E=o.evaluated_get(dg);m=E.to_mesh();m.calc_loop_triangles();M=np.array(o.matrix_world);T=[t for t in m.loop_triangles if t.material_index in S];uv=m.uv_layers.active.data
+        P=np.array([[tuple(m.vertices[i].co) for i in t.vertices] for t in T]);P=P@M[:3,:3].T+M[:3,3];Q=np.array([[tuple(uv[i].uv) for i in t.loops] for t in T]);E.to_mesh_clear()
+        tree=BVHTree.FromPolygons([tuple(p) for p in P.reshape(-1,3)],[(3*i,3*i+1,3*i+2) for i in range(len(P))])
+        e1,e2=P[:,1]-P[:,0],P[:,2]-P[:,0];N=np.cross(e1,e2);area=np.linalg.norm(N,axis=1)/2;N/=np.maximum(1e-12,2*area)[:,None];f1,f2=Q[:,1]-Q[:,0],Q[:,2]-Q[:,0];D=f1[:,0]*f2[:,1]-f1[:,1]*f2[:,0];D=np.where(abs(D)<1e-12,1e-12,D)
+        du=(e1*f2[:,1:2]-e2*f1[:,1:2])/D[:,None];dv=(e2*f1[:,0:1]-e1*f2[:,0:1])/D[:,None]      # which way u and v run on the head
+        k=R.choice(len(P),count*6,p=area/area.sum());a,b=R.random(count*6),R.random(count*6);f=a+b>1;a[f],b[f]=1-a[f],1-b[f]
+        root=P[k,0]+a[:,None]*e1[k]+b[:,None]*e2[k];t=Q[k,0]+a[:,None]*f1[k]+b[:,None]*f2[k];x=np.clip((t[:,0]%1*n).astype(int),0,n-1);y=np.clip((t[:,1]%1*n).astype(int),0,n-1)
+        ok=np.flatnonzero(R.random(count*6)<is_[y,x])[:count];k,root,x,y=k[ok],root[ok],x[ok],y[ok];w=is_[y,x];nor=N[k];way=du[k]*np.cos(th[y,x])[:,None]/np.linalg.norm(du[k],axis=1)[:,None]+dv[k]*np.sin(th[y,x])[:,None]/np.linalg.norm(dv[k],axis=1)[:,None]
+        head=np.array(arm.matrix_world@arm.pose.bones['Bip01 Head'].matrix.translation);X=np.array((arm.matrix_world@arm.pose.bones['Bip01 Head'].matrix).to_3x3())
+        eye=sum(np.array(arm.matrix_world@arm.pose.bones['Bip01 '+s].matrix.translation) for s in('LEye','REye'))/2;ahead=eye-head;ahead[2]=0;ahead/=np.linalg.norm(ahead);top=root[:,2].max();crown=np.array([*(head-ahead*.035)[:2],top])
+        g_=(1-back)*(root-crown)/np.maximum(1e-6,np.linalg.norm(root-crown,axis=1))[:,None]+back*(-ahead*1.0+np.array([0,0,-.25]));out=g_-0;out-=nor*(out*nor).sum(1)[:,None];out/=np.maximum(.25,np.linalg.norm(out,axis=1))[:,None];sg=np.sign((way*out).sum(1));sg[sg==0]=1;way*=sg[:,None];way=way*(.55-.35*back)+out*(.45+.35*back);way+=R.normal(0,.16,way.shape);way-=nor*(way*nor).sum(1)[:,None];way/=np.maximum(1e-9,np.linalg.norm(way,axis=1))[:,None]
+        c=len(root);L=length*R.uniform(.55,1.15,c)*(.35+.65*w);H=lift*R.uniform(.3,1.3,c)*(.3+.7*w);pts=np.empty((c,steps,3));p=root.copy();pts[:,0]=root-nor*.0008;d=way.copy();q=nor.copy()
+        for j in range(1,steps):
+            p=p+d*(L/(steps-1))[:,None];z=j/(steps-1)
+            for i in range(c):
+                r=tree.find_nearest(tuple(p[i]))
+                if r[0] is not None:p[i]=r[0];q[i]=r[1]
+            d-=q*(d*q).sum(1)[:,None];d/=np.maximum(1e-9,np.linalg.norm(d,axis=1))[:,None];pts[:,j]=p+q*(H*(z**.7))[:,None]
+        hc=bpy.data.hair_curves.new('hair');hc.add_curves([steps]*c);hc.attributes['position'].data.foreach_set('vector',pts.astype(np.float32).ravel())
+        rad=hc.attributes.get('radius') or hc.attributes.new('radius','FLOAT','POINT');rad.data.foreach_set('value',np.tile(np.linspace(1,.25,steps)*thick,c).astype(np.float32))
+        tint=np.clip((col[y,x]*R.uniform(.85,1.2,c)[:,None])**2.2,.0015,1);A=hc.attributes.new('tint','FLOAT_COLOR','CURVE');A.data.foreach_set('color',np.hstack([tint,np.ones((c,1))]).astype(np.float32).ravel())
+        ob=bpy.data.objects.new('hair',hc);bpy.context.collection.objects.link(ob);mt=bpy.data.materials.new('hair');nt=mt.node_tree;nt.nodes.clear();h=nt.nodes.new('ShaderNodeBsdfPrincipled');h.inputs['Roughness'].default_value=shine;h.inputs['Specular IOR Level'].default_value=.45
+        g=nt.nodes.new('ShaderNodeAttribute');g.attribute_name='tint';u=nt.nodes.new('ShaderNodeOutputMaterial');nt.links.new(g.outputs['Color'],h.inputs['Base Color']);nt.links.new(h.outputs[0],u.inputs[0]);hc.materials.append(mt);made.append(ob);print('hairs',c)
+    return made
