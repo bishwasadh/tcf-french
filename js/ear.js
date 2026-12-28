@@ -10,7 +10,7 @@ import { $, esc, render, onLeave, shuffle, fmtTime, niceDay, toast } from './ui.
 import { sayText } from './tap.js';
 import { pronHtml, speedHtml } from './say.js';
 import * as REC from './recorder.js';
-import { wordLessons, nextEar, lessonDone } from './learn.js';
+import { wordLessons, nextEar, lessonDone, missedOpen } from './learn.js';
 import { stage } from './path.js';
 import { finishHtml } from './road.js';
 import { stopPic, mark, fin, art } from './social.js';
@@ -50,6 +50,9 @@ const all = () => groups().flatMap(g => g.units), heardOf = g => g.units.filter(
 const mix = () => { const L = wordLessons(), known = L.filter(l => lessonDone(l.id)); return { id: 'mix', title: 'Mixed review', items: shuffle((known.length ? known : L.slice(0, 3)).slice(-6).flatMap(l => l.items.map(it => ({ ...it, from: l.id })))).slice(0, 12) }; };
 // For the plan of the day: a lesson that was learned but not heard yet, then the words for level 5 and of the exam, one part after the other. They are taught in the recording itself.
 export const nextEars = () => { const n = nextEar(); if (n) return n; const G = groups(), f = (id, t = () => true) => G.find(g => g.id === id)?.units.find(u => !state.ear[u.id] && t(u)); return f('every', u => state.zero[u.id]) || f('five') || f('say') || f('exam') || null; };
+// The learner's own lists, made new each time: the latest lessons mixed, the words that wait for a review, and the words that were wrong. Hearing them changes no card: a review needs an answer.
+const waiting = () => { const now = new Date(), at = w => new Date(state.cards[w.id].due); return C.words.filter(w => state.cards[w.id] && w.en && at(w) <= now).sort((a, b) => at(a) - at(b)).slice(0, MANY); };
+const OWN = { mix, due: () => ({ id: 'due', title: 'Words that wait for you', items: waiting() }), missed: () => ({ id: 'missed', title: 'Words you miss', items: missedOpen().slice(0, MANY).map(m => ({ ...m, ...C.words.find(w => w.fr === m.fr) })) }) };
 const after = u => { const g = groups().find(x => x.units.includes(u)); return g?.units[g.units.indexOf(u) + 1] || null; };
 const word = c => c.teach || c.ask;
 const sayFr = it => it.say || sayText(it.fr);
@@ -57,7 +60,7 @@ const sayFr = it => it.say || sayText(it.fr);
 // The steps of a lesson as sound: what is heard, how long the silence is, and when the answer may be read. null = not every sound has a clip, then the phone's voice helps (screenEar).
 async function soundOf(u) {
   const E = await enVoices(); if (!E) return null;
-  const en = (t, from) => { const f = E[from], c = f?.t[bareEn(t)]; if (!c) throw new Error('no English: ' + t); return { url: 'data/voice/en/' + f.f, cut: c }; };
+  const en = (t, from) => { const b = bareEn(t), f = E[from]?.t[b] ? E[from] : Object.values(E).find(x => x.t[b]), c = f?.t[b]; if (!c) throw new Error('no English: ' + t); return { url: 'data/voice/en/' + f.f, cut: c }; };
   const fr = t => { const one = clipUrl(t); if (one) return [{ url: one }]; const P = t.split(/\s*,\s*/).map(x => clipUrl(x)); if (P.length < 2 || !P.every(Boolean)) throw new Error('no clip: ' + t); return P.flatMap((x, k) => (k ? [{ gap: 250 }] : []).concat({ url: x })); };
   const gap = ms => ({ gap: ms }), hello = [en(E.all && Object.keys(E.all.t)[0], 'all'), gap(1200)], bye = [gap(300), en(Object.keys(E.all.t)[1], 'all'), gap(400)];
   if (u.lines) {
@@ -65,9 +68,9 @@ async function soundOf(u) {
     const S = u.lines.map((l, k) => ({ teach: { fr: l[1], en: u.en[k] }, parts: [{ url: L[k] }, gap(500), en(u.en[k], u.from), gap(600), { url: L[k] }, gap(900)] }));
     return { ...await buildTrack([...S, ...S.map((x, k) => ({ parts: [...(k ? [] : [gap(1200)]), { url: L[k] }, gap(450)] }))]), cues: [...S, ...S] };
   }
-  const can = it => { try { fr(sayFr(it)); return true; } catch { return false; } }, items = u.items.filter(can); if (items.length < u.items.length * .7) return null;
+  const can = it => { try { fr(sayFr(it)); en(it.en, u.from || it.from); return true; } catch { return false; } }, items = u.items.filter(can); if (!items.length || (!OWN[u.id] && items.length < u.items.length * .7)) return null;
   const Q = buildCues(items), S = Q.map((c, k) => {
-    const it = c.teach || c.ask, from = u.from || it.from, F = fr(sayFr(it)), ex = it.ex && clipUrl(it.ex) ? [{ url: clipUrl(it.ex) }] : null;
+    const it = c.teach || c.ask, from = u.from || it.from, F = fr(sayFr(it)), ex = it.ex && it.exEn && clipUrl(it.ex) ? [{ url: clipUrl(it.ex) }] : null;
     const P = c.teach ? [...F, gap(500), en(it.en, from), gap(500), ...F, gap(900), ...(ex ? [...ex, gap(600), en(it.exEn, from), gap(600), ...ex, gap(900)] : [...F, gap(700)])] : [en(it.en, from), gap(2800 + Math.min(2600, 45 * it.fr.length)), { mark: true }, ...F, gap(900), ...F, gap(800)];
     return { ...c, parts: [...(k ? [] : hello), ...P, ...(k === Q.length - 1 ? bye : [])] };
   });
@@ -75,19 +78,20 @@ async function soundOf(u) {
 }
 // The last few recordings are kept. Another voice (the woman's or the man's) is another recording.
 const made = new Map(); const sound = u => {
-  const k = u.id + voiceName(); if (u.id === 'mix') return soundOf(u).catch(() => null);
+  const k = u.id + voiceName(); if (OWN[u.id]) return soundOf(u).catch(() => null);
   if (!made.has(k)) { if (made.size > 3) made.delete(made.keys().next().value); made.set(k, soundOf(u).catch(() => { made.delete(k); return null; })); }
   return made.get(k);
 };
 
 function screenEars() {
   const nx = nextEars() || wordLessons().find(x => !state.ear[x.id]), row = u => `<li><a class="zrow" href="#/ear/${u.id}">${u.kind ? stopPic({ kind: u.kind, id: u.id }, mark(state.ear[u.id])) : art('cards', state.ear[u.id] ? 'leaf' : 'sun')}<span class="grow">${esc(u.title)}${state.ear[u.id] ? `<span class="small muted sub">Heard ${state.ear[u.id].n > 1 ? state.ear[u.id].n + ' times' : 'once'}</span>` : ''}</span></a></li>`;
+  const own = (id, face, sub) => `<li><a class="zrow" href="#/ear/${id}">${art(...face)}<span class="grow">${OWN[id]().title}<span class="small muted sub">${sub}</span></span></a></li>`;
   render('Listen without looking', `<section class="lead"><h2>Lessons for your ears</h2><p>For walking, cooking or the bus. You hear the French and its meaning. Later you hear only the English, there is time to think, and then the French comes. You can lock your phone, the lesson goes on.</p>${nx ? `<a class="btn primary wide startbtn" href="#/ear/${nx.id}">${esc(nx.title)}</a>` : '<a class="btn primary wide startbtn" href="#/ear/mix">Mixed review</a>'}</section>
-    <ul class="rows"><li><a class="zrow" href="#/ear/mix">${art('again', 'sun')}<span class="grow">Mixed review<span class="small muted sub">12 words from your latest lessons</span></span></a></li></ul>
+    <ul class="rows">${own('mix', ['again', 'sun'], '12 words from your latest lessons')}${waiting().length ? own('due', ['cards', 'teal'], `${waiting().length} word cards to hear, then answer them faster`) : ''}${missedOpen().length ? own('missed', ['bulb', 'pink'], `${Math.min(MANY, missedOpen().length)} words you got wrong`) : ''}</ul>
     <div class="shelves">${groups().map(g => `<details class="shelf" name="ears"><summary>${art(...g.face)}<span class="grow">${g.name}<span class="sub">${heardOf(g)} of ${g.units.length} heard</span></span></summary><ul class="rows">${g.units.map(row).join('')}</ul></details>`).join('')}</div>`, { back: '#/practice', tab: 'practice' });
 }
 export function screenEar(id) {
-  let l = id === 'mix' ? mix() : all().find(x => x.id === id); if (!l || !(l.items || l.lines).length) return screenEars();
+  let l = OWN[id] ? OWN[id]() : all().find(x => x.id === id); if (!l || !(l.items || l.lines).length) return screenEars();
   // Q = the steps, i = the step now, S = the lesson as one recording (null = clip by clip, with the phone's voice for what is missing)
   let Q = l.lines ? l.lines.map((x, k) => ({ teach: { fr: x[1], en: l.en[k] } })) : buildCues(l.items), i = 0, on = false, run = 0, lock = null, S = null, open = true, soon = null;
   const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -96,7 +100,7 @@ export function screenEar(id) {
   const btn = () => { const b = $('#ePlay'); if (b) b.classList.toggle('playing', on), b.innerHTML = on ? '<svg class="i" viewBox="0 0 24 24"><path d="M8.5 5.5v13M15.5 5.5v13" stroke-width="3"/></svg> Pause' : '▶ Play'; };
   const time = t => { let k = 0; while (k + 1 < S.at.length && S.at[k + 1] <= t + .02) k++; i = k; show(word(Q[k]), !!Q[k].ask && t < S.mark[k]); const nx = after(l); if (nx && !soon && S.sec - t < 90) soon = { u: nx, s: sound(nx).then(s => soon && (soon.ready = s)) }; };
   const use = s => { S = s; Q = s.cues; i = 0; track.open(s.blob, { title: l.title, time, end: ended, state: v => { on = v; btn(); }, back: () => jump(-1), next: () => jump(1) }); const n = $('#eNote'); if (n) n.textContent = NOTE; const m = $('#eMin'); if (m) m.textContent = `about ${Math.max(1, Math.round(s.sec / 60 / .95))} min`; };
-  const keep = () => { if (l.id !== 'mix') state.ear[l.id] = { date: today(), n: (state.ear[l.id]?.n || 0) + 1 }; dayRec(); bump('ear'); save(); };
+  const keep = () => { if (!OWN[l.id]) state.ear[l.id] = { date: today(), n: (state.ear[l.id]?.n || 0) + 1 }; dayRec(); bump('ear'); save(); };
   // The phone is locked: the next lesson of the group begins by itself, its sound is ready already. With the screen on, the last page comes.
   function ended() { const nx = soon?.ready && document.hidden ? soon : null; if (!nx) return done(); keep(); l = nx.u; soon = null; seen = ''; draw(); use(nx.ready); track.play(); }
   const go = async () => {

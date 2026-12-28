@@ -2,11 +2,15 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.135.0 (2026-12-28): the last drawings are gone
+## v5.136.0 (2026-12-28): the last drawings are gone
 - **A real snowy owl** opens its wings when all four levels are reached (`js/owl.js`), instead of the drawn one.
 - **Real-looking pictures for the last words**: leg, dirty, smoke (photos), bald, thief, throat (people, `hair.bald` and `hair.mask` in `tools/pictures/hair.py`), "un abri d'auto" and "le pâté chinois" (`signs.py`).
 - **A real-looking radio** stands beside recordings where nobody is seen, in place of the drawn one (`radio` in `signs.py`, `cutOf` in `js/photos.js`).
 - **The front of a word card** shows the word in front of a real room out of focus, not on stripes. It is never a picture of the word, so nothing gives the answer away.
+
+## v5.135.0 (2026-12-28): hear your own words with the phone locked
+- **"Listen without looking" has two lists of your own**: the word cards that wait for a review (up to 16), and the words you got wrong. They play like the other lessons, with the phone locked. Hearing them changes no card, because a review needs an answer; answering is faster afterwards. The two lines are there only when something waits.
+- The meaning of a word is found in every list of the English voice now, so a word from any part of the app can be heard this way.
 
 ## v5.134.0 (2026-12-28): people with real hair, and pictures for the words of Québec
 - **The people look much more real**: up to 60,000 single hairs grow on each head, in the colour and direction of the painted ones (`tools/pictures/hair.py`), and an open mouth is not black inside any more (`hum.py`). All 80 people are drawn again.
