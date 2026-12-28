@@ -2,9 +2,13 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.121.0 (2026-12-28): one more talk where you ask
+## v5.122.0 (2026-12-28): one more talk where you ask
 - **"Ask and get answers" has 29 talks now.** New: "Vivre sans parler la langue" (r29, B1, *tu*): a friend lived in Berlin without speaking German, and you ask how. With it, all themes that people reported from the exam in December 2026 are covered. The device voice says it until own voices are recorded (10 lines). No French teacher has read it.
 - Two word pieces repaired: "la lessive" does not come from "laver" (line taken out), and "déjeuner" is lunch in France but breakfast in Québec.
+
+## v5.121.0 (2026-12-28): a page for people who can check the app
+- **`check.html`, a page for a person who speaks French or Nepali.** They hear 20 words and sentences of the first lessons, or read 20 French sentences or 20 Nepali meanings, and tap "natural", "strange" or "wrong". At the end they send the result back as a text. The page saves and sends nothing by itself. In the app: Profile, "Ask somebody to check the app". No person has checked the voices or the texts yet, so this is the shortest way to a first answer. Test `tools/tests/check_page.py`.
+- **20 listening questions as long as in the exam are written** (`tools/listening9-src.txt`, B1 and B2, 74 words on average; the others have 28 to 39). They are not in the app yet: they come with their own voices.
 
 ## v5.120.0 (2026-12-28): real-looking pictures
 - **The scenes and the talks show two real-looking people in a real place, and their lips move with the French voice.** Asked by the owner ("use everything real"). The people breathe, look and blink; the mouth takes one of eleven shapes for every 40 ms of a clip (`data/v2/mouths.json`, made by listening to each clip: `tools/mouths/mouths.py`). In "play your part" the camera goes to the person who speaks. 24 of the 44 pictures are ready; the others keep their drawing until the next release.
