@@ -2,6 +2,10 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.131.0 (2026-12-28): 24 long reading questions for level B2
+- **Between the short B2 questions and the long texts there was almost nothing:** only 8 questions had a text as long as in the exam. Now there are **24 more** (`data/reading-11.json`, about 105 to 145 words each): articles, letters, emails, true stories, rules and a film review, with questions about the main idea, the opinion, a detail, a sum and the meaning of an expression ("faire un malheur", "porter ses fruits"). Every wrong answer says why it is wrong. Source `tools/reading11-src.txt`, built by `python3 tools/reading9.py 11`. All people, places and studies are made up. No French teacher has read them yet.
+- 128 more words have a meaning and a sound line when they are tapped.
+
 ## v5.130.0 (2026-12-28): a pull to the side never leaves the app
 - Now and then, mostly on a busy device, Chrome took a sideways pull on a word card for "go back" and left the page. `overscroll-behavior-x:none` in `look.css` stops that everywhere. Test in `tools/tests/touch.py`. Safari on an iPhone has its own swipe from the edge; that one can't be switched off by a page.
 
