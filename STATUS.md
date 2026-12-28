@@ -8,7 +8,7 @@
 - **50 more real photos (376)**; 59 words that had no picture before now have one: pizza, toaster, mattress, laundry, harbour, dam... A thing may now have a photo and no drawing: then the tile stays empty when the photo can't be loaded (`object` in `js/art.js`). The letters on "Charts to tap and hear" no longer spell HELP.
 - **Every set of words has a picture of its own** in the list of its sets (`faces` in `js/sets.js`), not the same one four times.
 - **Lips that follow the voice** also in the listening questions and mock tests with our own voices (`exam` in `data/v2/mouths.json`, 1,974 sentences).
-- On phones up to 760 and 640 px high the person who asks is smaller, so that no answer sits under the button (`#/about/ab01`).
+- The answer bar measures again when a font that loads later makes it one line higher (`js/ui.js`): the right answer stayed 11 px under it now and then on small phones. On phones up to 760 px high the person who asks is also a little smaller.
 
 ## v5.124.0 (2026-12-28): one listening question repaired
 - In the question about the red mittens (`listening-9.json`) one voice was the child and then the mother. Now the father says that Léa can't find them. All 20 long questions and the 12 long recordings were read again: nothing else found. In all other listening questions no voice changes its person either (checked by script).

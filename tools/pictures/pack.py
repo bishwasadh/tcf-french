@@ -81,6 +81,6 @@ if 'p2' in L['solo']:      # a mouth that speaks: "A"
 for a,b in(('ask','think'),('wave','hello')):      # the same face for a second thing
     if b in L['faces']:L['faces'][a]=L['faces'][b]
 for f in glob.glob(DIR+'*.webp'):
-    if os.path.basename(f) not in used:os.remove(f)
+    if os.path.basename(f) not in used and not os.path.basename(f).startswith('city-'):os.remove(f)
 json.dump(L,open(LIST,'w'),ensure_ascii=False,separators=(',',':'));json.dump(photos,open(PHOTOS+'/used.json','w'))
 print(len(L['places']),'places',sum(os.path.getsize(f) for f in glob.glob(DIR+'*'))//1024,'KB')

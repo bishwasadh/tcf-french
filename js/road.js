@@ -107,7 +107,7 @@ function realCity(C, L, fresh) {
 }
 // The picture of your city. fresh = how many windows light up now.
 export function cityHtml({ fresh = 0, tall = false } = {}) {
-  const wide = innerWidth >= 700, W = wide ? 640 : innerWidth, H = tall ? Math.round(Math.min(230, W * .5)) : 150, L = lights(), base = H - 18, R = C.v2.city, label = `role="img" aria-label="${L.on} of ${L.all} windows lit, one for each word"`;
+  const wide = innerWidth >= 700, W = wide ? 640 : innerWidth, H = tall ? Math.round(Math.min(230, W * .5)) : 150, L = lights(), base = H - 18, R = C.v2.city, label = `role="img" aria-label="Your city: ${L.on} of ${L.all} words learned, every word lights windows"`;
   if (R) return `<div class="citybox real" ${label}><svg viewBox="0 0 ${R.w} ${R.h}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${realCity(R, L, Math.min(fresh, L.on))}</svg></div>`;
   return `<div class="citybox" style="height:${H}px" ${label}><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="var(--a-sky)" d="M0 0h${W}v${H}H0z"/><circle cx="${W * .8}" cy="${H * .24}" r="${H * .13}" fill="var(--a-sun)"/><path fill="var(--a-far)" d="M0 ${base}v-${H * .3}c${W * .2}-30 ${W * .34}-16 ${W * .5}-6s${W * .3}-16 ${W * .5}-8v${H * .4}z"/>${city(W, base, H * .66, L.all, L.on, Math.min(fresh, L.on))}<path fill="var(--bg)" d="M0 ${base + 2}q${W * .25}-9 ${W * .5}-2t${W * .5}-3V${H}H0z"/></svg></div>`;
 }

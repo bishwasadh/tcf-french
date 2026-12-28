@@ -768,7 +768,7 @@ function screenProgress() {
     <p class="center small"><a href="#/placement">Retake placement test</a></p>`;
   // The words you learned last, as a wall of pictures. Tap one to hear it.
   const seen = new Map(); for (const l of zeroLessons()) if (state.zero[l.id]) for (const it of l.kind === 'letter' ? l.phrases || [] : l.items) if (it.fr.length < 24) seen.set(it.fr, it); const wall = [...seen.values()].slice(-18).reverse(), L = lights();
-  render('Progress', `${cityHtml({ tall: true })}<p class="won"><span class="lit"><i></i>${L.on} of ${L.all} windows lit. Every word you learn lights one.</span></p>
+  render('Progress', `${cityHtml({ tall: true })}<p class="won"><span class="lit"><i></i>${L.on} of ${L.all} words. Every new word lights up your city.</span></p>
     <section class="lead"><h2>${run ? `${run} day${run > 1 ? 's' : ''} in a row` : 'Your week'}</h2>
       <div class="week">${week.map(d => { const on = dayCounts(d), some = inDay(d) > 0; return `<div class="${on ? 'on' : some ? 'some' : ''}"><i>${on ? '✓' : some ? '•' : ''}</i><span>${new Date(d + 'T12:00').toLocaleDateString('en-CA', { weekday: 'short' })}</span><span class="vh">${on ? 'done' : some ? 'started' : 'no practice'}</span></div>`; }).join('')}</div>
       <p class="small muted">${stage() === 0 ? `A day gets a check when you finish ${DAY} stops.` : 'A day gets a check when you finish 2 things from your plan.'} A missed day takes nothing away.</p></section>
