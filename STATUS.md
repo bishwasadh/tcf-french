@@ -2,7 +2,7 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.999.0 (2026-12-28): hear your own words with the phone locked
+## v5.135.0 (2026-12-28): hear your own words with the phone locked
 - **"Listen without looking" has two lists of your own**: the word cards that wait for a review (up to 16), and the words you got wrong. They play like the other lessons, with the phone locked. Hearing them changes no card, because a review needs an answer; answering is faster afterwards. The two lines are there only when something waits.
 - The meaning of a word is found in every list of the English voice now, so a word from any part of the app can be heard this way.
 
