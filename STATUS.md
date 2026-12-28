@@ -2,9 +2,12 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.149.0 (2026-12-28): Grammar for the ears
+## v5.150.0 (2026-12-28): Grammar for the ears
 - **The example sentences of all 96 grammar lessons are lessons for the ears** (group "Grammar in sentences"): five sentences with one rule, first with their meaning, later only the English and time to say them. The day plan offers one after its grammar lesson is done. With this there are about 400 lessons in "Listen without looking".
 - After a change of the English of a grammar example, run `tools/voices/english.py`.
+
+## v5.149.0 (2026-12-28): the short timed test keeps your answers
+- **Repaired: when the 15 minutes ran out while the app was closed, everything you had answered was gone** and the start page came back. Now the result shows, with the questions that had no time as "none". The full mock test and the timed writing did this right already. Found because `practice.py` failed now and then on a slow computer; it tests both cases now.
 
 ## v5.148.0 (2026-12-28): First conversations with the phone locked
 - **The 16 "Scenes in Canada" are lessons for the ears, too** (group "First conversations"): the whole conversation, then sentence by sentence with the English, then the whole again. Two voices, the same as in the scene. The day plan offers one as soon as its beginner lesson is done.
