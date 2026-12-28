@@ -82,3 +82,25 @@ def mask(me):      # a black woollen mask, open only at the eyes
         r=p.inputs['Roughness'];y=N.new('ShaderNodeMath');y.operation='MAXIMUM';
         if r.links:L.new(r.links[0].from_socket,y.inputs[0])
         z=N.new('ShaderNodeMath');z.operation='MULTIPLY';z.inputs[1].default_value=.95;L.new(s.outputs[1],z.inputs[0]);L.new(z.outputs[0],y.inputs[1]);L.new(y.outputs[0],r)
+def eyes(me):      # living eyes: no painted window in them, a darker iris with a dark edge, wet, with the real lamps in them; and skin that is not all one colour
+    X,Y,SKIN=(.1893,.2831,.33) if any(i.filepath.split('/')[-1][:4] in('m022','m110') for i in head_images(me,'color')) else (.2632,.0672,.42)      # where the eye is painted; the two men with a cap have it somewhere else
+    for im in head_images(me,'color'):
+        if im.get('eyes'):continue
+        im['eyes']=1;a,U,V=full(im);e=np.hypot((U-X)/.0178,(V-Y)/.0178);box=np.flatnonzero((e<1.3).ravel());E=e.ravel()[box];c=a.reshape(-1,4)[box,:3];lum=c.mean(1);new=c.copy();k=np.minimum((E*16).astype(int),20)
+        for r in range(21):
+            i=np.flatnonzero(k==r)
+            if len(i):
+                m=np.median(c[i],0);l=m.mean();q=(lum[i]>l*1.55)|(lum[i]<l*.5) if r<15 else np.zeros(len(i),bool);new[i[q]]=m*np.random.default_rng(r).uniform(.85,1.15,q.sum())[:,None]
+        ramp=np.interp(E,[0,.40,.47,.62,.84,.95,1.04,1.2],[.01,.01,.58,.80,.62,.25,.70,.85]);new*=ramp[:,None];A=a.reshape(-1,4);far=np.flatnonzero((e.ravel()>=1.3)&(U.ravel()>X-.058)&(U.ravel()<X+.07)&(e.ravel()<6)&(np.abs(V.ravel()-Y)<.063));A[far,:3]*=np.interp(e.ravel()[far],[1.3,5,6],[.86,.86,1])[:,None];A[box,:3]=new;im.pixels.foreach_set(A.ravel());im.update()
+    for t,p in head_node(me,'BSDF_PRINCIPLED'):
+        if t.nodes.get('eyes'):continue
+        N,L=t.nodes,t.links;u=N.new('ShaderNodeTexCoord');u.name='eyes';d=N.new('ShaderNodeVectorMath');d.operation='DISTANCE';d.inputs[1].default_value=(X,Y,0);L.new(u.outputs['UV'],d.inputs[0]);m=N.new('ShaderNodeMapRange');m.inputs['From Min'].default_value=.060;m.inputs['From Max'].default_value=.066;m.inputs['To Max'].default_value=0;L.new(d.outputs['Value'],m.inputs[0]);m.inputs['To Min'].default_value=.22;L.new(m.outputs[0],p.inputs['Coat Weight']);f=N.new('ShaderNodeMapRange');f.inputs['From Max'].default_value=.22;f.inputs['To Min'].default_value=p.inputs['Specular IOR Level'].default_value;f.inputs['To Max'].default_value=.02;L.new(m.outputs[0],f.inputs[0]);L.new(f.outputs[0],p.inputs['Specular IOR Level']);p.inputs['Coat Roughness'].default_value=.03;p.inputs['Coat IOR'].default_value=1.45
+        x=N.new('ShaderNodeSeparateXYZ');L.new(u.outputs['UV'],x.inputs[0]);g=N.new('ShaderNodeMath');g.operation='GREATER_THAN';g.inputs[1].default_value=SKIN;L.new(x.outputs[1],g.inputs[0])      # only the skin
+        src=p.inputs['Base Color'].links[0].from_socket;last=src
+        for scale,amount,col in((55,.11,(1.10,.88,.86,1)),(190,.10,(.86,.78,.74,1))):
+            n=N.new('ShaderNodeTexNoise');n.inputs['Scale'].default_value=scale;n.inputs['Detail'].default_value=4;L.new(u.outputs['Object'],n.inputs['Vector']);r=N.new('ShaderNodeMapRange');r.inputs['From Min'].default_value=.42;r.inputs['From Max'].default_value=.68;r.inputs['To Max'].default_value=amount*4;L.new(n.outputs['Fac'],r.inputs[0]);w=N.new('ShaderNodeMath');w.operation='MULTIPLY';L.new(r.outputs[0],w.inputs[0]);L.new(g.outputs[0],w.inputs[1])
+            y=N.new('ShaderNodeMix');y.data_type='RGBA';y.blend_type='MULTIPLY';y.inputs[7].default_value=col;L.new(w.outputs[0],y.inputs[0]);L.new(last,y.inputs[6]);last=y.outputs[2]
+        L.new(last,p.inputs['Base Color'])
+        n=N.new('ShaderNodeTexNoise');n.inputs['Scale'].default_value=420;n.inputs['Detail'].default_value=3;L.new(u.outputs['Object'],n.inputs['Vector']);b=N.new('ShaderNodeBump');b.inputs['Distance'].default_value=.0005;w=N.new('ShaderNodeMath');w.operation='MULTIPLY';w.inputs[1].default_value=.55;L.new(g.outputs[0],w.inputs[0]);L.new(w.outputs[0],b.inputs['Strength']);L.new(n.outputs['Fac'],b.inputs['Height'])
+        if p.inputs['Normal'].links:L.new(p.inputs['Normal'].links[0].from_socket,b.inputs['Normal'])
+        L.new(b.outputs[0],p.inputs['Normal'])

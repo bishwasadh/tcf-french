@@ -38,6 +38,7 @@ def one(name,out):
     c=cam((0,-2.30,1.56),(0,0,1.49),q.get('lens',112),2.8 if 'lens' not in q else 8,(0,-.12,1.5)) if q['side']=='front' else cam((0,-2.30,1.52),(0,0,1.40),66,2.6,(0,-.12,1.5));bpy.context.view_layer.update()
     if q['side']=='front':      # everybody as high in the picture as everybody else
         h=arm.matrix_world@arm.pose.bones['Bip01 Head'].matrix.translation;c.location.z=h.z+LOOK+q.get('up',0);bpy.context.view_layer.update()
+    if 'lens' not in q:hair.eyes(me)      # not for the close-up of a throat: there the finer skin of the head ends in a line
     if q.get('head'):getattr(hair,q['head'])(me)      # bald, or with a mask
     else:hair.grow(arm,me,**HAIR.get(q['who'],{}))
     def shot(f,box=None):

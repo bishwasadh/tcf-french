@@ -2,6 +2,12 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.145.0 (2026-12-28): living eyes, and true photos for 20 more things
+- **All 83 people were drawn again.** Their eyes were pale and glassy, with a window painted into them; now they have a dark pupil, an iris with a dark edge, and are wet, with the light of the room in them. The skin has fine pores and is not all one colour. Made by `eyes` in `tools/pictures/hair.py`.
+- **True photos instead of computer-made things**: vacuum cleaner, radiator, soap, Eiffel tower, plaster, chain, pothole, glass of water, folder.
+- **Own photos for words that borrowed another picture**: handshake (promettre, négocier), form (remplir), spray bottle (nettoyer), toolbox (réparer), scale (peser), ticket machine (une borne).
+- Six more words have a picture: ceiling, hose, corridor, footprints, bucket, to feed. "La réussite" shows a medal (its trophy looked like a lamp). 439 photos now.
+
 ## v5.144.0 (2026-12-28): real pictures for 286 more words
 - **286 words that had no picture now show one** on the word card, the word panel and in lists: hair, castle, candle, rainbow, slice, lunch, "un itinérant", "quétaine" and many more. List: `SHOWN` in `js/art.js`. 15 new photos, 418 now, each with its photographer's name.
 - About 430 words still have none on purpose: small or abstract words ("but", "because", "however"), where a picture would mislead.
