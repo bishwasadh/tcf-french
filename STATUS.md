@@ -2,6 +2,10 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.123.0 (2026-12-28): one listening question repaired
+- In the question about the red mittens (`listening-9.json`) one voice was the child and then the mother. Now the father says that Léa can't find them. All 20 long questions and the 12 long recordings were read again: nothing else found. In all other listening questions no voice changes its person either (checked by script).
+- Measured: the app opens in about 0.6 seconds from the saved copy on a phone four times slower than this computer, the same as before the real pictures; the very first opening loads 2.4 MB.
+
 ## v5.122.0 (2026-12-28): one more talk where you ask
 - **"Ask and get answers" has 29 talks now.** New: "Vivre sans parler la langue" (r29, B1, *tu*): a friend lived in Berlin without speaking German, and you ask how. With it, all themes that people reported from the exam in December 2026 are covered. The device voice says it until own voices are recorded (10 lines). No French teacher has read it.
 - Two word pieces repaired: "la lessive" does not come from "laver" (line taken out), and "déjeuner" is lunch in France but breakfast in Québec.
