@@ -2,6 +2,10 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.999.0 (2026-12-28): hear your own words with the phone locked
+- **"Listen without looking" has two lists of your own**: the word cards that wait for a review (up to 16), and the words you got wrong. They play like the other lessons, with the phone locked. Hearing them changes no card, because a review needs an answer; answering is faster afterwards. The two lines are there only when something waits.
+- The meaning of a word is found in every list of the English voice now, so a word from any part of the app can be heard this way.
+
 ## v5.134.0 (2026-12-28): people with real hair, and pictures for the words of Québec
 - **The people look much more real**: up to 60,000 single hairs grow on each head, in the colour and direction of the painted ones (`tools/pictures/hair.py`), and an open mouth is not black inside any more (`hum.py`). All 80 people are drawn again.
 - **60 words of the two Québec lists have a picture**: 25 real photos, and a mop, chewing gum, a pothole, a vacuum cleaner and more made with Blender (`QC_WORDS` in `js/art.js`). "une gomme" shows chewing gum, not an eraser.
