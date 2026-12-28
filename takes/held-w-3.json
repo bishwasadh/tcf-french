@@ -1,0 +1,83 @@
+{
+"eu": [],
+"oi": [
+{
+"right": true,
+"margin": 3.99,
+"fit": -1.69,
+"near": "a",
+"sec": 1.14,
+"text": "Ouaaaaah...",
+"n": 40,
+"heard": "wa",
+"long": 1.14,
+"worth": 6.75,
+"file": "w_oi_40_9161802.wav"
+},
+{
+"right": true,
+"margin": 2.38,
+"fit": 0.0,
+"near": "a",
+"sec": 1.42,
+"text": "Ouaaaaah...",
+"n": 11,
+"heard": "wa",
+"long": 1.35,
+"worth": 5.98,
+"file": "w_oi_11_6309002.wav"
+},
+{
+"right": true,
+"margin": 3.54,
+"fit": -2.88,
+"near": "a",
+"sec": 1.26,
+"text": "Ouaaaaah...",
+"n": 51,
+"heard": "wa",
+"long": 1.16,
+"worth": 5.7,
+"file": "w_oi_51_76660.wav"
+},
+{
+"right": true,
+"margin": 2.04,
+"fit": 0.06,
+"near": "a",
+"sec": 2.24,
+"text": "Ouaaaaah...",
+"n": 10,
+"heard": "wa",
+"long": 2.15,
+"worth": 5.67,
+"file": "w_oi_10_6226471.wav"
+},
+{
+"right": true,
+"margin": 2.26,
+"fit": -1.29,
+"near": "a",
+"sec": 2.09,
+"text": "Ouaaaah, ouaaaah...",
+"n": 6,
+"heard": "wawa",
+"long": 1.73,
+"worth": 5.21,
+"file": "w_oi_6_5879825.wav"
+},
+{
+"right": true,
+"margin": 3.42,
+"fit": -4.11,
+"near": "a",
+"sec": 1.37,
+"text": "Ouaaaaaaah !",
+"n": 15,
+"heard": "wa",
+"long": 1.27,
+"worth": 4.96,
+"file": "w_oi_15_6678881.wav"
+}
+]
+}
