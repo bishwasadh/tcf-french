@@ -16,4 +16,4 @@ PLACES={
 }
 AT={}
 # What is behind a person on a word card ('' = everybody else)
-BEHIND={'':'cafe-montreal.jpg','nurse':'548d1da14d73e8c1','doctor':'548d1da14d73e8c1','ill':'548d1da14d73e8c1','cook':'041b3597d605f38a','seller':'2fb758af358ea115','boss':'403d2cc2cd693e90','teacher':'03cb58dfb0ecb4fd','student':'03cb58dfb0ecb4fd','studentm':'03cb58dfb0ecb4fd','worker':'9069a7','p1':'4f3ba5fd9898461a','p3':'270a75','p4':'be4295c12eca8f8d','p6':'27375dda6bb6b0eb','p8':'4ca716','sad':'270a75','angry':'4f3ba5fd9898461a','happy':'be4295c12eca8f8d'}
+BEHIND={'':'cafe-montreal.jpg','nurse':'548d1da14d73e8c1','doctor':'548d1da14d73e8c1','ill':'548d1da14d73e8c1','cook':'041b3597d605f38a','seller':'2fb758af358ea115','boss':'5f11abd0046f9775','teacher':'03cb58dfb0ecb4fd','student':'03cb58dfb0ecb4fd','studentm':'03cb58dfb0ecb4fd','worker':'403d2cc2cd693e90','p1':'4f3ba5fd9898461a','p3':'270a75','p4':'be4295c12eca8f8d','p6':'27375dda6bb6b0eb','p8':'4ca716','sad':'270a75','angry':'4f3ba5fd9898461a','happy':'be4295c12eca8f8d'}

@@ -4,7 +4,7 @@ _in=[((-.4,-2.3,2.5),(0,0,1.45),1.3,50,(1,.93,.86)),((1.5,.9,2.2),(.3,0,1.5),.7,
 _out=[((-.8,-2.4,3.0),(0,0,1.45),2.4,64,(1,.98,.96)),((1.6,1.0,2.6),(.3,0,1.5),1.2,34,(.88,.94,1)),((-1.6,1.0,2.6),(-.3,0,1.5),1.2,30,(.92,.96,1))]
 LIGHTS={'in':{'exposure':.38,'world':(.55,.46,.40),'ambient':.30,'lamps':_in},'out':{'exposure':.34,'world':(.62,.68,.76),'ambient':.55,'lamps':_out}}
 F,M,P='Adults/Female_Adult_','Adults/Male_Adult_','Professions/'
-WOMEN={'nina':F+'01','carole':F+'02','lea':F+'03','sophie':F+'04','anne':F+'05','samira':F+'06','claire':F+'07','julie':F+'08','eve':F+'12','lise':F+'13','barista':F+'14','diane':F+'15','clerk':F+'17','nadia':F+'16','driver':P+'Business_Female_01','tremblay':P+'Business_Female_02','owner':P+'Business_Female_03','agent':P+'Business_Female_04','cook':P+'Chef_Female_01','nurse':P+'Medical_Female_01','pharmacist':P+'Medical_Female_02'}
+WOMEN={'nina':F+'01','carole':F+'02','lea':F+'03','sophie':F+'04','anne':F+'05','samira':F+'06','claire':F+'07','julie':F+'08','eve':F+'12','lise':F+'13','barista':F+'14','diane':F+'15','clerk':F+'17','nadia':F+'11','driver':P+'Business_Female_01','tremblay':P+'Business_Female_02','owner':P+'Business_Female_03','agent':P+'Business_Female_04','cook':P+'Chef_Female_01','nurse':P+'Medical_Female_01','pharmacist':P+'Medical_Female_02'}
 MEN={'paul':M+'02','henri':M+'03','sam':M+'04','luc':M+'05','eric':M+'06','david':M+'07','marc':M+'08','moussa':M+'12','gilles':M+'13','roger':M+'14','tom':M+'16','karim':M+'17','boss':P+'Wood_Male_01','manager':P+'Business_Male_05','guy':P+'Business_Male_07','doctor':P+'Medical_Male_03'}
 OUTSIDE='julie sophie diane lea henri sam paul tom'.split()
 CAST={'you':{'who':M+'10','side':'left'},'you-out':{'who':M+'10','side':'left','light':'out'}}
@@ -20,3 +20,4 @@ WORDS={'nurse':(P+'Medical_Female_01',''),'cook':(P+'Chef_Female_01',''),'doctor
  'student':(F+'08',''),'studentm':(M+'04',''),'sad':(F+'03','sad'),'angry':(M+'05','angry'),'tired':(M+'02','tired'),'bored':(F+'01','bored'),'scared':(F+'07','scared'),'worried':(P+'Business_Female_03','worried'),'proud':(M+'13','proud'),
  'cry':(F+'08','cry'),'headache':(F+'02','pain'),'ill':(M+'16','ill'),'dunno':(M+'07','unsure'),'hello':(P+'Medical_Female_02','happy'),'laugh':(M+'17','laugh'),'think':(M+'03','think'),'hush':(F+'14','hush')}
 for k,(w,m) in WORDS.items():CAST['w-'+k]={'who':w,'side':'front','feel':m,'one':True}
+CAST['w-studentm']['up']=.045

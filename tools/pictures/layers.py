@@ -36,7 +36,7 @@ def one(name,out):
     for l in L['lamps']:light(*l)
     c=cam((0,-2.30,1.56),(0,0,1.49),112,2.8,(0,-.12,1.5)) if q['side']=='front' else cam((0,-2.30,1.52),(0,0,1.40),66,2.6,(0,-.12,1.5));bpy.context.view_layer.update()
     if q['side']=='front':      # everybody as high in the picture as everybody else
-        h=arm.matrix_world@arm.pose.bones['Bip01 Head'].matrix.translation;c.location.z=h.z+LOOK;bpy.context.view_layer.update()
+        h=arm.matrix_world@arm.pose.bones['Bip01 Head'].matrix.translation;c.location.z=h.z+LOOK+q.get('up',0);bpy.context.view_layer.update()
     def shot(f,box=None):
         r=s.render;r.use_border=r.use_crop_to_border=bool(box)
         if box:r.border_min_x,r.border_max_x,r.border_min_y,r.border_max_y=(box[0]+.3)/W,(box[2]+.3)/W,(H-box[3]+.3)/H,(H-box[1]+.3)/H
