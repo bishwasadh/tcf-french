@@ -4,7 +4,7 @@
 import { state, save, today, dayRec, bump, keepBest } from './store.js';
 import { C } from './content.js';
 import { speak, stop, quizClip } from './speech.js';
-import { $, esc, render, onLeave, shuffle, SKIP, onSkip } from './ui.js';
+import { $, esc, render, onLeave, shuffle, SKIP, onSkip, onBack, tally } from './ui.js';
 import { pronHtml, speedHtml } from './say.js';
 import { rowsHtml, wireRows } from './ladder.js';
 import { recordBox } from './recbox.js';
@@ -39,24 +39,25 @@ export function screenTheme(id, part) {
   const opt = { back: '#/theme', tab: 'practice' }; const old = state.zero[key(t.id)], W = all(t), en = Object.fromEntries(W);
   const S = GROUPS.flatMap(([g, title]) => [{ t: 'words', g, title }, ...shuffle(t[g]).slice(0, 2).map(w => ({ t: 'check', w, g }))]); S.push({ t: 'model' }, { t: 'talk' }, { t: 'used' });
   const of = S.filter(s => s.t === 'check').length;
-  let i = part === 'talk' ? S.findIndex(s => s.t === 'model') : 0, right = 0, skipped = 0, halt = stop, off = null, ask = t.ask[1], used = new Set();
+  let i = part === 'talk' ? S.findIndex(s => s.t === 'model') : 0, T = tally(), kept = false, halt = stop, off = null, ask = t.ask[1], used = new Set();
   onLeave(() => { hush(); halt(); stop(); off?.(); });
   const top = () => `<div class="zbar" role="progressbar" aria-label="Progress" aria-valuenow="${i + 1}" aria-valuemax="${S.length}"><i style="width:${Math.round((i + 1) / S.length * 100)}%"></i></div>`;
-  const next = () => { hush(); halt(); halt = stop; stop(); off?.(); off = null; i++; if (S[i]?.t === 'model') keepWords(); draw(); };
+  const go = by => { hush(); halt(); halt = stop; stop(); off?.(); off = null; i += by; if (by > 0 && S[i]?.t === 'model') keepWords(); draw(); }, next = () => go(1);
   // The words are safe as soon as all three groups were heard, also when the talk is left for another day.
-  const keepWords = () => { const z = state.zero[key(t.id)]; state.zero[key(t.id)] = { ...z, date: today(), ...keepBest(z, right, of, skipped) }; dayRec(); bump('theme'); save(); };
+  const keepWords = () => { const z = state.zero[key(t.id)], { right, skipped } = T.sum(); state.zero[key(t.id)] = { ...z, date: today(), ...keepBest(z, right, of, skipped) }; dayRec(); if (!kept) bump('theme'); kept = true; save(); };
 
   const drawWords = s => {
     render(t.title, `${top()}${i ? '' : `<div class="wpic low">${stopPicture({ kind: 'theme', id: t.id }, { foot: true })}</div>`}<h2 class="zq">${s.title}</h2>${rowsHtml(t[s.g])}<button class="wide startbtn" id="nx">Next</button>`, opt);
     halt = wireRows(t[s.g]); $('#nx').onclick = next;
   };
-  const drawCheck = ({ w: [fr, mean], g, again }) => {
+  const drawCheck = s => {
+    const { w: [fr, mean], g, again } = s;
     const ear = quizClip(fr), ch = shuffle([mean, ...shuffle(t[g].filter(x => x[0] !== fr)).slice(0, 2).map(x => x[1])]);
     render(t.title, `${top()}<h2 class="zq">${ear ? 'Listen. What does it mean?' : 'What does this mean?'}</h2>${ear ? '' : `<div class="zword" lang="fr">${esc(fr)}</div>`}<div class="row hearrow"><button class="primary" id="hear">🔊 Listen</button></div>${speedHtml()}
-      <div class="choices">${ch.map((x, k) => `<button class="choice" data-c="${k}">${esc(x)}</button>`).join('')}</div>${SKIP}`, opt); onSkip(() => { skipped++; next(); });
+      <div class="choices">${ch.map((x, k) => `<button class="choice" data-c="${k}">${esc(x)}</button>`).join('')}</div>${SKIP}`, opt); onSkip(() => { if (!again) T.pass(s); next(); });
     $('#hear').onclick = () => say(fr); say(fr);
     view().querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
-      const ok = ch[+b.dataset.c] === mean; if (ok && !again) right++; if (!ok && !again) S.splice(i + 2, 0, { t: 'check', w: [fr, mean], g, again: true });      // comes back once
+      const ok = ch[+b.dataset.c] === mean; if (!again && T.first(s, ok) && !ok) S.splice(i + 2, 0, { t: 'check', w: [fr, mean], g, again: true });      // comes back once
       view().querySelectorAll('[data-c]').forEach((x, k) => { x.disabled = true; if (ch[k] === mean) x.classList.add('right'); else if (x === b) x.classList.add('wrong'); });
       const el = document.createElement('div'); el.className = 'fbar ' + (ok ? 'good' : 'badf'); el.setAttribute('role', 'status');
       el.innerHTML = `<div class="in"><div class="msg">${ok ? 'Correct' : 'Not quite'}</div><div class="small fbit">${(x => (x ? `<span class="thumb">${x}</span>` : ''))(wordThumb({ fr, en: mean }))}<div><b lang="fr">${esc(fr)}</b> = ${esc(mean)}${pronHtml(fr)}</div></div><div class="row"><button class="primary" id="next">${ok ? 'Next' : 'Got it, next'}</button></div></div>`;
@@ -96,6 +97,6 @@ export function screenTheme(id, part) {
       <button class="primary wide startbtn" id="talk">Go to the talk</button><button class="wide" id="words" style="margin-top:9px">The words again</button>`, opt);
     $('#talk').onclick = () => { i = S.findIndex(s => s.t === 'model'); draw(); }; $('#words').onclick = () => { i = 0; draw(); };
   };
-  const draw = () => { const s = S[i]; if (!s) return finish(); ({ words: drawWords, check: drawCheck, model: drawModel, talk: drawTalk, used: drawUsed })[s.t](s); };
+  const draw = () => { const s = S[i]; if (!s) return finish(); ({ words: drawWords, check: drawCheck, model: drawModel, talk: drawTalk, used: drawUsed })[s.t](s); onBack(i ? () => go(-1) : null); };
   if (old && part !== 'talk' && part !== 'words') drawBack(); else draw();
 }

@@ -2,11 +2,13 @@
 //   tip in English → meet 3-4 words (listen, meaning, sound) → quick check → … → mixed quiz → optional "try saying it".
 // Nothing asks the learner to speak before the word is understood, and speaking can always be skipped.
 // Words from finished lessons become word cards (see content.js: w.zl = lesson id).
+import { loopBtn } from './loop.js';
 import { state, save, today, dayRec, bump, keepBest } from './store.js';
 import { C } from './content.js';
 import { speak, stop, voiceStatus, VOICE_HELP, hasClip, norm, speakSound, speakQuiz, quizClip, SLOW } from './speech.js';
 import { $, esc, render, onLeave, shuffle, SKIP } from './ui.js';
 import { recording, playRecording, sayText } from './tap.js';
+import { piecesHtml } from './pieces.js';
 import { pronHtml, noseHint, neHtml, quebecHtml, wordByWord, wireWords, speakPanel, speedHtml, barSpeed, typedFit, soundsClose } from './say.js';
 import { zeroLessons } from './path.js';
 import { markMissed } from './learn.js';
@@ -132,8 +134,8 @@ export function screenZeroLesson(id) {
     const letter = abc(it), rec = letter ? null : recording(it.fr);
     render(l.title, `${top()}<section class="learncard">${wpic(it)}${!i && S[1]?.t === 'tip' ? '<p class="small muted">First, just listen</p>' : ''}${it.use ? '<p class="small muted usetoday">You can use this one today</p>' : ''}
         <div class="${letter ? 'zletter' : 'zword'}" lang="fr">${esc(it.fr)}${letter && it.fr === it.fr.toUpperCase() ? ` <span>${esc(it.fr.toLowerCase())}</span>` : ''}</div>
-        ${letter ? `${pronHtml(it.fr, it.en)}${noseHint([[it.fr, it.en]])}<p>${esc(it.note)}</p>` : `<div class="zen">${esc(it.en)}${neHtml(it.fr)}</div>${pronHtml(it.fr, it.pron)}${noseHint([[it.fr, it.pron]])}${quebecHtml(it.fr, it.pron)}${it.note ? `<p class="muted">${esc(it.note)}</p>` : ''}`}
-        <div class="row hearrow">${canHear(it) ? '<button class="primary" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button>' : ''}${rec && tts() ? '<button id="real">👤 Real person</button>' : ''}</div>
+        ${letter ? `${pronHtml(it.fr, it.en)}${noseHint([[it.fr, it.en]])}<p>${esc(it.note)}</p>` : `<div class="zen">${esc(it.en)}${neHtml(it.fr)}</div>${pronHtml(it.fr, it.pron)}${noseHint([[it.fr, it.pron]])}${quebecHtml(it.fr, it.pron)}${it.note ? `<p class="muted">${esc(it.note)}</p>` : ''}${piecesHtml(it.fr)}`}
+        <div class="row hearrow">${canHear(it) ? '<button class="primary" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button>' + loopBtn() : ''}${rec && tts() ? '<button id="real">👤 Real person</button>' : ''}</div>
         ${it.ex ? `<button class="exword" id="ex">🔊 <span><span class="small muted sub">Now hear it inside a whole word</span><b lang="fr">${esc(it.ex[0]).split(it.fr).join(`<mark>${esc(it.fr)}</mark>`)}</b> = ${esc(it.ex[1])}${pronHtml(it.ex[0])}${it.ex[2] ? `<span class="small muted sub">${esc(it.ex[2])}</span>` : ''}</span></button>` : ''}
         ${speedHtml()}${showWords ? wordByWord(it.fr) : ''}</section>
       <div class="navrow"><button id="pv" ${i ? '' : 'disabled'} aria-label="Previous">‹</button><button class="primary grow" id="nx">Next</button></div>`, opt);
@@ -155,7 +157,7 @@ export function screenZeroLesson(id) {
     const scene = q.ctx ? '' : askScene(q.hear ? sayBubble() : q.show ? `<div class="${letter ? 'zletter' : 'zword'}" lang="fr">${esc(q.show)}</div>` : own ? `<h2 class="zq">${esc(q.q)}</h2>` : `<div class="zword">${esc(cut.about)}</div>`, { voice: !!q.hear, key: (it?.fr || '') + q.q, mood: done ? (ok ? 'joy' : 'sad') : '' });
     const hear = q.hear && q.ctx ? voiceMsg() + speedHtml() : q.hear && !done ? speedHtml() : '';
     let body;
-    if (q.type === 'type') body = `<input type="text" id="ty" lang="fr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Type what you hear" value="${esc(done ? picked : '')}" ${done ? 'disabled' : ''}><div class="accents">${[...'éèêàçôîùœ'].map(c => `<button data-ac="${c}" ${done ? 'disabled' : ''}>${c}</button>`).join('')}</div>${done ? '' : '<div class="navrow"><button id="pv" aria-label="Back to the step before">‹</button><button id="dk">I don\'t know</button><button class="primary grow" id="ck">Check</button></div>' + SKIP}`;
+    if (q.type === 'type') body = `<input type="text" id="ty" enterkeyhint="go" lang="fr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Type what you hear" value="${esc(done ? picked : '')}" ${done ? 'disabled' : ''}><div class="accents">${[...'éèêàçôîùœ'].map(c => `<button data-ac="${c}" ${done ? 'disabled' : ''}>${c}</button>`).join('')}</div>${done ? '' : '<div class="navrow"><button id="pv" aria-label="Back to the step before">‹</button><button id="dk">I don\'t know</button><button class="primary grow" id="ck">Check</button></div>' + SKIP}`;
     else if (q.type === 'tiles') body = `<div class="answerline" id="al" lang="fr">${done ? esc(picked) : ''}</div><div class="tiles" lang="fr">${done ? '' : q.ch.map((w, k) => `<button data-t="${k}">${esc(w)}</button>`).join('')}</div>${done ? '' : '<div class="navrow"><button id="pv" aria-label="Back to the step before">‹</button><button id="cl">Clear</button><button class="primary grow" id="ck" disabled>Check</button></div>' + SKIP}${speedHtml()}`;
     else body = `<div class="choices">${q.ch.map((c, k) => `<button class="choice ${done ? (c === q.right ? 'right' : c === picked ? 'wrong' : '') : ''}" data-i="${k}" ${q.fr ? 'lang="fr"' : ''} ${done ? 'disabled' : ''}>${esc(c)}</button>`).join('')}</div>${done ? '' : PASS()}`;
     render(l.title, `${top()}${q.ctx ? aboveQ(l, q) : scene}${!q.ctx && own ? '' : `<h2 class="zq" data-q="${esc(q.q)}">${esc(q.ctx ? q.q : task)}</h2>`}${hear}${body}`, opt);
@@ -178,7 +180,7 @@ export function screenZeroLesson(id) {
     const it = items[ti];
     render(l.title, `${top()}<h2 class="zq">Now try saying it, if you want to</h2><p class="muted">You know this one already. Listen once, then say it. Nobody is marking you.</p>
       <section class="learncard">${wpic(it, 'low')}<div class="zword" lang="fr">${esc(it.fr)}</div><div class="zen">${esc(it.en)}${neHtml(it.fr)}</div>${pronHtml(it.fr, it.pron)}
-        <div class="row hearrow"><button class="primary" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button></div>${speedHtml()}<div id="sp"></div></section>
+        <div class="row hearrow"><button class="primary" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button>${loopBtn()}</div>${speedHtml()}<div id="sp"></div></section>
       <div class="navrow"><button id="pv" aria-label="Back to the step before">‹</button><button id="sk">Skip speaking</button><button class="primary grow" id="nx">${ti + 1 < items.length ? 'Next word' : 'Finish'}</button></div>`, opt);
     wireHear(it); if (off) off(); off = speakPanel($('#sp'), it);
     $('#sk').onclick = finish; $('#pv').onclick = () => { if (!ti) return goBack(); stop(); ti--; drawTry(items); }; $('#nx').onclick = () => { stop(); if (++ti < items.length) drawTry(items); else finish(); };

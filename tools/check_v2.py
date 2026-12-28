@@ -76,7 +76,7 @@ if d:
     if any(len(a) != 5 for a in A): problems.append('answers: five lines each')
 d = load('long.json')
 if d:
-    count('long texts', d['texts'], 24); ids(d['texts'], 'long')
+    count('long texts', d['texts'], 28); ids(d['texts'], 'long')
     for x in d['texts']:
         whole = '\n'.join(x['fr'])
         if len(x['fr']) != len(x['en']) or len(x['words']) != 6 or len(x['q']) != 3: problems.append(f'long {x["id"]}: paragraphs, words or questions are missing')
@@ -109,6 +109,9 @@ if d:
     I = [x for g in d['groups'] for x in g['items']]; count('typical mistakes', I, 30); ids(I, 'repair')
     for x in I:
         if ['w' in s for s in x['s']] != [True, True, True, False, True, True] or not all(x.get(k) for k in ('title', 'wrong', 'right', 'en', 'why')) or any(s.get('w') == s.get('r', 0) for s in x['s']): problems.append(f'repair {x["id"]}: a sentence is not complete')
+d = load('change.json')
+if d:
+    count('sentences to change', d['items'], 33); ids(d['items'], 'change')
 d = load('join.json')
 if d:
     I = [x for p in d['parts'] for x in p['items']]; count('better sentences', I, 30); ids(I, 'join')
@@ -129,7 +132,7 @@ if d:
         if not x['tip'] or not 4 <= len(x['words']) <= 6 or x['ex']['ev'] not in x['ex']['text'] or len(x['ex']['ch']) != 3 or len(x['find']) != 2 or len(x['clock']) != 3: problems.append(f'readsteps {x["id"]}: a part of the lesson is missing')
 d = load('opinion.json')
 if d:
-    count('give your opinion', d['topics'], 24); ids(d['topics'], 'opinion')
+    count('give your opinion', d['topics'], 30); ids(d['topics'], 'opinion')
     for x in d['topics']:
         if len(x['q']) != 2 or len(x['words']) != 4 or not x['about'] or [s['k'] for s in x['sides']] != ['yes', 'no']: problems.append(f'opinion {x["id"]}: question, words or sides are missing')
         for s in x['sides']:
@@ -137,14 +140,14 @@ if d:
     if len(d['more']) != 5 or len(d['help']) != 8: problems.append('opinion: questions for every topic, or the sentences that help')
 d = load('recordings.json')
 if d:
-    count('long recordings', d['items'], 20); ids(d['items'], 'recordings')
+    count('long recordings', d['items'], 32); ids(d['items'], 'recordings')
     for x in d['items']:
         if len(x['lines']) != len(x['en']) or len(x['words']) != 6 or len(x['q']) != 3: problems.append(f'recordings {x["id"]}: lines, words or questions are missing')
         for q in x['q']:
             if not q['ev'] or not all(0 <= e < len(x['lines']) for e in q['ev']) or len(set(q['ch'])) != 4 or not (len(q['ch']) == len(q['en']) == len(q['why']) == 4) or not 0 <= q['a'] < 4: problems.append(f'recordings {q["id"]}: proof, answers or reasons are wrong')
 d = load('core-words.json')
 if d:
-    count('words for NCLC 5', d['words'], 960); ids(d['words'], 'core')
+    count('words for NCLC 5', d['words'], 1120); ids(d['words'], 'core')
     for x in d['words']:
         if x['gap'] not in x['ex'] or x['pack'] not in {p['id'] for p in d['packs']}: problems.append(f'core {x["id"]}: the word is not in its example')
 d = load('ask.json')

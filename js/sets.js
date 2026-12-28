@@ -7,6 +7,7 @@ import { C } from './content.js';
 import { speak, stop } from './speech.js';
 import { $, esc, render, onLeave, shuffle, SKIP, onSkip, onBack, tally } from './ui.js';
 import { pronHtml, noseHint, neHtml, speedHtml, barSpeed } from './say.js';
+import { piecesHtml, bitsHtml } from './pieces.js';
 import { wireRows } from './ladder.js';
 import { wordThumb } from './art.js';
 import { art, mark, fin, pic } from './social.js';
@@ -15,7 +16,7 @@ import { ding, hush } from './ding.js';
 let learn = () => { };                                   // app.js: makes word cards of the words of a set
 export const initSets = o => { learn = o.learn; };
 export const SIZE = 8;
-const FACE = { co01: ['talk', 'leaf'], co02: ['clock', 'sun'], co03: ['steth', 'teal'], co04: ['heart', 'pink'], co05: ['family', 'sun'], co06: ['armchair', 'blue'], co07: ['soup', 'red'], co08: ['dress', 'sun'], co09: ['forest', 'sand'], co10: ['cow', 'leaf'], co11: ['city', 'sun'], co12: ['plane', 'blue'], co13: ['worker', 'blue'], co14: ['money', 'sand'], co15: ['school', 'sun'], co16: ['laptop', 'pink'], co17: ['guitar', 'teal'], co18: ['vote', 'leaf'], co19: ['planet', 'sand'], co20: ['bubble', 'blue'], co21: ['hand', 'teal'], co22: ['target', 'leaf'], co23: ['look', 'sun'], co24: ['ruler', 'blue'], co25: ['cone', 'sand'], co26: ['news', 'sand'], co27: ['women', 'teal'], co28: ['look', 'pink'], co29: ['list', 'blue'], co30: ['news', 'leaf'], verbs: ['talk', 'teal'], basics: ['wave', 'sun'], daily: ['bags', 'teal'], work: ['worker', 'teal'], housing: ['key', 'teal'], health: ['pharm', 'leaf'], travel: ['bus', 'teal'] };
+const FACE = { co01: ['talk', 'leaf'], co02: ['clock', 'sun'], co03: ['steth', 'teal'], co04: ['heart', 'pink'], co05: ['family', 'sun'], co06: ['armchair', 'blue'], co07: ['soup', 'red'], co08: ['dress', 'sun'], co09: ['forest', 'sand'], co10: ['cow', 'leaf'], co11: ['city', 'sun'], co12: ['plane', 'blue'], co13: ['worker', 'blue'], co14: ['money', 'sand'], co15: ['school', 'sun'], co16: ['laptop', 'pink'], co17: ['guitar', 'teal'], co18: ['vote', 'leaf'], co19: ['planet', 'sand'], co20: ['bubble', 'blue'], co21: ['hand', 'teal'], co22: ['target', 'leaf'], co23: ['look', 'sun'], co24: ['ruler', 'blue'], co25: ['cone', 'sand'], co26: ['news', 'sand'], co27: ['women', 'teal'], co28: ['look', 'pink'], co29: ['list', 'blue'], co30: ['news', 'leaf'], co31: ['armchair', 'sand'], co32: ['city', 'teal'], co33: ['hand', 'pink'], co34: ['ruler', 'sun'], co35: ['bubble', 'leaf'], verbs: ['talk', 'teal'], basics: ['wave', 'sun'], daily: ['bags', 'teal'], work: ['worker', 'teal'], housing: ['key', 'teal'], health: ['pharm', 'leaf'], travel: ['bus', 'teal'] };
 const face = id => FACE[id] || ['exam', 'teal'];
 export { face as listFace };
 export const coreLists = () => C.v2['core-words']?.packs || [];
@@ -89,7 +90,7 @@ export function screenSets(id, num) {
   const meet = h => {
     const H = halves[h], rows = H.map(w => [head(w), w.en]);
     render(title, `${top()}<section class="lead"><h2>${h ? 'Four more' : `${H.length === 4 ? 'Four' : H.length} new words`}</h2><p>Tap a word to hear it. Say it out loud.</p>${noseHint(H.map(w => [head(w), w.pron]))}</section><div class="cbar"><button class="primary" id="play"></button></div>${speedHtml()}
-      <div class="crows grows meet">${H.map((w, k) => { const t = wordThumb(w); return `<div class="mword ${t ? '' : 'noart'}"><button class="crow one" data-r="${k}">${t ? pic(t) : ''}<span><b lang="fr">${esc(head(w))}</b>${pronHtml(head(w), w.pron)}<span class="mean">${esc(w.en)}${neHtml(w.fr)}</span></span></button>${w.ex ? `<p class="mex"><button class="ghost" data-ex="${k}" aria-label="Hear the sentence">🔊</button><span><span class="tapfr" lang="fr">${esc(w.ex)}</span><span class="small muted">${esc(w.exEn)}</span></span></p>` : ''}${w.note ? `<p class="small muted mnote">${esc(w.note)}</p>` : ''}</div>`; }).join('')}</div>
+      <div class="crows grows meet">${H.map((w, k) => { const t = wordThumb(w); return `<div class="mword ${t ? '' : 'noart'}"><button class="crow one" data-r="${k}">${t ? pic(t) : ''}<span><b lang="fr">${esc(head(w))}</b>${pronHtml(head(w), w.pron)}<span class="mean">${esc(w.en)}${neHtml(w.fr)}</span></span></button>${w.ex ? `<p class="mex"><button class="ghost" data-ex="${k}" aria-label="Hear the sentence">🔊</button><span><span class="tapfr" lang="fr">${esc(w.ex)}</span><span class="small muted">${esc(w.exEn)}</span></span></p>` : ''}${w.note ? `<p class="small muted mnote">${esc(w.note)}</p>` : ''}${piecesHtml(w.fr)}</div>`; }).join('')}</div>
       <div class="navrow"><button class="primary grow" id="nx">Try them</button></div>`, opt);
     halt = wireRows(rows); document.querySelectorAll('#view [data-ex]').forEach(b => b.onclick = () => { halt(); speak(H[+b.dataset.ex].ex, { rate: .85 }); });
     $('#nx').onclick = next;
@@ -99,7 +100,7 @@ export function screenSets(id, num) {
     const { w, kind, again } = s, gap = kind === 'gap', key = gap ? asGap : x => first(x.en), like = P => (gap ? P.filter(x => x.pos === w.pos) : P), O = shuffle([w, ...others(w, like(L), [like(all), like(C.words.filter(x => x.gap || !w.gap)), all], key)]); let pick = null;
     const show = () => {
       const done = pick !== null, g = gap ? w.ex.indexOf(gapOf(w)) : 0, listen = `<div class="row"><button class="ghost" id="hear" ${gap && !done ? 'hidden' : ''}>🔊 Listen</button></div>`; at = i + (done ? 1 : 0);
-      render(title, `${top()}${again ? '<p class="small muted">Once more</p>' : ''}${gap ? `<p class="small muted">Which word is missing?</p><h2 class="zq gapq" lang="fr">${esc(w.ex.slice(0, g))}<span class="blank ${done ? 'full' : ''}">${done ? esc(gapOf(w)) : '&nbsp;'}</span>${esc(w.ex.slice(g + gapOf(w).length))}</h2><p class="muted">${esc(w.exEn)}</p>` : `<p class="small muted">What does it mean?</p><h2 class="zq" lang="fr">${esc(head(w))}</h2>`}
+      render(title, `${top()}${again ? '<p class="small muted">Once more</p>' : ''}${gap ? `<p class="small muted">Which word is missing?</p><h2 class="zq gapq" lang="fr">${esc(w.ex.slice(0, g))}<span class="blank ${done ? 'full' : ''}">${done ? esc(gapOf(w)) : '&nbsp;'}</span>${esc(w.ex.slice(g + gapOf(w).length))}</h2><p class="muted">${esc(w.exEn)}</p>` : bitsHtml(w.fr) ? `<div class="guess">${bitsHtml(w.fr)}<h2>So what is <span lang="fr">${esc(head(w))}</span>?</h2></div>` : `<p class="small muted">What does it mean?</p><h2 class="zq" lang="fr">${esc(head(w))}</h2>`}
         ${gap ? '' : listen + speedHtml()}
         <div class="choices">${O.map((x, k) => `<button class="choice ${done ? (x === w ? 'right' : x === pick ? 'wrong' : '') : ''}" data-i="${k}" ${gap ? 'lang="fr"' : ''} ${done ? 'disabled' : ''}><span>${esc(key(x))}</span></button>`).join('')}</div>${gap ? listen : ''}${done ? '' : SKIP}`, opt);
       const say = () => speak(gap ? w.ex : head(w), { rate: .85 }); $('#hear').onclick = say; if (done) return;

@@ -1,4 +1,5 @@
 import { todaysLesson, screenGrammar, screenLesson } from './grammar.js';
+import { loopBtn } from './loop.js';
 import { hoursCard, startClock } from './hours.js';
 import { state, save, today, addDays, daysBetween, dayRec, bump, onSave, exportBackup, importBackup, put, keepText, onFull, storageFull,
   sync, initSync, onSync, signIn, signOutUser, resetPassword, syncNow, takeNew, setCalm, dropWord } from './store.js';
@@ -6,7 +7,7 @@ import { C, loadContent, TAGS } from './content.js';
 import { speak, stop, playLines, hasVoice, voiceStatus, VOICE_HELP, setMainAccent, setPace, setTeacher, hasTeachers, hasExamVoices } from './speech.js';
 import { nclc, nclcLabel, TARGET, MAX, estimateFromLevels } from './scoring.js';
 import { fsrs, generatorParameters, createEmptyCard, Rating } from '../vendor/ts-fsrs.js';
-import { $, esc, onLeave, runCleanup, toast, copy, render, fmtTime, niceDay, wc, fr, block, accentBar, SKIP, onSkip } from './ui.js';
+import { $, esc, onLeave, runCleanup, toast, copy, render, fmtTime, niceDay, wc, fr, block, accentBar, SKIP, onSkip, onBack } from './ui.js';
 import { initTap, playWord, wordExtras, wireExtras, recordingCredit, myWordList } from './tap.js';
 import * as V2 from './v2.js';
 import * as DR from './drills.js';
@@ -48,12 +49,14 @@ import { screenOpinion, opinions, opinionsDone, nextOpinion, opinionToday } from
 import { screenVerbs, verbs, verbsStarted, nextVerb, verbToday, verbTitle } from './verbs.js';
 import { screenTyping, initTyping, typingDone, LESSONS as TYPING } from './typing.js';
 import { initSearch, screenSearch, screenDictionary, screenWord } from './search.js';
+import { piecesHtml } from './pieces.js';
 import { pronHtml, noseHint, neHtml, speedHtml, showPace, speakPanel, wordByWord, wireWords } from './say.js';
 import { initIcons } from './icons.js';
 import { hearSettings } from './feedback.js';
 import { screenHome, screenUnit, countWords, stopsOn, cityHtml, lights, DAY, finishHtml } from './road.js';
 import { ding } from './ding.js';
 import { turnPage, streakUp, swapLook, rise } from './motion.js';
+import { canBuzz, setBuzz } from './touch.js';
 import { picture, deckPicture, stopPicture, wordCard, wordArt, topicThumb, object, TINT } from './art.js';
 import { byKind, kindHtml, kindSentences, checksOf, fitOf } from './topickinds.js';
 import { initCopies, offerCopy, copiesBox } from './copies.js';
@@ -64,7 +67,7 @@ import { airHtml, airLine, airOn } from './onair.js';
 import { paperHtml } from './papers.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, TIPS, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.106.0';
+const VERSION = '5.119.0';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -106,6 +109,7 @@ function planFor(day = today()) {
   const talkNow = lvl => { const t = !talkToday() && nextTalk(lvl); if (t || talkToday()) add('talk', '💬', t ? 'Ask and get answers: ' + t.title : 'Ask and get answers', 8, t ? '#/talk/' + t.id : '#/talk', null, '', talkToday()); };      // speaking task 2, one talk a day (talks.js)
   const verbNow = () => { const n = !verbToday() && nextVerb(); if (verbs().length && (n || verbToday())) add('verb', '📐', n ? `Verb: ${verbTitle(n)}` : 'Verbs', 4, n ? `#/verb/${n.v.id}/${n.t}` : '#/verbs', null, '', verbToday()); };      // one verb in one time a day (verbs.js)
   const repairNow = () => { const n = !repairToday() && nextRepair(); if (repairs().length) add('repair', '✏️', n ? `Typical mistake: ${n.title}` : 'Typical mistakes', 5, n ? `#/repair/${n.id}` : repairToday() ? '#/repair' : '#/repair/mix', null, '', repairToday()); };      // one typical mistake a day, the ones from your own texts first, then mixed rounds (repair.js)
+  const changeNow = () => { if (C.v2.change && dow % 3 === 1) add('change', '🔄', 'Change the sentence', 4, '#/drill/change', null, '', false); };      // Monday, Thursday: one sentence said in other ways, out loud (drills.js)
   if (st < 2) {
     // Beginner steps (see path.js). Same plan every day, no tests, no catch-up pressure.
     if (st === 0) {
@@ -119,7 +123,7 @@ function planFor(day = today()) {
       add('listening', '🎧', ...listenNow('Listening (easy)'), 4, 'questions');
       { const x = examFr(), a = !x && dow % 2 && nextAlmost(), r = !x && !a && !readstepToday() && !frToday() && nextReadstep(); add('reading', '📖', x ? 'Exam French: ' + x.title : a ? 'Almost English: ' + a.title : r ? 'Reading: ' + r.title : 'Reading (easy)', 8, x ? '#/examfr/' + x.id : a ? '#/almost/' + a.id : r ? '#/reads/' + r.id : '#/reading', 3, 'questions'); }      // one way of reading a day (readsteps.js), as long as there are new ones; its four questions count
       if (C.v2.grammar) { const L = todaysLesson(); add('grammar', '📐', `Grammar: ${L.title_en || L.title}`, 10, '#/lesson/today', null, '', !!Object.values(state.grammar).find(g => g.date === day)); }
-      verbNow(); repairNow();
+      verbNow(); repairNow(); changeNow();
       if (C.v2.repeat) add('repeat', '🗣️', 'Repeat after me', 5, '#/repeat/A1', 5, 'sentences');
       const rb = blocks.find(b => b.id === 'repeat'); if (rb) rb.have = c.speaking || 0;
       { const a = !aboutToday() && nextAbout(); if (a || aboutToday()) add('about', '🗣️', a ? 'About you: ' + a.title_en : 'About you', 10, a ? '#/about/' + a.id : '#/about', null, '', aboutToday()); }      // the first two minutes of the speaking exam, one topic a day
@@ -151,7 +155,7 @@ function planFor(day = today()) {
   }
   // Version 2 blocks (only when their content exists)
   if (study && C.v2.grammar) { const L = todaysLesson(); add('grammar', '📐', `Grammar: ${L.title_en || L.title}`, 10, '#/lesson/today', null, '', !!Object.values(state.grammar).find(g => g.date === day)); }
-  if (study) { verbNow(); repairNow(); const wb = nextBack(); if (dow % 2 === 0 && (wb || backToday())) add('writeback', '✍️', wb && !backToday() ? `Write it back: ${backTitle(wb)}` : 'Write it back', 8, wb && !backToday() ? '#/writeback/' + wb.id : '#/writeback', null, '', backToday()); else { const n = !joinToday() && nextJoin(); if (joins().length) add('join', '🔗', n ? `Better sentences: ${n.title}` : 'Better sentences', 6, n ? '#/join/' + n.id : joinToday() ? '#/join' : '#/join/mix', null, '', joinToday()); } }      // Monday, Wednesday, Friday: joining sentences or saying them another way (join.js). Tuesday, Thursday: a short text written back from its English (writeback.js)
+  if (study) { verbNow(); repairNow(); changeNow(); const wb = nextBack(); if (dow % 2 === 0 && (wb || backToday())) add('writeback', '✍️', wb && !backToday() ? `Write it back: ${backTitle(wb)}` : 'Write it back', 8, wb && !backToday() ? '#/writeback/' + wb.id : '#/writeback', null, '', backToday()); else { const n = !joinToday() && nextJoin(); if (joins().length) add('join', '🔗', n ? `Better sentences: ${n.title}` : 'Better sentences', 6, n ? '#/join/' + n.id : joinToday() ? '#/join' : '#/join/mix', null, '', joinToday()); } }      // Monday, Wednesday, Friday: joining sentences or saying them another way (join.js). Tuesday, Thursday: a short text written back from its English (writeback.js)
   if (study && C.v2.shadowing) add('shadowing', '🗣️', 'Shadowing a real clip', 15, '#/shadow', null, '', (state.shadow[day]?.mins || 0) >= 15);
   // Weakest skill gets +10 min (nothing else is cut)
   const weak = V2.weakestSkill();
@@ -287,13 +291,13 @@ function screenWords(only) {
         <div><button class="ghost" id="hear">🔊 Listen</button></div>${speedHtml()}
         ${shown ? `<div class="zen">${esc(w.en)}${neHtml(w.fr, false, w.ne)}</div>
           ${pronHtml(w.fr, w.pron)}${noseHint([[w.fr, w.pron]])}
-          ${w.note ? `<div class="muted small">${esc(w.note)}</div>` : ''}
+          ${w.note ? `<div class="muted small">${esc(w.note)}</div>` : ''}${piecesHtml(w.fr)}
           ${recordingCredit(w)}
           ${w.qc ? `<div class="note" style="text-align:left">🍁 <b>Quebec:</b> ${esc(w.qc)}</div>` : ''}
           ${w.ex ? `<div class="wex"><button class="ghost" data-say="${esc(w.ex)}" aria-label="Listen to the sentence">🔊</button><div><span lang="fr" class="tapfr">${esc(w.ex)}</span><div class="muted small">${esc(w.exEn)}</div></div></div>` : ''}
           <div style="text-align:left">${wordExtras(w)}</div>` : ''}
       </div>
-      ${first ? `<button class="primary wide startbtn" id="got">Got it</button><p class="small muted center">A new word. In a few cards you will say what it means.</p>` : shown ? rates : `<button class="primary wide" id="show">Show answer</button>`}${first ? '' : '<p class="small muted center keys">With a keyboard: Space shows the answer, 1 to 4 choose, P plays it.</p>'}
+      ${first ? `<button class="primary wide startbtn" id="got">Got it</button><p class="small muted center">A new word. In a few cards you will say what it means.</p>` : shown ? rates : `<button class="primary wide" id="show">Show answer</button>`}${first ? '' : '<p class="small muted center keys">With a keyboard: Space shows the answer, 1 to 4 choose, P plays it.</p>'}${rates ? '<p class="small muted center phoneonly">You can also swipe the picture: right for Good, left for Again.</p>' : ''}
       <p class="small muted center" style="margin-top:12px"><a href="#/wordlist">${totalKnown ? `See the ${totalKnown} words you know` : 'See all words'}</a></p>`, { back: '#/practice', tab: 'practice' });
     view.querySelectorAll('[data-say]').forEach(b => b.onclick = () => speak(b.dataset.say, { rate: state.settings.rate }));
     wireExtras(view, state.settings.rate, w);
@@ -381,7 +385,7 @@ function lists() {
     road: row('#/zero', ['road', 'leaf'], 'The whole path', `${zeroDone()} of ${zeroLessons().length} beginner lessons done`, 'grammar') + (middleLessons().length ? row('#/middle', ['city', 'blue'], 'Everyday lessons', `${middleDone()} of ${middleLessons().length} done`, 'grammar') : ''),
     story: chapters().length ? row('#/story', ['book', 'red'], 'Stories', chaptersDone() ? `${chaptersDone()} of ${chapters().length} chapters done` : 'A story in short chapters, to read and hear', 'reading') : '',
     words: row('#/sets', ['cards', 'red'], 'Learn new words', `${setsDone()} of ${allSets().length} sets of eight done`, 'words') + row('#/words', ['cards', 'sun'], 'Review my words', `${wordQueueSize()} waiting`, 'words') + row('#/missed', ['again', 'teal'], 'Words you miss', miss ? `${miss} to practise` : missedOpen().length ? 'Done for today' : 'Words you get wrong come here', 'words') + row('#/wordlist', ['list', 'pink'], 'All words', `${C.words.length} words`, 'words'),
-    grammar: row('#/grammar', ['blocks', 'leaf'], 'Grammar lessons', C.v2.grammar ? `${n('grammar')} of ${C.v2.grammar.lessons.length} done` : 'Coming soon', 'grammar') + (verbs().length ? row('#/verbs', ['blocks', 'sun'], 'Verbs', verbsStarted() ? `${verbsStarted()} of ${verbs().length} started` : `${verbs().length} verbs, seven times each`, 'grammar') : '') + row('#/drills', ['num', 'blue', '', { n: '1 2' }], 'Drills', 'Gender, verbs, numbers, linking words', 'grammar'),
+    grammar: row('#/grammar', ['blocks', 'leaf'], 'Grammar lessons', C.v2.grammar ? `${n('grammar')} of ${C.v2.grammar.lessons.length} done` : 'Coming soon', 'grammar') + (verbs().length ? row('#/verbs', ['blocks', 'sun'], 'Verbs', verbsStarted() ? `${verbsStarted()} of ${verbs().length} started` : `${verbs().length} verbs, seven times each`, 'grammar') : '') + row('#/drills', ['num', 'blue', '', { n: '1 2' }], 'Drills', 'Change a sentence, gender, verbs, numbers', 'grammar'),
     listen: row('#/listening', ['head', 'sun'], 'Listening questions', `${doneL} of ${C.listening.length} done`, 'listening') + row('#/recordings', ['radio', 'blue'], 'Long recordings', recordingsDone() ? `${recordingsDone()} of ${recordings().length} done` : 'As long as in the exam: 40 to 80 seconds', 'listening'),
     read: row('#/reads', ['target', 'leaf'], 'Reading, step by step', readstepsDone() ? `${readstepsDone()} of ${readsteps().length} done` : 'How to find the answer without knowing every word', 'reading') + row('#/reading', ['news', 'sand'], 'Reading questions', `${doneR} of ${C.reading.length} done`, 'reading') + row('#/long', ['look', 'teal'], 'Long texts', longDone() ? `${longDone()} of ${longTexts().length} read` : 'As long as in the exam, with the proof for each answer', 'reading'),
     write: row('#/writing', ['pen', 'blue'], 'Exam writing', `The three tasks. ${guidesDone()} of ${guides().length} written step by step`, 'writing') + row('#/typing', ['keys', 'teal'], 'Type like in the exam', typingDone() ? `${typingDone()} of ${TYPING.length} lessons done` : 'The French Canadian keyboard, and how fast you are', 'writing') + row('#/repair', ['trap', 'red'], 'Typical mistakes', repairsDone() ? `${repairsDone()} of ${repairs().length} done` : 'Find them and repair them, before the exam does', 'writing') + row('#/join', ['blocks', 'blue'], 'Better sentences', joinsDone() ? `${joinsDone()} of ${joins().length} done` : 'Join two short ones, or say one another way', 'writing') + row('#/writeback', ['again', 'leaf'], 'Write it back', backsDone() ? `${backsDone()} of 60 texts done` : 'Read a short text, then write it again from the English', 'writing') + row('#/mytexts', ['mail', 'teal'], 'My texts', textsLine(), 'writing') + row('#/mistakes', ['look', 'pink'], 'Mistake notebook', `${openMistakes()} to fix`, 'writing'),
@@ -460,8 +464,9 @@ function recordAnswer(item, ok, src = 'practice') {
 
 const HEAR = [['slow', 'Slow'], ['normal', 'Normal'], ['once', 'Once only']];
 // One listening or reading question in practice mode (explanations, replay, transcript).
-function practiceItem(item, { title, back, onNext, onPass, note = '' }) {
-  let picked = null, answered = false, cur = -1, playing = false;
+// was = what was done with this question before (picked), so that it opens with its answer when you come back to it. before = to the question before it.
+function practiceItem(item, { title, back, onNext, onPass, note = '', was = {}, before = null }) {
+  let picked = was.picked ?? null, answered = picked != null, cur = -1, playing = false;
   const isL = item.skill === 'listening';
   const mode = enMode(); const en = item.en || null;
   let showEn = mode === 'lots', showWhy = mode === 'lots';
@@ -507,7 +512,7 @@ function practiceItem(item, { title, back, onNext, onPass, note = '' }) {
       const ok = picked === item.a;
       const bar = document.createElement('div');
       bar.className = 'fbar ' + (ok ? 'good' : 'badf'); bar.setAttribute('role', 'status');
-      bar.innerHTML = `<div class="in"><div class="msg">${ok ? 'Correct' : `Not quite. The answer is ${'ABCD'[item.a]}.`}</div>${ok ? '' : '<div class="small fbit">Saved in your mistake notebook to practise again.</div>'}<div class="row">${showWhy ? '' : '<button id="why">Why?</button>'}<button class="primary" id="next">Next</button></div></div>`;
+      bar.innerHTML = `<div class="in"><div class="msg">${ok ? 'Correct' : `Not quite. The answer is ${'ABCD'[item.a]}.`}</div>${ok ? '' : '<div class="small fbit">Saved in your mistake notebook to practise again.</div>'}<div class="row">${showWhy ? '' : '<button id="why">Why?</button>'}${before ? '<button id="pv" aria-label="Back to the question before">Back</button>' : ''}<button class="primary" id="next">Next</button></div></div>`;
       document.body.appendChild(bar); document.body.classList.add('hasbar');
       const r = view.querySelector('.choice.right'); if (r && r.getBoundingClientRect().bottom > innerHeight - bar.offsetHeight - 100) r.scrollIntoView({ block: 'center' });      // the bar must not hide the right answer
     }
@@ -525,8 +530,9 @@ function practiceItem(item, { title, back, onNext, onPass, note = '' }) {
   const inPlace = fn => { const top = () => view.querySelector('.choices')?.getBoundingClientRect().top || 0, was = top(); fn(); const d = top() - was, right = view.querySelector('.choice.right'); window.scrollTo(0, (window.scrollY || 0) + d); const bar = $('.fbar'), r = right?.getBoundingClientRect(); if (bar && r && (r.bottom > innerHeight - bar.offsetHeight - 12 || r.top < 64)) right.scrollIntoView({ block: 'center' }); };
   const wire = () => {
     view.querySelectorAll('[data-ch]').forEach(b => b.onclick = () => { if (answered) return; picked = Number(b.dataset.ch); view.querySelectorAll('[data-ch]').forEach(x => x.classList.toggle('sel', x === b)); $('#check').disabled = false; });
-    const ck = $('#check'); if (ck) ck.onclick = () => { if (picked == null || answered) return; answered = true; turn++; stop(); ding(picked === item.a); playing = false; recordAnswer(item, picked === item.a); bump(item.skill); markBlocks(); save(); inPlace(draw); };
+    const ck = $('#check'); if (ck) ck.onclick = () => { if (picked == null || answered) return; answered = true; was.picked = picked; turn++; stop(); ding(picked === item.a); playing = false; recordAnswer(item, picked === item.a); bump(item.skill); markBlocks(); save(); inPlace(draw); };
     const nx = $('#next'); if (nx) nx.onclick = () => { stop(); onNext(); }; onSkip(() => { turn++; stop(); (onPass || onNext)(); });
+    const pv = before && (() => { turn++; stop(); before(); }); if (!answered) onBack(pv); else if (pv) $('#pv').onclick = pv;
     const wy = $('#why'); if (wy) wy.onclick = () => { showWhy = true; draw(); view.querySelector('.choice.right')?.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
     const et = $('#enT'); if (et) et.onclick = () => { showEn = !showEn; inPlace(draw); };
     if (!isL) return;
@@ -542,18 +548,25 @@ function practiceItem(item, { title, back, onNext, onPass, note = '' }) {
   draw();
 }
 
+// The questions of this visit: again() shows the one you are at, next() goes on (to one you came back from, or to a new one).
+function trail(fresh, show) {
+  const L = []; let at = -1;
+  const again = () => show(L[at].item, { was: L[at].was, before: at ? () => { at--; again(); } : null });
+  return () => { if (at + 1 >= L.length) { const item = fresh(); if (!item) return; L.push({ item, was: {} }); } at++; again(); };
+}
+
 // Every level is open. "My level" is the order that fits the learner; #/listening/B1 is one level.
 function screenPool(skill, lvl) {
   const all = skill === 'listening' ? C.listening : C.reading, L = ['A1', 'A2', 'B1', 'B2'].filter(v => all.some(x => x.lvl === v)); if (!L.includes(lvl)) lvl = '';
   const pool = lvl ? all.filter(x => x.lvl === lvl) : practicePool(all);
   const tabs = `<nav class="tabs2" aria-label="Level">${['', ...L].map(v => `<a class="${v === lvl ? 'on' : ''}" ${v === lvl ? 'aria-current="true"' : ''} href="#/${skill}${v ? '/' + v : ''}">${v || 'My level'}</a>`).join('')}</nav>`;
   const passed = new Set();      // passed with Skip: not again as long as this page is open and other questions are left
-  const go = () => {
-    const rest = pool.filter(x => !passed.has(x.id)), { item, recycled } = nextItem(rest.length ? rest : pool);
+  let recycled = false;
+  const go = trail(() => { const rest = pool.filter(x => !passed.has(x.id)), n = nextItem(rest.length ? rest : pool); recycled = n.recycled; return n.item; }, (item, way) => {
     const note = recycled ? `<div class="note">You've done every ${skill} question in this batch. These are repeats (wrong ones first) until the next content batch is added.</div>` : '';
     const c = dayRec().counts[skill] || 0;
-    practiceItem(item, { title: `${skill === 'listening' ? 'Listening' : 'Reading'}, ${c} today`, back: '#/practice', onNext: go, onPass: () => { passed.add(item.id); go(); }, note: tabs + note + (skill === 'listening' && !c && (!lvl || lvl === 'A1') ? firstRow() : '') });
-  };
+    practiceItem(item, { ...way, title: `${skill === 'listening' ? 'Listening' : 'Reading'}, ${c} today`, back: '#/practice', onNext: go, onPass: () => { passed.add(item.id); go(); }, note: tabs + note + (skill === 'listening' && !c && (!lvl || lvl === 'A1') ? firstRow() : '') });
+  });
   go();
 }
 
@@ -576,11 +589,10 @@ function screenFix(skill, type) {
   const list = Object.values(state.mistakes).filter(m => !m.fixed && C.byId[m.itemId] && (skill === 'all' || (m.skill === skill && m.type === type)))
     .sort((a, b) => (a.date < b.date ? -1 : 1)).map(m => C.byId[m.itemId]);
   let i = 0;
-  const go = () => {
-    if (i >= list.length) { render('Mistakes', `<div class="card center"><div class="big">✓</div><p>Group finished.</p></div><a class="btn primary wide" href="#/mistakes">Back to notebook</a>`, { back: '#/mistakes' }); return; }
-    const item = list[i++];
-    practiceItem(item, { title: `Mistake ${i} of ${list.length}`, back: '#/mistakes', onNext: go });
-  };
+  const go = trail(() => {
+    if (i >= list.length) { render('Mistakes', `<div class="card center"><div class="big">✓</div><p>Group finished.</p></div><a class="btn primary wide" href="#/mistakes">Back to notebook</a>`, { back: '#/mistakes' }); return null; }
+    return list[i++];
+  }, (item, way) => practiceItem(item, { ...way, title: `Mistake ${list.indexOf(item) + 1} of ${list.length}`, back: '#/mistakes', onNext: () => go() }));
   go();
 }
 
@@ -596,7 +608,7 @@ function screenSpeaking(taskId) {
       <div class="tabs2">${tasks.map(t => `<button class="${t.id === task.id ? 'on' : ''}" data-task="${t.id}">${esc(t.short)}</button>`).join('')}</div>
       ${host(`<div class="zword tapfr" lang="fr">${esc(p.fr)}</div>`, { tint: 'sun', long: p.fr.length > 38 })}
       <section class="learncard"><div class="zen">${esc(p.en)}</div>${pronHtml(p.fr)}
-        <div class="row hearrow"><button class="primary" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button></div>${speedHtml()}<div id="sp"></div>${wordByWord(p.fr)}</section>
+        <div class="row hearrow"><button class="primary" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button>${loopBtn()}</div>${speedHtml()}<div id="sp"></div>${wordByWord(p.fr)}</section>
       <div class="row"><button class="grow" id="again">↻ Again later</button><button class="primary grow" id="ok">✓ Got it</button></div>
       <p class="center small muted">${c} practised today, phrase ${(i % order.length) + 1} of ${order.length}</p>
       <div class="card"><b>${esc(task.name)}</b><div class="small muted">${esc(task.info)}</div>
@@ -827,6 +839,8 @@ function screenSettings(what) {      // #/settings/time = straight to the study 
       <label class="pref"><span>Main voice</span><select id="acc"><option value="qc">Canada (Quebec)</option><option value="fr">France</option></select></label>
       <p class="small muted">If your device has no Quebec voice, you hear the French one. On this device: Quebec ${hasVoice('qc') ? '✓' : '✗ (download a French (Canada) voice)'}, France ${hasVoice('fr') ? '✓' : '✗'}</p>
       <label class="pref"><span>Sounds for right and wrong answers</span><select id="dings"><option value="on">On</option><option value="off">Off</option></select></label>
+      ${canBuzz() ? `<label class="pref"><span>Light tap you can feel</span><select id="buzz"><option value="off">Off</option><option value="on">On</option></select></label>
+      <p class="small muted">Your iPhone taps your finger softly when you press an answer. If answers stop working, switch it off here.</p><button class="wide" id="buzzTry">Try the light tap</button>` : ''}
       <button class="wide" id="testv" style="margin-top:14px">🔊 Test voices</button>`)}
     ${pane('look', ['moon', 'blue'], 'Light or dark', `
       <label class="pref"><span>Theme</span><select id="theme"><option value="auto">Same as this device</option><option value="light">Light</option><option value="dark">Dark</option></select></label>`)}
@@ -843,6 +857,7 @@ function screenSettings(what) {      // #/settings/time = straight to the study 
   $('#acc').value = state.settings.accent || 'qc'; $('#acc').onchange = e => { state.settings.accent = e.target.value; setMainAccent(e.target.value); save(); screenSettings(); };
   if ($('#teach')) { $('#teach').value = state.settings.teacher || 'w'; $('#teach').onchange = e => { state.settings.teacher = e.target.value; setTeacher(e.target.value); save(); screenSettings(); }; }
   $('#dings').value = state.settings.dings === false ? 'off' : 'on'; $('#dings').onchange = e => { state.settings.dings = e.target.value === 'on'; save(); ding(true); };
+  if ($('#buzz')) { $('#buzz').value = state.settings.buzz === true ? 'on' : 'off'; $('#buzz').onchange = e => { state.settings.buzz = e.target.value === 'on'; save(); setBuzz(); }; $('#buzzTry').onclick = () => toast(state.settings.buzz === true ? 'Did you feel a light tap?' : 'Switch it on first, then press again.'); }
   hearSettings($('#hearBox')).then(() => { const b = $('#hearBox'); if (b && !b.innerHTML) b.closest('.pane').remove(); });      // a device that can't do it shows no empty line
   view.querySelectorAll(".pane").forEach(d => {
     d.addEventListener('toggle', () => (d.open ? panes.add(d.dataset.pane) : panes.delete(d.dataset.pane)));
@@ -922,7 +937,7 @@ async function boot() {
     await loadContent();
   } catch (e) { view.innerHTML = `<div class="card">Could not load the study content. Connect to the internet once, then reopen the app.<button class="primary wide" data-newest style="margin-top:14px">Get the newest version</button><p class="small muted">${esc(e.message)}</p></div>`; return; }
   countWords(wordQueueSize, wordQueue); addEventListener('hashchange', () => turnPage(route));
-  initMock({ recordAnswer }); initLadder({ recordAnswer }); initReadsteps({ recordAnswer }); initLong({ recordAnswer }); initRecordings({ recordAnswer }); initSets({ learn: learnSet }); initTap(); initIcons(); initSearch(); initTyping(); initKeys(); setMainAccent(state.settings.accent); setPace(state.settings.pace); setTeacher(state.settings.teacher);
+  initMock({ recordAnswer }); initLadder({ recordAnswer }); initReadsteps({ recordAnswer }); initLong({ recordAnswer }); initRecordings({ recordAnswer }); initSets({ learn: learnSet }); initTap(); setBuzz(); initIcons(); initSearch(); initTyping(); initKeys(); setMainAccent(state.settings.accent); setPace(state.settings.pace); setTeacher(state.settings.teacher);
   document.addEventListener('click', e => {
     const b = e.target.closest?.('[data-teacher]'); if (!b) return;
     state.settings.teacher = b.dataset.teacher; setTeacher(b.dataset.teacher); save(); stop();

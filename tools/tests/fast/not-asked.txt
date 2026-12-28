@@ -209,3 +209,30 @@ r14 Je cherche une chambre.
 r01 Je cherche un appartement.
 r15 Je cherche un cours de cuisine depuis longtemps.
 r24 Je cherche un camp pour mon fils.
+r25 Quel âge avez-vous ?
+r25 Vous aimez les chiens ?
+r25 Vous pouvez le laver ?
+r25 Vous avez un jardin ?
+r25 Depuis quand est-ce que vous faites ce travail ?
+r25 Est-ce que vous m'envoyez des photos ?
+r25 Vous êtes libre la semaine prochaine ?
+r26 Vous avez un autre modèle ?
+r26 Il a quelle couleur ?
+r26 Combien de gigas ?
+r26 Je peux payer par carte ?
+r26 Il est débloqué ?
+r26 Vous vendez aussi des ordinateurs ?
+r26 Il a quel âge ?
+r27 Qui est la professeure ?
+r27 Qu'est-ce que je dois apporter ?
+r27 Il y a combien de personnes ?
+r27 Tu manges bien ?
+r27 Pourquoi tu étais stressée ?
+r27 Comment est-ce que je m'inscris ?
+r27 Je peux venir avec toi ?
+r28 Tu as vu combien de baleines ?
+r28 Tu y es allé avec qui ?
+r28 Tu as mangé quoi ?
+r28 Est-ce que les enfants peuvent venir ?
+r28 Il faut réserver ?
+r28 La sortie dure combien de temps ?

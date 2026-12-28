@@ -20,7 +20,7 @@ if A.do == 'pack':
     old = os.path.join(R, 'data/v2/exam-voices.json'); have = json.load(open(old, encoding='utf-8'))['clips'] if os.path.exists(old) else {}
     rep = {}; [rep.update(json.load(open(f, encoding='utf-8'))) for f in glob.glob(os.path.join(A.work, 'exam-report-*.json'))]
     refuse = set(open(os.path.join(H, 'exam-refuse.txt')).read().split())            # key:take of clips with a swallowed or wrong sound (sounds_check.py): never again; the next good take takes their place
-    no = {x.split(':')[0] for x in refuse}; clips = {k: n for k, n in have.items() if k in LINES and k not in no}
+    clips = {k: n for k, n in have.items() if k in LINES}            # clips that are live stay: a bad one is taken out of exam-voices.json when it is found, and a later good take has the same key
     CAP = {'A1': 14.5, 'A2': 15.5, 'B1': 16.5}; cap = {}                        # letters a second: the first questions of the exam are spoken slowly, and the man's voice tends to rush
     for x in items():
         for v, l in zip(cast(x), x['lines']): cap[key(v, l[1])] = min(cap.get(key(v, l[1]), 99), CAP.get(x['lvl'], 17.5))
@@ -64,7 +64,7 @@ def trim(a):
     f = SR // 100; e = 20 * np.log10(np.sqrt((a[:len(a) // f * f].reshape(-1, f) ** 2).mean(1) + 1e-12)); on = np.where(e > e.max() - 40)[0]
     gap = int(np.diff(on).max()) / 100 if len(on) > 1 else 9; tail = (len(e) - 1 - on[-1]) / 100
     a = a[max(0, (on[0] - 4) * f):(on[-1] + 10) * f].copy(); k = SR // 200; a[:k] *= np.linspace(0, 1, k); a[-6 * k:] *= np.linspace(1, 0, 6 * k); return a, gap, tail
-SAY = lambda t: t.replace('lgorithme', 'lgoritme').replace('Lionel-Groulx', 'Lionel-Grou')            # words it reads as English
+SAY = lambda t: t.replace('Docteure, est-ce', 'Docteur. Est-ce').replace('Docteure', 'Docteur').replace('4 ½', 'quatre et demi').replace('aux bornes', 'aux borne').replace('lgorithme', 'lgoritme').replace('Lionel-Groulx', 'Lionel-Grou')            # words it reads as English
 LINE = lambda t: t[0].upper() + t[1:] + ('' if t[-1] in '.?!…' else '.')            # a bare word was read as the rest of the prompt: "réparer" began with "pwin"
 def single(a, t):
     "The single sounds, for short lines: Whisper guesses the word it expects (sounds_check.py)."

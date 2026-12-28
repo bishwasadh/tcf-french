@@ -2,6 +2,7 @@ Browser tests (Playwright + Chrome). From the repo root:
 1. `python3 -m http.server 8000 &`
 2. `cd tools/tests && python3 walk_everything.py` (every lesson, sentence set, scene, all screens at 2 widths and 5 progress states; good result: empty error lists `[]`, "done 41")
 3. `python3 practice.py` (every short practice screen; every line should say ok, never BAD)
+4. `python3 touch.py` (word cards thrown with a finger, the word panel pulled down, the light tap on a made-up iPhone; good result: PASS)
 4. `python3 offline_novoice_mic.py` and `python3 sounds.py` and `python3 two_voices.py` (woman / man choice; good result: PASS)
 5. `python3 charts.py` (alphabet, vowels and grammar charts; good result: PASS)
 5. `python3 search.py` (search and dictionary; good result: PASS)

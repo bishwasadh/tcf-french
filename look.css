@@ -174,6 +174,10 @@ body.focus main>.learncard+.navrow,body.focus main>.learncard+.startbtn:not(#pla
 /* The buttons for sound: three in a row between two thin lines */
 .hearrow{position:relative;isolation:isolate;display:flex;flex-wrap:nowrap;gap:0;margin:16px calc(var(--pad)*-1) 0;border:solid var(--line);border-width:1px 0} .hearrow button{flex:1;min-width:0;min-height:80px;padding:10px 4px;flex-direction:column;gap:6px;border-radius:0;background:none!important;color:var(--text);font-size:.92rem;font-weight:600;line-height:1.15} .hearrow button .i{width:28px;height:28px} .hearrow .primary{color:var(--brand)} .hearrow .primary .i{width:32px;height:32px}
 .hearrow button:active:not(:disabled){transform:scale(.9)}
+/* Keep saying it: while it is on, the line under it is the time to repeat */
+#loop{position:relative} #loop[aria-pressed=true]{color:var(--brand)} #loop.gap::after{content:"";position:absolute;left:14%;right:14%;bottom:4px;height:4px;border-radius:2px;background:var(--brand);transform-origin:left;animation:looptime var(--ms) linear both} @keyframes looptime{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+/* The small pieces of a word */
+.pieces{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:10px 0 0;line-height:1.4} .pieces b{font-weight:600;color:var(--c-grammar)} .center .pieces{justify-content:center} .mword .pieces{margin:-4px 14px 12px 54px}
 .center .hearrow,.learncard.center .pron{justify-content:center}
 /* A question by ear is a voice message */
 .vmsg{display:flex;align-items:flex-end;gap:8px;margin:8px 0 4px;border:0} .vmsg .thumb{width:36px;height:36px} .vmsg .thumb,.vmsg .thumb .art{border-radius:50%} .vmsg .bubble{position:relative;display:flex;align-items:center;gap:4px;padding:8px;border-radius:26px 26px 26px 6px;background:var(--chip);overflow:hidden}
@@ -445,7 +449,7 @@ kbd{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 
 .xfm{padding:12px 0} .xfm b{display:block;line-height:1.35} .rvpic{height:150px;margin:12px 0 4px;border-radius:12px;overflow:hidden} .rvpic .art{display:block;width:100%;height:100%}
 @media (prefers-reduced-motion:reduce){.sounding .arow.now .sw i{animation:none}}
 /* Write it back (js/writeback.js) */
-.wb-other{background:var(--hl);border-radius:4px;padding:0 3px} .wb-near{text-decoration:underline 2px var(--warn);text-underline-offset:4px} .wbhint{margin:0 0 10px;padding:10px 14px;border-radius:12px;background:var(--chip);font-size:1.12rem;line-height:1.4} .wbread>div{margin:0 0 18px} .wbread .tapfr{margin:0} .wbread .en,.wbread .yours{margin:0 0 10px;font-size:.95rem;line-height:1.4} .wbread .tapfr+.tapfr{margin-top:10px} .mtext .yours span{padding:0;cursor:default} .wbto{display:block;padding:12px 0;margin-bottom:-8px}
+.wb-other{background:var(--hl);border-radius:4px;padding:0 3px} .wb-near{text-decoration:underline 2px var(--warn);text-underline-offset:4px} .wbsay{min-height:44px;margin:8px 0 0;padding:0 14px 0 10px} .wbread .now{color:var(--brand)} .wbhint{margin:0 0 10px;padding:10px 14px;border-radius:12px;background:var(--chip);font-size:1.12rem;line-height:1.4} .wbread>div{margin:0 0 18px} .wbread .tapfr{margin:0} .wbread .en,.wbread .yours{margin:0 0 10px;font-size:.95rem;line-height:1.4} .wbread .tapfr+.tapfr{margin-top:10px} .mtext .yours span{padding:0;cursor:default} .wbto{display:block;padding:12px 0;margin-bottom:-8px}
 /* My texts (js/mytexts.js), and the line that says that something is not stored */
 .mtmonth{margin:22px 0 4px;font-size:1.05rem;font-weight:600} .mytext{border-bottom:1px solid var(--line)} .mytext>summary{display:flex;align-items:center;gap:14px;min-height:72px;padding:8px 0;list-style:none;cursor:pointer} .mytext>summary::-webkit-details-marker{display:none} .mytext>summary .sub{display:block} .mytext .mtext{white-space:pre-wrap;margin:4px 0 12px} .mytext>div{padding:0 0 16px} #more{margin-top:14px} #alltexts{margin-top:10px} #full{max-width:680px;margin:12px auto;font-size:1rem} #full p{margin:4px 0 10px}
 /* What NCLC 5 means (js/cando.js) */
@@ -470,3 +474,14 @@ body.onstep :is(.streak,.find){display:none} .back .x{display:none} body.onstep 
 .cstep{margin:0 0 12px;line-height:1.45}
 /* The n of a nose sound in the line "how to say it": small and raised, because it is not said. */
 .pron sup,.qcsay sup,.en sup{font-size:max(.7em,11px);line-height:0;vertical-align:.45em;text-transform:lowercase}
+
+/* ---------- Under the finger (js/touch.js) ---------- */
+/* A long press on a button or a row is a press: it doesn't mark its words or open the phone's own menu. Texts to read can still be marked and copied. */
+button,.btn,summary,.tabs a,.subs a,a.zrow,.stry,.pic,.grid2 a,.line-map a{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.feed{overscroll-behavior-y:contain}
+/* The panel with a word's meaning has a handle and can be pulled down */
+.sheet{padding-top:26px} .sheet::before{content:"";position:absolute;left:50%;top:9px;width:36px;height:5px;margin-left:-18px;border-radius:3px;background:var(--line)} .sheet>:not(.speed){touch-action:none} .sheet [data-x]{margin-right:-12px}
+/* An open word card can be thrown */
+.flash:has(~.rate) .deck{touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none} .throw{position:absolute;z-index:2;top:14px;padding:6px 14px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none} .throw.yes{left:14px;background:var(--brand);color:var(--brand-ink)} .throw.no{right:14px;background:var(--bad-bg);color:var(--bad)}
+/* The unseen switch of the light tap (iPhone, only when it is switched on) */
+.buzz{position:absolute;z-index:3;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:inherit;-webkit-appearance:switch;appearance:auto;touch-action:manipulation} button:disabled .buzz{pointer-events:none}

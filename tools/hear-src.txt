@@ -232,6 +232,117 @@ N: L'an prochain, monsieur Arsenault veut inviter des classes, pour montrer aux 
 - Donner des cours de cuisine. | To give cooking classes. | Word trap: "classes" are school classes.
 > 5
 
+# lh21 | B1 | appel | Housing | Il fait froid chez moi | It is cold in my apartment | qc
+w: le propriétaire = the landlord ; le chauffage = the heating ; un chandail = a sweater ; réparer = to repair ; en attendant = in the meantime ; prêter = to lend
+A: Bonjour monsieur Gagnon, c'est Asha, du numéro quatre. Le chauffage ne marche plus depuis hier soir. | Hello Mr. Gagnon, this is Asha, from number four. The heating has not worked since last night.
+B: Ah non ! C'est froid partout, ou seulement dans une pièce ? | Oh no! Is it cold everywhere, or only in one room?
+A: La cuisine, ça va encore. Mais dans la chambre de mon fils, il fait quatorze degrés. Il a dormi avec son chandail. | The kitchen is still all right. But in my son's bedroom it is fourteen degrees. He slept with his sweater on.
+B: Je suis désolé. Mon technicien travaille à l'autre bout de la ville aujourd'hui. Il peut passer demain matin, vers huit heures. | I'm sorry. My technician is working at the other end of the city today. He can come by tomorrow morning, around eight.
+A: Demain matin, je travaille. Est-ce qu'il peut entrer sans moi ? | Tomorrow morning I'm working. Can he come in without me?
+B: Oui, si vous êtes d'accord. J'ai une clé, et je resterai avec lui. | Yes, if you agree. I have a key, and I'll stay with him.
+A: D'accord. Et pour cette nuit ? | All right. And for tonight?
+B: En attendant, je vous prête deux petits chauffages électriques. Je vous les apporte avant le souper. | In the meantime, I'll lend you two small electric heaters. I'll bring them to you before supper.
+? gist | Pourquoi Asha appelle-t-elle monsieur Gagnon ? | Why is Asha calling Mr. Gagnon?
+= Il y a un problème dans son logement. | There is a problem in her apartment. | "Le chauffage ne marche plus."
+- Elle veut quitter son logement. | She wants to leave her apartment. | Not said.
+- Son fils est malade depuis hier soir. | Her son has been ill since last night. | Word trap: since last night the heating is off.
+- Elle a perdu la clé de sa porte. | She lost the key to her door. | Word trap: he has a key.
+> 1
+? detail | Que se passera-t-il demain matin ? | What will happen tomorrow morning?
+= Un technicien viendra avec le propriétaire. | A technician will come with the landlord. | "J'ai une clé, et je resterai avec lui."
+- Asha attendra le technicien à la maison. | Asha will wait for the technician at home. | Opposite: she is working.
+- Asha achètera un nouveau chauffage électrique en ville. | Asha will buy a new electric heater in town. | Word trap: he lends her two.
+- Le technicien laissera la clé à Asha. | The technician will leave the key with Asha. | Wrong person: the landlord has the key.
+> 4 5 6
+? inference | Comment la famille aura-t-elle moins froid cette nuit ? | How will the family be less cold tonight?
+= Avec des appareils prêtés par monsieur Gagnon. | With devices lent by Mr. Gagnon. | "Je vous prête deux petits chauffages électriques."
+- En dormant tous ensemble dans la cuisine. | By all sleeping together in the kitchen. | Word trap: the kitchen is less cold.
+- Grâce à la réparation, faite avant le souper. | Thanks to the repair, done before supper. | Word trap: before supper he brings the heaters.
+- En allant chez des amis. | By going to friends. | Not said.
+> 8
+
+# lh22 | B1 | message vocal | School | Un mot de la garderie | A word from the daycare | qc
+w: la garderie = the daycare ; la fièvre = the fever ; tousser = to cough ; venir chercher = to pick up ; s'inquiéter = to worry ; une couverture = a blanket
+A: Bonjour, ici Mélanie, de la garderie Les Petits Pas. Je vous appelle au sujet de Milan. | Hello, this is Mélanie, from the Les Petits Pas daycare. I'm calling you about Milan.
+A: Ne vous inquiétez pas, ce n'est pas grave. Mais depuis la sieste, il a un peu de fièvre et il tousse. | Don't worry, it isn't serious. But since the nap he has had a slight fever and he is coughing.
+A: Il n'a presque rien mangé à midi, et il ne veut pas jouer dehors avec les autres. | He ate almost nothing at noon, and he doesn't want to play outside with the others.
+A: Pour l'instant, il est couché dans le coin calme avec sa couverture, et je lui lis une histoire. | For now, he is lying down in the quiet corner with his blanket, and I'm reading him a story.
+A: Notre règle est simple : un enfant qui a de la fièvre doit rentrer chez lui. Pouvez-vous venir le chercher avant seize heures ? | Our rule is simple: a child who has a fever has to go home. Can you pick him up before four o'clock?
+A: Si quelqu'un d'autre vient à votre place, donnez-nous son nom au téléphone. Cette personne devra montrer une carte avec sa photo. | If someone else comes instead of you, give us their name on the phone. This person will have to show a card with their photo.
+? gist | Que demande Mélanie aux parents ? | What does Mélanie ask the parents?
+= De ramener leur fils à la maison. | To take their son home. | "Pouvez-vous venir le chercher ?"
+- D'apporter une couverture pour la sieste. | To bring a blanket for the nap. | Word trap: he already has his blanket.
+- De donner un médicament à Milan. | To give Milan some medicine. | Not said.
+- D'appeler un médecin avant seize heures. | To call a doctor before four o'clock. | Word trap: before four they should pick him up.
+> 5
+? detail | Que fait Milan en ce moment ? | What is Milan doing right now?
+= Il se repose et écoute une histoire. | He is resting and listening to a story. | "Il est couché dans le coin calme, et je lui lis une histoire."
+- Il joue dehors. | He is playing outside. | Opposite: he doesn't want to.
+- Il mange enfin avec les autres enfants. | He is finally eating with the other children. | Opposite: he ate almost nothing.
+- Il attend sa mère devant la porte de la garderie. | He is waiting for his mother in front of the daycare door. | Not said.
+> 3 4
+? detail | Que faut-il faire si une voisine vient chercher Milan ? | What do you have to do if a neighbour picks Milan up?
+= Dire son nom à la garderie. | Tell the daycare her name. | "Donnez-nous son nom au téléphone."
+- Envoyer sa photo à la garderie. | Send her photo to the daycare. | Word trap: she shows a card with a photo.
+- Écrire une lettre à Mélanie. | Write a letter to Mélanie. | Not said: a call is enough.
+- Venir avec elle avant la fin de la journée. | Come with her before the end of the day. | Not said.
+> 6
+
+# lh23 | B1 | annonce | Transport | La ligne bleue s'arrête | The blue line stops | qc
+w: les travaux = construction work ; une navette = a shuttle bus ; un voyageur = a traveller, a passenger ; valable = valid ; prévoir = to plan, to allow for ; un trajet = a trip
+N: Votre attention, s'il vous plaît. À partir de lundi, la ligne bleue du métro sera fermée le soir, dès vingt et une heures, à cause de travaux dans le tunnel. | Your attention, please. Starting Monday, the blue line of the metro will be closed in the evening, from nine o'clock, because of construction work in the tunnel.
+N: Les travaux vont durer trois semaines. Le jour, rien ne change : les trains passent comme d'habitude. | The work will last three weeks. In the daytime nothing changes: the trains run as usual.
+N: Le soir, des navettes gratuites remplaceront le métro. Elles s'arrêtent devant chaque station, toutes les dix minutes. | In the evening, free shuttle buses will replace the metro. They stop in front of each station, every ten minutes.
+N: Attention, la navette est plus lente que le métro. Prévoyez vingt minutes de plus pour votre trajet. | Careful, the shuttle is slower than the metro. Allow twenty more minutes for your trip.
+N: Les personnes en fauteuil roulant peuvent demander un taxi au bureau de la station. Elles le paieront au prix d'un billet de métro. | People in a wheelchair can ask for a taxi at the station office. They will pay for it at the price of a metro ticket.
+? gist | Que doit-on savoir pour lundi ? | What do you need to know for Monday?
+= Il n'y aura plus de métro bleu en soirée. | There will be no more blue metro in the evening. | "Fermée le soir, dès vingt et une heures."
+- La ligne bleue sera fermée toute la journée. | The blue line will be closed all day. | Too strong: "le jour, rien ne change".
+- Une nouvelle station va ouvrir sur la ligne bleue. | A new station is going to open on the blue line. | Not said.
+- Les billets vont coûter plus cher pendant trois semaines. | Tickets are going to cost more for three weeks. | Word trap: the work lasts three weeks.
+> 1 2
+? detail | Que dit-on des navettes ? | What is said about the shuttles?
+= On ne paie pas pour les prendre. | You don't pay to take them. | "Des navettes gratuites."
+- Elles passent toutes les vingt minutes. | They come every twenty minutes. | Word trap: every ten minutes; the trip takes twenty more.
+- Elles vont plus vite que le train. | They go faster than the train. | Opposite: "plus lente que le métro".
+- Elles roulent du matin jusqu'au soir pendant les travaux. | They run from morning until evening during the work. | Too strong: only in the evening.
+> 3 4
+? detail | Qui peut avoir un taxi ? | Who can get a taxi?
+= Une personne qui ne peut pas marcher. | A person who can't walk. | "Les personnes en fauteuil roulant."
+- Un voyageur très pressé. | A passenger in a great hurry. | Not said.
+- Une personne qui a raté la dernière navette du soir. | A person who missed the last shuttle of the evening. | Not said.
+- Un client qui paie le prix normal d'un taxi. | A customer who pays the normal price of a taxi. | Opposite: they pay "au prix d'un billet de métro".
+> 5
+
+# lh24 | B1 | conversation | Leisure | On va aux pommes ? | Shall we go apple picking? | qc
+w: un verger = an orchard ; cueillir = to pick ; la récolte = the harvest ; mûr = ripe ; une tarte = a pie ; louer = to rent
+B: Tu fais quoi, dimanche ? Nous, on va cueillir des pommes, à une heure de Montréal. | What are you doing on Sunday? We're going to pick apples, an hour from Montréal.
+A: Cueillir des pommes ? Mais il y en a à l'épicerie ! | Pick apples? But there are some at the grocery store!
+B: Ce n'est pas pareil. Ici, c'est une tradition d'automne. On monte dans un tracteur, on mange sur l'herbe, et les enfants courent partout. | It's not the same. Here it's an autumn tradition. You ride on a tractor, you eat on the grass, and the children run everywhere.
+A: Et ça coûte combien ? | And how much does it cost?
+B: L'entrée est gratuite. On paie seulement le sac : douze dollars pour cinq kilos. | Entry is free. You only pay for the bag: twelve dollars for five kilos.
+A: Je viendrais bien, mais je n'ai pas de voiture. | I'd love to come, but I don't have a car.
+B: Il reste une place dans la nôtre. Mets de vieux souliers, parce qu'il a plu toute la semaine. | There is one seat left in ours. Wear old shoes, because it has rained all week.
+A: Parfait. Et le soir, je fais une tarte pour tout le monde. Chez ma mère, on la fait avec du gingembre. | Perfect. And in the evening I'll make a pie for everyone. At my mother's, we make it with ginger.
+? inference | Pourquoi l'homme aime-t-il cette sortie ? | Why does the man like this outing?
+= C'est une journée agréable dehors, en famille. | It is a pleasant day outside, with the family. | The tractor, the grass, the children who run.
+- Les pommes y coûtent moins cher qu'à l'épicerie. | Apples cost less there than at the grocery store. | Not said: he doesn't compare the prices.
+- Il travaille dans ce verger chaque automne. | He works in this orchard every autumn. | Not said.
+- C'est tout près. | It is very close. | Opposite: it is an hour away.
+> 3
+? detail | Qu'est-ce qu'il faut payer ? | What do you have to pay for?
+= Le sac de pommes. | The bag of apples. | "On paie seulement le sac."
+- L'entrée du verger et le tracteur. | Entry to the orchard and the tractor. | Opposite: "l'entrée est gratuite".
+- Une place dans la voiture. | A seat in the car. | Not said: he simply offers it.
+- Le repas sur l'herbe. | The meal on the grass. | Not said.
+> 5
+? detail | Que conseille-t-il à son amie ? | What does he advise his friend?
+= De mettre des chaussures qui peuvent se salir. | To wear shoes that can get dirty. | "Mets de vieux souliers, il a plu toute la semaine."
+- D'apporter du gingembre pour la tarte. | To bring ginger for the pie. | Wrong person: she talks about ginger herself.
+- De louer une voiture pour dimanche. | To rent a car for Sunday. | Opposite: there is a seat in his.
+- D'attendre qu'il fasse beau. | To wait for good weather. | Not said.
+> 7
+
 # lh09 | B2 | entrevue | Work | Travailler à la maison | Working from home | qc
 w: suivre = to follow ; gagner du temps = to save time ; hésiter = to hesitate ; craindre = to fear ; ne plus arriver à = to no longer manage to ; le trajet = the commute
 A: Monsieur Lambert, vous avez suivi pendant deux ans des employés qui travaillent à la maison. Alors, sont-ils plus heureux ? | Mr. Lambert, for two years you followed employees who work from home. So, are they happier?
@@ -462,6 +573,120 @@ B: Elle trouve qu'on chante trop fort. | She thinks we sing too loudly.
 - Elle a fait refaire tout l'album. | It had the whole album done again. | Too strong: two songs were asked for, one was done.
 > 7
 
+# lh25 | B2 | entrevue | Work | Un diplôme venu d'ailleurs | A degree from elsewhere | qc
+w: un diplôme = a degree, a diploma ; reconnaître = to recognize ; une infirmière = a nurse ; un stage = a work placement ; le vocabulaire = the vocabulary ; recommencer à zéro = to start from scratch
+A: Vous étiez infirmier pendant neuf ans avant d'arriver ici. Aujourd'hui, vous l'êtes de nouveau. Combien de temps a-t-il fallu ? | You were a nurse for nine years before you arrived here. Today you are one again. How long did it take?
+B: Deux ans et demi. On m'avait dit six mois, alors les premiers temps ont été durs. | Two and a half years. I had been told six months, so the early days were hard.
+A: Qu'est-ce qui a pris autant de temps ? | What took so long?
+B: Pas les examens, contrairement à ce qu'on pense. Les gestes, je les connaissais. Ce qui m'a manqué, c'étaient les papiers de mon ancienne école, qui avait fermé, et surtout le français des patients. | Not the exams, contrary to what people think. I knew the gestures. What I was missing was the papers from my old school, which had closed, and above all the French of the patients.
+A: Le français des patients ? | The French of the patients?
+B: En classe, j'avais appris « douleur ». Mais à l'hôpital, une dame me dit : « J'ai mal au cœur. » J'ai pensé au cœur, j'ai presque appelé le médecin ! Elle avait seulement envie de vomir. | In class I had learned "douleur" (pain). But at the hospital, a lady says to me: "J'ai mal au cœur." I thought of the heart, I almost called the doctor! She only felt sick to her stomach.
+A: Et que dites-vous à ceux qui arrivent maintenant ? | And what do you say to those who are arriving now?
+B: De demander leurs papiers avant de partir, et de travailler dans un hôpital tout de suite, même à un poste plus simple. J'ai servi des repas pendant un an. J'ai cru que je perdais mon temps, alors que c'est là que j'ai appris à parler. | To ask for their papers before they leave, and to work in a hospital right away, even in a simpler job. I served meals for a year. I thought I was wasting my time, when in fact that is where I learned to speak.
+? detail | Qu'est-ce qui a retardé cet homme ? | What delayed this man?
+= Des documents difficiles à obtenir. | Documents that were hard to get. | "Les papiers de mon ancienne école, qui avait fermé."
+- Des examens beaucoup trop difficiles pour lui. | Exams that were much too hard for him. | Opposite: "pas les examens".
+- Le manque de places dans les hôpitaux. | The lack of positions in hospitals. | Not said.
+- Des gestes qu'il avait oubliés. | Gestures he had forgotten. | Opposite: "les gestes, je les connaissais".
+> 4
+? inference | Pourquoi raconte-t-il l'histoire de la dame ? | Why does he tell the story about the lady?
+= Pour montrer que les patients parlent autrement que les livres. | To show that patients speak differently from books. | He knew "douleur", but not "mal au cœur".
+- Pour dire qu'il a sauvé une personne. | To say that he saved a person. | Opposite: it wasn't serious.
+- Pour critiquer un médecin qui n'est pas venu. | To criticise a doctor who didn't come. | Word trap: he almost called one.
+- Pour expliquer pourquoi il aime son métier. | To explain why he likes his job. | Not said.
+> 6
+? inference | Que pense-t-il aujourd'hui de l'année où il servait des repas ? | What does he think today of the year when he served meals?
+= Elle lui a été très utile. | It was very useful to him. | "C'est là que j'ai appris à parler."
+- Il l'a vécue comme une injustice. | He experienced it as an injustice. | Not said.
+- Elle lui a fait perdre un temps précieux. | It made him lose precious time. | Opposite: he believed that then, not today.
+- Elle lui a permis de gagner beaucoup d'argent. | It let him earn a lot of money. | Not said.
+> 8
+
+# lh26 | B2 | reportage | Work | Le vendredi libre | Friday off | qc
+w: une entreprise = a company ; un salaire = a salary ; une réunion = a meeting ; la fatigue = tiredness ; un essai = a trial ; se plaindre = to complain
+N: À Sherbrooke, une entreprise de quarante personnes fait un essai depuis un an : quatre jours de travail par semaine, avec le même salaire. | In Sherbrooke, a company of forty people has been running a trial for a year: four days of work a week, with the same salary.
+N: Au début, la directrice n'y croyait pas. Elle pensait que les clients se plaindraient et que les commandes prendraient du retard. | At first, the director did not believe in it. She thought that customers would complain and that orders would be late.
+N: Il n'en a rien été. L'entreprise produit autant qu'avant, et les congés de maladie ont baissé d'un tiers. | Nothing of the kind happened. The company produces as much as before, and sick leave has gone down by a third.
+N: Comment est-ce possible ? On a surtout coupé dans les réunions. Celle du lundi durait deux heures. Elle dure maintenant quinze minutes, et debout. | How is that possible? They mostly cut the meetings. The one on Monday used to last two hours. Now it lasts fifteen minutes, standing up.
+N: Tout n'est pas rose pour autant. Plusieurs employés disent que les journées sont devenues plus intenses, et qu'on ne prend plus le temps de bavarder devant la machine à café. | Still, not everything is rosy. Several employees say that the days have become more intense, and that people no longer take the time to chat by the coffee machine.
+N: Une jeune employée, arrivée au printemps, a même eu du mal à connaître ses collègues. Pour elle, on a donc créé un dîner d'équipe, le mercredi, payé par la maison. | A young employee, who arrived in the spring, even had trouble getting to know her colleagues. So for her sake they created a team lunch, on Wednesdays, paid for by the company.
+N: En janvier, chacun a voté : trente-sept personnes sur quarante veulent garder leur vendredi. | In January everyone voted: thirty-seven people out of forty want to keep their Friday.
+? gist | Quel est le résultat de cet essai ? | What is the result of this trial?
+= Il fonctionne bien, malgré quelques défauts. | It works well, despite a few drawbacks. | As much produced, less sick leave, but more intense days.
+- Il a échoué, et la directrice veut l'arrêter. | It failed, and the director wants to stop it. | Opposite: thirty-seven out of forty want to go on.
+- Il plaît à tous les employés sans exception. | All employees without exception like it. | Too strong: "tout n'est pas rose".
+- Il coûte trop cher. | It costs too much. | Not said.
+> 3 5 7
+? detail | Comment l'entreprise a-t-elle gagné du temps ? | How did the company save time?
+= En raccourcissant les réunions. | By making the meetings shorter. | "On a surtout coupé dans les réunions."
+- En enlevant la machine à café. | By taking away the coffee machine. | Word trap: people chat there less.
+- En refusant une partie des commandes des clients. | By refusing some of the customers' orders. | Not said: it produces as much as before.
+- En commençant plus tôt le lundi matin. | By starting earlier on Monday morning. | Word trap: Monday is the day of the meeting.
+> 4
+? inference | Pourquoi y a-t-il un dîner le mercredi ? | Why is there a lunch on Wednesdays?
+= Pour que les gens se parlent davantage. | So that people talk to each other more. | A new employee had trouble getting to know her colleagues.
+- Pour fêter l'arrivée du printemps avec les clients. | To celebrate the arrival of spring with the customers. | Word trap: she arrived in the spring.
+- Pour remplacer la réunion de deux heures. | To replace the two-hour meeting. | Word trap: that one is only shorter.
+- Pour finir le travail du vendredi. | To finish Friday's work. | Not said.
+> 5 6
+
+# lh27 | B2 | chronique | Environment | La bibliothèque des outils | The tool library | qc
+w: une perceuse = a drill (tool) ; emprunter = to borrow ; un outil = a tool ; une armoire = a cupboard ; le voisinage = the neighbourhood ; un abonnement = a membership
+B: J'ai acheté une perceuse il y a six ans. J'ai fait le calcul : elle a tourné en tout onze minutes. Le reste du temps, elle dort dans une armoire. | I bought a drill six years ago. I did the math: it has run for eleven minutes in all. The rest of the time it sleeps in a cupboard.
+B: Je ne suis pas le seul. Dans mon immeuble, il y a neuf logements, et j'ai compté sept perceuses. | I'm not the only one. In my building there are nine apartments, and I counted seven drills.
+B: C'est en pensant à cela que des habitants de mon quartier ont ouvert une bibliothèque d'outils. Pour cinquante dollars par an, on emprunte une scie, une échelle ou une machine à coudre, comme on emprunte un roman. | With this in mind, residents of my neighbourhood opened a tool library. For fifty dollars a year, you borrow a saw, a ladder or a sewing machine, just as you borrow a novel.
+B: Je m'attendais à trouver des outils cassés. En fait, tout est vérifié à chaque retour par un ancien mécanicien, qui en profite pour donner des conseils. | I expected to find broken tools. In fact, everything is checked at each return by a former mechanic, who takes the opportunity to give advice.
+B: Car c'est cela, la vraie surprise. Les gens viennent pour l'outil, mais ils restent pour la conversation. Samedi, une étudiante apprenait à poser une étagère avec un monsieur de quatre-vingts ans. | Because that is the real surprise. People come for the tool, but they stay for the conversation. On Saturday, a student was learning to put up a shelf with a man of eighty.
+B: Est-ce que cela va sauver la planète ? Bien sûr que non. Mais ma perceuse a trouvé un nouveau logement, et elle a plus travaillé en un mois que chez moi en six ans. | Will this save the planet? Of course not. But my drill has found a new home, and it has worked more in a month than in six years at my place.
+? gist | De quoi parle cet homme ? | What is this man talking about?
+= D'un endroit où l'on partage du matériel. | Of a place where people share equipment. | "On emprunte une scie, une échelle ou une machine à coudre."
+- D'un magasin qui vend des outils usagés. | Of a shop that sells used tools. | Opposite: people borrow, they don't buy.
+- D'une bibliothèque qui manque de romans. | Of a library that is short of novels. | Word trap: "comme on emprunte un roman".
+- D'un cours de mécanique. | Of a mechanics course. | Word trap: a former mechanic checks the tools.
+> 3
+? inference | Pourquoi parle-t-il des sept perceuses de son immeuble ? | Why does he mention the seven drills in his building?
+= Pour montrer que chacun achète des choses qui servent peu. | To show that everyone buys things that are hardly used. | His own ran eleven minutes in six years.
+- Pour se plaindre du bruit que font ses voisins. | To complain about the noise his neighbours make. | Not said.
+- Pour prouver que ses voisins aiment bricoler. | To prove that his neighbours like doing repairs. | Opposite: the drills sleep in cupboards.
+- Pour vendre la sienne. | To sell his own. | Not said.
+> 1 2
+? inference | Qu'est-ce qui l'a le plus surpris ? | What surprised him the most?
+= Les rencontres que cet endroit permet. | The encounters this place makes possible. | "Ils restent pour la conversation."
+- L'état des outils, souvent cassés. | The state of the tools, often broken. | Opposite: he expected that, but everything is checked.
+- Le prix de l'abonnement. | The price of the membership. | Not said: he only gives the price.
+- L'effet énorme de ce projet sur la planète. | The huge effect of this project on the planet. | Opposite: "bien sûr que non".
+> 5
+
+# lh28 | B2 | conversation | Society | Donner son samedi | Giving up your Saturday | qc
+w: bénévole = volunteer ; une banque alimentaire = a food bank ; trier = to sort ; se sentir = to feel ; une lettre de recommandation = a reference letter ; à tour de rôle = in turns
+A: Tu as l'air fatigué. Tu as travaillé hier ? | You look tired. Did you work yesterday?
+B: Pas vraiment. Le samedi, je suis bénévole à la banque alimentaire. On a trié deux tonnes de légumes. | Not really. On Saturdays I'm a volunteer at the food bank. We sorted two tons of vegetables.
+A: Après une semaine de quarante heures ? Moi, je dormirais ! Et on ne te paie pas ? | After a forty-hour week? I would sleep! And you're not paid?
+B: Non, mais j'y gagne quand même. Quand je suis arrivé ici, je ne connaissais personne. Là-bas, tout le monde se parle en travaillant. Mon français a plus avancé entre les carottes que dans mes livres. | No, but I still gain from it. When I arrived here, I knew nobody. There, everyone talks while working. My French has improved more among the carrots than in my books.
+A: Donc, tu y vas pour toi, pas pour les autres. | So you go for yourself, not for the others.
+B: Au début, oui, je l'avoue. Puis un jour, j'ai servi une dame que je croise à l'épicerie. Elle avait honte. J'ai fait semblant de ne pas la reconnaître, et depuis, je n'ai pas manqué un samedi. | At first, yes, I admit it. Then one day I served a lady I run into at the grocery store. She was ashamed. I pretended not to recognize her, and since then I haven't missed a Saturday.
+A: Et ça ne te pèse jamais ? | And is it never a burden to you?
+B: En février, quand il fait moins vingt, un peu. Mais la responsable m'a aussi écrit une lettre de recommandation, et c'est grâce à elle que j'ai eu mon emploi. | In February, when it's minus twenty, a little. But the manager also wrote me a reference letter, and it is thanks to that letter that I got my job.
+A: Bon. À quelle heure, samedi prochain ? | Fine. What time, next Saturday?
+? inference | Qu'est-ce qui a changé la façon de voir de cet homme ? | What changed the way this man sees things?
+= La rencontre d'une femme gênée d'être là. | Meeting a woman who was embarrassed to be there. | "Elle avait honte." Since then he has not missed a Saturday.
+- La remarque de son amie sur les autres. | His friend's remark about the others. | Opposite: he had changed long before.
+- Une semaine où il avait trop travaillé. | A week when he had worked too much. | Not said.
+- Une grande tempête en février. | A big storm in February. | Word trap: February is only a bit hard.
+> 6
+? detail | Qu'est-ce qui l'a aidé à trouver un emploi ? | What helped him find a job?
+= Une lettre de la responsable. | A letter from the manager. | "C'est grâce à elle que j'ai eu mon emploi."
+- Les conseils d'une cliente de l'épicerie. | Advice from a customer of the grocery store. | Word trap: he runs into the lady there.
+- Un cours de français suivi le samedi. | A French course taken on Saturdays. | Word trap: his French improved while sorting.
+- Son expérience dans la vente de légumes. | His experience in selling vegetables. | Not said.
+> 8
+? inference | Que va probablement faire son amie ? | What will his friend probably do?
+= L'accompagner la prochaine fois. | Go along with him next time. | "À quelle heure, samedi prochain ?"
+- Dormir tard samedi. | Sleep late on Saturday. | Opposite: she said that at first.
+- Donner de l'argent à la banque alimentaire. | Give money to the food bank. | Not said.
+- Demander à être payée pour ce travail. | Ask to be paid for this work. | Not said.
+> 9
+
 # lh17 | C1 | conférence | City life | Le banc | The bench | fr
 w: un banc = a bench ; avouer = to admit ; écarter = to keep away ; se plaindre = to complain ; supprimer = to remove ; un emplacement = a location
 A: Quand une ville veut éviter des plaintes, elle commence souvent par un objet modeste : le banc. | When a city wants to avoid complaints, it often starts with a modest object: the bench.
@@ -582,3 +807,121 @@ B: D'apprendre aussi un autre domaine, le droit, la médecine, peu importe. On n
 - Elles coûtent cher à corriger. | They are expensive to correct. | Not said.
 - Elles plaisent davantage aux clients. | Customers like them better. | Not said.
 > 8
+
+# lh29 | C1 | chronique | Society | Le silence dans l'ascenseur | Silence in the elevator | qc
+w: un ascenseur = an elevator ; un inconnu = a stranger ; la gêne = awkwardness ; banal = ordinary ; une expérience = an experiment ; se tromper = to be wrong
+A: Il y a, dans mon immeuble, un ascenseur très lent. Douze étages, une minute et demie. C'est long, une minute et demie, quand on regarde ses souliers. | In my building there is a very slow elevator. Twelve floors, a minute and a half. It is long, a minute and a half, when you look at your shoes.
+A: Pendant des années, j'ai cru que je me taisais par politesse. Les gens sont fatigués, me disais-je, ils ont droit à leur silence. | For years I believed that I kept quiet out of politeness. People are tired, I told myself, they have a right to their silence.
+A: Or des chercheurs ont posé la question à des voyageurs, dans un train de banlieue. Préférez-vous parler à votre voisin, ou rester tranquille ? Presque tous ont répondu : rester tranquille. | Now, researchers put the question to travellers on a suburban train. Would you rather talk to your neighbour, or be left in peace? Almost all answered: be left in peace.
+A: Puis on a demandé à une partie d'entre eux d'engager malgré tout la conversation. À l'arrivée, c'étaient eux, et de loin, qui avaient passé le meilleur trajet. | Then they asked some of them to start a conversation all the same. On arrival, it was they, by far, who had had the best trip.
+A: Autrement dit, nous nous trompons deux fois : sur les autres, que nous croyons fermés, et sur nous-mêmes, que nous croyons mieux seuls. | In other words, we are wrong twice: about others, whom we believe to be closed, and about ourselves, whom we believe to be better off alone.
+A: Je ne voudrais pas en faire une règle. Il y a des matins où l'on a envie de disparaître dans son manteau, et une personne qui porte des écouteurs a déjà donné sa réponse. | I wouldn't want to make it a rule. There are mornings when you want to disappear into your coat, and a person wearing earphones has already given their answer.
+A: Mais la semaine dernière, j'ai essayé. J'ai dit à la dame du neuvième que ses bottes étaient belles. Rien de plus banal. Elle m'a raconté qu'elle les avait achetées pour l'enterrement de son frère, et qu'elle n'avait pas osé les remettre avant ce jour-là. | But last week I tried. I told the lady from the ninth floor that her boots were beautiful. Nothing could be more ordinary. She told me that she had bought them for her brother's funeral, and that she had not dared to wear them again until that day.
+A: Nous sommes arrivées en bas. Pour la première fois, j'ai trouvé cet ascenseur trop rapide. | We arrived at the bottom. For the first time, I found this elevator too fast.
+? gist | Quelle est l'idée principale de cette chronique ? | What is the main idea of this column?
+= On gagne souvent à parler aux inconnus. | It is often good for you to talk to strangers. | Those who talked had the best trip.
+- Il faut respecter le silence des gens fatigués. | You have to respect the silence of tired people. | Opposite: that is what she believed before.
+- Les gens des villes sont devenus trop impolis. | City people have become too rude. | Not said.
+- Les ascenseurs modernes devraient être plus rapides. | Modern elevators should be faster. | Word trap: her elevator is slow.
+> 4 5
+? detail | Que montre l'expérience dans le train ? | What does the experiment on the train show?
+= Les gens prévoient mal ce qui leur fera plaisir. | People are bad at predicting what will please them. | They wanted to be left alone, but those who talked felt better.
+- Les voyageurs aiment surtout voyager seuls. | Travellers mostly like to travel alone. | Opposite: that is only what they answered at first.
+- Un trajet en train est plus agréable quand il est court. | A train trip is nicer when it is short. | Not said.
+- Presque tout le monde parle à son voisin. | Almost everyone talks to their neighbour. | Opposite: almost all wanted silence.
+> 3 4 5
+? inference | Pourquoi l'ascenseur lui semble-t-il « trop rapide » à la fin ? | Why does the elevator seem "too fast" to her at the end?
+= La conversation l'avait touchée. | The conversation had moved her. | The boots, the brother's funeral: she would have liked to go on.
+- On l'avait enfin réparé. | It had been repaired at last. | Word trap: it is the same slow elevator.
+- Elle avait peur de rester avec la dame. | She was afraid of staying with the lady. | Opposite.
+- Elle descendait seulement du neuvième étage. | She was only going down from the ninth floor. | Word trap: the lady lives on the ninth floor.
+> 7 8
+
+# lh30 | C1 | entrevue | City life | Trop de visiteurs | Too many visitors | qc
+w: un maire = a mayor ; un habitant = a resident ; loger = to house, to stay ; une taxe = a tax ; attirer = to attract ; le bord du fleuve = the riverside
+A: Monsieur le maire, votre village a huit cents habitants l'hiver et six mille visiteurs par jour l'été. Vous venez de limiter les locations de vacances. Vous n'aimez plus les touristes ? | Mr. Mayor, your village has eight hundred residents in winter and six thousand visitors a day in summer. You have just limited holiday rentals. Don't you like tourists any more?
+B: J'en ai besoin, madame. Sans eux, la boulangerie ferme en octobre. Mais l'an dernier, l'infirmière du village a quitté son poste, faute de logement. Ce jour-là, j'ai compris que nous étions en train de vendre la maison pour payer la peinture. | I need them, madam. Without them, the bakery closes in October. But last year, the village nurse left her job because she had no place to live. That day I understood that we were selling the house to pay for the paint.
+A: C'est joli, mais que répondez-vous aux propriétaires ? Ils disent que vous leur prenez leur retraite. | That is nicely put, but what do you say to the owners? They say you are taking away their retirement.
+B: Je leur réponds que rien n'est interdit à celui qui loue la maison où il habite. La règle vise les maisons vides dix mois sur douze. Il y en avait soixante, dont vingt appartenaient à une seule entreprise de Toronto. | I tell them that nothing is forbidden to someone who rents out the house they live in. The rule is aimed at houses that are empty ten months out of twelve. There were sixty of them, and twenty of those belonged to a single company from Toronto.
+A: Et si les visiteurs vont dépenser leur argent ailleurs ? | And what if the visitors go and spend their money elsewhere?
+B: Certains iront, et je ne m'en cache pas. Nous avons fait nos calculs : un visiteur qui dort ici deux nuits rapporte plus que dix personnes qui s'arrêtent une heure pour prendre une photo du fleuve. | Some will, and I make no secret of it. We did our math: a visitor who sleeps here for two nights brings in more than ten people who stop for an hour to take a picture of the river.
+B: C'est donc ceux-là que nous voulons attirer, avec des sentiers et des repas du pays, plutôt qu'avec un stationnement de plus. | So those are the ones we want to attract, with trails and local meals, rather than with one more parking lot.
+A: Quand saurez-vous si vous aviez raison ? | When will you know whether you were right?
+B: Pas en regardant les caisses, en tout cas. Le jour où l'école devra ouvrir une deuxième classe, on en reparlera. | Not by looking at the cash registers, in any case. The day the school has to open a second class, we'll talk about it again.
+? inference | Que veut dire le maire par « vendre la maison pour payer la peinture » ? | What does the mayor mean by "selling the house to pay for the paint"?
+= Le tourisme faisait partir ceux qui font vivre le village. | Tourism was driving away the people who keep the village alive. | The nurse left because she found no housing.
+- Les maisons du village sont en très mauvais état. | The houses in the village are in very bad condition. | Word trap: "peinture" is only an image.
+- Le village doit vendre des maisons pour payer ses dettes. | The village has to sell houses to pay its debts. | Word trap: it is an image.
+- La peinture coûte trop cher. | Paint is too expensive. | Word trap.
+> 2
+? detail | Qui est touché par la nouvelle règle ? | Who is affected by the new rule?
+= Les propriétaires de maisons presque toujours vides. | The owners of houses that are almost always empty. | "La règle vise les maisons vides dix mois sur douze."
+- Tous ceux qui louent une chambre chez eux. | Everyone who rents out a room in their home. | Opposite: nothing is forbidden to them.
+- Les commerçants. | The shopkeepers. | Not said.
+- Les visiteurs qui restent plusieurs nuits. | Visitors who stay for several nights. | Opposite: he wants to attract them.
+> 4
+? inference | Quel signe montrerait au maire qu'il a réussi ? | What sign would show the mayor that he has succeeded?
+= Plus de familles qui vivent sur place. | More families living there. | "Le jour où l'école devra ouvrir une deuxième classe."
+- Des commerces qui gagnent plus d'argent. | Shops that make more money. | Opposite: "pas en regardant les caisses".
+- Un été sans touristes. | A summer without tourists. | Opposite: he needs them.
+- Des touristes toujours plus nombreux au bord du fleuve. | More and more tourists by the river. | Opposite: he prefers fewer who stay longer.
+> 9
+
+# lh31 | C1 | conférence | Learning French | L'accent qu'on garde | The accent we keep | qc
+w: un accent = an accent ; effacer = to erase ; se faire comprendre = to make oneself understood ; un enregistrement = a recording ; juger = to judge ; l'oreille = the ear
+A: On me demande souvent, après mes cours : « Madame, combien de temps pour perdre mon accent ? » Je réponds toujours par une autre question : pour le perdre où, exactement, et au profit de qui ? | People often ask me after my classes: "Madam, how long does it take to lose my accent?" I always answer with another question: to lose it where, exactly, and for whose benefit?
+A: Un accent, c'est la trace d'une autre langue. Celui qui en a un parle au moins deux langues ; celui qui s'en moque n'en parle souvent qu'une. | An accent is the trace of another language. Someone who has one speaks at least two languages; someone who laughs at it often speaks only one.
+A: Je ne dis pas que la prononciation est sans importance. Si je confonds « poisson » et « poison », le repas risque d'être triste. Il y a donc des sons qu'il faut travailler, et longtemps. | I'm not saying that pronunciation doesn't matter. If I mix up "poisson" (fish) and "poison" (poison), the meal may be a sad one. So there are sounds you have to work on, and for a long time.
+A: Mais nos études montrent que l'accent et la clarté sont deux choses différentes. Nous avons fait écouter des enregistrements à cent personnes. Certaines voix, jugées très « étrangères », avaient été comprises mot pour mot. | But our studies show that accent and clarity are two different things. We played recordings to a hundred people. Some voices, judged very "foreign", had been understood word for word.
+A: Qu'est-ce qui gênait donc ces personnes, quand elles ne comprenaient pas ? Rarement une voyelle. Presque toujours le rythme : des mots collés, des pauses au mauvais endroit, une phrase dite trop vite, par peur. | So what bothered these people, when they did not understand? Rarely a vowel. Almost always the rhythm: words stuck together, pauses in the wrong place, a sentence said too fast, out of fear.
+A: Voilà pourquoi je conseille de ralentir avant de corriger. Et j'ajoute ceci, pour ceux qui écoutent : l'oreille aussi s'entraîne. Après dix minutes avec une voix nouvelle, la plupart d'entre nous comprennent déjà beaucoup mieux. | That is why I advise slowing down before correcting. And I add this, for those who listen: the ear can be trained too. After ten minutes with a new voice, most of us already understand much better.
+A: Se comprendre est un travail qui se fait à deux. Il est temps de cesser de le confier à une seule personne. | Understanding each other is a job for two. It is time to stop giving it to just one person.
+? gist | Que défend cette conférencière ? | What does this speaker argue for?
+= Être clair compte plus que de parler sans accent. | Being clear matters more than speaking without an accent. | "L'accent et la clarté sont deux choses différentes."
+- Il faut perdre son accent le plus vite possible. | You have to lose your accent as fast as possible. | Opposite.
+- La prononciation n'a aucune importance. | Pronunciation has no importance at all. | Too strong: "je ne dis pas que la prononciation est sans importance".
+- On devrait parler plus vite pour avoir l'air sûr de soi. | You should speak faster to look sure of yourself. | Opposite: she advises slowing down.
+> 3 4 6
+? detail | Qu'est-ce qui empêche le plus souvent de comprendre ? | What most often gets in the way of understanding?
+= Un mauvais rythme. | A bad rhythm. | "Presque toujours le rythme."
+- Une voyelle mal prononcée. | A badly pronounced vowel. | Opposite: "rarement une voyelle".
+- Une voix trop basse. | A voice that is too low. | Not said.
+- Le bruit autour des gens qui parlent. | The noise around the people who are talking. | Not said.
+> 5
+? inference | Que veut-elle dire dans sa dernière phrase ? | What does she mean in her last sentence?
+= Celui qui écoute doit aussi faire un effort. | The listener has to make an effort too. | "L'oreille aussi s'entraîne"; "un travail qui se fait à deux".
+- Il vaut mieux apprendre une langue avec un ami. | It is better to learn a language with a friend. | Word trap: "à deux" means the speaker and the listener.
+- Le professeur ne peut pas tout faire dans une classe. | The teacher can't do everything in a class. | Not said.
+- Chacun doit corriger ses fautes seul. | Everyone should correct their mistakes alone. | Opposite.
+> 6 7
+
+# lh32 | C1 | entrevue | Health | Le médecin qui prescrit des promenades | The doctor who prescribes walks | qc
+w: une ordonnance = a prescription ; un médicament = a medicine ; une preuve = proof ; soigner = to treat, to care for ; un patient = a patient ; en revanche = on the other hand
+A: Docteur, depuis trois ans, vous écrivez sur vos ordonnances : « deux heures dans un parc, chaque semaine ». Vos patients ne se sentent pas un peu trompés ? | Doctor, for three years you have been writing on your prescriptions: "two hours in a park, every week". Don't your patients feel a bit cheated?
+B: Au contraire. Ce que je leur disais avant, « sortez un peu », ils l'oubliaient dans l'escalier. Une ordonnance, on la colle sur le frigo. | On the contrary. What I used to tell them, "go out a bit", they forgot on the stairs. A prescription gets stuck on the fridge.
+A: Mais est-ce vraiment de la médecine ? | But is it really medicine?
+B: Prudence. Je ne soigne pas une pneumonie avec des arbres, et je n'ai retiré à personne ses médicaments. En revanche, pour le stress, le sommeil, la tension, nous avons des données sérieuses. Ce qui nous manque encore, c'est de savoir pourquoi ça marche. | Careful. I don't treat pneumonia with trees, and I haven't taken anyone off their medicine. On the other hand, for stress, sleep and blood pressure, we have serious data. What we still don't know is why it works.
+A: Que voulez-vous dire ? | What do you mean?
+B: Est-ce l'air, le mouvement, la lumière, ou simplement deux heures sans téléphone ? Certains de mes collègues attendent la réponse avant d'agir. Moi, je constate qu'une promenade ne coûte rien et ne donne pas de boutons. | Is it the air, the movement, the light, or simply two hours without a phone? Some of my colleagues are waiting for the answer before they act. I just note that a walk costs nothing and doesn't give you a rash.
+A: Encore faut-il avoir un parc près de chez soi. | You still need to have a park near your home.
+B: Vous touchez le vrai problème. Mes patients les plus malades habitent les rues où il y a le moins d'arbres. J'ai fini par écrire une ordonnance à la mairie. | You are touching on the real problem. My sickest patients live on the streets with the fewest trees. I ended up writing a prescription to city hall.
+A: Et la mairie a répondu ? | And did city hall answer?
+B: Elle a planté quarante arbres. Ils sont encore plus petits que mes patients, mais je suis patient, moi aussi. | It planted forty trees. They are still smaller than my patients, but I am patient too.
+? inference | Pourquoi écrit-il ce conseil sur une ordonnance ? | Why does he write this advice on a prescription?
+= Les gens le prennent alors plus au sérieux. | People then take it more seriously. | Advice was forgotten "dans l'escalier"; a prescription goes on the fridge.
+- Le parc demande un papier du médecin à l'entrée. | The park asks for a paper from the doctor at the entrance. | Not said.
+- La loi l'oblige à tout noter pour ses patients. | The law makes him write everything down for his patients. | Not said.
+- Cela remplace leurs médicaments. | It replaces their medicines. | Opposite: he took no one off their medicine.
+> 2
+? detail | Qu'est-ce qu'on ne sait pas encore, selon lui ? | What do we not know yet, according to him?
+= La raison pour laquelle les promenades font du bien. | The reason why walks do you good. | "Ce qui nous manque encore, c'est de savoir pourquoi ça marche."
+- Si marcher aide vraiment à mieux dormir. | Whether walking really helps you sleep better. | Opposite: "nous avons des données sérieuses".
+- Combien coûte une promenade. | How much a walk costs. | Word trap: it costs nothing.
+- Quels médicaments soignent la pneumonie. | Which medicines treat pneumonia. | Word trap.
+> 4 6
+? inference | Quel « vrai problème » voit-il ? | Which "real problem" does he see?
+= Tous les quartiers n'ont pas les mêmes espaces verts. | Not all neighbourhoods have the same green spaces. | The sickest patients live where there are the fewest trees.
+- Les arbres de la ville ne poussent pas assez vite. | The city's trees don't grow fast enough. | True, but not the question: they are still small.
+- Ses collègues refusent de travailler avec lui. | His colleagues refuse to work with him. | Not said: some are only waiting for proof.
+- Ses patients manquent de temps. | His patients are short of time. | Not said.
+> 7 8

@@ -1,0 +1,164 @@
+# "Change the sentence" (#/drill/change): one sentence, said in other ways, out loud. Build: python3 tools/build_change.py
+# @ id | level | French | English          - cue [= the words it is about] | French | English          The cues stand in js/drills.js (CUES).
+@ ch01 | A1 | Je travaille à la maison. | I work at home.
+- no | Je ne travaille pas à la maison. | I don't work at home.
+- ask | Est-ce que vous travaillez à la maison ? | Do you work at home?
+- we | Nous travaillons à la maison. | We work at home.
+- going | Je vais travailler à la maison. | I'm going to work at home.
+@ ch02 | A1 | J'habite à Montréal. | I live in Montréal.
+- no | Je n'habite pas à Montréal. | I don't live in Montréal.
+- ask | Est-ce que vous habitez à Montréal ? | Do you live in Montréal?
+- we | Nous habitons à Montréal. | We live in Montréal.
+- going | Je vais habiter à Montréal. | I'm going to live in Montréal.
+@ ch03 | A1 | Je prends le métro. | I take the metro.
+- no | Je ne prends pas le métro. | I don't take the metro.
+- ask | Est-ce que vous prenez le métro ? | Do you take the metro?
+- we | Nous prenons le métro. | We take the metro.
+- going | Je vais prendre le métro. | I'm going to take the metro.
+@ ch04 | A1 | J'ai une voiture. | I have a car.
+- no | Je n'ai pas de voiture. | I don't have a car.
+- ask | Est-ce que vous avez une voiture ? | Do you have a car?
+- we | Nous avons une voiture. | We have a car.
+- going | Je vais avoir une voiture. | I'm going to have a car.
+@ ch05 | A1 | Je suis malade. | I am sick.
+- no | Je ne suis pas malade. | I am not sick.
+- ask | Est-ce que vous êtes malade ? | Are you sick?
+- we | Nous sommes malades. | We are sick.
+- going | Je vais être malade. | I'm going to be sick.
+@ ch06 | A1 | Je parle français. | I speak French.
+- no | Je ne parle pas français. | I don't speak French.
+- ask | Est-ce que vous parlez français ? | Do you speak French?
+- we | Nous parlons français. | We speak French.
+- going | Je vais parler français. | I'm going to speak French.
+@ ch07 | A1 | Je veux un café. | I want a coffee.
+- no | Je ne veux pas de café. | I don't want any coffee.
+- ask | Est-ce que vous voulez un café ? | Do you want a coffee?
+- we | Nous voulons un café. | We want a coffee.
+- like | Je voudrais un café. | I would like a coffee.
+@ ch08 | A1 | Je fais les courses. | I do the shopping.
+- no | Je ne fais pas les courses. | I don't do the shopping.
+- ask | Est-ce que vous faites les courses ? | Do you do the shopping?
+- we | Nous faisons les courses. | We do the shopping.
+- going | Je vais faire les courses. | I'm going to do the shopping.
+@ ch09 | A1 | Je mange à midi. | I eat at noon.
+- no | Je ne mange pas à midi. | I don't eat at noon.
+- ask | Est-ce que vous mangez à midi ? | Do you eat at noon?
+- we | Nous mangeons à midi. | We eat at noon.
+- going | Je vais manger à midi. | I'm going to eat at noon.
+@ ch10 | A1 | Je vais au travail en autobus. | I go to work by bus.
+- no | Je ne vais pas au travail en autobus. | I don't go to work by bus.
+- ask | Est-ce que vous allez au travail en autobus ? | Do you go to work by bus?
+- we | Nous allons au travail en autobus. | We go to work by bus.
+- going | Je vais aller au travail en autobus. | I'm going to go to work by bus.
+@ ch11 | A1 | Je comprends la question. | I understand the question.
+- no | Je ne comprends pas la question. | I don't understand the question.
+- ask | Est-ce que vous comprenez la question ? | Do you understand the question?
+- we | Nous comprenons la question. | We understand the question.
+@ ch12 | A1 | Je finis à cinq heures. | I finish at five o'clock.
+- no | Je ne finis pas à cinq heures. | I don't finish at five o'clock.
+- ask | Est-ce que vous finissez à cinq heures ? | Do you finish at five o'clock?
+- we | Nous finissons à cinq heures. | We finish at five o'clock.
+- going | Je vais finir à cinq heures. | I'm going to finish at five o'clock.
+@ ch13 | A2 | J'achète du pain. | I buy bread.
+- past | J'ai acheté du pain. | I bought bread.
+- no | Je n'achète pas de pain. | I don't buy bread.
+- small = du pain | J'en achète. | I buy some.
+- just | Je viens d'acheter du pain. | I have just bought bread.
+@ ch14 | A2 | Je regarde le film. | I watch the film.
+- past | J'ai regardé le film. | I watched the film.
+- didnt | Je n'ai pas regardé le film. | I didn't watch the film.
+- small = le film | Je le regarde. | I watch it.
+- just | Je viens de regarder le film. | I have just watched the film.
+@ ch15 | A2 | Marie va au cinéma. | Marie goes to the movies.
+- past | Marie est allée au cinéma. | Marie went to the movies.
+- didnt | Marie n'est pas allée au cinéma. | Marie didn't go to the movies.
+- small = au cinéma | Marie y va. | Marie goes there.
+- used | Marie allait au cinéma. | Marie used to go to the movies.
+@ ch16 | A2 | J'appelle ma mère. | I call my mother.
+- past | J'ai appelé ma mère. | I called my mother.
+- small = ma mère | Je l'appelle. | I call her.
+- used | J'appelais ma mère. | I used to call my mother.
+- just | Je viens d'appeler ma mère. | I have just called my mother.
+@ ch17 | A2 | Je parle à mon patron. | I talk to my boss.
+- past | J'ai parlé à mon patron. | I talked to my boss.
+- didnt | Je n'ai pas parlé à mon patron. | I didn't talk to my boss.
+- small = à mon patron | Je lui parle. | I talk to him.
+- just | Je viens de parler à mon patron. | I have just talked to my boss.
+@ ch18 | A2 | Nous attendons le bus. | We wait for the bus.
+- past | Nous avons attendu le bus. | We waited for the bus.
+- didnt | Nous n'avons pas attendu le bus. | We didn't wait for the bus.
+- small = le bus | Nous l'attendons. | We wait for it.
+- used | Nous attendions le bus. | We used to wait for the bus.
+@ ch19 | A2 | Ils arrivent en retard. | They arrive late.
+- past | Ils sont arrivés en retard. | They arrived late.
+- didnt | Ils ne sont pas arrivés en retard. | They didn't arrive late.
+- used | Ils arrivaient en retard. | They used to arrive late.
+- going | Ils vont arriver en retard. | They are going to arrive late.
+@ ch20 | A2 | J'écris à mes parents. | I write to my parents.
+- past | J'ai écrit à mes parents. | I wrote to my parents.
+- small = à mes parents | Je leur écris. | I write to them.
+- used | J'écrivais à mes parents. | I used to write to my parents.
+- just | Je viens d'écrire à mes parents. | I have just written to my parents.
+@ ch21 | A2 | Il fait froid. | It is cold.
+- no | Il ne fait pas froid. | It is not cold.
+- quest | Est-ce qu'il fait froid ? | Is it cold?
+- was | Il faisait froid. | It was cold.
+- going | Il va faire froid. | It is going to be cold.
+@ ch22 | A2 | Je vois mes amis. | I see my friends.
+- past | J'ai vu mes amis. | I saw my friends.
+- didnt | Je n'ai pas vu mes amis. | I didn't see my friends.
+- small = mes amis | Je les vois. | I see them.
+- used | Je voyais mes amis. | I used to see my friends.
+@ ch23 | A2 | Je me lève tôt. | I get up early.
+- no | Je ne me lève pas tôt. | I don't get up early.
+- we | Nous nous levons tôt. | We get up early.
+- used | Je me levais tôt. | I used to get up early.
+- going | Je vais me lever tôt. | I'm going to get up early.
+@ ch24 | B1 | Je prends rendez-vous chez le médecin. | I make an appointment with the doctor.
+- must | Il faut que je prenne rendez-vous chez le médecin. | I have to make an appointment with the doctor.
+- will | Je prendrai rendez-vous chez le médecin. | I will make an appointment with the doctor.
+- would | Je prendrais rendez-vous chez le médecin. | I would make an appointment with the doctor.
+@ ch25 | B1 | Nous partons demain. | We leave tomorrow.
+- must | Il faut que nous partions demain. | We have to leave tomorrow.
+- will | Nous partirons demain. | We will leave tomorrow.
+- would | Nous partirions demain. | We would leave tomorrow.
+- said | Il a dit que nous partions demain. | He said that we were leaving tomorrow.
+@ ch26 | B1 | Je fais mes devoirs. | I do my homework.
+- must | Il faut que je fasse mes devoirs. | I have to do my homework.
+- will | Je ferai mes devoirs. | I will do my homework.
+- would | Je ferais mes devoirs. | I would do my homework.
+- had | J'avais déjà fait mes devoirs. | I had already done my homework.
+@ ch27 | B1 | Elle est malade. | She is sick.
+- will | Elle sera malade. | She will be sick.
+- would | Elle serait malade. | She would be sick.
+- said | Il a dit qu'elle était malade. | He said that she was sick.
+@ ch28 | B1 | Nous avons une réunion. | We have a meeting.
+- must | Il faut que nous ayons une réunion. | We have to have a meeting.
+- will | Nous aurons une réunion. | We will have a meeting.
+- would | Nous aurions une réunion. | We would have a meeting.
+- said | Il a dit que nous avions une réunion. | He said that we had a meeting.
+@ ch29 | B1 | Je réponds au courriel. | I answer the email.
+- must | Il faut que je réponde au courriel. | I have to answer the email.
+- will | Je répondrai au courriel. | I will answer the email.
+- small = au courriel | J'y réponds. | I answer it.
+- had | J'avais déjà répondu au courriel. | I had already answered the email.
+@ ch30 | B1 | Je remplis le formulaire. | I fill in the form.
+- must | Il faut que je remplisse le formulaire. | I have to fill in the form.
+- will | Je remplirai le formulaire. | I will fill in the form.
+- small = le formulaire | Je le remplis. | I fill it in.
+- had | J'avais déjà rempli le formulaire. | I had already filled in the form.
+@ ch31 | B1 | Le propriétaire répare le chauffage. | The landlord repairs the heating.
+- by = Le chauffage | Le chauffage est réparé par le propriétaire. | The heating is repaired by the landlord.
+- small = le chauffage | Le propriétaire le répare. | The landlord repairs it.
+- must | Il faut que le propriétaire répare le chauffage. | The landlord has to repair the heating.
+- will | Le propriétaire réparera le chauffage. | The landlord will repair the heating.
+@ ch32 | B1 | Vous êtes en avance. | You are early.
+- must | Il faut que vous soyez en avance. | You have to be early.
+- will | Vous serez en avance. | You will be early.
+- would | Vous seriez en avance. | You would be early.
+- said | Il a dit que vous étiez en avance. | He said that you were early.
+@ ch33 | B1 | Ils viennent à la fête. | They come to the party.
+- must | Il faut qu'ils viennent à la fête. | They have to come to the party.
+- will | Ils viendront à la fête. | They will come to the party.
+- would | Ils viendraient à la fête. | They would come to the party.
+- said | Il a dit qu'ils venaient à la fête. | He said that they were coming to the party.

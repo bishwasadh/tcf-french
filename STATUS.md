@@ -2,6 +2,84 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.119.0 (2026-12-28): 12 more long recordings, and "Write it back" can be heard
+- **"Long recordings" has 32 now (20 before), as long as in the exam:** four everyday ones (B1), four interviews and reports (B2), four talks and debates (C1), each with six words, three questions and a reason for every answer. Life here: heating that fails, a word from the daycare, the metro that closes, apple picking, a nurse's degree, Friday off, a tool library, a food bank, an accent, a village with too many visitors. Source `tools/hear-src.txt`. Written by AI and read by the grammar checker, no teacher has read them. The device voice says them until they are recorded.
+- **"Write it back": "Listen to it" on the reading page, and after each sentence you hear the right one.** Own voices for these sentences come in a later round.
+
+## v5.118.0 (2026-12-28): words in small pieces, and "Keep saying"
+- **The way the lesson showed "bon + soir" (the owner liked it) is now there for 540 words:** the 1,120 words, the exam words and the everyday lessons. A card has a quiet line "Pieces: pour for, boire to drink" under the meaning. In the sets of eight the question shows the pieces first ("So what is pourboire?"), always after the word was heard and explained. Also in the lessons and in the dictionary. Source `tools/pieces-src.txt`, `tools/build_pieces.py`, `js/pieces.js`. Written by AI, no teacher has read them.
+- **"Keep saying" beside Listen and Slower** (`js/loop.js`): the sound comes again and again with a pause to repeat it, "Your turn", until you tap it, tap elsewhere or go on, 20 times at most. It is on the cards of letters, words and sentences, "Ask out loud", "Build a sentence", the scenes and the dictionary.
+- **Sound pairs: in the test the woman and the man take turns.** Hearing two people trains the ear for the sound, not for one voice. A tap on Woman or Man still decides from then on.
+- A grammar checker (LanguageTool) read all 18,943 French and 18,442 English texts. One real mistake each: "mon laveuse" (now "ma laveuse") and "Thank for the gift".
+- New test `tools/tests/loop.py`.
+
+## v5.117.0 (2026-12-28): 160 more words for the exam
+- **"Learn new words" has 35 lists with 1,120 words now (30 lists, 960 words before).** The new lists: In the kitchen and at home, In town and at work, More things people do, What it is like and how, Ideas in longer texts (`co31` to `co35`).
+- They were chosen by counting: words that come up in the app's own practice questions, mock tests and long texts and that no lesson or list taught yet. With all lessons, cards and lists a learner now knows about 93.8 of 100 words there (92.7 before); about 95 are enough to follow a text without a dictionary. Many of the rest are names.
+- Each word has an English and a Nepali meaning, a "how to say it" line and an example sentence, all written by AI. No teacher and no Nepali speaker has read them.
+- The device voice says the words and examples that have no clip yet; they are in `tools/voices/exam-lines.json`.
+
+## v5.116.0 (2026-12-28): own voices for the sentences you say yourself
+- About 884 new clips: "Change the sentence", the right sentences of "Typical mistakes" and "Better sentences", "Ask out loud" (one asks, the other answers), the present of the first 18 verbs and the example sentences of all 65 verbs. One voice for each line, woman and man take turns.
+- More of the words that failed before, two more listening questions and the talk of m09. Only these still use the device voice in the listening: M1-L-021 ("Docteure" is swallowed each time), the text of m07 and the long recording lh16.
+- Checked sound by sound by the computer, unclear ones left out. Nobody has listened to all of them.
+
+## v5.115.0 (2026-12-27): own voices for opinions, long texts and mock test 5
+- About 1,800 new clips. "Give your opinion" (all 30 topics): one person says a whole talk, woman and man take turns by topic, and the other one is the examiner. Also the words before the long texts, mock test 5 (38 of its 39 recordings), the role-plays r25 to r28, and more of the words that failed before (the 960 words: woman 896, man 884).
+- The listening of the exam part is nearly complete. Only these still use the device voice: L1-032, M1-L-021, M5-L-007, the text of lesson m07, the talk of m09 and the long recording lh16.
+- Listening question L6-040 says something sensible now: people who *would like to* repair their appliances give up. Text, English and clip changed together.
+- Checked sound by sound by the computer; 22 clips were left out. Nobody has listened to all of them.
+- `exam_clips.py pack` no longer takes out a live clip because an older take of it was refused.
+
+## v5.114.0 (2026-12-27): four more talks where you ask
+- **"Ask and get answers" has 28 talks now (24 before)**, on themes that people reported from the exam in December 2026: who looks after my dog (r25), a repaired phone instead of a new one (r26), less stress (r27), seeing the whales (r28). All B1, two with *vous* and two with *tu*. Written for this app; no exam question is copied. No French teacher has read them.
+- They are said by the device voice until own voices are recorded: 40 lines, already in `tools/voices/exam-lines.json`.
+- 9 new words have a meaning, and 49 words have a "how to say it" line that was missing (40 of them were in older texts).
+- Tests: 81 more questions in other words (`asked.txt`), 27 that must find nothing (`not-asked.txt`).
+
+## v5.113.0 (2026-12-27): own voices for the example sentences
+- **935 of the 952 example sentences** of the 960 words have an own voice now, the woman and the man take turns. With the few that were there before, 943 of 960 examples have one. They are heard in the word sets and on the word cards.
+- Left out: 7 that failed the check while recording, and 10 in which a small word was swallowed or could be heard as another one ("Un café ?", "Vide la poubelle"). These use the device voice; the 10 takes are in `exam-refuse.txt`.
+- Each sentence was compared with its text by a speech recogniser, and sound by sound, while it was recorded; differences were read again by script. Nobody has listened to all of them.
+- Only clips were added; no text, id or saved key changed.
+
+## v5.112.0 (2026-12-27): a way back in the last practice pages
+- **Back is now also in** "Give your opinion", "Talk about yourself", the themes, the guided writing, the single listening and reading questions, and the mistake notebook. The mock test stays as it is, because there the exam's own rules count.
+- The first answer counts, so going back changes no result. In the exam questions, a question you come back to still shows your answer; one you skipped can be answered.
+- In the guided writing, Back on the first part goes to your plan when you came from there (before, it went to the very start).
+- Tests: `back_steps.mjs` walks through the four guided pages too, new `back_exam.mjs` for the exam questions.
+
+## v5.111.0 (2026-12-27): a way back in the drills, too
+- **Every drill has Back now** (change the sentence, mixed grammar, le or la, verbs, numbers, hard sounds, linking words). The first answer counts, so going back changes no result (`tally()` in `js/ui.js`).
+- "Read the rule" under "Change the sentence" opens the lesson about the word that was used: y, en, lui and leur have their own lessons, and so has the past with être (before, always "It, him, her, them" and the past with avoir).
+- Tests: `back_steps.mjs` walks through the drills, `change.mjs` checks that a second answer counts for nothing.
+
+## v5.110.0 (2026-12-27): old grammar comes back, and sentences to change
+- **A finished grammar lesson comes back by itself.** Before, it returned only when all 96 were done. Now a grammar lesson starts with up to three quick questions from earlier ones, once a day: after 2, 7, 21 and then every 60 days, the ones that wait longest first. A wrong answer starts the gaps again and comes sooner in "Mixed grammar". The result of the new lesson and of the old one does not change; Skip leaves it waiting. Kept in `state.zero` under `gr-<lesson>`, so it syncs (`js/grammar.js`). The idea (spaced practice, short retrieval at the start of a lesson) is from GarethManning/education-agent-skills; no text was copied.
+- **New: "Change the sentence"** (`#/drill/change`), after the pattern drills of the FSI courses (idea: phunterlau/fsi, MIT). You see a sentence and say it another way, out loud: no, a question, we, yesterday, a small word for "le film", il faut que. Then you look, hear it, and say if you had it. 33 sentences, 129 changes, three levels, all open. In Drills, Grammar, the search, and the plan on Monday and Thursday. The device voice says them. No French teacher has read them.
+- 11 new words have a meaning and a sound line.
+- "Light tap you can feel" works on a real iPhone (tried on 2026-12-27), so it is no longer called a try-out. It stays off until it is switched on.
+- Tests: new `comeback.mjs` and `change.mjs`.
+
+## v5.109.0 (2026-12-27): four more long reading texts
+- **"Long texts" has 28 texts now (24 before):** four new ones at level B2, each with six words, three questions and a reason for every answer: repairing instead of throwing away, a nurse from Kathmandu who starts again in Sherbrooke, children who may be bored, trees against the heat (`tools/long-src.txt`, `lr25` to `lr28`). People and places in them are invented. No French teacher has read them.
+- 43 words of these texts got a meaning when tapped.
+- Repaired: the panel with a word's meaning could still be pressed while it was going away, and it moved also with "Reduce Motion" (since 5.108.0).
+
+## v5.108.0 (2026-12-27): things you can hold with your finger
+The owner chose open-source skills for "feel like a real app". Read and used here: mobile-native, apple-design and review-animations (emilkowalski/skills, MIT), better-ui (jakubkrehel/skills, MIT), haptics (howdoiusekeyboard/haptics, MIT). They are guides for us; no code of theirs is in the app. Most of what they ask for was there already.
+- **An open word card can be thrown:** to the right is Good, to the left is Again. It stays under the finger, a quick flick is enough, a short pull falls back, and it flies on as fast as the finger was. The four buttons do the same as before (`js/touch.js`, `throwCard` in `js/motion.js`).
+- **The panel with a word's meaning can be pulled down.** It has a small handle on top. A pull that starts on a button does not press it.
+- **A long press on a button or a row** no longer marks its words or opens the phone's own menu. Texts to read can still be marked.
+- **The return key of the phone says "go"** where it checks a typed answer. The Feed no longer pulls the page behind it.
+- **A try-out for iPhones, off at first:** "Light tap you can feel" in Profile, Sound and voices. An unseen switch lies on the answers, because a switch is the one thing on a page that an iPhone answers with a tap. It is felt with every press, so it can't tell right from wrong. It was only tested on a made-up iPhone; nobody has felt it yet.
+- Test: new `tools/tests/touch.py`, with real touches in Chrome. Not tried on a real iPhone.
+
+## v5.107.0 (2026-12-27): six more topics for "Give your opinion"
+- **Speaking task 3 has 30 topics now (24 before)**, each with two sides, reasons, examples and questions of the examiner: a new phone every year, strict parents, screens before the age of six, stress, animals in danger, daycare or home. They are the themes from Duet's idea list that had no topic yet. No French teacher has read them; the device voice says them until they are recorded.
+- 14 words got a meaning when tapped, and four verb forms (remettent, soignent, veulent-ils, montrent-ils) a right sound line: the rule had read their silent "-ent" aloud (`ODD` in `tools/phon_rules.py`). All other words on "-ent" were looked at: right.
+- The last 16 of the new reading questions were read with all answers: nothing to correct.
+
 ## v5.106.0 (2026-12-26): own voices for the 960 words
 - About 1,700 new clips, woman and man, mostly the 960 words for NCLC 5: the woman says 842 of them and the man 856. The other words keep the device voice.
 - Unclear lines were made again: 18 more talks, stories, recordings and exam questions have own voices now (498 of the 500 listening questions, 23 of 24 talks, all 12 story chapters, 18 of 20 long recordings). Two listening questions went back to the device voice, because one word in each was wrong: L1-032 ("aux bornes" sounded like "aux bandes") and M1-L-021 ("Docteure" was spelled out).

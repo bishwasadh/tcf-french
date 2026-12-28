@@ -1,11 +1,11 @@
 // Give your opinion (data/v2/opinion.json, source tools/opinion-src.txt): speaking task 3, up to four and a half minutes without time to prepare.
-// 24 questions in two groups; the second has the themes that candidates report most often in 2026. One question = four words, one side (yes or no), two or three reasons that each bring an example, the other side, an end: a whole talk made of right sentences.
+// 30 questions in two groups; the second has the themes that candidates report most often in 2026. One question = four words, one side (yes or no), two or three reasons that each bring an example, the other side, an end: a whole talk made of right sentences.
 // Then what each kind of sentence is for, the talk without reading, the talk with only its first words, and an examiner who is not convinced. Nobody marks it.
 // Kept in state.zero under the question's id (op01 ...): side, r = the chosen reasons, both = the sides that were done. What is not finished waits in localStorage.
 import { state, save, today, dayRec, bump, keepBest } from './store.js';
 import { C } from './content.js';
 import { stop, quizClip } from './speech.js';
-import { $, esc, render, onLeave, shuffle, toast, fmtTime, SKIP, onSkip } from './ui.js';
+import { $, esc, render, onLeave, shuffle, toast, fmtTime, SKIP, onSkip, onBack, tally } from './ui.js';
 import { pronHtml, speedHtml } from './say.js';
 import { rowsHtml, wireRows } from './ladder.js';
 import { recordBox } from './recbox.js';
@@ -58,12 +58,14 @@ function screenHelp() {
 export function screenOpinion(id, part) {
   if (id === 'help') return screenHelp(); if (id === 'debate' && opinionsDone()) return debate();
   const t = opinions().find(x => x.id === id); if (!t) return screenList();
-  const old = state.zero[t.id], title = t.title_en, STEPS = 12; let me = draftOf(t.id) || (old ? { side: old.side, r: [...old.r] } : { side: 'yes', r: [0, 1] }), halt = null, off = null, right = 0, asked = 0, skipped = 0;
+  const old = state.zero[t.id], title = t.title_en, STEPS = 12; let me = draftOf(t.id) || (old ? { side: old.side, r: [...old.r] } : { side: 'yes', r: [0, 1] }), halt = null, off = null, read = [0, 0]; const T = tally();      // read: how many sentences were there without reading, of how many
   if (part === 'yes' || part === 'no') me = { side: part, r: me.side === part ? me.r : [0, 1] };
   const clear = () => { hush(); if (halt) halt(); halt = null; if (off) off(); off = null; stop(); }; onLeave(clear);
   const top = n => `<div class="zbar" role="progressbar" aria-label="Progress" aria-valuenow="${n}" aria-valuemax="${STEPS}"><i style="width:${Math.round(n / STEPS * 100)}%"></i></div>`;
   const keep = () => { try { localStorage.setItem(KEY(t.id), JSON.stringify(me)); } catch { } };
   const go = (sel, f) => { const b = $(sel); if (b) b.onclick = () => { clear(); f(); }; };
+
+  const before = f => onBack(() => { clear(); f(); });
 
   // 1. The question and four words.
   const intro = () => {
@@ -73,12 +75,13 @@ export function screenOpinion(id, part) {
     halt = wireRows(R); go('#nx', () => quiz(0)); go('#bk', talk);
   };
   // One question with three answers. item = { q, fr, en, ch, a, ear }: ear = by ear only, when there is a real voice for it.
-  const ask = (n, { q, fr, en, ch, a, by, note = '' }, next) => {
+  const ask = (n, it, next, back) => {
+    const { q, fr, en, ch, a, by, note = '' } = it;
     const ear = by && quizClip(fr);
-    render(title, `${top(n)}<h2 class="zq">${q}</h2>${by === 'examiner' ? host(ear ? '<p>Listen to my question.</p>' : `<div class="zword" lang="fr">${esc(fr)}</div>`, { who: examiner(), tint: 'teal', long: fr.length > 38 }) : ear ? '' : `<div class="${fr.length > 38 ? 'zen' : 'zword'}" lang="fr">${esc(fr)}</div>`}${LISTEN}${speedHtml()}<div class="choices">${ch.map((c, i) => `<button class="choice" data-c="${i}"><span>${esc(c)}</span></button>`).join('')}</div>${SKIP}`, PAGE); onSkip(() => { asked++; skipped++; clear(); next(); });
+    render(title, `${top(n)}<h2 class="zq">${q}</h2>${by === 'examiner' ? host(ear ? '<p>Listen to my question.</p>' : `<div class="zword" lang="fr">${esc(fr)}</div>`, { who: examiner(), tint: 'teal', long: fr.length > 38 }) : ear ? '' : `<div class="${fr.length > 38 ? 'zen' : 'zword'}" lang="fr">${esc(fr)}</div>`}${LISTEN}${speedHtml()}<div class="choices">${ch.map((c, i) => `<button class="choice" data-c="${i}"><span>${esc(c)}</span></button>`).join('')}</div>${SKIP}`, PAGE); onSkip(() => { T.pass(it.slot || it); clear(); next(); }); before(back);
     $('#hear').onclick = () => say(fr); $('#slow').onclick = () => say(fr, .6); say(fr);
     all('[data-c]').forEach(b => b.onclick = () => {
-      const ok = ch[+b.dataset.c] === a; asked++; if (ok) right++; all('[data-c]').forEach((x, i) => { x.disabled = true; if (ch[i] === a) x.classList.add('right'); else if (x === b) x.classList.add('wrong'); });
+      const ok = ch[+b.dataset.c] === a; T.first(it.slot || it, ok); all('[data-c]').forEach((x, i) => { x.disabled = true; if (ch[i] === a) x.classList.add('right'); else if (x === b) x.classList.add('wrong'); });
       const el = document.createElement('div'); el.className = 'fbar ' + (ok ? 'good' : 'badf'); el.setAttribute('role', 'status');
       el.innerHTML = `<div class="in"><div class="msg">${ok ? 'Correct' : 'Not quite'}</div><div class="small fbit"><b lang="fr">${esc(fr)}</b> = ${esc(en)}${note || pronHtml(fr)}</div><div class="row"><button class="primary" id="next">Next</button></div></div>`;
       document.body.appendChild(el); document.body.classList.add('hasbar'); go('#next', next); $('#next').focus({ preventScroll: true }); ding(ok);
@@ -87,7 +90,7 @@ export function screenOpinion(id, part) {
   // 2. What is it about? What do two of the words mean?
   const cap = s => s[0].toUpperCase() + s.slice(1), three = (a, L) => shuffle([a, ...shuffle([...new Set(L)].filter(x => x !== a)).slice(0, 2)]);
   const W = shuffle(t.words).slice(0, 2), Q = [{ q: 'What is the question about?', fr: t.q[0], en: t.q[1], a: cap(t.about), ch: three(cap(t.about), opinions().map(x => cap(x.about))), by: 'examiner' }, ...W.map(([fr, en]) => ({ q: 'What does it mean?', fr, en, a: en, ch: three(en, t.words.map(w => w[1])), by: 'ear' }))];
-  const quiz = k => (k < Q.length ? ask(1 + k, Q[k], () => quiz(k + 1)) : side());
+  const quiz = k => (k < Q.length ? ask(1 + k, Q[k], () => quiz(k + 1), () => (k ? quiz(k - 1) : intro())) : side());
   // 3. Yes or no. The easier side is the better one.
   const side = (loud = true) => {
     const s = t.sides.find(x => x.k === me.side);
@@ -97,7 +100,7 @@ export function screenOpinion(id, part) {
       <div class="navrow"><button class="primary grow" id="nx">I say it like this</button></div>`, PAGE);
     $('#hear').onclick = () => say(s.pos[0]); if (loud) say(s.pos[0]);
     all('[data-side]').forEach(b => b.onclick = () => { if (me.side !== b.dataset.side) me = { side: b.dataset.side, r: [0, 1] }; keep(); side(); $(`[data-side="${me.side}"]`)?.focus({ preventScroll: true }); });
-    go('#nx', () => { keep(); reasons(); });
+    go('#nx', () => { keep(); reasons(); }); before(() => quiz(Q.length - 1));
   };
   // 4. Two reasons, or three for a longer talk.
   const reasons = () => {
@@ -107,38 +110,38 @@ export function screenOpinion(id, part) {
       <div class="navrow"><button id="bk">Other side</button><button class="primary grow" id="nx"></button></div>`, PAGE);
     const label = () => { const b = $('#nx'); b.textContent = me.r.length < 2 ? 'Take two reasons' : `Take these ${me.r.length === 2 ? 'two' : 'three'}`; b.disabled = me.r.length < 2; }; label();
     all('[data-r]').forEach(b => b.onclick = () => { const k = +b.dataset.r, on = me.r.includes(k); me.r = on ? me.r.filter(x => x !== k) : [...me.r, k].sort(); b.setAttribute('aria-pressed', !on); label(); if (!on) say(s.r[k][0]); else stop(); });
-    go('#bk', () => { me = { side: me.side === 'yes' ? 'no' : 'yes', r: [0, 1] }; side(); }); go('#nx', () => { keep(); jobs(0); });
+    go('#bk', () => { me = { side: me.side === 'yes' ? 'no' : 'yes', r: [0, 1] }; side(); }); go('#nx', () => { keep(); deal(); jobs(0); }); before(side);
   };
   // 5. What each kind of sentence is for: its first words tell you.
   let J = [];
-  const jobs = k => {
-    if (!k) { const M = talkOf(t, me), one = kind => shuffle(M.filter(m => m.kind === kind))[0]; J = [one('example'), ...shuffle([one('but'), shuffle([one('end'), one('reason')])[0]])]; }
-    const m = J[k]; if (!m) return talk(); const what = { reason: 'one more reason', example: 'an example', but: 'the other side', end: 'the end' }[m.kind];
-    ask(6 + k, { q: 'What is this sentence for?', fr: m.fr, en: m.en, a: JOBS[m.kind], ch: three(JOBS[m.kind], Object.values(JOBS)), note: `<p style="margin:8px 0 0">When you hear <b lang="fr">${esc(first(m.fr))}</b>, ${what} is coming.</p>` }, () => jobs(k + 1));
-  };
+  const deal = () => { const M = talkOf(t, me), one = kind => shuffle(M.filter(m => m.kind === kind))[0]; J = [one('example'), ...shuffle([one('but'), shuffle([one('end'), one('reason')])[0]])].map((m, k) => { const what = { reason: 'one more reason', example: 'an example', but: 'the other side', end: 'the end' }[m.kind];
+    return { slot: 'job' + k, q: 'What is this sentence for?', fr: m.fr, en: m.en, a: JOBS[m.kind], ch: three(JOBS[m.kind], Object.values(JOBS)), note: `<p style="margin:8px 0 0">When you hear <b lang="fr">${esc(first(m.fr))}</b>, ${what} is coming.</p>` }; }); };
+  const jobs = k => (J[k] ? ask(6 + k, J[k], () => jobs(k + 1), () => (k ? jobs(k - 1) : reasons())) : talk());
   // 6. The whole talk: hear it, repeat it.
   const talk = () => {
     clear(); const M = talkOf(t, me);
     render('My talk', `${top(9)}<section class="lead"><h2>This is your talk</h2><p lang="fr">${esc(t.q[0])}</p></section>${rowsHtml(M.map(m => [m.fr, m.en]), { one: true })}
       <div class="navrow"><button id="bk">Change it</button><button class="primary grow" id="nx">Say it without reading</button></div>`, PAGE);
     all('.grows .crow').forEach((b, k) => b.insertAdjacentHTML('afterbegin', `<small>${M[k].job}</small>`)); halt = wireRows(M.map(m => [m.fr, m.en]));
-    go('#bk', side); go('#nx', () => withoutReading(M, { bar: top(10), page: PAGE, done: (k, of) => { right += k; asked += of; whole(); } }));
+    go('#bk', side); go('#nx', aloud); before(() => (J.length ? jobs(J.length - 1) : reasons()));
   };
+  let again = null;
+  const aloud = () => { again = withoutReading(talkOf(t, me), { bar: top(10), page: PAGE, back: talk, done: (k, of) => { read = [k, of]; whole(); } }); };
   // 7. All of it in one go, with only the first words to look at.
   const plan = M => `<ol class="steps themeplan">${M.map(m => `<li><b lang="fr">${esc(first(m.fr))}</b><span class="small muted">${m.job}</span></li>`).join('')}</ol>`;
   const whole = () => {
     clear(); const M = talkOf(t, me);
-    off = examinerAsks(t.q, { bar: top(11), page: PAGE, text: 'Listen, then give your whole talk.', max: 270, button: 'I said it', answer: { title: 'Look at my talk', html: mineHtml(M) }, more: `<h3>Your plan</h3>${plan(M)}` });
+    off = examinerAsks(t.q, { bar: top(11), page: PAGE, text: 'Listen, then give your whole talk.', max: 270, button: 'I said it', answer: { title: 'Look at my talk', html: mineHtml(M) }, more: `<h3>Your plan</h3>${plan(M)}`, back: () => { clear(); again(); } });
     go('#nx', () => push(0));
   };
   // 8. The examiner says something against it, or wants to know more.
   const push = k => {
     const s = t.sides.find(x => x.k === me.side), q = s.ask[k]; if (!q) return end();
-    off = examinerAsks(q, { bar: top(12), page: PAGE, head: `Question ${k + 1} of ${s.ask.length}`, text: k ? 'And one more thing.' : 'I am not sure I agree. Answer what I say.', answer: possible(q[2], q[3]) }); go('#nx', () => push(k + 1));
+    off = examinerAsks(q, { bar: top(12), page: PAGE, head: `Question ${k + 1} of ${s.ask.length}`, text: k ? 'And one more thing.' : 'I am not sure I agree. Answer what I say.', answer: possible(q[2], q[3]), back: () => { clear(); if (k) push(k - 1); else whole(); } }); go('#nx', () => push(k + 1));
   };
   const end = () => {
-    const M = talkOf(t, me), was = state.zero[t.id], both = [...new Set([...(was?.both || []), me.side])], secs = secsOf(M);
-    state.zero[t.id] = { date: today(), ...keepBest(was, right, asked, skipped), side: me.side, r: me.r, both, times: (was?.times || 0) + 1 }; bump('speaking', M.length + 2); dayRec(); save(); try { localStorage.removeItem(KEY(t.id)); } catch { }
+    const M = talkOf(t, me), was = state.zero[t.id], both = [...new Set([...(was?.both || []), me.side])], secs = secsOf(M), { right, asked, skipped } = T.sum();
+    state.zero[t.id] = { date: today(), ...keepBest(was, right + read[0], asked + read[1], skipped), side: me.side, r: me.r, both, times: (was?.times || 0) + 1 }; bump('speaking', M.length + 2); dayRec(); save(); try { localStorage.removeItem(KEY(t.id)); } catch { }
     const nx = nextOpinion(), d = opinionsDone(), other = me.side === 'yes' ? 'no' : 'yes', L = opinions().length;
     render(title, `${fin({ stop: { kind: 'opinion', id: t.id }, right: 1, of: 1, title: both.length > 1 ? 'You can talk for both sides' : was ? 'You said it once more' : 'Your talk is ready', text: `${M.length} sentences, about ${secs < 60 ? `${secs} seconds` : secs < 75 ? 'one minute' : 'a minute and a half'} when you speak slowly. In the exam you have up to 4 and a half minutes, so add an example from your own life. ${d < L ? `${d} of ${L} questions done.` : `All ${L} questions are done.`}` })}
       <div class="ends"><a class="btn wide primary startbtn" href="#/today">Back to your path</a>${both.length < 2 ? `<a class="btn wide" href="#/opinion/${t.id}/${other}">Now take the other side</a>` : ''}<a class="btn wide" href="#/opinion/debate">Like in the exam</a>${nx ? `<a class="btn wide" href="#/opinion/${nx.id}">Next: ${esc(nx.title_en)}</a>` : ''}</div>`, PAGE);

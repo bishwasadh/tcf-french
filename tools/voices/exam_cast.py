@@ -25,6 +25,38 @@ def items():
     # the 960 words: each word in both voices, its example sentence in one (they take turns; speak() uses the other person's clip when its own is missing)
     CW = J('core-words.json')['words']
     for v in 'WM': yield {'id': f'cw-{v.lower()}', 'lvl': 'A1', 'lines': [[v, clean(x['fr'])] for x in CW]}; yield {'id': f'ce-{v.lower()}', 'lvl': 'A2', 'lines': [[v, clean(x['ex'])] for x in CW['WM'.index(v)::2]]}
+    # "Give your opinion": one person says a whole talk (they take turns by topic), the other one is the examiner. Reasons are heard alone and after "D'abord", "En plus", "Enfin".
+    O = J('opinion.json'); say = {'W': [], 'M': []}
+    for n, t in enumerate(O['topics']):
+        me, ex = ('W', 'M') if n % 2 == 0 else ('M', 'W'); say[ex].append(t['q'][0]); say[me] += [w for w, _ in t['words']]
+        for s in t['sides']:
+            say[me] += [s['pos'][0], s['but'][0], s['end'][0]]; say[ex] += [q[0] for q in s['ask']]; say[me] += [q[2] for q in s['ask']]
+            for k, r in enumerate(s['r']): say[me] += [r[0], r[2]] + [f + r[0] for f in (("D'abord, ",), ("D'abord, ", 'En plus, '), ('En plus, ', 'Enfin, '))[k]]
+    for n, q in enumerate(O['more']): say['WM'[n % 2]].append(q[0]); say['MW'[n % 2]].append(q[2])
+    for n, h in enumerate(O['help']): say['WM'[n % 2]].append(h[0])
+    for v in 'WM': yield {'id': f'op-{v.lower()}', 'lvl': 'B1', 'lines': [[v, clean(t)] for t in dict.fromkeys(say[v])]}
+    # the six words before each long text, in both voices
+    for v in 'WM': yield {'id': f'lw-{v.lower()}', 'lvl': 'A2', 'lines': [[v, t] for t in dict.fromkeys(clean(w) for t in J('long.json')['texts'] for w, _ in t['words'])]}
+    # Lines the learner says and then compares with. One voice for each line, woman and man take turns: "Change the sentence" (by sentence), the right sentences of "Typical mistakes" and
+    # "Better sentences", "Ask out loud" (the other person answers), the present of the first three groups of verbs, and the example sentences of all verbs.
+    S = {i: {'W': [], 'M': []} for i in ('ch', 'tm', 'js', 'ao', 'vb', 'vl')}; two = lambda n: 'WM' if n % 2 == 0 else 'MW'
+    for n, x in enumerate(J('change.json')['items']): S['ch'][two(n)[0]] += [x['fr']] + [t[1] for t in x['to']]
+    for n, x in enumerate(x for g in J('repair.json')['groups'] for x in g['items']): S['tm'][two(n)[0]].append(x['right'])
+    for n, x in enumerate(x for g in J('join.json')['parts'] for x in g['items']): S['js'][two(n)[1]].append(x['one'].replace('*', ''))
+    for n, q in enumerate(q for g in J('ask.json')['sets'] for q in g['q']): S['ao'][two(n)[0]] += [q['fr'], *q['alt']]; S['ao'][two(n)[1]].append(q['a']['fr'])
+    VB = J('verbs.json'); G = [g['id'] for g in VB['groups'][:3]]
+    for n, x in enumerate(x for x in VB['verbs'] if x['g'] in G): S['vb'][two(n)[0]] += [("j'" if w == 'je' and re.match('[aeiouyhàâéèêëîïôûœ]', f) else w + ' ') + f for w, f in zip(('je', 'tu', 'il', 'nous', 'vous', 'ils'), x['pres'])]
+    for n, x in enumerate(J('verb-lines.json')['lines'].values()): S['vl'][two(n)[1]] += [''.join(l[:3]) for l in x]
+    # The last practice pages: examples of the exam words, "un or une", linking words, "Repeat after me", the speaking questions and the simple writing examples ("Write it back")
+    S |= {i: {'W': [], 'M': []} for i in ('xe', 'gn', 'lk', 'rp', 'qb', 'wb')}; S['tm']['M'].append("J'ai 30 ans."); q = lambda t: t.replace('’', "'")
+    for n, x in enumerate(J('exam-words.json')['words']): S['xe'][two(n)[0]].append(x['ex'])
+    for n, x in enumerate(J('gender.json')['nouns']): S['gn'][two(n)[1]].append(q(x['noun']))
+    for n, x in enumerate(J('linking.json')['words']): S['lk'][two(n)[0]] += [q(x['fr']), q(x['ex'])]
+    for n, x in enumerate(J('repeat.json')['sentences']): S['rp'][two(n)[1]].append(q(x['fr']))
+    for n, x in enumerate(x for t in J('question-bank.json')['topics'] for x in t['task2'] + t['task3']): S['qb'][two(n)[0]].append(q(x))
+    for n, x in enumerate(J('writing-simple.json')['texts'].values()): S['wb'][two(n)[0]] += [t for p in x['fr'] for t in re.split(r'(?<=[.!?…])\s+(?=[A-ZÀÂÇÉÈÊÎÔÛ«])', q(p)) if re.search('[a-z]', t)]
+    for i, T in S.items():
+        for v in 'WM': yield {'id': f'{i}-{v.lower()}', 'lvl': 'A2', 'lines': [[v, clean(t)] for t in dict.fromkeys(T[v])]}
     # "Long recordings": A is a woman, B a man, N a radio voice (the one who does not speak otherwise; alone, woman and man take turns)
     for n, x in enumerate(J('recordings.json')['items']):
         who = {l[0] for l in x['lines']}; N = 'W' if 'B' in who else 'M' if 'A' in who else 'WM'[n % 2]

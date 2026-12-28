@@ -24,7 +24,7 @@ ok(p.$$('[data-card]').length === 39 && p.$$('mark.ev').length === 38, `the proo
 
 p = await boot({ st: st({ mocks: { A1: long } }), local }); await p.go('#/mock'); p.click('#whole'); await p.until(() => /mockstart\/A1\/listening/.test(p.W.location.hash)); ok(p.store().mocks.A1.whole, 'a chosen test can also be taken in one go');
 await p.wait(25); p.click('#go'); await p.until('#nx', 9000, 'question 1'); let A = p.store().activeMock; const left = Math.round((A.qEnd - Date.now()) / 1000);
-ok(left >= 13 && left <= 15 && p.W.__said.length >= 2 && !/deux billets/.test(p.text()), `an easy recording: ${left} seconds to answer, the words stay hidden`); p.close();
+ok(left >= 13 && left <= 15 && p.W.__said.length + p.W.__p.filter(([s]) => s.includes("voice/exam")).length >= 2 && !/deux billets/.test(p.text()), `an easy recording: ${left} seconds to answer, the words stay hidden`); p.close();
 p = await boot({ st: st({ mocks: { A1: long }, activeMock: { aid: 'A1', section: 'listening', idx: 38, answers: [], start: Date.now(), end: Date.now() + 9e5, played: true, texts: ['', '', ''] } }), local, hash: '#/mockrun' });
 await p.until('#nx'); A = p.store().activeMock; ok(Math.round((A.qEnd - Date.now()) / 1000) >= 25 && flat(p.$('.zq').textContent) === M.listening[38].q, 'a hard one: 26 seconds'); p.close();
 
