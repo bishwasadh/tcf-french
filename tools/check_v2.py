@@ -147,7 +147,7 @@ if d:
             if not q['ev'] or not all(0 <= e < len(x['lines']) for e in q['ev']) or len(set(q['ch'])) != 4 or not (len(q['ch']) == len(q['en']) == len(q['why']) == 4) or not 0 <= q['a'] < 4: problems.append(f'recordings {q["id"]}: proof, answers or reasons are wrong')
 d = load('core-words.json')
 if d:
-    count('words for NCLC 5', d['words'], 1120); ids(d['words'], 'core')
+    count('words for NCLC 5', d['words'], 1184); ids(d['words'], 'core')
     for x in d['words']:
         if x['gap'] not in x['ex'] or x['pack'] not in {p['id'] for p in d['packs']}: problems.append(f'core {x["id"]}: the word is not in its example')
 d = load('ask.json')

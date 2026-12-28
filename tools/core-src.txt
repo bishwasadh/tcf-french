@@ -1156,3 +1156,70 @@ la motivation | motivation | Elle a beaucoup de [motivation] pour apprendre. | S
 l'efficacité | effectiveness, efficiency | On doute de l'[efficacité] de ce produit. | People doubt that this product is effective.
 le confort | comfort | Cet hôtel offre tout le [confort]. | This hotel offers every comfort.
 la consommation | consumption, use | Il faut réduire notre [consommation] d'eau. | We have to reduce our use of water.
+# co36 and co37 (2026-12-28): words you hear and read in Québec. The note says what people say in France, or when a word is only for everyday talk.
+= co36 | Québec: food, home and winter | Shop, eat and get through the winter in Québec
+un abri d'auto | a car shelter | L'hiver, sa voiture est sous un [abri d'auto]. | In winter, his car is under a car shelter. | The white tents that you see in front of houses from November to April.
+une espadrille | a sneaker, a running shoe | Mets tes [espadrilles] pour courir. | Put on your sneakers to run. | In France: des baskets.
+une sacoche | a handbag, a purse | Mes clés sont dans ma [sacoche]. | My keys are in my purse. | In France: un sac à main.
+une bordée | a heavy snowfall (une bordée de neige) | On attend une grosse [bordée] de neige ce soir. | A big snowfall is expected tonight. | Said only of snow: une bordée de neige.
+une souffleuse | a snow blower | La [souffleuse] passe dans la rue à six heures. | The snow blower goes down the street at six o'clock.
+un grattoir | a scraper | Prends le [grattoir], il y a de la glace sur l'auto. | Take the scraper, there is ice on the car.
+le dégel | the thaw | Au printemps, le [dégel] abîme les routes. | In spring, the thaw damages the roads.
+un nid-de-poule | a pothole | Attention au [nid-de-poule] devant toi ! | Watch out for the pothole in front of you! | Word for word: a hen's nest.
+une cabane à sucre | a sugar shack | En mars, on mange à la [cabane à sucre]. | In March, we eat at the sugar shack. | A place in the woods where maple syrup is made and people eat together.
+la tire | maple taffy | Les enfants mangent de la [tire] sur la neige. | The children eat maple taffy on the snow. | Hot maple syrup poured on snow. In other texts, il tire means he pulls.
+une fève | a bean | Le matin, il mange des [fèves] au lard. | In the morning, he eats baked beans. | In France: un haricot.
+une patate | a potato | Je mets des [patates] dans la soupe. | I put potatoes in the soup. | Everyday word. On labels: une pomme de terre.
+un bleuet | a blueberry | Je mets des [bleuets] dans mon yogourt. | I put blueberries in my yogurt. | In France: une myrtille.
+une canneberge | a cranberry | Tu veux du jus de [canneberge] ? | Do you want some cranberry juice?
+une boisson gazeuse | a soft drink | Une [boisson gazeuse] a beaucoup de sucre. | A soft drink has a lot of sugar. | In everyday talk also: une liqueur.
+une croustille | a potato chip | Il mange des [croustilles] devant la télé. | He eats chips in front of the TV. | On the bag: croustilles. People also say des chips.
+un beigne | a donut | Un café et un [beigne], s'il vous plaît. | A coffee and a donut, please. | In France: un beignet.
+une gomme | a piece of gum | Jette ta [gomme] avant d'entrer. | Throw away your gum before you go in. | In school une gomme is also an eraser.
+une arachide | a peanut | Mon fils ne peut pas manger d'[arachides]. | My son can't eat peanuts. | An important word on labels. In France: une cacahuète.
+un melon d'eau | a watermelon | On coupe le [melon d'eau] pour le dessert. | We cut the watermelon for dessert. | In France: une pastèque.
+la cassonade | brown sugar | On met de la [cassonade] dans le gâteau. | We put brown sugar in the cake. | In France it is another, drier brown sugar.
+le pâté chinois | shepherd's pie | Ma mère fait un bon [pâté chinois]. | My mother makes a good shepherd's pie. | Ground meat, corn and mashed potatoes. It is a dish from Québec, not from China.
+une tourtière | a meat pie | À Noël, on mange de la [tourtière]. | At Christmas, we eat meat pie.
+une circulaire | a store flyer | Regarde les prix dans la [circulaire]. | Look at the prices in the flyer. | The paper or web page with the week's specials.
+une fournaise | a furnace | La [fournaise] ne marche plus et il fait froid. | The furnace doesn't work any more and it's cold.
+une chaufferette | a small heater | Il y a une [chaufferette] dans la chambre. | There is a small heater in the bedroom.
+une balayeuse | a vacuum cleaner | Je passe la [balayeuse] le samedi. | I vacuum on Saturdays. | Everyday word. In stores and in France: un aspirateur.
+une vadrouille | a mop | La [vadrouille] est à côté du balai. | The mop is next to the broom.
+une débarbouillette | a washcloth | Lave ton visage avec la [débarbouillette]. | Wash your face with the washcloth. | In France: un gant de toilette.
+une suce | a pacifier | Le bébé pleure, il veut sa [suce]. | The baby is crying, he wants his pacifier. | In France: une tétine.
+une couche | a diaper; a layer | Il faut changer la [couche] du bébé. | The baby's diaper has to be changed. | Also a layer: une couche de neige.
+un linge à vaisselle | a dish towel | Prends le [linge à vaisselle] et aide-moi. | Take the dish towel and help me. | In France: un torchon.
+= co37 | Québec: people, town and talk | Understand neighbours, coworkers and signs in Québec
+une fin de semaine | a weekend | Je travaille une [fin de semaine] sur deux. | I work every other weekend. | In France: un week-end.
+une job | a job | Elle a trouvé une bonne [job]. | She found a good job. | Everyday talk only. In a letter: un emploi. In France: un job.
+un coloc | a roommate | Mon [coloc] ne fait jamais la vaisselle. | My roommate never does the dishes. | Short for un colocataire. A woman: une coloc.
+un condo | a condo | Ils ont acheté un [condo] à Laval. | They bought a condo in Laval.
+clavarder | to chat online | Je [clavarde] avec ma sœur le soir. | I chat online with my sister in the evening. | Made from clavier (keyboard) and bavarder (to chat).
+un pourriel | a spam email | N'ouvre pas ce message, c'est un [pourriel]. | Don't open this message, it's spam. | Made from poubelle (garbage) and courriel (email).
+une infolettre | a newsletter | Je reçois l'[infolettre] de la bibliothèque. | I get the library's newsletter.
+une session | a term, a semester | La [session] d'hiver commence en janvier. | The winter term starts in January. | In France: un semestre.
+la carte soleil | the Québec health card | Apportez votre [carte soleil] à la clinique. | Bring your health card to the clinic. | The official name is la carte d'assurance maladie. There is a sun on it.
+une prescription | a prescription | Le médecin me donne une [prescription]. | The doctor gives me a prescription. | The other word, une ordonnance, is good everywhere.
+débarquer | to get off, to get out | Je [débarque] au prochain arrêt. | I'm getting off at the next stop. | For a bus or a car. In France: descendre.
+présentement | right now, at present | Je suis [présentement] en réunion. | I'm in a meeting right now. | In France: en ce moment.
+tanné | fed up | Je suis [tanné] de la neige ! | I'm fed up with the snow! | A woman says tannée. Everyday talk only.
+plate | boring; too bad | Ce film est vraiment [plate]. | This movie is really boring. | Everyday talk only, the same for a man and a woman. C'est plate means that's too bad.
+écœurant | awesome; disgusting | Ton gâteau est [écœurant] ! | Your cake is awesome! | Among friends it is praise. Everywhere else it means disgusting, so listen to the voice.
+niaiser | to tease; to waste time | Arrête de me [niaiser] ! | Stop teasing me! | Everyday talk only.
+placoter | to chat, to gossip | Ils [placotent] devant l'école. | They are chatting in front of the school. | Everyday talk.
+la chicane | arguing, a quarrel | Pas de [chicane] à table, s'il vous plaît. | No arguing at the table, please. | In France: une dispute.
+une gang | a group of friends | On y va toute la [gang] ! | We're all going, the whole gang! | Nothing bad about it. Everyday talk.
+quétaine | tacky, corny | J'aime cette chanson, même si elle est [quétaine]. | I like this song, even if it's corny. | In France: ringard, kitsch.
+un itinérant | a homeless person | Un [itinérant] dort dans le métro. | A homeless person is sleeping in the metro. | The news often says une personne en situation d'itinérance. In France: un SDF.
+un aréna | an indoor ice rink | Le match commence à 19 h à l'[aréna]. | The game starts at 7 p.m. at the arena.
+une motoneige | a snowmobile | L'hiver, il va au village en [motoneige]. | In winter, he goes to the village by snowmobile.
+un centre d'achats | a shopping mall | On va au [centre d'achats] quand il pleut. | We go to the mall when it rains. | In writing also: un centre commercial.
+à la prochaine | see you next time | Merci et [à la prochaine] ! | Thank you and see you next time!
+un maringouin | a mosquito | Il y a trop de [maringouins] près du lac. | There are too many mosquitoes near the lake. | In France: un moustique.
+une outarde | a Canada goose | Les [outardes] partent vers le sud. | The geese are leaving for the south. | The exact name is une bernache du Canada.
+un chevreuil | a deer | Un [chevreuil] traverse la route. | A deer is crossing the road. | The exact name is un cerf de Virginie.
+une moufette | a skunk | Ça sent la [moufette] dans le jardin. | It smells of skunk in the garden.
+avoir hâte | to look forward to, to be eager | J'[ai hâte] à l'été ! | I'm looking forward to summer! | Also with a verb: J'ai hâte de te voir.
+faire du pouce | to hitchhike | Il [fait du pouce] jusqu'à Québec. | He is hitchhiking to Québec City. | Le pouce is the thumb. In France: faire du stop.
+une piastre | a dollar | Ça coûte dix [piastres]. | It costs ten dollars. | Everyday talk, you hear "piasse". In writing: un dollar.

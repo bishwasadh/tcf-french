@@ -31,18 +31,25 @@ let EN = null; const enVoices = () => (EN ||= fetch('data/v2/en-audio.json').the
 const bareEn = t => t.replace(/\(.*?\)/g, '').replace(/\s+/g, ' ').trim(), MANY = 16;
 // Everything there is to hear, in groups: the lessons, then the words for level 5 and of the exam in parts of 16, each with its example sentence, and the story.
 const parts = f => { const d = C.v2[f]; return (d?.packs || []).flatMap(p => { const W = d.words.filter(w => w.pack === p.id), n = Math.ceil(W.length / MANY), k = Math.ceil(W.length / n); return Array.from({ length: n }, (_, i) => ({ id: `${p.id}-${i + 1}`, from: p.id, title: `${p.name}, part ${i + 1}`, items: W.slice(i * k, i * k + k) })); }); };
+// Whole sentences: the ones of "Repeat after me" by topic, and the phrases for the three speaking tasks. 9 at most in one lesson.
+const TOPICS = { work: 'Work', home: 'At home', food: 'Food', travel: 'Travel', health: 'Health', shopping: 'Shopping', family: 'Family', technology: 'Phone and computer', housing: 'Finding a home', 'life-canada': 'Life in Canada' };
+const cut = (id, from, title, L) => { const n = Math.ceil(L.length / 9), k = Math.ceil(L.length / n); return Array.from({ length: n }, (_, i) => ({ id: `${id}-${i + 1}`, from, title: n > 1 ? `${title}, part ${i + 1}` : title, items: L.slice(i * k, i * k + k) })); };
+const sentences = () => { const S = C.v2.repeat?.sentences || [], K = [...new Set(S.map(x => x.lvl + '|' + x.topic))]; return K.flatMap(k => { const [l, t] = k.split('|'); return cut(`rp-${l}-${t}`, 'rp-' + t, `${TOPICS[t] || t} (${l})`, S.filter(x => x.lvl === l && x.topic === t)); }); };
+const phrases = () => (C.speaking?.tasks || []).flatMap(t => cut('sp-' + t.id, 'sp-' + t.id, t.name.replace(/ · /, ': '), t.phrases));
 let G = null;
 const groups = () => (G ||= [
   { id: 'first', name: 'First words', face: ['wave', 'teal'], units: wordLessons().map(l => ({ id: l.id, from: l.id, title: l.title, kind: 'lesson', items: l.items })) },
   { id: 'every', name: 'Everyday life', face: ['bus', 'red'], units: middleLessons().map(l => ({ id: l.id, from: l.id, title: l.title, kind: 'middle', items: l.items })) },
   { id: 'story', name: 'The story', face: ['books', 'leaf'], units: chapters().map(c => ({ id: c.id, from: c.id, title: c.title_en, kind: 'story', lines: c.lines, en: c.en })) },
+  { id: 'say', name: 'Useful sentences', face: ['talk', 'pink'], units: sentences() },
+  // waits for its clips (group sq in tools/voices/exam_cast.py): { id: 'speak', name: 'Phrases for the speaking exam', face: ['mic', 'red'], units: phrases() },
   { id: 'five', name: 'Words for level 5', face: ['cards', 'sun'], units: parts('core-words') },
   { id: 'exam', name: 'Words of the exam', face: ['medal', 'blue'], units: parts('exam-words') },
 ].filter(g => g.units.length));
 const all = () => groups().flatMap(g => g.units), heardOf = g => g.units.filter(u => state.ear[u.id]).length;
 const mix = () => { const L = wordLessons(), known = L.filter(l => lessonDone(l.id)); return { id: 'mix', title: 'Mixed review', items: shuffle((known.length ? known : L.slice(0, 3)).slice(-6).flatMap(l => l.items.map(it => ({ ...it, from: l.id })))).slice(0, 12) }; };
 // For the plan of the day: a lesson that was learned but not heard yet, then the words for level 5 and of the exam, one part after the other. They are taught in the recording itself.
-export const nextEars = () => { const n = nextEar(); if (n) return n; const G = groups(), f = (id, t = () => true) => G.find(g => g.id === id)?.units.find(u => !state.ear[u.id] && t(u)); return f('every', u => state.zero[u.id]) || f('five') || f('exam') || null; };
+export const nextEars = () => { const n = nextEar(); if (n) return n; const G = groups(), f = (id, t = () => true) => G.find(g => g.id === id)?.units.find(u => !state.ear[u.id] && t(u)); return f('every', u => state.zero[u.id]) || f('five') || f('say') || f('exam') || null; };
 const after = u => { const g = groups().find(x => x.units.includes(u)); return g?.units[g.units.indexOf(u) + 1] || null; };
 const word = c => c.teach || c.ask;
 const sayFr = it => it.say || sayText(it.fr);
@@ -107,12 +114,12 @@ export function screenEar(id) {
   const halt = () => { on = false; run++; if (S) track.pause(); else stop(); wake(false); btn(); };
   const done = () => {
     halt(); keep(); track.close(); const nx = after(l) || (l.kind === 'lesson' ? nextEar() : null), n = (l.items || l.lines).length;
-    render(l.title, `${fin({ stop: { kind: 'ear', id: l.id }, title: 'Finished', text: l.lines ? 'You heard the whole chapter.' : `You heard ${n} words, several times each.` })}${stage() === 0 ? finishHtml() : `${nx ? `<a class="btn primary wide startbtn" href="#/ear/${nx.id}">Next: ${esc(nx.title)}</a>` : ''}<a class="btn wide" style="margin-top:8px" href="#/today">Back to your path</a>`}`, { back: '#/ear', tab: 'practice' });
+    render(l.title, `${fin({ stop: { kind: 'ear', id: l.id }, title: 'Finished', text: l.lines ? 'You heard the whole chapter.' : `You heard ${n} ${l.items?.[0].fr.length > 24 ? 'sentences' : 'words'}, several times each.` })}${stage() === 0 ? finishHtml() : `${nx ? `<a class="btn primary wide startbtn" href="#/ear/${nx.id}">Next: ${esc(nx.title)}</a>` : ''}<a class="btn wide" style="margin-top:8px" href="#/today">Back to your path</a>`}`, { back: '#/ear', tab: 'practice' });
   };
   const jump = d => { i = Math.max(0, Math.min(Q.length - 1, i + d)); if (S) { track.seek(S.at[i]); return show(word(Q[i]), !!Q[i].ask); } const was = on; halt(); const c = Q[i]; show(c.teach || c.ask, !!c.ask); if (was) go(); };
   const AWAKE = 'Keep this screen open. The sound stops when the phone locks, so the app keeps the screen on while it plays.', NOTE = 'You can lock your phone, the lesson goes on. Then the next one starts by itself, until you press pause.';
   function draw() {
-    render(l.title, `<div class="zbar"><i id="eBar" style="width:0"></i></div><section class="earcard"><p id="eSt" class="muted"></p><div class="zword" id="eFr" lang="fr">${esc(l.title)}</div><div class="zen" id="eEn">${l.lines ? `${l.lines.length} sentences` : `${l.items.length} words`}, <span id="eMin">about ${Math.max(3, Math.round(Q.length * 9 / 60))} min</span></div><div id="ePr"></div><p id="eEx"></p></section>
+    render(l.title, `<div class="zbar"><i id="eBar" style="width:0"></i></div><section class="earcard"><p id="eSt" class="muted"></p><div class="zword" id="eFr" lang="fr">${esc(l.title)}</div><div class="zen" id="eEn">${l.lines ? `${l.lines.length} sentences` : `${l.items.length} ${l.items[0].fr.length > 24 ? 'sentences' : 'words'}`}, <span id="eMin">about ${Math.max(3, Math.round(Q.length * 9 / 60))} min</span></div><div id="ePr"></div><p id="eEx"></p></section>
     <div class="earbtns"><button id="eBack" aria-label="Back one">⏮</button><button class="primary" id="ePlay">▶ Play</button><button id="eFwd" aria-label="Skip">⏭</button></div>${speedHtml()}
     <p class="small muted center" id="eNote">${teacherVoice() ? '' : AWAKE}</p>`, { back: '#/ear', tab: 'practice' });
     // Another voice is chosen: the same lesson again from the same step, said by that voice.

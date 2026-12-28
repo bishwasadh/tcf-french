@@ -529,3 +529,45 @@ la clarté|स्पष्टता; उज्यालो
 un petit-déjeuner|बिहानको खाजा
 vivant|जिउँदो; जीवन्त
 directement|सीधै
+# Lists co36 and co37, words of Québec (2026-12-28)
+un abri d'auto|गाडी राख्ने छाप्रो
+une souffleuse|हिउँ फाल्ने मेसिन
+un grattoir|खुर्कने औजार
+le dégel|हिउँ पग्लने समय
+une cabane à sucre|मेपल सिरप बनाउने घर
+la tire|मेपलको ट्याफी
+une fève|सिमी, गेडागुडी
+une croustille|आलु चिप्स
+un beigne|डोनट
+un melon d'eau|तरबुजा
+la cassonade|खैरो चिनी
+le pâté chinois|मासु, मकै र आलुको परिकार
+une tourtière|मासुको पाई
+une circulaire|पसलको छुटको पर्चा
+une chaufferette|सानो हिटर
+une débarbouillette|मुख पुछ्ने सानो रुमाल
+une suce|बच्चाको चुसनी
+un coloc|कोठा साथी
+clavarder|अनलाइन कुराकानी गर्नु
+un pourriel|स्प्याम इमेल
+une infolettre|इमेलबाट आउने समाचारपत्र
+la carte soleil|क्युबेकको स्वास्थ्य कार्ड
+tanné|दिक्क भएको
+plate|नरमाइलो, दिक्कलाग्दो
+écœurant|गजब; घिनलाग्दो
+niaiser|जिस्काउनु; समय खेर फाल्नु
+placoter|गफ गर्नु
+une gang|साथीहरूको समूह
+quétaine|पुरानो ढङ्गको, सस्तो रुचिको
+un centre d'achats|किनमेल केन्द्र, मल
+à la prochaine|फेरि भेटौँला
+un maringouin|लामखुट्टे
+avoir hâte|आतुर हुनु, उत्सुक भएर पर्खनु
+faire du pouce|बाटोमा गाडी रोकेर चढ्न माग्नु
+une piastre|डलर
+une couche|डाइपर; तह
+une gomme|चुइङ्गम; रबर (मेटाउने)
+une session|पढाइको सत्र
+une bordée|धेरै हिउँ पर्नु
+une fournaise|घर तताउने मेसिन (फर्नेस)
+la chicane|झगडा

@@ -2,6 +2,17 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.133.0 (2026-12-28): voices for the longer questions, and useful sentences for the ears
+- **19 of the 20 longer listening questions** (`listening-9.json`) are said by our own voices, and all 12 newest long recordings now. One question still waits for one sentence (`L9-019`).
+- **16 of the 30 short words that were wrong are made again**, and 11 words whose old clip was not clear have a better one. The rest is said by the other voice or the voice of the device.
+- **"Listen without looking" has 23 more lessons**: the 204 sentences of "Repeat after me" by topic (work, food, housing, life in Canada and more), with the phone locked too.
+- **Lips follow the voice in many more places**: about 7,000 words and sentences had their lip movements ready, but the app looked for them in the wrong folder of the list (`mouths.json`) and only guessed. Fixed, also in `tools/mouths/mouths.py`, and the newest clips are added.
+
+## v5.132.0 (2026-12-28): 64 words you hear in Québec
+- **Two new word lists, "Québec: food, home and winter" and "Québec: people, town and talk"** (`co36`, `co37`, 1,184 words now). Until now the app had 23 such words, and only in the Feed. Each word has an example, a Nepali meaning and mostly a note: what people say in France, and when a word is only for everyday talk and not for a letter ("une job", "plate", "une piastre"). No listener from Québec has checked them yet.
+- 58 more words have a meaning when they are tapped. The lessons for the ears have the new lists too: `tools/voices/english.py <model> --only co36,co37` makes the English voice of single lists without touching the others.
+- The French clips of the 64 words and examples are not recorded yet, the phone's voice says them until then. Most of these words have no photo yet.
+
 ## v5.131.0 (2026-12-28): 24 long reading questions for level B2
 - **Between the short B2 questions and the long texts there was almost nothing:** only 8 questions had a text as long as in the exam. Now there are **24 more** (`data/reading-11.json`, about 105 to 145 words each): articles, letters, emails, true stories, rules and a film review, with questions about the main idea, the opinion, a detail, a sum and the meaning of an expression ("faire un malheur", "porter ses fruits"). Every wrong answer says why it is wrong. Source `tools/reading11-src.txt`, built by `python3 tools/reading9.py 11`. All people, places and studies are made up. No French teacher has read them yet.
 - 128 more words have a meaning and a sound line when they are tapped.

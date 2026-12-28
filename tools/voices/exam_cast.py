@@ -1,7 +1,7 @@
 """Who says each line of the exam listening (practice, mock tests, starting test): the woman (w) or the man (m).
 Two people in one conversation always get two different voices. Writes tools/voices/exam-lines.json, which exam_clips.py reads.
 Run again after a listening text changes: lines that stay the same keep their clip."""
-import glob, hashlib, json, os, re
+import itertools, glob, hashlib, json, os, re
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 FIRST_MAN = """L1-022 L1-028 L1-033 L2-019 L2-014 L3-009 L3-023 L4-009 L5-009 L5-017 L6-009 L7-017 M1-L-010 M1-L-011 M2-L-005 M2-L-009 M3-L-013 M4-L-005 M4-L-013 P-L-005
 M1-L-012 M1-L-030 M1-L-036 M3-L-036 L1-001 L1-002 L1-007 L1-013 L1-014 L1-017 L1-029 L2-020 M1-L-005 M1-L-021 M2-L-013 P-L-001
@@ -59,6 +59,18 @@ def items():
     for n, x in enumerate(J('writing-simple.json')['texts'].values()): S['wb'][two(n)[0]] += [t for p in x['fr'] for t in re.split(r'(?<=[.!?…])\s+(?=[A-ZÀÂÇÉÈÊÎÔÛ«])', q(p)) if re.search('[a-z]', t)]
     for i, T in S.items():
         for v in 'WM': yield {'id': f'{i}-{v.lower()}', 'lvl': 'A2', 'lines': [[v, clean(t)] for t in dict.fromkeys(T[v])]}
+    # What still had no voice of its own (counted on 2026-12-28): the 45 phrases for the speaking exam in both voices; the learner's own answers for speaking task 1, every choice (woman and man take turns
+    # by topic); the exam's own words and instructions; the phrases of the guided texts; the words before each way of reading.
+    out = lambda t: re.sub(r'[\s,]+$', '', clean(q(t))); U = {'W': [], 'M': []}
+    P = [x['fr'] for t in json.load(open(os.path.join(R, 'data/speaking.json'), encoding='utf-8'))['tasks'] for x in t['phrases']]; TASK1 = re.findall(r"\['((?:[^'\\\\]|\\\\.)*)', '", re.search(r'TASK1 = (.*?);\n', open(os.path.join(R, 'js/v2.js'), encoding='utf-8').read(), re.S)[1])
+    for v in 'WM': U[v] += P + [t.replace("\\'", "'") for t in TASK1]
+    for n, t in enumerate(J('about.json')['topics']):
+        for x in t['lines']:
+            for c in itertools.product(*(x.get('s') or [])): U['WM'[n % 2]].append(re.sub(r'\{(\d)\}', lambda m: c[int(m[1]) - 1][0], x['fr']))
+    for n, r in enumerate(r for l in J('examfr.json')['lessons'] for p in l['parts'] for r in p.get('rows', [])): U[two(n)[0]].append(r[0])
+    G = J('write.json')['guides']
+    for n, t in enumerate(dict.fromkeys([w for g in G for w, _ in g['words']] + [x for g in G for p in g['parts'] for x in p['start']] + [w for r in J('readsteps.json')['steps'] for w, _ in r.get('words', [])])): U[two(n)[1]].append(t)
+    for v in 'WM': yield {'id': f'sq-{v.lower()}', 'lvl': 'A2', 'lines': [[v, t] for t in dict.fromkeys(map(out, U[v])) if len(t) > 1]}
     # "Long recordings": A is a woman, B a man, N a radio voice (the one who does not speak otherwise; alone, woman and man take turns)
     for n, x in enumerate(J('recordings.json')['items']):
         who = {l[0] for l in x['lines']}; N = 'W' if 'B' in who else 'M' if 'A' in who else 'WM'[n % 2]
