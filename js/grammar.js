@@ -52,7 +52,8 @@ const fits = s => { const n = words(s).length; return n >= 4 && n <= 8 && !/[.!?
 export function buildSteps(x) {
   const S = [{ t: 'why' }]; if (x.t.length) S.push({ t: 'hear', title: 'Small pieces', rows: x.t }); S.push({ t: 'hear', title: 'In real sentences', rows: x.examples, pairs: true });
   const E = shuffle(x.examples), order = E.filter(e => fits(e[0])).slice(0, 2), ear = E.find(e => !order.includes(e)) || E[0];
-  const Q = x.check.map(q => ({ t: 'pick', q: q.q, fr: true, ch: shuffle(q.ch), right: q.ch[q.a] }));
+  // Four questions at a time, the easy ones first. A lesson that is done again takes any four of its questions, so nobody learns the answers by heart.
+  const four = state.grammar[x.id] ? shuffle(x.check).slice(0, 4) : x.check.slice(0, 4), Q = four.map(q => ({ t: 'pick', q: q.q, fr: true, ch: shuffle(q.ch), right: q.ch[q.a] }));
   const mean = { t: 'pick', ear: ear[0], q: quizClip(ear[0]) ? 'What did you hear?' : 'What does it mean?', ch: shuffle([ear, ...shuffle(x.examples.filter(e => e[1] !== ear[1])).slice(0, 2)].map(e => e[1])), right: ear[1], show: ear };
   const T = order.map(e => ({ t: 'order', e }));
   return [...S, ...Q.slice(0, 2), ...T.slice(0, 1), mean, ...Q.slice(2), ...T.slice(1)];

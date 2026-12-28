@@ -2,6 +2,10 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.143.0 (2026-12-28): 124 more grammar questions
+- **Every grammar lesson has five questions or four now.** 62 of the 96 lessons had only three, so doing a lesson again, "Mixed grammar" and the questions that come back always asked the same ones. 124 new ones, 447 in total (`tools/grammar-src.txt`; written and read by Claude, no teacher has read them).
+- **A lesson that is done again asks any four of its questions**, the first time the first four. So a lesson is one question longer at most. Test: `tools/tests/fast/comeback.mjs`.
+
 ## v5.142.0 (2026-12-28): Own voices for the speaking exam
 - **About 950 more texts are said by our own voices** (computer voices, checked by computer, nobody has listened): the phrases for the three speaking tasks, the answers in "Talk about yourself", the exam's own words, and more lines that had failed before. 11 clips that sounded doubtful were left out.
 - **"Listen without looking" has a seventh group: "Phrases for the speaking exam".** A lesson goes on with the phone locked where every line of it has a clip.

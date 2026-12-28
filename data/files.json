@@ -1,5 +1,5 @@
 {
-"v": "5.142.0",
+"v": "5.143.0",
 "f": {
 "charts.css": "ec58428fb4ba",
 "data/credits.html": "149c2faf2f8c",
@@ -50,7 +50,7 @@
 "data/v2/firstear.json": "0997f54dd254",
 "data/v2/gender.json": "a477391a0ed2",
 "data/v2/glossary.json": "f922b0a52dfd",
-"data/v2/grammar.json": "ed4ac5da3812",
+"data/v2/grammar.json": "34370d33519b",
 "data/v2/guesses.json": "ce7bace52329",
 "data/v2/heard.json": "df861a513b25",
 "data/v2/human.json": "76a5bc3fc5c6",
@@ -102,7 +102,7 @@
 "js/about.js": "a20a691b6534",
 "js/almost.js": "4a2b844ea522",
 "js/aloud.js": "976b502533d2",
-"js/app.js": "641e401b286f",
+"js/app.js": "1b18dc11469e",
 "js/around.js": "989a7742e322",
 "js/art-cards.js": "4909e696e18a",
 "js/art-more.js": "145253117731",
@@ -127,7 +127,7 @@
 "js/feed.js": "45cf330bc1de",
 "js/feedback.js": "4093ae18e239",
 "js/firstear.js": "11b40fa9a3cc",
-"js/grammar.js": "087674d20663",
+"js/grammar.js": "dd7e7c8cac4a",
 "js/hear-worker.js": "5c8b6db8ecd1",
 "js/hear.js": "f77697dca1a3",
 "js/help.js": "59b74291ae4e",
