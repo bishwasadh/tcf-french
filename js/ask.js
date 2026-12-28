@@ -1,6 +1,7 @@
 // "Ask out loud" (data/v2/ask.json): a real situation → the learner asks one question → hears the answer → says what it means.
 // The first small step towards task 2 of the speaking exam, where you must ask for information. Twelve sets of three, each after the lesson that teaches its words.
 // The app does not judge what was said: the learner compares with the model. "Not yet" brings the question back once, at the end.
+import { loopBtn } from './loop.js';
 import { save, dayRec, bump } from './store.js';
 import { C } from './content.js';
 import { speak, stop, SLOW } from './speech.js';
@@ -39,7 +40,7 @@ export function screenAsk(id) {
   const model = () => {
     clear(); const { q } = S[i]; const say = slow => { stop(); return speak(q.fr, { rate: slow ? SLOW : .85 }); };
     render(title, `${top(1)}${host(`<div class="zword" lang="fr">${esc(q.fr)}</div>`, { who: 'p4', tint: 'sun', long: q.fr.length > 38, mine: true })}<section class="learncard"><div class="zen">${esc(q.en)}</div>${pronHtml(q.fr, q.pron)}${quebecHtml(q.fr, q.pron)}
-        <div class="row hearrow"><button class="primary" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button></div>${speedHtml()}<div id="sp"></div>
+        <div class="row hearrow"><button class="primary" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button>${loopBtn()}</div>${speedHtml()}<div id="sp"></div>
         ${q.alt.length ? `<details class="tip alts"><summary>${q.alt.length} other ways to ask it</summary><ul class="rows list">${q.alt.map((a, k) => `<li><button class="zrow plain" data-alt="${k}"><span class="ico">🔊</span><span class="grow"><b lang="fr">${esc(a)}</b></span></button></li>`).join('')}</ul></details>` : ''}</section>
       <div class="navrow"><button id="no">Not yet</button><button class="primary grow" id="yes">I asked it</button></div>`, opt);
     $('#hear').onclick = () => say(); $('#slow').onclick = () => say(true); off = speakPanel($('#sp'), { fr: q.fr, en: q.en, pron: q.pron }); say();

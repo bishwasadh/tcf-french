@@ -18,7 +18,7 @@ const view = () => $('#view'); const opt = { back: '#/practice', tab: 'practice'
 const textOf = it => it.say || sayText(it.fr);
 const say = (it, slow) => { stop(); return speak(textOf(it), { rate: slow ? SLOW : Math.min(state.settings.rate, .85) }); };
 // A question by ear: said once, then a short word once more slowly, until something is tapped or typed.
-const ask = it => { stop(); let open = true; const shut = () => { open = false; }; for (const e of ['click', 'input']) view().addEventListener(e, shut, { once: true, capture: true }); return speakQuiz(textOf(it), Math.min(state.settings.rate, .85), () => open && !!$('#hear')); };
+const ask = (it, who) => { stop(); let open = true; const shut = () => { open = false; }; for (const e of ['click', 'input']) view().addEventListener(e, shut, { once: true, capture: true }); return speakQuiz(textOf(it), Math.min(state.settings.rate, .85), () => open && !!$('#hear'), who); };
 
 // ---------- The tools, and what to do next ----------
 const FIRST = 'z01';   // the first lesson with whole words
@@ -147,11 +147,11 @@ export function screenPairs(id) {
   const g = GROUPS.find(x => x.id === id); const o = { ...opt };
   if (!g || !pairsOf(g).length) {
     const last = k => roundsOf('pairs').filter(x => x.g === k).pop(); const all = GROUPS.filter(x => pairsOf(x).length);
-    render('Sound pairs', `<section class="lead"><h2>Two sounds that are easy to mix up</h2><p>First you compare them as often as you like. Then you hear one and choose. No speaking needed.</p></section>
+    render('Sound pairs', `<section class="lead"><h2>Two sounds that are easy to mix up</h2><p>First you compare them as often as you like. Then you hear one and choose. In the test the woman and the man take turns. No speaking needed.</p></section>
       <ul class="rows">${all.map(x => { const l = last(x.id); return `<li><a class="zrow" href="#/pairs/${x.id}">${stopPic({ kind: 'pairs', id: x.id }, mark(l))}<span class="grow">${esc(x.title)}<span class="small muted sub">${sideEx(x)}${l ? `, last time ${l.r} of ${l.of}` : ''}</span></span></a></li>`; }).join('')}</ul>`, o); return;
   }
   const wrong = p => state.drills.wrong?.['s:' + p.id] || 0; const all = shuffle(pairsOf(g)).sort((a, b) => wrong(b) - wrong(a));
-  const play = (p, side, slow) => { stop(); return p.letters ? speakSound(side ? p.sayB : p.sayA, slow ? SLOW : .85, true) : speak(side ? p.b : p.a, { rate: slow ? SLOW : .85 }); };
+  const play = (p, side, slow, who) => { stop(); return p.letters ? speakSound(side ? p.sayB : p.sayA, slow ? SLOW : .85, true) : speak(side ? p.b : p.a, { rate: slow ? SLOW : .85, who }); };
   const cardBtn = (p, side, attr) => `<button class="pairbtn" ${attr}="${side}"><b lang="fr">${esc(side ? p.b : p.a)}</b>${p.letters ? '' : pronHtml(side ? p.b : p.a)}<span>${esc(side ? p.bEn : p.aEn)}</span></button>`;
   const learn = all.slice(0, Math.min(3, all.length)); let k = 0; onLeave(stop); o.back = '#/pairs';
   const compare = () => {
@@ -163,18 +163,19 @@ export function screenPairs(id) {
     $('#nx').onclick = () => { run++; stop(); if (++k < learn.length) compare(); else test(); }; onBack(k ? () => { run++; stop(); k--; compare(); } : null);
   };
   const test = () => {
-    const steps = shuffle(Array.from({ length: 8 }, (_, n) => ({ p: all[n % Math.min(all.length, 6)], t: Math.random() < .5 ? 0 : 1 })));
+    const steps = shuffle(Array.from({ length: 8 }, (_, n) => ({ p: all[n % Math.min(all.length, 6)], t: Math.random() < .5 ? 0 : 1, who: Math.random() < .5 ? 'w' : 'm' })));      // the woman and the man in turn: an ear that knows two voices knows the sound, not the person
     round({ kind: 'pairs', title: g.title, back: '#/pairs', steps, more: { g: g.id }, again: () => screenPairs(g.id), before: () => { k = learn.length - 1; compare(); },
       draw: (s, r) => {
+        const chosen = state.settings.teacher, who = () => (state.settings.teacher === chosen ? s.who : undefined);      // a tap on Woman or Man counts from then on
         r.show(`<h2 class="zq">Which one do you hear?</h2>${voiceMsg()}${speedHtml()}<div class="pairrow">${cardBtn(s.p, 0, 'data-c')}${cardBtn(s.p, 1, 'data-c')}</div>${SKIP}`);
-        const go = slow => play(s.p, s.t, slow); wireHear(go); if (s.p.letters) go(); else ask({ say: s.t ? s.p.b : s.p.a });
+        const go = slow => play(s.p, s.t, slow, who()); wireHear(go); if (s.p.letters) go(); else ask({ say: s.t ? s.p.b : s.p.a }, who());
         view().querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
           const ok = +b.dataset.c === s.t; const w = state.drills.wrong ||= {}, id = 's:' + s.p.id; const d = state.drills.sounds ||= { n: 0, ok: 0 }; d.n++; d.date = today();
           if (ok) { d.ok++; if (w[id] && !--w[id]) delete w[id]; } else w[id] = (w[id] || 0) + 1;
           view().querySelectorAll('[data-c]').forEach(x => { x.disabled = true; if (+x.dataset.c === s.t) x.classList.add('right'); else if (x === b) x.classList.add('wrong'); });
           const name = side => `<b lang="fr">${esc(side ? s.p.b : s.p.a)}</b>`;
           const bar = r.result(ok, { msg: ok ? 'Correct' : 'It was the other one', body: `You heard ${name(s.t)}. Compare: <div class="row" style="margin-top:8px"><button data-h="0">🔊 ${name(0)}</button><button data-h="1">🔊 ${name(1)}</button></div>` });
-          bar.querySelectorAll('[data-h]').forEach(x => x.onclick = () => play(s.p, +x.dataset.h));
+          bar.querySelectorAll('[data-h]').forEach(x => x.onclick = () => play(s.p, +x.dataset.h, false, who()));
         });
       } });
   };

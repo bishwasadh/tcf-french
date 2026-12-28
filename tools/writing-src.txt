@@ -72,7 +72,7 @@ look: Pourriez-vous… ? | Polite, but clear
 
 ## t1-6
 title: Thank you for the gift
-plan: Thank for the gift ; Say how you use it ; Suggest a day to meet ; Sign
+plan: Thank them for the gift ; Say how you use it ; Suggest a day to meet ; Sign
 Salut Nadia,
 Merci mille fois pour le livre de recettes ! J'ai été très surprise en ouvrant le paquet. Comment est-ce que tu savais que je voulais apprendre à cuisiner des plats d'ici ?
 J'ai déjà essayé la soupe aux pois. Elle était délicieuse, même si j'ai mis un peu trop de sel.

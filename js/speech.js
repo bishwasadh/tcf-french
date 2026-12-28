@@ -127,11 +127,11 @@ async function twice(t, rate, me, held) {
   return true;
 }
 // For a question by ear: a single word is said once, then once more slowly. alive() says if the question is still open.
-export async function speakQuiz(text, rate, alive) {
+export async function speakQuiz(text, rate, alive, who) {
   const me = row = token;
   try {
-    if (await speak(text, { rate }) === false || text.trim().split(/\s+/).length > 2) return;
-    await new Promise(r => setTimeout(r, 700)); if (alive()) await speak(text, { rate: SLOW });
+    if (await speak(text, { rate, who }) === false || text.trim().split(/\s+/).length > 2) return;
+    await new Promise(r => setTimeout(r, 700)); if (alive()) await speak(text, { rate: SLOW, who });
   } finally { if (row === me) row = -1; }
 }
 export const SLOW = .6;   // about 0.7 of the normal speed; slower than that the phone smears the sound
