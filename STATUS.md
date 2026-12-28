@@ -2,7 +2,7 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.999.0 (2026-12-28): First conversations with the phone locked
+## v5.148.0 (2026-12-28): First conversations with the phone locked
 - **The 16 "Scenes in Canada" are lessons for the ears, too** (group "First conversations"): the whole conversation, then sentence by sentence with the English, then the whole again. Two voices, the same as in the scene. The day plan offers one as soon as its beginner lesson is done.
 - The last page of a long recording has "Hear it on the way, with the English".
 
