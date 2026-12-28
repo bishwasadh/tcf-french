@@ -2,6 +2,10 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.137.0 (2026-12-28): whole pictures, and nine better ones
+- **Repaired**: on the role-plays, "Build it" and "Tricky letters" the top 12 points of the picture were hidden behind the title line, so hair was cut off (`main>.wpic:first-child` in `look.css`). In a flat scene the heads stay whole too (`target` in `js/people.js`).
+- **Nine better pictures** after a look at all 407: butter, keys, a snow shovel and a French newspaper (`signs.py`), and photos for swimming, tablet, Canada goose, bill and money.
+
 ## v5.136.0 (2026-12-28): the last drawings are gone
 - **A real snowy owl** opens its wings when all four levels are reached (`js/owl.js`), instead of the drawn one.
 - **Real-looking pictures for the last words**: leg, dirty, smoke (photos), bald, thief, throat (people, `hair.bald` and `hair.mask` in `tools/pictures/hair.py`), "un abri d'auto" and "le pâté chinois" (`signs.py`).

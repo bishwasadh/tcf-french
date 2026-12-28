@@ -454,6 +454,77 @@ def radio():      # an old portable radio, cut out: it stands in front of a room
     rod(k,at(-.42,0,.80),at(.42,0,.80),.050);a,b=at(.70,.16,.58),at(1.08,.20,1.12);rod(st,a,b,.013);ball(st,*b,.026);ball(st,*a,.035)
     for x in(-.7,.7):B(k,x,-.05,-.60,.18,.30,.06,.02)
     end(S,'radio',[])
+def dull():      # no lamp mirrored in the table when it is seen from above
+    I=bpy.context.scene.collection.objects[-1].data.materials[0].node_tree.nodes['Principled BSDF'].inputs;I['Coat Weight'].default_value=0;I['Roughness'].default_value=.75;I['Specular IOR Level'].default_value=.2
+def x_butter():      # a piece of butter on a dish, one slice cut off
+    S=start(.2,cz=-.12,tilt=24);table(-.55,(.24,.14,.08));dull();w=mat('dish',(.86,.87,.86),.16,coat=.8);m=mat('butter',(.90,.66,.22),.38,0,4,.05,.12,coat=.25);m.node_tree.nodes['Principled BSDF'].inputs['Subsurface Weight'].default_value=.35;m.node_tree.nodes['Principled BSDF'].inputs['Subsurface Radius'].default_value=(.25,.15,.05);st=mat('steel',(.72,.72,.74),.16,1);t=math.radians(16);at=lambda x,y,z:(x*math.cos(t)-y*math.sin(t),x*math.sin(t)+y*math.cos(t),z);z=-.55
+    o=lathe(w,[(0,0),(.70,0),(.80,.03),(1.05,.09),(1.06,.105),(1.04,.11),(.80,.055),(.70,.04),(0,.04)],0,0,z);o.scale=(1.12,.74,1);o.rotation_euler=(0,0,t)
+    box(m,*at(.17,0,z+.255),1.02,.50,.42,.022,(0,0,16));o=box(m,*at(-.47,-.03,z+.098),.42,.50,.11,.018,(0,0,24));o=box(m,*at(-.55,.02,z+.205),.42,.49,.09,.018,(3,-4,9))
+    b=bmesh.new();P=[(-.62,.0),(-.60,.075),(-.45,.10),(.02,.10),(.05,.03),(.05,-.03),(-.52,-.045)];v=[b.verts.new((x,y,0)) for x,y in P];f=b.faces.new(v);r=bmesh.ops.extrude_face_region(b,geom=[f]);bmesh.ops.translate(b,vec=(0,0,.012),verts=[g for g in r['geom'] if isinstance(g,bmesh.types.BMVert)]);bmesh.ops.recalc_face_normals(b,faces=b.faces);me=bpy.data.meshes.new('blade');b.to_mesh(me);add(me,'blade',st,(.30,-.76,z+.012),(0,0,8),.004);o=box(mat('grip',(.10,.045,.02),.4,0,4,.3,.2,(1,9,9),coat=.3),0.70,-.695,z+.03,.78,.10,.045,.02,(0,0,8));end(S,'x_butter',[])
+def x_key():      # two house keys on a ring
+    S=start(.25,cz=-.38,tilt=50,dist=4.1);table(-.5,(.20,.115,.065));dull();R=random.Random(2);br=mat('brass',(.80,.55,.20),.24,1,6,.12,.05);st=mat('steel',(.70,.71,.73),.22,1,6,.1,.05);z=-.485
+    def key(m,x,y,a,h,cuts):
+        b=bmesh.new();n=40;O=[]
+        for i in range(n+1):q=math.radians(22+316*i/n);O.append((.30*math.cos(q)*.95,.33*math.sin(q)))
+        low=[(.36,-.105),(.42,-.105),(.44,-.085)]+[(p,-.085+c) for p,c in cuts]+[(1.22,-.03),(1.27,.02),(1.22,.075),(.44,.085),(.42,.105),(.36,.105)];O=O+low
+        v=[b.verts.new((p,q,0)) for p,q in O];H=[b.verts.new((-.15+.075*math.cos(-2*math.pi*i/28),.075*math.sin(-2*math.pi*i/28),0)) for i in range(28)];E=[b.edges.new((L[i],L[(i+1)%len(L)])) for L in(v,H) for i in range(len(L))];bmesh.ops.triangle_fill(b,use_beauty=True,use_dissolve=False,edges=E)
+        r=bmesh.ops.extrude_face_region(b,geom=list(b.faces));bmesh.ops.translate(b,vec=(0,0,.035),verts=[g for g in r['geom'] if isinstance(g,bmesh.types.BMVert)]);bmesh.ops.recalc_face_normals(b,faces=b.faces);me=bpy.data.meshes.new('key');b.to_mesh(me);add(me,'key',m,(x,y,h),(0,1.5 if h>z else 0,a),.006)
+        c,s_=math.cos(math.radians(a)),math.sin(math.radians(a))
+        for w_ in(.022,-.030):box(mat('groove',(.10,.07,.03) if m is br else (.12,.12,.13),.5,.8),x+.80*c-w_*s_,y+.80*s_+w_*c,h+.0345+(.80*-.026 if h>z else 0),.72,.014,.004,0,(0,1.5 if h>z else 0,a))
+    C=[(.52,.0),(.58,.055),(.64,.055),(.70,.0),(.76,.03),(.82,.03),(.88,.075),(.94,.075),(1.0,.015),(1.08,.05),(1.14,.05)];D=[(.52,.04),(.60,.04),(.66,.0),(.72,.07),(.80,.07),(.86,.02),(.93,.02),(.99,.06),(1.08,.0),(1.14,.04)]
+    key(br,-.42,.08,-24,z,C);key(st,-.40,.28,12,z+.04,D);n=90
+    for k in range(2):
+        P=[(-.72+.30*math.cos(2*math.pi*i/n),.26+.30*math.sin(2*math.pi*i/n),z+.05+.022*k+.03*math.sin(2*math.pi*i/n)) for i in range(n+1)]
+        for p,q in zip(P,P[1:]):rod(st,p,q,.014)
+    end(S,'x_key',[])
+def x_shovel():      # a snow shovel that stands in the snow
+    S=start(.0,cz=.12,tilt=8,dist=7.5);sn=mat('snow',(.86,.89,.94),.8,0,5,.06,.6);b_=mat('blade',(.015,.10,.38),.35,0,4,.08,.05,coat=.3);wd=mat('wood',*WOOD);st=mat('steel',(.70,.71,.73),.25,1);k=mat('black',(.02,.02,.022),.5);R=random.Random(6);b=bmesh.new();n,m=40,30;V=[]
+    M=__import__('mathutils').Matrix.Rotation(math.radians(-13),4,'Y')@__import__('mathutils').Matrix.Rotation(math.radians(-10),4,'X')
+    for i in range(n+1):
+        u=2*i/n-1;V.append([b.verts.new(M@Vector((u*(.50-.05*(j/m)**6),.16*u*u*(.6+.4*j/m)-.10*(j/m)**2+.02*math.cos(u*5*math.pi)*(j/m<.93),-.95+.88*j/m-.03*abs(u)**5*(j/m)))) for j in range(m+1)])
+    for i in range(n):
+        for j in range(m):b.faces.new((V[i][j],V[i+1][j],V[i+1][j+1],V[i][j+1]))
+    me=bpy.data.meshes.new('b');b.to_mesh(me);o=add(me,'b',b_,smooth=True);q=o.modifiers.new('s','SOLIDIFY');q.thickness=.022
+    p=lambda *a:tuple(M@Vector(a));rod(wd,p(0,-.05,-.35),p(0,-.02,1.02),.036);rod(b_,p(0,-.055,-.42),p(0,-.045,-.02),.055);rod(k,p(-.15,-.02,1.20),p(.15,-.02,1.20),.034);rod(k,p(-.15,-.02,1.20),p(0,-.02,1.0),.026);rod(k,p(.15,-.02,1.20),p(0,-.02,1.0),.026)
+    for x in(-.15,.15):ball(k,*p(x,-.02,1.20),.034)
+    b=bmesh.new();N=120;G=[[b.verts.new(((i/N-.5)*9,(j/N-.35)*9,-.78+.05*math.sin(i*.21+j*.09)+.04*math.sin(j*.27-i*.13)+.16*math.exp(-(((i/N-.5)*9-.1)**2+((j/N-.35)*9+.02)**2)*2.4)+R.uniform(-.006,.006))) for j in range(N+1)] for i in range(N+1)]
+    for i in range(N):
+        for j in range(N):b.faces.new((G[i][j],G[i+1][j],G[i+1][j+1],G[i][j+1]))
+    me=bpy.data.meshes.new('g');b.to_mesh(me);add(me,'g',sn,smooth=True)
+    for i in range(160):s=R.uniform(.012,.05);x=R.gauss(.1,.42);y=-abs(R.gauss(.1,.35));box(sn,x,y,-.76+.13*math.exp(-(x*x+y*y)*2.4)+s*.3,s,s*1.2,s*.8,s*.25,[R.uniform(0,90) for _ in'xyz'])
+    end(S,'x_shovel',[])
+def page():      # the front page of a newspaper that does not exist
+    from PIL import Image,ImageDraw,ImageFont
+    F='/usr/share/fonts/truetype/';f=lambda n,s:ImageFont.truetype(F+n,s);W_,H_=1500,1080;I=Image.new('RGB',(W_,H_),(226,221,208));d=ImageDraw.Draw(I);T='dejavu/DejaVuSerif-Bold.ttf';N_='dejavu/DejaVuSerif.ttf';ink=(28,27,26)
+    d.text((W_/2,92),'LES NOUVELLES',fill=ink,font=f(T,128),anchor='mm');d.line((50,172,1450,172),fill=ink,width=4);d.text((60,182),'Lundi 28 décembre',fill=ink,font=f(N_,26));d.text((1440,182),'2 $',fill=ink,font=f(N_,26),anchor='ra');d.line((50,222,1450,222),fill=ink,width=2)
+    d.text((60,240),'La première neige arrive',fill=ink,font=f(T,84));words='La ville se réveille sous une belle neige blanche. Les enfants jouent dehors et les autobus roulent plus lentement. Une dame sourit : « Enfin, c\'est l\'hiver ! » Les écoles restent ouvertes. Le marché ouvre à neuf heures. Demain, il fera plus froid, mais le soleil revient mercredi. Le métro circule comme d\'habitude.'.split();g=f(N_,23)
+    im=Image.open(os.environ.get('NEWSPHOTO','/tmp/photos/a1ef191eb6a6d6fe.jpg')).convert('L');im=im.crop((0,int(im.height*.08),im.width,int(im.height*.92)));im=im.resize((700,int(700*im.height/im.width)));im=im.crop((0,0,700,min(im.height,470)));I.paste(Image.merge('RGB',[im.point(lambda v,q=q:int(q*(.10+.88*v/255))) for q in(226,221,208)]),(60,370));k=0
+    d.text((60,380+im.height),'Le matin, au centre-ville',fill=ink,font=f(N_,22))
+    for x,y0,y1 in((60,885,1060),(415,885,1060),(790,370,1060),(1125,370,1060)):
+        y=y0;L=''
+        while y<y1:
+            a=words[k%len(words)]
+            if g.getlength(L+' '+a)>318:d.text((x,y),L.strip(),fill=ink,font=g);y+=31;L=a
+            else:L+=' '+a
+            k+=1
+    p=OUT+'/page.png';I.save(p);return p
+def x_news():
+    S=start(.15,cz=-.47,tilt=44,dist=4.9);table(-.5,(.23,.13,.075));dull();pg=page();t=math.radians(-11);pa=mat('paper',(.72,.69,.62),.8);m=bpy.data.materials.new('front');m.use_nodes=True;n=m.node_tree;B=n.nodes['Principled BSDF'];B.inputs['Roughness'].default_value=.8;i=n.nodes.new('ShaderNodeTexImage');i.image=bpy.data.images.load(pg);n.links.new(i.outputs[0],B.inputs['Base Color'])
+    def sheet(mt,h,dx,dy,k):
+        b=bmesh.new();uv=b.loops.layers.uv.new('u');N,Q=60,40;V=[]
+        for a in range(N+1):
+            row=[]
+            for c in range(Q+1):
+                u,v=a/N,c/Q;x,y=(u-.5)*2.02+dx,(v-.5)*1.45+dy;z=-.497+h+.055*max(0,1-v/.16)**2*(0)+.030*math.sin(u*3.1+k)*(1-v)**1.5+.075*max(0,(u-.72)/.28)**2*max(0,1-v*1.6)+h*.8*max(0,(v-.90)/.10)
+                row.append((b.verts.new((x*math.cos(t)-y*math.sin(t),x*math.sin(t)+y*math.cos(t),z)),u,v))
+            V.append(row)
+        for a in range(N):
+            for c in range(Q):
+                q=(V[a][c],V[a+1][c],V[a+1][c+1],V[a][c+1]);f=b.faces.new([w[0] for w in q])
+                for l,w in zip(f.loops,q):l[uv].uv=(w[1],w[2])
+        me=bpy.data.meshes.new('s');b.to_mesh(me);o=add(me,'s',mt,smooth=True);q=o.modifiers.new('s','SOLIDIFY');q.thickness=.0035
+    for k in range(9):sheet(pa,.004+k*.0062,.006*math.sin(k*2.3),.008*math.cos(k*1.7),0)
+    sheet(m,.066,0,0,0);end(S,'x_news',[])
 COLOURS={'red':(.58,.015,.012),'blue':(.012,.10,.50),'green':(.02,.30,.06),'yellow':(.88,.52,.01),'white':(.88,.88,.87),'black':(.008,.008,.009),'brown':(.16,.060,.022),'grey':(.24,.25,.26)}
 def tin(name,col):      # an open tin of paint, and a line of the same paint
     S=start(.15,cz=-.05,tilt=33);table(-.62,(.62,.52,.42) if name!='white' else (.28,.17,.10));st=mat('tin',(.62,.63,.65),.3,.95,5,.08);p=mat('paint',col,.12,0,1.5,.04,coat=.9);x,y,z=-.12,.05,-.62
@@ -469,5 +540,5 @@ def tin(name,col):      # an open tin of paint, and a line of the same paint
     for i in range(80):a=2*math.pi*i/80;q=1+.10*math.sin(3*a+1)+.06*math.sin(5*a);v.append(b.verts.new((.34*q*math.cos(a),.24*q*math.sin(a),0)))
     f=b.faces.new(v);r=bmesh.ops.extrude_face_region(b,geom=[f]);bmesh.ops.translate(b,vec=(0,0,.03),verts=[g for g in r['geom'] if isinstance(g,bmesh.types.BMVert)]);bmesh.ops.recalc_face_normals(b,faces=b.faces);me=bpy.data.meshes.new('drop');b.to_mesh(me);add(me,'drop',p,(.74,-.62,z),bevel=.024,seg=5);end(S,'x_c_'+name,[])
 for _k,_c in COLOURS.items():globals()['x_c_'+_k]=lambda k=_k,c=_c:tin(k,c)
-ALL='radio x_tempo x_pate x_gum x_mop x_pacifier x_bsugar x_scraper x_pothole x_vacuum x_detour x_hush x_broom x_plaster x_star x_battery x_magnet x_chain x_folder x_eraser x_syrup x_drop x_soap x_radiator x_square x_idcard x_tower x_glass x_salt x_pepper x_scales x_arrowdown wsign wboard wcine wbus num cal tile1 tile2 tile3 pricetag door x_up x_left x_right x_yes x_no x_again x_warn x_card x_beside x_onb x_under x_inb x_behind x_front x_play x_swap x_vote'.split()+['x_c_'+k for k in COLOURS]
+ALL='x_butter x_key x_shovel x_news radio x_tempo x_pate x_gum x_mop x_pacifier x_bsugar x_scraper x_pothole x_vacuum x_detour x_hush x_broom x_plaster x_star x_battery x_magnet x_chain x_folder x_eraser x_syrup x_drop x_soap x_radiator x_square x_idcard x_tower x_glass x_salt x_pepper x_scales x_arrowdown wsign wboard wcine wbus num cal tile1 tile2 tile3 pricetag door x_up x_left x_right x_yes x_no x_again x_warn x_card x_beside x_onb x_under x_inb x_behind x_front x_play x_swap x_vote'.split()+['x_c_'+k for k in COLOURS]
 for n in NAMES or ALL:globals()[n]()

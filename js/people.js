@@ -58,7 +58,8 @@ function run(canvas) {
       const r = W / H; let w = Math.min(W0, H0 * r), cx = W0 / 2, cy = Q.reduce((a, q) => a + q.lip[1], 0) / Q.length;
       if (focus >= 0 && Q[focus]) { const q = Q[focus]; w = Math.min(w, q.u * 5.6 * Math.max(1.1, r)); cx = q.pivot[0]; cy = q.lip[1]; }
       let h = w / r; const need = Math.max(...Q.map(q => q.u)) * 5.4, wide = r > 2.4 && h < need; if (wide) { h = need; w = h * r; }      // a phone held sideways: the people get smaller, so that their heads stay whole, and the place behind them is drawn wider
-      return [w > W0 ? (W0 - w) / 2 : Math.max(0, Math.min(W0 - w, cx - w / 2)), Math.max(0, Math.min(H0 - h, cy - h * (wide ? .68 : focus >= 0 ? .56 : .44))), w];
+      const top = focus >= 0 ? H0 : Math.min(...Q.map(q => q.lip[1] - q.u * 3.1));      // no hair is cut off
+      return [w > W0 ? (W0 - w) / 2 : Math.max(0, Math.min(W0 - w, cx - w / 2)), Math.max(0, Math.min(H0 - h, cy - h * (wide ? .68 : focus >= 0 ? .56 : .44), top)), w];
     };
     const draw = now => {
       if (!W) return; const still = STILL.matches, t = now / 1000, s = still ? null : sound(now), v = target(), z = W / v[2];
