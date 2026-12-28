@@ -2,6 +2,10 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.128.0 (2026-12-28): almost no drawn word picture left
+- **Only 11 of 2,341 words still have a drawing.** New real-looking things: Eiffel Tower, broom, star, batteries, magnet, chain, folder, eraser, maple syrup, soap, radiator, plaster, ID card and more (`tools/pictures/signs.py`), and calendar pages for tomorrow, yesterday and the weekend (`write` in `pack.py`).
+- **Repaired**: on the Progress page the pictures of "Your newest words" were pressed flat (a style of the search page met the same class name). Two small list pictures fell back to an empty speech bubble. The four number tiles on the Progress page have photos.
+
 ## v5.127.0 (2026-12-28): real signs for words, and a real evening city
 - **Words, letters and numbers stand on real-looking things**: a street sign with snow, a blackboard, a cinema, a bus, wooden letters, a house number, a calendar. The app writes the word itself (`onSign` in `js/art.js`), so any word works. Also road signs for yes, no, left, right, again and take care, price tags, shop signs (OUVERT, FERMÉ, À LOUER), a bank card, tins of paint for the colours, and a ball on, under, in, beside, behind and in front of a box. A full glass of water, salt, pepper and a pair of scales are new too, and seven photos that did not fit their word are changed (nose, butter, a Canadian dollar, wall, leaf, hot pepper, crêpe). About 90 of 2,341 words still have a drawing.
 - **The city on the Progress page and after a lesson looks real**: an evening by the river. Every word lights windows; with all words the whole city is lit (`realCity` in `js/road.js`, `data/v2/city.json`).
