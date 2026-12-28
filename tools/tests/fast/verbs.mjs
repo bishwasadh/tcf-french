@@ -31,7 +31,7 @@ ok([...p.$$('.vtab .pron')].every(x => x.children.length === 2), 'every form sho
 await p.go('#/verb/parler/present'); ok(/same word with je, tu, il and ils/.test(p.text()) && /Take off -er/.test(p.text()) && p.$$('.vtab .vend').length === 6, 'parler: what sounds the same, and how it is made', p.text().slice(300, 900));
 await p.go('#/verb/aller/passe_compose'); ok(/être in the present, then allé/.test(p.text()) && /elle est allée, ils sont allés/.test(p.text()) && p.$('.vtab .vend').textContent === 'suis', 'aller, past: with être'); await p.go('#/verb/s-inscrire/futur_proche'); ok(p.$('.vtab .vend').textContent === 'vais' && /m'inscrire/.test(p.text()), "s'inscrire, going to", p.$('.vtab').textContent);
 await p.go('#/verb/habiter/subjonctif'); ok(/que j'/.test(p.text()) && /il faut que/.test(p.text()), 'after que');
-const broken = []; for (const [i, x] of V.entries()) { const h = `#/verb/${x.id}/${T[i % 7]}`; await p.go(h); if (p.$$('.vtab li').length !== 6 || /undefined|null|NaN/.test(p.text()) || !p.$('.wex mark') || !p.$('.wpic svg')) broken.push(h); } ok(!broken.length, 'every verb opens', broken.join());
+const broken = []; for (const [i, x] of V.entries()) { const h = `#/verb/${x.id}/${T[i % 7]}`; await p.go(h); if (p.$$('.vtab li').length !== 6 || /undefined|null|NaN/.test(p.text()) || !p.$('.wex mark') || !p.$('.wpic :is(svg,img.art)')) broken.push(h); } ok(!broken.length, 'every verb opens', broken.join());
 
 await p.go('#/verb/payer/futur'); ok(/je payerai/.test(p.text()) && /Both are right/.test(p.text()), 'the page of payer says so'); await p.go('#/verb/payer/imparfait'); ok(!/Both are right/.test(p.text()), 'and not where there is only one');
 

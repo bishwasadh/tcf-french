@@ -2,9 +2,17 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.120.0 (2026-12-28): one more talk where you ask
+## v5.121.0 (2026-12-28): one more talk where you ask
 - **"Ask and get answers" has 29 talks now.** New: "Vivre sans parler la langue" (r29, B1, *tu*): a friend lived in Berlin without speaking German, and you ask how. With it, all themes that people reported from the exam in December 2026 are covered. The device voice says it until own voices are recorded (10 lines). No French teacher has read it.
 - Two word pieces repaired: "la lessive" does not come from "laver" (line taken out), and "déjeuner" is lunch in France but breakfast in Québec.
+
+## v5.120.0 (2026-12-28): real-looking pictures
+- **The scenes and the talks show two real-looking people in a real place, and their lips move with the French voice.** Asked by the owner ("use everything real"). The people breathe, look and blink; the mouth takes one of eleven shapes for every 40 ms of a clip (`data/v2/mouths.json`, made by listening to each clip: `tools/mouths/mouths.py`). In "play your part" the camera goes to the person who speaks. 24 of the 44 pictures are ready; the others keep their drawing until the next release.
+- **301 real photos** in place of the drawings of things: word cards, word lists, dictionary, lessons, stories, the feed. Signs, numbers, letters and words for ideas keep their drawing. The drawing stays under every photo and comes back when a file can't be loaded.
+- The start page and the top of many lists show real people and photos too. With "Reduce Motion" the people stand still.
+- The people are not real: Microsoft Rocketbox figures (MIT), drawn with Blender (`tools/pictures/`). The photos are from Flickr (CC BY 2.0, found with Open Images); every photographer is named in `data/credits-photos.html`, linked from "Credits".
+- Pictures are kept for use without internet: at once when they were seen, the rest quietly after the app has been open for a minute and a half (about 11 MB, once; not when the phone saves data). New files `js/people.js`, `js/photos.js`.
+- Not tried on a real iPhone yet. The mouths were checked by reading the shapes of some sentences, not of every clip.
 
 ## v5.119.0 (2026-12-28): 12 more long recordings, and "Write it back" can be heard
 - **"Long recordings" has 32 now (20 before), as long as in the exam:** four everyday ones (B1), four interviews and reports (B2), four talks and debates (C1), each with six words, three questions and a reason for every answer. Life here: heating that fails, a word from the daycare, the metro that closes, apple picking, a nurse's degree, Friday off, a tool library, a food bank, an accent, a village with too many visitors. Source `tools/hear-src.txt`. Written by AI and read by the grammar checker, no teacher has read them. The device voice says them until they are recorded.

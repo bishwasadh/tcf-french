@@ -18,6 +18,11 @@ export function setPace(p) { pace = Math.max(.4, Math.min(1.4, Number(p) || 1));
 // The learner's own recordings use the browser's player.
 document.addEventListener('play', e => { if (e.target.matches?.('audio')) atPace(e.target); }, true);
 export const isSounding = () => !!(again || endPlay || (now && !now.player.paused));
+// The voice that is heard at this moment, for the lips of the people in the pictures (people.js). src is empty for the device's own voice.
+export function voiceNow() {
+  const p = now && !now.player.paused && !now.player.ended && !/^(data|blob):/.test(now.player.src) ? now.player : null;
+  return p ? { on: p.currentTime > 0, src: p.src, t: p.currentTime, rate: p.playbackRate } : { on: !!(again && document.body.classList.contains('sounding')), src: '', t: 0, rate: 1 };
+}
 export const inRow = () => row === token;                       // also true in the short silence between two lines
 export const respeak = () => again?.();                         // the device voice cannot change its speed in the middle: it says the line once more
 export const heard = fn => { last = { fn, on: document.querySelector('[data-pace]') }; };

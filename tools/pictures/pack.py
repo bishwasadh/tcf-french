@@ -1,0 +1,62 @@
+"""Makes the small files for the app: data/pic/live/*.webp and data/v2/live.json, from the layers of layers.py and the photos of places.py.
+python pack.py <folder with the people> <folder with the photos>      Places whose people are not drawn yet are left out."""
+import sys,os,json,hashlib,glob
+import numpy as np
+from PIL import Image,ImageFilter,ImageOps
+HERE=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,HERE)
+from places import PLACES,AT
+ROOT=os.path.dirname(os.path.dirname(HERE));DIR=ROOT+'/data/pic/live/';LIST=ROOT+'/data/v2/live.json'
+PEOPLE,PHOTOS=sys.argv[1:3];os.makedirs(DIR,exist_ok=True);W,H=960,720;SH='PFSTJKAEIOU';used=set()
+def grade(im):
+    a=np.asarray(im.convert('RGBA')).astype('float32');c=a[...,:3]/255
+    c=(c-.5)*1.12+.5+.035;g=c@np.array([.299,.587,.114],'float32');c=g[...,None]+(c-g[...,None])*1.08
+    a[...,:3]=np.clip(c,0,1)*255;return Image.fromarray(a.astype('uint8'),'RGBA')
+def ramp(h,y0,y1):      # 0 above y0, 1 below y1
+    t=np.clip((np.arange(h)-y0)/max(1,y1-y0),0,1);return (t*t*(3-2*t))[:,None]
+def mul(im,m):
+    a=np.asarray(im).copy();a[...,3]=(a[...,3]*m).astype('uint8');return Image.fromarray(a,'RGBA')
+def soft(w,h,b):      # edges that fade, so that a patch has no seam
+    x=np.clip(np.minimum(np.arange(w),w-1-np.arange(w))/b,0,1);y=np.clip(np.minimum(np.arange(h),h-1-np.arange(h))/b,0,1);return np.outer(y,x)
+def save(im,part,q=82,rgb=False):
+    im=im.convert('RGB') if rgb else im;t=f'/tmp/{os.getpid()}-{part}.webp';im.save(t,quality=q,method=6,alpha_quality=88);b=open(t,'rb').read();os.remove(t)
+    n=f'{part}-{hashlib.sha256(b).hexdigest()[:8]}.webp';used.add(n)
+    if not os.path.exists(DIR+n):open(DIR+n,'wb').write(b)
+    return n
+def person(name):
+    src=f'{PEOPLE}/{name}/';q=json.load(open(src+'info.json'));im=grade(Image.open(src+'all.png'));u=q['u'];chin=q['lip'][1]+u*.62;neck=q['pivot'][1]
+    body=mul(im,ramp(H,chin-u*.35,chin-u*.1));head=mul(im,1-ramp(H,chin+u*.12,max(chin+u*.4,neck)));b1,b2=body.getbbox(),head.getbbox()
+    d={'sex':'w' if 'Female' in q['who'] else 'm','body':[save(body.crop(b1),name+'-b'),*b1[:2]],'head':[save(head.crop(b2),name+'-h',86),*b2[:2]],'pivot':[round(x) for x in q['pivot']],'lip':[round(x) for x in q['lip']],'u':round(u)}
+    x0,y0,x1,y1=q['mouth'];w,h=x1-x0,y1-y0;s=Image.new('RGBA',(w*4,h*3))
+    fit=lambda i:i if i.size==(w,h) else i.resize((w,h))
+    for i,c in enumerate(SH):
+        c=mul(fit(grade(Image.open(f'{src}{c}.png'))),soft(w,h,9));c=mul(c,1-ramp(h,chin+u*.12-y0,max(chin+u*.4,neck)-y0));s.paste(c,((i%4)*w,(i//4)*h))
+    d['mouth']=[save(s,name+'-m',84),x0,y0,w,h];x0,y0,x1,y1=q['eyes'];w,h=x1-x0,y1-y0;s=Image.new('RGBA',(w*2,h))
+    for i,c in enumerate(('half','blink')):s.paste(mul(fit(grade(Image.open(f'{src}{c}.png'))),soft(w,h,7)),(i*w,0))
+    d['eyes']=[save(s,name+'-e',84),x0,y0,w,h]
+    return d,im,q
+def photo(name,place):      # out of focus, as behind people who are near; neither too dark nor too bright for them
+    f=(glob.glob(f'{HERE}/bg/{name}*')+glob.glob(f'{PHOTOS}/{name}*'))[0];im=ImageOps.exif_transpose(Image.open(f)).convert('RGB');w,h=im.size
+    x,y,z=AT.get(place,(None,None,1));k=min(w,h*4/3)*z;kh=k*.75;l=(w-k)/2 if x is None else x*w;t=(h-kh)*.4 if y is None else y*h
+    im=im.crop((int(l),int(t),int(l+k),int(t+kh))).resize((W,H),3).filter(ImageFilter.GaussianBlur(7))
+    a=np.asarray(im).astype('float32')/255;m=a.mean();g=np.clip(np.log(.52)/np.log(max(.05,m)),.55,1.25);a=a**g;a=a*.92+.05
+    return Image.fromarray((np.clip(a,0,1)*255).astype('uint8')),os.path.basename(f)
+done={};L={'dir':'data/pic/live/','people':{},'places':{}}
+def who(n):
+    if n not in done:done[n]=person(n);L['people'][n]=done[n][0]
+    return done[n]
+def near(im,q):      # for the lists: the head and shoulders of the other person
+    r=int(q['u']*4);x,y=int(q['head'][0]),int(q['lip'][1]+q['u']*.7);l=max(0,min(W-2*r,x-r));t=max(0,min(H-2*r,y-r));return im.crop((l,t,l+2*r,t+2*r))
+photos={}
+for name,(ph,pp) in PLACES.items():
+    pp=pp.split()
+    if not all(os.path.exists(f'{PEOPLE}/{n}/info.json') for n in pp):print('not yet',name,pp);continue
+    bg,photos[name]=photo(ph,name);full=bg.convert('RGBA')
+    for n in pp:full.alpha_composite(who(n)[1])
+    L['places'][name]={'bg':save(bg,name+'-bg',70,True),'who':pp,'still':save(full,name,76,True),'thumb':save(near(full,done[pp[-1]][2]).resize((168,168),3),name+'-t',78,True)}
+    for n in pp:      # the round face beside what somebody says
+        if 'face' in done[n][0]:continue
+        q=done[n][2];r=int(q['u']*2.5);cx,cy=int(q['head'][0]),int(q['lip'][1]-q['u']*.65);x0,y0=max(0,min(W-2*r,cx-r)),max(0,min(H-2*r,cy-r));done[n][0]['face']=save(full.crop((x0,y0,x0+2*r,y0+2*r)).resize((144,144),3),n+'-f',80,True)
+for f in glob.glob(DIR+'*.webp'):
+    if os.path.basename(f) not in used:os.remove(f)
+json.dump(L,open(LIST,'w'),ensure_ascii=False,separators=(',',':'));json.dump(photos,open(PHOTOS+'/used.json','w'))
+print(len(L['places']),'places',sum(os.path.getsize(f) for f in glob.glob(DIR+'*'))//1024,'KB')

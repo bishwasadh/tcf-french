@@ -12,7 +12,7 @@ const { $, $$ } = p;
 for (const kind of ['mix', 'gender', 'verbs', 'verbs/present', 'numbers', 'sounds', 'linking']) {
   await p.go('#/drill/' + kind); let right = 0, n = 0; const b = [];
   for (; n < 12 && $('.zbar'); n++) {
-    if (!flat($('h2.zq')?.textContent)) b.push('no task'); if (!$('.host svg,.wpic svg,.vmsg')) b.push('no picture'); if (!$('#hear') && kind !== 'mix') b.push('no sound');
+    if (!flat($('h2.zq')?.textContent)) b.push('no task'); if (!$('.host :is(svg,img.art),.wpic :is(svg,img.art),.vmsg')) b.push('no picture'); if (!$('#hear') && kind !== 'mix') b.push('no sound');
     if ($('#ans')) { $('#ans').value = n ? 'zzz' : ''; p.click('#check'); if (!n) { if ($('#next')) b.push('an empty answer counted'); $('#ans').value = 'zzz'; p.click('#check'); } }
     else p.click('[data-ch]');
     if ($('.goodnote.dans')) right++; else if (!$('.note.dans')) b.push('no answer shown');
@@ -33,11 +33,11 @@ ok(p.store().drills.gender.n === 10, 'answers are saved');
 
 // 2. A word page: picture, meaning, sentences, its lessons with their pictures
 await p.go('#/word/pain'); await p.until('.wordcard', 6000, 'the word page');
-ok($('.wordcard .wpic svg') && $('.zword').textContent === 'pain' && $$('a[href^="#/zero/"] .thumb svg').length >= 1, 'word page: picture and lessons');
+ok($('.wordcard .wpic :is(svg,img.art)') && $('.zword').textContent === 'pain' && $$('a[href^="#/zero/"] .thumb :is(svg,img.art)').length >= 1, 'word page: picture and lessons');
 await p.go('#/word/cependant'); await p.until('.wordcard', 6000, 'a word without a picture'); ok(!$('.wpic') && $('.zword').textContent === 'cependant', 'a word without a picture works too');
 
 // 3. Shadowing: a step stays ticked, the timer runs and stops
-await p.go('#/shadow'); ok($('.unitcover svg') && $$('.check input').length === 5 && $('a[target=_blank]'), 'shadowing: picture, five steps, the link');
+await p.go('#/shadow'); ok($('.unitcover :is(svg,img.art)') && $$('.check input').length === 5 && $('a[target=_blank]'), 'shadowing: picture, five steps, the link');
 const c = $('.check input'); c.checked = true; c.dispatchEvent(new p.W.Event('change')); p.click('#tm'); ok(/Pause/.test($('#tm').textContent), 'the timer runs'); p.click('#tm');
 await p.go('#/today'); await p.go('#/shadow'); ok($('.check input').checked, 'the step is still ticked');
 
@@ -50,7 +50,7 @@ for (const [id, v, key] of [['theme', 'dark', 'theme'], ['npd', '15', 'newPerDay
 ok($('#bk') && $('#rs') && $('#upd') && $('#testv') && $('a[href="#/credits"]') && $('a[href="#/real"]') && $('#view [data-pace],#view .speed'), 'backup, update, voices, credits and the speed slider are there');
 
 // 5. One minute a day: somebody asks, and there are sentences to use
-await p.go('#/challenge'); ok($('.host .zword') && $$('[data-say]').length === 3, 'one minute a day'); await p.go('#/tricky'); ok($('.wpic svg') && $('#go'), 'tricky letters starts with a picture');
+await p.go('#/challenge'); ok($('.host .zword') && $$('[data-say]').length === 3, 'one minute a day'); await p.go('#/tricky'); ok($('.wpic :is(svg,img.art)') && $('#go'), 'tricky letters starts with a picture');
 ok(!p.errs.length, 'no errors', p.errs.slice(0, 2));
 
 // 6. Pictures of words: the thing exists, a small word in front changes nothing, le livre is not la livre

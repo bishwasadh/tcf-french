@@ -17,10 +17,10 @@ export function host(says, { who = teacher(), tint = 'teal', name = '', long = f
 }
 
 // The other person in a written talk has a face beside the last line they said, like in a chat app.
-export function dress(root, who) {
+export function dress(root, who, photo) {
   root?.querySelectorAll('.chat').forEach(c => {
     c.classList.add('faces');
-    c.querySelectorAll('.bub:not(.me)').forEach(b => { if (!b.nextElementSibling?.matches('.bub:not(.me)') && !b.querySelector('.ava')) b.insertAdjacentHTML('beforeend', `<span class="ava">${talker(who)}</span>`); });
+    c.querySelectorAll('.bub:not(.me)').forEach(b => { if (!b.nextElementSibling?.matches('.bub:not(.me)') && !b.querySelector('.ava')) b.insertAdjacentHTML('beforeend', `<span class="ava">${photo ? photo(talker(who)) : talker(who)}</span>`); });
   });
 }
 
