@@ -55,7 +55,8 @@ ok(!p.errs.length, 'no errors', p.errs.slice(0, 2));
 
 // 6. Pictures of words: the thing exists, a small word in front changes nothing, le livre is not la livre
 const A = await import(ROOT + '/js/art.js'); const src = fs.readFileSync(ROOT + '/js/art.js', 'utf8'), names = [...src.matchAll(/^([a-z]+\d?) (teal|sun|red|leaf|pink|navy|blue|sand)\|/gm)].map(m => m[1]);
-ok(names.length > 60 && names.every(n => n === 'bubble' || A.object(n) !== A.object('bubble')), 'every noun has a real thing', names.filter(n => A.object(n) === A.object('bubble')));
+const PH = J('data/v2/photos.json').of, FA = J('data/v2/live.json').faces, none = names.filter(n => n !== 'bubble' && A.object(n) === A.object('bubble') && !PH[n] && !FA[n]);      // a drawing, a photo or a picture made with Blender: one of them must exist
+ok(names.length > 60 && !none.length, 'every noun has a real thing', none);
 const w = (fr, g, en = '') => A.wordArt({ fr, g, en })?.[0];
 ok(w('la voiture') === 'car' && w('voiture', 'f') === 'car' && w('une valise') === 'suitcase', 'la voiture, voiture, une valise'); ok(w('livre', 'm') === 'book' && !w('livre', 'f'), 'le livre, la livre'); ok(!w('pêche', 'f', 'peach') && w('la pêche', '', 'fishing'), 'a peach is not fishing'); ok(!w('voiture') && !w('le') && !w('à la'), 'other words stay without a picture');
 const G = J('data/v2/gender.json').nouns, k = G.filter(n => A.wordArt({ fr: n.noun, en: n.en, g: n.g })).length; ok(k > 180, `${k} of ${G.length} nouns have a picture`);
