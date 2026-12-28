@@ -97,10 +97,21 @@ function city(W, base, max, all, on, fresh) {
     return `<path fill="${f}" d="M${b.x} ${t}h${b.w}V${base + 6}h-${b.w}z${b.r === 2 ? `M${b.x - 1} ${t}l${b.w / 2 + 1}-${b.w * .5}l${b.w / 2 + 1} ${b.w * .5}z` : ''}"/>${b.r === 2 ? `<path fill="none" stroke="#fff" stroke-width="3.500" stroke-linejoin="round" d="M${b.x - 2} ${t}l${b.w / 2 + 2}-${b.w * .5}l${b.w / 2 + 2} ${b.w * .5}"/>` : b.r ? `<path fill="#fff" d="M${b.x - 1} ${t - 3}h${b.w + 2}v4h-${b.w + 2}z"/>` : ''}${b.r === 3 ? `<path stroke="${f}" stroke-width="2.500" d="M${b.x + b.w / 2} ${t}v-16"/><circle cx="${b.x + b.w / 2}" cy="${t - 16}" r="2.600" fill="#ef5b3c"/>` : ''}`; }).join('')
     + `<path fill="#fff" fill-opacity=".2" d="${d(S.slice(on))}"/><path fill="#ffd34d" d="${d(S.slice(0, old))}"/>${S.slice(old, on).map((q, k) => `<path class="new" style="--n:${Math.min(k, 30)}" fill="#ffd34d" d="${d([q])}"/>`).join('')}`;
 }
+// The real-looking city (data/v2/city.json, made by tools/pictures/city.py): the same evening twice, every window dark and every window lit. The lit picture shows only through the windows of the words you know; the river below gets as bright as the city.
+const RIVER = 548; let order = null;
+function realCity(C, L, fresh) {
+  const n = C.win.length / 4, key = i => (Math.imul(i + 1, 2654435761) >>> 0); order ||= Array.from({ length: n }, (_, i) => i).sort((a, b) => key(a) - key(b));      // here and there, always in the same order
+  const all = L.on >= L.all, at = k => Math.floor(k * n / L.all), d = (a, b) => order.slice(a, b).map(i => { const [x, y, w, h] = C.win.slice(i * 4, i * 4 + 4); return `M${x} ${y}h${w}v${h}h-${w}z`; }).join('');
+  const old = Math.max(0, L.on - fresh), pic = (f, more) => `<image href="data/pic/live/${f}" width="${C.w}" height="${C.h}" ${more}/>`;
+  return `<defs><clipPath id="litOld"><path d="${d(0, at(old))}"/></clipPath><clipPath id="litNew"><path d="${d(at(old), at(L.on))}"/></clipPath><clipPath id="litRiver"><path d="M0 ${RIVER}h${C.w}v${C.h}H0z"/></clipPath></defs>${pic(C.off, 'data-city')}${all && !fresh ? pic(C.on, '') : `${pic(C.on, `clip-path="url(#litRiver)" opacity="${(L.on / L.all).toFixed(3)}"`)}${pic(C.on, 'clip-path="url(#litOld)"')}${fresh ? `<g class="litnew">${pic(C.on, 'clip-path="url(#litNew)"')}</g>` : ''}`}`;
+}
+// Not there (offline, never loaded before): the drawn city.
+globalThis.document?.addEventListener('error', e => { const i = e.target; if (!i.matches?.('image[data-city]')) return; C.v2.city = null; const b = i.closest('.citybox'); if (b) b.outerHTML = cityHtml({ tall: true }); }, true);
 // The picture of your city. fresh = how many windows light up now.
 export function cityHtml({ fresh = 0, tall = false } = {}) {
-  const wide = innerWidth >= 700, W = wide ? 640 : innerWidth, H = tall ? Math.round(Math.min(230, W * .5)) : 150, L = lights(), base = H - 18;
-  return `<div class="citybox" style="height:${H}px" role="img" aria-label="${L.on} of ${L.all} windows lit, one for each word"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="var(--a-sky)" d="M0 0h${W}v${H}H0z"/><circle cx="${W * .8}" cy="${H * .24}" r="${H * .13}" fill="var(--a-sun)"/><path fill="var(--a-far)" d="M0 ${base}v-${H * .3}c${W * .2}-30 ${W * .34}-16 ${W * .5}-6s${W * .3}-16 ${W * .5}-8v${H * .4}z"/>${city(W, base, H * .66, L.all, L.on, Math.min(fresh, L.on))}<path fill="var(--bg)" d="M0 ${base + 2}q${W * .25}-9 ${W * .5}-2t${W * .5}-3V${H}H0z"/></svg></div>`;
+  const wide = innerWidth >= 700, W = wide ? 640 : innerWidth, H = tall ? Math.round(Math.min(230, W * .5)) : 150, L = lights(), base = H - 18, R = C.v2.city, label = `role="img" aria-label="Your city: ${L.on} of ${L.all} words learned, every word lights windows"`;
+  if (R) return `<div class="citybox real" ${label}><svg viewBox="0 0 ${R.w} ${R.h}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${realCity(R, L, Math.min(fresh, L.on))}</svg></div>`;
+  return `<div class="citybox" style="height:${H}px" ${label}><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="var(--a-sky)" d="M0 0h${W}v${H}H0z"/><circle cx="${W * .8}" cy="${H * .24}" r="${H * .13}" fill="var(--a-sun)"/><path fill="var(--a-far)" d="M0 ${base}v-${H * .3}c${W * .2}-30 ${W * .34}-16 ${W * .5}-6s${W * .3}-16 ${W * .5}-8v${H * .4}z"/>${city(W, base, H * .66, L.all, L.on, Math.min(fresh, L.on))}<path fill="var(--bg)" d="M0 ${base + 2}q${W * .25}-9 ${W * .5}-2t${W * .5}-3V${H}H0z"/></svg></div>`;
 }
 
 // ---------- Home ----------

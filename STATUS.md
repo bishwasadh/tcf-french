@@ -2,12 +2,17 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.999.0 (2026-12-28): lessons for your ears go on when the phone is locked
+## v5.128.0 (2026-12-28): lessons for your ears go on when the phone is locked
 - **"Listen without looking" plays with the phone locked**, like a podcast: a whole lesson is put together on the phone as one long recording (`js/track.js`), because a locked phone stops every timer but not a recording. The buttons of the locked screen and of headphones work (play, pause, one word back or on), and the next lesson of the group starts by itself while the phone is locked. Until now the screen had to stay on.
 - **Much more to hear, about 170 lessons in five groups**: first words (37), everyday life (25), the story (12 chapters, each sentence with its meaning, then the whole chapter once more), words for level 5 (1,120 words in 70 parts) and words of the exam (406 words), every word with its example sentence. Until now only the first words.
 - How a lesson goes: the French, its meaning, the French again. Later only the English, a pause to think (longer for a sentence), then the French twice. Nothing is asked before it was heard.
 - **An English voice of its own** for the meanings (`data/voice/en`, `tools/voices/english.py`, a computer voice, Kokoro-82M, Apache 2.0): about 3,700 texts, one file for each list. With the phone's own voice, or when a sound can't be loaded, the lesson plays clip by clip as before and says that the screen has to stay on.
 - Tests: `tools/tests/fast/ears.mjs` (every lesson is one recording, every meaning has its voice) and `tools/tests/ear.py` (real sound in a real browser). **Not tried on a real iPhone yet**: a locked iPhone can't be tested here.
+
+## v5.127.0 (2026-12-28): real signs for words, and a real evening city
+- **Words, letters and numbers stand on real-looking things**: a street sign with snow, a blackboard, a cinema, a bus, wooden letters, a house number, a calendar. The app writes the word itself (`onSign` in `js/art.js`), so any word works. Also road signs for yes, no, left, right, again and take care, price tags, shop signs (OUVERT, FERMÉ, À LOUER), a bank card, tins of paint for the colours, and a ball on, under, in, beside, behind and in front of a box. A full glass of water, salt, pepper and a pair of scales are new too, and seven photos that did not fit their word are changed (nose, butter, a Canadian dollar, wall, leaf, hot pepper, crêpe). About 90 of 2,341 words still have a drawing.
+- **The city on the Progress page and after a lesson looks real**: an evening by the river. Every word lights windows; with all words the whole city is lit (`realCity` in `js/road.js`, `data/v2/city.json`).
+- All of it is made with Blender by `tools/pictures/signs.py` and `tools/pictures/city.py`: no brand, no photo of a stranger. The drawings stay as the reserve.
 
 ## v5.126.0 (2026-12-28): 1,075 more own voice clips, and 30 wrong ones out
 - **1,052 more words and sentences of the lessons have an own voice**: the woman says 6,348 now, the man 5,899. They are computer voices.
