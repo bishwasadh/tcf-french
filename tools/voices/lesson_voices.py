@@ -8,7 +8,7 @@ from exam_cast import items, key
 P = os.path.join(R, 'data/v2/voices.json'); V = json.load(open(P, encoding='utf-8')); X = json.load(open(os.path.join(R, 'data/v2/exam-voices.json'), encoding='utf-8'))
 was = {(v, t): n for v in 'wm' for t, n in V[v]['files'].items() if n.startswith('../') and n[8:] != X['clips'].get(key(v, t))}            # clips that were taken out or made again
 for v, t in was: del V[v]['files'][t]
-new = [(v, t, X['clips'][key(v, t)]) for x in items() if re.fullmatch(r'(m\d\d|xw|th|la|tq|ab|cw|ce|op|lw|ch|tm|js|ao|vb|vl|xe|gn|lk|rp|qb|wb)-[wm]', x['id']) for v, t in ((s.lower(), t) for s, t in x['lines']) if t not in V[v]['files'] and key(v, t) in X['clips']]
+new = [(v, t, X['clips'][key(v, t)]) for x in items() if re.fullmatch(r'(m\d\d|rd|xw|th|la|tq|ab|cw|ce|op|lw|ch|tm|js|ao|vb|vl|xe|gn|lk|rp|qb|wb)-[wm]', x['id']) for v, t in ((s.lower(), t) for s, t in x['lines']) if t not in V[v]['files'] and key(v, t) in X['clips']]
 S = [n for n in new if len(n[1]) <= 13]; good = [n for n in new if len(n[1]) > 13]; bad = []
 if S:
     import check

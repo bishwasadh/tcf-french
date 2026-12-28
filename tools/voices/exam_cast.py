@@ -22,6 +22,8 @@ def items():
          ('ab', [q for t in J('about.json')['topics'] for q in [x[0] for x in t['ask']] + [y for x in t['more'] for y in (x[0], x[2])]] + [x[0] for x in J('about.json')['help']])]
     for i, T in X:
         for v in 'WM': yield {'id': f'{i}-{v.lower()}', 'lvl': 'A1', 'lines': [[v, clean(t)] for t in dict.fromkeys(T)]}
+    AG = json.load(open(os.path.join(R, 'tools/voices/again.json'), encoding='utf-8'))      # clips of the first lessons that were wrong and are made again
+    for v in 'WM': yield {'id': f'rd-{v.lower()}', 'lvl': 'A1', 'lines': [[v, t] for t in AG[v.lower()]]}
     # the 960 words: each word in both voices, its example sentence in one (they take turns; speak() uses the other person's clip when its own is missing)
     CW = J('core-words.json')['words']
     for v in 'WM': yield {'id': f'cw-{v.lower()}', 'lvl': 'A1', 'lines': [[v, clean(x['fr'])] for x in CW]}; yield {'id': f'ce-{v.lower()}', 'lvl': 'A2', 'lines': [[v, clean(x['ex'])] for x in CW['WM'.index(v)::2]]}
