@@ -50,6 +50,8 @@ def items():
     for n, x in enumerate(x for x in VB['verbs'] if x['g'] in G): S['vb'][two(n)[0]] += [("j'" if w == 'je' and re.match('[aeiouyhàâéèêëîïôûœ]', f) else w + ' ') + f for w, f in zip(('je', 'tu', 'il', 'nous', 'vous', 'ils'), x['pres'])]
     for n, x in enumerate(J('verb-lines.json')['lines'].values()): S['vl'][two(n)[1]] += [''.join(l[:3]) for l in x]
     # The last practice pages: examples of the exam words, "un or une", linking words, "Repeat after me", the speaking questions and the simple writing examples ("Write it back")
+    # grammar: only the few sentences that have no clip from the first voices (tools/voices/grammar-left.json)
+    for v in 'WM': yield {'id': f'gr-{v.lower()}', 'lvl': 'A2', 'lines': [[v, t] for t in json.load(open(os.path.join(R, 'tools/voices/grammar-left.json'), encoding='utf-8'))]}
     S |= {i: {'W': [], 'M': []} for i in ('xe', 'gn', 'lk', 'rp', 'qb', 'wb')}; S['tm']['M'].append("J'ai 30 ans."); q = lambda t: t.replace('’', "'")
     for n, x in enumerate(J('exam-words.json')['words']): S['xe'][two(n)[0]].append(x['ex'])
     for n, x in enumerate(J('gender.json')['nouns']): S['gn'][two(n)[1]].append(q(x['noun']))
