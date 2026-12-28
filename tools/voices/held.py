@@ -4,7 +4,7 @@ Keeps the best takes of each sound as WORKDIR/<voice>_<sound>_<n>.wav with a lis
 import argparse, json, os, subprocess, sys, time
 import numpy as np, parselmouth as pm, soundfile as sf
 ap = argparse.ArgumentParser(); ap.add_argument('work'); ap.add_argument('--voice'); ap.add_argument('--part', default='1/1'); ap.add_argument('--minutes', type=float, default=30)
-ap.add_argument('--least', type=float, default=.3, help='shortest take in seconds'); ap.add_argument('--only', help='some sounds: ou,an,on'); A = ap.parse_args(); v = A.voice; me, of = map(int, A.part.split('/')); os.makedirs(A.work, exist_ok=True); H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
+ap.add_argument('--least', type=float, default=.3, help='shortest take in seconds'); ap.add_argument('--only', help='some sounds: ou,an,on'); ap.add_argument('--seed', type=int, default=0, help='another number gives other takes'); A = ap.parse_args(); v = A.voice; me, of = map(int, A.part.split('/')); os.makedirs(A.work, exist_ok=True); H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 import check; from check import *
 from clearer import heard
 from pick_held import one
@@ -24,10 +24,13 @@ def voweled(k, a):
     if k not in F2: return True
     s = pm.Sound(a, SR); fm = s.to_formant_burg(maximum_formant=5500 if v == 'w' else 5000); i = s.to_intensity(minimum_pitch=75); t = np.arange(.05, s.duration - .05, .01); I = np.array([i.get_value(x) or 0 for x in t]); t = t[I > np.nanmax(I) - 12]
     x = np.array([fm.get_value_at_time(2, q) for q in t[len(t) // 4:]]); x = x[~np.isnan(x)]; lo, hi = F2[k]; return len(x) > 8 and lo * .97 < np.median(x) < hi and ((x > lo * .85) & (x < hi * 1.15)).mean() > .75
+# 2026-12-28: more ways to make the voice hold a sound (a call, a doubt, a song).
+for _k, _x in {'è': ['Èèèèh bien...', 'Hèèèè !', 'Èèèèèèèè !'], 'o': ['Ôôôôôôôô !', 'Ooooh !', 'Hôôôô !'], 'oi': ['Ouaaaaaaah !', 'Ouaaaah, ouaaaah...', 'Oiiiiii !'], 'on': ['Onnnnnnn !', 'Hooooooon !', 'Oooooonnn, oooooonnn...'], 'an': ['Annnnnnn !', 'Aaaaaannnn !', 'Hannnnn, hannnnn...', 'Eeeeennnn !'],
+               'hein': ['Hinnnnnn !', 'Heiiiiiiin !', 'Innnnn, innnnn...', 'Aiiiiinnnn !'], 'ji': ['Jiiiiiiii !', 'Gîîîîîî !'], 'eu': ['Euuuuuuuuh !', 'Euuuh, euuuuh, euuuuh...', 'Eûûûûûû...', 'Heuuuuuuu !'], 'ou': ['Ouuuuuuuuh !', 'Hououououou !', 'Oûûûûûû...'], 'i': ['Iiiiiiiiii !', 'Hîîîîîî !', 'Hihihiiiiii !'], 'ku': ['Cuuuuuuuuu !', 'Qûûûûûû...', 'Cuuuu, cuuuu, cuuuu...']}.items(): T[_k] = T[_k] + _x
 MINE = (A.only.split(',') if A.only else list(T))[me - 1::of]
 vox = VoxCPM.from_pretrained('openbmb/VoxCPM2', load_denoiser=False, optimize=False); SR = vox.tts_model.sample_rate; ref = os.path.join(H, 'ref', v); PT = open(ref + '.txt', encoding='utf-8').read()
 def say(t, n):
-    torch.manual_seed(5000 + 1000 * me + n); k = dict(cfg_value=(2.0, 2.6)[n % 2], inference_timesteps=14, max_len=30, retry_badcase=False)
+    torch.manual_seed(5000 + 1000 * me + n + A.seed); k = dict(cfg_value=(2.0, 2.6)[n % 2], inference_timesteps=14, max_len=30, retry_badcase=False)
     if n % 4 == 2: return np.asarray(vox.generate(text='(very slow and clear, holding the vowel)' + t, reference_wav_path=ref + '.wav', **k), dtype=float)
     if n % 4 == 3: return np.asarray(vox.generate(text=t, prompt_wav_path=slow, prompt_text=PT, reference_wav_path=ref + '.wav', **k), dtype=float)      # follows the pace of the slowed copy
     return np.asarray(vox.generate(text=t, prompt_wav_path=ref + '.wav', prompt_text=PT, reference_wav_path=ref + '.wav', **k), dtype=float)
@@ -41,7 +44,7 @@ while time.time() - t0 < A.minutes * 60:
     for k in MINE:
         L = MORE[k] if n % 4 == 3 and k in MORE else T[k]
         for a, whole in pieces(say(' '.join([L[n // 2 % len(L)]] * (1 + n % 2 if k in LOST else 1)), n)):
-            if not whole or len(a) / SR > 1.7: continue
+            if not whole or len(a) / SR > 2.4: continue
             r = (WW if k in LOST else W).score(a, SR, k); r.update(sec=round(len(a) / SR, 2), text=L[n // 2 % len(L)], n=n)
             if not r['right'] or r['margin'] < .3 or not voweled(k, a): continue
             b = one(a, SR); sf.write(os.path.join(A.work, 'try.wav'), b, SR); h = NFD(heard(os.path.join(A.work, 'try.wav'))); r['heard'] = h; r['long'] = round(len(b) / SR, 2)

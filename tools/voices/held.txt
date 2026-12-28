@@ -1,1 +1,1 @@
---minutes 45 --least 0.65 --only é,è,hein,an,on,oi,o,eu,ku,ou,u,i,ache,erre
+--minutes 100 --least 0.95 --seed 700000
