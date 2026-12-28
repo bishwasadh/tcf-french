@@ -241,7 +241,7 @@ const WRITE = 'veg cal cat bag leaf hotel car talk house phone coat city'.split(
 const ABOUT = 'hello family worker soup clock book bike houses leaf film train mountain'.split(' ');
 const OPIN = 'cat clock phone book car key student hand cal bubble coins teacher talk group worker road mail kids gamepad tv suitcase meat olds diploma swap family laptop timer bear baby'.split(' ');
 const READS = 'shop coins tag phoner signs mail calc mask turn trap puzzle key bulb pen stopw'.split(' ');
-const RECS = 'teeth parcel snowman party mug table bed veg desk coins houses car bread plug school music tree studentm dove books'.split(' ');
+const RECS = 'teeth parcel snowman party mug table bed veg desk coins houses car bread plug school music tree studentm dove books key bear bus apple steth cal tools bags building suitcase lips greentree'.split(' ');
 const EXFR = 'laptop dunno pen talk'.split(' '), ALMOST = 'station plug school mail cake teacher armchair worker teeth books'.split(' ');
 const JOIN = 'house ill bus teacher book city snowman diploma rain teeth cook station tuque houses mountain sun film worker radio bike'.split(' '), SAME = 'bubble mirror train tree recycle signs bench group mic tag'.split(' ');
 const REPAIR = 'cake bowl laptop bulb busstop group week cal heart mask music tag car handshake briefcase planet school two film clock signs boots women kids bag ear door bike coins bank'.split(' ');
