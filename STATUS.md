@@ -2,8 +2,12 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.999.0 (2026-12-28): 100 more own voices
+## v5.153.0 (2026-12-28): 100 more own voices
 - **About 100 words and sentences that had failed before** are said by our own voices now, among them grammar sentences and some of the Québec words that were left (computer voices, checked by computer, nobody has listened). About 170 texts still have no clip at all, mostly single words that never came out clearly; there the device says them.
+
+## v5.152.0 (2026-12-28): beginners hear their first words first
+- **"Listen without looking" offered "Joining ideas" to somebody who had learned nothing yet**, and the day plan did it when the words of the finished lessons were heard. The long sentences for NCLC 5 wait until the beginner course is done now; before that the big button is the next word lesson ("Your first French words"). Everything stays open in the list below. Test in `ears.mjs`.
+- One grammar question had two answers that could be defended (g89, "we had booked"): it says now which one is meant. All 447 were read again.
 
 ## v5.151.0 (2026-12-28): a lesson that you leave halfway goes on where you stopped
 - **Grammar lessons and word sets keep their place**, also when the phone closed the app: "You stopped at step 6 of 18", then "Carry on" or "Start again". The lists show it too. The beginner lessons could do this already; a word set has 18 steps and began from the start every time.

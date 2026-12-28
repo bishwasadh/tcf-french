@@ -19,6 +19,8 @@ ok(one >= ids.length - 4, `${one} of ${ids.length} are one recording and go on w
   for (const h of ['due', 'missed', 'mix']) { await q.go('#/ear/' + h); await q.until(() => /lock your phone|Keep this screen/.test(q.text('#eNote')), 6000, h); ok(/lock your phone/.test(q.text('#eNote')), h + ' is one recording: ' + q.text('#eEn')); }
   const before = JSON.stringify(q.store().cards); ok(before === JSON.stringify(q.store().cards) && !q.store().ear?.due, 'no card is changed'); ok(!q.errs.length, 'no errors there', q.errs[0]); q.close();
   const n = await boot({ st: state(8), hash: '#/ear' }); ok(!n.$('a[href="#/ear/due"]') && !n.$('a[href="#/ear/missed"]'), 'nothing waits: no empty list'); await n.go('#/ear/missed'); ok(n.$('.shelves'), 'an empty list leads to the page'); n.close(); }
+// A beginner is offered the words of the next lesson, not the long sentences for NCLC 5.
+for (const [k, want] of [[0, /\/ear\/z\d\d/], [41, /\/ear\//]]) { const p = await boot({ st: state(k, { path: 'zero', ear: Object.fromEntries((k ? [] : ['x']).map(x => [x, { n: 1 }])) }), hash: '#/ear' }); const h = p.$('.lead .startbtn').getAttribute('href'); ok(want.test(h) && (k || !/jn|five/.test(h)), `the first offer after ${k} lessons fits`, h); p.close(); }
 // The order: a word is asked only after it was heard with its meaning.
 const src = fs.readFileSync(path.join(ROOT, 'js/ear.js'), 'utf8'), a = src.indexOf('export function buildCues'), cues = new Function('shuffle', src.slice(a, src.indexOf('\n}', a) + 2).replace('export ', '') + ';return buildCues')(L => L), Q = cues(Array.from({ length: 16 }, (_, i) => i + 1)), seen = new Set();
 ok(Q.every(c => (c.teach ? (seen.add(c.teach), true) : seen.has(c.ask))) && seen.size === 16, 'nothing is asked before it was heard');
