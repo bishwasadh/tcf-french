@@ -109,7 +109,9 @@ export const swaps = (a, b) => (a.use === b.use && a.use !== 'sequence') || a.en
 function linkingRound() {
   const W = C.v2.linking?.words || [];
   if (W.length < 4) return [];
-  return shuffle(W).slice(0, ROUND).map(w => {
+  return shuffle(W).slice(0, ROUND).map(one => {
+    // More than one sentence for a word: any of them, so the word is learned and not the sentence.
+    const [ex, exEn] = shuffle([[one.ex, one.exEn], ...(one.more || [])])[0], w = { ...one, ex, exEn };
     const others = shuffle(W.filter(x => x.fr !== w.fr && !swaps(x, w))).slice(0, 3);
     const re = new RegExp(`(^|[^\\p{L}])(${w.fr.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})(?=[^\\p{L}]|$)`, 'iu');
     if (re.test(w.ex)) {
