@@ -143,7 +143,7 @@ Object.assign(O, {
 });
 for (const [n, f] of Object.entries(forTalk({ K, p, c, e, r, l, at, T, O, who }))) O[n] ||= f;      // words by theme, long texts, long recordings
 for (const [n, f] of Object.entries(forCards({ K, p, c, e, r, l, at, T, O, who }))) O[n] ||= f;      // the everyday words, the word cards, the words of the exam
-export const object = (n, o) => (O[n] || O.bubble)(o);
+export const object = (n, o) => (O[n] || (hasPhoto(n) ? () => '' : O.bubble))(o);      // some things have only a photo: without it the tile stays empty
 
 for (const [n, f] of Object.entries(wordThings({ K, p, c, e, r, l, at, T }))) O[n] ||= f;      // things with a word on them
 const SETS = makeSets({ K, p, c, e, r, l, at, T });      // where things stand: walls, floors, light
