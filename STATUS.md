@@ -2,11 +2,19 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.151.0 (2026-12-28): living eyes, and true photos for 20 more things
+## v5.153.0 (2026-12-28): living eyes, and true photos for 20 more things
 - **All 83 people were drawn again.** Their eyes were pale and glassy, with a window painted into them; now they have a dark pupil, an iris with a dark edge, and are wet, with the light of the room in them. The skin has fine pores and is not all one colour. Made by `eyes` in `tools/pictures/hair.py`. A grey, plastic-looking band in the hair of three women (seven pictures) is gone: single hairs grow in a low fringe too.
 - **True photos instead of computer-made things**: vacuum cleaner, radiator, soap, Eiffel tower, plaster, chain, pothole, glass of water, folder.
 - **Own photos for words that borrowed another picture**: handshake (promettre, négocier), form (remplir), spray bottle (nettoyer), toolbox (réparer), scale (peser), ticket machine (une borne).
 - Six more words have a picture: ceiling, hose, corridor, footprints, bucket, to feed. "La réussite" shows a medal (its trophy looked like a lamp). 439 photos now.
+
+## v5.152.0 (2026-12-28): beginners hear their first words first
+- **"Listen without looking" offered "Joining ideas" to somebody who had learned nothing yet**, and the day plan did it when the words of the finished lessons were heard. The long sentences for NCLC 5 wait until the beginner course is done now; before that the big button is the next word lesson ("Your first French words"). Everything stays open in the list below. Test in `ears.mjs`.
+- One grammar question had two answers that could be defended (g89, "we had booked"): it says now which one is meant. All 447 were read again.
+
+## v5.151.0 (2026-12-28): a lesson that you leave halfway goes on where you stopped
+- **Grammar lessons and word sets keep their place**, also when the phone closed the app: "You stopped at step 6 of 18", then "Carry on" or "Start again". The lists show it too. The beginner lessons could do this already; a word set has 18 steps and began from the start every time.
+- The result is the same as without the break: every answer counts once. Code: `js/halfway.js` (kept on the device only, the newest six). Test: `tools/tests/fast/halfway.mjs`.
 
 ## v5.150.0 (2026-12-28): Grammar for the ears
 - **The example sentences of all 96 grammar lessons are lessons for the ears** (group "Grammar in sentences"): five sentences with one rule, first with their meaning, later only the English and time to say them. The day plan offers one after its grammar lesson is done. With this there are about 400 lessons in "Listen without looking".
