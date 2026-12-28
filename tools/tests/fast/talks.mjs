@@ -27,6 +27,7 @@ const SAID = {
   r26: [['c est quel prix ?', 0], ['il y a une garantie ?', 1], ['la batterie est bonne ?', 2], ['mon téléphone est cassé, vous pouvez m\'aider ?', 3], ['je veux garder mes photos', 4], ['vous recyclez ?', 5]],
   r27: [['tu as fait quoi ?', 0], ['c est ou le cours ?', 1], ['c est cher ?', 2], ['c est dur ?', 3], ['ça prend combien de temps ?', 4], ['tu dors bien ?', 5]],
   r28: [['tu es allé en bus ? c est loin ?', 0], ['c est quand le mieux ?', 1], ['le bateau coute combien ?', 2], ['il fait froid ?', 3], ['c est dangereux pour les baleines ?', 4], ['tu as dormi ou ?', 5]],
+  r29: [['tu es partie pourquoi ?', 0], ['tu parlais comment avec les gens ?', 1], ['c était dur ?', 2], ['tu as fait un cours ?', 3], ['ça prend combien de temps ?', 4], ['tu avais des amis ?', 5]],
 };
 let n = 0; const wrong = [];
 // 460 more, in other words than ours (asked.txt): each must be understood, whether everything is still open or only this
@@ -49,7 +50,7 @@ ok(waysIn(['Où est-ce que tu habites ?', 'C\'est combien ?', 'Qu’est-ce que t
   ok(is('Je ne comprends pas.', 'again') && is('Pardon ?', 'again') && is('Pouvez-vous parler plus lentement ?', 'again') && is('Merci, bonne journée !', 'bye') && is('Au revoir', 'bye') && is('Merci, à samedi !', 'bye') && is('Bonjour, je voudrais des renseignements.', 'chat') && is('Merci beaucoup.', 'chat') && !is('Merci beaucoup.', 'bye') && is('Est-ce que je dois laisser une caution ?', 'maybe') && match(r18, 'Pouvez-vous répéter le prix ?', all) === 0, 'again, goodbye, thank you and "not sure" are told apart'); }
 
 // Tu or vous: everybody says one of the two all the time, and the questions of the app fit
-ok(T.filter(t => manner(t) === 'tu').map(t => t.id).join() === 'r04,r12,r13,r14,r20,r22,r23,r27,r28', 'friends, neighbours and a colleague say tu, all others vous', T.filter(t => manner(t) === 'tu').map(t => t.id).join());
+ok(T.filter(t => manner(t) === 'tu').map(t => t.id).join() === 'r04,r12,r13,r14,r20,r22,r23,r27,r28,r29', 'friends, neighbours and a colleague say tu, all others vous', T.filter(t => manner(t) === 'tu').map(t => t.id).join());
 const both = T.flatMap(t => [...t.lines.map(l => l[1]), ...t.goals.map(g => g.q)].filter(manner(t) === 'tu' ? saysVous : saysTu).map(s => t.id + ' ' + s)); ok(!both.length, 'nobody mixes the two', both.join(' | '));
 ok(['Tu pars quand ?', 'As-tu le temps ?', 'T\'as un chat ?', 'C\'est pour toi ?', 'Quel est ton prix ?', 's\'il te plaît'].every(saysTu) && !['Vous partez quand ?', 'C\'est-tu loin ?', 'Il y a-tu un métro ?', 'Le tutoriel est où ?', 'Est-ce que c\'est loin ?', 'La route est belle ?', 'Combien t-il ?'].some(saysTu) && ['Avez-vous une place ?', 'Votre prix ?'].every(saysVous) && !saysVous('Tu veux venir ?') && !saysVous('Tu as un rendez-vous ?') && saysVous('Vous avez un rendez-vous ?'), 'tu and vous are heard right, and the Québec -tu is not a tu', ['C\'est-tu loin ?', 'Il y a-tu un métro ?'].filter(saysTu).join());
 

@@ -1,7 +1,7 @@
 // All pictures of the app, drawn here with a few shapes: no image files, nothing to download, sharp at every size.
 // An object is drawn around the point 0,0 and fits into 100 x 100. A picture puts objects on a backdrop of 400 x 300.
 // Colours that change between day and night are variables (--a-...) from look.css. The rest stay the same, like a photo.
-import { stillOf, thumbOf, photoOf, photoSrc, hasPhoto, hasLive } from './photos.js';
+import { stillOf, thumbOf, photoOf, photoSrc, hasPhoto, hasLive, soloHtml, roomOf } from './photos.js';
 import { more, MORE_WORDS } from './art-more.js';
 import { forTalk, TALK_WORDS } from './art-talk.js';
 import { forCards, CARD_WORDS } from './art-cards.js';
@@ -143,7 +143,7 @@ Object.assign(O, {
 });
 for (const [n, f] of Object.entries(forTalk({ K, p, c, e, r, l, at, T, O, who }))) O[n] ||= f;      // words by theme, long texts, long recordings
 for (const [n, f] of Object.entries(forCards({ K, p, c, e, r, l, at, T, O, who }))) O[n] ||= f;      // the everyday words, the word cards, the words of the exam
-export const object = (n, o) => (O[n] || O.bubble)(o);
+export const object = (n, o) => (O[n] || (hasPhoto(n) ? () => '' : O.bubble))(o);      // some things have only a photo: without it the tile stays empty
 
 for (const [n, f] of Object.entries(wordThings({ K, p, c, e, r, l, at, T }))) O[n] ||= f;      // things with a word on them
 const SETS = makeSets({ K, p, c, e, r, l, at, T });      // where things stand: walls, floors, light
@@ -171,9 +171,10 @@ export const tintOf = s => TINTS[hash(s) % TINTS.length];
 // One picture. spec = [backdrop, [object, x, y, size, options] ...]. foot: the picture ends in a bank of snow in the colour of the page.
 // Shown as a photo when there is one: of the first thing in it, or, when it is about people, of two real-looking people in such a place (js/people.js).
 export function picture(spec, o = {}) {
-  const [bg, ...I] = spec, name = Array.isArray(bg) ? bg[0] : bg, thing = I.find(x => hasPhoto(x[0])), d = drawing(spec, o); if (!I.length || I.some(x => x[4])) return d;
-  if (thing) return photoOf(thing[0], d, false, o.cls);
-  const L = I.some(x => TALL.test(x[0]) || x[0] === 'talk') && I.length > 1 ? (WHERE[name] || []).filter(hasLive) : []; return L.length ? stillOf(L[hash(I.map(x => x[0]).join('')) % L.length], d) : d;
+  const [bg, ...I] = spec, name = Array.isArray(bg) ? bg[0] : bg, d = drawing(spec, o); if (!I.length || I.some(x => x[4])) return d;
+  const who = I.filter(x => TALL.test(x[0]) || x[0] === 'talk'), thing = I.find(x => !who.includes(x) && hasPhoto(x[0])), L = who.length && I.length > 1 ? (WHERE[name] || []).filter(hasLive) : [];
+  if (L.length && (who.length > 1 || !thing)) return stillOf(L[hash(I.map(x => x[0]).join('')) % L.length], d);
+  const one = thing || who.find(x => hasPhoto(x[0])); return one ? photoOf(one[0], d, false, o.cls) : d;
 }
 const WHERE = { cafe: ['s06', 'r08', 'r27'], street: ['s02', 's08', 'r25'], park: ['r25', 'r23'], room: ['s10', 'r01', 'r14'], desk: ['s03', 's01'], hills: ['s16', 'r05'], metro: ['s09'], flat: ['s02', 'r05'] };
 function drawing([bg, ...items], { foot = false, cls = '' } = {}) {
@@ -183,14 +184,21 @@ function drawing([bg, ...items], { foot = false, cls = '' } = {}) {
 }
 const TALL = /^(p\d|me|sad|bored|two|men|women|group|family|olds|cook|nurse|teacher|driver|worker|seller|student|studentm|doctor|tired|phoner|eater|ill|headache|dunno|toobig|bigs|boss|bald|thief|throat)$/;      // people are taller than things
 // A face for the listening pictures. The open mouth is drawn on top and only shows while this person speaks.
-export const talker = n => `<svg class="art mini" viewBox="0 0 100 100" aria-hidden="true">${at(50, 63, .64, object(n) + `<g class="mouth">${p('#7d2418', 'M-8-22h16q-1 11-8 11t-8-11z') + p(K.white, 'M-6-22h12v3H-6z')}</g>`)}</svg>`;
+export const talker = n => soloHtml(n, drawnTalker(n));
+const drawnTalker = n => `<svg class="art mini" viewBox="0 0 100 100" aria-hidden="true">${at(50, 63, .64, object(n) + `<g class="mouth">${p('#7d2418', 'M-8-22h16q-1 11-8 11t-8-11z') + p(K.white, 'M-6-22h12v3H-6z')}</g>`)}</svg>`;
 // Somebody who asks (js/host.js, asks): the person alone, big, with the mouth that opens while a voice is heard; and the place behind, without anybody in it.
-export const asker = (n, mood = '') => `<svg class="pp" viewBox="-62 -88 124 148" aria-hidden="true"><g class="pop">${object(n, mood ? { [mood]: 1 } : {})}${mood ? '' : `<g class="mouth">${p('#7d2418', 'M-8-22h16q-1 11-8 11t-8-11z') + p(K.white, 'M-6-22h12v3H-6z')}</g>`}</g></svg>`;
-export const place = (tint, key) => `<svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${SETS.big(TINT[tint], hash(tint + key), 'p2')}</svg>`;
+export const asker = (n, mood = '') => soloHtml(n, drawnAsker(n, mood), { mood, cls: 'pp pop' });
+const drawnAsker = (n, mood) => `<svg class="pp" viewBox="-62 -88 124 148" aria-hidden="true"><g class="pop">${object(n, mood ? { [mood]: 1 } : {})}${mood ? '' : `<g class="mouth">${p('#7d2418', 'M-8-22h16q-1 11-8 11t-8-11z') + p(K.white, 'M-6-22h12v3H-6z')}</g>`}</g></svg>`;
+// A real room behind a person who talks (js/host.js, js/onair.js), or nothing.
+export const roomFor = key => roomOf(hash('room' + key), '').replace('class="art ', 'class="art room ');
+export const place = (tint, key) => roomOf(hash('room' + key), drawnPlace(tint, key));
+const drawnPlace = (tint, key) => `<svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${SETS.big(TINT[tint], hash(tint + key), 'p2')}</svg>`;
 // A thing alone that stands on whatever is under it (the radio in the listening picture).
 export const standing = n => `<svg class="art mini" viewBox="0 0 100 100" aria-hidden="true">${at(50, 62, .84, object(n))}</svg>`;
 // A small square picture for lists and circles: one object on one colour.
-export const thumb = (n, tint = 'teal', o) => `<svg class="art mini" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SETS.small(TINT[tint], hash(n + tint + (o?.t || '')), TALL.test(n))}${TALL.test(n) ? at(50, 63, .64, object(n, o)) : '<ellipse cx="50" cy="86" rx="29" ry="4" fill-opacity=".15"/>' + at(50, 50, .76, object(n, o))}</svg>`;
+// A small picture: the real photo when there is one. With letters or a number on it (o) it is drawn.
+export const thumb = (n, tint = 'teal', o) => (o?.t || o?.n ? inkThumb(n, tint, o) : photoOf(n, inkThumb(n, tint, o), true));
+const inkThumb = (n, tint = 'teal', o) => `<svg class="art mini" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SETS.small(TINT[tint], hash(n + tint + (o?.t || '')), TALL.test(n))}${TALL.test(n) ? at(50, 63, .64, object(n, o)) : '<ellipse cx="50" cy="86" rx="29" ry="4" fill-opacity=".15"/>' + at(50, 50, .76, object(n, o))}</svg>`;
 
 // The same with a real photo, for words and lessons. The buttons of the pages keep the drawings.
 const small = (n, tint, o) => { const d = thumb(n, tint, o); return o ? d : photoOf(n, d, true); };
@@ -210,9 +218,9 @@ const LES = {
   m13: ['pharm', 'leaf', ['street', ['pharm', 200, 176, 1.7]]], m14: ['doctor', 'teal', ['room', ['doctor', 200, 208, 1.6]]], m15: ['bank', 'sand', ['street', ['bank', 200, 178, 1.8]]], m16: ['list', 'blue', ['desk', ['list', 126, 170, 1.2], ['pen', 280, 180, 1.1]]], m17: ['look', 'sun', ['desk', ['p4', 124, 214, 1.25], ['look', 276, 160, 1.1]]], m18: ['talk', 'red', ['desk', ['p3', 112, 214, 1.25], ['p2', 294, 214, 1.25]]], m19: ['worker', 'teal', ['street', ['worker', 200, 214, 1.6]]], m20: ['mail', 'pink', ['desk', ['mail', 126, 176, 1.1], ['phoner', 284, 214, 1.25]]], m21: ['book', 'leaf', ['park', ['book', 200, 200, 1.6]]], m22: ['news', 'sand', ['cafe', ['news', 206, 176, 1.2], ['p6', 92, 214, 1.2]]], m23: ['phone', 'blue', ['room', ['phone', 280, 166, 1.3], ['p1', 128, 218, 1.3]]], m24: ['leafs', 'leaf', ['park', ['tree', 208, 164, 1.6], ['bike', 98, 222, 1]]], m25: ['bubble', 'red', [['flat', 'red'], ['p8', 122, 218, 1.4], ['bubble', 276, 124, 1.2]]],
 };
 // the colour behind the small picture of a scene (s..) and a talk (r..): next to each other they differ, and the picture stands out
-const GROUND = { r01: 'blue', r02: 'sun', r03: 'teal', r04: 'pink', r05: 'pink', r06: 'teal', r07: 'leaf', r08: 'blue', r09: 'red', r10: 'pink', r11: 'blue', r12: 'sun', r13: 'pink', r14: 'leaf', r15: 'sun', r16: 'teal', r17: 'blue', r18: 'leaf', r19: 'red', r20: 'sun', r21: 'blue', r22: 'teal', r23: 'leaf', r24: 'sun', r25: 'pink', r26: 'teal', r27: 'leaf', r28: 'blue', s01: 'sun', s02: 'pink', s03: 'leaf', s04: 'blue', s05: 'teal', s06: 'leaf', s07: 'red', s08: 'sun', s09: 'blue', s10: 'pink', s11: 'red', s12: 'teal', s13: 'leaf', s14: 'pink', s15: 'sun', s16: 'blue' };
+const GROUND = { r01: 'blue', r02: 'sun', r03: 'teal', r04: 'pink', r05: 'pink', r06: 'teal', r07: 'leaf', r08: 'blue', r09: 'red', r10: 'pink', r11: 'blue', r12: 'sun', r13: 'pink', r14: 'leaf', r15: 'sun', r16: 'teal', r17: 'blue', r18: 'leaf', r19: 'red', r20: 'sun', r21: 'blue', r22: 'teal', r23: 'leaf', r24: 'sun', r25: 'pink', r26: 'teal', r27: 'leaf', r28: 'blue', r29: 'sun', s01: 'sun', s02: 'pink', s03: 'leaf', s04: 'blue', s05: 'teal', s06: 'leaf', s07: 'red', s08: 'sun', s09: 'blue', s10: 'pink', s11: 'red', s12: 'teal', s13: 'leaf', s14: 'pink', s15: 'sun', s16: 'blue' };
 const SCENE = { s01: 'houses', s02: 'dunno', s03: 'handshake', s04: 'boy', s05: 'phoner', s06: 'mug', s07: 'bread', s08: 'map', s09: 'bus', s10: 'key', s11: 'cook', s12: 'coldc', s13: 'pills', s14: 'nurse', s15: 'coat', s16: 'hockey' };
-const TALK = { r01: 'key', r02: 'shoes', r03: 'book', r04: 'bike', r05: 'mountain', r06: 'worker', r07: 'kids', r08: 'party', r09: 'phone', r10: 'bag', r11: 'plane', r12: 'guitar', r13: 'city', r14: 'bed', r15: 'pot', r16: 'kids', r17: 'books', r18: 'car', r19: 'teeth', r20: 'train', r21: 'cat', r22: 'party', r23: 'school', r24: 'swim', r25: 'dog', r26: 'phone', r27: 'yoga', r28: 'whale' }, STORY = { s01: 'book', s02: 'door', s03: 'bread', s04: 'mail', s05: 'hospital', s06: 'handshake', s07: 'mountain', s08: 'veg', s09: 'news', s10: 'train', s11: 'gift', s12: 'books' };
+const TALK = { r01: 'key', r02: 'shoes', r03: 'book', r04: 'bike', r05: 'mountain', r06: 'worker', r07: 'kids', r08: 'party', r09: 'phone', r10: 'bag', r11: 'plane', r12: 'guitar', r13: 'city', r14: 'bed', r15: 'pot', r16: 'kids', r17: 'books', r18: 'car', r19: 'teeth', r20: 'train', r21: 'cat', r22: 'party', r23: 'school', r24: 'swim', r25: 'dog', r26: 'phone', r27: 'yoga', r28: 'whale', r29: 'bubble' }, STORY = { s01: 'book', s02: 'door', s03: 'bread', s04: 'mail', s05: 'hospital', s06: 'handshake', s07: 'mountain', s08: 'veg', s09: 'news', s10: 'train', s11: 'gift', s12: 'books' };
 // Listening step by step, Ask out loud, Words by theme: what each one is about.
 const HEAR = 'eggs family worker cal timer teacup bill signs cal2 train sun tree cal1 shop station door phoner clock tag key bag2 mail party train gift road desk house list heart radio phone city snowman chart mask talk exam'.split(' '), ASKS = 'help p6 map wave desk clock shop pin school door steth exam'.split(' ');
 const THEME = { travel: 'train', family: 'family', work: 'worker', housing: 'key', health: 'steth', food: 'veg', sport: 'bike', technology: 'phone', environment: 'greentree', school: 'school', 'city-country': 'city', shopping: 'bags', holidays: 'party', canada: 'leaf', culture: 'mask' };
@@ -260,7 +268,7 @@ const FIRST = 'mug tuque bus steth bed laptop shirt cake bank suitcase baby trap
 const nth = (L, id) => { const n = L[(+String(id || '').slice(1) || 0) - 1]; return n ? n.replace(/\d$/, '') : ''; };
 const about = s => (s.kind === 'listen' ? nth(HEAR, s.id) : s.kind === 'ask' ? nth(ASKS, s.id) : s.kind === 'theme' ? THEME[s.id] : s.kind === 'long' ? LONG[+String(s.id).slice(2) - 1] || 'news' : s.kind === 'write' ? WRITE[+String(s.id).slice(2) - 1] || 'pen' : s.kind === 'recording' ? RECS[+String(s.id).slice(2) - 1] || 'radio' : s.kind === 'examfr' ? EXFR[+String(s.id).slice(2) - 1] || 'exam' : s.kind === 'almost' ? ALMOST[+String(s.id).slice(2) - 1] || 'key' : s.kind === 'join' ? (String(s.id)[0] === 's' ? SAME : JOIN)[+String(s.id).slice(2) - 1] || 'blocks' : s.kind === 'repair' ? REPAIR[+String(s.id).slice(2) - 1] || 'puzzle' : s.kind === 'firstear' ? FIRST[+String(s.id).slice(2) - 1] || 'ear' : s.kind === 'reads' ? READS[+String(s.id).slice(2) - 1] || 'news' : s.kind === 'opinion' ? OPIN[+String(s.id).slice(2) - 1] || 'bulb' : s.kind === 'about' ? ABOUT[+String(s.id).slice(2) - 1] || 'talk' : s.kind === 'build' ? nth(BUILD, s.id) : s.kind === 'text' ? nth(TEXT, s.id) : (GRAM[s.id] || '')[0] === '@' ? GRAM[s.id].slice(1) : '');
 // The person you talk to in a two-way talk. The face fits the recorded voice (data/v2/talks.json, who).
-const TALKER = { r01: 'p8', r02: 'p7', r03: 'p5', r04: 'p1', r05: 'p2', r06: 'p6', r07: 'p8', r08: 'p3', r09: 'p4', r10: 'p7', r11: 'p2', r12: 'p1', r13: 'p5', r14: 'p3', r15: 'p4', r16: 'p2', r17: 'p5', r18: 'p6', r19: 'p8', r20: 'p7', r21: 'p4', r22: 'p6', r23: 'p2', r24: 'p1', r25: 'p8', r26: 'p7', r27: 'p5', r28: 'p3' }, PLACE = { r01: 'room', r02: 'street', r03: 'desk', r04: 'park', r05: 'hills', r06: 'desk', r07: 'park', r08: 'cafe', r09: 'street', r10: 'cafe', r11: 'desk', r12: 'park', r13: 'room', r14: 'room', r15: 'cafe', r16: 'room', r17: 'desk', r18: 'street', r19: 'desk', r20: 'cafe', r21: 'room', r22: 'street', r23: 'cafe', r24: 'park', r25: 'room', r26: 'desk', r27: 'desk', r28: 'hills' };
+const TALKER = { r01: 'p8', r02: 'p7', r03: 'p5', r04: 'p1', r05: 'p2', r06: 'p6', r07: 'p8', r08: 'p3', r09: 'p4', r10: 'p7', r11: 'p2', r12: 'p1', r13: 'p5', r14: 'p3', r15: 'p4', r16: 'p2', r17: 'p5', r18: 'p6', r19: 'p8', r20: 'p7', r21: 'p4', r22: 'p6', r23: 'p2', r24: 'p1', r25: 'p8', r26: 'p7', r27: 'p5', r28: 'p3', r29: 'p2' }, PLACE = { r01: 'room', r02: 'street', r03: 'desk', r04: 'park', r05: 'hills', r06: 'desk', r07: 'park', r08: 'cafe', r09: 'street', r10: 'cafe', r11: 'desk', r12: 'park', r13: 'room', r14: 'room', r15: 'cafe', r16: 'room', r17: 'desk', r18: 'street', r19: 'desk', r20: 'cafe', r21: 'room', r22: 'street', r23: 'cafe', r24: 'park', r25: 'room', r26: 'desk', r27: 'desk', r28: 'hills', r29: 'cafe' };
 // Every topic for writing has its picture (data/writing.json, data/v2/writing-examples.json).
 const TOPIC = { 't1-1': 'ill', 't1-2': 'party', 't1-3': 'teacher', 't1-4': 'map', 't1-5': 'house', 't1-6': 'gift', 't1-7': 'bus', 't1-8': 'cal', 't1-9': 'bags', 't1-10': 'cat', 't2-1': 'city', 't2-2': 'music', 't2-3': 'mountain', 't2-4': 'phoner', 't2-5': 'book', 't2-6': 'handshake', 't2-7': 'rain', 't2-8': 'hand', 't2-9': 'tuque', 't2-10': 'recycle', 't3-1': 'phone', 't3-2': 'houses', 't3-3': 'key', 't3-4': 'plane', 't3-5': 'desk', 't3-6': 'kids', 't3-7': 'train', 't3-8': 'shop', 't3-9': 'worker', 't3-10': 'tv',
   't1-11': 'bed', 't1-12': 'parcel', 't1-13': 'houses', 't1-14': 'swim', 't1-15': 'cake', 't1-16': 'cabin', 't1-17': 'books', 't1-18': 'station', 't1-19': 'snowman', 't1-20': 'bike', 't2-11': 'circus', 't2-12': 'cow', 't2-13': 'cook', 't2-14': 'student', 't2-15': 'crosswalk', 't2-16': 'family', 't2-17': 'sofa', 't2-18': 'bread', 't2-19': 'kite', 't2-20': 'pocket', 't3-11': 'shirt', 't3-12': 'moon', 't3-13': 'giraffe', 't3-14': 'eyes', 't3-15': 'palette', 't3-16': 'pen', 't3-17': 'soup', 't3-18': 'car', 't3-19': 'interview', 't3-20': 'backpack',

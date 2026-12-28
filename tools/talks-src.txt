@@ -346,3 +346,17 @@ goal: Where to sleep | dormi/dormir/hotel/camping/loger/auberge/chambre/nuit/heb
 ask: Est-ce que tu as peur en bateau ? | Are you afraid on a boat?
 ask: Et toi, quel animal est-ce que tu voudrais voir ? | And you, what animal would you like to see?
 end: Vas-y l'été prochain ! Je t'envoie mes photos ce soir. | Go next summer! I'll send you my photos tonight.
+
+# r29: living in a place without speaking the language, another theme that people report from the exam in December 2026. Written for this app, no exam question is copied.
+
+## r29 | Vivre sans parler la langue | B1 | W | Your friend Nadia lived in Germany for two years. She didn't speak German when she arrived. Ask her how she did it. | your friend Nadia
+open: Salut ! Tu sais que j'ai habité deux ans à Berlin ? Je ne parlais pas un mot d'allemand ! | Hi! Did you know that I lived in Berlin for two years? I didn't speak a word of German!
+goal: Why she went there | pourquoi/raison/partie+etudes/partie+travail/partie+faire/venue+faire/etudes/etudier/amour | Pourquoi est-ce que tu es partie là-bas ? | Why did you go there? | Pour le travail. Mon entreprise ouvrait un bureau à Berlin. | For work. My company was opening an office in Berlin.
+goal: How she talked to people at first | communiqu/comment+parl/gens+parl/parlais+gens/parlais+avec/anglais/quelle langue/comprendre/comprenai/gestes/traduc/debrouill | Comment est-ce que tu parlais avec les gens au début ? | How did you talk with people at first? | En anglais, avec mes mains, et avec une application sur mon téléphone. | In English, with my hands, and with an app on my phone.
+goal: What was hardest | difficile/dur./probleme/pire/complique | Qu'est-ce qui était le plus difficile ? | What was the hardest? | Aller chez le médecin. J'avais toujours peur de mal expliquer. | Going to the doctor. I was always afraid of explaining badly.
+goal: How she learned the language | appri/apprend/cours/ecole/professeur/lecon/etudie+allemand/pratiqu | Comment est-ce que tu as appris l'allemand ? | How did you learn German? | J'ai suivi un cours le soir, et je parlais avec ma voisine chaque dimanche. | I took an evening class, and I talked with my neighbour every Sunday.
+goal: How long before she could manage | combien de temps/apres combien/combien de mois/longtemps+-depuis/mois/vite./rapidement/quand+capable/quand+commence | Combien de temps est-ce que ça a pris ? | How long did it take? | Après six mois, je pouvais faire mes courses et parler au téléphone. | After six months, I could do my shopping and talk on the phone.
+goal: If she made friends | ami./amis./amie./amies./rencontr/seule./solitude/connaiss+gens/voisin | Est-ce que tu as rencontré des amis ? | Did you make friends? | Oui, surtout dans une chorale. Pour chanter, l'accent n'est pas important ! | Yes, mostly in a choir. For singing, the accent isn't important!
+ask: Et toi, est-ce que tu pourrais vivre dans un pays sans parler la langue ? | And you, could you live in a country without speaking the language?
+ask: Qu'est-ce qui t'aide le plus à apprendre le français ? | What helps you the most to learn French?
+end: Le secret, c'est de parler, même avec des fautes. Bon courage ! | The secret is to talk, even with mistakes. Good luck!

@@ -3,10 +3,10 @@ import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath }
 import { deckPicture, object, thumb, wordArt, wordThumb, TINT } from '../../../js/art.js'; import { TALK_WORDS } from '../../../js/art-talk.js'; import { MORE_WORDS } from '../../../js/art-more.js'; import { CARD_WORDS } from '../../../js/art-cards.js';
 const D = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../../data/v2/'), json = f => JSON.parse(fs.readFileSync(D + f + '.json', 'utf8'));
 let n = 0, bad = 0; const ok = (x, s) => { n++; if (!x) { bad++; console.log('BAD', s); } };
-const none = object('there is no such drawing');
+const none = object('there is no such drawing'), photos = json('photos').of;      // a thing may have only a photo
 for (const [name, list] of [['art-talk.js', TALK_WORDS], ['art-more.js', MORE_WORDS], ['art-cards.js', CARD_WORDS]]) {
   const seen = new Set();
-  for (const line of list.split('\n')) { const [k, ...W] = line.split('|'), [o, t] = k.replace(/:\S+/, '').split(' '); ok(W.length && (o === 'bubble' || object(o, {}) !== none), `${name}: no drawing "${o}"`); ok(TINT[t], `${name}: no color "${t}"`); for (const w of W) { ok(!seen.has(w), `${name}: twice "${w}"`); seen.add(w); } if (name === 'art-talk.js') for (const w of W) ok(wordArt({ fr: w, en: '' }), 'no picture for ' + w); }
+  for (const line of list.split('\n')) { const [k, ...W] = line.split('|'), [o, t] = k.replace(/:\S+/, '').split(' '); ok(W.length && (o === 'bubble' || photos[o] || object(o, {}) !== none), `${name}: no drawing "${o}"`); ok(TINT[t], `${name}: no color "${t}"`); for (const w of W) { ok(!seen.has(w), `${name}: twice "${w}"`); seen.add(w); } if (name === 'art-talk.js') for (const w of W) ok(wordArt({ fr: w, en: '' }), 'no picture for ' + w); }
 }
 let have = 0, all = 0;
 for (const t of json('themes').themes) for (const g of ['need', 'good', 'but']) { const A = t[g].map(([fr, en]) => wordThumb({ fr, en })); all += A.length; have += A.filter(Boolean).length; const B = A.filter(Boolean); ok(new Set(B).size === B.length, `theme ${t.id} ${g}: two words with the same picture`); }

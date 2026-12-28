@@ -3,7 +3,7 @@ P lips closed (p b m) · F f v · S s z · T t d n l · J ch j · K k g r · A �
 The sounds of the sentence come from espeak-ng; an open model that hears French sounds (Cnam-LMSSC/wav2vec2-french-phonemizer, MIT) finds when each one is said.
 python tools/mouths/mouths.py <folder of the model> [part of parts, for example 0/2]    Clips that are in the list already are left out.
 Needs: pip install torch transformers phonemizer espeakng-loader, and ffmpeg."""
-import sys,os,json,subprocess,re
+import sys,os,json,subprocess,re,glob
 import numpy as np,torch
 ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))));V=ROOT+'/data/v2/'
 MODEL=sys.argv[1];part,parts=map(int,(sys.argv[2] if len(sys.argv)>2 else '0/1').split('/'));torch.set_num_threads(max(1,4//parts))
@@ -42,10 +42,17 @@ def mouth(f,ipa):
     return re.sub('_+$','',''.join(out))
 voices=json.load(open(V+'voices.json'));E=EspeakBackend('fr-fr',preserve_punctuation=False,with_stress=False)
 old=json.load(open(V+'mouths.json')) if os.path.exists(V+'mouths.json') else {'step':40,'w':{},'m':{}}
-talks=json.load(open(V+'talks.json'))['talks'];exam=json.load(open(V+'exam-voices.json'))      # the recorded lines of the two-way talks
+exam=json.load(open(V+'exam-voices.json'));lines={}      # the recorded lines of the talks, the listening questions and the mock tests
+def look(o):
+    if isinstance(o,dict):
+        if o.get('id') in exam['items'] and isinstance(o.get('lines'),list):lines[o['id']]=o['lines']
+        for v in o.values():look(v)
+    elif isinstance(o,list):
+        for v in o:look(v)
+for f in sorted(glob.glob(ROOT+'/data/*.json')+glob.glob(V+'*.json')):look(json.load(open(f)))
 first={l['fr'] for s in json.load(open(V+'scenes.json'))['scenes'] for l in s['lines']}
 jobs=[(k,t,n) for k in 'wm' for t,n in voices[k]['files'].items() if t[0]!='~' and n[:-4] not in old[k]];
-for k in ('exam',):new_=old.setdefault(k,{});jobs+=[(k,t['lines'][i][1],n) for t in talks for i,n in enumerate(exam['items'].get(t['id'],[])) if n and n[:-4] not in new_]
+for k in ('exam',):new_=old.setdefault(k,{});jobs+=[(k,l[1],n) for t,L in lines.items() if len(L)==len(exam['items'][t]) for l,n in zip(L,exam['items'][t]) if n and n[:-4] not in new_]
 jobs.sort(key=lambda j:(j[1] not in first,j[0]!='exam'));jobs=jobs[part::parts]
 new=old if parts==1 else {'step':40,'w':{},'m':{},'exam':{}}
 def keep():json.dump(new,open(OUT,'w'),separators=(',',':'),sort_keys=True)

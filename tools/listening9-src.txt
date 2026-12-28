@@ -87,7 +87,7 @@ B: Vingt minutes plus tard, c'est prêt. Surtout, ne salez qu'à la fin, sinon l
 > 3
 
 # B1 | qc | inference
-A: Maman, je ne trouve plus mes mitaines rouges. | Mom, I can't find my red mittens any more.
+B: Léa ne trouve plus ses mitaines rouges. | Léa can't find her red mittens any more.
 A: Encore ? C'est la troisième paire depuis novembre ! As-tu regardé dans la boîte des objets perdus de l'école ? | Again? That's the third pair since November! Did you look in the lost and found box at school?
 B: J'y suis allé avec elle ce matin. Il y avait onze mitaines rouges, et pas deux pareilles. | I went there with her this morning. There were eleven red mittens, and no two alike.
 A: Bon. Cette fois, je couds son nom à l'intérieur, et j'attache les deux avec un fil. | All right. This time I'm sewing her name inside, and I'm tying the two together with a string.
