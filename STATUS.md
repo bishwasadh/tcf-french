@@ -2,9 +2,16 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.155.0 (2026-12-28): real hair for the last three women, clear glasses for the teacher
+## v5.157.0 (2026-12-28): real hair for the last three women, clear glasses for the teacher
 - **The teacher (Madame Tremblay) has clear glasses**: they looked like sunglasses, because they had been given the paint of the jacket (`tools/pictures/hum.py`).
 - **Lise has single hairs**: her blonde is so close to her skin colour that the maker took her for bald. Léa and the teacher have them in the lower curls too. Seven pictures drawn again; settings per person: `HAIR` in `tools/pictures/cast.py`.
+
+## v5.156.0 (2026-12-28): no line through the notes in the Feed
+- On a small phone the moving sound wave of the Feed ran through the note of a word ("Everyday talk only ..."). Cards with a note have no wave now.
+
+## v5.155.0 (2026-12-28): A real person for hard words
+- **33 more words with a recording of a real person** (Lingua Libre, speaker DenisdeShawi, CC BY-SA 4.0), among them "quétaine", "tanné", "niaiser", "écœurant", "eux autres". Word cards have the button for it.
+- Where a word has no clip of our own voices, that recording is heard now instead of the voice of the device (`realUrl()` in `js/speech.js`). It is played from Wikimedia Commons; without internet, or when it does not load, the device says the word as before. Nobody has listened to these 33 for the app yet.
 
 ## v5.154.0 (2026-12-28): living eyes, and true photos for 20 more things
 - **All 83 people were drawn again.** Their eyes were pale and glassy, with a window painted into them; now they have a dark pupil, an iris with a dark edge, and are wet, with the light of the room in them. The skin has fine pores and is not all one colour. Made by `eyes` in `tools/pictures/hair.py`. A grey, plastic-looking band in the hair of three women (seven pictures) is gone: single hairs grow in a low fringe too.
