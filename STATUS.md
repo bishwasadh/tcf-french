@@ -2,6 +2,10 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.999.0 (2026-12-28): "Write it back" has its own voices
+- **1,080 sentences of "Write it back"** are said by our own voices, the woman and the man in turns by text (computer voices, checked by computer, nobody has listened). 144 sentences still use the voice of the device; the last ones are being made.
+- Being recorded now: the phrases for the speaking exam, the answers in "Talk about yourself", the exam's own words, and the 64 Québec words.
+
 ## v5.138.0 (2026-12-28): whole pictures, and nine better ones
 - **Repaired**: on the role-plays, "Build it" and "Tricky letters" the top 12 points of the picture were hidden behind the title line, so hair was cut off (`main>.wpic:first-child` in `look.css`). In a flat scene the heads stay whole too (`target` in `js/people.js`).
 - Two people beside a recording are not cut off at the shoulders any more, and the rooms behind the speakers show the room instead of the ceiling (`img.art.room`).
