@@ -847,8 +847,12 @@ function screenSettings(what) {      // #/settings/time = straight to the study 
     ${pane('hear', ['mic', 'pink'], 'Speech checker', '<div id="hearBox"></div>')}
     ${pane('backup', ['suitcase', 'sand'], 'Backup', `<div class="row"><button class="grow" id="bk" aria-label="Download backup">⬇︎ Download</button><label class="btn grow">⬆︎ Restore<input type="file" id="rs" accept="application/json,.json" hidden></label></div><div id="copies"></div>`)}
     ${pane('keys', ['keys', 'teal'], 'Keys on a computer', keysHelp(), 'kbds')}</div>
-    <div class="card"><ul class="rows"><li><a class="zrow" href="#/real">${art('radio', 'leaf')}<span class="grow">Real French and useful links</span></a></li><li><a class="zrow" href="#/credits">${art('heart', 'pink')}<span class="grow">Credits and licences</span></a></li></ul>
+    <div class="card"><ul class="rows"><li><a class="zrow" href="#/real">${art('radio', 'leaf')}<span class="grow">Real French and useful links</span></a></li><li><button class="zrow plain" id="askHelp">${art('group', 'sun')}<span class="grow">Ask somebody to check the app<span class="small muted sub">Send a page to a person who speaks French or Nepali: 20 taps, 3 minutes</span></span></button></li><li><a class="zrow" href="#/credits">${art('heart', 'pink')}<span class="grow">Credits and licences</span></a></li></ul>
       <button class="wide" id="upd" style="margin-top:8px">Check for update</button><p class="small muted">TCF French v${VERSION}. ${C.listening.length} listening, ${C.reading.length} reading practice questions, ${C.mocks.length} mock test${C.mocks.length === 1 ? '' : 's'}, ${C.words.length} words.</p></div>`, { tab: 'settings' });
+  $('#askHelp').onclick = async () => {      // check.html: the person hears or reads 20 things and sends the result back as a text
+    const url = new URL('check.html', location.href.split('#')[0]).href;
+    try { if (navigator.share) { await navigator.share({ title: 'TCF French', url }); return; } } catch (e) { if (e.name === 'AbortError') return; } copy(url, 'Link copied. Send it in a message.');
+  };
   $('#pathSel').value = state.path === 'some' ? 'some' : 'zero'; $('#pathSel').onchange = e => { state.path = e.target.value; save(); toast('Your plan was updated ✓'); };
   $('#enh').value = state.settings.enHelp || 'auto'; $('#enh').onchange = e => { state.settings.enHelp = e.target.value; save(); screenSettings(); };
   $('#theme').value = ['light', 'dark'].includes(state.settings.theme) ? state.settings.theme : 'auto'; $('#npd').value = String(state.settings.newPerDay); $('#dayMin').value = String(state.settings.dayMin || USUAL);
