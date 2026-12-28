@@ -2,6 +2,11 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.999.0 (2026-12-28): Conversations and long recordings with the phone locked
+- **82 more lessons in "Listen without looking":** the 50 conversations and short texts of the everyday lessons, and the 32 long recordings (B1 first, then B2 and C1). Each one is heard once as a whole, then sentence by sentence with the English, then once more as a whole. A lesson goes on with the phone locked where every line has a clip (`lh16` waits for one).
+- The day plan offers the conversation of an everyday lesson after the lesson itself, and the long recordings later.
+- The English is the computer voice of 5.128.0. After a change of the English in `middle` or `recordings`, run `tools/voices/english.py`, too.
+
 ## v5.145.0 (2026-12-28): Voices for the Québec words, longer "ou" and "oi"
 - **The 64 new Québec words** (packs `co36`, `co37`) are said by our own voices, all but 7 words and 6 example sentences, which are being made again. So are about 140 more words and sentences that had failed before (computer voices, checked by computer, nobody has listened).
 - **Two single sounds last longer on the charts:** the man's "ou" (1.8 seconds, he had none) and the woman's "oi" (1.1 seconds, it was 0.7).
