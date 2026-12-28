@@ -22,9 +22,11 @@ FIX = {'personne': ('une personne', 'a person'), 'roman': ('un roman', 'a novel'
  'conseiller': ('conseiller', 'to advise, to recommend'), 'domicile': ('un domicile', 'a home; à domicile = at your home'), 'inscrire': ("s'inscrire", 'to register, to sign up'), 'promener': ('se promener', 'to go for a walk'), 'entendre': ('entendre', "to hear; s'entendre bien = to get along"), 'bus': ('un bus', 'a bus (in Québec: un autobus)'),
  'ouvrable': ('un jour ouvrable', 'a business day'), 'clientèle': ('la clientèle', 'the customers'), 'puis': ('puis', 'then'), 'moyen': ('un moyen', 'a way, a means'), 'connaître': ('connaître', 'to know (a person, a place)'), 'direction': ('une direction', 'a direction; also the management'),
  'accueil': ("l'accueil", 'the reception desk; also welcome'), 'bénévolat': ('le bénévolat', 'volunteering'), 'matériel': ('du matériel', 'equipment'), 'autonomie': ("l'autonomie", 'independence'), 'rapidité': ('la rapidité', 'speed'), 'madame': ('madame', "Mrs., ma'am"), 'monsieur': ('monsieur', 'Mr., sir'),
+ 'extérieur': ('extérieur', 'outdoor, outside'), 'inutile': ('inutile', 'useless, unnecessary'),
  'peur': ('la peur', 'fear; avoir peur = to be afraid'), 'impôt': ('les impôts', 'taxes (in Québec, income tax)'), 'émission': ('une émission', 'a TV or radio show'), 'automne': ("l'automne", 'fall, autumn'), 'course': ('une course', 'a race; faire des courses = to go shopping'), 'au-delà': ('au-delà de', 'beyond'), 'objet': ('un objet', 'an object; also the subject of an email')}
 # The question's example shows another meaning ("main-d'œuvre", "risque de" as a verb): an example of our own.
-OWN = {'arrivée': ('Appelez-moi à votre arrivée.', 'Call me when you arrive.'),
+OWN = {'promener': ('Nous aimons nous promener au bord du fleuve.', 'We like to go for a walk by the river.'),
+ 'arrivée': ('Appelez-moi à votre arrivée.', 'Call me when you arrive.'),
  'casque': ('Mets ton casque avant de prendre ton vélo.', 'Put on your helmet before you take your bike.'),
  'œuvre': ('Cette œuvre est au musée de Québec.', 'This work of art is in the museum in Québec City.'),
  'vide': ("Le frigo est vide, il faut faire l'épicerie.", 'The fridge is empty, we need to buy groceries.'),

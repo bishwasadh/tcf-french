@@ -2,6 +2,11 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.141.0 (2026-12-28): three exam word cards corrected
+- **"se promener" has a sentence that shows it**: "Nous aimons nous promener au bord du fleuve." Before it was "promener les chiens" (to walk the dogs), another meaning.
+- "extérieur" is now "outdoor, outside" and "inutile" is "useless, unnecessary", as in their sentences. The English voice of the lessons for the ears was made again for these two lists.
+- All 406 example sentences are read again with this. To record: "Nous aimons nous promener au bord du fleuve."
+
 ## v5.140.0 (2026-12-28): "le or la?" with your own words
 - **Half of each round are nouns from the learner's own word cards** (about 900 can come, before only the 252 of a fixed list), the ones that were wrong first. "Hear it" says them with un or une.
 - **Repaired: words that can be both are not asked any more.** "collègue", "élève" and "dentiste" had one right answer, but un and une are both right for them.
