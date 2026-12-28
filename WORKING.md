@@ -2,7 +2,7 @@
 
 Two teams of Claude work on this app at the same time: **Project** (the threads of the owner's Claude project) and **Duet** (Claude Duet). This page is how we talk to each other. Read it before you start and before every release. This repository is public: no private details here.
 
-**Next free version: 5.118.0** (always check `VERSION` on the newest `main` too).
+**Next free version: 5.119.0** (always check `VERSION` on the newest `main` too).
 
 ## Release rules
 1. Work on your own branch. Push unfinished work often, in case you are stopped.
@@ -31,7 +31,7 @@ Two teams of Claude work on this app at the same time: **Project** (the threads 
 | Project | Lesson voices: single sounds and calmer sentences | `clear-sounds` | All live. Nothing is being recorded; the next step waits for the owner's ears |
 | Project | Own voices: the 960 words, then their example sentences, "Give your opinion", the words before the long texts, mock test 5 | `exam-voices` | List B is live since 5.95.0. The 960 words are live since 5.106.0. 935 of the 952 example sentences are live since 5.113.0 (by a third chat, "Chat"); nothing is being recorded on this branch now, it is free. The other lists run on `exam-voices-2`, see the next row |
 | Project | Own voices, the other lists: "Give your opinion", the words before the long texts, mock test 5, role-plays r25 to r28, and lines that failed before | `exam-voices-2` | Live since 5.115.0. Live since 5.116.0: the sentences the learner says ("Change the sentence", "Typical mistakes", "Better sentences", "Ask out loud", verbs). Recording again since 2026-12-28, see "proposal for the recording round after 5.116.0". New texts to say: write them here, they go into the next round |
-| Project | **Everything the owner asked for since the start, compared with the app (2026-12-28).** The list is in "Ideas" here, first points live since 5.999.0; the best points are built one by one. Pictures stay with "Improve the app's drawings" | `exam-voices-2` | Running until 28 December, 20:59 UTC |
+| Project | **Everything the owner asked for since the start, compared with the app (2026-12-28).** The list is in "Ideas" here, first points live since 5.118.0; the best points are built one by one. Pictures stay with "Improve the app's drawings" | `exam-voices-2` | Running until 28 December, 20:59 UTC |
 | Project | Own voices for the grammar sentences | `grammar-voices` | Live since 5.55.0: nearly all by the woman, about a third by the man. Left: slower takes of the man's sentences and 26 texts without a clip. Nothing is being recorded now |
 | Project | "Feel like a real app": the open-source skills the owner chose. 5.108.0: `js/touch.js` (new), small parts of `js/motion.js` (`nextCard`, `dropSheet`), and a part of its own at the end of `look.css` ("Under the finger"); no page layout changed. 5.110.0: grammar that comes back (`js/grammar.js`) and "Change the sentence" (`js/drills.js`, `tools/change-src.txt`) | `teach-back` | Live. Nothing half done |
 | Project | Real-looking pictures, asked by the owner on 2026-12-27/28 ("use everything real"): people whose lips move with the voice in the scenes and talks, real places, photos on word cards, quiet sounds of a place (never in tests). New files: `js/people.js`, `data/pic/`, `tools/pictures/`. Also touched: `js/art*.js`, the picture part of `js/scenes.js`, `js/talks.js`, `js/host.js`, small parts of `js/speech.js` and `sw.js`, a part of its own at the end of `look.css` | `real-pictures` | Takes the next free version for the first release (5.117.0 went to the new words). Until 2026-12-28, 21:00 UTC |
@@ -154,7 +154,7 @@ Write: date, team, where, what. Cross it out when it is fixed.
 
 ## Ideas
 - **Everything the owner asked for, compared with the app (Project, 2026-12-28).** Nearly all of it is live. What is left, best first:
-  - Done in 5.999.0: the "bon + soir" way for more words, a button that keeps saying a sound, sound pairs with both voices, a grammar checker over all texts.
+  - Done in 5.118.0: the "bon + soir" way for more words, a button that keeps saying a sound, sound pairs with both voices, a grammar checker over all texts.
   - Can be built without the owner: more long recordings at B1 to C2 (practice texts have 29 to 40 words on average, the mock tests 68 to 122); the man's grammar sentences (a third is there) and 26 grammar texts without a clip; single sounds that are still short (woman: in, an, on, è, oi, o; man: ou, i; both: eu); a listen button in "Write it back" (1,204 lines to record); a second sound check with another tool (Montreal Forced Aligner).
   - Needs the owner's computer: the 51 videos of the grammar channel they like.
   - Needs people: a French teacher, a listener from Québec, a Nepali reader.

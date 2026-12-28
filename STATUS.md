@@ -2,7 +2,7 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.999.0 (2026-12-28): words in small pieces, and "Keep saying"
+## v5.118.0 (2026-12-28): words in small pieces, and "Keep saying"
 - **The way the lesson showed "bon + soir" (the owner liked it) is now there for 540 words:** the 1,120 words, the exam words and the everyday lessons. A card has a quiet line "Pieces: pour for, boire to drink" under the meaning. In the sets of eight the question shows the pieces first ("So what is pourboire?"), always after the word was heard and explained. Also in the lessons and in the dictionary. Source `tools/pieces-src.txt`, `tools/build_pieces.py`, `js/pieces.js`. Written by AI, no teacher has read them.
 - **"Keep saying" beside Listen and Slower** (`js/loop.js`): the sound comes again and again with a pause to repeat it, "Your turn", until you tap it, tap elsewhere or go on, 20 times at most. It is on the cards of letters, words and sentences, "Ask out loud", "Build a sentence", the scenes and the dictionary.
 - **Sound pairs: in the test the woman and the man take turns.** Hearing two people trains the ear for the sound, not for one voice. A tap on Woman or Man still decides from then on.
