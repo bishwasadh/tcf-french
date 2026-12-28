@@ -1,6 +1,7 @@
 // All pictures of the app, drawn here with a few shapes: no image files, nothing to download, sharp at every size.
 // An object is drawn around the point 0,0 and fits into 100 x 100. A picture puts objects on a backdrop of 400 x 300.
 // Colours that change between day and night are variables (--a-...) from look.css. The rest stay the same, like a photo.
+import { stillOf, thumbOf } from './people.js';
 import { more, MORE_WORDS } from './art-more.js';
 import { forTalk, TALK_WORDS } from './art-talk.js';
 import { forCards, CARD_WORDS } from './art-cards.js';
@@ -260,7 +261,9 @@ export const talkFace = id => TALKER[id] || 'p2';
 const word1 = s => (s.kind === 'pairs' ? PAIR[s.id] || '' : s.kind === 'grammar' && GRAM[s.id]?.[0] !== '@' ? GRAM[s.id] || '' : '');
 const KIND = { change: ['again', 'teal'], about: ['wave', 'teal'], opinion: ['bulb', 'blue'], recording: ['radio', 'blue'], firstear: ['ear', 'pink'], examfr: ['exam', 'sun'], almost: ['key', 'sun'], repair: ['trap', 'red'], join: ['blocks', 'blue'], listen: ['up', 'leaf'], mix: ['puzzle', 'red'], reads: ['target', 'leaf'], ask: ['ask', 'sun'], theme: ['cards', 'leaf'], words: ['cards', 'sun'], build: ['puzzle', 'red'], scene: ['mask', 'teal'], text: ['pen', 'pink'], pairs: ['ear', 'sun'], chart: ['aa', 'blue'], tricky: ['lips', 'pink'], grammar: ['blocks', 'leaf'], verb: ['blocks', 'sun'], middle: ['city', 'teal'], story: ['book', 'red'], listening: ['head', 'sun'], reading: ['news', 'sand'], speaking: ['mic', 'pink'], writing: ['pen', 'blue'], mock: ['exam', 'teal'], prac: ['ear', 'leaf'], ear: ['head', 'teal'], shadowing: ['radio', 'sand'], repeat: ['mic', 'pink'], placement: ['pin', 'red'], feed: ['swipe', 'red'] };
 // stop = a stop of the path ({ kind, id }) or a thing from the daily plan ({ kind }).
-export function stopThumb(s) {
+export const stopThumb = s => (LIVE.has(s.kind) ? thumbOf(s.id, drawnThumb(s)) : drawnThumb(s));
+const LIVE = new Set(['scene', 'talk']);      // these have a real-looking picture (js/people.js); the drawing is shown when it can't be loaded
+function drawnThumb(s) {
   const L = LES[s.id]; if (L && (s.kind === 'lesson' || s.kind === 'middle')) return thumb(L[0], L[1], L[3]);
   if (s.kind === 'scene' && SCENE[s.id]) return thumb(SCENE[s.id], GROUND[s.id] || 'teal'); if (s.kind === 'story' && STORY[s.id]) return thumb(STORY[s.id], ['red', 'blue', 'sun', 'teal', 'pink', 'leaf'][(+s.id.slice(1) - 1) % 6]); if (s.kind === 'talk') return thumb(TALK[s.id] || 'talk', GROUND[s.id] || 'pink');
   const x = about(s), t = tintOf(s.kind + s.id), w = word1(s); if (x) return thumb(x, t); if (w) return thumb(...tileOn(w, t));
@@ -279,7 +282,7 @@ export function stopSpec(s) {
   const k = KIND[s.kind] || ['book']; return [BACK[s.kind] || ['flat', k[1]], [k[0], 200, 148, 1.6]];
 }
 const SPOT = { s01: 'street', s02: 'street', s03: 'desk', s04: 'park', s05: 'room', s08: 'street', s09: 'street', s10: 'room', s12: 'room', s13: 'room', s14: 'room', s15: 'room', s16: 'park', s07: 'room' };
-export const stopPicture = (s, o) => picture(stopSpec(s), o);
+export const stopPicture = (s, o) => (LIVE.has(s.kind) ? stillOf(s.id, picture(stopSpec(s), o)) : picture(stopSpec(s), o));
 
 // Words: the picture on a word card shows what the word means. Words without one get the picture of the lesson.
 const MON = ['JANV', 'FÉVR', 'MARS', 'AVRIL', 'MAI', 'JUIN', 'JUIL', 'AOÛT', 'SEPT', 'OCT', 'NOV', 'DÉC'];

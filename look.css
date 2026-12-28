@@ -481,3 +481,10 @@ button,.btn,summary,.tabs a,.subs a,a.zrow,.stry,.pic,.grid2 a,.line-map a{-webk
 .flash:has(~.rate) .deck{touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none} .throw{position:absolute;z-index:2;top:14px;padding:6px 14px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none} .throw.yes{left:14px;background:var(--brand);color:var(--brand-ink)} .throw.no{right:14px;background:var(--bad-bg);color:var(--bad)}
 /* The unseen switch of the light tap (iPhone, only when it is switched on) */
 .buzz{position:absolute;z-index:3;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:inherit;-webkit-appearance:switch;appearance:auto;touch-action:manipulation} button:disabled .buzz{pointer-events:none}
+
+/* ---------- Real-looking pictures (js/people.js) ---------- */
+/* The picture of the place lies over the drawing and comes in when it is loaded. It stays in sight while the talk plays. */
+canvas.live{position:absolute;inset:0;display:block;width:100%;height:100%;opacity:0;transition:opacity .3s var(--ease)} canvas.live.in{opacity:1}
+.wpic.real{view-transition-name:none;background:#2a211b} .wpic.low.real{height:min(30dvh,60vw,320px)} .wpic.real .bank{display:none} img.art{object-fit:cover;object-position:50% 30%}
+@media (min-height:660px) and (max-width:699px){.wpic.real:has(~.chat){position:sticky;top:calc(var(--barh,56px) + env(safe-area-inset-top));z-index:3;margin-bottom:14px} .wpic.real~.speed.stick{position:static}}
+.said{margin:14px 0 2px!important;font-size:clamp(1.5rem,7vw,1.9rem)!important;line-height:1.2} .said.mine{color:var(--brand)}
