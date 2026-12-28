@@ -2,7 +2,7 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.999.0 (2026-12-28): 1,075 more own voice clips, and 30 wrong ones out
+## v5.126.0 (2026-12-28): 1,075 more own voice clips, and 30 wrong ones out
 - **1,052 more words and sentences of the lessons have an own voice**: the woman says 6,348 now, the man 5,899. They are computer voices.
 - **10 of the 12 newest long recordings** (`lh21` to `lh32`) are said by our own voices; in the other two one sentence each still has to be made (`lh21`, `lh26`).
 - **30 clips of very short words are out**: two different listening tools heard another word in them ("vent", "rat", "pont", "où"). They are being made again (`tools/voices/again.json`); until then the other voice or the voice of the device says them. The second tool heard about 11,000 clips: sentences were nearly always right, only very short words were wrong now and then.
