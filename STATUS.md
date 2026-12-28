@@ -2,6 +2,11 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.140.0 (2026-12-28): "le or la?" with your own words
+- **Half of each round are nouns from the learner's own word cards** (about 900 can come, before only the 252 of a fixed list), the ones that were wrong first. "Hear it" says them with un or une.
+- **Repaired: words that can be both are not asked any more.** "collègue", "élève" and "dentiste" had one right answer, but un and une are both right for them.
+- After the answer a hint from the end of the word, when there is one: "Nouns ending in -ment are nearly always masculine", or "Careful: ... but not this one" (une page). Test: `tools/tests/fast/gender.mjs`.
+
 ## v5.139.0 (2026-12-28): "Write it back" has its own voices
 - **1,080 sentences of "Write it back"** are said by our own voices, the woman and the man in turns by text (computer voices, checked by computer, nobody has listened). 144 sentences still use the voice of the device; the last ones are being made.
 - Being recorded now: the phrases for the speaking exam, the answers in "Talk about yourself", the exam's own words, and the 64 Québec words.

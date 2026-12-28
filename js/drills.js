@@ -52,14 +52,22 @@ const ROUND = 10;
 const wrongW = k => (state.drills.wrong || {})[k] || 0;
 const weighted = (items, keyOf) => shuffle(items).sort((x, y) => wrongW(keyOf(y)) - wrongW(keyOf(x)));
 
+// Un or une, for a man or a woman: with these words both answers are right, so they are not asked.
+const EITHER = /^(?:collègue|élève|dentiste|bénévole|colocataire|coloc|concierge|maire|interprète|gestionnaire|comptable|propriétaire|locataire|enfant|adulte|jeune|malade|secrétaire|partenaire|responsable|guide|camarade|bébé|membre|\p{L}+(?:cycliste|cialiste|riste|naliste|biliste|rtiste|niste))$|^cycliste$/iu;
+// What the end of a word says. Only ends that are right nearly every time, and only shown when they are right.
+const ENDS = [[/[ts]ion$/, 'f', '-tion and -sion'], [/té$/, 'f', '-té'], [/ette$/, 'f', '-ette'], [/[ae]nce$/, 'f', '-ance and -ence'], [/ure$/, 'f', '-ure'], [/esse$/, 'f', '-esse'], [/ie$/, 'f', '-ie'], [/ment$/, 'm', '-ment'], [/age$/, 'm', '-age'], [/eau$/, 'm', '-eau'], [/oir$/, 'm', '-oir'], [/ier$/, 'm', '-ier'], [/et$/, 'm', '-et'], [/isme$/, 'm', '-isme']];
+const endRule = (w, g) => { const e = !w.includes(' ') && ENDS.find(([r]) => r.test(w)); return !e ? '' : e[1] === g ? `Nouns ending in ${e[2]} are nearly always ${g === 'm' ? 'masculine' : 'feminine'}.` : `Careful: most nouns ending in ${e[2]} are ${g === 'm' ? 'feminine' : 'masculine'}, but not this one.`; };
+// Half of the round: nouns from the learner's own word cards. The rest from the list.
 function genderRound() {
-  const N = C.v2.gender?.nouns || [];
-  return weighted(N, n => 'g:' + n.id).slice(0, ROUND).map(n => {
-    const vowel = /^[aeiouhâéèêîôûœ]/i.test(n.noun);
+  const N = (C.v2.gender?.nouns || []).filter(n => !EITHER.test(n.noun)), have = new Set(N.map(n => n.noun));
+  const own = C.words.flatMap(w => { const m = state.cards[w.id] && /^(une?|le|la) ([\p{L}'’-]+)$/u.exec(w.fr); if (!m || have.has(m[2]) || EITHER.test(m[2])) return []; have.add(m[2]); return [{ id: w.id, noun: m[2], g: /^(?:une|la)$/.test(m[1]) ? 'f' : 'm', en: w.en, full: w.fr }]; });
+  const mine = weighted(own, n => 'g:' + n.id).slice(0, ROUND / 2);
+  return shuffle([...mine, ...weighted(N, n => 'g:' + n.id).slice(0, ROUND - mine.length)]).map(n => {
+    const vowel = /^[aeiouhâéèêîôûœ]/i.test(n.noun), rule = endRule(n.noun, n.g);
     const art = n.g === 'm' ? (vowel ? "l'" : 'le') : (vowel ? "l'" : 'la');
     return { key: 'g:' + n.id, title: 'Masculine or feminine?', pic: { fr: n.noun, en: n.en, g: n.g }, prompt: `<div class="zword" lang="fr">${esc(n.noun)}</div><div class="zen">${esc(n.en)}</div>`,
-      say: n.noun, choices: ['un, le', 'une, la'], under: ['masculine', 'feminine'], chLang: 'fr', a: n.g === 'm' ? 0 : 1,
-      reveal: `<b lang="fr">${n.g === 'm' ? 'un' : 'une'} ${esc(n.noun)}</b> · <span lang="fr">${esc(art)}${art.endsWith("'") ? '' : ' '}${esc(n.noun)}</span>${n.rule ? `<div class="small muted">${esc(n.rule)}</div>` : ''}` };
+      say: n.full || n.noun, tell: !!n.full, choices: ['un, le', 'une, la'], under: ['masculine', 'feminine'], chLang: 'fr', a: n.g === 'm' ? 0 : 1,
+      reveal: `<b lang="fr">${n.g === 'm' ? 'un' : 'une'} ${esc(n.noun)}</b> · <span lang="fr">${esc(art)}${art.endsWith("'") ? '' : ' '}${esc(n.noun)}</span>${rule ? `<div class="small muted">${esc(rule)}</div>` : ''}` };
   });
 }
 const TENSES = { present: 'présent', passe_compose: 'passé composé', futur_proche: 'futur proche', conditionnel: 'conditionnel', imparfait: 'imparfait', futur: 'futur simple' };
