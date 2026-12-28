@@ -6,7 +6,7 @@ import json, os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.dirname(os.path.dirname(H)); sys.path.insert(0, H)
 from exam_cast import items, key
 P = os.path.join(R, 'data/v2/voices.json'); V = json.load(open(P, encoding='utf-8')); X = json.load(open(os.path.join(R, 'data/v2/exam-voices.json'), encoding='utf-8'))
-was = {(v, t): n for v in 'wm' for t, n in V[v]['files'].items() if n.startswith('../') and n[8:] != X['clips'].get(key(v, t))}            # clips that were taken out or made again
+was = {(v, t): n for v in 'wm' for t, n in V[v]['files'].items() if n.startswith('../exam/') and n[8:] != X['clips'].get(key(v, t))}            # clips that were taken out or made again
 for v, t in was: del V[v]['files'][t]
 plain = lambda t: re.sub(r'\s+', ' ', re.sub(r'\s*[.!…]+\s*$', '', t.lower().replace('’', "'")).replace('…', '')).strip()      # as in js/speech.js: "Bonjour !" uses the clip of "bonjour", not a second one
 have = {v: {plain(t) for t in V[v]['files'] if t[0] != '~'} for v in 'wm'}

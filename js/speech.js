@@ -34,6 +34,10 @@ export const quizClip = t => !!voiceUrl(t) || (t[0] === '~' && !!humanUrl(t.slic
 // Real people saying the 26 letter names (data/v2/human.json). They are used for every "who speaks", so a letter always sounds right.
 let human = {};
 export const setHuman = h => { human = h || {}; };
+// Words that never came out clearly with our own voices: a real person says them (speaker DenisdeShawi, Lingua Libre, played from Wikimedia Commons). Without internet the device says them.
+let real = {};
+export const setReal = a => { real = a || {}; };
+const realUrl = t => { const a = real[t.trim()]; return a?.speaker === 'DenisdeShawi' && teacher !== 'device' && mainAccent === 'qc' ? a.url : null; };
 function humanUrl(t) { for (const k of teacher === 'm' ? ['m'] : ['w']) if (human[k]?.files?.[t]) return human[k].dir + human[k].files[t]; return null; }
 // The app's own two Canadian voices: 'w' woman, 'm' man. 'device' = the phone's or computer's voice.
 let voiceSets = {}; let teacher = 'w';
@@ -146,7 +150,7 @@ export const SLOW = .6;   // about 0.7 of the normal speed; slower than that the
 export async function speak(text, { accent = 'main', rate = 0.9, real = false, who } = {}) {
   heard(() => speak(text, { accent, rate, real, who })); again = null;
   if (accent === 'main') {
-    accent = mainAccent; const own = voiceUrl(text, who);
+    accent = mainAccent; const own = voiceUrl(text, who) || realUrl(text);
     if (own) { if (synth) synth.cancel(); try { clip?.pause(); } catch { } const ok = await playUrl(own, rate / .85, real); if (ok !== null) return ok; }
     else endPlay && (player.pause(), endPlay(false));
   }
