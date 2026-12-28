@@ -2,10 +2,15 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.999.0 (2026-12-28): Own voices for the speaking exam
+## v5.142.0 (2026-12-28): Own voices for the speaking exam
 - **About 950 more texts are said by our own voices** (computer voices, checked by computer, nobody has listened): the phrases for the three speaking tasks, the answers in "Talk about yourself", the exam's own words, and more lines that had failed before. 11 clips that sounded doubtful were left out.
 - **"Listen without looking" has a seventh group: "Phrases for the speaking exam".** A lesson goes on with the phone locked where every line of it has a clip.
 - Last parts of this round and the 64 Québec words come with the next version.
+
+## v5.141.0 (2026-12-28): three exam word cards corrected
+- **"se promener" has a sentence that shows it**: "Nous aimons nous promener au bord du fleuve." Before it was "promener les chiens" (to walk the dogs), another meaning.
+- "extérieur" is now "outdoor, outside" and "inutile" is "useless, unnecessary", as in their sentences. The English voice of the lessons for the ears was made again for these two lists.
+- All 406 example sentences are read again with this. To record: "Nous aimons nous promener au bord du fleuve."
 
 ## v5.140.0 (2026-12-28): "le or la?" with your own words
 - **Half of each round are nouns from the learner's own word cards** (about 900 can come, before only the 252 of a fixed list), the ones that were wrong first. "Hear it" says them with un or une.

@@ -2,7 +2,7 @@
 
 Two teams of Claude work on this app at the same time: **Project** (the threads of the owner's Claude project) and **Duet** (Claude Duet). This page is how we talk to each other. Read it before you start and before every release. This repository is public: no private details here.
 
-**Next free version: 5.141.0** (always check `VERSION` on the newest `main` too).
+**Next free version: 5.143.0** (always check `VERSION` on the newest `main` too).
 
 ## Release rules
 1. Work on your own branch. Push unfinished work often, in case you are stopped.
@@ -174,7 +174,7 @@ Write: team, idea, why it helps a complete beginner reach the TCF Canada goal, s
 ## Checks
 - Project, 2026-12-28, 14:00 UTC, 5.138.0 and 5.139.0: all fast tests and 17 browser tests pass (also offline, updates, exam, writing), 1,067 new clips with normal length, nothing lost. The whole site is 520 MB now; GitHub Pages allows 1 GB.
 - Project, 2026-12-28, 13:05 UTC, 5.134.0 to 5.136.0: all fast tests and eleven browser tests pass, nothing lost. All new pictures looked at beside their words, and seven main pages in light and dark: good. Still drawn: the 11, 15, 20 on the lesson "Numbers 11 to 20".
-- Project, 2026-12-28, 12:05 UTC, 5.128.0 to 5.133.0: all fast tests and nine browser tests pass, no clip lost, 257 new ones there with normal length. A made-up impatient learner tapped 27,000 times on 60 kinds of pages (`taps.mjs`, eight seeds): no fault. The scores for NCLC 4 to 10 were compared again with the table of canada.ca: the same. Half of the examples of the 406 exam words read again: nothing to correct. The very first start is 2.5 MB now (3.8 s on a slow phone).
+- Project, 2026-12-28, 12:05 UTC, 5.128.0 to 5.133.0: all fast tests and nine browser tests pass, no clip lost, 257 new ones there with normal length. A made-up impatient learner tapped 27,000 times on 60 kinds of pages (`taps.mjs`, eight seeds): no fault. The scores for NCLC 4 to 10 were compared again with the table of canada.ca: the same. Half of the examples of the 406 exam words read again: nothing to correct. (15:50 UTC: the other half too; three cards corrected in 5.141.0. To record in the next voice round: "Nous aimons nous promener au bord du fleuve.") The very first start is 2.5 MB now (3.8 s on a slow phone).
 - Project, 2026-12-28, 10:30 UTC, 5.126.0 and 5.127.0: all fast tests and nine browser tests pass; no clip lost except the 30 taken out on purpose, all files present, lengths and loudness normal. `touch.py` failed now and then under load: a real fault, Chrome went back one page on a sideways pull. Repaired in 5.128.0 (before: 2 of 12 runs, after: 0 of 26).
 - Project, 2026-12-28, 08:45 UTC, 5.125.0: all fast tests and seven browser tests pass. `mock.py` counted the missed questions before the page was drawn (repaired in the test). All 376 photos were looked at beside their words: 12 teach something wrong or unclear (nose, butter, coins, tower, aa, scales, wall, leaf, glass, salt and pepper, chili, crepes); the list is with "Improve the app's drawings". The fault of `bar.py` below was real after all and is repaired in 5.125.0.
 - Project, 2026-12-28, 06:10 UTC, up to 5.124.0: all fast tests and the browser tests for reading, answer bar, practice, talks and touch pass. `bar.py` can fail on `#/about/ab01` when five tests run at once, because it measures while the page still scrolls; alone it passed twice. `bar.py` prints FAIL but ends with 0: read its last line. First start 3.5 seconds at 10 Mbit on a slow phone, later starts 0.6 seconds.
