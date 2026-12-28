@@ -483,12 +483,11 @@ un inconvénient | in- = not | convenir = to suit
 rentrer | re- = back | entrer = to go in
 se retrouver | re- = again | trouver = to find | se = each other
 apporter | à = to | porter = to carry
-un petit-déjeuner | petit = small | déjeuner = lunch
+un petit-déjeuner | petit = small | un déjeuner = a lunch in France, a breakfast in Québec
 une cafetière | café = coffee | -ière = what holds it
 un grille-pain | griller = to grill | pain = bread
 une pâtisserie | la pâte = the dough | -erie = the shop
 le linge | le lin = linen
-la lessive | laver = to wash
 un escalator | un escalier = stairs
 une traversée | traverser = to cross | -ée = the whole of it
 un barrage | barrer = to bar, to block | -age = the action or its result
