@@ -44,6 +44,9 @@ export const setVoiceSets = v => {
 };
 export const setTeacher = v => { teacher = ['w', 'm', 'device'].includes(v) ? v : 'w'; };
 export const ownClip = (t, who) => !!voiceUrl(t, who);
+export const voiceName = () => teacher;
+export const usesOwnVoice = () => hasTeachers() && teacher !== 'device' && mainAccent === 'qc';
+export const clipUrl = (t, who) => voiceUrl(t, who);      // for track.js
 export const hasTeachers = () => !!(voiceSets.w && voiceSets.m);
 function voiceUrl(t, who = teacher) {      // who: this person first, for two people who talk to each other (firstear.js)
   if (!voiceSets[teacher] || mainAccent !== 'qc') return null;
@@ -187,6 +190,7 @@ let exam = {};
 export const setExamVoices = v => { exam = v?.items ? v : {}; };
 const clipsOf = item => exam.items?.[item.rec || item.id];      // rec: several questions about one long recording (recordings.js)
 const examUrl = (item, i) => { const f = clipsOf(item)?.[i]; return f ? exam.dir + f : null; };
+export const lineUrls = item => (item.lines || []).map((_, i) => examUrl(item, i));
 export const hasExamVoices = item => !!clipsOf(item)?.some(Boolean);
 // Fetch the clips of a question early, so it plays without waiting. The service worker keeps them.
 export function preloadLines(item) { if (item?.lines) item.lines.forEach((_, i) => { const u = examUrl(item, i); if (u) fetch(u).catch(() => { }); }); }

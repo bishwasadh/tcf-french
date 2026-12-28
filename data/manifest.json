@@ -75,6 +75,7 @@
   "heard": "data/v2/heard.json",
   "verb-lines": "data/v2/verb-lines.json",
     "writing-simple": "data/v2/writing-simple.json",
-    "answers": "data/v2/answers.json"
+    "answers": "data/v2/answers.json",
+    "en-audio": "data/v2/en-audio.json"
  }
 }

@@ -39,7 +39,7 @@ const PAGES = [
   ['Listen and answer', 'listening quiz hear सुन्ने', '#/answer', '🎧', 'listening'],
   ['Sound pairs', 'sounds difference u ou an on pronunciation hear उच्चारण', '#/pairs', '👂', 'listening'],
   ['Scenes in Canada', 'dialogue conversation talk shop doctor bus कुराकानी', '#/scene', '💬', 'listening'],
-  ['Listen without looking', 'hands-free audio walking bus ear सुन्ने', '#/ear', '🎧', 'listening'],
+  ['Listen without looking', 'hands-free audio walking bus ear podcast lock pocket headphones सुन्ने', '#/ear', '🎧', 'listening'],
   ['Type what you hear', 'dictation spelling write dictée लेख्ने', '#/dictation', '✍️', 'writing'],
   ['Build sentences', 'sentence order pieces grammar वाक्य', '#/build', '🔗', 'grammar'],
   ['Your first texts', 'write message email लेख्ने', '#/firsttext', '📝', 'writing'],
