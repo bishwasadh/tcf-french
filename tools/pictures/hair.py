@@ -16,7 +16,7 @@ def paint(im):      # the painted head: colour, how much a point is hair (0 to 1
     is_[(U>.335)&(U<.665)&(V<.835)&(V>.3)]=0;is_[V<.50]=0;is_[a.sum(2)<.006]=0      # no hair out of the eyebrows, nor below the neck, nor out of the empty corners
     g=a.mean(2);gy,gx=np.gradient(g);J=[blur(x,5) for x in(gx*gx,gy*gy,gx*gy)];th=.5*np.arctan2(2*J[2],J[0]-J[1])+math.pi/2      # along the painted lines
     c2,s2=blur(np.cos(2*th),6),blur(np.sin(2*th),6);return a,is_,.5*np.arctan2(s2,c2),float(np.linalg.norm(d))
-def grow(arm,me,length=.022,lift=.0035,count=42000,steps=7,thick=.00006,seed=1,shine=.42,back=0):
+def grow(arm,me,length=.022,lift=.0035,count=60000,steps=7,clump=1500,thick=.00008,seed=1,shine=.5,back=0):
     dg=bpy.context.evaluated_depsgraph_get();R=np.random.default_rng(seed);made=[]
     for o in me:
         S=[i for i,m in enumerate(o.data.materials) if m and 'head' in m.name]
@@ -41,9 +41,20 @@ def grow(arm,me,length=.022,lift=.0035,count=42000,steps=7,thick=.00006,seed=1,s
                 r=tree.find_nearest(tuple(p[i]))
                 if r[0] is not None:p[i]=r[0];q[i]=r[1]
             d-=q*(d*q).sum(1)[:,None];d/=np.maximum(1e-9,np.linalg.norm(d,axis=1))[:,None];pts[:,j]=p+q*(H*(z**.7))[:,None]
+        if clump:      # hairs lie together in locks: every hair bends to the middle one of its lock
+            from mathutils.kdtree import KDTree
+            mid=R.choice(c,min(c,clump),replace=False);kd=KDTree(len(mid))
+            for i,g in enumerate(mid):kd.insert(tuple(root[g]),i)
+            kd.balance();lock=np.array([kd.find(tuple(v))[1] for v in root]);z=(np.linspace(0,1,steps)**1.3)[None,:,None]*.72*R.uniform(.5,1,(c,1,1));pts=pts*(1-z)+(pts[mid[lock]]-pts[mid[lock]][:,:1]+root[mid[lock]][:,None])*z;shade=R.uniform(.72,1.30,len(mid))[lock]
+        else:shade=1
         hc=bpy.data.hair_curves.new('hair');hc.add_curves([steps]*c);hc.attributes['position'].data.foreach_set('vector',pts.astype(np.float32).ravel())
         rad=hc.attributes.get('radius') or hc.attributes.new('radius','FLOAT','POINT');rad.data.foreach_set('value',np.tile(np.linspace(1,.25,steps)*thick,c).astype(np.float32))
-        tint=np.clip((col[y,x]*R.uniform(.85,1.2,c)[:,None])**2.2,.0015,1);A=hc.attributes.new('tint','FLOAT_COLOR','CURVE');A.data.foreach_set('color',np.hstack([tint,np.ones((c,1))]).astype(np.float32).ravel())
-        ob=bpy.data.objects.new('hair',hc);bpy.context.collection.objects.link(ob);mt=bpy.data.materials.new('hair');nt=mt.node_tree;nt.nodes.clear();h=nt.nodes.new('ShaderNodeBsdfPrincipled');h.inputs['Roughness'].default_value=shine;h.inputs['Specular IOR Level'].default_value=.45
+        tint=np.clip((col[y,x]*(R.uniform(.85,1.2,c)*shade)[:,None])**2.2,.0015,1);A=hc.attributes.new('tint','FLOAT_COLOR','CURVE');A.data.foreach_set('color',np.hstack([tint,np.ones((c,1))]).astype(np.float32).ravel())
+        ob=bpy.data.objects.new('hair',hc);bpy.context.collection.objects.link(ob);mt=bpy.data.materials.new('hair');nt=mt.node_tree;nt.nodes.clear();h=nt.nodes.new('ShaderNodeBsdfPrincipled');h.inputs['Roughness'].default_value=shine;h.inputs['Specular IOR Level'].default_value=.18
         g=nt.nodes.new('ShaderNodeAttribute');g.attribute_name='tint';u=nt.nodes.new('ShaderNodeOutputMaterial');nt.links.new(g.outputs['Color'],h.inputs['Base Color']);nt.links.new(h.outputs[0],u.inputs[0]);hc.materials.append(mt);made.append(ob);print('hairs',c)
+        for i,m2 in enumerate(o.data.materials):      # the loose painted locks of Rocketbox: less shine
+            if m2 and 'opac' in m2.name:
+                b=next(n for n in m2.node_tree.nodes if n.type=='BSDF_PRINCIPLED')
+                for l in list(b.inputs['Roughness'].links):m2.node_tree.links.remove(l)
+                b.inputs['Roughness'].default_value=.62;b.inputs['Specular IOR Level'].default_value=.12
     return made

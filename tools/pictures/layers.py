@@ -41,6 +41,7 @@ def one(name,out):
     hair.grow(arm,me,**HAIR.get(q['who'],{}))
     def shot(f,box=None):
         r=s.render;r.use_border=r.use_crop_to_border=bool(box)
+        s.cycles.samples=56 if box else 128
         if box:r.border_min_x,r.border_max_x,r.border_min_y,r.border_max_y=(box[0]+.3)/W,(box[2]+.3)/W,(H-box[3]+.3)/H,(H-box[1]+.3)/H
         r.filepath=os.path.join(out,f+'.png');bpy.ops.render.render(write_still=True)
     def px(p):
