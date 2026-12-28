@@ -236,3 +236,9 @@ r28 Tu as mangé quoi ?
 r28 Est-ce que les enfants peuvent venir ?
 r28 Il faut réserver ?
 r28 La sortie dure combien de temps ?
+r29 Tu habitais dans quel quartier ?
+r29 Qu'est-ce que tu mangeais ?
+r29 Il faisait froid ?
+r29 Tu voudrais y retourner ?
+r29 Tu avais quel âge ?
+r29 C'était cher ?
