@@ -2,6 +2,10 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.124.0 (2026-12-28): one listening question repaired
+- In the question about the red mittens (`listening-9.json`) one voice was the child and then the mother. Now the father says that Léa can't find them. All 20 long questions and the 12 long recordings were read again: nothing else found. In all other listening questions no voice changes its person either (checked by script).
+- Measured: the app opens in about 0.6 seconds from the saved copy on a phone four times slower than this computer, the same as before the real pictures; the very first opening loads 2.4 MB.
+
 ## v5.123.0 (2026-12-28): real people ask the questions, and you hear the place
 - **The teacher is a real-looking person.** In the lesson questions, on the speaking pages and in every recording there are now people who look at you, move their lips with the voice, and are glad or sorry after your answer. Behind them is a real room, out of focus. The drawing is only the reserve (offline, never loaded before).
 - **More talks with two people in a real place** (js/people.js), now also `r29`.
