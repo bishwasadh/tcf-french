@@ -8,5 +8,6 @@ const M = {
   L6: '2 4 6 9 10 14 17 19 27 29 30 35 37 39 40 41 42',
   L7: '1 6 10 11 12 15 17 18 19 29 30 34 39 40 41',
   L8: '1 2 6 7 10 11 14 17 19 20 22 23 25 35 37 39 41',
+  L9: '1 4 6 7 9 10 19',
 };
 export const manFirst = id => { const [a, n] = id.split('-'); return !!M[a]?.split(' ').includes(String(+n)); };

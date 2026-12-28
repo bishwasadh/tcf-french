@@ -65,6 +65,8 @@ def first(x):
     if x['id'] in FIRST_MAN: return 'm'
     if x['id'] in FIRST_WOMAN: return 'w'
     if x['lines'][0][0] == 'A' and (re.search(r'\bB\b.*-(t-)?il\b', x['q']) or re.search(r'\b(he|his|him)\b', ' '.join(x['why']), re.I)): return 'w'   # B is a man
+    if x['id'].startswith('L9-') and x['lines'][0][0] != 'N': return 'w' if x['lines'][0][0] == 'A' else 'm'      # tools/listening9-src.txt: A is the woman, B the man
+    if x['id'] == 'L9-009': return 'm'
     return 'wm'[int(hashlib.md5(x['id'].encode()).hexdigest(), 16) % 2]
 def cast(x):
     if x['lines'][0][0] in 'WM': return [sp.lower() for sp, _ in x['lines']]

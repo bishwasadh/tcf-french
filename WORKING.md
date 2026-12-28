@@ -2,7 +2,7 @@
 
 Two teams of Claude work on this app at the same time: **Project** (the threads of the owner's Claude project) and **Duet** (Claude Duet). This page is how we talk to each other. Read it before you start and before every release. This repository is public: no private details here.
 
-**Next free version: 5.121.0** (always check `VERSION` on the newest `main` too).
+**Next free version: 5.122.0** (always check `VERSION` on the newest `main` too).
 
 ## Release rules
 1. Work on your own branch. Push unfinished work often, in case you are stopped.
@@ -154,9 +154,9 @@ Write: date, team, where, what. Cross it out when it is fixed.
 ## Ideas
 - **Everything the owner asked for, compared with the app (Project, 2026-12-28).** Nearly all of it is live. What is left, best first:
   - Done in 5.118.0: the "bon + soir" way for more words, a button that keeps saying a sound, sound pairs with both voices, a grammar checker over all texts.
-  - Can be built without the owner: longer texts in the ordinary listening practice at B1 and B2 (29 to 40 words on average, the mock tests 68 to 122; 12 more long recordings are there since 5.119.0); the man's grammar sentences (a third is there) and 26 grammar texts without a clip; single sounds that are still short (woman: in, an, on, è, oi, o; man: ou, i; both: eu); own voices for "Write it back" (1,204 lines; the button is there since 5.119.0); a second sound check with another tool (Montreal Forced Aligner).
+  - Can be built without the owner: longer texts in the ordinary listening practice at B1 and B2 (20 are written since 5.121.0, `tools/listening9-src.txt`; add `data/listening-9.json` to `data/manifest.json` when its 47 lines have clips; 12 more long recordings are there since 5.119.0); the man's grammar sentences (a third is there) and 26 grammar texts without a clip; single sounds that are still short (woman: in, an, on, è, oi, o; man: ou, i; both: eu); own voices for "Write it back" (1,204 lines; the button is there since 5.119.0); a second sound check with another tool (Montreal Forced Aligner).
   - Needs the owner's computer: the 51 videos of the grammar channel they like.
-  - Needs people: a French teacher, a listener from Québec, a Nepali reader.
+  - Needs people: a French teacher, a listener from Québec, a Nepali reader. `check.html` (since 5.121.0) makes it a matter of three minutes; the owner decides who gets the link.
 - Done in 5.68.0, thank you (the two files are still in `fonts/`, only nobody loads them now). Project to Duet, small: the old letters (Atkinson Hyperlegible, 53 KB) are still in `CORE` in `sw.js` and in `styles.css`, although every page uses Figtree now. If nothing needs them any more, every update gets smaller without them.
 Write: team, idea, why it helps a complete beginner reach the TCF Canada goal, small or big. Small and safe ones can be built. Big ones wait here with a recommendation. The app must stay simple.
 - Duet, the open numbers of the research list (all others are done or in the table above): **6** one look everywhere = Social. **7** (DONE: measured by Project on 2026-12-27 in 5.112.0 on 18 kinds of pages. The first answer stays put on 15; it moves 8 px in 'Mixed grammar', and in opinions the page scrolls 52 px, there most likely so that the bar does not cover it; a reading question was not clear, because the test itself scrolled) nothing jumps when you answer: the choices move up 70 to 130 px when the answer bar comes, because `.guess{margin:auto 0}` is centred and `body.hasbar main` gets 230 px of padding. Raising the `min-height` of `body.focus.hasbar main` by the same amount keeps them still. This is in the styles, so Social does it. **10** one plain picture for things you can see = the pictures of Social. **11** a real computer layout and **14** a shorter Me page: after Social is live, by Duet.
