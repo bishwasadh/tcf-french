@@ -28,7 +28,7 @@ async function set(p, s, { wrong = -1 } = {}) {
       ok($$('[data-r]').length >= 4 && $$('.crow').every(b => b.querySelector('.pron span:not([lang])')?.textContent.trim() && b.querySelector('.pron [lang=ne]')?.textContent.trim()) && $('[data-pace]'), s.id + ' first the sentences, with sound line and meaning', $$('.crow').length);
       const T = $$('.crow b').map(x => flat(x.textContent)); ok(n ? s.q.slice(4).every(q => T.includes(q.ask)) : s.q.slice(0, 4).every(q => T.includes(q.s[0])) && T.length >= 6, s.id + ' the ones that come next', T); W.__p.length = 0; $('#nx').click();
     }
-    const q = s.q[n], name = `${s.id} ${n}`; ok(!!$('.wpic svg') === !!q.pic && !!$('.air') === !!q.ask, name + ' a picture or two people');
+    const q = s.q[n], name = `${s.id} ${n}`; ok(!!$('.wpic :is(svg,img.art)') === !!q.pic && !!$('.air') === !!q.ask, name + ' a picture or two people');
     ok($$('.choices .choice[data-c]').length === 4 && $$('[data-c] .abc').map(x => x.textContent).join('') === 'ABCD' && quietPage(p, q), name + ' nothing is written', p.text().slice(0, 200)); ok($('[data-pace]') && $$('[data-h]').length === 4, name + ' slider, and each one alone');
     await p.until(() => heard(p).length >= (q.ask ? 9 : 8) && !$('.arow.now'), 15000, name + ' the sound'); const at = listened(p, q, name); if (!at) return; const a = at.indexOf(0);
     if (n === 1) { W.__p.length = 0; $$('[data-h]')[2].click(); await p.wait(15); ok(heard(p).length === 1 && says(heard(p)[0], q.s[at[2]]), name + ' one alone', heard(p)); }

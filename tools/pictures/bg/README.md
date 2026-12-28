@@ -1,0 +1,1 @@
+cafe-montreal.jpg: Kitsuné Café, Montréal, by Luke Chesser, Unsplash 2013, CC0. All other photos: ../photos.csv (Flickr, CC BY 2.0, found with Open Images); the page for the app is data/credits-photos.html, written by ../words.py.

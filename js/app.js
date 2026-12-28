@@ -57,6 +57,7 @@ import { screenHome, screenUnit, countWords, stopsOn, cityHtml, lights, DAY, fin
 import { ding } from './ding.js';
 import { turnPage, streakUp, swapLook, rise } from './motion.js';
 import { canBuzz, setBuzz } from './touch.js';
+import { savePictures, stillOf } from './photos.js';
 import { picture, deckPicture, stopPicture, wordCard, wordArt, topicThumb, object, TINT } from './art.js';
 import { byKind, kindHtml, kindSentences, checksOf, fitOf } from './topickinds.js';
 import { initCopies, offerCopy, copiesBox } from './copies.js';
@@ -67,7 +68,7 @@ import { airHtml, airLine, airOn } from './onair.js';
 import { paperHtml } from './papers.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, TIPS, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.119.0';
+const VERSION = '5.121.0';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -204,7 +205,7 @@ function screenToday() {
 // The very first time on a device: a picture, three lines, one word to hear, one button. Then the path.
 function screenHello() {
   const met = () => { try { localStorage.setItem('tcf-french-hello', '1'); } catch { } };
-  render('Bonjour !', `<div class="hellopic">${stopPicture({ kind: 'lesson', id: 'n01' }, { foot: true })}</div><section class="lead hello"><h2>French from zero, one small step at a time</h2><p>You need nothing to start. A lesson takes about 8 minutes.</p>
+  render('Bonjour !', `<div class="hellopic">${stillOf('s16', stopPicture({ kind: 'lesson', id: 'n01' }, { foot: true }))}</div><section class="lead hello"><h2>French from zero, one small step at a time</h2><p>You need nothing to start. A lesson takes about 8 minutes.</p>
       <ol class="steps"><li><b>Listen</b><span>Clear Canadian voices, as slow as you like</span></li><li><b>Understand</b><span>What it means, in English and with Nepali sounds</span></li><li><b>Say it</b><span>Only when you want to. Nobody is marking you</span></li></ol></section>
     <button class="wide btn2" id="hiHear">🔊 Hear your first word: <b lang="fr">bonjour</b></button>${speedHtml({ voice: false, replay: '#hiHear' })}
     <a class="btn primary wide startbtn" id="hiGo" href="#/zero/${zeroLessons()[0].id}">Start lesson 1</a>
@@ -956,6 +957,7 @@ async function boot() {
   route();
   initSync();
   fetch('data/credits.html').then(r => r.text()).then(t => { C.credits = t; if (location.hash === '#/credits') screenCredits(); }).catch(() => { });      // nobody waits for the licences
+  setTimeout(savePictures, 90000);      // the pictures for later, without internet
   // A new version starts by itself, but not while someone is in a test or a lesson, writes, records or reads a result: then at the next page.
   if ('serviceWorker' in navigator) { const had = !!navigator.serviceWorker.controller; navigator.serviceWorker.register('sw.js').catch(() => {}); navigator.serviceWorker.addEventListener('controllerchange', () => { if (!had) return; const go = () => { if (!state.activeMock && !document.body.classList.contains('focus') && !document.querySelector('#view .fb, #view .fb-wait, #view .fb-bar:not([hidden]), #view [data-chk], #view .reclive, #view .live, #view textarea:focus')) location.reload(); }; addEventListener('hashchange', () => setTimeout(go, 700)); go(); }); }
 }
