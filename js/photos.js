@@ -12,7 +12,7 @@ export const thumbOf = (id, drawn) => (place(id) ? photo(at(place(id).thumb), dr
 // Real photos of things (data/v2/photos.json, made by tools/pictures/words.py), by the name of the drawn thing in art.js.
 export const hasPhoto = n => !!(photos?.of[n] || live?.faces?.[n]);
 export const photoSrc = (n, small) => (photos?.of[n] ? photos.dir + photos.of[n][small ? 1 : 0] : at(live.faces[n][small ? 1 : 0]));      // things, or people with a job or a feeling (live.faces)
-export const photoOf = (n, drawn, small, cls = '') => (hasPhoto(n) ? photo(photoSrc(n, small), drawn, `thing ${small ? 'mini ' : ''}${cls}`) : drawn);
+export const photoOf = (n, drawn, small, cls = '') => (hasPhoto(n) ? photo(photoSrc(n, small), drawn, `${photos?.of[n] ? 'thing ' : ''}${small ? 'mini ' : ''}${cls}`) : drawn);
 // The rooms behind a person who asks something, out of focus like everything behind people here.
 const ROOMS = ['s03', 's06', 's10', 's13', 's15', 'r03', 'r07', 'r01', 's01', 'r19'];
 export const roomOf = (k, drawn) => { const L = ROOMS.filter(hasLive); return live?.solo && L.length ? photo(at(place(L[k % L.length]).bg), drawn) : drawn; };

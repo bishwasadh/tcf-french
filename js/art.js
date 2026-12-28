@@ -171,9 +171,10 @@ export const tintOf = s => TINTS[hash(s) % TINTS.length];
 // One picture. spec = [backdrop, [object, x, y, size, options] ...]. foot: the picture ends in a bank of snow in the colour of the page.
 // Shown as a photo when there is one: of the first thing in it, or, when it is about people, of two real-looking people in such a place (js/people.js).
 export function picture(spec, o = {}) {
-  const [bg, ...I] = spec, name = Array.isArray(bg) ? bg[0] : bg, thing = I.find(x => hasPhoto(x[0])), d = drawing(spec, o); if (!I.length || I.some(x => x[4])) return d;
-  if (thing) return photoOf(thing[0], d, false, o.cls);
-  const L = I.some(x => TALL.test(x[0]) || x[0] === 'talk') && I.length > 1 ? (WHERE[name] || []).filter(hasLive) : []; return L.length ? stillOf(L[hash(I.map(x => x[0]).join('')) % L.length], d) : d;
+  const [bg, ...I] = spec, name = Array.isArray(bg) ? bg[0] : bg, d = drawing(spec, o); if (!I.length || I.some(x => x[4])) return d;
+  const who = I.filter(x => TALL.test(x[0]) || x[0] === 'talk'), thing = I.find(x => !who.includes(x) && hasPhoto(x[0])), L = who.length && I.length > 1 ? (WHERE[name] || []).filter(hasLive) : [];
+  if (L.length && (who.length > 1 || !thing)) return stillOf(L[hash(I.map(x => x[0]).join('')) % L.length], d);
+  const one = thing || who.find(x => hasPhoto(x[0])); return one ? photoOf(one[0], d, false, o.cls) : d;
 }
 const WHERE = { cafe: ['s06', 'r08', 'r27'], street: ['s02', 's08', 'r25'], park: ['r25', 'r23'], room: ['s10', 'r01', 'r14'], desk: ['s03', 's01'], hills: ['s16', 'r05'], metro: ['s09'], flat: ['s02', 'r05'] };
 function drawing([bg, ...items], { foot = false, cls = '' } = {}) {

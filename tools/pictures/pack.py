@@ -68,6 +68,18 @@ for n in [k for k,v in CAST.items() if v['side']=='front']:      # people alone:
     else:L['solo'][n],im,q=person(n)
     full=photo(BEHIND.get(k,BEHIND['']),n)[0].convert('RGBA');full.alpha_composite(im);r=int(q['u']*2.4);cx,cy=int(q['pivot'][0]),int(q['lip'][1]-q['u']*.55);r=min(r,cx,W-cx);t=max(0,cy-r)
     L['faces'][k]=[save(full.resize((640,480),3),n+'-w',78,True),save(full.crop((cx-r,t,cx+r,t+2*r)).resize((168,168),3),n+'-wt',78,True)]
+def pair(name,a,b,ph='cafe-montreal.jpg'):      # two people of the lessons beside each other: "nous", "ils", "elles"
+    if not all(os.path.exists(f'{PEOPLE}/{n}/info.json') for n in(a,b)):return
+    o=photo(ph,name)[0].convert('RGBA')
+    for n,x in((b,.62),(a,.02)):im=grade(Image.open(f'{PEOPLE}/{n}/all.png'));c=im.crop((int(W*.2),0,int(W*.8),H));o.alpha_composite(c.resize((int(c.width*.94),int(H*.94)),3),(int(W*(x-.02 if x>.5 else x))-(int(W*.18) if x>.5 else 0),H-int(H*.94)))
+    L['faces'][name]=[save(o.resize((640,480),3),name+'-w',78,True),save(o.crop((120,0,840,720)).resize((168,168),3),name+'-wt',78,True)]
+pair('men','p1','p6');pair('women','p4','p8');pair('two','p1','p4','be4295c12eca8f8d')
+if 's16' in L['places']:f=Image.open(DIR+L['places']['s16']['still']);L['faces']['talk']=[L['places']['s16']['still'],save(f.crop((120,0,840,720)).resize((168,168),3),'talk-wt',78,True)]
+if 'p2' in L['solo']:      # a mouth that speaks: "A"
+    q=L['solo']['p2'];o=photo('cafe-montreal.jpg','lips')[0].convert('RGBA');o.alpha_composite(grade(Image.open(f'{PEOPLE}/p2/all.png')));x0,y0,w,h=q['mouth'][1:];o.alpha_composite(grade(Image.open(f'{PEOPLE}/p2/A.png')).resize((w,h)),(x0,y0))
+    x,y=q['lip'];k=q['u']*1.15;f=o.crop((int(x-k),int(y-k*.75),int(x+k),int(y+k*.75)));L['faces']['lips']=[save(f.resize((640,480),3),'lips-w',80,True),save(o.crop((int(x-k*.75),int(y-k*.75),int(x+k*.75),int(y+k*.75))).resize((168,168),3),'lips-wt',80,True)]
+for a,b in(('ask','think'),('wave','hello')):      # the same face for a second thing
+    if b in L['faces']:L['faces'][a]=L['faces'][b]
 for f in glob.glob(DIR+'*.webp'):
     if os.path.basename(f) not in used:os.remove(f)
 json.dump(L,open(LIST,'w'),ensure_ascii=False,separators=(',',':'));json.dump(photos,open(PHOTOS+'/used.json','w'))
