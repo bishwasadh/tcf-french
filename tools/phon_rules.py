@@ -75,7 +75,7 @@ def sounds(w, lemma=''):
     if m and not m[1].endswith('-ce'): a = part(m[1], lemma); return (a if re.search('e(?:nt)?$', m[1]) else a.rstrip('t')) + 't' + part(m[2], '')
     return ''.join('lə' if x == 'le' else part(x, lemma if '-' not in w else '') for x in re.split(r"[-']", w) if x)
 KNOWN = {}
-ODD = dict(x.split(' ') for x in 'remettent ʁəmɛt;soignent swaɲ;veulent-ils vœltil;montrent-ils mɔ̃tʁətil;ment mɑ̃;mentions mɑ̃tjɔ̃;orienté ɔʁjɑ̃te;quelques-uns kɛlkəzœ̃;inexacts inɛɡza;gang ɡaŋ;yogourt joɡuʁ;prêts-à-cuisiner pʁɛtakyizine'.split(';'))      # words that no rule gets right
+ODD = dict(x.split(' ') for x in 'remettent ʁəmɛt;soignent swaɲ;veulent-ils vœltil;montrent-ils mɔ̃tʁətil;ment mɑ̃;mentions mɑ̃tjɔ̃;orienté ɔʁjɑ̃te;quelques-uns kɛlkəzœ̃;inexacts inɛɡza;gang ɡaŋ;chum tʃɔm;yogourt joɡuʁ;prêts-à-cuisiner pʁɛtakyizine'.split(';'))      # words that no rule gets right
 ODD.update({k: phon.RIGHT[k] for k in "pizza dipesh gilles gurung kayak leïla remerciements rai rajesh sunil l'est cantons-de-l'est emmène eut faisons-nous foot haddad hindi oublierai n'oublierai vérifiera porc vingt-huit benjamin tournevis miam album agenda anaïs caoutchouc clown clowns cool couscous alcool emmènerai gym garderais paiera pizzas pouding ressemblait s'asseoir sculpture sculptures stricts félix vietnam zoo zoos eh deuxièmement soixantaine cerf-volant cerfs-volants faisiez".split()})
 def same(w, lemma):
     "Other forms of the word that sound the same (parle, parles, parlent): the engine may have read one of them."

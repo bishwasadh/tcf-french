@@ -2,6 +2,10 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.137.0 (2026-12-28): Québec words in the Feed
+- "Heard in Canada" in the Feed shows the 64 new Québec words too, each one as soon as it has our own voice (by itself, nothing to change when the clips arrive).
+- Seven Québec words had no line in English letters that says how they sound (barrer, frette, chum, un bec, dispendieux, achaler, jasette); "chum" was also written with the wrong first sound in Nepali letters. All cards have both lines now.
+
 ## v5.136.0 (2026-12-28): the last drawings are gone
 - **A real snowy owl** opens its wings when all four levels are reached (`js/owl.js`), instead of the drawn one.
 - **Real-looking pictures for the last words**: leg, dirty, smoke (photos), bald, thief, throat (people, `hair.bald` and `hair.mask` in `tools/pictures/hair.py`), "un abri d'auto" and "le pâté chinois" (`signs.py`).

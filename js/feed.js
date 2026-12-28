@@ -3,7 +3,7 @@
 import { ding } from './ding.js';
 import { state, save, today, dayRec, bump } from './store.js';
 import { C } from './content.js';
-import { speak, speakSound, stop } from './speech.js';
+import { speak, speakSound, stop, clipUrl } from './speech.js';
 import { $, esc, render, onLeave, shuffle, pick, toast } from './ui.js';
 import { sayText, recording, playRecording, myWordList } from './tap.js';
 import { pronHtml, neHtml, speedHtml } from './say.js';
@@ -24,7 +24,8 @@ export function feedPool() {
   myWordList().forEach(m => P.push({ k: 'w:' + m.fr, t: 'word', it: { fr: m.fr, en: state.myWords[m.id].en ? m.en : '', ne: m.ne, ...(m.g ? { g: m.g } : {}) }, w: 3 }));
   taughtBlocks().forEach(b => b.f.forEach(f => b.p.forEach(p => P.push({ k: 'b:' + put(f[0], p[0]), t: 'build', id: b.id, f, p, w: 1 }))));
   taughtScenes().forEach(s => s.lines.forEach((l, i) => P.push({ k: 's:' + l.fr, t: 'line', id: s.id, it: l, title: s.title, w: 1 })));
-  if (lessonDone('z09')) (C.v2.quebec?.words || []).forEach(x => P.push({ k: 'c:' + x.fr, t: 'qc', it: x, w: 1.6 }));
+  // Words of Québec: the small list, and the two word lists co36 and co37 as soon as they have their own voice.
+  if (lessonDone('z09')) [...C.v2.quebec?.words || [], ...(C.v2['core-words']?.words || []).filter(w => /^co3[67]$/.test(w.pack) && clipUrl(w.fr))].forEach(x => P.push({ k: 'c:' + x.fr, t: 'qc', it: x, w: 1.6 }));
   return { P, nx };
 }
 export function screenFeed() {
