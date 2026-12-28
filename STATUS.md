@@ -2,6 +2,11 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.999.0 (2026-12-28): Voices for the Québec words, longer "ou" and "oi"
+- **The 64 new Québec words** (packs `co36`, `co37`) are said by our own voices, all but 7 words and 6 example sentences, which are being made again. So are about 140 more words and sentences that had failed before (computer voices, checked by computer, nobody has listened).
+- **Two single sounds last longer on the charts:** the man's "ou" (1.8 seconds, he had none) and the woman's "oi" (1.1 seconds, it was 0.7).
+- For the next rounds: a second pack can give the same take a new file name. Keep the old name for lines that were live already, or everybody loads them again.
+
 ## v5.142.0 (2026-12-28): Own voices for the speaking exam
 - **About 950 more texts are said by our own voices** (computer voices, checked by computer, nobody has listened): the phrases for the three speaking tasks, the answers in "Talk about yourself", the exam's own words, and more lines that had failed before. 11 clips that sounded doubtful were left out.
 - **"Listen without looking" has a seventh group: "Phrases for the speaking exam".** A lesson goes on with the phone locked where every line of it has a clip.

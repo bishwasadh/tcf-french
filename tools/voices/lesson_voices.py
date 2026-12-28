@@ -10,7 +10,7 @@ was = {(v, t): n for v in 'wm' for t, n in V[v]['files'].items() if n.startswith
 for v, t in was: del V[v]['files'][t]
 plain = lambda t: re.sub(r'\s+', ' ', re.sub(r'\s*[.!…]+\s*$', '', t.lower().replace('’', "'")).replace('…', '')).strip()      # as in js/speech.js: "Bonjour !" uses the clip of "bonjour", not a second one
 have = {v: {plain(t) for t in V[v]['files'] if t[0] != '~'} for v in 'wm'}
-new = [(v, t, X['clips'][key(v, t)]) for x in items() if re.fullmatch(r'(m\d\d|rd|sq|xw|th|la|tq|ab|cw|ce|op|lw|ch|tm|js|ao|vb|vl|xe|gn|lk|rp|qb|wb)-[wm]', x['id']) for v, t in ((s.lower(), t) for s, t in x['lines']) if t not in V[v]['files'] and plain(t) not in have[v] and key(v, t) in X['clips']]
+new = [(v, t, X['clips'][key(v, t)]) for x in items() if re.fullmatch(r'(m\d\d|rd|sq|xw|th|la|tq|ab|cw|ce|op|lw|ch|tm|js|ao|vb|vl|xe|gn|lk|rp|qb|wb|gr)-[wm]', x['id']) for v, t in ((s.lower(), t) for s, t in x['lines']) if t not in V[v]['files'] and plain(t) not in have[v] and key(v, t) in X['clips']]
 S = [n for n in new if len(n[1]) <= 13]; good = [n for n in new if len(n[1]) > 13]; bad = []
 if S:
     import check
