@@ -334,7 +334,69 @@ for (const [w, n, f, t] of [['blanc / blanche', 'white', '#fff', 'teal'], ['noir
 'lundi mardi mercredi jeudi vendredi samedi dimanche'.split(' ').forEach((d, i) => { M[d] = ['cal', TINTS[i % 5], { t: d.slice(0, 3).toUpperCase() }]; }); 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split(' ').forEach((m, i) => { M[m] = ['cal', ['blue', 'blue', 'leaf', 'leaf', 'pink', 'sun', 'sun', 'sun', 'red', 'red', 'sand', 'blue'][i], { t: MON[i] }]; }); add(['cal', 'pink', { t: '1 MAI' }], 'le premier mai|je suis né en mai'); add(['cal', 'teal'], 'quand ?|quel jour ?|un rendez-vous|aujourd\'hui');
 for (const [w, h, m] of [['quelle heure est-il ?', 10, 10], ['il est une heure', 1, 0], ['il est huit heures', 8, 0], ['huit heures et demie', 8, 30], ['neuf heures et quart', 9, 15], ['midi', 12, 0], ['quinze heures', 15, 0], ['dix-neuf heures trente', 19, 30]]) M[w] = ['clock', h > 12 ? 'navy' : 'sun', { h, m }];
 M.quatre = ['num', 'sun', { n: '4' }];
-for (const line of (TALK_WORDS + '\n' + MORE_WORDS + '\n' + CARD_WORDS).split('\n')) { const [k, ...W] = line.split('|'), [o, t] = k.split(' '), [n, x] = o.split(':'); W.forEach(w => { M[w] ||= x ? [n, t, { n: x }] : [n, t]; }); }
+// The words of Québec (co36 and co37 in core-words.json).
+const QC_WORDS = `carport blue|un abri d'auto
+sneaker teal|une espadrille
+handbag pink|une sacoche
+snowfall blue|une bordée
+snowblower red|une souffleuse
+scraper blue|un grattoir
+thaw blue|le dégel
+pothole sand|un nid-de-poule
+shack sand|une cabane à sucre
+syrup sun|la tire
+bean sand|une fève
+potato leaf|une patate
+blueberry blue|un bleuet
+cranberry red|une canneberge
+soda red|une boisson gazeuse
+chips sun|une croustille
+donut pink|un beigne
+gum teal|une gomme|gomme
+peanut sand|une arachide
+watermelon leaf|un melon d'eau
+bsugar sand|la cassonade
+meatpie sun|une tourtière
+flyer blue|une circulaire
+furnace red|une fournaise
+radiator teal|une chaufferette
+vacuum red|une balayeuse
+mop teal|une vadrouille
+washcloth pink|une débarbouillette
+pacifier pink|une suce
+diaper blue|une couche
+dishtowel sand|un linge à vaisselle
+weekend sun|une fin de semaine
+desk blue|une job
+two teal|un coloc
+building blue|un condo
+laptop teal|clavarder
+mail red|un pourriel
+news sand|une infolettre
+school leaf|une session
+idcard blue|la carte soleil
+pills teal|une prescription
+bus blue|débarquer
+clock sun|présentement
+bored sand|tanné
+bored blue|plate
+thumbup sun|écœurant
+laugh sun|niaiser
+talk teal|placoter
+angry red|la chicane
+group leaf|une gang
+rink blue|un aréna
+snowmobile sun|une motoneige
+bags pink|un centre d'achats
+wave teal|à la prochaine
+mosquito sand|un maringouin
+goose blue|une outarde
+deer leaf|un chevreuil
+skunk leaf|une moufette
+hello sun|avoir hâte
+thumbup leaf|faire du pouce
+coins sun|une piastre`;
+for (const line of (QC_WORDS + '\n' + TALK_WORDS + '\n' + MORE_WORDS + '\n' + CARD_WORDS).split('\n')) { const [k, ...W] = line.split('|'), [o, t] = k.split(' '), [n, x] = o.split(':'); W.forEach(w => { M[w] ||= x ? [n, t, { n: x }] : [n, t]; }); }
 // Nouns alone, for the dictionary and "le or la?": 'object tint|noun|noun'. Only things that a picture shows without doubt.
 const NOUN = {}; for (const line of `desk sun|emploi
 money sand|salaire|paie|caution

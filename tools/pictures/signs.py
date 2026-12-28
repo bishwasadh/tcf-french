@@ -320,6 +320,67 @@ def x_tower():      # the Eiffel Tower, built of rods
         for (a,b),(c,d) in zip(A,A[1:]):
             e=.40*s;rod(m,(a,e,Z+.06+b),(c,e,Z+.06+d),.011);rod(m,(e,a,Z+.06+b),(e,c,Z+.06+d),.011);rod(m,(a*1.12,e,Z+.06+b*1.12),(c*1.12,e,Z+.06+d*1.12),.008);rod(m,(a,e,Z+.06+b),(c*1.12,e,Z+.06+d*1.12),.005)
     rod(m,(0,0,Z+.90*H),(0,0,Z+1.0*H),.012);box(m,0,0,Z+.94*H,.045,.045,.05,.004);end(S,'x_tower',[])
+def x_gum():      # sticks of chewing gum, one of them open
+    S=start(.2,cz=0,tilt=34);table(-.5,(.62,.52,.42));g=mat('gum',(.80,.52,.58),.6,0,9,.04,.1);f=mat('foil',(.75,.77,.80),.28,1,14,.1,.5);p=mat('paper',(.02,.30,.34),.5,0,6,.05,coat=.2);w=mat('white',(.88,.90,.88),.5)
+    for i,(x,y,t) in enumerate(((-.10,.42,6),(-.16,.14,-5))):box(p,x,y,-.47,1.30,.22,.035,.006,(0,0,t));o=box(f,x+.60*math.cos(math.radians(t)),y+.60*math.sin(math.radians(t)),-.469,.14,.215,.037,.004,(0,0,t));o=box(w,x-.1,y,-.4515,.60,.05,.002,.0,(0,0,t))
+    t=16;c,s_=math.cos(math.radians(t)),math.sin(math.radians(t));box(f,.02,-.34,-.492,1.36,.36,.006,.002,(0,0,t));box(g,.04,-.33,-.472,1.22,.19,.03,.006,(0,0,t))
+    for i in range(16):u=-.57+i*.076;box(g,.04+u*c,-.33+u*s_,-.456,.012,.185,.008,.003,(0,0,t+18))
+    end(S,'x_gum',[])
+def x_mop():
+    S=start(.2,cz=.12,tilt=8);table(-.95,(.62,.52,.42));wd=mat('stick',(.62,.40,.20),.45,0,3,.3,.2,(9,9,1),coat=.3);st=mat('yarn',(.82,.80,.74),.9,0,30,.12,.6);r2=mat('clip',(.02,.22,.45),.35,coat=.4);T=math.radians(-20);o0=Vector((-.40,0,-.90));U=Vector((-math.sin(T),0,math.cos(T)));A=Vector((math.cos(T),0,math.sin(T)));Y=Vector((0,1,0));R=random.Random(2);at=lambda a,b,h:o0+A*a+Y*b+U*h
+    rod(wd,at(0,0,.55),at(0,0,2.5),.036);rod(r2,at(-.17,0,.60),at(.17,0,.60),.05);rod(r2,at(0,0,.58),at(0,0,.78),.055)
+    for i in range(230):      # every string: from the clip down to the floor and a little along it
+        a=R.uniform(-1,1);b=R.choice((-1,1))*R.uniform(.2,1);e=Vector((-.40+a*.50+R.uniform(-.05,.05)+.10,b*.34-.02,-.93+R.uniform(0,.03)));p0=at(a*.16,b*.03,.60);p1=at(a*.25,b*.13,.40);p2=Vector((e.x*.85+p1.x*.15,e.y*.85,-.80));P=[p0,p1,p2,e]
+        q=[((1-t)**3)*P[0]+3*t*(1-t)**2*P[1]+3*t*t*(1-t)*P[2]+t**3*P[3] for t in [j/7 for j in range(8)]]
+        for x,y in zip(q,q[1:]):rod(st,x,y,.017)
+    end(S,'x_mop',[])
+def x_pacifier():
+    S=start(.2,cz=0,tilt=24);S.cycles.max_bounces=12;S.cycles.transmission_bounces=8;table(-.5,(.62,.52,.42));b=mat('blue',(.03,.32,.55),.25,coat=.6);w=mat('white',(.90,.90,.88),.3,coat=.4);n=mat('nipple',(.82,.52,.22),.15,coat=.7);n.node_tree.nodes['Principled BSDF'].inputs['Transmission Weight'].default_value=.55
+    import mathutils;M=mathutils.Matrix.Translation((0,0,-.12))@mathutils.Matrix.Rotation(math.radians(-58),4,'Z')@mathutils.Matrix.Rotation(math.radians(76),4,'Y')
+    o=lathe(b,[(0,.0),(.42,.02),(.47,.05),(.46,.09),(.40,.075),(0,.05)]);o.data.transform(mathutils.Matrix.Diagonal((.78,1.12,1,1)));o.matrix_world=M
+    o=lathe(n,[(.13,.06),(.11,.12),(.10,.22),(.13,.33),(.17,.43),(.165,.53),(.10,.61),(0,.63)]);o.matrix_world=M
+    o=lathe(w,[(0,-.09),(.15,-.085),(.17,-.05),(.17,.01)]);o.matrix_world=M;k=64;m=16;B=bmesh.new();V=[]
+    for i in range(k):
+        a=2*math.pi*i/k;V.append([B.verts.new(((.235+.035*math.cos(2*math.pi*j/m))*math.cos(a),(.235+.035*math.cos(2*math.pi*j/m))*math.sin(a),.035*math.sin(2*math.pi*j/m))) for j in range(m)])
+    for i in range(k):
+        for j in range(m):B.faces.new((V[i][j],V[(i+1)%k][j],V[(i+1)%k][(j+1)%m],V[i][(j+1)%m]))
+    bmesh.ops.recalc_face_normals(B,faces=B.faces);me=bpy.data.meshes.new('ring');B.to_mesh(me);o=add(me,'ring',w,smooth=True);o.matrix_world=M@mathutils.Matrix.Translation((.17,0,-.09))@mathutils.Matrix.Rotation(math.radians(-62),4,'Y')@mathutils.Matrix.Translation((.10,0,0));end(S,'x_pacifier',[])
+def x_bsugar():      # brown sugar in a white bowl
+    S=start(.2,cz=0,tilt=24);table(-.55,(.30,.17,.09));w=mat('bowl',(.88,.88,.86),.2,coat=.6);m=mat('sugar',(.40,.19,.06),.85,0,40,.25,.9);z=-.55;lathe(w,[(0,0),(.28,0),(.30,.03),(.50,.20),(.62,.44),(.635,.46),(.62,.46),(.48,.22),(.28,.06),(0,.05)],0,.1,z);lathe(m,[(.585,.38),(.45,.45),(.28,.55),(.12,.62),(0,.635)],0,.1,z);R=random.Random(5);ms=[mat(f'g{i}',c,.6) for i,c in enumerate(((.42,.20,.06),(.52,.28,.10),(.30,.13,.04)))]
+    for i in range(2600):
+        d=.58*math.sqrt(R.random());a=R.uniform(0,6.283);h=.635-.25*(d/.585)**1.35;s=R.uniform(.010,.024);box(ms[i%3],d*math.cos(a),.1+d*math.sin(a),z+h+s*.2,s,s,s,0,(R.uniform(0,90),R.uniform(0,90),R.uniform(0,90)))
+    for i in range(160):s=R.uniform(.010,.018);box(ms[i%3],.72+R.gauss(0,.10),-.42+R.gauss(0,.07),z+s*.5,s,s,s,0,(R.uniform(0,90),0,R.uniform(0,90)))
+    end(S,'x_bsugar',[])
+def x_scraper():      # for the ice on the windows of a car
+    S=start(.2,cz=0,tilt=30);table(-.5,(.55,.62,.68));r=mat('red',(.60,.03,.02),.3,coat=.5);b=mat('blade',(.62,.78,.86),.15,coat=.6);k=mat('foam',(.015,.015,.017),.85,0,30,.2,.4);t=math.radians(22);R=random.Random(3);w=mat('snow',(.86,.89,.92),.8)
+    at=lambda u,v=0,z=-.42:(u*math.cos(t)-v*math.sin(t),u*math.sin(t)+v*math.cos(t),z);rod(r,at(-.95),at(.45),.045);rod(k,at(-1.0),at(-.40),.075);o=flat(b,[(.0,-.10),(.50,-.24),(.54,-.24),(.54,.24),(.50,.24),(.0,.10)],*at(.38,0,-.44),1,.03);o.rotation_euler=(math.radians(-90),0,t);o.data.transform(__import__('mathutils').Matrix.Diagonal((1,1,-1,1)))
+    for i in range(700):s=R.uniform(.010,.035);p=at(.98+abs(R.gauss(0,.12)),R.gauss(0,.22),-.5+s*.4);ball(w,*p,s) if i<160 else box(w,*p,s,s,s,0,(R.uniform(0,90),R.uniform(0,90),0))
+    end(S,'x_scraper',[])
+def x_pothole():
+    S=start(.2,cz=0,tilt=34);a=mat('asphalt',(.10,.10,.105),.85,0,60,.6,.9);g=mat('gravel',(.16,.14,.12),.9,0,20,.5,.6);y=mat('line',(.80,.55,.08),.7,0,14,.3,.3);water=mat('water',(.03,.04,.05),.03,coat=1);R=random.Random(8);b=bmesh.new();n=120;m=26;V=[];ph=[R.uniform(0,6.28) for _ in range(5)]
+    edge=lambda t:.62*(1+.10*math.sin(3*t+ph[0])+.07*math.sin(5*t+ph[1])+.05*math.sin(9*t+ph[2])+.03*math.sin(17*t+ph[3]))
+    for j in range(m):
+        k=j/(m-1);row=[]
+        for i in range(n):
+            t=2*math.pi*i/n;e=edge(t)
+            if k<.5:d=e*k*2;z=-.17+.03*math.sin(d*17+t*3)+(.06*(k*2)**4)
+            else:d=e+(6-e)*((k-.5)*2)**2.4;z=0
+            if .5<=k<.56:z=-.0
+            row.append(b.verts.new((d*math.cos(t),d*math.sin(t)*.72,-.5+z+R.uniform(-.006,.006)*(k<.5))))
+        V.append(row)
+    for p,q in zip(V,V[1:]):
+        for i in range(n):b.faces.new((p[i],p[(i+1)%n],q[(i+1)%n],q[i]))
+    bmesh.ops.recalc_face_normals(b,faces=b.faces);me=bpy.data.meshes.new('road');b.to_mesh(me);add(me,'road',a,smooth=False);disc(water,0,0,0,.50);o=bpy.context.scene.collection.objects[-1];o.rotation_quaternion=(1,0,0,0);o.location=(.02,-.03,-.625);o.scale=(1,.66,.2)
+    for i in range(260):t=R.uniform(0,6.28);d=edge(t)*R.gauss(1.02,.13);s=R.uniform(.012,.05);z=-.5 if d>edge(t) else -.60;box(g if i%3 else a,d*math.cos(t),d*math.sin(t)*.72,z+s*.3,s,s*1.2,s*.8,s*.2,(R.uniform(0,90),R.uniform(0,90),R.uniform(0,90)))
+    box(y,0,1.45,-.497,9,.13,.004,.0);box(y,0,1.72,-.497,9,.13,.004,.0);end(S,'x_pothole',[])
+def x_vacuum():      # a vacuum cleaner with a hose
+    S=start(.2,cz=.02,tilt=12);table(-.80,(.52,.40,.30));r=mat('red',(.55,.02,.02),.2,coat=.8);k=mat('black',(.015,.015,.017),.4,coat=.2);st=mat('steel',(.70,.71,.73),.2,1);z=-.80;x=.42
+    o=lathe(r,[(0,-.62),(.20,-.60),(.31,-.48),(.35,-.25),(.35,.20),(.32,.42),(.20,.56),(0,.60)]);o.rotation_euler=(0,math.radians(90),math.radians(-14));o.location=(x,.1,z+.42);lathe(k,[(.352,-.10),(.360,-.09),(.360,-.02),(.352,-.01)]).matrix_world=o.matrix_world.copy();q=bpy.context.scene.collection.objects[-1];q.rotation_euler=o.rotation_euler;q.location=o.location
+    for dx,dy in((-.30,-.24),(.34,-.30),(-.22,.42)):w=disc(k,x+dx,.0+dy,z+.15,.15,.07)
+    rod(k,(x-.25,.12,z+.86),(x+.25,.0,z+.86),.03);rod(k,(x-.25,.12,z+.86),(x-.27,.12,z+.74),.03);rod(k,(x+.25,0,z+.86),(x+.27,0,z+.74),.03);P=[Vector(p) for p in((x-.60,.24,z+.45),(-.45,.30,z+.62),(-.62,.35,z+1.55),(-1.02,.20,z+1.62),(-.96,.0,z+1.22))]
+    C=lambda t:sum((Vector(p)*(math.comb(4,i)*t**i*(1-t)**(4-i)) for i,p in enumerate(P)),Vector());N=70
+    for i in range(N):rod(k,C(i/N),C((i+.62)/N),.052);rod(k,C(i/N),C((i+1)/N),.043)
+    rod(st,(-.96,.0,z+1.24),(-.62,-.45,z+.10),.036);box(k,-.60,-.52,z+.055,.62,.20,.09,.03,(0,0,-14));end(S,'x_vacuum',[])
 COLOURS={'red':(.58,.015,.012),'blue':(.012,.10,.50),'green':(.02,.30,.06),'yellow':(.88,.52,.01),'white':(.88,.88,.87),'black':(.008,.008,.009),'brown':(.16,.060,.022),'grey':(.24,.25,.26)}
 def tin(name,col):      # an open tin of paint, and a line of the same paint
     S=start(.15,cz=-.05,tilt=33);table(-.62,(.62,.52,.42) if name!='white' else (.28,.17,.10));st=mat('tin',(.62,.63,.65),.3,.95,5,.08);p=mat('paint',col,.12,0,1.5,.04,coat=.9);x,y,z=-.12,.05,-.62
@@ -335,5 +396,5 @@ def tin(name,col):      # an open tin of paint, and a line of the same paint
     for i in range(80):a=2*math.pi*i/80;q=1+.10*math.sin(3*a+1)+.06*math.sin(5*a);v.append(b.verts.new((.34*q*math.cos(a),.24*q*math.sin(a),0)))
     f=b.faces.new(v);r=bmesh.ops.extrude_face_region(b,geom=[f]);bmesh.ops.translate(b,vec=(0,0,.03),verts=[g for g in r['geom'] if isinstance(g,bmesh.types.BMVert)]);bmesh.ops.recalc_face_normals(b,faces=b.faces);me=bpy.data.meshes.new('drop');b.to_mesh(me);add(me,'drop',p,(.74,-.62,z),bevel=.024,seg=5);end(S,'x_c_'+name,[])
 for _k,_c in COLOURS.items():globals()['x_c_'+_k]=lambda k=_k,c=_c:tin(k,c)
-ALL='x_detour x_hush x_broom x_plaster x_star x_battery x_magnet x_chain x_folder x_eraser x_syrup x_drop x_soap x_radiator x_square x_idcard x_tower x_glass x_salt x_pepper x_scales x_arrowdown wsign wboard wcine wbus num cal tile1 tile2 tile3 pricetag door x_up x_left x_right x_yes x_no x_again x_warn x_card x_beside x_onb x_under x_inb x_behind x_front x_play x_swap x_vote'.split()+['x_c_'+k for k in COLOURS]
+ALL='x_gum x_mop x_pacifier x_bsugar x_scraper x_pothole x_vacuum x_detour x_hush x_broom x_plaster x_star x_battery x_magnet x_chain x_folder x_eraser x_syrup x_drop x_soap x_radiator x_square x_idcard x_tower x_glass x_salt x_pepper x_scales x_arrowdown wsign wboard wcine wbus num cal tile1 tile2 tile3 pricetag door x_up x_left x_right x_yes x_no x_again x_warn x_card x_beside x_onb x_under x_inb x_behind x_front x_play x_swap x_vote'.split()+['x_c_'+k for k in COLOURS]
 for n in NAMES or ALL:globals()[n]()
