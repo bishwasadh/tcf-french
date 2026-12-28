@@ -47,6 +47,14 @@ def items():
     VB = J('verbs.json'); G = [g['id'] for g in VB['groups'][:3]]
     for n, x in enumerate(x for x in VB['verbs'] if x['g'] in G): S['vb'][two(n)[0]] += [("j'" if w == 'je' and re.match('[aeiouyhàâéèêëîïôûœ]', f) else w + ' ') + f for w, f in zip(('je', 'tu', 'il', 'nous', 'vous', 'ils'), x['pres'])]
     for n, x in enumerate(J('verb-lines.json')['lines'].values()): S['vl'][two(n)[1]] += [''.join(l[:3]) for l in x]
+    # The last practice pages: examples of the exam words, "un or une", linking words, "Repeat after me", the speaking questions and the simple writing examples ("Write it back")
+    S |= {i: {'W': [], 'M': []} for i in ('xe', 'gn', 'lk', 'rp', 'qb', 'wb')}; S['tm']['M'].append("J'ai 30 ans."); q = lambda t: t.replace('’', "'")
+    for n, x in enumerate(J('exam-words.json')['words']): S['xe'][two(n)[0]].append(x['ex'])
+    for n, x in enumerate(J('gender.json')['nouns']): S['gn'][two(n)[1]].append(q(x['noun']))
+    for n, x in enumerate(J('linking.json')['words']): S['lk'][two(n)[0]] += [q(x['fr']), q(x['ex'])]
+    for n, x in enumerate(J('repeat.json')['sentences']): S['rp'][two(n)[1]].append(q(x['fr']))
+    for n, x in enumerate(x for t in J('question-bank.json')['topics'] for x in t['task2'] + t['task3']): S['qb'][two(n)[0]].append(q(x))
+    for n, x in enumerate(J('writing-simple.json')['texts'].values()): S['wb'][two(n)[0]] += [t for p in x['fr'] for t in re.split(r'(?<=[.!?…])\s+(?=[A-ZÀÂÇÉÈÊÎÔÛ«])', q(p)) if re.search('[a-z]', t)]
     for i, T in S.items():
         for v in 'WM': yield {'id': f'{i}-{v.lower()}', 'lvl': 'A2', 'lines': [[v, clean(t)] for t in dict.fromkeys(T[v])]}
     # "Long recordings": A is a woman, B a man, N a radio voice (the one who does not speak otherwise; alone, woman and man take turns)
