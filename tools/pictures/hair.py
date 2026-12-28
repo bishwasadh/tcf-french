@@ -8,21 +8,21 @@ def blur(a,r):      # a soft average over r points, in both directions
     for ax in(0,1):
         k=np.ones(2*r+1)/(2*r+1);p=np.pad(a,[(r+1,r) if i==ax else (0,0) for i in range(a.ndim)],mode='edge');c=np.cumsum(p,axis=ax);a=(np.take(c,range(2*r+1,p.shape[ax]),axis=ax)-np.take(c,range(0,p.shape[ax]-2*r-1),axis=ax))/(2*r+1)
     return a
-def paint(im,fringe=.835,low=False):      # the painted head: colour, how much a point is hair (0 to 1), and which way the hair runs
+def paint(im,fringe=.835,low=False,blond=False):      # the painted head: colour, how much a point is hair (0 to 1), and which way the hair runs
     w,h=im.size;a=np.empty(w*h*4,np.float32);im.pixels.foreach_get(a);a=a.reshape(h,w,4)[:,:,:3];k=max(1,w//1024);a=a[::k,::k];n=a.shape[0]      # row 0 is the bottom, like v
     U,V=np.meshgrid((np.arange(n)+.5)/n,(np.arange(n)+.5)/n);at=lambda u0,u1,v0,v1:a[int(v0*n):int(v1*n),int(u0*n):int(u1*n)].reshape(-1,3)
     skin=np.median(np.vstack([at(.36,.44,.62,.68),at(.56,.64,.62,.68),at(.46,.54,.80,.86)]),0);tuft=np.vstack([at(.10,.22,.70,.84),at(.78,.90,.70,.84)]);hair=np.median(tuft[tuft.sum(1)>.02],0)
     s=blur(a,3);d=hair-skin;t=((s-skin)@d)/max(1e-6,d@d);is_=np.clip((t-.45)/.25,0,1)
-    is_[(U>.335)&(U<.665)&(V<fringe)&(V>.3)]=0;is_[(V<.50)&(not low or U<.36)]=0;is_[a.sum(2)<.006]=0      # no hair out of the eyebrows, nor below the neck, nor out of the empty corners
+    is_[(U>.335)&(U<.665)&(V<fringe)&(V>.3)]=0;is_[(V<.50)&(True if not low else (U<.36)&((low is True)|(U<low)|(V<.20)))]=0;is_[blond&(V<.615)&((V>.29)|(U<.60))]=0;is_[a.sum(2)<.006]=0      # no hair out of the eyebrows, nor below the neck, nor out of the empty corners
     g=a.mean(2);gy,gx=np.gradient(g);J=[blur(x,5) for x in(gx*gx,gy*gy,gx*gy)];th=.5*np.arctan2(2*J[2],J[0]-J[1])+math.pi/2      # along the painted lines
     c2,s2=blur(np.cos(2*th),6),blur(np.sin(2*th),6);return a,is_,.5*np.arctan2(s2,c2),float(np.linalg.norm(d))
-def grow(arm,me,length=.022,lift=.0035,count=60000,steps=7,clump=1500,thick=.00008,seed=1,shine=.5,back=0,fringe=.835,low=False,card=1):      # fringe: how low the painted hair comes over the forehead; low: some of the hair is painted in the lower half of the picture; card: how dark the loose locks are made
+def grow(arm,me,length=.022,lift=.0035,count=60000,steps=7,clump=1500,thick=.00008,seed=1,shine=.5,back=0,fringe=.835,low=False,card=1,blond=False):      # fringe: how low the painted hair comes over the forehead; low: some of the hair is painted in the lower half of the picture; card: how dark or light the loose locks are made; blond: hair nearly as light as the skin is still hair
     dg=bpy.context.evaluated_depsgraph_get();R=np.random.default_rng(seed);made=[]
     for o in me:
         S=[i for i,m in enumerate(o.data.materials) if m and 'head' in m.name]
         if not S:continue
-        im=next(n.image for n in o.data.materials[S[0]].node_tree.nodes if n.type=='TEX_IMAGE' and '_color' in n.image.filepath);col,is_,th,far=paint(im,fringe,low);n=col.shape[0]
-        if far<.10:return None      # no hair, or a scarf
+        im=next(n.image for n in o.data.materials[S[0]].node_tree.nodes if n.type=='TEX_IMAGE' and '_color' in n.image.filepath);col,is_,th,far=paint(im,fringe,low,blond);n=col.shape[0]
+        if far<.10 and not blond:return None      # no hair, or a scarf
         E=o.evaluated_get(dg);m=E.to_mesh();m.calc_loop_triangles();M=np.array(o.matrix_world);T=[t for t in m.loop_triangles if t.material_index in S];uv=m.uv_layers.active.data
         P=np.array([[tuple(m.vertices[i].co) for i in t.vertices] for t in T]);P=P@M[:3,:3].T+M[:3,3];Q=np.array([[tuple(uv[i].uv) for i in t.loops] for t in T]);E.to_mesh_clear()
         tree=BVHTree.FromPolygons([tuple(p) for p in P.reshape(-1,3)],[(3*i,3*i+1,3*i+2) for i in range(len(P))])
@@ -49,15 +49,15 @@ def grow(arm,me,length=.022,lift=.0035,count=60000,steps=7,clump=1500,thick=.000
         else:shade=1
         hc=bpy.data.hair_curves.new('hair');hc.add_curves([steps]*c);hc.attributes['position'].data.foreach_set('vector',pts.astype(np.float32).ravel())
         rad=hc.attributes.get('radius') or hc.attributes.new('radius','FLOAT','POINT');rad.data.foreach_set('value',np.tile(np.linspace(1,.25,steps)*thick,c).astype(np.float32))
-        tint=np.clip((col[y,x]*(R.uniform(.85,1.2,c)*shade)[:,None])**2.2,.0015,1);A=hc.attributes.new('tint','FLOAT_COLOR','CURVE');A.data.foreach_set('color',np.hstack([tint,np.ones((c,1))]).astype(np.float32).ravel())
+        tint=np.clip((col[y,x]*(R.uniform(.85,1.2,c)*shade*(1.1 if blond else 1))[:,None])**2.2,.0015,1);A=hc.attributes.new('tint','FLOAT_COLOR','CURVE');A.data.foreach_set('color',np.hstack([tint,np.ones((c,1))]).astype(np.float32).ravel())
         ob=bpy.data.objects.new('hair',hc);bpy.context.collection.objects.link(ob);mt=bpy.data.materials.new('hair');nt=mt.node_tree;nt.nodes.clear();h=nt.nodes.new('ShaderNodeBsdfPrincipled');h.inputs['Roughness'].default_value=shine;h.inputs['Specular IOR Level'].default_value=.18
         g=nt.nodes.new('ShaderNodeAttribute');g.attribute_name='tint';u=nt.nodes.new('ShaderNodeOutputMaterial');nt.links.new(g.outputs['Color'],h.inputs['Base Color']);nt.links.new(h.outputs[0],u.inputs[0]);hc.materials.append(mt);made.append(ob);print('hairs',c)
-        for i,m2 in enumerate(o.data.materials):      # the loose painted locks of Rocketbox: less shine
-            if m2 and 'opac' in m2.name:
-                b=next(n for n in m2.node_tree.nodes if n.type=='BSDF_PRINCIPLED')
-                for l in list(b.inputs['Roughness'].links):m2.node_tree.links.remove(l)
-                b.inputs['Roughness'].default_value=.62;b.inputs['Specular IOR Level'].default_value=.12
-                if card<1:N,L=m2.node_tree.nodes,m2.node_tree.links;x=N.new('ShaderNodeMix');x.data_type='RGBA';x.blend_type='MULTIPLY';x.inputs[0].default_value=1;x.inputs[7].default_value=(card,card,card,1);L.new(b.inputs['Base Color'].links[0].from_socket,x.inputs[6]);L.new(x.outputs[2],b.inputs['Base Color'])
+    for m2 in {m for o in me for m in o.data.materials}:      # the loose painted locks of Rocketbox, on the head or beside it: less shine
+        if m2 and 'opac' in m2.name:
+            b=next(n for n in m2.node_tree.nodes if n.type=='BSDF_PRINCIPLED')
+            for l in list(b.inputs['Roughness'].links):m2.node_tree.links.remove(l)
+            b.inputs['Roughness'].default_value=.62;b.inputs['Specular IOR Level'].default_value=.12
+            if card!=1:N,L=m2.node_tree.nodes,m2.node_tree.links;x=N.new('ShaderNodeMix');x.data_type='RGBA';x.blend_type='MULTIPLY';x.inputs[0].default_value=1;x.inputs[7].default_value=(card,card,card,1);L.new(b.inputs['Base Color'].links[0].from_socket,x.inputs[6]);L.new(x.outputs[2],b.inputs['Base Color'])
     return made
 def head_images(me,what):      # the picture files of the painted head: what = 'color', 'normal'
     return {n.image for o in me for m in o.data.materials if m and 'head' in m.name for n in m.node_tree.nodes if n.type=='TEX_IMAGE' and '_'+what in n.image.filepath}

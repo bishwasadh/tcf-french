@@ -2,6 +2,10 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.155.0 (2026-12-28): real hair for the last three women, clear glasses for the teacher
+- **The teacher (Madame Tremblay) has clear glasses**: they looked like sunglasses, because they had been given the paint of the jacket (`tools/pictures/hum.py`).
+- **Lise has single hairs**: her blonde is so close to her skin colour that the maker took her for bald. Léa and the teacher have them in the lower curls too. Seven pictures drawn again; settings per person: `HAIR` in `tools/pictures/cast.py`.
+
 ## v5.154.0 (2026-12-28): living eyes, and true photos for 20 more things
 - **All 83 people were drawn again.** Their eyes were pale and glassy, with a window painted into them; now they have a dark pupil, an iris with a dark edge, and are wet, with the light of the room in them. The skin has fine pores and is not all one colour. Made by `eyes` in `tools/pictures/hair.py`. A grey, plastic-looking band in the hair of three women (seven pictures) is gone: single hairs grow in a low fringe too.
 - **True photos instead of computer-made things**: vacuum cleaner, radiator, soap, Eiffel tower, plaster, chain, pothole, glass of water, folder.

@@ -7,10 +7,10 @@ def load(a,name):
     new=[o for o in bpy.data.objects if o not in old]
     T=glob.glob(f'{R}{a}/Textures/*.tga')
     for m in [m for m in bpy.data.materials if m not in oldm]:
-        k='head' if 'head' in m.name else 'opacity' if 'opac' in m.name else 'body'
+        k='head' if 'head' in m.name else 'glasses' if 'glass' in m.name else 'opacity' if 'opac' in m.name else 'body'
         N=m.node_tree.nodes;L=m.node_tree.links;N.clear()
         o=N.new('ShaderNodeOutputMaterial');b=N.new('ShaderNodeBsdfPrincipled');L.new(b.outputs[0],o.inputs[0])
-        f=lambda s:next((t for t in T if f'_{k}_{s}.tga' in t or f'_{k}_{s}_a.tga' in t),None)
+        f=lambda s:next((t for t in T if ('_glasses_' in t)==(k=='glasses') and any(x in t for x in (f'_{k}_{s}.tga',f'_{k}_{s}_a.tga',f'_{k}_opacity_{s}.tga'))),None)
         def img(s,raw):
             p=f(s)
             if not p:return None
@@ -19,7 +19,7 @@ def load(a,name):
             return i
         col=img('color',0);nor=img('normal',1);spe=img('specular',1)
         L.new(col.outputs[0],b.inputs['Base Color']) if col else print('no colour',m.name,k)
-        if k=='opacity' and col:L.new(col.outputs[1],b.inputs['Alpha']);b.inputs['Roughness'].default_value=.55
+        if k in('opacity','glasses') and col:L.new(col.outputs[1],b.inputs['Alpha']);b.inputs['Roughness'].default_value=.55
         if nor:
             q=N.new('ShaderNodeNormalMap');q.inputs['Strength'].default_value=1;L.new(nor.outputs[0],q.inputs['Color']);L.new(q.outputs[0],b.inputs['Normal'])
         if spe:
