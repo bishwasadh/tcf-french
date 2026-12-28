@@ -2,10 +2,14 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.137.0 (2026-12-28): whole pictures, and nine better ones
+## v5.138.0 (2026-12-28): whole pictures, and nine better ones
 - **Repaired**: on the role-plays, "Build it" and "Tricky letters" the top 12 points of the picture were hidden behind the title line, so hair was cut off (`main>.wpic:first-child` in `look.css`). In a flat scene the heads stay whole too (`target` in `js/people.js`).
 - Two people beside a recording are not cut off at the shoulders any more, and the rooms behind the speakers show the room instead of the ceiling (`img.art.room`).
 - **Nine better pictures** after a look at all 407: butter, keys, a snow shovel and a French newspaper (`signs.py`), and photos for swimming, tablet, Canada goose, bill and money.
+
+## v5.137.0 (2026-12-28): Québec words in the Feed
+- "Heard in Canada" in the Feed shows the 64 new Québec words too, each one as soon as it has our own voice (by itself, nothing to change when the clips arrive).
+- Seven Québec words had no line in English letters that says how they sound (barrer, frette, chum, un bec, dispendieux, achaler, jasette); "chum" was also written with the wrong first sound in Nepali letters. All cards have both lines now.
 
 ## v5.136.0 (2026-12-28): the last drawings are gone
 - **A real snowy owl** opens its wings when all four levels are reached (`js/owl.js`), instead of the drawn one.
