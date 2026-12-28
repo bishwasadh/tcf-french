@@ -208,7 +208,10 @@ if d:
 d = load('linking.json')
 if d:
     W = d['words']; count('linking words', W, 20)
-    for w in W: need(w, ['fr', 'en', 'use', 'ex', 'exEn'], f'linking {w.get("fr")}')
+    for w in W:
+        need(w, ['fr', 'en', 'use', 'ex', 'exEn'], f'linking {w.get("fr")}')
+        for x in w.get('more', []):      # more sentences for the drill: [French, English], the word is in it once
+            if len(x) != 2 or not all(x) or len(re.findall(rf"(?<!\w){re.escape(w['fr'])}(?!\w)", x[0], re.I)) != 1: problems.append(f'linking {w["fr"]}: {x}')
 
 d = load('repeat.json')
 if d:

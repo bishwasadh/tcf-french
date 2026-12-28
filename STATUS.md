@@ -2,6 +2,9 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.144.0 (2026-12-28): linking words in more than one sentence
+- **The drill "linking words" has 50 more sentences for 25 of its 30 words**, all of them from other places in the app and already said by our own voices. Before, each word always came with the same sentence, so the sentence was learned and not the word. (`more` in `data/v2/linking.json`; `check_v2.py` looks that the word is in each sentence once.)
+
 ## v5.143.0 (2026-12-28): 124 more grammar questions
 - **Every grammar lesson has five questions or four now.** 62 of the 96 lessons had only three, so doing a lesson again, "Mixed grammar" and the questions that come back always asked the same ones. 124 new ones, 447 in total (`tools/grammar-src.txt`; written and read by Claude, no teacher has read them).
 - **A lesson that is done again asks any four of its questions**, the first time the first four. So a lesson is one question longer at most. Test: `tools/tests/fast/comeback.mjs`.
