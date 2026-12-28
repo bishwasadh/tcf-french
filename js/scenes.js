@@ -29,7 +29,7 @@ export function screenScene(id) {
   const listenStep = () => {
     render(s.title, `<div class="wpic low ${live ? 'real' : ''}">${stopPicture({ kind: 'scene', id: s.id }, { foot: true })}${liveHtml(s.id)}</div><section class="lead"><p>${esc(s.where)}</p><div class="row"><button class="primary grow" id="play">▶ Play the talk</button><button id="en">${en ? 'Hide' : 'Show'} English</button></div></section>${speedHtml({ stick: true })}
       <div class="chat">${s.lines.map((l, k) => `<button class="bub ${l.who === 'S' ? 'me' : ''}" data-l="${k}"><b lang="fr">${esc(l.fr)}</b>${en ? `<span>${esc(l.en)}</span>` : ''}${pronHtml(l.fr, l.pron)}</button>`).join('')}</div>
-      <p class="small muted">Your lines are on the right. Tap a line to hear it again.</p><button class="primary wide startbtn" id="nx">I listened, next</button>`, opt); dress(view(), examiner(), live && faceOf(s.id, 1));
+      <p class="small muted">Your lines are on the right. Tap a line to hear it again.</p><button class="primary wide startbtn" id="nx">I listened, next</button>`, opt); dress(view(), examiner(), live && (d => faceOf(s.id, 1, d)));
     const mark = k => view().querySelectorAll('.bub').forEach((b, j) => b.classList.toggle('now', j === k));
     $('#en').onclick = () => { run++; stop(); en = !en; listenStep(); };
     $('#play').onclick = async () => { const me = ++run; stop(); for (let k = 0; k < s.lines.length; k++) { if (me !== run) return; mark(k); view().querySelectorAll('.bub')[k]?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); await say(s.lines[k], rate()); await new Promise(r => setTimeout(r, 450)); } if (me === run) mark(-1); };

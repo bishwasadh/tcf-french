@@ -20,7 +20,7 @@ export function host(says, { who = teacher(), tint = 'teal', name = '', long = f
 export function dress(root, who, photo) {
   root?.querySelectorAll('.chat').forEach(c => {
     c.classList.add('faces');
-    c.querySelectorAll('.bub:not(.me)').forEach(b => { if (!b.nextElementSibling?.matches('.bub:not(.me)') && !b.querySelector('.ava')) b.insertAdjacentHTML('beforeend', `<span class="ava">${photo || talker(who)}</span>`); });
+    c.querySelectorAll('.bub:not(.me)').forEach(b => { if (!b.nextElementSibling?.matches('.bub:not(.me)') && !b.querySelector('.ava')) b.insertAdjacentHTML('beforeend', `<span class="ava">${photo ? photo(talker(who)) : talker(who)}</span>`); });
   });
 }
 

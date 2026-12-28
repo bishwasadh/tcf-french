@@ -140,7 +140,7 @@ if d:
     if len(d['more']) != 5 or len(d['help']) != 8: problems.append('opinion: questions for every topic, or the sentences that help')
 d = load('recordings.json')
 if d:
-    count('long recordings', d['items'], 20); ids(d['items'], 'recordings')
+    count('long recordings', d['items'], 32); ids(d['items'], 'recordings')
     for x in d['items']:
         if len(x['lines']) != len(x['en']) or len(x['words']) != 6 or len(x['q']) != 3: problems.append(f'recordings {x["id"]}: lines, words or questions are missing')
         for q in x['q']:

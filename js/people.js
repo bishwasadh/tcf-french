@@ -2,6 +2,7 @@
 // While a voice clip plays, the mouth takes the shape of the sound that is heard now (data/v2/mouths.json: one letter for every 40 ms of a clip, made by tools/mouths/mouths.py).
 // Without the picture files (offline, never opened before) the drawing that was there before stays.
 import { C } from './content.js';
+import { photo } from './photos.js';
 import { voiceNow } from './speech.js';
 
 const SHAPES = 'PFSTJKAEIOU', STILL = matchMedia('(prefers-reduced-motion:reduce)');
@@ -11,7 +12,7 @@ const W0 = 960, H0 = 720;      // every layer is a part of a picture of this siz
 const place = id => C.v2.live?.places?.[id], folk = p => p.who.map(n => C.v2.live.people[n]);
 const at = f => C.v2.live.dir + f;
 export const sexOf = (id, k) => folk(place(id))[k]?.sex;
-export const faceOf = (id, k) => (place(id)?.who[k] ? `<img class="art" src="${at(folk(place(id))[k].face)}" alt="">` : '');
+export const faceOf = (id, k, drawn = '') => (place(id)?.who[k] ? photo(at(folk(place(id))[k].face), drawn) : drawn);
 // Goes over the drawing (or alone) in a .wpic. focus: the camera goes near one person (0 or 1).
 export const liveHtml = (id, { focus = -1 } = {}) => (place(id) ? `<canvas class="live" data-live="${id}" data-focus="${focus}" aria-hidden="true"></canvas>` : '');
 

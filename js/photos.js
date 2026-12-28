@@ -6,7 +6,7 @@ const place = id => live?.places?.[id], at = f => live.dir + f;
 export const hasLive = id => !!place(id);
 // The same picture without movement, for covers and lists. drawn = what is shown when the file can't be loaded.
 const drawings = new Map();
-const photo = (src, drawn, cls = '') => { drawings.set(src, drawn); return `<img class="art ${cls}" src="${src}" alt="" decoding="async" data-real>`; };
+export const photo = (src, drawn, cls = '') => { drawings.set(src, drawn); return `<img class="art ${cls}" src="${src}" alt="" decoding="async" data-real>`; };
 export const stillOf = (id, drawn) => (place(id) ? photo(at(place(id).still), drawn) : drawn);
 export const thumbOf = (id, drawn) => (place(id) ? photo(at(place(id).thumb), drawn, 'mini') : drawn);
 // Real photos of things (data/v2/photos.json, made by tools/pictures/words.py), by the name of the drawn thing in art.js.

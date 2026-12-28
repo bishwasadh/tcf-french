@@ -66,7 +66,7 @@ export function screenTalks(id) {
       <form id="f" class="asker"><input id="say" type="text" lang="fr" autocorrect="off" spellcheck="false" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" placeholder="${phase === 'back' ? 'Answer in French' : 'Ask in French'}" value="${esc(draft)}">${srAvailable ? `<button type="button" id="mic" aria-label="Speak" ${busy ? 'disabled' : ''}>${busy ? '…' : '🎤'}</button>` : ''}<button class="primary" id="send">Send</button></form>
       <div class="row">${phase === 'ask' ? (exam ? '' : `<button class="small" id="hp">Help me ask</button>`) : '<button class="small" id="skip">Skip</button>'}<button class="small" id="en">${en ? 'Hide' : 'Show'} English</button>${phase === 'ask' && open.size < 6 ? '<button class="small" id="enough">That is all</button>' : ''}</div>
       ${log.length < 3 ? `<p class="small muted">${srAvailable ? 'Tap 🎤 and speak, or type.' : 'Type your question. You can also tap the microphone on your phone\'s keyboard and speak, if the keyboard is set to French.'} Tap a line to hear it slowly.</p>` : ''}`}`, opt);
-    dress($('#view'), talkFace(t.id), live && faceOf(t.id, 1)); fresh();
+    dress($('#view'), talkFace(t.id), live && (d => faceOf(t.id, 1, d))); fresh();
     document.querySelectorAll('#view [data-l]').forEach(b => b.onclick = () => { stop(); playLines(t, log[b.dataset.l].k, log[b.dataset.l].k, { rate: rate(true) }); });
     const on = (s, f) => { const b = $(s); if (b) b.onclick = f; };
     on('#fin', finish); on('#en', () => { keep(); en = !en; draw(); }); on('#skip', () => { stop(); goOn(); }); on('#enough', () => { stop(); askBack(); });
