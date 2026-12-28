@@ -2,6 +2,11 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.126.0 (2026-12-28): real signs for words, and a real evening city
+- **Words, letters and numbers stand on real-looking things**: a street sign with snow, a blackboard, a cinema, a bus, wooden letters, a house number, a calendar. The app writes the word itself (`onSign` in `js/art.js`), so any word works. Also road signs for yes, no, left, right, again and take care, price tags, shop signs (OUVERT, FERMÉ, À LOUER) and a bank card.
+- **The city on the Progress page and after a lesson looks real**: an evening by the river. Every word lights windows; with all words the whole city is lit (`realCity` in `js/road.js`, `data/v2/city.json`).
+- All of it is made with Blender by `tools/pictures/signs.py` and `tools/pictures/city.py`: no brand, no photo of a stranger. The drawings stay as the reserve.
+
 ## v5.125.0 (2026-12-28): real faces for jobs and feelings, all 45 places
 - **Word cards for people show a real-looking person**: nurse, cook, doctor, worker, seller, boss, teacher, student, and sad, angry, tired, bored, scared, worried, proud, ill and more.
 - **All 45 scenes and talks** now have two people in a real place (the last ones: `s11`, `r15`, `r29`).

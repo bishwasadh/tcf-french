@@ -152,5 +152,48 @@ def door():      # a sign that hangs in a shop door
     box(rim,0,.012,-.04,1.72,.05,.78,.05);box(wood,0,-.012,-.04,1.62,.03,.68,.035);ball(hook,0,.02,.86,.045)
     for x in(-.66,.66):rod(st,(x,.0,.33),(0,.02,.86),.012);ball(hook,x,-.012,.31,.022)
     end(S,'door',[(0,-.03,-.04,1.42,.42)])
-ALL='wsign wboard wcine wbus num cal tile1 tile2 tile3 pricetag door x_up x_left x_right x_yes x_no x_again x_warn x_card'.split()
+def where(name,ball_at,crate_at=(0,0),table_=False,open_=False):      # a wooden box and a red ball: on, under, in, beside, behind, in front of
+    S=start(.15,cz=.02,tilt=9);table(-.62,(.62,.52,.42));wd=mat('wood',(.52,.32,.16),.5,0,2.6,.32,.3,(1,1,8),coat=.1);dk=mat('dark',(.30,.17,.08),.6,0,3,.3,.2,(1,1,8));red=mat('red',(.62,.02,.015),.22,coat=.7);x,y=crate_at;z=-.62
+    if table_:
+        box(wd,0,.1,z+.86,1.9,1.0,.08,.015)
+        for a in(-.84,.84):
+            for b in(-.3,.5):box(dk,a,b,z+.41,.09,.09,.82,.01)
+    else:
+        w,d,h=.86,.74,.62;t=.045
+        for a,b,ww,dd in((0,-d/2,w,t),(0,d/2,w,t),(-w/2,0,t,d),(w/2,0,t,d)):box(wd,x+a,y+b,z+h/2,ww,dd,h,.006)
+        box(dk,x,y,z+.03,w,d,.04,.004)
+        if not open_:box(wd,x,y,z+h+.015,w+.05,d+.05,.05,.008)
+        for a in(-w/2+.05,w/2-.05):box(dk,x+a,y-d/2-.03,z+h/2,.085,.025,h,.004)
+        for b in(.06,h-.06):box(dk,x,y-d/2-.035,z+b,w,.02,.085,.004)
+    r=.25;bx,by,bz=ball_at;ball(red,bx,by,z+bz+r,r);end(S,name,[])
+def x_beside():where('x_beside',(.52,-.1,0),(-.38,0))
+def x_onb():where('x_onb',(0,0,.665))
+def x_under():where('x_under',(0,.0,0),table_=True)
+def x_inb():where('x_inb',(0,.0,.34),open_=True)
+def x_behind():where('x_behind',(.52,.85,.16))
+def x_front():where('x_front',(0,-1.0,0),(0,.25))
+def x_play():S,m,w=road((.01,.28,.09));flat(w,[(-.30,-.46),(.50,0),(-.30,.46)],0,-.006,.08,.85);end(S,'x_play',[])
+def x_swap():
+    S,m,w=road((.01,.10,.38));A=[(x*.62,y*.78) for x,y in ARROW]
+    for a,z in((math.pi/2,-.20),(-math.pi/2,.20)):flat(w,turn(A,a),0,-.006,.08+z,.95)
+    end(S,'x_swap',[])
+def x_vote():
+    S=start(.2,cz=.05,tilt=8);table(-.62);bl=mat('box',(.012,.12,.30),.4,0,4,.08,coat=.4);k=mat('k',(.01,.01,.012),.8);pa=mat('paper',(.92,.92,.89),.8,0,40,.02,.1);g=mat('g',(.01,.28,.09),.5)
+    box(bl,0,0,-.22,1.25,.75,.78,.03);box(bl,0,0,.19,1.32,.82,.09,.02);box(k,0,-.02,.237,.80,.07,.004,.0);box(pa,.02,-.02,.43,.62,.008,.62,.002,(0,5,0));flat(g,[(-.52,.02),(-.36,.18),(-.12,-.06),(.38,.44),(.54,.28),(-.12,-.38)],.04,-.026,.50,.30,.002);end(S,'x_vote',[])
+COLOURS={'red':(.58,.015,.012),'blue':(.012,.10,.50),'green':(.02,.30,.06),'yellow':(.88,.52,.01),'white':(.88,.88,.87),'black':(.008,.008,.009),'brown':(.16,.060,.022),'grey':(.24,.25,.26)}
+def tin(name,col):      # an open tin of paint, and a line of the same paint
+    S=start(.15,cz=-.05,tilt=33);table(-.62,(.62,.52,.42) if name!='white' else (.28,.17,.10));st=mat('tin',(.62,.63,.65),.3,.95,5,.08);p=mat('paint',col,.12,0,1.5,.04,coat=.9);x,y,z=-.12,.05,-.62
+    b=bmesh.new();n=96;P=[(.56,0),(.58,.02),(.58,.66),(.60,.68),(.60,.70),(.555,.70),(.555,.03)];V=[[b.verts.new((r*math.cos(2*math.pi*i/n),r*math.sin(2*math.pi*i/n),h)) for i in range(n)] for r,h in P]
+    for a,c in zip(V,V[1:]):
+        for i in range(n):b.faces.new((a[i],a[(i+1)%n],c[(i+1)%n],c[i]))
+    bmesh.ops.recalc_face_normals(b,faces=b.faces);me=bpy.data.meshes.new('tin');b.to_mesh(me);o=add(me,'tin',st,(x,y,z),smooth=True);o.data.polygons.foreach_set('use_smooth',[True]*len(me.polygons));m=o.modifiers.new('e','EDGE_SPLIT');m.split_angle=math.radians(35)
+    disc(p,x,y,0,.553);bpy.context.scene.collection.objects[-1].rotation_quaternion=(1,0,0,0);d=bpy.context.scene.collection.objects[-1];d.location=(x,y,z+.60)
+    R=random.Random(3)
+    for q,(a,r) in enumerate(((-1.35,.045),(-1.05,.06),(-1.72,.035))):      # paint that ran over the edge
+        h=(.42,.60,.26)[q];c,s_=math.cos(a),math.sin(a);rod(p,(x+c*.595,y+s_*.595,z+.70),(x+c*.595,y+s_*.595,z+.70-h),r*.7);ball(p,x+c*.595,y+s_*.595,z+.70-h,r);ball(p,x+c*.585,y+s_*.585,z+.70,r*.9)
+    b=bmesh.new();v=[]
+    for i in range(80):a=2*math.pi*i/80;q=1+.10*math.sin(3*a+1)+.06*math.sin(5*a);v.append(b.verts.new((.34*q*math.cos(a),.24*q*math.sin(a),0)))
+    f=b.faces.new(v);r=bmesh.ops.extrude_face_region(b,geom=[f]);bmesh.ops.translate(b,vec=(0,0,.03),verts=[g for g in r['geom'] if isinstance(g,bmesh.types.BMVert)]);bmesh.ops.recalc_face_normals(b,faces=b.faces);me=bpy.data.meshes.new('drop');b.to_mesh(me);add(me,'drop',p,(.74,-.62,z),bevel=.024,seg=5);end(S,'x_c_'+name,[])
+for _k,_c in COLOURS.items():globals()['x_c_'+_k]=lambda k=_k,c=_c:tin(k,c)
+ALL='wsign wboard wcine wbus num cal tile1 tile2 tile3 pricetag door x_up x_left x_right x_yes x_no x_again x_warn x_card x_beside x_onb x_under x_inb x_behind x_front x_play x_swap x_vote'.split()+['x_c_'+k for k in COLOURS]
 for n in NAMES or ALL:globals()[n]()
