@@ -18,7 +18,7 @@ with sync_playwright() as pw:
         p.click('#ePlay');p.wait_for_timeout(1500);s=p.evaluate(STATE);ok(s and not s['p'] and s['t']>.5,id+' it plays',s);print('   ',round(s['d']),'s',len(raw)//1000,'KB',s['fr'])
         p.click('#eFwd');p.wait_for_timeout(500);t=p.evaluate(STATE);ok(t['t']>s['t']+2 and t['fr']!=s['fr'],id+' the next step',[s,t]);p.click('#eBack');p.wait_for_timeout(500);t=p.evaluate(STATE);ok(t['t']<3,id+' and back',t)
         if not id.startswith('s'):      # a question: first only the English, the French comes after the time to think
-            asks=not (id[0]=='s' and id[1].isdigit() or id.startswith('lh') or id.endswith(('-talk','-text')))      # conversations and stories have no questions
+            asks=not (id[0]=='s' and id[1].isdigit() or id.startswith(('lh','sc-')) or id.endswith(('-talk','-text')))      # conversations and stories have no questions
             if asks:
                 for _ in range(60):
                     p.click('#eFwd');p.wait_for_timeout(120);t=p.evaluate(STATE)

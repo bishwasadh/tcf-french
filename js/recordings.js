@@ -110,7 +110,7 @@ export function screenRecordings(id) {
     const { right, skipped } = T.sum(), old = state.zero[t.id]; state.zero[t.id] = { date: today(), ...keepBest(old, right, all, skipped), n: (old?.n || 0) + 1, ...(exam ? { exam: 1 } : {}) }; dayRec(); save(); const n = nextRecording();
     const word = right === all ? (exam ? 'All three after hearing it one time. That is what the exam asks.' : 'You stayed with it from start to end. Next time, try it like in the exam.') : right ? 'Long recordings get easier with each one. Hear this one again tomorrow.' : 'This was a hard one. Read the words once more, then listen again tomorrow.';
     render('Recording finished', `${fin({ stop: { kind: 'recording', id: t.id }, right, of: all, skipped, title: `${right} of ${all} right`, text: word })}
-      <div class="ends"><a class="btn wide primary startbtn" href="#/today">Back to your path</a>${n ? `<a class="btn wide" href="#/recordings/${n.id}"><span>Next: <span lang="fr">${esc(n.title)}</span></span></a>` : ''}<button class="wide" id="re">Hear it again</button></div>`, opt);
+      <div class="ends"><a class="btn wide primary startbtn" href="#/today">Back to your path</a>${n ? `<a class="btn wide" href="#/recordings/${n.id}"><span>Next: <span lang="fr">${esc(n.title)}</span></span></a>` : ''}<a class="btn wide" href="#/ear/${t.id}">Hear it on the way, with the English</a><button class="wide" id="re">Hear it again</button></div>`, opt);
     $('#re').onclick = () => { gone = true; screenRecordings(t.id); };
   };
   words();
