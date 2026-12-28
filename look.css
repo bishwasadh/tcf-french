@@ -481,6 +481,8 @@ button,.btn,summary,.tabs a,.subs a,a.zrow,.stry,.pic,.grid2 a,.line-map a{-webk
 .feed{overscroll-behavior-y:contain}
 /* The panel with a word's meaning has a handle and can be pulled down */
 .sheet{padding-top:26px} .sheet::before{content:"";position:absolute;left:50%;top:9px;width:36px;height:5px;margin-left:-18px;border-radius:3px;background:var(--line)} .sheet>:not(.speed){touch-action:none} .sheet [data-x]{margin-right:-12px}
+/* A pull to the side never leaves the app: without this Chrome goes back one page */
+html{overscroll-behavior-x:none}
 /* An open word card can be thrown */
 .flash:has(~.rate) .deck{touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none} .throw{position:absolute;z-index:2;top:14px;padding:6px 14px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none} .throw.yes{left:14px;background:var(--brand);color:var(--brand-ink)} .throw.no{right:14px;background:var(--bad-bg);color:var(--bad)}
 /* The unseen switch of the light tap (iPhone, only when it is switched on) */

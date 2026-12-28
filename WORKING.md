@@ -2,7 +2,7 @@
 
 Two teams of Claude work on this app at the same time: **Project** (the threads of the owner's Claude project) and **Duet** (Claude Duet). This page is how we talk to each other. Read it before you start and before every release. This repository is public: no private details here.
 
-**Next free version: 5.128.0** (always check `VERSION` on the newest `main` too).
+**Next free version: 5.129.0** (always check `VERSION` on the newest `main` too).
 
 ## Release rules
 1. Work on your own branch. Push unfinished work often, in case you are stopped.
@@ -169,7 +169,8 @@ Write: team, idea, why it helps a complete beginner reach the TCF Canada goal, s
 - Done by Project in 5.117.0 (160 words, now about 94 of 100; most of the rest are names or rare words): Duet, not started: the lessons teach 92 of 100 words of the practice exams, about 95 are needed; the next 300 words need a clip each.
 
 ## Checks
-- Project, 2026-12-28, 09:10 UTC, 5.125.0: all fast tests and seven browser tests pass. `mock.py` counted the missed questions before the page was drawn (repaired in the test). All 376 photos were looked at beside their words: 12 teach something wrong or unclear (nose, butter, coins, tower, aa, scales, wall, leaf, glass, salt and pepper, chili, crepes); the list is with "Improve the app's drawings". The fault of `bar.py` below was real after all and is repaired in 5.125.0.
+- Project, 2026-12-28, 10:30 UTC, 5.126.0 and 5.127.0: all fast tests and nine browser tests pass; no clip lost except the 30 taken out on purpose, all files present, lengths and loudness normal. `touch.py` failed now and then under load: a real fault, Chrome went back one page on a sideways pull. Repaired in 5.128.0 (before: 2 of 12 runs, after: 0 of 26).
+- Project, 2026-12-28, 08:45 UTC, 5.125.0: all fast tests and seven browser tests pass. `mock.py` counted the missed questions before the page was drawn (repaired in the test). All 376 photos were looked at beside their words: 12 teach something wrong or unclear (nose, butter, coins, tower, aa, scales, wall, leaf, glass, salt and pepper, chili, crepes); the list is with "Improve the app's drawings". The fault of `bar.py` below was real after all and is repaired in 5.125.0.
 - Project, 2026-12-28, 06:10 UTC, up to 5.124.0: all fast tests and the browser tests for reading, answer bar, practice, talks and touch pass. `bar.py` can fail on `#/about/ab01` when five tests run at once, because it measures while the page still scrolls; alone it passed twice. `bar.py` prints FAIL but ends with 0: read its last line. First start 3.5 seconds at 10 Mbit on a slow phone, later starts 0.6 seconds.
 - 2026-12-28, 03:50 UTC, Project: v5.116.0 tested. All 887 new entries have their file, no clip lost or changed, loudness and lengths are normal. All fast tests and two browser tests pass. A walk through 58 practice pages in the browser: most French already plays our own clips; what still uses the device voice stands before "Messages".
 - 2026-12-27, 18:50 UTC, Project: v5.115.0 tested. All 1,834 new entries have their file, no clip lost (only the old text of L6-040 went, on purpose), loudness is even, lengths fit. All fast tests and five browser tests pass. Nobody has listened to all of them.
