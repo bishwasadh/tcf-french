@@ -42,7 +42,7 @@ place:r25,270a754a2c6c78c0,train,abdallahh,https://www.flickr.com/photos/hussein
 place:r26,e1cd3f6c8713b840,test,hu album,https://www.flickr.com/photos/hualbum2012/9022572453,Campus scape autumn 2008
 place:r27,5f11abd0046f9775,train,Savoir-faire Linux,https://www.flickr.com/photos/savoirfairelinux/17292220843,Salle de formation - Montréal
 place:r28,78ff483a860e8708,train,Mélanie Plante,https://www.flickr.com/photos/melouplante/4128009200,Gaspésie
-word:aa,c746fb4948042c5a,validation,Jason Graham,https://www.flickr.com/photos/jasongraham99/6795179479/,Help!
+word:aa,64a315e8b5fb323c,validation,Antonio  Valente,https://www.flickr.com/photos/45901002@N07/14878444338,01 copertina agenda LHYRA
 word:ambulance,8e72808537176248,validation,Avrillon,https://www.flickr.com/photos/nicolas_avrillon/9334361691,Plan rouge Bretigny
 word:apple,8b8e4fd1f51c249d,test,Étienne Pouvreau,https://www.flickr.com/photos/etiennepouvreau/15524416922,Couleurs d'automne
 word:arm,7fc0230d52501fb8,test,Dan Zen,https://www.flickr.com/photos/danzen/549956475,Hand of Delphine
@@ -52,6 +52,7 @@ word:back,752e5e43fddeb887,validation,Matt Janicki,https://www.flickr.com/photos
 word:backpack,854bbae71c1315f0,validation,Dustin Gaffke,https://www.flickr.com/photos/onepointfour/6526607393,ThinkTank Street Walker Pro
 word:badge,134f39599bbc5848,validation,Jazz Guy,https://www.flickr.com/photos/flickr4jazz/3627780605,"Rainy Afternoon in Manhattan, New York"
 word:bag,920e1167b10908fb,test,sshreeves,https://www.flickr.com/photos/sshreeves/3673861716,Queen Bee Purse One
+word:bags,bc194826ffd4b5a8,test,Danny Sullivan,https://www.flickr.com/photos/dannysullivan/2401671037,Greenwood Plaza
 word:balcony,fed5e511958f0d8e,test,Jonny Hunter,https://www.flickr.com/photos/jonnyhunter/374872216,San Sebastian
 word:ball,cc23401cbca0e33b,validation,Joe Bar,https://www.flickr.com/photos/jbar_photos/11446251563,At Work - Sigma 18-35mm f/1.8
 word:balloon,7838f76a407030a8,test,Francesco,https://www.flickr.com/photos/spaceodissey/3951053350,Colorful
@@ -83,6 +84,7 @@ word:bread,033f85f46e71fc75,test,Stefano Mazzone,https://www.flickr.com/photos/s
 word:breakfast,e2ffb29d70834a0e,test,waferboard,https://www.flickr.com/photos/waferboard/4688138350,Florentine Eggs Benney presentation
 word:bridge,5c06e1a2ae87b9a3,test,JayPhillips,https://www.flickr.com/photos/jicksta/3627887524,DSC_0116
 word:briefcase,e5667282aa9c3cc1,test,fictures,https://www.flickr.com/photos/fictures/13177728613,Kenneth-Cole-Reaction-Computer-Case-Leather-Laptop-Briefcase
+word:broken,f70c2fd244bd8dbf,test,Daniel Grieger,https://www.flickr.com/photos/ghostdigital/4051104079,railconnect
 word:bug,2075e67666c2fca3,test,Enrique Dans,https://www.flickr.com/photos/edans/356043378,Mosquito
 word:building,84f3e59c0ad02586,test,xiquinhosilva,https://www.flickr.com/photos/xiquinho/16441885405,113182-Haifa
 word:bulb,7b8a74d6f2dad295,validation,Ramunas Geciauskas,https://www.flickr.com/photos/qisur/4351196974,Idea Bulb
@@ -105,6 +107,7 @@ word:cherry,bf812405296c685c,validation,Steve Johnson,https://www.flickr.com/pho
 word:chili,d86ba16eff9a723a,test,Dan,https://www.flickr.com/photos/newslighter/512651,Pepper
 word:chocolate,d0cd94ba42557b82,test,jules,https://www.flickr.com/photos/stone-soup/3866423477,chocolate-2
 word:church,b002c353c37aa7f6,test,George Iordanou,https://www.flickr.com/photos/iordanou/3807424486,Traditional church near the sea
+word:circus,fb0224876c9a0168,validation,Brian Holland,https://www.flickr.com/photos/bholl7510/9305452135,Busch Gardens Williamsburg - Entwined
 word:city,a3439754fac26506,test,Cyron,https://www.flickr.com/photos/cyron/2240951,Brooding Sky
 word:clock,3faf9d05e4614a5d,test,brett jordan,https://www.flickr.com/photos/x1brett/4055601018,Handy
 word:cloud,5a8cd4e7ae2b6084,test,Patrick Denker,https://www.flickr.com/photos/pdenker/74645170,113-1319_IMG
@@ -142,6 +145,7 @@ word:driver,54562212592e237a,test,Ben Newcomer,https://www.flickr.com/photos/ben
 word:dryer,b28a041b2b73d33a,test,Mark Hillary,https://www.flickr.com/photos/markhillary/2473522040,Beko washing machine
 word:drysoil,080ff38e850883a7,test,Dietmar Down Under,https://www.flickr.com/photos/dietmardownunder/3688771588,"Mudcracks, Simpson Desert"
 word:ear,f5b75e5fa2892a75,test,IvanWalsh.com,https://www.flickr.com/photos/ivanwalsh/4616741091,look at my ear!
+word:eater,87e5e47fef6de6d4,validation,Shuichi Aizawa,https://www.flickr.com/photos/shuichi/3183509325,Untitled
 word:eggs,838080dd2c93d1b3,validation,soapydishwater,https://www.flickr.com/photos/soapy/5443357800,Mixed Browns
 word:elephant,c6cc72bb6764b835,validation,Charles Barilleaux,https://www.flickr.com/photos/bontempscharly/3436782360,DSC_0065.JPG
 word:escalator,c64c2511495292dd,test,Blondinrikard Fröberg,https://www.flickr.com/photos/blondinrikard/18824317755,Down the rabbit hole
@@ -303,6 +307,7 @@ word:potato,9774e35cd7b27923,validation,browniesfordinner,https://www.flickr.com
 word:printer,862af95676ce06fb,test,Phil Campbell,https://www.flickr.com/photos/clanlife/816361949,Awesome Colour Laser Printer - Brilliant Quality.
 word:puzzle,1c20aa34762686ca,test,Gabriel Rocha,https://www.flickr.com/photos/gabriel_rocha/4604414307,Rubik's Cube Brazil
 word:rabbit,1ca9a1665408a7e8,test,Vince Smith,https://www.flickr.com/photos/vsmithuk/5977983420,"Rabbit, Bentsen-Rio Grande Valley State Park, Texas"
+word:rackets,bb59841e50eff62e,test,Ray Bouknight,https://www.flickr.com/photos/raybouk/8506072922,201/365 ~ Tennis
 word:radio,f4f6983a6d35dc9c,validation,Ryan,https://www.flickr.com/photos/leighty/4329583576,Mr. Radio
 word:rain,e60393d9f87cfdc8,validation,Br3nda,https://www.flickr.com/photos/taniwha/15441069897/,20141024_080153
 word:recycle,fadfbf3082612859,test,Tim Lossen,https://www.flickr.com/photos/tlossen/430708579,plasticus berlinensis

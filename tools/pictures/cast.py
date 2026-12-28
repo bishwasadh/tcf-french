@@ -18,6 +18,7 @@ for k,w in FRONT.items():CAST[k]={'who':w,'side':'front'}
 # People with a job or a feeling, for the word cards: one picture each. feel = a face of MOODS in layers.py
 WORDS={'nurse':(P+'Medical_Female_01',''),'cook':(P+'Chef_Female_01',''),'doctor':(P+'Medical_Male_03',''),'worker':(P+'Wood_Male_01',''),'seller':(F+'17',''),'boss':(P+'Business_Male_05',''),'teacher':(P+'Business_Female_02',''),
  'student':(F+'08',''),'studentm':(M+'04',''),'sad':(F+'03','sad'),'angry':(M+'05','angry'),'tired':(M+'02','tired'),'bored':(F+'01','bored'),'scared':(F+'07','scared'),'worried':(P+'Business_Female_03','worried'),'proud':(M+'13','proud'),
- 'cry':(F+'08','cry'),'headache':(F+'02','pain'),'ill':(M+'16','ill'),'dunno':(M+'07','unsure'),'hello':(P+'Medical_Female_02','happy'),'laugh':(M+'17','laugh'),'think':(M+'03','think'),'hush':(F+'14','hush')}
+ 'cry':(F+'08','cry'),'headache':(F+'02','pain'),'ill':(M+'16','ill'),'dunno':(M+'07','unsure'),'hello':(P+'Medical_Female_02','happy'),'laugh':(M+'17','laugh'),'think':(M+'03','think'),}
+WORDS.update(boy=('Children/Male_Child_01','happy'),girl=('Children/Female_Child_01','happy'))
 for k,(w,m) in WORDS.items():CAST['w-'+k]={'who':w,'side':'front','feel':m,'one':True}
 CAST['w-studentm']['up']=.045
