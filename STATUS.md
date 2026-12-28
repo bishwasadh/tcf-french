@@ -2,7 +2,7 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.999.0 (2026-12-28): "Write it back" has its own voices
+## v5.139.0 (2026-12-28): "Write it back" has its own voices
 - **1,080 sentences of "Write it back"** are said by our own voices, the woman and the man in turns by text (computer voices, checked by computer, nobody has listened). 144 sentences still use the voice of the device; the last ones are being made.
 - Being recorded now: the phrases for the speaking exam, the answers in "Talk about yourself", the exam's own words, and the 64 Québec words.
 
