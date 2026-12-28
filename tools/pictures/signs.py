@@ -116,6 +116,7 @@ ARROW=[(-.13,-.62),(.13,-.62),(.13,.10),(.40,.10),(0,.62),(-.40,.10),(-.13,.10)]
 def x_up(a=0,name='x_up'):S,m,w=road((.01,.10,.38));flat(w,turn(ARROW,a),0,-.006,.08,.72);end(S,name,[])
 def x_left():x_up(math.pi/2,'x_left')
 def x_right():x_up(-math.pi/2,'x_right')
+def x_arrowdown():x_up(math.pi,'x_arrowdown')
 def x_yes():S,m,w=road((.01,.28,.09));flat(w,[(-.52,.02),(-.36,.18),(-.12,-.06),(.38,.44),(.54,.28),(-.12,-.38)],0,-.006,.08,.85);end(S,'x_yes',[])
 def x_no():
     S,m,w=road((.86,.87,.86),(.50,.012,.012));red=mat('red',(.50,.012,.012),.35,coat=.4);bar=box(red,0,-.012,.08,1.19,.008,.115,.002,(0,45,0));end(S,'x_no',[])
@@ -195,5 +196,5 @@ def tin(name,col):      # an open tin of paint, and a line of the same paint
     for i in range(80):a=2*math.pi*i/80;q=1+.10*math.sin(3*a+1)+.06*math.sin(5*a);v.append(b.verts.new((.34*q*math.cos(a),.24*q*math.sin(a),0)))
     f=b.faces.new(v);r=bmesh.ops.extrude_face_region(b,geom=[f]);bmesh.ops.translate(b,vec=(0,0,.03),verts=[g for g in r['geom'] if isinstance(g,bmesh.types.BMVert)]);bmesh.ops.recalc_face_normals(b,faces=b.faces);me=bpy.data.meshes.new('drop');b.to_mesh(me);add(me,'drop',p,(.74,-.62,z),bevel=.024,seg=5);end(S,'x_c_'+name,[])
 for _k,_c in COLOURS.items():globals()['x_c_'+_k]=lambda k=_k,c=_c:tin(k,c)
-ALL='wsign wboard wcine wbus num cal tile1 tile2 tile3 pricetag door x_up x_left x_right x_yes x_no x_again x_warn x_card x_beside x_onb x_under x_inb x_behind x_front x_play x_swap x_vote'.split()+['x_c_'+k for k in COLOURS]
+ALL='x_arrowdown wsign wboard wcine wbus num cal tile1 tile2 tile3 pricetag door x_up x_left x_right x_yes x_no x_again x_warn x_card x_beside x_onb x_under x_inb x_behind x_front x_play x_swap x_vote'.split()+['x_c_'+k for k in COLOURS]
 for n in NAMES or ALL:globals()[n]()

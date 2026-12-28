@@ -71,7 +71,7 @@ for n in [k for k,v in CAST.items() if v['side']=='front']:      # people alone:
 # Things that carry a word (signs.py), with something out of focus behind them
 FONT='/usr/share/fonts/opentype/inter/Inter-Bold.otf'      # any bold font
 SIGNS={'wsign':'4ca716','wboard':'03cb58dfb0ecb4fd','wcine':'4f3ba5fd9898461a','wbus':'4f3ba5fd9898461a','num':'4ca716','cal':'cafe-montreal.jpg','tile1':'cafe-montreal.jpg','tile2':'cafe-montreal.jpg','tile3':'03cb58dfb0ecb4fd'};L['signs']={}
-X={'pricetag':'2fb758af358ea115','door':'cafe-montreal.jpg',**{'x_'+k:'270a75' for k in'up left right yes no again warn card play swap'.split()},**{'x_'+k:'cafe-montreal.jpg' for k in'beside onb under inb behind front vote c_red c_blue c_green c_yellow c_white c_black c_brown c_grey'.split()}}
+X={'pricetag':'2fb758af358ea115','door':'cafe-montreal.jpg',**{'x_'+k:'270a75' for k in'up arrowdown left right yes no again warn card play swap'.split()},**{'x_'+k:'cafe-montreal.jpg' for k in'beside onb under inb behind front vote c_red c_blue c_green c_yellow c_white c_black c_brown c_grey'.split()}}
 for n,ph in {**SIGNS,**X}.items():
     p=os.environ.get('SIGNS','')+'/'+n
     if not os.path.exists(p+'.json'):print('no sign',n);continue
@@ -82,9 +82,12 @@ for n,ph in {**SIGNS,**X}.items():
         for k,t,col in {'pricetag':[('tag','12 $','#2b1a0e'),('pricey','950 $','#8c1410'),('percent','- 30 %','#8c1410'),('freetag','0 $','#17512b')],'door':[('opensign','OUVERT','#14532d'),('closedsign','FERMÉ','#8c1410'),('rentsign','À LOUER','#0f3f66')]}.get(n,[(n[2:],'','')]):
             q=o.copy()
             if t:x,y,w,h=json.load(open(p+'.json'))[0];f=ImageFont.truetype(FONT,200);z=min(h*H*.9/200,w*W/f.getlength(t));ImageDraw.Draw(q).text((x*W,y*H),t,fill=col,font=ImageFont.truetype(FONT,int(200*z)),anchor='mm')
-            L['faces'][k]=[save(q.resize((640,480),3),k+'-w',80,True),save(q.crop((int(W/2-H*.44),0,int(W/2+H*.44),int(H*.88))).resize((168,168),3),k+'-wt',80,True)]
+            L['faces'][k]=[save(q.resize((640,480),3),k+'-w',80,True),save((q.crop((int(W/2-H*.44),0,int(W/2+H*.44),int(H*.88))) if n[:2]=='x_' and ph=='270a75' else q.crop((120,0,840,720))).resize((168,168),3),k+'-wt',80,True)]
         continue
     L['signs'][n]=[save(o.resize((800,600),3),'sign-'+n,80,True),json.load(open(p+'.json'))]
+if 'num' in L['signs']:
+    q=Image.open(DIR+L['signs']['num'][0]).convert('RGB').resize((W,H),3);x,y,w,h=L['signs']['num'][1][0];ImageDraw.Draw(q).text((x*W,y*H),'1 2 3',fill='#fff',font=ImageFont.truetype(FONT,int(h*H*.72)),anchor='mm')
+    L['faces']['num']=[save(q.resize((640,480),3),'num-w',80,True),save(q.crop((180,60,780,660)).resize((168,168),3),'num-wt',80,True)]
 if 'tile3' in L['signs']:      # the alphabet
     q=Image.open(DIR+L['signs']['tile3'][0]).convert('RGB').resize((W,H),3)
     for (x,y,w,h),t,col in zip(L['signs']['tile3'][1],'Aéç',('#a3160f','#0d3f8a','#12602a')):ImageDraw.Draw(q).text((x*W,y*H),t,fill=col,font=ImageFont.truetype(FONT,int(h*H*.95)),anchor='mm')

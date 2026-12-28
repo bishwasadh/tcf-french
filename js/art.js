@@ -314,7 +314,7 @@ export function stopSpec(s) {
   const k = KIND[s.kind] || ['book']; return [BACK[s.kind] || ['flat', k[1]], [k[0], 200, 148, 1.6]];
 }
 const SPOT = { s01: 'street', s02: 'street', s03: 'desk', s04: 'park', s05: 'room', s08: 'street', s09: 'street', s10: 'room', s12: 'room', s13: 'room', s14: 'room', s15: 'room', s16: 'park', s07: 'room' };
-export const stopPicture = (s, o) => ((s.kind === 'lesson' || s.kind === 'middle') && hasPhoto(LES[s.id]?.[0]) ? photoOf(LES[s.id][0], picture(stopSpec(s), o)) : LIVE.has(s.kind) ? stillOf(s.id, picture(stopSpec(s), o)) : picture(stopSpec(s), o));
+export const stopPicture = (s, o) => ((s.kind === 'lesson' || s.kind === 'middle') && hasPhoto(LES[s.id]?.[0]) && !LES[s.id][2]?.some(x => x[4]?.n || x[4]?.t) ? photoOf(LES[s.id][0], picture(stopSpec(s), o)) : LIVE.has(s.kind) ? stillOf(s.id, picture(stopSpec(s), o)) : picture(stopSpec(s), o));
 
 // Words: the picture on a word card shows what the word means. Words without one get the picture of the lesson.
 const MON = ['JANV', 'FÉVR', 'MARS', 'AVRIL', 'MAI', 'JUIN', 'JUIL', 'AOÛT', 'SEPT', 'OCT', 'NOV', 'DÉC'];
