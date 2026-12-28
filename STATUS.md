@@ -2,8 +2,17 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.144.0 (2026-12-28): linking words in more than one sentence
+## v5.146.0 (2026-12-28): linking words in more than one sentence
 - **The drill "linking words" has 50 more sentences for 25 of its 30 words**, all of them from other places in the app and already said by our own voices. Before, each word always came with the same sentence, so the sentence was learned and not the word. (`more` in `data/v2/linking.json`; `check_v2.py` looks that the word is in each sentence once.)
+
+## v5.145.0 (2026-12-28): Voices for the Québec words, longer "ou" and "oi"
+- **The 64 new Québec words** (packs `co36`, `co37`) are said by our own voices, all but 7 words and 6 example sentences, which are being made again. So are about 140 more words and sentences that had failed before (computer voices, checked by computer, nobody has listened).
+- **Two single sounds last longer on the charts:** the man's "ou" (1.8 seconds, he had none) and the woman's "oi" (1.1 seconds, it was 0.7).
+- For the next rounds: a second pack can give the same take a new file name. Keep the old name for lines that were live already, or everybody loads them again.
+
+## v5.144.0 (2026-12-28): real pictures for 286 more words
+- **286 words that had no picture now show one** on the word card, the word panel and in lists: hair, castle, candle, rainbow, slice, lunch, "un itinérant", "quétaine" and many more. List: `SHOWN` in `js/art.js`. 15 new photos, 418 now, each with its photographer's name.
+- About 430 words still have none on purpose: small or abstract words ("but", "because", "however"), where a picture would mislead.
 
 ## v5.143.0 (2026-12-28): 124 more grammar questions
 - **Every grammar lesson has five questions or four now.** 62 of the 96 lessons had only three, so doing a lesson again, "Mixed grammar" and the questions that come back always asked the same ones. 124 new ones, 447 in total (`tools/grammar-src.txt`; written and read by Claude, no teacher has read them).

@@ -397,7 +397,164 @@ skunk leaf|une moufette
 hello sun|avoir hâte
 thumbup leaf|faire du pouce
 coins sun|une piastre`;
-for (const line of (QC_WORDS + '\n' + TALK_WORDS + '\n' + MORE_WORDS + '\n' + CARD_WORDS).split('\n')) { const [k, ...W] = line.split('|'), [o, t] = k.split(' '), [n, x] = o.split(':'); W.forEach(w => { M[w] ||= x ? [n, t, { n: x }] : [n, t]; }); }
+// Words that no drawing was ever made for: a photo of something that shows the meaning, or a typical case of it (a labyrinth for "compliqué").
+const SHOWN = `hair pink|un cheveu
+gnome pink|quétaine
+bench sand|un itinérant
+trophy sun|la réussite
+candle navy|une panne d'électricité
+castle sand|un siècle
+maze leaf|compliqué|complexe|une difficulté
+drums pink|une batterie
+typewriter teal|un écrivain
+lunch sand|un lunch
+slice sand|une tranche
+clover leaf|une chance
+lab teal|une analyse|tester
+rainbow blue|spectaculaire
+knot pink|attacher
+museum sand|une visite|visiter|un visiteur
+belly pink|enceinte
+weights blue|en forme|un effort|renforcer|physique|fort
+yoga leaf|le bien-être|le corps
+worried sand|gêné|timide|désolé|une crainte|regretter|un regret
+hello sun|poli|la politesse|présenter
+sofa teal|paresseux
+think sun|deviner|supposer|la mémoire|retenir
+heart pink|un sentiment|une émotion|apprécier
+angry pink|se disputer|se plaindre|un conflit|une plainte|un reproche|reprocher|accuser
+laugh sun|un plaisir|se moquer de
+dunno sand|un malentendu
+sad blue|avoir honte|une peine|une perte
+nose sand|une odeur
+eater sun|un goût
+bill sand|une addition|les taxes|une dette|les impôts|un paiement
+pillow blue|doux
+wolf sand|mordre
+scraper blue|gratter
+run leaf|bouger|agir
+two sun|rejoindre|accompagner|croiser|rassurer
+car blue|emmener
+map leaf|se perdre|une région
+camera teal|touristique
+flyer sun|une affiche|afficher|distribuer
+wrench teal|manuel|entretenir
+student sun|débutant|une étude|un apprentissage
+bank blue|un prêt|retirer
+percent pink|bon marché
+gift sun|tout neuf
+books sand|le vocabulaire|la grammaire|un récit|relire
+aa sun|l'orthographe
+diploma leaf|une bourse|obtenir
+pencil sun|un verbe|décrire
+pen blue|souligner|noter
+laptop blue|publier|un utilisateur
+mail sun|transmettre|cordialement|informer
+phone teal|un rappel
+kite blue|un loisir
+crowd blue|populaire|assister à|nombreux
+rocket navy|passionnant
+flag pink|un ministre|canadien
+talk teal|un interprète|une langue maternelle|proposer|exprimer|convaincre|un argument|un traducteur
+eyes blue|un témoin|visible
+stopsign pink|obéir|freiner|un frein
+parcel sand|s'installer|un livreur|un colis
+key sun|appartenir à
+solar leaf|durable
+forest leaf|une ressource
+no pink|empêcher|s'opposer à|contester
+yes leaf|valable
+stars navy|espérer
+list sun|résumer|un ordre|une consigne|un contenu
+hand sand|tenir
+ball leaf|lancer
+chart blue|évoluer|développer|un taux
+palette pink|créer
+eraser pink|supprimer
+tired blue|abandonner
+storm navy|empirer
+boss blue|exiger|gérer|mener|un gestionnaire|sérieux|la gestion|responsable
+bulb sun|une initiative
+road leaf|l'avenir|continuer|un kilomètre
+sun sun|clair|la clarté
+warn sun|se méfier de|important|la prudence|grave|un règlement
+medal sun|meilleur|féliciter|supérieur|remarquable
+beach blue|agréable
+suitcase pink|prêt
+money leaf|un million|une subvention
+paper sand|un tas
+gauge blue|dépasser
+chair teal|une absence|absent
+loud pink|déranger
+hush blue|un silence
+broken sand|un dommage|échapper
+finish leaf|arriver à|finalement
+target pink|exactement|précisément|une précision|précis
+clock sun|retarder|un moment
+metro blue|un usager
+steth teal|traiter
+planet blue|une origine
+court sand|un ministère|un jugement|juger|une administration
+group teal|communautaire|une organisation|participer|collectif|un organisme
+sums navy|multiplier|un comptable
+megaphone pink|déclarer|encourager
+again teal|reprendre|refaire|retourner|revenir
+masks pink|un rôle|imiter
+building blue|une compagnie|moderne|une coopérative
+vacuum pink|un aspirateur
+detour sun|un panneau
+city navy|un boulevard|une avenue
+crosswalk sand|une traversée
+door sand|un rez-de-chaussée|un accès
+mail blue|un facteur
+kids sun|un éducateur
+teacher sun|former
+scared pink|surprendre
+lights leaf|circuler
+help pink|sauver|urgent
+soldier leaf|courageux
+rabbit leaf|vivant
+handshake leaf|une promesse|promettre|négocier|conclure
+helmet sun|équiper
+stairs sand|en haut
+scales sand|juste|neutre
+gardener leaf|un producteur
+bags pink|consommer|la consommation
+bottle teal|réutilisable
+glass blue|contenir
+cal sun|mensuel
+closedsign pink|C'est fermé le dimanche.
+freetag leaf|L'entrée est gratuite.
+soup blue|Ma soupe est froide.
+tag leaf|C'est moins cher au marché.
+menu sand|Vous avez choisi ?
+parcel leaf|Je viens chercher un colis.
+furnace blue|Le chauffage ne marche pas.|Le chauffage est compris.
+sugar sand|Ajoutez une tasse de sucre.
+ice blue|Je suis tombé sur la glace.
+card pink|J'ai perdu ma carte.|J'ai oublié ma carte.
+metro teal|Il faut changer de ligne.
+eraser sun|J'ai fait une erreur.
+phoner sand|Pouvez-vous me rappeler ?
+clock blue|Il faut vérifier l'horaire.
+worker sun|l'expérience|J'ai deux ans d'expérience.
+look teal|curieux
+p5 sand|une tante
+p3 teal|un adulte
+right leaf|suivant
+warehouse sand|une réserve
+empty sand|vide
+hot sand|désert
+stopw pink|immédiatement|expirer
+gear teal|l'efficacité
+lift teal|un niveau
+hockey blue|un club
+news sand|une information|récent|une critique
+hospital blue|une urgence
+milk sand|pareil|identique
+studentm teal|un cousin
+bulb teal|intelligent`;
+for (const line of (QC_WORDS + '\n' + SHOWN + '\n' + TALK_WORDS + '\n' + MORE_WORDS + '\n' + CARD_WORDS).split('\n')) { const [k, ...W] = line.split('|'), [o, t] = k.split(' '), [n, x] = o.split(':'); W.forEach(w => { M[w] ||= x ? [n, t, { n: x }] : [n, t]; }); }
 // Nouns alone, for the dictionary and "le or la?": 'object tint|noun|noun'. Only things that a picture shows without doubt.
 const NOUN = {}; for (const line of `desk sun|emploi
 money sand|salaire|paie|caution
