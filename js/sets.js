@@ -9,10 +9,11 @@ import { $, esc, render, onLeave, shuffle, SKIP, onSkip, onBack, tally } from '.
 import { pronHtml, noseHint, neHtml, speedHtml, barSpeed } from './say.js';
 import { piecesHtml, bitsHtml } from './pieces.js';
 import { wireRows } from './ladder.js';
-import { wordThumb, wordArt } from './art.js';
+import { wordThumb, wordArt, stopPicture } from './art.js';
 import { hasPhoto } from './photos.js';
 import { art, mark, fin, pic } from './social.js';
 import { ding, hush } from './ding.js';
+import { halfway, keepHalfway, dropHalfway, halfText, askHalfway } from './halfway.js';
 
 let learn = () => { };                                   // app.js: makes word cards of the words of a set
 export const initSets = o => { learn = o.learn; };
@@ -56,7 +57,7 @@ function screenLists() {
 function screenList(id) {
   const x = [...coreLists(), ...otherLists()].find(p => p.id === id), S = setsOf(id); if (!x || !S.length) return screenLists(); const nx = S.findIndex((L, i) => !setDone(id, i + 1, L)), own = faces(id, S);
   render(x.name, `<section class="lead"><h2>${esc(x.name)}</h2><p>${esc(x.can ? x.can + '.' : `${wordsOf(id).length} words.`)}</p></section><a class="btn primary wide startbtn" href="#/sets/${id}/${nx < 0 ? 1 : nx + 1}">${nx < 0 ? 'Practise set 1 again' : `Start set ${nx + 1}`}</a>
-    <ul class="rows list">${S.map((L, i) => { const F = own[i], d = state.zero[setKey(id, i + 1)]; return `<li><a class="zrow" href="#/sets/${id}/${i + 1}">${art(F[0], F[1], mark(setDone(id, i + 1, L)))}<span class="grow">Set ${i + 1}<span class="small muted sub">${d ? `${d.right} of ${d.of} right. ` : ''}<span lang="fr">${L.slice(0, 4).map(w => esc(head(w))).join(', ')}…</span></span></span></a></li>`; }).join('')}</ul>
+    <ul class="rows list">${S.map((L, i) => { const F = own[i], d = state.zero[setKey(id, i + 1)], half = halfway(setKey(id, i + 1)); return `<li><a class="zrow" href="#/sets/${id}/${i + 1}">${art(F[0], F[1], mark(setDone(id, i + 1, L)))}<span class="grow">Set ${i + 1}<span class="small muted sub">${half ? `${halfText(half)}. ` : d ? `${d.right} of ${d.of} right. ` : ''}<span lang="fr">${L.slice(0, 4).map(w => esc(head(w))).join(', ')}…</span></span></span></a></li>`; }).join('')}</ul>
     <a class="btn wide" href="#/words/${id}">Learn all of them as word cards</a>`, { back: '#/sets', tab: 'practice' });
 }
 const head = w => w.fr.split(' — ')[0];
@@ -78,9 +79,9 @@ const asGap = w => { const g = gapOf(w); return g && g[0].toLowerCase() + g.slic
 export function screenSets(id, num) {
   if (!id) return screenLists(); const S = setsOf(id), n = +num, L = S[n - 1]; if (!L) return screenList(id);
   const all = wordsOf(id), opt = { back: '#/sets/' + id, tab: 'practice' }, title = [...coreLists(), ...otherLists()].find(p => p.id === id).name, halves = L.length > 5 ? [L.slice(0, Math.ceil(L.length / 2)), L.slice(Math.ceil(L.length / 2))] : [L];
-  const gaps = L.filter(w => gapOf(w)), steps = halves.length + L.length + gaps.length, of = L.length + gaps.length, T = tally(), wrong = new Set(), missed = new Set(), tried = new Set();
+  const gaps = L.filter(w => gapOf(w)), steps = halves.length + L.length + gaps.length, of = L.length + gaps.length, T = tally(), wrong = new Set(), missed = new Set(), tried = new Set(), spot = setKey(id, n), was = halfway(spot);
   // Everything in order: four words, their questions, four more, their questions, then the gaps. What went wrong is added at the end.
-  const Q = [...halves.flatMap((H, h) => [{ h }, ...shuffle(H).map(w => ({ w, kind: 'mean' }))]), ...shuffle(gaps).map(w => ({ w, kind: 'gap' }))]; let i = 0, at = 0, halt = null, round = 0;
+  let Q = [...halves.flatMap((H, h) => [{ h }, ...shuffle(H).map(w => ({ w, kind: 'mean' }))]), ...shuffle(gaps).map(w => ({ w, kind: 'gap' }))]; let i = 0, at = 0, halt = null, round = 0;
   onLeave(() => { hush(); if (halt) halt(); stop(); });
   const top = () => `<div class="zbar" role="progressbar" aria-label="Progress" aria-valuenow="${Math.min(at, steps)}" aria-valuemax="${steps}"><i style="width:${Math.min(100, Math.round(at / steps * 100))}%"></i></div>`;
   const fbar = (ok, w, go) => {
@@ -119,9 +120,16 @@ export function screenSets(id, num) {
   // 3. What went wrong comes back, at most twice. Then the words become cards.
   const draw = () => {
     if (i >= Q.length && wrong.size && round < 2) { round++; Q.push(...shuffle([...wrong]).map(w => ({ w, kind: 'mean', again: true }))); }
-    const s = Q[i]; if (!s) return end(); at = i; if (s.w) ask(s); else { meet(s.h); back(); }
+    const s = Q[i]; if (!s) return end(); at = i; if (i) keepSpot(); if (s.w) ask(s); else { meet(s.h); back(); }
+  };
+  // Left halfway: the order of the questions, what was answered, and which words went wrong. A set whose words have changed since then starts new.
+  const ids = X => [...X].map(w => w.id), keepSpot = () => keepHalfway(spot, { i, of: Math.max(steps, Q.length), Q: Q.map(q => (q.w ? [q.w.id, q.kind, q.again ? 1 : 0] : q.h)), T: T.dump(Q), wrong: ids(wrong), missed: ids(missed), tried: ids(tried), round, L: ids(L) });
+  const goOn = () => {
+    const by = Object.fromEntries(L.map(w => [w.id, w])); Q = was.Q.map(q => (Array.isArray(q) ? { w: by[q[0]], kind: q[1], ...(q[2] ? { again: true } : {}) } : { h: q })); T.load(Q, was.T); ({ i, round } = was);
+    for (const [X, k] of [[wrong, 'wrong'], [missed, 'missed'], [tried, 'tried']]) was[k].forEach(w => X.add(by[w])); draw();
   };
   const end = () => {
+    dropHalfway(spot);
     const { right, skipped } = T.sum(), old = state.zero[setKey(id, n)]; state.zero[setKey(id, n)] = { date: today(), ...keepBest(old, right, of, skipped), n: (old?.n || 0) + 1 }; const met = L.filter(w => tried.has(w)); learn(met, w => !missed.has(w));      // a word that was only skipped does not become a card, and one that is a card already stays as it is
     dayRec(); save(); const nx = nextSet(), more = S[n] ? { id, n: n + 1 } : nx;
     render('Set finished', `${fin({ stop: { kind: 'words' }, right, of, skipped, title: `${met.length} word${met.length === 1 ? '' : 's'} learned`, text: `${right} of ${of} right the first time. ${met.length < L.length ? `The ${met.length ? 'others' : 'words'} that you skipped wait here until you want them.` : 'They are word cards now, and the app shows them again before you forget them.'}` })}${speedHtml()}
@@ -129,5 +137,5 @@ export function screenSets(id, num) {
       <div class="ends"><a class="btn wide primary startbtn" href="#/today">Back to your path</a>${more ? `<a class="btn wide" href="#/sets/${more.id}/${more.n}">Next set</a>` : ''}</div>`, opt);
     document.querySelectorAll('#view [data-r]').forEach(b => b.onclick = () => { stop(); speak(head(L[+b.dataset.r]), { rate: .85 }); });
   };
-  draw();
+  if (was?.L?.join() === ids(L).join()) askHalfway(title, `<div class="wpic">${stopPicture({ kind: 'words' }, { foot: true })}</div>`, was, opt, goOn, () => { dropHalfway(spot); draw(); }); else draw();
 }

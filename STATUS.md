@@ -2,6 +2,10 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.151.0 (2026-12-28): a lesson that you leave halfway goes on where you stopped
+- **Grammar lessons and word sets keep their place**, also when the phone closed the app: "You stopped at step 6 of 18", then "Carry on" or "Start again". The lists show it too. The beginner lessons could do this already; a word set has 18 steps and began from the start every time.
+- The result is the same as without the break: every answer counts once. Code: `js/halfway.js` (kept on the device only, the newest six). Test: `tools/tests/fast/halfway.mjs`.
+
 ## v5.150.0 (2026-12-28): Grammar for the ears
 - **The example sentences of all 96 grammar lessons are lessons for the ears** (group "Grammar in sentences"): five sentences with one rule, first with their meaning, later only the English and time to say them. The day plan offers one after its grammar lesson is done. With this there are about 400 lessons in "Listen without looking".
 - After a change of the English of a grammar example, run `tools/voices/english.py`.

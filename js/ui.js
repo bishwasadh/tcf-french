@@ -56,7 +56,9 @@ export function onBack(f) {
 // The answers of one round, for pages where you can go back. The first answer to a question counts; a question that was passed can still get one.
 export const tally = () => {
   const M = new Map(), n = v => [...M.values()].filter(x => x === v).length;
-  return { pass: q => { if (!M.has(q)) M.set(q, null); }, first: (q, ok) => { if (M.get(q) != null) return false; M.set(q, !!ok); return true; }, any: () => M.size > 0, sum: () => ({ right: n(true), skipped: n(null), asked: M.size }) };
+  return { pass: q => { if (!M.has(q)) M.set(q, null); }, first: (q, ok) => { if (M.get(q) != null) return false; M.set(q, !!ok); return true; }, any: () => M.size > 0, sum: () => ({ right: n(true), skipped: n(null), asked: M.size }),
+    // for a round that is left and goes on later (halfway.js): one sign for each question of the list
+    dump: L => L.map(q => (!M.has(q) ? '-' : M.get(q) === null ? 'n' : M.get(q) ? 'y' : 'x')).join(''), load: (L, s) => L.forEach((q, k) => { if (s[k] && s[k] !== '-') M.set(q, s[k] === 'n' ? null : s[k] === 'y'); }) };
 };
 // The bar at the bottom after an answer: right (true), not (false) or neither (null: no tick, no cross), one reason, and the button that goes on. body = html, already safe.
 export function answerBar(ok, msg, body, next) {

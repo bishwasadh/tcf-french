@@ -78,7 +78,7 @@ with sync_playwright() as pw:
     check('test result',p.locator('text=Look at the answers').count()==1);p.screenshot(path=S+'p_test2.png')
     go(p,'quicktest');p.click('#go');p.evaluate("()=>{const r=JSON.parse(localStorage['quicktest-run']);r.end=Date.now()+3000;localStorage['quicktest-run']=JSON.stringify(r)}");p.reload();p.wait_for_selector('text=Look at the answers',timeout=9000);check('time runs out',True)
     go(p,'quicktest');p.click('#go');p.evaluate("()=>{const r=JSON.parse(localStorage['quicktest-run']);r.end=Date.now()-60000;r.ans=[0,1,2];localStorage['quicktest-run']=JSON.stringify(r)}");p.reload();p.wait_for_selector('text=Look at the answers',timeout=9000);check('time ran out while the app was closed: the answers count',p.evaluate("()=>!localStorage['quicktest-run']"))
-    check('two tests saved',len([x for x in get(p)['rounds'].values() if x['k']=='test'])==2)
+    check('all three tests saved',len([x for x in get(p)['rounds'].values() if x['k']=='test'])==3)
     go(p,'mock');p.click('#newMock');p.on('dialog',lambda d:d.accept());p.click('[data-sec=speaking]');p.click('#go');p.wait_for_selector('.reclive');check('mock speaking records',True);p.click('#end')
     go(p,'progress');p.screenshot(path=S+'p_progress.png',full_page=True);width(p,'progress');go(p,'practice');p.screenshot(path=S+'p_practice41.png',full_page=True)
     check('no errors',not p.errs,p.errs[:5])

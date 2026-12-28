@@ -12,6 +12,7 @@ import { voiceMsg, fin, stopPic, art, mark } from './social.js';
 import { layWords } from './motion.js';
 import { sameOrder } from './order.js';
 import { stopPicture } from './art.js';
+import { halfway, keepHalfway, dropHalfway, halfText, askHalfway } from './halfway.js';
 
 const view = () => $('#view'); const opt = { back: '#/grammar', tab: 'practice' };
 const all = () => C.v2.grammar?.lessons || [];
@@ -41,7 +42,7 @@ export function todaysLesson() {
 export function screenGrammar() {
   const L = all(); if (!L.length) { render('Grammar', '<div class="card muted">Grammar lessons are coming soon.</div>', { back: '#/practice', tab: 'practice' }); return; }
   const t = nextNew(L) || todaysLesson(); const G = state.grammar;
-  const row = x => { const g = G[x.id]; return `<li data-k="grammar"><a class="zrow" href="#/lesson/${esc(x.id)}">${stopPic({ kind: 'grammar', id: x.id }, mark(g))}<span class="grow">${L.indexOf(x) + 1}. ${esc(x.title_en)}${g ? `<span class="small muted sub">${g.right} of ${g.of} right</span>` : ''}</span></a></li>`; };
+  const row = x => { const g = G[x.id], half = halfway('gr-' + x.id); return `<li data-k="grammar"><a class="zrow" href="#/lesson/${esc(x.id)}">${stopPic({ kind: 'grammar', id: x.id }, mark(g))}<span class="grow">${L.indexOf(x) + 1}. ${esc(x.title_en)}${half || g ? `<span class="small muted sub">${half ? halfText(half) : `${g.right} of ${g.of} right`}</span>` : ''}</span></a></li>`; };
   render('Grammar', `<section class="now">${stopPic({ kind: 'grammar', id: t.id })}<p>${G[t.id] ? 'Good to repeat' : 'Next lesson'}</p><h2>${esc(t.title_en)}</h2><a class="btn go" href="#/lesson/${esc(t.id)}">Start, about 6 min</a></section>
     <ul class="rows list"><li data-k="grammar"><a class="zrow" href="#/drill/mix">${stopPic({ kind: 'mix' }, '')}<span class="grow">Mixed questions<span class="small muted sub">Ten from the lessons you did, 3 minutes</span></span></a></li>${C.v2.change ? `<li data-k="grammar"><a class="zrow" href="#/drill/change">${art('again', 'teal')}<span class="grow">Change the sentence<span class="small muted sub">Say it another way, out loud</span></span></a></li>` : ''}<li data-k="grammar"><a class="zrow" href="#/verbs">${art('blocks', 'sun')}<span class="grow">Verbs<span class="small muted sub">All forms of the 65 you need most, one at a time</span></span></a></li></ul>
     ${[...new Set(L.map(x => x.part))].map(p => { const M = L.filter(x => x.part === p); return `<section class="group"><h3>${esc(p)} <span class="small muted">${M.filter(x => G[x.id]).length} of ${M.length}</span></h3><ul class="rows list">${M.map(row).join('')}</ul></section>`; }).join('')}`, { back: '#/practice', tab: 'practice' });
@@ -79,7 +80,8 @@ function keepOld(s, ok) {
 export function screenLesson(id) {
   const x = id === 'today' ? todaysLesson() : all().find(l => l.id === id);
   if (!x) { location.hash = '#/grammar'; return; }
-  const old = warmUp(x.id), S = [...old, ...buildSteps(x)], of = S.filter(s => !s.old && (s.t === 'pick' || s.t === 'order')).length; if (old.length) warmed = today(); let i = 0, right = 0, run = 0, skipped = 0;
+  const spot = 'gr-' + x.id, was = halfway(spot); let old = [], S = [], of = 0, i = 0, right = 0, run = 0, skipped = 0;
+  const fresh = () => { dropHalfway(spot); old = warmUp(x.id); S = [...old, ...buildSteps(x)]; of = S.filter(s => !s.old && (s.t === 'pick' || s.t === 'order')).length; if (old.length) warmed = today(); draw(); };
   const halt = () => { run++; stop(); }; onLeave(() => { hush(); halt(); });
   const show = html => render(x.title_en, `<div class="zbar" role="progressbar" aria-label="Lesson progress" aria-valuenow="${i + 1}" aria-valuemax="${S.length}"><i style="width:${Math.round((i + 1) / S.length * 100)}%"></i></div>${html}`, opt), back = () => onBack(i ? () => { hush(); halt(); i--; draw(); } : null);
   const next = () => { hush(); halt(); i++; draw(); }, pass = () => { const s = S[i]; if (!s.old && !s.again && !s.met && !s.gone) { skipped++; s.gone = true; } next(); };
@@ -146,12 +148,12 @@ export function screenLesson(id) {
   };
 
   const draw = () => {
-    const s = S[i];
+    const s = S[i]; if (s && i) keepHalfway(spot, { i, of: S.length, S, right, skipped, ask: of, old: old.length }); else if (!s) dropHalfway(spot);
     if (s) { ({ why: drawWhy, hear: drawHear, pick: drawPick, order: drawOrder })[s.t](s); back(); return; }
     state.grammar[x.id] = { date: today(), ...keepBest(state.grammar[x.id], right, of, skipped) }; dayRec().blocks.grammar = true; bump('grammar'); save();
     const L = all(), nx = L.slice(L.indexOf(x) + 1).find(y => !state.grammar[y.id]);
     render(x.title_en, `${fin({ stop: { kind: 'grammar', id: x.id }, right, of, skipped, title: 'Lesson finished', text: `${right} of ${of} right on the first try.${right < of - 1 ? ' You can do it again tomorrow.' : ''}` })}${finishHtml()}
       ${nx ? `<a class="btn wide" href="#/lesson/${nx.id}" style="margin-top:9px">Next in grammar: ${esc(nx.title_en)}</a>` : ''}`, opt);
   };
-  draw();
+  if (was && Array.isArray(was.S)) askHalfway(x.title_en, `<div class="wpic">${stopPicture({ kind: 'grammar', id: x.id }, { foot: true })}</div>`, was, opt, () => { ({ S, i, right, skipped, ask: of } = was); old = S.slice(0, was.old); draw(); }, fresh); else fresh();
 }
