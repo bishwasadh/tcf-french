@@ -9,7 +9,8 @@ R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CACHE = os.path.expanduser('~/.cache/tcf-en'); os.makedirs(CACHE, exist_ok=True); os.makedirs(D, exist_ok=True); VOICE = 'af_heart'
 J = lambda f: json.load(open(os.path.join(R, 'data/v2', f + '.json'), encoding='utf-8'))
 bare = lambda t: re.sub(r'\s+', ' ', re.sub(r'\(.*?\)', '', t)).strip()                   # the same as bareEn() in js/ear.js
-SAY = {'intro': 'Listen first. Later you hear only the English. Then say it in French, before the answer comes.', 'end': 'That was the last one. Well done.'}
+SAY = {'intro': 'Listen first. Later you hear only the English. Then say it in French, before the answer comes.', 'end': 'That was the last one. Well done.',
+       'whole': "First, listen to all of it. You don't have to understand everything.", 'line': 'Now one sentence at a time, with the English.', 'again': 'And now all of it again.'}      # whole conversations and long recordings
 def spoken(t):
     "What the English voice says: no French words (\"against; par contre = on the other hand\"), no signs."
     P = [x for x in t.split(';') if '=' not in x]; t = ';'.join(P) if P else t
@@ -20,6 +21,8 @@ def lists():
     for l in J('zero')['lessons']:
         if l['kind'] != 'letter': L[l['id']] = [i['en'] for i in l['items']]
     for l in J('middle')['lessons']: L[l['id']] = [i['en'] for i in l['items']]
+    for x in [y for l in J('middle')['lessons'] for y in (l['talk'], l['text'])] + J('recordings')['items']: L[x['id']] = x['en']
+    for x in J('scenes')['scenes']: L['sc-' + x['id']] = [l['en'] for l in x['lines']]
     for f in ('core-words', 'exam-words'):
         d = J(f)
         for p in d['packs']: L[p['id']] = [t for w in d['words'] if w['pack'] == p['id'] for t in (w['en'], w['exEn'])]

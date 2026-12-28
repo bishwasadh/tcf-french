@@ -18,10 +18,12 @@ with sync_playwright() as pw:
         p.click('#ePlay');p.wait_for_timeout(1500);s=p.evaluate(STATE);ok(s and not s['p'] and s['t']>.5,id+' it plays',s);print('   ',round(s['d']),'s',len(raw)//1000,'KB',s['fr'])
         p.click('#eFwd');p.wait_for_timeout(500);t=p.evaluate(STATE);ok(t['t']>s['t']+2 and t['fr']!=s['fr'],id+' the next step',[s,t]);p.click('#eBack');p.wait_for_timeout(500);t=p.evaluate(STATE);ok(t['t']<3,id+' and back',t)
         if not id.startswith('s'):      # a question: first only the English, the French comes after the time to think
-            for _ in range(60):
-                p.click('#eFwd');p.wait_for_timeout(120);t=p.evaluate(STATE)
-                if 'say' in (t['st'] or ''):break
-            ok(t['fr'].strip()=='…' and not t['ex'],id+' a question shows no answer',t);p.wait_for_function("()=>document.querySelector('#eFr').textContent.trim()!=='…'",timeout=9000);ok(True,id+' then the answer')
+            asks=not (id[0]=='s' and id[1].isdigit() or id.startswith(('lh','sc-')) or id.endswith(('-talk','-text')))      # conversations and stories have no questions
+            if asks:
+                for _ in range(60):
+                    p.click('#eFwd');p.wait_for_timeout(120);t=p.evaluate(STATE)
+                    if 'say' in (t['st'] or ''):break
+                ok(t['fr'].strip()=='…' and not t['ex'],id+' a question shows no answer',t);p.wait_for_function("()=>document.querySelector('#eFr').textContent.trim()!=='…'",timeout=9000);ok(True,id+' then the answer')
         p.screenshot(path=S+f'ear-{id}.png');p.click('#ePlay');p.wait_for_timeout(200);ok(p.evaluate(STATE)['p'],id+' pause')
         # to the end, with the screen off: the next lesson starts by itself
         p.evaluate("()=>{Object.defineProperty(document,'hidden',{get:()=>true,configurable:true});const a=__a.find(x=>/^blob/.test(x.src));a.currentTime=a.duration-6}");p.click('#ePlay');h=p.inner_text('#title')

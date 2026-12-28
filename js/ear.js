@@ -6,6 +6,8 @@ import { speak, speakEn, stop, clipUrl, lineUrls, usesOwnVoice as teacherVoice, 
 import { buildTrack, track } from './track.js';
 import { middleLessons } from './middle.js';
 import { chapters } from './stories.js';
+import { sexOf } from './people.js';
+import { recordings } from './recordings.js';
 import { $, esc, render, onLeave, shuffle, fmtTime, niceDay, toast } from './ui.js';
 import { sayText } from './tap.js';
 import { pronHtml, speedHtml } from './say.js';
@@ -36,10 +38,19 @@ const TOPICS = { work: 'Work', home: 'At home', food: 'Food', travel: 'Travel', 
 const cut = (id, from, title, L) => { const n = Math.ceil(L.length / 9), k = Math.ceil(L.length / n); return Array.from({ length: n }, (_, i) => ({ id: `${id}-${i + 1}`, from, title: n > 1 ? `${title}, part ${i + 1}` : title, items: L.slice(i * k, i * k + k) })); };
 const sentences = () => { const S = C.v2.repeat?.sentences || [], K = [...new Set(S.map(x => x.lvl + '|' + x.topic))]; return K.flatMap(k => { const [l, t] = k.split('|'); return cut(`rp-${l}-${t}`, 'rp-' + t, `${TOPICS[t] || t} (${l})`, S.filter(x => x.lvl === l && x.topic === t)); }); };
 const phrases = () => (C.speaking?.tasks || []).flatMap(t => cut('sp-' + t.id, 'sp-' + t.id, t.name.replace(/ · /, ': '), t.phrases));
+// Conversations and short texts of the everyday lessons, and the long recordings, easy ones first: all of it once, then sentence by sentence with the English, then all of it again.
+const whole = (x, title, from) => ({ id: x.id, from, title, lines: x.lines, en: x.en, first: true });
+// The first conversations ("Scenes in Canada"): the learner's own lines and the other person's, each with the voice of its face.
+const scenes = () => (C.v2.scenes?.scenes || []).map(x => ({ ...whole({ id: 'sc-' + x.id, lines: x.lines.map(l => [l.who, l.fr]), en: x.lines.map(l => l.en) }, x.title, 'sc-' + x.id), who: x.lines.map(l => sexOf(x.id, l.who === 'S' ? 0 : 1)), need: x.after }));
+const talks = () => middleLessons().flatMap(l => [whole(l.talk, l.title, l.talk.id), whole(l.text, l.text.title, l.text.id)].map(u => ({ ...u, need: l.id })));
+const long = () => recordings().map(x => whole(x, `${x.title_en} (${x.lvl})`, x.id)).sort((a, b) => a.title.slice(-3).localeCompare(b.title.slice(-3)));
 let G = null;
 const groups = () => (G ||= [
   { id: 'first', name: 'First words', face: ['wave', 'teal'], units: wordLessons().map(l => ({ id: l.id, from: l.id, title: l.title, kind: 'lesson', items: l.items })) },
+  { id: 'scene', name: 'First conversations', face: ['mask', 'teal'], units: scenes() },
   { id: 'every', name: 'Everyday life', face: ['bus', 'red'], units: middleLessons().map(l => ({ id: l.id, from: l.id, title: l.title, kind: 'middle', items: l.items })) },
+  { id: 'talk', name: 'Conversations and short texts', face: ['talk', 'teal'], units: talks() },
+  { id: 'long', name: 'Long recordings', face: ['head', 'blue'], units: long() },
   { id: 'story', name: 'The story', face: ['books', 'leaf'], units: chapters().map(c => ({ id: c.id, from: c.id, title: c.title_en, kind: 'story', lines: c.lines, en: c.en })) },
   { id: 'say', name: 'Useful sentences', face: ['talk', 'pink'], units: sentences() },
   { id: 'speak', name: 'Phrases for the speaking exam', face: ['mic', 'red'], units: phrases() },
@@ -48,8 +59,8 @@ const groups = () => (G ||= [
 ].filter(g => g.units.length));
 const all = () => groups().flatMap(g => g.units), heardOf = g => g.units.filter(u => state.ear[u.id]).length;
 const mix = () => { const L = wordLessons(), known = L.filter(l => lessonDone(l.id)); return { id: 'mix', title: 'Mixed review', items: shuffle((known.length ? known : L.slice(0, 3)).slice(-6).flatMap(l => l.items.map(it => ({ ...it, from: l.id })))).slice(0, 12) }; };
-// For the plan of the day: a lesson that was learned but not heard yet, then the words for level 5 and of the exam, one part after the other. They are taught in the recording itself.
-export const nextEars = () => { const n = nextEar(); if (n) return n; const G = groups(), f = (id, t = () => true) => G.find(g => g.id === id)?.units.find(u => !state.ear[u.id] && t(u)); return f('every', u => state.zero[u.id]) || f('five') || f('say') || f('exam') || null; };
+// For the plan of the day: a lesson that was learned but not heard yet, then the first conversations and those of finished lessons, the words for level 5, sentences, long recordings and the words of the exam, one part after the other. They are taught in the recording itself.
+export const nextEars = () => { const n = nextEar(); if (n) return n; const G = groups(), f = (id, t = () => true) => G.find(g => g.id === id)?.units.find(u => !state.ear[u.id] && t(u)); return f('scene', u => state.zero[u.need]) || f('every', u => state.zero[u.id]) || f('talk', u => state.zero[u.need]) || f('five') || f('say') || f('long') || f('exam') || null; };
 // The learner's own lists, made new each time: the latest lessons mixed, the words that wait for a review, and the words that were wrong. Hearing them changes no card: a review needs an answer.
 const waiting = () => { const now = new Date(), at = w => new Date(state.cards[w.id].due); return C.words.filter(w => state.cards[w.id] && w.en && at(w) <= now).sort((a, b) => at(a) - at(b)).slice(0, MANY); };
 const OWN = { mix, due: () => ({ id: 'due', title: 'Words that wait for you', items: waiting() }), missed: () => ({ id: 'missed', title: 'Words you miss', items: missedOpen().slice(0, MANY).map(m => ({ ...m, ...C.words.find(w => w.fr === m.fr) })) }) };
@@ -64,9 +75,10 @@ async function soundOf(u) {
   const fr = t => { const one = clipUrl(t); if (one) return [{ url: one }]; const P = t.split(/\s*,\s*/).map(x => clipUrl(x)); if (P.length < 2 || !P.every(Boolean)) throw new Error('no clip: ' + t); return P.flatMap((x, k) => (k ? [{ gap: 250 }] : []).concat({ url: x })); };
   const gap = ms => ({ gap: ms }), hello = [en(E.all && Object.keys(E.all.t)[0], 'all'), gap(1200)], bye = [gap(300), en(Object.keys(E.all.t)[1], 'all'), gap(400)];
   if (u.lines) {
-    const L = lineUrls(u); if (!L.length || !L.every(Boolean)) return null;
-    const S = u.lines.map((l, k) => ({ teach: { fr: l[1], en: u.en[k] }, parts: [{ url: L[k] }, gap(500), en(u.en[k], u.from), gap(600), { url: L[k] }, gap(900)] }));
-    return { ...await buildTrack([...S, ...S.map((x, k) => ({ parts: [...(k ? [] : [gap(1200)]), { url: L[k] }, gap(450)] }))]), cues: [...S, ...S] };
+    const L = u.who ? u.lines.map((l, k) => clipUrl(l[1], u.who[k])) : lineUrls(u); if (!L.length || !L.every(Boolean)) return null;
+    const all = (say, last = []) => u.lines.map((l, k) => ({ teach: { fr: l[1], en: u.en[k] }, parts: [...(k ? [] : say), { url: L[k] }, gap(450), ...(k === L.length - 1 ? last : [])] })), tell = n => [gap(700), en(Object.keys(E.all.t)[n], 'all'), gap(900)];
+    const S = u.lines.map((l, k) => ({ teach: { fr: l[1], en: u.en[k] }, parts: [...(u.first && !k ? tell(3) : []), { url: L[k] }, gap(500), en(u.en[k], u.from), gap(600), { url: L[k] }, gap(900)] }));
+    const Q = u.first ? [...all(tell(2)), ...S, ...all(tell(4), bye)] : [...S, ...all([gap(1200)])]; return { ...await buildTrack(Q), cues: Q };
   }
   const can = it => { try { fr(sayFr(it)); en(it.en, u.from || it.from); return true; } catch { return false; } }, items = u.items.filter(can); if (!items.length || (!OWN[u.id] && items.length < u.items.length * .7)) return null;
   const Q = buildCues(items), S = Q.map((c, k) => {
@@ -118,7 +130,7 @@ export function screenEar(id) {
   const halt = () => { on = false; run++; if (S) track.pause(); else stop(); wake(false); btn(); };
   const done = () => {
     halt(); keep(); track.close(); const nx = after(l) || (l.kind === 'lesson' ? nextEar() : null), n = (l.items || l.lines).length;
-    render(l.title, `${fin({ stop: { kind: 'ear', id: l.id }, title: 'Finished', text: l.lines ? 'You heard the whole chapter.' : `You heard ${n} ${l.items?.[0].fr.length > 24 ? 'sentences' : 'words'}, several times each.` })}${stage() === 0 ? finishHtml() : `${nx ? `<a class="btn primary wide startbtn" href="#/ear/${nx.id}">Next: ${esc(nx.title)}</a>` : ''}<a class="btn wide" style="margin-top:8px" href="#/today">Back to your path</a>`}`, { back: '#/ear', tab: 'practice' });
+    render(l.title, `${fin({ stop: { kind: 'ear', id: l.id }, title: 'Finished', text: l.lines ? l.first ? 'You heard all of it, three times.' : 'You heard the whole chapter.' : `You heard ${n} ${l.items?.[0].fr.length > 24 ? 'sentences' : 'words'}, several times each.` })}${stage() === 0 ? finishHtml() : `${nx ? `<a class="btn primary wide startbtn" href="#/ear/${nx.id}">Next: ${esc(nx.title)}</a>` : ''}<a class="btn wide" style="margin-top:8px" href="#/today">Back to your path</a>`}`, { back: '#/ear', tab: 'practice' });
   };
   const jump = d => { i = Math.max(0, Math.min(Q.length - 1, i + d)); if (S) { track.seek(S.at[i]); return show(word(Q[i]), !!Q[i].ask); } const was = on; halt(); const c = Q[i]; show(c.teach || c.ask, !!c.ask); if (was) go(); };
   const AWAKE = 'Keep this screen open. The sound stops when the phone locks, so the app keeps the screen on while it plays.', NOTE = 'You can lock your phone, the lesson goes on. Then the next one starts by itself, until you press pause.';
