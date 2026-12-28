@@ -37,7 +37,7 @@ export const setHuman = h => { human = h || {}; };
 function humanUrl(t) { for (const k of teacher === 'm' ? ['m'] : ['w']) if (human[k]?.files?.[t]) return human[k].dir + human[k].files[t]; return null; }
 // The app's own two Canadian voices: 'w' woman, 'm' man. 'device' = the phone's or computer's voice.
 let voiceSets = {}; let teacher = 'w';
-const plain = t => t.toLowerCase().replace(/’/g, "'").replace(/\s*[.!…]+\s*$/, '').trim();   // "Merci !" can use the clip of "merci"; a question keeps its own
+const plain = t => t.toLowerCase().replace(/’/g, "'").replace(/\s*[.!…]+\s*$/, '').replace(/…/g, '').replace(/\s+/g, ' ').trim();   // "Merci !" can use the clip of "merci"; a question keeps its own
 export const setVoiceSets = v => {
   voiceSets = {};
   for (const k of ['w', 'm']) { const f = v?.[k]?.files; if (!f) continue; const loose = {}; for (const t in f) loose[plain(t)] ||= f[t]; voiceSets[k] = { dir: v[k].dir, f, loose }; }

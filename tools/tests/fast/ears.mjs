@@ -9,7 +9,7 @@ const need = (id, T) => { const miss = T.map(bare).filter(t => !E[id]?.t[t]); ok
 for (const l of J('data/v2/zero.json').lessons) if (l.kind !== 'letter') need(l.id, l.items.map(i => i.en)); for (const l of J('data/v2/middle.json').lessons) need(l.id, l.items.map(i => i.en)); for (const c of J('data/v2/stories.json').chapters) need(c.id, c.en);
 for (const f of ['core-words', 'exam-words']) { const d = J(`data/v2/${f}.json`); for (const p of d.packs) need(p.id, d.words.filter(w => w.pack === p.id).flatMap(w => [w.en, w.exEn])); }
 // Every lesson in the list, opened: is it one recording? The fake browser keeps what was put together.
-const p = await boot({ st: state(41), hash: '#/ear' }), ids = p.$$('.shelf a[href^="#/ear/"]').map(a => a.getAttribute('href')); ok(ids.length > 150 && p.$$('.shelf').length === 5, `${ids.length} lessons in five groups`); let one = 0; const alone = [];
+const p = await boot({ st: state(41), hash: '#/ear' }), ids = p.$$('.shelf a[href^="#/ear/"]').map(a => a.getAttribute('href')); ok(ids.length > 150 && p.$$('.shelf').length === 7, `${ids.length} lessons in seven groups`); let one = 0; const alone = [];
 for (const h of ids) { await p.go(h); await p.until(() => /lock your phone|Keep this screen/.test(p.text('#eNote')), 6000, h); if (/lock your phone/.test(p.text('#eNote'))) one++; else alone.push(h.slice(6)); ok(p.$('#eMin') && p.$('#eFr').textContent, ' ' + h); }
 ok(one >= ids.length - 4, `${one} of ${ids.length} are one recording and go on when the phone is locked`, alone.join(' ')); if (alone.length) console.log('    clip by clip:', alone.join(' ')); ok(!p.errs.length, 'no errors', p.errs[0]); p.close();
 // The order: a word is asked only after it was heard with its meaning.
