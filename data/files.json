@@ -1,5 +1,5 @@
 {
-"v": "5.146.0",
+"v": "5.147.0",
 "f": {
 "charts.css": "ec58428fb4ba",
 "data/credits.html": "149c2faf2f8c",
@@ -102,7 +102,7 @@
 "js/about.js": "a20a691b6534",
 "js/almost.js": "4a2b844ea522",
 "js/aloud.js": "976b502533d2",
-"js/app.js": "05c3925afa85",
+"js/app.js": "47f576656e42",
 "js/around.js": "989a7742e322",
 "js/art-cards.js": "4909e696e18a",
 "js/art-more.js": "145253117731",
@@ -155,7 +155,7 @@
 "js/people.js": "d3621d3543d8",
 "js/photos.js": "6402bc39ff2c",
 "js/pieces.js": "90816a05dce9",
-"js/practice.js": "cd095c2c5d73",
+"js/practice.js": "8fd756e260fd",
 "js/readsteps.js": "f72fcb8b7d67",
 "js/recbox.js": "890afdb308dc",
 "js/recorder.js": "1ec1373ad31f",

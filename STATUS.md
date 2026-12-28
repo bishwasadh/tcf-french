@@ -2,6 +2,9 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.147.0 (2026-12-28): the short timed test keeps your answers
+- **Repaired: when the 15 minutes ran out while the app was closed, everything you had answered was gone** and the start page came back. Now the result shows, with the questions that had no time as "none". The full mock test and the timed writing did this right already. Found because `practice.py` failed now and then on a slow computer; it tests both cases now.
+
 ## v5.146.0 (2026-12-28): linking words in more than one sentence
 - **The drill "linking words" has 50 more sentences for 25 of its 30 words**, all of them from other places in the app and already said by our own voices. Before, each word always came with the same sentence, so the sentence was learned and not the word. (`more` in `data/v2/linking.json`; `check_v2.py` looks that the word is in each sentence once.)
 
