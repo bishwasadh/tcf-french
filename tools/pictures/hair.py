@@ -58,3 +58,27 @@ def grow(arm,me,length=.022,lift=.0035,count=60000,steps=7,clump=1500,thick=.000
                 for l in list(b.inputs['Roughness'].links):m2.node_tree.links.remove(l)
                 b.inputs['Roughness'].default_value=.62;b.inputs['Specular IOR Level'].default_value=.12
     return made
+def head_images(me,what):      # the picture files of the painted head: what = 'color', 'normal'
+    return {n.image for o in me for m in o.data.materials if m and 'head' in m.name for n in m.node_tree.nodes if n.type=='TEX_IMAGE' and '_'+what in n.image.filepath}
+def head_node(me,kind):return [(m.node_tree,n) for m in {m for o in me for m in o.data.materials if m and 'head' in m.name} for n in m.node_tree.nodes if n.type==kind]
+def full(im):w,h=im.size;a=np.empty(w*h*4,np.float32);im.pixels.foreach_get(a);a=a.reshape(h,w,4);return a,*np.meshgrid((np.arange(w)+.5)/w,(np.arange(h)+.5)/h)
+def bald(me):      # the painted hair becomes skin
+    for im in head_images(me,'color'):
+        is_=paint(im)[1];a,U,V=full(im);k=a.shape[0]//is_.shape[0];h=np.clip(blur(is_,16)*7,0,1);h=np.kron(h,np.ones((k,k),np.float32));keep=(1-h)*(a[:,:,:3].sum(2)>.05)*(V>.52);r=a.shape[0]//24;c=a[:,:,:3]*keep[:,:,None];w=keep
+        for _ in range(3):c=blur(c,r);w=blur(w,r)
+        skin=c/np.maximum(1e-4,w)[:,:,None];g=np.random.default_rng(2).normal(0,1,h.shape);g=blur(g,2)*5;g/=g.std();d=a[:,:,:3].mean(2,keepdims=True);d=(d-blur(d[:,:,0],14)[:,:,None])*.10
+        a[:,:,:3]=a[:,:,:3]*(1-h[:,:,None])+np.clip(skin*(1+.022*g[:,:,None])+d,0,1)*h[:,:,None];im.pixels.foreach_set(a.ravel());im.update()
+def mask(me):      # a black woollen mask, open only at the eyes
+    for im in {n.image for o in me for m in o.data.materials if m and 'body' in m.name for n in m.node_tree.nodes if n.type=='TEX_IMAGE' and '_color' in n.image.filepath}:a=full(im)[0];a[:,:,:3]=.03+a[:,:,:3].mean(2,keepdims=True)*.05;im.pixels.foreach_set(a.ravel());im.update()      # dark clothes
+    for im in head_images(me,'color'):
+        a,U,V=full(im);q=(abs((U-.5)/.112)**3.2+abs((V-.733)/.036)**3.2)**(1/3.2);on=np.clip((q-1)/.05,0,1)*(V>.30);roll=np.exp(-((q-1.13)/.10)**2);f=2*math.pi;knit=.5+.5*np.sin(U*f*150+1.4*abs(np.sin(V*f*95)));fluff=blur(np.random.default_rng(3).normal(0,1,U.shape),1);z=knit*.75+fluff*.18+roll*1.6
+        a[(U<.205)&(V<.41),:3]=.004;wool=np.stack([(.052+.05*knit+.018*fluff+.02*roll)*c for c in(1,1,1.06)],2);a[:,:,:3]=a[:,:,:3]*(1-on[:,:,None])+np.clip(wool,0,1)*on[:,:,None];im.pixels.foreach_set(a.ravel().astype(np.float32));im.update()
+        b=bpy.data.images.new('knit',a.shape[1],a.shape[0],float_buffer=True,is_data=True);b.pixels.foreach_set(np.stack([z,on,z,np.ones_like(z)],2).astype(np.float32).ravel());b.update()
+    for t,p in head_node(me,'BSDF_PRINCIPLED'):
+        N,L=t.nodes,t.links;i=N.new('ShaderNodeTexImage');i.image=b;s=N.new('ShaderNodeSeparateColor');L.new(i.outputs[0],s.inputs[0]);u=N.new('ShaderNodeBump');u.inputs['Distance'].default_value=.0016;L.new(s.outputs[0],u.inputs['Height']);L.new(s.outputs[1],u.inputs['Strength'])
+        old=p.inputs['Normal'].links[0].from_socket if p.inputs['Normal'].links else None
+        if old:x=N.new('ShaderNodeMix');x.data_type='VECTOR';L.new(s.outputs[1],x.inputs[0]);L.new(old,x.inputs[4]);L.new(u.outputs[0],x.inputs[5]);L.new(x.outputs[1],p.inputs['Normal'])
+        else:L.new(u.outputs[0],p.inputs['Normal'])
+        r=p.inputs['Roughness'];y=N.new('ShaderNodeMath');y.operation='MAXIMUM';
+        if r.links:L.new(r.links[0].from_socket,y.inputs[0])
+        z=N.new('ShaderNodeMath');z.operation='MULTIPLY';z.inputs[1].default_value=.95;L.new(s.outputs[1],z.inputs[0]);L.new(z.outputs[0],y.inputs[1]);L.new(y.outputs[0],r)

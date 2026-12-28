@@ -21,5 +21,8 @@ WORDS={'nurse':(P+'Medical_Female_01',''),'cook':(P+'Chef_Female_01',''),'doctor
  'student':(F+'08',''),'studentm':(M+'04',''),'sad':(F+'03','sad'),'angry':(M+'05','angry'),'tired':(M+'02','tired'),'bored':(F+'01','bored'),'scared':(F+'07','scared'),'worried':(P+'Business_Female_03','worried'),'proud':(M+'13','proud'),
  'cry':(F+'08','cry'),'headache':(F+'02','pain'),'ill':(M+'16','ill'),'dunno':(M+'07','unsure'),'hello':(P+'Medical_Female_02','happy'),'laugh':(M+'17','laugh'),'think':(M+'03','think'),}
 WORDS.update(boy=('Children/Male_Child_01','happy'),girl=('Children/Female_Child_01','happy'))
+WORDS.update(bald=(M+'14','happy'),thief=(M+'13','stern'))
 for k,(w,m) in WORDS.items():CAST['w-'+k]={'who':w,'side':'front','feel':m,'one':True}
 CAST['w-studentm']['up']=.045
+WORDS['throat']=(M+'16','');CAST['w-throat']={'who':M+'16','side':'front','feel':'','one':True,'lens':300,'up':-.062,'tilt':-10}
+CAST['w-bald']['head']='bald';CAST['w-thief']['head']='mask'

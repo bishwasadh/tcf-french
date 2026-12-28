@@ -24,7 +24,7 @@ MOODS={'':B,'glad':{**B,**SM(1),'AU_12_LipCornerPuller':.5,'AU_06_CheekRaiser':.
  'bored':{**N,**BL(.42),**FR(.4),'AK_33_MouthLeft':.5,'AU_62_EyesTurnRight':.6},'scared':{**N,**WI(1),'AK_03_BrowInnerUp':1,'AU_20_LipStretcher':.9,'AU_25_LipsPart':.7,'AK_25_JawOpen':.15},'worried':{**N,**FR(.4),'AK_03_BrowInnerUp':1,'AU_04_BrowLowerer':.5,'AU_28_LipSuck':.3},
  'proud':{**B,**SM(.7),'AU_12_LipCornerPuller':.7,'AU_17_ChinRaiser':.4},'cry':{**N,**FR(1),**BL(.8),'AK_03_BrowInnerUp':1,'AU_20_LipStretcher':.6,'AU_25_LipsPart':.5,'AU_06_CheekRaiser':.8},'pain':{**N,**BL(.9),**BD(.8),'AU_04_BrowLowerer':1,'AU_20_LipStretcher':.7,'AU_06_CheekRaiser':.8},
  'ill':{**N,**BL(.5),**FR(.6),'AK_03_BrowInnerUp':.8},'unsure':{**N,**FR(.5),'AK_04_BrowOuterUpLeft':.9,'AK_03_BrowInnerUp':.6,'AK_33_MouthLeft':.5,'AU_17_ChinRaiser':.6},'happy':{**B,**SM(1),'AU_12_LipCornerPuller':.9,'AU_06_CheekRaiser':.9},
- 'laugh':{**B,**SM(1),**BL(.5),'AU_12_LipCornerPuller':1,'AU_06_CheekRaiser':1,'AK_25_JawOpen':.35,'AU_25_LipsPart':.8},'think':{**N,'AU_63_EyesUp':.7,'AU_61_EyesTurnLeft':.5,'AK_04_BrowOuterUpLeft':.5,'AK_38_MouthPucker':.3,'AK_33_MouthLeft':.4},'hush':{**B,'AK_38_MouthPucker':.9}}
+ 'laugh':{**B,**SM(1),**BL(.5),'AU_12_LipCornerPuller':1,'AU_06_CheekRaiser':1,'AK_25_JawOpen':.35,'AU_25_LipsPart':.8},'think':{**N,'AU_63_EyesUp':.7,'AU_61_EyesTurnLeft':.5,'AK_04_BrowOuterUpLeft':.5,'AK_38_MouthPucker':.3,'AK_33_MouthLeft':.4},'stern':{**N,**BD(1),'AU_04_BrowLowerer':1},'hush':{**B,'AK_38_MouthPucker':.9}}
 HEAD={'tired':12,'sad':12,'cry':16,'pain':12,'ill':8,'think':-9,'proud':-7}
 def one(name,out):
     q=CAST[name];out=os.path.join(out,name);os.makedirs(out,exist_ok=True);bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -35,10 +35,11 @@ def one(name,out):
     e.location=(side['x'],0,side.get('z',0));e.rotation_euler[2]=math.radians(side['rot']);bpy.context.view_layer.update()
     turn(arm,'Neck','Z',side['look']*.45);turn(arm,'Head','Z',side['look']*.55);turn(arm,'Head','X',side.get('tilt',HEAD.get(q.get('feel'),0)))
     for l in L['lamps']:light(*l)
-    c=cam((0,-2.30,1.56),(0,0,1.49),112,2.8,(0,-.12,1.5)) if q['side']=='front' else cam((0,-2.30,1.52),(0,0,1.40),66,2.6,(0,-.12,1.5));bpy.context.view_layer.update()
+    c=cam((0,-2.30,1.56),(0,0,1.49),q.get('lens',112),2.8 if 'lens' not in q else 8,(0,-.12,1.5)) if q['side']=='front' else cam((0,-2.30,1.52),(0,0,1.40),66,2.6,(0,-.12,1.5));bpy.context.view_layer.update()
     if q['side']=='front':      # everybody as high in the picture as everybody else
         h=arm.matrix_world@arm.pose.bones['Bip01 Head'].matrix.translation;c.location.z=h.z+LOOK+q.get('up',0);bpy.context.view_layer.update()
-    hair.grow(arm,me,**HAIR.get(q['who'],{}))
+    if q.get('head'):getattr(hair,q['head'])(me)      # bald, or with a mask
+    else:hair.grow(arm,me,**HAIR.get(q['who'],{}))
     def shot(f,box=None):
         r=s.render;r.use_border=r.use_crop_to_border=bool(box)
         s.cycles.samples=56 if box else 128

@@ -381,6 +381,57 @@ def x_vacuum():      # a vacuum cleaner with a hose
     C=lambda t:sum((Vector(p)*(math.comb(4,i)*t**i*(1-t)**(4-i)) for i,p in enumerate(P)),Vector());N=70
     for i in range(N):rod(k,C(i/N),C((i+.62)/N),.052);rod(k,C(i/N),C((i+1)/N),.043)
     rod(st,(-.96,.0,z+1.24),(-.62,-.45,z+.10),.036);box(k,-.60,-.52,z+.055,.62,.20,.09,.03,(0,0,-14));end(S,'x_vacuum',[])
+def x_tempo():      # a car shelter for the winter, as Québec knows it: a white tent over the driveway
+    S=start(-.15,cz=.32,tilt=9,dist=14.5);t=math.radians(-34);R=random.Random(4);w=mat('sheet',(.74,.77,.80),.42,0,2,.05,.25,coat=.15);sn=mat('snow',(.86,.89,.94),.8,0,5,.06,.6);g=mat('zip',(.30,.32,.35),.5);n=48;L=3.6;z=-.95
+    def arch(k,sag=0):      # half of the outline, from the ground on the left over the top to the right
+        u=2*k/n-1;a=abs(u);sx=1 if u>0 else -1
+        if a>.62:x,h=1.12-.02*(1-(a-.62)/.38),1.18*(1-(a-.62)/.38)
+        else:b=a/.62;x,h=1.10*math.sin(b*math.pi/2)**1.12,1.18+.92*math.cos(b*math.pi/2)**.92
+        return sx*(x-sag),h-sag*.8
+    at=lambda x,y,h:(x*math.cos(t)-(y)*math.sin(t)-.10,x*math.sin(t)+y*math.cos(t),z+h);b=bmesh.new();V=[];m=90
+    for i in range(m+1):
+        q=i/m;sag=.045*abs(math.sin(q*math.pi*5))**.6;V.append([b.verts.new(at(arch(k,sag)[0],(q-.5)*L,arch(k,sag)[1])) for k in range(n+1)])
+    for p,q in zip(V,V[1:]):
+        for k in range(n):b.faces.new((p[k],p[k+1],q[k+1],q[k]))
+    bmesh.ops.recalc_face_normals(b,faces=b.faces);me=bpy.data.meshes.new('t');b.to_mesh(me);add(me,'t',w,smooth=True)
+    b=bmesh.new();c=[[b.verts.new(at(arch(k)[0]*r,-L/2-.02+.035*math.sin(r*7)*math.sin(k*.9),arch(k)[1]*r if r else 0)) for k in range(n+1)] for r in(1,.9,.75,.6,.45,.3,.15,.02)]
+    for p,q in zip(c,c[1:]):
+        for k in range(n):b.faces.new((p[k],p[k+1],q[k+1],q[k]))
+    bmesh.ops.recalc_face_normals(b,faces=b.faces);me=bpy.data.meshes.new('f');b.to_mesh(me);add(me,'f',w,smooth=True)
+    for x,h in((-.80,1.50),(.80,1.50)):rod(g,at(x,-L/2-.05,0),at(x,-L/2-.05,h),.014)
+    rod(g,at(-.80,-L/2-.05,1.50),at(.80,-L/2-.05,1.50),.014);o=box(mat('window',(.55,.63,.70),.08,coat=.8),*at(0,-L/2-.045,1.72),.52,.01,.22,.01,(0,0,math.degrees(t)))
+    for i in range(6):
+        P=[at(arch(k)[0]*1.004,(i/5-.5)*L,arch(k)[1]*1.003) for k in range(n+1)]
+        for p,q in zip(P,P[1:]):rod(w,p,q,.022)
+    b=bmesh.new();N=110;G=[[b.verts.new(((i/N-.5)*13,(j/N-.42)*13,z-.02+.03*math.sin(i*.33+j*.11)+.025*math.sin(j*.41-i*.2)+R.uniform(-.004,.004))) for j in range(N+1)] for i in range(N+1)]
+    for i in range(N):
+        for j in range(N):b.faces.new((G[i][j],G[i+1][j],G[i+1][j+1],G[i][j+1]))
+    me=bpy.data.meshes.new('g');b.to_mesh(me);add(me,'g',sn,smooth=True)
+    for x,y,a,s in((1.32,-.2,1.9,1),(1.42,1.0,1.5,2),(-1.35,-.3,1.6,3)):o=heap(sn,*at(x,y,-.03),a,.7,.17,s);o.rotation_euler=(0,0,t+math.pi/2)
+    end(S,'x_tempo',[])
+def x_pate():      # a piece of pâté chinois: meat, corn, mashed potatoes
+    S=start(.25,cz=.02,tilt=21);table(-.55,(.20,.11,.06));w=mat('plate',(.86,.86,.84),.18,coat=.7);z=-.55;lathe(w,[(0,0),(.62,0),(.70,.03),(1.12,.11),(1.13,.125),(1.11,.13),(.70,.055),(.60,.04),(0,.04)],0,0,z);R=random.Random(7);t=math.radians(27);X,Y=.56,.42;z+=.04
+    at=lambda x,y:(x*math.cos(t)-y*math.sin(t),x*math.sin(t)+y*math.cos(t));M=[mat(f'm{i}',c,.6,0,22,.6,1,coat=.1) for i,c in enumerate(((.17,.078,.040),(.22,.105,.055),(.12,.052,.027)))];K=[mat(f'k{i}',c,.22,0,5,.15,.1,coat=.6) for i,c in enumerate(((.86,.50,.03),(.80,.42,.02),(.90,.60,.08)))]
+    box(M[2],*at(0,0),z+.10,2*X-.10,2*Y-.10,.20,.03,(0,0,27))
+    def lump(m,x,y,h,r,f):o=ball(m,*at(x,y),h,r);o.scale=(R.uniform(.8,1.3),R.uniform(.7,1.1),f);o.rotation_euler=(R.uniform(0,3),R.uniform(0,3),R.uniform(0,6))
+    def rim():      # a point near one of the sides of the piece
+        a=R.random()
+        return (R.uniform(-X,X),-Y+R.uniform(-.02,.06)) if a<.5 else ((R.choice((-1,1))*(X-R.uniform(-.02,.06)),R.uniform(-Y,Y)) if a<.95 else (R.uniform(-X,X),Y))
+    for i in range(2600):x,y=rim();s=R.uniform(.018,.055);box(M[i%3],*at(x,y),z+R.uniform(.01,.21),s,s*R.uniform(.5,1),s*R.uniform(.4,.9),s*.16,[R.uniform(0,90) for _ in'xyz'])
+    for i in range(560):x,y=rim();lump(K[i%3],x*1.01,y*1.01,z+R.uniform(.215,.31),R.uniform(.030,.038),.6)
+    box(K[1],*at(0,0),z+.26,2*X-.10,2*Y-.10,.12,.03,(0,0,27))
+    for i in range(26):x,y=R.uniform(-.9,.9),-Y-R.uniform(.05,.22);lump((K+M)[i%6],x*.8,y,z+.03,R.uniform(.026,.04),.75)
+    p=mat('mash',(.80,.60,.27),.55,0,7,.45,.9);b=bmesh.new();n=70;ph=[R.uniform(0,6) for _ in range(8)];F=lambda x,y:.022*math.sin(5*x+ph[0]+3*y)+.018*math.sin(7*y+ph[1]+4*x)+.012*math.sin(17*x+ph[2]-9*y)+.010*math.sin(21*y+ph[3]+13*x)+.006*math.sin(41*x+29*y+ph[4])+.005*math.sin(47*y-33*x+ph[5])+R.uniform(-.003,.003)
+    top=[[None]*(n+1) for _ in range(n+1)]
+    for i in range(n+1):
+        for j in range(n+1):
+            x,y=2*i/n-1,2*j/n-1;e=max(abs(x),abs(y));r=max(0,(e-.80)/.20);top[i][j]=b.verts.new((*at(x*X*(1.02+.010*math.sin(5*y+1)+.006*math.sin(13*y)),y*Y*(1.02+.012*math.sin(4*x+2)+.007*math.sin(15*x))),z+.32+(.20+F(x*X*2,y*Y*2))*(1-r**2.6)**.6+R.uniform(-.010,.010)*(r>0)-.012*(r>.99)))
+    for i in range(n):
+        for j in range(n):b.faces.new((top[i][j],top[i+1][j],top[i+1][j+1],top[i][j+1]))
+    me=bpy.data.meshes.new('mash');b.to_mesh(me);add(me,'mash',p,smooth=True);c=[mat('pap',(.42,.075,.012),.7),mat('pars',(.05,.16,.02),.6)]
+    for i in range(900):
+        x,y=max(-.8,min(.8,R.gauss(0,.42))),max(-.8,min(.8,R.gauss(0,.42)));q=me.vertices[int((x+1)/2*n)*(n+1)+int((y+1)/2*n)].co;s=R.uniform(.003,.008) if i%9 else R.uniform(.010,.022);box(c[i%9==0],q.x,q.y,q.z+.002,s,s*R.uniform(.6,1.4),.003,0,(R.uniform(-20,20),R.uniform(-20,20),R.uniform(0,90)))
+    end(S,'x_pate',[])
 COLOURS={'red':(.58,.015,.012),'blue':(.012,.10,.50),'green':(.02,.30,.06),'yellow':(.88,.52,.01),'white':(.88,.88,.87),'black':(.008,.008,.009),'brown':(.16,.060,.022),'grey':(.24,.25,.26)}
 def tin(name,col):      # an open tin of paint, and a line of the same paint
     S=start(.15,cz=-.05,tilt=33);table(-.62,(.62,.52,.42) if name!='white' else (.28,.17,.10));st=mat('tin',(.62,.63,.65),.3,.95,5,.08);p=mat('paint',col,.12,0,1.5,.04,coat=.9);x,y,z=-.12,.05,-.62
@@ -396,5 +447,5 @@ def tin(name,col):      # an open tin of paint, and a line of the same paint
     for i in range(80):a=2*math.pi*i/80;q=1+.10*math.sin(3*a+1)+.06*math.sin(5*a);v.append(b.verts.new((.34*q*math.cos(a),.24*q*math.sin(a),0)))
     f=b.faces.new(v);r=bmesh.ops.extrude_face_region(b,geom=[f]);bmesh.ops.translate(b,vec=(0,0,.03),verts=[g for g in r['geom'] if isinstance(g,bmesh.types.BMVert)]);bmesh.ops.recalc_face_normals(b,faces=b.faces);me=bpy.data.meshes.new('drop');b.to_mesh(me);add(me,'drop',p,(.74,-.62,z),bevel=.024,seg=5);end(S,'x_c_'+name,[])
 for _k,_c in COLOURS.items():globals()['x_c_'+_k]=lambda k=_k,c=_c:tin(k,c)
-ALL='x_gum x_mop x_pacifier x_bsugar x_scraper x_pothole x_vacuum x_detour x_hush x_broom x_plaster x_star x_battery x_magnet x_chain x_folder x_eraser x_syrup x_drop x_soap x_radiator x_square x_idcard x_tower x_glass x_salt x_pepper x_scales x_arrowdown wsign wboard wcine wbus num cal tile1 tile2 tile3 pricetag door x_up x_left x_right x_yes x_no x_again x_warn x_card x_beside x_onb x_under x_inb x_behind x_front x_play x_swap x_vote'.split()+['x_c_'+k for k in COLOURS]
+ALL='x_tempo x_pate x_gum x_mop x_pacifier x_bsugar x_scraper x_pothole x_vacuum x_detour x_hush x_broom x_plaster x_star x_battery x_magnet x_chain x_folder x_eraser x_syrup x_drop x_soap x_radiator x_square x_idcard x_tower x_glass x_salt x_pepper x_scales x_arrowdown wsign wboard wcine wbus num cal tile1 tile2 tile3 pricetag door x_up x_left x_right x_yes x_no x_again x_warn x_card x_beside x_onb x_under x_inb x_behind x_front x_play x_swap x_vote'.split()+['x_c_'+k for k in COLOURS]
 for n in NAMES or ALL:globals()[n]()

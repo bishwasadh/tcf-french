@@ -2,6 +2,11 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.135.0 (2026-12-28): the last drawings are gone
+- **A real snowy owl** opens its wings when all four levels are reached (`js/owl.js`), instead of the drawn one.
+- **Real-looking pictures for the last words**: leg, dirty, smoke (photos), bald, thief, throat (people, `hair.bald` and `hair.mask` in `tools/pictures/hair.py`), "un abri d'auto" and "le pâté chinois" (`signs.py`).
+- **The front of a word card** shows the word in front of a real room out of focus, not on stripes. It is never a picture of the word, so nothing gives the answer away.
+
 ## v5.134.0 (2026-12-28): people with real hair, and pictures for the words of Québec
 - **The people look much more real**: up to 60,000 single hairs grow on each head, in the colour and direction of the painted ones (`tools/pictures/hair.py`), and an open mouth is not black inside any more (`hum.py`). All 80 people are drawn again.
 - **60 words of the two Québec lists have a picture**: 25 real photos, and a mop, chewing gum, a pothole, a vacuum cleaner and more made with Blender (`QC_WORDS` in `js/art.js`). "une gomme" shows chewing gum, not an eraser.

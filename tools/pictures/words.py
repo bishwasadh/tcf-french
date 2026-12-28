@@ -16,7 +16,7 @@ def save(im,part,q):
     if not os.path.exists(DIR+n):open(DIR+n,'wb').write(b)
     return n
 # Only a part of the photo: from the left, from the top, to the right, to the bottom, from 0 to 1.
-PART={}      # name: (left, top, right, bottom), from 0 to 1
+PART={'leg':(0,.17,1,.83),'cigarette':(.18,0,1,1),'dirty':(.13,.46,.79,.83),'owl':(.08,0,.98,1)}      # name: (left, top, right, bottom), from 0 to 1
 def one(r):
     name,i,part=r[0].split(':')[1],r[1],r[2];p=f'{BIG}/{i}.jpg'
     if not os.path.exists(p):subprocess.run(['curl','-sf','-m','60','-o',p,f'https://open-images-dataset.s3.amazonaws.com/{part}/{i}.jpg'],check=True)

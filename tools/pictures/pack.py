@@ -67,11 +67,12 @@ for n in [k for k,v in CAST.items() if v['side']=='front']:      # people alone:
     if CAST[n].get('one'):im=grade(Image.open(f'{PEOPLE}/{n}/all.png'))
     else:L['solo'][n],im,q=person(n)
     full=photo(BEHIND.get(k,BEHIND['']),n)[0].convert('RGBA');full.alpha_composite(im);r=int(q['u']*2.4);cx,cy=int(q['pivot'][0]),int(q['lip'][1]-q['u']*.55);r=min(r,cx,W-cx);t=max(0,cy-r)
+    if 'lens' in CAST[n]:cx,r,t=W//2,H//2,0      # not the face: the middle of the picture
     L['faces'][k]=[save(full.resize((640,480),3),n+'-w',78,True),save(full.crop((cx-r,t,cx+r,t+2*r)).resize((168,168),3),n+'-wt',78,True)]
 # Things that carry a word (signs.py), with something out of focus behind them
 FONT='/usr/share/fonts/opentype/inter/Inter-Bold.otf'      # any bold font
 SIGNS={'wsign':'4ca716','wboard':'03cb58dfb0ecb4fd','wcine':'4f3ba5fd9898461a','wbus':'4f3ba5fd9898461a','num':'4ca716','cal':'cafe-montreal.jpg','tile1':'cafe-montreal.jpg','tile2':'cafe-montreal.jpg','tile3':'03cb58dfb0ecb4fd'};L['signs']={}
-X={'pricetag':'2fb758af358ea115','door':'cafe-montreal.jpg',**{'x_'+k:'270a75' for k in'up arrowdown left right yes no again warn card play swap detour hush'.split()},'x_tower':'270a75',**{'x_'+k:'cafe-montreal.jpg' for k in'gum mop pacifier bsugar scraper pothole vacuum glass salt pepper scales broom plaster star battery magnet chain folder eraser syrup drop soap radiator square idcard beside onb under inb behind front vote c_red c_blue c_green c_yellow c_white c_black c_brown c_grey'.split()}}
+X={'x_tempo':'a1ef191eb6a6d6fe','x_pate':'cafe-montreal.jpg','pricetag':'2fb758af358ea115','door':'cafe-montreal.jpg',**{'x_'+k:'270a75' for k in'up arrowdown left right yes no again warn card play swap detour hush'.split()},'x_tower':'270a75',**{'x_'+k:'cafe-montreal.jpg' for k in'gum mop pacifier bsugar scraper pothole vacuum glass salt pepper scales broom plaster star battery magnet chain folder eraser syrup drop soap radiator square idcard beside onb under inb behind front vote c_red c_blue c_green c_yellow c_white c_black c_brown c_grey'.split()}}
 for n,ph in {**SIGNS,**X}.items():
     p=os.environ.get('SIGNS','')+'/'+n
     if not os.path.exists(p+'.json'):print('no sign',n);continue

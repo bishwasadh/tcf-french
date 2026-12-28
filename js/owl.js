@@ -1,8 +1,9 @@
-// The happy owl for a passed test: a snowy owl, the bird of Québec, with a tuque and a scarf. Drawn here, moved by look.css.
+// The owl for a passed test: a snowy owl, the bird of Québec, that opens its wings. A real photo ("owl" in tools/pictures/photos.csv); the drawing with a tuque is shown when the photo can't be loaded.
+import { photoOf, hasPhoto } from './photos.js';
 // It is a reward for one moment, not a figure that follows the learner through the app. Put owlHtml() on top of a result.
 const star = (x, y, s, n) => `<path class="ostar" style="--n:${n}" fill="#ffd35c" transform="translate(${x} ${y}) scale(${s})" d="M0-10 2.600-2.600 10 0 2.600 2.600 0 10-2.600 2.600-10 0-2.600-2.600z"/>`;
 const wing = side => `<g class="owing ${side}"><path fill="#e4def6" d="M52 108c-26 6-38 30-32 58 3 8 12 6 15-1 2 7 11 6 13-2 3 5 11 3 11-5z"/><path fill="none" stroke="#8d86b8" stroke-width="3" stroke-linecap="round" d="M34 134l7 4M31 148l7 3"/></g>`;
-export const owlHtml = () => `<div class="owl" role="img" aria-label="A happy owl"><svg viewBox="0 0 200 214" aria-hidden="true">
+const drawn = () => `<svg viewBox="0 0 200 214" aria-hidden="true">
   ${star(24, 52, 1, 0)}${star(178, 60, 1.25, 1)}${star(170, 22, .75, 2)}${star(36, 18, .8, 3)}
   <ellipse class="oshade" cx="100" cy="205" rx="46" ry="6" fill="#0b0a28" opacity=".35"/>
   <g class="obody">${wing('l')}<g transform="matrix(-1 0 0 1 200 0)">${wing('r')}</g>
@@ -14,4 +15,5 @@ export const owlHtml = () => `<div class="owl" role="img" aria-label="A happy ow
     <path fill="#ff8f35" d="M92 103q8-6 16 0-2 13-8 17-6-4-8-17z"/><path fill="#ff9fca" opacity=".7" d="M54 112a7 5 0 1 0 14 0 7 5 0 1 0-14 0zM132 112a7 5 0 1 0 14 0 7 5 0 1 0-14 0z"/>
     <path fill="#e0609a" d="M50 128c30 16 70 16 100 0l3 13c-32 18-74 18-106 0z"/><path class="oscarf" fill="#c94c86" d="M122 138l16-5 8 34-17 4z"/>
     <path fill="#3fa3f2" d="M58 64c0-34 20-48 42-48s42 14 42 48c-26-10-58-10-84 0z"/><path fill="#1f6fc0" d="M53 62c28-14 66-14 94 0q4 7 0 14c-28-13-66-13-94 0q-4-7 0-14z"/><circle class="opom" cx="100" cy="14" r="11" fill="#fff"/>
-  </g></svg></div>`;
+  </g></svg>`;
+export const owlHtml = () => `<div class="owl${hasPhoto('owl') ? ' real' : ''}" role="img" aria-label="A snowy owl opens its wings">${photoOf('owl', drawn())}</div>`;

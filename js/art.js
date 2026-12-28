@@ -335,7 +335,9 @@ for (const [w, n, f, t] of [['blanc / blanche', 'white', '#fff', 'teal'], ['noir
 for (const [w, h, m] of [['quelle heure est-il ?', 10, 10], ['il est une heure', 1, 0], ['il est huit heures', 8, 0], ['huit heures et demie', 8, 30], ['neuf heures et quart', 9, 15], ['midi', 12, 0], ['quinze heures', 15, 0], ['dix-neuf heures trente', 19, 30]]) M[w] = ['clock', h > 12 ? 'navy' : 'sun', { h, m }];
 M.quatre = ['num', 'sun', { n: '4' }];
 // The words of Québec (co36 and co37 in core-words.json).
-const QC_WORDS = `sneaker teal|une espadrille
+const QC_WORDS = `tempo blue|un abri d'auto
+pate sand|le pâté chinois
+sneaker teal|une espadrille
 handbag pink|une sacoche
 snowfall blue|une bordée
 snowblower red|une souffleuse
@@ -540,10 +542,10 @@ export function letterPicture(fr, k = 0) {
   const C = [['#fff', K.teal], [K.yel, K.ink], [K.teal, '#fff'], [K.ink, '#fff']], t = TINTS[k % 5], c = C[t === 'sun' ? 2 : k % 4], up = fr === fr.toUpperCase() && fr !== fr.toLowerCase(), one = [...fr].length;
   return picture([['flat', t], ...(up ? [['tile', 134, 128, 1.45, { t: fr, f: c[0], i: c[1] }], ['tile', 268, 146, 1.2, { t: fr.toLowerCase(), f: '#fff', i: K.teal }]] : [['tile', 200, 142, one > 2 ? 1.45 : 1.6, { t: fr, f: c[0], i: c[1] }]])], { foot: true });
 }
-// The front of a word card: the word alone on the colour that its picture stands on. next = the card under it in the pile.
+// The front of a word card: the word alone, in front of a room out of focus (so that nothing gives the answer away); without photos on the colour that its picture stands on. next = the card under it in the pile.
 export function wordCard(it, open, next) {
-  const w = wordArt(it), t = w?.[1] || tintOf(it.fr), pic = open && w, n = Math.max(...it.fr.split(/[\s-]+/).map(x => x.length), it.fr.length / 2.6, 4);
-  return `<div class="deck">${next ? `<i style="background:${TINT[wordArt(next)?.[1] || tintOf(next.fr)][0]}"></i>` : ''}<div class="wpic face">${pic ? wordPicture(it) : picture([['flat', t]])}${pic ? '' : `<div class="big${t === 'navy' ? ' pale' : ''}" lang="fr" style="--n:${n.toFixed(1)}">${it.fr.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`)}</div>`}</div></div>${pic ? `<div class="big" lang="fr">${it.fr.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`)}</div>` : ''}`;
+  const w = wordArt(it), t = w?.[1] || tintOf(it.fr), pic = open && w, n = Math.max(...it.fr.split(/[\s-]+/).map(x => x.length), it.fr.length / 2.6, 4), flat = picture([['flat', t]]), room = pic ? '' : roomOf(hash('room' + it.fr), flat);
+  return `<div class="deck">${next ? `<i style="background:${TINT[wordArt(next)?.[1] || tintOf(next.fr)][0]}"></i>` : ''}<div class="wpic face">${pic ? wordPicture(it) : room}${pic ? '' : `<div class="big${room !== flat ? ' lit' : t === 'navy' ? ' pale' : ''}" lang="fr" style="--n:${n.toFixed(1)}">${it.fr.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`)}</div>`}</div></div>${pic ? `<div class="big" lang="fr">${it.fr.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`)}</div>` : ''}`;
 }
 export const wordThumb = (it, k = 0) => { const w = wordArt(it); return w ? small(w[0], w[1], w[2]) : ''; };
 // The same for a scene or a sentence game: what it is about.
