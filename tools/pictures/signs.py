@@ -212,6 +212,114 @@ def x_scales():      # a brass balance, for the law and for equal things
         for a in(90,210,330):c=math.radians(a);rod(br,(sx,-.04,t),(sx+.27*math.cos(c),-.04+.27*math.sin(c),q),.006)
         lathe(br,[(.30,0),(.295,-.012),(.20,-.075),(.08,-.10),(0,-.105),(0,-.095),(.08,-.09),(.195,-.063),(.285,0)],sx,-.04,q)
     end(S,'x_scales',[])
+def x_detour():S,m,w=road((.80,.30,.01),(.012,.012,.012));k=mat('black',(.012,.012,.012),.4);flat(k,[(-.42,-.50),(-.18,-.50),(-.18,.02),(.12,.02),(.12,-.18),(.52,.14),(.12,.46),(.12,.26),(-.42,.26)],0,-.006,.08,.72);end(S,'x_detour',[])
+def x_hush():      # a loudspeaker, crossed out
+    S,m,w=road((.86,.87,.86),(.50,.012,.012));k=mat('black',(.012,.012,.012),.4);red=mat('red',(.50,.012,.012),.35,coat=.4);flat(k,[(-.50,-.17),(-.26,-.17),(.06,-.44),(.06,.44),(-.26,.17),(-.50,.17)],0,-.006,.08,.62)
+    for r in(.22,.40):flat(k,ring(24,r-.045,r+.045,-48,48),.09,-.006,.08,.9)
+    box(red,0,-.018,.08,1.19,.008,.10,.002,(0,45,0));end(S,'x_hush',[])
+def x_broom():
+    S=start(.2,cz=.12,tilt=8);S.camera.location.z+=.0;table(-.95,(.52,.42,.32));wd=mat('stick',(.62,.40,.20),.45,0,3,.3,.2,(9,9,1),coat=.3);st=mat('straw',(.72,.50,.18),.8,0,30,.45,.5);r2=mat('string',(.55,.03,.03),.7);T=math.radians(-24);o0=Vector((-.62,0,-.93));U=Vector((-math.sin(T),0,math.cos(T)));A=Vector((math.cos(T),0,math.sin(T)));Y=Vector((0,1,0));R=random.Random(2);at=lambda a,b,h:tuple(o0+A*a+Y*b+U*h)
+    rod(wd,at(0,0,.62),at(0,0,2.4),.036)
+    for i in range(520):
+        a,b=R.uniform(-1,1),R.uniform(-1,1);l=R.uniform(-.0,.05);rod(st,at(a*.40+R.uniform(-.02,.02),b*.13,.02+l),at(a*.10,b*.055,.78),.0075)
+    for h,w in((.46,.215),(.54,.18)):
+        for q in(-1,1):rod(r2,at(-w,q*(.05+.11*(.78-h)),h),at(w,q*(.05+.11*(.78-h)),h),.012)
+    lathe(r2,[(.115,0),(.12,.04),(.115,.08),(.06,.12),(.0,.12)]);o=bpy.context.scene.collection.objects[-1];o.location=at(0,0,.70);o.rotation_euler=(0,-T,0);end(S,'x_broom',[])
+def x_plaster():      # a sticking plaster
+    S=start(.15,cz=0,tilt=36);table(-.5,(.30,.42,.46));a=mat('band',(.72,.42,.26),.65,0,30,.06,.3);b=mat('pad',(.60,.33,.20),.7,0,60,.08,.4);k=mat('hole',(.22,.10,.06),.9);t=math.radians(24)
+    def on(m,x,y,z,w,d,h,bev):return box(m,x*math.cos(t)-y*math.sin(t),x*math.sin(t)+y*math.cos(t),z,w,d,h,bev,(0,0,24))
+    o=on(a,0,0,-.485,1.9,.60,.028,.0);o.modifiers.clear();m=o.modifiers.new('r','BEVEL');m.affect='EDGES';m.width=.26;m.segments=16;m.limit_method='WEIGHT';w=o.data.attributes.new('bevel_weight_edge','FLOAT','EDGE')
+    for i,e in enumerate(o.data.edges):
+        v,u=(o.data.vertices[j].co for j in e.vertices);w.data[i].value=1 if abs(v.z-u.z)>.01 else 0
+    on(b,0,0,-.466,.66,.56,.016,.006)
+    for sx in(-1,0,1):
+        for i in range(3 if not sx else 3):
+            for j in range(3):on(k,(sx*.64 if sx else 0)+(i-1)*(.12 if sx else .19),(j-1)*(.15 if sx else .17),-.4695 if sx else -.4565,.026,.026,.002,.001)
+    end(S,'x_plaster',[])
+def x_star():
+    S=start(.2,cz=.0,tilt=5);table(-.72,(.30,.17,.09));g=mat('gold',(.90,.58,.12),.20,1,4,.05);b=bmesh.new();c1,c2=b.verts.new((0,-.20,0)),b.verts.new((0,.20,0));V=[b.verts.new((math.sin(math.pi*i/5)*(.80 if i%2==0 else .34),0,math.cos(math.pi*i/5)*(.80 if i%2==0 else .34))) for i in range(10)]
+    for i in range(10):b.faces.new((c1,V[i],V[(i+1)%10]));b.faces.new((c2,V[(i+1)%10],V[i]))
+    bmesh.ops.recalc_face_normals(b,faces=b.faces);me=bpy.data.meshes.new('star');b.to_mesh(me);add(me,'star',g,(0,0,-.72+.65),(0,0,8),bevel=.012,seg=3);end(S,'x_star',[])
+def x_battery():
+    S=start(.2,cz=-.02,tilt=9);table(-.70,(.62,.52,.42));k=mat('black',(.012,.012,.014),.28,coat=.6);c=mat('copper',(.80,.38,.16),.22,1);st=mat('steel',(.75,.75,.77),.2,1);w=mat('white',(.88,.88,.86),.4)
+    for x,y in((-.34,.10),(.30,-.12)):
+        lathe(st,[(0,0),(.20,0),(.215,.01),(.215,.03)],x,y,-.70);lathe(k,[(.22,.02),(.235,.03),(.235,.80)],x,y,-.70);lathe(c,[(.235,.80),(.235,1.10),(.22,1.12),(.18,1.125)],x,y,-.70);lathe(st,[(.18,1.12),(.085,1.125),(.08,1.18),(.07,1.19),(0,1.19)],x,y,-.70)
+        box(w,x,y-.236,.22,.15,.012,.036,.002);box(w,x,y-.236,.22,.036,.012,.15,.002);box(w,x,y-.236,-.50,.15,.012,.036,.002)
+    end(S,'x_battery',[])
+def x_magnet():      # a horseshoe magnet, and nails that hang on it
+    S=start(.2,cz=.0,tilt=7);table(-.72,(.62,.52,.42));r=mat('red',(.58,.015,.012),.25,0,4,.06,coat=.6);st=mat('steel',(.70,.71,.74),.25,1,9,.08)
+    for m,P in((r,[(.62*math.cos(a),.62*math.sin(a)) for a in [math.pi*i/48 for i in range(49)]]+[(-.62,-.38),(-.30,-.38)]+[(.30*math.cos(a),.30*math.sin(a)) for a in [math.pi*(48-i)/48 for i in range(49)]]+[(.30,-.38),(.62,-.38)]),(st,[(.30,-.38),(.62,-.38),(.62,-.62),(.30,-.62)]),(st,[(-.62,-.38),(-.30,-.38),(-.30,-.62),(-.62,-.62)])):flat(m,P,0,.12,.24,.92,.26).modifiers.new('b','BEVEL').width=.012
+    R=random.Random(4)
+    for sx in(-.42,.42):
+        for i in range(5):
+            x,y=sx+(i-2)*.055,R.uniform(-.08,.06);a=R.uniform(-.10,.10);z=-.335;q=(x+a,y+R.uniform(-.05,.05),z-.30);rod(st,(x,y,z),q,.011);disc(st,x,y,z,.026,.01).rotation_quaternion=(1,0,0,0)
+    end(S,'x_magnet',[])
+def x_chain():
+    S=start(.2,cz=0,tilt=0);st=mat('steel',(.62,.64,.68),.25,1,5,.15,.1)
+    for i in range(-5,6):      # links, one after the other, each turned a quarter
+        b=bmesh.new();n,k=64,16;V=[]
+        for a in range(n):
+            t=2*math.pi*a/n;cx=.20*(1 if math.cos(t)>0 else -1);p=Vector((cx+.17*math.cos(t),0,.17*math.sin(t)));o=Vector((math.cos(t),0,math.sin(t)));V.append([b.verts.new(p+o*.062*math.cos(2*math.pi*j/k)+Vector((0,.062*math.sin(2*math.pi*j/k),0))) for j in range(k)])
+        for a in range(n):
+            for j in range(k):b.faces.new((V[a][j],V[(a+1)%n][j],V[(a+1)%n][(j+1)%k],V[a][(j+1)%k]))
+        bmesh.ops.recalc_face_normals(b,faces=b.faces);me=bpy.data.meshes.new('link');b.to_mesh(me);x=i*.60;z=.035*x*x*1.6-.12;add(me,'link',st,(x,0,z),(90*(i%2)+20,-math.degrees(math.atan(.112*x)),0),smooth=True)
+    end(S,'x_chain',[])
+def x_folder():
+    S=start(.2,cz=0,tilt=40);table(-.5,(.30,.17,.09));f=mat('folder',(.74,.50,.20),.7,0,14,.08,.1);f2=mat('folder2',(.66,.43,.16),.7,0,14,.08,.1);pa=mat('paper',(.92,.92,.90),.8,0,40,.02,.1);t=-10
+    def on(m,x,y,z,w,d,h,bev=.004,a=0):c,s_=math.cos(math.radians(t)),math.sin(math.radians(t));return box(m,x*c-y*s_,x*s_+y*c,z,w,d,h,bev,(0,0,t+a))
+    on(f2,0,.02,-.49,1.62,1.16,.012);on(f2,-.46,.63,-.49,.52,.16,.012,.005)
+    for i in range(7):on(pa,.03+.012*(i%3),.05+.01*(i%2),-.478+i*.007,1.50,1.10,.004,.001,(i%3-1)*.8)
+    on(f,0,-.05,-.415,1.62,1.08,.014).rotation_euler[0]=math.radians(3.5);end(S,'x_folder',[])
+def x_eraser():
+    S=start(.2,cz=0,tilt=30);table(-.5,(.86,.85,.82));r=mat('rub',(.80,.30,.32),.75,0,20,.05,.2);b=mat('blue',(.05,.18,.42),.75,0,20,.05,.2);c=mat('crumb',(.55,.22,.24),.9);g=mat('grey',(.16,.16,.17),.9);R=random.Random(6);box(r,-.24,.12,-.33,.90,.46,.30,.06,(0,0,18));box(b,.38,.32,-.33,.44,.46,.30,.06,(0,0,18))
+    for i in range(6):rod(g,(-1.0+i*.10,-.62+.10*(i%2),-.497),(-.90+i*.10,-.62+.10*((i+1)%2),-.497),.008)
+    for i in range(46):x=R.gauss(-.20,.28);o=ball(c,x,-.42+R.gauss(0,.09),-.492,R.uniform(.007,.017));o.scale=(R.uniform(1,3),1,.7);o.rotation_euler[2]=R.uniform(0,3)
+    end(S,'x_eraser',[])
+def x_syrup():      # a bottle of maple syrup
+    S=start(.25,cz=.05,tilt=8);S.cycles.max_bounces=14;S.cycles.transmission_bounces=12;table(-.80,(.34,.20,.11));z=-.80;x=-.10
+    lathe(clear('glass',1.45),[(0,0),(.36,0),(.40,.04),(.40,.72),(.36,.86),(.18,1.06),(.15,1.12),(.15,1.30),(.13,1.30),(.13,1.12),(.16,1.04),(.33,.84),(.37,.70),(.37,.06),(.33,.03),(0,.03)],x,0,z);lathe(clear('syrup',1.38,(.62,.20,.03)),[(0,.035),(.328,.035),(.367,.065),(.367,.70),(.328,.835),(.20,.97),(0,.97)],x,0,z);lathe(mat('cap',(.50,.02,.015),.35,coat=.4),[(.165,1.22),(.17,1.24),(.17,1.42),(.155,1.44),(0,1.44)],x,0,z)
+    pa=mat('label',(.90,.86,.76),.7,0,30,.03,.1);b=bmesh.new();n=40;V=[[b.verts.new((.406*math.sin(a),-.406*math.cos(a),h)) for a in [math.radians(-52+104*i/n) for i in range(n+1)]] for h in(.16,.62)]
+    for i in range(n):b.faces.new((V[0][i],V[0][i+1],V[1][i+1],V[1][i]))
+    me=bpy.data.meshes.new('label');b.to_mesh(me);add(me,'label',pa,(x,0,z),smooth=True)
+    H=[(0,-.46),(.03,-.46),(.03,-.24),(.30,-.28),(.26,-.18),(.52,.06),(.44,.11),(.48,.27),(.32,.24),(.28,.32),(.14,.16),(.20,.45),(.10,.40),(0,.60)];leaf=mat('leaf',(.55,.03,.02),.6);flat(leaf,H+[(-a,b_) for a,b_ in reversed(H[1:-1])],x,-.412,z+.38,.36,.004)
+    end(S,'x_syrup',[])
+def x_drop():
+    S=start(.2,cz=0,tilt=3);r=mat('blood',(.42,.004,.006),.06,coat=1);lathe(r,[(.56*math.sin(a)*math.sin(a/2)**1.6,.70*math.cos(a)-.02) for a in [math.pi*(80-i)/80 for i in range(81)]]);end(S,'x_drop',[])
+def x_soap():
+    S=start(.2,cz=0,tilt=28);S.cycles.max_bounces=12;S.cycles.transmission_bounces=10;S.cycles.film_transparent_glass=True;table(-.5,(.62,.52,.42));m=mat('soap',(.86,.72,.62),.35,0,2,.05,coat=.3);box(m,-.05,.10,-.36,1.15,.72,.27,.12,(0,0,14));box(mat('soap2',(.80,.65,.55),.4),-.05,.10,-.232,.72,.36,.02,.008,(0,0,14));g=mat('foam',(.92,.94,.96),.12,coat=1);R=random.Random(9)
+    for i in range(420):a=R.uniform(0,6.28);q=.60+abs(R.gauss(0,.16));r=R.uniform(.012,.05)*(1.25-min(1,q-.5));ball(g,-.05+q*math.cos(a),.10+q*.72*math.sin(a),-.5+r*.85,r)
+    end(S,'x_soap',[])
+def x_radiator():
+    S=start(.2,cz=0,tilt=6);table(-.80,(.42,.27,.15));w=mat('white',(.86,.86,.84),.3,0,3,.02,coat=.4);st=mat('steel',(.65,.66,.68),.25,1)
+    for i in range(9):
+        x=-.80+i*.20;box(w,x,0,-.05,.165,.30,1.20,.07)
+        for z in(-.52,.42):rod(w,(x-.11,0,z),(x+.11,0,z),.07)
+    for x in(-.80,.80):box(w,x,0,-.72,.09,.22,.18,.02)
+    rod(st,(.88,0,-.52),(1.12,0,-.52),.035);rod(st,(1.10,0,-.85),(1.10,0,-.36),.035);lathe(w,[(.0,0),(.07,0),(.085,.03),(.085,.18),(.07,.21),(0,.21)],1.10,0,-.38);end(S,'x_radiator',[])
+def x_square():S=start(.2,cz=0,tilt=5);table(-.72,(.62,.52,.42));box(mat('blue',(.012,.12,.42),.35,0,3,.05,coat=.5),0,0,-.05,1.32,.12,1.32,.03);end(S,'x_square',[])
+def x_idcard():      # a card with a photo that is nobody
+    S=start(.15,cz=0);table(-.66,(.30,.17,.09));S.camera.location=(0,-4.1,3.4);S.camera.rotation_euler=(math.radians(44.5),0,0);import mathutils;t=8;M=mathutils.Matrix.Rotation(math.radians(t),4,'Z')
+    def on(m,x,y,z,a,b,h,bev=.004):v=M@Vector((x,y,0));return box(m,v.x,v.y-.1,-.655+z,a,b,h,bev,(0,0,t))
+    w=mat('card',(.84,.88,.90),.4,0,3,.05,coat=.3);b=mat('blue',(.02,.16,.40),.4,coat=.3);g=mat('grey',(.50,.56,.60),.5);d=mat('line',(.12,.15,.18),.6);on(w,0,0,.012,1.72,1.08,.016,.007);on(b,0,.41,.022,1.70,.22,.004,.002);on(g,-.52,-.09,.022,.48,.62,.004,.002)
+    for x,y,r,sy in((-.52,.03,.115,1.15),(-.52,-.27,.20,.62)):v=M@Vector((x,y,0));o=ball(d,v.x,v.y-.1,-.655+.024,r);o.scale=(1,sy,.02);o.rotation_euler[2]=math.radians(t)
+    for y,l in((.17,.72),(.04,.52),(-.09,.80),(-.22,.60)):on(d,-.14+l/2,y,.022,l,.045,.004,.001)
+    on(mat('foil',(.80,.62,.25),.25,1,9,.2),.62,-.33,.022,.22,.16,.004,.01);end(S,'x_idcard',[])
+def x_tower():      # the Eiffel Tower, built of rods
+    S=start(.25,cz=0,dist=8.2);S.camera.data.lens=103;m=mat('iron',(.24,.15,.09),.55,.4,6,.15);Z=-1.03;H=2.0;half=lambda t:.46*math.exp(-3.1*t)+.012+.02*(1-t);wide=lambda t:.155*math.exp(-2.2*t)+.004      # half the width of the tower, and the width of a leg, at the height t
+    def p(cx,cy,ix,iy,t):h=half(t);w=min(wide(t),h);return (cx*(h-ix*w*2 if h-ix*w*2>0 else 0),cy*(h-iy*w*2 if h-iy*w*2>0 else 0),Z+t*H)
+    N=[0,.045,.09,.135,.18,.225,.27,.315,.36,.40,.44,.48,.52,.56,.60,.64,.68,.72,.76,.80,.84,.88,.92]
+    for cx in(-1,1):
+        for cy in(-1,1):
+            for a,b in zip(N,N[1:]):
+                q=[(0,0),(1,0),(1,1),(0,1)];r=.0125*(1-.5*a)
+                for i in range(4):
+                    u,v=q[i],q[(i+1)%4];rod(m,p(cx,cy,*u,a),p(cx,cy,*u,b),r);rod(m,p(cx,cy,*u,a),p(cx,cy,*v,b),r*.6);rod(m,p(cx,cy,*v,a),p(cx,cy,*u,b),r*.6);rod(m,p(cx,cy,*u,b),p(cx,cy,*v,b),r*.6)
+    for t,k,h in((.185,1.16,.05),(.375,1.22,.035),(.905,2.2,.03)):w=2*half(t)*k;box(m,0,0,Z+t*H,w,w,h,.003);box(m,0,0,Z+t*H+h*.8,w*.94,w*.94,h*.5,.002)
+    for s in(-1,1):      # the arches between the legs
+        A=[(.285*math.cos(a),.27*math.sin(a)) for a in [math.pi*i/28 for i in range(29)]]
+        for (a,b),(c,d) in zip(A,A[1:]):
+            e=.40*s;rod(m,(a,e,Z+.06+b),(c,e,Z+.06+d),.011);rod(m,(e,a,Z+.06+b),(e,c,Z+.06+d),.011);rod(m,(a*1.12,e,Z+.06+b*1.12),(c*1.12,e,Z+.06+d*1.12),.008);rod(m,(a,e,Z+.06+b),(c*1.12,e,Z+.06+d*1.12),.005)
+    rod(m,(0,0,Z+.90*H),(0,0,Z+1.0*H),.012);box(m,0,0,Z+.94*H,.045,.045,.05,.004);end(S,'x_tower',[])
 COLOURS={'red':(.58,.015,.012),'blue':(.012,.10,.50),'green':(.02,.30,.06),'yellow':(.88,.52,.01),'white':(.88,.88,.87),'black':(.008,.008,.009),'brown':(.16,.060,.022),'grey':(.24,.25,.26)}
 def tin(name,col):      # an open tin of paint, and a line of the same paint
     S=start(.15,cz=-.05,tilt=33);table(-.62,(.62,.52,.42) if name!='white' else (.28,.17,.10));st=mat('tin',(.62,.63,.65),.3,.95,5,.08);p=mat('paint',col,.12,0,1.5,.04,coat=.9);x,y,z=-.12,.05,-.62
@@ -227,5 +335,5 @@ def tin(name,col):      # an open tin of paint, and a line of the same paint
     for i in range(80):a=2*math.pi*i/80;q=1+.10*math.sin(3*a+1)+.06*math.sin(5*a);v.append(b.verts.new((.34*q*math.cos(a),.24*q*math.sin(a),0)))
     f=b.faces.new(v);r=bmesh.ops.extrude_face_region(b,geom=[f]);bmesh.ops.translate(b,vec=(0,0,.03),verts=[g for g in r['geom'] if isinstance(g,bmesh.types.BMVert)]);bmesh.ops.recalc_face_normals(b,faces=b.faces);me=bpy.data.meshes.new('drop');b.to_mesh(me);add(me,'drop',p,(.74,-.62,z),bevel=.024,seg=5);end(S,'x_c_'+name,[])
 for _k,_c in COLOURS.items():globals()['x_c_'+_k]=lambda k=_k,c=_c:tin(k,c)
-ALL='x_glass x_salt x_pepper x_scales x_arrowdown wsign wboard wcine wbus num cal tile1 tile2 tile3 pricetag door x_up x_left x_right x_yes x_no x_again x_warn x_card x_beside x_onb x_under x_inb x_behind x_front x_play x_swap x_vote'.split()+['x_c_'+k for k in COLOURS]
+ALL='x_detour x_hush x_broom x_plaster x_star x_battery x_magnet x_chain x_folder x_eraser x_syrup x_drop x_soap x_radiator x_square x_idcard x_tower x_glass x_salt x_pepper x_scales x_arrowdown wsign wboard wcine wbus num cal tile1 tile2 tile3 pricetag door x_up x_left x_right x_yes x_no x_again x_warn x_card x_beside x_onb x_under x_inb x_behind x_front x_play x_swap x_vote'.split()+['x_c_'+k for k in COLOURS]
 for n in NAMES or ALL:globals()[n]()

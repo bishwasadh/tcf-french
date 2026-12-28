@@ -23,6 +23,8 @@ def lists():
         d = J(f)
         for p in d['packs']: L[p['id']] = [t for w in d['words'] if w['pack'] == p['id'] for t in (w['en'], w['exEn'])]
     for c in J('stories')['chapters']: L[c['id']] = c['en']
+    for x in J('repeat')['sentences']: L.setdefault('rp-' + x['topic'], []).append(x['en'])
+    for t in json.load(open(os.path.join(R, 'data/speaking.json'), encoding='utf-8'))['tasks']: L['sp-' + t['id']] = [x['en'] for x in t['phrases']]
     return {k: list(dict.fromkeys(t for t in map(bare, v) if t)) for k, v in L.items()}
 def frames(b):
     "Only the sound: without the tag in front and without the first frame that describes the file"

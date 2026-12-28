@@ -2,6 +2,17 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.131.0 (2026-12-28): 24 long reading questions for level B2
+- **Between the short B2 questions and the long texts there was almost nothing:** only 8 questions had a text as long as in the exam. Now there are **24 more** (`data/reading-11.json`, about 105 to 145 words each): articles, letters, emails, true stories, rules and a film review, with questions about the main idea, the opinion, a detail, a sum and the meaning of an expression ("faire un malheur", "porter ses fruits"). Every wrong answer says why it is wrong. Source `tools/reading11-src.txt`, built by `python3 tools/reading9.py 11`. All people, places and studies are made up. No French teacher has read them yet.
+- 128 more words have a meaning and a sound line when they are tapped.
+
+## v5.130.0 (2026-12-28): a pull to the side never leaves the app
+- Now and then, mostly on a busy device, Chrome took a sideways pull on a word card for "go back" and left the page. `overscroll-behavior-x:none` in `look.css` stops that everywhere. Test in `tools/tests/touch.py`. Safari on an iPhone has its own swipe from the edge; that one can't be switched off by a page.
+
+## v5.129.0 (2026-12-28): almost no drawn word picture left
+- **Only 11 of 2,341 words still have a drawing.** New real-looking things: Eiffel Tower, broom, star, batteries, magnet, chain, folder, eraser, maple syrup, soap, radiator, plaster, ID card and more (`tools/pictures/signs.py`), and calendar pages for tomorrow, yesterday and the weekend (`write` in `pack.py`).
+- **Repaired**: on the Progress page the pictures of "Your newest words" were pressed flat (a style of the search page met the same class name). Two small list pictures fell back to an empty speech bubble. The four number tiles on the Progress page have photos.
+
 ## v5.128.0 (2026-12-28): lessons for your ears go on when the phone is locked
 - **"Listen without looking" plays with the phone locked**, like a podcast: a whole lesson is put together on the phone as one long recording (`js/track.js`), because a locked phone stops every timer but not a recording. The buttons of the locked screen and of headphones work (play, pause, one word back or on), and the next lesson of the group starts by itself while the phone is locked. Until now the screen had to stay on.
 - **Much more to hear, about 170 lessons in five groups**: first words (37), everyday life (25), the story (12 chapters, each sentence with its meaning, then the whole chapter once more), words for level 5 (1,120 words in 70 parts) and words of the exam (406 words), every word with its example sentence. Until now only the first words.

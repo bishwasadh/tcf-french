@@ -11,7 +11,7 @@ export const stillOf = (id, drawn) => (place(id) ? photo(at(place(id).still), dr
 export const thumbOf = (id, drawn) => (place(id) ? photo(at(place(id).thumb), drawn, 'mini') : drawn);
 // Real photos of things (data/v2/photos.json, made by tools/pictures/words.py), by the name of the drawn thing in art.js.
 // Drawn things that have no photo of their own but look like another one.
-const SAME = { web: 'laptop', tools: 'wrench', trap: 'warn', route: 'map', arrow: 'right', photo: 'camera', timer: 'stopw', moretime: 'clock', week: 'cal', calyes: 'cal', bubble: 'talk', handshake: 'two', nametag: 'badge', goout: 'door', comein: 'door', arrowup: 'up', cards: 'book', cv: 'paper', form: 'paper', charger: 'plug', sit: 'chair' };
+const SAME = { web: 'laptop', tools: 'wrench', trap: 'warn', route: 'map', arrow: 'right', photo: 'camera', timer: 'stopw', moretime: 'clock', week: 'cal', calyes: 'cal', bubble: 'talk', handshake: 'two', nametag: 'badge', goout: 'door', comein: 'door', arrowup: 'up', cards: 'book', cv: 'paper', form: 'paper', charger: 'plug', sit: 'chair', me: 'p3', bowl: 'soup', toobig: 'coat', weigh: 'scales', spray: 'broom', hurry: 'clock', voice: 'lips', apps: 'phone', recipe: 'book', near: 'beside', turn: 'detour', thumbdown: 'no', fall: 'warn' };
 const own = n => !!(photos?.of[n] || live?.faces?.[n]), real = n => (own(n) ? n : SAME[n]);
 export const hasPhoto = n => own(n) || own(SAME[n]);
 export const photoSrc = (n0, small, n = real(n0)) => (photos?.of[n] ? photos.dir + photos.of[n][small ? 1 : 0] : at(live.faces[n][small ? 1 : 0]));      // things, or people with a job or a feeling (live.faces)

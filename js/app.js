@@ -57,7 +57,7 @@ import { screenHome, screenUnit, countWords, stopsOn, cityHtml, lights, DAY, fin
 import { ding } from './ding.js';
 import { turnPage, streakUp, swapLook, rise } from './motion.js';
 import { canBuzz, setBuzz } from './touch.js';
-import { savePictures, stillOf } from './photos.js';
+import { photoOf, savePictures, stillOf } from './photos.js';
 import { picture, deckPicture, stopPicture, wordCard, wordArt, topicThumb, object, TINT } from './art.js';
 import { byKind, kindHtml, kindSentences, checksOf, fitOf } from './topickinds.js';
 import { initCopies, offerCopy, copiesBox } from './copies.js';
@@ -68,7 +68,7 @@ import { airHtml, airLine, airOn } from './onair.js';
 import { paperHtml } from './papers.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, TIPS, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.128.0';
+const VERSION = '5.131.0';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -759,7 +759,7 @@ function screenProgress() {
   };
   const weeks = daysBetween(state.createdAt, today()) / 7;
   const st = stage(), run = streak(); const week = last7.slice().reverse(); const inDay = d => Object.entries(state.days[d]?.counts || {}).reduce((a, [k, n]) => a + (k === 'feed' || k === 'sec' ? 0 : n), 0);
-  const tile = (n, t, pic, tint) => `<div class="tile" style="background:${TINT[tint][0]}"><b>${n}</b><span>${t}</span><svg viewBox="-50 -50 100 100" aria-hidden="true">${object(pic)}</svg></div>`;
+  const tile = (n, t, pic, tint) => `<div class="tile" style="background:${TINT[tint][0]}"><b>${n}</b><span>${t}</span>${photoOf(pic, `<svg viewBox="-50 -50 100 100" aria-hidden="true">${object(pic)}</svg>`, true)}</div>`;
   const miss = missedOpen().length;
   const ROUNDS = [['answer', 'Listen and answer'], ['pairs', 'Sound pairs'], ['dictation', 'Type what you hear'], ['test', 'Short timed test']];
   const scores = ROUNDS.map(([k, n]) => { const L = roundsOf(k); if (!L.length) return ''; const x = L[L.length - 1], f = L[0]; return `<li><a class="zrow" href="#/${k === 'test' ? 'quicktest' : k}"><span class="grow">${n}<span class="small muted sub">${L.length === 1 ? 'First time' : `${L.length} times, first score ${f.r} of ${f.of}`}</span></span><b>${x.r} of ${x.of}</b></a></li>`; }).join('');

@@ -1,0 +1,297 @@
+# Reading questions 11: 24 texts at B2, as long as they are in the exam. Before, only 8 of the B2 questions had such a long text.
+# Built by tools/reading9.py 11. Written for this app, all people and places are made up.
+# The form of each block stands in tools/reading9-src.txt.
+
+@ B2 article inference
+Acheter des vêtements d'occasion, c'est bon pour la planète. Du moins, on le croyait. Une équipe de l'université a suivi pendant un an les achats de huit cents personnes. Résultat : celles qui fréquentent le plus les sites de seconde main sont aussi celles qui achètent le plus de vêtements neufs. Comme elles revendent facilement ce qu'elles ne portent plus, elles hésitent moins devant une nouvelle robe. « Le site de revente devient une bonne excuse », résume la chercheuse Inès Fabre. Elle précise pourtant que l'occasion n'est pas le problème : un manteau porté dix ans par trois personnes vaut toujours mieux que trois manteaux. Tout dépend, selon elle, de ce qu'on fait ensuite de l'argent et de la place gagnés dans l'armoire.
+=
+Buying second-hand clothes is good for the planet. At least, that is what we thought. A team from the university followed the purchases of eight hundred people for a year. The result: those who use second-hand sites the most are also those who buy the most new clothes. As they easily resell what they no longer wear, they hesitate less in front of a new dress. "The resale site becomes a good excuse," sums up the researcher Inès Fabre. Yet she makes clear that second-hand is not the problem: one coat worn for ten years by three people is still better than three coats. According to her, everything depends on what people then do with the money and the space gained in the wardrobe.
+? Qu'est-ce que l'étude a montré ? | What did the study show?
++ Revendre pousse certains à acheter plus | Reselling pushes some people to buy more | They resell easily, so they hesitate less in front of something new.
+- Les vêtements d'occasion s'usent plus vite | Second-hand clothes wear out faster | The text says nothing about that.
+- Peu de gens achètent encore du neuf | Few people still buy new clothes | The opposite: the same people buy the most new clothes.
+- Les sites de seconde main coûtent trop cher | Second-hand sites are too expensive | The price is not the subject.
+! Comme elles revendent facilement ce qu'elles ne portent plus, elles hésitent moins devant une nouvelle robe
+
+@ B2 article gist
+Il y a deux ans, la bibliothèque de Sainte-Cécile a supprimé les amendes pour les livres rendus en retard. Certains élus s'y opposaient : sans punition, disaient-ils, plus personne ne rapporterait rien. C'est le contraire qui s'est produit. Des familles qui n'osaient plus revenir, à cause d'une dette de quelques dollars, ont rapporté des romans disparus depuis des années. Le nombre d'abonnés a augmenté de 15 %, et les retards ne sont pas plus fréquents qu'avant. Quant à l'argent perdu, il ne représentait presque rien dans le budget. « L'amende ne faisait pas revenir les livres, elle faisait partir les lecteurs », explique la directrice. Trois villes voisines étudient maintenant la même mesure.
+=
+Two years ago, the Sainte-Cécile library abolished fines for books returned late. Some elected officials were against it: without a punishment, they said, nobody would bring anything back any more. The opposite happened. Families who no longer dared to come back, because of a debt of a few dollars, returned novels that had been missing for years. The number of members rose by 15%, and late returns are no more frequent than before. As for the lost money, it was almost nothing in the budget. "The fine did not make the books come back, it made the readers leave," explains the director. Three neighbouring towns are now looking at the same measure.
+? Quelle est l'idée principale de ce texte ? | What is the main idea of this text?
++ La fin des amendes a été une réussite | The end of the fines was a success | More members, books came back, and no more late returns than before.
+- Les lecteurs rendent les livres de plus en plus tard | Readers return books later and later | Late returns are no more frequent.
+- La bibliothèque a perdu beaucoup d'argent | The library lost a lot of money | The fines were almost nothing in the budget.
+- Les villes voisines refusent cette idée | The neighbouring towns refuse this idea | Three towns are looking at the same measure.
+! Le nombre d'abonnés a augmenté de 15 %, et les retards ne sont pas plus fréquents qu'avant
+
+@ B2 courriel inference
+Objet : fin de mon abonnement
+Madame, Monsieur,
+Le 3 septembre, je vous ai informés par écrit que je quittais la région et que je mettais fin à mon abonnement au centre sportif. Votre employé m'a répondu que tout était réglé. Or, vous avez encore pris 54 $ sur mon compte en octobre, puis en novembre. Au téléphone, on me dit maintenant que ma demande n'a « jamais existé ». Je joins donc à ce message une copie de la réponse que j'ai reçue de votre part le 5 septembre. Je vous serais reconnaissante de me rembourser ces deux mois d'ici le 15 décembre. Sans nouvelles de vous à cette date, je m'adresserai à l'Office de la protection du consommateur.
+Mes salutations distinguées,
+Leïla Hamdi
+=
+Subject: end of my membership
+Dear Sir or Madam,
+On September 3, I informed you in writing that I was leaving the area and that I was ending my membership at the sports centre. Your employee answered that everything was settled. However, you took another $54 from my account in October, and then in November. On the phone, I am now told that my request "never existed". I am therefore attaching to this message a copy of the reply that I received from you on September 5. I would be grateful if you would refund these two months by December 15. If I have not heard from you by that date, I will contact the consumer protection office.
+Yours faithfully,
+Leïla Hamdi
+? Pourquoi Leïla ajoute-t-elle un document à son message ? | Why does Leïla add a document to her message?
++ Pour prouver que le centre connaissait sa demande | To prove that the centre knew about her request | They say that it "never existed", but they answered it on September 5.
+- Pour s'inscrire de nouveau au centre | To join the centre again | She has left the area.
+- Pour montrer qu'elle a payé avec un peu de retard | To show that she paid a little late | The centre took the money itself, twice too often.
+- Pour demander un prix plus bas | To ask for a lower price | She asks for a refund of two months.
+! Je joins donc à ce message une copie de la réponse que j'ai reçue de votre part le 5 septembre
+
+@ B2 témoignage inference
+On me demande souvent si je suis avocate. Non : je suis interprète au tribunal. Quand un témoin parle népalais ou hindi, c'est par ma voix que le juge l'entend. Je dis « je » à la place de quelqu'un que je n'ai jamais vu, et je dois tout rendre, les hésitations comme les insultes. Au début, j'avais envie d'arranger les phrases maladroites, pour aider. J'ai vite compris que ce serait une faute : si le témoin n'est pas clair, le juge doit le savoir. Le plus dur, ce n'est donc pas le vocabulaire, qui s'apprend. C'est de rentrer chez soi le soir après avoir prononcé, à la première personne, des histoires qui ne sont pas les miennes.
+=
+People often ask me if I am a lawyer. No: I am a court interpreter. When a witness speaks Nepali or Hindi, it is through my voice that the judge hears them. I say "I" in place of somebody I have never seen before, and I have to pass on everything, the hesitations as well as the insults. At the beginning, I felt like tidying up the clumsy sentences, to help. I quickly understood that this would be a mistake: if the witness is not clear, the judge must know it. So the hardest part is not the vocabulary, which can be learned. It is going home in the evening after having spoken, in the first person, stories that are not mine.
+? Qu'est-ce que cette interprète trouve le plus difficile ? | What does this interpreter find the hardest?
++ Porter les histoires des autres | Carrying other people's stories | She has said them as "I" and then goes home with them.
+- Apprendre les mots du droit | Learning the words of the law | "Le vocabulaire, qui s'apprend."
+- Corriger les phrases des témoins | Correcting the witnesses' sentences | She must not do that.
+- Comprendre ce que veut le juge | Understanding what the judge wants | She does not speak of that.
+! C'est de rentrer chez soi le soir après avoir prononcé, à la première personne, des histoires qui ne sont pas les miennes
+
+@ B2 article detail
+Au restaurant, on se plaint moins souvent du repas que du bruit. Dans certaines salles, il atteint 85 décibels, soit autant qu'une rue pleine de camions. La faute aux clients ? Pas seulement. Les tapis, les rideaux et les nappes ont disparu au profit du béton et du métal, plus modernes et plus faciles à nettoyer, mais sur lesquels les voix rebondissent. Chacun parle alors plus fort pour se faire entendre, et le niveau monte encore. À Québec, la cheffe Maude Lessard a fait poser des panneaux de laine au plafond. Coût : 6 000 $. « Les gens restent plus longtemps, prennent un dessert et reviennent », dit-elle. Elle a récupéré son argent en moins d'un an.
+=
+In restaurants, people complain less often about the meal than about the noise. In some rooms, it reaches 85 decibels, as much as a street full of trucks. Is it the customers' fault? Not only. Carpets, curtains and tablecloths have disappeared in favour of concrete and metal, which are more modern and easier to clean, but which voices bounce off. Everybody then speaks louder to be heard, and the level goes up even more. In Québec City, the chef Maude Lessard had wool panels put on the ceiling. Cost: $6,000. "People stay longer, have a dessert and come back," she says. She got her money back in less than a year.
+? D'après le texte, pourquoi les restaurants sont-ils plus bruyants ? | According to the text, why are restaurants noisier?
++ À cause des matériaux choisis pour les salles | Because of the materials chosen for the rooms | Concrete and metal replaced carpets and curtains, and voices bounce off them.
+- Parce qu'ils se trouvent près des camions | Because they are close to trucks | The trucks are only a comparison.
+- Parce que les clients restent trop longtemps à table | Because customers stay at the table too long | They stay longer where it is quiet.
+- À cause de la musique dans les cuisines | Because of the music in the kitchens | Music is not mentioned.
+! Les tapis, les rideaux et les nappes ont disparu au profit du béton et du métal
+
+@ B2 article detail
+Le pays manque d'infirmiers, d'électriciens et d'enseignants. Dans le même temps, des milliers de personnes formées à l'étranger dans ces métiers conduisent un taxi ou nettoient des bureaux. Où est le blocage ? On cite d'abord la langue, mais une enquête menée auprès de 1 200 nouveaux arrivants nuance cette idée : la plupart avaient le niveau exigé. Ce qui les a découragés, c'est surtout la durée des démarches, vingt-deux mois en moyenne, et l'obligation de fournir des papiers que leur ancienne école ne délivre plus. Pour y remédier, une province teste une autre voie : le candidat travaille trois mois, payé, aux côtés d'un professionnel, qui évalue ce qu'il sait vraiment faire. Neuf sur dix ont été acceptés.
+=
+The country is short of nurses, electricians and teachers. At the same time, thousands of people trained abroad in these jobs drive a taxi or clean offices. Where is it blocked? People first mention the language, but a survey of 1,200 newcomers qualifies this idea: most of them had the required level. What discouraged them was above all the length of the procedure, twenty-two months on average, and having to provide papers that their former school no longer issues. To solve this, one province is testing another way: the candidate works for three months, paid, beside a professional, who judges what they really know how to do. Nine out of ten have been accepted.
+? Quel est le principal obstacle, selon l'enquête ? | What is the main obstacle, according to the survey?
++ Des démarches longues et compliquées | Long and complicated procedures | Twenty-two months on average, and papers that are impossible to get.
+- Un niveau de langue insuffisant | A language level that is too low | Most of them had the required level.
+- Un manque d'emplois dans ces métiers | A lack of jobs in these fields | The country is short of these workers.
+- Des salaires trop bas pendant l'essai | Wages that are too low during the trial | The trial is a solution, not the obstacle.
+! Ce qui les a découragés, c'est surtout la durée des démarches
+
+@ B2 lettre inference
+Madame la Ministre,
+On nous annonce que le bureau de poste de Val-Doré fermera en juin, faute de clients. Permettez-moi d'expliquer pourquoi ils manquent. Depuis trois ans, le bureau n'ouvre plus que le matin, à l'heure où nous sommes tous au travail. L'an dernier, on a retiré la machine à timbres, puis le comptoir des colis. Aujourd'hui, on compte les visiteurs et on s'étonne qu'ils soient si peu nombreux ! Pour nos aînés, dont beaucoup n'ont ni voiture ni Internet, le prochain bureau se trouvera à 38 kilomètres. Avant de fermer, essayez donc, pendant six mois, d'ouvrir l'après-midi. Vous pourrez ensuite parler de chiffres.
+Paul-Émile Gagné, au nom de 412 habitants
+=
+Dear Minister,
+We are told that the Val-Doré post office will close in June, for lack of customers. Allow me to explain why they are missing. For three years, the office has only been open in the morning, at the time when we are all at work. Last year, they took away the stamp machine, and then the parcel counter. Today, they count the visitors and are surprised that there are so few of them! For our older people, many of whom have neither a car nor the Internet, the next office will be 38 kilometres away. So before you close it, try opening in the afternoon for six months. After that, you can talk about figures.
+Paul-Émile Gagné, on behalf of 412 residents
+? D'après l'auteur, pourquoi le bureau a-t-il peu de clients ? | According to the writer, why does the office have few customers?
++ Parce que le service a été réduit petit à petit | Because the service was cut little by little | Only mornings, then no stamp machine, then no parcel counter.
+- Parce que les habitants préfèrent Internet | Because the residents prefer the Internet | Many older people don't even have it.
+- Parce que la population quitte le village | Because people are leaving the village | He does not say that: 412 residents sign the letter.
+- Parce qu'un autre bureau de poste a ouvert tout près | Because another post office opened close by | The next one is 38 kilometres away.
+! le bureau n'ouvre plus que le matin, à l'heure où nous sommes tous au travail
+
+@ B2 article vocab
+Une boîte arrive devant la porte, avec tout ce qu'il faut pour trois soupers : légumes, épices, recettes. Ces « prêts-à-cuisiner » ont fait un malheur pendant la pandémie : en deux ans, le nombre de clients a été multiplié par quatre. Depuis, l'enthousiasme est retombé. Beaucoup s'abonnent pour profiter du rabais des premières semaines, puis arrêtent dès que le prix normal s'applique. D'autres se lassent des emballages, même si les entreprises assurent qu'ils sont recyclables. Reste un public fidèle : les couples qui travaillent tard et les débutants en cuisine. « J'ai appris à préparer un curry grâce à ces boîtes », raconte Hugo, 26 ans. « Maintenant que je sais le faire, je n'en ai plus besoin. »
+=
+A box arrives at the door, with everything you need for three suppers: vegetables, spices, recipes. These meal kits were a huge hit during the pandemic: in two years, the number of customers became four times as big. Since then, the enthusiasm has fallen. Many people subscribe to benefit from the discount of the first weeks, then stop as soon as the normal price applies. Others get tired of the packaging, even though the companies promise that it can be recycled. What remains is a loyal public: couples who work late and people who are new to cooking. "I learned to make a curry thanks to these boxes," says Hugo, 26. "Now that I know how to do it, I don't need them any more."
+? Dans ce texte, que veut dire « ont fait un malheur » ? | In this text, what does "ont fait un malheur" mean?
++ Ont eu un énorme succès | Were a huge success | The number of customers became four times as big.
+- Ont causé un accident | Caused an accident | "Un malheur" is a misfortune, but this expression means the opposite.
+- Ont perdu leurs clients | Lost their customers | That came later: "Depuis, l'enthousiasme est retombé."
+- Ont coûté trop cher | Cost too much | The price only comes up further on.
+! en deux ans, le nombre de clients a été multiplié par quatre
+
+@ B2 annonce number
+Vous dormez mal ? Aidez la recherche !
+Le laboratoire du sommeil de l'Université des Rives cherche 60 volontaires de 25 à 55 ans qui travaillent de nuit au moins deux fois par semaine. L'étude dure cinq semaines. Vous portez une montre qui enregistre votre sommeil et vous remplissez, chaque matin, un questionnaire de cinq minutes. Vous passez également deux nuits au laboratoire, la première et la dernière semaine. Chaque nuit sur place est payée 120 $, et une somme de 80 $ est versée à la fin à ceux qui ont rempli tous les questionnaires. Les personnes qui prennent des médicaments pour dormir ne peuvent pas participer. Les frais de transport sont remboursés jusqu'à 25 $ par visite.
+=
+Do you sleep badly? Help research!
+The sleep laboratory of the Université des Rives is looking for 60 volunteers aged 25 to 55 who work at night at least twice a week. The study lasts five weeks. You wear a watch that records your sleep and you fill in a five-minute questionnaire every morning. You also spend two nights at the laboratory, in the first and in the last week. Each night there is paid $120, and an amount of $80 is paid at the end to those who have filled in all the questionnaires. People who take medicine to sleep cannot take part. Travel costs are refunded up to $25 per visit.
+? Combien reçoit un volontaire qui fait tout, sans compter le transport ? | How much does a volunteer who does everything get, not counting travel?
++ 320 $ | $320 | Two nights at $120 make $240, plus $80 for the questionnaires.
+- 200 $ | $200 | That is only one night plus the questionnaires.
+- 240 $ | $240 | The two nights alone, without the $80.
+- 370 $ | $370 | That counts the two trips as well.
+! Chaque nuit sur place est payée 120 $, et une somme de 80 $ est versée à la fin
+
+@ B2 article gist
+« Pour parler à un conseiller, tapez 9. » Bientôt, cette phrase pourrait disparaître. De plus en plus d'entreprises confient leur service à la clientèle à un robot capable de tenir une vraie conversation. Pour suivre un colis ou changer une adresse, il fait gagner du temps à tout le monde : aucune attente, même à trois heures du matin. Les choses se compliquent dès que le problème sort de l'ordinaire. Face à une facture au nom d'une personne décédée, la machine répète les mêmes formules, et le client perd patience. Les entreprises les mieux notées ont trouvé un équilibre : le robot règle les questions simples, mais il passe la main à un humain dès la première difficulté, sans qu'on ait à le demander.
+=
+"To speak to an adviser, press 9." Soon, this sentence could disappear. More and more companies hand over their customer service to a robot that is able to hold a real conversation. For following a parcel or changing an address, it saves everybody time: no waiting, even at three in the morning. Things get complicated as soon as the problem is out of the ordinary. Faced with a bill in the name of a person who has died, the machine repeats the same phrases, and the customer loses patience. The companies with the best ratings have found a balance: the robot settles the simple questions, but it hands over to a human at the first difficulty, without anybody having to ask.
+? Que pense l'auteur des robots au téléphone ? | What does the author think of robots on the phone?
++ Ils sont utiles, mais ils ne suffisent pas | They are useful, but they are not enough | Good for simple questions, a human has to take over for the rest.
+- Ils devraient remplacer tous les conseillers | They should replace all advisers | The best companies keep humans.
+- Ils font perdre du temps à tout le monde | They waste everybody's time | For simple things, they save time.
+- Ils comprennent mieux les cas difficiles | They understand difficult cases better | The machine repeats the same phrases.
+! le robot règle les questions simples, mais il passe la main à un humain dès la première difficulté
+
+@ B2 article inference
+Même diplôme, même expérience, même lettre : seul le nom change. En envoyant 2 000 candidatures fictives, des économistes ont constaté qu'un candidat au nom étranger devait écrire à quinze entreprises pour obtenir un entretien, contre dix pour les autres. L'idée du CV sans nom paraît donc évidente. Là où elle a été essayée, pourtant, les effets sont modestes. Le nom caché, l'employeur le découvre de toute façon à l'entretien. Et certaines entreprises, qui cherchaient justement à diversifier leurs équipes, ne pouvaient plus le faire. Les chercheurs recommandent plutôt de poser à tous les candidats exactement les mêmes questions et de noter les réponses. Moins spectaculaire, cette méthode donne, disent-ils, de bien meilleurs résultats.
+=
+Same diploma, same experience, same letter: only the name changes. By sending 2,000 made-up applications, economists found that a candidate with a foreign name had to write to fifteen companies to get an interview, against ten for the others. So the idea of a CV without a name seems obvious. Yet where it was tried, the effects are modest. The employer finds out the hidden name at the interview anyway. And some companies, which were in fact trying to make their teams more diverse, could no longer do so. The researchers rather recommend asking all candidates exactly the same questions and giving marks for the answers. Less spectacular, this method gives, they say, much better results.
+? Que conseillent les chercheurs aux entreprises ? | What do the researchers advise companies to do?
++ D'interroger tous les candidats de la même façon | To interview all candidates in the same way | The same questions for all, and marks for the answers.
+- De cacher le nom des candidats jusqu'à l'embauche | To hide the candidates' names until they are hired | The effects of hiding the name are modest.
+- De demander des lettres plus détaillées | To ask for more detailed letters | Letters are only part of the test.
+- De recevoir moins de candidats | To see fewer candidates | The number is not their point.
+! Les chercheurs recommandent plutôt de poser à tous les candidats exactement les mêmes questions
+
+@ B2 témoignage inference
+J'enseigne l'histoire depuis dix-neuf ans. En septembre, notre école a interdit les téléphones, y compris pendant les pauses. J'étais contre. Je pensais qu'on apprend à se servir d'un outil en s'en servant, pas en l'enfermant dans un casier. Les premiers jours m'ont donné raison : disputes, parents fâchés, montres connectées sous les manches. Puis, vers la mi-octobre, j'ai entendu un bruit que j'avais oublié. Dans le couloir, les élèves parlaient. Fort, d'ailleurs ! Certains jouaient aux cartes. Une fille très timide, qui passait ses pauses derrière son écran, s'est jointe à eux. Je continue de croire que l'école doit apprendre à utiliser ces appareils. Mais si l'on votait demain, je ne lèverais plus la main du même côté.
+=
+I have been teaching history for nineteen years. In September, our school banned phones, even during the breaks. I was against it. I thought that you learn to use a tool by using it, not by locking it in a locker. The first days proved me right: arguments, angry parents, smart watches under sleeves. Then, around mid-October, I heard a noise that I had forgotten. In the hallway, the students were talking. Loudly, too! Some were playing cards. A very shy girl, who used to spend her breaks behind her screen, joined them. I still believe that school must teach how to use these devices. But if we voted tomorrow, I would no longer raise my hand on the same side.
+? Que pense aujourd'hui ce professeur de l'interdiction ? | What does this teacher think of the ban today?
++ Il y est maintenant favorable | They are now in favour of it | They were against it, but would vote on the other side now.
+- Il la trouve toujours inutile | They still find it useless | That was their opinion in September.
+- Il voudrait la limiter aux cours | They would like to limit it to lessons | The good change happened during the breaks.
+- Il pense que les parents ont raison | They think that the parents are right | The parents were angry in the first days, nothing more.
+! si l'on votait demain, je ne lèverais plus la main du même côté
+
+@ B2 article detail
+Des œufs frais tous les matins, au milieu de la ville : depuis deux ans, Beaulac autorise les poules dans les jardins. Trois par maison au maximum, et pas de coq, à cause du bruit. Environ quatre cents familles se sont lancées. Mais l'hiver a refroidi bien des enthousiasmes. Il faut chauffer l'abri, casser la glace dans l'eau et sortir par moins vingt. Surtout, une poule pond moins après trois ans, alors qu'elle peut en vivre dix. Que faire d'elle ensuite ? Le refuge pour animaux de la ville, qui n'avait jamais reçu de poules, en a accueilli 70 depuis janvier. Il demande désormais que les futurs propriétaires suivent un cours d'une soirée avant d'obtenir leur permis.
+=
+Fresh eggs every morning, in the middle of the city: for two years now, Beaulac has allowed hens in gardens. Three per house at most, and no rooster, because of the noise. About four hundred families have started. But the winter has cooled down a good deal of enthusiasm. You have to heat the shelter, break the ice in the water and go out at minus twenty. Above all, a hen lays less after three years, although it can live for ten. What to do with it then? The city's animal shelter, which had never received hens, has taken in 70 since January. It now asks that future owners take a one-evening course before they get their permit.
+? Que souhaite le refuge pour animaux ? | What does the animal shelter want?
++ Que les gens soient mieux préparés | That people are better prepared | A one-evening course before they get a permit.
+- Que la ville interdise les poules | That the city bans hens | It only asks for a course.
+- Que chaque famille ait plus de trois poules | That each family has more than three hens | Three is the most that is allowed.
+- Que les habitants lui donnent leurs œufs | That the residents give it their eggs | The text doesn't say that.
+! Il demande désormais que les futurs propriétaires suivent un cours d'une soirée avant d'obtenir leur permis
+
+@ B2 règlement detail
+Coopérative d'habitation Les Érables : devenir membre
+Notre immeuble appartient à ceux qui l'habitent. Le loyer y est environ 25 % plus bas qu'ailleurs, mais ce prix a une contrepartie : chaque membre donne quatre heures de travail par mois (ménage, comptabilité, jardin ou accueil). Les demandes sont étudiées deux fois par an, en mars et en octobre. Après l'étude du dossier, vous rencontrez trois membres pendant une demi-heure. Nous ne cherchons pas des gens qui savent tout faire, mais des voisins sur qui l'on peut compter. Toute personne acceptée commence par une période d'essai de six mois. Un membre qui ne fait pas sa part sans raison valable reçoit d'abord un avertissement, puis perd sa réduction de loyer.
+=
+Les Érables housing co-operative: becoming a member
+Our building belongs to those who live in it. The rent is about 25% lower than elsewhere, but this price has something in return: each member gives four hours of work a month (cleaning, accounts, garden or welcoming people). Applications are looked at twice a year, in March and in October. After your file has been studied, you meet three members for half an hour. We are not looking for people who can do everything, but for neighbours you can count on. Everybody who is accepted starts with a trial period of six months. A member who does not do their share without a good reason first gets a warning, then loses their reduction in rent.
+? Pourquoi le loyer est-il plus bas dans cet immeuble ? | Why is the rent lower in this building?
++ Les habitants participent aux tâches | The residents share in the tasks | Four hours of work a month in return for the price.
+- L'immeuble est loin du centre | The building is far from the centre | The place is not mentioned.
+- Les appartements sont plus petits | The apartments are smaller | Their size is not mentioned.
+- Les nouveaux paient six mois d'avance | New people pay six months in advance | The six months are a trial period.
+! ce prix a une contrepartie : chaque membre donne quatre heures de travail par mois
+
+@ B2 article inference
+Avec « Les eaux calmes », la réalisatrice Jeanne Morin signe son troisième film. On y suit deux sœurs qui vident la maison de leur mère, au bord d'un lac. Les paysages sont superbes, et l'on comprend que le film ait déjà reçu un prix pour ses images. Les deux actrices, surtout la jeune Aya Benali, disent beaucoup avec peu de mots. Pourquoi, alors, regarde-t-on sa montre au bout d'une heure ? Parce que l'histoire, elle, n'avance pas. Le secret de famille annoncé au début se devine bien avant la fin, et les scènes de silence, touchantes d'abord, finissent par se ressembler. Avec trente minutes de moins, Jeanne Morin tenait un grand film.
+=
+With "Les eaux calmes", the director Jeanne Morin presents her third film. We follow two sisters who are clearing out their mother's house, beside a lake. The landscapes are superb, and we understand why the film has already received a prize for its images. The two actresses, above all the young Aya Benali, say a lot with few words. Why, then, do we look at our watch after an hour? Because the story does not move forward. The family secret announced at the beginning can be guessed well before the end, and the silent scenes, touching at first, end up looking the same. With thirty minutes less, Jeanne Morin would have had a great film.
+? Que reproche-t-on à ce film ? | What is this film criticized for?
++ Sa longueur | Its length | The story does not move, thirty minutes less would have been better.
+- Ses images | Its images | They are superb and won a prize.
+- Ses actrices | Its actresses | They say a lot with few words.
+- Sa fin surprenante | Its surprising ending | The secret can be guessed long before.
+! Avec trente minutes de moins, Jeanne Morin tenait un grand film
+
+@ B2 article gist
+Au café, à la boulangerie, chez le garagiste : l'écran se tourne vers vous et propose 18, 20 ou 25 %. Le pourboire, autrefois réservé aux restaurants et aux taxis, s'est invité partout. Dans un sondage récent, deux clients sur trois se disent agacés. Ce n'est pas tant la somme qui les gêne que le regard de l'employé pendant qu'ils choisissent. Les patrons, eux, y voient un moyen d'attirer du personnel sans augmenter les prix affichés. Quelques restaurants ont pris le chemin inverse : le service est compris, les salaires sont plus élevés, et l'addition ne réserve aucune surprise. Leurs propriétaires reconnaissent avoir perdu quelques habitués, effrayés par la carte. Mais aucun ne reviendrait en arrière.
+=
+At the café, at the bakery, at the garage: the screen turns towards you and suggests 18, 20 or 25%. The tip, once kept for restaurants and taxis, has turned up everywhere. In a recent survey, two customers out of three say that they are annoyed. It is not so much the amount that bothers them as the employee's eyes on them while they choose. The owners see it as a way of attracting staff without raising the prices on display. A few restaurants have gone the other way: the service is included, the wages are higher, and the bill holds no surprise. Their owners admit that they lost a few regulars, scared by the menu. But none of them would go back.
+? De quoi parle ce texte ? | What is this text about?
++ Du pourboire demandé de plus en plus souvent | Tips that are asked for more and more often | "Le pourboire s'est invité partout", what people think of it and what else is possible.
+- De la hausse des prix dans les cafés | Rising prices in cafés | The prices on display stay the same.
+- Du manque de politesse des clients | Customers' lack of politeness | They are annoyed, not impolite.
+- Des restaurants qui ferment leurs portes | Restaurants that are closing down | None of them is closing.
+! Le pourboire, autrefois réservé aux restaurants et aux taxis, s'est invité partout
+
+@ B2 courriel inference
+Objet : votre plainte du 14 janvier
+Monsieur,
+Vous nous avez écrit parce que la neige est restée trois jours devant votre porte, alors que l'avenue voisine était propre dès le premier matin. Je comprends votre colère. Je tiens cependant à vous expliquer notre façon de faire. Nous dégageons d'abord les rues qui mènent à l'hôpital, aux écoles et aux casernes de pompiers, puis celles où passe l'autobus. Les petites rues comme la vôtre viennent ensuite, en principe dans les 48 heures. Ce délai n'a pas été respecté, car deux de nos camions étaient en panne. Ils sont réparés. Quant aux 60 $ que vous avez payés à une entreprise privée, le règlement ne nous permet malheureusement pas de vous les rendre.
+Service des travaux publics
+=
+Subject: your complaint of January 14
+Dear Sir,
+You wrote to us because the snow stayed in front of your door for three days, while the avenue next to it was clean from the first morning. I understand your anger. However, I would like to explain how we work. We first clear the streets that lead to the hospital, the schools and the fire stations, then those where the bus runs. Small streets like yours come next, in principle within 48 hours. This time limit was not kept, because two of our trucks had broken down. They have been repaired. As for the $60 that you paid to a private company, the rules unfortunately do not allow us to give it back to you.
+Public works department
+? Dans ce courriel, que fait la ville ? | What does the city do in this email?
++ Elle reconnaît un retard, mais refuse de payer | It admits a delay, but refuses to pay | The 48 hours were not kept, and the $60 are not given back.
+- Elle promet de passer dans cette rue en premier | It promises to clear this street first | Hospitals, schools and bus streets come first.
+- Elle accuse l'homme de ne pas avoir pelleté | It accuses the man of not shovelling | It says that it understands his anger.
+- Elle rembourse l'entreprise privée | It pays the private company back | The rules do not allow it.
+! Ce délai n'a pas été respecté, car deux de nos camions étaient en panne
+
+@ B2 article inference
+Depuis que l'entrée est gratuite le premier dimanche du mois, le musée des Beaux-Arts de Port-Clair ne désemplit pas : 3 200 visiteurs ce jour-là, contre 700 un dimanche ordinaire. Mission accomplie ? En regardant de plus près qui étaient ces visiteurs, la conservatrice Odile Tran a été déçue. Huit sur dix étaient déjà venus au cours de l'année ; ils avaient simplement déplacé leur visite pour ne pas payer. Ceux que l'on espérait, eux, ne savaient même pas que le musée leur était ouvert. L'équipe a donc changé de méthode. Elle prête des œuvres aux centres communautaires et offre l'autobus aux écoles des quartiers éloignés. « Le prix du billet n'était pas la vraie porte », conclut-elle.
+=
+Since entry has been free on the first Sunday of the month, the Port-Clair museum of fine arts has been full all the time: 3,200 visitors on that day, against 700 on an ordinary Sunday. Mission accomplished? When she looked more closely at who these visitors were, the curator Odile Tran was disappointed. Eight out of ten had already come during the year; they had simply moved their visit so as not to pay. Those whom the museum was hoping for did not even know that it was open to them. So the team changed its method. It lends works to community centres and offers the bus to schools in remote neighbourhoods. "The price of the ticket was not the real door," she concludes.
+? Pourquoi Odile Tran a-t-elle été déçue ? | Why was Odile Tran disappointed?
++ Le public n'avait pas vraiment changé | The public had not really changed | Eight out of ten had already been there that year.
+- Les visiteurs étaient moins nombreux | There were fewer visitors | There were 3,200 instead of 700.
+- Le musée a perdu des œuvres | The museum lost some works | It lends works, it has not lost any.
+- Les écoles ont refusé de venir | The schools refused to come | The museum now offers them the bus.
+! Huit sur dix étaient déjà venus au cours de l'année
+
+@ B2 article vocab
+Dormir au travail ? Il y a dix ans, on risquait un renvoi. Aujourd'hui, l'entreprise de logiciels Boréal a installé trois fauteuils inclinés dans une pièce sombre et invite ses 90 employés à s'y reposer vingt minutes après le dîner. Au départ, presque personne n'osait. « On avait peur de passer pour des paresseux », avoue Marc-André, programmeur. Il a fallu que la directrice y aille elle-même, chaque jour, pendant un mois. L'exemple a fini par porter ses fruits : la salle est maintenant réservée tous les après-midi. L'entreprise a observé 12 % d'erreurs en moins entre 14 h et 16 h. Une seule consigne : pas plus de vingt minutes, sinon on se réveille plus fatigué qu'avant.
+=
+Sleeping at work? Ten years ago, you risked being fired. Today, the software company Boréal has set up three reclining armchairs in a dark room and invites its 90 employees to rest there for twenty minutes after lunch. At first, hardly anybody dared. "We were afraid of looking lazy," admits Marc-André, a programmer. The director had to go there herself, every day, for a month. The example ended up bearing fruit: the room is now booked every afternoon. The company has seen 12% fewer mistakes between 2 and 4 p.m. Only one rule: no more than twenty minutes, or you wake up more tired than before.
+? Que veut dire « porter ses fruits » dans ce texte ? | What does "porter ses fruits" mean in this text?
++ Donner un bon résultat | Give a good result | After the director's example, the room is booked every afternoon.
+- Offrir une collation | Offer a snack | It has nothing to do with real fruit here.
+- Demander trop d'efforts | Ask for too much effort | It is about what came out of the effort.
+- Être oublié avec le temps | Be forgotten with time | The opposite: people followed the example.
+! la salle est maintenant réservée tous les après-midi
+
+@ B2 article detail
+Sur un yogourt, « meilleur avant » ne veut pas dire « dangereux après ». Pourtant, beaucoup de gens jettent un aliment dès que la date est passée. Cette date, choisie par le fabricant, indique seulement jusqu'à quand le produit garde tout son goût, à condition de ne pas avoir été ouvert. Des pâtes sèches ou du riz se mangent sans risque des mois plus tard. La prudence s'impose en revanche pour la viande hachée et le poisson frais, que l'on conserve à peine deux jours au réfrigérateur, quelle que soit la date. Faut-il supprimer ces mentions ? Certains magasins britanniques l'ont fait pour les fruits et les légumes. Ils disent faire confiance à un instrument plus ancien : le nez du client.
+=
+On a yogurt, "best before" does not mean "dangerous after". Yet many people throw food away as soon as the date has passed. This date, chosen by the manufacturer, only shows until when the product keeps all its taste, as long as it has not been opened. Dry pasta or rice can be eaten without risk months later. On the other hand, care is needed with ground meat and fresh fish, which keep for barely two days in the refrigerator, whatever the date. Should these labels be removed? Some British stores have done it for fruit and vegetables. They say that they trust an older instrument: the customer's nose.
+? Qu'est-ce que la date « meilleur avant » indique ? | What does the "best before" date show?
++ La période où le goût reste le meilleur | The time when the taste stays at its best | "Jusqu'à quand le produit garde tout son goût."
+- Le jour où l'aliment devient dangereux | The day when the food becomes dangerous | That is the mistake that many people make.
+- Le dernier jour de vente au magasin | The last day of sale in the store | The text doesn't say that.
+- Le temps de conservation après l'ouverture | How long it keeps after opening | Only for a product that has not been opened.
+! indique seulement jusqu'à quand le produit garde tout son goût
+
+@ B2 témoignage gist
+Ma fille a six ans et elle me corrige. « On dit une orange, maman, pas un orange. » Elle est entrée à l'école française en septembre ; moi, je suis des cours du soir. En décembre, elle me dépassait déjà. Au début, j'avais honte, surtout devant sa professeure. Puis nous avons inventé un jeu : le soir, elle est la maîtresse et je suis l'élève. Elle me fait répéter, elle met des étoiles dans mon cahier et elle se fâche quand j'oublie mes devoirs. Je n'ai jamais autant appris. Et elle, qui n'osait pas ouvrir la bouche en classe, a pris de l'assurance à force de m'expliquer les choses. Sa professeure m'a demandé notre secret. Je lui ai montré mes étoiles.
+=
+My daughter is six and she corrects me. "You say une orange, mom, not un orange." She started at the French school in September; I take evening classes. In December, she was already ahead of me. At first, I was ashamed, especially in front of her teacher. Then we invented a game: in the evening, she is the teacher and I am the pupil. She makes me repeat, she puts stars in my notebook and she gets angry when I forget my homework. I have never learned so much. And she, who did not dare to open her mouth in class, has become more confident by explaining things to me. Her teacher asked me what our secret was. I showed her my stars.
+? Qu'est-ce que cette mère raconte ? | What does this mother tell us?
++ Un jeu qui les a aidées toutes les deux | A game that helped them both | She has never learned so much, and her daughter became more confident.
+- Un conflit avec la professeure de sa fille | A conflict with her daughter's teacher | The teacher asks for their secret.
+- Les mauvaises notes de sa fille | Her daughter's bad marks | The girl learns faster than she does.
+- Son envie d'arrêter les cours du soir | Her wish to stop the evening classes | She doesn't say that.
+! Je n'ai jamais autant appris
+
+@ B2 article inference
+Sur les toits de Montréal, de Lyon ou de Bruxelles, les ruches se comptent maintenant par centaines. Banques et hôtels en installent volontiers : le miel fait un joli cadeau, et l'on se sent utile à la nature. Les biologistes, eux, commencent à s'inquiéter. Une ruche abrite jusqu'à 50 000 abeilles, qui visitent les mêmes fleurs que les abeilles sauvages. Or, ces dernières, souvent solitaires et moins connues, sont les seules à être réellement menacées. Dans les quartiers où les ruches sont nombreuses, on en trouve deux fois moins d'espèces. « Installer une ruche pour sauver les abeilles, c'est comme élever des poules pour sauver les oiseaux », ironise la chercheuse Léa Dumont. Son conseil : planter des fleurs, tout simplement.
+=
+On the roofs of Montréal, Lyon or Brussels, beehives can now be counted in hundreds. Banks and hotels are happy to set them up: the honey makes a nice gift, and people feel useful to nature. The biologists are starting to worry. A hive is home to up to 50,000 bees, which visit the same flowers as the wild bees. Yet the latter, often solitary and less well known, are the only ones that are really threatened. In the neighbourhoods where there are many hives, half as many species of them are found. "Setting up a hive to save the bees is like raising hens to save the birds," says the researcher Léa Dumont ironically. Her advice: simply plant flowers.
+? Pourquoi Léa Dumont parle-t-elle des poules ? | Why does Léa Dumont talk about hens?
++ Pour montrer que ces ruches n'aident pas la nature | To show that hives don't help nature | They help one common kind, not the wild ones that are threatened.
+- Pour conseiller aux hôtels d'élever des poules | To advise hotels to raise hens | It is only a comparison.
+- Pour expliquer pourquoi les oiseaux des villes disparaissent | To explain why city birds are disappearing | The birds are part of the comparison.
+- Pour dire que le miel des villes est mauvais | To say that honey from the city is bad | The honey makes a nice gift.
+! ces dernières, souvent solitaires et moins connues, sont les seules à être réellement menacées
+
+@ B2 courriel inference
+Objet : le poste de chef d'équipe
+Bonjour Sylvie,
+Je te remercie d'avoir pensé à moi pour remplacer Richard. Ta confiance me touche, et j'ai réfléchi toute la fin de semaine. Le salaire est tentant, je ne vais pas te mentir. Mais ce que j'aime dans mon métier, c'est l'atelier : tenir le bois, chercher une solution, voir le meuble terminé. Richard passait ses journées entre les réunions et les horaires, et je l'ai vu perdre le sourire peu à peu. Je préfère donc rester à ma place. En revanche, si tu cherches quelqu'un pour former les nouveaux, je serais ravi d'y consacrer une journée par semaine. As-tu parlé à Fatou ? Elle organise déjà tout sans qu'on le lui demande.
+Bonne journée,
+Denis
+=
+Subject: the team leader job
+Hello Sylvie,
+Thank you for thinking of me to replace Richard. Your trust touches me, and I thought about it all weekend. The salary is tempting, I'm not going to lie to you. But what I love about my job is the workshop: holding the wood, looking for a solution, seeing the finished piece of furniture. Richard spent his days between meetings and schedules, and I saw him lose his smile little by little. So I prefer to stay where I am. On the other hand, if you are looking for somebody to train the new people, I would be delighted to give one day a week to it. Have you talked to Fatou? She already organizes everything without being asked.
+Have a good day,
+Denis
+? Pourquoi Denis refuse-t-il ce poste ? | Why does Denis turn down this job?
++ Il devrait renoncer au travail qu'il aime | He would have to give up the work he loves | He loves the workshop, a team leader sits in meetings.
+- Il trouve le salaire trop bas | He thinks the salary is too low | "Le salaire est tentant."
+- Il ne s'entend pas avec Sylvie | He doesn't get on with Sylvie | Her trust touches him.
+- Il n'aime pas former les nouveaux | He doesn't like training new people | He offers to do it one day a week.
+! ce que j'aime dans mon métier, c'est l'atelier
+
+@ B2 article detail
+Une boîte à pizza pleine de fromage, un jouet cassé, un vieux tuyau d'arrosage : dans le doute, beaucoup de gens mettent tout dans le bac de recyclage, en espérant qu'une machine saura quoi en faire. Ce réflexe part d'une bonne intention, mais il coûte cher. Au centre de tri de la région, un objet sur cinq n'a rien à y faire. Les tuyaux s'enroulent autour des machines, qu'il faut arrêter plusieurs fois par jour. Pire, le gras d'une seule boîte peut gâcher tout un paquet de papier propre, qui part alors à la poubelle. Le centre a donc changé de message. Hier, il répétait : « Recyclez davantage ». Aujourd'hui, ses affiches disent : « Si vous n'êtes pas sûr, abstenez-vous. »
+=
+A pizza box full of cheese, a broken toy, an old garden hose: when in doubt, many people put everything into the recycling bin, hoping that a machine will know what to do with it. This reflex comes from a good intention, but it is expensive. At the region's sorting centre, one object in five has no business being there. The hoses wind around the machines, which have to be stopped several times a day. Worse, the grease from a single box can spoil a whole pack of clean paper, which then goes into the garbage. So the centre has changed its message. Yesterday, it repeated: "Recycle more". Today, its posters say: "If you are not sure, don't."
+? Que demande maintenant le centre de tri ? | What does the sorting centre ask for now?
++ De ne pas recycler un objet en cas de doute | Not to recycle an object if you are in doubt | "Si vous n'êtes pas sûr, abstenez-vous."
+- De recycler plus de choses qu'avant | To recycle more things than before | That was yesterday's message.
+- De laver les bacs chaque semaine | To wash the bins every week | The text doesn't say that.
+- D'apporter les jouets cassés directement au centre | To bring broken toys straight to the centre | A broken toy is one of the wrong objects.
+! Si vous n'êtes pas sûr, abstenez-vous
