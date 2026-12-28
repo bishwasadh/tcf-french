@@ -42,7 +42,7 @@ const groups = () => (G ||= [
   { id: 'every', name: 'Everyday life', face: ['bus', 'red'], units: middleLessons().map(l => ({ id: l.id, from: l.id, title: l.title, kind: 'middle', items: l.items })) },
   { id: 'story', name: 'The story', face: ['books', 'leaf'], units: chapters().map(c => ({ id: c.id, from: c.id, title: c.title_en, kind: 'story', lines: c.lines, en: c.en })) },
   { id: 'say', name: 'Useful sentences', face: ['talk', 'pink'], units: sentences() },
-  // waits for its clips (group sq in tools/voices/exam_cast.py): { id: 'speak', name: 'Phrases for the speaking exam', face: ['mic', 'red'], units: phrases() },
+  { id: 'speak', name: 'Phrases for the speaking exam', face: ['mic', 'red'], units: phrases() },
   { id: 'five', name: 'Words for level 5', face: ['cards', 'sun'], units: parts('core-words') },
   { id: 'exam', name: 'Words of the exam', face: ['medal', 'blue'], units: parts('exam-words') },
 ].filter(g => g.units.length));
