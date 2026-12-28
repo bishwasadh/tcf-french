@@ -2,6 +2,13 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.123.0 (2026-12-28): real people ask the questions, and you hear the place
+- **The teacher is a real-looking person.** In the lesson questions, on the speaking pages and in every recording there are now people who look at you, move their lips with the voice, and are glad or sorry after your answer. Behind them is a real room, out of focus. The drawing is only the reserve (offline, never loaded before).
+- **More talks with two people in a real place** (js/people.js), now also `r29`.
+- **Quiet sounds of the place** in scenes and talks: a café, a bus, a street, birds in a park. Far below the voice, only while somebody speaks, never in a test or in "Like in the exam". Switch: Profile, Sound and voices. New file `js/around.js`, sounds in `data/pic/sound/` (all CC0, made by `tools/sounds/places.sh`).
+- **More real photos**: also in the Library, on the Tests page, on list covers and in the menus. "Tricky letters" shows our own speaker's mouth. Heads are no longer cut off on the start page and on covers.
+- How it is made: `tools/pictures/pack.py` writes `solo` (people alone, p1 to p8, with a glad and a sorry face) and `faces` (one picture of a person for a word) into `data/v2/live.json`.
+
 ## v5.122.0 (2026-12-28): one more talk where you ask
 - **"Ask and get answers" has 29 talks now.** New: "Vivre sans parler la langue" (r29, B1, *tu*): a friend lived in Berlin without speaking German, and you ask how. With it, all themes that people reported from the exam in December 2026 are covered. The device voice says it until own voices are recorded (10 lines). No French teacher has read it.
 - Two word pieces repaired: "la lessive" does not come from "laver" (line taken out), and "déjeuner" is lunch in France but breakfast in Québec.
