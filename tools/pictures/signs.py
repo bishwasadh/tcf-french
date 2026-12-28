@@ -181,6 +181,37 @@ def x_swap():
 def x_vote():
     S=start(.2,cz=.05,tilt=8);table(-.62);bl=mat('box',(.012,.12,.30),.4,0,4,.08,coat=.4);k=mat('k',(.01,.01,.012),.8);pa=mat('paper',(.92,.92,.89),.8,0,40,.02,.1);g=mat('g',(.01,.28,.09),.5)
     box(bl,0,0,-.22,1.25,.75,.78,.03);box(bl,0,0,.19,1.32,.82,.09,.02);box(k,0,-.02,.237,.80,.07,.004,.0);box(pa,.02,-.02,.43,.62,.008,.62,.002,(0,5,0));flat(g,[(-.52,.02),(-.36,.18),(-.12,-.06),(.38,.44),(.54,.28),(-.12,-.38)],.04,-.026,.50,.30,.002);end(S,'x_vote',[])
+def lathe(m,P,x=0,y=0,z=0,n=96):      # a round thing: its outline (radius, height), turned around
+    b=bmesh.new();V=[[b.verts.new((max(r,.0005)*math.cos(2*math.pi*i/n),max(r,.0005)*math.sin(2*math.pi*i/n),h)) for i in range(n)] for r,h in P]
+    for a,c in zip(V,V[1:]):
+        for i in range(n):b.faces.new((a[i],a[(i+1)%n],c[(i+1)%n],c[i]))
+    bmesh.ops.recalc_face_normals(b,faces=b.faces);me=bpy.data.meshes.new('lathe');b.to_mesh(me);o=add(me,'lathe',m,(x,y,z),smooth=True);e=o.modifiers.new('e','EDGE_SPLIT');e.split_angle=math.radians(40);return o
+def clear(name,ior,col=(1,1,1)):m=mat(name,col,.0);I=m.node_tree.nodes['Principled BSDF'].inputs;I['Transmission Weight'].default_value=1;I['IOR'].default_value=ior;return m
+def x_glass():      # a full glass of water
+    S=start(.25,cz=.02,tilt=12);S.cycles.max_bounces=14;S.cycles.transmission_bounces=12;S.cycles.film_transparent_glass=True;table(-.68,(.34,.20,.11));z=-.68
+    lathe(clear('glass',1.45),[(0,0),(.36,0),(.38,.03),(.47,1.30),(.465,1.315),(.45,1.31),(.372,.10),(.33,.075),(0,.07)],z=z);lathe(clear('water',1.33,(.88,.96,1)),[(0,.072),(.33,.077),(.371,.102),(.437,1.08),(.4385,1.092),(.430,1.085),(0,1.085)],z=z);end(S,'x_glass',[])
+def shaker(name,inside,grain):      # a glass shaker, and a little of what is in it on the table
+    S=start(.2,cz=.0,tilt=16);S.cycles.max_bounces=14;S.cycles.transmission_bounces=12;S.cycles.film_transparent_glass=True;z=-.66;table(z,(.34,.20,.11) if name=='x_salt' else (.62,.52,.42));x=-.28;st=mat('steel',(.72,.73,.75),.22,1,6,.05);k=mat('k',(.01,.01,.01),.9);f=mat('fill',inside,.8,0,60,.5 if name=='x_pepper' else .05,.6)
+    lathe(clear('glass',1.45),[(0,0),(.33,0),(.36,.04),(.29,.80),(.27,.80),(.325,.08),(.30,.05),(0,.05)],x,0,z);lathe(f,[(0,.055),(.295,.055),(.318,.085),(.280,.62),(.15,.64),(0,.65)],x,0,z);lathe(st,[(.31,.76),(.315,.96),(.29,1.05),(.20,1.12),(.10,1.15),(0,1.155)],x,0,z)
+    for r,n in((0,1),(.075,6)):
+        for i in range(n):a=2*math.pi*i/n;ball(k,x+r*math.cos(a),r*math.sin(a),z+1.152-r*.06,.016)
+    lathe(f,[(.30,0),(.24,.03),(.13,.11),(.05,.15),(0,.155)],.46,-.35,z);R=random.Random(5);ms=[mat(f'g{i}',c,.5) for i,c in enumerate(grain)]
+    for i in range(420):
+        a=R.uniform(0,6.283);d=abs(R.gauss(0,.20));h=max(0,.155-.155*d/.27) if d<.27 else 0;s=R.uniform(.010,.020);box(ms[i%len(ms)],.46+d*math.cos(a),-.35+d*math.sin(a),z+h+s*.35,s,s,s,0,(R.uniform(0,90),R.uniform(0,90),R.uniform(0,90)))
+    end(S,name,[])
+def x_salt():shaker('x_salt',(.86,.86,.85),[(.92,.92,.92),(.85,.86,.88)])
+def x_pepper():shaker('x_pepper',(.045,.032,.024),[(.02,.016,.013),(.10,.065,.04),(.30,.22,.14)])
+def x_scales():      # a brass balance, for the law and for equal things
+    S=start(.2,cz=.02,tilt=7);table(-.72,(.30,.17,.09));br=mat('brass',(.78,.52,.18),.22,1,6,.06);wd=mat('foot',(.20,.09,.04),.4,0,3,.3,.1,(1,6,1),coat=.4);z=-.72
+    box(wd,0,0,z+.05,1.0,.55,.10,.02);lathe(br,[(.20,.10),(.20,.13),(.09,.17),(.045,.24),(.035,.60),(.06,.64),(.035,.68),(.03,1.34),(.06,1.38),(.05,1.45),(.02,1.50),(0,1.52)],z=z);t=z+1.32
+    P=[(-.78,0),(-.55,.045),(-.28,.03),(0,.05),(.28,.03),(.55,.045),(.78,0)]
+    for (a,b_),(c,d) in zip(P,P[1:]):rod(br,(a,-.04,t+b_),(c,-.04,t+d),.022);ball(br,c,-.04,t+d,.026)
+    ball(br,0,-.06,t+.05,.055)
+    for sx in(-.78,.78):
+        ball(br,sx,-.04,t,.035);q=t-.72
+        for a in(90,210,330):c=math.radians(a);rod(br,(sx,-.04,t),(sx+.27*math.cos(c),-.04+.27*math.sin(c),q),.006)
+        lathe(br,[(.30,0),(.295,-.012),(.20,-.075),(.08,-.10),(0,-.105),(0,-.095),(.08,-.09),(.195,-.063),(.285,0)],sx,-.04,q)
+    end(S,'x_scales',[])
 COLOURS={'red':(.58,.015,.012),'blue':(.012,.10,.50),'green':(.02,.30,.06),'yellow':(.88,.52,.01),'white':(.88,.88,.87),'black':(.008,.008,.009),'brown':(.16,.060,.022),'grey':(.24,.25,.26)}
 def tin(name,col):      # an open tin of paint, and a line of the same paint
     S=start(.15,cz=-.05,tilt=33);table(-.62,(.62,.52,.42) if name!='white' else (.28,.17,.10));st=mat('tin',(.62,.63,.65),.3,.95,5,.08);p=mat('paint',col,.12,0,1.5,.04,coat=.9);x,y,z=-.12,.05,-.62
@@ -196,5 +227,5 @@ def tin(name,col):      # an open tin of paint, and a line of the same paint
     for i in range(80):a=2*math.pi*i/80;q=1+.10*math.sin(3*a+1)+.06*math.sin(5*a);v.append(b.verts.new((.34*q*math.cos(a),.24*q*math.sin(a),0)))
     f=b.faces.new(v);r=bmesh.ops.extrude_face_region(b,geom=[f]);bmesh.ops.translate(b,vec=(0,0,.03),verts=[g for g in r['geom'] if isinstance(g,bmesh.types.BMVert)]);bmesh.ops.recalc_face_normals(b,faces=b.faces);me=bpy.data.meshes.new('drop');b.to_mesh(me);add(me,'drop',p,(.74,-.62,z),bevel=.024,seg=5);end(S,'x_c_'+name,[])
 for _k,_c in COLOURS.items():globals()['x_c_'+_k]=lambda k=_k,c=_c:tin(k,c)
-ALL='x_arrowdown wsign wboard wcine wbus num cal tile1 tile2 tile3 pricetag door x_up x_left x_right x_yes x_no x_again x_warn x_card x_beside x_onb x_under x_inb x_behind x_front x_play x_swap x_vote'.split()+['x_c_'+k for k in COLOURS]
+ALL='x_glass x_salt x_pepper x_scales x_arrowdown wsign wboard wcine wbus num cal tile1 tile2 tile3 pricetag door x_up x_left x_right x_yes x_no x_again x_warn x_card x_beside x_onb x_under x_inb x_behind x_front x_play x_swap x_vote'.split()+['x_c_'+k for k in COLOURS]
 for n in NAMES or ALL:globals()[n]()

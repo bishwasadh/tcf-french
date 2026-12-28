@@ -71,7 +71,7 @@ for n in [k for k,v in CAST.items() if v['side']=='front']:      # people alone:
 # Things that carry a word (signs.py), with something out of focus behind them
 FONT='/usr/share/fonts/opentype/inter/Inter-Bold.otf'      # any bold font
 SIGNS={'wsign':'4ca716','wboard':'03cb58dfb0ecb4fd','wcine':'4f3ba5fd9898461a','wbus':'4f3ba5fd9898461a','num':'4ca716','cal':'cafe-montreal.jpg','tile1':'cafe-montreal.jpg','tile2':'cafe-montreal.jpg','tile3':'03cb58dfb0ecb4fd'};L['signs']={}
-X={'pricetag':'2fb758af358ea115','door':'cafe-montreal.jpg',**{'x_'+k:'270a75' for k in'up arrowdown left right yes no again warn card play swap'.split()},**{'x_'+k:'cafe-montreal.jpg' for k in'beside onb under inb behind front vote c_red c_blue c_green c_yellow c_white c_black c_brown c_grey'.split()}}
+X={'pricetag':'2fb758af358ea115','door':'cafe-montreal.jpg',**{'x_'+k:'270a75' for k in'up arrowdown left right yes no again warn card play swap'.split()},**{'x_'+k:'cafe-montreal.jpg' for k in'glass salt pepper scales beside onb under inb behind front vote c_red c_blue c_green c_yellow c_white c_black c_brown c_grey'.split()}}
 for n,ph in {**SIGNS,**X}.items():
     p=os.environ.get('SIGNS','')+'/'+n
     if not os.path.exists(p+'.json'):print('no sign',n);continue
