@@ -44,6 +44,8 @@ const whole = (x, title, from) => ({ id: x.id, from, title, lines: x.lines, en: 
 const scenes = () => (C.v2.scenes?.scenes || []).map(x => ({ ...whole({ id: 'sc-' + x.id, lines: x.lines.map(l => [l.who, l.fr]), en: x.lines.map(l => l.en) }, x.title, 'sc-' + x.id), who: x.lines.map(l => sexOf(x.id, l.who === 'S' ? 0 : 1)), need: x.after }));
 const talks = () => middleLessons().flatMap(l => [whole(l.talk, l.title, l.talk.id), whole(l.text, l.text.title, l.text.id)].map(u => ({ ...u, need: l.id })));
 const long = () => recordings().map(x => whole(x, `${x.title_en} (${x.lvl})`, x.id)).sort((a, b) => a.title.slice(-3).localeCompare(b.title.slice(-3)));
+// The example sentences of the grammar lessons: the rule is heard five times, then the learner says the sentences.
+const grammar = () => (C.v2.grammar?.lessons || []).map(l => ({ id: l.id, from: l.id, title: `${l.title_en} (${l.lvl})`, items: l.examples.map(x => ({ fr: x[0], en: x[1] })) }));
 let G = null;
 const groups = () => (G ||= [
   { id: 'first', name: 'First words', face: ['wave', 'teal'], units: wordLessons().map(l => ({ id: l.id, from: l.id, title: l.title, kind: 'lesson', items: l.items })) },
@@ -52,6 +54,7 @@ const groups = () => (G ||= [
   { id: 'talk', name: 'Conversations and short texts', face: ['talk', 'teal'], units: talks() },
   { id: 'long', name: 'Long recordings', face: ['head', 'blue'], units: long() },
   { id: 'story', name: 'The story', face: ['books', 'leaf'], units: chapters().map(c => ({ id: c.id, from: c.id, title: c.title_en, kind: 'story', lines: c.lines, en: c.en })) },
+  { id: 'gram', name: 'Grammar in sentences', face: ['blocks', 'sun'], units: grammar() },
   { id: 'say', name: 'Useful sentences', face: ['talk', 'pink'], units: sentences() },
   { id: 'speak', name: 'Phrases for the speaking exam', face: ['mic', 'red'], units: phrases() },
   { id: 'five', name: 'Words for level 5', face: ['cards', 'sun'], units: parts('core-words') },
@@ -59,8 +62,8 @@ const groups = () => (G ||= [
 ].filter(g => g.units.length));
 const all = () => groups().flatMap(g => g.units), heardOf = g => g.units.filter(u => state.ear[u.id]).length;
 const mix = () => { const L = wordLessons(), known = L.filter(l => lessonDone(l.id)); return { id: 'mix', title: 'Mixed review', items: shuffle((known.length ? known : L.slice(0, 3)).slice(-6).flatMap(l => l.items.map(it => ({ ...it, from: l.id })))).slice(0, 12) }; };
-// For the plan of the day: a lesson that was learned but not heard yet, then the first conversations and those of finished lessons, the words for level 5, sentences, long recordings and the words of the exam, one part after the other. They are taught in the recording itself.
-export const nextEars = () => { const n = nextEar(); if (n) return n; const G = groups(), f = (id, t = () => true) => G.find(g => g.id === id)?.units.find(u => !state.ear[u.id] && t(u)); return f('scene', u => state.zero[u.need]) || f('every', u => state.zero[u.id]) || f('talk', u => state.zero[u.need]) || f('five') || f('say') || f('long') || f('exam') || null; };
+// For the plan of the day: a lesson that was learned but not heard yet, then the first conversations and those of finished lessons, the sentences of finished grammar lessons, the words for level 5, sentences, long recordings and the words of the exam, one part after the other. They are taught in the recording itself.
+export const nextEars = () => { const n = nextEar(); if (n) return n; const G = groups(), f = (id, t = () => true) => G.find(g => g.id === id)?.units.find(u => !state.ear[u.id] && t(u)); return f('scene', u => state.zero[u.need]) || f('every', u => state.zero[u.id]) || f('talk', u => state.zero[u.need]) || f('gram', u => state.grammar[u.id]) || f('five') || f('say') || f('long') || f('exam') || null; };
 // The learner's own lists, made new each time: the latest lessons mixed, the words that wait for a review, and the words that were wrong. Hearing them changes no card: a review needs an answer.
 const waiting = () => { const now = new Date(), at = w => new Date(state.cards[w.id].due); return C.words.filter(w => state.cards[w.id] && w.en && at(w) <= now).sort((a, b) => at(a) - at(b)).slice(0, MANY); };
 const OWN = { mix, due: () => ({ id: 'due', title: 'Words that wait for you', items: waiting() }), missed: () => ({ id: 'missed', title: 'Words you miss', items: missedOpen().slice(0, MANY).map(m => ({ ...m, ...C.words.find(w => w.fr === m.fr) })) }) };

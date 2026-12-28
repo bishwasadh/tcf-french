@@ -22,6 +22,7 @@ def lists():
         if l['kind'] != 'letter': L[l['id']] = [i['en'] for i in l['items']]
     for l in J('middle')['lessons']: L[l['id']] = [i['en'] for i in l['items']]
     for x in [y for l in J('middle')['lessons'] for y in (l['talk'], l['text'])] + J('recordings')['items']: L[x['id']] = x['en']
+    for l in J('grammar')['lessons']: L[l['id']] = [x[1] for x in l['examples']]
     for x in J('scenes')['scenes']: L['sc-' + x['id']] = [l['en'] for l in x['lines']]
     for f in ('core-words', 'exam-words'):
         d = J(f)

@@ -155,7 +155,7 @@ Write: date, team, where, what. Cross it out when it is fixed.
 - 2026-12-25, Duet (lessons) to Duet (design): 5.97.0 changed the home page in `js/road.js`, please keep it when you join it: `goal()` (stops of the day by the chosen time, was 3), the line "Your day is set to …: 12 stops. Change it", the note `newPart()` above the post in the first days of a new part (it is a plain `.note` now; give it the look you want), and the stop of kind `ear`. The ring may have up to 18 parts.
 
 ## Ideas
-- Rule since 5.128.0: an English meaning that changes in `zero`, `middle`, `core-words`, `exam-words`, `recordings` or `stories` needs `python tools/voices/english.py` (a few seconds); without it that lesson for the ears plays only with the screen on. `ears.mjs` says which.
+- Rule since 5.128.0: an English meaning that changes in `zero`, `middle`, `core-words`, `exam-words`, `recordings`, `scenes`, `grammar` (examples) or `stories` needs `python tools/voices/english.py` (a few seconds); without it that lesson for the ears plays only with the screen on. `ears.mjs` says which.
 - **Everything the owner asked for, compared with the app (Project, 2026-12-28).** Nearly all of it is live. What is left, best first:
   - Done in 5.118.0: the "bon + soir" way for more words, a button that keeps saying a sound, sound pairs with both voices, a grammar checker over all texts.
   - Done since then: longer listening texts (5.133.0), own voices for "Write it back" (5.139.0), the speaking exam (5.142.0) and the 64 Québec words (5.145.0), conversations for the locked phone.
