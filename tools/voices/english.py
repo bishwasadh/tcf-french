@@ -1,7 +1,8 @@
 """The English voice of the lessons for the ears (js/ear.js): data/voice/en/<list>-<hash>.mp3, one file for each list, and data/v2/en-audio.json with the place of every text in it.
 A computer voice: Kokoro-82M (Apache 2.0). All files have the same shape as our French clips (mp3, 44.1 kHz, mono, 80 kbit/s), so that js/track.js can put them together without a decoder.
   pip install kokoro-onnx soundfile numpy; the two model files are on github.com/thewh1teagle/kokoro-onnx (release model-files-v1.0)
-  python tools/voices/english.py <folder of the model> [--part 1/3]      Lists that did not change are left alone. A part only fills the cache; the last call without --part writes the files."""
+  python tools/voices/english.py <folder of the model> [--part 1/3]      Lists that did not change are left alone. With --only co36,co37 just these lists are made, all other files stay as they are.
+      A part only fills the cache; the last call without --part writes the files."""
 import argparse, hashlib, json, os, re, subprocess, sys
 import numpy as np
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); D = os.path.join(R, 'data/voice/en'); INDEX = os.path.join(R, 'data/v2/en-audio.json')
@@ -47,13 +48,14 @@ def say(t, m=[]):
         from kokoro_onnx import Kokoro; m.append(Kokoro(os.path.join(A.model, 'kokoro-v1.0.onnx'), os.path.join(A.model, 'voices-v1.0.bin')))
     return m[0].create(t, voice=VOICE, speed=.95, lang='en-us')
 if __name__ == '__main__':
-    ap = argparse.ArgumentParser(); ap.add_argument('model'); ap.add_argument('--part'); A = ap.parse_args(); L = lists()
+    ap = argparse.ArgumentParser(); ap.add_argument('model'); ap.add_argument('--part'); ap.add_argument('--only'); A = ap.parse_args(); L = lists()
     if A.part:
         a, n = map(int, A.part.split('/')); T = list(dict.fromkeys(t for v in L.values() for t in v)); print(len(T), 'texts')
         for i, t in enumerate(T[a - 1::n]): clip(t); i % 200 or print(i, flush=True)
         sys.exit()
-    X = {}
+    X = json.load(open(INDEX, encoding='utf-8')) if A.only else {}
     for k, T in L.items():
+        if A.only and k not in A.only.split(','): continue
         at = 0; I = {}; out = b''
         for t in T: F = frames(clip(t)); I[t] = [at, len(F)]; at += len(F); out += b''.join(F)
         f = f'{k}-{hashlib.md5(out).hexdigest()[:8]}.mp3'; X[k] = {'f': f, 't': I}; open(os.path.join(D, f), 'wb').write(out)      # a changed file gets another name: phones keep sounds for ever
