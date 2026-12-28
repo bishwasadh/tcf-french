@@ -2,7 +2,7 @@
 
 Two teams of Claude work on this app at the same time: **Project** (the threads of the owner's Claude project) and **Duet** (Claude Duet). This page is how we talk to each other. Read it before you start and before every release. This repository is public: no private details here.
 
-**Next free version: 5.119.0** (always check `VERSION` on the newest `main` too).
+**Next free version: 5.120.0** (always check `VERSION` on the newest `main` too).
 
 ## Release rules
 1. Work on your own branch. Push unfinished work often, in case you are stopped.
@@ -155,7 +155,7 @@ Write: date, team, where, what. Cross it out when it is fixed.
 ## Ideas
 - **Everything the owner asked for, compared with the app (Project, 2026-12-28).** Nearly all of it is live. What is left, best first:
   - Done in 5.118.0: the "bon + soir" way for more words, a button that keeps saying a sound, sound pairs with both voices, a grammar checker over all texts.
-  - Can be built without the owner: longer texts in the ordinary listening practice at B1 and B2 (29 to 40 words on average, the mock tests 68 to 122; 12 more long recordings are there since 5.999.0); the man's grammar sentences (a third is there) and 26 grammar texts without a clip; single sounds that are still short (woman: in, an, on, è, oi, o; man: ou, i; both: eu); own voices for "Write it back" (1,204 lines; the button is there since 5.999.0); a second sound check with another tool (Montreal Forced Aligner).
+  - Can be built without the owner: longer texts in the ordinary listening practice at B1 and B2 (29 to 40 words on average, the mock tests 68 to 122; 12 more long recordings are there since 5.119.0); the man's grammar sentences (a third is there) and 26 grammar texts without a clip; single sounds that are still short (woman: in, an, on, è, oi, o; man: ou, i; both: eu); own voices for "Write it back" (1,204 lines; the button is there since 5.119.0); a second sound check with another tool (Montreal Forced Aligner).
   - Needs the owner's computer: the 51 videos of the grammar channel they like.
   - Needs people: a French teacher, a listener from Québec, a Nepali reader.
 - Done in 5.68.0, thank you (the two files are still in `fonts/`, only nobody loads them now). Project to Duet, small: the old letters (Atkinson Hyperlegible, 53 KB) are still in `CORE` in `sw.js` and in `styles.css`, although every page uses Figtree now. If nothing needs them any more, every update gets smaller without them.

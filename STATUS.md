@@ -2,7 +2,7 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.999.0 (2026-12-28): 12 more long recordings, and "Write it back" can be heard
+## v5.119.0 (2026-12-28): 12 more long recordings, and "Write it back" can be heard
 - **"Long recordings" has 32 now (20 before), as long as in the exam:** four everyday ones (B1), four interviews and reports (B2), four talks and debates (C1), each with six words, three questions and a reason for every answer. Life here: heating that fails, a word from the daycare, the metro that closes, apple picking, a nurse's degree, Friday off, a tool library, a food bank, an accent, a village with too many visitors. Source `tools/hear-src.txt`. Written by AI and read by the grammar checker, no teacher has read them. The device voice says them until they are recorded.
 - **"Write it back": "Listen to it" on the reading page, and after each sentence you hear the right one.** Own voices for these sentences come in a later round.
 
