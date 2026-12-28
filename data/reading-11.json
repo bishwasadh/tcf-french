@@ -1,0 +1,533 @@
+{
+ "batch": 11,
+ "items": [
+  {
+   "id": "R11-001",
+   "lvl": "B2",
+   "kind": "article",
+   "tag": "inference",
+   "text": "Acheter des vêtements d'occasion, c'est bon pour la planète. Du moins, on le croyait. Une équipe de l'université a suivi pendant un an les achats de huit cents personnes. Résultat : celles qui fréquentent le plus les sites de seconde main sont aussi celles qui achètent le plus de vêtements neufs. Comme elles revendent facilement ce qu'elles ne portent plus, elles hésitent moins devant une nouvelle robe. « Le site de revente devient une bonne excuse », résume la chercheuse Inès Fabre. Elle précise pourtant que l'occasion n'est pas le problème : un manteau porté dix ans par trois personnes vaut toujours mieux que trois manteaux. Tout dépend, selon elle, de ce qu'on fait ensuite de l'argent et de la place gagnés dans l'armoire.",
+   "q": "Qu'est-ce que l'étude a montré ?",
+   "ch": [
+    "Peu de gens achètent encore du neuf",
+    "Les sites de seconde main coûtent trop cher",
+    "Revendre pousse certains à acheter plus",
+    "Les vêtements d'occasion s'usent plus vite"
+   ],
+   "a": 2,
+   "ev": "Comme elles revendent facilement ce qu'elles ne portent plus, elles hésitent moins devant une nouvelle robe",
+   "why": [
+    "The opposite: the same people buy the most new clothes.",
+    "The price is not the subject.",
+    "They resell easily, so they hesitate less in front of something new.",
+    "The text says nothing about that."
+   ]
+  },
+  {
+   "id": "R11-002",
+   "lvl": "B2",
+   "kind": "article",
+   "tag": "gist",
+   "text": "Il y a deux ans, la bibliothèque de Sainte-Cécile a supprimé les amendes pour les livres rendus en retard. Certains élus s'y opposaient : sans punition, disaient-ils, plus personne ne rapporterait rien. C'est le contraire qui s'est produit. Des familles qui n'osaient plus revenir, à cause d'une dette de quelques dollars, ont rapporté des romans disparus depuis des années. Le nombre d'abonnés a augmenté de 15 %, et les retards ne sont pas plus fréquents qu'avant. Quant à l'argent perdu, il ne représentait presque rien dans le budget. « L'amende ne faisait pas revenir les livres, elle faisait partir les lecteurs », explique la directrice. Trois villes voisines étudient maintenant la même mesure.",
+   "q": "Quelle est l'idée principale de ce texte ?",
+   "ch": [
+    "La fin des amendes a été une réussite",
+    "Les lecteurs rendent les livres de plus en plus tard",
+    "Les villes voisines refusent cette idée",
+    "La bibliothèque a perdu beaucoup d'argent"
+   ],
+   "a": 0,
+   "ev": "Le nombre d'abonnés a augmenté de 15 %, et les retards ne sont pas plus fréquents qu'avant",
+   "why": [
+    "More members, books came back, and no more late returns than before.",
+    "Late returns are no more frequent.",
+    "Three towns are looking at the same measure.",
+    "The fines were almost nothing in the budget."
+   ]
+  },
+  {
+   "id": "R11-003",
+   "lvl": "B2",
+   "kind": "courriel",
+   "tag": "inference",
+   "text": "Objet : fin de mon abonnement\nMadame, Monsieur,\nLe 3 septembre, je vous ai informés par écrit que je quittais la région et que je mettais fin à mon abonnement au centre sportif. Votre employé m'a répondu que tout était réglé. Or, vous avez encore pris 54 $ sur mon compte en octobre, puis en novembre. Au téléphone, on me dit maintenant que ma demande n'a « jamais existé ». Je joins donc à ce message une copie de la réponse que j'ai reçue de votre part le 5 septembre. Je vous serais reconnaissante de me rembourser ces deux mois d'ici le 15 décembre. Sans nouvelles de vous à cette date, je m'adresserai à l'Office de la protection du consommateur.\nMes salutations distinguées,\nLeïla Hamdi",
+   "q": "Pourquoi Leïla ajoute-t-elle un document à son message ?",
+   "ch": [
+    "Pour montrer qu'elle a payé avec un peu de retard",
+    "Pour demander un prix plus bas",
+    "Pour s'inscrire de nouveau au centre",
+    "Pour prouver que le centre connaissait sa demande"
+   ],
+   "a": 3,
+   "ev": "Je joins donc à ce message une copie de la réponse que j'ai reçue de votre part le 5 septembre",
+   "why": [
+    "The centre took the money itself, twice too often.",
+    "She asks for a refund of two months.",
+    "She has left the area.",
+    "They say that it \"never existed\", but they answered it on September 5."
+   ]
+  },
+  {
+   "id": "R11-004",
+   "lvl": "B2",
+   "kind": "témoignage",
+   "tag": "inference",
+   "text": "On me demande souvent si je suis avocate. Non : je suis interprète au tribunal. Quand un témoin parle népalais ou hindi, c'est par ma voix que le juge l'entend. Je dis « je » à la place de quelqu'un que je n'ai jamais vu, et je dois tout rendre, les hésitations comme les insultes. Au début, j'avais envie d'arranger les phrases maladroites, pour aider. J'ai vite compris que ce serait une faute : si le témoin n'est pas clair, le juge doit le savoir. Le plus dur, ce n'est donc pas le vocabulaire, qui s'apprend. C'est de rentrer chez soi le soir après avoir prononcé, à la première personne, des histoires qui ne sont pas les miennes.",
+   "q": "Qu'est-ce que cette interprète trouve le plus difficile ?",
+   "ch": [
+    "Corriger les phrases des témoins",
+    "Porter les histoires des autres",
+    "Apprendre les mots du droit",
+    "Comprendre ce que veut le juge"
+   ],
+   "a": 1,
+   "ev": "C'est de rentrer chez soi le soir après avoir prononcé, à la première personne, des histoires qui ne sont pas les miennes",
+   "why": [
+    "She must not do that.",
+    "She has said them as \"I\" and then goes home with them.",
+    "\"Le vocabulaire, qui s'apprend.\"",
+    "She does not speak of that."
+   ]
+  },
+  {
+   "id": "R11-005",
+   "lvl": "B2",
+   "kind": "article",
+   "tag": "detail",
+   "text": "Au restaurant, on se plaint moins souvent du repas que du bruit. Dans certaines salles, il atteint 85 décibels, soit autant qu'une rue pleine de camions. La faute aux clients ? Pas seulement. Les tapis, les rideaux et les nappes ont disparu au profit du béton et du métal, plus modernes et plus faciles à nettoyer, mais sur lesquels les voix rebondissent. Chacun parle alors plus fort pour se faire entendre, et le niveau monte encore. À Québec, la cheffe Maude Lessard a fait poser des panneaux de laine au plafond. Coût : 6 000 $. « Les gens restent plus longtemps, prennent un dessert et reviennent », dit-elle. Elle a récupéré son argent en moins d'un an.",
+   "q": "D'après le texte, pourquoi les restaurants sont-ils plus bruyants ?",
+   "ch": [
+    "Parce qu'ils se trouvent près des camions",
+    "À cause des matériaux choisis pour les salles",
+    "Parce que les clients restent trop longtemps à table",
+    "À cause de la musique dans les cuisines"
+   ],
+   "a": 1,
+   "ev": "Les tapis, les rideaux et les nappes ont disparu au profit du béton et du métal",
+   "why": [
+    "The trucks are only a comparison.",
+    "Concrete and metal replaced carpets and curtains, and voices bounce off them.",
+    "They stay longer where it is quiet.",
+    "Music is not mentioned."
+   ]
+  },
+  {
+   "id": "R11-006",
+   "lvl": "B2",
+   "kind": "article",
+   "tag": "detail",
+   "text": "Le pays manque d'infirmiers, d'électriciens et d'enseignants. Dans le même temps, des milliers de personnes formées à l'étranger dans ces métiers conduisent un taxi ou nettoient des bureaux. Où est le blocage ? On cite d'abord la langue, mais une enquête menée auprès de 1 200 nouveaux arrivants nuance cette idée : la plupart avaient le niveau exigé. Ce qui les a découragés, c'est surtout la durée des démarches, vingt-deux mois en moyenne, et l'obligation de fournir des papiers que leur ancienne école ne délivre plus. Pour y remédier, une province teste une autre voie : le candidat travaille trois mois, payé, aux côtés d'un professionnel, qui évalue ce qu'il sait vraiment faire. Neuf sur dix ont été acceptés.",
+   "q": "Quel est le principal obstacle, selon l'enquête ?",
+   "ch": [
+    "Un niveau de langue insuffisant",
+    "Des salaires trop bas pendant l'essai",
+    "Un manque d'emplois dans ces métiers",
+    "Des démarches longues et compliquées"
+   ],
+   "a": 3,
+   "ev": "Ce qui les a découragés, c'est surtout la durée des démarches",
+   "why": [
+    "Most of them had the required level.",
+    "The trial is a solution, not the obstacle.",
+    "The country is short of these workers.",
+    "Twenty-two months on average, and papers that are impossible to get."
+   ]
+  },
+  {
+   "id": "R11-007",
+   "lvl": "B2",
+   "kind": "lettre",
+   "tag": "inference",
+   "text": "Madame la Ministre,\nOn nous annonce que le bureau de poste de Val-Doré fermera en juin, faute de clients. Permettez-moi d'expliquer pourquoi ils manquent. Depuis trois ans, le bureau n'ouvre plus que le matin, à l'heure où nous sommes tous au travail. L'an dernier, on a retiré la machine à timbres, puis le comptoir des colis. Aujourd'hui, on compte les visiteurs et on s'étonne qu'ils soient si peu nombreux ! Pour nos aînés, dont beaucoup n'ont ni voiture ni Internet, le prochain bureau se trouvera à 38 kilomètres. Avant de fermer, essayez donc, pendant six mois, d'ouvrir l'après-midi. Vous pourrez ensuite parler de chiffres.\nPaul-Émile Gagné, au nom de 412 habitants",
+   "q": "D'après l'auteur, pourquoi le bureau a-t-il peu de clients ?",
+   "ch": [
+    "Parce que le service a été réduit petit à petit",
+    "Parce qu'un autre bureau de poste a ouvert tout près",
+    "Parce que les habitants préfèrent Internet",
+    "Parce que la population quitte le village"
+   ],
+   "a": 0,
+   "ev": "le bureau n'ouvre plus que le matin, à l'heure où nous sommes tous au travail",
+   "why": [
+    "Only mornings, then no stamp machine, then no parcel counter.",
+    "The next one is 38 kilometres away.",
+    "Many older people don't even have it.",
+    "He does not say that: 412 residents sign the letter."
+   ]
+  },
+  {
+   "id": "R11-008",
+   "lvl": "B2",
+   "kind": "article",
+   "tag": "vocab",
+   "text": "Une boîte arrive devant la porte, avec tout ce qu'il faut pour trois soupers : légumes, épices, recettes. Ces « prêts-à-cuisiner » ont fait un malheur pendant la pandémie : en deux ans, le nombre de clients a été multiplié par quatre. Depuis, l'enthousiasme est retombé. Beaucoup s'abonnent pour profiter du rabais des premières semaines, puis arrêtent dès que le prix normal s'applique. D'autres se lassent des emballages, même si les entreprises assurent qu'ils sont recyclables. Reste un public fidèle : les couples qui travaillent tard et les débutants en cuisine. « J'ai appris à préparer un curry grâce à ces boîtes », raconte Hugo, 26 ans. « Maintenant que je sais le faire, je n'en ai plus besoin. »",
+   "q": "Dans ce texte, que veut dire « ont fait un malheur » ?",
+   "ch": [
+    "Ont perdu leurs clients",
+    "Ont causé un accident",
+    "Ont eu un énorme succès",
+    "Ont coûté trop cher"
+   ],
+   "a": 2,
+   "ev": "en deux ans, le nombre de clients a été multiplié par quatre",
+   "why": [
+    "That came later: \"Depuis, l'enthousiasme est retombé.\"",
+    "\"Un malheur\" is a misfortune, but this expression means the opposite.",
+    "The number of customers became four times as big.",
+    "The price only comes up further on."
+   ]
+  },
+  {
+   "id": "R11-009",
+   "lvl": "B2",
+   "kind": "annonce",
+   "tag": "number",
+   "text": "Vous dormez mal ? Aidez la recherche !\nLe laboratoire du sommeil de l'Université des Rives cherche 60 volontaires de 25 à 55 ans qui travaillent de nuit au moins deux fois par semaine. L'étude dure cinq semaines. Vous portez une montre qui enregistre votre sommeil et vous remplissez, chaque matin, un questionnaire de cinq minutes. Vous passez également deux nuits au laboratoire, la première et la dernière semaine. Chaque nuit sur place est payée 120 $, et une somme de 80 $ est versée à la fin à ceux qui ont rempli tous les questionnaires. Les personnes qui prennent des médicaments pour dormir ne peuvent pas participer. Les frais de transport sont remboursés jusqu'à 25 $ par visite.",
+   "q": "Combien reçoit un volontaire qui fait tout, sans compter le transport ?",
+   "ch": [
+    "370 $",
+    "240 $",
+    "200 $",
+    "320 $"
+   ],
+   "a": 3,
+   "ev": "Chaque nuit sur place est payée 120 $, et une somme de 80 $ est versée à la fin",
+   "why": [
+    "That counts the two trips as well.",
+    "The two nights alone, without the $80.",
+    "That is only one night plus the questionnaires.",
+    "Two nights at $120 make $240, plus $80 for the questionnaires."
+   ]
+  },
+  {
+   "id": "R11-010",
+   "lvl": "B2",
+   "kind": "article",
+   "tag": "gist",
+   "text": "« Pour parler à un conseiller, tapez 9. » Bientôt, cette phrase pourrait disparaître. De plus en plus d'entreprises confient leur service à la clientèle à un robot capable de tenir une vraie conversation. Pour suivre un colis ou changer une adresse, il fait gagner du temps à tout le monde : aucune attente, même à trois heures du matin. Les choses se compliquent dès que le problème sort de l'ordinaire. Face à une facture au nom d'une personne décédée, la machine répète les mêmes formules, et le client perd patience. Les entreprises les mieux notées ont trouvé un équilibre : le robot règle les questions simples, mais il passe la main à un humain dès la première difficulté, sans qu'on ait à le demander.",
+   "q": "Que pense l'auteur des robots au téléphone ?",
+   "ch": [
+    "Ils comprennent mieux les cas difficiles",
+    "Ils sont utiles, mais ils ne suffisent pas",
+    "Ils devraient remplacer tous les conseillers",
+    "Ils font perdre du temps à tout le monde"
+   ],
+   "a": 1,
+   "ev": "le robot règle les questions simples, mais il passe la main à un humain dès la première difficulté",
+   "why": [
+    "The machine repeats the same phrases.",
+    "Good for simple questions, a human has to take over for the rest.",
+    "The best companies keep humans.",
+    "For simple things, they save time."
+   ]
+  },
+  {
+   "id": "R11-011",
+   "lvl": "B2",
+   "kind": "article",
+   "tag": "inference",
+   "text": "Même diplôme, même expérience, même lettre : seul le nom change. En envoyant 2 000 candidatures fictives, des économistes ont constaté qu'un candidat au nom étranger devait écrire à quinze entreprises pour obtenir un entretien, contre dix pour les autres. L'idée du CV sans nom paraît donc évidente. Là où elle a été essayée, pourtant, les effets sont modestes. Le nom caché, l'employeur le découvre de toute façon à l'entretien. Et certaines entreprises, qui cherchaient justement à diversifier leurs équipes, ne pouvaient plus le faire. Les chercheurs recommandent plutôt de poser à tous les candidats exactement les mêmes questions et de noter les réponses. Moins spectaculaire, cette méthode donne, disent-ils, de bien meilleurs résultats.",
+   "q": "Que conseillent les chercheurs aux entreprises ?",
+   "ch": [
+    "De cacher le nom des candidats jusqu'à l'embauche",
+    "De recevoir moins de candidats",
+    "D'interroger tous les candidats de la même façon",
+    "De demander des lettres plus détaillées"
+   ],
+   "a": 2,
+   "ev": "Les chercheurs recommandent plutôt de poser à tous les candidats exactement les mêmes questions",
+   "why": [
+    "The effects of hiding the name are modest.",
+    "The number is not their point.",
+    "The same questions for all, and marks for the answers.",
+    "Letters are only part of the test."
+   ]
+  },
+  {
+   "id": "R11-012",
+   "lvl": "B2",
+   "kind": "témoignage",
+   "tag": "inference",
+   "text": "J'enseigne l'histoire depuis dix-neuf ans. En septembre, notre école a interdit les téléphones, y compris pendant les pauses. J'étais contre. Je pensais qu'on apprend à se servir d'un outil en s'en servant, pas en l'enfermant dans un casier. Les premiers jours m'ont donné raison : disputes, parents fâchés, montres connectées sous les manches. Puis, vers la mi-octobre, j'ai entendu un bruit que j'avais oublié. Dans le couloir, les élèves parlaient. Fort, d'ailleurs ! Certains jouaient aux cartes. Une fille très timide, qui passait ses pauses derrière son écran, s'est jointe à eux. Je continue de croire que l'école doit apprendre à utiliser ces appareils. Mais si l'on votait demain, je ne lèverais plus la main du même côté.",
+   "q": "Que pense aujourd'hui ce professeur de l'interdiction ?",
+   "ch": [
+    "Il y est maintenant favorable",
+    "Il pense que les parents ont raison",
+    "Il voudrait la limiter aux cours",
+    "Il la trouve toujours inutile"
+   ],
+   "a": 0,
+   "ev": "si l'on votait demain, je ne lèverais plus la main du même côté",
+   "why": [
+    "They were against it, but would vote on the other side now.",
+    "The parents were angry in the first days, nothing more.",
+    "The good change happened during the breaks.",
+    "That was their opinion in September."
+   ]
+  },
+  {
+   "id": "R11-013",
+   "lvl": "B2",
+   "kind": "article",
+   "tag": "detail",
+   "text": "Des œufs frais tous les matins, au milieu de la ville : depuis deux ans, Beaulac autorise les poules dans les jardins. Trois par maison au maximum, et pas de coq, à cause du bruit. Environ quatre cents familles se sont lancées. Mais l'hiver a refroidi bien des enthousiasmes. Il faut chauffer l'abri, casser la glace dans l'eau et sortir par moins vingt. Surtout, une poule pond moins après trois ans, alors qu'elle peut en vivre dix. Que faire d'elle ensuite ? Le refuge pour animaux de la ville, qui n'avait jamais reçu de poules, en a accueilli 70 depuis janvier. Il demande désormais que les futurs propriétaires suivent un cours d'une soirée avant d'obtenir leur permis.",
+   "q": "Que souhaite le refuge pour animaux ?",
+   "ch": [
+    "Que les habitants lui donnent leurs œufs",
+    "Que la ville interdise les poules",
+    "Que les gens soient mieux préparés",
+    "Que chaque famille ait plus de trois poules"
+   ],
+   "a": 2,
+   "ev": "Il demande désormais que les futurs propriétaires suivent un cours d'une soirée avant d'obtenir leur permis",
+   "why": [
+    "The text doesn't say that.",
+    "It only asks for a course.",
+    "A one-evening course before they get a permit.",
+    "Three is the most that is allowed."
+   ]
+  },
+  {
+   "id": "R11-014",
+   "lvl": "B2",
+   "kind": "règlement",
+   "tag": "detail",
+   "text": "Coopérative d'habitation Les Érables : devenir membre\nNotre immeuble appartient à ceux qui l'habitent. Le loyer y est environ 25 % plus bas qu'ailleurs, mais ce prix a une contrepartie : chaque membre donne quatre heures de travail par mois (ménage, comptabilité, jardin ou accueil). Les demandes sont étudiées deux fois par an, en mars et en octobre. Après l'étude du dossier, vous rencontrez trois membres pendant une demi-heure. Nous ne cherchons pas des gens qui savent tout faire, mais des voisins sur qui l'on peut compter. Toute personne acceptée commence par une période d'essai de six mois. Un membre qui ne fait pas sa part sans raison valable reçoit d'abord un avertissement, puis perd sa réduction de loyer.",
+   "q": "Pourquoi le loyer est-il plus bas dans cet immeuble ?",
+   "ch": [
+    "Les habitants participent aux tâches",
+    "Les nouveaux paient six mois d'avance",
+    "L'immeuble est loin du centre",
+    "Les appartements sont plus petits"
+   ],
+   "a": 0,
+   "ev": "ce prix a une contrepartie : chaque membre donne quatre heures de travail par mois",
+   "why": [
+    "Four hours of work a month in return for the price.",
+    "The six months are a trial period.",
+    "The place is not mentioned.",
+    "Their size is not mentioned."
+   ]
+  },
+  {
+   "id": "R11-015",
+   "lvl": "B2",
+   "kind": "article",
+   "tag": "inference",
+   "text": "Avec « Les eaux calmes », la réalisatrice Jeanne Morin signe son troisième film. On y suit deux sœurs qui vident la maison de leur mère, au bord d'un lac. Les paysages sont superbes, et l'on comprend que le film ait déjà reçu un prix pour ses images. Les deux actrices, surtout la jeune Aya Benali, disent beaucoup avec peu de mots. Pourquoi, alors, regarde-t-on sa montre au bout d'une heure ? Parce que l'histoire, elle, n'avance pas. Le secret de famille annoncé au début se devine bien avant la fin, et les scènes de silence, touchantes d'abord, finissent par se ressembler. Avec trente minutes de moins, Jeanne Morin tenait un grand film.",
+   "q": "Que reproche-t-on à ce film ?",
+   "ch": [
+    "Sa fin surprenante",
+    "Ses images",
+    "Ses actrices",
+    "Sa longueur"
+   ],
+   "a": 3,
+   "ev": "Avec trente minutes de moins, Jeanne Morin tenait un grand film",
+   "why": [
+    "The secret can be guessed long before.",
+    "They are superb and won a prize.",
+    "They say a lot with few words.",
+    "The story does not move, thirty minutes less would have been better."
+   ]
+  },
+  {
+   "id": "R11-016",
+   "lvl": "B2",
+   "kind": "article",
+   "tag": "gist",
+   "text": "Au café, à la boulangerie, chez le garagiste : l'écran se tourne vers vous et propose 18, 20 ou 25 %. Le pourboire, autrefois réservé aux restaurants et aux taxis, s'est invité partout. Dans un sondage récent, deux clients sur trois se disent agacés. Ce n'est pas tant la somme qui les gêne que le regard de l'employé pendant qu'ils choisissent. Les patrons, eux, y voient un moyen d'attirer du personnel sans augmenter les prix affichés. Quelques restaurants ont pris le chemin inverse : le service est compris, les salaires sont plus élevés, et l'addition ne réserve aucune surprise. Leurs propriétaires reconnaissent avoir perdu quelques habitués, effrayés par la carte. Mais aucun ne reviendrait en arrière.",
+   "q": "De quoi parle ce texte ?",
+   "ch": [
+    "Du manque de politesse des clients",
+    "Du pourboire demandé de plus en plus souvent",
+    "De la hausse des prix dans les cafés",
+    "Des restaurants qui ferment leurs portes"
+   ],
+   "a": 1,
+   "ev": "Le pourboire, autrefois réservé aux restaurants et aux taxis, s'est invité partout",
+   "why": [
+    "They are annoyed, not impolite.",
+    "\"Le pourboire s'est invité partout\", what people think of it and what else is possible.",
+    "The prices on display stay the same.",
+    "None of them is closing."
+   ]
+  },
+  {
+   "id": "R11-017",
+   "lvl": "B2",
+   "kind": "courriel",
+   "tag": "inference",
+   "text": "Objet : votre plainte du 14 janvier\nMonsieur,\nVous nous avez écrit parce que la neige est restée trois jours devant votre porte, alors que l'avenue voisine était propre dès le premier matin. Je comprends votre colère. Je tiens cependant à vous expliquer notre façon de faire. Nous dégageons d'abord les rues qui mènent à l'hôpital, aux écoles et aux casernes de pompiers, puis celles où passe l'autobus. Les petites rues comme la vôtre viennent ensuite, en principe dans les 48 heures. Ce délai n'a pas été respecté, car deux de nos camions étaient en panne. Ils sont réparés. Quant aux 60 $ que vous avez payés à une entreprise privée, le règlement ne nous permet malheureusement pas de vous les rendre.\nService des travaux publics",
+   "q": "Dans ce courriel, que fait la ville ?",
+   "ch": [
+    "Elle rembourse l'entreprise privée",
+    "Elle reconnaît un retard, mais refuse de payer",
+    "Elle accuse l'homme de ne pas avoir pelleté",
+    "Elle promet de passer dans cette rue en premier"
+   ],
+   "a": 1,
+   "ev": "Ce délai n'a pas été respecté, car deux de nos camions étaient en panne",
+   "why": [
+    "The rules do not allow it.",
+    "The 48 hours were not kept, and the $60 are not given back.",
+    "It says that it understands his anger.",
+    "Hospitals, schools and bus streets come first."
+   ]
+  },
+  {
+   "id": "R11-018",
+   "lvl": "B2",
+   "kind": "article",
+   "tag": "inference",
+   "text": "Depuis que l'entrée est gratuite le premier dimanche du mois, le musée des Beaux-Arts de Port-Clair ne désemplit pas : 3 200 visiteurs ce jour-là, contre 700 un dimanche ordinaire. Mission accomplie ? En regardant de plus près qui étaient ces visiteurs, la conservatrice Odile Tran a été déçue. Huit sur dix étaient déjà venus au cours de l'année ; ils avaient simplement déplacé leur visite pour ne pas payer. Ceux que l'on espérait, eux, ne savaient même pas que le musée leur était ouvert. L'équipe a donc changé de méthode. Elle prête des œuvres aux centres communautaires et offre l'autobus aux écoles des quartiers éloignés. « Le prix du billet n'était pas la vraie porte », conclut-elle.",
+   "q": "Pourquoi Odile Tran a-t-elle été déçue ?",
+   "ch": [
+    "Les écoles ont refusé de venir",
+    "Le musée a perdu des œuvres",
+    "Les visiteurs étaient moins nombreux",
+    "Le public n'avait pas vraiment changé"
+   ],
+   "a": 3,
+   "ev": "Huit sur dix étaient déjà venus au cours de l'année",
+   "why": [
+    "The museum now offers them the bus.",
+    "It lends works, it has not lost any.",
+    "There were 3,200 instead of 700.",
+    "Eight out of ten had already been there that year."
+   ]
+  },
+  {
+   "id": "R11-019",
+   "lvl": "B2",
+   "kind": "article",
+   "tag": "vocab",
+   "text": "Dormir au travail ? Il y a dix ans, on risquait un renvoi. Aujourd'hui, l'entreprise de logiciels Boréal a installé trois fauteuils inclinés dans une pièce sombre et invite ses 90 employés à s'y reposer vingt minutes après le dîner. Au départ, presque personne n'osait. « On avait peur de passer pour des paresseux », avoue Marc-André, programmeur. Il a fallu que la directrice y aille elle-même, chaque jour, pendant un mois. L'exemple a fini par porter ses fruits : la salle est maintenant réservée tous les après-midi. L'entreprise a observé 12 % d'erreurs en moins entre 14 h et 16 h. Une seule consigne : pas plus de vingt minutes, sinon on se réveille plus fatigué qu'avant.",
+   "q": "Que veut dire « porter ses fruits » dans ce texte ?",
+   "ch": [
+    "Donner un bon résultat",
+    "Demander trop d'efforts",
+    "Offrir une collation",
+    "Être oublié avec le temps"
+   ],
+   "a": 0,
+   "ev": "la salle est maintenant réservée tous les après-midi",
+   "why": [
+    "After the director's example, the room is booked every afternoon.",
+    "It is about what came out of the effort.",
+    "It has nothing to do with real fruit here.",
+    "The opposite: people followed the example."
+   ]
+  },
+  {
+   "id": "R11-020",
+   "lvl": "B2",
+   "kind": "article",
+   "tag": "detail",
+   "text": "Sur un yogourt, « meilleur avant » ne veut pas dire « dangereux après ». Pourtant, beaucoup de gens jettent un aliment dès que la date est passée. Cette date, choisie par le fabricant, indique seulement jusqu'à quand le produit garde tout son goût, à condition de ne pas avoir été ouvert. Des pâtes sèches ou du riz se mangent sans risque des mois plus tard. La prudence s'impose en revanche pour la viande hachée et le poisson frais, que l'on conserve à peine deux jours au réfrigérateur, quelle que soit la date. Faut-il supprimer ces mentions ? Certains magasins britanniques l'ont fait pour les fruits et les légumes. Ils disent faire confiance à un instrument plus ancien : le nez du client.",
+   "q": "Qu'est-ce que la date « meilleur avant » indique ?",
+   "ch": [
+    "Le dernier jour de vente au magasin",
+    "Le jour où l'aliment devient dangereux",
+    "La période où le goût reste le meilleur",
+    "Le temps de conservation après l'ouverture"
+   ],
+   "a": 2,
+   "ev": "indique seulement jusqu'à quand le produit garde tout son goût",
+   "why": [
+    "The text doesn't say that.",
+    "That is the mistake that many people make.",
+    "\"Jusqu'à quand le produit garde tout son goût.\"",
+    "Only for a product that has not been opened."
+   ]
+  },
+  {
+   "id": "R11-021",
+   "lvl": "B2",
+   "kind": "témoignage",
+   "tag": "gist",
+   "text": "Ma fille a six ans et elle me corrige. « On dit une orange, maman, pas un orange. » Elle est entrée à l'école française en septembre ; moi, je suis des cours du soir. En décembre, elle me dépassait déjà. Au début, j'avais honte, surtout devant sa professeure. Puis nous avons inventé un jeu : le soir, elle est la maîtresse et je suis l'élève. Elle me fait répéter, elle met des étoiles dans mon cahier et elle se fâche quand j'oublie mes devoirs. Je n'ai jamais autant appris. Et elle, qui n'osait pas ouvrir la bouche en classe, a pris de l'assurance à force de m'expliquer les choses. Sa professeure m'a demandé notre secret. Je lui ai montré mes étoiles.",
+   "q": "Qu'est-ce que cette mère raconte ?",
+   "ch": [
+    "Son envie d'arrêter les cours du soir",
+    "Un conflit avec la professeure de sa fille",
+    "Les mauvaises notes de sa fille",
+    "Un jeu qui les a aidées toutes les deux"
+   ],
+   "a": 3,
+   "ev": "Je n'ai jamais autant appris",
+   "why": [
+    "She doesn't say that.",
+    "The teacher asks for their secret.",
+    "The girl learns faster than she does.",
+    "She has never learned so much, and her daughter became more confident."
+   ]
+  },
+  {
+   "id": "R11-022",
+   "lvl": "B2",
+   "kind": "article",
+   "tag": "inference",
+   "text": "Sur les toits de Montréal, de Lyon ou de Bruxelles, les ruches se comptent maintenant par centaines. Banques et hôtels en installent volontiers : le miel fait un joli cadeau, et l'on se sent utile à la nature. Les biologistes, eux, commencent à s'inquiéter. Une ruche abrite jusqu'à 50 000 abeilles, qui visitent les mêmes fleurs que les abeilles sauvages. Or, ces dernières, souvent solitaires et moins connues, sont les seules à être réellement menacées. Dans les quartiers où les ruches sont nombreuses, on en trouve deux fois moins d'espèces. « Installer une ruche pour sauver les abeilles, c'est comme élever des poules pour sauver les oiseaux », ironise la chercheuse Léa Dumont. Son conseil : planter des fleurs, tout simplement.",
+   "q": "Pourquoi Léa Dumont parle-t-elle des poules ?",
+   "ch": [
+    "Pour conseiller aux hôtels d'élever des poules",
+    "Pour montrer que ces ruches n'aident pas la nature",
+    "Pour expliquer pourquoi les oiseaux des villes disparaissent",
+    "Pour dire que le miel des villes est mauvais"
+   ],
+   "a": 1,
+   "ev": "ces dernières, souvent solitaires et moins connues, sont les seules à être réellement menacées",
+   "why": [
+    "It is only a comparison.",
+    "They help one common kind, not the wild ones that are threatened.",
+    "The birds are part of the comparison.",
+    "The honey makes a nice gift."
+   ]
+  },
+  {
+   "id": "R11-023",
+   "lvl": "B2",
+   "kind": "courriel",
+   "tag": "inference",
+   "text": "Objet : le poste de chef d'équipe\nBonjour Sylvie,\nJe te remercie d'avoir pensé à moi pour remplacer Richard. Ta confiance me touche, et j'ai réfléchi toute la fin de semaine. Le salaire est tentant, je ne vais pas te mentir. Mais ce que j'aime dans mon métier, c'est l'atelier : tenir le bois, chercher une solution, voir le meuble terminé. Richard passait ses journées entre les réunions et les horaires, et je l'ai vu perdre le sourire peu à peu. Je préfère donc rester à ma place. En revanche, si tu cherches quelqu'un pour former les nouveaux, je serais ravi d'y consacrer une journée par semaine. As-tu parlé à Fatou ? Elle organise déjà tout sans qu'on le lui demande.\nBonne journée,\nDenis",
+   "q": "Pourquoi Denis refuse-t-il ce poste ?",
+   "ch": [
+    "Il n'aime pas former les nouveaux",
+    "Il trouve le salaire trop bas",
+    "Il devrait renoncer au travail qu'il aime",
+    "Il ne s'entend pas avec Sylvie"
+   ],
+   "a": 2,
+   "ev": "ce que j'aime dans mon métier, c'est l'atelier",
+   "why": [
+    "He offers to do it one day a week.",
+    "\"Le salaire est tentant.\"",
+    "He loves the workshop, a team leader sits in meetings.",
+    "Her trust touches him."
+   ]
+  },
+  {
+   "id": "R11-024",
+   "lvl": "B2",
+   "kind": "article",
+   "tag": "detail",
+   "text": "Une boîte à pizza pleine de fromage, un jouet cassé, un vieux tuyau d'arrosage : dans le doute, beaucoup de gens mettent tout dans le bac de recyclage, en espérant qu'une machine saura quoi en faire. Ce réflexe part d'une bonne intention, mais il coûte cher. Au centre de tri de la région, un objet sur cinq n'a rien à y faire. Les tuyaux s'enroulent autour des machines, qu'il faut arrêter plusieurs fois par jour. Pire, le gras d'une seule boîte peut gâcher tout un paquet de papier propre, qui part alors à la poubelle. Le centre a donc changé de message. Hier, il répétait : « Recyclez davantage ». Aujourd'hui, ses affiches disent : « Si vous n'êtes pas sûr, abstenez-vous. »",
+   "q": "Que demande maintenant le centre de tri ?",
+   "ch": [
+    "De ne pas recycler un objet en cas de doute",
+    "De laver les bacs chaque semaine",
+    "D'apporter les jouets cassés directement au centre",
+    "De recycler plus de choses qu'avant"
+   ],
+   "a": 0,
+   "ev": "Si vous n'êtes pas sûr, abstenez-vous",
+   "why": [
+    "\"Si vous n'êtes pas sûr, abstenez-vous.\"",
+    "The text doesn't say that.",
+    "A broken toy is one of the wrong objects.",
+    "That was yesterday's message."
+   ]
+  }
+ ]
+}
