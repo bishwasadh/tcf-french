@@ -335,8 +335,7 @@ for (const [w, n, f, t] of [['blanc / blanche', 'white', '#fff', 'teal'], ['noir
 for (const [w, h, m] of [['quelle heure est-il ?', 10, 10], ['il est une heure', 1, 0], ['il est huit heures', 8, 0], ['huit heures et demie', 8, 30], ['neuf heures et quart', 9, 15], ['midi', 12, 0], ['quinze heures', 15, 0], ['dix-neuf heures trente', 19, 30]]) M[w] = ['clock', h > 12 ? 'navy' : 'sun', { h, m }];
 M.quatre = ['num', 'sun', { n: '4' }];
 // The words of Québec (co36 and co37 in core-words.json).
-const QC_WORDS = `carport blue|un abri d'auto
-sneaker teal|une espadrille
+const QC_WORDS = `sneaker teal|une espadrille
 handbag pink|une sacoche
 snowfall blue|une bordée
 snowblower red|une souffleuse

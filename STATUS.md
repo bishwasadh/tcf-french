@@ -2,6 +2,11 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.134.0 (2026-12-28): people with real hair, and pictures for the words of Québec
+- **The people look much more real**: up to 60,000 single hairs grow on each head, in the colour and direction of the painted ones (`tools/pictures/hair.py`), and an open mouth is not black inside any more (`hum.py`). All 80 people are drawn again.
+- **60 words of the two Québec lists have a picture**: 25 real photos, and a mop, chewing gum, a pothole, a vacuum cleaner and more made with Blender (`QC_WORDS` in `js/art.js`). "une gomme" shows chewing gum, not an eraser.
+- **Repaired**: with the phone held sideways, the heads in the scenes and talks were cut off (`target` in `js/people.js`).
+
 ## v5.133.0 (2026-12-28): voices for the longer questions, and useful sentences for the ears
 - **19 of the 20 longer listening questions** (`listening-9.json`) are said by our own voices, and all 12 newest long recordings now. One question still waits for one sentence (`L9-019`).
 - **16 of the 30 short words that were wrong are made again**, and 11 words whose old clip was not clear have a better one. The rest is said by the other voice or the voice of the device.
