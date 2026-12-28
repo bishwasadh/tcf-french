@@ -990,3 +990,169 @@ complexe | complex | La question est [complexe]. | The question is complex.
 moderne | modern | J'aime les immeubles [modernes]. | I like modern buildings.
 intéressant | interesting | Ce cours est très [intéressant]. | This class is very interesting.
 absurde | absurd, making no sense | Cette règle est [absurde]. | This rule makes no sense.
+# co31 to co35: counted again on 2026-12-28 in the practice exams (67,000 words with the newer tests): the everyday words that were still missing.
+= co31 | In the kitchen and at home | Name more things in a home and on the table
+un garage | a garage | Il met sa voiture dans le [garage]. | He puts his car in the garage.
+un canapé | a sofa, a couch | Le chat dort sur le [canapé]. | The cat sleeps on the sofa. | In Québec people also say un divan or un sofa.
+une assiette | a plate | Il reste des légumes dans ton [assiette]. | There are still vegetables on your plate.
+un petit-déjeuner | a breakfast | Je mange des œufs au [petit-déjeuner]. | I eat eggs for breakfast. | In Québec breakfast is le déjeuner. Exam texts use both.
+un pot | a pot, a jar | Elle met la plante dans un grand [pot]. | She puts the plant in a big pot.
+un bocal | a glass jar | Garde le riz dans un [bocal]. | Keep the rice in a glass jar.
+une sauce | a sauce | La [sauce] tomate est trop salée. | The tomato sauce is too salty.
+un biscuit | a cookie | Les enfants veulent un [biscuit] après l'école. | The children want a cookie after school.
+un menu | a menu | Je peux voir le [menu], s'il vous plaît ? | Can I see the menu, please?
+une cafetière | a coffee maker | La [cafetière] ne marche plus. | The coffee maker doesn't work any more.
+un grille-pain | a toaster | Mets le pain dans le [grille-pain]. | Put the bread in the toaster.
+un champignon | a mushroom | Je voudrais une pizza aux [champignons]. | I would like a mushroom pizza.
+du maïs | corn | En août, on mange du [maïs] frais. | In August, we eat fresh corn.
+une pizza | a pizza | On commande une [pizza] ce soir ? | Shall we order a pizza tonight?
+une pâtisserie | a pastry; a pastry shop | Elle achète un gâteau à la [pâtisserie]. | She buys a cake at the pastry shop.
+un lunch | a lunch you bring with you | J'apporte mon [lunch] au travail. | I bring my lunch to work. | A word of Québec. Elsewhere: un repas.
+une tranche | a slice | Je veux deux [tranches] de pain. | I want two slices of bread.
+un tuyau | a pipe, a hose | L'eau sort du [tuyau] sous l'évier. | Water is coming out of the pipe under the sink.
+un tiroir | a drawer | Les clés sont dans le [tiroir]. | The keys are in the drawer.
+une horloge | a clock | L'[horloge] de la gare est en retard. | The station clock is slow.
+un aspirateur | a vacuum cleaner | Je passe l'[aspirateur] le samedi. | I vacuum on Saturdays.
+un carton | cardboard; a box | Mets ces livres dans un [carton]. | Put these books in a cardboard box.
+un seau | a bucket | Remplis le [seau] d'eau chaude. | Fill the bucket with hot water.
+une échelle | a ladder; a scale | Il monte sur une [échelle] pour changer la lampe. | He climbs a ladder to change the lamp.
+un timbre | a stamp | Il faut un [timbre] pour cette lettre. | You need a stamp for this letter.
+un couloir | a corridor, a hallway | Les toilettes sont au bout du [couloir]. | The toilets are at the end of the hallway.
+un matelas | a mattress | Ce [matelas] est trop dur pour mon dos. | This mattress is too hard for my back.
+une batterie | a battery; drums | La [batterie] de mon téléphone est vide. | My phone battery is empty.
+une tablette | a tablet; a shelf | Ma fille lit sur sa [tablette]. | My daughter reads on her tablet.
+un casier | a locker | Laisse ton manteau dans ton [casier]. | Leave your coat in your locker.
+le linge | the laundry; clothes | Le [linge] sèche dehors. | The laundry is drying outside.
+la lessive | the washing, the laundry | Je fais la [lessive] une fois par semaine. | I do the laundry once a week. | In Québec people also say le lavage.
+= co32 | In town and at work | Talk about places, services and more jobs
+un tour | a walk, a ride; a turn | On fait un [tour] dans le parc ? | Shall we take a walk in the park? | La tour is a tower.
+une station | a station | Cette [station] de métro est fermée. | This metro station is closed. | La station is for the metro, la gare for trains.
+une zone | a zone, an area | Il est interdit de fumer dans cette [zone]. | Smoking is not allowed in this area.
+un rez-de-chaussée | a ground floor | La cuisine est au [rez-de-chaussée]. | The kitchen is on the ground floor.
+un boulevard | a boulevard | Le magasin est sur le [boulevard]. | The store is on the boulevard.
+une avenue | an avenue | Elle habite une belle [avenue] avec des arbres. | She lives on a beautiful avenue with trees.
+un autocar | a coach, a long-distance bus | L'[autocar] pour Québec part à neuf heures. | The coach to Québec City leaves at nine o'clock.
+un escalator | an escalator | L'[escalator] du métro est en panne. | The metro escalator is out of order. | In Québec: un escalier roulant.
+une traversée | a crossing | La [traversée] en bateau dure deux heures. | The crossing by boat takes two hours.
+un port | a harbour, a port | Les bateaux arrivent au [port] le matin. | The boats arrive at the harbour in the morning.
+un entrepôt | a warehouse | Mon frère travaille dans un [entrepôt]. | My brother works in a warehouse.
+un barrage | a dam; a roadblock | Ce [barrage] produit de l'électricité. | This dam produces electricity.
+un panneau | a sign, a board | Lis le [panneau] avant d'entrer. | Read the sign before you go in.
+une compagnie | a company | Elle travaille pour une grande [compagnie]. | She works for a big company.
+une agence | an agency | L'[agence] de voyages est fermée le lundi. | The travel agency is closed on Mondays.
+un tribunal | a court | Le juge parle au [tribunal]. | The judge speaks in court.
+une administration | an administration, an office | Il faut écrire à l'[administration] de l'école. | You have to write to the school office.
+un dépôt | a deposit; a drop-off | Le [dépôt] est de cent dollars. | The deposit is one hundred dollars.
+un test | a test | J'ai un [test] de français demain. | I have a French test tomorrow.
+un forfait | a package, a plan | Ce [forfait] comprend l'hôtel et le train. | This package includes the hotel and the train.
+un plan | a plan; a map of a town | Je cherche la rue sur le [plan]. | I'm looking for the street on the map.
+une annulation | a cancellation | L'[annulation] est gratuite avant lundi. | Cancellation is free before Monday.
+un facteur | a mail carrier; a factor | Le [facteur] passe vers onze heures. | The mail carrier comes around eleven o'clock.
+un livreur | a delivery man | Le [livreur] a laissé le colis devant la porte. | The delivery man left the parcel in front of the door.
+un jardinier | a gardener | Le [jardinier] coupe les branches. | The gardener cuts the branches.
+un traducteur | a translator | Le [traducteur] parle quatre langues. | The translator speaks four languages. | A woman: une traductrice.
+un gestionnaire | a manager | Ma [gestionnaire] a accepté mes vacances. | My manager approved my holidays. | Same word for a woman: une gestionnaire.
+un éducateur | an educator, a childcare worker | L'[éducateur] joue avec les enfants. | The childcare worker is playing with the children. | A woman: une éducatrice, the usual word at a daycare.
+un boulanger | a baker | Le [boulanger] se lève à trois heures. | The baker gets up at three o'clock. | A woman: une boulangère.
+un comptable | an accountant | Le [comptable] vérifie les chiffres. | The accountant checks the numbers.
+un mécanicien | a mechanic | Le [mécanicien] répare mes freins. | The mechanic is repairing my brakes.
+un écrivain | a writer | Cet [écrivain] raconte son enfance. | This writer tells about his childhood. | A woman: une écrivaine.
+= co33 | More things people do | Use 32 more verbs of the exam texts
+traiter | to treat; to deal with | La clinique [traite] beaucoup de patients. | The clinic treats many patients.
+fixer | to fix, to set | On peut [fixer] une date pour la réunion ? | Can we set a date for the meeting?
+séduire | to attract, to charm | Ce quartier [séduit] les jeunes familles. | This neighbourhood attracts young families.
+importer | to matter; to import | Venez quand vous voulez, peu [importe] l'heure. | Come when you want, the time doesn't matter.
+relire | to read again | [Relis] ton message avant de l'envoyer. | Read your message again before you send it.
+former | to train; to form | L'entreprise [forme] ses nouveaux employés. | The company trains its new employees.
+refaire | to do again, to redo | Il faut [refaire] cet exercice. | This exercise has to be done again.
+surprendre | to surprise | Sa réponse va te [surprendre]. | His answer is going to surprise you.
+prier | to ask, to beg; to pray | Vous êtes [priés] d'attendre ici. | You are asked to wait here. | Je vous en prie = you're welcome.
+mériter | to deserve | Tu [mérites] des vacances ! | You deserve a holiday!
+s'opposer à | to be against | Les voisins [s'opposent] au projet. | The neighbours are against the project.
+accuser | to accuse | On l'[accuse] d'avoir menti. | He is accused of having lied.
+diviser | to divide | Cette question [divise] la ville. | This question divides the town.
+sauver | to save, to rescue | Le médecin a [sauvé] ma grand-mère. | The doctor saved my grandmother.
+punir | to punish | Il ne faut pas [punir] un bébé. | You must not punish a baby.
+noter | to write down | Je [note] ton numéro de téléphone. | I'm writing down your phone number.
+apprécier | to appreciate, to like | J'[apprécie] beaucoup votre aide. | I appreciate your help very much.
+circuler | to run, to move around (traffic) | Les autobus ne [circulent] pas la nuit. | The buses don't run at night.
+équiper | to equip | La cuisine est bien [équipée]. | The kitchen is well equipped.
+consister à | to consist in | Mon travail [consiste] à répondre aux clients. | My work consists in answering customers.
+distinguer | to tell apart | Je ne peux pas [distinguer] les deux frères. | I can't tell the two brothers apart.
+entretenir | to maintain, to look after | Il faut bien [entretenir] son vélo. | You have to look after your bike well.
+informer | to inform | L'école [informe] les parents par courriel. | The school informs parents by email.
+renvoyer | to send back; to fire | Je veux [renvoyer] ces chaussures. | I want to send these shoes back.
+attacher | to tie, to fasten | [Attachez] votre ceinture, s'il vous plaît. | Fasten your seat belt, please.
+imiter | to imitate, to copy | Les enfants [imitent] leurs parents. | Children copy their parents.
+freiner | to brake; to slow down | La voiture a [freiné] trop tard. | The car braked too late.
+coudre | to sew | Ma mère m'a appris à [coudre]. | My mother taught me to sew.
+exercer | to practise (a job) | Elle [exerce] ce métier depuis dix ans. | She has been doing this job for ten years.
+employer | to use; to employ | L'usine [emploie] deux cents personnes. | The factory employs two hundred people.
+attribuer | to give, to assign | On [attribue] les places par tirage au sort. | The places are given by drawing lots.
+privilégier | to favour, to prefer | Pour aller au centre, [privilégiez] le métro. | To go downtown, it is better to take the metro.
+= co34 | What it is like and how | Describe things more exactly
+continu | continuous, non-stop | Il y a un bruit [continu] dans la rue. | There is a continuous noise in the street.
+constant | constant | La température reste [constante]. | The temperature stays constant.
+inattendu | unexpected | C'est une visite [inattendue] ! | It's an unexpected visit!
+valable | valid | Votre billet est [valable] deux heures. | Your ticket is valid for two hours.
+avancé | advanced | Je suis un cours de niveau [avancé]. | I'm taking an advanced course.
+commode | convenient, handy | Le métro est [commode] pour aller au travail. | The metro is convenient for going to work.
+artificiel | artificial | Ces fleurs sont [artificielles]. | These flowers are artificial.
+sincère | sincere, honest | Ses excuses étaient [sincères]. | His apology was sincere.
+spectaculaire | spectacular | Du pont, la vue est [spectaculaire]. | From the bridge, the view is spectacular.
+confortable | comfortable | Ces chaussures sont très [confortables]. | These shoes are very comfortable.
+général | general | En [général], je me lève à sept heures. | In general, I get up at seven o'clock.
+normal | normal | C'est [normal] d'être nerveux avant un examen. | It's normal to be nervous before an exam.
+vivant | alive; lively | Le quartier est très [vivant] le soir. | The neighbourhood is very lively in the evening.
+brun | brown | Elle a les cheveux [bruns]. | She has brown hair.
+moindre | least, slightest | Appelle-moi au [moindre] problème. | Call me if there is the slightest problem.
+canadien | Canadian | Il a un passeport [canadien]. | He has a Canadian passport.
+directement | directly, straight | Je rentre [directement] à la maison. | I'm going straight home.
+régulièrement | regularly | Elle court [régulièrement] au bord de l'eau. | She runs regularly by the water.
+doucement | gently, slowly | Ferme la porte [doucement], le bébé dort. | Close the door gently, the baby is sleeping.
+entièrement | entirely | Le musée est [entièrement] gratuit. | The museum is entirely free.
+normalement | normally, usually | [Normalement], le train arrive à midi. | Normally, the train arrives at noon.
+debout | standing, up | Je suis resté [debout] tout le trajet. | I stood for the whole trip.
+efficace | effective, efficient | Ce médicament est très [efficace]. | This medicine is very effective.
+indispensable | essential | Un bon manteau est [indispensable] en hiver. | A good coat is essential in winter.
+fréquent | frequent | Les retards sont [fréquents] le lundi. | Delays are frequent on Mondays.
+courageux | brave | Tu as été très [courageux] chez le dentiste. | You were very brave at the dentist's.
+indépendant | independent | Mon fils devient plus [indépendant]. | My son is becoming more independent.
+urgent | urgent | Rappelle-moi vite, c'est [urgent]. | Call me back quickly, it's urgent.
+heureusement | fortunately, luckily | [Heureusement], personne n'est blessé. | Luckily, nobody is hurt.
+complètement | completely | J'ai [complètement] oublié son anniversaire. | I completely forgot her birthday.
+probablement | probably | Il va [probablement] pleuvoir demain. | It's probably going to rain tomorrow.
+clairement | clearly | Parlez [clairement] et pas trop vite. | Speak clearly and not too fast.
+= co35 | Ideas in longer texts | Follow what a text says about people and plans
+un reproche | a reproach, a criticism | Elle me fait souvent des [reproches]. | She often criticizes me.
+une peine | sorrow; trouble, effort | Ce film vaut la [peine]. | This film is worth it. | Avoir de la peine = to be sad.
+un silence | a silence | Il y a un long [silence] au téléphone. | There is a long silence on the phone.
+un cadre | a frame; a setting | C'est un [cadre] agréable pour étudier. | It's a pleasant setting to study in.
+une science | a science | Ma fille aime les [sciences]. | My daughter likes science.
+une impression | an impression, a feeling | J'ai l'[impression] de te connaître. | I have the feeling that I know you.
+une pénurie | a shortage | Il y a une [pénurie] de médecins. | There is a shortage of doctors.
+une crainte | a fear | Il parle sans [crainte] devant la classe. | He speaks without fear in front of the class.
+un aliment | a food, a food item | Le pain est un [aliment] simple. | Bread is a simple food.
+une précision | a detail; precision | Je voudrais une [précision] sur l'horaire. | I would like one more detail about the schedule.
+une illusion | an illusion | L'argent facile est une [illusion]. | Easy money is an illusion.
+la satisfaction | satisfaction | Finir ce projet donne beaucoup de [satisfaction]. | Finishing this project gives a lot of satisfaction.
+la prudence | caution, care | Conduisez avec [prudence] quand il neige. | Drive with care when it snows.
+une trace | a trace, a mark | On voit des [traces] dans la neige. | You can see tracks in the snow.
+la clarté | clarity; light | Il explique la règle avec [clarté]. | He explains the rule with clarity.
+un taux | a rate | Le [taux] de chômage baisse. | The unemployment rate is going down.
+un récit | a story, an account | Son [récit] de voyage est drôle. | Her travel story is funny.
+un miracle | a miracle | Il n'y a pas de [miracle] : il faut pratiquer. | There is no miracle: you have to practise.
+une préparation | a preparation | La [préparation] du repas prend une heure. | Preparing the meal takes an hour.
+un style | a style | J'aime son [style] simple. | I like his simple style.
+la réussite | success | Félicitations pour ta [réussite] à l'examen ! | Congratulations on your success in the exam!
+un contenu | content, contents | Le [contenu] du cours est intéressant. | The content of the course is interesting.
+un rappel | a reminder | La clinique envoie un [rappel] la veille. | The clinic sends a reminder the day before.
+un regret | a regret | Il est parti sans [regret]. | He left without regret.
+l'indifférence | indifference | Son [indifférence] me fait mal. | Her indifference hurts me.
+la lenteur | slowness | Je me plains de la [lenteur] du service. | I'm complaining about the slowness of the service.
+une analyse | an analysis; a test (medical) | Le médecin demande une [analyse] de sang. | The doctor asks for a blood test.
+un essai | a try, a trial; an essay | Le premier [essai] est gratuit. | The first try is free.
+la motivation | motivation | Elle a beaucoup de [motivation] pour apprendre. | She has a lot of motivation to learn.
+l'efficacité | effectiveness, efficiency | On doute de l'[efficacité] de ce produit. | People doubt that this product is effective.
+le confort | comfort | Cet hôtel offre tout le [confort]. | This hotel offers every comfort.
+la consommation | consumption, use | Il faut réduire notre [consommation] d'eau. | We have to reduce our use of water.

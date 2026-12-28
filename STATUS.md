@@ -2,6 +2,12 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.117.0 (2026-12-28): 160 more words for the exam
+- **"Learn new words" has 35 lists with 1,120 words now (30 lists, 960 words before).** The new lists: In the kitchen and at home, In town and at work, More things people do, What it is like and how, Ideas in longer texts (`co31` to `co35`).
+- They were chosen by counting: words that come up in the app's own practice questions, mock tests and long texts and that no lesson or list taught yet. With all lessons, cards and lists a learner now knows about 93.8 of 100 words there (92.7 before); about 95 are enough to follow a text without a dictionary. Many of the rest are names.
+- Each word has an English and a Nepali meaning, a "how to say it" line and an example sentence, all written by AI. No teacher and no Nepali speaker has read them.
+- The device voice says the words and examples that have no clip yet; they are in `tools/voices/exam-lines.json`.
+
 ## v5.116.0 (2026-12-28): own voices for the sentences you say yourself
 - About 884 new clips: "Change the sentence", the right sentences of "Typical mistakes" and "Better sentences", "Ask out loud" (one asks, the other answers), the present of the first 18 verbs and the example sentences of all 65 verbs. One voice for each line, woman and man take turns.
 - More of the words that failed before, two more listening questions and the talk of m09. Only these still use the device voice in the listening: M1-L-021 ("Docteure" is swallowed each time), the text of m07 and the long recording lh16.
