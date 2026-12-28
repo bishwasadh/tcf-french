@@ -64,7 +64,7 @@ def trim(a):
     f = SR // 100; e = 20 * np.log10(np.sqrt((a[:len(a) // f * f].reshape(-1, f) ** 2).mean(1) + 1e-12)); on = np.where(e > e.max() - 40)[0]
     gap = int(np.diff(on).max()) / 100 if len(on) > 1 else 9; tail = (len(e) - 1 - on[-1]) / 100
     a = a[max(0, (on[0] - 4) * f):(on[-1] + 10) * f].copy(); k = SR // 200; a[:k] *= np.linspace(0, 1, k); a[-6 * k:] *= np.linspace(1, 0, 6 * k); return a, gap, tail
-SAY = lambda t: t.replace('Docteure', 'Docteur').replace('aux bornes', 'aux borne').replace('lgorithme', 'lgoritme').replace('Lionel-Groulx', 'Lionel-Grou')            # words it reads as English
+SAY = lambda t: t.replace('Docteure, est-ce', 'Docteur. Est-ce').replace('Docteure', 'Docteur').replace('4 ½', 'quatre et demi').replace('aux bornes', 'aux borne').replace('lgorithme', 'lgoritme').replace('Lionel-Groulx', 'Lionel-Grou')            # words it reads as English
 LINE = lambda t: t[0].upper() + t[1:] + ('' if t[-1] in '.?!…' else '.')            # a bare word was read as the rest of the prompt: "réparer" began with "pwin"
 def single(a, t):
     "The single sounds, for short lines: Whisper guesses the word it expects (sounds_check.py)."

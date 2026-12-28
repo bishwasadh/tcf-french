@@ -1,7 +1,7 @@
 // Words in sets of eight: every question has one right answer and three clear others, the words become cards, wrong ones come back, old lists still work, the numbers are true.
 import { boot, state, ROOT } from './kit.mjs';
 import fs from 'node:fs';
-let bad = 0;
+let bad = 0, pieces = 0;
 const ok = (x, what) => { if (!x) bad++; console.log(x ? 'ok ' : 'BAD', what); };
 const flat = s => String(s ?? '').replace(/\s+/g, ' ').trim();
 const K = JSON.parse(fs.readFileSync(ROOT + '/data/v2/core-words.json')), local = { 'tcf-french-hello': '1' };
@@ -19,7 +19,7 @@ async function play(id, n, L, miss = 0) {
     const ch = $$('[data-i]'); if (!ch.length) break;
     const again = /Once more/.test(p.text()), gap = !!$('.gapq'); let w;
     if (gap) { const sen = $('.gapq').textContent; w = L.find(x => x.ex.replace(x.gap, HOLE) === sen); if (!w || !p.text().includes(flat(w.exEn))) { b.push('gap ' + sen); break; } }
-    else w = L.find(x => x.fr === flat($('.zq').textContent));
+    else w = L.find(x => x.fr === flat(($('.zq') || $('.guess h2 [lang]')).textContent)), pieces += !!$('.guess .bits');
     if (!w) { b.push('unknown question'); break; }
     const want = gap ? w.gap[0].toLowerCase() + w.gap.slice(1) : first(w.en), T = ch.map(c => flat(c.textContent)), i = T.indexOf(want);
     if (T.length !== 4 || new Set(T).size !== 4 || i < 0) b.push(`choices for ${w.fr}: ${T.join(' / ')}`);
@@ -46,6 +46,6 @@ await p.go('#/words/co05'); ok(p.$('#got') && /New word/.test(p.text()), 'a list
 await p.go('#/wordlist'); const books = $$('a[href^="#/wordlist/"]').map(a => a.getAttribute('href')); let shown = 0, listed = 0;
 for (const h of books) { await p.go(h); shown += $$('.book [data-word]').length; await p.go(h + '/list'); listed += $$('.wlist li').length; } ok(shown > 2000 && listed === shown, `All words shows ${shown} as pictures and ${listed} as a list`);
 await p.go('#/wordlist/housing'); const tile = $('.book [data-word]'); tile.click(); ok(tile.classList.contains('open') && tile.querySelector('.m').textContent.length > 3, 'a tap shows the meaning'); $$('.book [data-word]')[3].click(); ok($$('.book .open').length === 1, 'one at a time');
-ok(!p.errs.length, 'no errors ' + (p.errs[0] || '')); p.close();
+ok(pieces > 5, pieces + ' questions show the pieces of the word'); ok(!p.errs.length, 'no errors ' + (p.errs[0] || '')); p.close();
 const q = await boot({ st: null, local }); await q.go('#/sets'); ok(/0 of 100/.test(q.text()) && q.$('.startbtn'), 'open on the first day too'); q.close();
 console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(0);

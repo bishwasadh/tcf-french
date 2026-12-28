@@ -2,6 +2,13 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.118.0 (2026-12-28): words in small pieces, and "Keep saying"
+- **The way the lesson showed "bon + soir" (the owner liked it) is now there for 540 words:** the 1,120 words, the exam words and the everyday lessons. A card has a quiet line "Pieces: pour for, boire to drink" under the meaning. In the sets of eight the question shows the pieces first ("So what is pourboire?"), always after the word was heard and explained. Also in the lessons and in the dictionary. Source `tools/pieces-src.txt`, `tools/build_pieces.py`, `js/pieces.js`. Written by AI, no teacher has read them.
+- **"Keep saying" beside Listen and Slower** (`js/loop.js`): the sound comes again and again with a pause to repeat it, "Your turn", until you tap it, tap elsewhere or go on, 20 times at most. It is on the cards of letters, words and sentences, "Ask out loud", "Build a sentence", the scenes and the dictionary.
+- **Sound pairs: in the test the woman and the man take turns.** Hearing two people trains the ear for the sound, not for one voice. A tap on Woman or Man still decides from then on.
+- A grammar checker (LanguageTool) read all 18,943 French and 18,442 English texts. One real mistake each: "mon laveuse" (now "ma laveuse") and "Thank for the gift".
+- New test `tools/tests/loop.py`.
+
 ## v5.117.0 (2026-12-28): 160 more words for the exam
 - **"Learn new words" has 35 lists with 1,120 words now (30 lists, 960 words before).** The new lists: In the kitchen and at home, In town and at work, More things people do, What it is like and how, Ideas in longer texts (`co31` to `co35`).
 - They were chosen by counting: words that come up in the app's own practice questions, mock tests and long texts and that no lesson or list taught yet. With all lessons, cards and lists a learner now knows about 93.8 of 100 words there (92.7 before); about 95 are enough to follow a text without a dictionary. Many of the rest are names.

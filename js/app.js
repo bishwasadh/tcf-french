@@ -1,4 +1,5 @@
 import { todaysLesson, screenGrammar, screenLesson } from './grammar.js';
+import { loopBtn } from './loop.js';
 import { hoursCard, startClock } from './hours.js';
 import { state, save, today, addDays, daysBetween, dayRec, bump, onSave, exportBackup, importBackup, put, keepText, onFull, storageFull,
   sync, initSync, onSync, signIn, signOutUser, resetPassword, syncNow, takeNew, setCalm, dropWord } from './store.js';
@@ -48,6 +49,7 @@ import { screenOpinion, opinions, opinionsDone, nextOpinion, opinionToday } from
 import { screenVerbs, verbs, verbsStarted, nextVerb, verbToday, verbTitle } from './verbs.js';
 import { screenTyping, initTyping, typingDone, LESSONS as TYPING } from './typing.js';
 import { initSearch, screenSearch, screenDictionary, screenWord } from './search.js';
+import { piecesHtml } from './pieces.js';
 import { pronHtml, noseHint, neHtml, speedHtml, showPace, speakPanel, wordByWord, wireWords } from './say.js';
 import { initIcons } from './icons.js';
 import { hearSettings } from './feedback.js';
@@ -65,7 +67,7 @@ import { airHtml, airLine, airOn } from './onair.js';
 import { paperHtml } from './papers.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, TIPS, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.117.0';
+const VERSION = '5.118.0';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -289,7 +291,7 @@ function screenWords(only) {
         <div><button class="ghost" id="hear">🔊 Listen</button></div>${speedHtml()}
         ${shown ? `<div class="zen">${esc(w.en)}${neHtml(w.fr, false, w.ne)}</div>
           ${pronHtml(w.fr, w.pron)}${noseHint([[w.fr, w.pron]])}
-          ${w.note ? `<div class="muted small">${esc(w.note)}</div>` : ''}
+          ${w.note ? `<div class="muted small">${esc(w.note)}</div>` : ''}${piecesHtml(w.fr)}
           ${recordingCredit(w)}
           ${w.qc ? `<div class="note" style="text-align:left">🍁 <b>Quebec:</b> ${esc(w.qc)}</div>` : ''}
           ${w.ex ? `<div class="wex"><button class="ghost" data-say="${esc(w.ex)}" aria-label="Listen to the sentence">🔊</button><div><span lang="fr" class="tapfr">${esc(w.ex)}</span><div class="muted small">${esc(w.exEn)}</div></div></div>` : ''}
@@ -606,7 +608,7 @@ function screenSpeaking(taskId) {
       <div class="tabs2">${tasks.map(t => `<button class="${t.id === task.id ? 'on' : ''}" data-task="${t.id}">${esc(t.short)}</button>`).join('')}</div>
       ${host(`<div class="zword tapfr" lang="fr">${esc(p.fr)}</div>`, { tint: 'sun', long: p.fr.length > 38 })}
       <section class="learncard"><div class="zen">${esc(p.en)}</div>${pronHtml(p.fr)}
-        <div class="row hearrow"><button class="primary" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button></div>${speedHtml()}<div id="sp"></div>${wordByWord(p.fr)}</section>
+        <div class="row hearrow"><button class="primary" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button>${loopBtn()}</div>${speedHtml()}<div id="sp"></div>${wordByWord(p.fr)}</section>
       <div class="row"><button class="grow" id="again">↻ Again later</button><button class="primary grow" id="ok">✓ Got it</button></div>
       <p class="center small muted">${c} practised today, phrase ${(i % order.length) + 1} of ${order.length}</p>
       <div class="card"><b>${esc(task.name)}</b><div class="small muted">${esc(task.info)}</div>
