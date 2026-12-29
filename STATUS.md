@@ -2,13 +2,22 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.163.0 (2026-12-29): how others did it
+## v5.165.0 (2026-12-29): how others did it
 - **New page `#/learners`:** ten people who started with little or no French and wrote about it. First what many of them say (six lines, each opens the part of the app that trains it), then one page for each person: where they began, how long, the result, four tips with a button, and the link to their story. Seven passed an exam, those with the TCF or TEF Canada first; three have no exam, and the page says so.
 - In the Library under "Lessons and stories", on "From zero to the exam" and in the search. Nothing locked, nothing removed.
 - **Claude Duet found the stories, Project opened each page again** (read through a page reader). Corrected or marked: Wesley Runnels needed 13 months, not 12; one date in medo93's post does not fit; Naomi's page gives no points; B. A. knew some French before. Left out: people who began at a middle level, pages that sell courses, and a page that does not say where the writer began.
 - Our own words, no text copied. The results are what the people say themselves; nobody has checked them, and the page says that too.
-- Repaired: in the evening colours "how to say it" was dark red on dark grey on the charts, too pale to read (`charts.css`, found by `readable.py`).
 - Code: `js/learners.js`. Test: `tools/tests/fast/learners.mjs`. Not tried on a real iPhone.
+
+## v5.164.0 (2026-12-29): an English word on every vowel
+- **The owner asked for an English example on every vowel**, like "u in fur"; only some had one. All 24 boxes have one now (`LIKE` in `js/charts.js`). For u and the closed eu the page says that English has no such sound and gives the nearest help. They are help, not the exact sound.
+- **"How to read a box"** explains the four lines of a box; the second line says "also". The page says why there are 16 sounds and only 6 letters, and what the two o's and the two eu's are.
+- The Nepali sign for a long sound looked like an "s" to the owner. It is written out now: लामो.
+- **After a second reading by Duet:** ï is read apart (maïs), où says "oo", "une baleine" is the example for ei (the vowel of neige is long in Quebec), one line on t before ü.
+- Written by Claude, not checked by a teacher.
+
+## v5.163.0 (2026-12-29): the tables can be read in the evening
+- In the evening colours the red "how to say it" lines of the new tables, and the small "oh" in the key of the vowel page, were almost invisible. They have the light red of the evening now (`charts.css`; found by `readable.py`).
 
 ## v5.162.0 (2026-12-29): the new grammar lessons, read by a second pair of eyes
 - **Claude Duet read `g97` to `g119` and found 23 points, Project checked and repaired them.** Eight questions had a second possible answer ("Nous vous écrivons", "le train partit"); they have a hint or other choices now.

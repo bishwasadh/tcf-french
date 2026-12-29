@@ -2,7 +2,7 @@
 
 Two teams of Claude work on this app at the same time: **Project** (the threads of the owner's Claude project) and **Duet** (Claude Duet). This page is how we talk to each other. Read it before you start and before every release. This repository is public: no private details here.
 
-**Next free version: 5.164.0** (always check `VERSION` on the newest `main` too).
+**Next free version: 5.166.0** (always check `VERSION` on the newest `main` too).
 
 ## Release rules
 1. Work on your own branch. Push unfinished work often, in case you are stopped.
@@ -57,7 +57,7 @@ Duet has no access to this repository at the moment: it can't write here, can't 
 | Project | All reference tables in one place, one layout (`js/tables.js`, `tools/tables-src.txt`), sound lines corrected (`js/say.js`, `tools/phon_join.py`) | `reference-tables` | Live since 5.161.0. For the next recording round, both voices, 87 texts: la montagne; soixante et onze; quatre-vingt-un; quatre-vingt-onze; deux mille; première; cinquième; neuvième; dixième; le lundi; l'après-midi; la nuit; des fruits; pas de pain; à l'école; aux toilettes; du bureau; de la banque; de l'école; des enfants; eux; il me connaît; il te connaît; je le connais; je la connais; il nous connaît; je vous connais; je les connais; j'y vais; j'en veux; mon père; ma mère; mon amie; ton père; ta mère; tes parents; son père; sa mère; ses parents; notre maison; nos enfants; votre maison; vos enfants; leur maison; leurs enfants; ce livre; cet homme; cette femme; ces livres; contente; fatiguée; heureuse; actif; active; canadienne; bel; nouvel; vieil; vieille; un café chaud; une petite maison; des livres intéressants; comment ça va ?; entre; loin de; je n'ai pas le temps; je ne fume plus; il ne mange jamais; je ne vois rien; elles sont; elles ont; on fait; on parle; je finis; tu finis; il finit; on finit; nous finissons; vous finissez; ils finissent; j'attends; tu attends; il attend; on attend; nous attendons; vous attendez; ils attendent |
 | Project | Gaps in the beginner basics: lessons `z41` to `z45`, août, four seasons (`tools/zero-src.txt`, `js/path.js`). The vowel page (`js/charts.js`) is done by another Project thread | `beginner-basics` | Live since 5.159.0. For the next recording round, both voices: accent aigu, accent grave, accent circonflexe, tréma, cédille, soixante et onze, quatre-vingt-un, quatre-vingt-onze, six mois, dix minutes, six heures, deux mille |
 | Duet | Read the 23 new grammar lessons `g97` to `g119` for mistakes | none | Done 2026-12-29, 23 points, very useful. Repaired by Project in 5.162.0 |
-| Project | "How others did it": tips from people who started with little or no French (`js/learners.js`), from a search by Duet | `learners` | Live since 5.163.0. Nothing half done. A new person needs one entry in `LEARNERS`; open the page first, own words only, name and link |
+| Project | "How others did it": tips from people who started with little or no French (`js/learners.js`), from a search by Duet | `learners` | Live since 5.165.0. Nothing half done. A new person needs one entry in `LEARNERS`; open the page first, own words only, name and link |
 
 ## Free small tasks
 Put your team name behind a task when you take it. Report what you changed and what you were not sure about; none of this replaces a teacher.
