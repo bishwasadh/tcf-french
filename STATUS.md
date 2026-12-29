@@ -2,11 +2,23 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.164.0 (2026-12-29): the 96 older grammar lessons, read by a second pair of eyes
+## v5.165.0 (2026-12-29): the 96 older grammar lessons, read by a second pair of eyes
 - **Claude Duet read `g01` to `g96` too and found 18 points, Project checked and repaired them.** Five questions had a second possible answer ("Je parle souvent", "Il pleut, mais je prends le bus"); they have a hint or other choices now.
 - **Rules that were too strong or not complete:** *des* and *de* before a describing word, *ils arrivent* with a z, *un bel appartement*, *un nouvel ami*, *un vieil hôtel*, *à Terre-Neuve-et-Labrador* and *à l'Île-du-Prince-Édouard*, *quelques* and *plusieurs* without *de*, *la plupart des gens*, *il est midi* without *heures*, *je suis venu travailler* without *pour*, *pendant*, *récemment* and *couramment*, *il faut que vous parliez*, *je ne pense pas que*.
 - "Bon matin" is gone from a question: the OQLF advises *bonjour*. `g61` had two nearly equal examples; one is "Je vous écris au sujet de l'appartement." now, which has a clip already.
 - No id changed, progress stays. Written and read by Claude. No French teacher has read them.
+
+## v5.165.0 (2026-12-29): our own voices for the new grammar lessons
+- **The French sentences of `g97` to `g119` are said by our own woman and man**: 327 clips in the word list, 332 new files, their lip movements too. Checked by two computer programs, no person has listened.
+- The 23 lessons are in "Listen without looking" now and go on with the phone locked (computer test).
+- "Qui est-ce ?" in `g101` never came out clearly, "Qui cuisine chez vous ?" stands there now. Without a clip in both voices: "parler à", "penser à" (one voice), and the two new pieces of `g114`.
+
+## v5.164.0 (2026-12-29): an English word on every vowel
+- **The owner asked for an English example on every vowel**, like "u in fur"; only some had one. All 24 boxes have one now (`LIKE` in `js/charts.js`). For u and the closed eu the page says that English has no such sound and gives the nearest help. They are help, not the exact sound.
+- **"How to read a box"** explains the four lines of a box; the second line says "also". The page says why there are 16 sounds and only 6 letters, and what the two o's and the two eu's are.
+- The Nepali sign for a long sound looked like an "s" to the owner. It is written out now: लामो.
+- **After a second reading by Duet:** ï is read apart (maïs), où says "oo", "une baleine" is the example for ei (the vowel of neige is long in Quebec), one line on t before ü.
+- Written by Claude, not checked by a teacher.
 
 ## v5.163.0 (2026-12-29): the tables can be read in the evening
 - In the evening colours the red "how to say it" lines of the new tables, and the small "oh" in the key of the vowel page, were almost invisible. They have the light red of the evening now (`charts.css`; found by `readable.py`).
