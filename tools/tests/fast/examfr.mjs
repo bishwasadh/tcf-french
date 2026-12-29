@@ -4,7 +4,7 @@ import fs from 'node:fs';
 const L = JSON.parse(fs.readFileSync(ROOT + '/data/v2/examfr.json')).lessons; let bad = 0;
 const ok = (x, what, more = '') => { if (!x) { bad++; console.log('BAD', what, more); } else if (!/^xf\d /.test(what)) console.log('ok ', what); }, flat = s => String(s ?? '').replace(/[\s\u00a0\u202f]+/g, ' ').trim();
 
-let p = await boot({ st: state(41) }); const { $, $$ } = p;
+let p = await boot({ st: state(46) }); const { $, $$ } = p;
 for (const [n, l] of L.entries()) {
   await p.go('#/examfr/' + l.id); let k = 0;
   for (const part of l.parts) {
@@ -20,7 +20,7 @@ for (const [n, l] of L.entries()) {
 }
 const st = p.store(); ok(L.every((l, n) => st.zero[l.id]?.of === 8 && st.zero[l.id].right === (n === 1 ? 7 : 8)), 'all are saved'); await p.go('#/examfr'); ok(p.text().includes('4 of 4 done'), 'the list shows it'); ok(!p.errs.length, 'no errors', p.errs[0]); p.close();
 
-p = await boot({ st: state(41, { settings: { mean: 'en' } }) }); await p.go('#/examfr/xf3'); ok(!p.$('.nemean'), 'without Nepali when it is turned off'); p.close();
+p = await boot({ st: state(46, { settings: { mean: 'en' } }) }); await p.go('#/examfr/xf3'); ok(!p.$('.nemean'), 'without Nepali when it is turned off'); p.close();
 p = await boot({ st: state(3) }); for (const h of ['#/exam', '#/reads', '#/write']) { await p.go(h); ok(p.$('a[href="#/examfr"]'), 'a line on ' + h); }
 await p.go('#/search'); { const f = p.$('#view input'); f.value = 'consignes'; f.dispatchEvent(new p.W.Event('input', { bubbles: true })); await p.wait(400); ok(p.$('a[href="#/examfr"]'), 'the search finds it', p.text().slice(0, 200)); } p.close();
 const Z = JSON.parse(fs.readFileSync(ROOT + '/data/v2/zero.json')).lessons.map(l => l.id);

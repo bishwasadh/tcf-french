@@ -11,7 +11,7 @@ with sync_playwright() as pw:
     b = pw.chromium.launch(executable_path='/usr/bin/google-chrome')
     for h in (600, 700):
         for url in PAGES:
-            p = page(b, state(41), ms=5, h=h); p.goto(U + url); p.wait_for_timeout(600); n = 0; low = 999; jump = 0
+            p = page(b, state(46), ms=5, h=h); p.goto(U + url); p.wait_for_timeout(600); n = 0; low = 999; jump = 0
             for g in range(40):
                 if n == 3 or p.evaluate("()=>!!document.querySelector('.fin')"): break
                 if p.evaluate(f"()=>{CHOICES}.length>0"):

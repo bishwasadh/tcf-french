@@ -5,7 +5,7 @@ let bad = 0;
 const ok = (x, what, more = '') => { if (!x) bad++; console.log(x ? 'ok ' : 'BAD', what, x ? '' : more); };
 const flat = s => String(s ?? '').replace(/\s+/g, ' ').trim();
 const J = f => JSON.parse(fs.readFileSync(ROOT + '/' + f));
-const st = state(41);
+const st = state(46);
 let p = await boot({ st });
 const { $, $$ } = p;
 

@@ -4,7 +4,7 @@ import fs from 'node:fs'; import { boot, state, ROOT } from './kit.mjs';
 let bad = 0; const ok = (x, what, more = '') => { if (!x) bad++; console.log(x ? 'ok ' : 'BAD', what, x ? '' : more); }, flat = s => String(s ?? '').replace(/[\s\u00a0]+/g, ' ').trim();
 const day = n => new Date(Date.UTC(2026, 0, 1) + n * 864e5).toISOString().slice(0, 10), IDS = ['t1-1', 't2-3', 't3-5', 'wr02', 'f1', 'mock'];
 const text = (i, more = {}) => { const p = IDS[i % 6]; return { id: 'x' + String(i).padStart(5, '0'), date: day(i / 2 | 0), task: p === 'f1' ? 'first' : p === 'wr02' ? 't1' : p === 'mock' ? 't2' : p.slice(0, 2), prompt: p, text: `Bonjour Marie, c'est mon texte numéro ${i}.\nÀ bientôt !`, words: 9, ...more }; };
-const W = Array.from({ length: 300 }, (_, i) => text(i)), st = (more = {}) => state(41, { path: 'some', writings: W, ...more });
+const W = Array.from({ length: 300 }, (_, i) => text(i)), st = (more = {}) => state(46, { path: 'some', writings: W, ...more });
 const type = (p, sel, v) => { const f = p.$(sel); f.value = v; f.dispatchEvent(new p.W.Event('input', { bubbles: true })); };
 
 // 1. The page
@@ -44,7 +44,7 @@ p = await boot({ st: state(3, { writings: [text(900, { text: 'Un texte sur cet a
 
 // 6. The results of short practice
 { const R = {}; for (let i = 0; i < 2600; i++) R['r' + i] = i === 0 ? { k: 'dictation', at: 1, date: day(0), r: 1, of: 8 } : i < 40 ? { k: 'talk', id: 'r' + String(i % 24 + 1).padStart(2, '0'), at: i + 1, date: day(0), r: 6, of: 6 } : i < 60 ? { k: 'ask', id: 'as' + (i % 12 + 1), at: i + 1, date: day(1), r: 3, of: 3 } : { k: 'dictation', at: i + 1, date: day(2), r: 5, of: 8 };
-  const q = await boot({ st: state(41, { path: 'some', rounds: R }) }); const marks = async h => { await q.go(h); return q.$$('#view .thumb.ok').length; }; const before = [await marks('#/talk'), await marks('#/ask')]; const src = fs.readFileSync(ROOT + '/js/learn.js', 'utf8'), i = src.indexOf('const ROUNDS_KEPT'), j = src.indexOf('export const roundsOf');
+  const q = await boot({ st: state(46, { path: 'some', rounds: R }) }); const marks = async h => { await q.go(h); return q.$$('#view .thumb.ok').length; }; const before = [await marks('#/talk'), await marks('#/ask')]; const src = fs.readFileSync(ROOT + '/js/learn.js', 'utf8'), i = src.indexOf('const ROUNDS_KEPT'), j = src.indexOf('export const roundsOf');
   const S = { rounds: { ...R } }; new Function('state', 'today', src.slice(i, j).replace('export ', '') + '; saveRound("dictation", 8, 8);')(S, () => day(3)); const L = Object.values(S.rounds), talks = new Set(L.filter(x => x.k === 'talk').map(x => x.id)), asks = new Set(L.filter(x => x.k === 'ask').map(x => x.id));
   ok(L.length > 2000 && L.length < 2060 && talks.size === 24 && asks.size === 12 && S.rounds.r0, 'after 2,601 rounds every talk and every set still has its last result, and the first round stays', `${L.length} ${talks.size} ${asks.size}`); ok(before[0] === 24, 'and the 24 talks show their mark', before.join()); q.close(); }
 console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(bad ? 1 : 0);

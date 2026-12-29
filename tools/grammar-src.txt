@@ -149,7 +149,7 @@ q: On ___ en vacances. (we are)~est~sommes~sont
 q: Marie et moi, nous ___ voisins.~sommes~êtes~sont
 
 ## g99 | Words that hold hands: the liaison | La liaison
-why: A last letter that is silent wakes up when the next word starts with a vowel or a silent h. Then the two words sound like one. An s or an x sounds like z: *les amis* is "lay-za-mee". A t or a d sounds like t: *c'est ici* is "say-tee-see". An n is said again: *un ami*. After *et* you never link. This is why French sounds so fast: you don't hear where a word ends.
+why: A last letter that is silent wakes up when the next word starts with a vowel or a silent h. Then the two words sound like one. An s or an x sounds like z: *les amis* is "lay-za-mee". A t or a d sounds like t: *c'est ici* is "say-tee-see". An n is said again: *un ami*. After *et* you never link. A few h words, like *le hockey*, never link either. This is why French sounds so fast: you don't hear where a word ends.
 t: les amis | the friends, with a z in the middle
 t: un ami | a friend, with an n in the middle
 t: vous avez | you have, with a z in the middle

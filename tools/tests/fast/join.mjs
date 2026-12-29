@@ -12,7 +12,7 @@ async function answer(p, x, q, wrong = false) {
   ok($('.fbar')?.classList.contains(wrong ? 'badf' : 'good') && has($('.fbar').textContent, plain(q.one)) && has($('.fbar').textContent, x.why) === wrong, `${x.id} ${q.t} is marked ${wrong ? 'wrong, with the reason' : 'right'}`, flat($('.fbar')?.textContent)); $('#next').click();
 }
 
-let p = await boot({ st: state(41) }); const { $, $$ } = p;
+let p = await boot({ st: state(46) }); const { $, $$ } = p;
 await p.go('#/join'); ok($$('.ladlist, .group').length >= 2 && $$('a[href^="#/join/jn"],a[href^="#/join/sy"]').length === J.length + 1, 'the list has both parts and a start');
 for (const [n, x] of J.entries()) {
   await p.go('#/join/' + x.id); const t = p.text(); ok([x.title, ...x.two, plain(x.one), x.en, x.why].every(y => has(t, y)) && $('.mok .pron') && $('[data-pace]') && $('.wpic :is(svg,img.art)'), x.id + ' shows two, one, why, the sound and a picture', flat(t));
@@ -31,7 +31,7 @@ for (const [id, typed, want, near] of [['jn03', "Il n'a pas de voiture donc il p
 ok(!p.errs.length, 'sentences you write: right, nearly right and wrong', p.errs[0]); p.close();
 
 // In the plan, in the lists, in the search, and the tip under a text of short sentences
-p = await boot({ st: state(41, { path: 'some' }) }); await p.go('#/today'); ok(p.$('a[href="#/join/jn01"]') || [0, 2, 4, 6].includes(new p.W.Date().getDay()), 'in the plan on Monday, Wednesday and Friday', p.$$('#view a[href]').map(x => x.getAttribute('href')).join(' '));
+p = await boot({ st: state(46, { path: 'some' }) }); await p.go('#/today'); ok(p.$('a[href="#/join/jn01"]') || [0, 2, 4, 6].includes(new p.W.Date().getDay()), 'in the plan on Monday, Wednesday and Friday', p.$$('#view a[href]').map(x => x.getAttribute('href')).join(' '));
 for (const h of ['#/write', '#/practice', '#/tests']) { await p.go(h); ok(p.$('a[href="#/join"]'), 'a line on ' + h); }
 await p.go('#/search'); { const f = p.$('#view input'); f.value = 'connecteurs'; f.dispatchEvent(new p.W.Event('input', { bubbles: true })); await p.wait(400); ok(p.$('a[href="#/join"]'), 'the search finds it', p.text().slice(0, 200)); }
 const save = async t => { await p.go('#/today'); await p.go('#/writing/t1/t1-1'); const f = p.$('#txt'); f.value = t; f.dispatchEvent(new p.W.Event('input', { bubbles: true })); p.$('#save').click(); await p.wait(60); return p.text(); };

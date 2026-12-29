@@ -14,10 +14,10 @@ with sync_playwright() as pw:
     er=[]; q=page(b,state(12),ms=5,turn=True); q.goto(U); q.wait_for_selector('.home')
     for h in ['#/practice','#/feed','#/today','#/settings','#/zero','#/tests','#/practice','#/dictionary','#/today']: q.evaluate("h=>{location.hash=h}",h); q.wait_for_timeout(40)
     q.wait_for_timeout(900); ok('quick page changes end on the last page',q.locator('.home').count()==1); er+=q.errs
-    for n in (0,41):
+    for n in (0,46):
         q=page(b,state(n) if n else None,ms=5,turn=True); q.goto(U); q.wait_for_selector('.home,.hellopic'); q.wait_for_timeout(500); er+=q.errs; ok(f'home after {n} lessons',True)
     q=page(b,state(12),ms=5,turn=True); q.emulate_media(reduced_motion='reduce'); q.goto(U); q.wait_for_selector('#goNow'); q.click('#goNow'); q.wait_for_timeout(500); ok('works with less movement',q.locator('.home').count()==0); er+=q.errs
-    q=page(b,state(41),ms=5); q.goto(U+'#/practice'); q.wait_for_selector('.shelf'); ok('Library fits about one screen',q.evaluate("document.documentElement.scrollHeight")<1500); ok('every part has something in it',q.evaluate("[...document.querySelectorAll('.shelf')].every(d=>d.querySelector('li a'))"))
+    q=page(b,state(46),ms=5); q.goto(U+'#/practice'); q.wait_for_selector('.shelf'); ok('Library fits about one screen',q.evaluate("document.documentElement.scrollHeight")<1500); ok('every part has something in it',q.evaluate("[...document.querySelectorAll('.shelf')].every(d=>d.querySelector('li a'))"))
     q.click('[data-shelf=words] summary'); q.click('[data-shelf=speak] summary'); q.wait_for_timeout(500); ok('one part open at a time',q.locator('.shelf[open]').count()==1); q.click('[data-shelf=speak] li a'); q.wait_for_selector('.shelf',state='detached'); q.go_back(); q.wait_for_selector('.shelf'); ok('the open part stays open',q.locator('.shelf[open]').get_attribute('data-shelf')=='speak'); er+=q.errs
     ok('answer bar at the bottom edge',q.evaluate("()=>{document.body.classList.add('focus');const d=document.createElement('div');d.className='fbar';document.body.append(d);const b=getComputedStyle(d).bottom;d.remove();return b}")=='0px')
     ok('no errors',not er+p.errs,str((er+p.errs)[:3]))

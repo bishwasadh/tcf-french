@@ -9,11 +9,11 @@ def width(p,name):
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream'])
     done=[l['id'] for l in Z]
-    old=state(41,cards={'z01-1':{'due':'2027-01-20T00:00:00.000Z','stability':9,'difficulty':5,'elapsed_days':1,'scheduled_days':9,'reps':3,'lapses':0,'state':2,'last_review':'2026-12-20T00:00:00.000Z','learning_steps':0}},
+    old=state(46,cards={'z01-1':{'due':'2027-01-20T00:00:00.000Z','stability':9,'difficulty':5,'elapsed_days':1,'scheduled_days':9,'reps':3,'lapses':0,'state':2,'last_review':'2026-12-20T00:00:00.000Z','learning_steps':0}},
         build={'b01':{'date':'2026-12-20','right':5,'of':6},'b07':{'date':'2026-12-20','right':5,'of':6}},scenes={'s01':{'date':'2026-12-20','right':2,'of':2}},writings=[{'id':'w1','date':'2026-12-20','task':'t1','prompt':'t1-1','text':'Bonjour','words':1}],createdAt='2026-12-01',settings={'theme':'auto','rate':.9,'newPerDay':10,'teacher':'device'})
     # 1. old saved progress opens unchanged
     p=page(b,old,ms=5);p.goto(U);p.wait_for_selector('.home');p.evaluate("()=>{location.hash='#/practice'}");p.wait_for_timeout(200)
-    s=get(p) ;check('old progress kept',len(s['zero'])==41 and s['build']['b01']['right']==5 and s['writings'][0]['id']=='w1' and 'z01-1' in s['cards'])
+    s=get(p) ;check('old progress kept',len(s['zero'])==46 and s['build']['b01']['right']==5 and s['writings'][0]['id']=='w1' and 'z01-1' in s['cards'])
     # 2. listen and answer: wrong once, then right
     go(p,'answer');n=0;wrong=None
     for _ in range(30):
@@ -101,5 +101,5 @@ with sync_playwright() as pw:
     p=page(b,st);p.goto(U);p.wait_for_selector('.home');p.wait_for_timeout(200);check('three stops give the flame','1' in p.locator('#streak').inner_text(),p.locator('#streak').inner_text())
     st['scenes'].pop('s02');p=page(b,st);p.goto(U);p.wait_for_selector('.home');p.wait_for_timeout(200);check('two stops do not',p.locator('#streak').inner_text()=='',p.locator('#streak').inner_text())
     # After an answer the bar at the bottom must not hide the right one.
-    p=page(b,state(41));p.goto(U+'#/reading');p.wait_for_selector('[data-ch]');p.locator('[data-ch="0"]').click();p.click('#check');p.wait_for_timeout(600)
+    p=page(b,state(46));p.goto(U+'#/reading');p.wait_for_selector('[data-ch]');p.locator('[data-ch="0"]').click();p.click('#check');p.wait_for_timeout(600)
     check('right answer is above the bar',p.evaluate("()=>document.querySelector('.choice.right').getBoundingClientRect().bottom<document.querySelector('.fbar').getBoundingClientRect().top"))

@@ -29,7 +29,7 @@ const local = { 'tcf-french-hello': '1' }, keep = s => JSON.stringify("zero roun
 { // 3. The daily things, the learner who has finished the course, and pages outside of it
   const p = await boot({ st: state(6), local }), { $ } = p; await p.go('#/tricky'); ok(!$('#backBtn').hidden && $('#course [data-course="on"]'), 'the daily drill has both ways'); $('#course [data-course="on"]').click(); await p.wait(25); ok(!$('#course').hidden && p.W.location.hash !== '#/tricky', 'and goes on to the next step', p.W.location.hash);
   await p.go('#/today'); ok($('#course').hidden, 'no line on the path itself'); await p.go('#/listening'); ok($('#course').hidden, 'none on other pages'); p.close();
-  const q = await boot({ st: state(41, { path: 'some' }), local }); await q.go('#/zero/z05'); ok(q.$('#course').hidden, 'none after the course'); ok(!q.errs.length, 'no errors', q.errs[0]); q.close();
+  const q = await boot({ st: state(46, { path: 'some' }), local }); await q.go('#/zero/z05'); ok(q.$('#course').hidden, 'none after the course'); ok(!q.errs.length, 'no errors', q.errs[0]); q.close();
 }
 { // 4. The page itself must never carry a class that has a layout of its own (5.87.0: body and the new line were both called "course", and the whole page fell apart)
   const fs = await import('node:fs'), { ROOT } = await import('./kit.mjs'), css = ['styles.css', 'look.css', 'mock.css', 'charts.css', 'feedback.css', 'search.css'].map(f => fs.readFileSync(ROOT + '/' + f, 'utf8')).join('\n'), js = fs.readdirSync(ROOT + '/js').map(f => fs.readFileSync(ROOT + '/js/' + f, 'utf8')).join('\n');

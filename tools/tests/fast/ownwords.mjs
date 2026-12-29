@@ -4,7 +4,7 @@ import { boot, state, ROOT } from './kit.mjs';
 import fs from 'node:fs';
 let bad = 0; const ok = (x, what) => { if (!x) bad++; console.log(x ? 'ok ' : 'BAD', what); }; const flat = s => String(s ?? '').replace(/\s+/g, ' ').trim();
 const J = n => JSON.parse(fs.readFileSync(`${ROOT}/data/${n}.json`)), W = J('writing'), X = J('v2/writing-examples').examples, S = J('v2/writing-simple').texts, local = { 'tcf-french-hello': '1' }, settings = { teacher: 'device', theme: 'auto', rate: .9 };
-const st = more => state(41, { settings, ...more });
+const st = more => state(46, { settings, ...more });
 const p = await boot({ st: st(), local }); const put = (el, v) => { el.value = v; el.dispatchEvent(new p.W.Event('input')); }, box = () => p.$('.exrules'), lines = c => p.$$('.exrules li.' + c).map(x => flat(x.textContent));
 
 // 1. A good text of one's own: length, own words, greeting and goodbye, so three rules and nothing red.

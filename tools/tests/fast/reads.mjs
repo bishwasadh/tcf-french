@@ -31,10 +31,10 @@ async function lesson(p, s, o = {}) {
 }
 
 // 1. All of them, with some wrong answers and some wrong lines
-let p = await boot({ st: state(41) }); const T = L.filter(s => !s.mix), M = L.find(s => s.mix);
+let p = await boot({ st: state(46) }); const T = L.filter(s => !s.mix), M = L.find(s => s.mix);
 for (const [n, s] of T.entries()) await lesson(p, s, { wrong: n % 5 - 1, miss: n % 3 });
 let st = p.store(); ok(T.every(s => st.zero[s.id]?.of === 4), 'each one is saved'); ok(st.zero.rd01.right === 4 && st.zero.rd02.right === 3, 'right answers are counted', [st.zero.rd01, st.zero.rd02]);
-ok(st.done['R1-001']?.ok && st.mistakes[T[1].find[0]], 'answers also count in Reading questions, and a wrong one goes to the mistake notebook', Object.keys(st.mistakes)); ok(Object.keys(state(41).zero).every(i => st.zero[i]), 'earlier lessons stay done');
+ok(st.done['R1-001']?.ok && st.mistakes[T[1].find[0]], 'answers also count in Reading questions, and a wrong one goes to the mistake notebook', Object.keys(st.mistakes)); ok(Object.keys(state(46).zero).every(i => st.zero[i]), 'earlier lessons stay done');
 
 // 2. Again: another last text. The last lesson: five new texts, each time others
 const a = await lesson(p, T[0]); ok(a[3] === T[0].clock[1], 'again brings another last text', a[3]);
@@ -44,11 +44,11 @@ ok(new Set(seen).size === 10, 'ten different texts in two rounds', seen); ok(p.s
 await p.go('#/reads'); ok(p.text().includes(`${L.length} of ${L.length} done`), 'the list shows it'); ok(!p.errs.length, 'no errors', p.errs[0]); p.close();
 
 // 3. The clock runs out: nothing stops
-p = await boot({ st: state(41) }); await p.go('#/reads/' + M.id); p.click('#nx'); const real = p.W.Date.now; p.W.Date.now = () => real() + 40000; await p.until('.rclock.over', 3000, 'the end of the clock'); ok(/Here you can take your time/.test(p.text()) && !p.$('.choice[disabled]'), 'when the time is over you can still answer'); question(p, M.id, 2); ok(p.$('.ladq'), 'and go on'); p.close();
+p = await boot({ st: state(46) }); await p.go('#/reads/' + M.id); p.click('#nx'); const real = p.W.Date.now; p.W.Date.now = () => real() + 40000; await p.until('.rclock.over', 3000, 'the end of the clock'); ok(/Here you can take your time/.test(p.text()) && !p.$('.choice[disabled]'), 'when the time is over you can still answer'); question(p, M.id, 2); ok(p.$('.ladq'), 'and go on'); p.close();
 
 // 4. Where to find it: open for a new learner, a stop on the road, in the plan, the Library and the search
 const at = J('data/v2/zero.json').lessons.findIndex(l => l.id === T[0].after) + 1;
 p = await boot({ st: state(3) }); await p.go('#/reads'); ok(L.every(s => p.$(`a[href="#/reads/${s.id}"]`)), 'all are open from the start'); await p.go('#/reads/rd14'); ok(p.$('[data-r]'), 'and they start'); await p.go('#/practice'); ok(p.$('a[href="#/reads"]'), 'a line in the Library'); p.close();
 p = await boot({ st: state(at) }); await p.go('#/today'); await p.wait(20); ok(p.$('a[href="#/reads/rd01"]'), 'a stop on the road', p.$$('#view a[href]').map(x => x.getAttribute('href')).slice(0, 30)); p.close();
-p = await boot({ st: state(41), days: new Date().getDay() % 2 }); await p.go('#/today'); ok(p.$('a[href="#/reads/rd01"]'), 'in the plan of the day', p.$$('#view a[href]').map(x => x.getAttribute('href')).join(' ')); await p.go('#/search'); const f = p.$('#view input'); f.value = 'unknown word'; f.dispatchEvent(new p.W.Event('input', { bubbles: true })); await p.wait(300); ok(p.$('a[href^="#/reads"]'), 'search finds it', p.text().slice(0, 200)); p.close();
+p = await boot({ st: state(46), days: new Date().getDay() % 2 }); await p.go('#/today'); ok(p.$('a[href="#/reads/rd01"]'), 'in the plan of the day', p.$$('#view a[href]').map(x => x.getAttribute('href')).join(' ')); await p.go('#/search'); const f = p.$('#view input'); f.value = 'unknown word'; f.dispatchEvent(new p.W.Event('input', { bubbles: true })); await p.wait(300); ok(p.$('a[href^="#/reads"]'), 'search finds it', p.text().slice(0, 200)); p.close();
 console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(bad ? 1 : 0);

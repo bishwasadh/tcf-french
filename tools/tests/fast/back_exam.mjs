@@ -2,7 +2,7 @@
 import { boot, state } from './kit.mjs';
 let bad = 0, n = 0; const ok = (c, w, x = '') => { n++; if (!c) { bad++; console.log('BAD', w, x); } };
 for (const hash of ['#/listening', '#/reading', '#/reading/B1']) {
-  const p = await boot({ st: state(41), local: { 'tcf-french-hello': '1' } }), { $, $$ } = p; await p.go(hash);
+  const p = await boot({ st: state(46), local: { 'tcf-french-hello': '1' } }), { $, $$ } = p; await p.go(hash);
   const q = () => $('.card b[lang=fr]').textContent + '|' + $$('.choice').map(x => x.textContent.slice(0, 30)).join('|'), tap = async s => { $(s).click(); await p.wait(4); };
   const done = () => { const s = p.store(); return JSON.stringify([s.done, s.mistakes, s.days]); };
   ok(!$('#pv'), hash + ': no way back on the first question'); const one = q();

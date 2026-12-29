@@ -6,7 +6,7 @@ const src = fs.readFileSync(ROOT + '/tools/tests/fast/screens.mjs', 'utf8'), app
 const names = [...app.slice(app.indexOf('const routes = {'), app.indexOf('function route()')).matchAll(/(?:^|[,{])\s*(\w+)\s*:\s*(?:screen|\(\)|id|n =>|DR|V2|Z)/gm)].map(m => m[1]).filter(n => !/^mock(run|result|review|score)$/.test(n));
 const more = /const more = '([^']+)'/.exec(src)[1].split(' ');
 const found = new Map(), add = (w, r) => found.set(w, [...(found.get(w) || []), r]);
-const p = await boot({ st: state(41, { stage2At: '2026-12-20', placement: { date: '2026-12-20', listening: 200, reading: 200, writing: 4, speaking: 4 } }) });
+const p = await boot({ st: state(46, { stage2At: '2026-12-20', placement: { date: '2026-12-20', listening: 200, reading: 200, writing: 4, speaking: 4 } }) });
 for (const r of [...names, ...more]) {
   await p.go('#/' + r); await p.wait(5); const D = p.W.document;
   for (const x of D.querySelectorAll('input:not([type=hidden]):not([hidden]),select,textarea')) { const named = x.getAttribute('aria-label') || x.getAttribute('aria-labelledby') || x.closest('label')?.textContent.trim() || (x.id && D.querySelector(`label[for="${x.id}"]`)) || x.placeholder; if (!named) add('field without a name: ' + x.outerHTML.slice(0, 70), r); }

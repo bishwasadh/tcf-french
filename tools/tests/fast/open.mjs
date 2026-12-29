@@ -13,7 +13,7 @@ const A = {                                              // what there is: list 
 const LIB = 'zero middle story dictionary charts tricky sets words missed wordlist grammar verbs drills answer ladder reads pairs scene ear listening recordings reading long real dictation build firsttext writing repair join writeback mytexts mistakes repeat about ask opinion challenge theme talk questions speaking record quicktest placement mock timed exam'.split(' ').map(x => '#/' + x);
 const LOCK = /opens? (later|after)|these open|this opens|for later:|unlock|locked/i;
 const shut = p => { const m = LOCK.exec(p.text()); return m ? m[0] : p.$('#view .zrow.off, #view [aria-disabled=true]') ? 'a grey line' : ''; };
-for (const [name, st] of [['new', null], ['five lessons', state(5)], ['course done', state(41)]]) {
+for (const [name, st] of [['new', null], ['five lessons', state(5)], ['course done', state(46)]]) {
   const p = await boot({ st, local: { 'tcf-french-hello': '1' } });
   await p.go('#/practice');
   for (const h of LIB) ok(p.$(`#view a[href="${h}"]`), `${name}: Library has ${h}`);

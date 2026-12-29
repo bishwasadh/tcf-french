@@ -2,7 +2,7 @@
 from common import *
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path='/opt/pw-browsers/chromium' if os.path.exists('/opt/pw-browsers/chromium') else '/usr/bin/google-chrome',args=['--autoplay-policy=no-user-gesture-required'])
-    p=page(b,state(41,settings={'teacher':'w','rate':.9}),ms=600,w=430,h=932)
+    p=page(b,state(46,settings={'teacher':'w','rate':.9}),ms=600,w=430,h=932)
     p.add_init_script("window.__p=[];const o=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){__p.push(this.src.split('/').pop());return o.call(this)}")
     n=lambda:p.evaluate('__p.length+__said.length'); on=lambda:p.get_attribute('#loop','aria-pressed')=='true'
     p.goto(U+'#/word/pourboire'); p.wait_for_selector('#loop'); assert 'boire' in p.inner_text('.pieces'),p.inner_text('.pieces')

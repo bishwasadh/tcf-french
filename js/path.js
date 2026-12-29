@@ -11,7 +11,9 @@ const LV = { A1: 0, A2: 1, B1: 2, B2: 3 };
 export const zeroLessons = () => C.v2.zero?.lessons || [];
 export const fromZero = () => state.path !== 'some' && zeroLessons().length > 0;
 export const zeroDone = () => zeroLessons().filter(l => state.zero[l.id]).length;
-export const nextZero = () => zeroLessons().find(l => !state.zero[l.id]) || null;
+// Lessons that came later (5.159.0). Who had finished the course before stays finished: they are open in the list, but they don't send anybody back to the start.
+const LATER = ['z41', 'z42', 'z43', 'z44', 'z45'];
+export const nextZero = () => { const L = zeroLessons().filter(l => !state.zero[l.id]); return L.every(l => LATER.includes(l.id)) ? null : L[0]; };
 export const a1Done = skill => C[skill].filter(x => x.lvl === 'A1' && state.done[x.id]).length;
 
 export function stage() {

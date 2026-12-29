@@ -8,7 +8,7 @@ const lines = (p, s) => p.$$(s).map(x => flat(x.textContent)).join('|');
 ok(Q.every(t => A[t.id]?.length === 5 && t.task3.length === 5 && A[t.id].every(a => a.length === 5)), 'five questions and five answers for each of the 15 topics');
 const starts = Object.values(A).flat().map(a => a[0][0]);
 ok(starts.length === 75 && new Set(starts).size > 60, 'the answers do not all begin the same way');
-const p = await boot({ st: state(41, { settings: { teacher: 'device', theme: 'auto', rate: .9 } }), local: { 'tcf-french-hello': '1' } }), { $, $$, W } = p;
+const p = await boot({ st: state(46, { settings: { teacher: 'device', theme: 'auto', rate: .9 } }), local: { 'tcf-french-hello': '1' } }), { $, $$, W } = p;
 const open = async () => { $('.oneway').open = true; $('.oneway').dispatchEvent(new W.Event('toggle')); await p.until('.oneway .tapfr', 3000, 'the answer'); };
 const seen = new Set(), wrong = [];
 for (const t of Q) {
@@ -33,15 +33,15 @@ ok(W.__said.slice(0, 5).map(x => flat(x[1])).join('|') === lines(p, '.oneway .ta
 await p.until(() => $('.oneway [data-all]').textContent.includes('Listen'), 4000, 'the end'); ok(!$('.oneway .now'), 'and at the end nothing is marked');
 await p.go('#/questions/travel/task1'); ok(!$('.oneway') && $('#view a[href="#/about/ab01"]'), 'task 1: no answer to read, but the way to your own one');
 await p.go('#/questions/travel/task2'); ok(!$('.oneway'), 'not for task 2');
-const w = await boot({ st: state(41, { createdAt: new Date(Date.now() - 15 * 864e5).toISOString().slice(0, 10) }), local: { 'tcf-french-hello': '1' } });
+const w = await boot({ st: state(46, { createdAt: new Date(Date.now() - 15 * 864e5).toISOString().slice(0, 10) }), local: { 'tcf-french-hello': '1' } });
 await w.go('#/record'); await w.until('.oneway', 3000, 'the answer under the question of the week'); ok(true, 'the question of the week has an answer too');
-const ch = await boot({ st: state(41, { stage2At: '2026-12-01', placement: { date: '2026-12-01', listening: 200, reading: 200, writing: 4, speaking: 4 } }), local: { 'tcf-french-hello': '1' } });
+const ch = await boot({ st: state(46, { stage2At: '2026-12-01', placement: { date: '2026-12-01', listening: 200, reading: 200, writing: 4, speaking: 4 } }), local: { 'tcf-french-hello': '1' } });
 await ch.go('#/challenge'); await ch.wait(60); ok(ch.$$('.oneway').length === 1 && !ch.errs.length, 'one minute a day: an answer too, when the question is one of the 75'); ch.close();
 ok(!w.errs.length && !p.errs.length, 'no errors ' + [...w.errs, ...p.errs].join(' ')); w.close(); p.close();
 // The tests: after a mock test every writing and speaking task has its own answer, and so has a role-play with the clock.
 {
   const X = J('answers').tests, done = {}; for (let n = 1; n < 6; n++) done['A' + n] = { mockId: 'mock-' + n, date: '2026-12-25', wDone: true, sDone: true, wTexts: ['Bonjour Marc, je suis malade.', '', ''], sRecs: ['', '', ''] };
-  const m = await boot({ st: state(41, { mocks: done, settings: { teacher: 'device', theme: 'auto', rate: .9 } }), local: { 'tcf-french-hello': '1' } }), miss = [];
+  const m = await boot({ st: state(46, { mocks: done, settings: { teacher: 'device', theme: 'auto', rate: .9 } }), local: { 'tcf-french-hello': '1' } }), miss = [];
   for (let n = 1; n < 6; n++) for (const [part, c] of [['writing', 'w'], ['speaking', 's']]) {
     await m.go(`#/mockscore/A${n}/${part}`); await m.until('.oneway', 3000, 'the answers of test ' + n);
     const D = m.$$('.oneway'); if (D.length !== 3 || D.some(d => d.open)) miss.push(`test ${n} ${part}: three closed answers`);

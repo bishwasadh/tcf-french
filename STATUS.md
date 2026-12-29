@@ -2,6 +2,14 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.159.0 (2026-12-29): the gaps in the beginner basics
+- **Five new lessons in the beginner course (46 now):** `z41` the names of the accents and œ, `z42` -ail, -eil, -ien, -oin and m before p and b, `z43` c, g and s with two sounds and the h words that stay apart (le hockey), `z44` how Québec sounds (short i, u and ou, long ê), `z45` 71, 81, 91, six mois, first, second, third.
+- **Corrected:** août is "oo" in the sound line (OQLF: usual in Québec; "oot" is more common in France). "Months, seasons and dates" has all four seasons. The accent lesson no longer says that the other accents change the sound "only a little".
+- Whoever finished the course before stays finished: `LATER` in `js/path.js`. The new lessons are open in the list, and nobody is sent back. No id changed; new words stand at the end of their lesson, because word cards count by place.
+- The names of the accents and 71, 81, 91, six mois, dix minutes, six heures, deux mille have no own clip yet: the voice of the device says them, and `z41` and `z45` play clip by clip in "Listen without looking".
+- Sources: OQLF (août, h aspiré, i/ou/u). Written and read by Claude. No French teacher has read it.
+- Tests: `state(46)` means "course done" now. `sets.mjs` stops with an error here, and it did the same on 5.158.0.
+
 ## v5.158.0 (2026-12-29): 23 new grammar lessons
 - **The 51 videos of the grammar channel the owner likes were read** (descriptions, comments, subtitles), and their list of topics was compared with our 96 lessons. What was missing or thin is a lesson now, 119 in all, `g97` to `g119`. Only ideas were taken: every sentence and explanation is our own, with places and things from Canada.
 - **The basics:** "a" or "the" (asked most in the comments), guess the group from the end of the word, the liaison, il y a, what and who, which, how much.

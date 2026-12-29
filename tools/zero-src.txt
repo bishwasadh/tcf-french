@@ -81,7 +81,7 @@ au revoir | goodbye | oh ruh-VWAHR
 
 # z05 | 1. Alphabet and sounds | Accents: é, è, ê, ç | sound
 > The little marks on letters are called accents. They are not decoration. They tell you how to say the letter.
-> é = "ay" (mouth closed, smiling). è and ê = "eh" (mouth more open). ç = always "s". On other letters, like à, î, ô or ù, the accent often changes the sound only a little. The recording always shows you.
+> é = "ay" (mouth closed, smiling). è and ê = "eh" (mouth more open). ç = always "s". On other letters the accent does different jobs. The next lesson shows them.
 >> café = coffee | père = father | français = French
 > Two dots, as in Noël, mean "say this letter separately": no-EL.
 >> Noël = Christmas
@@ -96,6 +96,26 @@ très | very | TREH
 ? é sounds like… :: ay :: eh :: uh
 ? What does ç sound like? :: s :: k :: ch
 ? The two dots in Noël tell you to… :: say o and e separately :: speak louder :: skip the e
+
+# z41 | 1. Alphabet and sounds | The accents have names | sound
+> When you spell your name, you say the letter and then its accent: "é" is "e accent aigu". Here are the five names.
+> An accent is part of the spelling. Without it the word is written wrong, and sometimes it is another word: ou = or, où = where. Those two sound the same. Only the writing is different.
+> ô is a long, closed "oh". â is deeper and longer in Québec, a little like "aw". On à, î, û and ù you hear no change.
+>> bientôt = soon | un gâteau = a cake
+> œ is o and e joined into one letter. In sœur it sounds like "uh" with round lips.
+>> ma sœur = my sister
+accent aigu | acute accent (the mark on é) | ahk-sahn ay-GÜ | It goes up to the right. é = "ay".
+accent grave | grave accent (the mark on è, à and ù) | ahk-sahn GRAHV | It goes down to the right. è = "eh".
+accent circonflexe | circumflex (the little hat on ê, â, î, ô and û) | ahk-sahn seer-kohn-FLEKS | ê = "eh".
+tréma | the two dots (on ë, ï and ü) | tray-MAH | Two dots: say this letter separately.
+cédille | the tail (under ç) | say-DEEY | ç = "s".
+bientôt | soon | byan-TOH | ô = "oh", and the t at the end is silent.
+un gâteau | a cake | uhn gah-TOH | â, and eau = "oh".
+du maïs | corn | dü mah-EES | Two dots: "mah" and "ees", not "meh". Here you hear the s.
+ma sœur | my sister | mah SUHR | œ is one letter: o and e together.
+? How is è called? :: e accent grave :: e accent aigu :: e tréma
+? What is the difference between ou and où? :: the meaning and the writing, not the sound :: the sound :: there is none
+? What is the tail under ç called? :: cédille :: tréma :: accent grave
 
 # z06 | 1. Alphabet and sounds | Vowel teams: ou, oi, au, eu | sound
 > In French, two or three vowels together often make one single sound. Learn these and you can read thousands of words.
@@ -133,6 +153,28 @@ un | one, a | UHN (nose)
 ? "en" and "an" sound… :: the same :: very different :: silent
 ? In "pain", do you pronounce the final n clearly? :: no, it goes through the nose :: yes, like in English :: only in Quebec
 
+# z42 | 1. Alphabet and sounds | More letter teams: -ail, -eil, -ien, -oin | sound
+> Some letter teams look long, but each one is a single small sound. Look at the letters first, then listen.
+> -ail = "ah" and a quick y, like "eye". -eil = "eh" and a quick y. -euil, as in feuille, = "uh" and a quick y. You don't hear an l.
+>> le travail = work | le soleil = the sun | une feuille = a leaf, a sheet
+> -ien = "yan" and -oin = "wan", both through the nose.
+>> bien = well | loin = far
+> Before p and b, French writes m where you expect n. The sound is the same nose sound: am and em = an, om = on, im = in.
+>> la chambre = the bedroom | important = important
+le travail | work | luh trah-VAHY | -ail
+le soleil | the sun | luh soh-LEHY | -eil
+une feuille | a leaf, a sheet of paper | ün FUHY | -euille
+une bouteille | a bottle | ün boo-TEHY | -eille sounds like -eil.
+combien | how much, how many | kohn-BYAN (nose) | om = on, because a b comes next.
+loin | far | LWAN (nose) | -oin
+le coin | the corner | luh KWAN (nose) | -oin
+la chambre | the bedroom | lah SHAHN-bruh | am = an
+ensemble | together | ahn-SAHN-bluh | en and em are the same sound here.
+important | important | an-pohr-TAHN (nose) | im = in. The t is silent.
+? Do you hear an l at the end of "travail"? :: no, a quick y :: yes, a clear l :: only in Québec
+? Why is there an m in "chambre"? :: because a b comes next :: because it is feminine :: it is a mistake
+? "em" in "ensemble" sounds like… :: an :: on :: in
+
 # z08 | 1. Alphabet and sounds | Silent letters and linking | sound
 > The last consonant of a French word is usually silent. "Paris" is "pah-REE". A final e is silent too.
 >> Paris = Paris
@@ -153,6 +195,29 @@ famille | family | fah-MEEY | ille here = "ee" with a quick y at the end.
 ? How do you say the h in "hôtel"? :: you don't, it is silent :: like in "house" :: like "k"
 ? "ch" in French sounds like… :: sh :: ch in "chair" :: k
 ? Why does the s in "les amis" sound like z? :: because the next word starts with a vowel :: because it is a question :: it is a mistake
+
+# z43 | 1. Alphabet and sounds | One letter, two sounds: c, g, s and the h | sound
+> The next letter decides how c sounds. Before e, i and y, c sounds like "s". Before a, o and u, it sounds like "k".
+>> le cinéma = the movies | un café = a coffee
+> The letter g does the same: before e, i and y it is "zh", before a, o and u it is hard, as in "go".
+>> du fromage = cheese | la gare = the train station
+> One s between two vowels sounds like "z". Two of them, ss, stay "s".
+>> une maison = a house | un dessert = a dessert
+> The h is always silent. But a few h words don't let the word before touch them: it is le hockey, not l'hockey, and les haricots (beans) has no "z" sound in the middle. There is no rule to see it. You learn these words one by one.
+>> l'hôtel = the hotel | le hockey = hockey
+le cinéma | the movies | luh see-nay-MAH | c before i = s
+un café | a coffee | uhn kah-FAY | c before a = k
+du fromage | cheese | dü froh-MAHZH | g before e = zh
+la gare | the train station | lah GAHR | g before a = hard g
+la valise | the suitcase | lah vah-LEEZ | One s between two vowels = z
+un dessert | a dessert | uhn deh-SEHR | ss = s
+la pharmacie | the pharmacy | lah fahr-mah-SEE | ph = f, and c before i = s
+un thé | a tea | uhn TAY | th = t. French has no English "th".
+l'hôtel | the hotel | loh-TEL | A normal h: le becomes l'.
+le hockey | hockey | luh oh-KEH | An h that stays apart: le stays le.
+? c in "merci" sounds like… :: s :: k :: sh
+? Why does the s in "maison" sound like z? :: it stands between two vowels :: it is at the end :: it is a double s
+? Which one is right? :: le hockey :: l'hockey :: la hockey
 
 # z09 | 2. First words | Saying hello and goodbye
 > In Canada, every conversation starts with "bonjour", even to ask one small question. Skipping it sounds rude.
@@ -292,6 +357,27 @@ la ville | the city | lah VEEL
 ? "les voitures" means… :: the cars :: the car :: a car
 ? Why "l'eau" and not "la eau"? :: because eau starts with a vowel :: because it is plural :: because it is cold
 
+# z44 | 2. First words | How Québec sounds | sound
+> French is written the same way in Québec and in France. Some sounds are different. You only need to recognize them. Both ways are correct.
+> You know the first one: t and d change before "ee" and "ü". So midi sounds like "mee-dzee".
+>> midi = noon | tu = you (a friend)
+> The second: when a consonant is heard after i, u or ou, the vowel is often short and relaxed. Vite is close to the i in "sit", and route is close to the u in "put". Before r, z, v and "zh" it stays long.
+>> vite = fast | une jupe = a skirt
+> The third: some vowels are longer and deeper, as in la tête and la neige.
+>> la tête = the head | la neige = the snow
+> The voices here are computer voices, and they don't always do this. Listen for it on Radio-Canada or in the street.
+vite | fast, quickly | VEET | In Québec it is closer to "vit", with the i of "sit".
+une jupe | a skirt | ün ZHÜP | In Québec the ü is short and relaxed.
+la ville | the city | lah VEEL | In Québec it is closer to "vil". The ll is a real l here.
+une route | a road | ün ROOT | In Québec the "oo" is short, like the u in "put".
+midi | noon | mee-DEE | In Québec: "mee-dzee".
+mardi | Tuesday | mar-DEE | In Québec: "mar-dzee".
+la tête | the head | lah TEHT | In Québec the ê is long.
+la neige | the snow | lah NEHZH | In Québec the vowel is long.
+? In Québec, midi often sounds like… :: mee-dzee :: mee-dee-uh :: my-die
+? In Québec, the i in "vite" is close to the i in… :: sit :: site :: machine
+? Is "tu" written differently in Québec? :: no, only the sound is different :: yes, tsu :: yes, tzu
+
 # z17 | 3. About me | I have: the verb avoir
 > Avoir (to have) is the second key verb. French also uses it where English uses "to be": you "have" your age, and you "have" hunger, thirst and cold.
 >> j'ai trente ans = I am thirty | j'ai faim = I am hungry
@@ -381,7 +467,7 @@ avril | April | ah-VREEL
 mai | May | MEH
 juin | June | ZHWAN (nose)
 juillet | July | zhwee-YEH
-août | August | OOT
+août | August | OO | In Québec it is usually just "oo". You may also hear "oot", more often from people from France.
 septembre | September | sep-TAHM-bruh
 octobre | October | ok-TOH-bruh
 novembre | November | noh-VAHM-bruh
@@ -389,8 +475,11 @@ décembre | December | day-SAHM-bruh
 l'hiver | winter | lee-VEHR
 l'été | summer | lay-TAY
 le premier mai | May first | luh pruh-MYAY meh
+le printemps | spring | luh pran-TAHN (nose)
+l'automne | fall, autumn | loh-TUN | The m is silent.
 ? "Le 3 juin" is… :: June 3 :: July 3 :: March 6
 ? août is… :: August :: April :: October
+? Which season comes after winter? :: le printemps :: l'automne :: l'été
 
 # z23 | 3. About me | Numbers 20 to 69
 > You only need the tens. Then add the small number: vingt-deux (22), trente-cinq (35). For 21, 31, 41, 51 and 61, say "et un" (and one).
@@ -425,6 +514,25 @@ deux cents | 200 | duh SAHN
 mille | 1000 | MEEL
 ? 80 in French is literally… :: four twenties :: eight tens :: two forties
 ? soixante-douze is… :: 72 :: 62 :: 12
+
+# z45 | 3. About me | More with numbers: 71, 81, 91, first, second | words
+> Three numbers don't follow the others. 71 has "et": soixante et onze. But 81 and 91 have no "et": quatre-vingt-un, quatre-vingt-onze.
+> Six and dix change with the next word. Alone you hear an "s" at the end. Before a consonant that s is silent: "see mwah". Before a vowel it sounds like z.
+> First, second, third: premier (première for a feminine word), then number + ième: deuxième, troisième, quatrième. On a street sign: 1er, 1re, 2e, 3e.
+>> premier = first | deuxième = second | troisième = third
+soixante et onze | 71 (60 and 11) | swah-sahn-tay-OHNZ
+quatre-vingt-un | 81 (80 + 1) | kat-ruh-van-UHN | No "et", and the t of vingt is silent.
+quatre-vingt-onze | 91 (80 + 11) | kat-ruh-van-OHNZ | No "et" here either.
+deux mille | 2000 | duh MEEL | Mille never takes an s.
+six mois | six months | see MWAH | The x is silent.
+dix minutes | ten minutes | dee mee-NÜT | The x is silent.
+six heures | six o'clock, six hours | see-ZUR | The x sounds like z.
+premier | first | pruh-MYAY | For a feminine word: première, "pruh-MYEHR".
+deuxième | second | duh-ZYEM | The x sounds like z.
+troisième | third | trwah-ZYEM
+? quatre-vingt-onze is… :: 91 :: 81 :: 71
+? How do you say the x in "six mois"? :: you don't, it is silent :: like s :: like z
+? Which one is 71? :: soixante et onze :: soixante-dix :: soixante et un
 
 # z25 | 3. About me | What time is it?
 > Say the hour, then the word "heures", then the minutes: huit heures vingt = 8:20.

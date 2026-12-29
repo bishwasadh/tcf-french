@@ -23,7 +23,7 @@ for (const [a, b, want] of [
 ok(Object.values(T).flatMap(sentences).every(s => compare(s.fr, s.fr).same && compare(s.fr.toUpperCase().replace(/[.!?]/g, ''), s.fr).same), 'every sentence is the same as itself');
 
 // 3. On the page
-const st = state(41, { path: 'some' }); let p = await boot({ st }); const { $, $$ } = p;
+const st = state(46, { path: 'some' }); let p = await boot({ st }); const { $, $$ } = p;
 await p.go('#/writeback'); ok($$('#view .zrow').length === 82 && $('.startbtn').getAttribute('href') === '#/writeback/t1-1', 'the list has 82 texts and begins with the first message', $$('#view .zrow').length);
 const part = async (id, P, at, how) => {
   const S = P[at], ask = S.filter(s => s.ask), t = flat(p.text()); ok(S.every(s => t.includes(flat(s.fr)) && t.includes(flat(s.en))) && $('.tapfr') && $('#nx'), `${id} part ${at + 1}: first you read it, with the English`, t.slice(0, 200)); $('#nx').click(); const Q = ask.slice(); let seen = 0;
@@ -49,5 +49,5 @@ await p.go('#/writeback'); ok(/2 of 82 texts done/.test(p.text()), 'two of 82 do
 await p.go('#/writing/t1/t1-5'); await p.until('.wbto'); ok($('.wbto').getAttribute('href') === '#/writeback/t1-5', 'a way there under the simple example');
 for (const h of ['#/write', '#/practice', '#/tests']) { await p.go(h); ok($('a[href="#/writeback"]'), 'a line on ' + h); }
 await p.go('#/search'); { const f = $('#view input'); f.value = 'translate'; f.dispatchEvent(new p.W.Event('input', { bubbles: true })); await p.wait(400); ok($('a[href="#/writeback"]'), 'the search finds it', p.text().slice(0, 200)); } p.close();
-for (let d = 0; d < 7; d++) { p = await boot({ st: state(41, { path: 'some' }), days: d }); const w = new p.W.Date().getDay(); await p.go('#/today'); const has = !!p.$('#view a[href="#/writeback/t1-1"]'); if (has !== (w === 2 || w === 4)) ok(false, 'the plan of day ' + w, String(has)); if (w === 2 || w === 4) ok(has && !p.$('#view a[href="#/join/jn01"]'), `in the plan on day ${w}, in the place of the joined sentences`); p.close(); }
+for (let d = 0; d < 7; d++) { p = await boot({ st: state(46, { path: 'some' }), days: d }); const w = new p.W.Date().getDay(); await p.go('#/today'); const has = !!p.$('#view a[href="#/writeback/t1-1"]'); if (has !== (w === 2 || w === 4)) ok(false, 'the plan of day ' + w, String(has)); if (w === 2 || w === 4) ok(has && !p.$('#view a[href="#/join/jn01"]'), `in the plan on day ${w}, in the place of the joined sentences`); p.close(); }
 console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(bad ? 1 : 0);

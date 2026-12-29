@@ -17,7 +17,7 @@ for (const [limit] of LENGTHS) {
 ok(fitDay([{ id: 'words', min: 10 }, { id: 'mockLR', min: 95 }, { id: 'speaking', min: 10 }], 30).filter(b => !b.more).map(b => b.id).join() === 'words,mockLR', 'the weekly mock test is never left out'); ok(inHours(50) === '50 min' && inHours(120) === '2 h' && inHours(95) === '1 h 35 min', 'minutes as words');
 
 // 2. On the home screen
-const full = more => state(41, { stage2At: day(-30), placement: { date: day(-30), listening: 200, reading: 200, writing: 4, speaking: 4 }, settings: { theme: 'auto', rate: .9, newPerDay: 10, ...more } });
+const full = more => state(46, { stage2At: day(-30), placement: { date: day(-30), listening: 200, reading: 200, writing: 4, speaking: 4 }, settings: { theme: 'auto', rate: .9, newPerDay: 10, ...more } });
 let p = await boot({ st: full({}) }); await p.go('#/today'); const dow = new Date(p.W.Date.now()).getDay(), mins = () => [...p.$$('.home .group')].map(g => g.querySelector('ul')?.textContent || '').join(' ');
 if (dow > 0 && dow < 6) {
   ok(/0 of \d+ done today, about \d/.test(p.text()) && p.$('a[href^="#/talk/r"]'), 'the plan says how long it takes and brings speaking task 2', p.text().slice(0, 300)); ok(p.$('a[href="#/verb/etre/present"]'), 'and one verb a day'); p.close();

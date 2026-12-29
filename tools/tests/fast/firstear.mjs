@@ -44,7 +44,7 @@ async function set(p, s, { wrong = -1 } = {}) {
 const quick = p => { const T = p.W.setTimeout.bind(p.W); p.W.setTimeout = (f, t, ...a) => T(f, t > 200 && t < 1000 ? t / 40 : t, ...a); return p; };
 
 // 1. Every set, some with a wrong answer
-let p = quick(await boot({ st: state(41) })); const B = p.store();
+let p = quick(await boot({ st: state(46) })); const B = p.store();
 for (const [n, s] of L.entries()) await set(p, s, { wrong: n % 3 ? n % 8 : -1 });
 const st = p.store(); ok(L.every((s, n) => st.zero[s.id]?.of === 8 && st.zero[s.id].right === (n % 3 ? 7 : 8)), 'each one is saved', JSON.stringify(st.zero.fe02)); ok(Object.keys(B.zero).every(i => st.zero[i]), 'earlier lessons stay done');
 ok(Object.values(st.days || {}).some(d => d.counts?.listening >= 96), 'they count as listening questions of the day', JSON.stringify(Object.values(st.days || {})).slice(0, 200));
@@ -67,9 +67,9 @@ for (let r = 0; r < 2; r++) {
 ok(new Set(ids).size === 20, 'twenty different questions in two rounds', new Set(ids).size); ok(Object.values(p.store().rounds).filter(x => x.k === 'firstear').length === 2, 'the rounds are saved'); ok(!p.errs.length, 'no errors', p.errs[0]); p.close();
 
 // 3. The phone's own voice, and the man's voice as teacher
-p = quick(await boot({ st: state(41, { settings: { teacher: 'device' } }) })); await p.go('#/firstear/fe01'); p.W.__said.length = 0; p.$('#nx').click(); await p.until(() => p.W.__said.length >= 8 && !p.$('.arow.now'), 15000, 'the phone reads it');
+p = quick(await boot({ st: state(46, { settings: { teacher: 'device' } }) })); await p.go('#/firstear/fe01'); p.W.__said.length = 0; p.$('#nx').click(); await p.until(() => p.W.__said.length >= 8 && !p.$('.arow.now'), 15000, 'the phone reads it');
 { const T = p.W.__said.map(x => x[1]); ok(T[0] === 'A' && T[6] === 'D' && L[0].q[0].s.includes(T[1]), 'the phone says the letters too', T); } p.close();
-p = quick(await boot({ st: state(41, { settings: { teacher: 'm' } }) })); await p.go('#/firstear/fe02'); p.$('#nx').click(); await p.until(() => heard(p).length >= 8, 15000, 'the sound'); ok(!p.errs.length, 'with the man as teacher', p.errs[0]); p.close();
+p = quick(await boot({ st: state(46, { settings: { teacher: 'm' } }) })); await p.go('#/firstear/fe02'); p.$('#nx').click(); await p.until(() => heard(p).length >= 8, 15000, 'the sound'); ok(!p.errs.length, 'with the man as teacher', p.errs[0]); p.close();
 
 // 4. Where to find it: open for a new learner, a stop on the road, in the plan, the listening pages, the exam page and the search
 p = await boot({ st: state(3) }); await p.go('#/firstear'); ok(L.every(s => p.$(`a[href="#/firstear/${s.id}"]`)), 'all are open from the start');

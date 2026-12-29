@@ -4,7 +4,7 @@ import fs from 'node:fs';
 let bad = 0;
 const ok = (x, what, more = '') => { if (!x) bad++; console.log(x ? 'ok ' : 'BAD', what, x ? '' : more); };
 const flat = s => String(s ?? '').replace(/\s+/g, ' ').trim();
-const T = JSON.parse(fs.readFileSync(ROOT + '/data/v2/talks.json')).talks, st = state(41);
+const T = JSON.parse(fs.readFileSync(ROOT + '/data/v2/talks.json')).talks, st = state(46);
 const { match, hear, waysIn, manner, saysTu, saysVous } = await import(ROOT + '/js/asked.js');
 
 // Short, simple, sometimes with a mistake: which of the six things (0 to 5) is it?

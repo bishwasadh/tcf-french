@@ -8,7 +8,7 @@ const all = ['#/build/' + first(J('blocks').blocks), '#/lesson/' + first(J('gram
   '#/scene/' + first(J('scenes').scenes), '#/ask/' + first(J('ask').sets), '#/story/' + (J('stories').chapters || J('stories').stories?.[0]?.chapters || J('stories').items)[0].id, '#/pairs/first', '#/dictation/words',
   '#/almost/kn01', '#/examfr/' + first(J('examfr').lessons), '#/sets/co01/1', '#/verb/' + first(J('verbs').verbs) + '/present/go', '#/join/' + J('join').parts[0].items[0].id, '#/repair/' + J('repair').groups[0].items[0].id, '#/long/' + first(J('long').items || J('long').texts), '#/recordings/lh01', '#/theme/travel', '#/opinion/op03', '#/about/' + first(J('about').topics), '#/write/' + first(J('write').guides), ...['change/A1', 'change/B1', 'mix', 'gender', 'verbs', 'numbers', 'sounds', 'linking'].map(k => '#/drill/' + k)];
 for (const hash of all) {
-  const p = await boot({ st: state(41), local: { 'tcf-french-hello': '1' } }), { $, $$ } = p; await p.go(hash);
+  const p = await boot({ st: state(46), local: { 'tcf-french-hello': '1' } }), { $, $$ } = p; await p.go(hash);
   const sign = () => [$('.zbar i')?.style.width, ...['h2', '.zq', '.zword', '.askline', '.ladq', '.pairrow'].map(s => $(s)?.textContent.trim())].join('|');
   // A round of sound pairs is dealt anew when you go back to the pairs before it, so there only the number of the question is compared.
   const same = (a, b) => a === b || (/pairs/.test(hash) && !!a.split('|')[0] && a.split('|')[0] === b?.split('|')[0]);

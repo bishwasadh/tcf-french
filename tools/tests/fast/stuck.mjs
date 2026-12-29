@@ -40,12 +40,12 @@ for (const how of ['throw', 'reject', 'script']) {
 { const s = await stuck({ how: 'none', wait: 50 }); s.T.dispatchEvent(new s.W.Event('controllerchange')); ok(!s.log.reload, 'and a normal start is left alone'); s.close(); }
 
 // ---------- 2. One page with a fault ----------
-{ const p = await boot({ st: state(41) }), { $ } = p; ok(!$('#stuck'), 'no fault, no note'); p.close(); }
+{ const p = await boot({ st: state(46) }), { $ } = p; ok(!$('#stuck'), 'no fault, no note'); p.close(); }
 { const js = await bundle(), at = js.indexOf('function screenToday('), at2 = js.indexOf('function screenProgress('); ok(at > 0 && at2 > 0, 'the two pages are found');
   const cut = (s, name, line) => s.replace(new RegExp(`function ${name}\\(([^)]*)\\) \\{`), `function ${name}($1) { ${line}`);
   const broken = cut(cut(js, 'screenToday', "throw new Error('home made to fail');"), 'screenProgress', "setTimeout(() => 0); document.querySelector('#view').innerHTML = '<p id=\"half\">Half a page</p>'; throw new Error('progress made to fail');"); ok(broken !== js, 'a copy with two faults');
-  const p = await boot({ st: state(41, { writings: [{ id: 'a', task: 't1', prompt: 't1-1', text: 'Bonjour', words: 1, date: '2026-12-20' }] }), code: broken }), { $, go, text } = p;
+  const p = await boot({ st: state(46, { writings: [{ id: 'a', task: 't1', prompt: 't1-1', text: 'Bonjour', words: 1, date: '2026-12-20' }] }), code: broken }), { $, go, text } = p;
   ok(/This page could not open/.test(text()) && $('[data-newest]') && $('#view a[href="#/practice"]') && !$('.boot'), 'the home screen says what is wrong, with a way out', text()); await wait(20); ok(p.errs.some(e => /home made to fail/.test(e)), 'and the fault still counts as one', p.errs.join());
   await go('#/practice'); ok(!$('#stuck') && p.$$('#view a').length > 10, 'the Library works'); await go('#/exam'); ok(/plain words/.test(text()), 'and the exam page'); await go('#/progress'); ok($('#half') && /Something on this page/.test($('#stuck').textContent), 'half a page stays, with a note', text());
-  const s = p.store(); ok(s.writings?.length === 1 && s.writings[0].text === 'Bonjour' && Object.keys(s.zero).length === 41, 'saved work is untouched'); p.close(); }
+  const s = p.store(); ok(s.writings?.length === 1 && s.writings[0].text === 'Bonjour' && Object.keys(s.zero).length === 46, 'saved work is untouched'); p.close(); }
 console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(0);

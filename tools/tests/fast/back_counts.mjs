@@ -5,7 +5,7 @@ let bad = 0, n = 0; const ok = (c, w, x = '') => { n++; if (!c) { bad++; console
 const J = f => JSON.parse(fs.readFileSync(ROOT + '/data/v2/' + f + '.json', 'utf8')), txt = b => (b.querySelector('span') || b).firstChild.textContent.trim();      // without the English that comes after the answer
 const all = { '#/almost/kn01': 0, ['#/examfr/' + J('examfr').lessons[0].id]: 0, '#/sets/co01/1': 0, ['#/verb/' + J('verbs').verbs[0].id + '/present/go']: 0, ['#/join/' + J('join').parts[0].items[0].id]: 0, ['#/repair/' + J('repair').groups[0].items[0].id]: 0, ['#/long/' + (J('long').items || J('long').texts)[0].id]: 0, '#/recordings/lh01': 0 };
 for (const hash of Object.keys(all)) for (const round of ['answer', 'skip']) {
-  const p = await boot({ st: state(41), local: { 'tcf-french-hello': '1' } }), { $, $$ } = p, before = JSON.stringify(p.store().zero); await p.go(hash);
+  const p = await boot({ st: state(46), local: { 'tcf-french-hello': '1' } }), { $, $$ } = p, before = JSON.stringify(p.store().zero); await p.go(hash);
   const go = async s => { (typeof s === 'string' ? $(s) : s).click(); await p.wait(4); }, sign = () => $('.zbar')?.getAttribute('aria-valuenow') + '|' + [...$$('.zq')].map(x => x.textContent).join('|'), name = () => [$('.zq')?.textContent, $('.twos')?.textContent, ...$$('.choice').map(txt).sort()].join('|'), open = () => $$('.choice:not([disabled])').length > 1;
   // the question again: one or two taps back (a long text or recording shows itself in between), then on
   const again = async was => { for (let j = 0; j < 3 && !(open() && sign() === was); j++) await go($('#pv') || $('#bk')); ok(open() && sign() === was, `${hash} ${round}: the same question is there again`, [was, sign()]); };

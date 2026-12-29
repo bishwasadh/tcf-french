@@ -26,7 +26,7 @@ async function answer(p, x, wrong = false) {
   ok(x.s.some(s => f.includes(nospace(whole(s)))) && f.includes(nospace(x.why)) === wrong, x.id + ' the bar shows the right sentence', f); $('#next').click(); return kind;
 }
 
-let p = await boot({ st: state(41) }); const { $, $$ } = p, seen = {};
+let p = await boot({ st: state(46) }); const { $, $$ } = p, seen = {};
 await p.go('#/repair'); ok($$('a[href^="#/repair/tm"]').length === R.length + 1 && p.text().includes('Repair them before the exam'), 'the list has all of them, and a start');
 for (const [n, x] of R.entries()) {
   await p.go('#/repair/' + x.id); const t = flat(p.text()); ok([x.title, x.wrong, x.right, x.en, x.why, x.ne].filter(Boolean).every(y => nospace(t).includes(nospace(y))), x.id + ' shows the mistake, the right sentence and why', t);
@@ -46,7 +46,7 @@ for (let r = 0; r < 4; r++) {
 ok(p.store().zero.tmmix?.of === 10 && !p.errs.length, 'the round is saved, no errors', p.errs[0]); p.close();
 
 // Writing it right: what is accepted. Each time the last question of a lesson, with something typed
-p = await boot({ st: state(41) });
+p = await boot({ st: state(46) });
 for (const [id, typed, want, note] of [['tm27', "hier  je suis allée au marché", true], ['tm27', "Hier, j\u2019ai allé au marché.", false], ['tm27', 'Hier, je suis alle au marche.', true, 'Watch the accents'], ['tm01', "j\u2019ai vingt huit ans", true], ['tm23', 'La rue est bruyante', true], ['tm26', 'Tu veux du thé ou du café ?', true], ['tm26', 'tu veux du thé où du café?', false], ['tm26', 'Tu veux du the ou du cafe', false]]) {
   const x = R.find(y => y.id === id); await p.go('#/repair'); await p.go('#/repair/' + id); p.$('#nx').click(); for (let k = 0; k < 5; k++) await answer(p, x);
   p.$('#ans').value = typed; p.$('#check').click(); ok(p.$('.fbar').classList.contains(want ? 'good' : 'badf') && (!note || p.$('.fbar').textContent.includes(note)), `${id} ${want ? 'takes' : 'does not take'} "${typed}"`, flat(p.$('.fbar').textContent)); }
@@ -54,12 +54,12 @@ ok(!p.errs.length, 'typed answers: right, wrong and nearly right', p.errs[0]); p
 
 // Your own texts: the list and the page after a text
 const mine = "Bonjour Paul,\nJe suis 32 ans et j'habite en Toronto. Hier, j'ai allé au parc avec ma amie. Je suis faim. À bientôt";
-p = await boot({ st: state(41, { writings: [{ id: 'a1', date: '2026-12-20', task: 't1', prompt: 't1-1', text: mine, words: 24 }] }) }); await p.go('#/repair');
+p = await boot({ st: state(46, { writings: [{ id: 'a1', date: '2026-12-20', task: 't1', prompt: 't1-1', text: mine, words: 24 }] }) }); await p.go('#/repair');
 ok(p.$$('.group')[0].querySelector('h3').textContent === 'In your own texts' && ['tm01', 'tm16', 'tm27', 'tm17', 'tm02'].every(i => p.$$('.group')[0].querySelector(`a[href="#/repair/${i}"]`)), 'what stands in your texts comes first', flat(p.$$('.group')[0].textContent));
 await p.go('#/today'); ok(p.$$('#view a[href^="#/repair/tm"]').length === 1, 'one a day in the plan', p.$$('#view a[href]').map(x => x.getAttribute('href')).join(' '));
 await p.go('#/writing/t1/t1-1'); { const f = p.$('#txt'); f.value = mine; f.dispatchEvent(new p.W.Event('input', { bubbles: true })); p.$('#save').click(); await p.wait(60); const b = p.$('.typical'); ok(b && b.querySelectorAll('li').length === 5 && flat(b.textContent).includes("Je suis 32 ans") && flat(b.textContent).includes("J'ai 32 ans") && b.querySelector('a[href="#/repair/tm01"]'), 'after a text: its typical mistakes, each with its lesson', flat(b?.textContent)); }
 p.close();
-p = await boot({ st: state(41, { settings: { mean: 'en' } }) }); await p.go('#/repair/tm01'); ok(!p.$('.gne'), 'without Nepali when it is turned off');
+p = await boot({ st: state(46, { settings: { mean: 'en' } }) }); await p.go('#/repair/tm01'); ok(!p.$('.gne'), 'without Nepali when it is turned off');
 for (const h of ['#/write', '#/practice', '#/tests']) { await p.go(h); ok(p.$('a[href="#/repair"]'), 'a line on ' + h); }
 await p.go('#/search'); { const f = p.$('#view input'); f.value = 'je suis ans'; f.dispatchEvent(new p.W.Event('input', { bubbles: true })); await p.wait(400); ok(p.$('a[href^="#/repair"]'), 'the search finds it', p.text().slice(0, 200)); } p.close();
 console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(bad ? 1 : 0);

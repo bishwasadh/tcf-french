@@ -33,7 +33,7 @@ ok(!odd.length, `no two lines with a different sound count for each other ${odd.
 
 // Every pair of the app's words that counts as the same sound, beside the sounds of a French dictionary (data/v2/heard.json)
 { const H = new Map(J('heard').w.split(' ').reduce((A, x, i) => { if (i % 2) A.at(-1).push(x); else A.push([x]); return A; }, [])), by = {}; for (const [w, v] of Object.entries(P.w)) if (H.has(w)) (by[v[0].toLowerCase().replace(/[\s-]/g, '')] ||= []).push(w);
-  const slips = 'accompagne consigne enseigne gagne joue jouent ligne loue loup loups louent montagne souligne éloigne tous œufs eux'.split(' ');      // there the dictionary itself is wrong
+  const slips = 'accompagne consigne enseigne gagne joue jouent ligne loue loup loups louent montagne souligne éloigne tous œufs eux août'.split(' ');      // there the dictionary itself is wrong
   const no = [], lost = []; let n = 0; for (const L of Object.values(by)) for (const a of L) for (const b of L) if (a < b) { const same = fit(a, b) !== '', real = H.get(a) === H.get(b); if (same) n++; if (same && !real && !slips.includes(a) && !slips.includes(b)) no.push(a + '/' + b); if (!same && real && P.w[a][1] !== P.w[b][1]) lost.push(a + '/' + b); }
   ok(n > 1500 && !no.length, `${n} pairs count as the same sound, and a dictionary says so too ${no.slice(0, 12)}`); ok(!lost.length, `none that really sound the same is refused ${lost.slice(0, 12)}`); }
 
@@ -59,7 +59,7 @@ ok(!W.some(x => W.some(y => y !== x && x.en === y.en && !swaps(x, y))), 'no two 
 // 5. On the page: a word that sounds the same counts, and the bar shows how this one is written
 const G = {}, twin = new Map(); for (const [k, v] of Object.entries(P.w)) (G[v.join('|')] ||= []).push(k);
 for (const X of Object.values(G)) for (const a of X) { const b = X.find(x => norm(x) !== norm(a) && fit(x, a) === 'sound'); if (b) twin.set(a, b); }
-const p = await boot({ st: state(41, { settings: { teacher: 'w', theme: 'auto', rate: .9 } }), local: { 'tcf-french-hello': '1' } }), { $, W: win } = p; let seen = false;
+const p = await boot({ st: state(46, { settings: { teacher: 'w', theme: 'auto', rate: .9 } }), local: { 'tcf-french-hello': '1' } }), { $, W: win } = p; let seen = false;
 for (let k = 0; k < 40 && !seen; k++) {
   await p.go('#/today'); await p.go('#/dictation/words'); await p.wait(8); if (!$('#hb')) continue;
   $('#hb').click(); const en = /It means: (.*?)It starts/.exec($('#hint').textContent)?.[1], same = items.filter(i => i.en === en), it = same[0]; if (same.length !== 1 || !twin.has(it.fr)) continue;

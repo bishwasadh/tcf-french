@@ -37,10 +37,10 @@ const passed = p => parseInt((p.text('.fin').match(/(\d+)\s*skipped/) || [])[1] 
   ok(Object.values(s.zero).every(z => z.right === 0 && z.of > 0), 'and nothing passed counts as right'); ok(!p.errs.length, 'no errors', p.errs[0]); p.close();
 }
 { // 2. Left halfway
-  const p = await boot({ st: { v: 1 } }), u = '#/zero/' + lessons()[20].id; await walk(p, u, true, 5); const kept = JSON.parse(p.W.localStorage.getItem('tcf-french-place'))?.skipped;
+  const p = await boot({ st: { v: 1 } }), u = '#/zero/' + 'z20'; await walk(p, u, true, 5); const kept = JSON.parse(p.W.localStorage.getItem('tcf-french-place'))?.skipped;
   ok(kept > 0, 'a lesson left halfway remembers how many', String(kept)); await p.go('#/today'); await walk(p, u, false); ok(passed(p) === kept, 'and the last page says the same number', `${passed(p)} and ${kept}`); p.close();
 }
 { // 3. Nothing passed
-  const p = await boot({ st: { v: 1 } }); await walk(p, '#/zero/' + lessons()[20].id, false); ok(p.$('.fin') && !passed(p), 'nothing passed: the last page does not speak of it'); p.close();
+  const p = await boot({ st: { v: 1 } }); await walk(p, '#/zero/' + 'z20', false); ok(p.$('.fin') && !passed(p), 'nothing passed: the last page does not speak of it'); p.close();
 }
 console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(0);

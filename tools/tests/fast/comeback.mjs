@@ -3,7 +3,7 @@ import { boot, state, day, ROOT } from './kit.mjs';
 import fs from 'node:fs';
 let bad = 0; const ok = (x, what, more = '') => { if (!x) bad++; console.log(x ? 'ok ' : 'BAD', what, x ? '' : more); };
 const L = JSON.parse(fs.readFileSync(ROOT + '/data/v2/grammar.json')).lessons, by = Object.fromEntries(L.map(l => [l.id, l])), flat = s => String(s ?? '').replace(/\s+/g, ' ').trim();
-const start = async (grammar, zero = {}) => { const S = state(41, { path: 'some' }); Object.assign(S.zero, zero); return boot({ st: { ...S, grammar: Object.fromEntries(Object.entries(grammar).map(([k, d]) => [k, { date: day(-d), right: 4, of: 5 }])) } }); };
+const start = async (grammar, zero = {}) => { const S = state(46, { path: 'some' }); Object.assign(S.zero, zero); return boot({ st: { ...S, grammar: Object.fromEntries(Object.entries(grammar).map(([k, d]) => [k, { date: day(-d), right: 4, of: 5 }])) } }); };
 const old = p => /earlier lesson/.test(flat(p.$('#view .small.muted')?.textContent));
 // Which lesson is asked, and its right answer
 const which = p => { const q = flat(p.$('.zq').textContent), C = p.$$('[data-c]').map(b => flat(b.textContent)).sort().join('|'); return L.flatMap(l => l.check.map(c => ({ l, c }))).filter(({ c }) => flat(c.q) === q && c.ch.map(flat).sort().join('|') === C); };

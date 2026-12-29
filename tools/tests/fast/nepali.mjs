@@ -10,7 +10,7 @@ e = Object.entries(N).filter(([, v]) => !DEV.test(v) || /^[,\s]|[,\s]$|\(\s*\)|,
 for (const [w, ne] of [['le vol', /^उडान$/], ['voler', /चोर्नु/], ['un livre', /^किताब$/], ['tu es', /तिमी/], ['vous êtes', /तपाईं/], ['se coucher', /सुत्न/], ['prêt', /^तयार$/], ['un prêt', /^ऋण$/]]) ok(ne.test(N[w]), `the sense of the card: ${w}`, N[w]);
 
 const flat = s => String(s ?? '').replace(/\s+/g, ' ').trim();
-const p = await boot({ st: state(41, { settings: { theme: 'auto', rate: .9 } }) });
+const p = await boot({ st: state(46, { settings: { theme: 'auto', rate: .9 } }) });
 await p.go('#/words/co05'); ok(p.$('#got') && p.$('.zen .nemean')?.lang === 'ne' && Object.values(N).includes(flat(p.$('.nemean').textContent)), 'on a new word card', flat(p.$('.nemean')?.textContent));
 for (let i = 0; i < 30 && p.$('#got'); i++) p.click('#got');
 ok(p.$('#show') && !p.$('#view .nemean'), 'not before the answer is shown'); p.click('#show'); ok(p.$('.zen .nemean'), 'and with the answer');
@@ -27,7 +27,7 @@ s.value = 'en'; s.dispatchEvent(new p.W.Event('change', { bubbles: true })); awa
 ok(!p.errs.length, 'no errors', p.errs[0]); p.close();
 // A word saved by tapping has no small word ("chien"): it borrows the picture and the Nepali of the card "un chien", but only when both mean the same.
 const own = (fr, en) => ({ id: 'my-' + fr, fr, form: fr, en, ex: '', date: '2026-12-20' }), my = [own('chien', 'dog'), own('pomme', 'apple · स्याउ'), own('livre', 'pound'), own('zzz', '')];
-const q = await boot({ st: state(41, { settings: { theme: 'auto', rate: .9 }, myWords: Object.fromEntries(my.map(m => [m.id, m])) }) }); await q.go('#/wordlist/mine');
+const q = await boot({ st: state(46, { settings: { theme: 'auto', rate: .9 }, myWords: Object.fromEntries(my.map(m => [m.id, m])) }) }); await q.go('#/wordlist/mine');
 const row = id => q.$(`[data-word="my-${id}"]`)?.closest('li, .book > *') || null, ne = id => flat(row(id)?.querySelector('.nemean')?.textContent), art = id => !!row(id)?.querySelector('[data-art], svg, img.art');
 ok(row('chien') && ne('chien') === N['un chien'] && art('chien'), 'a saved word borrows the Nepali and the picture', ne('chien')); ok(ne('pomme') === N['une pomme'] || ne('pomme') === 'स्याउ', 'a word from the dictionary keeps its own', ne('pomme')); ok((flat(row('pomme')?.textContent).match(/स्याउ/g) || []).length === 1, 'and shows it once');
 ok(row('livre') && !ne('livre') && !art('livre'), 'a pound is not a book', ne('livre')); ok(/add a meaning/.test(row('zzz')?.textContent || ''), 'a word with no meaning asks for one'); ok(q.store().myWords['my-pomme'].en === 'apple · स्याउ', 'what was saved stays as it was');

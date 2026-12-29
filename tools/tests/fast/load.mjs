@@ -10,7 +10,7 @@ ok(seen.length > 60, 'the program was read', seen.length); ok(seen.every(f => f 
 const man = JSON.parse(text('data/manifest.json')), all = [man.words, man.placement, man.speaking, man.writing, ...man.listening, ...man.reading, ...man.mocks, ...Object.values(man.v2)];
 const data = p => p.W.__f.filter(u => /^data\/.*json$/.test(u) && !Object.values(man.later || {}).includes(u));
 for (const early of [true, false]) {
-  const p = await boot({ st: state(41), early }), D = data(p); ok(p.$('.home') && !p.errs.length, (early ? 'with' : 'without') + ' the early lines the app starts', p.errs[0]);
+  const p = await boot({ st: state(46), early }), D = data(p); ok(p.$('.home') && !p.errs.length, (early ? 'with' : 'without') + ' the early lines the app starts', p.errs[0]);
   ok(all.every(f => D.filter(u => u === f).length === 1) && D.filter(u => u === 'data/manifest.json').length === 1, 'each lesson file is fetched once', D.filter((u, k) => D.indexOf(u) !== k)); if (early) ok(!Object.keys(p.W.tcfEarly).length, 'and nothing is left over', Object.keys(p.W.tcfEarly)); p.close();
 }
 console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(bad ? 1 : 0);

@@ -3,7 +3,7 @@ import { boot, state, ROOT } from './kit.mjs';
 import fs from 'node:fs';
 let bad = 0; const ok = (x, what) => { if (!x) bad++; console.log(x ? 'ok ' : 'BAD', what); };
 const D = JSON.parse(fs.readFileSync(ROOT + '/data/v2/ask.json')).sets; const local = { 'tcf-french-hello': '1' };
-const p = await boot({ st: state(41, { settings: { teacher: 'device', theme: 'auto', rate: .9 } }), local });
+const p = await boot({ st: state(46, { settings: { teacher: 'device', theme: 'auto', rate: .9 } }), local });
 const { $, $$, W } = p; const click = s => p.click(s); const last = () => W.__said.at(-1)[1];
 
 async function play(s, { no = -1, wrong = -1 } = {}) {

@@ -29,6 +29,8 @@ au revoir | revoir = to see again | People say it when they leave. So what is au
 père | mère = mother; père is the other parent | | father / sister / son
 café | ca ~ kah; fé ~ fay | So how does café sound? | kah-FAY / KAFF / kah-FEE
 français | France = France | It is the language of France. So what is français? | French / France / friends
+@z41
+bientôt | bien ~ byan; tôt ~ toh | So how does bientôt sound? | byan-TOH / byan-TOT / bee-en-TOT
 @z06
 beau | eau ~ oh | So how does beau sound? | boh / byoo / bay-oh
 trois | moi ~ mwah | trois rhymes with moi. How does it sound? | trwah / troys / tree
@@ -36,10 +38,14 @@ eau | You drink it. It has three letters and one sound: oh | | water / bread / m
 @z07
 bon | bonjour = good day; jour = day | So what is bon? | good / day / night
 enfant | en ~ ahn; fant ~ fahn | So how does enfant sound? | ahn-FAHN / en-FANT / in-fan-TEE
+@z42
+le coin | loin ~ lwan | coin rhymes with loin. How does coin sound? | kwan, through the nose / koyn / koh-een
 @z08
 petit | Paris ~ pah-REE; You don't hear the last letter | So how does petit sound? | puh-TEE / peh-TEET / PET-it
 hôtel | The French h is silent | So how does hôtel sound? | oh-TEL / HOH-tel / oh-TAY
 les amis | les = the; amis = friends | | the friends / my friends / the family
+@z43
+la gare | café ~ kah-FAY; g before a is hard, like c before a | So how does gare sound? | gahr / zhahr / jar
 @z09
 bonsoir | bon = good; jour = day; soir = evening | | good evening / good morning / see you tomorrow
 bonne nuit | bonne = good; nuit = night | | good night / good day / good luck
@@ -71,6 +77,8 @@ une maison | une = a; maison = house | | a house / the house / a month
 l'eau | la = the; eau = water | la gets shorter before a vowel. So what is l'eau? | the water / the wine / a glass
 les livres | le livre = the book; les = the, for more than one | | the books / the book / my books
 les enfants | les = the, for more than one; enfant = child | | the children / a child / the friends
+@z44
+mardi | midi ~ mee-DZEE, in Québec | So how do people in Québec often say mardi? | mar-dzee / mar-die / mar-day
 @z17
 j'ai faim | j'ai = I have; faim = hunger | | I am hungry / I am thirsty / I am cold
 j'ai trente ans | j'ai = I have; trente = 30; ans = years | You “have” your age. So what is j'ai trente ans? | I am 30 years old / I have 30 friends / I am number 30
@@ -101,6 +109,9 @@ soixante-neuf | soixante = 60; neuf = 9 | | 69 / 96 / 59
 soixante-quinze | soixante = 60; quinze = 15 | Add them. So what is soixante-quinze? | 75 / 65 / 70
 quatre-vingts | quatre = 4; vingt = 20 | Here you multiply. So what is quatre-vingts? | 80 / 24 / 40
 quatre-vingt-dix | quatre-vingts = 80; dix = 10 | | 90 / 70 / 84
+@z45
+quatre-vingt-onze | quatre-vingts = 80; onze = 11 | | 91 / 80 / 71
+troisième | trois = three; deuxième = second | | third / thirteen / thirty
 @z25
 quinze heures | quinze = 15; heures = o'clock; After 12, take away 12 | | 3 p.m. / 5 p.m. / 3 a.m.
 midi | mi- = middle; -di = day | | noon / midnight / Monday

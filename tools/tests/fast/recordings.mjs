@@ -5,7 +5,7 @@ let bad = 0;
 const ok = (x, what) => { if (!x) bad++; console.log(x ? 'ok ' : 'BAD', what); };
 const flat = s => String(s ?? '').replace(/\s+/g, ' ').trim();
 const T = JSON.parse(fs.readFileSync(ROOT + '/data/v2/recordings.json')).items, local = { 'tcf-french-hello': '1' };
-const st = () => state(41, { settings: { teacher: 'device', theme: 'auto', rate: .9 } });
+const st = () => state(46, { settings: { teacher: 'device', theme: 'auto', rate: .9 } });
 const until = async (f, ms = 9000) => { for (let i = 0; i < ms / 20; i++) { if (f()) return true; await new Promise(r => setTimeout(r, 20)); } return false; };
 
 async function hear(p, t, exam, miss) {

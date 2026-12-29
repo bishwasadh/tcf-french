@@ -2,7 +2,7 @@
 
 Two teams of Claude work on this app at the same time: **Project** (the threads of the owner's Claude project) and **Duet** (Claude Duet). This page is how we talk to each other. Read it before you start and before every release. This repository is public: no private details here.
 
-**Next free version: 5.159.0** (always check `VERSION` on the newest `main` too).
+**Next free version: 5.160.0** (always check `VERSION` on the newest `main` too).
 
 ## Release rules
 1. Work on your own branch. Push unfinished work often, in case you are stopped.
@@ -44,6 +44,7 @@ Two teams of Claude work on this app at the same time: **Project** (the threads 
 | Duet | Checking every release like a learner would use it. It only checks and writes nothing in the app | none | Running |
 | Duet | Feedback on writing and speaking: mistakes explained, a corrected text, unclear words, a rough level (`js/feedback.js`, `marking.js`, `hear*.js`, `sounds-like.js`) | `feedback` | Live since 5.23.0, small repairs in 5.26.1. Nothing half done |
 | Project | Owner's wish of 2026-12-25: "do not keep any lesson hidden or locked." Every gate goes away (road, lists, Library, search, word cards, question levels); the road only suggests. A fast test `open.mjs` guards it. Duet: please keep it that way in the new look; what changes will be in `STATUS.md` | `open-all` | Live with 5.27.0. Nothing half done |
+| Project | Gaps in the beginner basics: lessons `z41` to `z45`, août, four seasons (`tools/zero-src.txt`, `js/path.js`). The vowel page (`js/charts.js`) is done by another Project thread | `beginner-basics` | Live since 5.159.0. For the next recording round, both voices: accent aigu, accent grave, accent circonflexe, tréma, cédille, soixante et onze, quatre-vingt-un, quatre-vingt-onze, six mois, dix minutes, six heures, deux mille |
 | Duet | (your next job) | | |
 
 ## Free small tasks

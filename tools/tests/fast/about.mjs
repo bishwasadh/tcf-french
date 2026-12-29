@@ -6,7 +6,7 @@ const ok = (x, what) => { if (!x) bad++; console.log(x ? 'ok ' : 'BAD', what); }
 const flat = s => String(s ?? '').replace(/\s+/g, ' ').trim();
 const bare = s => s.toLowerCase().replace(/[^\p{L}]/gu, '');      // the voice gets the sentence without some spaces
 const D = JSON.parse(fs.readFileSync(ROOT + '/data/v2/about.json')), T = D.topics, local = { 'tcf-french-hello': '1' };
-const st = (n = 41) => state(n, { settings: { teacher: 'device', theme: 'auto', rate: .9 } });
+const st = (n = 46) => state(n, { settings: { teacher: 'device', theme: 'auto', rate: .9 } });
 const fill = (x, p = []) => x.fr.replace(/\{(\d)\}/g, (_, n) => (Array.isArray(p[n - 1]) ? p[n - 1][0] : x.s[n - 1][p[n - 1] || 0][0]));
 const p = await boot({ st: st(), local }); const { $, $$ } = p, click = s => p.click(s);
 const put = (el, v) => { el.value = v; el.dispatchEvent(new p.W.Event('input')); };

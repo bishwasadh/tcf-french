@@ -3,7 +3,7 @@ import { boot, state, day, ROOT } from './kit.mjs';
 import fs from 'node:fs';
 let bad = 0; const ok = (x, what) => { if (!x) bad++; console.log(x ? 'ok ' : 'BAD', what); }; const flat = s => String(s ?? '').replace(/\s+/g, ' ').trim();
 const J = n => JSON.parse(fs.readFileSync(`${ROOT}/data/mock-${n}.json`)), M = J(5), local = { 'tcf-french-hello': '1' }, settings = { teacher: 'device', theme: 'auto', rate: .9 };
-const st = more => state(41, { settings, ...more }), today = day(0), long = { mockId: 'mock-5', date: today };
+const st = more => state(46, { settings, ...more }), today = day(0), long = { mockId: 'mock-5', date: today };
 
 let p = await boot({ st: st(), local }); await p.go('#/mock');
 ok(p.$$('[data-mock]').length === 5 && p.$('#newMock') && p.$('#whole'), 'five tests to choose from'); ok(!/undefined/.test(p.text()), 'no undefined');

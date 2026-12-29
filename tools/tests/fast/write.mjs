@@ -5,7 +5,7 @@ let bad = 0;
 const ok = (x, what) => { if (!x) bad++; console.log(x ? 'ok ' : 'BAD', what); };
 const flat = s => String(s ?? '').replace(/\s+/g, ' ').trim();
 const G = JSON.parse(fs.readFileSync(ROOT + '/data/v2/write.json')).guides, local = { 'tcf-french-hello': '1' };
-const st = () => state(41, { settings: { teacher: 'device', theme: 'auto', rate: .9 } });
+const st = () => state(46, { settings: { teacher: 'device', theme: 'auto', rate: .9 } });
 const p = await boot({ st: st(), local }); const { $, $$ } = p, click = s => p.click(s);
 const put = (el, v) => { el.value = v; el.dispatchEvent(new p.W.Event('input')); };
 const whole = g => flat(g.parts.map(x => x.fr).join('\n'));
@@ -59,7 +59,7 @@ await q.go('#/search'); q.$('#sq').value = L[0].title_en; q.$('#sq').dispatchEve
 ok(await q.until(`#view a[href="#/write/${L[0].id}"]`, 4000).catch(() => null), 'the search finds one'); ok(!q.errs.length, 'no errors ' + (q.errs[0] || '')); q.close();
 
 // The list of topics: 26 for tasks 1 and 2, 30 for task 3, all with a name, a picture, a plan and a good example of the right length; the first topic of the day is one you never wrote.
-{ const X = JSON.parse(fs.readFileSync(ROOT + '/data/v2/writing-examples.json')), z = await boot({ st: state(41, { writings: Array.from({ length: 25 }, (_, i) => ({ id: 'w' + i, date: day(0), task: 't1', prompt: 't1-' + (i + 1), text: 'Bonjour à tous.', words: 3 })) }), local });
+{ const X = JSON.parse(fs.readFileSync(ROOT + '/data/v2/writing-examples.json')), z = await boot({ st: state(46, { writings: Array.from({ length: 25 }, (_, i) => ({ id: 'w' + i, date: day(0), task: 't1', prompt: 't1-' + (i + 1), text: 'Bonjour à tous.', words: 3 })) }), local });
   for (const t of ['t1', 't2', 't3']) {
     await z.go('#/writing/' + t + '/all'); const R = [...z.$$('.rows a')]; const n = t === 't3' ? 30 : 26; ok(R.length === n && R.every(a => a.querySelector('svg,img.art') && !/undefined/.test(a.innerHTML)) && new Set(R.map(a => a.querySelector('.grow').firstChild.textContent)).size === n, t + ' has ' + n + ' topics with a name', R.length);
     for (const a of R) { const id = a.getAttribute('href').split('/').pop(); await z.go(a.getAttribute('href')); const s = z.text(); if (!z.$('#txt') || !s.includes(X.examples[id].plan[0]) || !s.includes(X.examples[id].text.split('\n')[1])) ok(false, id + ' opens with its plan and example'); }

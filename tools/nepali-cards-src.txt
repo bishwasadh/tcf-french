@@ -571,3 +571,16 @@ une session|पढाइको सत्र
 une bordée|धेरै हिउँ पर्नु
 une fournaise|घर तताउने मेसिन (फर्नेस)
 la chicane|झगडा
+# Lessons z41 to z45 (2026-12-29)
+accent aigu|é माथिको चिन्ह
+accent grave|è, à, ù माथिको चिन्ह
+accent circonflexe|ê, â, î, ô, û माथिको टोपी जस्तो चिन्ह
+tréma|दुई थोप्ला (ë, ï, ü)
+cédille|ç मुनिको पुच्छर
+soixante et onze|एकहत्तर
+quatre-vingt-un|एकासी
+quatre-vingt-onze|एकानब्बे
+six mois|छ महिना
+dix minutes|दस मिनेट
+six heures|छ बजे, छ घण्टा
+deux mille|दुई हजार

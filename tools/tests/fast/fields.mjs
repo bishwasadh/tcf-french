@@ -9,7 +9,7 @@ for (const f of fs.readdirSync(ROOT + '/js').filter(f => f.endsWith('.js'))) for
   const tag = m[0].split(/>\$\{|><\/|">/)[0]; if (/^<input type="(?:checkbox|radio|range)/.test(tag)) continue; n++; if (!/autocorrect="off"/.test(tag) || !/spellcheck="false"/.test(tag)) wrong.push(`${f}: ${tag.slice(0, 90)}`);
 }
 ok(n >= 14 && !wrong.length, `${n} fields for French, none of them corrected by the phone ${wrong.join(' / ')}`);
-const p = await boot({ st: state(41, { settings: { teacher: 'device', theme: 'auto', rate: .9 } }), local: { 'tcf-french-hello': '1' } }), { $, $$, W } = p;
+const p = await boot({ st: state(46, { settings: { teacher: 'device', theme: 'auto', rate: .9 } }), local: { 'tcf-french-hello': '1' } }), { $, $$, W } = p;
 const tap = l => { const b = $$('[data-into]').find(x => x.dataset.l === l); const e = new W.Event('pointerdown', { bubbles: true, cancelable: true }); b.dispatchEvent(e); b.click(); return e.defaultPrevented; };
 // The writing page: the letter goes in at the cursor, the words are counted and the draft is kept
 await p.go('#/writing/t1/t1-1'); let f = $('#txt');

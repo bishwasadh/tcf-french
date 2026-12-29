@@ -8,7 +8,7 @@ J = lambda f: json.load(open(os.path.join(R, f), encoding='utf-8'))
 clean = lambda t: re.sub(r'\(.*?\)', '', t.split('—')[0]).replace('…', '').replace(' / ', ', ').replace('le/la ', '').strip()
 w = {k: list(say(k)) for k in J('data/v2/glossary.json')['entries'] if len(k) > 1 or k in 'aày'}
 t = {}
-FIX = {'é': 'ए', 'M': 'एम्'}
+FIX = {'é': 'ए', 'M': 'एम्', 'soixante et onze': 'स्वासाँते ओँज़्'}
 for l in J('data/v2/zero.json')['lessons']:
     for i in l['items']: t[i['fr']] = FIX.get(i['fr']) or say(i.get('say') or clean(i['fr']))[1]
 for l in J('data/v2/middle.json')['lessons']:

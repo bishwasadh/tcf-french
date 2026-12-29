@@ -5,7 +5,7 @@ let bad = 0;
 const ok = (x, what, more = '') => { if (!x) bad++; console.log(x ? 'ok ' : 'BAD', what, x ? '' : more); };
 const flat = s => String(s ?? '').replace(/\s+/g, ' ').trim();
 const J = f => JSON.parse(fs.readFileSync(ROOT + '/' + f));
-let p = await boot({ st: state(41) });
+let p = await boot({ st: state(46) });
 const { $, $$ } = p;
 
 // 1. All five rounds: every question can be answered, says right or wrong, and the last page counts right
@@ -26,7 +26,7 @@ for (const kind of ['mix', 'gender', 'verbs', 'verbs/present', 'numbers', 'sound
 }
 ok(p.store().drills.gender.n === 10, 'answers are saved');
 { // Mixed grammar: also for somebody who has done no lesson yet; what went wrong comes back first, with the way to its lesson
-  const q = await boot({ st: state(41) }), said = () => flat(q.$('.says')?.textContent); await q.go('#/drill/mix'); const miss = [];
+  const q = await boot({ st: state(46) }), said = () => flat(q.$('.says')?.textContent); await q.go('#/drill/mix'); const miss = [];
   for (let n = 0; n < 10; n++) { const s = said(); q.click('[data-ch]'); if (q.$('.note.dans')) miss.push(s); if (!q.$('.dans a[href^="#/lesson/g"]')) miss.push('no lesson'); q.click('#next'); }
   q.click('#again'); const again = []; for (let n = 0; n < 10; n++) { again.push(said()); q.click('[data-ch]'); q.click('#next'); } ok(miss.length && miss.every(s => again.includes(s)), 'mixed grammar: what was wrong comes back in the next round', [miss, again]); q.close();
 }

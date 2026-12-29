@@ -4,7 +4,7 @@ import { boot, state, ROOT } from './kit.mjs';
 import fs from 'node:fs';
 let bad = 0; const ok = (x, what, more = '') => { if (!x) { bad++; console.log('BAD', what, more); } else console.log('ok ', what); };
 const key = (p, k, on = null, o = {}) => { const e = new p.W.KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true, ...o }); (on || p.W.document.body).dispatchEvent(e); return e.defaultPrevented; };
-let p = await boot({ st: state(41), w: 1400, h: 900, coarse: false });
+let p = await boot({ st: state(46), w: 1400, h: 900, coarse: false });
 
 // 1. A lesson from the first word to the end with the keyboard alone
 await p.go('#/zero/z02'); const first = p.text(); let n = 0, back = null; const mem = new Map();      // what was right the last time a question came
@@ -25,7 +25,7 @@ ok(!key(p, '1', null, { ctrlKey: true }) && !key(p, 'p', null, { metaKey: true }
 ok(!key(p, 'Enter', p.$('#backBtn')), 'Enter on a button is that button'); key(p, '/'); await p.wait(30); ok(p.W.location.hash === '#/search', '/ opens the search');
 
 // 3. The word cards and the Feed keep their own keys
-const w = await boot({ st: state(41), hash: '#/words', w: 1400, h: 900, coarse: false }); if (w.$('#show')) { key(w, 'Enter'); ok(w.$('#show'), 'Enter does nothing on a word card'); w.W.document.body.dispatchEvent(new w.W.KeyboardEvent('keydown', { code: 'Space', key: ' ', bubbles: true })); ok(!w.$('#show'), 'Space still shows the answer'); } w.close();
+const w = await boot({ st: state(46), hash: '#/words', w: 1400, h: 900, coarse: false }); if (w.$('#show')) { key(w, 'Enter'); ok(w.$('#show'), 'Enter does nothing on a word card'); w.W.document.body.dispatchEvent(new w.W.KeyboardEvent('keydown', { code: 'Space', key: ' ', bubbles: true })); ok(!w.$('#show'), 'Space still shows the answer'); } w.close();
 await p.go('#/feed'); ok(!key(p, 'Enter') && !key(p, '1'), 'the Feed has its own keys');
 
 // 4. In a mock test the numbers choose, but nothing goes on or ends by a key

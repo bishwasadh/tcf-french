@@ -5,7 +5,7 @@ let bad = 0, pieces = 0;
 const ok = (x, what) => { if (!x) bad++; console.log(x ? 'ok ' : 'BAD', what); };
 const flat = s => String(s ?? '').replace(/\s+/g, ' ').trim();
 const K = JSON.parse(fs.readFileSync(ROOT + '/data/v2/core-words.json')), local = { 'tcf-french-hello': '1' };
-const st = () => state(41, { settings: { teacher: 'device', theme: 'auto', rate: .9 } });
+const st = () => state(46, { settings: { teacher: 'device', theme: 'auto', rate: .9 } });
 const p = await boot({ st: st(), local }); const { $, $$ } = p, click = s => p.click(s);
 const first = s => s.split(/[;(—]/)[0].trim(), HOLE = '\u00a0';
 

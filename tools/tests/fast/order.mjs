@@ -26,7 +26,7 @@ for (const s of S) { const W = words(s); if (W.length < 3 || W.length > 8) conti
 for (const s of S) { const W = words(s); if (W.length < 3 || W.length > 8) continue; for (let l = 1; l < W.length; l++) for (let i = 0; i + l <= W.length; i++) { const p = W.slice(i, i + l), r = [...W.slice(0, i), ...W.slice(i + l)]; for (let k = 0; k <= r.length; k++) { const X = [...r.slice(0, k), ...p, ...r.slice(k)], x = X.join(' ').toLowerCase(); if (x !== W.join(' ').toLowerCase() && sameOrder(X, W) && (/(?:^| )(?:le|la|les|un|une|de|du|à|au|en|pour|dès|depuis|dans|chez|et|ou|ce|cet|cette|je|ne)$/.test(x) || /(?:matin|soir) (?:hier|demain)/.test(x) || /[.?!] /.test(x))) off.push('accepted: ' + x); } } }
 ok(n > 300 && !off.length, `${n} sentences of the app ${off.slice(0, 3).join(' / ')}`);
 // In a lesson: the other order counts, and the bar shows the usual one
-const p = await boot({ st: state(41, { settings: { teacher: 'device', theme: 'auto', rate: .9 } }), local: { 'tcf-french-hello': '1' } }), { $, $$, W } = p;
+const p = await boot({ st: state(46, { settings: { teacher: 'device', theme: 'auto', rate: .9 } }), local: { 'tcf-french-hello': '1' } }), { $, $$, W } = p;
 let seen = false;
 for (let k = 0; k < 6 && !seen; k++) {
   await p.go('#/today'); await p.go('#/lesson/g11'); let i = 0;

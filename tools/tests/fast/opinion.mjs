@@ -5,7 +5,7 @@ let bad = 0;
 const ok = (x, what) => { if (!x) bad++; console.log(x ? 'ok ' : 'BAD', what); };
 const flat = s => String(s ?? '').replace(/\s+/g, ' ').trim(), bare = s => s.toLowerCase().replace(/[^\p{L}]/gu, '');
 const D = JSON.parse(fs.readFileSync(ROOT + '/data/v2/opinion.json')), T = D.topics, local = { 'tcf-french-hello': '1' };
-const st = (n = 41) => state(n, { settings: { teacher: 'device', theme: 'auto', rate: .9 } });
+const st = (n = 46) => state(n, { settings: { teacher: 'device', theme: 'auto', rate: .9 } });
 const LINK = ["D'abord, ", 'En plus, ', 'Enfin, '], talk = (s, r) => [s.pos[0], ...r.flatMap((k, n) => [LINK[n] + s.r[k][0], s.r[k][2]]), s.but[0], s.end[0]];
 const JOB = fr => (/^(D'abord|En plus|Enfin),/.test(fr) ? 'reason' : /^Par exemple/.test(fr) ? 'example' : /^(C'est vrai|Bien sûr)/.test(fr) ? 'side' : 'ends');
 const SAYS = { reason: 'gives a reason', example: 'an example', side: 'other side', ends: 'ends the talk' };

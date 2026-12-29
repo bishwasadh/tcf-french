@@ -21,7 +21,7 @@ def wide(p): return p.evaluate("document.documentElement.scrollWidth-innerWidth"
 with sync_playwright() as pw:
     args = ['--no-sandbox', '--headless=new', '--disable-gpu', '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--autoplay-policy=no-user-gesture-required'] + ([f'--use-file-for-fake-audio-capture={WAV}%noloop'] if WAV else [])
     b = pw.chromium.launch(executable_path=os.environ.get('CHROME') or '/usr/bin/google-chrome', args=args)
-    st = state(41, path='some', createdAt='2026-12-01')
+    st = state(46, path='some', createdAt='2026-12-01')
     for w, h, name in [(390, 844, 'phone'), (1280, 800, 'desktop')]:
         p = page(b, st, dark=True, w=w, h=h); p.route('**/api.languagetool.org/**', answer); p.goto(U + '#/writing/t1'); p.wait_for_selector('#txt')
         # ---------- writing ----------
