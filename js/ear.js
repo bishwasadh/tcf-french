@@ -70,6 +70,8 @@ export const nextEars = () => { const n = nextEar(); if (n) return n; const G = 
 const waiting = () => { const now = new Date(), at = w => new Date(state.cards[w.id].due); return C.words.filter(w => state.cards[w.id] && w.en && at(w) <= now).sort((a, b) => at(a) - at(b)).slice(0, MANY); };
 const OWN = { mix, due: () => ({ id: 'due', title: 'Words that wait for you', items: waiting() }), missed: () => ({ id: 'missed', title: 'Words you miss', items: missedOpen().slice(0, MANY).map(m => ({ ...m, ...C.words.find(w => w.fr === m.fr) })) }) };
 const after = u => { const g = groups().find(x => x.units.includes(u)); return g?.units[g.units.indexOf(u) + 1] || null; };
+// The next lesson that can be one recording: with the phone locked, one that needs the voice of the phone is passed over.
+const following = async u => { for (let x = after(u); x; x = after(x)) { const ready = await sound(x); if (ready) return { u: x, ready }; } return null; };
 const word = c => c.teach || c.ask;
 const sayFr = it => it.say || sayText(it.fr);
 
@@ -115,7 +117,7 @@ export function screenEar(id) {
   const wake = async v => { try { if (v) lock = await navigator.wakeLock?.request('screen'); else { await lock?.release(); lock = null; } } catch { } };
   let seen = ''; const show = (it, ask) => { const f = $('#eFr'), key = i + (ask ? '?' : ''); if (!f || seen === key) return; seen = key; f.innerHTML = ask ? '<span class="muted">…</span>' : esc(it.fr); f.classList.toggle('long', it.fr.length > 24); $('#eEn').textContent = it.en; $('#ePr').innerHTML = ask || l.lines ? '' : pronHtml(it.fr, it.pron); $('#eEx').innerHTML = !ask && it.ex && S ? `<span lang="fr">${esc(it.ex)}</span><span class="muted">${esc(it.exEn)}</span>` : ''; $('#eBar').style.width = Math.round((i + 1) / Q.length * 100) + '%'; $('#eSt').textContent = ask ? 'How do you say it?' : ''; };
   const btn = () => { const b = $('#ePlay'); if (b) b.classList.toggle('playing', on), b.innerHTML = on ? '<svg class="i" viewBox="0 0 24 24"><path d="M8.5 5.5v13M15.5 5.5v13" stroke-width="3"/></svg> Pause' : '▶ Play'; };
-  const time = t => { let k = 0; while (k + 1 < S.at.length && S.at[k + 1] <= t + .02) k++; i = k; show(word(Q[k]), !!Q[k].ask && t < S.mark[k]); const nx = after(l); if (nx && !soon && S.sec - t < 90) soon = { u: nx, s: sound(nx).then(s => soon && (soon.ready = s)) }; };
+  const time = t => { let k = 0; while (k + 1 < S.at.length && S.at[k + 1] <= t + .02) k++; i = k; show(word(Q[k]), !!Q[k].ask && t < S.mark[k]); if (!soon && S.sec - t < 90 && after(l)) { const n = soon = {}; following(l).then(x => Object.assign(n, x)); } };
   const use = s => { S = s; Q = s.cues; i = 0; track.open(s.blob, { title: l.title, time, end: ended, state: v => { on = v; btn(); }, back: () => jump(-1), next: () => jump(1) }); const n = $('#eNote'); if (n) n.textContent = NOTE; const m = $('#eMin'); if (m) m.textContent = `about ${Math.max(1, Math.round(s.sec / 60 / .95))} min`; };
   const keep = () => { if (!OWN[l.id]) state.ear[l.id] = { date: today(), n: (state.ear[l.id]?.n || 0) + 1 }; dayRec(); bump('ear'); save(); };
   // The phone is locked: the next lesson of the group begins by itself, its sound is ready already. With the screen on, the last page comes.

@@ -53,9 +53,12 @@ async function loadV2(list) {
   if (zl.length) {
     C.packs.unshift({ id: 'zero', name: 'First words (from your lessons)' }, { id: 'middle', name: 'Everyday words (from your lessons)' });
     const seen = new Map(C.words.map(w => [w.fr, w]));
+    // A word that is a card of the exam or level 5 lists already stays that card: a lesson that came later must not take it away with what was learned.
+    const later = new Set(['exam-words', 'core-words'].flatMap(k => (C.v2[k]?.words || []).map(w => w.fr)));
     for (const l of zl) l.items.forEach((it, n) => {
       const w = seen.get(it.fr);
       if (w) { w.zl ||= l.id; return; }
+      if (later.has(it.fr)) return;
       const nw = { id: `${l.id}-${n + 1}`, pack: l.pack || 'zero', fr: it.fr, en: it.en, pron: it.pron || '', note: it.note || '', qc: '', ex: '', exEn: '', zl: l.id, course: true };
       seen.set(it.fr, nw); C.words.push(nw); C.byId[nw.id] = nw;
     });

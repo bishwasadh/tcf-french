@@ -2,6 +2,15 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.160.0 (2026-12-29): the new grammar lessons, read by a second pair of eyes
+- **Claude Duet read `g97` to `g119` and found 23 points, Project checked and repaired them.** Eight questions had a second possible answer ("Nous vous écrivons", "le train partit"); they have a hint or other choices now.
+- **Rules that were too strong are softer now:** liaison, -ir verbs with *vous*, countries without "the" (Haïti, Cuba, Israël), feminine provinces (Alberta, Saskatchewan), *être* or *avoir* with *monter l'escalier*, *ils se sont parlé* without s, *quelles adresses* with a z, *aimer* with a thing in general.
+- Added: *une image* and *l'eau* as exceptions, *prendre* beside the -re verbs, floors in Québec and in France.
+- **Repaired: 11 word cards had lost their place since 5.159.0.** The new beginner lessons teach words like *important*, *une jupe* and *le printemps*, which were already cards of the exam and level 5 lists. Those cards are back with their progress, and the sets of eight have their old words again (`later` in `js/content.js`; found by `sets.mjs`).
+- **Repaired: "Listen without looking" with the phone locked goes on again after the accents lesson.** A lesson without a full recording is passed over (`following` in `js/ear.js`; found by `ear.py`).
+- Two small pieces of `g114` have new French (no clip yet). The English voice of `g116` is made again. No id changed, progress stays.
+- Written and read by Claude. No French teacher has read them.
+
 ## v5.159.0 (2026-12-29): the gaps in the beginner basics
 - **Five new lessons in the beginner course (46 now):** `z41` the names of the accents and œ, `z42` -ail, -eil, -ien, -oin and m before p and b, `z43` c, g and s with two sounds and the h words that stay apart (le hockey), `z44` how Québec sounds (short i, u and ou, long ê), `z45` 71, 81, 91, six mois, first, second, third.
 - **Corrected:** août is "oo" in the sound line (OQLF: usual in Québec; "oot" is more common in France). "Months, seasons and dates" has all four seasons. The accent lesson no longer says that the other accents change the sound "only a little".

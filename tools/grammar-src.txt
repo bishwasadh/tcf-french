@@ -63,7 +63,7 @@ q: J'ai ___ questions.~des~une~la
 q: ___ enfants jouent dehors.~Les~Le~L'
 
 ## g97 | "A" or "the"? | Un ou le ?
-why: Use *un*, *une*, *des* when the thing is new for the other person, or when it is one of many. Use *le*, *la*, *les* when you both know which one. So a thing often starts with *un* and goes on with *le*: *j'ai un chat, le chat est noir*. One big surprise: after *aimer*, *adorer* and *détester*, French always takes *le*, *la*, *les*, where English says nothing: *j'aime le café*.
+why: Use *un*, *une*, *des* when the thing is new for the other person, or when it is one of many. Use *le*, *la*, *les* when you both know which one. So a thing often starts with *un* and goes on with *le*: *j'ai un chat, le chat est noir*. One big surprise: after *aimer*, *adorer* and *détester*, French takes *le*, *la*, *les* for a thing in general, where English says nothing: *j'aime le café*.
 ne: un is like एउटा, a new one. le is like त्यो, the one we both know.
 t: un livre | a book, any one
 t: le livre | the book, that one
@@ -79,7 +79,7 @@ q: J'ai une voiture. ___ voiture est rouge.~La~Une~Des
 q: Il y a ___ message pour vous.~un~le~la
 
 ## g98 | Which group? Look at the end | Deviner le genre
-why: You can't see from the meaning if a word is masculine or feminine, but the end of the word often tells you. Feminine: *-tion*, *-sion*, *-té*, *-ette*, *-ence*, *-ance*, *-ure*. Masculine: *-age*, *-ment*, *-eau*, *-isme*, *-ier*. The guess is right about nine times out of ten. A few very common words break it, so learn these two now: *une page*, *une plage*.
+why: You can't see from the meaning if a word is masculine or feminine, but the end of the word often tells you. Feminine: *-tion*, *-sion*, *-té*, *-ette*, *-ence*, *-ance*, *-ure*. Masculine: *-age*, *-ment*, *-eau*, *-isme*, *-ier*. The guess is right about nine times out of ten. A few very common words break it, so learn these four now: *une page*, *une plage*, *une image*, *l'eau* (feminine).
 t: la solution, la santé | the solution, health
 t: le voyage, le logement | the trip, the housing
 x: La solution est simple. | The solution is simple.
@@ -149,7 +149,7 @@ q: On ___ en vacances. (we are)~est~sommes~sont
 q: Marie et moi, nous ___ voisins.~sommes~êtes~sont
 
 ## g99 | Words that hold hands: the liaison | La liaison
-why: A last letter that is silent wakes up when the next word starts with a vowel or a silent h. Then the two words sound like one. An s or an x sounds like z: *les amis* is "lay-za-mee". A t or a d sounds like t: *c'est ici* is "say-tee-see". An n is said again: *un ami*. After *et* you never link. A few h words, like *le hockey*, never link either. This is why French sounds so fast: you don't hear where a word ends.
+why: After small words like *les*, *un*, *vous*, *ils*, *est*, a silent last letter often wakes up when the next word starts with a vowel or a silent h. Then the two words sound like one. An s or an x sounds like z: *les amis* is "lay-za-mee". A t or a d sounds like t: *c'est ici* is "say-tee-see". An n is said again: *un ami*. You never link after *et*, and not after a noun for one thing: *un enfant adorable*. A few h words, like *le hockey*, never link either. This is why French sounds so fast: you don't hear where a word ends.
 t: les amis | the friends, with a z in the middle
 t: un ami | a friend, with an n in the middle
 t: vous avez | you have, with a z in the middle
@@ -432,7 +432,7 @@ q: "Qu'est-ce que tu fais ?" An answer is…~Je travaille.~Oui, merci.~C'est Mar
 q: Qu'est-ce ___ elle cherche ?~qu'~que~qui
 
 ## g102 | Which: quel, quelle | Quel, quelle, quels, quelles
-why: *Quel* asks "which" or "what" about a noun: what time, what day, which address. It is written in four ways, like a describing word: *quel jour*, *quelle heure*, *quels jours*, *quelles villes*. All four sound the same, so when you speak you can't be wrong. Offices ask with it all the time.
+why: *Quel* asks "which" or "what" about a noun: what time, what day, which address. It is written in four ways, like a describing word: *quel jour*, *quelle heure*, *quels jours*, *quelles villes*. All four sound the same. Only before a vowel, the plural has a z in the middle: *quelles adresses*. Offices ask with it all the time.
 t: quel jour | which day
 t: quelle adresse | which address
 x: Quelle heure est-il ? | What time is it?
@@ -604,7 +604,7 @@ x: Ma mère est très active. | My mother is very active.
 q: Elle est ___. (serious)~sérieuse~sérieux~sérieuve
 q: C'est ma ___ journée ici. (first)~première~premier~premiers
 q: Sa femme est ___.~italienne~italien~italiens
-q: Une réponse ___ (positive)~positive~positif~positifs
+q: Ma sœur est très ___. (sporty)~sportive~sportif~sportifs
 q: La viande est ___. (expensive)~chère~cher~chers
 
 ## g26 | To the: au, aux | Au et aux
@@ -888,7 +888,7 @@ q: J'___ le médecin. (appeler)~appelle~appele~appelles
 q: Vous ___ où vos légumes ? (acheter)~achetez~achètez~achète
 
 ## g106 | Finish, choose: verbs in -ir | Finir et choisir
-why: Take off *-ir* and add *-is*, *-is*, *-it*. For more than one person, a double s comes in the middle: *nous finissons*. That is how you hear the difference: *il finit* is one person, *ils finissent* is several. *Choisir*, *remplir*, *réussir* and *grandir* work the same way.
+why: Take off *-ir* and add *-is*, *-is*, *-it*. With *nous*, *vous* and *ils*, a double s comes in the middle: *nous finissons*. That is how you hear the difference: *il finit* is one person, *ils finissent* is several. *Choisir*, *remplir*, *réussir* and *grandir* work the same way.
 t: je finis, tu finis | I finish, you finish
 t: il finit, elle finit | he finishes, she finishes
 t: nous finissons | we finish
@@ -918,12 +918,12 @@ x: Vous partez en vacances quand ? | When are you going on vacation?
 x: Ils dorment jusqu'à midi. | They sleep until noon.
 q: Je ___ demain matin. (partir)~pars~partis~part
 q: Nous ___ bien ici. (dormir)~dormons~dormissons~dorons
-q: Elle ___ avec ses amis. (sortir)~sort~sors~sortit
-q: Le train ___ à midi. (partir)~part~pars~partit
+q: Elle ___ avec ses amis. (sortir)~sort~sors~sortent
+q: Le train ___ à midi. (partir)~part~pars~partent
 q: Vous ___ ce soir ? (sortir)~sortez~sortissez~sort
 
 ## g108 | Wait, sell, answer: verbs in -re | Attendre, vendre, répondre
-why: Take off *-re*. Add s for *je* and *tu*, and nothing at all for *il* and *elle*: *j'attends*, *il attend*. The d is silent, so these three sound the same. With *nous*, *vous* and *ils* you hear the d: *nous attendons*, *ils attendent*. Careful: *attendre* means to wait, not to attend. And "wait for" is only *attendre*: *j'attends l'autobus*.
+why: Take off *-re*. Add s for *je* and *tu*, and nothing at all for *il* and *elle*: *j'attends*, *il attend*. The d is silent, so these three sound the same. With *nous*, *vous* and *ils* you hear the d: *nous attendons*, *ils attendent*. Careful: *attendre* means to wait, not to attend. And "wait for" is only *attendre*: *j'attends l'autobus*. *Prendre*, *apprendre* and *comprendre* are different: *il prend*, but *nous prenons*, with one n and no d.
 t: j'attends, tu attends | I wait, you wait
 t: il attend | he waits
 t: nous attendons | we wait
@@ -976,7 +976,7 @@ q: ___ ne sait où il est. (nobody)~Personne~Rien~Jamais
 q: Choose the correct sentence.~Je n'ai rien.~Je n'ai pas rien.~Je n'ai rien pas.
 
 ## g111 | Countries: France is…, I love Canada | Le nom des pays avec le, la, les
-why: You know *en France* and *au Canada*. But when you talk about the country itself, its name takes "the": *le Canada est grand*, *j'aime la France*. Cities take nothing: *Montréal est belle*. Is it *le* or *la*? If the name ends in e, it is nearly always feminine: *la France*, *la Chine*, *la Colombie-Britannique*. Any other end is masculine: *le Canada*, *le Népal*, *le Québec*. *Le Mexique* breaks the rule.
+why: You know *en France* and *au Canada*. But when you talk about the country itself, its name takes "the": *le Canada est grand*, *j'aime la France*. Only a few take nothing, like *Haïti*, *Cuba* and *Israël*. Nearly all cities take nothing too: *Montréal est belle*. Is it *le* or *la*? If the name ends in e, it is nearly always feminine: *la France*, *la Chine*, *la Colombie-Britannique*. Any other end is nearly always masculine: *le Canada*, *le Népal*, *le Québec*. *Le Mexique* breaks the rule, and *l'Alberta* and *la Saskatchewan* are feminine.
 t: la France : en France | France: in France
 t: le Canada : au Canada | Canada: in Canada
 t: les États-Unis : aux États-Unis | the United States: in the United States
@@ -1084,7 +1084,7 @@ q: Ma mère est ___ à Montréal. (naître)~née~né~nés
 q: Mes deux frères sont ___. (partir)~partis~parti~parties
 
 ## g112 | I went up, I took it up: être or avoir | Monter, sortir, passer : être ou avoir
-why: Six verbs can take both: *monter*, *descendre*, *sortir*, *rentrer*, *retourner*, *passer*. Ask one question: do I move myself, or do I move a thing? If I move, it's *être*: *je suis sorti*. If a thing comes right after the verb, it's *avoir*: *j'ai sorti les poubelles*. *Passer* with a time or an exam takes *avoir* too: *j'ai passé un examen*.
+why: Six verbs can take both: *monter*, *descendre*, *sortir*, *rentrer*, *retourner*, *passer*. Ask one question: does a thing come right after the verb, without *à* or *de*? If yes, it's *avoir*: *j'ai sorti les poubelles*, *j'ai monté l'escalier*. If no, it's *être*: *je suis sorti*, *je suis monté à ma chambre*. *Passer* with a time or an exam takes *avoir* too: *j'ai passé un examen*. Floors: in Quebec *le deuxième étage* is the second floor. In France it is one floor higher, because the ground floor doesn't count.
 t: je suis descendu | I went down
 t: j'ai descendu la valise | I took the suitcase down
 t: je suis passé | I came by
@@ -1101,7 +1101,7 @@ q: Elle ___ sortie du bureau.~est~a~va
 q: "J'ai passé un examen" means…~I took an exam~I passed an exam~I missed an exam
 
 ## g113 | I got up, she washed: se in the past | Se lever, se coucher au passé
-why: Every verb with *se* uses *être* in the past. The order never changes: the person, the small word, *être*, the action: *je me suis levé*. A woman adds an e, a group adds an s: *elle s'est levée*, *ils se sont levés*. For "not", the sandwich goes around the small word and *être*: *je ne me suis pas levé*. When a part of the body comes after, nothing is added: *elle s'est lavé les mains*.
+why: Every verb with *se* uses *être* in the past. The order never changes: the person, the small word, *être*, the action: *je me suis levé*. A woman adds an e, a group adds an s, a group of women adds both: *elle s'est levée*, *ils se sont levés*, *elles se sont levées*. For "not", the sandwich goes around the small word and *être*: *je ne me suis pas levé*. When a part of the body comes after, nothing is added: *elle s'est lavé les mains*. The same with verbs that take *à*, like *parler à*: *ils se sont parlé*.
 t: je me suis levé | I got up
 t: tu t'es levé | you got up
 t: elle s'est levée | she got up
@@ -1136,8 +1136,8 @@ q: Choose the correct sentence.~Il n'est pas venu.~Il n'est venu pas.~Il est ne 
 why: In the past, *jamais*, *rien* and *plus* stand where *pas* stands, before the action: *je n'ai rien mangé*, *je ne suis jamais allé*. Only *personne* is different: it waits until the end: *je n'ai vu personne*. "Not yet" is *pas encore*, and it stays together: *je n'ai pas encore fini*.
 t: je n'ai rien vu | I saw nothing
 t: je n'ai vu personne | I saw nobody
-t: je n'ai jamais vu | I have never seen
-t: je n'ai pas encore vu | I haven't seen yet
+t: je n'ai jamais conduit | I have never driven
+t: je n'ai pas encore fini | I haven't finished yet
 x: Je n'ai rien compris. | I didn't understand anything.
 x: Elle n'est jamais allée à Québec. | She has never been to Quebec City.
 x: Je n'ai rencontré personne. | I didn't meet anybody.
@@ -1483,14 +1483,14 @@ x: Il commence à neiger. | It is starting to snow.
 x: J'essaie de parler lentement. | I try to speak slowly.
 x: N'oubliez pas de signer. | Don't forget to sign.
 x: Nous avons décidé de déménager. | We decided to move.
-q: Elle commence ___ comprendre.~à~de~pour
+q: Elle apprend ___ nager.~à~de~pour
 q: J'ai oublié ___ payer la facture.~de~à~pour
 q: Je veux ___ ici.~rester~de rester~à rester
 q: Il m'aide ___ remplir le formulaire.~à~de~pour
 q: J'ai besoin ___ me reposer.~de~à~pour
 
 ## g116 | Talk to, talk about, think of | Parler à, parler de, penser à
-why: Many verbs need a small word before a person or a thing, and it is often not the English one. *Parler à* is "talk to", *parler de* is "talk about". *Penser à* is to have somebody in your mind. *Téléphoner*, *demander* and *répondre* take *à*. And *chercher*, *attendre*, *écouter* and *regarder* take nothing, where English says "for", "to" or "at": *je cherche mon téléphone*.
+why: Many verbs need a small word before a person or a thing, and it is often not the English one. *Parler à* is "talk to", *parler de* is "talk about". *Penser à* is to have somebody in your mind. *Téléphoner*, *demander* and *répondre* take *à* before the person: *je téléphone à Paul*. And *chercher*, *attendre*, *écouter* and *regarder* take nothing, where English says "for", "to" or "at": *je cherche mon téléphone*.
 t: parler à | to talk to
 t: parler de | to talk about
 t: penser à | to think of
@@ -1499,9 +1499,9 @@ x: Je parle au gérant. | I'm talking to the manager.
 x: Elle parle de son travail. | She is talking about her work.
 x: Je pense à ma famille. | I'm thinking of my family.
 x: J'écoute la radio. | I'm listening to the radio.
-x: Demandez à la réception. | Ask at the reception.
+x: Demandez à la réception. | Ask at the front desk.
 q: Il parle ___ ses vacances. (about)~de~à~sur
-q: Je téléphone ___ ma mère.~à~de~pour
+q: Je téléphone ___ ma mère.~à~de~sur
 q: Je cherche ___.~mes clés~pour mes clés~à mes clés
 q: Nous parlons ___ voisin. (to the)~au~du~à le
 q: Elle regarde ___.~la télé~à la télé~de la télé
@@ -1516,11 +1516,11 @@ x: Ils se parlent tous les jours. | They talk to each other every day.
 x: Nous nous connaissons bien. | We know each other well.
 x: Les voisins s'aident beaucoup. | The neighbours help each other a lot.
 x: On s'appelle ce soir ? | Shall we call each other tonight?
-q: Paul et Marie ___ parlent.~se~les~leur
-q: Nous ___ écrivons souvent.~nous~se~vous
-q: On ___ voit samedi ?~se~nous~te
+q: Paul et Marie ___ parlent. (to each other)~se~les~leur
+q: Nous ___ écrivons souvent. (to each other)~nous~se~vous
+q: On ___ voit samedi ? (each other)~se~nous~te
 q: "Ils s'aident" means…~they help each other~he helps them~they need help
-q: Vous ___ connaissez depuis longtemps ?~vous~se~nous
+q: Vous ___ connaissez depuis longtemps ? (each other)~vous~se~nous
 
 ## g59 | However, yet | Le contraste avec pourtant
 why: *Mais* is the simple "but". *Pourtant* means "and yet": something is true, and it is surprising. *Cependant* means "however" and is good in a formal text. *Par contre* means "on the other hand" and is common when you speak.
