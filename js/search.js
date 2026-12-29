@@ -95,6 +95,7 @@ const PAGES = [
   ['Real French', 'links radio news podcast rfi radio-canada', '#/real', '📻', 'listening'],
   ['Shadowing', 'speak along clip repeat', '#/shadow', '🗣️', 'speaking'],
   ['Progress', 'score level chart streak results nclc प्रगति', '#/progress', '⭐', 'extra'],
+  ['How others did it', 'learners stories success successful tips advice beginner zero passed exam experience people motivation how long अनुभव सफल सुझाव', '#/learners', '🏅', 'extra'],
   ['From zero to the exam', 'how long road plan months', '#/road', '📍', 'extra'],
   ['Profile', 'me more account progress settings name email', '#/settings', '💡', 'extra'],
   ['Settings', 'voice right wrong sounds ding woman man speed theme light dark evening day english help account sync backup sign in reset update version', '#/settings', '💡', 'extra'],
