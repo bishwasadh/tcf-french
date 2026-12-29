@@ -2,7 +2,7 @@
 // each one: the one you hear grows, the others step back. The recordings are real people (data/v2/human.json); the few
 // lines that only have a computer voice say so on the screen.
 // Hints: "zh" is the s in measure, "ü" is ee with round lips. Nepali: झ़ = zh, ज़ = z.
-import { pageThumb, wordThumb } from './art.js';
+import { wordThumb } from './art.js';
 import { state, save } from './store.js';
 import { C } from './content.js';
 import { speak, stop, atPace, heard } from './speech.js';
@@ -12,6 +12,7 @@ import { speedHtml, nosed } from './say.js';
 import { ding } from './ding.js';
 import { watch } from './wave.js';
 import { flip } from './motion.js';
+import { screenTable, screenList } from './tables.js';
 import { saveRound } from './learn.js';
 import { stage as levelNow } from './path.js';
 
@@ -67,22 +68,6 @@ export const VOWELS = [
   L('in', 'a in bank', 'एँ', '+in', W('un lapin', 'in', 'a rabbit', 'uhn lah-PAN', 'अँ लापेँ'), 'The a of “bank”, through the nose. Do not say the n. ain sounds the same.'),
   L('un', 'uhn', 'अँ', 'un', null, 'Through the nose. This word means “a” or “one”.'),
 ];
-const R = (fr, en, say, ne, tip = '') => ({ fr, en, say, ne, tip });
-export const TABLES = [
-  { id: 'a', name: 'A and the', intro: 'Every French noun is masculine or feminine. The small word in front shows which.', rows: [
-    R('un arbre', 'a tree', 'uhn-NARBR', 'अँनार्ब्र्', 'un = a, masculine'), R('une table', 'a table', 'ün TAHBL', 'युन् ताब्ल्', 'une = a, feminine'), R('des lunettes', 'glasses', 'day lü-NEHT', 'दे ल्युनेत्', 'des = some, more than one'),
-    R('le soleil', 'the sun', 'luh soh-LEHY', 'ल सोलेय्', 'le = the, masculine'), R('la tête', 'the head', 'lah TEHT', 'ला तेत्', 'la = the, feminine'), R("l'eau", 'the water', 'LOH', 'लो', "l' = the, before a vowel sound"), R('les yeux', 'the eyes', 'lay ZYUH', 'ले ज़्य', 'les = the, more than one')] },
-  { id: 'i', name: 'I, you, he, she', rows: [
-    R('je', 'I', 'ZHUH', 'झ़'), R('tu', 'you, to a friend', 'TÜ', 'त्यु'), R('il', 'he, it', 'EEL', 'इल्'), R('elle', 'she, it', 'EHL', 'एल्'), R('on', 'we, people', 'OHN', 'ओँ', 'Very common in everyday speech for “we”.'),
-    R('nous', 'we', 'NOO', 'नु', 'The s is silent.'), R('vous', 'you, polite or several people', 'VOO', 'भु', 'The s is silent.'), R('ils', 'they', 'EEL', 'इल्', 'Sounds just like il.'), R('elles', 'they, only women', 'EHL', 'एल्', 'Sounds just like elle.')] },
-  { id: 'be', name: 'To be: être', rows: [
-    R('je suis', 'I am', 'zhuh SWEE', 'झ़ स्वि'), R('tu es', 'you are', 'tü EH', 'त्यु ए'), R('il est', 'he is', 'ee-LEH', 'इले'), R('elle est', 'she is', 'eh-LEH', 'एले'),
-    R('nous sommes', 'we are', 'noo SUM', 'नु सोम्'), R('vous êtes', 'you are', 'voo-ZEHT', 'भुज़ेत्', 'The s of vous wakes up and sounds like z.'), R('ils sont', 'they are', 'eel SOHN', 'इल् सोँ')] },
-  { id: 'have', name: 'To have: avoir', rows: [
-    R("j'ai", 'I have', 'ZHAY', 'झ़े'), R('tu as', 'you have', 'tü AH', 'त्यु आ'), R('il a', 'he has', 'ee-LAH', 'इला'), R('elle a', 'she has', 'eh-LAH', 'एला'),
-    R('nous avons', 'we have', 'noo-zah-VOHN', 'नुज़ाभोँ'), R('vous avez', 'you have', 'voo-zah-VAY', 'भुज़ाभे'), R('ils ont', 'they have', 'eel-ZOHN', 'इल्ज़ोँ', 'With a z sound: they have. With an s sound, ils sont: they are.')] },
-];
-
 // ---------- Sound ----------
 // One player for the whole page: iPhones let it go on by itself after the first tap.
 const player = watch(new Audio()); player.preload = 'auto'; let ended = null, token = 0;
@@ -131,14 +116,11 @@ const wordBtn = (w, n) => `<button class="cword" data-word="${n}">${(t => (t ? `
 const PREF = 'tcf-french-charts'; const pref = (() => { try { return JSON.parse(localStorage.getItem(PREF)) || {}; } catch { return {}; } })();
 const setPref = (k, v) => { pref[k] = v; try { localStorage.setItem(PREF, JSON.stringify(pref)); } catch { } };
 
-// ---------- The list of charts ----------
-const CHARTS = [['alphabet', 'letters', 'The alphabet', '26 letters, each with a word', 'grammar'], ['vowels', 'sound', 'The vowels', 'a, é, ou, on and the others', 'listening'], ['grammar', 'rule', 'Small grammar tables', 'a and the, I and you, to be, to have', 'speaking']];
+// ---------- The addresses: the list and the tables are in js/tables.js ----------
 export function screenCharts(id) {
   if (id === 'alphabet') return letterChart({ title: 'The alphabet', items: LETTERS, game: true, families: true });
   if (id === 'vowels') return letterChart({ title: 'The vowels', items: VOWELS, vowels: true, cls: 'four' });
-  if (id === 'grammar') return screenTables();
-  render('Charts', `<section class="lead"><h2>See it, tap it, say it</h2><p>Tap anything to hear it. Or press Play and repeat after each one.</p></section>
-    <ul class="rows list">${CHARTS.map(([a, i, n, s, k]) => `<li data-k="${k}"><a class="zrow" href="#/charts/${a}"><span class="thumb">${pageThumb(`#/charts/${a}`)}</span><span class="grow">${n}<span class="small muted sub">${s}</span></span></a></li>`).join('')}<li data-k="writing"><a class="zrow" href="#/tricky"><span class="thumb">${pageThumb('#/tricky')}</span><span class="grow">Tricky letters<span class="small muted sub">G and J, H, R, U, Q. Two minutes a day</span></span></a></li></ul>`, { back: '#/practice', tab: 'practice' });
+  return id && id !== 'grammar' ? screenTable(id) : screenList();      // #/charts/grammar was the page of the four small tables
 }
 
 // ---------- Alphabet and vowels ----------
@@ -234,34 +216,4 @@ function letterChart({ title, items, game = false, families = false, vowels = fa
   };
   const endFind = () => { halt(); find = null; drawGrid(); buttons(); stage(); };
   onLeave(() => { find = null; halt(); }); draw(); keepClips(items.flatMap(x => [x.snd, x.word?.fr, x.word2?.fr].filter(Boolean)));
-}
-
-// ---------- Grammar tables ----------
-function screenTables() {
-  let playing = null;
-  render('Small grammar tables', `<section class="lead"><h2>The words you need in every sentence</h2><p>Tap a line to hear it, or play a whole table and repeat after each line.</p></section>${speedHtml()}${TABLES.map(t => {
-    const own = t.rows.filter(r => !isHuman(r.fr)); const all = own.length === t.rows.length;
-    return `<section class="ctable" data-t="${t.id}"><div class="chead"><h3>${esc(t.name)}</h3><button class="cplay" data-play="${t.id}">${icon('play')} Play</button></div>${t.intro ? `<p class="muted">${esc(t.intro)}</p>` : ''}
-      <div class="crows">${t.rows.map((r, i) => `<button class="crow" data-r="${i}"><span class="cfr"><b lang="fr">${esc(r.fr)}</b>${say(r)}</span><span class="cen">${esc(r.en)}${r.tip ? `<small>${esc(r.tip)}</small>` : ''}${!isHuman(r.fr) && !all ? '<small class="comp">Computer voice</small>' : ''}</span></button>`).join('')}</div>
-      <p class="small muted">${all ? 'Computer voice: we have no real recordings of these lines yet.' : `Real people${own.length ? ', except where it says computer voice' : ''}.`}</p></section>`; }).join('')}`, { back: '#/charts', tab: 'practice' });
-  const rowsOf = id => [...document.querySelectorAll(`[data-t="${id}"] .crow`)];
-  const off = () => document.querySelectorAll('.crow.on,.ctable.playing').forEach(e => e.classList.remove('on', 'turning', 'playing'));
-  const labels = () => document.querySelectorAll('[data-play]').forEach(b => { b.innerHTML = playing === b.dataset.play ? `${icon('stop')} Stop` : `${icon('play')} Play`; });
-  const reset = () => { halt(); off(); playing = null; labels(); };
-  const hear = async (r, b) => { reset(); const me = token; b.classList.add('on'); await sound(r.fr); if (me === token) off(); };
-  TABLES.forEach(t => rowsOf(t.id).forEach((b, i) => {
-    b.onclick = () => hear(t.rows[i], b); let h;
-    b.onpointerenter = e => { if (e.pointerType === 'mouse' && !playing) h = setTimeout(() => hear(t.rows[i], b), 180); }; b.onpointerleave = b.onpointerdown = () => clearTimeout(h);
-  }));
-  document.querySelectorAll('[data-play]').forEach(b => b.onclick = async () => {
-    const id = b.dataset.play, same = playing === id; reset(); if (same) return;
-    const me = token, t = TABLES.find(x => x.id === id), els = rowsOf(id); playing = id; labels(); els[0].closest('.ctable').classList.add('playing');
-    for (let i = 0; i < els.length; i++) {
-      els.forEach(e => e.classList.remove('on', 'turning')); els[i].classList.add('on'); els[i].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-      const t0 = performance.now(); await sound(t.rows[i].fr); if (me !== token) return;
-      const ms = Math.max(1400, Math.min(3400, (performance.now() - t0) * 1.2 + 500)); els[i].style.setProperty('--ms', ms + 'ms'); els[i].classList.add('turning'); await wait(ms); if (me !== token) return;
-    }
-    reset();
-  });
-  onLeave(halt); keepClips(TABLES.flatMap(t => t.rows.map(r => r.fr)));
 }

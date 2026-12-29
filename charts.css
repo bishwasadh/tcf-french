@@ -44,3 +44,8 @@
 .dpick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px} .dpick b{font-size:3.4rem}
 .dhard{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 14px} .dhard button{min-width:76px;font-size:1.15rem} .dhard [aria-pressed=true]{background:var(--brand);color:var(--brand-ink)}
 .ctile :is(.en,.ne){transition:color 0s .17s}
+
+/* The tables (js/tables.js) */
+.lead~.tjump{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 34px} .tjump button{min-height:44px;padding:8px 14px;border:0;border-radius:22px;background:var(--chip);color:var(--text);font-weight:500;font-size:1rem}
+.ctable{scroll-margin-top:calc(var(--barh,56px) + 16px)} .crow mark{background:none;color:var(--brand);font-weight:inherit} .crow.on mark{color:inherit;text-decoration:underline}
+.tlearn{margin:0 0 20px;padding:0;list-style:none} .tlearn a{display:flex;align-items:center;min-height:44px}
