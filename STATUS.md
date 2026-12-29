@@ -2,6 +2,13 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.164.0 (2026-12-29): an English word on every vowel
+- **The owner asked for an English example on every vowel**, like "u in fur"; only some had one. All 24 boxes have one now (`LIKE` in `js/charts.js`). For u and the closed eu the page says that English has no such sound and gives the nearest help. They are help, not the exact sound.
+- **"How to read a box"** explains the four lines of a box; the second line says "also". The page says why there are 16 sounds and only 6 letters, and what the two o's and the two eu's are.
+- The Nepali sign for a long sound looked like an "s" to the owner. It is written out now: लामो.
+- **After a second reading by Duet:** ï is read apart (maïs), où says "oo", "une baleine" is the example for ei (the vowel of neige is long in Quebec), one line on t before ü.
+- Written by Claude, not checked by a teacher.
+
 ## v5.163.0 (2026-12-29): the tables can be read in the evening
 - In the evening colours the red "how to say it" lines of the new tables, and the small "oh" in the key of the vowel page, were almost invisible. They have the light red of the evening now (`charts.css`; found by `readable.py`).
 
