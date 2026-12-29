@@ -7,6 +7,7 @@
 - In the Library under "Lessons and stories", on "From zero to the exam" and in the search. Nothing locked, nothing removed.
 - **Claude Duet found the stories, Project opened each page again** (read through a page reader). Corrected or marked: Wesley Runnels needed 13 months, not 12; one date in medo93's post does not fit; Naomi's page gives no points; B. A. knew some French before. Left out: people who began at a middle level, pages that sell courses, and a page that does not say where the writer began.
 - Our own words, no text copied. The results are what the people say themselves; nobody has checked them, and the page says that too.
+- Repaired: in the evening colours "how to say it" was dark red on dark grey on the charts, too pale to read (`charts.css`, found by `readable.py`).
 - Code: `js/learners.js`. Test: `tools/tests/fast/learners.mjs`. Not tried on a real iPhone.
 
 ## v5.162.0 (2026-12-29): the new grammar lessons, read by a second pair of eyes
