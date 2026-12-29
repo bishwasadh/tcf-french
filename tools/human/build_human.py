@@ -12,7 +12,8 @@ WORDS = {'un arbre': 'tree', 'une balle': 'ball', 'une cerise': 'cherry', 'un ca
   'un garçon': 'boy', 'un hôpital': 'hospital', 'une île': 'island', 'un jardin': 'garden', 'un kangourou': 'kangaroo', 'une lune': 'moon', 'une maison': 'house', 'un nuage': 'cloud', 'une moto': 'motorcycle',
   'une pomme': 'apple', 'quatre': '../alphabet/U0034', 'rouge': 'red', 'le soleil': 'sun', 'une table': 'table', 'un mur': 'wall', 'un vélo': 'bike', 'un kiwi': 'kiwi', 'un taxi': 'taxi', 'un stylo': 'pen', 'un zèbre': 'zebra',
   'un chat': 'cat', 'une école': 'school', 'une mère': 'mother', 'une fenêtre': 'window', 'un genou': 'knee', 'un lit': 'bed', 'un piano': 'piano', 'une plume': 'feather', 'une souris': 'mouse', 'un gâteau': 'cake',
-  'une étoile': 'star', 'un feu': 'fire', 'un enfant': 'child', 'un bouton': 'button', 'un lapin': 'rabbit', 'un': '../alphabet/U0031', 'la tête': 'head', 'les yeux': 'eyes', 'des lunettes': 'glasses'}
+  'une étoile': 'star', 'un feu': 'fire', 'un enfant': 'child', 'un bouton': 'button', 'un lapin': 'rabbit', 'un': '../alphabet/U0031', 'la tête': 'head', 'les yeux': 'eyes', 'des lunettes': 'glasses',
+  'une patte': 'paw', 'une tortue': 'turtle', 'une sœur': 'sister', 'une porte': 'door', 'un chien': 'dog', 'un timbre': 'stamp', 'une main': 'hand', 'les dents': 'teeth'}
 def run(*a, data=None): return subprocess.run(['ffmpeg', '-v', 'error', '-y', *a], input=data, capture_output=True, check=True).stdout
 def load(f): return np.frombuffer(run('-i', f, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'), np.float32)
 def level(x, n=441): return 20 * np.log10(np.array([np.sqrt((x[i:i + n] ** 2).mean() + 1e-12) for i in range(0, max(1, len(x) - n), n)]))
@@ -31,8 +32,8 @@ def write(x, f): run('-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-c:a
 PIECES = {'+zh': ('g', {'w': (.09, .42), 'm': (.11, .25)}), '+ay': ('g', {'w': (.48, .80), 'm': (.28, .43)}), '+sh': ('h', {'w': (.33, .68), 'm': (.19, .41)})}
 # Vowels said alone, for the vowel chart, and her long “sh” for the drill: the open end of one of the woman's words (seconds from, to, in the original file); é also from the man's P.
 # Cut points were chosen with a recogniser that writes down single sounds (Cnam-LMSSC/wav2vec2-french-phonemizer): each piece is nearest to its own vowel.
-VOWELS = {'+sh': ('cabbage', .20, .58), '+é': ('coffee', .63, .83), '+è': ('milk', .27, .47), '+ou': ('hole', .495, .62), '+eu': ('tail', .505, .66), '+oi': ('goose', .205, .52), '+an': ('glove', .39, .70), '+on': ('bridge', .555, .74), '+in': ('rabbit', .50, .70)}
-VOWEL_FILE = {'+sh': 'v-sh', '+é': 'v-e1', '+è': 'v-e2', '+ou': 'v-ou', '+eu': 'v-eu', '+oi': 'v-oi', '+an': 'v-an', '+on': 'v-on', '+in': 'v-in'}
+VOWELS = {'+sh': ('cabbage', .20, .58), '+é': ('coffee', .63, .83), '+è': ('milk', .27, .47), '+ou': ('hole', .495, .62), '+eu': ('tail', .505, .66), '+oi': ('goose', .205, .52), '+an': ('glove', .39, .70), '+on': ('bridge', .555, .74), '+in': ('rabbit', .50, .70), '+ò': ('rope', .53, .72)}
+VOWEL_FILE = {'+sh': 'v-sh', '+é': 'v-e1', '+è': 'v-e2', '+ou': 'v-ou', '+eu': 'v-eu', '+oi': 'v-oi', '+an': 'v-an', '+on': 'v-on', '+in': 'v-in', '+ò': 'v-o2'}
 def piece(x, a, b, least=.34):
     x = x[int(a * SR):int(b * SR)].copy(); k = max((b - a) / least, 1 / 1.7)
     if k < 1: x = np.frombuffer(run('-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', f'rubberband=tempo={k:.3f}:formant=preserved', '-f', 'f32le', '-', data=x.tobytes()), np.float32).copy()

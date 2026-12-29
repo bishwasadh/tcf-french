@@ -48,25 +48,46 @@ export const LETTERS = [
 ];
 // The same letters by the sound of their names. Easier to remember than A to Z.
 export const FAMILIES = [['They end in “ay” ए', 'BCDGPTV'], ['They have “ah” आ', 'AHK'], ['They have “ee” इ', 'IJXY'], ['They start with “eh” ए', 'FLMNRS'], ['One of a kind', 'EOQUWZ']];
-export const VOWELS = [
-  L('a', 'ah', 'आ', 'a', W('un chat', 'a', 'a cat', 'uhn SHAH', 'अँ शा')),
-  L('é', 'ay', 'ए', '+é', W('une école', 'é', 'a school', 'ü-nay-KOHL', 'युनेकोल्'), 'Mouth nearly closed, as in एक.'),
-  L('è', 'eh', 'ए', '+è', W('une mère', 'è', 'a mother', 'ün MEHR', 'युन् मेर्'), 'Like the e in “bed”: ए with the mouth more open.'),
-  L('ê', 'eh', 'ए', '+è', W('une fenêtre', 'ê', 'a window', 'ün fuh-NEHTR', 'युन् फनेत्र्'), 'The same sound as è. In Quebec it is often longer.'),
-  L('e', 'uh', 'अ', 'e', W('un genou', 'e', 'a knee', 'uhn zhuh-NOO', 'अँ झ़नु'), 'Like the u in “up”, with round lips. At the end of a word it is silent.'),
-  L('i', 'ee', 'इ', 'i', W('un lit', 'i', 'a bed', 'uhn LEE', 'अँ लि')),
-  L('o', 'oh', 'ओ', 'o', W('un piano', 'o', 'a piano', 'uhn pyah-NOH', 'अँ प्यानो')),
-  L('u', 'ü', 'यु', 'u', W('une plume', 'u', 'a feather', 'ün PLÜM', 'युन् प्ल्युम्'), 'Say “ee”, keep your tongue there, and make your lips round. यु is only close.'),
-  L('ou', 'oo', 'उ', '+ou', W('une souris', 'ou', 'a mouse', 'ün soo-REE', 'युन् सुरि'), 'Two letters, one sound: उ. Not the same as u.'),
-  L('eau', 'oh', 'ओ', 'o', W('un gâteau', 'eau', 'a cake', 'uhn gah-TOH', 'अँ गातो'), 'eau and au both sound like o.'),
-  L('ai', 'eh', 'ए', '+è', W('une maison', 'ai', 'a house', 'ün meh-ZOHN', 'युन् मेज़ोँ')),
-  L('eu', 'uh', 'अ', '+eu', W('un feu', 'eu', 'a fire', 'uhn FUH', 'अँ फ'), 'Say “ay” with your lips in a circle.'),
-  L('oi', 'wah', 'वा', '+oi', W('une étoile', 'oi', 'a star', 'ü-nay-TWAHL', 'युनेत्वाल्')),
-  L('an', 'ahn', 'आँ', '+an', W('un enfant', 'an', 'a child', 'uhn-nahn-FAHN', 'अँनाँफाँ'), 'Through the nose. Do not say the n. en sounds the same.'),
-  L('on', 'ohn', 'ओँ', '+on', W('un bouton', 'on', 'a button', 'uhn boo-TOHN', 'अँ बुतोँ'), 'Through the nose. Do not say the n.'),
-  L('in', 'a in bank', 'एँ', '+in', W('un lapin', 'in', 'a rabbit', 'uhn lah-PAN', 'अँ लापेँ'), 'The a of “bank”, through the nose. Do not say the n. ain sounds the same.'),
-  L('un', 'uhn', 'अँ', 'un', null, 'Through the nose. This word means “a” or “one”.'),
+// The vowels: how a sound is WRITTEN and how it is SAID are kept apart, everywhere on the page.
+// key, what is written on the tile, English hint, Nepali hint, sound, the ways to write it: [spelling, word], tip.
+// The 16 sounds and their spellings follow the Office québécois de la langue française ("Les voyelles phonétiques"); oi is a glide and a vowel; the long ê is from descriptions of Quebec French.
+// Example words were chosen for Quebec: "chat" ends in the deep â there, so it is not an example of a; "plume" has a relaxed u, so u has "tortue".
+const V = (k, b, en, ne, snd, ways, tip = '') => ({ k, b, en, ne, snd, ways: ways.map(([w, x]) => ({ w, ...x })), word: ways[0][1], tip });
+export const VOWEL_LETTERS = [
+  V('A', 'a', 'ah', 'आ', 'a', [['a', W('une patte', 'a', 'a paw', 'ün PAHT', 'युन् पात्')], ['à', W('à midi', 'à', 'at noon', 'ah mee-DEE', 'आ मिदि')], ['â', W('des pâtes', 'â', 'pasta', 'day PAHT', 'दे पाऽत्')]], 'à sounds the same as a. â is deeper and longer.'),
+  V('E', 'e', 'uh', 'अ', 'e', [['e', W('un genou', 'e', 'a knee', 'uhn zhuh-NOO', 'अँ झ़नु')], ['é', W('une école', 'é', 'a school', 'ü-nay-KOHL', 'युनेकोल्')], ['è', W('un zèbre', 'è', 'a zebra', 'uhn ZEHBR', 'अँ ज़ेब्र्')], ['ê', W('fête', 'ê', 'party, holiday', 'FEHT', 'फेऽत्')], ['ë', W('Noël', 'ë', 'Christmas', 'noh-EHL', 'नोएल्')]], 'The mark on top changes the sound. A plain e at the end of a longer word is usually silent.'),
+  V('I', 'i', 'ee', 'इ', 'i', [['i', W('un taxi', 'i', 'a taxi', 'uhn tahk-SEE', 'अँ ताक्सि')], ['î', W('une île', 'î', 'an island', 'ü-NEEL', 'युनिल्')], ['ï', W('du maïs', 'ï', 'corn', 'dü mah-EES', 'द्यु माइस्')]], 'Always इ, never “eye”. The marks do not change the sound.'),
+  V('O', 'o', 'oh', 'ओ', 'o', [['o', W('un piano', 'o', 'a piano', 'uhn pyah-NOH', 'अँ प्यानो')], ['ô', W('tantôt', 'ô', 'later, or earlier today', 'tahn-TOH', 'ताँतो')]], 'In many words a plain o is more open: see the second o below.'),
+  V('U', 'u', 'ü', 'यु', 'u', [['u', W('une tortue', 'u', 'a turtle', 'ün tohr-TÜ', 'युन् तोर्त्यु')], ['ù', W('où', 'où', 'where', 'OO', 'उ')]], 'Say “ee” with round lips. The mark ù is only in one word: où.'),
+  V('Y', 'y', 'ee', 'इ', 'i', [['y', W('un stylo', 'y', 'a pen', 'uhn stee-LOH', 'अँ स्तिलो')], ['y + vowel', W('les yeux', 'y', 'the eyes', 'lay ZYUH', 'ले ज़्य')]], 'Yes, y is a vowel in French. It sounds just like i. Before another vowel it sounds like the y in “yes”.'),
 ];
+export const VOWEL_SOUNDS = [
+  V('a', 'a', 'ah', 'आ', 'a', [['a', W('une patte', 'a', 'a paw', 'ün PAHT', 'युन् पात्')], ['à', W('à midi', 'à', 'at noon', 'ah mee-DEE', 'आ मिदि')]], 'Short, at the front of the mouth.'),
+  V('â', 'â', 'aah, deep', 'आऽ', '+â', [['â', W('des pâtes', 'â', 'pasta', 'day PAHT', 'दे पाऽत्')], ['a at the end', W('les bas', 'a', 'socks', 'lay BAH', 'ले बाऽ')]], 'Deep, from the back of the mouth, like “ah” at the doctor. In Quebec most words that end in a have it: chat, Canada.'),
+  V('é', 'é', 'ay', 'ए', '+é', [['é', W('une école', 'é', 'a school', 'ü-nay-KOHL', 'युनेकोल्')], ['er', W('parler', 'er', 'to speak', 'pahr-LAY', 'पार्\u200dले')], ['ez', W('assez', 'ez', 'enough', 'ah-SAY', 'आसे')], ['es', W('les yeux', 'es', 'the eyes', 'lay ZYUH', 'ले ज़्य')]], 'Mouth nearly closed, as in एक. parler and parlez sound the same.'),
+  V('è', 'è', 'eh', 'ए', '+è', [['è', W('un zèbre', 'è', 'a zebra', 'uhn ZEHBR', 'अँ ज़ेब्र्')], ['e', W('des lunettes', 'e', 'glasses', 'day lü-NEHT', 'दे ल्युनेत्')], ['ai', W('une maison', 'ai', 'a house', 'ün meh-ZOHN', 'युन् मेज़ोँ')], ['ei', W('la neige', 'ei', 'the snow', 'lah NEHZH', 'ला नेझ़्')], ['et', W('poulet', 'et', 'chicken', 'poo-LEH', 'पुले')]], 'Like the e in “bed”: ए with the mouth more open.'),
+  V('ê', 'ê', 'eh, long', 'एऽ', '+ê', [['ê', W('fête', 'ê', 'party, holiday', 'FEHT', 'फेऽत्')]], 'The same as è, but long. Quebec keeps this difference.'),
+  V('i', 'i', 'ee', 'इ', 'i', [['i', W('un taxi', 'i', 'a taxi', 'uhn tahk-SEE', 'अँ ताक्सि')], ['î', W('une île', 'î', 'an island', 'ü-NEEL', 'युनिल्')], ['y', W('un stylo', 'y', 'a pen', 'uhn stee-LOH', 'अँ स्तिलो')]], 'In Quebec it is short and relaxed in words like vite, like the i in “sit”.'),
+  V('o', 'o', 'oh', 'ओ', 'o', [['o', W('un piano', 'o', 'a piano', 'uhn pyah-NOH', 'अँ प्यानो')], ['ô', W('tantôt', 'ô', 'later, or earlier today', 'tahn-TOH', 'ताँतो')], ['au', W('jaune', 'au', 'yellow', 'ZHOHN', 'झ़ोन्')], ['eau', W('un gâteau', 'eau', 'a cake', 'uhn gah-TOH', 'अँ गातो')]], 'Lips round and nearly closed.'),
+  V('o2', 'o', 'o in “or”', 'ऑ', '+ò', [['o', W('une porte', 'o', 'a door', 'ün POHRT', 'युन् पोर्\u200dत्')]], 'The open o. The mouth opens more. It usually comes when you hear a consonant after it: porte, pomme.'),
+  V('ou', 'ou', 'oo', 'उ', '+ou', [['ou', W('une souris', 'ou', 'a mouse', 'ün soo-REE', 'युन् सुरि')], ['où', W('où', 'où', 'where', 'OO', 'उ')], ['oû', W('coûter', 'oû', 'to cost', 'koo-TAY', 'कुते')]], 'Two letters, one sound: उ. Not the same as u.'),
+  V('u', 'u', 'ü', 'यु', 'u', [['u', W('une tortue', 'u', 'a turtle', 'ün tohr-TÜ', 'युन् तोर्त्यु')]], 'Say “ee”, keep your tongue there, and make your lips round. यु is only close.'),
+  V('eu', 'eu', 'uh, closed', 'अ', '+eu', [['eu', W('un feu', 'eu', 'a fire', 'uhn FUH', 'अँ फ')], ['œu', W('des œufs', 'œu', 'eggs', 'day-ZUH', 'दे ज़')]], 'Say “ay” with your lips in a circle.'),
+  V('eu2', 'eu', 'u in “fur”', 'अ', '+œ', [['eu', W('une fleur', 'eu', 'a flower', 'ün FLUHR', 'युन् फ्लर्')], ['œu', W('une sœur', 'œu', 'a sister', 'ün SUHR', 'युन् सर्')]], 'The open eu. The mouth opens more. It usually comes when you hear a consonant after it: fleur, neuf.'),
+  V('e', 'e', 'uh', 'अ', 'e', [['e', W('un genou', 'e', 'a knee', 'uhn zhuh-NOO', 'अँ झ़नु')]], 'Like the u in “up”, with round lips. At the end of a longer word it is usually silent.'),
+];
+export const VOWEL_NOSE = [
+  V('an', 'an', 'ahn', 'आँ', '+an', [['an', W('un enfant', 'an', 'a child', 'uhn-nahn-FAHN', 'अँनाँफाँ')], ['en', W('les dents', 'en', 'the teeth', 'lay DAHN', 'ले दाँ')], ['am', W('la chambre', 'am', 'the bedroom', 'lah SHAHNBR', 'ला शाँब्र्')], ['em', W('décembre', 'em', 'December', 'day-SAHNBR', 'देसाँब्र्')]], 'Through the nose. Do not say the n.'),
+  V('on', 'on', 'ohn', 'ओँ', '+on', [['on', W('un bouton', 'on', 'a button', 'uhn boo-TOHN', 'अँ बुतोँ')], ['om', W('le nom', 'om', 'the name', 'luh NOHN', 'ल नोँ')]], 'Through the nose. Do not say the n.'),
+  V('in', 'in', 'a in bank', 'एँ', '+in', [['in', W('un lapin', 'in', 'a rabbit', 'uhn lah-PAN', 'अँ लापेँ')], ['ain', W('une main', 'ain', 'a hand', 'ün MAN', 'युन् मेँ')], ['im', W('un timbre', 'im', 'a stamp', 'uhn TANBR', 'अँ तेँब्र्')], ['ein', W('une peinture', 'ein', 'a painting', 'ün pan-TÜR', 'युन् पेँत्युर्')], ['ym', W('symptôme', 'ym', 'symptom', 'san-TOHM', 'सेँतोम्')], ['ien', W('un chien', 'en', 'a dog', 'uhn SHYAN', 'अँ श्येँ')]], 'The a of “bank”, through the nose. Do not say the n.'),
+  V('un', 'un', 'uhn', 'अँ', 'un', [['un', W('brun', 'un', 'brown', 'BRUHN', 'ब्रँ')]], 'Through the nose. The word un means “a” or “one”. um sounds the same: parfum. Quebec keeps un and in apart: brun is not brin.'),
+];
+export const VOWEL_MORE = [
+  V('oi', 'oi', 'wah', 'वा', '+oi', [['oi', W('une étoile', 'oi', 'a star', 'ü-nay-TWAHL', 'युनेत्वाल्')]], 'Two sounds that slide together: w and a.'),
+];
+export const VOWELS = [...VOWEL_LETTERS, ...VOWEL_SOUNDS, ...VOWEL_NOSE, ...VOWEL_MORE];
+const VOWEL_PARTS = [['The 6 vowel letters', 'This is what you write. Tap one to see its marks.', VOWEL_LETTERS, 'six'], ['The 16 vowel sounds', 'This is what you say. One sound can be written in many ways. First 12 with the mouth:', VOWEL_SOUNDS.filter(x => x.k !== 'ê'), 'three'],
+  ['', 'And 4 through the nose:', VOWEL_NOSE, 'four'], ['Good to know in Quebec', 'The long ê, and oi, which is two sounds in one.', [...VOWEL_SOUNDS.filter(x => x.k === 'ê'), ...VOWEL_MORE], 'three']];
 const R = (fr, en, say, ne, tip = '') => ({ fr, en, say, ne, tip });
 export const TABLES = [
   { id: 'a', name: 'A and the', intro: 'Every French noun is masculine or feminine. The small word in front shows which.', rows: [
@@ -76,11 +97,11 @@ export const TABLES = [
     R('je', 'I', 'ZHUH', 'झ़'), R('tu', 'you, to a friend', 'TÜ', 'त्यु'), R('il', 'he, it', 'EEL', 'इल्'), R('elle', 'she, it', 'EHL', 'एल्'), R('on', 'we, people', 'OHN', 'ओँ', 'Very common in everyday speech for “we”.'),
     R('nous', 'we', 'NOO', 'नु', 'The s is silent.'), R('vous', 'you, polite or several people', 'VOO', 'भु', 'The s is silent.'), R('ils', 'they', 'EEL', 'इल्', 'Sounds just like il.'), R('elles', 'they, only women', 'EHL', 'एल्', 'Sounds just like elle.')] },
   { id: 'be', name: 'To be: être', rows: [
-    R('je suis', 'I am', 'zhuh SWEE', 'झ़ स्वि'), R('tu es', 'you are', 'tü EH', 'त्यु ए'), R('il est', 'he is', 'ee-LEH', 'इले'), R('elle est', 'she is', 'eh-LEH', 'एले'),
-    R('nous sommes', 'we are', 'noo SUM', 'नु सोम्'), R('vous êtes', 'you are', 'voo-ZEHT', 'भुज़ेत्', 'The s of vous wakes up and sounds like z.'), R('ils sont', 'they are', 'eel SOHN', 'इल् सोँ')] },
+    R('je suis', 'I am', 'zhuh SWEE', 'झ़ स्वि'), R('tu es', 'you are', 'tü EH', 'त्यु ए'), R('il est', 'he is', 'ee-LEH', 'इले'), R('elle est', 'she is', 'eh-LEH', 'एले'), R('on est', 'we are, people are', 'ohn-NEH', 'ओँने', 'Very common in everyday speech for “we are”.'),
+    R('nous sommes', 'we are', 'noo SUM', 'नु सोम्'), R('vous êtes', 'you are', 'voo-ZEHT', 'भुज़ेत्', 'The s of vous wakes up and sounds like z.'), R('ils sont', 'they are', 'eel SOHN', 'इल् सोँ', 'Only women: elles sont.')] },
   { id: 'have', name: 'To have: avoir', rows: [
-    R("j'ai", 'I have', 'ZHAY', 'झ़े'), R('tu as', 'you have', 'tü AH', 'त्यु आ'), R('il a', 'he has', 'ee-LAH', 'इला'), R('elle a', 'she has', 'eh-LAH', 'एला'),
-    R('nous avons', 'we have', 'noo-zah-VOHN', 'नुज़ाभोँ'), R('vous avez', 'you have', 'voo-zah-VAY', 'भुज़ाभे'), R('ils ont', 'they have', 'eel-ZOHN', 'इल्ज़ोँ', 'With a z sound: they have. With an s sound, ils sont: they are.')] },
+    R("j'ai", 'I have', 'ZHAY', 'झ़े'), R('tu as', 'you have', 'tü AH', 'त्यु आ'), R('il a', 'he has', 'ee-LAH', 'इला'), R('elle a', 'she has', 'eh-LAH', 'एला'), R('on a', 'we have, people have', 'ohn-NAH', 'ओँना'),
+    R('nous avons', 'we have', 'noo-zah-VOHN', 'नुज़ाभोँ'), R('vous avez', 'you have', 'voo-zah-VAY', 'भुज़ाभे'), R('ils ont', 'they have', 'eel-ZOHN', 'इल्ज़ोँ', 'With a z sound: they have. With an s sound, ils sont: they are. Only women: elles ont.')] },
 ];
 
 // ---------- Sound ----------
@@ -112,6 +133,7 @@ let told = 0;
 export async function sound(t, slow = 1, held = false) {
   const long = held && longOf(t), u = long || urlOf(t); if (long) slow = 1; if (!u) return speak(t, { rate: .8 * slow });
   heard(() => { halt(); sound(t, slow, held); }); const r = await playFile(u, slow);
+  if (r === null && !u.startsWith('data/')) return speak(t, { rate: .8 * slow });   // a recording on Wikimedia that does not load: our own voice
   if (r === null && Date.now() - told > 8000) { told = Date.now(); toast('This sound needs the internet the first time.'); }
   return r;
 }
@@ -124,7 +146,7 @@ const mode = () => state.settings.pron || 'both';
 const hints = x => `${mode() !== 'ne' ? `<span class="en">${nosed(x.en, x.ne)}</span>` : ''}${mode() !== 'en' ? `<span class="ne" lang="ne">${esc(x.ne)}</span>` : ''}`;
 const say = x => `<span class="pron">${mode() !== 'ne' ? `<span>${nosed(x.say, x.ne)}</span>` : ''}${mode() !== 'en' ? `<span lang="ne">${esc(x.ne)}</span>` : ''}</span>`;
 function marked(w) {   // colours the part that has the sound; the article in front stays plain
-  const at = w.fr.lastIndexOf(' ') + 1; const i = w.fr.indexOf(w.part, at); if (i < 0) return esc(w.fr);
+  const at = w.fr.lastIndexOf(' ') + 1; let i = w.fr.indexOf(w.part, at); if (i < 0) i = w.fr.indexOf(w.part); if (i < 0) return esc(w.fr);
   return `${esc(w.fr.slice(0, i))}<mark>${esc(w.part)}</mark>${esc(w.fr.slice(i + w.part.length))}`;
 }
 const wordBtn = (w, n) => `<button class="cword" data-word="${n}">${(t => (t ? `<span class="thumb">${t}<i>${icon('sound')}</i></span>` : icon('sound')))(wordThumb({ fr: w.fr, en: w.en }))}<span><b lang="fr">${marked(w)}</b> <span class="cmean">${esc(w.en)}</span>${say(w)}</span></button>`;
@@ -132,10 +154,10 @@ const PREF = 'tcf-french-charts'; const pref = (() => { try { return JSON.parse(
 const setPref = (k, v) => { pref[k] = v; try { localStorage.setItem(PREF, JSON.stringify(pref)); } catch { } };
 
 // ---------- The list of charts ----------
-const CHARTS = [['alphabet', 'letters', 'The alphabet', '26 letters, each with a word', 'grammar'], ['vowels', 'sound', 'The vowels', 'a, é, ou, on and the others', 'listening'], ['grammar', 'rule', 'Small grammar tables', 'a and the, I and you, to be, to have', 'speaking']];
+const CHARTS = [['alphabet', 'letters', 'The alphabet', '26 letters, each with a word', 'grammar'], ['vowels', 'sound', 'The vowels', '6 letters you write, 16 sounds you say', 'listening'], ['grammar', 'rule', 'Small grammar tables', 'a and the, I and you, to be, to have', 'speaking']];
 export function screenCharts(id) {
   if (id === 'alphabet') return letterChart({ title: 'The alphabet', items: LETTERS, game: true, families: true });
-  if (id === 'vowels') return letterChart({ title: 'The vowels', items: VOWELS, vowels: true, cls: 'four' });
+  if (id === 'vowels') return letterChart({ title: 'The vowels', items: VOWELS, vowels: true });
   if (id === 'grammar') return screenTables();
   render('Charts', `<section class="lead"><h2>See it, tap it, say it</h2><p>Tap anything to hear it. Or press Play and repeat after each one.</p></section>
     <ul class="rows list">${CHARTS.map(([a, i, n, s, k]) => `<li data-k="${k}"><a class="zrow" href="#/charts/${a}"><span class="thumb">${pageThumb(`#/charts/${a}`)}</span><span class="grow">${n}<span class="small muted sub">${s}</span></span></a></li>`).join('')}<li data-k="writing"><a class="zrow" href="#/tricky"><span class="thumb">${pageThumb('#/tricky')}</span><span class="grow">Tricky letters<span class="small muted sub">G and J, H, R, U, Q. Two minutes a day</span></span></a></li></ul>`, { back: '#/practice', tab: 'practice' });
@@ -145,17 +167,20 @@ export function screenCharts(id) {
 function letterChart({ title, items, game = false, families = false, vowels = false, cls = '' }) {
   const step = game && levelNow() === 0;      // a step of the course: say what to do
   const opt = { back: step ? '#/today' : '#/charts', tab: 'practice' }; const byKey = Object.fromEntries(items.map(x => [x.k, x]));
-  let cur = items[0], playing = false, find = null;
+  let cur = items[0], pick = 0, playing = false, find = null; const way = () => cur.ways[pick] || cur.ways[0];
   const order = () => (families && pref.order === 'sound' ? FAMILIES.flatMap(f => [...f[1]]).map(k => byKey[k]) : items);
-  const tile = x => `<button class="ctile" data-l="${esc(x.k)}" aria-label="${esc(x.k)}, ${esc(x.en)}"><b lang="fr">${esc(x.k)}</b>${hints(x)}</button>`;
+  const said = x => `<span class="csaid">${hints(x)}</span>`;
+  const vtile = x => `<button class="ctile vt" data-l="${esc(x.k)}" aria-label="Written ${esc(x.b)}, said ${esc(x.en)}"><b lang="fr">${esc(x.b)}</b>${/[A-Z]/.test(x.k) ? '' : `<small lang="fr">${[...x.ways.filter(w => w.w !== x.b && w.w.length < 4).map(w => esc(w.w)), ...(/2$/.test(x.k) ? [`in ${esc(x.word.fr.split(' ').pop())}`] : [])].join(' ') || '&nbsp;'}</small>`}${said(x)}</button>`;
+  const tile = x => vowels ? vtile(x) : `<button class="ctile" data-l="${esc(x.k)}" aria-label="${esc(x.k)}, ${esc(x.en)}"><b lang="fr">${esc(x.k)}</b>${hints(x)}</button>`;
   const grid = list => `<div class="cgrid ${cls}">${list.map(tile).join('')}</div>`;
   const draw = () => {
     render(title, `<section class="cstage" id="stage"></section>
       <div class="cbar"><button class="primary" id="play"></button>${game ? `<button id="find">${icon('ear')} Find it</button>` : ''}</div>${speedHtml()}
       <div class="cset">${families ? `<div class="teacher" role="group" aria-label="Order">${[['az', 'A to Z'], ['sound', 'By sound']].map(([k, n]) => `<button data-order="${k}" aria-pressed="${(pref.order || 'az') === k}">${n}</button>`).join('')}</div>` : ''}
       <label class="ccheck"><input type="checkbox" id="withword" ${pref.word ? 'checked' : ''}> Say the word too</label></div>
+      ${vowels ? `<div class="ckey"><p><b lang="fr">eau</b> <span>Black: how you <b>write</b> it.</span></p><p><span class="csaid">${hints({ en: 'oh', ne: 'ओ' })}</span> <span>Red: how you <b>say</b> it. Never write this one.</span></p></div>` : ''}
       ${step ? '<p class="cstep">Tap a letter to hear it. Then tap <b>Find it</b>: you hear 8 letters and tap the right ones. You can also go on without the game.</p>' : ''}<div id="grid"></div>
-      ${step ? '<button class="primary wide startbtn" data-course="on">Next step</button>' : ''}<p class="small muted cnote">${vowels ? 'Tap a vowel for the sound alone. Tap the word to hear the sound inside it. Under the big letter you see who says the sound. The computer voices say it long. The real people are short, because most of those sounds were cut out of longer words. The words are real people, not confirmed as Canadian.' : 'Letters and words are said by real people: a woman and a man for the letters, the woman for the words. They are French speakers, not confirmed as Canadian. The letter names are the same in Canada.'}</p>`, opt);
+      ${step ? '<button class="primary wide startbtn" data-course="on">Next step</button>' : ''}<p class="small muted cnote">${vowels ? 'Tap a vowel for the sound alone. Tap a spelling to hear it in a word. The screen shows who is speaking: a real person or a computer voice. The 16 sounds and their spellings follow the Office québécois de la langue française. No French teacher has checked this page yet.' : 'Letters and words are said by real people: a woman and a man for the letters, the woman for the words. They are French speakers, not confirmed as Canadian. The letter names are the same in Canada.'}</p>`, opt);
     drawGrid(); stage(); buttons();
     $('#play').onclick = () => (playing ? halt() : playAll());
     if ($('#find')) $('#find').onclick = () => (find ? endFind() : startFind());
@@ -164,7 +189,8 @@ function letterChart({ title, items, game = false, families = false, vowels = fa
   };
   const drawGrid = () => {
     const g = $('#grid'); g.classList.toggle('quiz', !!find); const set = document.querySelector('.cset'); if (set) set.hidden = !!find;
-    g.innerHTML = families && pref.order === 'sound' && !find ? FAMILIES.map(([n, k]) => `<h3 class="cfam">${n}</h3>${grid([...k].map(c => byKey[c]))}`).join('') : grid(items);
+    if (vowels) g.innerHTML = VOWEL_PARTS.map(([n, d, list, c]) => `${n ? `<h3 class="cfam">${n}</h3>` : ''}<p class="muted cpart">${d}</p><div class="cgrid ${c}">${list.map(tile).join('')}</div>`).join('');
+    else g.innerHTML = families && pref.order === 'sound' && !find ? FAMILIES.map(([n, k]) => `<h3 class="cfam">${n}</h3>${grid([...k].map(c => byKey[c]))}`).join('') : grid(items);
     g.querySelectorAll('[data-l]').forEach(b => {
       const x = byKey[b.dataset.l]; b.onclick = () => (find ? guess(x, b) : one(x));
       let t; b.onpointerenter = e => { if (e.pointerType === 'mouse' && !playing && !find) t = setTimeout(() => one(x, true), 140); }; b.onpointerleave = () => clearTimeout(t); b.onpointerdown = () => clearTimeout(t);
@@ -172,13 +198,15 @@ function letterChart({ title, items, game = false, families = false, vowels = fa
   };
   const buttons = () => { const b = $('#play'); if (!b) return; b.hidden = !!find; b.innerHTML = playing ? `${icon('stop')} Stop` : `${icon('play')} Play all`; if ($('#find')) { $('#find').hidden = playing; $('#find').innerHTML = find ? `${icon('cross')} Stop the game` : `${icon('ear')} Find it`; } };
   const whoSays = () => { const e = document.querySelector('.cwho'); if (e) e.textContent = longOf(cur.snd) ? 'Computer voice' : 'Real person'; };
+  const wordBy = w => `<small class="cwho">${isHuman(w.fr) ? 'Real person' : 'Computer voice'}</small>`;
   // The big letter on top. .turn is the time to repeat.
   const stage = (note = '') => {
     const s = $('#stage'); if (!s) return;
-    s.innerHTML = `<button class="cbig" id="hear" aria-label="Listen to ${esc(cur.k)}"><b lang="fr">${esc(cur.k)}${cur.k === cur.k.toUpperCase() ? `<i>${esc(cur.k.toLowerCase())}</i>` : ''}</b><span class="chint">${hints(cur)}</span>${vowels ? '<small class="cwho"></small>' : ''}</button>
-      <div class="cside">${note || `${cur.word ? `<p class="cin">${vowels ? 'Hear it in a word' : 'In a word'}</p>` : ''}${cur.word ? wordBtn(cur.word, 1) : ''}${cur.word2 ? wordBtn(cur.word2, 2) : ''}${cur.tip ? `<p class="ctip">${esc(cur.tip)}</p>` : ''}`}</div><div class="turn" id="turn"><i></i><span>Your turn</span></div>`;
+    s.innerHTML = `<button class="cbig" id="hear" aria-label="Listen to ${esc(cur.b || cur.k)}"><b lang="fr">${esc(cur.b || cur.k)}${!vowels && cur.k === cur.k.toUpperCase() ? `<i>${esc(cur.k.toLowerCase())}</i>` : ''}</b><span class="chint${vowels ? ' csaid' : ''}">${hints(cur)}</span>${vowels ? '<small class="cwho"></small>' : ''}</button>
+      <div class="cside">${note || `${vowels ? `<div class="cways" role="group" aria-label="Ways to write it"><span>You write</span>${cur.ways.map((w, i) => `<button data-way="${i}" aria-pressed="${w === way()}" lang="fr">${esc(w.w)}</button>`).join('')}</div>` : cur.word ? '<p class="cin">In a word</p>' : ''}${vowels ? wordBtn(way(), 1) + wordBy(way()) : cur.word ? wordBtn(cur.word, 1) : ''}${cur.word2 ? wordBtn(cur.word2, 2) : ''}${cur.tip ? `<p class="ctip">${esc(cur.tip)}</p>` : ''}`}</div><div class="turn" id="turn"><i></i><span>Your turn</span></div>`;
+    s.querySelectorAll('[data-way]').forEach(b => b.onclick = () => { pick = +b.dataset.way; halt(); stage(); $('[data-word="1"]')?.click(); });
     whoSays(); $('#hear').onclick = () => { if (find) return; one(cur); };
-    s.querySelectorAll('[data-word]').forEach(b => b.onclick = async () => { halt(); const me = token; b.classList.add('on'); await sound(b.dataset.word === '2' ? cur.word2.fr : cur.word.fr); if (me === token || b.isConnected) b.classList.remove('on'); });
+    s.querySelectorAll('[data-word]').forEach(b => b.onclick = async () => { halt(); const me = token; b.classList.add('on'); await sound(b.dataset.word === '2' ? cur.word2.fr : (vowels ? way() : cur.word).fr); if (me === token || b.isConnected) b.classList.remove('on'); });
   };
   const light = (x, on) => { $('#grid')?.querySelectorAll('.on').forEach(b => { b.classList.remove('on'); if (!on || b.dataset.l !== x.k) flip(b, false); }); const b = on && [...document.querySelectorAll('[data-l]')].find(e => e.dataset.l === x.k); if (b) { b.classList.add('on'); flip(b, true); } return b; };
   const lightWord = on => $('#stage')?.querySelector('[data-word="1"]')?.classList.toggle('on', on);
@@ -190,7 +218,7 @@ function letterChart({ title, items, game = false, families = false, vowels = fa
   };
   const one = async (x, hover = false) => {
     if (hover && cur === x && document.querySelector('.ctile.on')?.dataset.l === x.k) return;
-    halt(); const me = token; cur = x; stage(); light(x, true);
+    halt(); const me = token; if (cur !== x) pick = 0; cur = x; stage(); light(x, true);
     const r = await sayItem(x, false, me); if (me !== token) return;
     light(x, false); if (r === 'blocked' && hover) toast('Click once anywhere, then the mouse plays the sounds.');
   };
@@ -198,7 +226,7 @@ function letterChart({ title, items, game = false, families = false, vowels = fa
     halt(); const me = token; playing = true; buttons(); $('#grid').classList.add('playing');
     const list = order(); const from = Math.max(0, list.indexOf(cur)); let left = list.slice(from === list.length - 1 ? 0 : from);
     for (const x of left) {
-      cur = x; stage(); const b = light(x, true); b?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      cur = x; pick = 0; stage(); const b = light(x, true); b?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       const t0 = performance.now(); const r = await sayItem(x, pref.word, me); if (r !== true) break;
       const ms = Math.max(1300, Math.min(3200, (performance.now() - t0) * 1.15 + 500)); turn(ms); await wait(ms); if (me !== token) break;
       b?.classList.add('done');
@@ -233,7 +261,7 @@ function letterChart({ title, items, game = false, families = false, vowels = fa
     }
   };
   const endFind = () => { halt(); find = null; drawGrid(); buttons(); stage(); };
-  onLeave(() => { find = null; halt(); }); draw(); keepClips(items.flatMap(x => [x.snd, x.word?.fr, x.word2?.fr].filter(Boolean)));
+  onLeave(() => { find = null; halt(); }); draw(); keepClips(items.flatMap(x => [x.snd, x.word?.fr, x.word2?.fr, ...(x.ways || []).map(w => w.fr)].filter(Boolean)));
 }
 
 // ---------- Grammar tables ----------
