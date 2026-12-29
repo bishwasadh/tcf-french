@@ -2,6 +2,11 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.163.0 (2026-12-29): our own voices for the new grammar lessons
+- **The French sentences of `g97` to `g119` are said by our own woman and man**: 327 clips in the word list, 332 new files, their lip movements too. Checked by two computer programs, no person has listened.
+- The 23 lessons are in "Listen without looking" now and go on with the phone locked (computer test).
+- "Qui est-ce ?" in `g101` never came out clearly, "Qui cuisine chez vous ?" stands there now. Without a clip in both voices: "parler à", "penser à" (one voice), and the two new pieces of `g114`.
+
 ## v5.162.0 (2026-12-29): the new grammar lessons, read by a second pair of eyes
 - **Claude Duet read `g97` to `g119` and found 23 points, Project checked and repaired them.** Eight questions had a second possible answer ("Nous vous écrivons", "le train partit"); they have a hint or other choices now.
 - **Rules that were too strong are softer now:** liaison, -ir verbs with *vous*, countries without "the" (Haïti, Cuba, Israël), feminine provinces (Alberta, Saskatchewan), *être* or *avoir* with *monter l'escalier*, *ils se sont parlé* without s, *quelles adresses* with a z, *aimer* with a thing in general.

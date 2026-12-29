@@ -421,7 +421,7 @@ t: Est-ce que tu manges ? | Are you eating?
 t: Qu'est-ce que tu manges ? | What are you eating?
 x: Qu'est-ce que vous cherchez ? | What are you looking for?
 x: Qu'est-ce que c'est ? | What is it?
-x: Qui est-ce ? | Who is it?
+x: Qui cuisine chez vous ? | Who cooks at your place?
 x: Qui parle anglais ici ? | Who speaks English here?
 x: Qu'est-ce qu'il y a dans le sac ? | What is in the bag?
 qc: Qu'est-ce que c'est ? | C'est quoi, ça ? | What is it?

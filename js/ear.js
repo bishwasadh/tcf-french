@@ -46,7 +46,7 @@ const talks = () => middleLessons().flatMap(l => [whole(l.talk, l.title, l.talk.
 const long = () => recordings().map(x => whole(x, `${x.title_en} (${x.lvl})`, x.id)).sort((a, b) => a.title.slice(-3).localeCompare(b.title.slice(-3)));
 // The example sentences of the grammar lessons: the rule is heard five times, then the learner says the sentences.
 // A new lesson comes into this list when its sentences have our own voices: a voice of the phone stops when the phone is locked.
-const own = l => { const V = Object.values(C.v2.voices || {}).filter(v => v?.files); return !V.length || l.examples.every(x => V.some(v => v.files[x[0]])); };
+const own = l => { const V = Object.values(C.v2.voices || {}).filter(v => v?.files); return !V.length || l.examples.every(([t]) => V.some(v => v.files[t] || v.files[t[0].toLowerCase() + t.slice(1)])); };
 const grammar = () => (C.v2.grammar?.lessons || []).filter(own).map(l => ({ id: l.id, from: l.id, title: `${l.title_en} (${l.lvl})`, items: l.examples.map(x => ({ fr: x[0], en: x[1] })) }));
 let G = null;
 const groups = () => (G ||= [
