@@ -2,6 +2,13 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.163.0 (2026-12-29): how others did it
+- **New page `#/learners`:** ten people who started with little or no French and wrote about it. First what many of them say (six lines, each opens the part of the app that trains it), then one page for each person: where they began, how long, the result, four tips with a button, and the link to their story. Seven passed an exam, those with the TCF or TEF Canada first; three have no exam, and the page says so.
+- In the Library under "Lessons and stories", on "From zero to the exam" and in the search. Nothing locked, nothing removed.
+- **Claude Duet found the stories, Project opened each page again** (read through a page reader). Corrected or marked: Wesley Runnels needed 13 months, not 12; one date in medo93's post does not fit; Naomi's page gives no points; B. A. knew some French before. Left out: people who began at a middle level, pages that sell courses, and a page that does not say where the writer began.
+- Our own words, no text copied. The results are what the people say themselves; nobody has checked them, and the page says that too.
+- Code: `js/learners.js`. Test: `tools/tests/fast/learners.mjs`. Not tried on a real iPhone.
+
 ## v5.162.0 (2026-12-29): the new grammar lessons, read by a second pair of eyes
 - **Claude Duet read `g97` to `g119` and found 23 points, Project checked and repaired them.** Eight questions had a second possible answer ("Nous vous écrivons", "le train partit"); they have a hint or other choices now.
 - **Rules that were too strong are softer now:** liaison, -ir verbs with *vous*, countries without "the" (Haïti, Cuba, Israël), feminine provinces (Alberta, Saskatchewan), *être* or *avoir* with *monter l'escalier*, *ils se sont parlé* without s, *quelles adresses* with a z, *aimer* with a thing in general.
