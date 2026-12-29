@@ -2,6 +2,14 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.161.0 (2026-12-29): all reference tables in one place, and wrong sound lines corrected
+- **The owner: "everything should be correct ... everything should have like organized way" (alphabet, vowels, verbs, all of it).** The Charts page is now the one place to look things up, in the order to learn: alphabet, vowels, accents and letter teams, tricky letters; numbers, days and time; articles, pronouns, my/your/this, question words, small words; describing words, verbs, and the 65 verbs. It replaces the page "Small grammar tables" (`#/charts/grammar` opens the list).
+- **43 tables on 10 pages, all laid out alike** (`js/tables.js`): French in black, how to say it in red like on the vowel page, English, a short tip, a Play button that leaves time to repeat, and links to the lessons. Source: `tools/tables-src.txt`, then `python3 tools/build_tables.py` (`data/v2/tables.json`). New test: `tools/tests/fast/tables.mjs`.
+- **Checked:** 2,340 verb forms against verbecc (no mistake), 252 genders against Wiktionary (no conflict), the sound line of 15,700 texts against a speech engine, doubtful points against the Office québécois de la langue française (seasons, vingt, 1er/1re/2e, obligatory links).
+- **Corrected sound lines, in the whole app:** tu as ("ahs", now "ah"), comment allez-vous ("koh-MAHNt"), vingt et un ("vant ay uhn"), tout est, tout à coup, petit à petit, quant à, eux autres, trente-deux ans (the linking sound was missing), je me sens (no s at the end), nous partions, écœurant, rapporterai, remplirai, and a word before " ?" that was linked to the next sentence.
+- 87 of the 310 lines have no own clip: the voice of the device says them (list in `WORKING.md`).
+- Written and checked by Claude. No French teacher and no speaker from Quebec has read it. Not tried on a real iPhone.
+
 ## v5.160.0 (2026-12-29): the vowel page, complete, with written and said kept apart
 - **The owner asked if the vowels are complete and right for Canadian French. They were not.** `y` was missing, and the deep â (pâtes), the open o (porte), the open eu (sœur) and the long ê (fête).
 - **Now:** the 6 vowel letters you write (a e i o u y, each with its marks), then the 16 vowel sounds you say, then the long ê and oi. Black is what you write, red is what you say, everywhere on the page. Under "You write" stand the ways to spell a sound (é, er, ez, es); a tap says a word with it.
