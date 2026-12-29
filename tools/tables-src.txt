@@ -149,7 +149,7 @@ quinze heures | 3 p.m. | After noon many signs count on: 13, 14, 15.
 ## the | A and the | Every noun is masculine or feminine. The small word in front shows which.
 un arbre | a tree | un = a, masculine
 une table | a table | une = a, feminine
-des livres | books | des = more than one
+des bottes | boots | des = more than one
 le soleil | the sun | le = the, masculine
 la tête | the head | la = the, feminine
 l'eau | the water | l' = le or la before a vowel sound

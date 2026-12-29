@@ -2,6 +2,13 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.165.0 (2026-12-29): one word, one "how to say it", and a second reading of the tables
+- **Duet read the 43 tables, the chart lists and lessons z41 to z45** and found no wrong spelling, verb form or gender. Its points were checked (OQLF: classes of verbs, de in a negative sentence, countries) and most are in.
+- **One word shows one sound line everywhere** (`soundLine` in `js/say.js`): the app's own line from `phon.json` wins over the older lines written by hand, which disagreed in about 375 places (maison "may-ZOHN" and "meh-ZOHN", quatre "KAT-ruh" and "KAHTR"). This also repairs le soleil (the final y was missing) and décembre, la chambre (an m that nobody says). "le client / la cliente" now shows both, "(m.)" is no longer read. Test: `links.mjs`.
+- **Tables:** which -ir and -re verbs don't follow finir and attendre, "ce n'est pas du pain", en Iran, aidez-moi, ch as k, ils and elles before a vowel. New lines: huit heures dix, neuf heures moins quart, je ne vois personne, de petites maisons. rien is "RYAN", médecin "mayd-SAN", louer "loo-AY".
+- Not taken over: la neige stays an example of a long vowel in `z44` (it is long before "zh").
+- 91 of the 314 table lines have no own clip (list in `WORKING.md`). No French teacher has read this.
+
 ## v5.164.0 (2026-12-29): an English word on every vowel
 - **The owner asked for an English example on every vowel**, like "u in fur"; only some had one. All 24 boxes have one now (`LIKE` in `js/charts.js`). For u and the closed eu the page says that English has no such sound and gives the nearest help. They are help, not the exact sound.
 - **"How to read a box"** explains the four lines of a box; the second line says "also". The page says why there are 16 sounds and only 6 letters, and what the two o's and the two eu's are.
