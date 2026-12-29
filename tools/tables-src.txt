@@ -121,9 +121,9 @@ octobre | October
 novembre | November
 décembre | December
 ## seasons | The seasons
-le printemps | spring | In spring: au printemps.
+le printemps | spring | In spring: au printemps. Only spring has au.
 l'été | summer | In summer: en été.
-l'automne | fall | In fall: en automne.
+l'automne | fall | In fall: en automne or à l'automne.
 l'hiver | winter | In winter: en hiver.
 ## when | Today and around it
 aujourd'hui | today

@@ -12,7 +12,7 @@ import { sound, halt, wait } from './charts.js';
 export const tables = () => C.v2.tables?.pages || [];
 // [heading, [address, name, what is inside]]: null = name and line come from the table itself
 const ORDER = [
-  ['Letters and sounds', [['alphabet', 'The alphabet', '26 letters, each with a word'], ['vowels', 'The vowels', 'How each one is written, how it sounds'], ['spelling'], ['#/tricky', 'Tricky letters', 'G and J, H, R, U, Q. Two minutes a day']]],
+  ['Letters and sounds', [['alphabet', 'The alphabet', '26 letters, each with a word'], ['vowels', 'The vowels', '6 letters you write, 16 sounds you say'], ['spelling'], ['#/tricky', 'Tricky letters', 'G and J, H, R, U, Q. Two minutes a day']]],
   ['Numbers and time', [['numbers'], ['days']]],
   ['Small words', [['articles'], ['pronouns'], ['mine'], ['questions'], ['small']]],
   ['Describing words and verbs', [['describing'], ['verbs'], ['#/verbs', 'All verbs', '65 verbs, seven times each']]],

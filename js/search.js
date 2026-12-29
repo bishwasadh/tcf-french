@@ -30,7 +30,7 @@ const PAGES = [
   ['Long texts', 'reading long article essay opinion exam b1 b2 c1 c2 proof traps comprehension ecrite lire texte padhnu पढ्नु', '#/long', '📝', 'reading'],
   ['Charts', 'tap hear table picture alphabet vowels grammar तालिका चार्ट', '#/charts', '🔤', 'grammar'],
   ['Alphabet chart', 'letters abc a to z names spell pronunciation real person varnamala वर्णमाला अक्षर उच्चारण', '#/charts/alphabet', '🔤', 'grammar'],
-  ['Vowel chart', 'vowels sounds a é è e i o u ou eau oi an on in un nose swar स्वर उच्चारण', '#/charts/vowels', '🔊', 'listening'],
+  ['Vowel chart', 'vowels sounds a à â é è ê e i o u y ou au eau ai eu œu oi an en on in ain un nose write say spelling quebec swar स्वर उच्चारण', '#/charts/vowels', '🔊', 'listening'],
   ['Accents and letter teams', 'accent aigu grave circonflexe trema cedille ch gn qu ph silent letters spelling hijje हिज्जे', '#/charts/spelling', '✏️', 'grammar'],
   ['Number tables', 'numbers count 0 to 100 70 80 90 first second third ordinal sankhya संख्या अंक', '#/charts/numbers', '🔢', 'grammar'],
   ['Days, months and time', 'days week months seasons clock today yesterday tomorrow बार महिना समय', '#/charts/days', '📅', 'grammar'],
