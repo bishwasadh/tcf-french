@@ -3,6 +3,8 @@
 // note = something the reader has to know about this result. No tip is a rule of the exam, and no result is a promise.
 import { esc, render } from './ui.js';
 import { thumb } from './art.js';
+import { stage } from './path.js';
+import { nextStop } from './road.js';
 
 const TEF = 'The TEF Canada is another French exam that Canada accepts. It has the same four parts.', DELF = 'The DELF is another French exam, not the TCF Canada. B2 is an upper middle level.';
 // id, name, picture, from, to, time, the exam in words, tips [what, how, address, name of the page], link, where it was written, note
@@ -21,7 +23,7 @@ export const LEARNERS = [
       ['A weak part can be repaired', 'Reading was the lowest, and it reached 9.', '#/mistakes', 'Mistakes to fix']] },
   { id: 'naomi', name: 'Naomi', pic: ['news', 'sand'], from: 'One French class at university', to: 'TCF: C2, the highest level', time: 'About 1 year', more: 'Beside a full-time job, with evening classes and two stays of two weeks in Québec City, in a family that spoke only French.', url: 'https://medium.com/@hellonaomichen/i-learned-french-in-a-year-here-are-8-things-that-actually-worked-990b29d4552e', at: 'Medium, 2025',
     note: 'This is very fast and very rare. Please don’t measure yourself against it. The page gives no points.', tips: [
-      ['10 to 30 minutes every day', 'Tie it to something you do anyway, like breakfast.', '#/today', 'Your next lesson'],
+      ['10 to 30 minutes every day', 'Tie it to something you do anyway, like breakfast.', 'next', ''],
       ['Hear the same thing 2 or 3 times', 'With the words in front of you.', '#/recordings', 'Long recordings'],
       ['Five minutes of words, several times a day', 'After waking up, while cooking, before bed.', '#/words', 'Word cards'],
       ['Last month: one practice test a day', 'Listening one day, reading the next.', '#/quicktest', 'Short timed test']] },
@@ -61,34 +63,44 @@ export const LEARNERS = [
       ['Children’s books first', 'Then a little harder ones.', '#/reads', 'Reading, step by step'],
       ['Keep your lessons after the middle level', 'Until B2 at least.', '#/middle', 'Everyday lessons']] },
 ];
-// What several of them say. Each line leads to the part of the app that trains it.
+// What several of them say. A tap opens the tip itself: what these people did, then a button that says where it goes (owner, 2026-12-29: a line that jumped to the home screen looked like an empty page).
+// who = [person, what they did], now = what to do in the app, to and go = address and words of the button
 const SAME = [
-  ['#/today', ['road', 'leaf'], 'A little every day', 'Naomi: 10 to 30 minutes, but every day'],
-  ['#/ear', ['head', 'sun'], 'Listen every day, until the exam', 'medo93 did. runal17 stopped, and was sorry'],
-  ['#/repeat', ['mic', 'pink'], 'Speak early, also alone', 'runal17 and Wesley began in the first months'],
-  ['#/words', ['cards', 'teal'], 'Let words come back', 'runal17, Wesley and Naomi all used short reviews'],
-  ['#/writing', ['pen', 'blue'], 'Write, correct, look again', 'B. A. wrote about 50 texts'],
-  ['#/mock', ['exam', 'sand'], 'In the last month, practise like the exam', 'Not at the start. First learn the French'],
+  { id: 'daily', pic: ['road', 'leaf'], name: 'A little every day', sub: 'Naomi: 10 to 30 minutes, but every day', who: [['naomi', 'Studied 10 to 30 minutes a day beside a full-time job, tied to things that happen every day anyway.'], ['medo93', 'Listened to French radio every day.'], ['ba', 'Practised every day, until it was a habit.']], now: 'One lesson takes about 8 minutes. Do one today, and one tomorrow at the same time of day.', to: 'next' },
+  { id: 'listen', pic: ['head', 'sun'], name: 'Listen every day, until the exam', sub: 'medo93 did. runal17 stopped, and was sorry', who: [['medo93', 'Heard French radio daily. Listening went from level 7 to level 9.'], ['canadadreamer', 'Listening was too low at the first try. After mostly listening, it was level 7.'], ['runal17', 'Stopped listening in the last month, and listening became the weakest part.']], now: 'Listen on the way to work, or while you cook. You don’t have to look at the phone.', to: '#/ear', go: 'Listen without looking' },
+  { id: 'speak', pic: ['mic', 'pink'], name: 'Speak early, also alone', sub: 'runal17 and Wesley began in the first months', who: [['runal17', 'Talked alone in French in the first three months, then with tutors.'], ['wesley', 'Began to talk with French speakers in the third month.'], ['nydia', 'Read aloud, and made recordings to listen to.']], now: 'Hear a short sentence, then say it. Nobody is marking you.', to: '#/repeat', go: 'Repeat after me' },
+  { id: 'words', pic: ['cards', 'teal'], name: 'Let words come back', sub: 'runal17, Wesley and Naomi all used short reviews', who: [['wesley', 'Learned the most common words first, on cards that come back.'], ['runal17', 'Learned the first words with cards, too.'], ['naomi', 'Looked at words for five minutes, several times a day.']], now: 'The app brings each word back after some days, so that it stays. A few minutes are enough.', to: '#/words', go: 'Review my words' },
+  { id: 'write', pic: ['pen', 'blue'], name: 'Write, correct, look again', sub: 'B. A. wrote about 50 texts', who: [['ba', 'Wrote about 50 texts, checked each one, and read it again two or three days later.'], ['runal17', 'Had texts corrected by a tutor in the last month.'], ['carina', 'Writing was the weakest part of the exam, 11 of 25.']], now: 'Start small, with one short message. The three tasks of the exam come later.', to: '#/firsttext', go: 'Your first texts', also: ['#/writing', 'Exam writing, for later'] },
+  { id: 'exam', pic: ['exam', 'sand'], name: 'In the last month, practise like the exam', sub: 'Not at the start. First learn the French', who: [['naomi', 'Did at least one practice test a day in the last month.'], ['runal17', 'Did only exam tasks in the last month.'], ['carina', 'Learned early how the exam works.']], now: 'If you are new, you don’t need this yet. You can still open it at any time.', to: '#/exam', go: 'How the exam works', also: ['#/mock', 'Full mock test'] },
 ];
+// "Your next lesson" is really that lesson. When the course is done, the home page knows what comes next.
+const target = (h, name) => { if (h !== 'next') return [h, name]; const s = stage() === 0 && nextStop(); return s ? [s.href, `Your next lesson: ${s.title}`] : ['#/today', 'Go to the home page, to what comes next']; };
 const row = (href, p, name, sub) => `<li><a class="zrow" href="${href}"><span class="thumb">${thumb(...p)}</span><span class="grow">${esc(name)}<span class="small muted sub">${esc(sub)}</span></span></a></li>`;
 const person = x => row('#/learners/' + x.id, x.pic, x.name, `${x.from} → ${x.to}. ${x.time === 'Not said' ? '' : x.time}`.trim());
 export const learnersRow = () => row('#/learners', ['medal', 'sun'], 'How others did it', `${LEARNERS.length} learners, and what helped them`);
 
 export function screenLearners(id) {
-  const x = LEARNERS.find(l => l.id === id); if (x) return screenLearner(x);
+  const x = LEARNERS.find(l => l.id === id), t = SAME.find(l => l.id === id); if (x) return screenLearner(x); if (t) return screenTip(t);
   render('How others did it', `<section class="lead"><h2>They began like you</h2><p>Real people who started with little or no French, and wrote down what helped. New to French? The first two lines are enough for now.</p></section>
-    <section class="group"><h3>What many of them say</h3><ul class="rows list">${SAME.map(s => row(...s)).join('')}</ul></section>
+    <section class="group"><h3>What many of them say</h3><ul class="rows list">${SAME.map(t => row('#/learners/' + t.id, t.pic, t.name, t.sub)).join('')}</ul></section>
     <section class="group"><h3>They passed an exam</h3><ul class="rows list">${LEARNERS.filter(l => !l.group).map(person).join('')}</ul></section>
     <section class="group"><h3>They use it every day <span class="muted">no exam</span></h3><ul class="rows list">${LEARNERS.filter(l => l.group).map(person).join('')}</ul></section>
     <p class="note">A first try below the goal is common. medo93, Canada Dreamer and B. A. all needed more than one.</p>
     <p class="small muted">These are their own reports. We can’t check their results, and people write more often when it went well. So take them as ideas, not as a promise. <a href="#/road">How long it usually takes</a></p>`, { back: '#/practice', tab: 'today' });
 }
+function screenTip(t) {
+  const [h, n] = target(t.to, t.go), next = SAME[(SAME.indexOf(t) + 1) % SAME.length], who = id => LEARNERS.find(l => l.id === id);
+  render('How others did it', `<section class="lead"><h2>${esc(t.name)}</h2></section>
+    <section class="group"><h3>What they did</h3><ul class="rows list">${t.who.map(([id, what]) => row('#/learners/' + id, who(id).pic, who(id).name, what)).join('')}</ul></section>
+    <section class="group"><h3>Now you</h3><p>${esc(t.now)}</p><a class="btn primary wide" href="${h}">${esc(n)}</a>${t.also ? `<a class="btn wide lalso" href="${t.also[0]}">${esc(t.also[1])}</a>` : ''}</section>
+    <p><a class="ltry" href="#/learners/${next.id}">Next tip: ${esc(next.name)}</a></p>`, { back: '#/learners', tab: 'today', side: 'tip' });
+}
 function screenLearner(x) {
   const L = LEARNERS, next = L[(L.indexOf(x) + 1) % L.length];
   render(x.name, `<section class="lead"><h2>${esc(x.to)}</h2><p>${esc(x.more)}</p></section>
     <dl class="lfacts"><div><dt>Began with</dt><dd>${esc(x.from)}</dd></div><div><dt>Time</dt><dd>${esc(x.time)}</dd></div></dl>
-    <section class="group"><h3>What helped</h3><ol class="steps ltips">${x.tips.map(([a, b, h, n]) => `<li><b>${esc(a)}</b><span>${esc(b)}</span><a class="ltry" href="${h}">${esc(n)}</a></li>`).join('')}</ol></section>
+    <section class="group"><h3>What helped</h3><ol class="steps ltips">${x.tips.map(([a, b, ...to]) => [a, b, ...target(...to)]).map(([a, b, h, n]) => `<li><b>${esc(a)}</b><span>${esc(b)}</span><a class="ltry" href="${h}">${esc(n)}</a></li>`).join('')}</ol></section>
     ${x.note ? `<p class="note">${esc(x.note)}</p>` : ''}
     <p class="small muted">In our own words, after what ${esc(x.name)} wrote on ${esc(x.at)}. <a href="${esc(x.url)}" target="_blank" rel="noopener">Read the whole story</a> (in English, needs internet)</p>
-    <a class="btn wide" href="#/learners/${next.id}">Next: ${esc(next.name)}</a>`, { back: '#/learners', tab: 'today' });
+    <a class="btn wide" href="#/learners/${next.id}">Next: ${esc(next.name)}</a>`, { back: '#/learners', tab: 'today', side: 'learner' });
 }

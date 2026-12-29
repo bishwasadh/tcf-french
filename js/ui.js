@@ -19,16 +19,28 @@ export const ROOTS = { '#/today': 'today', '#/practice': 'today', '#/feed': 'tod
 const EXAM = /^#\/(mock\w*|timed|quicktest|exam|examfr|repair|join|writeback|mytexts|cando|placement|listening|reading|writing|write|questions|speaking|record|recordings|talk|theme|opinion|long|mistakes|fix)\b/;      // opened directly, these belong to Tests
 let courseBar = () => '';                                  // js/road.js knows the steps
 export const setCourse = fn => { courseBar = fn; };
-let here = '', from = '', small = false, root = '';       // the screen now, the one before it, whether the one now is a full-screen lesson, and the last main page
-export function render(title, html, { back = null, tab = null } = {}) {
+let here = '', small = false, root = '';       // the screen now, whether it is a full-screen lesson, and the last main page
+// The way here, for Back (owner, 2026-12-29: Back must return to the page you came from). It begins at a main page. Full-screen lessons are not on it, so Back
+// after three lessons in a row leads to the page where you started them. A page that is on it already cuts it there, so Back never goes round in a circle.
+// side = pages that stand beside each other (Next: days, Next: articles). They take each other's place, so Back leaves them with one tap. null = every page counts.
+let trail = [];
+function walk(now, { main, focus, back, side }) {
+  const i = trail.findIndex(t => t.h === now), top = trail.at(-1);
+  if (main) trail = [{ h: now }];
+  else if (i >= 0) trail.length = i + 1;
+  else if (small && here && /^#\/(search|dictionary)$/.test(now)) trail.push({ h: here }, { h: now });      // the search was opened in the middle of a lesson
+  else if (!focus) { if (top && side && top.side === side && top.back === back) trail.pop(); trail.push({ h: now, side, back }); }
+}
+const before = now => { const i = trail.findIndex(t => t.h === now); return (i < 0 ? trail.at(-1) : trail[i - 1])?.h; };
+export function render(title, html, { back = null, tab = null, side = location.hash.split('/')[1] } = {}) {
   document.querySelector('.fbar')?.remove(); document.body.classList.remove('hasbar');
   $('#title').textContent = title;
   const now = location.hash || '#/today', main = !back && ROOTS[now]; if (main) root = now;
   const b = $('#backBtn'); b.hidden = !back; const focus = FOCUS.test(location.hash) || (location.hash === '#/quicktest' && document.body.dataset.mode === 'exam');
-  if (now !== here) { if (!small) from = here; here = now; small = focus; }
-  // Back: to the main page or the part you came from, otherwise to the list the screen belongs to.
-  const up = back && ROOTS[back] ? root || (EXAM.test(now) ? '#/tests' : back) : back, to = back && (ROOTS[from] || from.startsWith('#/unit/')) ? from : up;
-  b.onclick = () => { location.hash = to; };
+  if (now !== here) { walk(now, { main, focus, back, side }); here = now; small = focus; }
+  // Back: to the page before this one. Without one (the app was opened right here): to the main page or the list the screen belongs to.
+  const up = back && ROOTS[back] ? root || (EXAM.test(now) ? '#/tests' : back) : back, to = back && (before(now) || up);
+  b.onclick = () => { if (!before(now)) trail = []; location.hash = to; };
   document.body.classList.toggle('focus', focus); document.body.classList.toggle('sub', !!back); document.body.dataset.page = main ? now.slice(2) : back ? '' : tab || '';
   const cb = $('#course'), steps0 = cb ? courseBar(now) : ''; if (cb) { if (cb.innerHTML !== steps0) cb.innerHTML = steps0; cb.hidden = !steps0; } document.body.classList.toggle('onstep', !!steps0);
   const subs = $('#subs'); if (subs) subs.hidden = !(main && ROOTS[now] === 'today');

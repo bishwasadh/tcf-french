@@ -61,4 +61,4 @@
 .ctile.vt.on small i{color:inherit} .vt .csaid .en{text-align:center;text-wrap:balance}
 /* How others did it (js/learners.js) */
 .lfacts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 28px} .lfacts div{padding:12px 14px;border-radius:12px;background:var(--chip)} .lfacts dt{font-size:.92rem;color:var(--muted)} .lfacts dd{margin:2px 0 0;font-weight:600;line-height:1.3}
-.ltips .ltry{display:flex;align-items:center;min-height:44px;width:fit-content;font-weight:600}
+.lalso{margin-top:8px} .ltry{display:flex;align-items:center;min-height:44px;width:fit-content;font-weight:600}

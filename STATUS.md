@@ -2,6 +2,11 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.169.0 (2026-12-29): a tip opens the tip
+- **The owner tapped "A little every day" on "How others did it" and landed on the home screen, as if there was nothing.** Each of the six shared tips has its own page now: what these people did, what to do now, and a button that says where it goes. "Your next lesson" opens that lesson, not the home screen.
+- **Back goes to the page you came from, in the whole app** (the owner: from the search it "brings me directly to the home screen"). `js/ui.js` keeps the way from the last main page: Search, then a page, then Back is the search again, with its words. Full-screen lessons are not kept on the way, pages with "Next" between them count as one, and Back never goes in a circle. Only when the app was opened right on a page, Back goes to the list it belongs to.
+- A page with neighbours can say so: `side` in `render()`. New test: `tools/tests/fast/backway.mjs`.
+
 ## v5.168.0 (2026-12-29): one word, one "how to say it", and a second reading of the tables
 - **Duet read the 43 tables, the chart lists and lessons z41 to z45** and found no wrong spelling, verb form or gender. Its points were checked (OQLF: classes of verbs, de in a negative sentence, countries) and most are in.
 - **One word shows one sound line everywhere** (`soundLine` in `js/say.js`): the app's own line from `phon.json` wins over the older lines written by hand, which disagreed in about 375 places (maison "may-ZOHN" and "meh-ZOHN", quatre "KAT-ruh" and "KAHTR"). This also repairs le soleil (the final y was missing) and décembre, la chambre (an m that nobody says). "le client / la cliente" now shows both, "(m.)" is no longer read. Test: `links.mjs`.

@@ -199,7 +199,7 @@ function findApp(raw) {
 const RECENT = 'tcf-french-searches';     // on this device only
 const recent = () => { try { return JSON.parse(localStorage.getItem(RECENT)) || []; } catch { return []; } };
 const remember = q => { q = q.trim(); if (q.length < 2) return; try { localStorage.setItem(RECENT, JSON.stringify([q, ...recent().filter(x => x.toLowerCase() !== q.toLowerCase())].slice(0, 8))); } catch { } };
-let typed = '', cameFrom = '#/today', scrollY0 = 0, inside = false;
+let typed = '', scrollY0 = 0, inside = false;
 const NOUN = /^(m|f|mf)$/;
 const TYPES = { m: 'masculine, le', f: 'feminine, la', mf: 'le or la', v: 'verb', adj: 'describing word', adv: 'adverb', prep: 'small linking word', conj: 'linking word', intj: 'exclamation', pron: 'pronoun' };
 const wordRow = ({ w, why }) => `<li class="wrow"><a href="#/word/${encodeURIComponent(w.fr)}"><span class="wfr" lang="fr">${esc(w.fr)}</span>${w.qc ? '<span class="qc">Quebec</span>' : ''}<span class="wen">${esc(w.en)}</span>${w.ne ? `<span class="wne" lang="ne">${esc(w.ne)}</span>` : ''}${why ? `<span class="small muted">${esc(why)}</span>` : ''}</a><button class="ghost" data-hear="${esc(w.fr)}" aria-label="Listen to ${esc(w.fr)}">🔊</button></li>`;
@@ -215,13 +215,13 @@ export function initSearch() {
     typed = '';
     const t = document.createElement('input'); t.className = 'fakebox'; t.setAttribute('aria-hidden', 'true'); document.body.append(t); t.focus(); setTimeout(() => t.remove(), 900);
   });
-  addEventListener('hashchange', e => { const was = new URL(e.oldURL).hash || '#/today'; if (!/^#\/(search|dictionary|word)\b/.test(was)) { cameFrom = was; if (!location.hash.startsWith('#/word')) scrollY0 = 0; } });
+  addEventListener('hashchange', e => { const was = new URL(e.oldURL).hash || '#/today'; if (!/^#\/(search|dictionary|word)\b/.test(was)) { if (!location.hash.startsWith('#/word')) scrollY0 = 0; } });
 }
 export function screenSearch() { box(false); }
 export function screenDictionary() { box(true); }
 function box(only) {
   const wanted = document.activeElement?.classList.contains('fakebox'); let more = 8, all = false; inside = only;
-  render(only ? 'Dictionary' : 'Search', `<div class="sbox" role="search"><span class="sico">🔎</span><input type="search" id="sq" value="${esc(typed)}" placeholder="${only ? 'French, English or Nepali' : 'A word, a lesson, anything'}" aria-label="${only ? 'Search the dictionary' : 'Search the app and the dictionary'}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button class="ghost" id="sx" aria-label="Clear" hidden>✕</button></div><div id="sr" aria-live="polite"></div>`, { back: cameFrom, tab: '' });
+  render(only ? 'Dictionary' : 'Search', `<div class="sbox" role="search"><span class="sico">🔎</span><input type="search" id="sq" value="${esc(typed)}" placeholder="${only ? 'French, English or Nepali' : 'A word, a lesson, anything'}" aria-label="${only ? 'Search the dictionary' : 'Search the app and the dictionary'}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button class="ghost" id="sx" aria-label="Clear" hidden>✕</button></div><div id="sr" aria-live="polite"></div>`, { back: '#/today', tab: '' });
   const inp = $('#sq'), out = $('#sr');
   const draw = () => {
     if (!out.isConnected) return; const q = inp.value; typed = q; $('#sx').hidden = !q;
@@ -277,8 +277,8 @@ function allSentences() {
   return (sentences = out);
 }
 export async function screenWord(fr) {
-  const back = typed || inside || cameFrom === '#/today' ? (inside ? '#/dictionary' : '#/search') : cameFrom;
-  try { await loadDict(); } catch { render('Dictionary', '<div class="note">The dictionary could not be opened. Connect to the internet once and try again.</div>', { back: '#/search' }); return; }
+  const back = inside ? '#/dictionary' : '#/search';
+  try { await loadDict(); } catch { render('Dictionary', '<div class="note">The dictionary could not be opened. Connect to the internet once and try again.</div>', { back: '#/search', side: null }); return; }
   if (location.hash.replace(/^#\/word\//, '') !== encodeURIComponent(fr) && decodeURIComponent(location.hash.replace(/^#\/word\//, '')) !== fr) return;      // left again while it was loading
   const W = D.filter(w => w.fr === fr); if (!W.length) { typed = fr || ''; location.hash = '#/search'; return; }
   const w = W[0]; const lemma = w.fr.toLowerCase(); const phrase = /\s/.test(lemma);
@@ -299,7 +299,7 @@ export async function screenWord(fr) {
     ${verb ? `<section class="group"><h3>Now (present tense)</h3><ul class="rows list">${verb.present.map(p => `<li class="srow"><button class="ghost" data-hear="${esc(p.replace(/^(ils?)\/elles?/, '$1'))}" aria-label="Listen">🔊</button><span lang="fr">${esc(p)}</span></li>`).join('')}</ul><a class="btn wide" href="#/verb/${verb.id}">Past, future and all other forms</a></section>` : ''}
     ${phrase ? wordByWord(w.fr) : ''}
     ${inL.length ? `<section class="group"><h3>You learn it in</h3><ul class="rows list">${inL.map(l => `<li data-k="grammar"><a class="zrow" href="#/zero/${l.id}">${stopPic({ kind: 'lesson', id: l.id })}<span class="grow">${esc(l.title)}<span class="small muted sub">Lesson ${no(l.id)}</span></span></a></li>`).join('')}</ul></section>` : ''}
-    <p class="small muted">${w.wik ? 'Meaning from <a href="https://en.wiktionary.org/wiki/' + encodeURIComponent(w.fr) + '#French" target="_blank" rel="noopener">Wiktionary</a> (CC BY-SA 4.0).' + (w.ne ? ' The Nepali was written by AI. No person has checked it yet.' : '') : `The ${w.src ? 'meanings were' : 'Nepali was'} written by AI. No person has checked ${w.src ? 'them' : 'it'} yet.`}</p>`, { back });
+    <p class="small muted">${w.wik ? 'Meaning from <a href="https://en.wiktionary.org/wiki/' + encodeURIComponent(w.fr) + '#French" target="_blank" rel="noopener">Wiktionary</a> (CC BY-SA 4.0).' + (w.ne ? ' The Nepali was written by AI. No person has checked it yet.' : '') : `The ${w.src ? 'meanings were' : 'Nepali was'} written by AI. No person has checked ${w.src ? 'them' : 'it'} yet.`}</p>`, { back, side: null });
   $('#hear').onclick = () => say(w.fr); $('#slow').onclick = () => say(w.fr, .55); if (rec) $('#real').onclick = () => { stop(); playRecording(rec, () => say(w.fr)); };
   $('#view').querySelectorAll('[data-hear]').forEach(b => b.onclick = () => say(b.dataset.hear)); wireWords($('#view'));
   $('#sv').onclick = e => { keepWord({ id, fr: w.fr, form: w.fr, en: w.en + (w.ne ? ` · ${w.ne}` : ''), ex: S[0]?.fr || '' }); save(); toast('Added to your word cards ✓'); e.target.disabled = true; e.target.textContent = '✓ In your word cards'; };
