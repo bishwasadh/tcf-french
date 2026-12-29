@@ -2,6 +2,12 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.164.0 (2026-12-29): the 96 older grammar lessons, read by a second pair of eyes
+- **Claude Duet read `g01` to `g96` too and found 18 points, Project checked and repaired them.** Five questions had a second possible answer ("Je parle souvent", "Il pleut, mais je prends le bus"); they have a hint or other choices now.
+- **Rules that were too strong or not complete:** *des* and *de* before a describing word, *ils arrivent* with a z, *un bel appartement*, *un nouvel ami*, *un vieil hôtel*, *à Terre-Neuve-et-Labrador* and *à l'Île-du-Prince-Édouard*, *quelques* and *plusieurs* without *de*, *la plupart des gens*, *il est midi* without *heures*, *je suis venu travailler* without *pour*, *pendant*, *récemment* and *couramment*, *il faut que vous parliez*, *je ne pense pas que*.
+- "Bon matin" is gone from a question: the OQLF advises *bonjour*. `g61` had two nearly equal examples; one is "Je vous écris au sujet de l'appartement." now, which has a clip already.
+- No id changed, progress stays. Written and read by Claude. No French teacher has read them.
+
 ## v5.163.0 (2026-12-29): the tables can be read in the evening
 - In the evening colours the red "how to say it" lines of the new tables, and the small "oh" in the key of the vowel page, were almost invisible. They have the light red of the evening now (`charts.css`; found by `readable.py`).
 
