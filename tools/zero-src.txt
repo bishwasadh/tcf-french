@@ -159,7 +159,7 @@ un | one, a | UHN (nose)
 >> le travail = work | le soleil = the sun | une feuille = a leaf, a sheet
 > -ien = "yan" and -oin = "wan", both through the nose.
 >> bien = well | loin = far
-> Before p and b, French writes m where you expect n. The sound is the same nose sound: am and em = an, om = on, im = in.
+> Before p and b, French nearly always writes m where you expect n. (Bonbon, a candy, is an exception.) The sound is the same nose sound: am and em = an, om = on, im = in.
 >> la chambre = the bedroom | important = important
 le travail | work | luh trah-VAHY | -ail
 le soleil | the sun | luh soh-LEHY | -eil
@@ -300,8 +300,8 @@ elle | she, it | EL
 on | we, people (everyday speech) | OHN
 nous | we (more formal) | NOO
 vous | you (polite, or several people) | VOO
-ils | they (men, or mixed group) | EEL | Sounds exactly like "il". The s is silent.
-elles | they (only women) | EL | Sounds exactly like "elle".
+ils | they (men, or mixed group) | EEL | Sounds exactly like "il". Before a vowel you hear the s as z: ils ont.
+elles | they (only women) | EL | Sounds exactly like "elle". Before a vowel you hear the s as z: elles ont.
 ? A group of 5 women and 1 man is… :: ils :: elles :: nous
 ? In everyday speech, "we" is usually… :: on :: je :: ils
 

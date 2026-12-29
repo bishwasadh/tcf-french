@@ -48,8 +48,15 @@ export function noseHint(L) {
 }
 // pron = the hand-written English style, if there is one. Settings: both (default) / en / ne.
 // own = the learner wrote a part of it: a word the app does not know, like a name, stays as it is.
+// One word, one line, everywhere in the app: the line made from phon.json wins over one that was written by hand (pron), which is only used where a word is missing there and for single letters.
+// "le client / la cliente" and "être — je suis" are said in parts; "(m.)" is not said.
+export function soundLine(fr, pron = '', own = false) {
+  const t = String(fr).replace(/\s+\([^)]*\)/g, ''); if (pron && (/^\p{L}{1,2}$/u.test(t) || /[(…]/.test(t))) return pron;
+  const one = s => phon(s.toLowerCase())?.[0] || byWord(spelled(s)), L = t.split(/\s+[/—]\s+/).map(one);
+  return L.every(Boolean) ? L.join(' / ') : pron || byWord(spelled(t), own);
+}
 export function pronHtml(fr, pron, own = false) {
-  const m = state.settings.pron || 'both'; const en = pron || phon(String(fr).toLowerCase())?.[0] || byWord(spelled(String(fr)), own); const ne = nep(String(fr), own);
+  const m = state.settings.pron || 'both'; const en = own === 'letter' ? pron : soundLine(fr, pron, own); const ne = nep(String(fr), own);
   return `<div class="pron">${m !== 'ne' || !ne ? (en ? `<span>${nosed(en, ne)}</span>` : '') : ''}${m !== 'en' && ne ? `<span lang="ne">${esc(ne)}</span>` : ''}</div>`;
 }
 // The meaning in Nepali, under the English one, or behind it in a line of text (row). data/v2/nepali.json has every word card (tools/build_nepali.py). Profile > Meanings turns it off.
@@ -60,7 +67,7 @@ export function neHtml(fr, row = false, own = '') {      // own = the meaning th
 // In Québec, t and d change before the sounds "ee" and "ü": tu = tsü, midi = mee-DZEE. Shown on the card of a new word, unless the voice is set to France.
 export function quebecHtml(fr, pron) {
   if (state.settings.accent === 'fr' || !pron || !/[td][iuyîû]/i.test(fr)) return '';
-  const qc = pron.replace(/[td](?=ee|ü|y)/gi, c => c + (c === c.toLowerCase() ? (c === 't' ? 's' : 'z') : c === 'T' ? 'S' : 'Z'));
+  pron = soundLine(fr, pron); const qc = pron.replace(/[td](?=ee|ü|y)/gi, c => c + (c === c.toLowerCase() ? (c === 't' ? 's' : 'z') : c === 'T' ? 'S' : 'Z'));
   return qc === pron ? '' : `<p class="small muted qcsay">🍁 In Québec you often hear <b>${nosed(qc, nep(fr))}</b></p>`;
 }
 // Woman or man. One listener in app.js handles every pair of buttons (data-teacher).

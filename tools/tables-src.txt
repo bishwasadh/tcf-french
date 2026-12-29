@@ -22,7 +22,7 @@ s ~ la semaine | the week | "s" at the start of a word.
 s ~ une maison | a house | "z" between two vowels.
 ss ~ un dessert | a dessert | Two s stay "s".
 ## teams | Letters that work together | Two or more letters, one sound.
-ch ~ la chambre | the bedroom | "sh".
+ch ~ la chambre | the bedroom | "sh". In a few words "k": technique, orchestre.
 gn ~ la montagne | the mountain | "ny", as in canyon.
 qu ~ quatre | four | "k".
 ph ~ la pharmacie | the pharmacy | "f".
@@ -90,7 +90,7 @@ un million | a million
 ## order | First, second, third | Number + ième. Only "first" is different.
 premier | first, masculine | Written 1er. The first of the month: le premier mai.
 première | first, feminine | Written 1re.
-deuxième | second | Written 2e. The x sounds like z.
+deuxième | second | Written 2e. The x sounds like z. You also hear second, with a c like g.
 troisième | third | Written 3e.
 quatrième | fourth | The last e of quatre goes away.
 cinquième | fifth | A u comes in.
@@ -137,8 +137,10 @@ la fin de semaine | the weekend | In France: le week-end.
 ## clock | The clock | Say the hour, then "heures", then the minutes.
 il est une heure | it is one o'clock | Only one o'clock has no s.
 il est huit heures | it is eight o'clock
+huit heures dix | ten past eight | Just say the minutes after heures.
 huit heures et demie | half past eight
 neuf heures et quart | quarter past nine
+neuf heures moins quart | quarter to nine | Also: moins le quart.
 midi | noon
 minuit | midnight
 quinze heures | 3 p.m. | After noon many signs count on: 13, 14, 15.
@@ -147,17 +149,17 @@ quinze heures | 3 p.m. | After noon many signs count on: 13, 14, 15.
 ## the | A and the | Every noun is masculine or feminine. The small word in front shows which.
 un arbre | a tree | un = a, masculine
 une table | a table | une = a, feminine
-des lunettes | glasses | des = more than one
+des livres | books | des = more than one
 le soleil | the sun | le = the, masculine
 la tête | the head | la = the, feminine
 l'eau | the water | l' = le or la before a vowel sound
 les yeux | the eyes | les = the, more than one
-## some | Some | For things you don't count. English often says nothing here.
+## some | Some | For things you don't count, or for several things. English often says nothing here.
 du pain | some bread | du, masculine
 de la soupe | some soup | de la, feminine
 de l'eau | some water | de l', before a vowel sound
 des fruits | some fruit | des, more than one
-pas de pain | no bread | After "not" they all become de, or d' before a vowel sound.
+pas de pain | no bread | After "not": de, or d' before a vowel sound. Not with être: ce n'est pas du pain.
 ## to | To the, at the | à and le melt into one word.
 au bureau | at the office | à + le = au
 à la banque | at the bank | à la stays
@@ -178,8 +180,8 @@ elle | she, it
 on | we, people | Used all the time in Québec for "we". The verb is like with il.
 nous | we | More formal in speech.
 vous | you, polite or several people
-ils | they, men or a mixed group | Sounds just like il.
-elles | they, only women | Sounds just like elle.
+ils | they, men or a mixed group | Sounds just like il. Before a vowel you hear a z: ils ont.
+elles | they, only women | Sounds just like elle. Before a vowel you hear a z: elles ont.
 ## alone | Alone, or after a small word | avec moi, pour toi, chez eux.
 moi | me
 toi | you
@@ -189,7 +191,7 @@ nous | us
 vous | you
 eux | them, men or a mixed group
 elles | them, only women
-## object | Me, him, it, them | They stand before the verb, not after it.
+## object | Me, him, it, them | They stand before the verb, not after it. Only when you tell somebody to do something do they come after: aidez-moi.
 il me connaît | he knows me | m' before a vowel sound
 il te connaît | he knows you | t' before a vowel sound
 je le connais | I know him, I know it | l' before a vowel sound
@@ -264,6 +266,7 @@ une voiture rouge | a red car | Colours stand after.
 un café chaud | a hot coffee | Most others stand after too.
 une petite maison | a small house | Before: petit, grand, beau, bon, nouveau, jeune, vieux.
 des livres intéressants | interesting books | More than one: add a silent s.
+de petites maisons | small houses | In front of the noun, des becomes de.
 
 # questions | Question words | who, what, where, when | z33 g17 g18 g19 g20 g101 g102 g103
 ## words | The question words
@@ -274,8 +277,8 @@ quand | when
 comment | how
 pourquoi | why | The answer starts with parce que.
 combien | how much, how many
-quel | which, masculine
-quelle | which, feminine | Sounds just like quel.
+quel | which, what, masculine
+quelle | which, what, feminine | Sounds just like quel.
 ## ask | How to ask
 est-ce que vous parlez anglais ? | do you speak English? | est-ce que in front, and nothing else changes.
 qu'est-ce que c'est ? | what is it?
@@ -298,7 +301,7 @@ loin de | far from
 chez | at somebody's home or office | chez le médecin
 ## other | Other small words
 à | to, at, in a city | à Montréal
-en | in, to a feminine country | en France, but au Canada
+en | in, to a feminine country | en France, but au Canada. Also before a vowel: en Iran.
 de | of, from | d' before a vowel sound
 avec | with
 sans | without
@@ -314,6 +317,7 @@ je n'ai pas le temps | I don't have time | n' before a vowel sound
 je ne fume plus | I don't smoke any more | ne … plus = no more
 il ne mange jamais | he never eats | ne … jamais = never
 je ne vois rien | I see nothing | ne … rien = nothing
+je ne vois personne | I see nobody | ne … personne = nobody
 
 # verbs | Verbs | to be, to have, and the three groups | z14 z17 z31 z34 g05 g07 g10 g106 g108
 ## be | To be: être | The most used verb. Learn it by heart.
@@ -321,7 +325,7 @@ je suis | I am
 tu es | you are
 il est | he is
 elle est | she is
-on est | we are, people are
+on est | we are, people are | You hear an n between the words.
 nous sommes | we are
 vous êtes | you are | You hear a z between the words.
 ils sont | they are | With an "s" sound.
@@ -341,8 +345,8 @@ je vais | I go, I'm going
 tu vas | you go
 il va | he goes
 on va | we go, people go
-nous allons | we go
-vous allez | you go
+nous allons | we go | You hear a z between the words.
+vous allez | you go | You hear a z between the words.
 ils vont | they go
 ## do | To do, to make: faire
 je fais | I do
@@ -360,7 +364,7 @@ on parle | we speak, people speak
 nous parlons | we speak
 vous parlez | you speak
 ils parlent | they speak | -ent is silent.
-## ir | Verbs in -ir: finir | Choisir, réussir and remplir work the same.
+## ir | Verbs in -ir: finir | Choisir, réussir and remplir work the same. Partir, sortir, dormir, venir and ouvrir do not: they have their own forms.
 je finis | I finish
 tu finis | you finish
 il finit | he finishes
@@ -368,7 +372,7 @@ on finit | we finish, people finish
 nous finissons | we finish | -iss comes in.
 vous finissez | you finish
 ils finissent | they finish | You hear the "s" at the end.
-## re | Verbs in -re: attendre | Répondre, vendre and perdre work the same.
+## re | Verbs in -re: attendre | Répondre, vendre and perdre work the same. Prendre does not: nous prenons, ils prennent.
 j'attends | I wait
 tu attends | you wait
 il attend | he waits
