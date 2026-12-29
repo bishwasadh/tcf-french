@@ -2,6 +2,15 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.158.0 (2026-12-29): 23 new grammar lessons
+- **The 51 videos of the grammar channel the owner likes were read** (descriptions, comments, subtitles), and their list of topics was compared with our 96 lessons. What was missing or thin is a lesson now, 119 in all, `g97` to `g119`. Only ideas were taken: every sentence and explanation is our own, with places and things from Canada.
+- **The basics:** "a" or "the" (asked most in the comments), guess the group from the end of the word, the liaison, il y a, what and who, which, how much.
+- **Verbs now:** -er with a small change (manger, acheter), finir, partir, attendre, savoir or connaître. **Small words:** jamais, rien, personne, plus; à or de before a verb; parler à, parler de; countries with le and la; heureux, heureuse.
+- **The past:** monter and sortir with être or avoir, se lever, jamais and rien. **Later:** each other, ça se dit, faire réparer.
+- Each new lesson has 5 questions, an English voice and a sound line. The French sentences without one of our own clips use the voice of the device until they are recorded; "Listen without looking" shows a new grammar lesson when all its sentences have a clip (`own()` in `js/ear.js`).
+- `tools/tests/grammar.py` knows the questions from earlier lessons now; it stopped there since 5.110.0.
+- Written and read by Claude. No French teacher has read them.
+
 ## v5.157.0 (2026-12-28): real hair for the last three women, clear glasses for the teacher
 - **The teacher (Madame Tremblay) has clear glasses**: they looked like sunglasses, because they had been given the paint of the jacket (`tools/pictures/hum.py`).
 - **Lise has single hairs**: her blonde is so close to her skin colour that the maker took her for bald. Léa and the teacher have them in the lower curls too. Seven pictures drawn again; settings per person: `HAIR` in `tools/pictures/cast.py`.

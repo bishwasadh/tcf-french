@@ -8,7 +8,7 @@ def need(ok,what):
 def fits(p,w):
     o=p.evaluate("document.documentElement.scrollWidth-innerWidth");need(o<=0,f'{w} is {o}px too wide')
 def play(p,l,wrong=0,shots=False,w=''):
-    p.goto(U+'#/lesson/'+l['id']);p.wait_for_selector('.gwhy');n=0;first=0
+    p.goto(U+'#/lesson/'+l['id']);p.wait_for_selector('.gwhy, .choice');n=0;first=0          # a lesson can start with questions from earlier ones
     for _ in range(40):
         if p.locator('.bigicon').count():return first
         fits(p,l['id']+w)
@@ -16,13 +16,13 @@ def play(p,l,wrong=0,shots=False,w=''):
         n+=1
         if p.locator('.choice').count():
             t=p.locator('h2.zq').text_content().replace('\xa0',' ');c=p.locator('.choice');T=[y.replace('\xa0',' ') for y in c.all_text_contents()];need(len(set(T))==3,l['id']+' choices '+str(T))
-            q=next((q for q in l['check'] if q['q']==t and set(q['ch'])==set(T)),None)
+            back='From your earlier lessons' in p.locator('body').inner_text();q=next((q for g in ([l] if not back else G) for q in g['check'] if q['q']==t and set(q['ch'])==set(T)),None)
             if q:r=q['ch'][q['a']]
             else:
                 try:p.wait_for_function("()=>document.querySelector('.zword')||__said.length",timeout=4000)
                 except Exception:continue          # read in the middle of a page change: read the page again (a page that stays silent ends as 'never ends')
                 fr=p.evaluate("()=>document.querySelector('.zword')?.textContent||__said.at(-1)[1]");r=next(e[1] for e in l['examples'] if e[0]==fr)
-            if first<wrong:first+=1;r=next(x for x in T if x!=r)
+            if first<wrong and not back:first+=1;r=next(x for x in T if x!=r)
             c.nth(T.index(r)).click()
             need(p.locator('.choice.right').count()==1,l['id']+' no right answer shown')
             if shots:p.screenshot(path=S+f"g_{l['id']}_{n}b{w}.png")
