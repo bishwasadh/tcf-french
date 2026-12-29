@@ -2,12 +2,23 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.165.0 (2026-12-29): one word, one "how to say it", and a second reading of the tables
+## v5.166.0 (2026-12-29): one word, one "how to say it", and a second reading of the tables
 - **Duet read the 43 tables, the chart lists and lessons z41 to z45** and found no wrong spelling, verb form or gender. Its points were checked (OQLF: classes of verbs, de in a negative sentence, countries) and most are in.
 - **One word shows one sound line everywhere** (`soundLine` in `js/say.js`): the app's own line from `phon.json` wins over the older lines written by hand, which disagreed in about 375 places (maison "may-ZOHN" and "meh-ZOHN", quatre "KAT-ruh" and "KAHTR"). This also repairs le soleil (the final y was missing) and décembre, la chambre (an m that nobody says). "le client / la cliente" now shows both, "(m.)" is no longer read. Test: `links.mjs`.
 - **Tables:** which -ir and -re verbs don't follow finir and attendre, "ce n'est pas du pain", en Iran, aidez-moi, ch as k, ils and elles before a vowel. New lines: huit heures dix, neuf heures moins quart, je ne vois personne, de petites maisons. rien is "RYAN", médecin "mayd-SAN", louer "loo-AY".
 - Not taken over: la neige stays an example of a long vowel in `z44` (it is long before "zh").
 - 91 of the 314 table lines have no own clip (list in `WORKING.md`). No French teacher has read this.
+
+## v5.165.0 (2026-12-29): the 96 older grammar lessons, read by a second pair of eyes
+- **Claude Duet read `g01` to `g96` too and found 18 points, Project checked and repaired them.** Five questions had a second possible answer ("Je parle souvent", "Il pleut, mais je prends le bus"); they have a hint or other choices now.
+- **Rules that were too strong or not complete:** *des* and *de* before a describing word, *ils arrivent* with a z, *un bel appartement*, *un nouvel ami*, *un vieil hôtel*, *à Terre-Neuve-et-Labrador* and *à l'Île-du-Prince-Édouard*, *quelques* and *plusieurs* without *de*, *la plupart des gens*, *il est midi* without *heures*, *je suis venu travailler* without *pour*, *pendant*, *récemment* and *couramment*, *il faut que vous parliez*, *je ne pense pas que*.
+- "Bon matin" is gone from a question: the OQLF advises *bonjour*. `g61` had two nearly equal examples; one is "Je vous écris au sujet de l'appartement." now, which has a clip already.
+- No id changed, progress stays. Written and read by Claude. No French teacher has read them.
+
+## v5.165.0 (2026-12-29): our own voices for the new grammar lessons
+- **The French sentences of `g97` to `g119` are said by our own woman and man**: 327 clips in the word list, 332 new files, their lip movements too. Checked by two computer programs, no person has listened.
+- The 23 lessons are in "Listen without looking" now and go on with the phone locked (computer test).
+- "Qui est-ce ?" in `g101` never came out clearly, "Qui cuisine chez vous ?" stands there now. Without a clip in both voices: "parler à", "penser à" (one voice), and the two new pieces of `g114`.
 
 ## v5.164.0 (2026-12-29): an English word on every vowel
 - **The owner asked for an English example on every vowel**, like "u in fur"; only some had one. All 24 boxes have one now (`LIKE` in `js/charts.js`). For u and the closed eu the page says that English has no such sound and gives the nearest help. They are help, not the exact sound.

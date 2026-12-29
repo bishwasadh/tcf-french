@@ -48,7 +48,7 @@ q: ___ pharmacie est ouverte.~La~Le~L'
 q: ___ ami de Paul est ici.~L'~Le~La
 
 ## g04 | Plural: des, les | Le pluriel des articles
-why: For more than one thing there is no masculine or feminine to worry about. "The" is always *les*, and "some" is always *des*. The noun gets an s that you don't hear, so your ear must catch *les* or *des*.
+why: For more than one thing there is no masculine or feminine to worry about. "The" is always *les*, and "some" is *des*. Only before a describing word it is often *de*: *de beaux enfants*. The noun gets an s that you don't hear, so your ear must catch *les* or *des*.
 t: un sac, des sacs | a bag, some bags
 t: la clé, les clés | the key, the keys
 x: Les clés sont sur la table. | The keys are on the table.
@@ -257,7 +257,7 @@ q: C'est pour ___. (me)~moi~je~mon
 q: Je pars avec ___. (you, a friend)~toi~tu~ton
 q: J'aime l'hiver. Et ___ ?~toi~tu~te
 q: ___, je préfère le thé.~Moi~Je~Mon
-qc: Et vous ? | Pis toi ? | And you?
+qc: Et toi ? | Pis toi ? | And you?
 
 ## g14 | Saying no: ne … pas | La négation simple
 why: To say "not", put two small words around the verb like the bread of a sandwich: *ne* before it, *pas* after it. Find the verb first, then close the sandwich. In fast speech people drop *ne*, so listen for *pas*.
@@ -333,11 +333,11 @@ q: Paul ___ la télé. (regarder)~regarde~regardes~regardent
 q: Je ___ un taxi. (chercher)~cherche~cherches~cherchez
 
 ## g11 | Regular -er verbs: we, you, they | Les verbes en -er au pluriel
-why: Three endings are left. You hear *-ons* and *-ez* clearly, but *-ent* is silent. So *ils parlent* sounds exactly like *il parle*. The other words in the sentence tell you if it is one person or more.
+why: Three endings are left. You hear *-ons* and *-ez* clearly, but *-ent* is silent. So *ils parlent* sounds exactly like *il parle*. Only before a vowel you hear the difference: *ils arrivent* has a z in the middle. The other words in the sentence tell you if it is one person or more.
 t: nous parlons | we speak
 t: vous parlez | you speak
 t: ils parlent, elles parlent | they speak
-x: Nous travaillons le samedi. | We work on Saturday.
+x: Nous travaillons le samedi. | We work on Saturdays.
 x: Vous parlez anglais ? | Do you speak English?
 x: Nous cherchons un appartement. | We are looking for an apartment.
 x: Mes voisins parlent espagnol. | My neighbours speak Spanish.
@@ -370,7 +370,7 @@ x: Est-ce que vous parlez anglais ? | Do you speak English?
 x: Est-ce qu'il y a un métro ici ? | Is there a subway here?
 x: Est-ce que je peux payer par carte ? | Can I pay by card?
 qc: Est-ce que tu veux un café ? | Tu veux-tu un café ? | Do you want a coffee?
-q: ___ vous avez une minute ?~Est-ce que~Mais~Parce que
+q: ___ vous avez une minute ?~Est-ce que~Qui~Parce que
 q: Est-ce ___ vous venez ?~que~qui~de
 q: Which asks a question?~Est-ce que vous venez ?~Vous ne venez pas.~Vous venez demain.
 q: ___-ce que tu travailles demain ?~Est~Es~Et
@@ -421,7 +421,7 @@ t: Est-ce que tu manges ? | Are you eating?
 t: Qu'est-ce que tu manges ? | What are you eating?
 x: Qu'est-ce que vous cherchez ? | What are you looking for?
 x: Qu'est-ce que c'est ? | What is it?
-x: Qui est-ce ? | Who is it?
+x: Qui cuisine chez vous ? | Who cooks at your place?
 x: Qui parle anglais ici ? | Who speaks English here?
 x: Qu'est-ce qu'il y a dans le sac ? | What is in the bag?
 qc: Qu'est-ce que c'est ? | C'est quoi, ça ? | What is it?
@@ -561,7 +561,7 @@ q: Mes voisines sont ___. (nice)~gentilles~gentils~gentille
 q: J'ai deux ___ chats. (small)~petits~petit~petites
 
 ## g23 | Beautiful, new, old: special adjectives | Les adjectifs courants
-why: A few very common words don't just add e. Their feminine is a new form, so learn them in pairs: *beau* and *belle*, *nouveau* and *nouvelle*, *bon* and *bonne*, *vieux* and *vieille*.
+why: A few very common words don't just add e. Their feminine is a new form, so learn them in pairs: *beau* and *belle*, *nouveau* and *nouvelle*, *bon* and *bonne*, *vieux* and *vieille*. Before a vowel or a silent h, three masculine words change too: *un bel appartement*, *un nouvel ami*, *un vieil hôtel*.
 t: beau, belle | beautiful
 t: nouveau, nouvelle | new
 t: vieux, vieille | old
@@ -636,7 +636,7 @@ q: Il va ___ pharmacie.~à la~au~à l'
 q: Ma mère est ___ hôpital.~à l'~au~à la
 
 ## g28 | In or to a country: en, au | En et au pour les pays
-why: Countries have a gender too. Most countries that end in e are feminine and take *en*: *en France*, *en Inde*. The others take *au*: *au Canada*, *au Népal*. Plural ones take *aux*: *aux États-Unis*. If the name starts with a vowel, use *en* too: *en Iran*. Provinces follow the same rules: *en Ontario*, *en Alberta*, *au Québec*, *au Manitoba*.
+why: Countries have a gender too. Most countries that end in e are feminine and take *en*: *en France*, *en Inde*. The others take *au*: *au Canada*, *au Népal*. Plural ones take *aux*: *aux États-Unis*. If the name starts with a vowel, use *en* too: *en Iran*. Provinces follow the same rules: *en Ontario*, *en Alberta*, *au Québec*, *au Manitoba*. Two are different: *à Terre-Neuve-et-Labrador*, *à l'Île-du-Prince-Édouard*.
 t: en France | in France
 t: au Canada | in Canada
 t: aux États-Unis | in the United States
@@ -668,7 +668,7 @@ q: Vous voulez ___ salade ?~de la~du~des
 q: Je ne bois pas ___ café.~de~du~des
 
 ## g32 | Amounts: a kilo of… | Les quantités
-why: After every quantity word, use only *de*, or d' before a vowel. The thing itself loses its *du*, *de la* or *des*: *beaucoup de travail*, *un kilo de tomates*, *assez d'argent*.
+why: After most quantity words, use only *de*, or d' before a vowel. The thing itself loses its *du*, *de la* or *des*: *beaucoup de travail*, *un kilo de tomates*, *assez d'argent*. Three common ones are different: *quelques livres*, *plusieurs livres* with nothing, and *la plupart des gens* (most people).
 t: beaucoup de | a lot of
 t: un peu de | a little
 t: assez de | enough
@@ -775,7 +775,7 @@ q: Je ne vais ___ travailler demain.~pas~ne~non
 q: Choose the correct sentence.~Il ne va pas venir.~Il va ne pas venir pas.~Il ne va venir pas.
 
 ## g54 | Times and appointments | Les heures et les rendez-vous
-why: For the clock, always say *il est* and always say *heures*. For an appointment, say *à* and the time: *à dix heures*. Schedules, trains and offices often use 24 hours: *quatorze heures* is two in the afternoon.
+why: For the clock, always say *il est*, and say *heures* after the number. Only noon and midnight have no *heures*: *il est midi*, *il est minuit*. For an appointment, say *à* and the time: *à dix heures*. Schedules, trains and offices often use 24 hours: *quatorze heures* is two in the afternoon.
 x: Le cours commence à neuf heures. | Class starts at nine.
 x: Quelle heure est-il ? | What time is it?
 x: Il est neuf heures et demie. | It's half past nine.
@@ -816,7 +816,7 @@ x: On mange à six heures. | We eat at six.
 q: On ___ faim.~a~avons~ont
 q: On ___ au cinéma ce soir.~va~allons~vont
 q: Which one means the same as "nous parlons"?~on parle~on parlons~ils parlent
-q: Au Québec, on ___ souvent « bon matin ».~dit~disons~disent
+q: Au Québec, on ___ souvent « bonne journée ».~dit~disons~disent
 
 ## g71 | Faire: one verb, many uses | Le verbe faire | z36
 why: *Faire* means "to do" and "to make", but French uses it in many everyday phrases where English has another verb: weather, housework, shopping, sports. Learn each phrase as one piece. Watch *vous faites*: it is one of only three *vous* forms that don't end in *-ez*.
@@ -976,7 +976,7 @@ q: ___ ne sait où il est. (nobody)~Personne~Rien~Jamais
 q: Choose the correct sentence.~Je n'ai rien.~Je n'ai pas rien.~Je n'ai rien pas.
 
 ## g111 | Countries: France is…, I love Canada | Le nom des pays avec le, la, les
-why: You know *en France* and *au Canada*. But when you talk about the country itself, its name takes "the": *le Canada est grand*, *j'aime la France*. Only a few take nothing, like *Haïti*, *Cuba* and *Israël*. Nearly all cities take nothing too: *Montréal est belle*. Is it *le* or *la*? If the name ends in e, it is nearly always feminine: *la France*, *la Chine*, *la Colombie-Britannique*. Any other end is nearly always masculine: *le Canada*, *le Népal*, *le Québec*. *Le Mexique* breaks the rule, and *l'Alberta* and *la Saskatchewan* are feminine.
+why: You know *en France* and *au Canada*. But when you talk about the country itself, its name takes "the": *le Canada est grand*, *j'aime la France*. Only a few take nothing, like *Haïti*, *Cuba* and *Israël*. Nearly all cities take nothing too: *Montréal est belle*. (*Montréal est beau* is right too.) Is it *le* or *la*? If the name ends in e, it is nearly always feminine: *la France*, *la Chine*, *la Colombie-Britannique*. Any other end is nearly always masculine: *le Canada*, *le Népal*, *le Québec*. *Le Mexique* breaks the rule, and *l'Alberta* and *la Saskatchewan* are feminine.
 t: la France : en France | France: in France
 t: le Canada : au Canada | Canada: in Canada
 t: les États-Unis : aux États-Unis | the United States: in the United States
@@ -1061,7 +1061,7 @@ x: Il est allé chez le médecin. | He went to the doctor.
 x: Nous sommes restés à la maison. | We stayed at home.
 x: Elle s'est levée à six heures. | She got up at six.
 q: Elle est ___ tôt. (partir)~partie~parti~partir
-q: Il est ___ à pied. (aller)~allé~allée~aller
+q: Il est ___ au travail à pied. (aller)~allé~allée~aller
 q: Elles sont ___ ici. (venir)~venues~venue~venu
 q: Hier, il ___ resté à la maison.~est~a~va
 q: Nous ___ arrivés en 2020.~sommes~avons~allons
@@ -1175,7 +1175,7 @@ x: Avant, je travaillais dans un hôtel. | Before, I used to work in a hotel.
 x: Quand j'étais petit, j'habitais au village. | When I was little, I lived in the village.
 x: Il faisait très chaud. | It was very hot.
 x: Nous avions un chien. | We had a dog.
-q: Je ___ souvent. (parler)~parlais~parlé~parle
+q: Je ___ souvent. (parler, past habit)~parlais~parlé~parle
 q: Nous ___ ici. (habiter, past habit)~habitions~habitons~habitez
 q: Il ___ froid. (faire, past background)~faisait~fait~fera
 q: Quand j'___ petit, j'habitais à la campagne.~étais~été~est
@@ -1212,7 +1212,7 @@ q: Quand j'étais jeune, je ___ au soccer chaque samedi.~jouais~ai joué~joue
 q: Which one gives the background?~il faisait nuit~il est tombé~elle a crié
 
 ## g75 | Ago, since, for: il y a, depuis, pendant | Il y a, depuis, pendant
-why: Three time words that English mixes up. *Il y a* + time means "ago", with a finished action. *Depuis* means it started then and it is still true, so French uses the present: *j'habite ici depuis deux ans*. *Pendant* is a length of time that is over.
+why: Three time words that English mixes up. *Il y a* + time means "ago", with a finished action. *Depuis* means it started then and it is still true, so French uses the present: *j'habite ici depuis deux ans*. *Pendant* is a length of time with an end, often in the past.
 ne: depuis is like देखि: दुई वर्षदेखि यहाँ बस्छु.
 t: il y a deux ans | two years ago
 t: depuis deux ans | for two years, and still now
@@ -1382,7 +1382,7 @@ q: C'est le plus grand parc ___ la ville.~de~que~à
 q: C'est la chambre ___ moins chère.~la~le~les
 
 ## g51 | Joining ideas: but, so | Relier deux idées
-why: Short sentences are good. Joined sentences are better, and the exam gives points for them. Start with these four: *et* (and), *mais* (but), *donc* (so), *alors* (so, then).
+why: Short sentences are good. Joined sentences are better, and the exam gives points for them. Start with these five: *et* (and), *mais* (but), *ou* (or), *donc* (so), *alors* (so, then).
 t: et | and
 t: mais | but
 t: donc | so
@@ -1392,9 +1392,9 @@ x: Je suis fatigué, donc je rentre. | I'm tired, so I'm going home.
 x: J'aime la ville, mais c'est cher. | I like the city, but it's expensive.
 x: On prend le métro ou on marche ? | Do we take the subway or walk?
 x: Il pleuvait, alors je suis resté chez moi. | It was raining, so I stayed home.
-q: Il pleut, ___ je prends le bus.~donc~mais~ou
+q: Il pleut, ___ je prends le bus. (so)~donc~mais~ou
 q: Il est malade, ___ il travaille.~mais~donc~ou
-q: Je rentre ___ je suis fatigué.~parce que~ou~mais
+q: Je rentre ___ je suis fatigué. (because)~parce que~ou~mais
 q: Je voudrais venir, ___ je travaille ce soir.~mais~donc~ou
 q: Il parle anglais ___ français. (both languages)~et~ou~mais
 
@@ -1446,7 +1446,7 @@ q: C'est la personne ___ m'a aidé.~qui~que~dont
 q: Le jour ___ il est parti, il neigeait.~où~que~dont
 
 ## g56 | In order to: pour | Exprimer un but
-why: To say what something is for, use *pour* and a verb in its basic form. English only says "to", French needs *pour*: *je suis venu pour travailler*. To say "not to", put *ne pas* together: *pour ne pas être en retard*.
+why: To say what something is for, use *pour* and a verb in its basic form. English only says "to", French nearly always needs *pour*: *j'étudie pour réussir*. Only after verbs like *venir* and *aller* you can leave it out: *je suis venu travailler*. To say "not to", put *ne pas* together: *pour ne pas être en retard*.
 ne: pour is like को लागि, or the न in काम गर्न.
 x: Je prends des notes pour mieux comprendre. | I take notes to understand better.
 x: J'étudie pour réussir l'examen. | I study to pass the exam.
@@ -1539,7 +1539,7 @@ q: Il a beaucoup étudié. ___, il n'a pas réussi.~Pourtant~Donc~Parce que
 q: L'appartement est petit. ___, il est très bien situé.~Par contre~Donc~Parce que
 
 ## g82 | Slowly, quickly: words in -ment | Les adverbes en -ment
-why: English adds -ly, French adds *-ment* to the feminine form: *lente*, *lentement*. Say it after the verb: *parlez lentement*. Three common ones don't follow the rule: *bien* (well), *mal* (badly), *vite* (fast).
+why: English adds -ly, French adds *-ment* to the feminine form: *lente*, *lentement*. Say it after the verb: *parlez lentement*. Three common ones don't follow the rule: *bien* (well), *mal* (badly), *vite* (fast). Words in *-ent* and *-ant* change a little: *récent, récemment* and *courant, couramment* end with the same sound.
 t: lent, lente : lentement | slow: slowly
 t: facile : facilement | easy: easily
 t: seul, seule : seulement | only
@@ -1604,7 +1604,7 @@ x: Quand tu viendras, on ira au parc. | When you come, we'll go to the park.
 q: Demain, il y ___ de la neige.~aura~avait~a eu
 q: Demain, nous ___ contents de vous voir.~serons~étions~avons été
 q: J'___ à la banque demain.~irai~allais~allerai
-q: Vous ___ venir samedi ?~pourrez~pouviez~pouvoirez
+q: Vous ___ venir samedi prochain ?~pourrez~pouviez~pouvoirez
 
 ## g85 | I would: the conditionnel | Le conditionnel présent
 why: You know *je voudrais*. Now you can do it with any verb: take the start of the future and add the endings of the imparfait. *Je parlerai* is "I will speak", *je parlerais* is "I would speak". Use it for a wish, advice or a polite question. *Tu devrais* is the best way to give advice.
@@ -1640,7 +1640,7 @@ q: Which sentence is right?~Si je pouvais, je viendrais.~Si je pourrais, je vien
 qc: Si j'avais le temps, j'irais. | Si j'aurais le temps, j'irais. | If I had time, I would go. (You will hear the second one, but it counts as a mistake in the exam.)
 
 ## g87 | I have to: il faut que | Il faut que + subjonctif
-why: *Il faut partir* doesn't say who must leave. To name the person, use *il faut que* and a special verb form, the subjonctif: *il faut que je parte*. For most verbs, take the *ils* form, drop *-ent* and add *-e*, *-es*, *-e*, *-ent*. For *nous* and *vous*, use *-ions* and *-iez*. For *-er* verbs you hear no difference with the present.
+why: *Il faut partir* doesn't say who must leave. To name the person, use *il faut que* and a special verb form, the subjonctif: *il faut que je parte*. For most verbs, take the *ils* form, drop *-ent* and add *-e*, *-es*, *-e*, *-ent*. For *nous* and *vous*, use *-ions* and *-iez*. For *-er* verbs only *nous* and *vous* sound different from the present: *il faut que vous parliez*.
 t: il faut que je parte | I have to leave
 t: il faut que tu finisses | you have to finish
 t: il faut que vous signiez | you have to sign
@@ -1660,7 +1660,7 @@ q: Il faut que tu ___ chez le médecin.~ailles~vas~iras
 qc: Il faut que j'y aille. | Faut que j'y aille. | I have to go.
 
 ## g88 | I want you to, I'm happy that | Le subjonctif après vouloir et les sentiments
-why: The same form comes after a wish or a feeling about another person: *je veux que tu viennes*, *je suis content que tu sois là*. After *pour que* and *avant que* too. But facts and opinions keep the normal form: *je pense que tu es prêt*. And if there is only one person, use the basic form: *je veux partir*.
+why: The same form comes after a wish or a feeling about another person: *je veux que tu viennes*, *je suis content que tu sois là*. After *pour que* and *avant que* too. But facts and opinions keep the normal form: *je pense que tu es prêt*. After *je ne pense pas que*, the special form is usual. And if there is only one person, use the basic form: *je veux partir*.
 t: je veux que | I want … to
 t: j'aimerais que | I would like … to
 t: je suis content que | I'm happy that
@@ -1810,7 +1810,7 @@ t: Je vous écris pour | I am writing to you to
 t: Je vous remercie de | Thank you for
 t: Cordialement | Best regards
 x: Je vous écris pour demander un renseignement. | I am writing to ask for information.
-x: Je vous écris pour demander une information. | I'm writing to ask for some information.
+x: Je vous écris au sujet de l'appartement. | I'm writing about the apartment.
 x: Pourriez-vous m'envoyer le formulaire ? | Could you send me the form?
 x: Je vous remercie de votre réponse. | Thank you for your answer.
 x: J'aimerais savoir si le logement est encore disponible. | I would like to know if the apartment is still available.
