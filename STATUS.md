@@ -2,12 +2,23 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.165.0 (2026-12-29): how others did it
+## v5.167.0 (2026-12-29): how others did it
 - **New page `#/learners`:** ten people who started with little or no French and wrote about it. First what many of them say (six lines, each opens the part of the app that trains it), then one page for each person: where they began, how long, the result, four tips with a button, and the link to their story. Seven passed an exam, those with the TCF or TEF Canada first; three have no exam, and the page says so.
 - In the Library under "Lessons and stories", on "From zero to the exam" and in the search. Nothing locked, nothing removed.
 - **Claude Duet found the stories, Project opened each page again** (read through a page reader). Corrected or marked: Wesley Runnels needed 13 months, not 12; one date in medo93's post does not fit; Naomi's page gives no points; B. A. knew some French before. Left out: people who began at a middle level, pages that sell courses, and a page that does not say where the writer began.
 - Our own words, no text copied. The results are what the people say themselves; nobody has checked them, and the page says that too.
 - Code: `js/learners.js`. Test: `tools/tests/fast/learners.mjs`. Not tried on a real iPhone.
+
+## v5.166.0 (2026-12-29): the 96 older grammar lessons, read by a second pair of eyes
+- **Claude Duet read `g01` to `g96` too and found 18 points, Project checked and repaired them.** Five questions had a second possible answer ("Je parle souvent", "Il pleut, mais je prends le bus"); they have a hint or other choices now.
+- **Rules that were too strong or not complete:** *des* and *de* before a describing word, *ils arrivent* with a z, *un bel appartement*, *un nouvel ami*, *un vieil hôtel*, *à Terre-Neuve-et-Labrador* and *à l'Île-du-Prince-Édouard*, *quelques* and *plusieurs* without *de*, *la plupart des gens*, *il est midi* without *heures*, *je suis venu travailler* without *pour*, *pendant*, *récemment* and *couramment*, *il faut que vous parliez*, *je ne pense pas que*.
+- "Bon matin" is gone from a question: the OQLF advises *bonjour*. `g61` had two nearly equal examples; one is "Je vous écris au sujet de l'appartement." now, which has a clip already.
+- No id changed, progress stays. Written and read by Claude. No French teacher has read them.
+
+## v5.165.0 (2026-12-29): our own voices for the new grammar lessons
+- **The French sentences of `g97` to `g119` are said by our own woman and man**: 327 clips in the word list, 332 new files, their lip movements too. Checked by two computer programs, no person has listened.
+- The 23 lessons are in "Listen without looking" now and go on with the phone locked (computer test).
+- "Qui est-ce ?" in `g101` never came out clearly, "Qui cuisine chez vous ?" stands there now. Without a clip in both voices: "parler à", "penser à" (one voice), and the two new pieces of `g114`.
 
 ## v5.164.0 (2026-12-29): an English word on every vowel
 - **The owner asked for an English example on every vowel**, like "u in fur"; only some had one. All 24 boxes have one now (`LIKE` in `js/charts.js`). For u and the closed eu the page says that English has no such sound and gives the nearest help. They are help, not the exact sound.
