@@ -9,7 +9,7 @@ full=state(99,path='some',stage2At='2026-12-01',placement={'date':'2026-12-20','
 # screen, steps to get to its sound, what makes the sound
 GO=[('#/zero/z09','card','#hear'),('#/zero/z09','card','#slow'),('#/words','','#hear'),('#/wordlist/housing','','[data-word]'),('#/listening','','#play'),('#/speaking','','#hear'),('#/build/b01','#nx','#hear'),('#/scene/s01','','[data-l]'),('#/challenge','','[data-say]'),
  ('#/answer','','#hear'),('#/dictation','','#hear'),('#/pairs/first','','[data-s]'),('#/pairs/u','','[data-s]'),('#/missed','','#hear'),('#/word/maison','','#hear'),('#/word/maison','','[data-hear]'),('#/story/s01','','[data-l]'),('#/talk/r01','#go','[data-l]'),
- ('#/charts/alphabet','','.ctile'),('#/charts/vowels','','.ctile'),('#/charts/grammar','','.crow'),('#/lesson/g01','#nx','[data-r]'),('#/drill/numbers','','#hear'),('#/drill/sounds','','#hear'),('#/repeat','','#hear'),('#/questions','','#hear'),('#/mockreview/A1/listening','','[data-play]'),('#/timed/s/1','','#hear')]
+ ('#/charts/alphabet','','.ctile'),('#/charts/vowels','','.ctile'),('#/charts/articles','','.crow'),('#/lesson/g01','#nx','[data-r]'),('#/drill/numbers','','#hear'),('#/drill/sounds','','#hear'),('#/repeat','','#hear'),('#/questions','','#hear'),('#/mockreview/A1/listening','','[data-play]'),('#/timed/s/1','','#hear')]
 LOAD="!document.querySelector('.boot')&&document.querySelector('#view').children.length>0"
 SET="v=>{const r=document.querySelector('[data-pace]');r.value=v;r.dispatchEvent(new Event('input',{bubbles:true}));r.dispatchEvent(new Event('change',{bubbles:true}))}"
 def opened(b,h,pre='',w=390,st=full,turn=0):

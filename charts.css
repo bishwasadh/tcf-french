@@ -44,6 +44,11 @@
 .dpick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px} .dpick b{font-size:3.4rem}
 .dhard{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 14px} .dhard button{min-width:76px;font-size:1.15rem} .dhard [aria-pressed=true]{background:var(--brand);color:var(--brand-ink)}
 .ctile :is(.en,.ne){transition:color 0s .17s}
+
+/* The tables (js/tables.js) */
+.lead~.tjump{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 34px} .tjump button{min-height:44px;padding:8px 14px;border:0;border-radius:22px;background:var(--chip);color:var(--text);font-weight:500;font-size:1rem}
+.ctable{scroll-margin-top:calc(var(--barh,56px) + 16px)} .ctable .crow mark{background:none;color:inherit;font-weight:inherit;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px} .ctable .crow:not(.on) .pron{color:#8f1d2c}
+.tlearn{margin:0 0 20px;padding:0;list-style:none} .tlearn a{display:flex;align-items:center;min-height:44px}
 /* The vowel page: black = written, red = said */
 .csaid{color:#8f1d2c;font-weight:600} .ctile .csaid{display:flex;flex-direction:column;align-items:center;width:100%;margin-top:4px;padding:3px 2px;border-radius:8px;background:#ffe3e0;color:#8f1d2c} .ctile .csaid :is(.en,.ne){color:inherit;font-size:.86rem;line-height:1.2} .ctile small{font-size:.86rem;font-weight:600;color:var(--muted);letter-spacing:.04em}
 .ctile.vt{justify-content:flex-start;padding:8px 5px 5px} .ctile.vt .csaid{margin-top:auto} .cgrid.three{grid-template-columns:repeat(3,1fr)} .cgrid.six{grid-template-columns:repeat(6,1fr);gap:6px} .cgrid.six .vt{padding:8px 3px 3px;gap:6px}

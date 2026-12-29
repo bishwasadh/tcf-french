@@ -3,7 +3,7 @@
 from common import *
 import sys, re
 
-START = ['today', 'practice', 'tests', 'progress', 'settings', 'wordlist', 'charts/alphabet', 'charts/vowels', 'charts/grammar', 'library', 'feed', 'road', 'exam', 'mistakes', 'quicktest', 'mock', 'placement', 'challenge', 'search', 'tricky', 'timed', 'record', 'real', 'missed',
+START = ['today', 'practice', 'tests', 'progress', 'settings', 'wordlist', 'charts/alphabet', 'charts/vowels', 'charts/articles', 'library', 'feed', 'road', 'exam', 'mistakes', 'quicktest', 'mock', 'placement', 'challenge', 'search', 'tricky', 'timed', 'record', 'real', 'missed',
          'answer', 'dictation', 'repeat', 'listening', 'reading', 'writing', 'speaking', 'cards', 'words', 'repair/mix', 'join/mix', 'sets/co01/1', 'word/bonjour', 'drill/gender', 'drill/verbs', 'drill/numbers', 'drill/linking', 'help', 'zero/z05', 'zero/z20', 'middle/m02', 'verb/etre/present/go', 'talks', 'opinion/help']
 LOOK = r"""()=>{
  const out=[], vis=e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return r.width>1&&r.height>1&&s.visibility!=='hidden'&&s.display!=='none'&&+s.opacity>.05&&!e.closest('[hidden],[aria-hidden=true],.vh')};

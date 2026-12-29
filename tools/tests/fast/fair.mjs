@@ -33,7 +33,7 @@ ok(!odd.length, `no two lines with a different sound count for each other ${odd.
 
 // Every pair of the app's words that counts as the same sound, beside the sounds of a French dictionary (data/v2/heard.json)
 { const H = new Map(J('heard').w.split(' ').reduce((A, x, i) => { if (i % 2) A.at(-1).push(x); else A.push([x]); return A; }, [])), by = {}; for (const [w, v] of Object.entries(P.w)) if (H.has(w)) (by[v[0].toLowerCase().replace(/[\s-]/g, '')] ||= []).push(w);
-  const slips = 'accompagne consigne enseigne gagne joue jouent ligne loue loup loups louent montagne souligne éloigne tous œufs eux août'.split(' ');      // there the dictionary itself is wrong
+  const slips = 'accompagne consigne enseigne gagne joue jouent ligne loue loup loups louent montagne souligne éloigne tous œufs eux août as'.split(' ');      // there the dictionary itself is wrong
   const no = [], lost = []; let n = 0; for (const L of Object.values(by)) for (const a of L) for (const b of L) if (a < b) { const same = fit(a, b) !== '', real = H.get(a) === H.get(b); if (same) n++; if (same && !real && !slips.includes(a) && !slips.includes(b)) no.push(a + '/' + b); if (!same && real && P.w[a][1] !== P.w[b][1]) lost.push(a + '/' + b); }
   ok(n > 1500 && !no.length, `${n} pairs count as the same sound, and a dictionary says so too ${no.slice(0, 12)}`); ok(!lost.length, `none that really sound the same is refused ${lost.slice(0, 12)}`); }
 

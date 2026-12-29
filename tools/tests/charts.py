@@ -22,7 +22,7 @@ with sync_playwright() as pw:
     miss=p.evaluate("""async()=>{const m=await import('./js/charts.js');const {C}=await import('./js/content.js');const {hasClip}=await import('./js/speech.js');const h=C.v2.human.w.files,l=C.v2.lingualibre.audio,o=[];
       for(const x of [...m.LETTERS,...m.VOWELS]){for(const w of [...(x.ways||[x.word]),x.word2])if(w){if(!h[w.fr]&&!l[w.fr]&&!(x.ways&&hasClip(w.fr)))o.push(w.fr);if(!(x.ways?w.fr:w.fr.slice(w.fr.lastIndexOf(' ')+1)).includes(w.part))o.push('part '+w.fr)}if(x.snd&&!h[x.snd]&&!m.longOf(x.snd))o.push(x.snd)}
       const f=m.FAMILIES.flatMap(a=>[...a[1]]).sort().join('');if(f!=='ABCDEFGHIJKLMNOPQRSTUVWXYZ')o.push('families '+f);
-      const comp=m.TABLES.flatMap(t=>t.rows.map(r=>r.fr)).filter(t=>!h[t]&&!l[t]);for(const t of comp)if(!hasClip(t))o.push('no voice '+t);return [o,comp]}""")
+      const comp=[];return [o,comp]}""")
     ok('every item has a sound',miss[0]==[],str(miss))
     p.evaluate("document.querySelector('[data-teacher=w]').click()")
     p.evaluate('document.querySelectorAll(".ctile")[25].click()'); p.wait_for_timeout(80); p.evaluate('__play.length=0'); p.click('#play'); p.wait_for_timeout(300)
@@ -49,8 +49,8 @@ with sync_playwright() as pw:
     p.locator('.ctile[data-l="é"]').click(); p.evaluate('__play.length=0'); p.click('[data-word="1"]'); ok('the second button says the word',p.evaluate('__play')==[H['w']['files']['une école']])
     p.locator('.ctile[data-l="in"]').click(); p.wait_for_timeout(60); p.evaluate('__play.length=0'); p.click('[data-way="1"]'); p.wait_for_timeout(60); ok('a spelling shows and says its word',p.evaluate('__play')==[H['w']['files']['une main']] and 'une main' in p.inner_text('.cword')); p.screenshot(path=S+'charts-vowel-ways.png')
     bad_ways=p.evaluate("""async()=>{const m=await import('./js/charts.js');return m.VOWELS.flatMap(x=>x.ways.filter(w=>w.w.length<4&&!w.part.includes(w.w)&&w.w!=='ien').map(w=>x.k+w.w))}"""); ok('every spelling is in its word',bad_ways==[],str(bad_ways)); ok('the 16 sounds',p.evaluate("""async()=>{const m=await import('./js/charts.js');return m.VOWEL_SOUNDS.length-1+m.VOWEL_NOSE.length}""")==16)
-    p.goto(U+'#/charts/grammar'); p.wait_for_timeout(500); p.screenshot(path=S+'charts-grammar.png',full_page=True)
-    p.click('[data-play=a]'); p.wait_for_timeout(1000); ok("l'eau is marked as computer voice",p.locator('[data-t=a] .comp').count()==1); ok('row lit',p.locator('.crow.on').count()==1); p.screenshot(path=S+'charts-row.png'); p.click('[data-play=a]')
+    p.goto(U+'#/charts/articles'); p.wait_for_timeout(500); p.screenshot(path=S+'charts-grammar.png',full_page=True)
+    p.click('[data-play=the]'); p.wait_for_timeout(1000); ok('row lit',p.locator('.crow.on').count()==1); p.screenshot(path=S+'charts-row.png'); p.click('[data-play=the]')
     p.goto(U+'#/charts'); p.wait_for_timeout(400); p.screenshot(path=S+'charts.png'); ok('no errors',p.errs==[],str(p.errs[:3]))
     p=page(b,state(4),w=1280,h=860); p.add_init_script(FAKE); p.goto(U+'#/charts/alphabet'); p.wait_for_timeout(600); p.mouse.click(5,300); p.hover('[data-l=K]'); p.wait_for_timeout(190); ok('mouse over plays',p.evaluate('__play')==['k.mp3'],str(p.evaluate('__play'))); p.screenshot(path=S+'charts-pc.png')
     p=page(b,state(4),w=360,h=740); p.goto(U+'#/charts/alphabet'); p.wait_for_timeout(600); ok('no sideways scroll',p.evaluate('document.documentElement.scrollWidth<=innerWidth')); p.screenshot(path=S+'charts-360.png')

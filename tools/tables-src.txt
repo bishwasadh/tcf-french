@@ -1,0 +1,378 @@
+# The tables to look things up (#/charts/<id>). Source of data/v2/tables.json. Run: python3 tools/build_tables.py
+# # id | title | what is inside | lessons with the rule (z.. or g..), separated by spaces
+# ## table id | name | one or two sentences
+# French | English | tip          or   letters ~ French | English | tip     (the letters stand in front, coloured in the word)
+# All tables look the same. The sound lines come from data/v2/phon.json. Written by Claude, not checked by a teacher.
+
+# spelling | Accents and letter teams | How it is written, how it sounds | z05 z41 z42 z43
+## accents | The accents | The mark belongs to the spelling. é and è also change the sound.
+é ~ un café | a coffee | accent aigu. Sounds like "ay".
+è ~ la mère | the mother | accent grave. Sounds like "eh".
+ê ~ la tête | the head | accent circonflexe. Sounds like "eh", long in Québec.
+ô ~ bientôt | soon | accent circonflexe. A closed "oh".
+ï ~ du maïs | corn | tréma. Say a and i apart.
+ç ~ français | French | cédille. Always "s".
+œ ~ ma sœur | my sister | o and e in one letter.
+## two | One letter, two sounds | The next letter decides.
+c ~ un café | a coffee | "k" before a, o, u.
+c ~ merci | thank you | "s" before e, i, y.
+g ~ la gare | the train station | Hard before a, o, u.
+g ~ du fromage | cheese | "zh" before e, i, y.
+s ~ la semaine | the week | "s" at the start of a word.
+s ~ une maison | a house | "z" between two vowels.
+ss ~ un dessert | a dessert | Two s stay "s".
+## teams | Letters that work together | Two or more letters, one sound.
+ch ~ la chambre | the bedroom | "sh".
+gn ~ la montagne | the mountain | "ny", as in canyon.
+qu ~ quatre | four | "k".
+ph ~ la pharmacie | the pharmacy | "f".
+th ~ un thé | a tea | "t". Never the English th.
+ill ~ la famille | the family | "eey". But in ville and mille you hear the l.
+ail ~ le travail | the work | "ah" and a quick y.
+eil ~ le soleil | the sun | "eh" and a quick y.
+ien ~ bien | well | "yan", through the nose.
+oin ~ loin | far | "wan", through the nose.
+## silent | Letters you don't hear | They are written, but silent.
+t ~ petit | small | Most last consonants are silent.
+s ~ vous | you | Silent, but it links: vous avez sounds like "voo-zah-vay".
+e ~ une table | a table | The last e is silent. Only tiny words like le and je keep it.
+h ~ l'hôtel | the hotel | h is always silent.
+h ~ le hockey | hockey | Silent too, but le stays le.
+ent ~ ils parlent | they speak | Silent at the end of a verb with ils or elles.
+
+# numbers | Numbers | 0 to a million, and first, second, third | z11 z12 z23 z24 z45
+## n10 | 0 to 10
+zéro | 0
+un | 1 | une for a feminine word: une table.
+deux | 2 | The x is silent.
+trois | 3 | The s is silent.
+quatre | 4
+cinq | 5
+six | 6 | Alone you hear "s" at the end. In six mois you don't.
+sept | 7 | The p is silent.
+huit | 8 | Alone you hear the t. In huit mois you don't.
+neuf | 9 | In neuf heures the f sounds like v.
+dix | 10 | Like six: "s" at the end when it is alone.
+## n20 | 11 to 20
+onze | 11
+douze | 12
+treize | 13
+quatorze | 14
+quinze | 15
+seize | 16
+dix-sept | 17 | ten-seven
+dix-huit | 18 | ten-eight
+dix-neuf | 19 | ten-nine
+vingt | 20 | The g and the t are silent. From 21 to 29 you hear the t.
+## tens | The tens | From 70 on, French counts with little sums.
+trente | 30
+quarante | 40
+cinquante | 50
+soixante | 60 | The x sounds like "s".
+soixante-dix | 70 | 60 + 10
+quatre-vingts | 80 | 4 × 20. The s goes away when a number follows.
+quatre-vingt-dix | 90 | 4 × 20 + 10, without the s.
+cent | 100 | The t is silent.
+## between | The numbers between | Put the small number behind. Only 21, 31, 41, 51, 61 and 71 have "et".
+vingt et un | 21
+vingt-deux | 22
+trente-cinq | 35
+soixante et onze | 71 | 60 and 11
+soixante-quinze | 75 | 60 + 15
+quatre-vingt-un | 81 | No "et".
+quatre-vingt-onze | 91 | 80 + 11, no "et".
+quatre-vingt-quinze | 95 | 80 + 15
+## big | Big numbers
+deux cents | 200 | With an s. But deux cent dix has none.
+mille | 1000 | Never "un mille".
+deux mille | 2000 | Mille never takes an s.
+un million | a million
+## order | First, second, third | Number + ième. Only "first" is different.
+premier | first, masculine | Written 1er. The first of the month: le premier mai.
+première | first, feminine | Written 1re.
+deuxième | second | Written 2e. The x sounds like z.
+troisième | third | Written 3e.
+quatrième | fourth | The last e of quatre goes away.
+cinquième | fifth | A u comes in.
+neuvième | ninth | f becomes v.
+dixième | tenth | The x sounds like z.
+
+# days | Days, months and time | The week, the year, the clock | z21 z22 z25 g54
+## week | The days | All are masculine, without a capital letter. Many calendars in Canada start with dimanche.
+lundi | Monday
+mardi | Tuesday
+mercredi | Wednesday
+jeudi | Thursday
+vendredi | Friday
+samedi | Saturday
+dimanche | Sunday
+le lundi | on Mondays, every Monday | With le it means every week.
+## months | The months | No capital letter. In May is en mai.
+janvier | January
+février | February
+mars | March | You hear the s.
+avril | April
+mai | May
+juin | June
+juillet | July
+août | August | In Québec usually "oo".
+septembre | September
+octobre | October
+novembre | November
+décembre | December
+## seasons | The seasons
+le printemps | spring | In spring: au printemps. Only spring has au.
+l'été | summer | In summer: en été.
+l'automne | fall | In fall: en automne or à l'automne.
+l'hiver | winter | In winter: en hiver.
+## when | Today and around it
+aujourd'hui | today
+hier | yesterday
+demain | tomorrow
+le matin | the morning, in the morning
+l'après-midi | the afternoon, in the afternoon
+le soir | the evening, in the evening
+la nuit | the night, at night
+la fin de semaine | the weekend | In France: le week-end.
+## clock | The clock | Say the hour, then "heures", then the minutes.
+il est une heure | it is one o'clock | Only one o'clock has no s.
+il est huit heures | it is eight o'clock
+huit heures et demie | half past eight
+neuf heures et quart | quarter past nine
+midi | noon
+minuit | midnight
+quinze heures | 3 p.m. | After noon many signs count on: 13, 14, 15.
+
+# articles | A, the, some | un, une, le, la, du, au | z15 z16 g97 g31 g26
+## the | A and the | Every noun is masculine or feminine. The small word in front shows which.
+un arbre | a tree | un = a, masculine
+une table | a table | une = a, feminine
+des lunettes | glasses | des = more than one
+le soleil | the sun | le = the, masculine
+la tête | the head | la = the, feminine
+l'eau | the water | l' = le or la before a vowel sound
+les yeux | the eyes | les = the, more than one
+## some | Some | For things you don't count. English often says nothing here.
+du pain | some bread | du, masculine
+de la soupe | some soup | de la, feminine
+de l'eau | some water | de l', before a vowel sound
+des fruits | some fruit | des, more than one
+pas de pain | no bread | After "not" they all become de, or d' before a vowel sound.
+## to | To the, at the | à and le melt into one word.
+au bureau | at the office | à + le = au
+à la banque | at the bank | à la stays
+à l'école | at school | à l' stays
+aux toilettes | in the restroom | à + les = aux
+## from | From the, of the | de and le melt too.
+du bureau | from the office | de + le = du
+de la banque | from the bank | de la stays
+de l'école | from school | de l' stays
+des enfants | of the children | de + les = des
+
+# pronouns | I, you, he, she | je, me, moi and the others | z13 g13 g70 g65 g42 g76 g77 g43 g44
+## who | Who does it | They stand in front of the verb.
+je | I | j' before a vowel sound: j'aime.
+tu | you, one friend
+il | he, it
+elle | she, it
+on | we, people | Used all the time in Québec for "we". The verb is like with il.
+nous | we | More formal in speech.
+vous | you, polite or several people
+ils | they, men or a mixed group | Sounds just like il.
+elles | they, only women | Sounds just like elle.
+## alone | Alone, or after a small word | avec moi, pour toi, chez eux.
+moi | me
+toi | you
+lui | him
+elle | her
+nous | us
+vous | you
+eux | them, men or a mixed group
+elles | them, only women
+## object | Me, him, it, them | They stand before the verb, not after it.
+il me connaît | he knows me | m' before a vowel sound
+il te connaît | he knows you | t' before a vowel sound
+je le connais | I know him, I know it | l' before a vowel sound
+je la connais | I know her, I know it | l' before a vowel sound
+il nous connaît | he knows us
+je vous connais | I know you
+je les connais | I know them
+## tohim | To him, to them | With verbs like parler à and téléphoner à.
+je lui parle | I speak to him, to her | The same word for a man and a woman.
+je leur parle | I speak to them
+## yen | There, some of it
+j'y vais | I'm going there | y = a place you both know
+j'en veux | I want some | en = some of it, of them
+
+# mine | My, your, this | mon, ma, mes, ce, cette | g63 g64 g69
+## my | My, your, his, her | The word follows the thing, not the owner. Son père is his father or her father.
+mon père | my father | mon, masculine
+ma mère | my mother | ma, feminine
+mes parents | my parents | mes, more than one
+mon amie | my friend, a woman | mon, not ma, before a vowel sound
+ton père | your father | one friend: ton, ta, tes
+ta mère | your mother
+tes parents | your parents
+son père | his father, her father | son, sa, ses
+sa mère | his mother, her mother
+ses parents | his parents, her parents
+## our | Our, your, their | Only two forms: one thing, or more than one.
+notre maison | our house
+nos enfants | our children
+votre maison | your house | polite, or several people
+vos enfants | your children
+leur maison | their house
+leurs enfants | their children | You hear a z between the words.
+## this | This and these | The same words mean this and that.
+ce livre | this book | ce, masculine
+cet homme | this man | cet, masculine before a vowel sound
+cette femme | this woman | cette, feminine. Sounds like cet.
+ces livres | these books | ces, more than one
+
+# describing | Describing words | Masculine and feminine, and where they stand | z28 g21 g22 g23 g24 g104
+## fem | For a man, for a woman | Most add an e. Then you hear the last consonant.
+petit | small, masculine | The t is silent.
+petite | small, feminine | Now you hear the t.
+grand | big, tall, masculine
+grande | big, tall, feminine | Now you hear the d.
+content | happy, masculine
+contente | happy, feminine
+fatigué | tired, masculine
+fatiguée | tired, feminine | It sounds the same.
+rouge | red, both | It ends in e already, so nothing changes.
+## ends | Other endings | They change in groups.
+heureux | happy, masculine | -eux
+heureuse | happy, feminine | -euse
+actif | active, masculine | -if
+active | active, feminine | -ive
+canadien | Canadian, masculine | -ien. No capital letter for the describing word.
+canadienne | Canadian, feminine | -ienne
+premier | first, masculine | -ier
+première | first, feminine | -ière
+## special | Three special ones | They have one more form, before a masculine word that starts with a vowel sound.
+beau | beautiful, masculine
+bel | beautiful, before a vowel sound | un bel appartement
+belle | beautiful, feminine | Sounds like bel.
+nouveau | new, masculine
+nouvel | new, before a vowel sound | un nouvel emploi
+nouvelle | new, feminine | Sounds like nouvel.
+vieux | old, masculine
+vieil | old, before a vowel sound | un vieil ami
+vieille | old, feminine | Sounds like vieil.
+## where | Before or after the noun | Most stand after it. A few short ones stand before it.
+une voiture rouge | a red car | Colours stand after.
+un café chaud | a hot coffee | Most others stand after too.
+une petite maison | a small house | Before: petit, grand, beau, bon, nouveau, jeune, vieux.
+des livres intéressants | interesting books | More than one: add a silent s.
+
+# questions | Question words | who, what, where, when | z33 g17 g18 g19 g20 g101 g102 g103
+## words | The question words
+qui | who
+quoi | what | Alone or at the end: c'est quoi ?
+où | where | Sounds just like ou, or. Only the accent is different.
+quand | when
+comment | how
+pourquoi | why | The answer starts with parce que.
+combien | how much, how many
+quel | which, masculine
+quelle | which, feminine | Sounds just like quel.
+## ask | How to ask
+est-ce que vous parlez anglais ? | do you speak English? | est-ce que in front, and nothing else changes.
+qu'est-ce que c'est ? | what is it?
+où est la gare ? | where is the station?
+comment ça va ? | how are you?
+c'est combien ? | how much is it?
+quelle heure est-il ? | what time is it?
+
+# small | Small words | in, on, with, not | z30 z32 g14 g72 g25 g28
+## place | Where it is
+dans | in, inside
+sur | on
+sous | under
+devant | in front of
+derrière | behind
+entre | between
+à côté de | next to
+près de | near
+loin de | far from
+chez | at somebody's home or office | chez le médecin
+## other | Other small words
+à | to, at, in a city | à Montréal
+en | in, to a feminine country | en France, but au Canada
+de | of, from | d' before a vowel sound
+avec | with
+sans | without
+pour | for
+pendant | during, for a time
+depuis | since, for a time that goes on
+et | and
+ou | or
+mais | but
+## no | Saying no | Two parts, around the verb. In speech ne often disappears.
+je ne sais pas | I don't know | ne … pas = not
+je n'ai pas le temps | I don't have time | n' before a vowel sound
+je ne fume plus | I don't smoke any more | ne … plus = no more
+il ne mange jamais | he never eats | ne … jamais = never
+je ne vois rien | I see nothing | ne … rien = nothing
+
+# verbs | Verbs | to be, to have, and the three groups | z14 z17 z31 z34 g05 g07 g10 g106 g108
+## be | To be: être | The most used verb. Learn it by heart.
+je suis | I am
+tu es | you are
+il est | he is
+elle est | she is
+on est | we are, people are
+nous sommes | we are
+vous êtes | you are | You hear a z between the words.
+ils sont | they are | With an "s" sound.
+elles sont | they are, only women
+## have | To have: avoir | Also for your age, and for hungry, cold and afraid.
+j'ai | I have
+tu as | you have
+il a | he has
+elle a | she has
+on a | we have, people have | You hear an n between the words.
+nous avons | we have | You hear a z between the words.
+vous avez | you have
+ils ont | they have | With a "z" sound. Ils sont has an "s" sound.
+elles ont | they have, only women
+## go | To go: aller | With another verb it makes the future: je vais manger.
+je vais | I go, I'm going
+tu vas | you go
+il va | he goes
+on va | we go, people go
+nous allons | we go
+vous allez | you go
+ils vont | they go
+## do | To do, to make: faire
+je fais | I do
+tu fais | you do
+il fait | he does
+on fait | we do, people do
+nous faisons | we do | The ai sounds like "uh" here.
+vous faites | you do | Not "faisez".
+ils font | they do
+## er | Verbs in -er: parler | Most verbs work like this one.
+je parle | I speak
+tu parles | you speak | Sounds like je parle.
+il parle | he speaks
+on parle | we speak, people speak
+nous parlons | we speak
+vous parlez | you speak
+ils parlent | they speak | -ent is silent.
+## ir | Verbs in -ir: finir | Choisir, réussir and remplir work the same.
+je finis | I finish
+tu finis | you finish
+il finit | he finishes
+on finit | we finish, people finish
+nous finissons | we finish | -iss comes in.
+vous finissez | you finish
+ils finissent | they finish | You hear the "s" at the end.
+## re | Verbs in -re: attendre | Répondre, vendre and perdre work the same.
+j'attends | I wait
+tu attends | you wait
+il attend | he waits
+on attend | we wait, people wait
+nous attendons | we wait
+vous attendez | you wait
+ils attendent | they wait | Now you hear the d.

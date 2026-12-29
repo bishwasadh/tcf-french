@@ -2,7 +2,7 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.161.0 (2026-12-29): the new grammar lessons, read by a second pair of eyes
+## v5.162.0 (2026-12-29): the new grammar lessons, read by a second pair of eyes
 - **Claude Duet read `g97` to `g119` and found 23 points, Project checked and repaired them.** Eight questions had a second possible answer ("Nous vous écrivons", "le train partit"); they have a hint or other choices now.
 - **Rules that were too strong are softer now:** liaison, -ir verbs with *vous*, countries without "the" (Haïti, Cuba, Israël), feminine provinces (Alberta, Saskatchewan), *être* or *avoir* with *monter l'escalier*, *ils se sont parlé* without s, *quelles adresses* with a z, *aimer* with a thing in general.
 - Added: *une image* and *l'eau* as exceptions, *prendre* beside the -re verbs, floors in Québec and in France.
@@ -10,6 +10,14 @@
 - **Repaired: "Listen without looking" with the phone locked goes on again after the accents lesson.** A lesson without a full recording is passed over (`following` in `js/ear.js`; found by `ear.py`).
 - Two small pieces of `g114` have new French (no clip yet). The English voice of `g116` is made again. No id changed, progress stays.
 - Written and read by Claude. No French teacher has read them.
+
+## v5.161.0 (2026-12-29): all reference tables in one place, and wrong sound lines corrected
+- **The owner: "everything should be correct ... everything should have like organized way" (alphabet, vowels, verbs, all of it).** The Charts page is now the one place to look things up, in the order to learn: alphabet, vowels, accents and letter teams, tricky letters; numbers, days and time; articles, pronouns, my/your/this, question words, small words; describing words, verbs, and the 65 verbs. It replaces the page "Small grammar tables" (`#/charts/grammar` opens the list).
+- **43 tables on 10 pages, all laid out alike** (`js/tables.js`): French in black, how to say it in red like on the vowel page, English, a short tip, a Play button that leaves time to repeat, and links to the lessons. Source: `tools/tables-src.txt`, then `python3 tools/build_tables.py` (`data/v2/tables.json`). New test: `tools/tests/fast/tables.mjs`.
+- **Checked:** 2,340 verb forms against verbecc (no mistake), 252 genders against Wiktionary (no conflict), the sound line of 15,700 texts against a speech engine, doubtful points against the Office québécois de la langue française (seasons, vingt, 1er/1re/2e, obligatory links).
+- **Corrected sound lines, in the whole app:** tu as ("ahs", now "ah"), comment allez-vous ("koh-MAHNt"), vingt et un ("vant ay uhn"), tout est, tout à coup, petit à petit, quant à, eux autres, trente-deux ans (the linking sound was missing), je me sens (no s at the end), nous partions, écœurant, rapporterai, remplirai, and a word before " ?" that was linked to the next sentence.
+- 87 of the 310 lines have no own clip: the voice of the device says them (list in `WORKING.md`).
+- Written and checked by Claude. No French teacher and no speaker from Quebec has read it. Not tried on a real iPhone.
 
 ## v5.160.0 (2026-12-29): the vowel page, complete, with written and said kept apart
 - **The owner asked if the vowels are complete and right for Canadian French. They were not.** `y` was missing, and the deep â (pâtes), the open o (porte), the open eu (sœur) and the long ê (fête).
