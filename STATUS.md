@@ -2,7 +2,7 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.160.0 (2026-12-29): the new grammar lessons, read by a second pair of eyes
+## v5.161.0 (2026-12-29): the new grammar lessons, read by a second pair of eyes
 - **Claude Duet read `g97` to `g119` and found 23 points, Project checked and repaired them.** Eight questions had a second possible answer ("Nous vous écrivons", "le train partit"); they have a hint or other choices now.
 - **Rules that were too strong are softer now:** liaison, -ir verbs with *vous*, countries without "the" (Haïti, Cuba, Israël), feminine provinces (Alberta, Saskatchewan), *être* or *avoir* with *monter l'escalier*, *ils se sont parlé* without s, *quelles adresses* with a z, *aimer* with a thing in general.
 - Added: *une image* and *l'eau* as exceptions, *prendre* beside the -re verbs, floors in Québec and in France.
@@ -10,6 +10,16 @@
 - **Repaired: "Listen without looking" with the phone locked goes on again after the accents lesson.** A lesson without a full recording is passed over (`following` in `js/ear.js`; found by `ear.py`).
 - Two small pieces of `g114` have new French (no clip yet). The English voice of `g116` is made again. No id changed, progress stays.
 - Written and read by Claude. No French teacher has read them.
+
+## v5.160.0 (2026-12-29): the vowel page, complete, with written and said kept apart
+- **The owner asked if the vowels are complete and right for Canadian French. They were not.** `y` was missing, and the deep â (pâtes), the open o (porte), the open eu (sœur) and the long ê (fête).
+- **Now:** the 6 vowel letters you write (a e i o u y, each with its marks), then the 16 vowel sounds you say, then the long ê and oi. Black is what you write, red is what you say, everywhere on the page. Under "You write" stand the ways to spell a sound (é, er, ez, es); a tap says a word with it.
+- Sounds and spellings follow the Office québécois de la langue française ("Les voyelles phonétiques", "Prononciation de la lettre a", "… i, ou et u"). The long ê is not in its list of 16; it comes from descriptions of Quebec French.
+- **Every clip stored in the app was run through a recogniser of single sounds.** Not the words played from Wikimedia (brun, assez, où): it refused downloads that day. The `sets.mjs` test stops with an error, on main before this version too. Unclear ones were replaced: "un lit" (its i is unclear) by "un taxi".
+- **Corrected:** "un chat" was the example for the plain a, but in Quebec it ends in the deep â. "une plume" was the example for u, but its u is relaxed there.
+- **New sounds:** short pieces of our computer voices (â, ê, open eu; the man's open o), listed as "~~â", "~~ê", "~~œ", "~~ò" in voices.json, and of the real woman (her open o). Measured (formants), not judged by a person. Eight more words by the real woman (`tools/human/build_human.py`).
+- "on est" and "on a" are in the grammar tables. A recording on Wikimedia that does not load is replaced by our own voice.
+- Not checked by a French teacher or a speaker from Quebec. Not tried on a real iPhone.
 
 ## v5.159.0 (2026-12-29): the gaps in the beginner basics
 - **Five new lessons in the beginner course (46 now):** `z41` the names of the accents and œ, `z42` -ail, -eil, -ien, -oin and m before p and b, `z43` c, g and s with two sounds and the h words that stay apart (le hockey), `z44` how Québec sounds (short i, u and ou, long ê), `z45` 71, 81, 91, six mois, first, second, third.
