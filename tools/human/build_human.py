@@ -13,7 +13,7 @@ WORDS = {'un arbre': 'tree', 'une balle': 'ball', 'une cerise': 'cherry', 'un ca
   'une pomme': 'apple', 'quatre': '../alphabet/U0034', 'rouge': 'red', 'le soleil': 'sun', 'une table': 'table', 'un mur': 'wall', 'un vélo': 'bike', 'un kiwi': 'kiwi', 'un taxi': 'taxi', 'un stylo': 'pen', 'un zèbre': 'zebra',
   'un chat': 'cat', 'une école': 'school', 'une mère': 'mother', 'une fenêtre': 'window', 'un genou': 'knee', 'un lit': 'bed', 'un piano': 'piano', 'une plume': 'feather', 'une souris': 'mouse', 'un gâteau': 'cake',
   'une étoile': 'star', 'un feu': 'fire', 'un enfant': 'child', 'un bouton': 'button', 'un lapin': 'rabbit', 'un': '../alphabet/U0031', 'la tête': 'head', 'les yeux': 'eyes', 'des lunettes': 'glasses',
-  'une patte': 'paw', 'une tortue': 'turtle', 'une sœur': 'sister', 'une porte': 'door', 'un chien': 'dog', 'un timbre': 'stamp', 'une main': 'hand', 'les dents': 'teeth'}
+  'une patte': 'paw', 'une tortue': 'turtle', 'une sœur': 'sister', 'une porte': 'door', 'un chien': 'dog', 'un timbre': 'stamp', 'une main': 'hand', 'les dents': 'teeth', 'une baleine': 'whale'}
 def run(*a, data=None): return subprocess.run(['ffmpeg', '-v', 'error', '-y', *a], input=data, capture_output=True, check=True).stdout
 def load(f): return np.frombuffer(run('-i', f, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'), np.float32)
 def level(x, n=441): return 20 * np.log10(np.array([np.sqrt((x[i:i + n] ** 2).mean() + 1e-12) for i in range(0, max(1, len(x) - n), n)]))
