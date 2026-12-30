@@ -2,6 +2,9 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.171.0 (2026-12-30): the last voice of the Game
+- One line of case 3 never came out clearly ("baril"). It is "Il y a dix minutes, j'ai vu quelqu'un avec du sirop." now, with our own voice and lips. All 111 lines of the three cases have a clip.
+
 ## v5.170.0 (2026-12-30): the Game, a detective story in French
 - **A fifth button at the bottom, "Game"** (the owner asked for a game that teaches the TCF, chose the detective idea and said yes to all of it). Three cases, all open: "Qui a volé le sirop ?" (A1), "La femme dans la nuit" (A1+), "Le train pour Québec" (A2). One case takes about five to eight minutes.
 - **In a case** you listen to a witness, choose the question to ask in French, cross out the people who don't fit a clue, read a note, build a sentence for the police, find who of two people did it, follow a car by listening to left, right and straight on, and catch the thief. Then somebody else steps out of the dark.
