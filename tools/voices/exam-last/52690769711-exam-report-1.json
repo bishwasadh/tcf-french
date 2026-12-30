@@ -1,0 +1,14 @@
+{
+"4dcd832beb57": {
+"ok": true,
+"wrong": 0.06,
+"s": 1.0,
+"lost": 0,
+"gap": 0.16,
+"tail": 0.02,
+"rate": 13.8,
+"sec": 2.75,
+"heard": "J'ai vu quelqu'un avec du sirop il y a 10 minutes.",
+"take": 2
+}
+}
