@@ -54027,13 +54027,13 @@
 "m",
 "Une femme est sortie à huit heures."
 ],
-"b5689fe88b7b": [
+"5e96d6c3b7f5": [
 "m",
-"Je ne sais pas, mais pas une robe."
+"Non, elle ne portait pas de robe."
 ],
-"332b0189f383": [
+"2da2525e60c3": [
 "w",
-"Qu'est-ce qu'elle portait ?"
+"Est-ce qu'elle portait une robe ?"
 ],
 "65d18c05fb7c": [
 "w",
@@ -54043,9 +54043,9 @@
 "w",
 "Quel âge avez-vous ?"
 ],
-"c648c178b41c": [
+"c42ffb5f3339": [
 "m",
-"Qu'est-ce qu'elle portait ?"
+"Est-ce qu'elle portait une robe ?"
 ],
 "37f4fb256679": [
 "m",
@@ -54067,13 +54067,13 @@
 "m",
 "Elle est montée dans mon taxi avec deux valises."
 ],
-"9a616199283d": [
+"ff87944fa2c1": [
 "m",
-"Elle est blonde."
+"Elle portait une veste."
 ],
-"10a6ce32f911": [
+"332b0189f383": [
 "w",
-"De quelle couleur sont ses cheveux ?"
+"Qu'est-ce qu'elle portait ?"
 ],
 "ab47175a69ee": [
 "w",
@@ -54083,9 +54083,9 @@
 "w",
 "Combien coûte le taxi ?"
 ],
-"41a3516347a7": [
+"c648c178b41c": [
 "m",
-"De quelle couleur sont ses cheveux ?"
+"Qu'est-ce qu'elle portait ?"
 ],
 "be22fab9d421": [
 "m",
@@ -54095,9 +54095,13 @@
 "m",
 "Combien coûte le taxi ?"
 ],
-"37b12f1cd2d5": [
+"63e52ba7a457": [
 "w",
-"Elle est blonde."
+"Elle porte une veste."
+],
+"b6a68d6d52c9": [
+"m",
+"Elle porte une veste."
 ],
 "3abcf51060e6": [
 "w",
@@ -54111,13 +54115,13 @@
 "w",
 "N'oublie pas l'argent !"
 ],
-"c68c45918d6d": [
+"75e36ddd12e4": [
 "w",
-"Elle est blonde et elle a deux valises."
+"Elle porte une veste et elle a deux valises."
 ],
-"0e163623d43a": [
+"b7c8c08022f7": [
 "m",
-"Elle est blonde et elle a deux valises."
+"Elle porte une veste et elle a deux valises."
 ],
 "9ed56ed3bafd": [
 "w",
