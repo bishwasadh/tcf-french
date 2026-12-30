@@ -19,6 +19,7 @@ import { middleLessons } from './middle.js';
 const PAGES = [
   ['Path', 'home today practice road plan start daily next lesson aaja आज', '#/today', '📍', 'extra'],
   ['Tests', 'exam tcf canada mock test short timed level practice for each part परीक्षा', '#/tests', '📝', 'mock'],
+  ['Game', 'detective play fun case thief story listen syrup notebook police khel खेल', '#/game', '🎮', 'extra'],
   ['Feed', 'scroll videos quebec words', '#/feed', '📻', 'extra'],
   ['Library', 'practice extra look up', '#/practice', '📖', 'extra'],
   ['Dictionary', 'word meaning translate nepali french english sabdakosh शब्दकोश', '#/dictionary', '📖', 'words'],

@@ -13,9 +13,9 @@ export async function copy(text, msg = 'Copied. Paste it into your Claude chat.'
   catch { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast('Copied.'); }
 }
 // Screens where one lesson or talk fills the phone: the tab bar is hidden (see body.focus in look.css).
-const FOCUS = /^#\/(mockrun|(zero|middle|story|ladder|firstear|examfr|almost|repair|join|writeback|reads|theme|long|recordings|write|typing|about|opinion|ask|talk|timed|build|lesson|scene|ear|pairs|firsttext|dictation|mockstart)\/.|(answer|missed|repeat|tricky)\b|sets\/\w+\/\d)/;
+const FOCUS = /^#\/(mockrun|(zero|middle|story|ladder|firstear|examfr|almost|repair|join|writeback|reads|theme|long|recordings|write|typing|about|opinion|ask|talk|timed|build|lesson|scene|ear|pairs|firsttext|dictation|mockstart)\/.|(answer|missed|repeat|tricky)\b|sets\/\w+\/\d|case\/.)/;
 // The addresses with their own place in the tabs. Path, Library and Feed stand side by side under Practice.
-export const ROOTS = { '#/today': 'today', '#/practice': 'today', '#/feed': 'today', '#/tests': 'tests', '#/progress': 'progress', '#/settings': 'settings' };
+export const ROOTS = { '#/today': 'today', '#/practice': 'today', '#/feed': 'today', '#/game': 'game', '#/tests': 'tests', '#/progress': 'progress', '#/settings': 'settings' };
 const EXAM = /^#\/(mock\w*|timed|quicktest|exam|examfr|repair|join|writeback|mytexts|cando|placement|listening|reading|writing|write|questions|speaking|record|recordings|talk|theme|opinion|long|mistakes|fix)\b/;      // opened directly, these belong to Tests
 let courseBar = () => '';                                  // js/road.js knows the steps
 export const setCourse = fn => { courseBar = fn; };
@@ -46,7 +46,7 @@ export function render(title, html, { back = null, tab = null, side = location.h
   const subs = $('#subs'); if (subs) subs.hidden = !(main && ROOTS[now] === 'today');
   const pic = back && !focus && /^\s*<section class="lead">/.test(html) && pageCover(now); $('#view').innerHTML = pic ? `<div class="unitcover list">${pic}</div>${html}` : html;
   const zb = $('#view .zbar'), steps = +zb?.getAttribute('aria-valuemax'); if (steps > 1 && steps < 25) zb.style.setProperty('--n', steps);      // the bar on top has one piece for each step
-  const lit = main || ROOTS[root] || (EXAM.test(now) ? 'tests' : tab === 'settings' ? 'settings' : 'today');
+  const lit = main || ROOTS[root] || (/^#\/case\b/.test(now) ? 'game' : EXAM.test(now) ? 'tests' : tab === 'settings' ? 'settings' : 'today');
   document.querySelectorAll('.tabs a').forEach(a => { const on = a.dataset.tab === lit; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   subs?.querySelectorAll('a').forEach(a => { const on = a.getAttribute('href') === now; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   window.scrollTo(0, 0);

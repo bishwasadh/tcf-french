@@ -72,7 +72,7 @@
   "nepali": "data/v2/nepali.json"
  },
  "later": {
-  "mouths": "data/v2/mouths.json",
+  "mouths": "data/v2/mouths.json", "cases": "data/v2/cases.json", "case-media": "data/v2/case-media.json",
   "dict": "data/v2/dict.json",
   "heard": "data/v2/heard.json",
   "verb-lines": "data/v2/verb-lines.json",

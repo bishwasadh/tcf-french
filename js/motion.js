@@ -26,7 +26,7 @@ addEventListener('scroll', () => document.body.classList.toggle('scrolled', scro
 // ---------- From screen to screen ----------
 // Path, Library and Feed lie side by side; the four tabs change in place; everything else is one step deeper, and slides in over the page
 // you came from. The picture you tapped grows into the picture of the next screen, and shrinks back when you return.
-const SUBS = ['#/today', '#/practice', '#/feed'], MAIN = ['#/today', '#/practice', '#/feed', '#/tests', '#/progress', '#/settings'];
+const SUBS = ['#/today', '#/practice', '#/feed'], MAIN = ['#/today', '#/practice', '#/feed', '#/game', '#/tests', '#/progress', '#/settings'];
 let last = null, turning = false; const places = new Map();          // the screen before, a view transition is running, how far each page was scrolled
 const heroIn = a => (a?.matches('.pic') ? a : a?.querySelector('.thumb,.cover')) || null;
 function setHero(el) { document.querySelectorAll('.pic,.unitcover,.wpic').forEach(x => { x.style.viewTransitionName = 'none'; }); el.style.viewTransitionName = 'hero'; }

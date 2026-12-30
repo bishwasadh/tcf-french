@@ -44,6 +44,7 @@ function blank() {
     ear: {},                  // hands-free lesson id -> {date, n}
     missed: {},               // French text -> {fr, en, n, ok, okDay, done, at}  (words you miss)
     rounds: {},               // round id -> {k, date, at, r, of}  (results of short practice)
+    cases: {},                // case of the game -> {date, at, n, right, of, left} (js/detective.js)
     skips: {},                // step of the course the learner went past without finishing it -> day (it stays open and is not done)
     stage2At: null,           // day the full TCF plan opened
     // Only there when needed, for two devices (merge): setAt: setting -> when it was chosen · gone: id of a word of myWords that was taken out -> {at, day, ex}
@@ -186,7 +187,7 @@ export function merge(a, b) {
   const aNewer = (a.updatedAt || 0) >= (b.updatedAt || 0);
   const out = oneSpeed(structuredClone(aNewer ? a : b));
   const other = aNewer ? b : a;
-  for (const k of ['cards', 'newIntro', 'done', 'mistakes', 'days', 'mocks', 'phrases', 'myWords', 'grammar', 'drills', 'shadow', 'repeat', 'zero', 'scenes', 'ear', 'build', 'feed', 'missed', 'rounds', 'skips']) out[k] ||= {};
+  for (const k of ['cards', 'newIntro', 'done', 'mistakes', 'days', 'mocks', 'phrases', 'myWords', 'grammar', 'drills', 'shadow', 'repeat', 'zero', 'scenes', 'ear', 'build', 'feed', 'missed', 'rounds', 'skips', 'cases']) out[k] ||= {};
   out.writings ||= [];
   // cards: keep the one reviewed most recently
   for (const [k, c] of Object.entries(other.cards || {})) {
@@ -214,7 +215,7 @@ export function merge(a, b) {
   if (!out.placement && other.placement) out.placement = other.placement;
   // Version 2: keep whichever record is newer; never drop one that only the other device has.
   joinSettings(out, other); joinWords(out, other);
-  for (const k of ['grammar', 'shadow', 'repeat', 'zero', 'scenes', 'ear', 'build', 'feed', 'skips']) for (const [id, v] of Object.entries(other[k] || {})) out[k][id] = out[k][id] ? later(out[k][id], v, 'date') : v;
+  for (const k of ['grammar', 'shadow', 'repeat', 'zero', 'scenes', 'ear', 'build', 'feed', 'skips', 'cases']) for (const [id, v] of Object.entries(other[k] || {})) out[k][id] = out[k][id] ? later(out[k][id], v, 'date') : v;
   for (const k of ['missed', 'rounds']) for (const [id, v] of Object.entries(other[k] || {})) if (!out[k][id] || (v.at || 0) > (out[k][id].at || 0)) out[k][id] = v;
   for (const [id, v] of Object.entries(other.drills || {})) {
     const m = out.drills[id];

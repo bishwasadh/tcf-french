@@ -37,6 +37,7 @@ import { screenAlmost, nextAlmost } from './almost.js';
 import { screenJoin, joins, joinsDone, nextJoin, joinToday } from './join.js';
 import { screenCanDo, canRow } from './cando.js';
 import { screenLearners, learnersRow } from './learners.js';
+import { screenGame, screenCase } from './detective.js';
 import { screenMyTexts, textsLine } from './mytexts.js';
 import { screenWriteback, nextBack, backTitle, backToday, backsDone } from './writeback.js';
 import { screenRepair, repairs, repairsDone, nextRepair, repairToday } from './repair.js';
@@ -917,10 +918,11 @@ const routes = {
   search: screenSearch, dictionary: screenDictionary, word: screenWord,
   zero: id => (id ? Z.screenZeroLesson(id) : Z.screenZero()), middle: id => (id ? Z.screenZeroLesson(id) : screenMiddleList()), story: screenStories, talk: screenTalks,
   exam: screenExam, examfr: screenExamFr, almost: screenAlmost, repair: screenRepair, join: screenJoin, writeback: screenWriteback, mytexts: screenMyTexts, cando: screenCanDo, learners: screenLearners, ask: screenAsk, ladder: screenLadder, firstear: screenFirstear, reads: screenReadsteps, theme: screenTheme, long: screenLong, write: screenWrite, about: screenAbout, opinion: screenOpinion, recordings: screenRecordings, sets: screenSets, verbs: () => screenVerbs(), verb: screenVerbs, typing: screenTyping, charts: screenCharts, tricky: screenTricky, grammar: screenGrammar, lesson: screenLesson, drills: DR.screenDrills, drill: DR.screenDrill,
+  game: screenGame, case: screenCase,
   real: V2.screenReal, shadow: V2.screenShadow, repeat: V2.screenRepeat, questions: V2.screenQuestions, record: V2.screenRecord,
 };
 // The main pages: here nothing is half done, so progress from another device may come in.
-const quiet = () => !state.activeMock && /^#\/(today|practice|tests|progress|settings)?$/.test(location.hash || '#/') && !document.activeElement?.matches?.('input,textarea,select');
+const quiet = () => !state.activeMock && /^#\/(today|practice|game|tests|progress|settings)?$/.test(location.hash || '#/') && !document.activeElement?.matches?.('input,textarea,select');
 function route() {
   runCleanup(); takeNew();
   const [name, ...args] = (location.hash.replace(/^#\/?/, '') || 'today').split('/');

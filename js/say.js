@@ -124,7 +124,7 @@ const byWord = (fr, own) => {
 const SIGN = { 'अ': '', 'आ': 'ा', 'इ': 'ि', 'ई': 'ी', 'उ': 'ु', 'ऊ': 'ू', 'ए': 'े', 'ऐ': 'ै', 'ओ': 'ो', 'औ': 'ौ' }, HALF = '्', FIRST = { j: 'झ़', n: 'न', d: 'द', l: 'ल', qu: 'क', s: 'स', m: 'म', t: 'त', c: 'स', jusqu: 'झ़्युस्क', lorsqu: 'लोर्‍स्क', puisqu: 'प्युइस्क' }, TIE = { z: 'ज़' + HALF, n: 'न' + HALF, t: 'त' + HALF };
 const BESIDE = { too: 'तु', sahn: 'साँ', 'plüs': 'प्ल्युस्', nuhv: 'नभ्', 'deez-NUHV': 'दिज़्नभ्', seez: 'सिज़्', deez: 'दिज़्', see: 'सि', dee: 'दि' };
 const wordNe = w => { const m = /^(j|n|d|l|qu|s|m|t|c|jusqu|lorsqu|puisqu)['’](.+)$/.exec(w), x = m && phon(m[2])?.[1]; return phon(w)?.[1] || (x ? FIRST[m[1]] + (x[0] in SIGN ? SIGN[x[0]] + x.slice(1) : HALF + x) : ''); };
-const nepBy = (fr, own) => (tokens(fr).length < 2 ? '' : nepLine(fr, own));
+const nepBy = (fr, own) => (tokens(fr).length < 2 && !/['’]/.test(fr) ? '' : nepLine(fr, own));
 function nepLine(fr, own) {
   const raw = fr.toLowerCase().replace(/\s+(?=[?!:;»])/g, '').split(/\s+/).filter(w => /\p{L}/u.test(w)), T = tokens(fr.toLowerCase());
   const p = T.map((w, i) => { const next = raw[i].endsWith(w) ? T[i + 1] || '' : '', x = BESIDE[beside(w, T[i - 1], next)] || wordNe(she(w, next)) || (own ? w : ''); return x && x + (tie(w) && !(w === 'plus' && T[i - 1] === 'en') && (w !== 'comment' || next.startsWith('allez')) && linked(w, next) ? TIE[tie(w)] : ''); });
