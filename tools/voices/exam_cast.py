@@ -23,6 +23,7 @@ def items():
     for i, T in X:
         for v in 'WM': yield {'id': f'{i}-{v.lower()}', 'lvl': 'A1', 'lines': [[v, clean(t)] for t in dict.fromkeys(T)]}
     CC = {}; [CC.setdefault(v, []).append(t) for v, _, t in __import__('case_clips').lines().values()]      # the detective game
+    CC['w'].append("J'ai vu quelqu'un avec du sirop, il y a dix minutes.")
     for v in 'WM': yield {'id': f'dt-{v.lower()}', 'lvl': 'A1', 'lines': [[v, t] for t in dict.fromkeys(CC[v.lower()])]}
     AG = json.load(open(os.path.join(R, 'tools/voices/again.json'), encoding='utf-8'))      # clips of the first lessons that were wrong and are made again
     for v in 'WM': yield {'id': f'rd-{v.lower()}', 'lvl': 'A1', 'lines': [[v, t] for t in AG[v.lower()]]}
