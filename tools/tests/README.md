@@ -21,6 +21,7 @@ Pictures go to /tmp/tcf-shots. "device voice used: 0" in sounds.py means single 
 Without a browser (about a minute, no layout and no real sound): `mkdir ../testkit && cd ../testkit && npm i jsdom esbuild fake-indexeddb`, then from the repo
 `node tools/tests/fast/first.mjs`, `lessons.mjs` (every lesson to its end), `marking.mjs` (which corrections the writing check chooses, and the rough level), `screens.mjs` (every address in six states: errors, empty pages, dead links, buttons without a name), `ladder.mjs` (Listening, step by step: every set, its three speeds, once only), `links.mjs` (how to say words next to each other: les amis, neuf heures), `themes.mjs` (Words by theme: every theme to the end of the talk, cards, links).
 `ears.mjs` puts every lesson for the ears together. After a change of an English meaning run `tools/voices/english.py`.
+`detective.mjs` plays the three cases of the Game from the start to the end, once with right and once with wrong answers, and tests the pause.
 `backway.mjs` checks that Back returns to the page you came from, in the whole app.
 `open.mjs` opens everything with no progress at all: nothing may be locked, grey or hidden (the owner's rule).
 Good result: PASS. `KIT=<folder>` if the testkit is somewhere else.

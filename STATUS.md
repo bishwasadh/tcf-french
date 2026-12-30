@@ -2,6 +2,16 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.170.0 (2026-12-30): the Game, a detective story in French
+- **A fifth button at the bottom, "Game"** (the owner asked for a game that teaches the TCF, chose the detective idea and said yes to all of it). Three cases, all open: "Qui a volé le sirop ?" (A1), "La femme dans la nuit" (A1+), "Le train pour Québec" (A2). One case takes about five to eight minutes.
+- **In a case** you listen to a witness, choose the question to ask in French, cross out the people who don't fit a clue, read a note, build a sentence for the police, find who of two people did it, follow a car by listening to left, right and straight on, and catch the thief. Then somebody else steps out of the dark.
+- **Pause and play at any moment** (the owner's wish): movement, voice, noises and the clock stand still. The paused screen shows every French word that is on the screen with how to say it (English and Nepali letters); a tap says it slowly. A tap on any French word does the same.
+- **Notebook** on the Game page: words that were missed or kept. They are the same words as in "Words you miss" (`state.missed`), so they come back in practice too.
+- Nobody loses: a wrong answer is explained and costs 10 or 15 seconds, at zero the train waits. Skip and Back on every question, a case that was left goes on. No hearts, no leagues, no score for pronunciation.
+- Everything is drawn or moved by code (`js/detective.js`, `js/chase.js` for the drive, `js/noises.js` for the noises, `detective.css`). The story is in `data/v2/cases.json`, the voices, lips and pictures in `data/v2/case-media.json` (`tools/voices/case_clips.py`, `tools/pictures/case.py`). A new case needs only a new entry in `cases.json`, its voices and maybe a picture. Results: `state.cases`.
+- Also: a single word with an apostrophe ("j'ai") has its Nepali letters now, and five words got a sound line (détective, bravo).
+- Test: `tools/tests/fast/detective.mjs`. The voices were checked by computer only, no French teacher has read the cases, not tried on a real iPhone.
+
 ## v5.169.0 (2026-12-29): a tip opens the tip
 - **The owner tapped "A little every day" on "How others did it" and landed on the home screen, as if there was nothing.** Each of the six shared tips has its own page now: what these people did, what to do now, and a button that says where it goes. "Your next lesson" opens that lesson, not the home screen.
 - **Back goes to the page you came from, in the whole app** (the owner: from the search it "brings me directly to the home screen"). `js/ui.js` keeps the way from the last main page: Search, then a page, then Back is the search again, with its words. Full-screen lessons are not kept on the way, pages with "Next" between them count as one, and Back never goes in a circle. Only when the app was opened right on a page, Back goes to the list it belongs to.

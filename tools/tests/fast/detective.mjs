@@ -17,15 +17,15 @@ for (const f in M.mouths || {}) ok(/^[PFSTJKAEIOU_]+$/.test(M.mouths[f]), 'lips 
 // The whole story, tapped through
 for (const wrong of [false, true]) for (const c of D.cases) {
   const p = await boot({ st: state(3), local: T }), name = `${c.id} ${wrong ? 'wrong' : 'right'}`; await p.go('#/game'); await p.until('.cposter', 4000, 'the cases'); ok(p.$$('.cposter').length === D.cases.length && !/lock/i.test(p.text()), 'every case is open');
-  await p.go('#/case/' + c.id); await p.until('.stage #cnext', 4000, name); ok(p.$('#cpause'), 'pause on the cover'); p.click('.stage #cnext');
+  await p.go('#/case/' + c.id); await p.until('.dstage #cnext', 4000, name); ok(p.$('#cpause'), 'pause on the cover'); p.click('.dstage #cnext');
   const see = () => {
     p.click('#cpause'); ok(p.$('.csheet'), 'the paused screen');
-    for (const b of p.$$('.ctile')) { const w = b.dataset.cp; ok(b.querySelectorAll('.pron span').length === 2, `${c.id}: "${w}" has no sound line in English and Nepali`); ok(D.w[w.toLowerCase()], `${c.id}: "${w}" has no meaning`); }
+    for (const b of p.$$('.dctile')) { const w = b.dataset.cp; ok(b.querySelectorAll('.pron span').length === 2, `${c.id}: "${w}" has no sound line in English and Nepali`); ok(D.w[w.toLowerCase()], `${c.id}: "${w}" has no meaning`); }
     p.click('#cplay'); ok(!p.$('.csheet'), 'play');
   };
-  const opt = async good => { const b = await p.until(() => p.$$('.copt:not([disabled])').find(x => (x.dataset.o === '0') === good), 4000, 'an answer'); b.click(); }, next = async () => { (await p.until('.stage #cnext', 6000, `${name}: go on`)).click(); await p.wait(5); };
+  const opt = async good => { const b = await p.until(() => p.$$('.copt:not([disabled])').find(x => (x.dataset.o === '0') === good), 4000, 'an answer'); b.click(); }, next = async () => { (await p.until('.dstage #cnext', 6000, `${name}: go on`)).click(); await p.wait(5); };
   for (const s of c.steps) {
-    see(); ok(p.$('.stage [data-pace]'), `${name} ${s.t}: speed slider`);
+    see(); ok(p.$('.dstage [data-pace]'), `${name} ${s.t}: speed slider`);
     if (s.t === 'talk' || s.t === 'ask') { await opt(!wrong); await next(); }
     if (s.t === 'board') { if (wrong) p.$$('.cpol:not(.out)').find(b => !s.out.includes(b.dataset.n)).click(); for (const x of s.out) p.click(`[data-n="${x}"]`); await next(); }
     if (s.t === 'note') for (const _ of s.qs) { await opt(!wrong); await next(); }
@@ -44,10 +44,10 @@ for (const wrong of [false, true]) for (const c of D.cases) {
 }
 // Pause: the clock stands still. Skip and Back work, and a case that was left goes on.
 {
-  const p = await boot({ st: state(3), local: T, hash: '#/case/c1' }); await p.until('.stage #cnext'); p.click('.stage #cnext'); const t = () => p.$('#cclock b').textContent;
+  const p = await boot({ st: state(3), local: T, hash: '#/case/c1' }); await p.until('.dstage #cnext'); p.click('.dstage #cnext'); const t = () => p.$('#cclock b').textContent;
   await p.wait(1300); p.click('#cpause'); const a = t(); await p.wait(1500); ok(t() === a && a !== '5:00', `the clock stops: ${a} ${t()}`); p.click('#cplay'); await p.wait(1200); ok(t() !== a, 'the clock goes on');
   p.click('#cskip'); ok(p.$('.s-ask'), 'skip'); p.click('#cback'); ok(p.$('.s-talk'), 'back'); p.click('#cskip'); p.click('#cskip'); ok(p.$('.s-board'), 'the wall');
   await p.go('#/game'); ok(/Go on with the case/.test(p.text()), 'half done'); await p.go('#/case/c1'); await p.until('.s-board', 3000, 'goes on where it was left');
-  p.click('[data-cw]'); ok(p.$('.csheet') && p.$('.ctile.on') && p.$('#ckeep'), 'a tap on a word'); p.click('#ckeep'); ok(Object.keys(p.store().missed || {}).length === 1, 'kept in the notebook'); ok(!p.errs.length, 'errors ' + p.errs.slice(0, 2)); p.close();
+  p.click('[data-cw]'); ok(p.$('.csheet') && p.$('.dctile.on') && p.$('#ckeep'), 'a tap on a word'); p.click('#ckeep'); ok(Object.keys(p.store().missed || {}).length === 1, 'kept in the notebook'); ok(!p.errs.length, 'errors ' + p.errs.slice(0, 2)); p.close();
 }
 console.log(`${n} checks: ${bad ? bad + ' FAIL' : 'PASS'}`); process.exit(bad ? 1 : 0);
