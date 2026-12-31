@@ -22,7 +22,7 @@ def drag(p, x, y, dx, dy, steps=8, ms=16, hold=0, look=None):
 cards = lambda p: p.evaluate("()=>JSON.parse(localStorage.getItem('tcf-french-state-v1')).cards||{}")
 with sync_playwright() as pw:
     b = pw.chromium.launch(executable_path=os.environ.get('CHROME') or '/usr/bin/google-chrome')
-    p = phone(b, state(12)); p.goto(U + '#/words'); p.wait_for_selector('#show'); time.sleep(.6)
+    p = phone(b, state(12)); p.goto(U + '#/words'); p.wait_for_selector('#show'); time.sleep(1.3)      # the first card is dealt
     word = lambda: p.evaluate("()=>document.querySelector('.flash .big')?.textContent"); mid = lambda: p.evaluate("()=>{const r=document.querySelector('.flash .face').getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]}")
     ok('a pull to the side never leaves the app', p.evaluate("getComputedStyle(document.documentElement).overscrollBehaviorX") == 'none')      # otherwise Chrome goes back one page, now and then
     n = lambda: len(cards(p)); x, y = mid(); w = word(); drag(p, x, y, 200, 0); time.sleep(.3)

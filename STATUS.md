@@ -2,6 +2,17 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.172.0 (2026-12-31): dealt cards, the light of a voice, a livelier Progress page
+The owner saw a video about interface libraries, picked three ideas from samples and said "All three. Add improvements where you feel necessary". No library was added, everything is our own CSS and JavaScript.
+- **The Game:** the people fly from a pile at the bottom and turn over in the air. The clue is the next card: big in the middle while it is said, then it goes to its place (a tap sends it there at once). Crossed-out people fly off the wall, the others move together, the last two get big. The pause stops a card in the air.
+- **Word cards:** a round begins with a fan of cards, the next card lies face down on the pile and turns over when the one before leaves. Throwing with the finger is as before.
+- **The light of a voice:** a warm light behind the one who speaks (pictures with people, the Game, the word card, big listen buttons). It follows the list of mouths, not the sound itself, because measuring a clip on an iPhone would send it another way, which the silent switch turns off.
+- **While you speak:** rings round the record button and light at the edges follow the real voice, and a line says "I hear you", "Take your time" or, after five seconds of nothing, "I can't hear you yet. Come closer to the phone." It is not a mark. Nothing is stored or sent. Not in the real-exam mode.
+- **Progress:** the city lights up from left to right; four rings for the parts of the exam show the practice of the last seven days (30 listening questions, 20 reading, 3 texts, 20 times speaking = full) and, for listening and reading, how much was right. A ring opens its practice. They are not exam scores and the page says so. Study time: today is gold, a finger on a bar says the day and the minutes.
+- **Repaired on the way:** on a small phone the clue of case 3 covered the jobs of the lower three people.
+- "Reduce Motion": no cards fly, no light, everything is simply there.
+- Code: `dealt()` and `dealIn()` in `js/motion.js`, `js/glow.js` (new), `halo` in `js/people.js`, `deal`, `bigClue`, `sweep` in `js/detective.js`, `fourRings` and `wireHours` in `js/hours.js`. Test: `tools/tests/dealt.py`. Not tried on a real iPhone.
+
 ## v5.171.0 (2026-12-30): the last voice of the Game
 - One line of case 3 never came out clearly ("baril"). It is "Il y a dix minutes, j'ai vu quelqu'un avec du sirop." now, with our own voice and lips. All 111 lines of the three cases have a clip.
 

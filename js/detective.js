@@ -7,6 +7,8 @@ import { state, save, today, dayRec, bump } from './store.js';
 import { $, esc, render, onLeave, shuffle, fmtTime } from './ui.js';
 import { speak, stop, atPace, heard, SLOW } from './speech.js';
 import { watch } from './wave.js';
+import { dealt } from './motion.js';
+import { loud } from './people.js';
 import { pronHtml, speedHtml, numFr } from './say.js';
 import { lookup } from './tap.js';
 import { ding, hush, fanfare } from './ding.js';
@@ -82,7 +84,7 @@ function game(c, saved) {
     if (player.currentTime !== x.from) { x.from = player.currentTime; x.at = S.t; } if (player.paused || !player.currentTime) return x.lip = '_'; const t = x.from + Math.min(.3, (S.t - x.at) / 1000) * player.playbackRate, m = M.mouths?.[x.clip]; return x.lip = m ? m[Math.floor(t * 25)] || '_' : BABBLE[Math.floor(t * 10) % 12 * 7 % 12]; };
 
   // ---- people ----
-  const fig = (who, light = 'night', cls = '') => { const q = M.pics.who[`${who}.${light}`]; return q ? `<div class="cfig ${cls}" data-fig="${who}.${light}" style="--r:${(q.w / q.h).toFixed(4)}"><canvas width="${q.w}" height="${q.h}" role="img" aria-label="${esc(D.people[who].name)}"></canvas></div>` : ''; };
+  const fig = (who, light = 'night', cls = '') => { const q = M.pics.who[`${who}.${light}`]; return q ? `<div class="cfig ${cls}" data-fig="${who}.${light}" style="--r:${(q.w / q.h).toFixed(4)}"><canvas width="${q.w}" height="${q.h}" role="img" aria-label="${esc(D.people[who].name)}"></canvas><span class="clight" aria-hidden="true"></span></div>` : ''; };
   const image = src => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.decoding = 'async'; i.src = src; });
   const SHAPES = 'PFSTJKAEIOU';
   function wake() {
@@ -91,7 +93,9 @@ function game(c, saved) {
       let was = '', shut = 1600 + 900 * k; el.classList.add('in');
       const draw = t => { let c = STILL() ? '_' : lips(who), b = t - shut; if (b > 170) { shut = t + 1900 + Math.random() * 3600; b = -1; } const eye = STILL() || b < 0 ? -1 : b > 45 && b < 120 ? 1 : 0, now = c + eye; if (now === was) return; was = now;
         g.clearRect(0, 0, q.w, q.h); g.drawImage(a, 0, 0); const i = SHAPES.indexOf(c); if (i >= 0 && m) { const [, x, y, w, h] = q.mouth; g.drawImage(m, i % 4 * w, (i >> 2) * h, w, h, x, y, w, h); } if (eye >= 0 && e) { const [, x, y, w, h] = q.eyes; g.drawImage(e, eye * w, 0, w, h, x, y, w, h); } };
-      draw(S.t); const f = t => { if (el.isConnected) draw(t); }; frames.push(f);
+      const L = el.querySelector('.clight'); let lit = 0, put = 0;      // the light behind the one who speaks: it follows the lips, so it follows the voice
+      const shine = (t, ms) => { const x = talk, on = x && !x.off && x.who === who && !STILL(); lit += ((on ? .3 + .7 * loud(lips(who)) : 0) - lit) * Math.min(1, ms / (on ? 75 : 200)); if (Math.abs(lit - put) < .015 && (put || lit < .015)) return; put = lit < .015 ? 0 : lit; L.style.opacity = put.toFixed(3); L.style.transform = `scale(${(.9 + .14 * put).toFixed(3)})`; };
+      draw(S.t); const f = (t, ms) => { if (el.isConnected) { draw(t); shine(t, ms); } }; frames.push(f);
     });
     const s = stage.querySelector('.csnow'); if (s) snow(s);
   }
@@ -157,17 +161,17 @@ function game(c, saved) {
       });
     },
     board(s) {
-      const before = new Set(c.steps.slice(0, S.i).filter(x => x.t === 'board').flatMap(x => x.out)), left = new Set(s.out), faces = M.pics[c.photo || 'mug'];
-      const me = set(`<div class="cwall"></div><div class="cboard ${c.tags ? 'tagged' : ''}"><h1>Who doesn't fit?</h1><div class="cfaces">${c.board.map((n, i) => `<button type="button" class="cpol ${before.has(n) ? 'out old' : ''}" data-n="${n}" style="--r:${[-2.5, 1.6, -1.4, 1.8, -1.8, 2.4][i]}deg;--i:${i}" ${before.has(n) ? 'disabled' : ''}><u></u><img src="${pic(faces[n])}" alt=""><b>${esc(D.people[n].name)}</b>${(c.tags?.[n] || '').split('|').filter(Boolean).map(t => `<small lang="fr">${esc(t)}</small>`).join('')}<svg class="ccross" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M12 14C38 42 62 66 90 88"/><path pathLength="1" d="M88 12C64 40 38 62 10 90"/></svg></button>`).join('')}</div></div><div class="clow"></div>`, 'board');
+      const before = new Set(c.steps.slice(0, S.i).filter(x => x.t === 'board').flatMap(x => x.out)), left = new Set(s.out), faces = M.pics[c.photo || 'mug'], here = c.board.filter(n => !before.has(n)), moves = !STILL() && !!stage.animate;
+      const me = set(`<div class="cwall"></div><div class="cboard ${c.tags ? 'tagged' : ''}"><h1>Who doesn't fit?</h1><div class="cfaces ${here.length < 5 ? 'pairs' : ''}">${here.map((n, i) => `<button type="button" class="cpol" data-n="${n}" style="--r:${[-2.5, 1.6, -1.4, 1.8, -1.8, 2.4][i]}deg;"><u></u><img src="${pic(faces[n])}" alt=""><b>${esc(D.people[n].name)}</b>${(c.tags?.[n] || '').split('|').filter(Boolean).map(t => `<small lang="fr">${esc(t)}</small>`).join('')}<svg class="ccross" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M12 14C38 42 62 66 90 88"/><path pathLength="1" d="M88 12C64 40 38 62 10 90"/></svg></button>`).join('')}</div></div>${moves ? '<div class="cdeck" aria-hidden="true"><span class="cardback"></span><span class="cardback"></span><span class="cardback"></span></div>' : ''}<div class="clow"></div>`, 'board'), cards = [...stage.querySelectorAll('.cpol')];
       lines = [[...s.clue, mine()], ...(c.tags ? c.board.flatMap(n => c.tags[n].split('|')).filter((t, i, L) => L.indexOf(t) === i).map(t => [t, '', mine()]) : [])];
       const n = () => `Tap ${left.size === 1 ? 'one more person' : `the ${left.size} people`} to cross out.`;
       low(`<div class="cclue"><button type="button" class="cround red" data-say="${esc(s.clue[0])}" data-who="${mine()}" aria-label="Hear the clue">${ic('snd')}</button><div>${line(s.clue)}</div></div>${slider()}<p class="dcwho" id="chow" role="status">${n()}</p>${pass()}`);
-      let slips = 0; before.size || c.board.forEach((_, i) => wait(150 + 130 * i).then(() => noise('pin')));
-      stage.querySelectorAll('.cpol:not(.old)').forEach(b => b.onclick = () => { const w = b.dataset.n; if (b.classList.contains('out')) return;
+      let slips = 0; const landed = moves ? deal(cards) : 0;
+      cards.forEach(b => b.onclick = () => { const w = b.dataset.n; if (b.classList.contains('out')) return;
         if (left.delete(w)) { b.classList.add('out'); noise('pen'); if (left.size) return void (stage.querySelector('#chow').textContent = n()); S.run = false; score(!slips, s.key); stage.querySelectorAll('.cpol').forEach(x => { x.disabled = true; if (!x.classList.contains('out')) x.classList.add('kept'); });
-          const rest = c.board.length - before.size - s.out.length, box = stage.querySelector('#chow'); box.innerHTML = `<b>${rest === 1 ? 'One person left.' : `${rest} people left.`}</b>`; stage.querySelector('.cpass').outerHTML = nextBtn(rest === 2 ? 'Two left. Go on' : 'Go on'); after(() => go(S.i + 1)); return; }
+          const rest = here.length - s.out.length, box = stage.querySelector('#chow'); box.innerHTML = `<b>${rest === 1 ? 'One person left.' : `${rest} people left.`}</b>`; stage.querySelector('.cpass').outerHTML = nextBtn(rest === 2 ? 'Two left. Go on' : 'Go on'); after(() => go(S.i + 1)); if (moves) wait(650).then(() => sweep(cards, rest)); else if (rest === 2) stage.querySelector('.cboard h1').textContent = LAST; return; }
         slips++; b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); ding(false); pay(10); stage.querySelector('#chow').innerHTML = `<span class="dbad"><b>${esc(D.people[w].name)}</b> ${esc(s.why[w] || s.why['*'])}</span>`; });
-      wait(before.size ? 500 : 1100).then(() => me === scene && say(s.clue[0], mine()));
+      if (!moves) return void wait(before.size ? 500 : 1100).then(() => me === scene && say(s.clue[0], mine())); wait(landed).then(() => bigClue(s.clue, me));
     },
     note(s) {
       const me = set(`<div class="cwall"></div><div class="cpaper ${s.look || ''}"><div class="cpin" aria-hidden="true"></div>${s.lines.map((l, k) => `<p style="--i:${k}"><button type="button" class="cround red" data-say="${esc(l[0])}" data-who="${s.v}" aria-label="Hear this line">${ic('snd')}</button>${words(l[0])}</p>`).join('')}</div><div class="clow"></div>`, 'note'); lines = s.lines.map(l => [...l, s.v]); noise('paper');
@@ -210,6 +214,29 @@ function game(c, saved) {
       speakAll(s.lines, s.who, me, 1500);
     },
   };
+  // ---- the cards on the wall ----
+  const LAST = 'Two left. Who did it?';
+  // The people are dealt from a pile at the bottom, one by one, and turn over in the air. Says how long that takes.
+  function deal(L) {
+    const d = stage.querySelector('.cdeck'), D = stage.getBoundingClientRect(), x = D.x + D.width / 2, y = D.y + d.offsetTop + d.offsetHeight / 2;
+    L.forEach((b, i) => { const r = b.getBoundingClientRect(), turn = parseFloat(b.style.getPropertyValue('--r')); dealt(b, { x: x - r.x - r.width / 2, y: y - r.y - r.height / 2, s: d.offsetWidth / r.width, end: turn, arc: 46, ms: 560, delay: 220 + i * 95, cls: 'red' }); wait(220 + i * 95).then(() => noise('deal')); wait(220 + i * 95 + 480).then(() => noise('snap')); });
+    return 220 + L.length * 95 + 300;
+  }
+  // The clue is the next card of the pile: big in the middle while it is said, then it goes to its place below. A tap sends it there at once.
+  function bigClue(q, me) {
+    const strip = stage.querySelector('.cclue'), deck = stage.querySelector('.cdeck'); if (!strip || me !== scene) return; const b = document.createElement('div'); let gone = false; b.className = 'cbigc'; b.setAttribute('aria-hidden', 'true'); b.innerHTML = `<small>New clue</small><b lang="fr">${esc(q[0])}</b><span>${esc(q[1])}</span>`; stage.append(b); strip.style.opacity = 0;
+    const r = b.getBoundingClientRect(), d = deck.getBoundingClientRect(); dealt(b, { y: d.y + d.height / 2 - r.y - r.height / 2, s: .4, end: -2, arc: 30, ms: 600, cls: 'red' }); noise('deal'); deck.animate([{ transform: 'none' }, { transform: 'translateY(260px)' }], { duration: 360, delay: 200, easing: 'ease-in', fill: 'forwards' });
+    const settle = () => { if (gone || me !== scene) return; gone = true; b.style.pointerEvents = 'none'; const t = strip.getBoundingClientRect(), o = { duration: 420, easing: 'cubic-bezier(.6,0,.2,1)', fill: 'forwards' };
+      b.animate([{ transform: 'rotate(-2deg)', opacity: 1 }, { opacity: 1, offset: .7 }, { transform: `translate(0,${(t.y + t.height / 2 - r.y - r.height / 2).toFixed(1)}px) scale(${(t.width / r.width).toFixed(3)},${(t.height / r.height).toFixed(3)})`, opacity: 0 }], o); strip.style.opacity = ''; strip.animate([{ opacity: 0 }, { opacity: 0, offset: .6 }, { opacity: 1 }], o); wait(440).then(() => b.remove()); };
+    b.onclick = settle; wait(450).then(() => { noise('snap'); say(q[0], mine()); }); wait(2500).then(settle);
+  }
+  // The crossed-out people fly off the wall, the others move together. The last two get big.
+  function sweep(L, rest) {
+    const out = L.filter(b => b.classList.contains('out')), stay = L.filter(b => !out.includes(b)), box = stage.querySelector('.cfaces'), mid = stage.getBoundingClientRect(); noise('slide');
+    out.forEach((b, i) => { const r = b.getBoundingClientRect(), d = r.x + r.width / 2 < mid.x + mid.width / 2 ? -1 : 1; b.animate([{ transform: `rotate(${b.style.getPropertyValue('--r')})`, opacity: 1 }, { transform: `translate(${d * mid.width * .7}px,${mid.height * .35}px) rotate(${d * 60}deg)`, opacity: 0 }], { duration: 480, delay: i * 90, easing: 'cubic-bezier(.5,0,.9,.6)', fill: 'both' }); });
+    wait(480 + out.length * 90).then(() => { const was = stay.map(b => b.getBoundingClientRect()); out.forEach(b => { b.hidden = true; }); box.classList.add('pairs'); if (rest === 2) { box.classList.add('last'); stage.querySelector('.cboard h1').textContent = LAST; noise('boom'); }
+      stay.forEach((b, i) => { const n = b.getBoundingClientRect(), a = was[i], t = `rotate(${b.style.getPropertyValue('--r')})`; b.animate([{ transform: `translate(${a.x + a.width / 2 - n.x - n.width / 2}px,${a.y + a.height / 2 - n.y - n.height / 2}px) scale(${a.width / n.width}) ${t}` }, { transform: `translate(0,0) scale(1) ${t}` }], { duration: 520, easing: 'cubic-bezier(.3,1.3,.5,1)' }); }); });
+  }
   const row = async (L, who) => { const me = scene; for (const fr of L) if (!await say(fr, who) || me !== scene) return; };
   // The last picture: somebody else is there.
   async function twist(s) {

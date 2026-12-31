@@ -1,6 +1,6 @@
 import { todaysLesson, screenGrammar, screenLesson } from './grammar.js';
 import { loopBtn } from './loop.js';
-import { hoursCard, startClock } from './hours.js';
+import { hoursCard, startClock, wireHours, fourRings } from './hours.js';
 import { state, save, today, addDays, daysBetween, dayRec, bump, onSave, exportBackup, importBackup, put, keepText, onFull, storageFull,
   sync, initSync, onSync, signIn, signOutUser, resetPassword, syncNow, takeNew, setCalm, dropWord } from './store.js';
 import { C, loadContent, TAGS } from './content.js';
@@ -70,7 +70,7 @@ import { airHtml, airLine, airOn } from './onair.js';
 import { paperHtml } from './papers.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, TIPS, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.171.0';
+const VERSION = '5.172.0';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -294,7 +294,7 @@ function screenWords(only) {
     render('Word cards', `
       <div class="spread small muted" style="margin-bottom:8px"><span>${first ? '<b class="warn">New word</b>' : `${i + 1} of ${queue.length}`}</span><span>${esc(pack?.name || '')}</span></div>
       <div class="card flash center">
-        ${wordCard(w, shown, queue[i + 1])}
+        ${wordCard(w, shown, queue[i + 1], queue[i + 2])}
         <div><button class="ghost" id="hear">🔊 Listen</button></div>${speedHtml()}
         ${shown ? `<div class="zen">${esc(w.en)}${neHtml(w.fr, false, w.ne)}</div>
           ${pronHtml(w.fr, w.pron)}${noseHint([[w.fr, w.pron]])}
@@ -774,10 +774,11 @@ function screenProgress() {
     <p class="center small"><a href="#/placement">Retake placement test</a></p>`;
   // The words you learned last, as a wall of pictures. Tap one to hear it.
   const seen = new Map(); for (const l of zeroLessons()) if (state.zero[l.id]) for (const it of l.kind === 'letter' ? l.phrases || [] : l.items) if (it.fr.length < 24) seen.set(it.fr, it); const wall = [...seen.values()].slice(-18).reverse(), L = lights();
-  render('Progress', `${cityHtml({ tall: true })}<p class="won"><span class="lit"><i></i>${L.on} of ${L.all} words. Every new word lights up your city.</span></p>
+  render('Progress', `${cityHtml({ tall: true, sweep: true })}<p class="won"><span class="lit"><i></i><span><b class="cnt">${L.on}</b> of ${L.all} words. Every new word lights up your city.</span></span></p>
     <section class="lead"><h2>${run ? `${run} day${run > 1 ? 's' : ''} in a row` : 'Your week'}</h2>
       <div class="week">${week.map(d => { const on = dayCounts(d), some = inDay(d) > 0; return `<div class="${on ? 'on' : some ? 'some' : ''}"><i>${on ? '✓' : some ? '•' : ''}</i><span>${new Date(d + 'T12:00').toLocaleDateString('en-CA', { weekday: 'short' })}</span><span class="vh">${on ? 'done' : some ? 'started' : 'no practice'}</span></div>`; }).join('')}</div>
       <p class="small muted">${stage() === 0 ? `A day gets a check when you finish ${DAY} stops.` : 'A day gets a check when you finish 2 things from your plan.'} A missed day takes nothing away.</p></section>
+    ${fourRings()}
     <div class="tiles4">${fromZero() ? tile(`${zeroDone()}<small> of ${zeroLessons().length}</small>`, 'lessons', 'books', 'teal') : tile(Object.keys(state.grammar).length, 'grammar lessons', 'puzzle', 'teal')}${tile(Object.keys(state.cards).length, 'words in your cards', 'cards', 'sun')}${tile(Object.values(state.days).reduce((a, d) => a + (d.counts?.speaking || 0), 0), 'times you spoke', 'mic', 'pink')}${tile(state.writings.length, 'texts written', 'pen', 'blue')}</div>
     ${hoursCard()}
     ${wall.length ? `<section class="group"><h3 class="spread">Your newest words<a class="more" href="#/wordlist">All words</a></h3><div class="wrow">${wordWall(wall)}</div></section>` : ''}
@@ -794,7 +795,7 @@ function screenProgress() {
       <tr><td>Open exam mistakes</td><td>${Object.values(state.mistakes).filter(m => !m.fixed).length}</td></tr>
       <tr><td>Weeks studying</td><td>${weeks.toFixed(1)}</td></tr></table></div></details>
     ${st < 2 ? `<details class="later"><summary>Exam scores</summary>${exam}</details>` : ''}`, { tab: 'progress' });
-  wireWall(view);
+  wireWall(view); wireHours(view);
 }
 const monthThreeGoal = V2.monthThreeGoal;
 

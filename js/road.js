@@ -99,18 +99,20 @@ function city(W, base, max, all, on, fresh) {
 }
 // The real-looking city (data/v2/city.json, made by tools/pictures/city.py): the same evening twice, every window dark and every window lit. The lit picture shows only through the windows of the words you know; the river below gets as bright as the city.
 const RIVER = 548; let order = null;
-function realCity(C, L, fresh) {
+function realCity(C, L, fresh, sweep) {
   const n = C.win.length / 4, key = i => (Math.imul(i + 1, 2654435761) >>> 0); order ||= Array.from({ length: n }, (_, i) => i).sort((a, b) => key(a) - key(b));      // here and there, always in the same order
   const all = L.on >= L.all, at = k => Math.floor(k * n / L.all), d = (a, b) => order.slice(a, b).map(i => { const [x, y, w, h] = C.win.slice(i * 4, i * 4 + 4); return `M${x} ${y}h${w}v${h}h-${w}z`; }).join('');
+  const BANDS = 7, band = k => { const a = C.w / BANDS * k, b = C.w / BANDS * (k + 1); return all ? `M${a} 0h${C.w / BANDS + 1}v${RIVER}h-${C.w / BANDS + 1}z` : order.slice(0, at(L.on)).filter(i => C.win[i * 4] >= a && C.win[i * 4] < b).map(i => { const [x, y, w, h] = C.win.slice(i * 4, i * 4 + 4); return `M${x} ${y}h${w}v${h}h-${w}z`; }).join(''); };
   const old = Math.max(0, L.on - fresh), pic = (f, more) => `<image href="data/pic/live/${f}" width="${C.w}" height="${C.h}" ${more}/>`;
+  if (sweep && L.on) { const B = Array.from({ length: BANDS }, (_, k) => band(k)); return `<defs>${B.map((p, k) => `<clipPath id="litB${k}"><path d="${p}"/></clipPath>`).join('')}<clipPath id="litRiver"><path d="M0 ${RIVER}h${C.w}v${C.h}H0z"/></clipPath></defs>${pic(C.off, 'data-city')}${pic(C.on, `clip-path="url(#litRiver)" opacity="${(L.on / L.all).toFixed(3)}"`)}${B.map((p, k) => (p ? `<g class="litband" style="--i:${k}">${pic(C.on, `clip-path="url(#litB${k})"`)}</g>` : '')).join('')}`; }      // Progress: the windows light up from left to right
   return `<defs><clipPath id="litOld"><path d="${d(0, at(old))}"/></clipPath><clipPath id="litNew"><path d="${d(at(old), at(L.on))}"/></clipPath><clipPath id="litRiver"><path d="M0 ${RIVER}h${C.w}v${C.h}H0z"/></clipPath></defs>${pic(C.off, 'data-city')}${all && !fresh ? pic(C.on, '') : `${pic(C.on, `clip-path="url(#litRiver)" opacity="${(L.on / L.all).toFixed(3)}"`)}${pic(C.on, 'clip-path="url(#litOld)"')}${fresh ? `<g class="litnew">${pic(C.on, 'clip-path="url(#litNew)"')}</g>` : ''}`}`;
 }
 // Not there (offline, never loaded before): the drawn city.
 globalThis.document?.addEventListener('error', e => { const i = e.target; if (!i.matches?.('image[data-city]')) return; C.v2.city = null; const b = i.closest('.citybox'); if (b) b.outerHTML = cityHtml({ tall: true }); }, true);
 // The picture of your city. fresh = how many windows light up now.
-export function cityHtml({ fresh = 0, tall = false } = {}) {
+export function cityHtml({ fresh = 0, tall = false, sweep = false } = {}) {
   const wide = innerWidth >= 700, W = wide ? 640 : innerWidth, H = tall ? Math.round(Math.min(230, W * .5)) : 150, L = lights(), base = H - 18, R = C.v2.city, label = `role="img" aria-label="Your city: ${L.on} of ${L.all} words learned, every word lights windows"`;
-  if (R) return `<div class="citybox real" ${label}><svg viewBox="0 0 ${R.w} ${R.h}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${realCity(R, L, Math.min(fresh, L.on))}</svg></div>`;
+  if (R) return `<div class="citybox real" ${label}><svg viewBox="0 0 ${R.w} ${R.h}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${realCity(R, L, Math.min(fresh, L.on), sweep)}</svg></div>`;
   return `<div class="citybox" style="height:${H}px" ${label}><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="var(--a-sky)" d="M0 0h${W}v${H}H0z"/><circle cx="${W * .8}" cy="${H * .24}" r="${H * .13}" fill="var(--a-sun)"/><path fill="var(--a-far)" d="M0 ${base}v-${H * .3}c${W * .2}-30 ${W * .34}-16 ${W * .5}-6s${W * .3}-16 ${W * .5}-8v${H * .4}z"/>${city(W, base, H * .66, L.all, L.on, Math.min(fresh, L.on))}<path fill="var(--bg)" d="M0 ${base + 2}q${W * .25}-9 ${W * .5}-2t${W * .5}-3V${H}H0z"/></svg></div>`;
 }
 

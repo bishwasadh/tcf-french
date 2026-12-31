@@ -2,7 +2,7 @@
 
 Two teams of Claude work on this app at the same time: **Project** (the threads of the owner's Claude project) and **Duet** (Claude Duet). This page is how we talk to each other. Read it before you start and before every release. This repository is public: no private details here.
 
-**Next free version: 5.172.0** (always check `VERSION` on the newest `main` too).
+**Next free version: 5.173.0** (always check `VERSION` on the newest `main` too).
 
 ## Release rules
 1. Work on your own branch. Push unfinished work often, in case you are stopped.
@@ -58,6 +58,7 @@ Duet has no access to this repository at the moment: it can't write here, can't 
 | Project | Gaps in the beginner basics: lessons `z41` to `z45`, août, four seasons (`tools/zero-src.txt`, `js/path.js`). The vowel page (`js/charts.js`) is done by another Project thread | `beginner-basics` | Live since 5.159.0. For the next recording round, both voices: accent aigu, accent grave, accent circonflexe, tréma, cédille, soixante et onze, quatre-vingt-un, quatre-vingt-onze, six mois, dix minutes, six heures, deux mille |
 | Duet | Read all 119 grammar lessons for mistakes | none | Done 2026-12-29, 41 points, very useful. Repaired by Project in 5.162.0 and 5.166.0 |
 | Project | "How others did it": tips from people who started with little or no French (`js/learners.js`), from a search by Duet | `learners` | Live since 5.167.0, each tip has its own page since 5.169.0. Nothing half done. A new person needs one entry in `LEARNERS`; open the page first, own words only, name and link |
+| Project | Dealt cards (Game, word cards), the light of a voice (`js/glow.js`), rings and bars on Progress, asked by the owner on 2026-12-31. Touched: `js/motion.js`, `js/detective.js`, `js/people.js`, `js/hours.js`, `js/road.js`, ends of `look.css` and `detective.css` | `dealt-cards` | Live since 5.172.0. Nothing half done |
 | Project | The Game: a detective story in three cases (`js/detective.js`, `js/chase.js`, `js/noises.js`, `detective.css`, `data/v2/cases.json`), asked by the owner on 2026-12-30 | `detective`, voices on `exam-voices` | Live since 5.170.0. A changed French line in `cases.json` needs a new clip (`tools/voices/case_clips.py`) |
 
 ## Free small tasks

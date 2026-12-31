@@ -17,6 +17,7 @@ function hiss(len, vol, f, at = 0) {
 const N = {
   boom() { tone(120, 1.3, .55, { to: 42 }); hiss(.25, .12, 300); }, pin() { tone(190, .16, .3, { to: 80 }); hiss(.05, .12, 2200); }, pen() { hiss(.13, .16, 3200); hiss(.13, .16, 2700, .16); },
   tick() { tone(1700, .05, .06); }, tap() { tone(900, .06, .08, { to: 600 }); }, slide() { hiss(.35, .08, 900); }, turn() { hiss(.9, .16, 1100); tone(75, 1, .16, { type: 'triangle', to: 95 }); }, paper() { hiss(.4, .1, 4200); },
+  deal() { hiss(.17, .11, 1900); }, snap() { hiss(.04, .16, 3000); tone(240, .07, .12, { to: 130 }); },
   siren() { for (let i = 0; i < 3; i++) { tone(560, .8, .035, { type: 'triangle', to: 760, at: i * 1.2 }); tone(760, .8, .03, { type: 'triangle', to: 560, at: i * 1.2 + .6 }); } },
 };
 export const noise = n => { if (wake()) try { N[n](); } catch { } };

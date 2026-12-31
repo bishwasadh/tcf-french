@@ -5,6 +5,7 @@
 //   4. Nothing waits for a movement. render() puts the whole screen in place first; buttons and sound work from the first moment.
 //   5. Only position, size, turning and fading are moved, on few elements, so an iPhone stays smooth.
 //   6. A phone set to "Reduce Motion" gets a short soft fade instead. The real-exam mode stays still.
+import { noise } from './noises.js';
 export const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const OUT = 'cubic-bezier(.22,1,.36,1)', MOVE = 'cubic-bezier(.6,0,.2,1)';
 // Two springs, worked out from the physics (how long, how much it swings). Older browsers get a curve that is close.
@@ -69,6 +70,7 @@ export function animateRender(v, { back }) {
   }
   if (!turning && was) go(v, now.hash === was.back ? from(-28) : back ? from(28) : from(0, 8), 280);       // browsers that can't slide the old screen out
   if (v.querySelector('.finring')) return celebrate(v);
+  if (now.card && !was?.card) return dealIn(now.card);
   if (v.querySelector('.home')) return enterHome(v, !was);
   if (was && document.documentElement.dataset.turn === 'back' && turning) return;
   enterPage(v);
@@ -105,7 +107,24 @@ export function layWords(line, parts, tile) {
   go(s, [{ transform: `translate(${r.x + r.width / 2 - q.x - q.width / 2}px,${r.y + r.height / 2 - q.y - q.height / 2}px) scale(.74)` }, { transform: 'none' }], 341, 0, SOFT);
 }
 
+// ---------- Dealt cards ----------
+// A card flies in face down from (x, y), turns over half way and lands where it belongs. Used on the wall of the Game (js/detective.js) and for the word cards.
+// x, y = where it comes from, seen from its own place · s = how big it is there · r, end = how it is turned there and at the end. The back is only there while it flies.
+export function dealt(el, { x = 0, y = 0, s = 1, r = 0, end = 0, arc = 40, ms = 520, delay = 0, cls = '' } = {}) {
+  if (!el?.animate || calm()) return null; const back = document.createElement('span'), T = (x, y, r, s, turn) => `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) perspective(900px) rotate(${r}deg) scale(${s}) rotateY(${turn}deg)`, o = { duration: ms, delay, fill: 'backwards' };
+  back.className = `cardback ${cls}`; back.setAttribute('aria-hidden', 'true'); el.append(back);
+  const a = el.animate([{ opacity: 0, transform: T(x, y, r, s, 180), easing: 'step-start' }, { opacity: 1, transform: T(x, y, r, s, 180), offset: .001, easing: 'cubic-bezier(.4,0,.8,.7)' }, { opacity: 1, transform: T(x * .4, y * .4 - arc, (r + end) / 2, (s + 1) / 2 * 1.06, 90), offset: .42, easing: OUT }, { opacity: 1, transform: T(0, 0, end, 1, 0) }], o);
+  back.animate([{ opacity: 1 }, { opacity: 1, offset: .42 }, { opacity: 0, offset: .421 }, { opacity: 0 }], { ...o, fill: 'both' }); a.onfinish = a.oncancel = () => back.remove(); return a;
+}
+
 // ---------- Word cards ----------
+// The first card of a round: a fan of cards comes up from below, closes to a pile, and the top card turns over.
+function dealIn(now) {
+  const b = now.querySelector('.face'), r = b?.getBoundingClientRect(); if (!r?.width) return; const box = layer('ghost'), w = r.width * .3, h = w * 1.3, y0 = innerHeight - h * .5 - 84, cx = r.x + r.width / 2, n = 5; noise('deal');
+  for (let i = 0; i < n; i++) { const k = i - (n - 1) / 2, c = document.createElement('span'), fan = `translate(${k * w * .4}px,${Math.abs(k) ** 2 * 7}px) rotate(${k * 8}deg)`; c.className = 'cardback'; c.style.cssText = `inset:auto;left:${cx - w / 2}px;top:${y0 - h / 2}px;width:${w}px;height:${h}px`; box.append(c);
+    const a = go(c, [{ transform: `translate(0,${h * 1.5}px)`, easing: OUT }, { transform: fan, offset: .4 }, { transform: fan, offset: .5, easing: MOVE }, { transform: 'translate(0,0)', offset: .76, easing: 'ease-in' }, { transform: `translate(0,${h * 1.5}px)` }], 720, 0, 'linear'); if (a) a.onfinish = () => { c.remove(); if (!box.children.length) box.remove(); }; }
+  dealt(b, { y: y0 - r.y - r.height / 2, s: .3, arc: 20, ms: 560, delay: 400 }); [...now.querySelectorAll('.deck>i')].forEach((i, k) => go(i, [{ opacity: 0 }, { opacity: 1 }], 200, 880 + k * 60)); under(now, 60);
+}
 // The card you had is kept for a moment, so it can really turn over, or leave to the side.
 const faces = (old, now) => { const a = old.querySelector('.face'), b = now.querySelector('.face'); if (!a || !b) return null;
   const r = b.getBoundingClientRect(), box = layer('ghost'), w = document.createElement('div'); w.className = 'flash'; w.style.cssText = `position:absolute;min-height:0;padding:0;margin:0;left:${r.x}px;top:${r.y}px;width:${r.width}px;height:${r.height}px`; a.style.height = '100%'; w.append(a); box.append(w); return [a, b, box]; };
@@ -117,10 +136,10 @@ function turnCard(old, now) {      // the coloured card turns over, the meaning 
 }
 // A card the finger has thrown (js/touch.js) goes on from where it was let go, as fast as it was going.
 let thrown = null; export const throwCard = t => { thrown = t; };
-function nextCard(old, now) {      // "Again" goes left, back into the pile; a word you knew goes right. The card below it comes up.
+function nextCard(old, now) {      // "Again" goes left, back into the pile; a word you knew goes right. The next one, face down on the pile, comes up and turns over.
   const f = faces(old, now); if (!f) return; const [a, b, box] = f, T = thrown, again = T ? T.x < 0 : !!tap.el?.closest?.('[data-r="1"],[data-rate="1"],.rate>:first-child'), d = again ? -1 : 1, far = Math.min(420, innerWidth);
   a.animate([{ transform: T ? `translate(${T.x}px,0) rotate(${T.turn}deg)` : 'none', opacity: 1 }, { transform: `translate(${d * far}px,${again ? 24 : -18}px) rotate(${d * 9}deg)`, opacity: .3 }], { duration: T ? Math.max(120, Math.min(280, (far - Math.abs(T.x)) / Math.max(1, Math.abs(T.v)) * 1000)) : 320, easing: T ? 'cubic-bezier(.3,.5,.6,1)' : 'cubic-bezier(.4,0,.7,.6)', fill: 'forwards' }).onfinish = () => box.remove(); setTimeout(() => box.remove(), 640);
-  go(b, [{ transform: 'translateY(-9px) scale(.91)' }, { transform: 'none' }], 420, 60, SOFT); const i = now.querySelector('.deck>i'); if (i) go(i, [{ opacity: 0, transform: 'translateY(9px)' }, { opacity: .55, transform: 'none' }], 300, 180); under(now, 80);
+  dealt(b, { y: -9, s: .91, arc: 14, ms: 440 }); const i = now.querySelector('.deck>i'); if (i) go(i, [{ opacity: 0, transform: 'translateY(9px)' }, { opacity: 1, transform: 'none' }], 300, 180); under(now, 80);
 }
 // A letter card turns over when it is tapped: its other side is teal and big, and stays up while the letter sounds.
 export function flip(el, open) {
@@ -203,7 +222,9 @@ export function swipes(box, dots) {
 // A list or a page: the first rows rise a little, one after another. Bars grow, numbers count, on their own page only.
 function enterPage(v) {
   [...v.querySelectorAll('.rows>li,.grid2>li,.line-map li,.wgrid>*')].filter(x => seen(x)).slice(0, 9).forEach((li, i) => go(li, from(0, 12), 320, 40 + i * 28));
-  standUp(v.querySelector('.unitcover,.hellopic,.citybox,.now .thumb,.wpic'), 180); growBars(v); whenSeen(v.querySelector('.cols'), box => box.querySelectorAll('i').forEach((b, i) => go(b, [{ transform: 'scaleY(0)' }, { transform: 'none' }], 620, i * 34, SOFT))); if (document.body.dataset.page === 'progress') v.querySelectorAll('.nums b,.tile b').forEach((b, i) => countUp(b, 650, 120 + i * 50));
+  standUp(v.querySelector('.unitcover,.hellopic,.citybox,.now .thumb,.wpic'), 180); growBars(v); whenSeen(v.querySelector('.cols'), box => box.querySelectorAll('i').forEach((b, i) => go(b, [{ transform: 'scaleY(0)' }, { transform: 'none' }], 680, i * 34, LIVELY)));
+  whenSeen(v.querySelector('.four'), box => { box.querySelectorAll('.arc').forEach((c, i) => go(c, [{ strokeDashoffset: 100 }, { strokeDashoffset: c.dataset.to }], 1000, i * 110)); box.querySelectorAll('b').forEach((b, i) => countUp(b, 900, i * 110)); });
+  if (document.body.dataset.page === 'progress') v.querySelectorAll('.nums b,.tile b,.won .cnt').forEach((b, i) => countUp(b, 650, 120 + i * 50));
 }
 // Something further down moves when you get there. It is on the page in full before that, so nothing is ever missing.
 function whenSeen(el, f) {

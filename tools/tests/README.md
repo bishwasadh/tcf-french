@@ -10,6 +10,7 @@ Browser tests (Playwright + Chrome). From the repo root:
 6. `python3 exam.py` and `python3 mock.py` (sound in the exam parts; the whole mock test with a fast clock; good result: PASS)
 6. `python3 hours.py` (exam word cards and the study clock; good result: PASS)
 6. `WAV=<a French sentence.wav> SAYS="<its words>" python3 feedback.py` (writing check and speech check, with a pretend microphone; `LT=http://localhost:8099` uses a LanguageTool on this computer; good result: PASS)
+6. `python3 dealt.py` (dealt cards in the Game and the word cards, the light of a voice, your own voice with a pretend microphone, the rings and bars on Progress; good result: PASS)
 7. `python3 speed.py` (the sound speed slider on every screen, about a minute; good result: PASS)
 8. `python3 stuck_real.py` (broken versions in a real browser and the way out, about a minute, needs no server; good result: PASS)
 8. `python3 update_real.py` (an update from this version to a next one in a real browser, needs no server; good result: PASS)

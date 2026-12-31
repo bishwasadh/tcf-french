@@ -9,6 +9,6 @@ export function wave(on) {
   clearTimeout(off);
   if (!on) { off = setTimeout(() => document.body.classList.remove('sounding'), 60); return; }
   document.querySelectorAll(HOSTS).forEach(h => { if (h.querySelector(':scope>.wave')) return; const r = h.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight - 40) return; const w = document.createElement('span'); w.className = 'wave'; w.innerHTML = SVG; h.append(w); w.offsetWidth; });
-  document.body.classList.add('sounding');
+  document.body.classList.add('sounding'); dispatchEvent(new Event('voice-on'));      // js/glow.js: the light that follows the voice
 }
 export function watch(player) { player.addEventListener('playing', () => { if (!/^data:|^blob:/.test(player.src)) wave(true); }); for (const e of ['pause', 'ended', 'error', 'emptied']) player.addEventListener(e, () => wave(false)); return player; }

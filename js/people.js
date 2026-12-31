@@ -8,7 +8,9 @@ import { around } from './around.js';
 
 const SHAPES = 'PFSTJKAEIOU', STILL = matchMedia('(prefers-reduced-motion:reduce)');
 let mouths = null, asked = null;
-const loadMouths = () => (asked ||= fetch('data/v2/mouths.json').then(r => (r.ok ? r.json() : null)).then(m => { mouths = m; }).catch(() => { asked = null; }));
+const OPEN = { A: 1, O: .9, E: .85, I: .7, U: .65, J: .55, K: .5, T: .42, S: .4, F: .35, P: .12 };      // how loud a sound is, roughly, told by the mouth
+export const loud = c => OPEN[c] || 0;
+export const loadMouths = () => (asked ||= fetch('data/v2/mouths.json').then(r => (r.ok ? r.json() : null)).then(m => { mouths = m; }).catch(() => { asked = null; }));
 const W0 = 960, H0 = 720;      // every layer is a part of a picture of this size
 const place = id => C.v2.live?.places?.[id], folk = p => p.who.map(n => C.v2.live.people[n]);
 const at = f => C.v2.live.dir + f;
@@ -29,13 +31,14 @@ function images(id) {
   store.set(id, all); all.catch(() => store.delete(id)); if (store.size > 8) store.delete(store.keys().next().value);
   return all;
 }
+const exam = () => document.body.dataset.mode === 'exam';
 const speakers = new Map();      // who speaks in a picture, when the voice alone does not tell it
 export const speaks = (id, k) => speakers.set(id, k);
 
 // Which mouth is right now? '_' = closed. The player tells its time only a few times a second on some phones, so the time between is counted here.
 const clock = { src: '', t: -1, at: 0 };
 const BABBLE = 'TAKEPOSITUJE';
-function sound(now) {
+export function sound(now) {
   const v = voiceNow(); if (!v.on) { clock.src = ''; return null; }
   if (!v.src) return { kind: '', c: BABBLE[Math.floor(now / 95) % 12 * 7 % 12] };      // the phone's own voice: the mouth moves, but it can't know the sounds
   if (v.src !== clock.src || v.t !== clock.t) { clock.src = v.src; clock.t = v.t; clock.at = now; }
@@ -61,6 +64,8 @@ function run(canvas) {
       const top = focus >= 0 ? H0 : Math.min(...Q.map(q => q.lip[1] - q.u * 3.1));      // no hair is cut off
       return [w > W0 ? (W0 - w) / 2 : Math.max(0, Math.min(W0 - w, cx - w / 2)), Math.max(0, Math.min(H0 - h, cy - h * (wide ? .68 : focus >= 0 ? .56 : .44), top)), w];
     };
+    // A warm light behind the one who speaks. It follows the voice.
+    const halo = (q, a, room) => { const x = q.pivot[0], y = q.pivot[1] - q.u * 1.1, R = q.u * (room ? 4.6 : 2.7) * (.86 + .14 * a), G = g.createRadialGradient(x, y, q.u * .5, x, y, R); G.addColorStop(0, `rgba(255,205,96,${(.95 * a).toFixed(3)})`); G.addColorStop(.45, `rgba(255,170,60,${(.5 * a).toFixed(3)})`); G.addColorStop(1, 'rgba(255,150,40,0)'); g.fillStyle = G; g.fillRect(x - R, y - R, 2 * R, 2 * R); };
     const draw = now => {
       if (!W) return; const still = STILL.matches, t = now / 1000, s = still ? null : sound(now), v = target(), z = W / v[2];
       const who = s ? (!p ? (speaking(canvas) ? 0 : -1) : speakers.has(id) ? speakers.get(id) : Q.length < 2 ? 0 : Math.max(0, Q.findIndex(q => q.sex === s.kind))) : -1;
@@ -69,6 +74,7 @@ function run(canvas) {
         const [body, head, mouth, eyes, moods] = P[k], m = S[k], c = k === who ? s.c : '_', dt = Math.min(.1, (now - last) / 1000);
         if (c !== m.c) { m.old = m.c; m.c = c; m.at = now; }
         m.talk += ((k === who ? 1 : 0) - m.talk) * Math.min(1, dt * 4);
+        m.lit = (m.lit || 0) + ((k === who && !exam() ? .3 + .7 * loud(c) : 0) - (m.lit || 0)) * Math.min(1, dt * (k === who ? 13 : 5)); if (m.lit > .02) halo(q, m.lit, !!bg);
         const up = still ? 0 : Math.sin(t * 1.5 + k * 2) * 1.1, a = still ? 0 : (wave(t, .53, .9, k * 3 + 1) * .9 + wave(t, 1.9, 3.1, k * 5) * 1.3 * m.talk) * Math.PI / 180;
         g.drawImage(body, q.body[1], q.body[2] + up);
         g.save(); g.translate(q.pivot[0], q.pivot[1] + up * .8); g.rotate(a); g.translate(-q.pivot[0], -q.pivot[1] + (still ? 0 : wave(t, 2.3, 3.7, k) * .9 * m.talk));

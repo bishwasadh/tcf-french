@@ -1,4 +1,5 @@
 // Weekly self-recording. Audio stays on this device (IndexedDB). It is not synced and not in backups.
+import { micLight } from './glow.js';
 const DB = 'tcf-french-recordings', STORE = 'rec';
 function db() {
   return new Promise((res, rej) => {
@@ -27,9 +28,10 @@ export async function start(open) {
   const m = mime(); const rec = new MediaRecorder(stream, m ? { mimeType: m } : undefined);
   const chunks = []; const t0 = Date.now();
   rec.ondataavailable = e => e.data.size && chunks.push(e.data);
-  rec.start(1000);
+  rec.start(1000); const dark = micLight(stream);
   return {
     stop: () => new Promise(res => {
+      dark();
       rec.onstop = () => { if (!open) stream.getTracks().forEach(t => t.stop()); res({ blob: new Blob(chunks, { type: rec.mimeType || m || 'audio/webm' }), mime: rec.mimeType || m, secs: Math.round((Date.now() - t0) / 1000) }); };
       rec.stop();
     }),
