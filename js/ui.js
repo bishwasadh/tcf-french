@@ -24,6 +24,8 @@ let here = '', small = false, root = '';       // the screen now, whether it is 
 // after three lessons in a row leads to the page where you started them. A page that is on it already cuts it there, so Back never goes round in a circle.
 // side = pages that stand beside each other (Next: days, Next: articles). They take each other's place, so Back leaves them with one tap. null = every page counts.
 let trail = [];
+let shown = () => { }, soon = 0;                           // what follows a moment after each new page (js/app.js: its voices are fetched)
+export const setShown = fn => { shown = fn; };
 function walk(now, { main, focus, back, side }) {
   const i = trail.findIndex(t => t.h === now), top = trail.at(-1);
   if (main) trail = [{ h: now }];
@@ -51,6 +53,7 @@ export function render(title, html, { back = null, tab = null, side = location.h
   subs?.querySelectorAll('a').forEach(a => { const on = a.getAttribute('href') === now; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   window.scrollTo(0, 0);
   moveTab(); animateRender($('#view'), { back: to || null });
+  clearTimeout(soon); soon = setTimeout(shown, 250);
 }
 // "Skip": every question outside a test can be passed. No mark, no mistake, and it is not asked again. SKIP goes under the question, onSkip(f) after render(); look.css hides it as soon as the answer bar is there.
 export const SKIP = '<button class="ghost skipq" id="skq">Skip</button>';

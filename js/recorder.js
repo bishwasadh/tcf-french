@@ -31,9 +31,9 @@ export async function start(open) {
   rec.start(1000); const dark = micLight(stream);
   return {
     stop: () => new Promise(res => {
-      dark();
-      rec.onstop = () => { if (!open) stream.getTracks().forEach(t => t.stop()); res({ blob: new Blob(chunks, { type: rec.mimeType || m || 'audio/webm' }), mime: rec.mimeType || m, secs: Math.round((Date.now() - t0) / 1000) }); };
-      rec.stop();
+      dark();      // a phone call may have ended the recording already: then what was said before it is kept
+      const done = rec.onstop = () => { if (!open) stream.getTracks().forEach(t => t.stop()); res({ blob: new Blob(chunks, { type: rec.mimeType || m || 'audio/webm' }), mime: rec.mimeType || m, secs: Math.round((Date.now() - t0) / 1000) }); };
+      if (rec.state === 'inactive') done(); else rec.stop();
     }),
   };
 }

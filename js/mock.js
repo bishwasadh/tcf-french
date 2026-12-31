@@ -169,6 +169,8 @@ function runListening(mock, m) {
   const items = listenItems(m, mock); let wait = null, over = false;
   const finish = () => { if (over) return; over = true; clearTimeout(wait); T.off(); Q.off(); closeQuestions('listening', items); };
   const adv = () => { const A = run(); if (!A || over) return; stop(); clearTimeout(wait); A.answers[A.idx] = A.pick ?? null; A.pick = null; A.idx++; A.played = false; A.qEnd = 0; save(); draw(); };
+  // A phone call or another app stopped the recording: the test waits, and the recording starts again with the round button.
+  const cut = n => { const A = run(); if (over || !A || A.idx !== n || !A.played || A.qEnd || !$('#play')) return; A.played = false; live = false; save(); draw(); };
   const draw = () => {
     const A = run(); if (!A) return; if (A.idx >= items.length) return finish();
     const it = items[A.idx], n = A.idx; preloadLines(it); preloadLines(items[n + 1]);
@@ -179,7 +181,7 @@ function runListening(mock, m) {
       render('Listening', `${h}<section id="now">${airHtml(it, { mode: 'once' })}<h2 class="center" id="st">${live ? 'Get ready' : 'The test is waiting'}</h2><p class="muted center">${live ? '' : 'Press the round button to go on. '}The question comes after the recording.</p></section>${endLink}`, NOBACK);
       const go = async () => {
         const B = run(); clearTimeout(wait); if (!B || B.idx !== n || B.played || over) return; live = true; B.played = true; save(); if ($('#st')) { $('#st').textContent = 'Listen'; $('#now').classList.add('on'); $('#play').disabled = true; airOn(it, true); }
-        if (await playLines(it, 0, it.lines.length - 1, { rate: 1, real: true, onLine: i => airLine(it, i, 1) }) === false) return;
+        if (await playLines(it, 0, it.lines.length - 1, { rate: 1, real: true, onLine: i => airLine(it, i, 1) }) === false) return cut(n);
         const D = run(); if (!D || D.idx !== n || over || !$('#now')) return; D.qEnd = Date.now() + secsFor(mock, it) * 1000; save(); draw();
       };
       $('#play').onclick = () => { unlock(); go(); }; if (live) wait = setTimeout(go, 1800);
@@ -199,7 +201,7 @@ function runListening(mock, m) {
     $('#nx').onclick = () => { live = true; adv(); };
     if (A.played) Q.now(); else {
       const go = async () => {
-        const B = run(); clearTimeout(wait); if (!B || B.idx !== n || B.played || over) return; live = true; B.played = true; save(); if (await hear(x, { real: true, once: true }) === false) return;
+        const B = run(); clearTimeout(wait); if (!B || B.idx !== n || B.played || over) return; live = true; B.played = true; save(); if (await hear(x, { real: true, once: true }) === false) return cut(n);
         const D = run(); if (!D || D.idx !== n || over) return; D.qEnd = Date.now() + secsFor(mock, it) * 1000; save(); draw();
       };
       $('#play').onclick = () => { unlock(); go(); }; if (live) wait = setTimeout(go, 1500);

@@ -5,7 +5,7 @@
 // Nothing is closed, and nobody loses: a wrong answer is explained and costs a few seconds. When the clock is at zero, the train waits.
 import { state, save, today, dayRec, bump } from './store.js';
 import { $, esc, render, onLeave, shuffle, fmtTime } from './ui.js';
-import { speak, stop, atPace, heard, SLOW } from './speech.js';
+import { speak, stop, atPace, heard, guardSound, SLOW } from './speech.js';
 import { watch } from './wave.js';
 import { dealt } from './motion.js';
 import { loud } from './people.js';
@@ -54,7 +54,7 @@ const player = watch(new Audio()); player.preload = 'auto';
 function game(c, saved) {
   render('Case ' + c.n, `<div class="dcase" id="case"><div class="dstage" id="stage"></div><div class="chud"><button type="button" class="cround" id="cx" aria-label="Leave the case">${ic('x')}</button><span class="cclock" id="cclock" role="timer" hidden>${ic('train')}<b></b></span><button type="button" class="cround" id="cpause" aria-label="Pause">${ic('pause')}</button></div><div class="cflash" id="cflash" aria-hidden="true"></div></div>`, { back: '#/game' });
   const root = $('#case'), stage = $('#stage'), clock = $('#cclock'), S = { t: 0, left: saved?.left ?? c.time, i: saved?.i ?? -1, held: false, run: false, right: saved?.right || 0, of: saved?.of || 0, missed: saved?.missed || [] };
-  let gone = false, last = 0, timers = [], frames = [], scene = 0, lines = [], talk = null, raf = 0, secs = -1, answered = new Set(saved?.answered || []);
+  let free = null, gone = false, last = 0, timers = [], frames = [], scene = 0, lines = [], talk = null, raf = 0, secs = -1, answered = new Set(saved?.answered || []);
 
   // The clock of the game. Everything that waits, waits here.
   const wait = ms => { const me = scene; return new Promise(ok => timers.push({ at: S.t + ms, go: () => me === scene && ok() })); };
@@ -75,7 +75,8 @@ function game(c, saved) {
       const me = talk = { fr, who, clip: f || '', off: false, at: 0, from: 0, res: ok }, fin = () => { if (me.off) return; me.off = true; if (talk === me) talk = null; quiet(false); mark(); ok(true); };
       me.own = async () => { me.clip = ''; me.from = 0; await speak(fr, { who: v }); if (!me.off && !S.held) fin(); }; mark();
       if (!f) { if (!S.held) me.own(); return; }
-      player.onended = fin; player.onerror = () => { if (!me.off) me.own(); }; player.src = M.voice.dir + f; atPace(player, 1); me.play = () => { atPace(player, 1); player.play().catch(e => { if (!me.off && !S.held && e?.name !== 'AbortError') me.own(); }); }; if (!S.held) me.play();
+      player.onended = fin; player.onerror = () => { if (!me.off) me.own(); }; free?.(); free = guardSound(player, () => { if (me.off || S.held || !me.clip) return; player.pause(); me.own(); }, () => { if (!me.off && !S.held && me.clip) pause(); });      // a call pauses the game
+      player.src = M.voice.dir + f; atPace(player, 1); me.play = () => { atPace(player, 1); player.play().catch(e => { if (!me.off && !S.held && e?.name !== 'AbortError') me.own(); }); }; if (!S.held) me.play();
     });
   }
   // Which mouth is right now? One letter for 40 ms of the clip, '_' = closed.
@@ -268,5 +269,5 @@ function game(c, saved) {
   $('#cpause').onclick = () => (S.held ? play() : pause()); $('#cx').onclick = () => { location.hash = '#/game'; };
   const hide = () => { if (document.hidden) pause(); }, key = e => { if (e.target.matches?.('input,textarea')) return; if (e.key === 'Escape' || e.key === 'p') { e.preventDefault(); S.held ? play() : pause(); } }; document.addEventListener('visibilitychange', hide); document.addEventListener('keydown', key);
   raf = requestAnimationFrame(tick); S.i >= 0 ? go(S.i) : cover();
-  return { end() { if (gone) return; gone = true; hushVoice(); scene++; cancelAnimationFrame(raf); under(false); hold(false); stop(); document.removeEventListener('visibilitychange', hide); document.removeEventListener('keydown', key); } };
+  return { end() { if (gone) return; gone = true; free?.(); hushVoice(); scene++; cancelAnimationFrame(raf); under(false); hold(false); stop(); document.removeEventListener('visibilitychange', hide); document.removeEventListener('keydown', key); } };
 }

@@ -4,15 +4,15 @@ import { hoursCard, startClock, wireHours, fourRings } from './hours.js';
 import { state, save, today, addDays, daysBetween, dayRec, bump, onSave, exportBackup, importBackup, put, keepText, onFull, storageFull,
   sync, initSync, onSync, signIn, signOutUser, resetPassword, syncNow, takeNew, setCalm, dropWord } from './store.js';
 import { C, loadContent, TAGS } from './content.js';
-import { speak, stop, playLines, hasVoice, voiceStatus, VOICE_HELP, setMainAccent, setPace, setTeacher, hasTeachers, hasExamVoices } from './speech.js';
+import { speak, stop, playLines, hasVoice, voiceStatus, VOICE_HELP, setMainAccent, setPace, setTeacher, hasTeachers, hasExamVoices, warm } from './speech.js';
 import { nclc, nclcLabel, TARGET, MAX, estimateFromLevels } from './scoring.js';
 import { fsrs, generatorParameters, createEmptyCard, Rating } from '../vendor/ts-fsrs.js';
-import { $, esc, onLeave, runCleanup, toast, copy, render, fmtTime, niceDay, wc, fr, block, accentBar, SKIP, onSkip, onBack } from './ui.js';
+import { $, esc, onLeave, runCleanup, toast, copy, render, fmtTime, niceDay, wc, fr, block, accentBar, SKIP, onSkip, onBack, setShown } from './ui.js';
 import { initTap, playWord, wordExtras, wireExtras, recordingCredit, myWordList } from './tap.js';
 import * as V2 from './v2.js';
 import * as DR from './drills.js';
 import * as Z from './zero.js';
-import { leftHalfway } from './zero.js';
+import { leftHalfway, warmLesson } from './zero.js';
 import { screenTalks, talksDone, talkCount, nextTalk, talkToday } from './talks.js';
 import { fitDay, inHours, LENGTHS, USUAL } from './dayplan.js';
 import { screenStories, chapters, chaptersDone, chapterDue, chapterToday } from './stories.js';
@@ -70,7 +70,7 @@ import { airHtml, airLine, airOn } from './onair.js';
 import { paperHtml } from './papers.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, TIPS, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.172.0';
+const VERSION = '5.173.0';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -925,7 +925,7 @@ const routes = {
 // The main pages: here nothing is half done, so progress from another device may come in.
 const quiet = () => !state.activeMock && /^#\/(today|practice|game|tests|progress|settings)?$/.test(location.hash || '#/') && !document.activeElement?.matches?.('input,textarea,select');
 function route() {
-  runCleanup(); takeNew();
+  runCleanup(); takeNew(); shownDay = today();
   const [name, ...args] = (location.hash.replace(/^#\/?/, '') || 'today').split('/');
   if (state.activeMock && name !== 'mockrun') { location.hash = '#/mockrun'; return; }
   document.body.dataset.mode = name === 'mockrun' ? 'exam' : ''; document.body.classList.toggle('finding', name === 'search' || name === 'dictionary');
@@ -946,11 +946,22 @@ function sayFull() {
   let n = $('#full'); if (!n) { n = document.createElement('div'); n.id = 'full'; n.className = 'note'; n.setAttribute('role', 'alert'); view.before(n); n.innerHTML = '<b>Not saved on this device</b><p>Your newest work could not be stored. The storage for this app may be full. Nothing was deleted: keep the app open and download a backup, then free some space on the device.</p><button class="wide" id="fullbk">Download a backup</button>'; n.querySelector('button').onclick = exportBackup; }
   n.hidden = !storageFull();
 }
+let toldLate = 0;
+// On an iPhone the app is seldom really closed: it sleeps and wakes up where it was, perhaps the next morning. So when it wakes up (and once a minute) it looks:
+// is it another day? Then the plan, the days in a row and the words of today are drawn again, on a main page only. Was the last look for a new version long ago? Then it asks.
+const LOOK = 30 * 60000; let shownDay = today(), looked = Date.now();
+function wake() {
+  if (document.visibilityState === 'hidden') return;
+  if (Date.now() - looked > LOOK && navigator.onLine !== false) { looked = Date.now(); navigator.serviceWorker?.getRegistration().then(r => r?.update()).catch(() => { }); }
+  if (today() !== shownDay) { updateStreak(); if (quiet()) { shownDay = today(); route(); } }
+}
 async function boot() {
   applyTheme();
   try {
     await loadContent();
   } catch (e) { view.innerHTML = `<div class="card">Could not load the study content. Connect to the internet once, then reopen the app.<button class="primary wide" data-newest style="margin-top:14px">Get the newest version</button><p class="small muted">${esc(e.message)}</p></div>`; return; }
+  document.addEventListener('visibilitychange', wake); addEventListener('focus', wake); addEventListener('pageshow', wake); setInterval(wake, 60000);
+  setShown(() => { if (document.body.dataset.mode !== 'exam') warm([...view.querySelectorAll('[lang=fr]')].slice(0, 40).map(e => e.textContent.trim()).filter(t => t && t.length < 200).slice(0, 14)); });      // the French that stands on a page is heard at once
   countWords(wordQueueSize, wordQueue); addEventListener('hashchange', () => turnPage(route));
   initMock({ recordAnswer }); initLadder({ recordAnswer }); initReadsteps({ recordAnswer }); initLong({ recordAnswer }); initRecordings({ recordAnswer }); initSets({ learn: learnSet }); initTap(); setBuzz(); initIcons(); initSearch(); initTyping(); initKeys(); setMainAccent(state.settings.accent); setPace(state.settings.pace); setTeacher(state.settings.teacher);
   document.addEventListener('click', e => {
@@ -967,6 +978,8 @@ async function boot() {
   route();
   initSync();
   fetch('data/credits.html').then(r => r.text()).then(t => { C.credits = t; if (location.hash === '#/credits') screenCredits(); }).catch(() => { });      // nobody waits for the licences
+  addEventListener('voice-late', () => { if (Date.now() - toldLate < 60000) return; toldLate = Date.now(); toast(navigator.onLine === false ? 'No internet: your device reads this one' : 'Weak internet: your device reads this one'); });
+  setTimeout(() => { const l = stage() === 0 ? nextZero() : fromZero() && nextMiddle(); if (l) warmLesson(l); }, 20000);      // the next lesson also opens without internet
   setTimeout(savePictures, 90000);      // the pictures for later, without internet
   // A new version starts by itself, but not while someone is in a test or a lesson, writes, records or reads a result: then at the next page.
   if ('serviceWorker' in navigator) { const had = !!navigator.serviceWorker.controller; navigator.serviceWorker.register('sw.js').catch(() => {}); navigator.serviceWorker.addEventListener('controllerchange', () => { if (!had) return; const go = () => { if (!state.activeMock && !document.body.classList.contains('focus') && !document.querySelector('#view .fb, #view .fb-wait, #view .fb-bar:not([hidden]), #view [data-chk], #view .reclive, #view .live, #view textarea:focus')) location.reload(); }; addEventListener('hashchange', () => setTimeout(go, 700)); go(); }); }

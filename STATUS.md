@@ -2,6 +2,14 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.173.0 (2026-12-31): steadier sound, and an app that wakes up well
+The owner: "work in improvement of program rather than new contents". Nothing new to learn, only how the app works.
+- **Weak internet.** All voices of a lesson are fetched when it opens, those of every other page when it is shown, and the next lesson 20 seconds after the start (`warm`, `warmLesson`). A clip that does not come within 8 seconds is said by the device's voice, and a line says why. Before, the lesson stayed silent.
+- **A phone call, another app, pulled-out headphones** (`guardSound` in `js/speech.js`). The mock test waits and plays the recording again with a tap; before, it stood still until the time was over. The short test and the Game wait too. A recording of your own that a call cut off is kept (`js/recorder.js`).
+- **Waking up** (`wake` in `js/app.js`). An iPhone lets the app sleep for days. On a new day the main page is drawn again, and after half an hour the app asks for a new version by itself.
+- **Full storage** (`sw.js`): a voice or picture that can't be saved is still used.
+- Test: `tools/tests/steady.py`. Not tried on a real iPhone.
+
 ## v5.172.0 (2026-12-31): dealt cards, the light of a voice, a livelier Progress page
 The owner saw a video about interface libraries, picked three ideas from samples and said "All three. Add improvements where you feel necessary". No library was added, everything is our own CSS and JavaScript.
 - **The Game:** the people fly from a pile at the bottom and turn over in the air. The clue is the next card: big in the middle while it is said, then it goes to its place (a tap sends it there at once). Crossed-out people fly off the wall, the others move together, the last two get big. The pause stops a card in the air.

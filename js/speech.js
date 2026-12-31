@@ -59,13 +59,25 @@ function voiceUrl(t, who = teacher) {      // who: this person first, for two pe
 }
 // One player for all clips: iPhones only let a player start by itself after it has once been started by a tap.
 const player = watch(new Audio()); player.preload = 'auto'; let endPlay = null;
+// A sound can stop in two ways that no player reports: the clip never arrives (weak internet), or a phone call, another app or pulled-out headphones pause it.
+// Without this a lesson waits for ever. dead() = nothing has moved for eight seconds, cut() = paused by something outside the app. Returns the way to switch it off.
+const STALL = 8000;
+export function guardSound(p, dead, cut) {
+  let at = -1, still = 0, off = false; const end = () => { off = true; clearInterval(id); p.removeEventListener('pause', paused); };
+  const paused = () => setTimeout(() => { if (!off && p.paused && !p.ended) cut(); }, 400);
+  const id = setInterval(() => { if (p.paused || p.currentTime !== at) { at = p.currentTime; still = 0; } else if ((still += 500) >= STALL) dead(); }, 500);
+  p.addEventListener('pause', paused); return end;
+}
+const late = () => dispatchEvent(new Event('voice-late'));      // js/app.js says why another voice speaks
 function playUrl(url, rate, real) {
   endPlay?.(false);
   return new Promise(res => {
-    const fin = r => { if (endPlay === fin) { endPlay = null; player.onended = player.onerror = null; res(r); } };   // true = played, false = stopped, null = could not play
-    endPlay = fin; player.onended = () => fin(true); player.onerror = () => fin(null);
+    const fin = r => { if (endPlay === fin) { endPlay = null; free(); player.onended = player.onerror = null; res(r); } };   // true = played, false = stopped, null = could not play
+    const lost = () => { if (endPlay !== fin) return; late(); fin(null); };
+    const free = guardSound(player, () => { if (endPlay === fin) player.pause(); lost(); }, () => fin(false));
+    endPlay = fin; player.onended = () => fin(true); player.onerror = lost;
     player.src = url; atPace(player, rate, real);
-    player.play().catch(() => fin(null));
+    player.play().catch(e => (/NotAllowed|Abort/.test(e?.name) ? fin(null) : lost()));
   });
 }
 // Call this in a tap: afterwards an iPhone lets the exam start the next recordings by itself.
@@ -176,6 +188,17 @@ export async function speak(text, { accent = 'main', rate = 0.9, real = false, w
   });
 }
 
+// Fetches the voices of a page before they are needed, three at a time, so a tap is heard at once also on weak internet, and a lesson that was opened goes on without any.
+// The service worker keeps them (sw.js). A text without a clip of its own is left out.
+const warmed = new Set(); let line = [], busy = 0;
+const soundUrl = t => humanUrl(t) || voiceUrl('~' + t) || voiceUrl('~~' + t);
+export function warm(texts, letter = false) {
+  if (navigator.onLine === false || navigator.connection?.saveData) return;
+  for (const t of texts) for (const u of t ? (letter ? [soundUrl(t), voiceSets[teacher]?.f['~~' + t] && voiceUrl('~~' + t)] : [voiceUrl(t)]) : []) if (u && !warmed.has(u)) { warmed.add(u); line.push(u); }
+  const go = () => { while (busy < 3 && line.length) { const u = line.shift(); busy++; fetch(u).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).catch(() => { warmed.delete(u); }).finally(() => { busy--; go(); }); } };
+  go();
+}
+
 // Several short things in a row: [{ fr, who, k, gap }]. onItem(k) says which one is heard now, -1 = the end. true = heard to the end, false = stopped.
 export async function speakRow(list, { rate = .85, real = false, onItem } = {}) {
   stop(); const me = row = token;
@@ -214,7 +237,8 @@ export async function playLines(item, from, to, { rate, onLine, real = false } =
     onLine && onLine(i);
     const [sp, text] = item.lines[i];
     const own = examUrl(item, i); heard(() => playLines(item, i, i, { rate, onLine, real }));
-    if (!own || await playUrl(own, rate || 1, real) === null) { if (my !== token) return false; await speak(text, { accent: accentFor(item, sp), rate, real }); }
+    const r = own ? await playUrl(own, rate || 1, real) : null; if (r === false) { if (my === token) onLine?.(-1); return false; }      // stopped, or cut off by a phone call
+    if (r === null) { if (my !== token) return false; await speak(text, { accent: accentFor(item, sp), rate, real }); }
     if (my !== token) return false;
     await new Promise(r => setTimeout(r, 350));
   }

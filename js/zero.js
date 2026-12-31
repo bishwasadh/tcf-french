@@ -5,7 +5,7 @@
 import { loopBtn } from './loop.js';
 import { state, save, today, dayRec, bump, keepBest } from './store.js';
 import { C } from './content.js';
-import { speak, stop, voiceStatus, VOICE_HELP, hasClip, norm, speakSound, speakQuiz, quizClip, SLOW } from './speech.js';
+import { speak, stop, voiceStatus, VOICE_HELP, hasClip, norm, speakSound, speakQuiz, quizClip, warm, SLOW } from './speech.js';
 import { $, esc, render, onLeave, shuffle, SKIP } from './ui.js';
 import { recording, playRecording, sayText } from './tap.js';
 import { piecesHtml } from './pieces.js';
@@ -68,6 +68,12 @@ export function buildSteps(l, canHear = () => true) {
   P.forEach(it => S.push({ t: 'q', q: { hear: canHear(it), show: canHear(it) ? '' : it.fr, q: canHear(it) ? 'Listen. What does it mean?' : 'What does this mean?', it, right: it.en, ch: shuffle([...P.map(x => x.en), P.some(x => x.en === 'yes') ? 'maybe' : 'good night']) } }));
   if (!letter) S.push({ t: 'try', items: mix.slice(0, 3) });
   return S;
+}
+
+// All voices of a lesson, fetched when it opens (speech.js).
+export function warmLesson(l) {
+  const letter = l.kind === 'letter'; warm(l.items.filter(it => letter && !it.use).map(it => it.say), true);
+  warm([...l.items.filter(it => !letter || it.use).map(it => it.say || sayText(it.fr)), ...Object.values(l.hear || {}).flat().map(h => h?.[0]), ...(l.phrases || []).map(it => it.say || sayText(it.fr)), ...l.items.map(it => it.ex?.[0])]);
 }
 
 // ---------- One lesson ----------
@@ -197,5 +203,5 @@ export function screenZeroLesson(id) {
   const wall = items => view().querySelectorAll('[data-hearw]').forEach((b, k) => b.onclick = () => { hop(b.firstElementChild); say(items[k]); });
   const draw = () => { if (i < 0) return place(l.id) ? drawIntro() : next(); const s = S[i]; if (!s) return finish(); if (s.t === 'learn') drawLearn(s.it); else if (s.t === 'guess') drawGuess(s.g); else if (s.t === 'tip') drawTip(s.p); else if (s.t === 'q') drawQ(s.q); else if (s.t === 'talk') drawTalk(l, s, { top: top(), opt, next, back: goBack }); else if (s.t === 'text') drawText(l, { top: top(), opt, next, back: goBack }); else drawTry(s.items); };
   onLeave(() => { hush(); stop(); if (off) off(); });
-  draw();
+  draw(); warmLesson(l);
 }

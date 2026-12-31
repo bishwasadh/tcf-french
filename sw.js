@@ -1,16 +1,25 @@
 // Offline support. The saved copy is used first, so the app opens at once, also with a weak signal or none.
 // New files arrive ONLY when CACHE changes: raise it here and VERSION in js/app.js together (tools/check.py compares them).
-const CACHE = 'tcf-french-v5.172.0';
+const CACHE = 'tcf-french-v5.173.0';
 // Voice clips stay saved when the app updates. A changed clip gets a new file name.
 const VOICE = 'tcf-voice';
 // The speech checker (59 MB) has its own box too. js/hear-worker.js fills it, only when the learner asks for it.
 const HEAR = 'tcf-hear-1';
 // Real-looking pictures: they stay saved when the app updates, a changed picture gets a new file name. js/people.js asks for them one by one.
 const PIC = 'tcf-pic';
-async function picFile(e) { const c = await caches.open(PIC), u = e.request.url.split('?')[0], m = await c.match(u); if (m) return m; const r = await fetch(u); if (r.status === 200) await c.put(u, r.clone()); return r; }
+// Saves a file without waiting for trouble: when the storage of the phone is full the sound or picture is still used, only not kept.
+const store = (c, u, r) => c.put(u, r).catch(() => { });
+// A clip that is on its way already (js/speech.js asks for the voices of a page early) is waited for, not loaded twice. After five seconds a new try is better.
+const coming = new Map();
+function clip(c, u) {
+  const p = coming.get(u); if (p && Date.now() - p.at < 5000) return p.r;
+  const n = { at: Date.now(), r: fetch(u).then(async r => { if (r.status === 200) await store(c, u, r.clone()); return r; }).finally(() => { if (coming.get(u) === n) coming.delete(u); }) };
+  coming.set(u, n); return n.r;
+}
+async function picFile(e) { const c = await caches.open(PIC), u = e.request.url.split('?')[0], m = await c.match(u); if (m) return m; const r = await fetch(u); if (r.status === 200) await store(c, u, r.clone()); return r; }
 async function voiceFile(e) {
   const c = await caches.open(VOICE); const u = e.request.url.split('?')[0]; let r = await c.match(u);
-  if (!r) { r = await fetch(u); if (r.status !== 200) return r; await c.put(u, r.clone()); }
+  if (!r) { r = (await clip(c, u)).clone(); if (r.status !== 200) return r; }
   const m = /^bytes=(\d+)-(\d*)$/.exec(e.request.headers.get('range') || ''); if (!m) return r;
   const b = await r.arrayBuffer(); const a = +m[1], z = Math.min(m[2] ? +m[2] : b.byteLength - 1, b.byteLength - 1);   // iPhones ask for parts of a file
   if (a > z) return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${b.byteLength}` } });
