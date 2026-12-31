@@ -34,8 +34,17 @@ function walk(now, { main, focus, back, side }) {
   else if (!focus) { if (top && side && top.side === side && top.back === back) trail.pop(); trail.push({ h: now, side, back }); }
 }
 const before = now => { const i = trail.findIndex(t => t.h === now); return (i < 0 ? trail.at(-1) : trail[i - 1])?.h; };
+// A finger that taps twice by accident: the first tap brings the next screen (or the answer bar), the second one would press whatever stands there now, so a word is
+// passed unseen or an answer is chosen by mistake. Such a second tap, in the same place and at once, does nothing. A mouse and a keyboard are not touched.
+const TWICE = 320; let drawn = 0, tapAt = -1e4, tapX = 0, tapY = 0, finger = false;
+document.addEventListener('pointerdown', e => { finger = e.pointerType === 'touch'; }, true);
+document.addEventListener('click', e => {
+  if (!finger || !e.isTrusted || !e.detail) return; const now = performance.now();
+  if (now - tapAt < TWICE && drawn >= tapAt && Math.hypot(e.clientX - tapX, e.clientY - tapY) < 40) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+  tapAt = now; tapX = e.clientX; tapY = e.clientY;
+}, true);
 export function render(title, html, { back = null, tab = null, side = location.hash.split('/')[1] } = {}) {
-  document.querySelector('.fbar')?.remove(); document.body.classList.remove('hasbar');
+  drawn = performance.now(); document.querySelector('.fbar')?.remove(); document.body.classList.remove('hasbar');
   $('#title').textContent = title;
   const now = location.hash || '#/today', main = !back && ROOTS[now]; if (main) root = now;
   const b = $('#backBtn'); b.hidden = !back; const focus = FOCUS.test(location.hash) || (location.hash === '#/quicktest' && document.body.dataset.mode === 'exam');
@@ -83,7 +92,7 @@ export function answerBar(ok, msg, body, next) {
 }
 // The bar must not hide the right answer (small phones): whatever page puts the bar there, the page moves up just enough. Pages that show more than that do it themselves before.
 if (window.MutationObserver) new window.MutationObserver(L => {
-  const bar = L.flatMap(m => [...m.addedNodes]).find(n => n.classList?.contains('fbar')); if (!bar) return;
+  const bar = L.flatMap(m => [...m.addedNodes]).find(n => n.classList?.contains('fbar')); if (!bar) return; drawn = performance.now();
   let high = 0; const room = () => { high = bar.offsetHeight + (parseFloat(window.getComputedStyle(bar).bottom) || 0); document.body.style.setProperty('--fbar-h', high + 'px'); };      // on some pages it stands on the tabs; look.css leaves this much room under the page
   room();
   const asks = document.querySelector('#view .asks'), see = f => (asks ? f() : requestAnimationFrame(f));      // with a picture that makes room, first measure, then move

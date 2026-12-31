@@ -3,7 +3,7 @@
 // Also: real recordings (Lingua Libre) and Tatoeba sentences on word cards.
 import { state, save, keepWord } from './store.js';
 import { C } from './content.js';
-import { speak, stop, voiceStatus, atPace, heard } from './speech.js';
+import { speak, stop, voiceStatus, playAside, heard } from './speech.js';
 import { esc, toast } from './ui.js';
 import { pronHtml, speedHtml } from './say.js';
 import { dropSheet, hop } from './motion.js';
@@ -87,7 +87,7 @@ export function initTap() {
     if (hit) show(hit.word, hit.sentence);
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-  addEventListener('hashchange', () => { close(); try { cur?.pause(); } catch { } });
+  addEventListener('hashchange', () => { close(); });
 }
 
 // A saved word stands without its small word ("chien"). The card of the same thing ("un chien") lends it the picture (g, see wordArt) and the Nepali meaning, when both mean the same in English.
@@ -113,18 +113,14 @@ export const sayText = t => t.split('—')[0].replace(/\(.*?\)/g, '').replace(/�
 // Real recordings (Lingua Libre) are stored per bare word: "le pain" → "pain".
 const bare = t => sayText(t).split(',')[0].replace(/\s*[?!.]+$/, '').replace(/^(?:les?|la|une?|des|du|de la|de l'|mon|ma)\s+(?=\S)|^(?:de )?l'/, '').trim();
 export function recording(t) { return C.v2.lingualibre?.audio?.[bare(t)] || null; }
-let cur;
 export function playRecording(a, fallback) {
-  try { cur?.pause(); } catch { }
-  cur = atPace(new Audio(a.url)); heard(() => playRecording(a, fallback)); let failed = false; const at = location.hash;
-  const fail = () => { if (!failed) { failed = true; if (location.hash === at) fallback?.(); } };      // not on the next screen
-  cur.onerror = fail; cur.play().catch(fail);
+  const at = location.hash; heard(() => playRecording(a, fallback));
+  return playAside(a.url).then(r => { if (r === null && location.hash === at) fallback?.(); });      // it did not come: another voice, but not on the next screen
 }
 // The whole card is read by the phone voice (so you also hear le / la); a one-word card uses the real recording.
 export function playWord(w, rate) {
   const text = sayText(w.fr); const a = recording(w.fr);
   const tts = () => speak(text, { rate });
-  try { cur?.pause(); } catch { }
   if (a && (bare(w.fr) === text || voiceStatus() === 'none')) playRecording(a, tts); else tts();
 }
 export function recordingCredit(w) {
@@ -142,9 +138,6 @@ export function wordExtras(w) {
 export function wireExtras(root, rate, w) {
   const rb = root.querySelector('[data-rec]'); if (rb) rb.onclick = () => { stop(); playRecording(recording(w.fr)); };
   root.querySelectorAll('[data-tat]').forEach(b => b.onclick = () => {
-    try { cur?.pause(); } catch { }
-    cur = atPace(new Audio(b.dataset.tat)); heard(() => b.click());
-    cur.onerror = () => speak(b.dataset.txt, { rate });
-    cur.play().catch(() => speak(b.dataset.txt, { rate }));
+    const at = location.hash; heard(() => b.click()); playAside(b.dataset.tat).then(r => { if (r === null && location.hash === at) speak(b.dataset.txt, { rate }); });
   });
 }

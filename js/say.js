@@ -1,7 +1,7 @@
 // How to say it (English style + Devanagari), word-by-word help, and the optional "Try saying it" panel.
 import { state, save } from './store.js';
 import { C } from './content.js';
-import { speak, stop, hasTeachers, listen, srAvailable, isStandalone, isIOS, safariUrl, similarity, norm, setPace, atPace, isSounding, inRow, respeak, lastHeard } from './speech.js';
+import { speak, stop, hasTeachers, listen, srAvailable, isStandalone, isIOS, safariUrl, similarity, norm, setPace, playAside, isSounding, inRow, respeak, lastHeard } from './speech.js';
 import { $, esc } from './ui.js';
 import * as REC from './recorder.js';
 import { sentencePanel } from './feedback.js';
@@ -159,7 +159,7 @@ export const typedFit = (v, right) => { const flat = s => norm(s).replace(/ /g, 
 // Without the speech checker on the device, the browser's own recognition can say what it hears, where the browser has one.
 export function speakPanel(box, it, { slow = .8 } = {}) {
   let rec = null, url = null, blob = null, own = false, busy = '', msg = '', timer; const model = () => speak(it.say || sayText(it.fr), { rate: slow });
-  const me = () => new Promise(r => { const a = atPace(new Audio(url)); a.onended = r; a.onerror = r; a.play().catch(r); });
+  const me = () => playAside(url), both = async () => { if (await me() !== false && box.isConnected) await model(); };      // stopped: the model is not said either
   const micNote = isIOS && isStandalone ? ` <a href="${esc(safariUrl())}">Open in Safari</a> to use the microphone.` : '';
   box.innerHTML = '<div></div><div></div>'; const [ctl, chk] = box.children, can = canHear && !it.say && /\p{L}{2}/u.test(it.fr);
   const check = () => sentencePanel(chk, { blob, target: sayText(it.fr) });
@@ -171,14 +171,14 @@ export function speakPanel(box, it, { slow = .8 } = {}) {
       ${msg ? `<div class="saymsg" role="status">${msg}</div>` : ''}${!REC.canRecord && !srAvailable ? `<p class="small muted">This browser can't use the microphone here.${micNote} You can still say it out loud.</p>` : ''}`;
     const on = (id, f) => { const b = box.querySelector(id); if (b) b.onclick = f; };
     on('#sRec', async () => {
-      if (rec) { clearTimeout(timer); const r = await rec.stop(); rec = null; if (url) URL.revokeObjectURL(url); blob = r.blob; url = URL.createObjectURL(blob); msg = ''; draw(); if (can && own) check(); await me(); await model(); return; }
+      if (rec) { clearTimeout(timer); const r = await rec.stop(); rec = null; if (url) URL.revokeObjectURL(url); blob = r.blob; url = URL.createObjectURL(blob); msg = ''; draw(); if (can && own) check(); await both(); return; }
       stop(); msg = ''; chk.innerHTML = '';
       try { rec = await REC.start(); timer = setTimeout(() => box.querySelector('#sRec')?.click(), 7000); } catch (e) { msg = (e.name === 'NotAllowedError' ? 'The microphone is blocked for this site.' : 'The microphone did not start.') + micNote; rec = null; }
       draw();
     });
     on('#sWhich', async () => { stop(); own = true; draw(); await check(); own = await hearReady(); draw(); });
     on('#sMe', () => { stop(); me(); });
-    on('#sBoth', async () => { stop(); await me(); await model(); });
+    on('#sBoth', async () => { await both(); });
     on('#sHear', async () => {
       busy = 'hear'; msg = ''; draw();
       try { const h = await listen('fr-CA'); msg = understood(h, it) ? `<b class="ok">It understood you.</b> It heard “<span lang="fr">${esc(h[0])}</span>”.` : `It heard “<span lang="fr">${esc(h[0])}</span>”. Listen once more, then try again slowly.`; }

@@ -68,9 +68,20 @@ export function guardSound(p, dead, cut) {
   const id = setInterval(() => { if (p.paused || p.currentTime !== at) { at = p.currentTime; still = 0; } else if ((still += 500) >= STALL) dead(); }, 500);
   p.addEventListener('pause', paused); return end;
 }
+// A sound with a player of its own: a real person's recording from the internet, or the learner's own voice. stop() and every other sound end it, so two voices
+// never speak at once and nothing goes on after the page is left. true = heard to the end, false = stopped, null = could not play.
+let endAside = null;
+export const hushAside = () => endAside?.(false);
+export function playAside(url, base = 1) {
+  stop(); const a = atPace(watch(new Audio(url)), base);
+  return new Promise(res => {
+    const fin = r => { if (endAside !== fin) return; endAside = null; free(); a.onended = a.onerror = null; a.pause(); res(r); }, free = guardSound(a, () => fin(null), () => fin(false));
+    endAside = fin; a.onended = () => fin(true); a.onerror = () => fin(null); a.play().catch(() => fin(null));
+  });
+}
 const late = () => dispatchEvent(new Event('voice-late'));      // js/app.js says why another voice speaks
 function playUrl(url, rate, real) {
-  endPlay?.(false);
+  endPlay?.(false); endAside?.(false);
   return new Promise(res => {
     const fin = r => { if (endPlay === fin) { endPlay = null; free(); player.onended = player.onerror = null; res(r); } };   // true = played, false = stopped, null = could not play
     const lost = () => { if (endPlay !== fin) return; late(); fin(null); };
@@ -122,7 +133,7 @@ export function speakEn(text) {
 }
 
 let token = 0;
-export function stop() { token++; again = null; if (synth) synth.cancel(); try { clip?.pause(); player.pause(); } catch { } endPlay?.(false); }
+export function stop() { token++; again = null; endAside?.(false); if (synth) synth.cancel(); try { clip?.pause(); player.pause(); } catch { } endPlay?.(false); }
 
 // One sound or letter name, twice. The alphabet: a real person saying the letter. held = a single sound, spoken long by the woman or the man
 // ("~~é" in voices.json), because the real recordings are very short. Falls back to the device voice.
@@ -160,7 +171,8 @@ export async function speakQuiz(text, rate, alive, who) {
 }
 export const SLOW = .6;   // about 0.7 of the normal speed; slower than that the phone smears the sound
 export async function speak(text, { accent = 'main', rate = 0.9, real = false, who } = {}) {
-  heard(() => speak(text, { accent, rate, real, who })); again = null;
+  const asked = { accent, rate, real, who }; heard(() => speak(text, asked)); again = null;      // as it was asked: accent changes below, and with it the repeat took the device's voice, which an iPhone keeps silent without a tap
+  endAside?.(false);
   if (accent === 'main') {
     accent = mainAccent; const own = voiceUrl(text, who) || realUrl(text);
     if (own) { if (synth) synth.cancel(); try { clip?.pause(); } catch { } const ok = await playUrl(own, rate / .85, real); if (ok !== null) return ok; }

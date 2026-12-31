@@ -16,6 +16,7 @@ async function run(b) {
   onLeave(() => { if (now === b) { end(b); stop(); } });
   for (let n = 0; n < TIMES && on(); n++) {
     b.classList.remove('gap'); b.innerHTML = face('stop', 'Listen'); const slider = document.querySelector('[data-pace]'), again = n && lastHeard(slider), t0 = performance.now();
+    if (!n && busy()) stop();      // begin again inside the tap: on an iPhone only a sound that a tap has started may come back by itself
     if (!busy()) { if (again) again(); else b.parentNode.querySelector('#hear')?.click(); await wait(60); }
     while (on() && busy()) await wait(60);
     const ms = performance.now() - t0; if (!on() || (n && ms < 150)) break;      // the second time silent: this device has no voice

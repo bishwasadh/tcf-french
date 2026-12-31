@@ -4,7 +4,7 @@ import { hoursCard, startClock, wireHours, fourRings } from './hours.js';
 import { state, save, today, addDays, daysBetween, dayRec, bump, onSave, exportBackup, importBackup, put, keepText, onFull, storageFull,
   sync, initSync, onSync, signIn, signOutUser, resetPassword, syncNow, takeNew, setCalm, dropWord } from './store.js';
 import { C, loadContent, TAGS } from './content.js';
-import { speak, stop, playLines, hasVoice, voiceStatus, VOICE_HELP, setMainAccent, setPace, setTeacher, hasTeachers, hasExamVoices, warm } from './speech.js';
+import { speak, stop, playLines, hasVoice, voiceStatus, VOICE_HELP, setMainAccent, setPace, setTeacher, hasTeachers, hasExamVoices, warm, hushAside, unlock, isSounding, isIOS } from './speech.js';
 import { nclc, nclcLabel, TARGET, MAX, estimateFromLevels } from './scoring.js';
 import { fsrs, generatorParameters, createEmptyCard, Rating } from '../vendor/ts-fsrs.js';
 import { $, esc, onLeave, runCleanup, toast, copy, render, fmtTime, niceDay, wc, fr, block, accentBar, SKIP, onSkip, onBack, setShown } from './ui.js';
@@ -70,7 +70,7 @@ import { airHtml, airLine, airOn } from './onair.js';
 import { paperHtml } from './papers.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, TIPS, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.173.0';
+const VERSION = '5.174.0';
 const view = $('#view');
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
@@ -274,13 +274,17 @@ function learnSet(L, ok) {
 function screenWords(only) {
   const now = new Date(), mine = allWords().filter(w => w.pack === only);
   let queue = mine.length ? [...mine.filter(w => state.cards[w.id] && new Date(state.cards[w.id].due) <= now), ...mine.filter(w => !state.cards[w.id]).slice(0, 20)] : wordQueue(); let i = 0; let shown = false; const seen = new Set();
+  // The last answer can be taken back: a swipe or a tap by mistake would send a word away for weeks.
+  let last = null; const copyOf = x => (x === undefined ? undefined : JSON.parse(JSON.stringify(x))), putBack = (o, k, v) => { if (v === undefined) delete o[k]; else o[k] = v; };
+  const UNDO = () => (last ? '<p class="center"><button class="ghost" id="undo">Undo my last answer</button></p>' : '');
+  const wireUndo = () => { const b = $('#undo'); if (b) b.onclick = () => { const u = last; last = null; stop(); queue = u.queue; i = u.i; putBack(state.cards, u.w.id, u.card); putBack(state.missed, u.w.fr, u.missed); putBack(state.newIntro, u.day, u.intro); const c = dayRec(u.day).counts; c.words = Math.max(0, (c.words || 0) - 1); save(); shown = true; draw(); }; };
   const totalKnown = Object.keys(state.cards).length;
   const draw = () => {
     if (i >= queue.length) {
       markBlocks(); save();
       const none = !totalKnown && !i;
-      render('Word cards', `<div class="card center">${art(none ? 'cards' : 'medal', 'sun', 'huge')}<h2>${none ? 'Your words will appear here' : 'All caught up'}</h2><p class="muted">${none ? 'The words of each lesson you finish become cards, and the app shows each one again just before you would forget it.' : `You have ${Object.keys(state.cards).length} words in review. ${stage() === 0 ? 'New words come with your next lesson.' : 'New words come tomorrow.'}`}</p><p class="muted">You can also learn eight new words now.</p><a class="btn wide" href="${nextSet() ? `#/sets/${nextSet().id}/${nextSet().n}` : '#/sets'}">Learn eight words</a><a class="btn wide" href="#/wordlist">Pick words</a></div>${!none && stage() === 0 ? finishHtml() : ''}${missedNow().length ? `<a class="btn wide" style="margin-bottom:8px" href="#/missed">Practise the words you miss (${missedNow().length})</a>` : ''}${none && nextZero() ? `<a class="btn primary wide startbtn" href="#/zero/${nextZero().id}">Start the first lesson</a>` : stage() === 0 ? '' : '<a class="btn primary wide" href="#/today">Back to the road</a>'}`, { back: '#/practice', tab: 'practice' });
-      return;
+      render('Word cards', `<div class="card center">${art(none ? 'cards' : 'medal', 'sun', 'huge')}<h2>${none ? 'Your words will appear here' : 'All caught up'}</h2><p class="muted">${none ? 'The words of each lesson you finish become cards, and the app shows each one again just before you would forget it.' : `You have ${Object.keys(state.cards).length} words in review. ${stage() === 0 ? 'New words come with your next lesson.' : 'New words come tomorrow.'}`}</p><p class="muted">You can also learn eight new words now.</p><a class="btn wide" href="${nextSet() ? `#/sets/${nextSet().id}/${nextSet().n}` : '#/sets'}">Learn eight words</a><a class="btn wide" href="#/wordlist">Pick words</a></div>${!none && stage() === 0 ? finishHtml() : ''}${missedNow().length ? `<a class="btn wide" style="margin-bottom:8px" href="#/missed">Practise the words you miss (${missedNow().length})</a>` : ''}${none && nextZero() ? `<a class="btn primary wide startbtn" href="#/zero/${nextZero().id}">Start the first lesson</a>` : stage() === 0 ? '' : '<a class="btn primary wide" href="#/today">Back to the road</a>'}${UNDO()}`, { back: '#/practice', tab: 'practice' });
+      wireUndo(); return;
     }
     const w = queue[i];
     const isNew = !state.cards[w.id], first = isNew && !(w.zl && state.zero[w.zl]) && !seen.has(w.id); if (first) shown = true;      // a word you never met is shown first and asked a few cards later
@@ -304,9 +308,9 @@ function screenWords(only) {
           ${w.ex ? `<div class="wex"><button class="ghost" data-say="${esc(w.ex)}" aria-label="Listen to the sentence">🔊</button><div><span lang="fr" class="tapfr">${esc(w.ex)}</span><div class="muted small">${esc(w.exEn)}</div></div></div>` : ''}
           <div style="text-align:left">${wordExtras(w)}</div>` : ''}
       </div>
-      ${first ? `<button class="primary wide startbtn" id="got">Got it</button><p class="small muted center">A new word. In a few cards you will say what it means.</p>` : shown ? rates : `<button class="primary wide" id="show">Show answer</button>`}${first ? '' : '<p class="small muted center keys">With a keyboard: Space shows the answer, 1 to 4 choose, P plays it.</p>'}${rates ? '<p class="small muted center phoneonly">You can also swipe the picture: right for Good, left for Again.</p>' : ''}
+      ${first ? `<button class="primary wide startbtn" id="got">Got it</button><p class="small muted center">A new word. In a few cards you will say what it means.</p>` : shown ? rates : `<button class="primary wide" id="show">Show answer</button>`}${first ? '' : '<p class="small muted center keys">With a keyboard: Space shows the answer, 1 to 4 choose, P plays it.</p>'}${rates ? '<p class="small muted center phoneonly">You can also swipe the picture: right for Good, left for Again.</p>' : ''}${UNDO()}
       <p class="small muted center" style="margin-top:12px"><a href="#/wordlist">${totalKnown ? `See the ${totalKnown} words you know` : 'See all words'}</a></p>`, { back: '#/practice', tab: 'practice' });
-    view.querySelectorAll('[data-say]').forEach(b => b.onclick = () => speak(b.dataset.say, { rate: state.settings.rate }));
+    wireUndo(); view.querySelectorAll('[data-say]').forEach(b => b.onclick = () => speak(b.dataset.say, { rate: state.settings.rate }));
     wireExtras(view, state.settings.rate, w);
     $('#hear').onclick = () => playWord(w, state.settings.rate);
     const s = $('#show'); if (s) view.querySelector('.face').onclick = () => s.click(); if (s) s.onclick = () => { shown = true; draw(); playWord(w, state.settings.rate); };
@@ -318,7 +322,7 @@ function screenWords(only) {
       else if (e.key === 'p') $('#hear')?.click(); };
     document.onkeydown = key; onLeave(() => { if (document.onkeydown === key) document.onkeydown = null; });
     view.querySelectorAll('[data-rate]').forEach(b => b.onclick = () => {
-      const r = Number(b.dataset.rate);
+      const r = Number(b.dataset.rate); last = { w, i, queue: queue.slice(), card: copyOf(state.cards[w.id]), missed: copyOf(state.missed[w.fr]), day: today(), intro: state.newIntro[today()] };
       const card = isNew ? createEmptyCard(new Date()) : reviveCard(state.cards[w.id]);
       const next = F.next(card, new Date(), r).card;
       if (r === Rating.Again) markMissed(w); else if (r >= Rating.Good) markKnown(w.fr);
@@ -925,7 +929,7 @@ const routes = {
 // The main pages: here nothing is half done, so progress from another device may come in.
 const quiet = () => !state.activeMock && /^#\/(today|practice|game|tests|progress|settings)?$/.test(location.hash || '#/') && !document.activeElement?.matches?.('input,textarea,select');
 function route() {
-  runCleanup(); takeNew(); shownDay = today();
+  hushAside(); runCleanup(); takeNew(); shownDay = today();
   const [name, ...args] = (location.hash.replace(/^#\/?/, '') || 'today').split('/');
   if (state.activeMock && name !== 'mockrun') { location.hash = '#/mockrun'; return; }
   document.body.dataset.mode = name === 'mockrun' ? 'exam' : ''; document.body.classList.toggle('finding', name === 'search' || name === 'dictionary');
@@ -961,6 +965,8 @@ async function boot() {
     await loadContent();
   } catch (e) { view.innerHTML = `<div class="card">Could not load the study content. Connect to the internet once, then reopen the app.<button class="primary wide" data-newest style="margin-top:14px">Get the newest version</button><p class="small muted">${esc(e.message)}</p></div>`; return; }
   document.addEventListener('visibilitychange', wake); addEventListener('focus', wake); addEventListener('pageshow', wake); setInterval(wake, 60000);
+  // An iPhone plays nothing by itself until a tap has started a sound. The first tap anywhere does that, so the words of a lesson can speak when they appear.
+  const first = e => { if (!e.isTrusted || isSounding()) return; document.removeEventListener('click', first, true); unlock(); }; if (isIOS) document.addEventListener('click', first, true);
   setShown(() => { if (document.body.dataset.mode !== 'exam') warm([...view.querySelectorAll('[lang=fr]')].slice(0, 40).map(e => e.textContent.trim()).filter(t => t && t.length < 200).slice(0, 14)); });      // the French that stands on a page is heard at once
   countWords(wordQueueSize, wordQueue); addEventListener('hashchange', () => turnPage(route));
   initMock({ recordAnswer }); initLadder({ recordAnswer }); initReadsteps({ recordAnswer }); initLong({ recordAnswer }); initRecordings({ recordAnswer }); initSets({ learn: learnSet }); initTap(); setBuzz(); initIcons(); initSearch(); initTyping(); initKeys(); setMainAccent(state.settings.accent); setPace(state.settings.pace); setTeacher(state.settings.teacher);
@@ -979,7 +985,7 @@ async function boot() {
   initSync();
   fetch('data/credits.html').then(r => r.text()).then(t => { C.credits = t; if (location.hash === '#/credits') screenCredits(); }).catch(() => { });      // nobody waits for the licences
   addEventListener('voice-late', () => { if (Date.now() - toldLate < 60000) return; toldLate = Date.now(); toast(navigator.onLine === false ? 'No internet: your device reads this one' : 'Weak internet: your device reads this one'); });
-  setTimeout(() => { const l = stage() === 0 ? nextZero() : fromZero() && nextMiddle(); if (l) warmLesson(l); }, 20000);      // the next lesson also opens without internet
+  setTimeout(() => { const L = stage() === 0 ? zeroLessons() : fromZero() ? middleLessons() : [], n = L.indexOf(stage() === 0 ? nextZero() : nextMiddle()); if (n >= 0) L.slice(n, n + 3).forEach(warmLesson); }, 20000);      // the next three lessons also open without internet
   setTimeout(savePictures, 90000);      // the pictures for later, without internet
   // A new version starts by itself, but not while someone is in a test or a lesson, writes, records or reads a result: then at the next page.
   if ('serviceWorker' in navigator) { const had = !!navigator.serviceWorker.controller; navigator.serviceWorker.register('sw.js').catch(() => {}); navigator.serviceWorker.addEventListener('controllerchange', () => { if (!had) return; const go = () => { if (!state.activeMock && !document.body.classList.contains('focus') && !document.querySelector('#view .fb, #view .fb-wait, #view .fb-bar:not([hidden]), #view [data-chk], #view .reclive, #view .live, #view textarea:focus')) location.reload(); }; addEventListener('hashchange', () => setTimeout(go, 700)); go(); }); }

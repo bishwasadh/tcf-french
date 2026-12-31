@@ -2,6 +2,15 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.174.0 (2026-12-31): no accidental skips, no two voices at once
+The owner: "keep going" (how the app works, no new content).
+- **"Keep saying" was heard only the first time** (found by the owner on the iPhone). The repeat did not ask for the clip but for the device's voice, because `speak()` changed what it had been asked, and an iPhone keeps that voice silent without a tap. The same fault gave another voice when the speed slider said a word again. Repaired in `js/speech.js`; the first tap in the app now also wakes the player, so words that speak by themselves are heard. Test: `iphone_sound.py`.
+- **A double tap by accident** on "Next" passed a word unseen, or chose an answer on the next screen. A second tap of a finger in the same place within a third of a second, after the page has changed, does nothing now (`js/ui.js`). Mouse and keyboard are as before.
+- **Word cards: "Undo my last answer"**, one step back, also after the last card. A wrong swipe could send a word away for weeks. It takes back everything the answer changed (`screenWords` in `js/app.js`).
+- **Two voices at once:** "Real person" went on under the next sound, and your own recording went on after you left the page, then the model spoke there. `playAside()` in `js/speech.js` ends them. A recording from the internet that never comes is now said by the app's voice.
+- The voices of the next three lessons are saved in advance (it was one).
+- Tests: `undo.mjs`, new parts in `steady.py`. Not tried on a real iPhone.
+
 ## v5.173.0 (2026-12-31): steadier sound, and an app that wakes up well
 The owner: "work in improvement of program rather than new contents". Nothing new to learn, only how the app works.
 - **Weak internet.** All voices of a lesson are fetched when it opens, those of every other page when it is shown, and the next lesson 20 seconds after the start (`warm`, `warmLesson`). A clip that does not come within 8 seconds is said by the device's voice, and a line says why. Before, the lesson stayed silent.
