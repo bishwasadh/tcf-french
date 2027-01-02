@@ -1,0 +1,26 @@
+{
+"6a15adfdd315": {
+"ok": true,
+"wrong": 0,
+"s": 0.977,
+"lost": 0,
+"gap": 0.04,
+"tail": 0.17,
+"rate": 17.9,
+"sec": 3.64,
+"heard": "Est-ce-t-il préférable de prendre de longues vacances ou plusieurs courtes pauses?",
+"take": 41
+},
+"b69697d7443f": {
+"ok": true,
+"wrong": 0.12,
+"s": 1.0,
+"lost": 0,
+"gap": 0.03,
+"tail": 0.14,
+"rate": 17.4,
+"sec": 1.61,
+"heard": "Coupe l'oignon en petits morceaux.",
+"take": 40
+}
+}

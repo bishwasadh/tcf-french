@@ -1,0 +1,122 @@
+{
+"133e2e5b78c0": {
+"ok": true,
+"wrong": 0.14,
+"s": 1.0,
+"lost": 0,
+"gap": 0.03,
+"tail": 0.11,
+"rate": 12.3,
+"sec": 1.06,
+"heard": "8h10",
+"take": 60
+},
+"29f83b0f4162": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.11,
+"rate": 10.3,
+"sec": 0.68,
+"heard": "Tu finis.",
+"take": 60
+},
+"448cf81ee310": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.05,
+"tail": 0.08,
+"rate": 10.0,
+"sec": 0.7,
+"heard": "à l'école",
+"take": 60
+},
+"59f1faf17925": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.0,
+"rate": 8.6,
+"sec": 0.7,
+"heard": "sa mère",
+"take": 60
+},
+"6e3d1603a497": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.09,
+"rate": 12.6,
+"sec": 0.87,
+"heard": "Je la connais.",
+"take": 64
+},
+"89103e67eb6a": {
+"ok": false,
+"wrong": 0,
+"s": 0.55,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.12,
+"rate": 14.3,
+"sec": 0.77,
+"heard": "Comment ça va ? Comment ça va ? Comment",
+"take": 60
+},
+"9d01ef7239cf": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.12,
+"rate": 8.6,
+"sec": 0.7,
+"heard": "On fait",
+"take": 66
+},
+"aed832c2fc66": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.13,
+"rate": 7.9,
+"sec": 0.76,
+"heard": "Loin de",
+"take": 61
+},
+"ce7e931e61ac": {
+"ok": true,
+"wrong": 0.25,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.12,
+"rate": 15.1,
+"sec": 0.53,
+"heard": "elles ont.",
+"take": 64
+},
+"e42fa924cf21": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.04,
+"tail": 0.16,
+"rate": 13.6,
+"sec": 1.1,
+"heard": "Une petite maison.",
+"take": 60
+}
+}

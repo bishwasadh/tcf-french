@@ -1,0 +1,122 @@
+{
+"1a5cd43680fd": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.06,
+"rate": 11.9,
+"sec": 1.18,
+"heard": "Soixante et onze",
+"take": 60
+},
+"33c21284cee8": {
+"ok": true,
+"wrong": 0.07,
+"s": 1.0,
+"lost": 0,
+"gap": 0.07,
+"tail": 0.13,
+"rate": 11.6,
+"sec": 1.47,
+"heard": "accent circonflexe",
+"take": 60
+},
+"4ebb77e7f424": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.0,
+"rate": 10.7,
+"sec": 1.03,
+"heard": "Accent grave",
+"take": 60
+},
+"606bb6c330e6": {
+"ok": true,
+"wrong": 0.2,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.16,
+"rate": 14.3,
+"sec": 0.63,
+"heard": "Tu attends.",
+"take": 60
+},
+"74bea4810dca": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.08,
+"rate": 9.3,
+"sec": 0.75,
+"heard": "Je finis.",
+"take": 60
+},
+"911430eace39": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.09,
+"rate": 14.1,
+"sec": 0.71,
+"heard": "vos enfants",
+"take": 62
+},
+"a6e6f2aa5579": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.18,
+"rate": 15.5,
+"sec": 0.71,
+"heard": "Comment ça va ?",
+"take": 61
+},
+"bbc92270d985": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.04,
+"tail": 0.06,
+"rate": 11.8,
+"sec": 0.85,
+"heard": "La montagne.",
+"take": 60
+},
+"d781ac30af20": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.02,
+"tail": 0.04,
+"rate": 12.5,
+"sec": 0.96,
+"heard": "Je ne fume plus.",
+"take": 61
+},
+"f046317fc111": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.14,
+"rate": 9.3,
+"sec": 0.75,
+"heard": "Ce livre",
+"take": 61
+}
+}

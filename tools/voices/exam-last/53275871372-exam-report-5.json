@@ -1,0 +1,122 @@
+{
+"0f183d39e3a0": {
+"ok": false,
+"wrong": 0,
+"s": 0.75,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.15,
+"rate": 5.2,
+"sec": 0.58,
+"heard": "Belle",
+"take": 60
+},
+"2648f05181da": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.15,
+"rate": 14.0,
+"sec": 0.86,
+"heard": "leurs enfants.",
+"take": 60
+},
+"42cd8de0c41a": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.09,
+"rate": 7.0,
+"sec": 0.71,
+"heard": "Actif",
+"take": 60
+},
+"55315bc89ce0": {
+"ok": false,
+"wrong": 0,
+"s": 0.923,
+"lost": 1,
+"gap": 0.01,
+"tail": 0.1,
+"rate": 11.3,
+"sec": 0.62,
+"heard": "Mon ami.",
+"take": 60
+},
+"6d01c84b208a": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.13,
+"tail": 0.04,
+"rate": 12.7,
+"sec": 0.79,
+"heard": "10 minutes",
+"take": 61
+},
+"844b3406372a": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.13,
+"rate": 10.7,
+"sec": 0.56,
+"heard": "Ma mère.",
+"take": 60
+},
+"9c328378fff3": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.0,
+"rate": 9.1,
+"sec": 0.55,
+"heard": "Tréma",
+"take": 60
+},
+"ad2894dbafb9": {
+"ok": true,
+"wrong": 0.2,
+"s": 1.0,
+"lost": 0,
+"gap": 0.23,
+"tail": 0.19,
+"rate": 8.8,
+"sec": 1.02,
+"heard": "Tu attends.",
+"take": 62
+},
+"c759a082f9d8": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.05,
+"rate": 10.0,
+"sec": 0.6,
+"heard": "La nuit",
+"take": 60
+},
+"e16e6457d28c": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.05,
+"rate": 14.5,
+"sec": 0.76,
+"heard": "notre maison",
+"take": 60
+}
+}

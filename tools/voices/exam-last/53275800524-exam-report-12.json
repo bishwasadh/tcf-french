@@ -1,0 +1,26 @@
+{
+"6316ee2e0536": {
+"ok": true,
+"wrong": 0.03,
+"s": 1.0,
+"lost": 0,
+"gap": 0.51,
+"tail": 0.08,
+"rate": 12.0,
+"sec": 3.09,
+"heard": "Prends le grattoir, il y a de la glace sur l'auto.",
+"take": 40
+},
+"b4ea0a2ee607": {
+"ok": true,
+"wrong": 0.0,
+"s": 0.933,
+"lost": 1,
+"gap": 0.32,
+"tail": 0.24,
+"rate": 7.1,
+"sec": 1.13,
+"heard": "Ton, ta, te",
+"take": 49
+}
+}

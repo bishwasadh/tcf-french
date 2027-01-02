@@ -1,0 +1,122 @@
+{
+"1a844ad89646": {
+"ok": true,
+"wrong": 0.11,
+"s": 1.0,
+"lost": 0,
+"gap": 0.03,
+"tail": 0.0,
+"rate": 18.5,
+"sec": 1.08,
+"heard": "9h moins quart",
+"take": 60
+},
+"35b1623df50c": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.09,
+"rate": 15.1,
+"sec": 0.86,
+"heard": "81",
+"take": 60
+},
+"4f216485591c": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.14,
+"rate": 11.0,
+"sec": 0.91,
+"heard": "nos enfants",
+"take": 60
+},
+"60cd7e55f441": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.1,
+"rate": 14.2,
+"sec": 1.06,
+"heard": "Il ne mange jamais.",
+"take": 60
+},
+"7618f257375f": {
+"ok": true,
+"wrong": 0.12,
+"s": 1.0,
+"lost": 0,
+"gap": 0.06,
+"tail": 0.14,
+"rate": 15.5,
+"sec": 0.97,
+"heard": "Je n'ai pas le temps.",
+"take": 60
+},
+"91f23856b358": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.05,
+"rate": 15.3,
+"sec": 0.59,
+"heard": "des fruits",
+"take": 60
+},
+"a704f642aea4": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.02,
+"tail": 0.07,
+"rate": 13.8,
+"sec": 0.8,
+"heard": "Je le connais.",
+"take": 63
+},
+"bc15e42a55c6": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.0,
+"rate": 10.6,
+"sec": 0.66,
+"heard": "Cédille.",
+"take": 63
+},
+"d88733003595": {
+"ok": true,
+"wrong": 0.25,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.09,
+"rate": 12.5,
+"sec": 0.64,
+"heard": "elles ont",
+"take": 61
+},
+"f71fb37b3d68": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.13,
+"rate": 15.3,
+"sec": 0.98,
+"heard": "91",
+"take": 60
+}
+}

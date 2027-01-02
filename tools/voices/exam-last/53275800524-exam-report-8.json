@@ -1,0 +1,26 @@
+{
+"57cc06297210": {
+"ok": true,
+"wrong": 0.07,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.12,
+"rate": 13.6,
+"sec": 1.4,
+"heard": "écris ton nom au crayon",
+"take": 41
+},
+"a44442b5c6ac": {
+"ok": false,
+"wrong": 0,
+"s": 0.706,
+"lost": 0,
+"gap": 0.39,
+"tail": 0.16,
+"rate": 4.6,
+"sec": 1.75,
+"heard": "son, ça, c'est",
+"take": 40
+}
+}

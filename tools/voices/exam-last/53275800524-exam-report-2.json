@@ -1,0 +1,38 @@
+{
+"0c0c9e8a380e": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.07,
+"tail": 0.07,
+"rate": 16.5,
+"sec": 1.64,
+"heard": "Je mets des patates dans la soupe.",
+"take": 41
+},
+"88fb40f419c5": {
+"ok": true,
+"wrong": 0.05,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.04,
+"rate": 15.9,
+"sec": 1.82,
+"heard": "Tu vas acheter les billets en ligne ?",
+"take": 40
+},
+"e4de617252d2": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.1,
+"tail": 0.09,
+"rate": 13.1,
+"sec": 2.29,
+"heard": "Quel moyen de transport préfères-tu ?",
+"take": 40
+}
+}

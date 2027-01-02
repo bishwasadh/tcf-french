@@ -1,0 +1,38 @@
+{
+"2f4e0d9ca46a": {
+"ok": true,
+"wrong": 0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.6,
+"tail": 0.03,
+"rate": 12.1,
+"sec": 6.79,
+"heard": "Bien sûr, les personnes âgées aiment la télévision, mais elles aiment surtout avoir de la compagnie.",
+"take": 40
+},
+"8e6d9bae924d": {
+"ok": true,
+"wrong": 0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.67,
+"tail": 0.01,
+"rate": 9.9,
+"sec": 5.34,
+"heard": "Oui, une fois. J'ai servi des repas pendant les fêtes et j'ai adoré ça.",
+"take": 40
+},
+"f8134c1203be": {
+"ok": true,
+"wrong": 0.05,
+"s": 0.983,
+"lost": 1,
+"gap": 0.05,
+"tail": 0.06,
+"rate": 15.2,
+"sec": 1.98,
+"heard": "Un automobiliste roule sans phare.",
+"take": 40
+}
+}

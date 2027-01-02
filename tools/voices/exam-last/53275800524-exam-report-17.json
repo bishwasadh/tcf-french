@@ -1,0 +1,26 @@
+{
+"7517f6b34fbb": {
+"ok": true,
+"wrong": 0.05,
+"s": 0.945,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.16,
+"rate": 15.9,
+"sec": 1.7,
+"heard": "Pouvez-vous appeler votre prénom ?",
+"take": 40
+},
+"c255aa41e8e7": {
+"ok": true,
+"wrong": 0.0,
+"s": 0.944,
+"lost": 0,
+"gap": 0.4,
+"tail": 0.1,
+"rate": 11.3,
+"sec": 1.59,
+"heard": "Les rues sont langues.",
+"take": 49
+}
+}

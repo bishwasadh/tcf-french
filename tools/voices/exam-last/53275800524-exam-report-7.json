@@ -1,0 +1,26 @@
+{
+"490774641a3a": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.12,
+"rate": 11.8,
+"sec": 1.27,
+"heard": "Réussir un examen",
+"take": 40
+},
+"a31840470fb7": {
+"ok": true,
+"wrong": 0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.53,
+"tail": 0.1,
+"rate": 10.8,
+"sec": 5.17,
+"heard": "Par exemple, ma grand-mère lavait tout à la main. Et moi, j'ai une machine.",
+"take": 40
+}
+}

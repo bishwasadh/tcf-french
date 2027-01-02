@@ -1,0 +1,38 @@
+{
+"373b55086c8e": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.04,
+"rate": 13.8,
+"sec": 1.3,
+"heard": "Déplacer une réunion.",
+"take": 40
+},
+"90234a145f14": {
+"ok": true,
+"wrong": 0.08,
+"s": 1.0,
+"lost": 0,
+"gap": 0.06,
+"tail": 0.06,
+"rate": 15.9,
+"sec": 2.14,
+"heard": "Il suffit de présenter sa carte de membre.",
+"take": 40
+},
+"fb8a5838d7a2": {
+"ok": true,
+"wrong": 0.04,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.09,
+"rate": 14.9,
+"sec": 2.08,
+"heard": "Est-ce qu'il y a une pharmacie près d'ici?",
+"take": 40
+}
+}

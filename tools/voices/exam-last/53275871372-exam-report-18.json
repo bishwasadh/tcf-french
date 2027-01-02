@@ -1,0 +1,122 @@
+{
+"1ef58d83aefb": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.03,
+"rate": 11.3,
+"sec": 0.71,
+"heard": "Heureuse",
+"take": 68
+},
+"391a53ed262d": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.07,
+"rate": 15.8,
+"sec": 0.76,
+"heard": "leurs enfants",
+"take": 60
+},
+"4fc59478e616": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.1,
+"rate": 8.2,
+"sec": 0.85,
+"heard": "Ce livre",
+"take": 60
+},
+"64c0cc19ee2c": {
+"ok": true,
+"wrong": 0.2,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.09,
+"rate": 10.6,
+"sec": 0.47,
+"heard": "Tréma",
+"take": 63
+},
+"7a0422ca01e5": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.19,
+"rate": 8.6,
+"sec": 0.58,
+"heard": "vieil",
+"take": 67
+},
+"961388aa3204": {
+"ok": false,
+"wrong": 0,
+"s": 0.857,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.16,
+"rate": 7.3,
+"sec": 0.41,
+"heard": "2",
+"take": 70
+},
+"aaa98db39e62": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.17,
+"rate": 15.3,
+"sec": 0.72,
+"heard": "Il me connaît.",
+"take": 61
+},
+"be74836e7455": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.12,
+"rate": 10.4,
+"sec": 0.67,
+"heard": "6 mois",
+"take": 60
+},
+"da93b48ed32e": {
+"ok": false,
+"wrong": 0.33,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.08,
+"rate": 15.1,
+"sec": 0.86,
+"heard": "81",
+"take": 60
+},
+"fcb95440150a": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.06,
+"tail": 0.07,
+"rate": 9.2,
+"sec": 0.76,
+"heard": "Mon père.",
+"take": 60
+}
+}

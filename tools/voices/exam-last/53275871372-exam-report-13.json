@@ -1,0 +1,122 @@
+{
+"19a2bb11adf4": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.0,
+"rate": 10.9,
+"sec": 0.64,
+"heard": "ton père.",
+"take": 60
+},
+"32295fdd2c37": {
+"ok": true,
+"wrong": 0.25,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.04,
+"rate": 14.3,
+"sec": 0.7,
+"heard": "Canadienne",
+"take": 60
+},
+"4b68b135a185": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.02,
+"tail": 0.09,
+"rate": 14.4,
+"sec": 0.9,
+"heard": "Il nous connaît.",
+"take": 60
+},
+"6048174912b3": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.17,
+"rate": 13.1,
+"sec": 0.99,
+"heard": "Je vous connais.",
+"take": 60
+},
+"7467475244ba": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.03,
+"rate": 10.5,
+"sec": 0.57,
+"heard": "J'y vais.",
+"take": 64
+},
+"910cfe295d79": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.02,
+"rate": 14.3,
+"sec": 0.7,
+"heard": "ses parents",
+"take": 60
+},
+"a5f74c088039": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.05,
+"tail": 0.08,
+"rate": 12.8,
+"sec": 0.86,
+"heard": "Il te connaît.",
+"take": 60
+},
+"bb454b68b91c": {
+"ok": true,
+"wrong": 0.17,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.05,
+"rate": 10.0,
+"sec": 0.7,
+"heard": "Il finit.",
+"take": 60
+},
+"d6c7f8042b68": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.09,
+"rate": 11.2,
+"sec": 1.07,
+"heard": "Je ne vois rien.",
+"take": 60
+},
+"f0210ebe171a": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.1,
+"rate": 11.8,
+"sec": 0.85,
+"heard": "Cette femme,",
+"take": 60
+}
+}

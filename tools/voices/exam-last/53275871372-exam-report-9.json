@@ -1,0 +1,122 @@
+{
+"142a7a7aa80e": {
+"ok": true,
+"wrong": 0.14,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.19,
+"rate": 17.1,
+"sec": 0.76,
+"heard": "Je vous connais.",
+"take": 60
+},
+"2c037391f2a1": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.12,
+"rate": 11.8,
+"sec": 1.36,
+"heard": "Je ne vois personne.",
+"take": 60
+},
+"4838fb0a2cb0": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.0,
+"rate": 9.3,
+"sec": 0.75,
+"heard": "On parle.",
+"take": 60
+},
+"5c97e2679212": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.09,
+"rate": 12.5,
+"sec": 0.64,
+"heard": "On attend.",
+"take": 61
+},
+"70a4f8f2a82e": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.08,
+"rate": 9.8,
+"sec": 1.23,
+"heard": "Je ne fume plus.",
+"take": 60
+},
+"8ddeffe3127c": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.17,
+"rate": 13.9,
+"sec": 0.72,
+"heard": "des enfants.",
+"take": 61
+},
+"9e4f719c94f4": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.01,
+"rate": 12.7,
+"sec": 0.55,
+"heard": "Tu finis.",
+"take": 60
+},
+"b520b34bf77f": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.05,
+"rate": 13.0,
+"sec": 0.54,
+"heard": "6 mois",
+"take": 60
+},
+"d029620b6a7f": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.05,
+"rate": 11.8,
+"sec": 0.85,
+"heard": "L'après-midi",
+"take": 60
+},
+"e9de2a9ded5f": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.09,
+"rate": 16.1,
+"sec": 0.62,
+"heard": "10 minutes.",
+"take": 60
+}
+}

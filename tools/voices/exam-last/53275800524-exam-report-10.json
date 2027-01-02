@@ -1,0 +1,26 @@
+{
+"59ff052d9df6": {
+"ok": true,
+"wrong": 0.14,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.05,
+"rate": 12.8,
+"sec": 2.57,
+"heard": "Bonjour, je voudrais un café et un muffin.",
+"take": 40
+},
+"b0da16edc41c": {
+"ok": true,
+"wrong": 0,
+"s": 0.992,
+"lost": 1,
+"gap": 0.08,
+"tail": 0.13,
+"rate": 16.3,
+"sec": 3.87,
+"heard": "Mieux vaut passer par un atelier communautaire ou acheter un particulier.",
+"take": 40
+}
+}

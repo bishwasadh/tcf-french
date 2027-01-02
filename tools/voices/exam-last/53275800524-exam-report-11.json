@@ -1,0 +1,26 @@
+{
+"5f167fc9250e": {
+"ok": true,
+"wrong": 0.04,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.08,
+"rate": 16.2,
+"sec": 2.22,
+"heard": "Est-il préférable d'habiter au centre-ville?",
+"take": 40
+},
+"b260777aec49": {
+"ok": true,
+"wrong": 0.07,
+"s": 0.957,
+"lost": 0,
+"gap": 0.09,
+"tail": 0.09,
+"rate": 12.8,
+"sec": 1.8,
+"heard": "Je me sens chez moi à Mancton.",
+"take": 41
+}
+}

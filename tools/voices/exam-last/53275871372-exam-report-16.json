@@ -1,0 +1,122 @@
+{
+"1d024b9e292a": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.09,
+"rate": 8.1,
+"sec": 0.86,
+"heard": "Cédille",
+"take": 62
+},
+"364207cd5c97": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.04,
+"tail": 0.04,
+"rate": 8.8,
+"sec": 0.8,
+"heard": "son père",
+"take": 61
+},
+"4f8c9376a69f": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.02,
+"tail": 0.05,
+"rate": 12.7,
+"sec": 0.63,
+"heard": "cet homme",
+"take": 63
+},
+"625a393ea9fb": {
+"ok": true,
+"wrong": 0.25,
+"s": 1.0,
+"lost": 0,
+"gap": 0.03,
+"tail": 0.08,
+"rate": 12.9,
+"sec": 0.7,
+"heard": "6 heures",
+"take": 60
+},
+"768eea1f252d": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.11,
+"rate": 7.9,
+"sec": 0.89,
+"heard": "J'en veux.",
+"take": 60
+},
+"95a65242dc63": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.13,
+"rate": 15.2,
+"sec": 0.66,
+"heard": "cette femme",
+"take": 60
+},
+"a87909339c1e": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.1,
+"rate": 10.3,
+"sec": 1.07,
+"heard": "Votre maison.",
+"take": 60
+},
+"bc215c37d7e0": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.02,
+"tail": 0.1,
+"rate": 10.1,
+"sec": 0.69,
+"heard": "On parle.",
+"take": 60
+},
+"d8a151dd15e8": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.12,
+"rate": 16.4,
+"sec": 0.61,
+"heard": "des enfants",
+"take": 61
+},
+"fbc99eb930ae": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.2,
+"rate": 13.5,
+"sec": 1.11,
+"heard": "Une petite maison.",
+"take": 60
+}
+}

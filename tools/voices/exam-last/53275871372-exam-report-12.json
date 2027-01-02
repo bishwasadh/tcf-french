@@ -1,0 +1,122 @@
+{
+"196c66b43429": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.03,
+"tail": 0.04,
+"rate": 15.2,
+"sec": 0.79,
+"heard": "aux toilettes",
+"take": 61
+},
+"306871c21892": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.02,
+"tail": 0.18,
+"rate": 14.3,
+"sec": 0.77,
+"heard": "Je le connais.",
+"take": 60
+},
+"4ad566b5d63b": {
+"ok": false,
+"wrong": 0,
+"s": 0.833,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.11,
+"rate": 6.8,
+"sec": 0.73,
+"heard": "Vieille",
+"take": 60
+},
+"5f9d3572e6ee": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.17,
+"rate": 13.6,
+"sec": 1.1,
+"heard": "Il ne mange jamais.",
+"take": 60
+},
+"73a7b2da5388": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.21,
+"rate": 12.5,
+"sec": 0.48,
+"heard": "On fait.",
+"take": 60
+},
+"907df593c594": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.12,
+"rate": 12.3,
+"sec": 0.57,
+"heard": "On finit.",
+"take": 60
+},
+"a434da63c084": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.19,
+"rate": 17.1,
+"sec": 0.76,
+"heard": "Il nous connaît.",
+"take": 60
+},
+"bb377b719b4f": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.12,
+"rate": 16.8,
+"sec": 1.25,
+"heard": "Des livres intéressants.",
+"take": 60
+},
+"d40c3d413b6b": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.09,
+"rate": 10.7,
+"sec": 0.75,
+"heard": "J'attends.",
+"take": 60
+},
+"f00515a711c8": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.07,
+"rate": 10.0,
+"sec": 0.8,
+"heard": "Neuvième",
+"take": 64
+}
+}

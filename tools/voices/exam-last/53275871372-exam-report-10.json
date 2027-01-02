@@ -1,0 +1,122 @@
+{
+"14f953eb353e": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.09,
+"rate": 12.5,
+"sec": 0.88,
+"heard": "Un café chaud.",
+"take": 60
+},
+"2cd199bc78b2": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.05,
+"rate": 8.5,
+"sec": 0.71,
+"heard": "Active.",
+"take": 60
+},
+"48e6e31eadcf": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.38,
+"tail": 0.0,
+"rate": 10.7,
+"sec": 1.5,
+"heard": "Je ne vois personne.",
+"take": 60
+},
+"5cd6314b4168": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.04,
+"rate": 12.7,
+"sec": 0.71,
+"heard": "Cinquième.",
+"take": 60
+},
+"70d3c9145e91": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.13,
+"rate": 9.2,
+"sec": 0.76,
+"heard": "mon père",
+"take": 60
+},
+"8e9b11c5b98c": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.0,
+"rate": 10.0,
+"sec": 0.6,
+"heard": "La nuit ?",
+"take": 60
+},
+"a160eccd4588": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.09,
+"rate": 11.8,
+"sec": 1.02,
+"heard": "Je ne vois rien.",
+"take": 60
+},
+"b867baa2cc51": {
+"ok": true,
+"wrong": 0.17,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.06,
+"rate": 14.1,
+"sec": 0.71,
+"heard": "Tes parents.",
+"take": 60
+},
+"d10ad93915f1": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.03,
+"rate": 14.4,
+"sec": 1.11,
+"heard": "de petites maisons",
+"take": 61
+},
+"ed843d53685b": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.12,
+"rate": 9.9,
+"sec": 0.91,
+"heard": "Cinquième",
+"take": 61
+}
+}

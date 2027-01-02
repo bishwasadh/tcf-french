@@ -1,0 +1,26 @@
+{
+"6dd8b8c02986": {
+"ok": true,
+"wrong": 0.04,
+"s": 0.945,
+"lost": 0,
+"gap": 0.12,
+"tail": 0.02,
+"rate": 16.4,
+"sec": 2.68,
+"heard": "C'est drôle que nous nous appelions tous les deux marques.",
+"take": 40
+},
+"ba24c79c6c91": {
+"ok": true,
+"wrong": 0.06,
+"s": 0.939,
+"lost": 0,
+"gap": 0.06,
+"tail": 0.08,
+"rate": 14.5,
+"sec": 1.66,
+"heard": "Ils plassotent devant l'école.",
+"take": 40
+}
+}

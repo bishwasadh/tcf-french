@@ -1,0 +1,122 @@
+{
+"18dfd4e9479c": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.12,
+"rate": 12.9,
+"sec": 0.85,
+"heard": "il te connaît.",
+"take": 60
+},
+"30310ff28e3d": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.12,
+"rate": 10.3,
+"sec": 0.78,
+"heard": "Cet homme.",
+"take": 63
+},
+"4a4570d05713": {
+"ok": false,
+"wrong": 0,
+"s": 0.909,
+"lost": 1,
+"gap": 0.01,
+"tail": 0.19,
+"rate": 11.1,
+"sec": 0.54,
+"heard": "Novel",
+"take": 70
+},
+"5ce90ea0cce9": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.13,
+"tail": 0.03,
+"rate": 12.5,
+"sec": 0.64,
+"heard": "Contente.",
+"take": 61
+},
+"71e1e49c257f": {
+"ok": true,
+"wrong": 0.25,
+"s": 1.0,
+"lost": 0,
+"gap": 0.08,
+"tail": 0.17,
+"rate": 12.9,
+"sec": 0.62,
+"heard": "J'attends.",
+"take": 60
+},
+"8ec552e0115d": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.09,
+"tail": 0.04,
+"rate": 13.3,
+"sec": 0.75,
+"heard": "de la banque.",
+"take": 60
+},
+"a2f428ba439f": {
+"ok": true,
+"wrong": 0.12,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.06,
+"rate": 12.6,
+"sec": 0.87,
+"heard": "Accent grave",
+"take": 60
+},
+"ba27acfe3d36": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.0,
+"rate": 10.9,
+"sec": 0.55,
+"heard": "Ta mère.",
+"take": 60
+},
+"d2d62fc50036": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.0,
+"rate": 11.1,
+"sec": 0.54,
+"heard": "Ta mère.",
+"take": 60
+},
+"ef8a0db626b6": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.1,
+"rate": 9.8,
+"sec": 1.02,
+"heard": "accent aigu",
+"take": 60
+}
+}

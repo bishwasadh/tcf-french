@@ -1,0 +1,122 @@
+{
+"1d286ae7ccff": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.02,
+"tail": 0.14,
+"rate": 12.3,
+"sec": 0.73,
+"heard": "2000",
+"take": 60
+},
+"37cdabbda8ed": {
+"ok": true,
+"wrong": 0.0,
+"s": 0.933,
+"lost": 1,
+"gap": 0.01,
+"tail": 0.17,
+"rate": 11.3,
+"sec": 0.71,
+"heard": "fatigué",
+"take": 63
+},
+"4f979c9868ae": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.07,
+"rate": 11.3,
+"sec": 0.71,
+"heard": "Première",
+"take": 60
+},
+"645165c57839": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.02,
+"rate": 10.0,
+"sec": 0.8,
+"heard": "de l'école.",
+"take": 60
+},
+"76c09e53adae": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.05,
+"rate": 16.7,
+"sec": 0.54,
+"heard": "Elles sont.",
+"take": 60
+},
+"95b1826f0fda": {
+"ok": false,
+"wrong": 0,
+"s": 0.923,
+"lost": 1,
+"gap": 0.01,
+"tail": 0.11,
+"rate": 9.1,
+"sec": 0.77,
+"heard": "Dixiem.",
+"take": 64
+},
+"a911f56a4ce5": {
+"ok": false,
+"wrong": 0,
+"s": 0.889,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.04,
+"rate": 12.9,
+"sec": 0.7,
+"heard": "ses livres",
+"take": 60
+},
+"bc4a72ecc185": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.05,
+"rate": 9.9,
+"sec": 0.71,
+"heard": "Il finit.",
+"take": 62
+},
+"da6293d95a4e": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.09,
+"rate": 10.9,
+"sec": 0.92,
+"heard": "Leur maison",
+"take": 60
+},
+"fc5bd5019f75": {
+"ok": true,
+"wrong": 0.17,
+"s": 1.0,
+"lost": 0,
+"gap": 0.03,
+"tail": 0.13,
+"rate": 15.2,
+"sec": 0.66,
+"heard": "Tes parents",
+"take": 62
+}
+}

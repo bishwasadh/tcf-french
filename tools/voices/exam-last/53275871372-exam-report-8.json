@@ -1,0 +1,122 @@
+{
+"1408d31838ae": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.18,
+"rate": 14.0,
+"sec": 0.5,
+"heard": "vieille",
+"take": 60
+},
+"2b06dc516128": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.02,
+"tail": 0.03,
+"rate": 12.7,
+"sec": 0.63,
+"heard": "Neuvième",
+"take": 64
+},
+"45a151091a20": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.04,
+"tail": 0.07,
+"rate": 10.0,
+"sec": 0.7,
+"heard": "ton père",
+"take": 60
+},
+"5aabf5824fd0": {
+"ok": true,
+"wrong": 0.11,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.08,
+"rate": 14.7,
+"sec": 1.02,
+"heard": "91",
+"take": 60
+},
+"6eaa5da6e856": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.12,
+"rate": 11.7,
+"sec": 0.77,
+"heard": "des fruits",
+"take": 60
+},
+"8c91919b6f96": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.02,
+"tail": 0.12,
+"rate": 17.5,
+"sec": 1.2,
+"heard": "Des livres intéressants",
+"take": 60
+},
+"9e045b3547b2": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.09,
+"rate": 10.5,
+"sec": 0.76,
+"heard": "Contente.",
+"take": 60
+},
+"b0e402517ae4": {
+"ok": false,
+"wrong": 0,
+"s": 0.889,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.12,
+"rate": 10.8,
+"sec": 0.83,
+"heard": "C'est livre.",
+"take": 60
+},
+"d01ac1c7efd1": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.07,
+"tail": 0.08,
+"rate": 6.2,
+"sec": 0.8,
+"heard": "actif",
+"take": 61
+},
+"e8161daaeda7": {
+"ok": false,
+"wrong": 0,
+"s": 0.857,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.03,
+"rate": 7.0,
+"sec": 0.43,
+"heard": "Bell",
+"take": 63
+}
+}

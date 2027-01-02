@@ -1,0 +1,26 @@
+{
+"5838a078d161": {
+"ok": true,
+"wrong": 0,
+"s": 0.986,
+"lost": 0,
+"gap": 0.1,
+"tail": 0.0,
+"rate": 16.4,
+"sec": 4.21,
+"heard": "Pour conclure, il ne faut plus d'autobus si on veut moins polluer et protéger la planète.",
+"take": 40
+},
+"a8c2fe4aa7bf": {
+"ok": true,
+"wrong": 0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.41,
+"tail": 0.0,
+"rate": 14.9,
+"sec": 14.54,
+"heard": "salut marie ça va bien je t'invite à manger chez moi samedi à 18 heures je vais faire du poulet et des légumes est-ce que tu aimes le poulet j'habite près de la bibliothèque au centre-ville il y a un arrêt d'autobus en face de la maison réponds-moi s'il te plaît à samedi",
+"take": 41
+}
+}

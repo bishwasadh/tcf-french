@@ -1,0 +1,26 @@
+{
+"463a57d4ad84": {
+"ok": true,
+"wrong": 0.12,
+"s": 1.0,
+"lost": 0,
+"gap": 0.46,
+"tail": 0.04,
+"rate": 12.8,
+"sec": 3.67,
+"heard": "Désolé, je me suis blessé au genou hier en jouant au soccer.",
+"take": 41
+},
+"a15b49cbead0": {
+"ok": true,
+"wrong": 0.13,
+"s": 1.0,
+"lost": 0,
+"gap": 0.37,
+"tail": 0.06,
+"rate": 12.6,
+"sec": 2.62,
+"heard": "J'habite à Moncton, au Nouveau-Brunswick.",
+"take": 40
+}
+}

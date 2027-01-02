@@ -1,0 +1,26 @@
+{
+"7a068ef8883d": {
+"ok": true,
+"wrong": 0.0,
+"s": 0.945,
+"lost": 1,
+"gap": 0.01,
+"tail": 0.07,
+"rate": 16.9,
+"sec": 1.66,
+"heard": "Compte en argent avant de partir.",
+"take": 40
+},
+"c526fdfbab72": {
+"ok": true,
+"wrong": 0.08,
+"s": 0.986,
+"lost": 0,
+"gap": 0.66,
+"tail": 0.06,
+"rate": 10.2,
+"sec": 3.52,
+"heard": "Perdue. Petit chat gris répond au nom de Minou.",
+"take": 40
+}
+}

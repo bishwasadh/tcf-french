@@ -1,0 +1,122 @@
+{
+"105b19f0035a": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.02,
+"tail": 0.04,
+"rate": 11.5,
+"sec": 0.96,
+"heard": "un café chaud",
+"take": 61
+},
+"2902e444cc62": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.03,
+"rate": 16.4,
+"sec": 0.55,
+"heard": "Elles sont.",
+"take": 60
+},
+"43d6837bfb59": {
+"ok": true,
+"wrong": 0.2,
+"s": 1.0,
+"lost": 0,
+"gap": 0.07,
+"tail": 0.09,
+"rate": 13.3,
+"sec": 0.6,
+"heard": "On attend.",
+"take": 60
+},
+"56a56e8df04c": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.04,
+"tail": 0.1,
+"rate": 15.9,
+"sec": 0.69,
+"heard": "Je la connais.",
+"take": 60
+},
+"6d27fc9d1010": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.13,
+"rate": 10.0,
+"sec": 0.6,
+"heard": "Ma mère.",
+"take": 60
+},
+"872239198738": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.2,
+"rate": 7.1,
+"sec": 0.85,
+"heard": "Loin de.",
+"take": 61
+},
+"9cddd037ef78": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.05,
+"rate": 11.7,
+"sec": 0.6,
+"heard": "On finit.",
+"take": 60
+},
+"ade92ecdc262": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.12,
+"rate": 10.4,
+"sec": 0.67,
+"heard": "J'en veux.",
+"take": 60
+},
+"c7fb33676d5e": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.07,
+"rate": 9.2,
+"sec": 0.76,
+"heard": "Le lundi.",
+"take": 60
+},
+"e1d3f65d4b4e": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.04,
+"tail": 0.03,
+"rate": 12.5,
+"sec": 0.8,
+"heard": "de la banque",
+"take": 60
+}
+}

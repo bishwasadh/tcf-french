@@ -1,0 +1,38 @@
+{
+"0aace095f39f": {
+"ok": true,
+"wrong": 0.0,
+"s": 0.933,
+"lost": 1,
+"gap": 0.37,
+"tail": 0.07,
+"rate": 4.6,
+"sec": 1.74,
+"heard": "Ton, ta, te",
+"take": 42
+},
+"82c42475f35f": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.0,
+"rate": 11.5,
+"sec": 1.39,
+"heard": "S'inscrire à un club.",
+"take": 40
+},
+"dadade5bd56a": {
+"ok": true,
+"wrong": 0.13,
+"s": 0.989,
+"lost": 1,
+"gap": 0.02,
+"tail": 0.06,
+"rate": 15.0,
+"sec": 2.94,
+"heard": "Les horaires flexibles aient-ils à mieux se reposer?",
+"take": 40
+}
+}

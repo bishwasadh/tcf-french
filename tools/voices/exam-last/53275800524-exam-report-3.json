@@ -1,0 +1,38 @@
+{
+"25ae78b23d3e": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.01,
+"tail": 0.1,
+"rate": 9.7,
+"sec": 1.44,
+"heard": "à destination de",
+"take": 40
+},
+"8a39738ee061": {
+"ok": true,
+"wrong": 0.1,
+"s": 1.0,
+"lost": 0,
+"gap": 0.11,
+"tail": 0.04,
+"rate": 13.7,
+"sec": 1.02,
+"heard": "J'ai mal au ventre.",
+"take": 40
+},
+"f0d802dbf020": {
+"ok": true,
+"wrong": 0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.1,
+"tail": 0.02,
+"rate": 18.4,
+"sec": 4.68,
+"heard": "Votre article sur les nouvelles pistes cyclables présentait uniquement le point de vue des cyclistes.",
+"take": 41
+}
+}

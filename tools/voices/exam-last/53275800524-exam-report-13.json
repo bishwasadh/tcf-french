@@ -1,0 +1,26 @@
+{
+"687dc88ff7a4": {
+"ok": true,
+"wrong": 0.0,
+"s": 1.0,
+"lost": 0,
+"gap": 0.45,
+"tail": 0.09,
+"rate": 11.0,
+"sec": 3.01,
+"heard": "Mon rêve, c'est d'ouvrir un petit commerce.",
+"take": 40
+},
+"b503f3036348": {
+"ok": true,
+"wrong": 0.05,
+"s": 0.983,
+"lost": 1,
+"gap": 0.55,
+"tail": 0.15,
+"rate": 9.9,
+"sec": 3.04,
+"heard": "Oui, à 10 heures avec la Docteur Roy.",
+"take": 40
+}
+}
