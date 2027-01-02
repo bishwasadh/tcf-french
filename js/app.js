@@ -70,7 +70,7 @@ import { airHtml, airLine, airOn } from './onair.js';
 import { paperHtml } from './papers.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, TIPS, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.212.0';
+const VERSION = '5.213.0';
 const view = $('#view');
 // A word you have known for a week or more comes every second time the other way round: you see the meaning and say the French before you hear it. Finding a
 // word yourself keeps it longer than recognising it, and the speaking exam needs it (Kang, Gollan and Pashler, 2013).
@@ -957,13 +957,15 @@ const routes = {
 };
 // The main pages: here nothing is half done, so progress from another device may come in.
 const quiet = () => !state.activeMock && /^#\/(today|practice|game|tests|progress|settings)?$/.test(location.hash || '#/') && !document.activeElement?.matches?.('input,textarea,select');
+const plain = x => { try { return decodeURIComponent(x); } catch { return x; } };      // a lone % in an address
 function route() {
   hushAside(); runCleanup(); takeNew(); shownDay = today();
   const [name, ...args] = (location.hash.replace(/^#\/?/, '') || 'today').split('/');
   if (state.activeMock && name !== 'mockrun') { location.hash = '#/mockrun'; return; }
+  if (!Object.hasOwn(routes, name)) { location.replace('#/today'); return; }      // an old or mistyped address: the home page under its own name, with its tab lit
   document.body.dataset.mode = name === 'mockrun' ? 'exam' : ''; document.body.classList.toggle('finding', name === 'search' || name === 'dictionary');
   const was = view.firstChild, at = location.hash, wrong = e => { pageFault(e, name, was, at); };
-  try { const r = (routes[name] || screenToday)(...args.map(decodeURIComponent)); if (r?.then) { waitFor(was, at, r); r.catch(wrong); } } catch (e) { wrong(e); }
+  try { const r = (routes[name] || screenToday)(...args.map(plain)); if (r?.then) { waitFor(was, at, r); r.catch(wrong); } } catch (e) { wrong(e); }
   updateStreak();
 }
 // A page that needs one more file, on weak internet: say so instead of showing the page before, and offer a new try when nothing comes.

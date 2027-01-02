@@ -280,7 +280,7 @@ function allSentences() {
 export async function screenWord(fr) {
   const back = inside ? '#/dictionary' : '#/search';
   try { await loadDict(); } catch { render('Dictionary', '<div class="note">The dictionary could not be opened. Connect to the internet once and try again.</div>', { back: '#/search', side: null }); return; }
-  if (location.hash.replace(/^#\/word\//, '') !== encodeURIComponent(fr) && decodeURIComponent(location.hash.replace(/^#\/word\//, '')) !== fr) return;      // left again while it was loading
+  const at = location.hash.replace(/^#\/word\//, ''); let word = at; try { word = decodeURIComponent(at); } catch { } if (at !== encodeURIComponent(fr) && word !== fr) return;      // left again while it was loading
   const W = D.filter(w => w.fr === fr); if (!W.length) { typed = fr || ''; location.hash = '#/search'; return; }
   const w = W[0]; const lemma = w.fr.toLowerCase(); const phrase = /\s/.test(lemma);
   const S = allSentences().filter(s => (phrase ? s.fr.toLowerCase().replace(/’/g, "'").includes(lemma) : s.set.has(lemma))).sort((a, b) => a.fr.length - b.fr.length).slice(0, 4);

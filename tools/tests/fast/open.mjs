@@ -15,6 +15,7 @@ const LOCK = /opens? (later|after)|these open|this opens|for later:|unlock|locke
 const shut = p => { const m = LOCK.exec(p.text()); return m ? m[0] : p.$('#view .zrow.off, #view [aria-disabled=true]') ? 'a grey line' : ''; };
 for (const [name, st] of [['new', null], ['five lessons', state(5)], ['course done', state(46)]]) {
   const p = await boot({ st, local: { 'tcf-french-hello': '1' } });
+  await p.go('#/gone/1'); ok(p.W.location.hash === '#/today' && p.$('#tabs .on')?.dataset.tab === 'today', name + ': an unknown address goes home'); await p.go('#/word/100%'); ok(!/could not open/.test(p.text()), name + ': a lone % in an address');
   await p.go('#/practice');
   for (const h of LIB) ok(p.$(`#view a[href="${h}"]`), `${name}: Library has ${h}`);
   ok(!shut(p), name + ': Library shows something closed');

@@ -2,6 +2,7 @@
 // All our clips have the same shape (mp3, 44.1 kHz, mono, 80 kbit/s), so their frames can stand one after the other. Nothing is decoded and no sound is changed.
 import { atPace, stop } from './speech.js';
 import { watch } from './wave.js';
+import { countPlayer } from './hours.js';
 const FRAME = 1152 / 44100, SIZE = [261, 262], QUIET = Uint8Array.from({ length: SIZE[0] }, (_, i) => [0xFF, 0xFB, 0x60, 0xC0][i] || 0);      // a frame without any sound
 
 // The frames of a clip. The tag in front and the first frame that only describes the file stay out. null = the clip has another shape.
@@ -36,7 +37,7 @@ export async function buildTrack(steps) {
 }
 
 // One player for the whole time, so that an iPhone lets the next lesson start by itself. The buttons of the locked screen and of the headphones work, too.
-const player = watch(new Audio()); let url = '', H = {};
+const player = watch(new Audio()); countPlayer(player); let url = '', H = {};
 const session = navigator.mediaSession;
 // WebKit forgets a place that is set before the recording is read, and some versions also one that is set while it is paused: they begin at the start.
 // So the wanted place is kept until the player really is there, and asked for again when it starts to play.

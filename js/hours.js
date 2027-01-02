@@ -1,18 +1,28 @@
 // Study time: counts the seconds you really use the app and shows how far that is on the way to level 7 (B2).
-// Counted: the app is on the screen and you touched it, typed or scrolled in the last two minutes. Saved per day in state.days[day].counts.sec.
+// Counted: the app is on the screen and you touched it, typed, scrolled or heard a voice in the last two minutes; and every second of a lesson for the ears, also when the phone is locked. Saved per day in state.days[day].counts.sec.
 import { state, today, addDays, addSeconds } from './store.js';
 import { C } from './content.js';
 const STEP = 10, IDLE = 120000;
 export const GOAL = [500, 600];                       // guided hours to B2 from zero, the usual figure of language schools
 let last = Date.now(), open = 0;
-const flush = () => { if (open) addSeconds(open); open = 0; };
+const flush = () => { const n = Math.round(open); if (n > 0) addSeconds(n); open = 0; };
 export function startClock() {
   for (const e of ['pointerdown', 'keydown', 'scroll', 'touchstart', 'input']) addEventListener(e, () => { last = Date.now(); }, { passive: true, capture: true });
+  addEventListener('voice-on', () => { last = Date.now(); });      // the Feed without hands, a story, a long recording: nobody touches the phone
   setInterval(() => {
     if (document.visibilityState !== 'visible' || Date.now() - last > IDLE) return;
     if ((open += STEP) >= 30) flush();                // every half minute on this device; it goes to the other devices with the next real save
   }, STEP * 1000);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); });
+}
+// A player that goes on when the phone is locked (track.js). A locked phone stops the clock above, so there the seconds that were really played count.
+export function countPlayer(p) {
+  let at = null, then = 0;
+  const step = () => {
+    const t = p.currentTime, now = Date.now(), s = at === null ? 0 : Math.min((t - at) / (p.playbackRate || 1), (now - then) / 1000); at = t; then = now;      // a jump in the lesson is not time
+    if (!(s > 0)) return; if (document.visibilityState === 'visible') last = now; else if ((open += s) >= 30) flush();
+  };
+  p.addEventListener('timeupdate', step); for (const e of ['playing', 'seeking', 'emptied']) p.addEventListener(e, () => { at = null; }); p.addEventListener('playing', step); for (const e of ['pause', 'ended']) p.addEventListener(e, () => { step(); at = null; if (document.visibilityState !== 'visible') flush(); });
 }
 const sec = d => state.days[d]?.counts?.sec || 0;
 export function studyTime() {
