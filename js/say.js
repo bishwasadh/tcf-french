@@ -171,9 +171,10 @@ export function speakPanel(box, it, { slow = .8 } = {}) {
       ${msg ? `<div class="saymsg" role="status">${msg}</div>` : ''}${!REC.canRecord && !srAvailable ? `<p class="small muted">This browser can't use the microphone here.${micNote} You can still say it out loud.</p>` : ''}`;
     const on = (id, f) => { const b = box.querySelector(id); if (b) b.onclick = f; };
     on('#sRec', async () => {
-      if (rec) { clearTimeout(timer); const r = await rec.stop(); rec = null; if (url) URL.revokeObjectURL(url); blob = r.blob; url = URL.createObjectURL(blob); msg = ''; draw(); if (can && own) check(); await both(); return; }
+      if (rec) { clearTimeout(timer); const x = rec; rec = null; const r = await x.stop(); if (!box.isConnected) return; if (url) URL.revokeObjectURL(url); blob = r.blob; url = URL.createObjectURL(blob); msg = ''; draw(); if (can && own) check(); await both(); return; }
       stop(); msg = ''; chk.innerHTML = '';
-      try { rec = await REC.start(); timer = setTimeout(() => box.querySelector('#sRec')?.click(), 7000); } catch (e) { msg = (e.name === 'NotAllowedError' ? 'The microphone is blocked for this site.' : 'The microphone did not start.') + micNote; rec = null; }
+      if (box.querySelector('#sRec').disabled) return; box.querySelector('#sRec').disabled = true;
+      try { const r = await REC.start(null, () => box.querySelector('#sRec')?.click()); if (!box.isConnected) { r.stop(); return; } rec = r; timer = setTimeout(() => box.querySelector('#sRec')?.click(), 7000); } catch (e) { msg = (e.name === 'NotAllowedError' ? 'The microphone is blocked for this site.' : 'The microphone did not start.') + micNote; rec = null; }
       draw();
     });
     on('#sWhich', async () => { stop(); own = true; draw(); await check(); own = await hearReady(); draw(); });

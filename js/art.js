@@ -707,9 +707,10 @@ export function letterPicture(fr, k = 0) {
   return picture([['flat', t], ...(up ? [['tile', 134, 128, 1.45, { t: fr, f: c[0], i: c[1] }], ['tile', 268, 146, 1.2, { t: fr.toLowerCase(), f: '#fff', i: K.teal }]] : [['tile', 200, 142, one > 2 ? 1.45 : 1.6, { t: fr, f: c[0], i: c[1] }]])], { foot: true });
 }
 // The front of a word card: the word alone, in front of a room out of focus (so that nothing gives the answer away); without photos on the colour that its picture stands on. next = the card under it in the pile.
-export function wordCard(it, open, next, more) {
-  const w = wordArt(it), t = w?.[1] || tintOf(it.fr), pic = open && w, n = Math.max(...it.fr.split(/[\s-]+/).map(x => x.length), it.fr.length / 2.6, 4), flat = picture([['flat', t]]), room = pic ? '' : roomOf(hash('room' + it.fr), flat);
-  return `<div class="deck">${next ? '<i></i>' : ''}${more ? '<i class="b2"></i>' : ''}<div class="wpic face">${pic ? wordPicture(it) : room}${pic ? '' : `<div class="big${room !== flat ? ' lit' : t === 'navy' ? ' pale' : ''}" lang="fr" style="--n:${n.toFixed(1)}">${it.fr.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`)}</div>`}</div></div>${pic ? `<div class="big" lang="fr">${it.fr.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`)}</div>` : ''}`;
+// turn = the card the other way round: the picture and the meaning are there, the French is what you look for (a picture with the word written on it stays away).
+export function wordCard(it, open, next, more, turn) {
+  const say = turn ? it.en : it.fr, lang = turn ? 'en' : 'fr', w = wordArt(it), t = w?.[1] || tintOf(it.fr), bare = it.fr.toLowerCase().replace(/^(une?|les?|la) |^l['’]/, ''), pic = (open || (turn && w && !wordPicture(it).replace(/<[^>]*>/g, ' ').toLowerCase().includes(bare))) && w, n = Math.max(...say.split(/[\s-]+/).map(x => x.length), say.length / 2.6, 4), flat = picture([['flat', t]]), room = pic ? '' : roomOf(hash('room' + it.fr), flat);
+  return `<div class="deck">${next ? '<i></i>' : ''}${more ? '<i class="b2"></i>' : ''}<div class="wpic face">${pic ? wordPicture(it) : room}${pic ? '' : `<div class="big${room !== flat ? ' lit' : t === 'navy' ? ' pale' : ''}" lang="${lang}" style="--n:${n.toFixed(1)}">${say.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`)}</div>`}</div></div>${pic ? `<div class="big" lang="${lang}">${say.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`)}</div>` : ''}`;
 }
 export const wordThumb = (it, k = 0) => { const w = wordArt(it); return w ? small(w[0], w[1], w[2]) : ''; };
 // The same for a scene or a sentence game: what it is about.
