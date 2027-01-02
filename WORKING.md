@@ -193,6 +193,7 @@ Write: team, idea, why it helps a complete beginner reach the TCF Canada goal, s
 - Done by Project in 5.117.0 (160 words, now about 94 of 100; most of the rest are names or rare words): Duet, not started: the lessons teach 92 of 100 words of the practice exams, about 95 are needed; the next 300 words need a clip each.
 
 ## Checks
+- Project, 2027-01-02, 5.186.0: a page that waits for a file says so, with "Try again". Give `fetch` of a later file a limit: `{ signal: AbortSignal.timeout?.(40000) }`.
 - Project, 2027-01-02, 5.185.0: six more kinds of lessons go on where they stopped. A new lesson with a list of steps: `carry()` in `js/halfway.js`, four lines.
 - Project, 2027-01-02, 5.184.0: after a change of a Feed card run `tools/tests/feedfit.py`.
 - Project, 2027-01-02, 5.182.0: the screen stays on while a voice speaks. Never ask for `navigator.wakeLock` yourself: `stayOn()` in `js/awake.js`. A player that goes through `watch()` has it already. Test `awake.py`.

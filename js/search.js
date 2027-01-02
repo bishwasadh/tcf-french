@@ -152,7 +152,7 @@ function roman(s) {
 // ---------- The dictionary ----------
 let D = null, loading = null;
 export function loadDict() {
-  return loading ||= fetch('data/v2/dict.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => {
+  return loading ||= fetch('data/v2/dict.json', { signal: AbortSignal.timeout?.(40000) }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => {
     const parts = s => s.replace(/\([^)]*\)/g, ' ').split(/[,/]/).map(x => x.trim()).filter(Boolean);
     D = j.rows.map(([fr, en, ne, type, pe, pn, src], i) => ({ i, fr, en, ne, type, pe, pn, src: src ? 1 : 0, wik: src === 1, qc: /Quebec/.test(en), f: norm(fr), e: parts(en).map(x => norm(x).replace(/^(?:to|the|an?) /, '')), n: parts(ne).map(nep), r: parts(ne).map(roman) }));
     return D;

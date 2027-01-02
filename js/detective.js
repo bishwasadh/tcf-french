@@ -17,7 +17,7 @@ import { noise, under, quiet, hold } from './noises.js';
 import { drive } from './chase.js';
 
 let D = null, M = null, G = null;
-const load = async () => { if (!D || !M) [D, M] = await Promise.all(['cases', 'case-media'].map(f => fetch(`data/v2/${f}.json`).then(r => { if (!r.ok) throw new Error('Could not load the game'); return r.json(); }))); };
+const load = async () => { if (!D || !M) [D, M] = await Promise.all(['cases', 'case-media'].map(f => fetch(`data/v2/${f}.json`, { signal: AbortSignal.timeout?.(40000) }).then(r => { if (!r.ok) throw new Error('Could not load the game'); return r.json(); }))); };
 const pic = n => M.pics.dir + n, STILL = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
 const I = { x: '<path d="M6 6l12 12M18 6 6 18"/>', snd: '<path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a7.500 7.500 0 0 1 0 11"/>', train: '<rect x="5.500" y="4" width="13" height="12.500" rx="3"/><path d="M5.500 11h13M8.500 20l1.500-3M15.500 20 14 17"/>', pause: '<path d="M8.500 6v12M15.500 6v12" stroke-width="3.400"/>', play: '<path d="M8 5.500v13l10.500-6.500z" fill="currentColor"/>', L: '<path d="M19 20v-6a4 4 0 0 0-4-4H5M9.500 5.500 5 10l4.500 4.500"/>', S: '<path d="M12 20V4.500M6.500 10 12 4.500l5.500 5.500"/>', R: '<path d="M5 20v-6a4 4 0 0 1 4-4h10M14.500 5.500 19 10l-4.500 4.500"/>', book: '<path d="M6 4h11a1.500 1.500 0 0 1 1.500 1.500v13A1.500 1.500 0 0 1 17 20H6zM6 4v16M9.500 9h5.500M9.500 13h4"/>' };
 const ic = n => `<svg class="ci" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
