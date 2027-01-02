@@ -2,6 +2,15 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.176.0 (2027-01-02): sound on the iPhone, and the keyboard
+48 kinds of pages tapped through in a browser that imitates the iPhone's sound rules. No new content.
+- **The Game: the first line came in the phone's voice**, because the Game's own player had not been started by a tap. It is now (`js/detective.js`).
+- **A line in the device's voice was swallowed** when it came right after another sound. Until Safari 27, `cancel()` also drops the line given right after it (Apple's release notes, 46151521). `cancelVoice()` in `js/speech.js` only cancels when something speaks, and the next line waits 80 ms on iPhones.
+- **Chimes and the sounds of the Game after the phone was locked:** the first tap after coming back puts the sound to sleep and wakes it (`keepAwake` in `js/ding.js`). Reported once for iOS 27, not seen by us.
+- **The keyboard no longer covers the page's button** (`interactive-widget=resizes-content`, Safari 27.3 and Android): the page ends above it, and the tabs wait while you type.
+- The microphone is asked for with the sound setting put back to normal (the walk changes it).
+- Tests: two new parts in `iphone_sound.py`, both fail without the repair. Not tried on a real iPhone.
+
 ## v5.175.0 (2027-01-02): exam facts checked again
 - **"The exam in plain words"** compared with canada.ca and the pages of four Québec centres. All scores, times and word counts were still right. Corrected or added: book the TCF Canada and not the TCF Québec; a few centres change a date for a fee; some ask for 30 days between two tries, not 20; the French rounds of Express Entry need NCLC 7 in all four parts; some centres show French letters on the screen; no coats or hoodies in some rooms.
 - **Looked at and left alone on purpose:** the word cards use FSRS-6. FSRS-7 is out (ts-fsrs 6), but its makers say that cards without a complete history of answers should stay on FSRS-6, and the app keeps none. Changing would put the learner's dates at risk for little gain.
