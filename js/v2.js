@@ -297,7 +297,7 @@ export async function screenRecord() {
       err = '';
       rb.disabled = true;
       try { const r = await REC.start(null, () => end()); if (gone) { r.stop(); return; } recorder = r; t0 = Date.now(); draw(); tick = setInterval(() => { const c = $('#clock'); if (c) c.textContent = fmtTime((Date.now() - t0) / 1000); }, 500); }
-      catch (e) { if (gone) return; err = e.name === 'NotAllowedError' ? 'Microphone permission was refused.' : 'Could not start recording: ' + e.message; recorder = null; draw(); }
+      catch (e) { if (gone) return; err = REC.micWhy(e); recorder = null; draw(); }
     };
     const sb = $('#stopr'); if (sb) sb.onclick = () => end();
     view().querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { if (!confirm('Delete this recording? It cannot be undone.')) return; await REC.delRec(b.dataset.del); await load(); draw(); });

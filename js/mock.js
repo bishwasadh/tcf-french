@@ -259,7 +259,7 @@ const PHASES = [
   { task: 2, secs: 270, name: 'Task 3, give your opinion', tip: 'Say what you think, give two reasons with an example, then end with one clear sentence.' },
 ];
 let mic = null, micErr = '';
-async function openMic() { micErr = ''; if (!REC.canRecord) { micErr = 'This browser cannot record.'; return; } try { mic = await REC.openMic(); } catch (e) { mic = null; micErr = e.name === 'NotAllowedError' ? 'The microphone is blocked, so nothing is recorded. You can still answer out loud.' : 'The microphone did not start, so nothing is recorded. You can still answer out loud.'; } }
+async function openMic() { micErr = ''; if (!REC.canRecord) { micErr = 'This browser cannot record.'; return; } try { mic = await REC.openMic(); } catch (e) { mic = null; micErr = REC.micWhy(e) + ' Nothing is recorded now, but you can still answer out loud.'; } }
 function closeMic() { mic?.getTracks().forEach(t => t.stop()); mic = null; }
 
 // Runs the given phases one after the other. pos() gives { ph, phEnd }, move(p) saves it, saved(task, id) notes a recording, done() ends.
