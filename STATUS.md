@@ -2,6 +2,11 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.999.0 (2027-01-02): 31 sentences said again, more clearly
+
+- **All 8,995 spoken sentences were heard by two speech programs, and 41 had a word that both heard wrong.** They were recorded again. 31 are now understood and replace the old ones, for example "J'ai mal au ventre" (sounded like "au vin"), "Un automobiliste roule sans phares" and the end of Marie's invitation, where "À samedi !" was garbled.
+- Ten stay as they were, because the new one was not clearer: "ton, ta, tes", "Les rues sont longues", "Ils placotent devant l'école", "un muffin", "Moncton", "crayon" and four more, mostly names and short lines. Checked by computer only, no person has listened.
+
 ## v5.202.0 (2027-01-02): Carry on in the alphabet lessons
 - **"Carry on" in an alphabet lesson could lead to an error page.** A lesson that was left at a letter without a picture of its own opened with "This page could not open". Steps that come back from the storage now point to the items of the lesson again (`js/zero.js`). Found by random taps.
 - Random taps while a quarter of all files fail: no other fault.
