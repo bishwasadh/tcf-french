@@ -25,8 +25,12 @@ with sync_playwright() as pw:
     for n in B[1]['out']: p.click(f'[data-n="{n}"]')
     p.wait_for_timeout(2000); ok('the last two',p.locator('.cpol:visible').count()==2 and 'Two left' in p.inner_text('.cboard'))
     # every card with all its words can be read above the clue, on a small phone too
-    for w,h in ((375,667),(430,932)):
-        q=page(b,state(3),w=w,h=h); E.append(q); board(q,CASES[2]); q.wait_for_timeout(4600); r=q.evaluate("()=>[Math.max(...[...document.querySelectorAll('.cpol')].map(e=>e.getBoundingClientRect().bottom)),document.querySelector('.cclue').getBoundingClientRect().top]"); ok(f'the clue covers no card at {w}x{h}',r[0]<=r[1]+8,r); q.screenshot(path=S+f'board-{w}.png')
+    COVER="()=>[Math.max(...[...document.querySelectorAll('.cpol')].map(e=>e.getBoundingClientRect().bottom)),document.querySelector('.cclue').getBoundingClientRect().top]"
+    for w,h,k in ((375,667,2),(430,932,2),(390,780,2),(320,568,1),(320,568,2),(375,647,1)):
+        q=page(b,state(3),w=w,h=h); E.append(q); board(q,CASES[k]); q.wait_for_timeout(4600); r=q.evaluate(COVER); ok(f'case {k+1}: the clue covers no card at {w}x{h}',r[0]<=r[1]+1,r); q.screenshot(path=S+f'board-{k+1}-{w}.png')
+        if w==320:   # every wrong person can really be tapped there
+            for n in [s for s in CASES[k]['steps'] if s['t']=='board'][0]['out']: q.click(f'[data-n="{n}"]',timeout=3000)
+            ok(f'case {k+1}: both people can be tapped on the smallest phone',q.locator('.cpol.out').count()==2)
     c=b.new_context(viewport={'width':390,'height':844},reduced_motion='reduce',service_workers='block'); m=c.new_page(); m.errs=[]; m.on('pageerror',lambda e:m.errs.append(str(e))); m.add_init_script(MOCK%20); m.add_init_script("localStorage.setItem('tcf-french-hello','1');localStorage.setItem('tcf-french-state-v1',%s)"%json.dumps(json.dumps(state(8)))); E.append(m)
     board(m,CASES[0]); m.wait_for_timeout(300); ok('Reduce Motion: all cards are there at once, nothing flies',m.locator('.cpol:visible').count()==6 and m.locator('.cardback,.cbigc').count()==0); m.goto(U+'#/words'); m.wait_for_selector('#hear'); m.wait_for_timeout(200); ok('Reduce Motion: the word card too',m.locator('.cardback').count()==0 and m.locator('.face').is_visible())
     # word cards: quick fingers

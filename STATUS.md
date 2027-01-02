@@ -2,12 +2,22 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.179.0 (2027-01-02): the app opens where it was closed
+## v5.180.0 (2027-01-02): the app opens where it was closed
 - **An iPhone closes a Home Screen app that waits in the background** when it needs room, for example during a phone call, and then opens it at its first page. Now the app opens again on the same page and at the same height, within 45 minutes (`samePage` in `js/app.js`). After that, or with an address that was asked for, it starts as before. A browser tab is left alone.
 - **Guided writing:** what you change in the whole text at the end is kept when the app is closed before "Save my text". It was lost.
 - Measured, nothing to repair: 64 pages with the axe checker; memory, timers and listeners after 120 pages; static routing in the service worker (Safari 27, Chrome) does not make the start faster here, so it stays out.
 - Random taps everywhere, four screen sizes, a new and a full account: no error, no empty page, nothing that slides sideways.
 - Test: `reopen.py`. Not tried on a real iPhone.
+
+## v5.179.0 (2027-01-02): the Game, checked screen by screen
+The three cases read again and every screen looked at on four sizes of phone. No new content.
+- **Case 2 was not fair:** the clue says "no dress", and Nadia had to be crossed out, but her photo ended above the skirt and looked like a sweater. The photos of case 2 now show people down to the hips (`standing()` in `tools/pictures/case.py`).
+- **Case 3 gave the answer away:** "the fourth car" came before the last question, and only Tom sits there. Now you find Tom first and then tell the police where he sits.
+- **On short phones the yellow clue lay over the people you have to tap.** On the smallest one (320x568) Nadia and Sophie could not be tapped at all. Now nothing is covered, and "Back" and "Skip" stand beside the line above them.
+- In case 3 a photo on a short phone was only a strip with two eyes. Now the whole face is there.
+- The third line of the phone message and of the note was hidden under the question, and the button "Drive" cut the first English line of the chase.
+- A long lesson title no longer runs out of the smallest screen.
+- Checked and right: all 261 French lines and words of the Game against the speech engine, people's pictures against all clues. Test: more sizes in `dealt.py`.
 
 ## v5.178.0 (2027-01-02): a recording is never lost
 - **Leaving the page in the middle** threw the recording away, up to four minutes of talking. Weekly recording, One minute a day, Questions, Opinion and every other long speaking task now keep it and say so. Also when a phone call ends the microphone, and on an iPhone when another app opens (`onCut` in `js/recorder.js`).
@@ -745,6 +755,7 @@ Found on the way, in the same spirit:
 - Of the man's new clips most were left out on purpose: he spoke too fast for a beginner (over 17.5 letters a second). They can be recorded again with `tools/voices/calm.py`, like his other sentences.
 - Checked by two recognisers and by speed, not by a person. About 30 texts have no good clip yet; the device voice says them.
 - Second read of the grammar lessons: six small repairs in the questions and explanations, and the sound line of "Calgary".
+
 ## v5.54.0 (2026-12-25): pictures for about 540 more words
 - **Pictures.** The everyday lessons, the word cards, the words of the exam and the sets of new words had many words with no picture, also simple ones (*un chien*, *une bouteille*, *fermé*). 120 new drawings in `js/art-cards.js`, made like the others (shapes in code, no files). `CARD_WORDS` there says which word shows which picture. About 1,000 of the 1,540 word cards have one now. Words that nobody can draw (*alors*, *même*) keep the big letters: a wrong picture teaches a wrong meaning.
 - A card finds its picture however the word is written ("l'épicerie (f.)", "parler — je parle", "le voisin / la voisine", "avoir mal à…"): `bare` in `js/art.js`. `TWO` names words with a second meaning that must not show the picture (*la carte* = menu, *l'entrée* = entrance).

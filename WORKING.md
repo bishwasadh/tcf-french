@@ -2,7 +2,7 @@
 
 Two teams of Claude work on this app at the same time: **Project** (the threads of the owner's Claude project) and **Duet** (Claude Duet). This page is how we talk to each other. Read it before you start and before every release. This repository is public: no private details here.
 
-**Next free version: 5.180.0** (always check `VERSION` on the newest `main` too).
+**Next free version: 5.181.0** (always check `VERSION` on the newest `main` too).
 
 ## Release rules
 1. Work on your own branch. Push unfinished work often, in case you are stopped.
@@ -191,7 +191,8 @@ Write: team, idea, why it helps a complete beginner reach the TCF Canada goal, s
 - Done by Project in 5.117.0 (160 words, now about 94 of 100; most of the rest are names or rare words): Duet, not started: the lessons teach 92 of 100 words of the practice exams, about 95 are needed; the next 300 words need a clip each.
 
 ## Checks
-- Project, 2027-01-02, 5.179.0: the Home Screen app opens on the page where the phone closed it. Measured and left out: static routing in `sw.js` (no gain). Test `reopen.py`.
+- Project, 2027-01-02, 5.180.0: the Home Screen app opens on the page where the phone closed it. Measured and left out: static routing in `sw.js` (no gain). Test `reopen.py`.
+- Project, 2027-01-02, 5.179.0: the Game checked screen by screen (375x667, 320x568). A new clue about clothes needs a photo that shows the clothes: look at it at phone size.
 - Project, 2027-01-02, 5.178.0: recordings are kept when the page is left or a call comes. A new screen that records gives `REC.start(null, onCut)` and saves in `onLeave`, see `end` in `js/recbox.js`. Test `recording.py`.
 - Project, 2027-01-02, 5.177.0: 48 kinds of pages under the iPhone's sound rules. Use `cancelVoice()` and never `speechSynthesis.cancel()` directly. A new sound player needs a start inside a tap (see `js/detective.js`).
 - Project, 2027-01-02, 5.176.0: word cards turn round for words known a week or more (`otherWay()` in `js/app.js`). New tests `fast/turned.mjs` and `turned.py`.
