@@ -17,6 +17,7 @@ Browser tests (Playwright + Chrome). From the repo root:
 7. `python3 speed.py` (the sound speed slider on every screen, about a minute; good result: PASS)
 8. `python3 stuck_real.py` (broken versions in a real browser and the way out, about a minute, needs no server; good result: PASS)
 8. `python3 update_real.py` (an update from this version to a next one in a real browser, needs no server; good result: PASS)
+8a. `python3 checker.py` (the speech checker: old one replaced, broken download, a long answer; about a minute). Run it after every change of `js/hear*.js` or `data/hear2/`.
 8. `python3 readable.py` (pale text, cut words, a page that slides sideways, buttons too small for a finger: about 120 kinds of pages, smallest iPhone by day and a normal one in the evening, about four minutes; good result: PASS. The feed has its words on moving pictures: look at that one yourself)
 8. `python3 bar.py` (is the right answer in view above the bar after a wrong answer, on small phones, about four minutes; good result: PASS)
 8. `python3 tricky.py` (daily letter drill in real time, about 3 minutes; good result: PASS)

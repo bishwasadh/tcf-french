@@ -7,7 +7,7 @@ import { $, esc, toast } from './ui.js';
 import { markText, changes, goodThings, linksIn, syllables, textWords, LV } from './marking.js';
 import { compare, wordsOf, setHeardWords, hasHeardWords } from './sounds-like.js';
 import { barSpeed } from './say.js';
-import { canHear, hearReady, hearLoading, getHear, dropHear, hear, HEAR_MB } from './hear.js';
+import { canHear, hearReady, hearLoading, getHear, dropHear, hear, hadOld, HEAR_MB, SURE } from './hear.js';
 
 const need = async () => { if (!hasHeardWords()) try { setHeardWords(await (await fetch('data/v2/heard.json')).json()); } catch { } };
 const lessonLink = id => { const g = id && C.v2.grammar?.lessons?.find(l => l.id === id); return g ? `<a class="fb-more" href="#/lesson/${id}">Lesson: <span lang="fr">${esc(g.title)}</span></a>` : ''; };
@@ -65,7 +65,7 @@ const TIP = {
   N: 'gn is like “ny” in canyon.', a: 'a is “ah”, mouth open.', o: 'o, au, eau: “oh” with round lips, short.', i: 'i is “ee”, smiling.', Y: 'This one glides like “y” in yes.', w: 'This one glides like “w” in we.',
 };
 const tipFor = w => { const d = w.diffs.find(([a]) => TIP[a]); if (d) return TIP[d[0]]; if (w.diffs.some(([a, b]) => !a && 'tdpszn'.includes(b))) return 'You can hear a letter here that stays silent in French.'; return ''; };
-const NOTE = '<details class="small"><summary>What can this check, and what not?</summary><p>A small speech program on this device listens like a French speaker who tries to understand you. In our tests it understood 98 of 100 clearly spoken words. A word it does not understand is worth practising.</p><p>It is kind: it finds only some of the small accent mistakes. So also listen to yourself and to the model. Noise and a far microphone make it worse. Your recording is not sent anywhere.</p></details>';
+const NOTE = '<details class="small"><summary>What can this check, and what not?</summary><p>A small speech program on this device listens like a French speaker who tries to understand you. In our tests it understood about 97 of 100 words in the clear sentences of the app, and about 92 of 100 from many people with their own microphones. A word it does not understand is worth practising.</p><p>It is kind: it finds only some of the small accent mistakes. So also listen to yourself and to the model. Noise and a far microphone make it worse. Your recording is not sent anywhere.</p></details>';
 const wordRow = (w, i) => { const tip = w.heard ? tipFor(w) : ''; return `<li><div class="fb-word"><b lang="fr">${esc(w.w)}</b><button class="small" data-hear="${i}" aria-label="Listen to ${esc(w.w)}">🔊</button></div><p>${w.heard ? `It heard “<span lang="fr">${esc(w.heard)}</span>”.` : 'It did not hear this word.'}${tip ? ' ' + tip : ''}</p></li>`; };
 const lit = W => W.map(w => `<span class="fb-w ${w.ok}" title="${w.ok === 'yes' ? 'clear' : w.ok === 'near' ? 'almost' : 'not understood'}">${esc(w.w)}</span>`).join(' ');
 
@@ -73,8 +73,8 @@ const lit = W => W.map(w => `<span class="fb-w ${w.ok}" title="${w.ok === 'yes' 
 async function getReady(box, then, again) {
   if (!canHear) { box.innerHTML = '<p class="small muted">This browser is too old to check speech. Update it, or use the app on another device.</p>'; return; }
   if (await hearReady()) return then();
-  if (!box.isConnected) return; let busy = false;
-  box.innerHTML = `<section class="fb-get"><b>Find out which words were clear</b><p>The app can listen to your recording and show the words it did not understand. For this it needs a speech checker: ${HEAR_MB} MB, one time only. Use Wi-Fi if you can. After that it works without internet, and your recordings stay on this device.</p><button class="wide" data-get>⬇ Get the speech checker</button><div class="fb-bar" hidden><i></i></div><p class="small muted" data-st role="status"></p></section>`;
+  const old = await hadOld(); if (!box.isConnected) return; let busy = false;
+  box.innerHTML = `<section class="fb-get"><b>${old ? 'There is a better speech checker' : 'Find out which words were clear'}</b><p>${old ? `It makes about a quarter fewer mistakes and takes less space. It loads once, ${HEAR_MB} MB, and then the old one goes.` : `The app can listen to your recording and show the words it did not understand. For this it needs a speech checker: ${HEAR_MB} MB, one time only.`} Use Wi-Fi if you can. After that it works without internet, and your recordings stay on this device.</p><button class="wide" data-get>⬇ Get the speech checker</button><div class="fb-bar" hidden><i></i></div><p class="small muted" data-st role="status"></p></section>`;
   const b = box.querySelector('[data-get]'), bar = box.querySelector('.fb-bar'), st = box.querySelector('[data-st]');
   b.onclick = async () => {
     if (busy) return; busy = true; b.disabled = true; bar.hidden = false; st.textContent = 'Loading. Keep the app open.';
@@ -104,7 +104,7 @@ export async function sentencePanel(box, { blob, target, slow = .7 }) {
 // Speed of talking, compared with a small study. Middle values: A2 73, B1 135, B2 172 syllables a minute, pauses included.
 // The mark never goes above 9 of 20: smooth talking alone does not prove a high level.
 export function flowOf(r) {
-  const W = r.words.filter(w => /\p{L}/u.test(w.w)); const syl = W.flatMap(w => wordsOf(w.w)).reduce((a, w) => a + syllables(w), 0), talk = Math.max(r.talk, 1), rate = Math.round(syl / talk * 60), sure = W.filter(w => w.p >= .6).length / Math.max(1, W.length);
+  const W = r.words.filter(w => /\p{L}/u.test(w.w)); const syl = W.flatMap(w => wordsOf(w.w)).reduce((a, w) => a + syllables(w), 0), talk = Math.max(r.talk, 1), rate = Math.round(syl / talk * 60), sure = W.filter(w => w.p >= SURE).length / Math.max(1, W.length);
   const L = talk < 25 || syl < 40 || sure < .65 ? null : rate < 104 ? ['A2'] : rate < 154 ? ['B1'] : ['B2']; return { syl, talk, rate, sure, level: L, mark: L && { A2: 4, B1: 7, B2: 9 }[L[0]], stops: r.stops.filter(s => s > 1.5).length };
 }
 const WHY_S = f => `<p>You said about ${f.rate} syllables a minute, pauses included. In a study of 32 people in a speaking test, those at A2 said about 73, at B1 135, and at B2 172. That test was in English, and the group was small, so take this as a hint.</p><p>This level is only about how smoothly you talk. It does not know your accent, your grammar or your ideas. If you read your answer aloud, it says more about reading. Study: Tavakoli and others, 2020.</p>`;
@@ -114,8 +114,8 @@ export function answerPanel(box, { blob, max = 0, onMark }) {
   const go = async () => {
     let r; try { r = await listenTo(box, blob); } catch (e) { start(e.message); return null; }
     if (!box.isConnected) return null; if (r.quiet || !r.words.length) { box.innerHTML = r.quiet ? soft : '<div class="note">It could not understand any French words in this recording. Try one short sentence that you know well.</div>'; return null; }
-    const said = r.words.map(w => w.w).join(' ').replace(/ (?=[?!:;])/g, '\u00a0'), f = flowOf(r), un = r.words.filter(w => w.p < .6 && /\p{L}/u.test(w.w)), links = linksIn(said); onMark?.(f, r);
-    box.innerHTML = `<div class="fb" role="status"><h3 class="fb-h">What the app heard</h3><p class="fb-text" lang="fr">${r.words.map(w => (w.p < .6 && /\p{L}/u.test(w.w) ? `<span class="fb-w near" title="not sure">${esc(w.w)}</span>` : esc(w.w))).join(' ')}</p>${un.length ? '<p class="small muted">It was not sure about the underlined words.</p>' : ''}
+    const said = r.words.map(w => w.w).join(' ').replace(/ (?=[?!:;])/g, '\u00a0'), f = flowOf(r), un = r.words.filter(w => w.p < SURE && /\p{L}/u.test(w.w)), links = linksIn(said); onMark?.(f, r);
+    box.innerHTML = `<div class="fb" role="status"><h3 class="fb-h">What the app heard</h3><p class="fb-text" lang="fr">${r.words.map(w => (w.p < SURE && /\p{L}/u.test(w.w) ? `<span class="fb-w near" title="not sure">${esc(w.w)}</span>` : esc(w.w))).join(' ')}</p>${un.length ? '<p class="small muted">It was not sure about the underlined words.</p>' : ''}
       <details class="fb-mine"><summary>It got a word wrong? Find the words to practise</summary><p>Change the text to what you wanted to say. Then the app shows which words it did not understand.</p><textarea lang="fr" autocorrect="off" spellcheck="false" aria-label="What you wanted to say">${esc(said)}</textarea><button class="wide" data-cmp>Show me the words</button><div data-out></div></details>
       <ul class="fb-facts"><li><b>${mins(r.talk)}</b> of talking${max ? `. This task gives you up to ${mins(max)}` : ''}</li><li><b>${textWords(said).length}</b> words${links.length ? `, with ${links.length} linking word${links.length > 1 ? 's' : ''}: <span lang="fr">${esc(links.slice(0, 5).join(', '))}</span>` : '. Try a linking word, like <span lang="fr">parce que</span> or <span lang="fr">donc</span>'}</li><li>${f.stops ? `<b>${f.stops}</b> long pause${f.stops > 1 ? 's' : ''}. A small word like <span lang="fr">alors</span> or <span lang="fr">euh, bon</span> fills them` : 'No long pauses'}</li></ul>
       ${f.level ? levelBox(f.level, f.mark, `${f.level[0] === 'A2' ? 'A2 or below' : f.level[0] === 'B2' ? 'B2 or above' : 'B1'} for how smoothly you talk. It says nothing about accent or grammar.`, WHY_S(f)) : `<p class="small muted">${f.talk < 25 || f.syl < 40 ? 'Talk for at least 30 seconds to see a rough level.' : 'Too many words were unclear to give a rough level. Speak a little slower and closer to the microphone.'}</p>`}

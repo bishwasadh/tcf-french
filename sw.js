@@ -3,8 +3,9 @@
 const CACHE = 'tcf-french-v5.178.0';
 // Voice clips stay saved when the app updates. A changed clip gets a new file name.
 const VOICE = 'tcf-voice';
-// The speech checker (59 MB) has its own box too. js/hear-worker.js fills it, only when the learner asks for it.
-const HEAR = 'tcf-hear-1';
+// The speech checker (35 MB) has its own box too. js/hear-worker.js fills it, only when the learner asks for it.
+const HEAR = 'tcf-hear-2';
+const HEAR_OLD = 'tcf-hear-1';      // stays until the new one has arrived (js/hear.js)
 // Real-looking pictures: they stay saved when the app updates, a changed picture gets a new file name. js/people.js asks for them one by one.
 const PIC = 'tcf-pic';
 // Saves a file without waiting for trouble: when the storage of the phone is full the sound or picture is still used, only not kept.
@@ -28,7 +29,7 @@ async function voiceFile(e) {
 const CORE = ['./', 'index.html', 'styles.css', 'look.css', 'charts.css', 'search.css', 'mock.css', 'feedback.css', 'detective.css', 'manifest.webmanifest', 'firebase-config.js',
   'js/app.js', 'js/tables.js', 'js/halfway.js', 'js/art-talk.js', 'js/art-cards.js', 'js/art-sets.js', 'js/typing.js', 'js/writeback.js', 'js/mytexts.js', 'js/cando.js', 'js/learners.js', 'js/detective.js', 'js/noises.js', 'js/glow.js', 'js/chase.js', 'js/compare.js', 'js/ownwords.js', 'js/topickinds.js', 'js/copies.js', 'js/cast.js', 'js/onair.js', 'js/host.js', 'js/people.js', 'js/around.js', 'js/photos.js', 'js/papers.js', 'js/store.js', 'js/content.js', 'js/speech.js', 'js/scoring.js', 'js/ui.js', 'js/art.js', 'js/social.js', 'js/motion.js', 'js/touch.js', 'js/road.js', 'js/dayplan.js', 'js/ding.js', 'js/wave.js', 'js/owl.js', 'js/tap.js', 'js/pieces.js', 'js/loop.js', 'js/v2.js', 'js/drills.js', 'js/recorder.js', 'js/help.js', 'js/path.js', 'js/zero.js', 'js/middle.js', 'js/hours.js', 'js/stories.js', 'js/talks.js', 'js/exam.js', 'js/ladder.js', 'js/firstear.js', 'js/examfr.js', 'js/repair.js', 'js/join.js', 'js/typical.js', 'js/themes.js', 'js/icons.js', 'js/say.js', 'js/learn.js', 'js/build.js', 'js/scenes.js', 'js/ear.js', 'js/track.js', 'js/feed.js', 'js/practice.js', 'js/recbox.js', 'js/search.js', 'js/charts.js', 'js/tricky.js', 'js/grammar.js', 'js/mock.js', 'js/ask.js', 'js/feedback.js', 'js/marking.js', 'js/sounds-like.js', 'js/hear.js', 'js/hear-worker.js', 'js/long.js', 'js/readsteps.js', 'js/verbs.js', 'js/verbforms.js', 'js/keys.js', 'js/write.js', 'js/about.js', 'js/opinion.js', 'js/aloud.js', 'js/recordings.js', 'js/art-more.js', 'js/sets.js', 'js/order.js', 'js/asked.js', 'js/almost.js',
   'fonts/figtree-latin-wght-normal.woff2', 'fonts/figtree-latin-ext-wght-normal.woff2',
-  'vendor/ts-fsrs.js', 'vendor/firebase.js', 'vendor/ort.wasm.bundle.min.mjs', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
+  'vendor/ts-fsrs.js', 'vendor/firebase.js', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
   'data/manifest.json', 'data/credits.html'];
 // 'reload' skips the browser's own HTTP cache and ?v= skips old copies on GitHub's servers, so a new version never stores old files.
 const load = u => fetch(new Request(`${u}?v=${CACHE}`, { cache: 'reload' }));
@@ -68,14 +69,14 @@ self.addEventListener('install', e => {
 });
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
-    for (const k of await caches.keys()) if (k !== CACHE && k !== VOICE && k !== HEAR && k !== PIC) await caches.delete(k);
+    for (const k of await caches.keys()) if (k !== CACHE && k !== VOICE && k !== HEAR && k !== HEAR_OLD && k !== PIC) await caches.delete(k);
     await self.clients.claim();
   })());
 });
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return; // Firebase etc. go straight to the network
-  if (url.pathname.includes('/data/hear/')) return;
+  if (url.pathname.includes('/data/hear2/')) return;
   if (url.pathname.includes('/data/pic/')) { e.respondWith(picFile(e).catch(() => Response.error())); return; }
   if (url.pathname.includes('/data/voice/')) { e.respondWith(voiceFile(e).catch(() => Response.error())); return; }
   e.respondWith((async () => {
