@@ -5,7 +5,7 @@ import { C } from './content.js';
 import { speak, speakSound, stop, playLines, preloadLines, norm, quizClip, speakQuiz, SLOW } from './speech.js';
 import { $, esc, render, onLeave, shuffle, fmtTime, toast, wc, copy, accentBar, SKIP, onSkip, onBack } from './ui.js';
 import { sayText } from './tap.js';
-import { pronHtml, neHtml, speedHtml, typedFit } from './say.js';
+import { pronHtml, neHtml, speedHtml, typedFit, sameSense } from './say.js';
 import { lessonDone, practiceItems, markMissed, markKnown, missedOpen, missedNow, saveRound, roundsOf } from './learn.js';
 import { zeroLessons, stage } from './path.js';
 import { ding, hush, fanfare } from './ding.js';
@@ -66,10 +66,9 @@ const choose = (pool, n) => shuffle(pool).map(it => ({ it, w: Math.random() + (s
 
 // ================= 1. Listen and answer =================
 const key = en => en.replace(/\(.*?\)/g, '').split(/[,/]/)[0].replace(/[.!?\s]+$/, '').trim().toLowerCase();
-const senses = en => en.replace(/\(.*?\)/g, '').split(/[,/]/).map(s => s.replace(/[.!?\s]+$/, '').trim().toLowerCase()).filter(Boolean);
 export function listenQ(it, pool) {
   if (it.piece && Math.random() < .6) return { it, q: 'Listen. Which words are missing?', hint: it.ask.replace('{}', '…'), right: it.piece, ch: shuffle([it.piece, ...shuffle(it.pieces.filter(p => p !== it.piece)).slice(0, 3)]) };
-  const seen = new Set([key(it.en)]), short = x => x.n < 3, twin = x => short(x) && short(it) && senses(x.en).some(s => senses(it.en).includes(s)); const out = [];      // "then" stands in two cards: never both in one question
+  const seen = new Set([key(it.en)]), short = x => x.n < 3, twin = x => short(x) && short(it) && sameSense(x.en, it.en); const out = [];      // "then" stands in two cards: never both in one question
   const close = shuffle(pool).sort((a, b) => ((a.n > 1) === (it.n > 1) ? 0 : 1) - ((b.n > 1) === (it.n > 1) ? 0 : 1));
   for (const x of close) { if (seen.has(key(x.en)) || twin(x)) continue; seen.add(key(x.en)); out.push(x.en); if (out.length === 3) break; }
   return { it, q: 'Listen. What does it mean?', right: it.en, ch: shuffle([it.en, ...out]) };

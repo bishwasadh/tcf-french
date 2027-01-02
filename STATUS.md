@@ -2,11 +2,15 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.194.0 (2027-01-02): two open windows no longer lose progress
+## v5.195.0 (2027-01-02): two open windows no longer lose progress
 - **The app open in two windows of one browser: the older window wrote its progress over the newer one, and what was done in the newer one was lost.** Every save now looks first whether another window has stored something new, and joins both (`look()`, `store()`, "Two windows" in `js/store.js`). The other window takes it in at the next quiet moment, never in the middle of a lesson. A mock test that runs in the other window is left alone, and one that has ended stays ended.
 - If the recorder of a browser fails to start, the microphone is closed again.
 - Compared with the newest Safari faults (slow voice through an audio context, sound that gets worse while the microphone is open, asking again for the microphone after each start): the app already avoids the first two, the third is Apple's.
 - New test: `two_windows.py`. Without the repair five of its nine checks fail.
+
+## v5.194.0 (2027-01-02): never two right answers
+- **The Feed could ask a question with two right answers:** "de rien" and "bienvenue" both mean "you're welcome", "une voiture" and "un char" both a car. They never stand together any more. The beginner lessons have the same guard when they ask about words of earlier lessons (`sameSense()` and `insideSense()` in `js/say.js`).
+- New test `fast/twins.mjs`: about 3,800 answers looked at.
 
 ## v5.193.0 (2027-01-02): updates on the first day, and full storage
 - **A new version did not start by itself when the app was opened for the first time that day** and stayed open: the app took the first worker for "nothing to do" and never listened again (`had` in `js/app.js`). Found by updating the app in the middle of a lesson in WebKit: the lesson is left alone, and the next page is the new version.
