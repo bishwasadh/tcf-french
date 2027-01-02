@@ -1,0 +1,182 @@
+diff -ru src.orig/ffi.rs src/ffi.rs
+--- src.orig/ffi.rs	2027-01-02 07:47:05.909025280 +0000
++++ src/ffi.rs	2027-01-02 07:47:19.644043821 +0000
+@@ -143,6 +143,8 @@
+         push_fixed(o, w.start, 2);
+         o.push_str(",\"end\":");
+         push_fixed(o, w.end, 2);
++        o.push_str(",\"p\":");
++        push_fixed(o, w.p, 3);
+         o.push_str(if w.join { ",\"join\":true}" } else { "}" });
+     }
+     o.push(']');
+diff -ru src.orig/file.rs src/file.rs
+--- src.orig/file.rs	2027-01-02 07:47:05.909040526 +0000
++++ src/file.rs	2027-01-02 07:47:19.642328946 +0000
+@@ -212,7 +212,7 @@
+         if let Some(&(_, e)) = sp.last() {
+             self.last_end = e as f64;
+         }
+-        ws.into_iter().zip(sp).map(|(w, (start, end))| Word { text: show_quotes(w.w, &self.m.asr.langs[self.lang]), start, end, join: w.join }).collect()
++        ws.into_iter().zip(sp).map(|(w, (start, end))| Word { text: show_quotes(w.w, &self.m.asr.langs[self.lang]), start, end, join: w.join, p: crate::text::sure(w.lp, w.n) }).collect()
+     }
+ }
+ 
+diff -ru src.orig/lib.rs src/lib.rs
+--- src.orig/lib.rs	2027-01-02 07:47:05.909157831 +0000
++++ src/lib.rs	2027-01-02 07:47:19.641809018 +0000
+@@ -119,6 +119,8 @@
+     pub start: f32,
+     pub end: f32,
+     pub join: bool,
++    /// How sure the model is of this word, 0..1 (tcf-french).
++    pub p: f32,
+ }
+ 
+ /// What recognition reports, in order.
+diff -ru src.orig/model.rs src/model.rs
+--- src.orig/model.rs	2027-01-02 07:47:05.909247260 +0000
++++ src/model.rs	2027-01-02 07:54:17.131585101 +0000
+@@ -2132,7 +2132,7 @@
+                     break;
+                 }
+                 let lse = crate::kernels::log_sum_exp(&logit, m);
+-                toks.push(Token { id, frame: frame0 + i as u32, logp: m - lse });
++                toks.push(Token { id, frame: frame0 + i as u32, logp: among_letters(m - lse, logit_blank(&logit, ids, lse)) });
+                 self.advance(dec, id);
+             }
+         }
+@@ -2192,7 +2192,7 @@
+                     }
+                     if cand.len() < beam || score.total_cmp(&cand.last().unwrap().0).is_gt() {
+                         let pos = cand.iter().position(|c| score.total_cmp(&c.0).is_gt()).unwrap_or(cand.len());
+-                        cand.insert(pos, (score, hi, k, v - lse));
++                        cand.insert(pos, (score, hi, k, among_letters(v - lse, logit_blank(logit, ids, lse))));
+                         if cand.len() > beam {
+                             cand.pop();
+                         }
+@@ -2340,7 +2340,7 @@
+                             if let Some(cg) = ctx {
+                                 nh.ctx = cg.step(nh.ctx, id).0;
+                             }
+-                            nh.toks.push(Token { id, frame: i as u32, logp: lt[k] });
++                            nh.toks.push(Token { id, frame: i as u32, logp: among_letters(lt[k], logit_blank(&lt, ids, 0.0)) });
+                             nh.pending = true;
+                         }
+                         if d == 0 {
+@@ -2405,7 +2405,7 @@
+                 d = argmax(&dl, 0);
+                 let m = logit[best];
+                 let lse = crate::kernels::log_sum_exp(&logit, m);
+-                toks.push(Token { id, frame: frame0 + i as u32, logp: m - lse });
++                toks.push(Token { id, frame: frame0 + i as u32, logp: among_letters(m - lse, logit_blank(&logit, ids, lse)) });
+                 self.advance(dec, id);
+                 dec.run = if d == 0 { dec.run + 1 } else { 0 };
+                 if dec.run >= TDT_MAX_SYM {
+@@ -2847,3 +2847,12 @@
+         assert_eq!(i8_emb.row(0), vec![1.0, -2.0]);
+     }
+ }
++
++/// Log probability of "no letter here" (tcf-french).
++fn logit_blank(logit: &[f32], ids: &[u32], lse: f32) -> f32 {
++    ids.iter().position(|&i| i == 0).and_then(|k| logit.get(k)).map_or(f32::MIN, |v| v - lse)
++}
++/// How likely a piece is among all pieces, without "no letter here": when exactly a piece is written says nothing about how clear it was (tcf-french).
++fn among_letters(lp: f32, blank: f32) -> f32 {
++    (lp - ln((1.0 - exp(blank)).max(1e-6))).min(0.0)
++}
+diff -ru src.orig/session.rs src/session.rs
+--- src.orig/session.rs	2027-01-02 07:47:05.909336853 +0000
++++ src/session.rs	2027-01-02 07:47:19.643180607 +0000
+@@ -251,7 +251,7 @@
+         let mut ws: Vec<W> = ws.iter().zip(texts).map(|(w, text)| W { w: text, ..w.clone() }).collect();
+         ws = units(ws, self.m.asr.langs[self.lang].units);
+         let sp = spans(&ws, from, |f| usize::try_from(f - f0).ok().and_then(|i| self.vf.get(i).copied()));
+-        ws.into_iter().zip(sp).map(|(w, (start, end))| Word { text: show_quotes(w.w, &self.m.asr.langs[self.lang]), start, end, join: w.join }).collect()
++        ws.into_iter().zip(sp).map(|(w, (start, end))| Word { text: show_quotes(w.w, &self.m.asr.langs[self.lang]), start, end, join: w.join, p: crate::text::sure(w.lp, w.n) }).collect()
+     }
+ 
+     fn stream_words(&self) -> Vec<W> {
+@@ -345,7 +345,7 @@
+             w.text = close(&w.text, false, lang);
+         }
+         let mut key = String::new();
+-        for w in open.iter().chain([Word { text: "\0".into(), start: 0.0, end: 0.0, join: false }].iter()).chain(&tail) {
++        for w in open.iter().chain([Word { text: "\0".into(), start: 0.0, end: 0.0, join: false, p: 1.0 }].iter()).chain(&tail) {
+             key.push_str(&w.text);
+             key.push(' ');
+         }
+diff -ru src.orig/text.rs src/text.rs
+--- src.orig/text.rs	2027-01-02 07:47:05.909354463 +0000
++++ src/text.rs	2027-01-02 07:48:31.975608951 +0000
+@@ -18,6 +18,8 @@
+     pub te: f64,
+     pub tw: f64,
+     pub lp: f32,
++    /// How many pieces with letters or digits `lp` adds up (tcf-french: for the confidence of a word).
++    pub n: f32,
+     pub ts: Vec<(usize, f64)>,
+     pub join: bool,
+ }
+@@ -39,9 +41,12 @@
+                 if p.chars().any(char::is_alphanumeric) {
+                     last.tw = t;
+                 }
+-                last.lp = k.logp;
++                if p.chars().any(char::is_alphanumeric) {
++                    last.lp += k.logp;
++                    last.n += 1.0;
++                }
+             }
+-            _ => out.push(W { w: p.replace('▁', ""), t, te: t, tw: t, lp: k.logp, ts: alloc::vec![(0, t)], join: false }),
++            _ => out.push(W { w: p.replace('▁', ""), t, te: t, tw: t, lp: if p.chars().any(char::is_alphanumeric) { k.logp } else { 0.0 }, n: if p.chars().any(char::is_alphanumeric) { 1.0 } else { 0.0 }, ts: alloc::vec![(0, t)], join: false }),
+         }
+     }
+     out.retain(|w| !w.w.is_empty());
+@@ -157,7 +162,7 @@
+             let (b0, b1) = (ch[x].0, ch[y - 1].0);
+             let end = if y < ch.len() { ch[y].0 } else { w.w.len() };
+             let (t, te) = (time(b0), time(b1));
+-            out.push(W { w: w.w[b0..end].into(), t, te, tw: te, lp: w.lp, ts: alloc::vec![(0, t)], join: k > 0 || w.join });
++            out.push(W { w: w.w[b0..end].into(), t, te, tw: te, lp: w.lp, n: w.n, ts: alloc::vec![(0, t)], join: k > 0 || w.join });
+         }
+     }
+     out
+@@ -193,7 +198,7 @@
+         let (b0, b1) = (ch[x].0, ch[y - 1].0);
+         let end = if y < ch.len() { ch[y].0 } else { w.w.len() };
+         let (t, te) = (time(b0), time(b1));
+-        out.push(W { w: w.w[b0..end].into(), t, te, tw: te, lp: w.lp, ts: alloc::vec![(0, t)], join: k > 0 || w.join });
++        out.push(W { w: w.w[b0..end].into(), t, te, tw: te, lp: w.lp, n: w.n, ts: alloc::vec![(0, t)], join: k > 0 || w.join });
+     }
+ }
+ 
+@@ -402,3 +407,8 @@
+         assert!(is_end("好的。", &zh) && !is_end("好的。", &ru) && trim_trail("然后，", &zh) == "然后");
+     }
+ }
++
++/// The mean probability of the pieces of a word.
++pub fn sure(lp: f32, n: f32) -> f32 {
++    if n > 0.0 { crate::kernels::exp(lp / n) } else { 1.0 }
++}
+diff -ru src.orig/tinypar.rs src/tinypar.rs
+--- src.orig/tinypar.rs	2027-01-02 07:47:05.909367379 +0000
++++ src/tinypar.rs	2027-01-02 07:47:19.643605725 +0000
+@@ -842,6 +842,7 @@
+                     start,
+                     end: start,
+                     join: true,
++                    p: 1.0,
+                 });
+                 for (wi, mut w) in sp.into_iter().enumerate() {
+                     if wi == 0 {
+@@ -982,6 +983,7 @@
+                     start: st,
+                     end: st,
+                     join: true,
++                    p: 1.0,
+                 });
+                 for (wi, mut w) in ws.into_iter().enumerate() {
+                     if wi == 0 {

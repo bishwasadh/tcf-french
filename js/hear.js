@@ -1,7 +1,7 @@
 // The speech checker, seen from the screens: get it once, then turn a recording into words. The work is done in hear-worker.js, on this device.
-export const HEAR_MB = 59;
+export const HEAR_MB = 35;
 export const canHear = typeof Worker !== 'undefined' && typeof WebAssembly !== 'undefined' && typeof DecompressionStream !== 'undefined' && 'caches' in globalThis;
-const BOX = 'tcf-hear-1'; let worker = null, n = 0, rest; const open = new Map();
+const BOX = 'tcf-hear-2', OLD = 'tcf-hear-1'; let worker = null, n = 0, rest; const open = new Map();
 function boss() {
   if (worker) return worker;
   worker = new Worker('js/hear-worker.js', { type: 'module' });
@@ -15,19 +15,23 @@ let ready = null;
 export async function hearReady() {
   if (!canHear) return false; if (ready) return true;
   try {
-    const c = await caches.open(BOX), m = await c.match(new URL('data/hear/model.json', document.baseURI).href); if (!m) return false;
-    if (await c.match(new URL('data/hear/ready', document.baseURI).href)) return ready = true;
+    const c = await caches.open(BOX), m = await c.match(new URL('data/hear2/model.json', document.baseURI).href); if (!m) return false;
+    if (await c.match(new URL('data/hear2/ready', document.baseURI).href)) return ready = true;
     const have = new Set((await c.keys()).map(r => r.url.split('/').pop())); return ready = Object.values((await m.json()).files).flat().every(([f]) => have.has(f));
   } catch { return false; }
 }
 // One download at a time. A screen that opens while it runs follows the same one.
 let load = null, at = 0; const watchers = new Set();
+// The checker of before 2027 is still here: the screen says that a better one is ready. It goes when the new one has arrived.
+export const hadOld = () => (globalThis.caches ? caches.has(OLD).catch(() => false) : Promise.resolve(false));
+// A word the model is less sure of than this is shown as unclear. Measured on 3,488 words of real recordings: 41 of 100 wrong words are marked, and 5 or 6 of 100 right ones.
+export const SURE = .85;
 export const hearLoading = () => !!load;
 export async function getHear(part) {
   if (part) { watchers.add(part); if (load) part(at); }
-  load ||= ask({ job: 'download' }, p => { at = p; watchers.forEach(f => f(p)); }).then(() => { ready = true; navigator.storage?.persist?.().catch(() => { }); }).finally(() => { load = null; at = 0; watchers.clear(); }); return load;
+  load ||= ask({ job: 'download' }, p => { at = p; watchers.forEach(f => f(p)); }).then(() => { ready = true; caches.delete(OLD).catch(() => { }); navigator.storage?.persist?.().catch(() => { }); }).finally(() => { load = null; at = 0; watchers.clear(); }); return load;
 }
-export async function dropHear() { worker?.terminate(); worker = null; open.clear(); ready = load = null; await caches.delete(BOX); }
+export async function dropHear() { worker?.terminate(); worker = null; open.clear(); ready = load = null; await caches.delete(BOX); await caches.delete(OLD); }
 
 // A recording as 16,000 values a second, one channel.
 async function toSound(blob) {

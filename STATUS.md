@@ -2,10 +2,23 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.180.0 (2027-01-02): the Feed on short phones
+## v5.182.0 (2027-01-02): the Feed on short phones
 44 pages looked at on a small iPhone, light and dark; on 31 of them the end of the page and the page after an answer were measured, too. Only the Feed had a fault.
 - **An answer could lie under "Hands-free" or "Swipe up"**, and a picture under the tabs, when a card had much text. Now the picture gives way, and it disappears before the text does.
 - Test: `feedfit.py` (270 cards on three sizes of phone).
+## v5.181.0 (2027-01-02): a better speech checker
+From the search for the latest ways. The program that listens to your recordings is a new one from December 2026 (TinyASR), and it still works on the device alone.
+- **About a quarter fewer words heard wrong**, measured on 240 real recordings from many people, some with an African accent. 41 of 100 wrong words are marked as unclear, as before, but only 5 or 6 of 100 right ones (it was 12).
+- **Smaller:** 35 MB and not 59. Whoever has the old one reads that a better one is ready; the old one goes when the new one has arrived. The app itself loads 77 KB less.
+- We changed the program a little so that it says how sure it is of each word. How it was built, measured and licensed: `tools/tinyasr/README.md`. Files: `data/hear2/`, `js/hear-worker.js`, `js/hear.js`.
+- Tests: `checker.py` (new: the change from old to new, a broken download, 91 seconds of speech), `feedback.py` with a recording. Not measured with learners from Nepal, and not tried on a real iPhone.
+
+## v5.180.0 (2027-01-02): the app opens where it was closed
+- **An iPhone closes a Home Screen app that waits in the background** when it needs room, for example during a phone call, and then opens it at its first page. Now the app opens again on the same page and at the same height, within 45 minutes (`samePage` in `js/app.js`). After that, or with an address that was asked for, it starts as before. A browser tab is left alone.
+- **Guided writing:** what you change in the whole text at the end is kept when the app is closed before "Save my text". It was lost.
+- Measured, nothing to repair: 64 pages with the axe checker; memory, timers and listeners after 120 pages; static routing in the service worker (Safari 27, Chrome) does not make the start faster here, so it stays out.
+- Random taps everywhere, four screen sizes, a new and a full account: no error, no empty page, nothing that slides sideways.
+- Test: `reopen.py`. Not tried on a real iPhone.
 
 ## v5.179.0 (2027-01-02): the Game, checked screen by screen
 The three cases read again and every screen looked at on four sizes of phone. No new content.
@@ -753,6 +766,7 @@ Found on the way, in the same spirit:
 - Of the man's new clips most were left out on purpose: he spoke too fast for a beginner (over 17.5 letters a second). They can be recorded again with `tools/voices/calm.py`, like his other sentences.
 - Checked by two recognisers and by speed, not by a person. About 30 texts have no good clip yet; the device voice says them.
 - Second read of the grammar lessons: six small repairs in the questions and explanations, and the sound line of "Calgary".
+
 ## v5.54.0 (2026-12-25): pictures for about 540 more words
 - **Pictures.** The everyday lessons, the word cards, the words of the exam and the sets of new words had many words with no picture, also simple ones (*un chien*, *une bouteille*, *fermé*). 120 new drawings in `js/art-cards.js`, made like the others (shapes in code, no files). `CARD_WORDS` there says which word shows which picture. About 1,000 of the 1,540 word cards have one now. Words that nobody can draw (*alors*, *même*) keep the big letters: a wrong picture teaches a wrong meaning.
 - A card finds its picture however the word is written ("l'épicerie (f.)", "parler — je parle", "le voisin / la voisine", "avoir mal à…"): `bare` in `js/art.js`. `TWO` names words with a second meaning that must not show the picture (*la carte* = menu, *l'entrée* = entrance).
@@ -1031,7 +1045,7 @@ The owner agreed to this: record an answer, see which words were wrong and a rou
 - Everything is free, with no key and no account. Rule: never a made-up score. Where a level has no real basis, none is shown.
 - Writing (`js/marking.js`, `writingPanel()` in `js/feedback.js`): the text goes to LanguageTool, only after a tap, and the button says so. The app adds its own rules, repairs the text, checks it again (up to three times), and explains every mistake in simple English with a link to the grammar lesson. "Your text, corrected" changes only the mistakes.
 - Rough level for writing: TCFLE-8 (Wilkens et al., EMNLP 2023) has 6,569 real TCF texts with their level; mistakes per word follow the level best (-0.77). The numbers are read from its Figure 2, so they are close, not exact. `ceiling()` looks at the sentence structures, so an easy text without mistakes is not called C1. Never above B2, never under 40 words.
-- Speaking (`js/hear.js`, `js/hear-worker.js`, `js/sounds-like.js`): a French speech model (Kroko ASR, 59 MB, `data/hear/`, built by `tools/build_hear.py`) runs on the device. No sound leaves it. The learner taps to download it once; it has its own box `tcf-hear-1` that an app update keeps, and works offline. "Remove it" is in Settings, Speech checker. The sounds of the words are compared (`data/v2/heard.json`, built by `tools/build_heard.py`), so "ses" for "c'est" is no mistake.
+- Speaking (`js/hear.js`, `js/hear-worker.js`, `js/sounds-like.js`): a French speech model (since 2027: TinyASR, 35 MB, `data/hear2/`, see `tools/tinyasr/README.md`) runs on the device. No sound leaves it. The learner taps to download it once; it has its own box `tcf-hear-2` that an app update keeps, and works offline. "Remove it" is in Settings, Speech checker. The sounds of the words are compared (`data/v2/heard.json`, built by `tools/build_heard.py`), so "ses" for "c'est" is no mistake.
 - It finds words a listener would not understand. Measured with computer voices: 98% of clear words are accepted; of single wrong sounds only about 4 in 10 are found. The screen says this. It must never be called an accent score.
 - Rough level for speaking is only about how smoothly someone talks (syllables per minute, against Tavakoli, Nakatsuhara and Hunter 2020: 32 people, in English). It needs 25 seconds of talking, never gives more than 9 of 20, and the screen says what it leaves out.
 - Mock test: the same checks in the writing and speaking results. "Put N in the box" is a suggestion; a mark saved this way has `writingBy` / `speakingBy` = `app`, and Progress says "rough level from the app".

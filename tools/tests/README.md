@@ -15,9 +15,11 @@ Browser tests (Playwright + Chrome). From the repo root:
 7. `python3 iphone_sound.py` ("Keep saying" under the iPhone's rule for sound, imitated in Chrome; good result: PASS)
 7. `python3 steady.py` (sound on weak internet, after a phone call and with full storage; the app waking up the next day; starts its own servers, about a minute; good result: PASS)
 8. `python3 recording.py` (recordings are kept when the page is left or a call comes, one microphone, the screen stays on; its own server, half a minute; good result: PASS)
+8. `python3 reopen.py` (the phone closed the app: it opens on the same page, and a guided text is still there; its own server, 20 seconds; good result: PASS)
 7. `python3 speed.py` (the sound speed slider on every screen, about a minute; good result: PASS)
 8. `python3 stuck_real.py` (broken versions in a real browser and the way out, about a minute, needs no server; good result: PASS)
 8. `python3 update_real.py` (an update from this version to a next one in a real browser, needs no server; good result: PASS)
+8a. `python3 checker.py` (the speech checker: old one replaced, broken download, a long answer; about a minute). Run it after every change of `js/hear*.js` or `data/hear2/`.
 8. `python3 readable.py` (pale text, cut words, a page that slides sideways, buttons too small for a finger: about 120 kinds of pages, smallest iPhone by day and a normal one in the evening, about four minutes; good result: PASS. The feed has its words on moving pictures: look at that one yourself)
 8. `python3 bar.py` (is the right answer in view above the bar after a wrong answer, on small phones, about four minutes; good result: PASS)
 8. `python3 tricky.py` (daily letter drill in real time, about 3 minutes; good result: PASS)
