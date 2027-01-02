@@ -6,16 +6,6 @@
 <title>TCF French</title>
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light dark">
-<script>
-// Light or dark before the first picture: who chose dark by hand would else see a white page for a second at every start (applyTheme in js/app.js does the same later).
-(function () {
-  try {
-    var m = /"theme":"(light|dark)"/.exec(localStorage.getItem('tcf-french-state-v1') || ''), d = m ? m[1] === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-    if (m) { document.documentElement.dataset.theme = m[1]; document.querySelector('meta[name=color-scheme]').content = m[1]; }
-    if (d) document.querySelector('meta[name=theme-color]').content = '#0c1518';
-  } catch (e) { }
-})();
-</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -75,6 +65,16 @@
     } catch (e) { back('That did not work. Close the app, open it again and try once more.'); }
   }
   addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-newest]'); if (b && !b.disabled) newest(b); });
+})();
+</script>
+<script>
+// Light or dark before the first picture: who chose dark by hand would else see a white page for a second at every start (applyTheme in js/app.js does the same later).
+(function () {
+  try {
+    var m = /"theme":"(light|dark)"/.exec(localStorage.getItem('tcf-french-state-v1') || ''), d = m ? m[1] === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    if (m) { document.documentElement.dataset.theme = m[1]; document.querySelector('meta[name=color-scheme]').content = m[1]; }
+    if (d) document.querySelector('meta[name=theme-color]').content = '#0c1518';
+  } catch (e) { }
 })();
 </script>
 <link rel="stylesheet" href="styles.css">
