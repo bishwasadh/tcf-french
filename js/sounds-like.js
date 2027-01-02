@@ -15,18 +15,19 @@ export function numberWords(n) {
   return String(n).split('').map(d => ONE[d]).join(' ');
 }
 // The checker writes like a newspaper: 19:30, 7,50 $, 1er, 10 %, and the letter T for "thé". Here it becomes what was said. Some signs can be said in two ways
-// (3:30 = trois heures trente, trois heures et demie), so there can be more than one answer, the usual one first.
+// (3:30 = trois heures trente, trois heures et demie; 0:45 = une heure moins le quart), so there can be more than one answer, the usual one first.
 const NAMES = { B: 'bé', C: 'cé', D: 'dé', F: 'effe', G: 'gé', H: 'ache', J: 'ji', K: 'ka', L: 'elle', M: 'emme', N: 'enne', P: 'pé', Q: 'cu', R: 'erre', S: 'esse', T: 'té', V: 'vé', W: 'double vé', X: 'ixe', Z: 'zède' };
 const MONEY = { $: 'dollars', '€': 'euros', '£': 'livres' }, hour = h => `${h} heure${+h > 1 ? 's' : ''}`;
-const nth = n => { const w = numberWords(n); return n === 1 ? 'premier' : w.replace(/neuf$/, 'neuv').replace(/cinq$/, 'cinqu').replace(/e$/, '') + 'ième'; };
+const nth = n => { const w = numberWords(n).replace(/vingts$/, 'vingt'); return n === 1 ? 'premier' : w.replace(/neuf$/, 'neuv').replace(/cinq$/, 'cinqu').replace(/e$/, '') + 'ième'; };
 export function aloud(text) {
   const t = String(text).normalize('NFC').replace(/[\u00a0\u202f]/g, ' ').replace(/(\d) (?=\d{3}(?!\d))/g, '$1')
     .replace(/(\d+)(?:,(\d{1,2}))? ?([$€£])/g, (_, a, b, m) => `${a} ${MONEY[m]}${b && +b ? ' ' + (b.length < 2 ? b + '0' : +b) : ''}`).replace(/([$€£]) ?(\d+)/g, (_, m, a) => `${a} ${MONEY[m]}`)
-    .replace(/(\d) ?%/g, '$1 pour cent').replace(/(\d) ?°C?/g, '$1 degrés').replace(/\b1(?:ère|re)\b/g, 'première').replace(/\b(\d{1,3})(?:er|ième|ème|e)(?!\p{L})/gu, (_, n) => nth(+n))
+    .replace(/(\d) ?%/g, '$1 pour cent').replace(/(\d) ?°C?/g, '$1 degrés').replace(/\b1(?:ère|re)\b/g, 'première').replace(/\b(\d{1,4})(?:er|ième|ème|e)(?!\p{L})/gu, (_, n) => nth(+n))
     .replace(/(?<![\p{L}'’.-])([B-DF-HJ-NP-TV-XZ])(?![\p{L}'’-]|\.(?!\s*$))/gu, (_, c) => NAMES[c]).replace(/\b(\d{1,2}) ?h ?(?=\d{2}\b)/g, '$1:').replace(/\b(\d{1,2}) ?h\b/g, (_, h) => hour(h));
-  const say = (half, quarter, une, comma) => t.replace(/\b(\d{1,2}):(\d{2})\b/g, (_, h, m) => hour(h) + (+m === 30 && half ? ' et demie' : +m === 15 && quarter ? ' et quart' : +m ? ' ' + +m : ''))
+  const LESS = { 35: 'vingt-cinq', 40: 'vingt', 45: 'le quart', 50: 'dix', 55: 'cinq' }, noon = h => (+h % 24 === 0 ? 'minuit' : +h === 12 ? 'midi' : hour(h));
+  const say = (half, quarter, une, comma, clock) => t.replace(/\b(\d{1,2}):(\d{2})\b/g, (_, h, m) => (clock && LESS[+m] ? `${noon(+h === 12 ? 1 : +h + 1)} moins ${LESS[+m]}` : (clock ? noon(h) : hour(h)) + (+m === 30 && half ? ' et demie' : +m === 15 && quarter ? ' et quart' : +m ? ' ' + +m : '')))
     .replace(/(\d+),(\d+)/g, (_, a, b) => (b === '5' && comma ? `${a} et demi` : `${a} virgule ${b}`)).replace(/\b(\d*[2-6]?1)(?= (?:heure|minute|personne|année|semaine))/g, (_, n) => (une ? numberWords(+n).replace(/un$/, 'une') : n));
-  return [...new Set([say(0, 0, 1, 0), say(1, 1, 1, 1), say(0, 0, 0, 0)])];
+  return [...new Set([say(0, 0, 1, 0), say(1, 1, 1, 1), say(0, 0, 0, 0), say(0, 0, 1, 0, 1), say(1, 1, 1, 1, 1)])];
 }
 // The words as the learner sees them. "j'ai" stays one word, "est-ce que" is est-ce + que.
 export function wordsOf(text) {
