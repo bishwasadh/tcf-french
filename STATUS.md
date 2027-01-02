@@ -2,9 +2,15 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.205.0 (2027-01-02): twenty-one hours
+## v5.206.0 (2027-01-02): twenty-one hours
 - **"Vingt et une heures", not "vingt et un heures".** An hour and a minute are feminine. "Numbers by ear" said 21:00, 14:01 or 9:31 with "un", and the line under a sentence with "21 h" showed it, too. Repaired in the drill, in the lines and in the speech check (`feminine()` in `js/say.js`).
 - Read again for two right answers or a wrong one: all questions of the 119 grammar lessons, "Join two sentences", "Say it another way" and "Typical mistakes" (about 950 questions). No other mistake.
+## v5.205.0 (2027-01-02): clear words when the microphone fails
+- **When the microphone does not start, the app says why and what to do on this device** (`micWhy()` in `js/recorder.js`, for all pages that record): blocked on an iPhone in Safari, in the Home Screen app, in another browser; no microphone; taken by another app or a call. Before, some pages said only "The microphone did not start".
+- **The iPhone's own listening can go deaf** (iOS 26 and 27, WebKit bug 321436): the microphone is on, but no word and no end ever comes. The app waited for ever with "Listening…". Now it stops after 12 seconds and says that closing and opening the app helps.
+- Read about and left as it is: an iPhone asks for the microphone again after a minute without recording (WebKit bug 215884). Keeping it open would avoid that, but makes every voice sound worse (bug 311451).
+- Test: new parts in `recording.py`.
+
 ## v5.204.0 (2027-01-02): backup on an iPhone
 - **Backup on an iPhone.** From the Home Screen app a download can open a page without a way back, and only closing the app helps (WebKit bug 290847, still open). There "Download" now opens the share window with "Save to Files". On a PC and on Android it stays a file.
 - The list of photographers and the licence of the chart recordings open under their links, also without leaving the app.

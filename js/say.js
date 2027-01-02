@@ -181,7 +181,7 @@ export function speakPanel(box, it, { slow = .8 } = {}) {
       if (rec) { clearTimeout(timer); const x = rec; rec = null; const r = await x.stop(); if (!box.isConnected) return; if (url) URL.revokeObjectURL(url); blob = r.blob; url = URL.createObjectURL(blob); msg = ''; draw(); if (can && own) check(); await both(); return; }
       stop(); msg = ''; chk.innerHTML = '';
       if (box.querySelector('#sRec').disabled) return; box.querySelector('#sRec').disabled = true;
-      try { const r = await REC.start(null, () => box.querySelector('#sRec')?.click()); if (!box.isConnected) { r.stop(); return; } rec = r; timer = setTimeout(() => box.querySelector('#sRec')?.click(), 7000); } catch (e) { msg = (e.name === 'NotAllowedError' ? 'The microphone is blocked for this site.' : 'The microphone did not start.') + micNote; rec = null; }
+      try { const r = await REC.start(null, () => box.querySelector('#sRec')?.click()); if (!box.isConnected) { r.stop(); return; } rec = r; timer = setTimeout(() => box.querySelector('#sRec')?.click(), 7000); } catch (e) { msg = REC.micWhy(e); rec = null; }
       draw();
     });
     on('#sWhich', async () => { stop(); own = true; draw(); await check(); own = await hearReady(); draw(); });

@@ -28,7 +28,7 @@ export function recordBox(box, { kind, prompt, max = 270, onSaved, onMark } = {}
     on('[data-rec]', async () => {
       stop(); msg = ''; box.querySelector('[data-rec]').disabled = true;
       try { const r = await REC.start(null, () => end()); if (gone) { r.stop(); return; } rec = r; t0 = Date.now(); tick = setInterval(() => { const s = (Date.now() - t0) / 1000; const c = box.querySelector('[data-ck]'); if (c) c.textContent = fmtTime(s); if (s >= max) box.querySelector('[data-stop]')?.click(); }, 500); }
-      catch (e) { msg = e.name === 'NotAllowedError' ? 'The microphone is blocked for this site. Allow it in your browser settings.' : 'The microphone did not start.'; }
+      catch (e) { msg = REC.micWhy(e); }
       draw();
     });
     on('[data-stop]', () => end());

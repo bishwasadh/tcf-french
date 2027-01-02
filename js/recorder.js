@@ -1,6 +1,6 @@
 // Weekly self-recording. Audio stays on this device (IndexedDB). It is not synced and not in backups.
 import { micLight } from './glow.js';
-import { isIOS } from './speech.js';
+import { isIOS, isStandalone } from './speech.js';
 import { stayOn } from './awake.js';
 const DB = 'tcf-french-recordings', STORE = 'rec';
 function db() {
@@ -25,6 +25,13 @@ function mime() {                                                     // AAC fir
 }
 // While the page is set to "playback" (the walk, js/track.js) an iPhone refuses the microphone.
 export const openMic = () => { try { if (navigator.audioSession?.type === 'playback') navigator.audioSession.type = 'auto'; } catch { } return navigator.mediaDevices.getUserMedia({ audio: true }); };
+// Why the microphone did not start, and what to do about it on this device. An installed app on an iPhone is asked again at each start (WebKit bug 327237), so there closing it is enough.
+export function micWhy(e) {
+  if (e?.name === 'NotAllowedError') return 'The microphone is blocked. ' + (isIOS && isStandalone ? 'Close the app completely, open it again, and tap “Allow” when the iPhone asks.' : isIOS ? 'Open the page menu beside the address, tap “Website Settings”, and set the microphone to “Allow”.' : 'Press the sign in front of the address at the top, and allow the microphone.');
+  if (e?.name === 'NotFoundError') return 'No microphone was found. Is it connected?';
+  if (e?.name === 'NotReadableError' || e?.name === 'AbortError') return 'Another app is using the microphone, perhaps a phone call. End it, then try again.';
+  return 'The microphone did not start. Try again.';
+}
 // start() → returns { stop(): Promise<{blob, mime, secs}> }. With a microphone from openMic(), that one is used and stays open.
 // onCut: called once when something outside the app ends the recording (a phone call, or on an iPhone another app): time to stop and keep it.
 export async function start(open, onCut) {

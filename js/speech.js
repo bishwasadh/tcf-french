@@ -277,11 +277,12 @@ export async function listen(lang = 'fr-CA') {
   return new Promise((resolve, reject) => {
     if (!SR) return reject(new Error('Speech recognition is not available here.'));
     const r = new SR();
-    const guard = setTimeout(() => { try { r.abort(); } catch { } }, 12000);
+    // iOS 26 and 27 can go deaf: the microphone is on, but no word and no end ever comes (WebKit bug 321436). Only closing the app helps then.
+    const guard = setTimeout(() => { try { r.abort(); } catch { } reject(new Error('Your device did not pass on any words. Try again. If it stays like this, close the app and open it again.')); }, 12000);
     r.lang = lang; r.interimResults = false; r.maxAlternatives = 3; r.continuous = false;
     let got = false;
     r.onresult = e => { got = true; clearTimeout(guard); resolve([...e.results[0]].map(x => x.transcript)); };
-    r.onerror = e => reject(new Error(e.error === 'not-allowed' ? 'Microphone permission was refused.' : e.error === 'network' ? 'Speech recognition needs internet.' : 'Speech recognition failed (' + e.error + ').'));
+    r.onerror = e => { clearTimeout(guard); reject(new Error(e.error === 'not-allowed' ? 'Microphone permission was refused.' : e.error === 'network' ? 'Speech recognition needs internet.' : 'Speech recognition failed (' + e.error + ').')); };
     r.onend = () => { clearTimeout(guard); if (!got) reject(new Error('No speech heard. Try again.')); };
     try { r.start(); } catch (e) { reject(e); }
   });

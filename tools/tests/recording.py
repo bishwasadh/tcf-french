@@ -23,5 +23,12 @@ with sync_playwright() as pw:
         ok(page+(': kept when a call ends the microphone' if page=='record' else ': kept when another app opens'),p.evaluate(N,kind)==2,p.evaluate(N,kind));ok(page+': ready for the next one',p.locator(go).count()>=1)
         # leave while the phone still asks for the microphone
         p.evaluate("()=>{delete document.hidden}");p.locator(go).first.click();p.wait_for_timeout(60);p.evaluate("location.hash='#/practice'");p.wait_for_timeout(900);ok(page+': left before it started: no microphone stays open',p.evaluate(OPEN)==0 and p.evaluate('__lock')==0,p.evaluate(OPEN));ok(page+': no errors',not err,err);c.close()
+    # the microphone does not start: the page says why, and what to do on this device
+    for page,go in (('record','#rec'),('challenge','#go'),('questions','[data-rec]')):
+        for name,say in (('NotAllowedError','Website Settings'),('NotFoundError','No microphone was found'),('NotReadableError','Another app is using'),('TypeError','did not start')):
+            c=b.new_context(viewport={'width':390,'height':844},user_agent=UA,service_workers='block');p=c.new_page();err=[];p.on('pageerror',lambda e:err.append(str(e)));p.add_init_script("localStorage.setItem('tcf-french-hello','1');navigator.mediaDevices.getUserMedia=async()=>{throw new DOMException('no','%s')}"%name);p.goto(U+'#/'+page);p.locator(go).first.click();p.wait_for_timeout(300)
+            t=p.inner_text('#view');ok(f'{page}, {name}: clear words',say in t and p.locator(go).first.is_enabled() and not err,(t[-200:],err));c.close()
+    c=b.new_context(service_workers='block');p=c.new_page();p.add_init_script("localStorage.setItem('tcf-french-hello','1');window.SpeechRecognition=window.webkitSpeechRecognition=class{start(){}abort(){}};const T=setTimeout;window.setTimeout=(f,t,...a)=>T(f,t===12000?200:t,...a)");p.goto(U)
+    ok('a phone that hears nothing any more: the app does not wait for ever','close the app' in p.evaluate("async()=>{const S=await import('/js/speech.js');return Promise.race([S.listen().then(()=>'',e=>e.message),new Promise(r=>setTimeout(()=>r('still waiting'),3000))])}"));c.close()
     b.close()
 print('PASS' if not bad else 'PROBLEMS: '+', '.join(bad)); sys.exit(1 if bad else 0)
