@@ -32,12 +32,15 @@ def fill(f, w, h, cx=.5):
     im = Image.open(f).convert('RGB'); s = max(w / im.width, h / im.height); im = im.resize((math.ceil(im.width * s), math.ceil(im.height * s)), Image.LANCZOS); x, y = int((im.width - w) * cx), (im.height - h) // 2; return im.crop((x, y, x + w, y + h))
 def dark(n, light=((255, 190, 95), (120, 170, 255))):
     p = whole(L['people'][WHO[n]])[0]; p = p.resize((round(p.width * H / p.height), H), Image.LANCZOS); q = Image.new('RGBA', p.size, (7, 10, 15, 255)); q.putalpha(p.getchannel('A')); [q.alpha_composite(rim(p, c, dx, 4)) for c, dx in zip(light, (-11, 10))]; return q
+def standing(n):
+    # the clothes are the clue (a dress is only a dress when the skirt can be seen), so the person is shown down to the hips
+    p = whole(L['people'][WHO[n]])[0]; p = p.resize((round(p.width * 272 / p.height), 272), Image.LANCZOS); a = Image.new('RGBA', (320, 280), (212, 205, 189, 255)); a.alpha_composite(p, ((320 - p.width) // 2, 8)); return a.convert('RGB')
 def mug(n, h=750):
     p = whole(L['people'][WHO[n]])[0]; p = p.resize((round(p.width * h / p.height), h), Image.LANCZOS); a = Image.new('RGBA', (280, 320), (212, 205, 189, 255)); bb = p.crop((0, 0, p.width, h * 165 // 750)).getbbox(); x = 140 - (bb[0] + bb[2]) // 2
     a.alpha_composite(p.crop((max(0, -x), 0, min(p.width, 280 - x), 300)), (max(0, x), 20)); return a.convert('RGB')
 if __name__ == '__main__':
     B = lambda p: D + L['places'][p]['bg']; city = json.load(open(R + '/data/v2/city.json')); W = 900
-    M = {'dir': 'data/pic/case/', 'who': {f'{n}.{l}': person(n, l) for n, l in TALK}, 'shade': {n: put(n + '-dark', dark(n)) for n in ('luc', 'sophie', 'tom')}, 'mug': {n: put(n + '-photo', mug(n), 84) for n in WHO}, 'wide': {n: put(n + '-wide', mug(n, 440), 84) for n in ('tremblay', 'lea', 'diane', 'sophie', 'nadia', 'carole')},
+    M = {'dir': 'data/pic/case/', 'who': {f'{n}.{l}': person(n, l) for n, l in TALK}, 'shade': {n: put(n + '-dark', dark(n)) for n in ('luc', 'sophie', 'tom')}, 'mug': {n: put(n + '-photo', mug(n), 84) for n in WHO}, 'wide': {n: put(n + '-wide', standing(n), 86) for n in ('tremblay', 'lea', 'diane', 'sophie', 'nadia', 'carole')},
          'bg': {'street': put('street', tint(fill(B('s02'), W, 1000, .45), (62, 80, 125), .7), 80), 'cafe': put('cafe', tint(fill(B('s06'), W, 1000, .5), (150, 112, 100), .9), 80), 'station': put('station', tint(fill(B('r20'), W, 1000, .3), (88, 104, 132), .6), 80), 'police': put('police', tint(fill(B('s02'), W, 1000, .8), (44, 52, 92), .7), 80),
                 'on': put('city-on', tint(fill(D + city['on'], W, 1050, .62), (150, 165, 215), .95), 82), 'off': put('city-off', tint(fill(D + city['off'], W, 1050, .62), (110, 125, 185), .9), 82)}}
     F = R + '/data/v2/case-media.json'; J = json.load(open(F)) if os.path.exists(F) else {}; J['pics'] = M; json.dump(J, open(F, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
