@@ -58,11 +58,13 @@ function oneSpeed(s) {
 }
 // true = something was saved, but it could not be read. It is put aside, never overwritten, and js/copies.js offers the copy of the day before.
 export let damaged = false;
+let last = null, ran = 'null';                            // what this window last read or wrote, and the running test it knew then (see "Two windows")
 export let state = load();
 function load() {
   let raw = null;
   try {
-    raw = localStorage.getItem(KEY); const s = JSON.parse(raw);
+    raw = last = localStorage.getItem(KEY); const s = JSON.parse(raw);
+    if (s && s.v === 1) ran = JSON.stringify(s.activeMock || null);
     if (s && s.v === 1) return oneSpeed(Object.assign(blank(), s));
   } catch (e) { /* see below */ }
   if (raw) { damaged = true; try { if (!localStorage.getItem(KEY + '-damaged')) localStorage.setItem(KEY + '-damaged', raw); } catch { } }
@@ -112,11 +114,30 @@ export function put(key, value) {
 // true = everything is stored on this device
 export function save() {
   noteSettings(); state.updatedAt = Date.now();
-  const ok = put(KEY, JSON.stringify(state));
+  look(); const ok = store();
   listeners.forEach(fn => fn());
   changed();
   return ok;
 }
+
+// ---------- Two windows of the app on one device ----------
+// Each window has its own copy of the progress in memory, so the older one could write over what the other has just saved. Before every save it therefore looks whether
+// something new is stored. If so, both are joined (merge() drops nothing) in what is written, and the page itself takes it in at the next quiet moment (takeNew).
+let beside = null, test = null;                             // test: the one that runs in the other window
+const carried = () => JSON.stringify(state.activeMock || null) === ran;      // this window has not touched the running test, so the word of the other one counts
+function look() {
+  let raw = null; try { raw = localStorage.getItem(KEY); } catch { } if (!raw || raw === last) return;
+  let s; try { s = JSON.parse(raw); } catch { return; } if (s?.v !== 1) return;
+  last = raw; beside = Object.assign(blank(), s);
+  test = s.activeMock || null; if (!test && carried() && !/^#\/mockrun/.test(location.hash)) { state.activeMock = null; ran = 'null'; }      // it has ended there
+}
+function store() {
+  const mine = !carried(), all = beside ? merge(state, beside) : state, json = JSON.stringify(beside && !mine && test ? { ...all, activeMock: test } : all), ok = put(KEY, json);
+  if (ok) { last = json; if (mine) ran = JSON.stringify(state.activeMock || null); } return ok;
+}
+// Another window has saved, or this one slept meanwhile (a phone tells a sleeping window nothing).
+const glance = () => { look(); if (beside && takeNew()) taken(); };
+if (typeof addEventListener === 'function') { addEventListener('storage', e => { if (e.key === KEY) glance(); }); addEventListener('pageshow', glance); document.addEventListener('visibilitychange', () => { if (!document.hidden) glance(); }); }
 // A text the learner has finished. All of them are kept. Call save() after it, and remove the draft only when save() says true.
 export function keepText(t) { const w = { id: Date.now().toString(36), date: today(), ...t }; state.writings.push(w); return w; }
 // The texts of two devices, or of a device and a backup: every one of them, in the order they were written.
@@ -129,11 +150,11 @@ export function addSeconds(n) {
   try {
     const s = JSON.parse(localStorage.getItem(KEY)); if (!s) return;
     const d = (s.days ||= {})[today()] ||= { blocks: {}, counts: {} }; d.counts.sec = (d.counts.sec || 0) + n;
-    localStorage.setItem(KEY, JSON.stringify(s)); dayRec().counts.sec = d.counts.sec;
+    look(); last = JSON.stringify(s); localStorage.setItem(KEY, last); dayRec().counts.sec = d.counts.sec;
   } catch (e) { console.warn(e); }
 }
 export function replaceState(s) {
-  state = oneSpeed(Object.assign(blank(), s)); seen = { ...state.settings };
+  state = oneSpeed(Object.assign(blank(), s)); seen = { ...state.settings }; beside = null; try { last = localStorage.getItem(KEY); } catch { }      // on purpose: this takes the place of what is stored
   save();
 }
 
@@ -291,8 +312,8 @@ function syncIn(ms) { clearTimeout(timer); timer = setTimeout(() => syncNow(), m
 function changed() { dirty = true; if (sync.user) syncIn(Math.max(PAUSE, APART - (Date.now() - lastRun))); }
 // Puts waiting progress into this device. True when there was some.
 export function takeNew(now = false) {
-  if (!waiting || !(now || calm())) return false;
-  state = merge(state, waiting); seen = { ...state.settings }; waiting = null; put(KEY, JSON.stringify(state)); listeners.forEach(fn => fn()); fresh(); return true;
+  if (!(waiting || beside) || !(now || calm())) return false;
+  const write = !!waiting; if (beside) { const c = carried(); state = merge(state, beside); if (c) { state.activeMock = test; ran = JSON.stringify(test); } } if (waiting) state = merge(state, waiting); seen = { ...state.settings }; beside = waiting = null; if (write) { look(); store(); } listeners.forEach(fn => fn()); fresh(); return true;
 }
 // The same work? The order of the keys, the time and a running test don't count.
 const NOT = new Set(['updatedAt', 'activeMock']);

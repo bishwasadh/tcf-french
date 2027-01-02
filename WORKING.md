@@ -193,6 +193,7 @@ Write: team, idea, why it helps a complete beginner reach the TCF Canada goal, s
 - Done by Project in 5.117.0 (160 words, now about 94 of 100; most of the rest are names or rare words): Duet, not started: the lessons teach 92 of 100 words of the practice exams, about 95 are needed; the next 300 words need a clip each.
 
 ## Checks
+- Project, 2027-01-02, 5.194.0: change the progress only through `state` and `save()`: save() joins what another open window has stored. Test `two_windows.py`.
 - Project, 2027-01-02, 5.193.0: write to storage with `put()` of store.js, never with `localStorage.setItem` outside a try: a full phone throws.
 - Project, 2027-01-02, 5.192.0: in WebKit `currentTime` set before "loadedmetadata" or while paused can be lost: use `track.seek()` or wait for "playing".
 - Project, 2027-01-02, 5.191.0: the Feed and the Game with the phone on its side (667x375).

@@ -29,7 +29,7 @@ export const openMic = () => { try { if (navigator.audioSession?.type === 'playb
 // onCut: called once when something outside the app ends the recording (a phone call, or on an iPhone another app): time to stop and keep it.
 export async function start(open, onCut) {
   const stream = open || await openMic();
-  const m = mime(); const rec = new MediaRecorder(stream, m ? { mimeType: m } : undefined);
+  const m = mime(); let rec; try { rec = new MediaRecorder(stream, m ? { mimeType: m } : undefined); } catch (e) { if (!open) stream.getTracks().forEach(t => t.stop()); throw e; }      // the microphone never stays on after a fault
   const chunks = []; const t0 = Date.now();
   rec.ondataavailable = e => e.data.size && chunks.push(e.data);
   rec.start(1000); const dark = micLight(stream), sleep = stayOn(); let over = false;
