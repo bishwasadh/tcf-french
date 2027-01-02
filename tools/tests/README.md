@@ -12,6 +12,7 @@ Browser tests (Playwright + Chrome). From the repo root:
 6. `WAV=<a French sentence.wav> SAYS="<its words>" python3 feedback.py` (writing check and speech check, with a pretend microphone; `LT=http://localhost:8099` uses a LanguageTool on this computer; good result: PASS)
 6. `python3 dealt.py` (dealt cards in the Game and the word cards, the light of a voice, your own voice with a pretend microphone, the rings and bars on Progress; good result: PASS)
    `python3 feedfit.py` (the Feed on three short phones: nothing may be covered; good result: PASS)
+   `python3 mouse.py` (a PC: every kind of button can be read under the mouse; good result: PASS)
 7. `python3 iphone_sound.py` ("Keep saying" under the iPhone's rule for sound, imitated in Chrome; good result: PASS)
 7. `python3 steady.py` (sound on weak internet, after a phone call and with full storage; the app waking up the next day; starts its own servers, about a minute; good result: PASS)
 8. `python3 recording.py` (recordings are kept when the page is left or a call comes, one microphone, the screen stays on; its own server, half a minute; good result: PASS)

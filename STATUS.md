@@ -2,10 +2,16 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.189.0 (2027-01-02): back to the same place, and the first try in WebKit
+## v5.190.0 (2027-01-02): back to the same place, and the first try in WebKit
 - **Back from a lesson to the same place.** The whole path (`#/zero`) always jumped to the next lesson, also when you were looking at another part of it. Now it comes back to where you were, unless the next lesson was near. The folds that were open in a long list (lessons for your ears, grammar and others) are open again (`js/motion.js`).
 - **Tried in WebKit, the engine inside Safari, for the first time** (WebKitGTK 2.52 on Linux, steered like a person's taps): 77 kinds of pages and 1,200 random taps without an error. Its own rule "no sound without a tap" is the real one, and under it "Keep saying", the hands-free Feed, stories, talks, dictation, the vowel chart and the first line in the Game are all heard. It is not an iPhone: another sound system, no voices of the phone, no keyboard on the screen.
 - Tests: `comeback_place.py`, `webkit_sound.py`.
+
+## v5.189.0 (2027-01-02): the Game and the buttons on a PC
+Looked at with a mouse, 1200 and 1366 px wide. No new content.
+- **The Game on a PC:** the night was only as wide as a page, with white on both sides. Now it goes from side to side, and case 3 shows whole faces there, too.
+- **Words that vanished under the mouse:** the photos in the Game, "Hands-free" in the Feed and the letter and word boxes of the charts (the last three only in the evening colours).
+- Test: `mouse.py` (270 buttons, by day and in the evening).
 
 ## v5.188.0 (2027-01-02): letters, metres and "M. Roy" in the speech check
 - More signs of the new speech checker become words again before the comparison: a spelled name (S-A-M), "1m70", "M. Gagnon", and "18 h 30" in the lesson itself. Found by letting it listen to 4,500 sentences of the app. Test: `marking.mjs`.
