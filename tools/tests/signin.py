@@ -18,5 +18,9 @@ with sync_playwright() as pw:
     p.fill('#em','me@example.com'); p.fill('#pw','wrong-1'); p.press('#pw','Enter'); p.evaluate("document.querySelector('#in').click()"); p.wait_for_timeout(600); ok('Enter sends it, once',p.evaluate('__in.length')==1,p.evaluate('__in')); ok('a wrong password: said beside the button, nothing is lost','Wrong email or password' in say() and p.input_value('#pw')=='wrong-1',say()); p.screenshot(path=S+'signin.png')
     p.tap('#see'); ok('the password can be seen',p.get_attribute('#pw','type')=='text' and p.inner_text('#see')=='Hide password'); p.tap('#see')
     p.fill('#pw','toomany'); p.tap('#in'); p.wait_for_timeout(600); ok('too many tries','Wait a few minutes' in say(),say()); p.tap('#up'); p.wait_for_timeout(200); ok('an account that is there already','already has an account' in say(),say()); p.tap('#forgot'); p.wait_for_timeout(200); ok('forgot: an email is sent','on its way' in say(),say())
-    p.fill('#pw','secret-1'); p.tap('#in'); p.wait_for_selector('#out'); ok('signed in',True); ok('no page errors',not errs,errs); b.close()
+    p.fill('#pw','secret-1'); p.tap('#in'); p.wait_for_selector('#out'); ok('signed in',True); ok('no page errors',not errs,errs); c.close()
+    c=b.new_context(viewport={'width':390,'height':844},service_workers='block'); p=c.new_page(); N=[]
+    def first_fails(r): N.append(r.request.url); (r.abort() if len(N)==1 else r.fulfill(body=FAKE,content_type='text/javascript'))
+    c.route('**/vendor/firebase.js*',first_fails); p.add_init_script("localStorage['tcf-french-hello']='1';const T=setTimeout;window.setTimeout=(f,t,...a)=>T(f,t>=9000&&t<=11000?900:t,...a)"); p.goto(f'http://localhost:{v.server_port}/#/settings'); p.wait_for_timeout(3000)
+    ok('the part for the account did not arrive: it is asked for again, under another address',len(N)==2 and 'again=1' in N[1] and 'Signed out' in p.text_content('#syncline'),(N,p.text_content('#syncline'))); b.close()
 print('PASS' if not bad else 'PROBLEMS: '+', '.join(bad)); sys.exit(bool(bad))

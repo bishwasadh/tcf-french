@@ -277,9 +277,11 @@ const syncListeners = new Set();
 export function onSync(fn) { syncListeners.add(fn); }
 function setStatus(s) { sync.status = s; syncListeners.forEach(fn => fn()); }
 
+let missed = 0;
 async function fb() {
   if (sync.fb) return sync.fb;
-  const m = await import('../vendor/firebase.js');
+  // Before Safari 27.3 a part that did not arrive once counts as broken until the page is loaded again, whatever the line does. Under another address it is a new one.
+  const m = await import('../vendor/firebase.js' + (missed ? '?again=' + missed : '')).catch(e => { missed++; throw e; });
   const app = m.initializeApp(firebaseConfig);
   const auth = m.getAuth(app);
   try { await m.setPersistence(auth, m.indexedDBLocalPersistence); } catch { await m.setPersistence(auth, m.browserLocalPersistence); }
@@ -304,7 +306,10 @@ export async function initSync() {
     addEventListener('focus', back); addEventListener('pageshow', e => { if (e.persisted) back(); }); addEventListener('pagehide', leave);
     addEventListener('online', () => syncNow()); addEventListener('offline', () => { if (sync.user) setStatus('offline'); });
     setInterval(() => { if (document.visibilityState !== 'hidden') back(); }, 300000);
-  } catch (e) { console.warn(e); setStatus('error'); }
+  } catch (e) {      // the part for the account did not arrive: once more when the line is back, or after a while
+    console.warn(e); setStatus(navigator.onLine ? 'error' : 'offline'); if (sync.fb || missed > 8) return;
+    let gone = false; const go = () => { if (gone) return; gone = true; removeEventListener('online', go); initSync(); }; addEventListener('online', go); setTimeout(go, Math.min(300000, 5000 * 2 ** missed));
+  }
 }
 
 export async function signIn(email, pass, create) {

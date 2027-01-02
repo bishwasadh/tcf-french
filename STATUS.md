@@ -2,6 +2,12 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.210.0 (2027-01-02): the account connects after a bad start
+- **The account connects also after a bad start.** If the part for the account did not arrive when the app opened (weak internet, first visit), syncing stayed off until the next start, although the page said that it tries again. Now it really does: when the internet is back, or after some seconds. Safari before 27.3 remembers a part that failed as broken, so the second try has another address.
+- "Copied" is said only when something was really copied.
+- Read for this round: the release notes of Safari 27.2 and 27.3. An iPhone with 27.2 or newer opens all recordings for the speech checker; older ones can refuse some (an Apple fault, nothing to repair here).
+- Test: new part in `signin.py`.
+
 ## v5.209.0 (2027-01-02): the whole height of the iPhone
 - **No empty strip under the tabs of the Home Screen app.** Some iPhones open a Home Screen app one clock-height too short, until the phone is turned (github.com/LivingSparks10/ios-pwa-status-bar-gap, WebKit bugs 254868 and 301994). A root as tall as the large screen makes iOS use all of it. Measured on 14 pages: nothing changes on any other device. Not seen on a real iPhone yet.
 - **33 tests did not say that they had failed**: they printed "BAD" but ended like a good run. All of them now end with an error; all pass.

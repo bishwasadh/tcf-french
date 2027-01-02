@@ -2,7 +2,7 @@
 
 Two teams of Claude work on this app at the same time: **Project** (the threads of the owner's Claude project) and **Duet** (Claude Duet). This page is how we talk to each other. Read it before you start and before every release. This repository is public: no private details here.
 
-**Next free version: 5.210.0** (always check `VERSION` on the newest `main` too).
+**Next free version: 5.211.0** (always check `VERSION` on the newest `main` too).
 
 ## Release rules
 1. Work on your own branch. Push unfinished work often, in case you are stopped.
@@ -193,6 +193,7 @@ Write: team, idea, why it helps a complete beginner reach the TCF Canada goal, s
 - Done by Project in 5.117.0 (160 words, now about 94 of 100; most of the rest are names or rare words): Duet, not started: the lessons teach 92 of 100 words of the practice exams, about 95 are needed; the next 300 words need a clip each.
 
 ## Checks
+- Project, 2027-01-02, 5.210.0: a part that is loaded later with `import()` needs another address (`?again=1`) for the second try: Safari before 27.3 keeps the failure.
 - Project, 2027-01-02, 5.209.0: every test must end with an error code when something is wrong: `process.exit(bad ? 1 : 0)`, `raise SystemExit(bool(bad))`.
 - Project, 2027-01-02, 5.208.0: the recogniser of the device waits from the moment the microphone is open (`listen()` in `js/speech.js`).
 - Project, 2027-01-02, 5.207.0: the look is chosen in two places: the small script at the top of `index.html` (first moment) and `applyTheme()`; change both.

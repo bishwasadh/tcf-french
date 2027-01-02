@@ -10,7 +10,7 @@ export function runCleanup() { cleanup.forEach(fn => { try { fn(); } catch { } }
 export function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 2600); }
 export async function copy(text, msg = 'Copied. Paste it into your Claude chat.') {
   try { await navigator.clipboard.writeText(text); toast(msg); }
-  catch { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast('Copied.'); }
+  catch { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); toast(ok ? msg : 'This could not be copied. Try once more.'); }
 }
 // Screens where one lesson or talk fills the phone: the tab bar is hidden (see body.focus in look.css).
 const FOCUS = /^#\/(mockrun|(zero|middle|story|ladder|firstear|examfr|almost|repair|join|writeback|reads|theme|long|recordings|write|typing|about|opinion|ask|talk|timed|build|lesson|scene|ear|pairs|firsttext|dictation|mockstart)\/.|(answer|missed|repeat|tricky)\b|sets\/\w+\/\d|case\/.)/;
