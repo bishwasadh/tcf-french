@@ -2,6 +2,12 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.999.0 (2027-01-02): tried in Safari's engine, and "Try again" after a file that never came
+
+- **The speech checker and 126 kinds of pages were tried in WebKit, the engine inside Safari.** Until now only Chrome had been used for them. The checker heard 244 of 246 words right, as in Chrome, and needs about twice the time (91 seconds of speech in 25 s). No page had an error, cut text or a button that is too small. It is WebKit on a computer, not an iPhone. New tests: `webkit_hear.py`, `webkit_walk.py`.
+- **Repaired:** when a file did not come for 40 seconds, the page said that a newer version may help. Now it says that the internet is needed and offers "Try again".
+- **All 8,995 spoken sentences were heard by two speech programs.** 41 have a word that both heard wrong; they are being recorded again.
+
 ## v5.192.0 (2027-01-02): lessons for your ears go on in Safari, too
 - **"Carry on" in the lessons for your ears began at the start in Safari's engine.** WebKit forgets a place that is set before it has read the recording, or while it is paused. The wanted place is now kept until the player really is there (`want` in `js/track.js`). Found in real WebKit, no other test could see it.
 - Also tried there and good: the listening part of the mock test for a minute, a long recording, word cards, the app without internet (a lesson, the Game, the dictionary).

@@ -193,6 +193,8 @@ Write: team, idea, why it helps a complete beginner reach the TCF Canada goal, s
 - Done by Project in 5.117.0 (160 words, now about 94 of 100; most of the rest are names or rare words): Duet, not started: the lessons teach 92 of 100 words of the practice exams, about 95 are needed; the next 300 words need a clip each.
 
 ## Checks
+- Project, 2027-01-02, 5.999.0: the speech checker and every kind of page work in WebKit (`webkit_hear.py`, `webkit_walk.py`). A file that passes its time limit gives a `TimeoutError`, its text is another one in each browser.
+- Project, 2027-01-02: recording now on `exam-voices-2`: 41 unclear sentences again (run 53275800524) and the 99 texts of the two lists "For the next recording round" above (run 53275871372).
 - Project, 2027-01-02, 5.192.0: in WebKit `currentTime` set before "loadedmetadata" or while paused can be lost: use `track.seek()` or wait for "playing".
 - Project, 2027-01-02, 5.191.0: the Feed and the Game with the phone on its side (667x375).
 - Project, 2027-01-02, 5.190.0: the app can be tried in real WebKit here: `apt-get install webkit2gtk-driver xvfb`, see the head of `tools/tests/webkit_sound.py`. Use it for anything about sound or Safari.
