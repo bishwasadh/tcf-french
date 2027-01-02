@@ -28,10 +28,10 @@ const BARS = [8, 16, 24, 30, 20, 12, 18, 28, 22, 14, 26, 16, 8];
 export const waves = () => `<span class="wv" aria-hidden="true">${BARS.map((h, k) => `<i style="--h:${h};--k:${k}"></i>`).join('')}</span>`;
 export const voiceMsg = () => `<div class="row hearrow vmsg">${art(state.settings.teacher === 'm' ? 'p7' : 'p2', state.settings.teacher === 'm' ? 'sun' : 'red')}<div class="bubble"><button class="primary" id="hear" aria-label="Listen again"><span class="play">${icon('play')}</span>${waves()}</button><button id="slow">Slower</button></div></div>`;
 
-// The top of a finished page: the picture in a ring that fills up to your score.
+// The top of a finished page: the picture in a ring that fills up to your score. "2 of 8 right" gets no flying paper (celebrate() in js/motion.js): that would feel like a joke.
 export function finTop({ picture = '', right = 1, of = 1, title, text = '' }) {
   const C = 2 * Math.PI * 66, p = of ? right / of : 1;
-  return `<div class="finring"><svg viewBox="0 0 148 148" aria-hidden="true"><circle class="a" cx="74" cy="74" r="66"/><circle class="b" cx="74" cy="74" r="66" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - p)).toFixed(1)}" style="--c:${C.toFixed(1)}"/></svg>${picture}<div class="bigicon">${icon('check')}</div></div><h2>${title}</h2>${text ? `<p class="muted">${text}</p>` : ''}`;
+  return `<div class="finring"${p < .5 && /of \d+ right/.test(title) ? ' data-quiet' : ''}><svg viewBox="0 0 148 148" aria-hidden="true"><circle class="a" cx="74" cy="74" r="66"/><circle class="b" cx="74" cy="74" r="66" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - p)).toFixed(1)}" style="--c:${C.toFixed(1)}"/></svg>${picture}<div class="bigicon">${icon('check')}</div></div><h2>${title}</h2>${text ? `<p class="muted">${text}</p>` : ''}`;
 }
 export const nums = L => `<div class="nums">${L.map(([n, t, href]) => `<${href ? `a href="${href}"` : 'span'}><b>${n}</b>${t}</${href ? 'a' : 'span'}>`).join('')}</div>`;
 // Words as a wall of pictures. Tap one to hear it: wireWall(view) after render().

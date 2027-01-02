@@ -2,9 +2,14 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.199.0 (2027-01-02): a clear sign-in form
+## v5.200.0 (2027-01-02): a clear sign-in form
 - **Signing in is a real form now.** Names over the two boxes, "Show password", Enter on the keyboard signs in, the password helper of the phone recognises it, and a second tap does not send it twice. The answer stays in clear words beside the button (wrong password, too many tries, no internet, no such email) instead of a short note at the edge, sometimes in the words of the service.
 - Test: `signin.py`, with a made-up account service. No real account is touched.
+
+## v5.199.0 (2027-01-02): a quiet end when a round was hard
+- **"2 of 8 right" no longer gets flying paper.** Below half, a round ends quietly with its ring and its words. Finished lessons and sets still celebrate.
+- At the end of a word set the meaning comes first and "Comes back today" under it. Before it read "Comes back today. but".
+- Looked at on two sizes of phone: pages after an answer and at the end of a round. No other fault.
 
 ## v5.198.0 (2027-01-02): faster after a year, and pasted text
 - **Home, Tests and Practice open two to three times faster after a year of learning.** Measured with 1,765 word cards, 2,000 results and 500 texts on a phone slowed down four times: Home 0.36 to 0.11 seconds, Tests 0.34 to 0.11, Practice 0.55 to 0.34. The results were sorted again more than a hundred times for one page; now once (`roundsOf()` in `js/learn.js`).

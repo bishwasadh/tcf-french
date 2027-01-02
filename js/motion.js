@@ -183,7 +183,7 @@ function celebrate(v) {
   const head = [...v.querySelectorAll('.finring~h2,.finring~p,.finring~.nums,.bigicon~h2,.bigicon~p')]; head.forEach((el, i) => go(el, from(0, 16), 420, 240 + i * 80));
   v.querySelectorAll('.nums b').forEach((b, i) => countUp(b, 700, 420 + i * 90));
   const tiles = [...v.querySelectorAll('.wgrid>*')]; tiles.slice(0, 18).forEach((t, i) => { go(t, [{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'none' }], 564, 560 + i * 45, LIVELY); });
-  if (!at || !seen(at)) return; const r = at.getBoundingClientRect(); setTimeout(() => { if (at.isConnected) confetti(r.x + r.width / 2, r.y + r.height / 2, r.width / 2, ring ? 34 : 22); }, land + 60);
+  if (!at || !seen(at) || at.dataset.quiet !== undefined) return; const r = at.getBoundingClientRect(); setTimeout(() => { if (at.isConnected) confetti(r.x + r.width / 2, r.y + r.height / 2, r.width / 2, ring ? 34 : 22); }, land + 60);
 }
 const PAPER = ['#00a0a6', '#ffd34d', '#ef5b3c', '#f9b9c9', '#58b368', '#8fc4f2'];
 function confetti(x, y, R, n) {
