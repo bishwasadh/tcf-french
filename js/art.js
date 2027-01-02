@@ -703,6 +703,7 @@ export function deckPicture(its, { foot = false } = {}) {
 }
 // A letter or a sound of the first lessons: on wooden-toy tiles, the capital and the small one.
 export function letterPicture(fr, k = 0) {
+  k = Math.max(0, k);
   const C = [['#fff', K.teal], [K.yel, K.ink], [K.teal, '#fff'], [K.ink, '#fff']], t = TINTS[k % 5], c = C[t === 'sun' ? 2 : k % 4], up = fr === fr.toUpperCase() && fr !== fr.toLowerCase(), one = [...fr].length;
   return picture([['flat', t], ...(up ? [['tile', 134, 128, 1.45, { t: fr, f: c[0], i: c[1] }], ['tile', 268, 146, 1.2, { t: fr.toLowerCase(), f: '#fff', i: K.teal }]] : [['tile', 200, 142, one > 2 ? 1.45 : 1.6, { t: fr, f: c[0], i: c[1] }]])], { foot: true });
 }

@@ -2,6 +2,11 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.202.0 (2027-01-02): Carry on in the alphabet lessons
+- **"Carry on" in an alphabet lesson could lead to an error page.** A lesson that was left at a letter without a picture of its own opened with "This page could not open". Steps that come back from the storage now point to the items of the lesson again (`js/zero.js`). Found by random taps.
+- Random taps while a quarter of all files fail: no other fault.
+- New test: `fast/carry_on.mjs`, every beginner lesson opened again at every kind of step (308 places, 20 seconds).
+
 ## v5.201.0 (2027-01-02): the app is stored over weak internet, too
 - **The app gets stored on the phone also over weak internet.** It is about 200 files. If one of them failed, all of it was thrown away and the next visit began again from the first file, so on a weak line the app might never work without internet, and updates never came. Now each file gets up to three tries, and a try that was cut off goes on where it stopped (`loadSure()` and `keep()` in `sw.js`). In the test a line that broke after 120 files needed only the other 90 at the next visit.
 - New test: `install_weak.py`. The list of tests names the newer ones.

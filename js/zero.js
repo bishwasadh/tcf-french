@@ -111,7 +111,7 @@ export function screenZeroLesson(id) {
     const p = place(l.id);
     render(l.title, `<div class="wpic">${stopPicture({ kind: mid ? 'middle' : 'lesson', id: l.id }, { foot: true })}</div><section class="unithead"><p class="small muted">${mid ? 'Lesson' : `Lesson ${no}`}</p><h2>You stopped at step ${p.i + 1} of ${p.S.length}</h2><div class="meter"><i style="width:${(p.i / p.S.length * 100).toFixed(1)}%"></i></div></section>
       <button class="primary wide startbtn" id="nx">Carry on</button><button class="wide btn2" id="again">Start again</button>`, opt);
-    $('#nx').onclick = () => { S = p.S; first = p.first; right = p.right; skipped = p.skipped || 0; i = p.i - 1; next(); }; $('#again').onclick = () => { localStorage.removeItem(PLACE); next(); };
+    $('#nx').onclick = () => { S = p.S.map(s => (s.it ? { ...s, it: l.items.find(x => x.fr === s.it.fr && x.en === s.it.en) || s.it } : s)); first = p.first; right = p.right; skipped = p.skipped || 0; i = p.i - 1; next(); }; $('#again').onclick = () => { localStorage.removeItem(PLACE); next(); };
   };
   // The small pieces of a word you just met, and what they make together. It is never counted.
   const drawGuess = g => {
