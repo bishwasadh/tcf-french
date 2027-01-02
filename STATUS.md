@@ -2,6 +2,11 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.999.0 (2027-01-02): own voices for the words of the tables and the first lessons
+
+- **162 clips for 99 words and short sentences** of the reference tables and the lessons `z41` to `z45` (the days and numbers, mon père, je finis, j'attends, à l'école, il me connaît ...). Until now the voice of the phone said them. A clip was left out when two speech programs both heard another word. When only one of the two voices says a word clearly, that voice is used for both.
+- Still with the voice of the phone: eux, mon amie, ces livres, bel, nouvel, cédille. Checked by computer only, no person has listened.
+
 ## v5.211.0 (2027-01-02): the first start counts up
 - **The very first start shows how far it is.** On slow internet the first visit takes about 14 seconds (measured at 1.6 Mbit and a slow phone: 191 files, 2.5 MB). The start page now counts up ("Opening your lessons, 45%"), so nobody thinks that it is stuck. Later starts come from the phone and are over at once.
 - The page has a description for search engines and shared links.
