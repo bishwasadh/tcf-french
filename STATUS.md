@@ -2,6 +2,11 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.217.0 (2027-01-02): search in line, faces free
+- **The words in Search and Dictionary stand in line again.** Since 5.172.0 they stuck to the left edge of the screen: two parts of the design used the same name.
+- **In a talk, the list of things to find out no longer lies over the faces.** On a tall phone it slides under the picture; on a low one the picture slides away and the list stays in sight.
+- Test: new `edges.py` (every kind of page and the results of a search).
+
 ## v5.216.0 (2027-01-02): easier writing
 - **The box you write in grows with the text**, up to about half the screen, so more of it can be read while writing (CSS `field-sizing`, in Safari since 26.2; older ones keep the box as it was).
 - **Mock test, writing: the accent letters go along.** They stood at the top of the page, far away from tasks 2 and 3. Now they stand above the text you tap, and the text does not move. The three boxes were only two lines high and are big from the start.

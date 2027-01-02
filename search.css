@@ -17,6 +17,7 @@ body.focus .find,body[data-mode=exam] .find,body.finding .find{display:none}
 .wrow a>span{display:block} .wrow .wfr{display:inline-block;font-family:var(--head);font-weight:600;font-size:1.2rem;line-height:1.2} .wrow .wne,.wrow .wen{line-height:1.4} .wrow .wne{color:var(--c-grammar)}
 .wrow a>.qc{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:6px;background:var(--chip);color:var(--muted);font-size:.8rem;font-weight:600;vertical-align:3px}
 .wrow button,.srow button{flex:none;width:48px;height:48px;min-height:48px;padding:0}
+li.wrow{margin:0;padding:0;overflow:visible}      /* .wrow in look.css is a row of pictures that slides */
 .rows.list .zrow.off{opacity:.65}
 .wordcard .mean{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:baseline;margin-top:16px} .wordcard .mean .zen{margin:0;font-size:1.3rem;line-height:1.35;min-width:0;overflow-wrap:break-word} .wordcard .lang{color:var(--muted);font-size:.95rem}
 .wordcard+.startbtn{margin-top:14px}
