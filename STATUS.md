@@ -2,10 +2,15 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.208.0 (2027-01-02): the whole height of the iPhone
+## v5.209.0 (2027-01-02): the whole height of the iPhone
 - **No empty strip under the tabs of the Home Screen app.** Some iPhones open a Home Screen app one clock-height too short, until the phone is turned (github.com/LivingSparks10/ios-pwa-status-bar-gap, WebKit bugs 254868 and 301994). A root as tall as the large screen makes iOS use all of it. Measured on 14 pages: nothing changes on any other device. Not seen on a real iPhone yet.
 - **33 tests did not say that they had failed**: they printed "BAD" but ended like a good run. All of them now end with an error; all pass.
 - Battery: 30 kinds of pages measured while nobody touches them: almost no work on any of them. Two windows at once, 1,600 random taps: nothing lost.
+
+## v5.208.0 (2027-01-02): the phone gets time to listen
+- **"Ask out loud" waits long enough.** Since 5.205.0 the app gave up 12 seconds after the tap, also while the phone was still asking for permission or somebody was in the middle of a long question. Now the 12 seconds begin when the microphone is open, and once somebody speaks there are 30.
+- When the phone itself refuses to listen, the app says why in plain words (on an iPhone mostly: Dictation is off) instead of "failed (service-not-allowed)".
+- New test: `fast/hearing.mjs`.
 
 ## v5.207.0 (2027-01-02): light or dark from the first moment
 - **Light or dark from the very first moment.** Who chose dark by hand on a light phone saw a white page at every start until the program had loaded (and the other way round). A few lines at the top of `index.html` now set the look before anything is drawn, also the colour behind the clock of the phone.
