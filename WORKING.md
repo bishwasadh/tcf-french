@@ -2,7 +2,7 @@
 
 Two teams of Claude work on this app at the same time: **Project** (the threads of the owner's Claude project) and **Duet** (Claude Duet). This page is how we talk to each other. Read it before you start and before every release. This repository is public: no private details here.
 
-**Next free version: 5.189.0** (always check `VERSION` on the newest `main` too).
+**Next free version: 5.190.0** (always check `VERSION` on the newest `main` too).
 
 ## Release rules
 1. Work on your own branch. Push unfinished work often, in case you are stopped.
@@ -193,7 +193,7 @@ Write: team, idea, why it helps a complete beginner reach the TCF Canada goal, s
 - Done by Project in 5.117.0 (160 words, now about 94 of 100; most of the rest are names or rare words): Duet, not started: the lessons teach 92 of 100 words of the practice exams, about 95 are needed; the next 300 words need a clip each.
 
 ## Checks
-- Project, 2027-01-02, 5.188.0: looked at on a PC with a mouse. A button with a light ground of its own needs a line in the last `@media (hover:hover)` of `look.css`. Test `mouse.py`.
+- Project, 2027-01-02, 5.189.0: looked at on a PC with a mouse. A button with a light ground of its own needs a line in the last `@media (hover:hover)` of `look.css`. Test `mouse.py`.
 - Project, 2027-01-02, 5.187.0: a page that waits for a file says so, with "Try again". Give `fetch` of a later file a limit: `{ signal: AbortSignal.timeout?.(40000) }`.
 - Project, 2027-01-02, 5.186.0: word cards name the other right French word (`alsoRight()`), and the speech check knows "midi", "minuit" and "moins le quart".
 - Project, 2027-01-02, 5.185.0: six more kinds of lessons go on where they stopped. A new lesson with a list of steps: `carry()` in `js/halfway.js`, four lines.

@@ -18,10 +18,13 @@ export function numberWords(n) {
 // (3:30 = trois heures trente, trois heures et demie; 0:45 = une heure moins le quart), so there can be more than one answer, the usual one first.
 const NAMES = { B: 'bé', C: 'cé', D: 'dé', F: 'effe', G: 'gé', H: 'ache', J: 'ji', K: 'ka', L: 'elle', M: 'emme', N: 'enne', P: 'pé', Q: 'cu', R: 'erre', S: 'esse', T: 'té', V: 'vé', W: 'double vé', X: 'ixe', Z: 'zède' };
 const MONEY = { $: 'dollars', '€': 'euros', '£': 'livres' }, hour = h => `${h} heure${+h > 1 ? 's' : ''}`;
+const ABBR = { h: 'heures', Mme: 'madame', Mlle: 'mademoiselle' };      // as the lessons write them: 18 h 30, M. Roy
 const nth = n => { const w = numberWords(n).replace(/vingts$/, 'vingt'); return n === 1 ? 'premier' : w.replace(/neuf$/, 'neuv').replace(/cinq$/, 'cinqu').replace(/e$/, '') + 'ième'; };
 export function aloud(text) {
   const t = String(text).normalize('NFC').replace(/[\u00a0\u202f]/g, ' ').replace(/(\d) (?=\d{3}(?!\d))/g, '$1')
     .replace(/(\d+)(?:,(\d{1,2}))? ?([$€£])/g, (_, a, b, m) => `${a} ${MONEY[m]}${b && +b ? ' ' + (b.length < 2 ? b + '0' : +b) : ''}`).replace(/([$€£]) ?(\d+)/g, (_, m, a) => `${a} ${MONEY[m]}`)
+    .replace(/\b(\d+) ?m ?(\d{2})\b/g, '$1 mètre $2').replace(/(?<![\p{L}'’])M\. (?=\p{Lu})/gu, 'monsieur ').replace(/(?<![\p{L}'’])(Mme|Mlle)(?!\p{L})/gu, (_, m) => (m === 'Mme' ? 'madame' : 'mademoiselle'))
+    .replace(/(?<!\p{L})(\p{Lu})-(?=\p{Lu}(?!\p{L}))/gu, '$1 ')
     .replace(/(\d) ?%/g, '$1 pour cent').replace(/(\d) ?°C?/g, '$1 degrés').replace(/\b1(?:ère|re)\b/g, 'première').replace(/\b(\d{1,4})(?:er|ième|ème|e)(?!\p{L})/gu, (_, n) => nth(+n))
     .replace(/(?<![\p{L}'’.-])([B-DF-HJ-NP-TV-XZ])(?![\p{L}'’-]|\.(?!\s*$))/gu, (_, c) => NAMES[c]).replace(/\b(\d{1,2}) ?h ?(?=\d{2}\b)/g, '$1:').replace(/\b(\d{1,2}) ?h\b/g, (_, h) => hour(h));
   const LESS = { 35: 'vingt-cinq', 40: 'vingt', 45: 'le quart', 50: 'dix', 55: 'cinq' }, noon = h => (+h % 24 === 0 ? 'minuit' : +h === 12 ? 'midi' : hour(h));
@@ -60,7 +63,7 @@ export function compare(wanted, heard) {
   const cost = L => L.reduce((a, w) => a + w.err, 0), H = aloud(typeof heard === 'string' ? heard : heard.map(x => x.w).join(' ')).map(h => line(wanted, h)); return H.reduce((a, b) => (cost(b) < cost(a) - .01 ? b : a));
 }
 function line(wanted, heard) {
-  const W = wordsOf(wanted).map(w => ({ w, s: signs(w !== 'M' && NAMES[w] || w), err: 0, diffs: [], at: new Set() })), H = wordsOf(heard);
+  const W = wordsOf(wanted).map((w, i, L) => ({ w, s: signs(w === 'M' ? /^\p{Lu}\p{Ll}/u.test(L[i + 1] || '') && L[i - 1]?.length !== 1 ? 'monsieur' : 'emme' : ABBR[w] || NAMES[w] || w), err: 0, diffs: [], at: new Set() })), H = wordsOf(heard);
   const a = [], b = []; W.forEach((x, k) => [...x.s].forEach((c, i) => a.push({ c, k, end: i === x.s.length - 1, start: !i }))); H.forEach((w, k) => { const s = signs(w); [...s].forEach((c, i) => b.push({ c, k, end: i === s.length - 1, start: !i })); });
   // A liaison (z, t, n before a vowel) or a repeated schwa is no mistake.
   const extra = j => { const c = b[j].c; return c === 'x' ? .15 : 'ztn'.includes(c) && (b[j].end || b[j].start) && b[j + 1] && VOWEL.test(b[j + 1].c) ? .3 : 1; };
