@@ -72,6 +72,9 @@ import { enMode, EN_LABEL, SKILL_OF, KIND_EN, TIPS, tipCard, enHtml } from './he
 
 const VERSION = '5.175.0';
 const view = $('#view');
+// A word you have known for a week or more comes every second time the other way round: you see the meaning and say the French before you hear it. Finding a
+// word yourself keeps it longer than recognising it, and the speaking exam needs it (Kang, Gollan and Pashler, 2013).
+const otherWay = (c, w) => !!c && !!w.en && c.stability >= 7 && c.reps % 2 === 1;
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
 // ---------------- Daily plan ----------------
@@ -288,6 +291,7 @@ function screenWords(only) {
     }
     const w = queue[i];
     const isNew = !state.cards[w.id], first = isNew && !(w.zl && state.zero[w.zl]) && !seen.has(w.id); if (first) shown = true;      // a word you never met is shown first and asked a few cards later
+    const turn = !first && !shown && otherWay(state.cards[w.id], w);
     const pack = w.mine ? { name: 'My words' } : C.packs.find(p => p.id === w.pack);
     let rates = '';
     if (shown && !first) {
@@ -298,8 +302,8 @@ function screenWords(only) {
     render('Word cards', `
       <div class="spread small muted" style="margin-bottom:8px"><span>${first ? '<b class="warn">New word</b>' : `${i + 1} of ${queue.length}`}</span><span>${esc(pack?.name || '')}</span></div>
       <div class="card flash center">
-        ${wordCard(w, shown, queue[i + 1], queue[i + 2])}
-        <div><button class="ghost" id="hear">🔊 Listen</button></div>${speedHtml()}
+        ${wordCard(w, shown, queue[i + 1], queue[i + 2], turn)}
+        ${turn ? '<p class="muted" id="turned">Say it in French, then look.</p>' : `<div><button class="ghost" id="hear">🔊 Listen</button></div>${speedHtml()}`}
         ${shown ? `<div class="zen">${esc(w.en)}${neHtml(w.fr, false, w.ne)}</div>
           ${pronHtml(w.fr, w.pron)}${noseHint([[w.fr, w.pron]])}
           ${w.note ? `<div class="muted small">${esc(w.note)}</div>` : ''}${piecesHtml(w.fr)}
@@ -309,10 +313,10 @@ function screenWords(only) {
           <div style="text-align:left">${wordExtras(w)}</div>` : ''}
       </div>
       ${first ? `<button class="primary wide startbtn" id="got">Got it</button><p class="small muted center">A new word. In a few cards you will say what it means.</p>` : shown ? rates : `<button class="primary wide" id="show">Show answer</button>`}${first ? '' : '<p class="small muted center keys">With a keyboard: Space shows the answer, 1 to 4 choose, P plays it.</p>'}${rates ? '<p class="small muted center phoneonly">You can also swipe the picture: right for Good, left for Again.</p>' : ''}${UNDO()}
-      <p class="small muted center" style="margin-top:12px"><a href="#/wordlist">${totalKnown ? `See the ${totalKnown} words you know` : 'See all words'}</a></p>`, { back: '#/practice', tab: 'practice' });
+      <p class="small muted center" style="margin-top:12px"><a href="#/wordlist">${totalKnown ? `See the ${totalKnown === 1 ? 'word' : totalKnown + ' words'} you know` : 'See all words'}</a></p>`, { back: '#/practice', tab: 'practice' });
     wireUndo(); view.querySelectorAll('[data-say]').forEach(b => b.onclick = () => speak(b.dataset.say, { rate: state.settings.rate }));
     wireExtras(view, state.settings.rate, w);
-    $('#hear').onclick = () => playWord(w, state.settings.rate);
+    if (!turn) $('#hear').onclick = () => playWord(w, state.settings.rate);
     const s = $('#show'); if (s) view.querySelector('.face').onclick = () => s.click(); if (s) s.onclick = () => { shown = true; draw(); playWord(w, state.settings.rate); };
     if (first) { playWord(w, state.settings.rate); $('#got').onclick = () => { seen.add(w.id); queue.splice(i, 1); queue.splice(Math.min(queue.length, i + 3), 0, w); shown = false; draw(); }; }
     // Keyboard on PC/laptop: Space = show answer, 1–4 = Again/Hard/Good/Easy, P = play.
