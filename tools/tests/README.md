@@ -18,6 +18,8 @@ Browser tests (Playwright + Chrome). From the repo root:
 8. `python3 recording.py` (recordings are kept when the page is left or a call comes, one microphone, the screen stays on; its own server, half a minute; good result: PASS)
 8. `python3 reopen.py` (the phone closed the app: it opens on the same page, and a guided text is still there; its own server, 20 seconds; good result: PASS)
 8. `python3 awake.py` (the screen stays on while a voice speaks, a lesson for the ears goes on where it stopped; its own server, 45 seconds; good result: PASS)
+8. `python3 comeback_place.py` (back from a lesson to the same place in a list; good result: PASS)
+8. `xvfb-run -a dbus-run-session -- python3 webkit_sound.py` (the sound rules in real WebKit, the engine of Safari; what to install stands at its top; about two minutes; good result: PASS)
 7. `python3 speed.py` (the sound speed slider on every screen, about a minute; good result: PASS)
 8. `python3 stuck_real.py` (broken versions in a real browser and the way out, about a minute, needs no server; good result: PASS)
 8. `python3 update_real.py` (an update from this version to a next one in a real browser, needs no server; good result: PASS)

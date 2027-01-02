@@ -34,8 +34,14 @@ function setHero(el) { document.querySelectorAll('.pic,.unitcover,.wpic').forEac
 export function turnPage(show) {
   const to = location.hash || '#/today', was = last, a = SUBS.indexOf(was?.hash), b = SUBS.indexOf(to), main = MAIN.includes(to);
   const turn = a >= 0 && b >= 0 ? (b > a ? 'right' : 'left') : main && MAIN.includes(was?.hash) ? 'fade' : to === was?.back || main ? 'back' : 'deeper';
-  document.querySelectorAll('.fx').forEach(x => x.remove()); if (was) places.set(was.hash, scrollY);
-  const put = () => { show(); if (turn === 'back' && to !== '#/today' && to !== '#/zero' && places.get(to)) scrollTo(0, places.get(to)); };
+  document.querySelectorAll('.fx').forEach(x => x.remove()); if (was) places.set(was.hash, { y: scrollY, open: [...document.querySelectorAll('#view details[open]>summary')].map(x => x.textContent.trim()) });
+  // The course opens at the next lesson (js/road.js). Somebody who was looking at another part of it comes back to that part.
+  const away = y => { const n = document.querySelector('.line-map .nx'); return !n || Math.abs(n.getBoundingClientRect().top + scrollY - y - innerHeight / 2) > innerHeight; };
+  const put = () => {
+    show(); const { y = 0, open = [] } = (turn === 'back' && to !== '#/today' && places.get(to)) || {};
+    if (open.length) document.querySelectorAll('#view details:not([open])>summary').forEach(x => { if (open.includes(x.textContent.trim())) x.parentNode.open = true; });      // the folds that were open
+    if (y && (to !== '#/zero' || away(y))) scrollTo(0, y);
+  };
   if (!document.startViewTransition || !was || was.hash === to || document.activeElement?.matches('input,textarea') || calm() || document.hidden || exam()) return put();
   document.documentElement.dataset.turn = turn;
   const link = performance.now() - tap.t < 1200 && turn === 'deeper' ? heroIn(tap.el?.closest?.('a[href]')) : null; if (link && link.isConnected) setHero(link);
