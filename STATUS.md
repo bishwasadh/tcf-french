@@ -2,6 +2,12 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.198.0 (2027-01-02): faster after a year, and pasted text
+- **Home, Tests and Practice open two to three times faster after a year of learning.** Measured with 1,765 word cards, 2,000 results and 500 texts on a phone slowed down four times: Home 0.36 to 0.11 seconds, Tests 0.34 to 0.11, Practice 0.55 to 0.34. The results were sorted again more than a hundred times for one page; now once (`roundsOf()` in `js/learn.js`).
+- **Pasted text with split accents.** Text from some PDFs holds é as two signs. It looked right, but every such word counted as a mistake and as an extra word. Every text box now makes the accents whole and leaves the cursor where it was.
+- The notes of "Listen and take notes" are no longer changed into English words by the phone.
+- Test: new parts in `fast/fields.mjs`.
+
 ## v5.197.0 (2027-01-02): word cards are there in the morning
 - **Word cards come back from the morning of their day.** A card learned at 10 in the evening for "tomorrow" was not there the next day before 10 in the evening, so somebody who learns in the morning found nothing and lost a day each time. Cards that wait a day or more now count by the day, like in Anki (`isDue()` in `js/store.js`); cards that come back after minutes still wait for the minute.
 - The card library counts days in UTC, and in Montréal the UTC day changes at 7 in the evening: it now gets the clock of the place (`nextCard()` in `js/app.js`), so a night is one day everywhere.

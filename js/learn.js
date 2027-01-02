@@ -35,13 +35,21 @@ export const missedNow = () => missedOpen().filter(m => m.okDay !== today());
 const ROUNDS_KEPT = 2000;
 export function saveRound(k, r, of, { skipped = 0, ...more } = {}) {
   if (skipped) { const last = roundsOf(k).filter(x => x.id === more.id && x.g === more.g).pop(), b = keepBest(last && { right: last.r, of: last.of }, r, of, skipped); r = b.right; of = b.of; }      // see keepBest: a skipped round never lowers the last result
-  state.rounds[k + '-' + Date.now().toString(36)] = { k, date: today(), at: Date.now(), r, of, ...more };
+  kinds = null; state.rounds[k + '-' + Date.now().toString(36)] = { k, date: today(), at: Date.now(), r, of, ...more };
   // The newest 2,000 stay, and of the older ones the first of each kind (Progress compares with it) and the last of each set, talk or group, because its green mark comes from it.
   const L = Object.entries(state.rounds).sort((a, b) => b[1].at - a[1].at); if (L.length <= ROUNDS_KEPT) return;
   const first = new Map(L.map(([id, x]) => [x.k, id])), last = new Set();
   L.forEach(([id, x], i) => { const set = `${x.k} ${x.id ?? x.g ?? ''}`; if (i >= ROUNDS_KEPT && last.has(set) && first.get(x.k) !== id) delete state.rounds[id]; last.add(set); });
 }
-export const roundsOf = k => Object.values(state.rounds).filter(x => x.k === k).sort((a, b) => a.at - b.at);
+// Sorted by kind once for each page that is drawn: Practice and Tests ask more than a hundred times, and after a year there are 2,000 rounds.
+let kinds = null, of = null;
+export const roundsOf = k => {
+  if (!kinds || of !== state.rounds) {
+    kinds = new Map(); of = state.rounds; queueMicrotask(() => { kinds = of = null; });
+    for (const x of Object.values(of).sort((a, b) => a.at - b.at)) { const L = kinds.get(x.k); if (L) L.push(x); else kinds.set(x.k, [x]); }
+  }
+  return [...(kinds.get(k) || [])];
+};
 
 // ---------- Everything the learner has met: course words, sentences they built, scenes they finished ----------
 export function knownItems() {

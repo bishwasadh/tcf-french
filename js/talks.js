@@ -50,7 +50,7 @@ export function screenTalks(id) {
   const prepare = () => {
     exam = true; en = false;
     render(t.title, `<p class="small muted"><span class="timer" id="ck">${fmtTime(PREP)}</span> to prepare</p><section class="lead"><p class="small muted">You talk with ${esc(t.role)}</p><h2>${esc(t.sit)}</h2><p>First decide: <b lang="fr">tu</b> or <b lang="fr">vous</b>? Then, what would you like to know? Note one word for each question, not whole sentences. Eight to ten questions fill the time.</p></section>
-      <label class="small muted" for="nt">Your notes</label><textarea id="nt" rows="6" autocapitalize="none" spellcheck="false" placeholder="prix, date, …"></textarea>
+      <label class="small muted" for="nt">Your notes</label><textarea id="nt" lang="fr" rows="6" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="prix, date, …"></textarea>
       <details class="tip"><summary>Words that start a question</summary><p lang="fr" class="tapfr">Combien… ? Quand… ? Où… ? Comment… ? Pourquoi… ? Avec qui… ? Quel… ? Qu'est-ce que… ? Est-ce que… ?</p></details>
       <div class="navrow"><button class="primary grow" id="go">I am ready to talk</button></div>`, opt);
     const start = () => { notes = $('#nt')?.value.trim() || ''; phase = 'ask'; count(CLOCK, () => { if (gone || phase === 'over') return; toast('Time is up.'); finish(); }); app(0); };
