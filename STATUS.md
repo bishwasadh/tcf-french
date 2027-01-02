@@ -2,11 +2,17 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.195.0 (2027-01-02): two open windows no longer lose progress
+## v5.196.0 (2027-01-02): two open windows no longer lose progress
 - **The app open in two windows of one browser: the older window wrote its progress over the newer one, and what was done in the newer one was lost.** Every save now looks first whether another window has stored something new, and joins both (`look()`, `store()`, "Two windows" in `js/store.js`). The other window takes it in at the next quiet moment, never in the middle of a lesson. A mock test that runs in the other window is left alone, and one that has ended stays ended.
 - If the recorder of a browser fails to start, the microphone is closed again.
 - Compared with the newest Safari faults (slow voice through an audio context, sound that gets worse while the microphone is open, asking again for the microphone after each start): the app already avoids the first two, the third is Apple's.
 - New test: `two_windows.py`. Without the repair five of its nine checks fail.
+
+## v5.195.0 (2027-01-02): tried in Safari's engine, and "Try again" after a file that never came
+
+- **The speech checker and 126 kinds of pages were tried in WebKit, the engine inside Safari.** Until now only Chrome had been used for them. The checker heard 244 of 246 words right, as in Chrome, and needs about twice the time (91 seconds of speech in 25 s). No page had an error, cut text or a button that is too small. It is WebKit on a computer, not an iPhone. New tests: `webkit_hear.py`, `webkit_walk.py`.
+- **Repaired:** when a file did not come for 40 seconds, the page said that a newer version may help. Now it says that the internet is needed and offers "Try again".
+- **All 8,995 spoken sentences were heard by two speech programs.** 41 have a word that both heard wrong; they are being recorded again.
 
 ## v5.194.0 (2027-01-02): never two right answers
 - **The Feed could ask a question with two right answers:** "de rien" and "bienvenue" both mean "you're welcome", "une voiture" and "un char" both a car. They never stand together any more. The beginner lessons have the same guard when they ask about words of earlier lessons (`sameSense()` and `insideSense()` in `js/say.js`).

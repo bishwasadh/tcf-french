@@ -70,7 +70,7 @@ import { airHtml, airLine, airOn } from './onair.js';
 import { paperHtml } from './papers.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, TIPS, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.195.0';
+const VERSION = '5.196.0';
 const view = $('#view');
 // A word you have known for a week or more comes every second time the other way round: you see the meaning and say the French before you hear it. Finding a
 // word yourself keeps it longer than recognising it, and the speaking exam needs it (Kang, Gollan and Pashler, 2013).
@@ -964,7 +964,7 @@ function pageFault(e, name, was, at) {
   setTimeout(() => { throw e; });      // still a fault for the console and for the tests
   if (location.hash !== at) return;
   // The words of Chrome, Firefox and Safari for a file that did not arrive: then a newer version does not help, a new try does.
-  const net = navigator.onLine === false || /Failed to fetch|NetworkError|Load failed|network connection/i.test(e?.message || '');
+  const net = navigator.onLine === false || e?.name === 'TimeoutError' || /Failed to fetch|NetworkError|Load failed|network connection|timed out/i.test(e?.message || '');
   const note = net ? `<div class="card" role="alert"><b>This page needs the internet once</b><p>One file did not arrive. Your progress is safe. After that the page also opens without internet.</p>${AGAINBTN}</div>` : `<div class="card" id="stuck" role="alert"><b>${view.firstChild === was ? 'This page could not open' : 'Something on this page did not load'}</b><p>Your progress is safe. A newer version may have a repair.</p><button class="primary wide" data-newest>Get the newest version</button><p class="small muted">${esc(String(e?.message || e).slice(0, 140))}</p></div>`;
   if (net) render('TCF French', note, { back: '#/today' }); else if (view.firstChild === was) render('TCF French', note + (name === 'today' ? '<a class="btn wide" href="#/practice">Open the Library</a>' : '<a class="btn wide" href="#/today">Back to your path</a>'), name === 'today' ? {} : { back: '#/today' }); else view.insertAdjacentHTML('afterbegin', note);
 }
