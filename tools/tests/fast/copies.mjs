@@ -23,4 +23,4 @@ const L = await read(idb); ok(L.length === 7 && L.at(-1).day === day(8) && L[0].
   B.at(-1).click(); await p.wait(80); const s = p.store(); ok(Object.keys(s.zero).length === 9 && s.zero.n01.right === 2 && s.writings.map(w => w.id).join() === 'a,b' && s.settings.newPerDay === 5, 'the old day adds six lessons and a text, and what is new stays', JSON.stringify([Object.keys(s.zero).length, s.zero.n01, s.writings.map(w => w.id)])); ok(!p.errs.length, 'no errors', p.errs[0]); p.close(); }
 // 6. A browser without the second box: the app works as before.
 { const p = await boot({ st: state(9) }); await p.go('#/settings'); await p.wait(40); ok(p.$('#bk') && !p.$('#copies details') && !p.errs.length, 'without the second box nothing breaks', p.errs[0]); p.close(); }
-console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(0);
+console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(bad ? 1 : 0);

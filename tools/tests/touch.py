@@ -61,3 +61,4 @@ with sync_playwright() as pw:
         p.evaluate("()=>{window.__c=0;const c=document.querySelector('.choice');c.scrollIntoView({block:'center'});c.addEventListener('click',()=>__c++)}"); time.sleep(.3); p.locator('.choice').first.tap(force=True); time.sleep(.3); ok('one tap is one press', p.evaluate('__c') == 1); ok('no errors', not p.errs); print(p.errs)
     b.close()
 print('PASS' if not bad else 'FAIL ' + ', '.join(bad))
+raise SystemExit(bool(bad))

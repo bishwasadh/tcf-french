@@ -24,3 +24,4 @@ with sync_playwright() as pw:
             if not good: bad.append(url)
             print('ok  ' if good else 'BAD ', h, url, f'{n} answers, {low} px above the bar' + (f', moved {jump} px' if jump else ''), p.errs or ''); p.close()
 print('FAIL ' + str(bad) if bad else 'PASS')
+raise SystemExit(bool(bad))

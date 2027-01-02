@@ -35,5 +35,5 @@ if (process.argv[1].endsWith('lessons.mjs')) {
   }
   for (const l of M.filter(mine)) { done++; const r = await walk(p, l, '#/middle/'); if (r.bad.length) { fails++; console.log(l.id, r.bad.slice(0, 3)); } }
   console.log(JSON.stringify(tot), 'saved', Object.keys(p.store().zero).length, 'of', done, p.errs.slice(0, 3));
-  console.log(fails || p.errs.length ? 'BAD' : 'PASS'); process.exit(0);
+  console.log(fails || p.errs.length ? 'BAD' : 'PASS'); process.exit(fails || p.errs.length ? 1 : 0);
 }

@@ -35,3 +35,4 @@ with sync_playwright() as pw:
         except Exception:ok(False,id+' last page')
         ok(not p.errs,id+' no errors',p.errs[:3]);p.close()
 print('BAD '+str(len(bad)) if bad else 'PASS')
+raise SystemExit(bool(bad))

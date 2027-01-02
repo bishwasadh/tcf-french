@@ -20,3 +20,4 @@ with sync_playwright() as pw:
         ok(name + ': fits the width', p.evaluate('document.documentElement.scrollWidth<=innerWidth')); box = p.locator('#show').bounding_box(); ok(name + ': the button is on the screen', box['y'] + box['height'] <= size[1])
         p.click('#show'); p.wait_for_timeout(500); ok(name + ': then the French', w['fr'] in p.inner_text('.flash')); ok(name + ': no errors', not errs)
 print('FAIL: ' + ', '.join(bad) if bad else 'PASS')
+raise SystemExit(bool(bad))

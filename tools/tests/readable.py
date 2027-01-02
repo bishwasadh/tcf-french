@@ -46,3 +46,4 @@ with sync_playwright() as pw:
 for (kind, who, when), L in sorted(found.items()):
     print('BAD ', kind, when, who, f'{len(L)}x', *(L if full else L[:1]))
 print(n, 'pages', errs[:3] or ''); print(f'FAIL {len(found)}' if found or errs else 'PASS')
+raise SystemExit(bool(found or errs))

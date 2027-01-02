@@ -16,4 +16,4 @@ if (process.argv[2] === 'list') {
   for (const d of ['data', 'data/v2']) for (const f of fs.readdirSync(`${ROOT}/${d}`)) if (/\.json$/.test(f) && !/phon|voices|glossary|dict|files|heard/.test(f)) walk(JSON.parse(fs.readFileSync(`${ROOT}/${d}/${f}`, 'utf8')));
   for (const s of [...seen].sort()) console.log(s, '=>', en(s) || '-', ne(s));
 }
-console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(0);
+console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(bad ? 1 : 0);

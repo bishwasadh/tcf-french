@@ -88,4 +88,4 @@ ok(await q.until(`#view a[href="#/write/${L[0].id}"]`, 4000).catch(() => null), 
   await z.go('#/writing/t2/t2-19'); await shows('t2-19', 'writing page'); const f = z.$('#txt'); f.value = 'Bonjour à tous. Je viens du Népal et je veux parler de ma fête préférée.'; f.dispatchEvent(new z.W.Event('input')); z.click('#save'); await shows('t2-19', 'after saving');
   await z.go('#/timed/w/t3'); const T = z.text(), id3 = X.topics.concat(JSON.parse(fs.readFileSync(ROOT + '/data/writing.json')).tasks[2].prompts).find(x => T.includes(x.fr)).id; z.click('#go'); const g = z.$('#txt'); g.value = 'Il y a deux opinions sur cette question. Moi, je suis pour.'; g.dispatchEvent(new z.W.Event('input')); z.click('#fin'); await shows(id3, 'after a text with the clock');
   ok(!z.errs.length, 'no errors ' + (z.errs[0] || '')); z.close(); }
-console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(0);
+console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(bad ? 1 : 0);

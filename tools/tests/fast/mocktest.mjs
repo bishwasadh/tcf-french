@@ -56,4 +56,4 @@ p = await boot({ st: st({ mocks: { A0: { mockId: 'mock-1', date: day(-30) } } })
 // Lengths: the long test really is longer, level by level.
 const n = s => s.split(/\s+/).length, mean = (T, l, f) => { const I = T.filter(x => x.lvl === l); return Math.round(I.reduce((a, x) => a + n(f(x)), 0) / I.length); }, old = J(4);
 for (const [part, f] of [['reading', x => x.text], ['listening', x => x.lines.map(l => l[1]).join(' ')]]) for (const l of ['B1', 'B2', 'C1', 'C2']) { const a = mean(old[part], l, f), z = mean(M[part], l, f); ok(z >= a * 2, `${part} ${l}: ${z} words, ${a} in test 4`); }
-console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(0);
+console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(bad ? 1 : 0);

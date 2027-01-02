@@ -37,4 +37,4 @@ await t.go('#/zero'); ok(t.$('.line-map a[href="#/ask/a01"]'), 'a stop on the ro
 await t.go('#/exam'); ok(t.$('a[href*="exemples-epreuves-tcf"][target=_blank]'), 'official samples on the exam page'); t.close();
 const u = await boot({ st: { v: 1, path: 'some' }, local }); await u.go('#/listening');
 ok(u.$('a[href*="exemples-epreuves-tcf"]'), 'and under the listening practice'); ok(!u.errs.length, 'no errors'); u.close();
-console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(0);
+console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(bad ? 1 : 0);

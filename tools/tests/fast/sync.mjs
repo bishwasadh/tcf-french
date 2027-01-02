@@ -90,4 +90,4 @@ if (process.argv[2]) { // 10. The same with a real older version of the app on o
   const s = o.store(); o.close(); o = await device(c, s); await meet(o, a, o); ok(mine(o.store()) === 'gare pain' && mine(a.store()) === 'gare pain' && mine(inside(c)) === 'gare pain' && ids(o.store()) === ids(a.store()), 'after its update both have the same words and lessons', mine(o.store()) + ' / ' + mine(a.store())); ok(o.store().settings.newPerDay === 5 && o.store().settings.pace === .7, 'and the same settings', JSON.stringify(o.store().settings));
   const w = c.writes; await meet(a, o); ok(c.writes === w && !a.errs.length && !o.errs.length, 'then it is quiet, and no errors', c.writes - w + ' ' + [a, o].map(x => x.errs[0]).join(' ')); [a, o].forEach(x => x.close());
 }
-console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(0);
+console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(bad ? 1 : 0);

@@ -42,4 +42,4 @@ ok(!examRules('', W.tasks[0]).length, 'nothing written: no box');
   const M = J('mock-2'), t = [mine, 'Trop court.', ''], q = await boot({ st: st({ mocks: { A1: { mockId: 'mock-2', date: '2026-12-25', wDone: true, wTexts: t } } }), local }); await q.go('#/mockscore/A1/writing'); await q.until('.exrules');
   const B = q.$$('.exrules'); ok(B.length === 2 && !/words, inside/.test(B[0].textContent) && /120 at least/.test(B[1].textContent), 'mock test: one box for each written text'); ok(!q.errs.length, 'no errors ' + (q.errs[0] || '')); q.close();
 }
-ok(!p.errs.length, 'no errors ' + (p.errs[0] || '')); console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(0);
+ok(!p.errs.length, 'no errors ' + (p.errs[0] || '')); console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(bad ? 1 : 0);

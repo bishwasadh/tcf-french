@@ -11,4 +11,4 @@ set('#npd', '12'); set('#theme', 'light'); await p.wait(10); ok(/12 new words/.t
 pane('learn').open = true; pane('learn').dispatchEvent(new p.W.Event('toggle')); set('#enh', 'lots'); await p.wait(10); ok(pane('learn').open && !pane('look').open && p.$('#enh').value === 'lots', 'an open line stays open after a choice');
 pane('learn').open = false; pane('learn').dispatchEvent(new p.W.Event('toggle')); await p.go('#/today'); await p.go('#/settings'); ok(!pane('learn').open, 'and a closed one stays closed');
 ok(!p.errs.length, 'no errors', p.errs[0]); p.close();
-console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(0);
+console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(bad ? 1 : 0);

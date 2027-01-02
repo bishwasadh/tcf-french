@@ -39,4 +39,4 @@ const local = { 'tcf-french-hello': '1' }, keep = s => JSON.stringify("zero roun
   for (const [, n, v] of css.matchAll(/(--[\w-]+)\s*:\s*([^;}]+)/g)) if (kind(v.trim())) (K[n] ||= new Set()).add(kind(v.trim())); for (const [, n, d] of css.matchAll(/var\((--[\w-]+)\s*,\s*([^()]+)\)/g)) if (kind(d.trim())) (K[n] ||= new Set()).add(kind(d.trim()));
   const two = Object.entries(K).filter(([, s]) => s.size > 1); ok(Object.keys(K).length > 15 && !two.length, `the ${Object.keys(K).length} settings of the styles each have one kind of value`, two.map(([n, s]) => n + ' ' + [...s]).join(', '));
   ok(names.length > 3 && !own.length, `the ${names.length} classes of the page have no layout of their own (.sub is only display:block, like the page)`, own); }
-console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(0);
+console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(bad ? 1 : 0);

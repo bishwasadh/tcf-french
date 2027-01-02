@@ -48,4 +48,4 @@ for (const h of books) { await p.go(h); shown += $$('.book [data-word]').length;
 await p.go('#/wordlist/housing'); const tile = $('.book [data-word]'); tile.click(); ok(tile.classList.contains('open') && tile.querySelector('.m').textContent.length > 3, 'a tap shows the meaning'); $$('.book [data-word]')[3].click(); ok($$('.book .open').length === 1, 'one at a time');
 ok(pieces > 5, pieces + ' questions show the pieces of the word'); ok(!p.errs.length, 'no errors ' + (p.errs[0] || '')); p.close();
 const q = await boot({ st: null, local }); await q.go('#/sets'); ok(/0 of 100/.test(q.text()) && q.$('.startbtn'), 'open on the first day too'); q.close();
-console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(0);
+console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(bad ? 1 : 0);

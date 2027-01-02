@@ -43,4 +43,4 @@ const passed = p => parseInt((p.text('.fin').match(/(\d+)\s*skipped/) || [])[1] 
 { // 3. Nothing passed
   const p = await boot({ st: { v: 1 } }); await walk(p, '#/zero/' + 'z20', false); ok(p.$('.fin') && !passed(p), 'nothing passed: the last page does not speak of it'); p.close();
 }
-console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(0);
+console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(bad ? 1 : 0);

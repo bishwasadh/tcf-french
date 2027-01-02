@@ -34,4 +34,4 @@ for (const [m, n] of [[0, 12], [30, 3], [60, 6], [90, 9], [120, 12], [180, 18]])
   const a = await next([]); ok(a[0] === 'g04' && a[1] === A.find(x => x.id === 'g04').title_en, 'after the course: plural, not "a masculine noun" again', a.join()); const all = A.map(x => x.id), known = 'g01 g02 g03 g13 g05 g06 g07 g08 g09 g12 g14 g15 g17 g18 g19 g38 g40'.split(' '); ok((await next(all.filter(x => !known.includes(x))))[0] === 'g01', 'what the course taught comes last'); 
   const p = await boot({ st: at(3, day(-1)), local, hash: '#/grammar' }); ok(p.$('.now .go').getAttribute('href') === '#/lesson/g01' && p.$$('.list a[href^="#/lesson/"]').length === A.length, 'without the course it starts at the beginning, and every lesson is in the list'); p.close();
 }
-console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(0);
+console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(bad ? 1 : 0);

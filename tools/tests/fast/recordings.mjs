@@ -45,4 +45,4 @@ ok(q.$('.startbtn')?.getAttribute('href') === '#/recordings/lh01' && q.$$('a[hre
 await q.go('#/practice'); ok(q.$('#view a[href="#/recordings"]'), 'the Library leads there');
 await q.go('#/search'); q.$('#sq').value = 'tomatoes on the roof'; q.$('#sq').dispatchEvent(new q.W.Event('input', { bubbles: true }));
 ok(await q.until('#view a[href="#/recordings/lh08"]', 4000).catch(() => null), 'the search finds one'); ok(!q.errs.length, 'no errors ' + (q.errs[0] || '')); q.close();
-console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(0);
+console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(bad ? 1 : 0);

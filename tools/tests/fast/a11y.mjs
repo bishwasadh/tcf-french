@@ -24,4 +24,4 @@ ok(!found.size, `${names.length + more.length} pages can be used by everybody`);
   ok(blocks.length >= 2, 'light and dark colours found', blocks.length);
   for (const [n, c] of blocks) for (const t of ['text', 'muted', 'brand', 'good', 'bad', 'link', 'say']) for (const g of ['bg', 'card', 'chip']) if (c[t] && c[g]) { const v = con(c[t], c[g]); if (v < 4.5) ok(false, `${n}: ${t} ${c[t]} on ${g} ${c[g]} is only ${v.toFixed(2)} to 1`); }
 }
-console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(0);
+console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(bad ? 1 : 0);

@@ -31,4 +31,4 @@ await p.go('#/long'); ok(/28 of 28 read/.test(text()) && $$('.zrow').length === 
 const q = await boot({ st: { v: 1, path: 'some', settings }, local });
 await q.go('#/practice'); ok(q.$('a[href="#/long"]'), 'in the Library'); await q.go('#/long'); ok(q.$('.startbtn').getAttribute('href') === '#/long/lr01', 'starts with the first'); await q.go('#/long/nothing'); ok(q.$$('.zrow').length === 28, 'unknown text shows the list');
 ok(!q.errs.length, 'no errors ' + (q.errs[0] || '')); q.close();
-console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(0);
+console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(bad ? 1 : 0);

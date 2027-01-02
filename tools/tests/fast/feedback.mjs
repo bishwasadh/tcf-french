@@ -8,4 +8,4 @@ async function check(text, f) { say = f; await p.go('#/today'); await p.go('#/wr
 let [h, n] = await check('Je mange une pommes rouge avec mes ami.', t => [...(t.includes('une pommes') ? [['pommes', 'pomme', t]] : [['mes ami', 'mes amis', t]].filter(() => !t.includes('mes amis')))]);
 ok(h === '2 things to fix' && n === 2, `one mistake at once, one in the second look: "${h}", ${n} in the list`);
 [h, n] = await check('Je mange une pomme rouge ce soir.', () => []); ok(h === 'The checker found no mistakes' && !n, 'a right text: ' + h);
-ok(!p.errs.length, 'no errors ' + (p.errs[0] || '')); console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(0);
+ok(!p.errs.length, 'no errors ' + (p.errs[0] || '')); console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(bad ? 1 : 0);

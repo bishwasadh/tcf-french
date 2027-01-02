@@ -528,3 +528,5 @@ canvas.solo{position:static} .pface canvas.solo{border-radius:inherit} .asks can
 /* The sign-in form: a name over each box, and the answer beside the button */
 .field{display:block;margin:0 0 12px;font-size:.9rem;color:var(--muted)} .field input{margin-top:6px;font-size:1rem;color:var(--text)} #sign .ghost{min-height:44px;padding:0;margin:-6px 0 0} #signsay{color:var(--text);font-weight:500;margin:4px 0 12px}
 .here{margin:0 0 16px;padding:12px 16px;border-radius:12px;background:var(--chip);overflow-wrap:anywhere} .here ul{margin:0;padding-left:18px}
+/* A Home Screen app on an iPhone can start one clock-height too short, with an empty strip under the tabs. A root as tall as the large screen makes iOS use all of it. On every other device 100vh is the screen itself, so nothing changes. */
+@media (display-mode:standalone){html{min-height:100vh}}

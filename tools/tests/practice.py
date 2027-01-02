@@ -3,7 +3,8 @@ from common import *
 Z=json.load(open(ROOT+'/data/v2/zero.json'))['lessons'];F=json.load(open(ROOT+'/data/v2/first-texts.json'))['texts']
 KEY='tcf-french-state-v1';get=lambda p:json.loads(p.evaluate("localStorage['%s']"%KEY))
 def go(p,r):p.goto(U+'#/today');p.wait_for_selector('.home,.now,.lead');p.goto(U+'#/'+r);p.wait_for_timeout(150)
-def check(name,ok,info=''):print(('ok  ' if ok else 'BAD ')+name,info if not ok else '')
+bad=[]
+def check(name,ok,info=''):print(('ok  ' if ok else 'BAD ')+name,info if not ok else '');ok or bad.append(name)
 def width(p,name):
     o=p.evaluate("document.documentElement.scrollWidth-innerWidth");check(name+' fits the screen',o<=0,o)
 with sync_playwright() as pw:
@@ -103,3 +104,4 @@ with sync_playwright() as pw:
     # After an answer the bar at the bottom must not hide the right one.
     p=page(b,state(46));p.goto(U+'#/reading');p.wait_for_selector('[data-ch]');p.locator('[data-ch="0"]').click();p.click('#check');p.wait_for_timeout(600)
     check('right answer is above the bar',p.evaluate("()=>document.querySelector('.choice.right').getBoundingClientRect().bottom<document.querySelector('.fbar').getBoundingClientRect().top"))
+print('BAD '+str(len(bad)) if bad else 'PASS'); raise SystemExit(bool(bad))

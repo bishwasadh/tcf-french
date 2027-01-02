@@ -37,3 +37,4 @@ try:
             time.sleep(.5)
 finally: d.quit()
 print('PASS' if n and not out else 'LOOK AT THESE',n,'pages'); [print(' ',h,'::',k) for k,h in out.items()]
+raise SystemExit(bool(out) or not n)

@@ -45,4 +45,4 @@ for (const skill of ['listening', 'reading']) {
   ok(seen.size === 12 && !Object.keys(p.store()?.done || {}).length, `${skill}: twelve passed, twelve different questions, none counted`, String(seen.size)); p.close();
 }
 const p = await boot({ st: { v: 1 } }); await p.go('#/mock'); ok(!p.$('#skq'), 'the mock test has no such button'); p.close();
-console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(0);
+console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(bad ? 1 : 0);

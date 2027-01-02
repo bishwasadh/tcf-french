@@ -23,4 +23,4 @@ for (const [f, t] of js) for (const m of t.matchAll(/class="([^"]*)"|className =
 ok(Object.keys(lifts).length > 10 && lifts.fx, `${Object.keys(lifts).length} classes lift things out of the page`);
 for (const c in lifts) { const who = [...(uses[c] || [])], may = OWNER[c]; ok(may === '*' || who.every(f => may?.includes(f)), `.${c} is used by ${who.join(', ') || 'nobody'}${may === '*' || who.every(f => may?.includes(f)) ? '' : `, but it belongs to ${may || 'nobody yet'} (${lifts[c]})`}`); }
 ok([...(uses.says || [])].join() === 'host', '.says, the speech bubble, is only made by host.js'); ok(uses.piece && uses.fixpiece, 'the pieces of "Build sentences" have a name of their own');
-console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(0);
+console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(bad ? 1 : 0);

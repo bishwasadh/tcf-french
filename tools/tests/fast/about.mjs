@@ -90,4 +90,4 @@ ok(await q.until('#view a[href="#/about/ab05"]', 4000).catch(() => null), 'the s
 await q.go('#/today'); ok(q.$$('#view a[href^="#/about/ab"]').length > 0, 'it is in the plan of the day after the beginner course');
 ok(!q.errs.length, 'no errors ' + (q.errs[0] || '')); q.close();
 const r = await boot({ st: st(18), local }); await r.go('#/zero'); ok(r.$('#view a[href="#/about/ab01"]'), 'and on the whole path'); r.close();
-console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(0);
+console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(bad ? 1 : 0);

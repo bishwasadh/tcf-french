@@ -26,4 +26,4 @@ function inventory(get) {
 }
 const a = inventory(git), b = inventory(now); let bad = 0;
 for (const k in a) { const gone = [...a[k]].filter(x => !b[k]?.has(x)), more = [...(b[k] || [])].filter(x => !a[k].has(x)); if (gone.length) bad++; console.log(`${gone.length ? 'BAD' : 'ok '} ${k}: ${a[k].size} before, ${b[k]?.size || 0} now${more.length ? `, ${more.length} new` : ''}${gone.length ? `, GONE ${gone.length}: ${gone.slice(0, 5).join(' · ')}` : ''}`); }
-console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(0);
+console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(bad ? 1 : 0);

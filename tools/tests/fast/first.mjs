@@ -29,4 +29,4 @@ ok(/TSÜ/.test(a.tu) && !a.il && !a.nous, 'tu shows the Québec sound, il and no
 p = await boot({ st: state(20) }); await p.go('#/exam'); ok(/369/.test(p.text()) && /453/.test(p.text()) && /20 days/.test(p.text()), 'exam page has the scores and the rules');
 await p.go('#/credits'); await p.wait(20); ok(p.text().length > 200, 'licences are there'); await p.go('#/search'); p.$('input').value = 'price'; p.$('input').dispatchEvent(new p.W.Event('input', { bubbles: true })); await p.wait(200); ok(/exam in plain words/.test(p.text()), 'search finds the exam page'); ok(!p.errs.length, 'no errors ' + p.errs[0]); p.close();
 ok(lessons().slice(0, 4).every(l => l.phrases?.length === 2), 'two words in each of the first four lessons');
-console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(0);
+console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(bad ? 1 : 0);

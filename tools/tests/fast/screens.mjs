@@ -24,4 +24,4 @@ for (const s in S) {
   }
   p.close();
 }
-console.log(names.length + more.length, 'addresses, 6 states:', bad ? 'BAD ' + bad : 'PASS'); process.exit(0);
+console.log(names.length + more.length, 'addresses, 6 states:', bad ? 'BAD ' + bad : 'PASS'); process.exit(bad ? 1 : 0);

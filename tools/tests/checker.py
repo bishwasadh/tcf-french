@@ -23,3 +23,4 @@ with sync_playwright() as pw:
     ok('the times go up and stay inside', all(x['t'] <= y['t'] + .01 for x, y in zip(W, W[1:])) and W[0]['t'] >= 0 and W[-1]['end'] <= r['secs'] + .3); ok('every word says how sure', all(0 <= w['p'] <= 1 for w in W) and sum(w['p'] < .85 for w in W) / len(W) < .12, f"{sum(w['p'] < .85 for w in W)} unsure"); ok('the bar moves', len(r['parts']) > 5 and r['parts'] == sorted(r['parts']) and r['parts'][-1] == 1)
     ok('no errors', not errs, str(errs[:2])); b.close()
 print('FAIL: ' + ', '.join(bad) if bad else 'PASS')
+raise SystemExit(bool(bad))
