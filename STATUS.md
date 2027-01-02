@@ -2,12 +2,19 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.180.0 (2027-01-02): a better speech checker
+## v5.181.0 (2027-01-02): a better speech checker
 From the search for the latest ways. The program that listens to your recordings is a new one from December 2026 (TinyASR), and it still works on the device alone.
 - **About a quarter fewer words heard wrong**, measured on 240 real recordings from many people, some with an African accent. 41 of 100 wrong words are marked as unclear, as before, but only 5 or 6 of 100 right ones (it was 12).
 - **Smaller:** 35 MB and not 59. Whoever has the old one reads that a better one is ready; the old one goes when the new one has arrived. The app itself loads 77 KB less.
 - We changed the program a little so that it says how sure it is of each word. How it was built, measured and licensed: `tools/tinyasr/README.md`. Files: `data/hear2/`, `js/hear-worker.js`, `js/hear.js`.
 - Tests: `checker.py` (new: the change from old to new, a broken download, 91 seconds of speech), `feedback.py` with a recording. Not measured with learners from Nepal, and not tried on a real iPhone.
+
+## v5.180.0 (2027-01-02): the app opens where it was closed
+- **An iPhone closes a Home Screen app that waits in the background** when it needs room, for example during a phone call, and then opens it at its first page. Now the app opens again on the same page and at the same height, within 45 minutes (`samePage` in `js/app.js`). After that, or with an address that was asked for, it starts as before. A browser tab is left alone.
+- **Guided writing:** what you change in the whole text at the end is kept when the app is closed before "Save my text". It was lost.
+- Measured, nothing to repair: 64 pages with the axe checker; memory, timers and listeners after 120 pages; static routing in the service worker (Safari 27, Chrome) does not make the start faster here, so it stays out.
+- Random taps everywhere, four screen sizes, a new and a full account: no error, no empty page, nothing that slides sideways.
+- Test: `reopen.py`. Not tried on a real iPhone.
 
 ## v5.179.0 (2027-01-02): the Game, checked screen by screen
 The three cases read again and every screen looked at on four sizes of phone. No new content.
@@ -755,6 +762,7 @@ Found on the way, in the same spirit:
 - Of the man's new clips most were left out on purpose: he spoke too fast for a beginner (over 17.5 letters a second). They can be recorded again with `tools/voices/calm.py`, like his other sentences.
 - Checked by two recognisers and by speed, not by a person. About 30 texts have no good clip yet; the device voice says them.
 - Second read of the grammar lessons: six small repairs in the questions and explanations, and the sound line of "Calgary".
+
 ## v5.54.0 (2026-12-25): pictures for about 540 more words
 - **Pictures.** The everyday lessons, the word cards, the words of the exam and the sets of new words had many words with no picture, also simple ones (*un chien*, *une bouteille*, *fermé*). 120 new drawings in `js/art-cards.js`, made like the others (shapes in code, no files). `CARD_WORDS` there says which word shows which picture. About 1,000 of the 1,540 word cards have one now. Words that nobody can draw (*alors*, *même*) keep the big letters: a wrong picture teaches a wrong meaning.
 - A card finds its picture however the word is written ("l'épicerie (f.)", "parler — je parle", "le voisin / la voisine", "avoir mal à…"): `bare` in `js/art.js`. `TWO` names words with a second meaning that must not show the picture (*la carte* = menu, *l'entrée* = entrance).

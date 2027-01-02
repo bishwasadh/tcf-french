@@ -4,7 +4,7 @@ import { hoursCard, startClock, wireHours, fourRings } from './hours.js';
 import { state, save, today, addDays, daysBetween, dayRec, bump, onSave, exportBackup, importBackup, put, keepText, onFull, storageFull,
   sync, initSync, onSync, signIn, signOutUser, resetPassword, syncNow, takeNew, setCalm, dropWord } from './store.js';
 import { C, loadContent, TAGS } from './content.js';
-import { speak, stop, playLines, hasVoice, voiceStatus, VOICE_HELP, setMainAccent, setPace, setTeacher, hasTeachers, hasExamVoices, warm, hushAside, unlock, isSounding, isIOS } from './speech.js';
+import { speak, stop, playLines, hasVoice, voiceStatus, VOICE_HELP, setMainAccent, setPace, setTeacher, hasTeachers, hasExamVoices, warm, hushAside, unlock, isSounding, isIOS, isStandalone } from './speech.js';
 import { nclc, nclcLabel, TARGET, MAX, estimateFromLevels } from './scoring.js';
 import { fsrs, generatorParameters, createEmptyCard, Rating } from '../vendor/ts-fsrs.js';
 import { $, esc, onLeave, runCleanup, toast, copy, render, fmtTime, niceDay, wc, fr, block, accentBar, SKIP, onSkip, onBack, setShown } from './ui.js';
@@ -70,7 +70,7 @@ import { airHtml, airLine, airOn } from './onair.js';
 import { paperHtml } from './papers.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, TIPS, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.180.0';
+const VERSION = '5.181.0';
 const view = $('#view');
 // A word you have known for a week or more comes every second time the other way round: you see the meaning and say the French before you hear it. Finding a
 // word yourself keeps it longer than recognising it, and the speaking exam needs it (Kang, Gollan and Pashler, 2013).
@@ -954,6 +954,15 @@ function sayFull() {
   let n = $('#full'); if (!n) { n = document.createElement('div'); n.id = 'full'; n.className = 'note'; n.setAttribute('role', 'alert'); view.before(n); n.innerHTML = '<b>Not saved on this device</b><p>Your newest work could not be stored. The storage for this app may be full. Nothing was deleted: keep the app open and download a backup, then free some space on the device.</p><button class="wide" id="fullbk">Download a backup</button>'; n.querySelector('button').onclick = exportBackup; }
   n.hidden = !storageFull();
 }
+// When an iPhone needs room it closes an app from the Home Screen that waits in the background, and opens it again at its first page. So the page is noted when the app goes
+// to the back, and within the same 45 minutes the app opens there again, like other apps do. Only once: a page that breaks the app is not opened a second time.
+const PAGE = 'tcf-french-page', AGAIN = 45 * 60000;
+function keepPage() { document.addEventListener('visibilitychange', () => { if (document.hidden) put(PAGE, JSON.stringify({ h: location.hash, y: Math.round(window.scrollY || 0), at: Date.now() })); }); }
+function samePage() {
+  let p = null; try { p = JSON.parse(localStorage.getItem(PAGE)); localStorage.removeItem(PAGE); } catch { } const age = Date.now() - p?.at;
+  if (!p || !(age >= 0 && age < AGAIN) || !/^#\/./.test(p.h) || p.h === '#/today' || !/^(#\/(today)?)?$/.test(location.hash) || performance.getEntriesByType?.('navigation')[0]?.type === 'reload') return;
+  history.replaceState(null, '', '#/today'); history.pushState(null, '', p.h); if (p.y > 80) setTimeout(() => { if (location.hash === p.h && (window.scrollY || 0) < 9) window.scrollTo(0, p.y); }, 350);
+}
 let toldLate = 0;
 // On an iPhone the app is seldom really closed: it sleeps and wakes up where it was, perhaps the next morning. So when it wakes up (and once a minute) it looks:
 // is it another day? Then the plan, the days in a row and the words of today are drawn again, on a main page only. Was the last look for a new version long ago? Then it asks.
@@ -985,6 +994,7 @@ async function boot() {
   setCalm(quiet, () => { if (/^#\/(today|progress|settings)?$/.test(location.hash || '#/')) route(); }, () => { setTeacher(state.settings.teacher || 'w'); setMainAccent(state.settings.accent || 'qc'); applyTheme(); });      // the voice and the look chosen on the other device
   onFull(sayFull); onSave(updateStreak); startClock(); initCopies(); onSave(() => { setPace(state.settings.pace); showPace(); });      // also when the speed comes from another device
   if (window.speechSynthesis) speechSynthesis.addEventListener?.('voiceschanged', () => { if (location.hash.startsWith('#/settings')) screenSettings(); });
+  if (isStandalone) { samePage(); keepPage(); }
   route();
   initSync();
   fetch('data/credits.html').then(r => r.text()).then(t => { C.credits = t; if (location.hash === '#/credits') screenCredits(); }).catch(() => { });      // nobody waits for the licences

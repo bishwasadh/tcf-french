@@ -14,6 +14,7 @@ Browser tests (Playwright + Chrome). From the repo root:
 7. `python3 iphone_sound.py` ("Keep saying" under the iPhone's rule for sound, imitated in Chrome; good result: PASS)
 7. `python3 steady.py` (sound on weak internet, after a phone call and with full storage; the app waking up the next day; starts its own servers, about a minute; good result: PASS)
 8. `python3 recording.py` (recordings are kept when the page is left or a call comes, one microphone, the screen stays on; its own server, half a minute; good result: PASS)
+8. `python3 reopen.py` (the phone closed the app: it opens on the same page, and a guided text is still there; its own server, 20 seconds; good result: PASS)
 7. `python3 speed.py` (the sound speed slider on every screen, about a minute; good result: PASS)
 8. `python3 stuck_real.py` (broken versions in a real browser and the way out, about a minute, needs no server; good result: PASS)
 8. `python3 update_real.py` (an update from this version to a next one in a real browser, needs no server; good result: PASS)

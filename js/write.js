@@ -116,21 +116,22 @@ export function screenWrite(id) {
   };
   // 6. The whole text: count, check, compare, save.
   const whole = () => {
-    const text = mine.map(x => (x || '').trim()).filter(Boolean).join('\n'); newDraft();
+    const base = mine.map(x => (x || '').trim()).filter(Boolean).join('\n'), ALL = KEY + '-all'; let was = null; try { was = JSON.parse(localStorage.getItem(ALL)); } catch { }
+    const text = was?.base === base && was.text?.trim() ? was.text : base; newDraft();      // what was changed here is kept, too: a phone may close the app while it waits
     render('Your text', `${top(all - 1)}<section class="lead"><h2>Read it once more</h2><p>Is everything there? ${g.need.map(x => esc(x)).join(', ')}.</p></section>
       ${accentBar('txt', true)}<textarea id="txt" class="tall" lang="fr" autocorrect="off" spellcheck="false" autocapitalize="sentences" aria-label="Your whole text">${esc(text)}</textarea>${wordBar(task.min, task.max)}<div class="counter" id="cnt"></div><div class="note" id="tv" hidden></div>
       <div id="chk" style="margin-top:12px"></div>
       <details class="tip"><summary>The whole example, ${g.n} words</summary>${P.map(p => `<p class="small muted" style="margin:10px 0 0">${esc(p.l)}</p><p class="tapfr" lang="fr" style="white-space:pre-wrap;margin:0">${esc(p.fr)}</p>`).join('')}</details>
       <div class="navrow"><button id="bk">Back</button><button class="primary grow" id="save">Save my text</button></div>`, opt);
     const ta = $('#txt'), upd = () => { const n = wc(ta.value), r = tuVous(ta.value); fillBar(n); $('#cnt').textContent = `${n} words, ${n < task.min ? `${task.min - n} more needed` : n > task.max ? `${n - task.max} too many` : 'good length'}`; $('#cnt').className = 'counter ' + (n < task.min ? 'low' : n > task.max ? 'high' : 'okc'); $('#tv').hidden = !r.mixed || g.task === 't3'; $('#tv').textContent = 'You use both tu and vous. Choose one for the whole text.'; };
-    let changed = false; ta.oninput = () => { changed = true; upd(); }; upd();
-    writingPanel($('#chk'), { text: () => ta.value, put: x => { ta.value = x; changed = true; upd(); }, task });
-    $('#bk').onclick = () => { if (changed && !confirm('Go back to the parts? What you changed here is lost.')) return; part(P.length - 1); };
+    let changed = text !== base; const keepAll = () => { changed = true; try { put(ALL, JSON.stringify({ base, text: ta.value })); } catch { } }; ta.oninput = () => { keepAll(); upd(); }; upd();
+    writingPanel($('#chk'), { text: () => ta.value, put: x => { ta.value = x; keepAll(); upd(); }, task });
+    $('#bk').onclick = () => { if (changed && !confirm('Go back to the parts? What you changed here is lost.')) return; localStorage.removeItem(ALL); part(P.length - 1); };
     $('#save').onclick = () => {
       const n = wc(ta.value); if (n < 10) { toast('Write a bit more first.'); return; }
       keepText({ task: g.task, prompt: g.id, text: ta.value, words: n, ...draftMark() });
       const { right, skipped, asked } = T.sum(); state.zero[g.id] = { date: today(), ...(asked ? keepBest(state.zero[g.id], right, asked, skipped) : { right: state.zero[g.id]?.right || 0, of: state.zero[g.id]?.of || 0 }), words: n, n: (state.zero[g.id]?.n || 0) + 1 };
-      bump('writing'); dayRec(); if (save()) localStorage.removeItem(KEY); mine = []; end(ta.value, n);
+      bump('writing'); dayRec(); if (save()) { localStorage.removeItem(KEY); localStorage.removeItem(ALL); } mine = []; end(ta.value, n);
     };
   };
   const end = (text, n) => {
