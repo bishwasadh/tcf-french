@@ -4,7 +4,7 @@ import { boot, state, ROOT, bundle } from './kit.mjs';
 import { createRequire } from 'node:module'; import fs from 'node:fs'; import path from 'node:path';
 const { JSDOM, VirtualConsole } = createRequire(path.join(process.env.KIT || path.resolve(ROOT, '../testkit'), 'x.js'))('jsdom');
 let bad = 0; const ok = (x, what, more = '') => { if (!x) bad++; console.log(x ? 'ok ' : 'BAD', what, x ? '' : more); }; const wait = t => new Promise(r => setTimeout(r, t));
-const html = fs.readFileSync(ROOT + '/index.html', 'utf8'), scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]), rescue = scripts.find(s => /data-newest/.test(s)); ok(rescue && scripts.length === 2, 'the help stands in index.html, outside the program');
+const html = fs.readFileSync(ROOT + '/index.html', 'utf8'), scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]), rescue = scripts.find(s => /data-newest/.test(s)); ok(rescue && scripts.length === 3, 'the help stands in index.html, outside the program');
 ok(html.indexOf(rescue) < html.indexOf('type="module"'), 'and before the program');
 
 // ---------- 1. Nothing starts ----------
@@ -48,4 +48,4 @@ for (const how of ['throw', 'reject', 'script']) {
   ok(/This page could not open/.test(text()) && $('[data-newest]') && $('#view a[href="#/practice"]') && !$('.boot'), 'the home screen says what is wrong, with a way out', text()); await wait(20); ok(p.errs.some(e => /home made to fail/.test(e)), 'and the fault still counts as one', p.errs.join());
   await go('#/practice'); ok(!$('#stuck') && p.$$('#view a').length > 10, 'the Library works'); await go('#/exam'); ok(/plain words/.test(text()), 'and the exam page'); await go('#/progress'); ok($('#half') && /Something on this page/.test($('#stuck').textContent), 'half a page stays, with a note', text());
   const s = p.store(); ok(s.writings?.length === 1 && s.writings[0].text === 'Bonjour' && Object.keys(s.zero).length === 46, 'saved work is untouched'); p.close(); }
-console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(0);
+console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(bad ? 1 : 0);

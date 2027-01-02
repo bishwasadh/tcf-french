@@ -34,5 +34,10 @@ with sync_playwright() as pw:
             (n if n.count() else pl if pl.count() else p.locator('#nx') if p.locator('#nx:enabled').count() else w if w.count() else ch).first.click();p.wait_for_timeout(120)
         return False
     p.goto(U+h);p.wait_for_timeout(600);ok('the whole text is reached',whole(p));p.locator('textarea.tall').press_sequentially(' Merci !');p.wait_for_timeout(150);t=p.locator('textarea.tall').input_value();p.close()
-    p=c.new_page();p.goto(U+h);p.wait_for_timeout(600);whole(p);ok('what was changed in the whole text is still there',p.locator('textarea.tall').input_value().replace('\u00a0',' ')==t and 'Merci' in t,(t,p.locator('textarea.tall').input_value()));b.close()
+    p=c.new_page();p.goto(U+h);p.wait_for_timeout(600);whole(p);ok('what was changed in the whole text is still there',p.locator('textarea.tall').input_value().replace('\u00a0',' ')==t and 'Merci' in t,(t,p.locator('textarea.tall').input_value()))
+    # the chosen look is there before the program is
+    for scheme,theme,want in (('light','dark','rgb(12, 21, 24)'),('dark','light','rgb(255, 255, 255)'),('dark','auto','rgb(12, 21, 24)')):
+        c=b.new_context(viewport={'width':390,'height':844},color_scheme=scheme,service_workers='block');q=c.new_page();q.add_init_script("localStorage.setItem('tcf-french-hello','1');localStorage.setItem('tcf-french-state-v1',JSON.stringify({v:1,settings:{theme:'%s'}}))"%theme);c.route('**/js/app.js*',lambda r:None);q.goto(U,wait_until='commit');q.wait_for_selector('.boot');q.wait_for_timeout(300)
+        g=q.evaluate("[getComputedStyle(document.body).backgroundColor,document.querySelector('meta[name=theme-color]').content]");ok(f'{theme} on a {scheme} phone: right from the start',g[0]==want and (g[1]=='#0c1518')==(want!='rgb(255, 255, 255)'),g);c.close()
+    b.close()
 print('PASS' if not bad else 'PROBLEMS: '+', '.join(bad)); sys.exit(1 if bad else 0)
