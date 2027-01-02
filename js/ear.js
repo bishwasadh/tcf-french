@@ -1,6 +1,6 @@
 // Hands-free lessons (listen, think, hear the answer) and the daily one-minute challenge.
 // With our own voices a whole lesson is one long recording (track.js), so it goes on when the phone is locked. With the phone's voice the screen has to stay on.
-import { state, save, today, dayRec, bump } from './store.js';
+import { state, save, today, dayRec, bump, isDue } from './store.js';
 import { C } from './content.js';
 import { speak, speakEn, stop, clipUrl, lineUrls, usesOwnVoice as teacherVoice, voiceName } from './speech.js';
 import { buildTrack, track } from './track.js';
@@ -72,7 +72,7 @@ const mix = () => { const L = wordLessons(), known = L.filter(l => lessonDone(l.
 // For the plan of the day: a lesson that was learned but not heard yet, then the first conversations and those of finished lessons, the sentences of finished grammar lessons, the words for level 5, sentences, long recordings and the words of the exam, one part after the other. They are taught in the recording itself.
 export const nextEars = () => { const n = nextEar(); if (n) return n; const G = groups(), f = (id, t = () => true) => G.find(g => g.id === id)?.units.find(u => !state.ear[u.id] && t(u)); return f('scene', u => state.zero[u.need]) || f('every', u => state.zero[u.id]) || f('talk', u => state.zero[u.need]) || f('gram', u => state.grammar[u.id]) || (stage() === 0 ? null : f('five') || f('say') || f('long') || f('exam')) || null; };      // the long sentences for NCLC 5 wait until the beginner course is done
 // The learner's own lists, made new each time: the latest lessons mixed, the words that wait for a review, and the words that were wrong. Hearing them changes no card: a review needs an answer.
-const waiting = () => { const now = new Date(), at = w => new Date(state.cards[w.id].due); return C.words.filter(w => state.cards[w.id] && w.en && at(w) <= now).sort((a, b) => at(a) - at(b)).slice(0, MANY); };
+const waiting = () => { const now = new Date(), at = w => new Date(state.cards[w.id].due); return C.words.filter(w => state.cards[w.id] && w.en && isDue(state.cards[w.id], now)).sort((a, b) => at(a) - at(b)).slice(0, MANY); };
 const OWN = { mix, due: () => ({ id: 'due', title: 'Words that wait for you', items: waiting() }), missed: () => ({ id: 'missed', title: 'Words you miss', items: missedOpen().slice(0, MANY).map(m => ({ ...m, ...C.words.find(w => w.fr === m.fr) })) }) };
 const after = u => { const g = groups().find(x => x.units.includes(u)); return g?.units[g.units.indexOf(u) + 1] || null; };
 // The next lesson that can be one recording: with the phone locked, one that needs the voice of the phone is passed over.

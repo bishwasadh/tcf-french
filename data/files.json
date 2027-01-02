@@ -1,5 +1,5 @@
 {
-"v": "5.196.0",
+"v": "5.197.0",
 "f": {
 "charts.css": "7ebbec70bccc",
 "data/credits.html": "149c2faf2f8c",
@@ -106,7 +106,7 @@
 "js/about.js": "a20a691b6534",
 "js/almost.js": "ac7fb6fb6351",
 "js/aloud.js": "976b502533d2",
-"js/app.js": "1a97dc27e69e",
+"js/app.js": "31110083cee3",
 "js/around.js": "6ba8edc093b7",
 "js/art-cards.js": "4909e696e18a",
 "js/art-more.js": "145253117731",
@@ -128,7 +128,7 @@
 "js/detective.js": "6cfab2d2d7c5",
 "js/ding.js": "c58355d75ebd",
 "js/drills.js": "691cbed0bcc9",
-"js/ear.js": "d19fdd84c2e2",
+"js/ear.js": "ff1f784521b9",
 "js/exam.js": "77978c52db8d",
 "js/examfr.js": "3ababed1e351",
 "js/feed.js": "53699c6c9722",
@@ -181,7 +181,7 @@
 "js/social.js": "91c4cf03641e",
 "js/sounds-like.js": "ab47064c5cd3",
 "js/speech.js": "f08a7422fbf9",
-"js/store.js": "c623dc9652a6",
+"js/store.js": "18b6134eb5a6",
 "js/stories.js": "d55978c54401",
 "js/tables.js": "e1a7b94e0a9e",
 "js/talks.js": "23e4219903f6",
