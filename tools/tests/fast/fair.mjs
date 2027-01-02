@@ -39,7 +39,7 @@ ok(!odd.length, `no two lines with a different sound count for each other ${odd.
 
 // 3. Numbers by ear: every usual way to write them
 const dr = src('drills'), U = 'zéro un deux trois quatre cinq six sept huit neuf'.split(' '), MONTHS = 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split(' '), p2 = x => String(x).padStart(2, '0'), no = [];
-const numberQ = new Function('U', 'numFr', 'pick', 'rnd', 'p2', 'norm', 'MONTHS', 'DAYS_IN', cut(dr, 'const digits = s', '// ---------- Rounds:') + '; return numberQ;')(U, String, X => X[Math.floor(Math.random() * X.length)], (a, b) => a + Math.floor(Math.random() * (b - a + 1)), p2, norm, MONTHS, [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]);
+const numberQ = new Function('feminine', 'U', 'numFr', 'pick', 'rnd', 'p2', 'norm', 'MONTHS', 'DAYS_IN', cut(dr, 'const digits = s', '// ---------- Rounds:') + '; return numberQ;')(x => x, U, String, X => X[Math.floor(Math.random() * X.length)], (a, b) => a + Math.floor(Math.random() * (b - a + 1)), p2, norm, MONTHS, [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]);
 for (let k = 0; k < 4000; k++) {
   const q = numberQ(), yes = [q.show], wrong = []; let m;
   if (q.kind === 'Time') { m = /(\d+) h (\d+)/.exec(q.show); yes.push(`${m[1]}h${m[2]}`, `${m[1]}:${m[2]}`, `${m[1]} h ${+m[2] || ''}`, `${p2(m[1])}:${m[2]}`); wrong.push(`${+m[1] + 1}:${m[2]}`, `${m[1]}:${p2((+m[2] + 10) % 60)}`); }

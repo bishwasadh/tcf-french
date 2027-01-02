@@ -28,7 +28,7 @@ export function aloud(text) {
     .replace(/(\d) ?%/g, '$1 pour cent').replace(/(\d) ?°C?/g, '$1 degrés').replace(/\b1(?:ère|re)\b/g, 'première').replace(/\b(\d{1,4})(?:er|ième|ème|e)(?!\p{L})/gu, (_, n) => nth(+n))
     .replace(/(?<![\p{L}'’.-])([B-DF-HJ-NP-TV-XZ])(?![\p{L}'’-]|\.(?!\s*$))/gu, (_, c) => NAMES[c]).replace(/\b(\d{1,2}) ?h ?(?=\d{2}\b)/g, '$1:').replace(/\b(\d{1,2}) ?h\b/g, '$1:00');
   const LESS = { 35: 'vingt-cinq', 40: 'vingt', 45: 'le quart', 50: 'dix', 55: 'cinq' }, noon = h => (+h % 24 === 0 ? 'minuit' : +h === 12 ? 'midi' : hour(h));
-  const say = (half, quarter, une, comma, clock) => t.replace(/\b(\d{1,2}):(\d{2})\b/g, (_, h, m) => (clock && LESS[+m] ? `${noon(+h === 12 ? 1 : +h + 1)} moins ${LESS[+m]}` : (clock ? noon(h) : hour(h)) + (+m === 30 && half ? ' et demie' : +m === 15 && quarter ? ' et quart' : +m ? ' ' + +m : '')))
+  const say = (half, quarter, une, comma, clock) => t.replace(/\b(\d{1,2}):(\d{2})\b/g, (_, h, m) => (clock && LESS[+m] ? `${noon(+h === 12 ? 1 : +h + 1)} moins ${LESS[+m]}` : (clock ? noon(h) : hour(h)) + (+m === 30 && half ? ' et demie' : +m === 15 && quarter ? ' et quart' : +m ? ' ' + (une && /^[02-5]1$/.test(m) ? numberWords(+m).replace(/un$/, 'une') : +m) : '')))
     .replace(/(dollars|euros) 50\b/g, comma ? '$1 et demi' : '$&').replace(/(\d+),(\d+)/g, (_, a, b) => (b === '5' && comma ? `${a} et demi` : `${a} virgule ${b}`)).replace(/\b(\d*[2-6]?1)(?= (?:heure|minute|personne|année|semaine))/g, (_, n) => (une ? numberWords(+n).replace(/un$/, 'une') : n));
   return [...new Set([say(0, 0, 1, 0), say(1, 1, 1, 1), say(0, 0, 0, 0), say(0, 0, 1, 0, 1), say(1, 1, 1, 1, 1)])];
 }

@@ -2,10 +2,14 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.206.0 (2027-01-02): light or dark from the first moment
+## v5.207.0 (2027-01-02): light or dark from the first moment
 - **Light or dark from the very first moment.** Who chose dark by hand on a light phone saw a white page at every start until the program had loaded (and the other way round). A few lines at the top of `index.html` now set the look before anything is drawn, also the colour behind the clock of the phone.
 - 469 random taps in Safari's engine on 5.205.0: no fault.
 - Test: new part in `reopen.py`.
+
+## v5.206.0 (2027-01-02): twenty-one hours
+- **"Vingt et une heures", not "vingt et un heures".** An hour and a minute are feminine. "Numbers by ear" said 21:00, 14:01 or 9:31 with "un", and the line under a sentence with "21 h" showed it, too. Repaired in the drill, in the lines and in the speech check (`feminine()` in `js/say.js`).
+- Read again for two right answers or a wrong one: all questions of the 119 grammar lessons, "Join two sentences", "Say it another way" and "Typical mistakes" (about 950 questions). No other mistake.
 
 ## v5.205.0 (2027-01-02): clear words when the microphone fails
 - **When the microphone does not start, the app says why and what to do on this device** (`micWhy()` in `js/recorder.js`, for all pages that record): blocked on an iPhone in Safari, in the Home Screen app, in another browser; no microphone; taken by another app or a call. Before, some pages said only "The microphone did not start".
