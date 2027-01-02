@@ -25,7 +25,7 @@ export const backTitle = p => topicName(p);
 export const backRow = () => `<ul class="rows"><li data-k="writing"><a class="zrow" href="#/writeback">${art('again', 'leaf')}<span class="grow">Write it back<span class="small muted sub">${backsDone() ? `${backsDone()} of ${topics().length} texts done` : 'Read a short text, then write it again from the English'}</span></span></a></li></ul>`;
 
 let texts = null;
-const load = async () => { try { texts ||= (await (await fetch('data/v2/writing-simple.json')).json()).texts; } catch { } return texts; };
+const load = async () => { try { texts ||= (await (await fetch('data/v2/writing-simple.json', { signal: AbortSignal.timeout?.(40000) })).json()).texts; } catch { } return texts; };
 
 // ---- Your sentence beside the example (the words themselves are matched in js/compare.js) ----
 const marked = W => W.map(w => (w.k === 'same' ? esc(w.t) : `<span class="wb-${w.k}">${esc(w.t)}</span>`)).join(' ');

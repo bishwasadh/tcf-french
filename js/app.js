@@ -70,7 +70,7 @@ import { airHtml, airLine, airOn } from './onair.js';
 import { paperHtml } from './papers.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, TIPS, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.186.0';
+const VERSION = '5.187.0';
 const view = $('#view');
 // A word you have known for a week or more comes every second time the other way round: you see the meaning and say the French before you hear it. Finding a
 // word yourself keeps it longer than recognising it, and the speaking exam needs it (Kang, Gollan and Pashler, 2013).
@@ -947,15 +947,26 @@ function route() {
   if (state.activeMock && name !== 'mockrun') { location.hash = '#/mockrun'; return; }
   document.body.dataset.mode = name === 'mockrun' ? 'exam' : ''; document.body.classList.toggle('finding', name === 'search' || name === 'dictionary');
   const was = view.firstChild, at = location.hash, wrong = e => { pageFault(e, name, was, at); };
-  try { const r = (routes[name] || screenToday)(...args.map(decodeURIComponent)); r?.catch?.(wrong); } catch (e) { wrong(e); }
+  try { const r = (routes[name] || screenToday)(...args.map(decodeURIComponent)); if (r?.then) { waitFor(was, at, r); r.catch(wrong); } } catch (e) { wrong(e); }
   updateStreak();
 }
+// A page that needs one more file, on weak internet: say so instead of showing the page before, and offer a new try when nothing comes.
+const AGAINBTN = '<button class="primary wide" data-retry>Try again</button>';
+function waitFor(was, at, work) {
+  const here = () => location.hash === at, empty = () => view.firstChild === was || view.textContent.trim().length < 20;
+  const a = setTimeout(() => { if (here() && view.firstChild === was) render('One moment', '<p class="muted">Loading…</p>', { back: '#/today' }); }, 700);
+  const b = setTimeout(() => { if (here() && empty()) render('One moment', `<div class="card" role="alert"><b>The internet is very slow here</b><p>This page needs one more file. Your progress is safe.</p>${AGAINBTN}</div>`, { back: '#/today' }); }, 12000);
+  const end = () => { clearTimeout(a); clearTimeout(b); }; work.then(end, end);
+}
+document.addEventListener('click', e => { if (e.target.closest?.('[data-retry]')) route(); });
 // A page that cannot open says so, with a way out and a way to a repair. The rest of the app goes on. Everything that is saved stays.
 function pageFault(e, name, was, at) {
   setTimeout(() => { throw e; });      // still a fault for the console and for the tests
   if (location.hash !== at) return;
-  const note = `<div class="card" id="stuck" role="alert"><b>${view.firstChild === was ? 'This page could not open' : 'Something on this page did not load'}</b><p>Your progress is safe. A newer version may have a repair.</p><button class="primary wide" data-newest>Get the newest version</button><p class="small muted">${esc(String(e?.message || e).slice(0, 140))}</p></div>`;
-  if (view.firstChild === was) render('TCF French', note + (name === 'today' ? '<a class="btn wide" href="#/practice">Open the Library</a>' : '<a class="btn wide" href="#/today">Back to your path</a>'), name === 'today' ? {} : { back: '#/today' }); else view.insertAdjacentHTML('afterbegin', note);
+  // The words of Chrome, Firefox and Safari for a file that did not arrive: then a newer version does not help, a new try does.
+  const net = navigator.onLine === false || /Failed to fetch|NetworkError|Load failed|network connection/i.test(e?.message || '');
+  const note = net ? `<div class="card" role="alert"><b>This page needs the internet once</b><p>One file did not arrive. Your progress is safe. After that the page also opens without internet.</p>${AGAINBTN}</div>` : `<div class="card" id="stuck" role="alert"><b>${view.firstChild === was ? 'This page could not open' : 'Something on this page did not load'}</b><p>Your progress is safe. A newer version may have a repair.</p><button class="primary wide" data-newest>Get the newest version</button><p class="small muted">${esc(String(e?.message || e).slice(0, 140))}</p></div>`;
+  if (net) render('TCF French', note, { back: '#/today' }); else if (view.firstChild === was) render('TCF French', note + (name === 'today' ? '<a class="btn wide" href="#/practice">Open the Library</a>' : '<a class="btn wide" href="#/today">Back to your path</a>'), name === 'today' ? {} : { back: '#/today' }); else view.insertAdjacentHTML('afterbegin', note);
 }
 
 // Shown on every page as long as the newest work is not stored on this device (store.js). It takes nothing away.

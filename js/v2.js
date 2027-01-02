@@ -217,7 +217,7 @@ export const wireAnswers = () => view().querySelectorAll('.oneway').forEach(D =>
   const box = D.lastElementChild, q = D.dataset.q, [t, k] = answerAt(q); let on = false;
   D.ontoggle = async () => {
     if (!D.open || box.children.length) return;
-    try { answers ||= await (await fetch('data/v2/answers.json')).json(); } catch { }
+    try { answers ||= await (await fetch('data/v2/answers.json', { signal: AbortSignal.timeout?.(40000) })).json(); } catch { }
     const L = k === undefined ? answers?.tests?.[t] : answers?.topics?.[t]?.[k]; if (!L) { box.innerHTML = '<p class="note">It could not be loaded. Close it and open it again when you are online.</p>'; D.addEventListener('toggle', () => { box.innerHTML = ''; }, { once: true }); return; }
     box.innerHTML = `<div class="mtext">${L.map(([fr, en], i) => `${k === undefined ? '' : `<p class="small muted">${PARTS[i]}</p>`}<p class="tapfr" lang="fr">${esc(fr)}</p>${fr === en ? '' : `<p class="small muted en">${esc(en)}</p>`}`).join('')}</div><div class="row hearrow">${/ w\d$/.test(t) ? '' : '<button data-all>🔊 Listen</button>'}<button data-en aria-pressed="false">Show English</button></div>`;
     const all = box.querySelector('[data-all]'), en = box.querySelector('[data-en]'), P = box.querySelectorAll('.tapfr');
@@ -326,7 +326,7 @@ export const examplesOf = id => [example(id)?.text, simple?.[id]?.fr.join('\n')]
 export const simpleHtml = id => `<div class="noen" data-simple="${id}"></div>`;
 export async function wireSimple() {
   const box = $('[data-simple]'); if (!box) return;
-  try { simple ||= (await (await fetch('data/v2/writing-simple.json')).json()).texts; } catch { }
+  try { simple ||= (await (await fetch('data/v2/writing-simple.json', { signal: AbortSignal.timeout?.(40000) })).json()).texts; } catch { }
   const x = simple?.[box.dataset.simple]; if (!x) { (box.closest('details') || box).remove(); return; }
   box.innerHTML = `<div class="mtext">${x.fr.map((p, i) => `<p class="tapfr" lang="fr">${esc(p)}</p>${x.en[i] === p ? '' : `<p class="small muted en">${esc(x.en[i])}</p>`}`).join('')}</div><button class="ghost" aria-pressed="false">Show English</button>${location.hash.startsWith('#/mock') ? '' : `<a class="fb-more wbto" href="#/writeback/${box.dataset.simple}">Write it back from the English</a>`}`;
   const b = box.querySelector('button'); b.onclick = () => { const off = box.classList.toggle('noen'); b.textContent = off ? 'Show English' : 'Hide English'; b.setAttribute('aria-pressed', !off); };

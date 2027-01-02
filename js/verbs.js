@@ -27,7 +27,7 @@ export const verbTitle = n => `${n.v.inf}, ${plain(n.t)[1]}`;
 
 // The sentences, and the sound of the forms that no other page uses, are read when they are needed.
 let lines = null;
-const load = async () => { if (lines) return lines; const d = await (await fetch('data/v2/verb-lines.json')).json(); if (C.v2.phon) for (const [w, x] of Object.entries(d.w)) C.v2.phon.w[w] ||= x; return (lines = d.lines); };
+const load = async () => { if (lines) return lines; const d = await (await fetch('data/v2/verb-lines.json', { signal: AbortSignal.timeout?.(40000) })).json(); if (C.v2.phon) for (const [w, x] of Object.entries(d.w)) C.v2.phon.w[w] ||= x; return (lines = d.lines); };
 
 const FACE = { big: ['key', 'sun'], can: ['hand', 'teal'], er: ['talk', 'leaf'], erplus: ['pen', 'pink'], go: ['train', 'blue'], take: ['bags', 'sand'], ir: ['target', 'red'], re: ['phone', 'teal'], se: ['bed', 'blue'], more: ['books', 'leaf'] };
 const word = v => ({ fr: v.inf, en: v.en }), face = v => wordThumb(word(v)) || thumb(...(FACE[v.g] || ['blocks', 'leaf']));

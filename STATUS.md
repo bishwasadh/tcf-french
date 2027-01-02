@@ -2,11 +2,17 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.187.0 (2027-01-02): clear words when a page waits for the internet
+- **A page that needs one more file on weak internet** showed the page before, or "Loading…" for ever, and when the file failed it offered "Get the newest version", which does not help. Now it says "Loading…" after 0.7 seconds, and after 12 seconds or when the file does not arrive it says so, with "Try again" (`waitFor` and `pageFault` in `js/app.js`). This matters only before these files are saved on the phone.
+- Every extra file was let fail and hang once: each page recovers at the next try.
+- Test: new part in `steady.py`.
+
 ## v5.186.0 (2027-01-02): two right answers that looked wrong
 Found while reading the code of 5.175 to 5.183. No new content.
 - **Word cards, the other way round:** 30 meanings have two right French words (une erreur and une faute, partir and laisser, un moustique and un maringouin). Whoever said the other one thought it was wrong. The answer now says "Also right: une faute" (`alsoRight()` in `js/app.js`).
 - **Speech check:** the checker writes 7h45, 12h15 and 0h30. "Huit heures moins le quart", "midi quinze" and "minuit et demi" were marked as unclear because of that, and "quatre-vingtième" too. Now they count (`aloud()` in `js/sounds-like.js`).
 - Tests: more in `fast/turned.mjs` and `fast/marking.mjs`.
+
 ## v5.185.0 (2027-01-02): more lessons go on where you stopped
 - **Six more kinds of lessons remember the step where you stopped**, also when the phone closed the app: the first questions of the exam, listening step by step, reading step by step (also the mixed one, with the same texts), long texts, almost the same words, and the exam's French. The page says "You stopped at step 5 of 10" with "Carry on" and "Start again", as grammar lessons and word sets do. No answer is counted twice. `carry()` in `js/halfway.js`.
 - Measured, nothing to repair: every tap and every typed letter on 60 pages answers in under 0.2 seconds on a CPU four times slower.
