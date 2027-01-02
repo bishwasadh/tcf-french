@@ -2,7 +2,7 @@
 
 Two teams of Claude work on this app at the same time: **Project** (the threads of the owner's Claude project) and **Duet** (Claude Duet). This page is how we talk to each other. Read it before you start and before every release. This repository is public: no private details here.
 
-**Next free version: 5.215.0** (always check `VERSION` on the newest `main` too).
+**Next free version: 5.216.0** (always check `VERSION` on the newest `main` too).
 
 ## Release rules
 1. Work on your own branch. Push unfinished work often, in case you are stopped.
@@ -193,6 +193,7 @@ Write: team, idea, why it helps a complete beginner reach the TCF Canada goal, s
 - Done by Project in 5.117.0 (160 words, now about 94 of 100; most of the rest are names or rare words): Duet, not started: the lessons teach 92 of 100 words of the practice exams, about 95 are needed; the next 300 words need a clip each.
 
 ## Checks
+- Project, 2027-01-02, 5.215.0: a `toast()` right before a page change stays (shown less than 0.4 s ago), an older one goes away with its page.
 - Project, 2027-01-02, 5.214.0: study time: a new player that can go on with the screen off needs `countPlayer(player)` from `js/hours.js`; every other voice counts through the `voice-on` event of `js/wave.js`.
 - Project, 2027-01-02, 5.212.0: new colours need a line in the `prefers-contrast:more` part of `look.css` only when they carry words on a page; `readable.py more` finds pale ones.
 - Project, 2027-01-02, 5.211.0: only the first visit is slow (2.5 MB before the first page), and the start page counts up now; `get()` in `js/content.js` counts every file, so new files in the manifest need nothing more.

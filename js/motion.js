@@ -34,7 +34,8 @@ function setHero(el) { document.querySelectorAll('.pic,.unitcover,.wpic').forEac
 export function turnPage(show) {
   const to = location.hash || '#/today', was = last, a = SUBS.indexOf(was?.hash), b = SUBS.indexOf(to), main = MAIN.includes(to);
   const turn = a >= 0 && b >= 0 ? (b > a ? 'right' : 'left') : main && MAIN.includes(was?.hash) ? 'fade' : to === was?.back || main ? 'back' : 'deeper';
-  document.querySelectorAll('.fx').forEach(x => x.remove()); if (was) places.set(was.hash, { y: scrollY, open: [...document.querySelectorAll('#view details[open]>summary')].map(x => x.textContent.trim()) });
+  document.querySelectorAll('.fx').forEach(x => x.remove()); const say = document.getElementById('toast'); if (performance.now() - say?._at > 400) say.classList.remove('show');      // a hint for the page before; "Saved" on the way to this one stays
+  if (was) places.set(was.hash, { y: scrollY, open: [...document.querySelectorAll('#view details[open]>summary')].map(x => x.textContent.trim()) });
   // The course opens at the next lesson (js/road.js). Somebody who was looking at another part of it comes back to that part.
   const away = y => { const n = document.querySelector('.line-map .nx'); return !n || Math.abs(n.getBoundingClientRect().top + scrollY - y - innerHeight / 2) > innerHeight; };
   const put = () => {

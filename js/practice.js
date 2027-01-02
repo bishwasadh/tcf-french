@@ -195,7 +195,7 @@ export function screenMissed() {
       if ($('#again')) $('#again').onclick = screenMissed; view().querySelectorAll('[data-h]').forEach(b => b.onclick = () => say(state.missed[b.dataset.h])); return;
     }
     const back = m.ok > 0;   // second time: from English to French
-    render('Words you miss', `<div class="zbar"><i style="width:${Math.round((i + 1) / list.length * 100)}%"></i></div><h2 class="zq">${back ? 'How do you say this in French?' : 'Do you remember this one?'}</h2>
+    render('Words you miss', `<div class="zbar" role="progressbar" aria-label="Progress" aria-valuenow="${i + 1}" aria-valuemax="${list.length}"><i style="width:${Math.round((i + 1) / list.length * 100)}%"></i></div><h2 class="zq">${back ? 'How do you say this in French?' : 'Do you remember this one?'}</h2>
       <section class="learncard center">${shown || back ? (p => (p ? `<div class="wpic low">${p}</div>` : ''))(wordPicture(m, null, { foot: true })) : ''}<div class="zword" ${back && !shown ? '' : 'lang="fr"'}>${esc(back && !shown ? m.en : m.fr)}</div>${shown ? `<div class="zen">${esc(m.en)}</div>${pronHtml(m.fr, m.pron)}` : '<p class="muted">Think first, then look.</p>'}
         ${back && !shown ? '' : `<div class="row hearrow"><button class="${shown ? '' : 'primary'}" id="hear">🔊 Listen</button><button id="slow">🐢 Slower</button></div>${speedHtml()}`}</section>
       <div class="navrow">${shown ? '<button class="grow" id="no">Not yet</button><button class="primary grow" id="yes">I knew it</button>' : '<button class="primary grow" id="sh">Show the answer</button>'}</div>`, opt);

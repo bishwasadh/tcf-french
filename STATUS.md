@@ -2,6 +2,13 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.215.0 (2027-01-02): the end of a round, and hints that stayed
+- **A hint does not follow you to the next page.** "Type your answer first" stayed on the screen for some seconds after the page was left and covered buttons there.
+- Every question of a lesson skipped: the last page is quiet now, without flying paper.
+- "Words you miss" and "Build sentences": the line on top has one piece for each step (one word to repeat showed ten full pieces), and a screen reader says how far you are. Sentence starts read "Je suis …", not "Je suis …." with four dots.
+- Looked at and fine: 24 pages and 16 rounds of an advanced learner; 75 pages on slow internet, where nothing jumps while pictures arrive.
+- Test: new `fast/ends.mjs`.
+
 ## v5.214.0 (2027-01-02): listening counts as study time
 - **Listening is study time, too.** The study time on the Progress page stopped two minutes after the last touch. So the Feed without hands, a story, and above all a lesson for the ears on a locked phone were not counted. Now a voice that plays keeps the clock going, and on a locked phone the seconds that were really played count (a jump in the lesson does not).
 - An address that the app does not know opens the home page properly (its tab was not lit and the row with Library and Feed was missing). A lone "%" in an address no longer breaks a page.

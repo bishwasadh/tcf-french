@@ -17,6 +17,7 @@ const rate = () => Math.min(state.settings.rate, .85);
 const sides = f => f[0].split('{}').map(s => s.trim());
 const sameEnd = s => s.replace(/\s*[.?!]$/, '').trim();
 // "It's {}." → the English of the fixed part on its own
+const open = t => t.replace('{}', '…').replace('….', '…');      // the end of a sentence with a hole has no full stop: "Je suis …"
 const frameEn = f => f[1].replace(/\s*[.?!]$/, '').replace('{}', '…');
 
 export function screenBuild(id) {
@@ -38,14 +39,14 @@ export function screenBuild(id) {
   shuffle(b.f.flatMap(f => b.p.map(p => ({ t: 'do', f, p, frames: b.f })))).slice(0, 4).forEach(x => S.push(x));
   const of = S.filter(s => s.t === 'do').length; let i = 0, right = 0, skipped = 0;
   onLeave(stop);
-  const top = () => `<div class="zbar"><i style="width:${Math.round((i + 1) / S.length * 100)}%"></i></div>`;
+  const top = () => `<div class="zbar" role="progressbar" aria-label="Progress" aria-valuenow="${i + 1}" aria-valuemax="${S.length}"><i style="width:${Math.round((i + 1) / S.length * 100)}%"></i></div>`;
   const next = () => { hush(); stop(); i++; draw(); }, back = () => (i ? () => { hush(); stop(); i--; draw(); } : null);
   const draw = () => {
     const s = S[i];
     if (!s) {
       state.build[b.id] = { date: today(), ...keepBest(state.build[b.id], right, of, skipped) }; dayRec(); bump('build'); save();
       render(b.title, `${fin({ stop: { kind: 'build', id: b.id }, right, of, skipped, title: `You can now say ${b.f.length * b.p.length} sentences`, text: esc(b.title), n: [[right, `of ${of} right the first time`], [b.f.length, 'sentence starts'], [b.p.length, 'words to put in']] })}
-        <ul class="rows">${b.f.map(f => `<li class="zrow"><span class="grow"><b lang="fr">${esc(f[0].replace('{}', '…'))}</b><span class="small muted sub">${esc(f[1].replace('{}', '…'))}</span></span></li>`).join('')}</ul>
+        <ul class="rows">${b.f.map(f => `<li class="zrow"><span class="grow"><b lang="fr">${esc(open(f[0]))}</b><span class="small muted sub">${esc(open(f[1]))}</span></span></li>`).join('')}</ul>
         ${finishHtml()}`, opt); return;
     }
     if (s.t === 'why') { render(b.title, `<div class="wpic">${stopPicture({ kind: 'build', id: b.id }, { foot: true })}</div><section class="lead"><h2>${esc(b.title)}</h2><p>${esc(b.why)}</p></section><button class="primary wide startbtn" id="nx">Start</button>`, opt); $('#nx').onclick = next; return; }

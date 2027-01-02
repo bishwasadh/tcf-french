@@ -7,7 +7,7 @@ let cleanup = [];
 export const onLeave = fn => cleanup.push(fn);
 export function runCleanup() { cleanup.forEach(fn => { try { fn(); } catch { } }); cleanup = []; }
 
-export function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 2600); }
+export function toast(msg) { const t = $('#toast'); t.textContent = msg; t._at = performance.now(); t.classList.add('show'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 2600); }
 export async function copy(text, msg = 'Copied. Paste it into your Claude chat.') {
   try { await navigator.clipboard.writeText(text); toast(msg); }
   catch { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); toast(ok ? msg : 'This could not be copied. Try once more.'); }
@@ -56,7 +56,7 @@ export function render(title, html, { back = null, tab = null, side = location.h
   const cb = $('#course'), steps0 = cb ? courseBar(now) : ''; if (cb) { if (cb.innerHTML !== steps0) cb.innerHTML = steps0; cb.hidden = !steps0; } document.body.classList.toggle('onstep', !!steps0);
   const subs = $('#subs'); if (subs) subs.hidden = !(main && ROOTS[now] === 'today');
   const pic = back && !focus && /^\s*<section class="lead">/.test(html) && pageCover(now); $('#view').innerHTML = pic ? `<div class="unitcover list">${pic}</div>${html}` : html;
-  const zb = $('#view .zbar'), steps = +zb?.getAttribute('aria-valuemax'); if (steps > 1 && steps < 25) zb.style.setProperty('--n', steps);      // the bar on top has one piece for each step
+  const zb = $('#view .zbar'), steps = +zb?.getAttribute('aria-valuemax'); if (steps > 0 && steps < 25) zb.style.setProperty('--n', steps);      // the bar on top has one piece for each step
   const lit = main || ROOTS[root] || (/^#\/case\b/.test(now) ? 'game' : EXAM.test(now) ? 'tests' : tab === 'settings' ? 'settings' : 'today');
   document.querySelectorAll('.tabs a').forEach(a => { const on = a.dataset.tab === lit; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   subs?.querySelectorAll('a').forEach(a => { const on = a.getAttribute('href') === now; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
