@@ -2,10 +2,13 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.183.0 (2027-01-02): the Feed on short phones
+## v5.184.0 (2027-01-02): the Feed on short phones
 44 pages looked at on a small iPhone, light and dark; on 31 of them the end of the page and the page after an answer were measured, too. Only the Feed had a fault.
 - **An answer could lie under "Hands-free" or "Swipe up"**, and a picture under the tabs, when a card had much text. Now the picture gives way, and it disappears before the text does.
 - Test: `feedfit.py` (270 cards on three sizes of phone).
+## v5.183.0 (2027-01-02): prices and times said well count
+- The new speech checker of 5.181.0 writes like a newspaper: "7,50 $", "19:30", "1er", "un T" for "un thé". The app then said that "dollars" or "heures" was not heard. Now these signs become words again before the comparison, also when they can be said in two ways (trois heures trente, trois heures et demie). `aloud()` in `js/sounds-like.js`. Found by letting the checker listen to the app's own sentences. Test: `marking.mjs`.
+
 ## v5.182.0 (2027-01-02): the screen stays on while you listen
 - **The screen stays on while a voice speaks by itself.** An iPhone goes dark after 30 seconds without a tap, and then a story, a talk, a long recording, the hands-free Feed or "Keep saying" stopped. Now it stays on as long as something is heard, and may go dark 20 seconds after the last word. One lock for everybody in `js/awake.js`; the mock test, the recordings and the lessons for your ears use it, too. Lessons that play with the phone locked leave the screen alone.
 - **Lessons for your ears go on where you stopped**, also when the phone closed the app. The button says "Carry on". The same lesson now has the same order every time; the mixed ones are new every time and start at the beginning.
