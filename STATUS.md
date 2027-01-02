@@ -2,7 +2,7 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.999.0 (2027-01-02): letters, metres and "M. Roy" in the speech check
+## v5.188.0 (2027-01-02): letters, metres and "M. Roy" in the speech check
 - More signs of the new speech checker become words again before the comparison: a spelled name (S-A-M), "1m70", "M. Gagnon", and "18 h 30" in the lesson itself. Found by letting it listen to 4,500 sentences of the app. Test: `marking.mjs`.
 
 ## v5.187.0 (2027-01-02): clear words when a page waits for the internet
