@@ -9,6 +9,7 @@ import { $, esc, render, onLeave, shuffle, answerBar, SKIP, onSkip, onBack, tall
 import { pronHtml, speedHtml } from './say.js';
 import { stage } from './path.js';
 import { stopPic, mark as tick, fin, art } from './social.js';
+import { carry } from './halfway.js';
 import { stopPicture } from './art.js';
 import { ding, hush } from './ding.js';
 
@@ -62,6 +63,8 @@ export function screenExamFr(id) {
       ${miss.length ? `<section class="group"><h3>Look at these again</h3><ul class="rows long">${miss.map(q => `<li class="xfm"><b lang="fr">${esc(q.fr || q.ch[0])}</b><span class="small muted">${esc(q.fr ? q.ch[0] : q.q)} ${esc(q.why)}</span></li>`).join('')}</ul></section>` : ''}`, opt);
     $('#again').onclick = () => screenExamFr(l.id);
   };
-  const draw = () => { const s = S[i]; if (!s) return finish(); (s.q ? drawAsk : drawRows)(s); onBack(i ? () => { hush(); stop(); i--; draw(); } : null); };
-  draw();
+  const Q = S.filter(s => s.q).map(s => s.q), box = carry('xf-' + l.id, S.length, l.title, stopPicture({ kind: 'examfr', id: l.id }, { foot: true }), opt, { draw: () => draw(), again: () => screenExamFr(l.id),
+    get: () => ({ T: T.dump(Q), miss: miss.map(q => Q.indexOf(q)) }), set: p => { i = p.i; T.load(Q, p.T || ''); miss.push(...(p.miss || []).map(k => Q[k]).filter(Boolean)); } });
+  const draw = () => { const s = S[i]; if (!s) { box.end(); return finish(); } box.keep(i); (s.q ? drawAsk : drawRows)(s); onBack(i ? () => { hush(); stop(); i--; draw(); } : null); };
+  box.start();
 }

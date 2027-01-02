@@ -14,6 +14,7 @@ import { fromZero, stage } from './path.js';
 import { finishHtml } from './road.js';
 import { icon } from './icons.js';
 import { stopPic, mark as tick, fin, art } from './social.js';
+import { carry, halfway } from './halfway.js';
 import { stopPicture } from './art.js';
 import { ding, hush } from './ding.js';
 import { airHtml, airLine, airOn, firstFace } from './onair.js';
@@ -89,7 +90,7 @@ export function screenLadder(id) {
   const c = climbs().find(x => x.id === id); if (!c) return screenList();
   const opt = { back: '#/ladder', tab: 'practice' }; const Q = i => C.byId[i];
   // The last recording is one the learner has not met yet, as long as there is one.
-  const last = c.once.find(i => !state.done[i]) || c.once[(state.zero[c.id]?.n || 0) % c.once.length];
+  const was = halfway('ld-' + c.id), last = (c.once.includes(was?.last) && was.last) || c.once.find(i => !state.done[i]) || c.once[(state.zero[c.id]?.n || 0) % c.once.length];
   const rec = [Q(c.slow), Q(c.normal), Q(last)]; rec.forEach(preloadLines);
   const words = c.words.map(([fr, en]) => ({ fr, en })), ask = shuffle(words).slice(0, 2);
   const S = [{ t: 'words' }, ...ask.map(w => ({ t: 'check', w })), ...rec.flatMap((it, k) => [{ t: 'rec', it, k }, { t: 'read', it, k }])];
@@ -156,6 +157,8 @@ export function screenLadder(id) {
       <button class="wide" id="again" style="margin-top:9px">${more ? 'Again, with a new last recording' : 'Do it again'}</button>`, opt);
     $('#again').onclick = () => { gone = true; screenLadder(c.id); };
   };
-  const draw = () => { const s = S[i]; if (!s) return finish(); ({ words: drawWords, check: drawCheck, rec: drawRec, read: drawRead })[s.t](s); if (s.t !== 'rec') back(); };
-  draw();
+  const box = carry('ld-' + c.id, S.length, c.title, stopPicture({ kind: 'listen', id: c.id }, { foot: true }), opt, { draw: () => draw(), again: () => { gone = true; screenLadder(c.id); },
+    get: () => ({ last, res, past: gone1, skipped }), set: p => { i = p.i; skipped = p.skipped || 0; (p.res || []).forEach((x, k) => { if (x !== null) res[k] = x; }); (p.past || []).forEach((x, k) => { if (x) gone1[k] = x; }); } });
+  const draw = () => { const s = S[i]; if (!s) { box.end(); return finish(); } box.keep(i); ({ words: drawWords, check: drawCheck, rec: drawRec, read: drawRead })[s.t](s); if (s.t !== 'rec') back(); };
+  box.start();
 }

@@ -11,6 +11,7 @@ import { enMode, KIND_EN } from './help.js';
 import { stage } from './path.js';
 import { ding, hush } from './ding.js';
 import { stopPic, mark, fin } from './social.js';
+import { carry } from './halfway.js';
 import { stopPicture } from './art.js';
 
 let answered = () => { };                              // app.js: marks the question as done, or puts it in the mistake notebook
@@ -61,7 +62,7 @@ export function screenLong(id) {
   };
   // 2. The question first, then the text: read to find something.
   const read = () => {
-    const q = t.q[k]; if (!t0) t0 = Date.now();
+    const q = t.q[k]; if (!t0) t0 = Date.now(); box.keep(k * 2 + 1);
     render(`Question ${k + 1} of ${all}`, `${top(k * 2 + 1)}<p class="small muted">Read to find this</p>${question(q)}${body()}
       <div class="navrow">${enBtn()}<button class="primary grow" id="nx">Answer</button></div>`, opt);
     wireEn(read); $('#nx').onclick = ask; onBack(() => { hush(); stop(); if (k) { k--; ask(); } else { if (!sec) t0 = 0; words(); } });
@@ -83,7 +84,7 @@ export function screenLong(id) {
     draw();
   };
   const end = () => {
-    const { right, skipped } = T.sum(), old = state.zero[t.id]; state.zero[t.id] = { date: today(), ...keepBest(old, right, all, skipped), sec: sec || old?.sec || 0, n: (old?.n || 0) + 1 }; dayRec(); save();
+    box.end(); const { right, skipped } = T.sum(), old = state.zero[t.id]; state.zero[t.id] = { date: today(), ...keepBest(old, right, all, skipped), sec: sec || old?.sec || 0, n: (old?.n || 0) + 1 }; dayRec(); save();
     const show = () => {
       const n = nextLong();
       render('Text finished', `${fin({ stop: { kind: 'long', id: t.id }, right, of: all, skipped, title: `${right} of ${all} right`, text: `You read ${t.n} words in French.${sec && sec < 3600 ? ` It took ${fmtTime(sec)} to read and answer the first question. In the exam you have about 1:30 for one question.` : ''}` })}
@@ -93,5 +94,8 @@ export function screenLong(id) {
     };
     show();
   };
-  words();
+  // The steps: 0 the words, then for each question first the text, then the answers.
+  const box = carry('lt-' + t.id, all * 2 + 1, t.title_en, stopPicture({ kind: 'long', id: t.id }, { foot: true }), opt, { draw: () => (k ? read() : words()), again: () => screenLong(t.id),
+    get: () => ({ T: T.dump(t.q), sec }), set: p => { k = (p.i - 1) >> 1; T.load(t.q, p.T || ''); sec = p.sec || 0; } });
+  box.start();
 }

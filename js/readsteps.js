@@ -15,6 +15,7 @@ import { fromZero, stage } from './path.js';
 import { finishHtml } from './road.js';
 import { icon } from './icons.js';
 import { stopPic, mark as tick, fin } from './social.js';
+import { carry, halfway } from './halfway.js';
 import { stopPicture } from './art.js';
 import { ding, hush } from './ding.js';
 import { frRow } from './examfr.js';
@@ -67,8 +68,9 @@ export function screenReadsteps(id) {
   const fresh = L => L.find(i => !state.done[i]) || L[(old?.n || 0) % L.length];      // one the learner has not met yet, as long as there is one
   // The last lesson takes texts that no other lesson uses, one for each level it names.
   const mix = () => { const own = new Set(readsteps().flatMap(x => [...x.find || [], x.alone, ...x.clock || []])), got = []; for (const lv of s.mix) { const P = shuffle(C.reading.filter(x => x.lvl === lv && !own.has(x.id) && !got.includes(x))); got.push(P.find(x => !state.done[x.id]) || P[0]); } return got; };
-  const S = s.mix ? [{ t: 'start' }, ...mix().map(it => ({ t: 'q', it, k: 2 }))]
-    : [{ t: 'start' }, { t: 'show' }, ...s.find.map(i => ({ t: 'q', it: Q(i), k: 0 })), { t: 'q', it: Q(s.alone), k: 1 }, { t: 'q', it: Q(fresh(s.clock)), k: 2 }];
+  const was = halfway('rd-' + s.id), met = (was?.ids || []).map(Q), same = met.length === (s.mix ? s.mix.length : s.find.length + 2) && met.every(Boolean);      // the same texts when it goes on
+  const S = s.mix ? [{ t: 'start' }, ...(same ? met : mix()).map(it => ({ t: 'q', it, k: 2 }))]
+    : [{ t: 'start' }, { t: 'show' }, ...s.find.map(i => ({ t: 'q', it: Q(i), k: 0 })), { t: 'q', it: Q(s.alone), k: 1 }, { t: 'q', it: same ? met.at(-1) : Q(fresh(s.clock)), k: 2 }];
   let i = 0, halt = null, timer = 0, sec = 0, skipped = 0; const res = [];
   const quiet = () => { hush(); clearInterval(timer); if (halt) halt(); halt = null; stop(); };
   onLeave(quiet);
@@ -154,6 +156,8 @@ export function screenReadsteps(id) {
       <button class="wide" id="again" style="margin-top:9px">${s.mix ? 'Five new texts' : s.clock.some(x => !state.done[x]) ? 'Again, with a new last text' : 'Do it again'}</button>`, opt);
     $('#again').onclick = () => { quiet(); screenReadsteps(s.id); };
   };
-  const draw = () => { const x = S[i]; if (!x) return finish(); ({ start: drawStart, show: drawShow, q: drawQ })[x.t](x); onBack(i ? () => { quiet(); i--; draw(); } : null); };
-  draw();
+  const box = carry('rd-' + s.id, S.length, s.title, stopPicture({ kind: 'reads', id: s.id }, { foot: true }), opt, { draw: () => draw(), again: () => screenReadsteps(s.id),
+    get: () => ({ ids: S.filter(x => x.t === 'q').map(x => x.it.id), res, sec, skipped }), set: p => { i = p.i; sec = p.sec || 0; skipped = p.skipped || 0; (p.res || []).forEach((x, k) => { if (x) res[k] = x; }); } });
+  const draw = () => { const x = S[i]; if (!x) { box.end(); return finish(); } box.keep(i); ({ start: drawStart, show: drawShow, q: drawQ })[x.t](x); onBack(i ? () => { quiet(); i--; draw(); } : null); };
+  box.start();
 }
