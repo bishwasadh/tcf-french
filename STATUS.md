@@ -2,6 +2,11 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.208.0 (2027-01-02): the phone gets time to listen
+- **"Ask out loud" waits long enough.** Since 5.205.0 the app gave up 12 seconds after the tap, also while the phone was still asking for permission or somebody was in the middle of a long question. Now the 12 seconds begin when the microphone is open, and once somebody speaks there are 30.
+- When the phone itself refuses to listen, the app says why in plain words (on an iPhone mostly: Dictation is off) instead of "failed (service-not-allowed)".
+- New test: `fast/hearing.mjs`.
+
 ## v5.207.0 (2027-01-02): light or dark from the first moment
 - **Light or dark from the very first moment.** Who chose dark by hand on a light phone saw a white page at every start until the program had loaded (and the other way round). A few lines at the top of `index.html` now set the look before anything is drawn, also the colour behind the clock of the phone.
 - 469 random taps in Safari's engine on 5.205.0: no fault.
