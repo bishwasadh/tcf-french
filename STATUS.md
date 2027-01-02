@@ -2,6 +2,16 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.179.0 (2027-01-02): the Game, checked screen by screen
+The three cases read again and every screen looked at on four sizes of phone. No new content.
+- **Case 2 was not fair:** the clue says "no dress", and Nadia had to be crossed out, but her photo ended above the skirt and looked like a sweater. The photos of case 2 now show people down to the hips (`standing()` in `tools/pictures/case.py`).
+- **Case 3 gave the answer away:** "the fourth car" came before the last question, and only Tom sits there. Now you find Tom first and then tell the police where he sits.
+- **On short phones the yellow clue lay over the people you have to tap.** On the smallest one (320x568) Nadia and Sophie could not be tapped at all. Now nothing is covered, and "Back" and "Skip" stand beside the line above them.
+- In case 3 a photo on a short phone was only a strip with two eyes. Now the whole face is there.
+- The third line of the phone message and of the note was hidden under the question, and the button "Drive" cut the first English line of the chase.
+- A long lesson title no longer runs out of the smallest screen.
+- Checked and right: all 261 French lines and words of the Game against the speech engine, people's pictures against all clues. Test: more sizes in `dealt.py`.
+
 ## v5.178.0 (2027-01-02): a recording is never lost
 - **Leaving the page in the middle** threw the recording away, up to four minutes of talking. Weekly recording, One minute a day, Questions, Opinion and every other long speaking task now keep it and say so. Also when a phone call ends the microphone, and on an iPhone when another app opens (`onCut` in `js/recorder.js`).
 - **The screen stays on while you speak.** An iPhone goes dark after 30 seconds without a tap, and that ended the recording. Before, only the mock test did this.
