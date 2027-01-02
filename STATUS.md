@@ -2,6 +2,11 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.211.0 (2027-01-02): the first start counts up
+- **The very first start shows how far it is.** On slow internet the first visit takes about 14 seconds (measured at 1.6 Mbit and a slow phone: 191 files, 2.5 MB). The start page now counts up ("Opening your lessons, 45%"), so nobody thinks that it is stuck. Later starts come from the phone and are over at once.
+- The page has a description for search engines and shared links.
+- Test: new part in `install_weak.py`.
+
 ## v5.210.0 (2027-01-02): the account connects after a bad start
 - **The account connects also after a bad start.** If the part for the account did not arrive when the app opened (weak internet, first visit), syncing stayed off until the next start, although the page said that it tries again. Now it really does: when the internet is back, or after some seconds. Safari before 27.3 remembers a part that failed as broken, so the second try has another address.
 - "Copied" is said only when something was really copied.

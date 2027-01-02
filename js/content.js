@@ -5,7 +5,10 @@ import { setPhotos } from './photos.js';
 import { setClips, setVoiceSets, setHuman, setReal, setExamVoices } from './speech.js';
 export const C = { words: [], packs: [], listening: [], reading: [], mocks: [], placement: null, speaking: null, writing: null, byId: {}, v2: {} };
 
-async function get(path) {
+// The first visit on a weak line takes a while: the start page counts, so nobody thinks that it is stuck. Later starts are over before the line is seen.
+let got = 0, all = 0; const count = p => p.then(x => { got++; const say = document.querySelector('.boot p span'); if (say && all > 9) say.textContent = `, ${Math.min(99, Math.round(got / all * 100))}%`; return x; });
+const get = path => count(load(path));
+async function load(path) {
   const early = window.tcfEarly?.[path]; if (early) { delete window.tcfEarly[path]; try { return await early; } catch { } }      // index.html has asked for it already; if that went wrong, once more here
   const r = await fetch(path);
   if (!r.ok) throw new Error('Could not load ' + path);
@@ -13,7 +16,7 @@ async function get(path) {
 }
 
 export async function loadContent() {
-  const man = await get('data/manifest.json');
+  const man = await get('data/manifest.json'); all = 5 + man.listening.length + man.reading.length + man.mocks.length + Object.keys(man.v2 || {}).length;
   const [words, place, speak, write, ...rest] = await Promise.all([
     get(man.words), get(man.placement), get(man.speaking), get(man.writing),
     ...man.listening.map(get), ...man.reading.map(get), ...man.mocks.map(get),
