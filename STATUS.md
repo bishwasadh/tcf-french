@@ -2,6 +2,9 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.999.0 (2027-01-02): letters, metres and "M. Roy" in the speech check
+- More signs of the new speech checker become words again before the comparison: a spelled name (S-A-M), "1m70", "M. Gagnon", and "18 h 30" in the lesson itself. Found by letting it listen to 4,500 sentences of the app. Test: `marking.mjs`.
+
 ## v5.187.0 (2027-01-02): clear words when a page waits for the internet
 - **A page that needs one more file on weak internet** showed the page before, or "Loading…" for ever, and when the file failed it offered "Get the newest version", which does not help. Now it says "Loading…" after 0.7 seconds, and after 12 seconds or when the file does not arrive it says so, with "Try again" (`waitFor` and `pageFault` in `js/app.js`). This matters only before these files are saved on the phone.
 - Every extra file was let fail and hang once: each page recovers at the next try.
