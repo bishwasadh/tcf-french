@@ -1,5 +1,5 @@
 {
-"v": "5.192.0",
+"v": "5.193.0",
 "f": {
 "charts.css": "7ebbec70bccc",
 "data/credits.html": "149c2faf2f8c",
@@ -106,7 +106,7 @@
 "js/about.js": "a20a691b6534",
 "js/almost.js": "ac7fb6fb6351",
 "js/aloud.js": "976b502533d2",
-"js/app.js": "d6ac120b45cf",
+"js/app.js": "34165c24df65",
 "js/around.js": "6ba8edc093b7",
 "js/art-cards.js": "4909e696e18a",
 "js/art-more.js": "145253117731",
@@ -166,7 +166,7 @@
 "js/people.js": "1e87bec51d70",
 "js/photos.js": "6402bc39ff2c",
 "js/pieces.js": "90816a05dce9",
-"js/practice.js": "18f917bc8e97",
+"js/practice.js": "0b1798677deb",
 "js/readsteps.js": "e3a07972d412",
 "js/recbox.js": "f78d030b9c60",
 "js/recorder.js": "1be38fbd1027",
@@ -194,7 +194,7 @@
 "js/typical.js": "930c7897e058",
 "js/typing.js": "d2bcc5e0dd29",
 "js/ui.js": "d8abe34a57fe",
-"js/v2.js": "04fe5f4e9039",
+"js/v2.js": "242180b991fd",
 "js/verbforms.js": "c635aa969e75",
 "js/verbs.js": "d755d1d55a02",
 "js/wave.js": "a0287bb11eed",

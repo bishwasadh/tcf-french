@@ -252,7 +252,7 @@ function pickTest() {
 }
 export function screenQuickTest() {
   let run = null; try { run = JSON.parse(localStorage.getItem(QK)); } catch { } if (run && !run.ids?.every(id => C.byId[id])) run = null;
-  const keep = () => localStorage.setItem(QK, JSON.stringify(run)); let tick; onLeave(() => { clearInterval(tick); stop(); document.body.dataset.mode = ''; });
+  const keep = () => put(QK, JSON.stringify(run)); let tick; onLeave(() => { clearInterval(tick); stop(); document.body.dataset.mode = ''; });
   const intro = () => {
     const last = roundsOf('test').pop();
     render('Short timed test', `<section class="lead"><h2>A small taste of the exam</h2><p>6 listening and 6 reading questions in ${MIN} minutes. That is about the same time per question as the real TCF Canada.</p><p>Like the real one, it is all in French and each recording plays once. This short test always goes forward. In the real reading part you can go back and change an answer.</p>

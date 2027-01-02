@@ -2,6 +2,12 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.193.0 (2027-01-02): updates on the first day, and full storage
+- **A new version did not start by itself when the app was opened for the first time that day** and stayed open: the app took the first worker for "nothing to do" and never listened again (`had` in `js/app.js`). Found by updating the app in the middle of a lesson in WebKit: the lesson is left alone, and the next page is the new version.
+- The short test and the shadowing clock stopped with an error when the phone's storage is full. They now go on (`put()` instead of `localStorage.setItem`). 1,800 random taps with a full storage: no error.
+- Tried in WebKit and good: letters with accents go in at the right place, a text is still there after a new start.
+- Test: new part in `update_real.py`.
+
 ## v5.192.0 (2027-01-02): lessons for your ears go on in Safari, too
 - **"Carry on" in the lessons for your ears began at the start in Safari's engine.** WebKit forgets a place that is set before it has read the recording, or while it is paused. The wanted place is now kept until the player really is there (`want` in `js/track.js`). Found in real WebKit, no other test could see it.
 - Also tried there and good: the listening part of the mock test for a minute, a long recording, word cards, the app without internet (a lesson, the Game, the dictionary).

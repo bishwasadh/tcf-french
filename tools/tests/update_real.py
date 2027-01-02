@@ -20,11 +20,14 @@ with sync_playwright() as pw:
     p.goto(U); p.wait_for_function("navigator.serviceWorker.controller",timeout=60000); first=sum('?v=' in x for x in LOG); ok('the first time every file is loaded',first>150,first); ok('this version is saved',p.evaluate(CACHED)==['tcf-french-v'+V],p.evaluate(CACHED))
     edit('sw.js',lambda s:s.replace('tcf-french-v'+V,'tcf-french-v'+NEW)); edit('js/app.js',lambda s:s.replace(f"VERSION = '{V}'",f"VERSION = '{NEW}'")); edit('look.css',lambda s:s+'\n:root{--test-update:1}\n')
     subprocess.run([sys.executable,T+'/tools/stamp.py'],check=True,stdout=subprocess.DEVNULL); LOG.clear()
-    p.evaluate("async()=>{await (await navigator.serviceWorker.getRegistration()).update()}");
+    p.evaluate("async()=>{window.mark=1;await (await navigator.serviceWorker.getRegistration()).update()}");
     for _ in range(120):      # wait until the new version has taken over and the old copy is gone
-        if p.evaluate(CACHED)==['tcf-french-v'+NEW]: break
+        try:
+            if p.evaluate(CACHED)==['tcf-french-v'+NEW] and p.evaluate("window.mark===undefined"): break
+        except Exception: pass      # the page is just starting again
         p.wait_for_timeout(500)
     got=sorted({x.split('?')[0] for x in LOG if '?v=' in x}); ok('the update loads only what has changed',got==['/data/files.json','/js/app.js','/look.css'],got)
+    ok('the open app starts the new version by itself, also on the very first day',p.evaluate("window.mark===undefined"))
     srv.shutdown(); srv.server_close(); p.wait_for_timeout(1500); p.goto(U+'#/settings'); p.reload(); p.wait_for_selector('#view h2, #view h3',timeout=20000)
     ok('the new version runs without internet',NEW in p.inner_text('body') and p.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--test-update').trim()")=='1',p.inner_text('body')[-300:]); ok('progress stays',len(p.evaluate("JSON.parse(localStorage['%s']).zero"%KEY))==5); ok('no page errors',not errs,errs); b.close()
 shutil.rmtree(D); print('PASS' if not bad else 'PROBLEMS: '+', '.join(bad)); sys.exit(bool(bad))
