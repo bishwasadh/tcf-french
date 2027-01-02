@@ -1,6 +1,6 @@
 // Offline support. The saved copy is used first, so the app opens at once, also with a weak signal or none.
 // New files arrive ONLY when CACHE changes: raise it here and VERSION in js/app.js together (tools/check.py compares them).
-const CACHE = 'tcf-french-v5.200.0';
+const CACHE = 'tcf-french-v5.201.0';
 // Voice clips stay saved when the app updates. A changed clip gets a new file name.
 const VOICE = 'tcf-voice';
 // The speech checker (35 MB) has its own box too. js/hear-worker.js fills it, only when the learner asks for it.
@@ -33,12 +33,19 @@ const CORE = ['./', 'index.html', 'styles.css', 'look.css', 'charts.css', 'searc
   'data/manifest.json', 'data/credits.html'];
 // 'reload' skips the browser's own HTTP cache and ?v= skips old copies on GitHub's servers, so a new version never stores old files.
 const load = u => fetch(new Request(`${u}?v=${CACHE}`, { cache: 'reload' }));
+// On a weak line one of 200 files often fails. It gets two more tries, or the whole new version would have to wait for the next visit.
+async function loadSure(u) {
+  for (let n = 1; ; n++) {
+    try { const r = await load(u); if (r.ok || r.status === 404 || n > 2) return r; } catch (e) { if (n > 2) throw e; }
+    await new Promise(r => setTimeout(r, n * 1500));
+  }
+}
 // data/files.json holds a fingerprint of every file (tools/stamp.py writes it at each release). A file with the same fingerprint as before is taken from the
 // saved copy of the version before, so an update loads only what has changed. No list, or the list of another version: everything is loaded, as before 5.71.
 async function lists() {
   const L = { now: {}, old: {}, from: null, sure: {} };
   try {
-    const r = await load('data/files.json'), j = await r.json(); if (`tcf-french-v${j.v}` !== CACHE) return L; L.now = j.f;
+    const r = await loadSure('data/files.json'), j = await r.json(); if (`tcf-french-v${j.v}` !== CACHE) return L; L.now = j.f;
     for (const k of (await caches.keys()).filter(k => k.startsWith('tcf-french-v') && k !== CACHE).reverse()) {
       const c = await caches.open(k), m = await c.match('data/files.json'); if (m) { L.old = (await m.json()).f; L.from = c; break; }
     }
@@ -49,7 +56,9 @@ const print = async r => [...new Uint8Array(await crypto.subtle.digest('SHA-256'
 async function keep(c, u, L) {
   const name = u === './' ? 'index.html' : u, h = L.now[name];
   if (h && L.old[name] === h && u !== 'js/app.js') { const same = await L.from.match(u); if (same) { await c.put(u, same); L.sure[name] = h; return; } }
-  const r = await load(u); if (!r.ok) throw new Error(`${u}: ${r.status}`);
+  // Stored already by a try that was cut off (the app closed, the line gone)? Then it is not loaded a second time.
+  const half = h && await c.match(u); if (half) try { if (await print(half.clone()) === h) { L.sure[name] = h; return; } } catch { }
+  const r = await loadSure(u); if (!r.ok) throw new Error(`${u}: ${r.status}`);
   if (h) try { if (await print(r.clone()) === h) L.sure[name] = h; } catch { }      // only a file that is really the new one may be used again by the next update
   if (u === 'js/app.js' && !(await r.clone().text()).includes(`VERSION = '${CACHE.replace(/^.*-v/, '')}'`)) throw new Error('The new version is not complete yet');   // stay on the old one, try again next time
   await c.put(u, r);

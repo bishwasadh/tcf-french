@@ -2,6 +2,10 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.201.0 (2027-01-02): the app is stored over weak internet, too
+- **The app gets stored on the phone also over weak internet.** It is about 200 files. If one of them failed, all of it was thrown away and the next visit began again from the first file, so on a weak line the app might never work without internet, and updates never came. Now each file gets up to three tries, and a try that was cut off goes on where it stopped (`loadSure()` and `keep()` in `sw.js`). In the test a line that broke after 120 files needed only the other 90 at the next visit.
+- New test: `install_weak.py`. The list of tests names the newer ones.
+
 ## v5.200.0 (2027-01-02): a clear sign-in form
 - **Signing in is a real form now.** Names over the two boxes, "Show password", Enter on the keyboard signs in, the password helper of the phone recognises it, and a second tap does not send it twice. The answer stays in clear words beside the button (wrong password, too many tries, no internet, no such email) instead of a short note at the edge, sometimes in the words of the service.
 - Test: `signin.py`, with a made-up account service. No real account is touched.
