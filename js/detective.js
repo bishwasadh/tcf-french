@@ -5,7 +5,7 @@
 // Nothing is closed, and nobody loses: a wrong answer is explained and costs a few seconds. When the clock is at zero, the train waits.
 import { state, save, today, dayRec, bump } from './store.js';
 import { $, esc, render, onLeave, shuffle, fmtTime } from './ui.js';
-import { speak, stop, atPace, heard, guardSound, SLOW } from './speech.js';
+import { speak, stop, atPace, heard, guardSound, SLOW, SILENCE, isIOS } from './speech.js';
 import { watch } from './wave.js';
 import { dealt } from './motion.js';
 import { loud } from './people.js';
@@ -51,6 +51,8 @@ export async function screenCase(id) {
 }
 
 const player = watch(new Audio()); player.preload = 'auto';
+// An iPhone only lets a player start by itself after a tap has started it once. The people speak some seconds after the tap: without this the first line came in the phone's voice.
+if (isIOS) { const first = e => { if (!e.isTrusted || !e.target.closest?.('a[href^="#/case/"],#case')) return; document.removeEventListener('click', first, true); if (player.paused) { player.src = SILENCE; player.play().catch(() => { }); } }; document.addEventListener('click', first, true); }
 function game(c, saved) {
   render('Case ' + c.n, `<div class="dcase" id="case"><div class="dstage" id="stage"></div><div class="chud"><button type="button" class="cround" id="cx" aria-label="Leave the case">${ic('x')}</button><span class="cclock" id="cclock" role="timer" hidden>${ic('train')}<b></b></span><button type="button" class="cround" id="cpause" aria-label="Pause">${ic('pause')}</button></div><div class="cflash" id="cflash" aria-hidden="true"></div></div>`, { back: '#/game' });
   const root = $('#case'), stage = $('#stage'), clock = $('#cclock'), S = { t: 0, left: saved?.left ?? c.time, i: saved?.i ?? -1, held: false, run: false, right: saved?.right || 0, of: saved?.of || 0, missed: saved?.missed || [] };

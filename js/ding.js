@@ -1,6 +1,10 @@
 // Two short sounds after an answer: a bright chime for right, a soft low one for wrong. Drawn by the phone itself, no files.
 // Off in the mock tests (the real exam has none) and with the switch in Settings.
 import { state } from './store.js';
+// After the phone was locked or another app was open, an iPhone can say "running" while the sound sleeps (seen on iOS 27). The first tap after coming back puts it to sleep for real and wakes it.
+let back = 0; document.addEventListener('visibilitychange', () => { if (!document.hidden) back++; });
+export function keepAwake(get) { let done = 0; document.addEventListener('click', () => { if (done === back) return; done = back; const c = get(); if (c?.state === 'running') c.suspend().then(() => c.resume()).catch(() => { }); }, true); }
+keepAwake(() => ctx);
 let ctx = null, timer = 0, run = 0;                    // run = right answers in a row; the chime climbs a little with each
 addEventListener('hashchange', () => { run = 0; });
 // One note: f Hz, starts at t, lasts len seconds.

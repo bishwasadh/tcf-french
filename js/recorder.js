@@ -21,7 +21,8 @@ function mime() {                                                     // AAC fir
   for (const m of ['audio/mp4;codecs=mp4a.40.2', 'audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg']) if (MediaRecorder.isTypeSupported?.(m)) return m;
   return '';
 }
-export const openMic = () => navigator.mediaDevices.getUserMedia({ audio: true });
+// While the page is set to "playback" (the walk, js/track.js) an iPhone refuses the microphone.
+export const openMic = () => { try { if (navigator.audioSession?.type === 'playback') navigator.audioSession.type = 'auto'; } catch { } return navigator.mediaDevices.getUserMedia({ audio: true }); };
 // start() → returns { stop(): Promise<{blob, mime, secs}> }. With a microphone from openMic(), that one is used and stays open.
 export async function start(open) {
   const stream = open || await openMic();

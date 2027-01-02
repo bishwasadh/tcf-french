@@ -1,11 +1,13 @@
 // The quiet sound of a place (data/pic/sound/, made by tools/sounds/places.sh): a café, a bus, a street. Only while people talk in a scene or a talk with a real picture, far below the voice.
 // Never in a test, never while the microphone listens, and not when it is switched off in Settings. A place without a sound here is quiet in real life too.
 import { state } from './store.js';
+import { keepAwake } from './ding.js';
 const OF = {
   s02: 'street', s03: 'talk', s06: 'talk', s07: 'hall', s08: 'wind', s09: 'bus', s11: 'kitchen', s14: 'hall', s15: 'hall', s16: 'park',
   r02: 'hall', r04: 'park', r05: 'street', r08: 'talk', r10: 'talk', r12: 'hall', r13: 'street', r15: 'kitchen', r17: 'talk', r18: 'street', r20: 'metro', r22: 'park', r23: 'park', r24: 'park', r25: 'park', r27: 'talk', r28: 'sea', r29: 'talk',
 };
 const LOUD = .55, files = new Map();
+keepAwake(() => ctx);
 let ctx = null, now = null, last = 0, timer = 0;
 export const placeSound = id => OF[id] || '';
 // The sound begins at the first and ends at the last sample that is not silence: an mp3 has a short gap at both ends, and the loop would limp.

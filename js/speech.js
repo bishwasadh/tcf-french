@@ -92,11 +92,14 @@ function playUrl(url, rate, real) {
   });
 }
 // Call this in a tap: afterwards an iPhone lets the exam start the next recordings by itself.
-const SILENCE = 'data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQIAAACAgA==';
+export const SILENCE = 'data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQIAAACAgA==';
 export function unlock() {
   try { endPlay?.(false); player.src = SILENCE; player.play().catch(() => { }); } catch { }
   try { if (synth) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; synth.speak(u); } } catch { }
 }
+// The device's voice. Until Safari 27, cancel() also swallowed the line that was given right after it: so it is only called while something speaks, and the next line waits a moment.
+let cancelled = -1e9, turn = 0;
+function cancelVoice() { if (!synth || (synth.speaking === false && synth.pending === false)) return; synth.cancel(); cancelled = performance.now(); }
 const score = v => (/enhanced|premium|natural|neural/i.test(v.name) ? 10 : 0) + (v.localService ? 1 : 0);
 export function pickVoice(accent) {
   if (accent === 'main') accent = mainAccent;
@@ -133,7 +136,7 @@ export function speakEn(text) {
 }
 
 let token = 0;
-export function stop() { token++; again = null; endAside?.(false); if (synth) synth.cancel(); try { clip?.pause(); player.pause(); } catch { } endPlay?.(false); }
+export function stop() { token++; again = null; endAside?.(false); cancelVoice(); try { clip?.pause(); player.pause(); } catch { } endPlay?.(false); }
 
 // One sound or letter name, twice. The alphabet: a real person saying the letter. held = a single sound, spoken long by the woman or the man
 // ("~~é" in voices.json), because the real recordings are very short. Falls back to the device voice.
@@ -175,7 +178,7 @@ export async function speak(text, { accent = 'main', rate = 0.9, real = false, w
   endAside?.(false);
   if (accent === 'main') {
     accent = mainAccent; const own = voiceUrl(text, who) || realUrl(text);
-    if (own) { if (synth) synth.cancel(); try { clip?.pause(); } catch { } const ok = await playUrl(own, rate / .85, real); if (ok !== null) return ok; }
+    if (own) { cancelVoice(); try { clip?.pause(); } catch { } const ok = await playUrl(own, rate / .85, real); if (ok !== null) return ok; }
     else endPlay && (player.pause(), endPlay(false));
   }
   if (clips[text] && voiceStatus() !== 'ok') return new Promise(res => {
@@ -193,9 +196,10 @@ export async function speak(text, { accent = 'main', rate = 0.9, real = false, w
       u.rate = r; u.onstart = () => { if (!done) wave(true); }; u.onend = () => { if (u === mine) fin(true); }; u.onerror = () => { if (u === mine) fin(false); };
       // Safety net: some browsers never fire onend.
       clearTimeout(guard); guard = setTimeout(() => fin(true), 1500 + text.length * 140 / r);
-      synth.speak(u);
+      const my = ++turn, was = token, go = () => { if (u !== mine || done) return; if (my !== turn || was !== token) return fin(false); synth.speak(mine); };
+      if (isIOS && performance.now() - cancelled < 60) setTimeout(go, 80); else go();
     };
-    const redo = () => { if (done || real) return; u = null; synth.cancel(); say(); };
+    const redo = () => { if (done || real) return; u = null; cancelVoice(); say(); };
     again = redo; say();
   });
 }
@@ -242,7 +246,7 @@ export function accentFor(item, speaker) {
 }
 export async function playLines(item, from, to, { rate, onLine, real = false } = {}) {
   const my = row = ++token;
-  if (synth) synth.cancel();
+  cancelVoice();
   if (endPlay) { player.pause(); endPlay(false); }
   for (let i = from; i <= to && i < item.lines.length; i++) {
     if (my !== token) return false;

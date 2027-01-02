@@ -1,6 +1,8 @@
 // The sounds of the detective game (js/detective.js), made by the phone itself, no files: a low note under the night, a deep hit, a pin in the wall, a pen, the clock, a siren far away.
 // Off with the switch for sounds in Profile. hold(true) stops everything in the middle, hold(false) goes on at the same place.
 import { state } from './store.js';
+import { keepAwake } from './ding.js';
+keepAwake(() => (held ? null : ctx));
 let ctx = null, out = null, low = null, bed = null, held = false;
 const on = () => state.settings.dings !== false;
 function wake() { if (!on()) return false; try { if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); out = ctx.createGain(); out.gain.value = .8; out.connect(ctx.destination); } if (!held && ctx.state !== 'running') ctx.resume(); return true; } catch { return false; } }
