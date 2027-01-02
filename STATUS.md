@@ -2,10 +2,15 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.182.0 (2027-01-02): the Feed on short phones
+## v5.183.0 (2027-01-02): the Feed on short phones
 44 pages looked at on a small iPhone, light and dark; on 31 of them the end of the page and the page after an answer were measured, too. Only the Feed had a fault.
 - **An answer could lie under "Hands-free" or "Swipe up"**, and a picture under the tabs, when a card had much text. Now the picture gives way, and it disappears before the text does.
 - Test: `feedfit.py` (270 cards on three sizes of phone).
+## v5.182.0 (2027-01-02): the screen stays on while you listen
+- **The screen stays on while a voice speaks by itself.** An iPhone goes dark after 30 seconds without a tap, and then a story, a talk, a long recording, the hands-free Feed or "Keep saying" stopped. Now it stays on as long as something is heard, and may go dark 20 seconds after the last word. One lock for everybody in `js/awake.js`; the mock test, the recordings and the lessons for your ears use it, too. Lessons that play with the phone locked leave the screen alone.
+- **Lessons for your ears go on where you stopped**, also when the phone closed the app. The button says "Carry on". The same lesson now has the same order every time; the mixed ones are new every time and start at the beginning.
+- Test: `awake.py`. Not tried on a real iPhone.
+
 ## v5.181.0 (2027-01-02): a better speech checker
 From the search for the latest ways. The program that listens to your recordings is a new one from December 2026 (TinyASR), and it still works on the device alone.
 - **About a quarter fewer words heard wrong**, measured on 240 real recordings from many people, some with an African accent. 41 of 100 wrong words are marked as unclear, as before, but only 5 or 6 of 100 right ones (it was 12).
