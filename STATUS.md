@@ -2,7 +2,7 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.176.0 (2027-01-02): sound on the iPhone, and the keyboard
+## v5.177.0 (2027-01-02): sound on the iPhone, and the keyboard
 48 kinds of pages tapped through in a browser that imitates the iPhone's sound rules. No new content.
 - **The Game: the first line came in the phone's voice**, because the Game's own player had not been started by a tap. It is now (`js/detective.js`).
 - **A line in the device's voice was swallowed** when it came right after another sound. Until Safari 27, `cancel()` also drops the line given right after it (Apple's release notes, 46151521). `cancelVoice()` in `js/speech.js` only cancels when something speaks, and the next line waits 80 ms on iPhones.
@@ -10,6 +10,12 @@
 - **The keyboard no longer covers the page's button** (`interactive-widget=resizes-content`, Safari 27.3 and Android): the page ends above it, and the tabs wait while you type.
 - The microphone is asked for with the sound setting put back to normal (the walk changes it).
 - Tests: two new parts in `iphone_sound.py`, both fail without the repair. Not tried on a real iPhone.
+
+## v5.176.0 (2027-01-02): word cards ask for the French, too
+From the research of 2027-01-02 on what works in learning apps.
+- **A word you have known for a week or more comes every second time the other way round:** you see the picture and the meaning, say the French, then look and hear it. Until now the cards only went from French to the meaning. Trying to find a word before you hear it keeps it longer and helps speaking (Kang, Gollan and Pashler, 2013). New and shaky words are as before, and so are the days between two reviews. `otherWay()` in `js/app.js`, `wordCard()` in `js/art.js`.
+- No Listen button on that side, and no picture that has the French word written on it. "See the 1 words you know" is now "See the word you know".
+- Tests: `fast/turned.mjs`, `turned.py`. Not tried on a real iPhone.
 
 ## v5.175.0 (2027-01-02): exam facts checked again
 - **"The exam in plain words"** compared with canada.ca and the pages of four Québec centres. All scores, times and word counts were still right. Corrected or added: book the TCF Canada and not the TCF Québec; a few centres change a date for a fee; some ask for 30 days between two tries, not 20; the French rounds of Express Entry need NCLC 7 in all four parts; some centres show French letters on the screen; no coats or hoodies in some rooms.
