@@ -70,7 +70,7 @@ import { airHtml, airLine, airOn } from './onair.js';
 import { paperHtml } from './papers.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, TIPS, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.197.0';
+const VERSION = '5.199.0';
 const view = $('#view');
 // A word you have known for a week or more comes every second time the other way round: you see the meaning and say the French before you hear it. Finding a
 // word yourself keeps it longer than recognising it, and the speaking exam needs it (Kang, Gollan and Pashler, 2013).
@@ -1017,6 +1017,11 @@ async function boot() {
   // Only the lines that changed, so an open list or a half-typed password stays as it is. In or out of the account is another page.
   const whoNow = () => sync.user?.uid || (sync.status === 'signed-out' ? 'out' : ''); let who = whoNow(); onSync(() => { const w = whoNow(), other = w !== who; who = w; if (!location.hash.startsWith('#/settings')) return; if (other || !$('#syncline')) { screenSettings(); return; } $('#syncline').textContent = syncWords(); const x = document.querySelector('[data-pane=account] .sub'); if (x) x.textContent = PANE.account(); });
   setCalm(quiet, () => { if (/^#\/(today|progress|settings)?$/.test(location.hash || '#/')) route(); }, () => { setTeacher(state.settings.teacher || 'w'); setMainAccent(state.settings.accent || 'qc'); applyTheme(); });      // the voice and the look chosen on the other device
+  // Text copied from a PDF can hold é as two signs, e and its accent. It looks the same, but would count as a mistake and as one word more.
+  document.addEventListener('input', e => {
+    const b = e.target, v = b.value; if (e.isComposing || typeof v !== 'string' || !/[\u0300-\u036f]/.test(v) || !b.matches('textarea,input[type=text],input[type=search],input:not([type])')) return;
+    const k = v.slice(0, b.selectionStart).normalize('NFC').length; b.value = v.normalize('NFC'); b.setSelectionRange(k, k);
+  }, true);
   onFull(sayFull); onSave(updateStreak); startClock(); initCopies(); onSave(() => { setPace(state.settings.pace); showPace(); });      // also when the speed comes from another device
   if (window.speechSynthesis) speechSynthesis.addEventListener?.('voiceschanged', () => { if (location.hash.startsWith('#/settings')) screenSettings(); });
   if (isStandalone) { samePage(); keepPage(); }

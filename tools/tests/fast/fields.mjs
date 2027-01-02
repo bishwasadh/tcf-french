@@ -23,4 +23,6 @@ await p.go('#/drill/verbs'); let i = 0; while (!$('#ans') && i++ < 12) { const c
 f = $('#ans'); ok(f && $$('[data-into="ans"]').length === 9, 'the verb drill has the letters');
 if (f) { f.value = ''; tap('ç'); ok(f.value === 'ç', 'and they go into its field'); }
 await p.go('#/write/wr01'); ok(!p.errs.length, 'no errors ' + (p.errs[0] || ''));
-p.close(); console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(bad ? 1 : 0);
+p.close(); { const q = await boot({ st: state(46), hash: '#/writing/1' }); await q.until('#txt'); const t = q.$('#txt'), w = 'Je suis allé à la fête hier'; t.value = w.normalize('NFD') + ', oui'; t.setSelectionRange(14, 14); t.dispatchEvent(new q.W.Event('input', { bubbles: true })); await q.wait(30);
+  ok(t.value === w + ', oui' && t.selectionStart === 13 && /\b8 words/.test(q.text()), 'pasted text with split accents is made whole: ' + t.selectionStart + ' ' + q.text().match(/\d+ words, aim/)); q.close(); }
+console.log(bad ? 'BAD ' + bad : 'PASS'); process.exit(bad ? 1 : 0);

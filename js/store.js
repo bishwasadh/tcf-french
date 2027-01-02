@@ -15,7 +15,7 @@ export function addDays(day, n) {
 }
 
 // Does this word card come back now? After minutes: at that minute. After a day or more: from the morning of that day, not only at the hour it was learned.
-export const isDue = (c, now = new Date()) => !!c && (new Date(c.due) <= now || (c.scheduled_days >= 1 && today(new Date(c.due)) <= today(now)));
+export const isDue = (c, now = new Date()) => !!c && (new Date(c.due) <= now || (c.scheduled_days >= 1 && new Date(c.due) < new Date(now).setHours(24, 0, 0, 0)));
 
 function blank() {
   return {
