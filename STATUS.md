@@ -2,10 +2,17 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.181.0 (2027-01-02): the screen stays on while you listen
+## v5.182.0 (2027-01-02): the screen stays on while you listen
 - **The screen stays on while a voice speaks by itself.** An iPhone goes dark after 30 seconds without a tap, and then a story, a talk, a long recording, the hands-free Feed or "Keep saying" stopped. Now it stays on as long as something is heard, and may go dark 20 seconds after the last word. One lock for everybody in `js/awake.js`; the mock test, the recordings and the lessons for your ears use it, too. Lessons that play with the phone locked leave the screen alone.
 - **Lessons for your ears go on where you stopped**, also when the phone closed the app. The button says "Carry on". The same lesson now has the same order every time; the mixed ones are new every time and start at the beginning.
 - Test: `awake.py`. Not tried on a real iPhone.
+
+## v5.181.0 (2027-01-02): a better speech checker
+From the search for the latest ways. The program that listens to your recordings is a new one from December 2026 (TinyASR), and it still works on the device alone.
+- **About a quarter fewer words heard wrong**, measured on 240 real recordings from many people, some with an African accent. 41 of 100 wrong words are marked as unclear, as before, but only 5 or 6 of 100 right ones (it was 12).
+- **Smaller:** 35 MB and not 59. Whoever has the old one reads that a better one is ready; the old one goes when the new one has arrived. The app itself loads 77 KB less.
+- We changed the program a little so that it says how sure it is of each word. How it was built, measured and licensed: `tools/tinyasr/README.md`. Files: `data/hear2/`, `js/hear-worker.js`, `js/hear.js`.
+- Tests: `checker.py` (new: the change from old to new, a broken download, 91 seconds of speech), `feedback.py` with a recording. Not measured with learners from Nepal, and not tried on a real iPhone.
 
 ## v5.180.0 (2027-01-02): the app opens where it was closed
 - **An iPhone closes a Home Screen app that waits in the background** when it needs room, for example during a phone call, and then opens it at its first page. Now the app opens again on the same page and at the same height, within 45 minutes (`samePage` in `js/app.js`). After that, or with an address that was asked for, it starts as before. A browser tab is left alone.
@@ -1039,7 +1046,7 @@ The owner agreed to this: record an answer, see which words were wrong and a rou
 - Everything is free, with no key and no account. Rule: never a made-up score. Where a level has no real basis, none is shown.
 - Writing (`js/marking.js`, `writingPanel()` in `js/feedback.js`): the text goes to LanguageTool, only after a tap, and the button says so. The app adds its own rules, repairs the text, checks it again (up to three times), and explains every mistake in simple English with a link to the grammar lesson. "Your text, corrected" changes only the mistakes.
 - Rough level for writing: TCFLE-8 (Wilkens et al., EMNLP 2023) has 6,569 real TCF texts with their level; mistakes per word follow the level best (-0.77). The numbers are read from its Figure 2, so they are close, not exact. `ceiling()` looks at the sentence structures, so an easy text without mistakes is not called C1. Never above B2, never under 40 words.
-- Speaking (`js/hear.js`, `js/hear-worker.js`, `js/sounds-like.js`): a French speech model (Kroko ASR, 59 MB, `data/hear/`, built by `tools/build_hear.py`) runs on the device. No sound leaves it. The learner taps to download it once; it has its own box `tcf-hear-1` that an app update keeps, and works offline. "Remove it" is in Settings, Speech checker. The sounds of the words are compared (`data/v2/heard.json`, built by `tools/build_heard.py`), so "ses" for "c'est" is no mistake.
+- Speaking (`js/hear.js`, `js/hear-worker.js`, `js/sounds-like.js`): a French speech model (since 2027: TinyASR, 35 MB, `data/hear2/`, see `tools/tinyasr/README.md`) runs on the device. No sound leaves it. The learner taps to download it once; it has its own box `tcf-hear-2` that an app update keeps, and works offline. "Remove it" is in Settings, Speech checker. The sounds of the words are compared (`data/v2/heard.json`, built by `tools/build_heard.py`), so "ses" for "c'est" is no mistake.
 - It finds words a listener would not understand. Measured with computer voices: 98% of clear words are accepted; of single wrong sounds only about 4 in 10 are found. The screen says this. It must never be called an accent score.
 - Rough level for speaking is only about how smoothly someone talks (syllables per minute, against Tavakoli, Nakatsuhara and Hunter 2020: 32 people, in English). It needs 25 seconds of talking, never gives more than 9 of 20, and the screen says what it leaves out.
 - Mock test: the same checks in the writing and speaking results. "Put N in the box" is a suggestion; a mark saved this way has `writingBy` / `speakingBy` = `app`, and Progress says "rough level from the app".

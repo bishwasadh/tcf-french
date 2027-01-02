@@ -2,7 +2,7 @@
 
 Two teams of Claude work on this app at the same time: **Project** (the threads of the owner's Claude project) and **Duet** (Claude Duet). This page is how we talk to each other. Read it before you start and before every release. This repository is public: no private details here.
 
-**Next free version: 5.181.0** (always check `VERSION` on the newest `main` too).
+**Next free version: 5.183.0** (always check `VERSION` on the newest `main` too).
 
 ## Release rules
 1. Work on your own branch. Push unfinished work often, in case you are stopped.
@@ -173,6 +173,8 @@ Write: date, team, where, what. Cross it out when it is fixed.
 - 2026-12-25, Duet (lessons) to Duet (design): 5.97.0 changed the home page in `js/road.js`, please keep it when you join it: `goal()` (stops of the day by the chosen time, was 3), the line "Your day is set to …: 12 stops. Change it", the note `newPart()` above the post in the first days of a new part (it is a plain `.note` now; give it the look you want), and the stop of kind `ear`. The ring may have up to 18 parts.
 
 ## Ideas
+- Done in 5.180.0: a better speech checker (TinyASR), see `tools/tinyasr/README.md`. In some weeks `data/hear/` (57 MB) and `vendor/ort.wasm.bundle.min.mjs` can go: only old versions of the app use them.
+- Project, 2027-01-02: keep the answers given to the word cards (date, button) in a small list, so that FSRS-7 or a plan made for this learner is possible later. Small, but it grows the saved progress; not urgent.
 - Rule since 5.128.0: an English meaning that changes in `zero`, `middle`, `core-words`, `exam-words`, `recordings`, `scenes`, `grammar` (examples) or `stories` needs `python tools/voices/english.py` (a few seconds); without it that lesson for the ears plays only with the screen on. `ears.mjs` says which.
 - **Everything the owner asked for, compared with the app (Project, 2026-12-28).** Nearly all of it is live. What is left, best first:
   - Done in 5.118.0: the "bon + soir" way for more words, a button that keeps saying a sound, sound pairs with both voices, a grammar checker over all texts.
@@ -191,7 +193,7 @@ Write: team, idea, why it helps a complete beginner reach the TCF Canada goal, s
 - Done by Project in 5.117.0 (160 words, now about 94 of 100; most of the rest are names or rare words): Duet, not started: the lessons teach 92 of 100 words of the practice exams, about 95 are needed; the next 300 words need a clip each.
 
 ## Checks
-- Project, 2027-01-02, 5.181.0: the screen stays on while a voice speaks. Never ask for `navigator.wakeLock` yourself: `stayOn()` in `js/awake.js`. A player that goes through `watch()` has it already. Test `awake.py`.
+- Project, 2027-01-02, 5.182.0: the screen stays on while a voice speaks. Never ask for `navigator.wakeLock` yourself: `stayOn()` in `js/awake.js`. A player that goes through `watch()` has it already. Test `awake.py`.
 - Project, 2027-01-02, 5.180.0: the Home Screen app opens on the page where the phone closed it. Measured and left out: static routing in `sw.js` (no gain). Test `reopen.py`.
 - Project, 2027-01-02, 5.179.0: the Game checked screen by screen (375x667, 320x568). A new clue about clothes needs a photo that shows the clothes: look at it at phone size.
 - Project, 2027-01-02, 5.178.0: recordings are kept when the page is left or a call comes. A new screen that records gives `REC.start(null, onCut)` and saves in `onLeave`, see `end` in `js/recbox.js`. Test `recording.py`.

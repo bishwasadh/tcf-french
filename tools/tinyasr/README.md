@@ -1,0 +1,7 @@
+# The speech checker (data/hear2/)
+- **Model and engine:** TinyASR, github.com/dkaraush/tinyasr, Apache License 2.0 (LICENSE here). Taken on 2027-01-02, from the branch `main`. Model (SHA-256 starts with `bad824503ae2250a`) `models/fr-de.tzf.gz` unchanged, cut into files of 12 MB. Silence finder: Silero VAD (MIT), `silero_vad.onnx.gz` from huggingface.co/TelegramMessenger/TinyASR.
+- **Our change:** `confidence.patch` (`patch -p1 -d src < confidence.patch` in the main folder of TinyASR). Each word also says how sure the model is, `p` from 0 to 1: the mean over its pieces, counted among the pieces only, without "no letter here".
+- **Build:** in `web/wasm`: `RUSTFLAGS="-C target-feature=+simd128" cargo build --release --target wasm32-unknown-unknown`, then gzip to `engine-0.gz.bin`. `data/hear2/model.json` lists the files and their sizes. A new model needs a new folder and a new box name in `js/hear-worker.js`, `js/hear.js` and `sw.js`.
+- **Measured** (beam 4, wrong words of 100; the model before, Kroko, in brackets): 90 read sentences of FLEURS 8.9 (12.7), 150 with an African accent from OpenSLR 57 5.7 (7.3); our own clips with beam 1: 90 sentences 3.0 (2.8), 90 single words 10 (9). Below p = 0.85: 41 % of the wrong words, 5.5 % of the right ones (before, below 0.6: 40 % and 11.9 %).
+- Not measured: learners from Nepal, and a real iPhone.
+- The old model is still in `data/hear/` with `vendor/ort.wasm.bundle.min.mjs`; only old versions of the app use them. They can go in some weeks.
