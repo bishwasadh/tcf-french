@@ -2,6 +2,13 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.179.0 (2027-01-02): the app opens where it was closed
+- **An iPhone closes a Home Screen app that waits in the background** when it needs room, for example during a phone call, and then opens it at its first page. Now the app opens again on the same page and at the same height, within 45 minutes (`samePage` in `js/app.js`). After that, or with an address that was asked for, it starts as before. A browser tab is left alone.
+- **Guided writing:** what you change in the whole text at the end is kept when the app is closed before "Save my text". It was lost.
+- Measured, nothing to repair: 64 pages with the axe checker; memory, timers and listeners after 120 pages; static routing in the service worker (Safari 27, Chrome) does not make the start faster here, so it stays out.
+- Random taps everywhere, four screen sizes, a new and a full account: no error, no empty page, nothing that slides sideways.
+- Test: `reopen.py`. Not tried on a real iPhone.
+
 ## v5.178.0 (2027-01-02): a recording is never lost
 - **Leaving the page in the middle** threw the recording away, up to four minutes of talking. Weekly recording, One minute a day, Questions, Opinion and every other long speaking task now keep it and say so. Also when a phone call ends the microphone, and on an iPhone when another app opens (`onCut` in `js/recorder.js`).
 - **The screen stays on while you speak.** An iPhone goes dark after 30 seconds without a tap, and that ended the recording. Before, only the mock test did this.
