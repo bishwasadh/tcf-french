@@ -2,6 +2,13 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.203.0 (2027-01-02): backup on an iPhone
+- **Backup on an iPhone.** From the Home Screen app a download can open a page without a way back, and only closing the app helps (WebKit bug 290847, still open). There "Download" now opens the share window with "Save to Files". On a PC and on Android it stays a file.
+- The list of photographers and the licence of the chart recordings open under their links, also without leaving the app.
+- A file that is not a backup gets a clear answer instead of a technical one.
+- All 119 grammar lessons opened again at about 660 steps: no fault. 1,670 random taps with the app closed and opened again all the time: no fault.
+- New test: `noway.py`.
+
 ## v5.202.0 (2027-01-02): Carry on in the alphabet lessons
 - **"Carry on" in an alphabet lesson could lead to an error page.** A lesson that was left at a letter without a picture of its own opened with "This page could not open". Steps that come back from the storage now point to the items of the lesson again (`js/zero.js`). Found by random taps.
 - Random taps while a quarter of all files fail: no other fault.

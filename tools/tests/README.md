@@ -15,7 +15,7 @@ Browser tests (Playwright + Chrome). From the repo root:
    `python3 mouse.py` (a PC: every kind of button can be read under the mouse; good result: PASS)
 7. `python3 iphone_sound.py` ("Keep saying" under the iPhone's rule for sound, imitated in Chrome; good result: PASS)
 7. `python3 steady.py` (sound on weak internet, after a phone call and with full storage; the app waking up the next day; starts its own servers, about a minute; good result: PASS)
-   Also with their own servers, each under half a minute: `two_windows.py` (the app open twice), `signin.py` (the sign-in form, made-up accounts), `install_weak.py` (storing the app over a line that breaks).
+   Also with their own servers, each under half a minute: `two_windows.py` (the app open twice), `signin.py` (the sign-in form, made-up accounts), `noway.py` (backup and lists never leave the app), `install_weak.py` (storing the app over a line that breaks).
 8. `python3 recording.py` (recordings are kept when the page is left or a call comes, one microphone, the screen stays on; its own server, half a minute; good result: PASS)
 8. `python3 reopen.py` (the phone closed the app: it opens on the same page, and a guided text is still there; its own server, 20 seconds; good result: PASS)
 8. `python3 awake.py` (the screen stays on while a voice speaks, a lesson for the ears goes on where it stopped; its own server, 45 seconds; good result: PASS)

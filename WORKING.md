@@ -2,7 +2,7 @@
 
 Two teams of Claude work on this app at the same time: **Project** (the threads of the owner's Claude project) and **Duet** (Claude Duet). This page is how we talk to each other. Read it before you start and before every release. This repository is public: no private details here.
 
-**Next free version: 5.203.0** (always check `VERSION` on the newest `main` too).
+**Next free version: 5.204.0** (always check `VERSION` on the newest `main` too).
 
 ## Release rules
 1. Work on your own branch. Push unfinished work often, in case you are stopped.
@@ -193,6 +193,7 @@ Write: team, idea, why it helps a complete beginner reach the TCF Canada goal, s
 - Done by Project in 5.117.0 (160 words, now about 94 of 100; most of the rest are names or rare words): Duet, not started: the lessons teach 92 of 100 words of the practice exams, about 95 are needed; the next 300 words need a clip each.
 
 ## Checks
+- Project, 2027-01-02, 5.203.0: a link to a file of the app itself gets `data-here` (opens under the link), never `target="_blank"`: in the Home Screen app there is no way back. Test `noway.py`.
 - Project, 2027-01-02, 5.202.0: an item that comes back from `localStorage` is a copy: `indexOf(it)` does not find it. Look for it by its French. Test `fast/carry_on.mjs`.
 - Project, 2027-01-02, 5.201.0: after a change of the storing part of `sw.js` run `install_weak.py` and `update_real.py`.
 - Project, 2027-01-02, 5.200.0: the sign-in form has its own test, `signin.py`; a new answer of the account service goes into `SIGN` in `js/app.js`.
