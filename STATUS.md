@@ -2,7 +2,7 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.999.0 (2027-01-02): word cards ask for the French, too
+## v5.176.0 (2027-01-02): word cards ask for the French, too
 From the research of 2027-01-02 on what works in learning apps.
 - **A word you have known for a week or more comes every second time the other way round:** you see the picture and the meaning, say the French, then look and hear it. Until now the cards only went from French to the meaning. Trying to find a word before you hear it keeps it longer and helps speaking (Kang, Gollan and Pashler, 2013). New and shaky words are as before, and so are the days between two reviews. `otherWay()` in `js/app.js`, `wordCard()` in `js/art.js`.
 - No Listen button on that side, and no picture that has the French word written on it. "See the 1 words you know" is now "See the word you know".
