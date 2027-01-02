@@ -178,15 +178,23 @@ export function bump(kind, n = 1) {
 // ---------- Backup / restore ----------
 export function exportBackup() {
   const drafts = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i), v = localStorage.getItem(k); if (k.startsWith('draft-') && v) drafts[k] = v; }      // what you have begun to write
-  const blob = new Blob([JSON.stringify({ ...state, drafts }, null, 1)], { type: 'application/json' });
+  const name = `tcf-french-backup-${today()}.json`, blob = new Blob([JSON.stringify({ ...state, drafts }, null, 1)], { type: 'application/json' });
+  // On an iPhone a download from the Home Screen app opens a page without a way back (WebKit bug 290847). There the share sheet does it: "Save to Files".
+  if (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+    const files = [new File([blob], name, { type: blob.type })];
+    if (navigator.canShare?.({ files })) { navigator.share({ files }).catch(e => { if (e.name !== 'AbortError') download(blob, name); }); return; }
+  }
+  download(blob, name);
+}
+function download(blob, name) {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `tcf-french-backup-${today()}.json`;
+  a.download = name;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }
 export async function importBackup(file) {
-  const { drafts, ...s } = JSON.parse(await file.text()) || {};
+  let read; try { read = JSON.parse(await file.text()); } catch { } const { drafts, ...s } = read || {};
   if (s.v !== 1) throw new Error('This is not a TCF French backup file.');
   s.writings = joinTexts(s.writings, state.writings);      // the progress is the one of the backup, but no text gets lost
   if (state.gone) { wanted(s); s.gone = joinGone(s.gone, state.gone); }

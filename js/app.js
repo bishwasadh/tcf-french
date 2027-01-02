@@ -70,7 +70,7 @@ import { airHtml, airLine, airOn } from './onair.js';
 import { paperHtml } from './papers.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, TIPS, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.203.0';
+const VERSION = '5.205.0';
 const view = $('#view');
 // A word you have known for a week or more comes every second time the other way round: you see the meaning and say the French before you hear it. Finding a
 // word yourself keeps it longer than recognising it, and the speaking exam needs it (Kang, Gollan and Pashler, 2013).
@@ -975,6 +975,15 @@ function waitFor(was, at, work) {
   const end = () => { clearTimeout(a); clearTimeout(b); }; work.then(end, end);
 }
 document.addEventListener('click', e => { if (e.target.closest?.('[data-retry]')) route(); });
+// A file of the app itself opens under its link: from the Home Screen of an iPhone there would be no way back from it.
+document.addEventListener('click', async e => {
+  const a = e.target.closest?.('a[data-here]'); if (!a) return; e.preventDefault(); const p = a.closest('p'), was = p.nextElementSibling; if (was?.matches('.here')) { was.remove(); return; }
+  try {
+    const r = await fetch(a.getAttribute('href')); if (!r.ok) throw 0; const t = await r.text(), box = document.createElement('div'); box.className = 'here';
+    if (/\.html$/.test(a.getAttribute('href'))) { box.append(...new DOMParser().parseFromString(t, 'text/html').querySelectorAll('body > p, body > ul')); box.querySelectorAll('a').forEach(x => { x.target = '_blank'; x.rel = 'noopener'; }); } else { box.textContent = t; box.style.whiteSpace = 'pre-wrap'; }
+    p.after(box);
+  } catch { toast('This list needs the internet.'); }
+});
 // A page that cannot open says so, with a way out and a way to a repair. The rest of the app goes on. Everything that is saved stays.
 function pageFault(e, name, was, at) {
   setTimeout(() => { throw e; });      // still a fault for the console and for the tests

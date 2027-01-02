@@ -2,9 +2,16 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.204.0 (2027-01-02): twenty-one hours
+## v5.205.0 (2027-01-02): twenty-one hours
 - **"Vingt et une heures", not "vingt et un heures".** An hour and a minute are feminine. "Numbers by ear" said 21:00, 14:01 or 9:31 with "un", and the line under a sentence with "21 h" showed it, too. Repaired in the drill, in the lines and in the speech check (`feminine()` in `js/say.js`).
 - Read again for two right answers or a wrong one: all questions of the 119 grammar lessons, "Join two sentences", "Say it another way" and "Typical mistakes" (about 950 questions). No other mistake.
+## v5.204.0 (2027-01-02): backup on an iPhone
+- **Backup on an iPhone.** From the Home Screen app a download can open a page without a way back, and only closing the app helps (WebKit bug 290847, still open). There "Download" now opens the share window with "Save to Files". On a PC and on Android it stays a file.
+- The list of photographers and the licence of the chart recordings open under their links, also without leaving the app.
+- A file that is not a backup gets a clear answer instead of a technical one.
+- All 119 grammar lessons opened again at about 660 steps: no fault. 1,670 random taps with the app closed and opened again all the time: no fault.
+- New test: `noway.py`.
+
 ## v5.203.0 (2027-01-02): 31 sentences said again, more clearly
 
 - **All 8,995 spoken sentences were heard by two speech programs, and 41 had a word that both heard wrong.** They were recorded again. 31 are now understood and replace the old ones, for example "J'ai mal au ventre" (sounded like "au vin"), "Un automobiliste roule sans phares" and the end of Marie's invitation, where "À samedi !" was garbled.
