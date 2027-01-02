@@ -2,6 +2,11 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.192.0 (2027-01-02): lessons for your ears go on in Safari, too
+- **"Carry on" in the lessons for your ears began at the start in Safari's engine.** WebKit forgets a place that is set before it has read the recording, or while it is paused. The wanted place is now kept until the player really is there (`want` in `js/track.js`). Found in real WebKit, no other test could see it.
+- Also tried there and good: the listening part of the mock test for a minute, a long recording, word cards, the app without internet (a lesson, the Game, the dictionary).
+- Test: new part in `webkit_sound.py`.
+
 ## v5.191.0 (2027-01-02): the phone turned on its side
 - **The Feed on its side:** the words, "Swipe up" and "Hands-free" lay over each other. Now every card fits, without its picture.
 - **The Game on its side:** the message of the thief ran under the questions, and the second suspect stood behind them.
