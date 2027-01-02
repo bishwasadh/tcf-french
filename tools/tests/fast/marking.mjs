@@ -3,6 +3,10 @@
 import fs from 'node:fs';
 const ROOT = new URL('../../..', import.meta.url).pathname; let bad = 0; const ok = (x, what) => { if (!x) bad++; console.log(x ? 'ok ' : 'BAD', what); };
 const S = await import(ROOT + 'js/sounds-like.js'), M = await import(ROOT + 'js/marking.js'); S.setHeardWords(JSON.parse(fs.readFileSync(ROOT + 'data/v2/heard.json')));
+// The checker writes prices, times and letters in its own way: what was said well counts as said well.
+for (const [said, wrote] of [['Sept dollars cinquante.', '7,50$.'], ['dix-neuf heures trente', '19:30.'], ['Je finis à trois heures et demie.', 'Je finis à 3:30.'], ['un quatre et demi', 'Un 4,5.'], ['le premier mai', 'Le 1er mai.'], ['mille deux cents dollars par mois', '1200 $ par mois.'], ['à vingt et une heures', 'à 21 heures'], ['Je voudrais un thé.', 'Je voudrais un T.'], ['dix pour cent', '10 %'], ['au deuxième étage', 'au 2e étage'], ['neuf heures et quart', '9 h 15']])
+  ok(S.compare(said, wrote).every(w => w.ok === 'yes'), `"${wrote}" is "${said}"`, JSON.stringify(S.compare(said, wrote).filter(w => w.ok !== 'yes')));
+ok(S.compare('Sept dollars cinquante.', '8,50$.')[0].ok !== 'yes', 'a wrong price stays wrong'); ok(S.compare('à trois heures', 'à 13 heures')[1].ok !== 'yes', 'a wrong time stays wrong');
 const spell = 'FR_SPELLING_RULE', E = ['acheté', 'achète', 'acheter', 'achevé'];
 // answers = { word: [rule, suggestions] }; a word is reported wherever it stands
 const ask = answers => async t => Object.entries(answers).flatMap(([w, [id, good]]) => [...t.matchAll(new RegExp(`(?<!\\p{L})${w}(?!\\p{L})`, 'gu'))].map(m => ({ offset: m.index, length: w.length, message: '', replacements: good.map(value => ({ value })), rule: { id, category: { id: id === spell ? 'TYPOS' : 'GRAMMAR' } } }))).sort((a, b) => a.offset - b.offset);

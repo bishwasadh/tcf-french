@@ -5,7 +5,7 @@ import { C } from './content.js';
 import { speak, stop } from './speech.js';
 import { $, esc, toast } from './ui.js';
 import { markText, changes, goodThings, linksIn, syllables, textWords, LV } from './marking.js';
-import { compare, wordsOf, setHeardWords, hasHeardWords } from './sounds-like.js';
+import { aloud, compare, wordsOf, setHeardWords, hasHeardWords } from './sounds-like.js';
 import { barSpeed } from './say.js';
 import { canHear, hearReady, hearLoading, getHear, dropHear, hear, hadOld, HEAR_MB, SURE } from './hear.js';
 
@@ -104,7 +104,7 @@ export async function sentencePanel(box, { blob, target, slow = .7 }) {
 // Speed of talking, compared with a small study. Middle values: A2 73, B1 135, B2 172 syllables a minute, pauses included.
 // The mark never goes above 9 of 20: smooth talking alone does not prove a high level.
 export function flowOf(r) {
-  const W = r.words.filter(w => /\p{L}/u.test(w.w)); const syl = W.flatMap(w => wordsOf(w.w)).reduce((a, w) => a + syllables(w), 0), talk = Math.max(r.talk, 1), rate = Math.round(syl / talk * 60), sure = W.filter(w => w.p >= SURE).length / Math.max(1, W.length);
+  const W = r.words.filter(w => /\p{L}/u.test(w.w)); const syl = wordsOf(aloud(r.words.map(w => w.w).join(' '))[0]).reduce((a, w) => a + syllables(w), 0), talk = Math.max(r.talk, 1), rate = Math.round(syl / talk * 60), sure = W.filter(w => w.p >= SURE).length / Math.max(1, W.length);
   const L = talk < 25 || syl < 40 || sure < .65 ? null : rate < 104 ? ['A2'] : rate < 154 ? ['B1'] : ['B2']; return { syl, talk, rate, sure, level: L, mark: L && { A2: 4, B1: 7, B2: 9 }[L[0]], stops: r.stops.filter(s => s > 1.5).length };
 }
 const WHY_S = f => `<p>You said about ${f.rate} syllables a minute, pauses included. In a study of 32 people in a speaking test, those at A2 said about 73, at B1 135, and at B2 172. That test was in English, and the group was small, so take this as a hint.</p><p>This level is only about how smoothly you talk. It does not know your accent, your grammar or your ideas. If you read your answer aloud, it says more about reading. Study: Tavakoli and others, 2020.</p>`;
