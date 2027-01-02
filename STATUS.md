@@ -2,11 +2,16 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.213.0 (2027-01-02): listening counts as study time
+## v5.214.0 (2027-01-02): listening counts as study time
 - **Listening is study time, too.** The study time on the Progress page stopped two minutes after the last touch. So the Feed without hands, a story, and above all a lesson for the ears on a locked phone were not counted. Now a voice that plays keeps the clock going, and on a locked phone the seconds that were really played count (a jump in the lesson does not).
 - An address that the app does not know opens the home page properly (its tab was not lit and the row with Library and Feed was missing). A lone "%" in an address no longer breaks a page.
 - Tried: 462 strange addresses, and 16 pages at tablet size.
 - Tests: new `heard_time.py`, new lines in `fast/open.mjs`.
+
+## v5.213.0 (2027-01-02): own voices for the words of the tables and the first lessons
+
+- **162 clips for 99 words and short sentences** of the reference tables and the lessons `z41` to `z45` (the days and numbers, mon père, je finis, j'attends, à l'école, il me connaît ...). Until now the voice of the phone said them. A clip was left out when two speech programs both heard another word. When only one of the two voices says a word clearly, that voice is used for both.
+- Still with the voice of the phone: eux, mon amie, ces livres, bel, nouvel, cédille. Checked by computer only, no person has listened.
 
 ## v5.212.0 (2027-01-02): the iPhone's Increase Contrast
 - **"Increase Contrast" on the iPhone counts.** Who has it on (Settings, Accessibility, Display & Text Size) gets darker words, stronger colours and clear edges, by day and in the evening. For everybody else nothing changes.
