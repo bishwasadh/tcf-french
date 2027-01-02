@@ -1,5 +1,5 @@
 {
-"v": "5.205.0",
+"v": "5.206.0",
 "f": {
 "charts.css": "7ebbec70bccc",
 "data/credits.html": "149c2faf2f8c",
@@ -102,11 +102,11 @@
 "icons/apple-touch-icon.png": "13f5966de81d",
 "icons/icon-192.png": "5b6d9a658974",
 "icons/icon-512.png": "bd1ea8ca179b",
-"index.html": "8761f3f49292",
+"index.html": "96f44a2e350d",
 "js/about.js": "a20a691b6534",
 "js/almost.js": "ac7fb6fb6351",
 "js/aloud.js": "976b502533d2",
-"js/app.js": "b08a5c651460",
+"js/app.js": "aa95b2dc8de8",
 "js/around.js": "6ba8edc093b7",
 "js/art-cards.js": "4909e696e18a",
 "js/art-more.js": "145253117731",
