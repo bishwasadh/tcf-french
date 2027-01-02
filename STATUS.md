@@ -2,6 +2,11 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.180.0 (2027-01-02): the Feed on short phones
+44 pages looked at on a small iPhone, light and dark; on 31 of them the end of the page and the page after an answer were measured, too. Only the Feed had a fault.
+- **An answer could lie under "Hands-free" or "Swipe up"**, and a picture under the tabs, when a card had much text. Now the picture gives way, and it disappears before the text does.
+- Test: `feedfit.py` (270 cards on three sizes of phone).
+
 ## v5.179.0 (2027-01-02): the Game, checked screen by screen
 The three cases read again and every screen looked at on four sizes of phone. No new content.
 - **Case 2 was not fair:** the clue says "no dress", and Nadia had to be crossed out, but her photo ended above the skirt and looked like a sweater. The photos of case 2 now show people down to the hips (`standing()` in `tools/pictures/case.py`).
