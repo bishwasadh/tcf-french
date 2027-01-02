@@ -38,12 +38,16 @@ export async function buildTrack(steps) {
 // One player for the whole time, so that an iPhone lets the next lesson start by itself. The buttons of the locked screen and of the headphones work, too.
 const player = watch(new Audio()); let url = '', H = {};
 const session = navigator.mediaSession;
-player.addEventListener('timeupdate', () => H.time?.(player.currentTime)); player.addEventListener('ended', () => H.end?.());
+// WebKit forgets a place that is set before the recording is read, and some versions also one that is set while it is paused: they begin at the start.
+// So the wanted place is kept until the player really is there, and asked for again when it starts to play.
+let want = null, tries = 0; const jump = () => { if (want === null) return; if (Math.abs(player.currentTime - want) < .6 || tries > 4) { want = null; return; } tries++; player.currentTime = want; };
+for (const e of ['loadedmetadata', 'playing', 'seeked']) player.addEventListener(e, () => { if (e !== 'seeked' || !player.paused || Math.abs(player.currentTime - want) < .6) jump(); });
+player.addEventListener('timeupdate', () => { if (want === null && !player.seeking) H.time?.(player.currentTime); }); player.addEventListener('ended', () => H.end?.());
 for (const e of ['play', 'pause']) player.addEventListener(e, () => H.state?.(!player.paused));
 const handler = (k, f) => { try { session?.setActionHandler(k, f); } catch { } };
 export const track = {
   open(blob, { title, time, end, state, back, next }) {
-    H = { time, end, state }; if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(blob); player.src = url; atPace(player, track.rate);
+    want = null; H = { time, end, state }; if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(blob); player.src = url; atPace(player, track.rate);
     if (session && window.MediaMetadata) session.metadata = new window.MediaMetadata({ title, artist: 'TCF French', album: 'Lessons for your ears', artwork: [{ src: new URL('icons/icon-512.png', document.baseURI).href, sizes: '512x512', type: 'image/png' }] });
     handler('play', () => track.play()); handler('pause', () => player.pause()); handler('previoustrack', back); handler('nexttrack', next);
   },
@@ -51,7 +55,7 @@ export const track = {
   warm() { stop(); if (url) URL.revokeObjectURL(url); player.src = url = URL.createObjectURL(new Blob([QUIET, QUIET, QUIET], { type: 'audio/mpeg' })); player.play().catch(() => { }); },
   play: async () => { stop(); try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { } atPace(player, track.rate); await player.play().catch(() => H.state?.(false)); },
   pause() { player.pause(); },
-  seek(t) { player.currentTime = t + .01; },
-  close() { H = {}; if (!url) return; player.pause(); player.removeAttribute('src'); URL.revokeObjectURL(url); url = ''; for (const k of ['play', 'pause', 'previoustrack', 'nexttrack']) handler(k, null); if (session) session.metadata = null; try { if (navigator.audioSession) navigator.audioSession.type = 'auto'; } catch { } },
+  seek(t) { want = t + .01; tries = 0; if (player.readyState) jump(); },
+  close() { want = null; H = {}; if (!url) return; player.pause(); player.removeAttribute('src'); URL.revokeObjectURL(url); url = ''; for (const k of ['play', 'pause', 'previoustrack', 'nexttrack']) handler(k, null); if (session) session.metadata = null; try { if (navigator.audioSession) navigator.audioSession.type = 'auto'; } catch { } },
   rate: .9,
 };

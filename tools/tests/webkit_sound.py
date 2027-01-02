@@ -40,5 +40,7 @@ try:
     fresh('dictation'); time.sleep(3); L=log(); ok('dictation speaks when it opens',not no(L),L)
     fresh('story/'+J('stories')['chapters'][0]['id']); tap('#play') or tap('.primary'); time.sleep(9); L=log(); ok('a story goes on line by line',sum(x.startswith('heard') for x in L)>=2 and not no(L),L)
     fresh('charts/vowels'); d.execute_script('__s.length=0'); [e for e in d.find_elements(By.CSS_SELECTOR,'#view button') if 'Play all' in e.text][0].click(); time.sleep(8); L=log(); ok('the vowels play one after the other',sum(x.startswith('heard') for x in L)>=3 and not no(L),L)
+    fresh('ear'); h=d.execute_script("return document.querySelectorAll('#view .shelf')[1].querySelector('a').getAttribute('href')"); see=lambda:d.execute_script("return [parseFloat(document.querySelector('#eBar').style.width),document.querySelector('#ePlay').innerText,document.querySelector('#eSt').innerText]")
+    d.execute_script("location.hash=arguments[0]",h); time.sleep(2); tap('#ePlay'); time.sleep(1); [tap('#eFwd') for _ in range(3)]; time.sleep(1.2); was=see(); d.execute_script("location.hash='#/today'"); time.sleep(.6); d.execute_script("location.hash=arguments[0]",h); time.sleep(2.5); now=see(); ok('a lesson for the ears stands where it stopped',now[0]>=was[0] and 'Carry on' in now[1],(was,now)); tap('#ePlay'); time.sleep(3); now=see(); ok('and really plays from there',now[0]>=was[0] and 'Pause' in now[1],(was,now))
 finally: d.quit()
 print('PASS' if not bad else 'PROBLEMS: '+', '.join(bad)); sys.exit(1 if bad else 0)

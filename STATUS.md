@@ -2,6 +2,11 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.191.0 (2027-01-02): lessons for your ears go on in Safari, too
+- **"Carry on" in the lessons for your ears began at the start in Safari's engine.** WebKit forgets a place that is set before it has read the recording, or while it is paused. The wanted place is now kept until the player really is there (`want` in `js/track.js`). Found in real WebKit, no other test could see it.
+- Also tried there and good: the listening part of the mock test for a minute, a long recording, word cards, the app without internet (a lesson, the Game, the dictionary).
+- Test: new part in `webkit_sound.py`.
+
 ## v5.190.0 (2027-01-02): back to the same place, and the first try in WebKit
 - **Back from a lesson to the same place.** The whole path (`#/zero`) always jumped to the next lesson, also when you were looking at another part of it. Now it comes back to where you were, unless the next lesson was near. The folds that were open in a long list (lessons for your ears, grammar and others) are open again (`js/motion.js`).
 - **Tried in WebKit, the engine inside Safari, for the first time** (WebKitGTK 2.52 on Linux, steered like a person's taps): 77 kinds of pages and 1,200 random taps without an error. Its own rule "no sound without a tap" is the real one, and under it "Keep saying", the hands-free Feed, stories, talks, dictation, the vowel chart and the first line in the Game are all heard. It is not an iPhone: another sound system, no voices of the phone, no keyboard on the screen.

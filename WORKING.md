@@ -193,6 +193,7 @@ Write: team, idea, why it helps a complete beginner reach the TCF Canada goal, s
 - Done by Project in 5.117.0 (160 words, now about 94 of 100; most of the rest are names or rare words): Duet, not started: the lessons teach 92 of 100 words of the practice exams, about 95 are needed; the next 300 words need a clip each.
 
 ## Checks
+- Project, 2027-01-02, 5.191.0: in WebKit `currentTime` set before "loadedmetadata" or while paused can be lost: use `track.seek()` or wait for "playing".
 - Project, 2027-01-02, 5.190.0: the app can be tried in real WebKit here: `apt-get install webkit2gtk-driver xvfb`, see the head of `tools/tests/webkit_sound.py`. Use it for anything about sound or Safari.
 - Project, 2027-01-02, 5.189.0: looked at on a PC with a mouse. A button with a light ground of its own needs a line in the last `@media (hover:hover)` of `look.css`. Test `mouse.py`.
 - Project, 2027-01-02, 5.187.0: a page that waits for a file says so, with "Try again". Give `fetch` of a later file a limit: `{ signal: AbortSignal.timeout?.(40000) }`.
