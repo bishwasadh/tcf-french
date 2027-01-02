@@ -2,6 +2,12 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.188.0 (2027-01-02): the Game and the buttons on a PC
+Looked at with a mouse, 1200 and 1366 px wide. No new content.
+- **The Game on a PC:** the night was only as wide as a page, with white on both sides. Now it goes from side to side, and case 3 shows whole faces there, too.
+- **Words that vanished under the mouse:** the photos in the Game, "Hands-free" in the Feed and the letter and word boxes of the charts (the last three only in the evening colours).
+- Test: `mouse.py` (270 buttons, by day and in the evening).
+
 ## v5.187.0 (2027-01-02): clear words when a page waits for the internet
 - **A page that needs one more file on weak internet** showed the page before, or "Loading…" for ever, and when the file failed it offered "Get the newest version", which does not help. Now it says "Loading…" after 0.7 seconds, and after 12 seconds or when the file does not arrive it says so, with "Try again" (`waitFor` and `pageFault` in `js/app.js`). This matters only before these files are saved on the phone.
 - Every extra file was let fail and hang once: each page recovers at the next try.
