@@ -2,7 +2,7 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.999.0 (2027-01-02): exam facts checked again
+## v5.175.0 (2027-01-02): exam facts checked again
 - **"The exam in plain words"** compared with canada.ca and the pages of four Québec centres. All scores, times and word counts were still right. Corrected or added: book the TCF Canada and not the TCF Québec; a few centres change a date for a fee; some ask for 30 days between two tries, not 20; the French rounds of Express Entry need NCLC 7 in all four parts; some centres show French letters on the screen; no coats or hoodies in some rooms.
 - **Looked at and left alone on purpose:** the word cards use FSRS-6. FSRS-7 is out (ts-fsrs 6), but its makers say that cards without a complete history of answers should stay on FSRS-6, and the app keeps none. Changing would put the learner's dates at risk for little gain.
 
