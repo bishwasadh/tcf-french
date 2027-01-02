@@ -70,11 +70,18 @@ import { airHtml, airLine, airOn } from './onair.js';
 import { paperHtml } from './papers.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, TIPS, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.185.0';
+const VERSION = '5.187.0';
 const view = $('#view');
 // A word you have known for a week or more comes every second time the other way round: you see the meaning and say the French before you hear it. Finding a
 // word yourself keeps it longer than recognising it, and the speaking exam needs it (Kang, Gollan and Pashler, 2013).
 const otherWay = (c, w) => !!c && !!w.en && c.stability >= 7 && c.reps % 2 === 1;
+// Two French words for the same meaning (une erreur, une faute): whoever said the other one was right, too. Not for the same word with another article or ending.
+const bare = s => s.toLowerCase().replace(/ \(.*?\)/g, '').replace(/^(une?|les?|la|des|du|de la) |^(de )?l['’]/, '').trim();
+function alsoRight(w) {
+  const en = w.en.toLowerCase().trim(), me = bare(w.fr), out = new Map();
+  for (const x of allWords()) { const b = bare(x.fr); if (x.en?.toLowerCase().trim() === en && !b.startsWith(me) && !me.startsWith(b) && !out.has(b)) out.set(b, x.fr.replace(/ \(.*?\)/g, '')); }
+  return [...out.values()];
+}
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
 
 // ---------------- Daily plan ----------------
@@ -292,6 +299,7 @@ function screenWords(only) {
     const w = queue[i];
     const isNew = !state.cards[w.id], first = isNew && !(w.zl && state.zero[w.zl]) && !seen.has(w.id); if (first) shown = true;      // a word you never met is shown first and asked a few cards later
     const turn = !first && !shown && otherWay(state.cards[w.id], w);
+    const also = shown && !first && otherWay(state.cards[w.id], w) ? alsoRight(w) : [];
     const pack = w.mine ? { name: 'My words' } : C.packs.find(p => p.id === w.pack);
     let rates = '';
     if (shown && !first) {
@@ -304,7 +312,8 @@ function screenWords(only) {
       <div class="card flash center">
         ${wordCard(w, shown, queue[i + 1], queue[i + 2], turn)}
         ${turn ? '<p class="muted" id="turned">Say it in French, then look.</p>' : `<div><button class="ghost" id="hear">🔊 Listen</button></div>${speedHtml()}`}
-        ${shown ? `<div class="zen">${esc(w.en)}${neHtml(w.fr, false, w.ne)}</div>
+        ${shown ? `<div class="zen">${esc(w.en)}${neHtml(w.fr, false, w.ne)}</div>${also.length ? `
+          <p class="small" id="also">Also right: <b lang="fr">${also.map(esc).join('</b>, <b lang="fr">')}</b></p>` : ''}
           ${pronHtml(w.fr, w.pron)}${noseHint([[w.fr, w.pron]])}
           ${w.note ? `<div class="muted small">${esc(w.note)}</div>` : ''}${piecesHtml(w.fr)}
           ${recordingCredit(w)}

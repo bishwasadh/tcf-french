@@ -11,4 +11,7 @@ for (const [s, r, turned] of [[20, 5, true], [20, 6, false], [3, 5, false]]) {
   p.click('#show'); await p.wait(20); ok(big()?.lang === 'fr' && big().textContent === w.fr && p.text().includes(w.en) && !!p.$('#hear'), t + 'the answer shows both'); ok(!p.$('#turned'), t + 'the task is gone');
   p.click('[data-rate="3"]'); await p.wait(20); ok(p.store().cards[w.id].reps === r + 1, t + 'the answer counts'); p.click('#undo'); await p.wait(20); ok(p.store().cards[w.id].reps === r, t + 'undo'); ok(!p.errs.length, 'no errors', p.errs.join()); p.close();
 }
+// Two French words with one meaning: the card names the other one, too, and not the same word with another article.
+const fs = await import('node:fs'), ALL = ['core-words', 'exam-words'].flatMap(f => { const j = JSON.parse(fs.readFileSync(new URL(`../../../data/v2/${f}.json`, import.meta.url))); return j.words || j; }), fault = ALL.find(w => w.fr === 'une faute') || ALL.find(w => w.fr === 'une erreur');
+{ const st = state(20); st.cards = { [fault.id]: card(20, 5) }; const p = await boot({ st, hash: '#/words' }); ok(!p.$('#also'), 'no other word before the answer'); p.click('#show'); await p.wait(20); ok(/erreur|faute/.test(p.$('#also')?.textContent) && !p.$('#also').textContent.includes(fault.fr), 'the other right word is named', p.$('#also')?.outerHTML); ok(!p.errs.length, 'no errors', p.errs.join()); p.close(); }
 console.log(`${n} checks: ${bad ? bad + ' BAD' : 'PASS'}`); process.exit(bad ? 1 : 0);
