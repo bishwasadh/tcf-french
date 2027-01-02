@@ -2,6 +2,11 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.197.0 (2027-01-02): word cards are there in the morning
+- **Word cards come back from the morning of their day.** A card learned at 10 in the evening for "tomorrow" was not there the next day before 10 in the evening, so somebody who learns in the morning found nothing and lost a day each time. Cards that wait a day or more now count by the day, like in Anki (`isDue()` in `js/store.js`); cards that come back after minutes still wait for the minute.
+- The card library counts days in UTC, and in Montréal the UTC day changes at 7 in the evening: it now gets the clock of the place (`nextCard()` in `js/app.js`), so a night is one day everywhere.
+- New test: `fast/morning.mjs`, tried in Toronto, Kathmandu, Pago Pago and Kiritimati.
+
 ## v5.196.0 (2027-01-02): two open windows no longer lose progress
 - **The app open in two windows of one browser: the older window wrote its progress over the newer one, and what was done in the newer one was lost.** Every save now looks first whether another window has stored something new, and joins both (`look()`, `store()`, "Two windows" in `js/store.js`). The other window takes it in at the next quiet moment, never in the middle of a lesson. A mock test that runs in the other window is left alone, and one that has ended stays ended.
 - If the recorder of a browser fails to start, the microphone is closed again.

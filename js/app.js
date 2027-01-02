@@ -2,7 +2,7 @@ import { todaysLesson, screenGrammar, screenLesson } from './grammar.js';
 import { loopBtn } from './loop.js';
 import { hoursCard, startClock, wireHours, fourRings } from './hours.js';
 import { state, save, today, addDays, daysBetween, dayRec, bump, onSave, exportBackup, importBackup, put, keepText, onFull, storageFull,
-  sync, initSync, onSync, signIn, signOutUser, resetPassword, syncNow, takeNew, setCalm, dropWord } from './store.js';
+  sync, initSync, onSync, signIn, signOutUser, resetPassword, syncNow, takeNew, setCalm, dropWord, isDue } from './store.js';
 import { C, loadContent, TAGS } from './content.js';
 import { speak, stop, playLines, hasVoice, voiceStatus, VOICE_HELP, setMainAccent, setPace, setTeacher, hasTeachers, hasExamVoices, warm, hushAside, unlock, isSounding, isIOS, isStandalone } from './speech.js';
 import { nclc, nclcLabel, TARGET, MAX, estimateFromLevels } from './scoring.js';
@@ -70,7 +70,7 @@ import { airHtml, airLine, airOn } from './onair.js';
 import { paperHtml } from './papers.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, TIPS, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.196.0';
+const VERSION = '5.197.0';
 const view = $('#view');
 // A word you have known for a week or more comes every second time the other way round: you see the meaning and say the French before you hear it. Finding a
 // word yourself keeps it longer than recognising it, and the speaking exam needs it (Kang, Gollan and Pashler, 2013).
@@ -83,6 +83,11 @@ function alsoRight(w) {
   return [...out.values()];
 }
 const F = fsrs(generatorParameters({ enable_fuzz: true, maximum_interval: 120 }));
+// The library counts days in UTC, and in Montréal the UTC day changes at 7 in the evening. So it gets the clock of this place: a night between two looks at a word is one day.
+const nextCard = (c, now, r) => {
+  const off = now.getTimezoneOffset() * 6e4, here = d => d && new Date(+new Date(d) - off), back = d => d && new Date(+d + off);
+  const x = F.next({ ...c, due: here(c.due), last_review: here(c.last_review) }, here(now), r); return { ...x, card: { ...x.card, due: back(x.card.due), last_review: back(x.card.last_review) } };
+};
 
 // ---------------- Daily plan ----------------
 const ISO_WEEK_START = d => { const x = new Date(d + 'T12:00'); const k = (x.getDay() + 6) % 7; x.setDate(x.getDate() - k); return today(x); };
@@ -259,7 +264,7 @@ function allWords() { return [...C.words, ...myWordList()]; }
 function wordQueue() {
   const now = new Date();
   const mine = myWordList();
-  const due = [...C.words, ...mine].filter(w => state.cards[w.id] && new Date(state.cards[w.id].due) <= now)
+  const due = [...C.words, ...mine].filter(w => state.cards[w.id] && isDue(state.cards[w.id], now))
     .sort((a, b) => new Date(state.cards[a.id].due) - new Date(state.cards[b.id].due));
   const left = Math.max(0, Math.max(state.settings.newPerDay || 10, stage() === 0 ? 20 : 0) - (state.newIntro[today()] || 0));
   const order = packOrder();
@@ -277,13 +282,13 @@ function reviveCard(c) { return { ...c, due: new Date(c.due), last_review: c.las
 // The words of a finished set (sets.js) become cards. Right the first time: back in about two days. The others wait in "Words you miss" at once (markMissed).
 function learnSet(L, ok) {
   const now = new Date(); let n = 0;
-  for (const w of L) { if (state.cards[w.id]) continue; let c = createEmptyCard(now); for (const r of ok(w) ? [Rating.Good, Rating.Good] : [Rating.Again, Rating.Good, Rating.Good]) c = F.next(c, now, r).card; state.cards[w.id] = JSON.parse(JSON.stringify(c)); n++; if (ok(w)) markKnown(w.fr); else markMissed(w); }
+  for (const w of L) { if (state.cards[w.id]) continue; let c = createEmptyCard(now); for (const r of ok(w) ? [Rating.Good, Rating.Good] : [Rating.Again, Rating.Good, Rating.Good]) c = nextCard(c, now, r).card; state.cards[w.id] = JSON.parse(JSON.stringify(c)); n++; if (ok(w)) markKnown(w.fr); else markMissed(w); }
   state.newIntro[today()] = (state.newIntro[today()] || 0) + n; bump('words', L.length);
 }
 // #/words = today's cards · #/words/<pack> = the cards of one pack, from any level, 20 new ones at a time
 function screenWords(only) {
   const now = new Date(), mine = allWords().filter(w => w.pack === only);
-  let queue = mine.length ? [...mine.filter(w => state.cards[w.id] && new Date(state.cards[w.id].due) <= now), ...mine.filter(w => !state.cards[w.id]).slice(0, 20)] : wordQueue(); let i = 0; let shown = false; const seen = new Set();
+  let queue = mine.length ? [...mine.filter(w => state.cards[w.id] && isDue(state.cards[w.id], now)), ...mine.filter(w => !state.cards[w.id]).slice(0, 20)] : wordQueue(); let i = 0; let shown = false; const seen = new Set();
   // The last answer can be taken back: a swipe or a tap by mistake would send a word away for weeks.
   let last = null; const copyOf = x => (x === undefined ? undefined : JSON.parse(JSON.stringify(x))), putBack = (o, k, v) => { if (v === undefined) delete o[k]; else o[k] = v; };
   const UNDO = () => (last ? '<p class="center"><button class="ghost" id="undo">Undo my last answer</button></p>' : '');
@@ -305,7 +310,7 @@ function screenWords(only) {
     if (shown && !first) {
       const card = isNew ? createEmptyCard(new Date()) : reviveCard(state.cards[w.id]);
       const opts = [[Rating.Again, 'Again'], [Rating.Hard, 'Hard'], [Rating.Good, 'Good'], [Rating.Easy, 'Easy']];
-      rates = `<div class="rate">${opts.map(([r, n]) => `<button data-rate="${r}">${n}<small>${ivl(F.next(card, new Date(), r).card)}</small></button>`).join('')}</div>`;
+      rates = `<div class="rate">${opts.map(([r, n]) => `<button data-rate="${r}">${n}<small>${ivl(nextCard(card, new Date(), r).card)}</small></button>`).join('')}</div>`;
     }
     render('Word cards', `
       <div class="spread small muted" style="margin-bottom:8px"><span>${first ? '<b class="warn">New word</b>' : `${i + 1} of ${queue.length}`}</span><span>${esc(pack?.name || '')}</span></div>
@@ -337,7 +342,7 @@ function screenWords(only) {
     view.querySelectorAll('[data-rate]').forEach(b => b.onclick = () => {
       const r = Number(b.dataset.rate); last = { w, i, queue: queue.slice(), card: copyOf(state.cards[w.id]), missed: copyOf(state.missed[w.fr]), day: today(), intro: state.newIntro[today()] };
       const card = isNew ? createEmptyCard(new Date()) : reviveCard(state.cards[w.id]);
-      const next = F.next(card, new Date(), r).card;
+      const next = nextCard(card, new Date(), r).card;
       if (r === Rating.Again) markMissed(w); else if (r >= Rating.Good) markKnown(w.fr);
       state.cards[w.id] = JSON.parse(JSON.stringify(next));
       if (isNew) state.newIntro[today()] = (state.newIntro[today()] || 0) + 1;
