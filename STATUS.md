@@ -2,7 +2,7 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.999.0 (2027-01-02): prices and times said well count
+## v5.183.0 (2027-01-02): prices and times said well count
 - The new speech checker of 5.181.0 writes like a newspaper: "7,50 $", "19:30", "1er", "un T" for "un thé". The app then said that "dollars" or "heures" was not heard. Now these signs become words again before the comparison, also when they can be said in two ways (trois heures trente, trois heures et demie). `aloud()` in `js/sounds-like.js`. Found by letting the checker listen to the app's own sentences. Test: `marking.mjs`.
 
 ## v5.182.0 (2027-01-02): the screen stays on while you listen
