@@ -246,6 +246,7 @@ function runWriting(mock) {
     <button class="primary wide" id="fin">Hand in my texts</button>`, NOBACK);
   const T = clock('#timer', () => run()?.end, () => PART.writing.mins * 60, 300, finish);
   each('[data-t]', ta => { const k = +ta.dataset.t, upd = () => { const n = wc(ta.value), c = view().querySelector(`[data-cn="${k}"]`); c.textContent = words(n, W[k]); c.className = wordCls(n, W[k]); }; upd();
+    ta.onfocus = () => { const bar = view().querySelector('.accents'), y = ta.getBoundingClientRect().top; if (!bar || ta.previousElementSibling === bar) return; ta.before(bar); const d = ta.getBoundingClientRect().top - y; if (Math.abs(d) > 1) scrollBy(0, d); };      // the letters go along to the text you write; the text stays where it was tapped
     ta.oninput = () => { if (!run()) return; run().texts[k] = ta.value; upd(); clearTimeout(t); t = setTimeout(save, 1000); }; });
   onLeave(() => { over = true; clearTimeout(t); }); wireAccents(); T.now();
   $('#fin').onclick = () => { if (confirm('Hand in your three texts?')) finish(); };

@@ -2,6 +2,12 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.216.0 (2027-01-02): easier writing
+- **The box you write in grows with the text**, up to about half the screen, so more of it can be read while writing (CSS `field-sizing`, in Safari since 26.2; older ones keep the box as it was).
+- **Mock test, writing: the accent letters go along.** They stood at the top of the page, far away from tasks 2 and 3. Now they stand above the text you tap, and the text does not move. The three boxes were only two lines high and are big from the start.
+- Short hints stand on one line.
+- Test: new `boxes.py`.
+
 ## v5.215.0 (2027-01-02): the end of a round, and hints that stayed
 - **A hint does not follow you to the next page.** "Type your answer first" stayed on the screen for some seconds after the page was left and covered buttons there.
 - Every question of a lesson skipped: the last page is quiet now, without flying paper.
