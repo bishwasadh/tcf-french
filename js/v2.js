@@ -272,7 +272,7 @@ function weekPrompt() {
 }
 export async function screenRecord() {
   const urls = []; onLeave(() => urls.forEach(u => URL.revokeObjectURL(u)));
-  let recs = [], recorder = null, t0 = 0, tick, err = '';
+  let recs = [], recorder = null, t0 = 0, tick, err = '', gone = false;
   const p = weekPrompt(); const wk = isoWeek(today());
   const url = r => { const u = URL.createObjectURL(r.blob); urls.push(u); return u; };
   const load = async () => { try { recs = (await REC.allRecs()).filter(r => !r.kind); } catch { recs = []; } };
@@ -295,19 +295,22 @@ export async function screenRecord() {
     wireTabs(); wireAnswers();
     const rb = $('#rec'); if (rb) rb.onclick = async () => {
       err = '';
-      try { recorder = await REC.start(); t0 = Date.now(); draw(); tick = setInterval(() => { const c = $('#clock'); if (c) c.textContent = fmtTime((Date.now() - t0) / 1000); }, 500); }
-      catch (e) { err = e.name === 'NotAllowedError' ? 'Microphone permission was refused.' : 'Could not start recording: ' + e.message; recorder = null; draw(); }
+      rb.disabled = true;
+      try { const r = await REC.start(null, () => end()); if (gone) { r.stop(); return; } recorder = r; t0 = Date.now(); draw(); tick = setInterval(() => { const c = $('#clock'); if (c) c.textContent = fmtTime((Date.now() - t0) / 1000); }, 500); }
+      catch (e) { if (gone) return; err = e.name === 'NotAllowedError' ? 'Microphone permission was refused.' : 'Could not start recording: ' + e.message; recorder = null; draw(); }
     };
-    const sb = $('#stopr'); if (sb) sb.onclick = async () => {
-      clearInterval(tick); const r = await recorder.stop(); recorder = null;
-      if (r.secs < 3) { toast('Too short, not saved.'); draw(); return; }
-      try { await REC.putRec({ id: 'r' + Date.now().toString(36), date: today(), week: wk, prompt: p.q, blob: r.blob, mime: r.mime, secs: r.secs }); toast('Saved on this device ✓'); }
-      catch (e) { toast('Could not save: ' + e.message); }
-      bump('speaking'); save(); await load(); draw();
-    };
+    const sb = $('#stopr'); if (sb) sb.onclick = () => end();
     view().querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { if (!confirm('Delete this recording? It cannot be undone.')) return; await REC.delRec(b.dataset.del); await load(); draw(); });
   };
-  onLeave(async () => { clearInterval(tick); if (recorder) { try { await recorder.stop(); } catch { } } });
+  // Also when the page is left or a call comes in the middle: four minutes of talking are not thrown away.
+  const end = async () => {
+    clearInterval(tick); const x = recorder; if (!x) return; recorder = null; const r = await x.stop();
+    if (r.secs < 3) { if (!gone) { toast('Too short, not saved.'); draw(); } return; }
+    try { await REC.putRec({ id: 'r' + Date.now().toString(36), date: today(), week: wk, prompt: p.q, blob: r.blob, mime: r.mime, secs: r.secs }); toast('Saved on this device ✓'); }
+    catch (e) { toast('Could not save: ' + e.message); }
+    bump('speaking'); save(); if (gone) return; await load(); if (!gone) draw();
+  };
+  onLeave(() => { gone = true; end(); });
   await load(); draw();
 }
 

@@ -180,9 +180,15 @@ export function todaysChallenge() {
 }
 export async function screenChallenge() {
   const c = todaysChallenge(); const opt = { back: '#/practice', tab: 'practice' };
-  let rec = null, t0, tick, recs = [], msg = ''; const urls = []; const url = r => { const u = URL.createObjectURL(r.blob); urls.push(u); return u; };
-  onLeave(() => { clearInterval(tick); if (rec) rec.stop().catch(() => { }); urls.forEach(u => URL.revokeObjectURL(u)); stop(); });
+  let rec = null, t0, tick, recs = [], msg = '', gone = false; const urls = []; const url = r => { const u = URL.createObjectURL(r.blob); urls.push(u); return u; };
+  onLeave(() => { gone = true; end(); urls.forEach(u => URL.revokeObjectURL(u)); stop(); });
   const load = async () => { try { recs = (await REC.allRecs()).filter(r => r.kind === 'day'); } catch { recs = []; } };
+  // Also when the page is left or a call comes in the middle: what was said is kept.
+  const end = async () => {
+    clearInterval(tick); const x = rec; if (!x) return; rec = null; const r = await x.stop(); if (r.secs < 2) { if (!gone) { toast('Too short, not saved.'); draw(); } return; }
+    try { await REC.putRec({ id: 'd' + Date.now().toString(36), kind: 'day', date: today(), week: 0, prompt: c.q || c.fr, blob: r.blob, mime: r.mime, secs: r.secs }); toast('Saved on this device'); } catch { toast('Could not save the recording.'); }
+    dayRec(); bump('challenge'); bump('speaking'); save(); if (gone) return; await load(); if (!gone) draw();
+  };
   const draw = () => {
     const last = recs[recs.length - 1], first = recs[0];
     render('One minute a day', `${host(`${c.topic ? `<small>${esc(c.topic)}</small>` : ''}<div class="zword${c.fr ? ' tapfr" lang="fr' : ''}">${esc(c.q || c.fr)}</div>`, { tint: 'sun', long: (c.q || c.fr).length > 30 })}
@@ -192,10 +198,8 @@ export async function screenChallenge() {
       <section class="group"><h3>Sentences you can use</h3><ul class="rows">${c.help.map(([f, e]) => `<li><button class="zrow plain" data-say="${esc(f.replace('…', ''))}"><span class="znum">🔊</span><span class="grow"><b lang="fr">${esc(f)}</b><span class="small muted sub">${esc(e)}</span></span></button></li>`).join('')}</ul>${speedHtml()}</section>${c.fr ? answerHtml(c.fr) : ''}
       ${last ? `<section class="group"><h3>Your recordings</h3><p class="small muted">Latest, ${niceDay(last.date)}, ${fmtTime(last.secs)}</p><audio controls preload="none" src="${url(last)}"></audio>${first !== last ? `<p class="small muted">Your first one, ${niceDay(first.date)}, ${fmtTime(first.secs)}</p><audio controls preload="none" src="${url(first)}"></audio>` : ''}<button class="small" id="dl">Delete the latest</button><p class="small muted">Recordings stay on this device only.</p></section>` : ''}`, opt);
     view().querySelectorAll('[data-say]').forEach(b => b.onclick = () => speak(b.dataset.say, { rate: .75 })); wireAnswers();
-    if ($('#go')) $('#go').onclick = async () => { msg = ''; stop(); try { rec = await REC.start(); t0 = Date.now(); draw(); tick = setInterval(() => { const s = (Date.now() - t0) / 1000; const k = $('#ck'); if (k) k.textContent = fmtTime(s); if (s >= 60) $('#st')?.click(); }, 500); } catch (e) { rec = null; msg = e.name === 'NotAllowedError' ? 'The microphone is blocked for this site. Allow it in your browser settings.' : 'The microphone did not start.'; draw(); } };
-    if ($('#st')) $('#st').onclick = async () => { clearInterval(tick); const x = rec; rec = null; const r = await x.stop(); if (r.secs < 2) { toast('Too short, not saved.'); draw(); return; }
-      try { await REC.putRec({ id: 'd' + Date.now().toString(36), kind: 'day', date: today(), week: 0, prompt: c.q || c.fr, blob: r.blob, mime: r.mime, secs: r.secs }); toast('Saved on this device'); } catch { toast('Could not save the recording.'); }
-      dayRec(); bump('challenge'); bump('speaking'); save(); await load(); draw(); };
+    if ($('#go')) $('#go').onclick = async () => { msg = ''; stop(); $('#go').disabled = true; try { const r = await REC.start(null, () => end()); if (gone) { r.stop(); return; } rec = r; t0 = Date.now(); draw(); tick = setInterval(() => { const s = (Date.now() - t0) / 1000; const k = $('#ck'); if (k) k.textContent = fmtTime(s); if (s >= 60) $('#st')?.click(); }, 500); } catch (e) { rec = null; if (gone) return; msg = e.name === 'NotAllowedError' ? 'The microphone is blocked for this site. Allow it in your browser settings.' : 'The microphone did not start.'; draw(); } };
+    if ($('#st')) $('#st').onclick = () => end();
     if ($('#dl')) $('#dl').onclick = async () => { if (!confirm('Delete this recording? It cannot be undone.')) return; await REC.delRec(last.id); await load(); draw(); };
   };
   await load(); draw();

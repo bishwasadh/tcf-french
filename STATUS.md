@@ -2,6 +2,12 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.178.0 (2027-01-02): a recording is never lost
+- **Leaving the page in the middle** threw the recording away, up to four minutes of talking. Weekly recording, One minute a day, Questions, Opinion and every other long speaking task now keep it and say so. Also when a phone call ends the microphone, and on an iPhone when another app opens (`onCut` in `js/recorder.js`).
+- **The screen stays on while you speak.** An iPhone goes dark after 30 seconds without a tap, and that ended the recording. Before, only the mock test did this.
+- Two quick taps on Record opened two microphones, and one of them never closed. Leaving while the phone asked for the microphone left it open, too.
+- Test: `recording.py`. Not tried on a real iPhone.
+
 ## v5.177.0 (2027-01-02): sound on the iPhone, and the keyboard
 48 kinds of pages tapped through in a browser that imitates the iPhone's sound rules. No new content.
 - **The Game: the first line came in the phone's voice**, because the Game's own player had not been started by a tap. It is now (`js/detective.js`).
