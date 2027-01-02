@@ -114,7 +114,7 @@ export function put(key, value) {
 // true = everything is stored on this device
 export function save() {
   noteSettings(); state.updatedAt = Date.now();
-  look(); const ok = store();
+  look(); const ok = store(); wrote = Date.now();
   listeners.forEach(fn => fn());
   changed();
   return ok;
@@ -123,7 +123,7 @@ export function save() {
 // ---------- Two windows of the app on one device ----------
 // Each window has its own copy of the progress in memory, so the older one could write over what the other has just saved. Before every save it therefore looks whether
 // something new is stored. If so, both are joined (merge() drops nothing) in what is written, and the page itself takes it in at the next quiet moment (takeNew).
-let beside = null, test = null;                             // test: the one that runs in the other window
+let beside = null, test = null;                             // test: the one that runs in the other window. It is kept in what is stored, but never opens here by itself
 const carried = () => JSON.stringify(state.activeMock || null) === ran;      // this window has not touched the running test, so the word of the other one counts
 function look() {
   let raw = null; try { raw = localStorage.getItem(KEY); } catch { } if (!raw || raw === last) return;
@@ -132,11 +132,17 @@ function look() {
   test = s.activeMock || null; if (!test && carried() && !/^#\/mockrun/.test(location.hash)) { state.activeMock = null; ran = 'null'; }      // it has ended there
 }
 function store() {
-  const mine = !carried(), all = beside ? merge(state, beside) : state, json = JSON.stringify(beside && !mine && test ? { ...all, activeMock: test } : all), ok = put(KEY, json);
-  if (ok) { last = json; if (mine) ran = JSON.stringify(state.activeMock || null); } return ok;
+  const mine = !carried(), all = beside ? merge(state, beside) : state, json = JSON.stringify(!mine && test ? { ...all, activeMock: test } : all), ok = put(KEY, json);
+  if (ok) { last = json; if (mine) { test = state.activeMock || null; ran = JSON.stringify(test); } } return ok;
 }
 // Another window has saved, or this one slept meanwhile (a phone tells a sleeping window nothing).
-const glance = () => { look(); if (beside && takeNew()) taken(); };
+const glance = () => {
+  look(); if (!beside) return;
+  // Two windows that save in the same moment do not see each other yet, and the later one wins. So the first looks whether its own work is still there, and adds it once more if not.
+  const theirs = { ...beside, updatedAt: Infinity }, lost = Date.now() - wrote < 3000 && (!same(merge(theirs, state), theirs) || (!test && !!state.activeMock));      // later than that it was seen, and what is missing was undone there on purpose
+  if (lost) { clearTimeout(mend); mend = setTimeout(() => { look(); if (store()) beside = JSON.parse(last); if (takeNew()) taken(); }, 200 + Math.random() * 400); } else if (takeNew()) taken();
+};
+let mend = null, wrote = 0;
 if (typeof addEventListener === 'function') { addEventListener('storage', e => { if (e.key === KEY) glance(); }); addEventListener('pageshow', glance); document.addEventListener('visibilitychange', () => { if (!document.hidden) glance(); }); }
 // A text the learner has finished. All of them are kept. Call save() after it, and remove the draft only when save() says true.
 export function keepText(t) { const w = { id: Date.now().toString(36), date: today(), ...t }; state.writings.push(w); return w; }
@@ -313,7 +319,7 @@ function changed() { dirty = true; if (sync.user) syncIn(Math.max(PAUSE, APART -
 // Puts waiting progress into this device. True when there was some.
 export function takeNew(now = false) {
   if (!(waiting || beside) || !(now || calm())) return false;
-  const write = !!waiting; if (beside) { const c = carried(); state = merge(state, beside); if (c) { state.activeMock = test; ran = JSON.stringify(test); } } if (waiting) state = merge(state, waiting); seen = { ...state.settings }; beside = waiting = null; if (write) { look(); store(); } listeners.forEach(fn => fn()); fresh(); return true;
+  const write = !!waiting; if (beside) state = merge(state, beside); if (waiting) state = merge(state, waiting); seen = { ...state.settings }; beside = waiting = null; if (write) { look(); store(); } listeners.forEach(fn => fn()); fresh(); return true;
 }
 // The same work? The order of the keys, the time and a running test don't count.
 const NOT = new Set(['updatedAt', 'activeMock']);
