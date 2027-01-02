@@ -70,7 +70,7 @@ import { airHtml, airLine, airOn } from './onair.js';
 import { paperHtml } from './papers.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, TIPS, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.198.0';
+const VERSION = '5.199.0';
 const view = $('#view');
 // A word you have known for a week or more comes every second time the other way round: you see the meaning and say the French before you hear it. Finding a
 // word yourself keeps it longer than recognising it, and the speaking exam needs it (Kang, Gollan and Pashler, 2013).
@@ -848,9 +848,11 @@ function screenSettings(what) {      // #/settings/time = straight to the study 
       ${!sync.enabled ? `<p class="small muted">Sync isn't set up yet (Firebase config missing). Your progress is saved on this device. Use Backup below.</p>` :
       sync.user ? `<p>${esc(sync.user.email)}<br><span class="small muted" id="syncline" role="status">${esc(syncWords())}</span></p><p class="small muted">Your progress syncs by itself, also when you come back to the app. Sign in with the same email on each device.</p>${sync.onlyHere ? `<p class="small muted">Your account is full. Your ${sync.onlyHere} oldest texts are only on this device, so download a backup now and then.</p>` : ''}<div class="row"><button id="syncNow">Sync now</button><button id="out">Sign out</button></div>` :
       `<p class="small muted"><span id="syncline" role="status">${esc(syncWords())}</span>. Your progress is only on this device. Sign in once on each device, with the same email. After that it syncs by itself.</p>
-       <input type="email" id="em" placeholder="Email" autocomplete="username" style="margin-bottom:8px">
-       <input type="password" id="pw" placeholder="Password (6+ characters)" autocomplete="current-password" style="margin-bottom:8px">
-       <div class="row"><button class="primary grow" id="in">Sign in</button><button class="grow" id="up">Create account</button></div>
+       <form id="sign" novalidate><label class="field">Email<input type="email" id="em" name="email" autocomplete="username" autocapitalize="none" spellcheck="false" enterkeyhint="next"></label>
+       <label class="field">Password, 6 characters or more<input type="password" id="pw" name="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go"></label>
+       <p class="small"><button type="button" class="ghost" id="see" aria-pressed="false">Show password</button></p>
+       <p class="small" id="signsay" role="alert" hidden></p>
+       <div class="row"><button class="primary grow" id="in">Sign in</button><button type="button" class="grow" id="up">Create account</button></div></form>
        <p class="small"><a href="#" id="forgot">Forgot password?</a></p>`}`)}
     ${pane('learn', ['book', 'leaf'], 'Learning', `
       <label class="pref"><span>My starting point</span><select id="pathSel"><option value="zero">I start from zero</option><option value="some">I know some French</option></select></label>
@@ -908,13 +910,22 @@ function screenSettings(what) {      // #/settings/time = straight to the study 
   $('#bk').onclick = exportBackup; copiesBox($('#copies'), screenSettings);
   $('#rs').onchange = async e => { const f = e.target.files[0]; if (!f) return; if (!confirm('Replace the progress on this device with this backup? The texts you have written here stay.')) return; try { await importBackup(f); toast('Restored ✓'); screenSettings(); } catch (err) { toast(err.message); } };
   $('#upd').onclick = async () => { const r = await navigator.serviceWorker?.getRegistration(); if (r) { await r.update(); toast('Checked. If there is a new version, the app loads it by itself in a moment.'); } else location.reload(); };
+  // The answer stays beside the button: a short note at the edge is easily missed while the keyboard is open.
+  const SIGN = { 'auth/invalid-credential': 'Wrong email or password. No account yet? Tap “Create account”.', 'auth/wrong-password': 'Wrong password.', 'auth/user-not-found': 'There is no account with this email yet. Tap “Create account”.', 'auth/email-already-in-use': 'That email already has an account. Tap “Sign in”.', 'auth/network-request-failed': 'No internet connection. Your progress is safe on this device.',
+    'auth/invalid-email': 'This email does not look right. Check it once more.', 'auth/missing-email': 'Type your email first.', 'auth/weak-password': 'This password is too easy. Take 6 characters or more.', 'auth/too-many-requests': 'Too many tries. Wait a few minutes, or tap “Forgot password?”.', 'auth/user-disabled': 'This account is switched off.' };
+  const signSay = t => { const x = $('#signsay'); if (x) { x.textContent = t; x.hidden = !t; } }, signBad = e => signSay(SIGN[navigator.onLine ? e.code : 'auth/network-request-failed'] || 'That did not work just now. Try again in a moment.');
   const auth = async create => {
-    const em = $('#em').value.trim(), pw = $('#pw').value;
-    if (!em || pw.length < 6) { toast('Enter your email and a password of 6+ characters.'); return; }
-    try { await signIn(em, pw, create); toast(create ? 'Account created ✓' : 'Signed in ✓'); }
-    catch (e) { toast(({ 'auth/invalid-credential': 'Wrong email or password.', 'auth/email-already-in-use': 'That email already has an account. Sign in instead.', 'auth/network-request-failed': 'No internet connection.' })[e.code] || e.message); }
+    const em = $('#em').value.trim(), pw = $('#pw').value, B = [$('#in'), $('#up')]; if (B[0].disabled) return;
+    if (!em || pw.length < 6) { signSay('Enter your email and a password of 6 characters or more.'); $(em ? '#pw' : '#em').focus(); return; }
+    signSay(''); B.forEach(b => b.disabled = true); const b = B[+create], was = b.textContent; b.textContent = 'One moment…';
+    try { await signIn(em, pw, create); toast(create ? 'Account created ✓' : 'Signed in ✓'); } catch (e) { signBad(e); }
+    B.forEach(x => x.disabled = false); b.textContent = was;
   };
-  if ($('#in')) { $('#in').onclick = () => auth(false); $('#up').onclick = () => auth(true); $('#forgot').onclick = async e => { e.preventDefault(); const em = $('#em').value.trim(); if (!em) return toast('Type your email first.'); try { await resetPassword(em); toast('Reset email sent.'); } catch (x) { toast(x.message); } }; }
+  if ($('#in')) {
+    $('#sign').onsubmit = e => { e.preventDefault(); auth(false); }; $('#up').onclick = () => auth(true);
+    $('#see').onclick = e => { const p = $('#pw'), on = p.type === 'password'; p.type = on ? 'text' : 'password'; e.currentTarget.textContent = on ? 'Hide password' : 'Show password'; e.currentTarget.setAttribute('aria-pressed', on); };
+    $('#forgot').onclick = async e => { e.preventDefault(); const em = $('#em').value.trim(); if (!em) { signSay('Type your email first.'); $('#em').focus(); return; } try { await resetPassword(em); signSay('An email is on its way. Look in the spam folder, too.'); } catch (x) { signBad(x); } };
+  }
   if ($('#out')) { $('#out').onclick = async () => { await signOutUser(); }; $('#syncNow').onclick = () => syncNow(); }
 }
 

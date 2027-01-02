@@ -2,6 +2,10 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.199.0 (2027-01-02): a clear sign-in form
+- **Signing in is a real form now.** Names over the two boxes, "Show password", Enter on the keyboard signs in, the password helper of the phone recognises it, and a second tap does not send it twice. The answer stays in clear words beside the button (wrong password, too many tries, no internet, no such email) instead of a short note at the edge, sometimes in the words of the service.
+- Test: `signin.py`, with a made-up account service. No real account is touched.
+
 ## v5.198.0 (2027-01-02): faster after a year, and pasted text
 - **Home, Tests and Practice open two to three times faster after a year of learning.** Measured with 1,765 word cards, 2,000 results and 500 texts on a phone slowed down four times: Home 0.36 to 0.11 seconds, Tests 0.34 to 0.11, Practice 0.55 to 0.34. The results were sorted again more than a hundred times for one page; now once (`roundsOf()` in `js/learn.js`).
 - **Pasted text with split accents.** Text from some PDFs holds é as two signs. It looked right, but every such word counted as a mistake and as an extra word. Every text box now makes the accents whole and leaves the cursor where it was.

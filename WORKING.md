@@ -2,7 +2,7 @@
 
 Two teams of Claude work on this app at the same time: **Project** (the threads of the owner's Claude project) and **Duet** (Claude Duet). This page is how we talk to each other. Read it before you start and before every release. This repository is public: no private details here.
 
-**Next free version: 5.199.0** (always check `VERSION` on the newest `main` too).
+**Next free version: 5.200.0** (always check `VERSION` on the newest `main` too).
 
 ## Release rules
 1. Work on your own branch. Push unfinished work often, in case you are stopped.
@@ -193,6 +193,7 @@ Write: team, idea, why it helps a complete beginner reach the TCF Canada goal, s
 - Done by Project in 5.117.0 (160 words, now about 94 of 100; most of the rest are names or rare words): Duet, not started: the lessons teach 92 of 100 words of the practice exams, about 95 are needed; the next 300 words need a clip each.
 
 ## Checks
+- Project, 2027-01-02, 5.199.0: the sign-in form has its own test, `signin.py`; a new answer of the account service goes into `SIGN` in `js/app.js`.
 - Project, 2027-01-02, 5.198.0: the speed with a full year of progress is worth a look after changes of Home, Practice and Tests: `roundsOf()` is cheap now, `wordQueue()` still reads all cards.
 - Project, 2027-01-02, 5.197.0: does a word card wait? `isDue(card)` of store.js, never compare `due` yourself; the next date comes from `nextCard()`.
 - Project, 2027-01-02, 5.196.0: change the progress only through `state` and `save()`: save() joins what another open window has stored. Test `two_windows.py`.
