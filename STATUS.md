@@ -2,6 +2,10 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.193.0 (2027-01-02): never two right answers
+- **The Feed could ask a question with two right answers:** "de rien" and "bienvenue" both mean "you're welcome", "une voiture" and "un char" both a car. They never stand together any more. The beginner lessons have the same guard when they ask about words of earlier lessons (`sameSense()` and `insideSense()` in `js/say.js`).
+- New test `fast/twins.mjs`: about 3,800 answers looked at.
+
 ## v5.192.0 (2027-01-02): lessons for your ears go on in Safari, too
 - **"Carry on" in the lessons for your ears began at the start in Safari's engine.** WebKit forgets a place that is set before it has read the recording, or while it is paused. The wanted place is now kept until the player really is there (`want` in `js/track.js`). Found in real WebKit, no other test could see it.
 - Also tried there and good: the listening part of the mock test for a minute, a long recording, word cards, the app without internet (a lesson, the Game, the dictionary).

@@ -9,6 +9,6 @@ for (let k = 0; k < 60; k++) {
 }
 ok(quiz > 20, 'enough quiz cards seen', quiz);
 const code = (await bundle()).replace('function makeQ(', 'window.__mq = makeQ; function makeQ('), z = await boot({ st: state(5), hash: '#/today', code }), makeQ = z.W.__mq, L = lessons().filter(l => l.kind !== 'letter'), all = L.flatMap(l => l.items); await z.go('#/zero/z05');
-for (const l of L) for (const it of l.items) for (const pool of [l.items, all]) { const q = makeQ(l, it, 'hearEn', pool); if (q.type) continue; for (const c of q.ch) if (c !== q.right) ok(!inside(c, q.right) || (/\(/.test(c) && /\(/.test(q.right)), l.id, `${it.fr}: ${q.right} | ${c}`); ok(q.ch.length > 1, l.id + ' has a choice', it.fr); }
+for (const l of L) for (const it of l.items) for (const pool of [l.items, all]) { const q = makeQ(l, it, 'hearEn', pool); if (q.type) continue; for (const c of q.ch) if (c !== q.right) ok(!inside(c, q.right) || (/friend|polite|several|male|men|formal|everyday/.test(c) && /\(/.test(q.right)), l.id, `${it.fr}: ${q.right} | ${c}`); ok(q.ch.length > 1, l.id + ' has a choice', it.fr); }
 for (const [a, b] of [['de rien', 'bienvenue'], ['une voiture', 'un char'], ['sur', 'à gauche']]) { const f = x => all.find(i => i.fr === x), q = makeQ(L[0], f(a), 'hearEn', [f(a), f(b), f('oui')]); ok(q.ch.length === 2, `${a} and ${b} never together`, q.ch.join(' | ')); }
 ok(!p.errs.length, 'no errors', p.errs.join()); console.log(`${quiz} quiz cards, ${n} checks: ${bad ? bad + ' BAD' : 'PASS'}`); process.exit(bad ? 1 : 0);
