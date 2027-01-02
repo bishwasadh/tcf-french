@@ -2,10 +2,16 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.999.0 (2027-01-02): own voices for the words of the tables and the first lessons
+## v5.213.0 (2027-01-02): own voices for the words of the tables and the first lessons
 
 - **162 clips for 99 words and short sentences** of the reference tables and the lessons `z41` to `z45` (the days and numbers, mon père, je finis, j'attends, à l'école, il me connaît ...). Until now the voice of the phone said them. A clip was left out when two speech programs both heard another word. When only one of the two voices says a word clearly, that voice is used for both.
 - Still with the voice of the phone: eux, mon amie, ces livres, bel, nouvel, cédille. Checked by computer only, no person has listened.
+
+## v5.212.0 (2027-01-02): the iPhone's Increase Contrast
+- **"Increase Contrast" on the iPhone counts.** Who has it on (Settings, Accessibility, Display & Text Size) gets darker words, stronger colours and clear edges, by day and in the evening. For everybody else nothing changes.
+- Measured and left as it is: how fast a tap answers on a phone four times slower than a computer (370 random taps on 28 kinds of pages: the slowest 112 ms, good is under 200); syncing with two years of progress (1.3 MB here, the account takes the newest 1 MB).
+- Read for this round: what is new in Safari 27 (WWDC26). It keeps the place on a page when something appears above it, as Chrome does; nothing in the app has to change for it.
+- Test: `readable.py more`.
 
 ## v5.211.0 (2027-01-02): the first start counts up
 - **The very first start shows how far it is.** On slow internet the first visit takes about 14 seconds (measured at 1.6 Mbit and a slow phone: 191 files, 2.5 MB). The start page now counts up ("Opening your lessons, 45%"), so nobody thinks that it is stuck. Later starts come from the phone and are over at once.

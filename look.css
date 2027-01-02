@@ -30,6 +30,12 @@
   --c-words:#ffac93; --c-listening:#5fd0d3; --c-reading:#86deb0; --c-speaking:#ff9f8f; --c-writing:#ff9fc4; --c-grammar:#8ecbf0; --c-mock:#b0c4cc; --c-extra:#e6c878;
   --a-sky:#164552; --a-sun:#fff0b8; --a-hill:#24505b; --a-far:#1b4550; --a-roof:#061c20; --a-tree:#0b3033; --a-snow:#dcebed; --a-lit:#ffd98a; --bar:#0c1518; --raise:#33464d; --raise-sh:none; --dim:rgba(0,0,0,.42);
 }
+/* "Increase Contrast" on an iPhone or a Mac: the same look with darker words and clear edges */
+@media (prefers-contrast:more){
+:root,:root[data-theme=light]{--text:#000;--muted:#33424a;--line:#84929a;--brand:#00575d;--ok:#0b5b37;--bad:#9c2012;--warn:#654200}
+:root[data-theme=dark]{--text:#fff;--muted:#d3dde1;--line:#7d9097;--brand:#6fe3e5;--ok:#9aebbd;--bad:#ffc0b8;--warn:#ffe09a}
+}
+@media (prefers-contrast:more) and (prefers-color-scheme:dark){:root:not([data-theme]){--text:#fff;--muted:#d3dde1;--line:#7d9097;--brand:#6fe3e5;--ok:#9aebbd;--bad:#ffc0b8;--warn:#ffe09a}}
 :root{
   --head:"Figtree",-apple-system,"Segoe UI",Roboto,sans-serif; --ease:cubic-bezier(.22,1,.36,1); --spring:cubic-bezier(.25,1.1,.4,1); --lively:cubic-bezier(.3,1.45,.5,1); --fast:.14s; --mid:.24s; --radius:12px; --tabh:60px; --pad:20px;
 }

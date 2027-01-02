@@ -1,5 +1,6 @@
 # Easy to read and to tap: opens one page of every kind on the smallest iPhone, by day and in the evening, and looks for text that is too pale, words that are cut off, a page that slides sideways,
 # buttons that are too small for a finger and buttons without a name. `python3 readable.py all` shows every place, without it the first of each kind.
+# `python3 readable.py more` does the same with "Increase Contrast" switched on in the phone.
 from common import *
 import sys, re
 
@@ -28,11 +29,11 @@ LOOK = r"""()=>{
   if(!(e.textContent.trim()||e.getAttribute('aria-label')||e.title||e.labels?.length||e.placeholder||e.getAttribute('aria-labelledby')||e.querySelector('[aria-label],title')))out.push(['NO NAME',say(e),'',e.outerHTML.slice(0,70)]);}
  return out}"""
 KIND = lambda h: '/'.join(h.split('/')[:1]) + ('/x' if '/' in h else '')
-full = len(sys.argv) > 1; found = {}; n = 0; errs = []
+full = 'all' in sys.argv; more = 'more' in sys.argv; found = {}; n = 0; errs = []
 with sync_playwright() as pw:
     b = pw.chromium.launch(executable_path='/usr/bin/google-chrome')
     for w, dark in ((320, False), (390, True)):
-        p = page(b, state(46), ms=5, w=w, h=640, dark=dark); todo = list(START); did = set(); p.goto(U + '#/today'); p.wait_for_timeout(2500)      # the first picture comes in slowly
+        p = page(b, state(46), ms=5, w=w, h=640, dark=dark); more and p.emulate_media(contrast='more'); todo = list(START); did = set(); p.goto(U + '#/today'); p.wait_for_timeout(2500)      # the first picture comes in slowly
         while todo:
             h = todo.pop(0); k = h if h in START else KIND(h)
             if k in did: continue
