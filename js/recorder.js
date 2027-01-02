@@ -1,6 +1,7 @@
 // Weekly self-recording. Audio stays on this device (IndexedDB). It is not synced and not in backups.
 import { micLight } from './glow.js';
 import { isIOS } from './speech.js';
+import { stayOn } from './awake.js';
 const DB = 'tcf-french-recordings', STORE = 'rec';
 function db() {
   return new Promise((res, rej) => {
@@ -24,12 +25,6 @@ function mime() {                                                     // AAC fir
 }
 // While the page is set to "playback" (the walk, js/track.js) an iPhone refuses the microphone.
 export const openMic = () => { try { if (navigator.audioSession?.type === 'playback') navigator.audioSession.type = 'auto'; } catch { } return navigator.mediaDevices.getUserMedia({ audio: true }); };
-// The screen stays on while somebody speaks: an iPhone goes dark after 30 seconds without a tap, and that ends the recording.
-function stayOn() {
-  let lock = null, over = false; const ask = () => navigator.wakeLock?.request('screen').then(l => { if (over) l.release(); else lock = l; }).catch(() => { });
-  const back = () => { if (!document.hidden) ask(); }; ask(); document.addEventListener('visibilitychange', back);
-  return () => { over = true; document.removeEventListener('visibilitychange', back); lock?.release().catch(() => { }); };
-}
 // start() → returns { stop(): Promise<{blob, mime, secs}> }. With a microphone from openMic(), that one is used and stays open.
 // onCut: called once when something outside the app ends the recording (a phone call, or on an iPhone another app): time to stop and keep it.
 export async function start(open, onCut) {

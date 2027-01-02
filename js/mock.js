@@ -14,6 +14,7 @@ import { TASK1, monthThreeGoal, keepFlow, exampleHtml, simpleHtml, wireSimple, r
 import { owlHtml } from './owl.js';
 import { fanfare } from './ding.js';
 import * as REC from './recorder.js';
+import { stayOn } from './awake.js';
 import { writingPanel, answerPanel } from './feedback.js';
 import { speedHtml } from './say.js';
 import { askEn } from './themes.js';
@@ -43,13 +44,7 @@ let recordAnswer = () => { };
 export const initMock = o => { recordAnswer = o.recordAnswer; };
 
 // The screen stays on during a test: a phone that goes dark would stop the sound and the recording.
-function keepAwake() {
-  let lock = null, gone = false;
-  const ask = async () => { try { const l = await navigator.wakeLock?.request('screen'); if (gone) l?.release(); else lock = l; } catch { } };
-  const back = () => { if (document.visibilityState === 'visible') ask(); };
-  ask(); document.addEventListener('visibilitychange', back);
-  onLeave(() => { gone = true; document.removeEventListener('visibilitychange', back); lock?.release?.().catch(() => { }); });
-}
+const keepAwake = () => onLeave(stayOn());
 // A clock that ends by the time of day, so it goes on when the app is closed. end() gives the end time, or 0 for "no clock now".
 // The number is always there; the ring around the dot shrinks with it. total() is the full time in seconds.
 function clock(sel, end, total, low, onEnd) {

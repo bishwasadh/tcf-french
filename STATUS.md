@@ -2,6 +2,11 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.181.0 (2027-01-02): the screen stays on while you listen
+- **The screen stays on while a voice speaks by itself.** An iPhone goes dark after 30 seconds without a tap, and then a story, a talk, a long recording, the hands-free Feed or "Keep saying" stopped. Now it stays on as long as something is heard, and may go dark 20 seconds after the last word. One lock for everybody in `js/awake.js`; the mock test, the recordings and the lessons for your ears use it, too. Lessons that play with the phone locked leave the screen alone.
+- **Lessons for your ears go on where you stopped**, also when the phone closed the app. The button says "Carry on". The same lesson now has the same order every time; the mixed ones are new every time and start at the beginning.
+- Test: `awake.py`. Not tried on a real iPhone.
+
 ## v5.180.0 (2027-01-02): the app opens where it was closed
 - **An iPhone closes a Home Screen app that waits in the background** when it needs room, for example during a phone call, and then opens it at its first page. Now the app opens again on the same page and at the same height, within 45 minutes (`samePage` in `js/app.js`). After that, or with an address that was asked for, it starts as before. A browser tab is left alone.
 - **Guided writing:** what you change in the whole text at the end is kept when the app is closed before "Save my text". It was lost.

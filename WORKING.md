@@ -191,6 +191,7 @@ Write: team, idea, why it helps a complete beginner reach the TCF Canada goal, s
 - Done by Project in 5.117.0 (160 words, now about 94 of 100; most of the rest are names or rare words): Duet, not started: the lessons teach 92 of 100 words of the practice exams, about 95 are needed; the next 300 words need a clip each.
 
 ## Checks
+- Project, 2027-01-02, 5.181.0: the screen stays on while a voice speaks. Never ask for `navigator.wakeLock` yourself: `stayOn()` in `js/awake.js`. A player that goes through `watch()` has it already. Test `awake.py`.
 - Project, 2027-01-02, 5.180.0: the Home Screen app opens on the page where the phone closed it. Measured and left out: static routing in `sw.js` (no gain). Test `reopen.py`.
 - Project, 2027-01-02, 5.179.0: the Game checked screen by screen (375x667, 320x568). A new clue about clothes needs a photo that shows the clothes: look at it at phone size.
 - Project, 2027-01-02, 5.178.0: recordings are kept when the page is left or a call comes. A new screen that records gives `REC.start(null, onCut)` and saves in `onLeave`, see `end` in `js/recbox.js`. Test `recording.py`.

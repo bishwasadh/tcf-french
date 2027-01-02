@@ -2,7 +2,7 @@
 // the beginner lessons have their own (PLACE in zero.js). Kept on this device only, the newest few. What counts as done is not touched here.
 import { $, render } from './ui.js';
 
-const KEY = 'tcf-french-halfway', MOST = 6;
+const KEY = 'tcf-french-halfway', MOST = 10;
 const read = () => { try { const o = JSON.parse(localStorage.getItem(KEY)); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch { return {}; } };
 const write = o => { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch { } };
 // From the third page on; before that it simply starts. d = { i: the step, of: how many steps, and what the page needs to build itself again }
