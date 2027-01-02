@@ -7,7 +7,7 @@ import { state, save, today, bump, dayRec } from './store.js';
 import { C } from './content.js';
 import { speak, stop, norm } from './speech.js';
 import { $, esc, render, toast, shuffle, pick, onLeave, block, accentBar, SKIP, onSkip, onBack, tally } from './ui.js';
-import { speedHtml, numFr, U, pronHtml } from './say.js';
+import { speedHtml, numFr, feminine, U, pronHtml } from './say.js';
 import { TIMES, spell } from './verbforms.js';
 import { icon } from './icons.js';
 
@@ -29,7 +29,7 @@ function numberQ() {
   }
   if (kind === 'time') {
     const h = rnd(1, 23), m = pick([0, 15, 30, 45, rnd(1, 59)]);
-    return { kind: 'Time', say: `${h === 1 ? 'une' : numFr(h)} heure${h > 1 ? 's' : ''}${m ? ' ' + numFr(m) : ''}`, hint: 'Type the time, e.g. 14:30', show: `${h} h ${p2(m)}`,
+    return { kind: 'Time', say: `${feminine(numFr(h))} heure${h > 1 ? 's' : ''}${m ? ' ' + feminine(numFr(m)) : ''}`, hint: 'Type the time, e.g. 14:30', show: `${h} h ${p2(m)}`,
       ok: v => { const x = digits(v), [a, b] = v.match(/\d+/g) || []; return x === `${h}${p2(m)}` || x === `${p2(h)}${p2(m)}` || (!m && x === String(h)) || (b != null && +a === h && +b === m); } };
   }
   if (kind === 'date') {

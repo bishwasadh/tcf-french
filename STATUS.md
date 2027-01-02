@@ -2,6 +2,10 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.202.0 (2027-01-02): twenty-one hours
+- **"Vingt et une heures", not "vingt et un heures".** An hour and a minute are feminine. "Numbers by ear" said 21:00, 14:01 or 9:31 with "un", and the line under a sentence with "21 h" showed it, too. Repaired in the drill, in the lines and in the speech check (`feminine()` in `js/say.js`).
+- Read again for two right answers or a wrong one: all questions of the 119 grammar lessons, "Join two sentences", "Say it another way" and "Typical mistakes" (about 950 questions). No other mistake.
+
 ## v5.201.0 (2027-01-02): the app is stored over weak internet, too
 - **The app gets stored on the phone also over weak internet.** It is about 200 files. If one of them failed, all of it was thrown away and the next visit began again from the first file, so on a weak line the app might never work without internet, and updates never came. Now each file gets up to three tries, and a try that was cut off goes on where it stopped (`loadSure()` and `keep()` in `sw.js`). In the test a line that broke after 120 files needed only the other 90 at the next visit.
 - New test: `install_weak.py`. The list of tests names the newer ones.

@@ -31,9 +31,11 @@ export function numFr(n) {
   const head = k === 1 ? 'mille' : numFr(k) + ' mille';
   return r ? head + ' ' + numFr(r) : head;
 }
+// An hour and a minute are feminine: 21 h is "vingt et une heures", 14 h 01 "quatorze heures une".
+export const feminine = s => s.replace(/(^|[ -])un$/, '$1une');
 // "J'ai 30 ans" sounds like "j'ai trente ans". A long number that the list of sounds does not have is read in two parts.
 const inWords = n => numFr(+n).split(' ').map(w => (phon(w) || !w.includes('-') ? w : w.replace(/^(vingt|trente|quarante|cinquante|soixante|quatre-vingt)-/, (_, t) => (t === 'quatre-vingt' ? 'quatre-vingts ' : t + ' ')))).join(' ');
-export const spelled = fr => (!/\d/.test(fr) ? fr : fr.replace(/\b1er\b/g, 'premier').replace(/\b(\d{1,2}) ?h(?: ?(\d{2}))?(?!\p{L})/gu, (_, h, m) => `${+h === 1 ? 'une heure' : inWords(h) + ' heures'}${+m ? ' ' + inWords(m) : ''}`).replace(/(\d) ?\$/g, '$1 dollars').replace(/(\d) ?%/g, '$1 pour cent').replace(/\d+/g, n => (n.length < 7 ? inWords(n) : n)));
+export const spelled = fr => (!/\d/.test(fr) ? fr : fr.replace(/\b1er\b/g, 'premier').replace(/\b(\d{1,2}) ?h(?: ?(\d{2}))?(?!\p{L})/gu, (_, h, m) => `${+h === 1 ? 'une heure' : feminine(inWords(h)) + ' heures'}${+m ? ' ' + feminine(inWords(m)) : ''}`).replace(/(\d) ?\$/g, '$1 dollars').replace(/(\d) ?%/g, '$1 pour cent').replace(/\d+/g, n => (n.length < 7 ? inWords(n) : n)));
 const nep = (fr, own) => (/\d/.test(fr) && nepBy(spelled(fr), own)) || C.v2.phon?.t?.[fr] || phon(fr.toLowerCase())?.[1] || nepBy(fr, own);
 // "bon" and "bonne" both read BOHN. The n of a nose sound is written small now, a small raised n, and an n that is said stays big. The line in Devanagari knows which is which (ँ or न): both have their n's in the same order.
 // Without that line, or when it has another number of them: the last n of "ahn", "ohn", "uhn", "an".
