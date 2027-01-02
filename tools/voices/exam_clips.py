@@ -29,7 +29,7 @@ if A.do == 'pack':
         r = rep.get(k); return r and f"{k}:{r['take']}" not in refuse and (r['ok'] or k in good or r['s'] >= .97 and r['lost'] <= 2 and r['gap'] <= 1 and r['rate'] > 18)      # right words, only too fast: slowed down below
     for k, (v, t) in LINES.items():
         if fine(k):
-            a, sr = sf.read(os.path.join(A.work, k + '.wav')); f = max(.72, min(1, cap[k] / rep[k]['rate']))
+            a, sr = sf.read(os.path.join(A.work, k + '.wav')); f = max(.72, min(1, cap.get(k, 15.5) / rep[k]['rate']))
             if f < .97 and len(t) >= 12: a = slower(a, sr, f, FF)
             b = finish(a, sr, v, FF); n = hashlib.md5(b).hexdigest()[:10] + '.mp3'
             clips[k] = n; open(os.path.join(R, d, n), 'wb').write(b)
