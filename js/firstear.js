@@ -14,6 +14,7 @@ import { fromZero, stage } from './path.js';
 import { finishHtml } from './road.js';
 import { icon } from './icons.js';
 import { stopPic, mark as tick, fin } from './social.js';
+import { carry } from './halfway.js';
 import { stopPicture, onePicture } from './art.js';
 import { ding, hush } from './ding.js';
 import { airHtml, airLine, airOn } from './onair.js';
@@ -122,8 +123,10 @@ export function screenFirstear(id) {
       ${miss.length ? `<section class="group"><h3>Hear these once more</h3>${rowsHtml(miss, { one: true })}</section>` : ''}`, opt);
     if (miss.length) halt = wireRows(miss); $('#again').onclick = () => { gone = true; halt(); screenFirstear(s.id); };
   };
-  const draw = () => { if (gone) return; const x = S[i]; if (!x) return finish(); (x.t === 'learn' ? drawLearn : drawAsk)(x); onBack(i ? () => { hush(); halt(); halt = stop; turn++; on = false; stop(); i--; draw(); } : null); };
-  draw();
+  const box = carry('fe-' + s.id, S.length, s.title, stopPicture({ kind: 'firstear', id: s.id }, { foot: true }), opt, { draw: () => draw(), again: () => { gone = true; screenFirstear(s.id); },
+    get: () => ({ res, past, skipped }), set: p => { i = p.i; skipped = p.skipped || 0; (p.res || []).forEach((x, k) => { if (x !== null) res[k] = x; }); (p.past || []).forEach((x, k) => { if (x) past[k] = x; }); } });
+  const draw = () => { if (gone) return; const x = S[i]; if (!x) { box.end(); return finish(); } box.keep(i); (x.t === 'learn' ? drawLearn : drawAsk)(x); onBack(i ? () => { hush(); halt(); halt = stop; turn++; on = false; stop(); i--; draw(); } : null); };
+  box.start();
 }
 
 // After the answer: what each of the four said, how it sounds and what it means. Tap the sound to hear one again.

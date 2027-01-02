@@ -2,16 +2,21 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.185.0 (2027-01-02): two right answers that looked wrong
+## v5.186.0 (2027-01-02): two right answers that looked wrong
 Found while reading the code of 5.175 to 5.183. No new content.
 - **Word cards, the other way round:** 30 meanings have two right French words (une erreur and une faute, partir and laisser, un moustique and un maringouin). Whoever said the other one thought it was wrong. The answer now says "Also right: une faute" (`alsoRight()` in `js/app.js`).
 - **Speech check:** the checker writes 7h45, 12h15 and 0h30. "Huit heures moins le quart", "midi quinze" and "minuit et demi" were marked as unclear because of that, and "quatre-vingtième" too. Now they count (`aloud()` in `js/sounds-like.js`).
 - Tests: more in `fast/turned.mjs` and `fast/marking.mjs`.
+## v5.185.0 (2027-01-02): more lessons go on where you stopped
+- **Six more kinds of lessons remember the step where you stopped**, also when the phone closed the app: the first questions of the exam, listening step by step, reading step by step (also the mixed one, with the same texts), long texts, almost the same words, and the exam's French. The page says "You stopped at step 5 of 10" with "Carry on" and "Start again", as grammar lessons and word sets do. No answer is counted twice. `carry()` in `js/halfway.js`.
+- Measured, nothing to repair: every tap and every typed letter on 60 pages answers in under 0.2 seconds on a CPU four times slower.
+- Test: new part in `fast/halfway.mjs`.
 
 ## v5.184.0 (2027-01-02): the Feed on short phones
 44 pages looked at on a small iPhone, light and dark; on 31 of them the end of the page and the page after an answer were measured, too. Only the Feed had a fault.
 - **An answer could lie under "Hands-free" or "Swipe up"**, and a picture under the tabs, when a card had much text. Now the picture gives way, and it disappears before the text does.
 - Test: `feedfit.py` (270 cards on three sizes of phone).
+
 ## v5.183.0 (2027-01-02): prices and times said well count
 - The new speech checker of 5.181.0 writes like a newspaper: "7,50 $", "19:30", "1er", "un T" for "un thé". The app then said that "dollars" or "heures" was not heard. Now these signs become words again before the comparison, also when they can be said in two ways (trois heures trente, trois heures et demie). `aloud()` in `js/sounds-like.js`. Found by letting the checker listen to the app's own sentences. Test: `marking.mjs`.
 
