@@ -70,7 +70,7 @@ import { airHtml, airLine, airOn } from './onair.js';
 import { paperHtml } from './papers.js';
 import { enMode, EN_LABEL, SKILL_OF, KIND_EN, TIPS, tipCard, enHtml } from './help.js';
 
-const VERSION = '5.192.0';
+const VERSION = '5.195.0';
 const view = $('#view');
 // A word you have known for a week or more comes every second time the other way round: you see the meaning and say the French before you hear it. Finding a
 // word yourself keeps it longer than recognising it, and the speaking exam needs it (Kang, Gollan and Pashler, 2013).
@@ -1022,6 +1022,6 @@ async function boot() {
   setTimeout(() => { const L = stage() === 0 ? zeroLessons() : fromZero() ? middleLessons() : [], n = L.indexOf(stage() === 0 ? nextZero() : nextMiddle()); if (n >= 0) L.slice(n, n + 3).forEach(warmLesson); }, 20000);      // the next three lessons also open without internet
   setTimeout(savePictures, 90000);      // the pictures for later, without internet
   // A new version starts by itself, but not while someone is in a test or a lesson, writes, records or reads a result: then at the next page.
-  if ('serviceWorker' in navigator) { const had = !!navigator.serviceWorker.controller; navigator.serviceWorker.register('sw.js').catch(() => {}); navigator.serviceWorker.addEventListener('controllerchange', () => { if (!had) return; const go = () => { if (!state.activeMock && !document.body.classList.contains('focus') && !document.querySelector('#view .fb, #view .fb-wait, #view .fb-bar:not([hidden]), #view [data-chk], #view .reclive, #view .live, #view textarea:focus')) location.reload(); }; addEventListener('hashchange', () => setTimeout(go, 700)); go(); }); }
+  if ('serviceWorker' in navigator) { let had = !!navigator.serviceWorker.controller; navigator.serviceWorker.register('sw.js').catch(() => {}); navigator.serviceWorker.addEventListener('controllerchange', () => { if (!had) { had = true; return; } const go = () => { if (!state.activeMock && !document.body.classList.contains('focus') && !document.querySelector('#view .fb, #view .fb-wait, #view .fb-bar:not([hidden]), #view [data-chk], #view .reclive, #view .live, #view textarea:focus')) location.reload(); }; addEventListener('hashchange', () => setTimeout(go, 700)); go(); }); }
 }
 boot();

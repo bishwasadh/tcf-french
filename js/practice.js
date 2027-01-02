@@ -5,7 +5,7 @@ import { C } from './content.js';
 import { speak, speakSound, stop, playLines, preloadLines, norm, quizClip, speakQuiz, SLOW } from './speech.js';
 import { $, esc, render, onLeave, shuffle, fmtTime, toast, wc, copy, accentBar, SKIP, onSkip, onBack } from './ui.js';
 import { sayText } from './tap.js';
-import { pronHtml, neHtml, speedHtml, typedFit } from './say.js';
+import { pronHtml, neHtml, speedHtml, typedFit, sameSense } from './say.js';
 import { lessonDone, practiceItems, markMissed, markKnown, missedOpen, missedNow, saveRound, roundsOf } from './learn.js';
 import { zeroLessons, stage } from './path.js';
 import { ding, hush, fanfare } from './ding.js';
@@ -66,10 +66,9 @@ const choose = (pool, n) => shuffle(pool).map(it => ({ it, w: Math.random() + (s
 
 // ================= 1. Listen and answer =================
 const key = en => en.replace(/\(.*?\)/g, '').split(/[,/]/)[0].replace(/[.!?\s]+$/, '').trim().toLowerCase();
-const senses = en => en.replace(/\(.*?\)/g, '').split(/[,/]/).map(s => s.replace(/[.!?\s]+$/, '').trim().toLowerCase()).filter(Boolean);
 export function listenQ(it, pool) {
   if (it.piece && Math.random() < .6) return { it, q: 'Listen. Which words are missing?', hint: it.ask.replace('{}', '…'), right: it.piece, ch: shuffle([it.piece, ...shuffle(it.pieces.filter(p => p !== it.piece)).slice(0, 3)]) };
-  const seen = new Set([key(it.en)]), short = x => x.n < 3, twin = x => short(x) && short(it) && senses(x.en).some(s => senses(it.en).includes(s)); const out = [];      // "then" stands in two cards: never both in one question
+  const seen = new Set([key(it.en)]), short = x => x.n < 3, twin = x => short(x) && short(it) && sameSense(x.en, it.en); const out = [];      // "then" stands in two cards: never both in one question
   const close = shuffle(pool).sort((a, b) => ((a.n > 1) === (it.n > 1) ? 0 : 1) - ((b.n > 1) === (it.n > 1) ? 0 : 1));
   for (const x of close) { if (seen.has(key(x.en)) || twin(x)) continue; seen.add(key(x.en)); out.push(x.en); if (out.length === 3) break; }
   return { it, q: 'Listen. What does it mean?', right: it.en, ch: shuffle([it.en, ...out]) };
@@ -252,7 +251,7 @@ function pickTest() {
 }
 export function screenQuickTest() {
   let run = null; try { run = JSON.parse(localStorage.getItem(QK)); } catch { } if (run && !run.ids?.every(id => C.byId[id])) run = null;
-  const keep = () => localStorage.setItem(QK, JSON.stringify(run)); let tick; onLeave(() => { clearInterval(tick); stop(); document.body.dataset.mode = ''; });
+  const keep = () => put(QK, JSON.stringify(run)); let tick; onLeave(() => { clearInterval(tick); stop(); document.body.dataset.mode = ''; });
   const intro = () => {
     const last = roundsOf('test').pop();
     render('Short timed test', `<section class="lead"><h2>A small taste of the exam</h2><p>6 listening and 6 reading questions in ${MIN} minutes. That is about the same time per question as the real TCF Canada.</p><p>Like the real one, it is all in French and each recording plays once. This short test always goes forward. In the real reading part you can go back and change an answer.</p>

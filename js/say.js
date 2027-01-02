@@ -151,6 +151,11 @@ const SHORT = /(?<![\p{L}'])(?:de|ce|ne|que|je|le|me|te|se)(?![\p{L}'])/giu, LON
 const lineOf = s => { const t = said(s), a = engOf(s), b = joined(nepLine(t, true)); return a && b && `${a}|${b}|${count(t, SHORT)}|${count(t, LONG_V)}`; };
 export const soundsSame = (a, b) => { const x = lineOf(a); return !!x && x === lineOf(b); };
 // Too close to stand side by side as two answers to choose from: also bon and bonne, de and deux.
+// The meanings in an English line: "then, so" is two. Two words that share one never stand in the same question, or both answers would be right.
+export const senses = en => en.replace(/\(.*?\)/g, '').split(/[,/]/).map(s => s.replace(/[.!?\s]+$/, '').trim().toLowerCase()).filter(Boolean);
+export const sameSense = (a, b) => { const A = senses(a); return senses(b).some(s => A.includes(s)); };
+// Stricter: every meaning of one is in the other. "he, it" and "she, it" may stand together, "on" and "on / to the left" may not.
+export const insideSense = (a, b) => { const A = senses(a), B = senses(b); return A.every(s => B.includes(s)) || B.every(s => A.includes(s)); };
 export const soundsClose = (a, b) => { const x = engOf(a); return !!x && x === engOf(b); };
 // How a typed answer fits: 'same' (accents and a missing space are pointed out by the page), 'sound' = heard right but written in another way, '' = not right.
 export const typedFit = (v, right) => { const flat = s => norm(s).replace(/ /g, ''); return !flat(v) ? '' : flat(v) === flat(right) ? 'same' : soundsSame(v, right) ? 'sound' : ''; };

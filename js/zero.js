@@ -9,7 +9,7 @@ import { speak, stop, voiceStatus, VOICE_HELP, hasClip, norm, speakSound, speakQ
 import { $, esc, render, onLeave, shuffle, SKIP } from './ui.js';
 import { recording, playRecording, sayText } from './tap.js';
 import { piecesHtml } from './pieces.js';
-import { pronHtml, noseHint, neHtml, quebecHtml, wordByWord, wireWords, speakPanel, speedHtml, barSpeed, typedFit, soundsClose } from './say.js';
+import { pronHtml, noseHint, neHtml, quebecHtml, wordByWord, wireWords, speakPanel, speedHtml, barSpeed, typedFit, soundsClose, insideSense } from './say.js';
 import { zeroLessons } from './path.js';
 import { markMissed } from './learn.js';
 import { screenWholeRoad, finishHtml, lights } from './road.js';
@@ -27,9 +27,10 @@ export const screenZero = screenWholeRoad;                 // the list of lesson
 
 // ---------- Questions ----------
 // Wrong choices never look or sound the same as the right one (il / ils, elle / elles).
+const FORWHOM = /\(.*(friend|polite|several|male|men|formal|everyday)/;      // tu and vous, un ami and une amie: telling these apart is the lesson
 function others(pool, it, field, n = 3) {
   const seen = new Set([it[field]]); const out = [];
-  for (const x of shuffle(pool)) if (x !== it && !seen.has(x[field]) && (!it.pron || x.pron !== it.pron) && x.en !== it.en && !(field === 'fr' && soundsClose(x.fr, it.fr))) { seen.add(x[field]); out.push(x[field]); if (out.length === n) break; }
+  for (const x of shuffle(pool)) if (x !== it && !seen.has(x[field]) && (!it.pron || x.pron !== it.pron) && x.en !== it.en && !(insideSense(x.en, it.en) && !(FORWHOM.test(x.en) && FORWHOM.test(it.en))) && !(field === 'fr' && soundsClose(x.fr, it.fr))) { seen.add(x[field]); out.push(x[field]); if (out.length === n) break; }
   return out;
 }
 const words = fr => fr.replace(/\s*[?!.]+$/, '').split(/\s+/);

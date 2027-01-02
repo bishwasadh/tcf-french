@@ -2,11 +2,20 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
-## v5.999.0 (2027-01-02): tried in Safari's engine, and "Try again" after a file that never came
+## v5.195.0 (2027-01-02): tried in Safari's engine, and "Try again" after a file that never came
 
 - **The speech checker and 126 kinds of pages were tried in WebKit, the engine inside Safari.** Until now only Chrome had been used for them. The checker heard 244 of 246 words right, as in Chrome, and needs about twice the time (91 seconds of speech in 25 s). No page had an error, cut text or a button that is too small. It is WebKit on a computer, not an iPhone. New tests: `webkit_hear.py`, `webkit_walk.py`.
 - **Repaired:** when a file did not come for 40 seconds, the page said that a newer version may help. Now it says that the internet is needed and offers "Try again".
 - **All 8,995 spoken sentences were heard by two speech programs.** 41 have a word that both heard wrong; they are being recorded again.
+
+## v5.194.0 (2027-01-02): never two right answers
+- **The Feed could ask a question with two right answers:** "de rien" and "bienvenue" both mean "you're welcome", "une voiture" and "un char" both a car. They never stand together any more. The beginner lessons have the same guard when they ask about words of earlier lessons (`sameSense()` and `insideSense()` in `js/say.js`).
+- New test `fast/twins.mjs`: about 3,800 answers looked at.
+## v5.193.0 (2027-01-02): updates on the first day, and full storage
+- **A new version did not start by itself when the app was opened for the first time that day** and stayed open: the app took the first worker for "nothing to do" and never listened again (`had` in `js/app.js`). Found by updating the app in the middle of a lesson in WebKit: the lesson is left alone, and the next page is the new version.
+- The short test and the shadowing clock stopped with an error when the phone's storage is full. They now go on (`put()` instead of `localStorage.setItem`). 1,800 random taps with a full storage: no error.
+- Tried in WebKit and good: letters with accents go in at the right place, a text is still there after a new start.
+- Test: new part in `update_real.py`.
 
 ## v5.192.0 (2027-01-02): lessons for your ears go on in Safari, too
 - **"Carry on" in the lessons for your ears began at the start in Safari's engine.** WebKit forgets a place that is set before it has read the recording, or while it is paused. The wanted place is now kept until the player really is there (`want` in `js/track.js`). Found in real WebKit, no other test could see it.

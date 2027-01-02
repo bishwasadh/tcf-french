@@ -2,7 +2,7 @@
 // weekly recording, writing help (templates, tu/vous, LanguageTool), plan helpers, Copy for Claude, credits.
 import { loopBtn } from './loop.js';
 import { ding } from './ding.js';
-import { state, save, today, addDays, daysBetween, dayRec, bump } from './store.js';
+import { state, save, today, addDays, daysBetween, dayRec, bump, put } from './store.js';
 import { C } from './content.js';
 import { speak, speakRow, stop, isStandalone, isIOS, safariUrl } from './speech.js';
 import { nclc, nclcLabel, TARGET } from './scoring.js';
@@ -138,7 +138,7 @@ export function screenShadow() {
   const target = 20 * 60;
   let tick;
   const secs = () => run.secs + (run.at ? (Date.now() - run.at) / 1000 : 0);
-  const persist = () => localStorage.setItem(key, JSON.stringify(run));
+  const persist = () => put(key, JSON.stringify(run));
   const draw = () => {
     const done = state.shadow[today()];
     render('Shadowing', `<section class="lead"><h2>${esc(it.title)}</h2><p>${esc(it.source)}, ${{ fr: 'France', qc: 'Quebec', af: 'Africa' }[it.accent] || esc(it.accent)}. The clip is ${esc(it.minutes)} minutes long.</p>
