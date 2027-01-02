@@ -2,6 +2,12 @@
 
 **Two teams work here at the same time. Read [WORKING.md](WORKING.md) first: who does what, the next free version, the release rules.**
 
+## v5.191.0 (2027-01-02): the phone turned on its side
+- **The Feed on its side:** the words, "Swipe up" and "Hands-free" lay over each other. Now every card fits, without its picture.
+- **The Game on its side:** the message of the thief ran under the questions, and the second suspect stood behind them.
+- **Speech check:** "à midi", "à minuit" and "trois dollars et demi" count when the checker writes 12h, 0h and 3,50 $.
+- Tests: `feedfit.py` with a fourth size (667x375), more in `marking.mjs`.
+
 ## v5.190.0 (2027-01-02): back to the same place, and the first try in WebKit
 - **Back from a lesson to the same place.** The whole path (`#/zero`) always jumped to the next lesson, also when you were looking at another part of it. Now it comes back to where you were, unless the next lesson was near. The folds that were open in a long list (lessons for your ears, grammar and others) are open again (`js/motion.js`).
 - **Tried in WebKit, the engine inside Safari, for the first time** (WebKitGTK 2.52 on Linux, steered like a person's taps): 77 kinds of pages and 1,200 random taps without an error. Its own rule "no sound without a tap" is the real one, and under it "Keep saying", the hands-free Feed, stories, talks, dictation, the vowel chart and the first line in the Game are all heard. It is not an iPhone: another sound system, no voices of the phone, no keyboard on the screen.
